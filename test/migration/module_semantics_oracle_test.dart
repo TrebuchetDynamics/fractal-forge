@@ -78,7 +78,7 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       expectedBindings[entry.key as String] = entry.value['after'] as String;
     }
   }
-  // Reuse the two renderer dependency bindings from the visual successor.
+  // Reuse the renderer dependency bindings from the visual successor.
   // This oracle's collector also binds this test itself, outside the eleven
   // visual maps. The retained receipts and replay payload stay unchanged.
   final perturbation = jsonDecode(File(
@@ -87,6 +87,7 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   final replay = perturbation['binding_maps']['precision-replay'] as Map;
   for (final path in [
     'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/modules/mandelbrot_df2_module.dart',
     'lib/features/renderer/policy/precision_ladder_policy.dart',
   ]) {
     expect(replay['before'][path], expectedBindings[path], reason: path);

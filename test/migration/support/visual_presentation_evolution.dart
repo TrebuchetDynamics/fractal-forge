@@ -1608,6 +1608,7 @@ void validateVisualStage(Map stage,
           ],
         mandelbrotPerturbationTask => const [
             'lib/core/modules/escape_time_perturb_module.dart',
+            'lib/core/modules/mandelbrot_df2_module.dart',
             'lib/features/renderer/policy/precision_ladder_policy.dart',
             'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
             _perturbationShader,
