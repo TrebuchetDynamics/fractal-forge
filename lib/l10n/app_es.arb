@@ -1133,6 +1133,8 @@
   "paletteHueViolet": "Violeta",
   "paletteHueMagenta": "Magenta",
   "paletteHuePink": "Rosa",
+  "paletteCyclic": "Cíclica",
+  "paletteNonCyclic": "No cíclica",
   "palettePreviewUnavailable": "Vista previa de paleta no disponible",
   "mathStartingConfiguration": "Configuración inicial",
   "mathCurrentRule": "Regla / fórmula actual",

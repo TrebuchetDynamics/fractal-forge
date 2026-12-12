@@ -5390,6 +5390,18 @@ abstract class AppLocalizations {
   /// **'Pink'**
   String get paletteHuePink;
 
+  /// No description provided for @paletteCyclic.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic'**
+  String get paletteCyclic;
+
+  /// No description provided for @paletteNonCyclic.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-cyclic'**
+  String get paletteNonCyclic;
+
   /// No description provided for @palettePreviewUnavailable.
   ///
   /// In en, this message translates to:

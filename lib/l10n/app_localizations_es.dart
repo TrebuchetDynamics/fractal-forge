@@ -3013,6 +3013,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paletteHuePink => 'Rosa';
 
   @override
+  String get paletteCyclic => 'Cíclica';
+
+  @override
+  String get paletteNonCyclic => 'No cíclica';
+
+  @override
   String get palettePreviewUnavailable =>
       'Vista previa de paleta no disponible';
 
