@@ -21,6 +21,7 @@ import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_fr
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_gumowski_mira_catalog.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_hopalong_catalog.dart';
 import 'package:flutter_fractals/core/modules/fractals/epicycles_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_sampler_diag_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/hydrogen_orbital_module.dart';
@@ -46,6 +47,7 @@ import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_sp
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_tinkerbell_catalog.dart';
+import 'package:flutter_fractals/core/modules/fractals/tesseract_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/test_shaders_module.dart';
 
 /// Registry of all available fractal modules.
@@ -105,6 +107,8 @@ class ModuleRegistry {
       buildPhoenixModule(),
       buildNumberWallModule(),
       buildEpicyclesModule(),
+      buildFeedbackLoopModule(),
+      buildTesseractModule(),
       // Nova needs relaxation param instead of bailout
       if (!catalogIds.contains('nova')) buildNovaModule(),
       // Mandelbox is 3D with box-fold + sphere-fold DE

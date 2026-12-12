@@ -266,6 +266,64 @@
   "dimension3d": "3D",
   "dimensionKaleidoscope": "Kaleidoscope",
   "paramIterations": "Iterations",
+  "moduleFeedbackLoop": "Feedback Loop",
+  "feedbackRotation": "Rotation per frame (°)",
+  "feedbackScale": "Scale per frame",
+  "feedbackOffsetX": "Horizontal offset (fraction of width)",
+  "feedbackOffsetY": "Vertical offset (fraction of height)",
+  "feedbackHue": "Hue shift per frame (°)",
+  "feedbackDecay": "Decay per frame",
+  "feedbackSeed": "Seed shape",
+  "feedbackDot": "Dot",
+  "feedbackRing": "Ring",
+  "feedbackLine": "Line",
+  "feedbackTunnel": "Tunnel",
+  "feedbackBloom": "Bloom",
+  "feedbackStep": "Step",
+  "feedbackReset": "Reset feedback",
+  "feedbackFrame": "Frame {count}",
+  "feedbackSettings": "Rotate {rotation}°, scale {scale}, decay {decay}, offset {offsetX} horizontal and {offsetY} vertical, hue shift {hue}°, seed {seed}",
+  "feedbackReducedMotion": "Reduced motion is on. Use Step to advance one frame.",
+  "feedbackRenderFailed": "Could not draw the feedback frame. Reset feedback and try Step.",
+  "@feedbackFrame": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "@feedbackSettings": {
+    "placeholders": {
+      "rotation": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "scale": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "decay": {
+        "type": "double",
+        "format": "percentPattern"
+      },
+      "offsetX": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "offsetY": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "hue": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seed": {
+        "type": "String"
+      }
+    }
+  },
   "langtonAntRule": "Turn rule (L/R)",
   "langtonAntInvalidRule": "Enter 2–20 letters, using only L or R.",
   "langtonAntComputing": "Computing ant grid…",
@@ -1309,5 +1367,134 @@
         }
       }
     }
-  }
+  },
+  "param4DSlice": "4D Slice",
+  "moduleTesseract": "Tesseract",
+  "tesseractView": "4D view",
+  "tesseractWireframe": "Tesseract wireframe",
+  "tesseractHypersphere": "Hypersphere slice",
+  "tesseractSlicePosition": "Slice position (w)",
+  "tesseractAngle": "{plane} rotation",
+  "@tesseractAngle": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractProjectionDistance": "Projection distance (w)",
+  "tesseractAxis": "{axis} axis",
+  "@tesseractAxis": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationSummary": "Rotation: {angles}.",
+  "@tesseractRotationSummary": {
+    "placeholders": {
+      "angles": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractEmpty": "Slice at w = {w}: empty. Move w between −1 and 1 to see a slice.",
+  "@tesseractEmpty": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractPoint": "Slice at w = {w}: a point.",
+  "@tesseractPoint": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractBall": "Slice at w = {w}: a ball of radius {radius}.",
+  "@tesseractBall": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "radius": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractLoading": "Loading 4D geometry…",
+  "tesseractUnavailable": "4D geometry could not load. Restart the app or reload the page to try again.",
+  "coastlineMeasure": "Measure",
+  "coastlineTitle": "Coastline ruler",
+  "coastlineShape": "Reference shape",
+  "coastlineSnowflake": "Koch snowflake",
+  "coastlineOpenCurve": "Open Koch curve",
+  "coastlineReference": "Compass steps on the reference curve. Lengths are in units of one base side.",
+  "coastlineRuler": "Ruler length",
+  "coastlineRulerValue": "Ruler length: {ruler}",
+  "@coastlineRulerValue": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLength": "Measured length",
+  "coastlineLengthValue": "Measured length: {length}",
+  "@coastlineLengthValue": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineEstimate": "Dimension estimate: {estimate}. Known: {known}.",
+  "@coastlineEstimate": {
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      },
+      "known": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineRange": "Depth {depth} · Ruler range: {small} to {large}",
+  "@coastlineRange": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      },
+      "small": {
+        "type": "String"
+      },
+      "large": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineChart": "Log-log fit · Dimension = 1 − slope",
+  "coastlineLogRuler": "ln(ruler length)",
+  "coastlineLogLength": "ln(measured length)",
+  "coastlineTableRow": "Ruler length {ruler}; measured length {length}.",
+  "@coastlineTableRow": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLoading": "Measuring the reference curve…",
+  "coastlineUnavailable": "Could not load the measurement. Close Measure and reopen it to try again, or reload the app if the problem persists."
 }

@@ -68,7 +68,7 @@ class RustLib extends BaseEntrypoint<RustLibApi, RustLibApiImpl, RustLibWire> {
   String get codegenVersion => '2.13.0';
 
   @override
-  int get rustContentHash => -822401679;
+  int get rustContentHash => 1517952805;
 
   static const kDefaultExternalLibraryLoaderConfig =
       ExternalLibraryLoaderConfig(
@@ -625,6 +625,9 @@ abstract class RustLibApi extends BaseApi {
   StateWorkStatus crateApiStateWorkTicketStatus(
       {required StateWorkTicket that});
 
+  Future<CoastlineMeasurement> crateApiCoastlineMeasure(
+      {required bool snowflake});
+
   EngineHandle crateApiCreateEngine();
 
   EngineSnapshot crateApiEngineSnapshot({required EngineHandle engine});
@@ -637,6 +640,8 @@ abstract class RustLibApi extends BaseApi {
   Float64List crateApiEpicycleWave(
       {required double time, required bool showTrace});
 
+  double? crateApiHypersphereSliceRadius({required double w});
+
   Future<List<MandelbrotCopy>> crateApiMandelbrotDiveCandidates();
 
   Future<MandelbrotCopy?> crateApiMandelbrotNucleus(
@@ -647,6 +652,9 @@ abstract class RustLibApi extends BaseApi {
       required double y,
       required double radius,
       required int cap});
+
+  TesseractProjection? crateApiTesseractProject(
+      {required List<double> anglesDegrees, required double distance});
 
   RustArcIncrementStrongCountFnType get rust_arc_increment_strong_count_Engine;
 
@@ -5480,11 +5488,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  Future<CoastlineMeasurement> crateApiCoastlineMeasure(
+      {required bool snowflake}) {
+    return handler.executeNormal(NormalTask(
+      callFfi: (port_) {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_bool(snowflake, serializer);
+        pdeCallFfi(generalizedFrbRustBinding, serializer,
+            funcId: 163, port: port_);
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_coastline_measurement,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiCoastlineMeasureConstMeta,
+      argValues: [snowflake],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiCoastlineMeasureConstMeta => const TaskConstMeta(
+        debugName: "coastline_measure",
+        argNames: ["snowflake"],
+      );
+
+  @override
   EngineHandle crateApiCreateEngine() {
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 163)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 164)!;
       },
       codec: SseCodec(
         decodeSuccessData:
@@ -5509,7 +5542,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_Auto_Ref_RustOpaque_flutter_rust_bridgefor_generatedRustAutoOpaqueInnerEngineHandle(
             engine, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 164)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 165)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_engine_snapshot,
@@ -5531,7 +5564,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     return handler.executeSync(SyncTask(
       callFfi: () {
         final serializer = SseSerializer(generalizedFrbRustBinding);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 165)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 166)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_String,
@@ -5557,7 +5590,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_u_8(path, serializer);
         sse_encode_opt_list_prim_f_64_strict(stroke, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 166, port: port_);
+            funcId: 167, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData:
@@ -5583,7 +5616,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         sse_encode_f_64(time, serializer);
         sse_encode_bool(showTrace, serializer);
-        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 167)!;
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 168)!;
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_prim_f_64_strict,
@@ -5601,12 +5634,36 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       );
 
   @override
+  double? crateApiHypersphereSliceRadius({required double w}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_f_64(w, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 169)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_f_64,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiHypersphereSliceRadiusConstMeta,
+      argValues: [w],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiHypersphereSliceRadiusConstMeta =>
+      const TaskConstMeta(
+        debugName: "hypersphere_slice_radius",
+        argNames: ["w"],
+      );
+
+  @override
   Future<List<MandelbrotCopy>> crateApiMandelbrotDiveCandidates() {
     return handler.executeNormal(NormalTask(
       callFfi: (port_) {
         final serializer = SseSerializer(generalizedFrbRustBinding);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 168, port: port_);
+            funcId: 170, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_list_mandelbrot_copy,
@@ -5634,7 +5691,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_f_64(y, serializer);
         sse_encode_u_32(period, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 169, port: port_);
+            funcId: 171, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_mandelbrot_copy,
@@ -5665,7 +5722,7 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         sse_encode_f_64(radius, serializer);
         sse_encode_u_32(cap, serializer);
         pdeCallFfi(generalizedFrbRustBinding, serializer,
-            funcId: 170, port: port_);
+            funcId: 172, port: port_);
       },
       codec: SseCodec(
         decodeSuccessData: sse_decode_opt_box_autoadd_u_32,
@@ -5680,6 +5737,31 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   TaskConstMeta get kCrateApiMandelbrotPeriodConstMeta => const TaskConstMeta(
         debugName: "mandelbrot_period",
         argNames: ["x", "y", "radius", "cap"],
+      );
+
+  @override
+  TesseractProjection? crateApiTesseractProject(
+      {required List<double> anglesDegrees, required double distance}) {
+    return handler.executeSync(SyncTask(
+      callFfi: () {
+        final serializer = SseSerializer(generalizedFrbRustBinding);
+        sse_encode_list_prim_f_64_loose(anglesDegrees, serializer);
+        sse_encode_f_64(distance, serializer);
+        return pdeCallFfi(generalizedFrbRustBinding, serializer, funcId: 173)!;
+      },
+      codec: SseCodec(
+        decodeSuccessData: sse_decode_opt_box_autoadd_tesseract_projection,
+        decodeErrorData: null,
+      ),
+      constMeta: kCrateApiTesseractProjectConstMeta,
+      argValues: [anglesDegrees, distance],
+      apiImpl: this,
+    ));
+  }
+
+  TaskConstMeta get kCrateApiTesseractProjectConstMeta => const TaskConstMeta(
+        debugName: "tesseract_project",
+        argNames: ["anglesDegrees", "distance"],
       );
 
   RustArcIncrementStrongCountFnType
@@ -6664,6 +6746,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TesseractProjection dco_decode_box_autoadd_tesseract_projection(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return dco_decode_tesseract_projection(raw);
+  }
+
+  @protected
   int dco_decode_box_autoadd_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw as int;
@@ -6677,6 +6765,37 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       throw Exception('unexpected arr length: expect 1 but see ${arr.length}');
     return Capabilities(
       rendering: dco_decode_bool(arr[0]),
+    );
+  }
+
+  @protected
+  CoastlineMeasurement dco_decode_coastline_measurement(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 5)
+      throw Exception('unexpected arr length: expect 5 but see ${arr.length}');
+    return CoastlineMeasurement(
+      depth: dco_decode_u_32(arr[0]),
+      curve: dco_decode_list_prim_f_64_strict(arr[1]),
+      readings: dco_decode_list_coastline_reading(arr[2]),
+      dimension: dco_decode_f_64(arr[3]),
+      knownDimension: dco_decode_f_64(arr[4]),
+    );
+  }
+
+  @protected
+  CoastlineReading dco_decode_coastline_reading(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 6)
+      throw Exception('unexpected arr length: expect 6 but see ${arr.length}');
+    return CoastlineReading(
+      denominator: dco_decode_u_32(arr[0]),
+      length: dco_decode_f_64(arr[1]),
+      marks: dco_decode_list_prim_f_64_strict(arr[2]),
+      logRuler: dco_decode_f_64(arr[3]),
+      logLength: dco_decode_f_64(arr[4]),
+      fittedLogLength: dco_decode_f_64(arr[5]),
     );
   }
 
@@ -6764,6 +6883,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<CoastlineReading> dco_decode_list_coastline_reading(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return (raw as List<dynamic>).map(dco_decode_coastline_reading).toList();
+  }
+
+  @protected
   List<List<String>> dco_decode_list_list_String(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_list_String).toList();
@@ -6773,6 +6898,12 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   List<MandelbrotCopy> dco_decode_list_mandelbrot_copy(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return (raw as List<dynamic>).map(dco_decode_mandelbrot_copy).toList();
+  }
+
+  @protected
+  List<double> dco_decode_list_prim_f_64_loose(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw as List<double>;
   }
 
   @protected
@@ -6975,6 +7106,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TesseractProjection? dco_decode_opt_box_autoadd_tesseract_projection(
+      dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    return raw == null
+        ? null
+        : dco_decode_box_autoadd_tesseract_projection(raw);
+  }
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw) {
     // Codec=Dco (DartCObject based), see doc to use other codecs
     return raw == null ? null : dco_decode_box_autoadd_u_32(raw);
@@ -7163,6 +7303,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
               arr[2]),
       wallStatus: dco_decode_opt_box_autoadd_state_number_wall_status(arr[3]),
       stepsCompleted: dco_decode_opt_box_autoadd_u_32(arr[4]),
+    );
+  }
+
+  @protected
+  TesseractProjection dco_decode_tesseract_projection(dynamic raw) {
+    // Codec=Dco (DartCObject based), see doc to use other codecs
+    final arr = raw as List<dynamic>;
+    if (arr.length != 2)
+      throw Exception('unexpected arr length: expect 2 but see ${arr.length}');
+    return TesseractProjection(
+      vertices: dco_decode_list_prim_f_64_strict(arr[0]),
+      edges: dco_decode_list_prim_u_8_strict(arr[1]),
     );
   }
 
@@ -8047,6 +8199,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TesseractProjection sse_decode_box_autoadd_tesseract_projection(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    return (sse_decode_tesseract_projection(deserializer));
+  }
+
+  @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     return (sse_decode_u_32(deserializer));
@@ -8057,6 +8216,41 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     // Codec=Sse (Serialization based), see doc to use other codecs
     var var_rendering = sse_decode_bool(deserializer);
     return Capabilities(rendering: var_rendering);
+  }
+
+  @protected
+  CoastlineMeasurement sse_decode_coastline_measurement(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_depth = sse_decode_u_32(deserializer);
+    var var_curve = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_readings = sse_decode_list_coastline_reading(deserializer);
+    var var_dimension = sse_decode_f_64(deserializer);
+    var var_knownDimension = sse_decode_f_64(deserializer);
+    return CoastlineMeasurement(
+        depth: var_depth,
+        curve: var_curve,
+        readings: var_readings,
+        dimension: var_dimension,
+        knownDimension: var_knownDimension);
+  }
+
+  @protected
+  CoastlineReading sse_decode_coastline_reading(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_denominator = sse_decode_u_32(deserializer);
+    var var_length = sse_decode_f_64(deserializer);
+    var var_marks = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_logRuler = sse_decode_f_64(deserializer);
+    var var_logLength = sse_decode_f_64(deserializer);
+    var var_fittedLogLength = sse_decode_f_64(deserializer);
+    return CoastlineReading(
+        denominator: var_denominator,
+        length: var_length,
+        marks: var_marks,
+        logRuler: var_logRuler,
+        logLength: var_logLength,
+        fittedLogLength: var_fittedLogLength);
   }
 
   @protected
@@ -8160,6 +8354,19 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  List<CoastlineReading> sse_decode_list_coastline_reading(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    var len_ = sse_decode_i_32(deserializer);
+    var ans_ = <CoastlineReading>[];
+    for (var idx_ = 0; idx_ < len_; ++idx_) {
+      ans_.add(sse_decode_coastline_reading(deserializer));
+    }
+    return ans_;
+  }
+
+  @protected
   List<List<String>> sse_decode_list_list_String(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -8182,6 +8389,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
       ans_.add(sse_decode_mandelbrot_copy(deserializer));
     }
     return ans_;
+  }
+
+  @protected
+  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var len_ = sse_decode_i_32(deserializer);
+    return deserializer.buffer.getFloat64List(len_);
   }
 
   @protected
@@ -8469,6 +8683,18 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  TesseractProjection? sse_decode_opt_box_autoadd_tesseract_projection(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    if (sse_decode_bool(deserializer)) {
+      return (sse_decode_box_autoadd_tesseract_projection(deserializer));
+    } else {
+      return null;
+    }
+  }
+
+  @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -8674,6 +8900,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
         snapshot: var_snapshot,
         wallStatus: var_wallStatus,
         stepsCompleted: var_stepsCompleted);
+  }
+
+  @protected
+  TesseractProjection sse_decode_tesseract_projection(
+      SseDeserializer deserializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    var var_vertices = sse_decode_list_prim_f_64_strict(deserializer);
+    var var_edges = sse_decode_list_prim_u_8_strict(deserializer);
+    return TesseractProjection(vertices: var_vertices, edges: var_edges);
   }
 
   @protected
@@ -9625,6 +9860,13 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_box_autoadd_tesseract_projection(
+      TesseractProjection self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_tesseract_projection(self, serializer);
+  }
+
+  @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_u_32(self, serializer);
@@ -9634,6 +9876,29 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   void sse_encode_capabilities(Capabilities self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
     sse_encode_bool(self.rendering, serializer);
+  }
+
+  @protected
+  void sse_encode_coastline_measurement(
+      CoastlineMeasurement self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.depth, serializer);
+    sse_encode_list_prim_f_64_strict(self.curve, serializer);
+    sse_encode_list_coastline_reading(self.readings, serializer);
+    sse_encode_f_64(self.dimension, serializer);
+    sse_encode_f_64(self.knownDimension, serializer);
+  }
+
+  @protected
+  void sse_encode_coastline_reading(
+      CoastlineReading self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_u_32(self.denominator, serializer);
+    sse_encode_f_64(self.length, serializer);
+    sse_encode_list_prim_f_64_strict(self.marks, serializer);
+    sse_encode_f_64(self.logRuler, serializer);
+    sse_encode_f_64(self.logLength, serializer);
+    sse_encode_f_64(self.fittedLogLength, serializer);
   }
 
   @protected
@@ -9717,6 +9982,16 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_list_coastline_reading(
+      List<CoastlineReading> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    for (final item in self) {
+      sse_encode_coastline_reading(item, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_list_list_String(
       List<List<String>> self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
@@ -9734,6 +10009,15 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     for (final item in self) {
       sse_encode_mandelbrot_copy(item, serializer);
     }
+  }
+
+  @protected
+  void sse_encode_list_prim_f_64_loose(
+      List<double> self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_i_32(self.length, serializer);
+    serializer.buffer.putFloat64List(
+        self is Float64List ? self : Float64List.fromList(self));
   }
 
   @protected
@@ -9994,6 +10278,17 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
   }
 
   @protected
+  void sse_encode_opt_box_autoadd_tesseract_projection(
+      TesseractProjection? self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+
+    sse_encode_bool(self != null, serializer);
+    if (self != null) {
+      sse_encode_box_autoadd_tesseract_projection(self, serializer);
+    }
+  }
+
+  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer) {
     // Codec=Sse (Serialization based), see doc to use other codecs
 
@@ -10168,6 +10463,14 @@ class RustLibApiImpl extends RustLibApiImplPlatform implements RustLibApi {
     sse_encode_opt_box_autoadd_state_number_wall_status(
         self.wallStatus, serializer);
     sse_encode_opt_box_autoadd_u_32(self.stepsCompleted, serializer);
+  }
+
+  @protected
+  void sse_encode_tesseract_projection(
+      TesseractProjection self, SseSerializer serializer) {
+    // Codec=Sse (Serialization based), see doc to use other codecs
+    sse_encode_list_prim_f_64_strict(self.vertices, serializer);
+    sse_encode_list_prim_u_8_strict(self.edges, serializer);
   }
 
   @protected
