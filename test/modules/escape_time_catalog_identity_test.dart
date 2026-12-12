@@ -58,14 +58,20 @@ void main() {
         .where((module) => !_addedAfterCapture.contains(module.id))
         .map((module) {
       final defaultPreset = _presetIdentity(module.defaultPreset);
-      if (module.id == 'mandelbrot') {
-        // #578 supersedes only the opening palette, not the captured identity.
+      const previousOpeningPalettes = {
+        'mandelbrot': 1,
+        'julia': 0,
+        'burning_ship': 1,
+      };
+      final previous = previousOpeningPalettes[module.id];
+      if (previous != null) {
+        // Only the opening palette changes, not the captured identity.
         final params = defaultPreset['params'] as Map<String, Object>;
         expect(params['colorScheme'], 19);
         final palette =
             module.parameters.singleWhere((p) => p.id == 'colorScheme');
-        expect(palette.defaultValue, 19);
-        defaultPreset['params'] = {...params, 'colorScheme': 1};
+        expect(palette.defaultValue, module.id == 'julia' ? 0 : 19);
+        defaultPreset['params'] = {...params, 'colorScheme': previous};
       } else if (module.id == 'barnsley_fern') {
         // #232 supersedes only these three fields. Check their new values,
         // then restore the captured values for the historical hash comparison.
@@ -123,8 +129,8 @@ void main() {
               'max': parameter.max,
               'step': parameter.step,
               'defaultValue':
-                  module.id == 'mandelbrot' && parameter.id == 'colorScheme'
-                      ? 1
+                  previous != null && parameter.id == 'colorScheme'
+                      ? previous
                       : parameter.defaultValue,
               'options': [for (final option in parameter.options) option.value],
             },

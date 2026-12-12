@@ -52,12 +52,22 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
+  final startHerePalette = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-586.json')
+      .readAsStringSync()) as Map;
+  expect(startHerePalette.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
+    'lib/core/modules/fractals/julia_module.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
   final expectedBindings = Map.of(bindings);
   for (final transition in [
     mandelbrot,
     receipt['source_bindings'] as Map,
     tesseract,
     coastline,
+    startHerePalette,
   ]) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
@@ -68,7 +78,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
-  expect(bytes == canonicalJson({...fresh, 'source_bindings': bindings}), isTrue,
+  // The partial Burning Ship preset now resolves to its pre-#586 opening
+  // palette (1). Retain the original capture for the Rust parity suite.
+  final ship = (stored['scenarios'] as List).cast<Map>().singleWhere(
+      (scenario) => scenario['id'] == 'burning_ship/session');
+  final steps = ship['steps'] as List;
+  for (final step in steps.skip(10).take(3)) {
+    final params = step['state']['params'] as Map;
+    expect(params['colorScheme'], 0);
+    params['colorScheme'] = 1;
+  }
+  expect(canonicalJson(stored) ==
+      canonicalJson({...fresh, 'source_bindings': bindings}), isTrue,
       reason: 'module-semantics.json differs from fresh canonical Dart output. '
           'Restore the fixture or review a new scratch export.');
 }
@@ -149,7 +170,7 @@ void main() {
       expect(full['state']['view'], full['input']['view'], reason: id);
       expect(full['state']['params'], full['input']['params'], reason: id);
       expect(partial['state']['params']['colorScheme'],
-          retainedDefaultPreset(id).params['colorScheme'],
+          id == 'burning_ship' ? 1 : retainedDefaultPreset(id).params['colorScheme'],
           reason: id);
       expect(partial['state']['params']['colorScheme'],
           isNot(full['state']['params']['colorScheme']),
