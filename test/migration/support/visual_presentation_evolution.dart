@@ -997,8 +997,32 @@ const maintenanceStages = <MaintenanceStage>[
       'lib/features/viewer/dialogs/coastline_measure_dialog.dart',
     },
   }),
+  MaintenanceStage('PALETTE-CYCLES-584', [
+    'lib/core/models/palette/fractal_palette.dart',
+    'lib/core/services/rendering/palette/palette_texture_cache.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'capabilities': _paletteDifferencePaths,
+    'modules': _paletteDifferencePaths,
+    'param-interpolation': _paletteDifferencePaths,
+    'parameters': _paletteDifferencePaths,
+    'physical-events': _paletteDifferencePaths,
+    'precision-replay': _paletteDifferencePaths,
+    'presets': _paletteDifferencePaths,
+    'randomization': _paletteDifferencePaths,
+    'reference': _paletteDifferencePaths,
+    'shader-contracts': _paletteDifferencePaths,
+    'state-replay': _paletteDifferencePaths,
+  }),
 ];
 
+const _paletteDifferencePaths = {
+  'lib/core/models/palette/palette_color_difference.dart',
+};
 const _deepPointPaths = {'lib/core/models/deep_point.dart'};
 
 const _catalogFavoritesStorePath =
