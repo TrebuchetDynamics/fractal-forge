@@ -92,8 +92,16 @@ void main() {
         var loud = 0;
         for (final pixel in frame) {
           expect(pixel.a, 255);
-          if (mask.getPixel(pixel.x, pixel.y).a == 0) {
-            expect(pixel.r + pixel.g + pixel.b, 0);
+          // Julia shades non-escaping pixels with alpha 0.85 in the mask;
+          // Mandelbrot and Burning Ship use alpha 0 and opaque black inside.
+          final alpha = mask.getPixel(pixel.x, pixel.y).a;
+          if (alpha < 255) {
+            if (id == 'julia') {
+              expect(alpha, closeTo(0.85 * 255, 1));
+            } else {
+              expect(alpha, 0);
+              expect(pixel.r + pixel.g + pixel.b, 0);
+            }
             continue;
           }
           final max = math.max(pixel.r, math.max(pixel.g, pixel.b));
