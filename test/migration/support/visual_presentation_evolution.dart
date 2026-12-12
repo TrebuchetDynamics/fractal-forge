@@ -986,6 +986,17 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/services/engine/rust_engine_adapter.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('KOCH-COASTLINE-581', [
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'physical-events': {
+      'lib/features/viewer/dialogs/coastline_measure_dialog.dart',
+    },
+  }),
   MaintenanceStage('MIX-DARK-DEFAULTS-603', [
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
