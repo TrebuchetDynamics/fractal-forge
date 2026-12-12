@@ -1,6 +1,6 @@
 # A quick press on Edit randomizes the parameters; hold opens Controls
 
-Accepted (owner decision, 2026-12-06): in the viewer toolbar, a quick press on the button with the caption Edit (`ViewerTool.controls`, key `viewerControlsButton`) randomizes the parameters of the current fractal. A hold (long press, Shift+Enter, or the screen-reader long-press action) opens the Controls panel. The Color button follows the same pattern: a quick press randomizes the palette and a hold opens the palette settings. The tooltip and the screen-reader label of Edit are "Randomize parameters" (`hudRandomizeTooltip`), because they must name the primary action.
+Accepted (owner decision, 2026-12-06): in the viewer toolbar, a quick press on the button with the caption Edit (`ViewerTool.controls`, key `viewerControlsButton`) randomizes the parameters of the current fractal. A hold (long press, Shift+Enter, or the screen-reader long-press action) opens the Controls panel. The Color button follows the same pattern: a quick press randomizes the palette and a hold opens the palette settings. The tooltip and the screen-reader label of Edit are "Randomize parameters. Long press for controls" (`tooltipRandomizeParamsWithControls`), naming the primary action first and explaining how to open Controls.
 
 The owner wants one press to give a new shape. The viewer is for exploration first, and the exact values are the secondary need.
 
