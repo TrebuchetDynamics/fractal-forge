@@ -144,6 +144,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(startHerePalette);
+  final savedView = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-629.json')
+      .readAsStringSync()) as Map;
+  expect(savedView.keys, unorderedEquals([
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/models/saved_view.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(savedView);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
