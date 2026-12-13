@@ -15,7 +15,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -701,7 +700,8 @@
         "shaders/trigonometric_and_transcendental/special_functions/zeta_gpu.frag": "8cbebf70cd73810939448f39b8b66bcd65919aff7485b4550322d682346f2612",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
-        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
+        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -1418,7 +1418,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -2104,7 +2103,8 @@
         "shaders/trigonometric_and_transcendental/special_functions/zeta_gpu.frag": "8cbebf70cd73810939448f39b8b66bcd65919aff7485b4550322d682346f2612",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
-        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
+        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -2812,7 +2812,7 @@
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
         "dart-sdk/lib/math/random.dart": "3a0f12382164c089710d7f58fffdba8b37592b93f922f6b1e0ca7fe9429dfa26",
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -2831,7 +2831,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -2969,18 +2968,19 @@
         "lib/l10n/app_localizations_en.dart": "7c7a71bf5851516ca5507a69a44385e0079db755bebe2aa76ce339f685abf9ad",
         "lib/l10n/app_localizations_es.dart": "3cfd6bea7ea548ed7da914a790ba12d9cf79f19054f290041831e240fca8c5de",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "test/migration/param_interpolation_oracle_test.dart": "547562244c5c4bfe9451fde43bec48a3c10837b428671f2cd2bbeafba1445153",
+        "test/migration/param_interpolation_oracle_test.dart": "c378e4b0f4e4d5fdb22605dddcef27333405c4c84b21bc7cb325f687aa830411",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4e2aac6cef1ff236c1218df754336d882c1a1563fd57f056a2702db2563adc57"
+        "test/migration/support/visual_presentation_evolution.dart": "5f475a188be21fd6efec5d958761bd1b4a27dae39b919d526111239e0c7d63da",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
         "dart-sdk/lib/math/random.dart": "3a0f12382164c089710d7f58fffdba8b37592b93f922f6b1e0ca7fe9429dfa26",
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -3136,12 +3136,12 @@
         "lib/l10n/app_localizations_en.dart": "d3eea17544342d06339d19024e0f96efdcf7dd372345e847b6e317c6dc08241c",
         "lib/l10n/app_localizations_es.dart": "06d6fa6a6c315b69ac6cbc9fa23c1cdd98852f42eda578c28cfa6a85caabf113",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "test/migration/param_interpolation_oracle_test.dart": "547562244c5c4bfe9451fde43bec48a3c10837b428671f2cd2bbeafba1445153",
+        "test/migration/param_interpolation_oracle_test.dart": "c378e4b0f4e4d5fdb22605dddcef27333405c4c84b21bc7cb325f687aa830411",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "322e01aa12238ea1a44dcb9a5cee7db7ad40d97e78d65b994932920a242d09e4"
+        "test/migration/support/visual_presentation_evolution.dart": "6b6725bd7b20a98480cee264d89d5844c05262787637dc1bb2dc9d1115c7a715"
       }
     },
     "parameters": {
@@ -3158,7 +3158,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -3844,7 +3843,8 @@
         "shaders/trigonometric_and_transcendental/special_functions/zeta_gpu.frag": "8cbebf70cd73810939448f39b8b66bcd65919aff7485b4550322d682346f2612",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
-        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
+        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -4568,7 +4568,7 @@
         "flutter-sdk/widgets/focus_scope.dart": "19dd1d93aa70a646ac4a337949ce681a4edbd7f67a7e086766f812893b955386",
         "flutter-sdk/widgets/gesture_detector.dart": "32cb44574715d4f04463eb1abe716db0560c9d213adb4d37d3cc3abae565be3a",
         "flutter-test/event_simulation.dart": "9bb697d3507c40bc436c4cbb9ef4b62f06918f814a0a6aac7a7aa46354f53eb3",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -4590,7 +4590,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/models/prime_norm_quaternion_model.dart": "eb050b7ce290720f60f1bc2abe79db4e7c06e5e067a8afdc3efaff43495efbbb",
         "lib/core/models/video_export_options.dart": "4c9d30282f1d38f15ecdddd0349b6f5ff37de0b5cdb41c74d1c2bf6161f7761e",
@@ -4882,7 +4881,8 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
-        "test/migration/support/visual_presentation_evolution.dart": "4e2aac6cef1ff236c1218df754336d882c1a1563fd57f056a2702db2563adc57"
+        "test/migration/support/visual_presentation_evolution.dart": "5f475a188be21fd6efec5d958761bd1b4a27dae39b919d526111239e0c7d63da",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -4904,7 +4904,7 @@
         "flutter-sdk/widgets/focus_scope.dart": "19dd1d93aa70a646ac4a337949ce681a4edbd7f67a7e086766f812893b955386",
         "flutter-sdk/widgets/gesture_detector.dart": "32cb44574715d4f04463eb1abe716db0560c9d213adb4d37d3cc3abae565be3a",
         "flutter-test/event_simulation.dart": "9bb697d3507c40bc436c4cbb9ef4b62f06918f814a0a6aac7a7aa46354f53eb3",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -5217,13 +5217,13 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
-        "test/migration/support/visual_presentation_evolution.dart": "322e01aa12238ea1a44dcb9a5cee7db7ad40d97e78d65b994932920a242d09e4"
+        "test/migration/support/visual_presentation_evolution.dart": "6b6725bd7b20a98480cee264d89d5844c05262787637dc1bb2dc9d1115c7a715"
       }
     },
     "precision-replay": {
       "after": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -5242,7 +5242,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -5384,11 +5383,12 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4e2aac6cef1ff236c1218df754336d882c1a1563fd57f056a2702db2563adc57"
+        "test/migration/support/visual_presentation_evolution.dart": "5f475a188be21fd6efec5d958761bd1b4a27dae39b919d526111239e0c7d63da",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -5548,7 +5548,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "322e01aa12238ea1a44dcb9a5cee7db7ad40d97e78d65b994932920a242d09e4"
+        "test/migration/support/visual_presentation_evolution.dart": "6b6725bd7b20a98480cee264d89d5844c05262787637dc1bb2dc9d1115c7a715"
       }
     },
     "presets": {
@@ -5565,7 +5565,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -6251,7 +6250,8 @@
         "shaders/trigonometric_and_transcendental/special_functions/zeta_gpu.frag": "8cbebf70cd73810939448f39b8b66bcd65919aff7485b4550322d682346f2612",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
-        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
+        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -6959,7 +6959,7 @@
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
         "dart-sdk/lib/math/random.dart": "3a0f12382164c089710d7f58fffdba8b37592b93f922f6b1e0ca7fe9429dfa26",
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -6978,7 +6978,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -7122,13 +7121,14 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4e2aac6cef1ff236c1218df754336d882c1a1563fd57f056a2702db2563adc57"
+        "test/migration/support/visual_presentation_evolution.dart": "5f475a188be21fd6efec5d958761bd1b4a27dae39b919d526111239e0c7d63da",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
         "dart-sdk/lib/math/random.dart": "3a0f12382164c089710d7f58fffdba8b37592b93f922f6b1e0ca7fe9429dfa26",
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -7290,14 +7290,14 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "322e01aa12238ea1a44dcb9a5cee7db7ad40d97e78d65b994932920a242d09e4"
+        "test/migration/support/visual_presentation_evolution.dart": "6b6725bd7b20a98480cee264d89d5844c05262787637dc1bb2dc9d1115c7a715"
       }
     },
     "reference": {
       "after": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
         "flutter/runtime_effect.glsl": "a03472b0d701dbeb3b81a53aca85127cfa1bc89cfb2165c18fdc6d6463a72b48",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -7314,7 +7314,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/attractor_trajectory.dart": "8986c0b970646f8aacc78062dd51081427d9748250b02a8dcce9f7b5278731bc",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
@@ -8049,14 +8048,15 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "4e2aac6cef1ff236c1218df754336d882c1a1563fd57f056a2702db2563adc57",
+        "test/migration/support/visual_presentation_evolution.dart": "5f475a188be21fd6efec5d958761bd1b4a27dae39b919d526111239e0c7d63da",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
-        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
+        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
         "flutter/runtime_effect.glsl": "a03472b0d701dbeb3b81a53aca85127cfa1bc89cfb2165c18fdc6d6463a72b48",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -8807,7 +8807,7 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "322e01aa12238ea1a44dcb9a5cee7db7ad40d97e78d65b994932920a242d09e4",
+        "test/migration/support/visual_presentation_evolution.dart": "6b6725bd7b20a98480cee264d89d5844c05262787637dc1bb2dc9d1115c7a715",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -8826,7 +8826,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -9512,7 +9511,8 @@
         "shaders/trigonometric_and_transcendental/special_functions/zeta_gpu.frag": "8cbebf70cd73810939448f39b8b66bcd65919aff7485b4550322d682346f2612",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
-        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
+        "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -10218,7 +10218,7 @@
     "state-replay": {
       "after": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -10237,7 +10237,6 @@
         "lib/core/models/number_wall_model.dart": "5c72e8309a96d07283baebf48d301a27dece7655c1c292ae5bde85923c2f40c1",
         "lib/core/models/palette/built_in_palette_names.dart": "34781b5b3112d60c69797e4d2293bc915b822e955302d33faf69969ead8feb73",
         "lib/core/models/palette/fractal_palette.dart": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
-        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
         "lib/core/models/perron_tree_model.dart": "0e7b5c6d019714bf8de5e7fca9a92df54129af5c639bb3e773730fec53948fb2",
         "lib/core/modules/builders/built_in_preset_contract.dart": "cb9104bfa5285f3112c72a07884695d63f83ab111dd0678e51399d9f6331e154",
         "lib/core/modules/builders/escape_time/builder.dart": "4e1c9d1b29663d64407dee4ecd3774247a5e3941323a59bbd7f3e2e57d378cd3",
@@ -10379,11 +10378,12 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4e2aac6cef1ff236c1218df754336d882c1a1563fd57f056a2702db2563adc57"
+        "test/migration/support/visual_presentation_evolution.dart": "5f475a188be21fd6efec5d958761bd1b4a27dae39b919d526111239e0c7d63da",
+        "lib/core/models/palette/palette_color_difference.dart": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec",
+        "lib/core/controllers/fractal_controller.dart": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "50933ba08fedf0d9b213a08e986f010e29272851d1154fb231ff53c4c3c4cdba",
         "lib/core/controllers/params/fractal_param_randomizer.dart": "922201bb58ccfee563653264d16ec41f0b6bc0e1de5e93325c58784800826195",
@@ -10543,11 +10543,11 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "322e01aa12238ea1a44dcb9a5cee7db7ad40d97e78d65b994932920a242d09e4"
+        "test/migration/support/visual_presentation_evolution.dart": "6b6725bd7b20a98480cee264d89d5844c05262787637dc1bb2dc9d1115c7a715"
       }
     }
   },
-  "candidate_identity": "a752b3b829479746a49628204e0e59ee45afd2aedab02431a1771fd1412e4aca",
+  "candidate_identity": "ac385e340cc1741ddc433372e1274c2eb70bd418452d93dc11d6ef3466b1414c",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},
