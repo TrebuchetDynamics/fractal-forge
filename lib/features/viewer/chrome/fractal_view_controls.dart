@@ -358,7 +358,7 @@ class FractalViewControls extends StatelessWidget {
     // Opening the menu freezes the scene so its rows act on what the user saw.
     final l10n = AppLocalizations.of(context)!;
     final contextForOptions = context;
-    var startingFourier = false;
+    Object? fourierAttempt;
     var failedFourier = false;
     // The viewer-scoped service is below the Navigator, not above its route.
     final explore = context.read<AutoExploreService?>();
@@ -407,13 +407,19 @@ class FractalViewControls extends StatelessWidget {
             VoidCallback close(VoidCallback callback) =>
                 () => Navigator.of(sheetContext).pop(callback);
             final activate = commands.motion.activateFourier;
+            // A covered sheet can become current again before spawn completes.
+            // Cancel its attempt permanently, without blocking a fresh tap.
+            final route = ModalRoute.of(context)!;
+            if (!route.isCurrent) fourierAttempt = null;
             Future<void> startFourier() async {
-              if (startingFourier || !contextForOptions.mounted) return;
-              final route = ModalRoute.of(sheetContext)!;
-              bool current() => context.mounted &&
-                  contextForOptions.mounted && route.isCurrent;
+              if (fourierAttempt != null || !contextForOptions.mounted) return;
+              final attempt = Object();
+              bool current() => identical(fourierAttempt, attempt) &&
+                  context.mounted &&
+                  contextForOptions.mounted &&
+                  route.isCurrent;
               updateSheet(() {
-                startingFourier = true;
+                fourierAttempt = attempt;
                 failedFourier = false;
               });
               final result = await activate!(current);
@@ -422,7 +428,7 @@ class FractalViewControls extends StatelessWidget {
                 Navigator.of(sheetContext).pop();
               } else {
                 updateSheet(() {
-                  startingFourier = false;
+                  fourierAttempt = null;
                   failedFourier = result == FourierActivation.failed;
                 });
               }
@@ -494,7 +500,7 @@ class FractalViewControls extends StatelessWidget {
                                 presentation.onPressed == null
                             ? null
                             : startAnalysis
-                                ? (startingFourier ? null : startFourier)
+                                ? (fourierAttempt == null ? startFourier : null)
                                 : close(presentation.onPressed!),
                         onLongPress: !presentation.enabled || secondary == null
                             ? null

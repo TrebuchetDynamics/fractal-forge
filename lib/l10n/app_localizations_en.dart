@@ -1087,7 +1087,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Fourier analysis requires an installed app.';
 
   @override
-  String get fourierUnavailable => 'Fourier analysis unavailable';
+  String get fourierUnavailable => 'Fourier analysis could not start.';
 
   @override
   String get fourierUpdatingSpectrum => 'Updating spectrum…';

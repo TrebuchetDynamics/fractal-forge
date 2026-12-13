@@ -1993,7 +1993,7 @@ abstract class AppLocalizations {
   /// No description provided for @fourierUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Fourier analysis unavailable'**
+  /// **'Fourier analysis could not start.'**
   String get fourierUnavailable;
 
   /// No description provided for @fourierUpdatingSpectrum.

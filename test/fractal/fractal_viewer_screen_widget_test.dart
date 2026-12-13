@@ -3234,7 +3234,7 @@ void main() {
       await tester.tap(action);
       await tester.pumpAndSettle();
       expect(action, findsOneWidget);
-      expect(find.text('Fourier analysis unavailable'), findsOneWidget);
+      expect(find.text('Fourier analysis could not start.'), findsOneWidget);
       expect(find.byType(FourierSpectrumView), findsNothing);
       expect(attempts, 1);
       await tester.ensureVisible(find.text('Retry'));
@@ -3249,6 +3249,40 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pump();
       expect(backend.closes, 1);
+    });
+
+    testWidgets('Fourier Tools drops a superseded attempt when uncovered',
+        (tester) async {
+      final pending = Completer<FourierAnalysisBackend>();
+      final stale = _FourierBackend();
+      var attempts = 0;
+      await tester.pumpWidget(
+        await buildTestWidget(fourierBackendFactory: () async {
+          if (++attempts == 1) return pending.future;
+          throw StateError('current startup failure');
+        }),
+      );
+      await tester.pumpAndSettle();
+      final action = await revealMoreAction(tester, 'viewerFourierFab');
+      await tester.tap(action);
+      await tester.pump();
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(navigator.push(MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('Cover')),
+      )));
+      await tester.pumpAndSettle();
+      navigator.pop();
+      await tester.pumpAndSettle();
+      pending.complete(stale);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(stale.closes, 1);
+      expect(find.byType(FourierSpectrumView), findsNothing);
+      expect(action, findsOneWidget);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(attempts, 2);
+      expect(find.text('Retry'), findsOneWidget);
     });
 
     for (final failed in [false, true]) {
@@ -3291,7 +3325,7 @@ void main() {
           expect(action, findsOneWidget);
           expect(find.byType(FourierSpectrumView), findsNothing);
           expect(find.text('Retry'), findsNothing);
-          expect(find.text('Fourier analysis unavailable'), findsNothing);
+          expect(find.text('Fourier analysis could not start.'), findsNothing);
         },
       );
     }

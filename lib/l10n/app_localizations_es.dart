@@ -1098,7 +1098,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'El análisis de Fourier requiere la aplicación instalada.';
 
   @override
-  String get fourierUnavailable => 'El análisis de Fourier no está disponible';
+  String get fourierUnavailable => 'No se pudo iniciar el análisis de Fourier.';
 
   @override
   String get fourierUpdatingSpectrum => 'Actualizando el espectro…';

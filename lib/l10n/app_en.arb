@@ -399,7 +399,7 @@
   "fourierSpatialUnitsNote": "Spatial frequencies are cycles per viewport, not Hertz.",
   "fourierFiniteDisclaimer": "Finite numerical experiment—not a mathematical proof.",
   "fourierRequiresApp": "Fourier analysis requires an installed app.",
-  "fourierUnavailable": "Fourier analysis unavailable",
+  "fourierUnavailable": "Fourier analysis could not start.",
   "fourierUpdatingSpectrum": "Updating spectrum…",
   "fourierFrameUnavailable": "Spectrum unavailable for this frame",
   "fourierFrameUnavailableRetained": "Spectrum unavailable for the current frame. Showing the last available result.",

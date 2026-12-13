@@ -320,7 +320,7 @@
   "fourierSpatialUnitsNote": "Las frecuencias espaciales son ciclos por vista, no hercios.",
   "fourierFiniteDisclaimer": "Experimento numérico finito, no una demostración matemática.",
   "fourierRequiresApp": "El análisis de Fourier requiere la aplicación instalada.",
-  "fourierUnavailable": "El análisis de Fourier no está disponible",
+  "fourierUnavailable": "No se pudo iniciar el análisis de Fourier.",
   "fourierUpdatingSpectrum": "Actualizando el espectro…",
   "fourierFrameUnavailable": "Espectro no disponible para este fotograma",
   "fourierFrameUnavailableRetained": "El espectro no está disponible para el fotograma actual. Se muestra el último resultado disponible.",
