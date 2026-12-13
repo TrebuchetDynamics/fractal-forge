@@ -997,6 +997,10 @@ const maintenanceStages = <MaintenanceStage>[
       'lib/features/viewer/dialogs/coastline_measure_dialog.dart',
     },
   }),
+  MaintenanceStage('PHONE-TOOLS-619', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _deepPointPaths = {'lib/core/models/deep_point.dart'};

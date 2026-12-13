@@ -181,27 +181,42 @@ class FractalViewControls extends StatelessWidget {
                     widths.fold(0.0, (sum, width) => sum + width);
                 final extra =
                     math.max(0.0, availableWidth - totalWidth) / buttons.length;
+                final cells = [
+                  for (final (index, button) in buttons.indexed)
+                    SizedBox(
+                      key: exportKey(button),
+                      width: widths[index] + extra,
+                      child: button,
+                    ),
+                ];
+                // Keep Tools fixed only if every other action can still
+                // scroll fully into view next to it.
+                final pinTools = totalWidth > availableWidth &&
+                    widths.take(widths.length - 1).every(
+                        (width) => width + widths.last <= availableWidth);
+                final tools = pinTools ? cells.removeLast() : null;
                 return SingleChildScrollView(
-                  child: SingleChildScrollView(
-                    key: const ValueKey('viewerToolbarScroll'),
-                    scrollDirection: Axis.horizontal,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 2, vertical: 4),
-                      child: FocusTraversalGroup(
-                        policy: OrderedTraversalPolicy(),
-                        child: IntrinsicHeight(
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              for (final (index, button) in buttons.indexed)
-                                SizedBox(
-                                  key: exportKey(button),
-                                  width: widths[index] + extra,
-                                  child: button,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                        horizontal: 2, vertical: 4),
+                    child: FocusTraversalGroup(
+                      policy: OrderedTraversalPolicy(),
+                      child: IntrinsicHeight(
+                        child: Row(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            Expanded(
+                              child: SingleChildScrollView(
+                                key: const ValueKey('viewerToolbarScroll'),
+                                scrollDirection: Axis.horizontal,
+                                child: Row(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: cells,
                                 ),
-                            ],
-                          ),
+                              ),
+                            ),
+                            if (tools != null) tools,
+                          ],
                         ),
                       ),
                     ),

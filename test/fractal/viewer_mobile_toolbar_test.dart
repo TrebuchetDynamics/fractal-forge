@@ -21,9 +21,11 @@ void main() {
       VoidCallback? onPlay,
       VoidCallback? onPrevious,
       VoidCallback? onFourier,
+      Locale locale = const Locale('en'),
+      Size size = const Size(360, 780),
       bool largeTargets = false}) async {
     tester.view.devicePixelRatio = 1;
-    tester.view.physicalSize = const Size(360, 780);
+    tester.view.physicalSize = size;
     tester.view.padding = const FakeViewPadding(top: 24, bottom: 48);
     tester.view.viewPadding = const FakeViewPadding(top: 24, bottom: 48);
     addTearDown(tester.view.resetDevicePixelRatio);
@@ -33,6 +35,7 @@ void main() {
     SharedPreferences.setMockInitialValues({
       'accessibility_reduced_motion': true,
       'accessibility_large_targets': largeTargets,
+      'accessibility_zoom_buttons': largeTargets,
     });
     final accessibility = await AccessibilityService.create();
     final fractal = FractalController(ModuleRegistry());
@@ -51,6 +54,7 @@ void main() {
         ChangeNotifierProvider<AutoExploreService>.value(value: explore),
       ],
       child: MaterialApp(
+        locale: locale,
         theme: AppTheme.dark,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -185,6 +189,45 @@ void main() {
     expect(randomized, 1);
     expect(tester.takeException(), isNull);
   });
+
+  for (final locale in const [Locale('en'), Locale('es')]) {
+    testWidgets('large Tools stays visible at both ends on a 375px phone $locale',
+        (tester) async {
+      await pumpToolbar(tester,
+          size: const Size(375, 667), locale: locale, largeTargets: true);
+      final tools = find.byKey(const ValueKey('viewerToolsButton'));
+      final label = AppLocalizations.of(tester.element(tools))!.viewerToolsCompact;
+      final original = tester.getRect(tools);
+      final toolbar =
+          tester.getRect(find.byKey(const ValueKey('viewerFabColumn')));
+      expect(original.right, lessThanOrEqualTo(toolbar.right));
+      expect(original.width, greaterThanOrEqualTo(56));
+      expect(original.height, greaterThanOrEqualTo(56));
+      expect(tester.getRect(find.text(label)).right,
+          lessThanOrEqualTo(original.right));
+      expect(tools.hitTestable(), findsOneWidget);
+      await tester.tap(tools);
+      await tester.pumpAndSettle();
+      expect(find.byType(BottomSheet), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+
+      final strip = find.byKey(const ValueKey('viewerToolbarScroll'));
+      expect(tester.getRect(strip).right, lessThanOrEqualTo(original.left));
+      for (final (distance, key) in [
+        (-400.0, 'viewerSaveShareButton'),
+        (400.0, 'viewerPreviousFractalButton'),
+      ]) {
+        await tester.drag(strip, Offset(distance, 0));
+        await tester.pumpAndSettle();
+        final action = find.byKey(ValueKey(key));
+        expect(action.hitTestable(), findsOneWidget);
+        expect(tester.getRect(action).overlaps(original), isFalse);
+        expect(tester.getRect(tools), original);
+        expect(tools.hitTestable(), findsOneWidget);
+      }
+    });
+  }
 
   testWidgets(
       'large targets keep labeled actions balanced inside a narrow phone',
