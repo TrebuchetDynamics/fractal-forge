@@ -276,7 +276,8 @@ void main() {
           ? 'Mantén pulsado para abrir la acción secundaria.'
           : 'Long press opens the secondary action.';
       final editHint = tester
-          .getSemantics(find.bySemanticsLabel(l10n.hudRandomizeTooltip))
+          .getSemantics(
+              find.bySemanticsLabel(l10n.tooltipRandomizeParamsWithControls))
           .getSemanticsData()
           .hint;
       await _reveal(tester, 'viewerFourierFab');
@@ -319,8 +320,8 @@ void main() {
       expect(opened, 1);
       final l10n =
           AppLocalizations.of(tester.element(_key('viewerControlsButton')))!;
-      final node =
-          tester.getSemantics(find.bySemanticsLabel(l10n.hudRandomizeTooltip));
+      final node = tester.getSemantics(
+          find.bySemanticsLabel(l10n.tooltipRandomizeParamsWithControls));
       expect(node.getSemanticsData().hint, l10n.viewerSecondaryActionTouchHint);
       tester.binding.renderViews.single.owner!.semanticsOwner!
           .performAction(node.id, SemanticsAction.longPress);
@@ -1119,7 +1120,8 @@ void main() {
           ? const {
               'viewerPreviousFractalButton': 'Undo',
               'viewerPlayButton': 'Start auto-explore',
-              'viewerControlsButton': 'Randomize parameters',
+              'viewerControlsButton':
+                  'Randomize parameters. Long press for controls',
               'viewerPaletteButton':
                   'Randomize palette. Long press for palette settings',
               'viewerRandomFractalFab': 'Random Fractal',
@@ -1127,7 +1129,8 @@ void main() {
           : const {
               'viewerPreviousFractalButton': 'Deshacer',
               'viewerPlayButton': 'Iniciar auto-exploración',
-              'viewerControlsButton': 'Aleatorizar parámetros',
+              'viewerControlsButton':
+                  'Aleatorizar parámetros. Mantén presionado para abrir los controles',
               'viewerPaletteButton':
                   'Aleatorizar paleta. Mantén presionado para ajustes de paleta',
               'viewerRandomFractalFab': 'Fractal aleatorio',

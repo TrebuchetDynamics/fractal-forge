@@ -415,7 +415,7 @@ void main() {
           for (final entry in {
             'viewerPreviousFractalButton': l10n.viewerUndo,
             'viewerPlayButton': l10n.tooltipStartExplore,
-            'viewerControlsButton': l10n.hudRandomizeTooltip,
+            'viewerControlsButton': l10n.tooltipRandomizeParamsWithControls,
             'viewerPaletteButton': l10n.tooltipRandomizePaletteWithSettings,
             'viewerRandomFractalFab': l10n.tooltipRandomFractal,
           }.entries) {
