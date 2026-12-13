@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -6,6 +7,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/core/modules/mandelbrot_df2_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_shader_adapter.dart';
@@ -105,26 +107,13 @@ Future<void> _expectDirectFrame(
     },
     transparentBackground: false,
   );
-  final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
-  final shader = program.fragmentShader();
-  addTearDown(shader.dispose);
-  const resolution = ui.Size.square(deepFrameSize * 1.0);
-  await module.exactOrbitReady(state);
-  module.setUniforms(shader, state, resolution, 0);
+  final actual = await _draw(module, state, deepFrameSize);
   final juliaC = switch (juliaConstant) {
     (final cr, final ci) => DeepPoint.parse('$cr', '$ci', bits: _bits),
     null => null,
   };
-  final recorder = ui.PictureRecorder();
-  ui.Canvas(
-    recorder,
-  ).drawRect(ui.Offset.zero & resolution, ui.Paint()..shader = shader);
-  final picture = recorder.endRecording();
-  addTearDown(picture.dispose);
-  final image = await picture.toImage(deepFrameSize, deepFrameSize);
-  addTearDown(image.dispose);
   await expectDeepFrameMatches(
-    image,
+    actual,
     center: center,
     zoom: zoom,
     iterations: iterations,
@@ -135,7 +124,7 @@ Future<void> _expectDirectFrame(
 
 /// Compare a 128px rendered frame with the high-precision host oracle.
 Future<void> expectDeepFrameMatches(
-  ui.Image image, {
+  Uint8List actual, {
   required DeepPoint center,
   required double zoom,
   required int iterations,
@@ -143,8 +132,6 @@ Future<void> expectDeepFrameMatches(
   DeepPoint? juliaC,
 }) async {
   const size = deepFrameSize;
-  expect(image.width, size);
-  expect(image.height, size);
   final palette = PaletteShaderAdapter.instance.samplerPaletteTexture(0);
   final paletteData = (await palette.toByteData())!;
   final expected = renderDeepOracle(
@@ -156,7 +143,86 @@ Future<void> expectDeepFrameMatches(
     juliaC: juliaC,
     palette: DeepOraclePalette.texture(paletteData.buffer.asUint8List()),
   );
-  final actual = (await image.toByteData())!.buffer.asUint8List();
+  final label = juliaC == null
+      ? '${formula.name} at $zoom'
+      : 'Julia c=${juliaC.toDouble()} at $zoom';
+  if (juliaC == null) {
+    final columns = <String>{};
+    final column = Uint8List(size * 4);
+    for (var x = 0; x < size; x++) {
+      for (var y = 0; y < size; y++) {
+        column.setRange(y * 4, y * 4 + 4, expected, (y * size + x) * 4);
+      }
+      columns.add(base64Encode(column));
+    }
+    debugPrint('$label: ${columns.length} distinct oracle columns');
+    expect(columns.length, greaterThanOrEqualTo(32), reason: label);
+  }
+  _expectOracleMatch(actual, expected, size, label);
+}
+
+Future<void> expectDeepMandelbrotFrame(double zoom) async {
+  const size = 128;
+  const iterations = 300;
+  final center = DeepPoint.parse('0', '1', bits: 256);
+  final mandelbrot = ModuleRegistry().byId('mandelbrot');
+  final module = buildEscapeTimePerturbModule(mandelbrot);
+  final state = FractalRenderState(
+    view: mandelbrot.defaultPreset.view.copyWith(
+      deepAnchor: center,
+      pan: Vector2.zero(),
+      zoom: zoom,
+    ),
+    params: {'iterations': iterations, 'colorScheme': 0, 'bailout': 4.0},
+    transparentBackground: false,
+  );
+  final expected = renderDeepOracle(
+    center: center,
+    zoom: zoom,
+    size: size,
+    iterations: iterations,
+    formula: DeepOracleFormula.mandelbrot,
+    // DF2's smooth palette has a coordinate-dependent phase. At c=i at
+    // these depths the per-pixel correction is negligible.
+    palette: DeepOraclePalette.scheme0(
+      phase: 0.18 * math.sin(7) + 0.12 * math.cos(23),
+    ),
+  );
+  final actual = await _draw(module, state, size);
+  _expectOracleMatch(actual, expected, size, 'Mandelbrot c=i at $zoom');
+}
+
+Future<Uint8List> _draw(
+  FractalModule module,
+  FractalRenderState state,
+  int size, {
+  double time = 0,
+}) async {
+  if (module is EscapeTimePerturbModule) await module.exactOrbitReady(state);
+  final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
+  final shader = program.fragmentShader();
+  addTearDown(shader.dispose);
+  final resolution = ui.Size.square(size.toDouble());
+  module.setUniforms(shader, state, resolution, time);
+  final recorder = ui.PictureRecorder();
+  ui.Canvas(
+    recorder,
+  ).drawRect(ui.Offset.zero & resolution, ui.Paint()..shader = shader);
+  final picture = recorder.endRecording();
+  addTearDown(picture.dispose);
+  final image = await picture.toImage(size, size);
+  addTearDown(image.dispose);
+  return (await image.toByteData(
+    format: ui.ImageByteFormat.rawRgba,
+  ))!.buffer.asUint8List();
+}
+
+void _expectOracleMatch(
+  Uint8List actual,
+  Uint8List expected,
+  int size,
+  String label,
+) {
   var matches = 0;
   final colors = <int>{};
   expect(actual, hasLength(expected.length));
@@ -169,22 +235,10 @@ Future<void> expectDeepFrameMatches(
     }
   }
   final fraction = matches / (size * size);
-  final columns = <String>{};
-  final column = Uint8List(size * 4);
-  for (var x = 0; x < size; x++) {
-    for (var y = 0; y < size; y++) {
-      column.setRange(y * 4, y * 4 + 4, expected, (y * size + x) * 4);
-    }
-    columns.add(base64Encode(column));
-  }
   final receipt =
-      '${formula.name} at $zoom: '
-      '$matches/${size * size} (${(fraction * 100).toStringAsFixed(2)}%), '
-      '${columns.length} distinct oracle columns';
+      '$label: '
+      '$matches/${size * size} (${(fraction * 100).toStringAsFixed(2)}%)';
   debugPrint(receipt);
-  if (juliaC == null) {
-    expect(columns.length, greaterThanOrEqualTo(32), reason: receipt);
-  }
   expect(
     colors.length,
     greaterThan(8),
@@ -221,6 +275,143 @@ void main() {
       await _expectDirectFrame(id, center, 1e15, formula, iterations: 256);
     });
   }
+
+  for (final zoom in [1e15, 1e20, 1e29]) {
+    test('Mandelbrot oracle at $zoom (c=i)', () async {
+      expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+      await expectDeepMandelbrotFrame(zoom);
+    });
+  }
+
+  testWidgets('Mandelbrot viewer keeps color at the 1e10 shader switch', (
+    tester,
+  ) async {
+    expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+    final harness = FractalControllerWidgetHarness();
+    final controller = harness.controller;
+    final sink = FractalRenderSnapshotSink();
+    const size = 32;
+    const perturbationAsset =
+        'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
+    final module = harness.registry.byId('mandelbrot');
+    controller.selectModule(module, animate: false);
+    controller.updateParam('iterations', 160);
+    controller.updateParam('bailout', 4.0);
+
+    Future<List<int>> centerPixel(double zoom, String asset) async {
+      controller.updateView(controller.view.copyWith(zoom: zoom));
+      await pumpUntil(
+        tester,
+        () =>
+            sink.snapshot?.module.shaderAsset == asset &&
+            sink.snapshot?.state.view.zoom == zoom,
+        '$asset at $zoom',
+      );
+      final frame = sink.snapshot!;
+      final effective = frame.module;
+      if (effective is EscapeTimePerturbModule) {
+        // The canvas started the reference in the widget test zone; keep
+        // pumping it instead of waiting for it from a paused fake clock.
+        await pumpUntil(
+          tester,
+          () => effective.hasExactOrbit(frame.state),
+          'an exact orbit at $zoom',
+        );
+      }
+      final rgba = await tester.runAsync(
+        () => _draw(frame.module, frame.state, size, time: frame.time),
+      );
+      const i = (size * (size ~/ 2) + size ~/ 2) * 4;
+      return rgba!.sublist(i, i + 4);
+    }
+
+    try {
+      await tester.pumpWidget(
+        harness.wrapScaffold(
+          Center(
+            child: SizedBox.square(
+              dimension: size.toDouble(),
+              child: FractalRenderer(
+                animationEnabled: false,
+                showRendererIndicator: false,
+                renderSnapshotSink: sink,
+              ),
+            ),
+          ),
+        ),
+      );
+      List<int>? exterior;
+      for (final (x, y, scheme) in [
+        (0.3, 0.7, 0),
+        (0.3, 0.7, 50),
+        (0.0, 0.0, 0),
+        // Escapes at ~630 iterations: a budget jump would make the entire
+        // viewport switch from the interior colour to an exterior colour.
+        (-0.75, 0.005, 0),
+      ]) {
+        controller.updateParam('colorScheme', scheme);
+        controller.updateView(controller.view.copyWith(pan: Vector2(x, y)));
+        final df2 = await centerPixel(
+          9.9e9,
+          'shaders/legacy/precision/mandelbrot_df2.frag',
+        );
+        final perturbation = await centerPixel(1e10, perturbationAsset);
+        expect(df2.last, 255);
+        expect(df2.take(3).any((value) => value > 0), isTrue);
+        if (scheme == 50) expect(df2, isNot(exterior));
+        if (scheme == 0 && x == 0.3) exterior = df2;
+        debugPrint(
+          'Mandelbrot switch c=$x+$y i scheme $scheme: '
+          '$df2 → $perturbation',
+        );
+        expect(perturbation, orderedEquals(df2.map((c) => closeTo(c, 1))));
+        if (x == -0.75) {
+          final deeper = await centerPixel(2e10, perturbationAsset);
+          expect(
+            deeper,
+            isNot(orderedEquals(perturbation.map((c) => closeTo(c, 1)))),
+            reason: 'late escape is visible as the iteration budget grows',
+          );
+        }
+      }
+      expect(tester.takeException(), isNull);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      harness.dispose();
+    }
+  }, variant: TargetPlatformVariant({TargetPlatform.linux}));
+
+  test('Mandelbrot shader switch retains the anchored centre', () async {
+    expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+    final standard = ModuleRegistry().byId('mandelbrot');
+    final anchor = DeepPoint.parse('0.25', '0.5', bits: 128);
+    final view = standard.defaultPreset.view.copyWith(
+      deepAnchor: anchor,
+      pan: Vector2(0.05, 0.2),
+    );
+    const size = 32;
+    const center = (size * (size ~/ 2) + size ~/ 2) * 4;
+    Future<List<int>> pixel(FractalModule module, double zoom) async {
+      final rgba = await _draw(
+        module,
+        FractalRenderState(
+          view: view.copyWith(zoom: zoom),
+          params: const {'colorScheme': 50, 'iterations': 160, 'bailout': 4.0},
+          transparentBackground: false,
+        ),
+        size,
+      );
+      return rgba.sublist(center, center + 4);
+    }
+
+    final df2 = await pixel(buildMandelbrotDf2Module(standard), 9.9e9);
+    final perturbation = await pixel(
+      buildEscapeTimePerturbModule(standard),
+      1e10,
+    );
+    debugPrint('Mandelbrot anchored relief switch: $df2 → $perturbation');
+    expect(perturbation, orderedEquals(df2.map((c) => closeTo(c, 1))));
+  });
 
   testWidgets('viewer PNG export waits for the perturbation frame', (
     tester,

@@ -21,6 +21,12 @@ void main() {
     await tester.runAsync(() => expectDeepJuliaFrame(deepJuliaZoom));
   });
 
+  testWidgets('native Mandelbrot at 1e29 matches the deep oracle', (
+    tester,
+  ) async {
+    await tester.runAsync(() => expectDeepMandelbrotFrame(1e29));
+  });
+
   testWidgets('native Burning Ship at 1e20 matches the deep oracle', (
     tester,
   ) async {
@@ -94,7 +100,9 @@ void main() {
           .timeout(readbackTimeout);
       try {
         await expectDeepFrameMatches(
-          image,
+          (await image.toByteData().timeout(
+            readbackTimeout,
+          ))!.buffer.asUint8List(),
           center: state.view.effectiveCenter(deepBurningShipCenter.bits),
           zoom: zoom,
           iterations: (state.params['iterations'] as num).toInt(),
