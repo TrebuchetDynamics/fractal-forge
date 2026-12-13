@@ -136,6 +136,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   // The palette maintenance stage is newest, so it composes on the bindings
   // the Edit tooltip stage left behind.
   applyTransition(paletteCycles);
+  final fourier = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-623.json')
+      .readAsStringSync()) as Map;
+  expect(fourier.keys, unorderedEquals(editTooltip.keys));
+  applyTransition(fourier);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

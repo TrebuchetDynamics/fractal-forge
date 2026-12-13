@@ -1984,6 +1984,12 @@ abstract class AppLocalizations {
   /// **'Finite numerical experiment—not a mathematical proof.'**
   String get fourierFiniteDisclaimer;
 
+  /// No description provided for @fourierRequiresApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fourier analysis requires an installed app.'**
+  String get fourierRequiresApp;
+
   /// No description provided for @fourierUnavailable.
   ///
   /// In en, this message translates to:

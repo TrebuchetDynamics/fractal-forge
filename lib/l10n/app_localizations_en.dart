@@ -1083,6 +1083,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Finite numerical experiment—not a mathematical proof.';
 
   @override
+  String get fourierRequiresApp =>
+      'Fourier analysis requires an installed app.';
+
+  @override
   String get fourierUnavailable => 'Fourier analysis unavailable';
 
   @override

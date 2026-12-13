@@ -358,6 +358,8 @@ class FractalViewControls extends StatelessWidget {
     // Opening the menu freezes the scene so its rows act on what the user saw.
     final l10n = AppLocalizations.of(context)!;
     final contextForOptions = context;
+    var startingFourier = false;
+    var failedFourier = false;
     // The viewer-scoped service is below the Navigator, not above its route.
     final explore = context.read<AutoExploreService?>();
     _overlayFlow(context).presentCommand(
@@ -381,7 +383,7 @@ class FractalViewControls extends StatelessWidget {
         final short = tiny || media.textScaler.scale(14) > 14;
         return ChangeNotifierProvider<AutoExploreService?>.value(
           value: explore,
-          child: Builder(builder: (context) {
+          child: StatefulBuilder(builder: (context, updateSheet) {
             final service = context.watch<AutoExploreService?>();
             final status = service == null
                 ? null
@@ -404,6 +406,28 @@ class FractalViewControls extends StatelessWidget {
             );
             VoidCallback close(VoidCallback callback) =>
                 () => Navigator.of(sheetContext).pop(callback);
+            final activate = commands.motion.activateFourier;
+            Future<void> startFourier() async {
+              if (startingFourier || !contextForOptions.mounted) return;
+              final route = ModalRoute.of(sheetContext)!;
+              bool current() => context.mounted &&
+                  contextForOptions.mounted && route.isCurrent;
+              updateSheet(() {
+                startingFourier = true;
+                failedFourier = false;
+              });
+              final result = await activate!(current);
+              if (!current()) return;
+              if (result == FourierActivation.enabled) {
+                Navigator.of(sheetContext).pop();
+              } else {
+                updateSheet(() {
+                  startingFourier = false;
+                  failedFourier = result == FourierActivation.failed;
+                });
+              }
+            }
+
             var rowOrder = 0.0;
             Widget section(String label) => Padding(
                   padding: const EdgeInsets.fromLTRB(12, 20, 12, 6),
@@ -424,6 +448,8 @@ class FractalViewControls extends StatelessWidget {
               final order = rowOrder++;
               final secondary = presentation.onLongPress;
               final effectName = presentation.effectName;
+              final startAnalysis = tool == ViewerTool.fourier &&
+                  !fourierEnabled && activate != null;
               final toggled = effectName == null ? null : presentation.selected;
               return Padding(
                 padding: const EdgeInsets.only(bottom: 2),
@@ -443,6 +469,10 @@ class FractalViewControls extends StatelessWidget {
                             presentation.semanticLabel,
                         semanticLabel: effectName ?? presentation.semanticLabel,
                         semanticHint: presentation.hint,
+                        description: tool == ViewerTool.fourier &&
+                                !commands.motion.fourierAvailable
+                            ? presentation.hint
+                            : null,
                         // Keep the full Save & share label inside the short
                         // viewport at large text scales, without capping scale.
                         labelStyle: tool == ViewerTool.saveShareOptions &&
@@ -463,7 +493,9 @@ class FractalViewControls extends StatelessWidget {
                         onPressed: !presentation.enabled ||
                                 presentation.onPressed == null
                             ? null
-                            : close(presentation.onPressed!),
+                            : startAnalysis
+                                ? (startingFourier ? null : startFourier)
+                                : close(presentation.onPressed!),
                         onLongPress: !presentation.enabled || secondary == null
                             ? null
                             : close(secondary),
@@ -518,6 +550,19 @@ class FractalViewControls extends StatelessWidget {
                                 ?.copyWith(color: AppColors.textSecondary)),
                       ),
                     rowFor(tool),
+                    if (tool == ViewerTool.fourier && failedFourier) ...[
+                      Padding(
+                        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 8),
+                        child: Semantics(
+                          liveRegion: true,
+                          child: Text(l10n.fourierUnavailable),
+                        ),
+                      ),
+                      TextButton(
+                        onPressed: startFourier,
+                        child: Text(l10n.actionRetry),
+                      ),
+                    ],
                   ],
                   if (showAmbient)
                     FocusTraversalOrder(
@@ -902,7 +947,11 @@ class _ViewerToolState extends State<_ViewerTool> {
                           ),
                   ),
                   if (widget.trailingIcon != null)
-                    Icon(widget.trailingIcon, size: 20, color: foreground),
+                    Icon(widget.trailingIcon,
+                        size: 20,
+                        color: disabled && widget.description != null
+                            ? foreground.withValues(alpha: 0.38)
+                            : foreground),
                 ])
               : Column(mainAxisSize: MainAxisSize.min, children: [
                   Icon(widget.icon, size: 22, color: foreground),
@@ -991,7 +1040,11 @@ class _ViewerToolState extends State<_ViewerTool> {
                               : Colors.transparent,
                           width: AccessibleSizing.focusIndicatorWidth),
                 ),
-                child: Opacity(opacity: disabled ? 0.38 : 1, child: visual),
+                // Keep the reason for a disabled action readable.
+                child: Opacity(
+                  opacity: disabled && widget.description == null ? 0.38 : 1,
+                  child: visual,
+                ),
               ))),
             ],
           ),

@@ -1034,6 +1034,15 @@ const maintenanceStages = <MaintenanceStage>[
     'shader-contracts': _paletteDifferencePaths,
     'state-replay': _paletteDifferencePaths,
   }),
+  MaintenanceStage('FOURIER-AVAILABILITY-623', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _paletteDifferencePaths = {

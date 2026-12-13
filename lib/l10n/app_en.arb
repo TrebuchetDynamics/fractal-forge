@@ -398,6 +398,7 @@
   "fourierOpenLab": "Open Fractal Uncertainty Lab",
   "fourierSpatialUnitsNote": "Spatial frequencies are cycles per viewport, not Hertz.",
   "fourierFiniteDisclaimer": "Finite numerical experiment—not a mathematical proof.",
+  "fourierRequiresApp": "Fourier analysis requires an installed app.",
   "fourierUnavailable": "Fourier analysis unavailable",
   "fourierUpdatingSpectrum": "Updating spectrum…",
   "fourierFrameUnavailable": "Spectrum unavailable for this frame",
