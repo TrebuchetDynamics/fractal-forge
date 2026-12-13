@@ -18,39 +18,34 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  final referencePath = Platform.environment['CIEDE2000_TEST_DATA'];
-  test(
-    'Sharma, Wu and Dalal supplementary data match to 1e-4',
-    () {
-      final rows = File(
-        referencePath!,
-      ).readAsLinesSync().where((line) => line.trim().isNotEmpty).toList();
-      expect(rows, hasLength(34));
-      for (final (i, line) in rows.indexed) {
-        final values = line
-            .trim()
-            .split(RegExp(r'\s+'))
-            .map(double.parse)
-            .toList();
-        expect(values, hasLength(7));
-        final a = (l: values[0], a: values[1], b: values[2]);
-        final b = (l: values[3], a: values[4], b: values[5]);
-        expect(
-          deltaE2000(a, b),
-          closeTo(values[6], 1e-4),
-          reason: 'row ${i + 1}',
-        );
-        expect(
-          deltaE2000(b, a),
-          closeTo(values[6], 1e-4),
-          reason: 'reversed row ${i + 1}',
-        );
-      }
-    },
-    skip: referencePath == null
-        ? 'Set CIEDE2000_TEST_DATA to the original author-hosted test data (see THIRD_PARTY_NOTICES.md).'
-        : false,
-  );
+  test('Sharma, Wu and Dalal supplementary data match to 1e-4', () {
+    final rows = File('test/palette/fixtures/ciede2000_test_data.txt')
+        .readAsLinesSync()
+        // The committed copy keeps the author's page URL as a comment header.
+        .where((line) => line.trim().isNotEmpty && !line.startsWith('#'))
+        .toList();
+    expect(rows, hasLength(34));
+    for (final (i, line) in rows.indexed) {
+      final values = line
+          .trim()
+          .split(RegExp(r'\s+'))
+          .map(double.parse)
+          .toList();
+      expect(values, hasLength(7));
+      final a = (l: values[0], a: values[1], b: values[2]);
+      final b = (l: values[3], a: values[4], b: values[5]);
+      expect(
+        deltaE2000(a, b),
+        closeTo(values[6], 1e-4),
+        reason: 'row ${i + 1}',
+      );
+      expect(
+        deltaE2000(b, a),
+        closeTo(values[6], 1e-4),
+        reason: 'reversed row ${i + 1}',
+      );
+    }
+  });
 
   test('CIEDE2000 handles coincident colours and neutral lightness', () {
     const black = (l: 0.0, a: 0.0, b: 0.0);

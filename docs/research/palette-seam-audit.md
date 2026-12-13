@@ -7,7 +7,9 @@ stops, saved custom palettes and non-repeating gradients are unchanged.
 
 The [audit test](../../test/palette/palette_cycle_test.dart) samples each ramp
 at 256 equally spaced positions including both endpoints, interpolating in
-sRGB. It computes [CIEDE2000](../../THIRD_PARTY_NOTICES.md) in D65 CIELAB.
+sRGB. It computes [CIEDE2000](../../THIRD_PARTY_NOTICES.md) in D65 CIELAB and
+checks the formula against the 34 published vectors committed in
+`test/palette/fixtures/ciede2000_test_data.txt` to 1e-4.
 **Wrap** compares the last sample to the first; **max step** is the largest
 of the 255 other adjacent differences. A ramp is cyclic if wrap ≤ max step
 before rounding. The texture columns measure the 256 actual texels with 64
