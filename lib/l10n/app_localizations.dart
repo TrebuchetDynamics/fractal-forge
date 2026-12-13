@@ -1852,6 +1852,12 @@ abstract class AppLocalizations {
   /// **'Color Scheme. Long press for palette'**
   String get tooltipColorSchemeWithPalette;
 
+  /// No description provided for @tooltipRandomizeParamsWithControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomize parameters. Long press for controls'**
+  String get tooltipRandomizeParamsWithControls;
+
   /// No description provided for @tooltipRandomizePaletteWithSettings.
   ///
   /// In en, this message translates to:
@@ -5523,6 +5529,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Pink'**
   String get paletteHuePink;
+
+  /// No description provided for @paletteCyclic.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic'**
+  String get paletteCyclic;
+
+  /// No description provided for @paletteNonCyclic.
+  ///
+  /// In en, this message translates to:
+  /// **'Non-cyclic'**
+  String get paletteNonCyclic;
 
   /// No description provided for @palettePreviewUnavailable.
   ///

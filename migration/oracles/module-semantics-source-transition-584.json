@@ -1,0 +1,30 @@
+{
+  "lib/core/models/palette/fractal_palette.dart": {
+    "after": "3dc8fbfed3d316c32306f7610ba19fd8f4e64f78a876afc8384feab5f1bd329d",
+    "before": "62d57f0b8364d24946e93889100b3686be60426f87709105f34a26e0fcac9577"
+  },
+  "lib/core/models/palette/palette_color_difference.dart": {
+    "after": "cc900773033be0bb37aa3186bb6aaaa4418e2f6093057c65671828fe97bec126",
+    "before": null
+  },
+  "lib/core/services/rendering/palette/palette_texture_cache.dart": {
+    "after": "64e2941ec03061654605fbac8965889efc3e5dc7b3aa536d0e874e1aacd73b21",
+    "before": "3116484ed809262bc7d1936aa2f3cc06954cc713aa48522b8d3e801ca458eff3"
+  },
+  "lib/l10n/app_localizations.dart": {
+    "after": "8dc53b5972cca4b8f82f984a7bfe52f2b45b69d5a494171e6addbea6dbfb77ea",
+    "before": "d63507be8de7328b0924a67f8a7541e624feeda82d72080b2cef4a2655f6d74c"
+  },
+  "lib/l10n/app_localizations_en.dart": {
+    "after": "d3786a4f1ae1bf023c4c809a862a2d243ec76e50addd468661afdf300e83fbcd",
+    "before": "ddbeed6c4e51233994843e147f129569b370529951b52ade8a0945320b849d27"
+  },
+  "lib/l10n/app_localizations_es.dart": {
+    "after": "fa1f5788f92dff29c2fa82ee18b9bad0c4fbdc76438947628a42ad651fbe7386",
+    "before": "30f4085e17d3c20ada103fe62dbea0821e541217c736d481021df9d29aecf040"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "21b891bce585f30edc8b368cb1cc68322a350be27614c64eca89c7b7de2712c1",
+    "before": "cd2be2ac7020522770ff3522be235c5788b0f7d3c42d87e6c93cbebfacad15c1"
+  }
+}

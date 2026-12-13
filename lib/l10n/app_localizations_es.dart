@@ -1022,6 +1022,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esquema de color. Mantén presionado para paleta';
 
   @override
+  String get tooltipRandomizeParamsWithControls =>
+      'Aleatorizar parámetros. Mantén presionado para abrir los controles';
+
+  @override
   String get tooltipRandomizePaletteWithSettings =>
       'Aleatorizar paleta. Mantén presionado para ajustes de paleta';
 
@@ -3116,6 +3120,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get paletteHuePink => 'Rosa';
+
+  @override
+  String get paletteCyclic => 'Cíclica';
+
+  @override
+  String get paletteNonCyclic => 'No cíclica';
 
   @override
   String get palettePreviewUnavailable =>

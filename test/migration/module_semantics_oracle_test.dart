@@ -12,7 +12,7 @@ import 'support/module_semantics_oracle.dart';
 
 void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   // Preserve the historical Rust parity oracle and compose the reviewed
-  // source-only transitions in their delivery order.
+  // transitions in their delivery order.
   final receipt = jsonDecode(
       File('migration/oracles/module-semantics-epicycles-579.json')
           .readAsStringSync()) as Map;
@@ -64,31 +64,88 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
-  final exportFolder = jsonDecode(File(
-          'migration/oracles/module-semantics-source-transition-622.json')
+  final paletteCycles = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-584.json')
       .readAsStringSync()) as Map;
-  expect(exportFolder.keys, unorderedEquals(coastline.keys));
+  expect(paletteCycles.keys, unorderedEquals([
+    'lib/core/models/palette/fractal_palette.dart',
+    'lib/core/models/palette/palette_color_difference.dart',
+    'lib/core/services/rendering/palette/palette_texture_cache.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  final edit = jsonDecode(File('migration/oracles/module-semantics-edit-602.json')
+      .readAsStringSync()) as Map;
+  expect((edit['source_bindings'] as Map).keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
   final expectedBindings = Map.of(bindings);
-  for (final transition in [
-    mandelbrot,
-    receipt['source_bindings'] as Map,
-    tesseract,
-    coastline,
-    feedback,
-    exportFolder,
-  ]) {
+  void applyTransition(Map transition) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
           reason: '${entry.key}');
       expectedBindings[entry.key as String] = entry.value['after'] as String;
     }
   }
+
+  for (final transition in [
+    mandelbrot,
+    receipt['source_bindings'] as Map,
+    tesseract,
+    coastline,
+    feedback,
+  ]) {
+    applyTransition(transition);
+  }
+  // Reuse the renderer dependency bindings from the visual successor.
+  // This oracle's collector also binds this test itself, outside the eleven
+  // visual maps. The retained receipts and replay payload stay unchanged.
+  final perturbation = jsonDecode(File(
+          'migration/oracles/visual-presentation/deep-zoom-001-mandelbrot-route.json')
+      .readAsStringSync()) as Map;
+  final replay = perturbation['binding_maps']['precision-replay'] as Map;
+  for (final path in [
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/modules/mandelbrot_df2_module.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+  ]) {
+    expect(replay['before'][path], expectedBindings[path], reason: path);
+    expectedBindings[path] = replay['after'][path] as String;
+  }
+  const self = 'test/migration/module_semantics_oracle_test.dart';
+  final selfBinding = perturbation['module_semantics_test_binding'] as Map;
+  expect(selfBinding['before'], expectedBindings[self], reason: self);
+  expectedBindings[self] = selfBinding['after'] as String;
+  // The Edit randomization transition merged on top of the Mandelbrot
+  // perturbation route, so it composes next.
+  applyTransition(edit['source_bindings'] as Map);
+  // The Edit tooltip label change follows every earlier Edit stage.
+  final editTooltip = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-604.json')
+      .readAsStringSync()) as Map;
+  expect(editTooltip.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(editTooltip);
+  applyTransition(paletteCycles);
+  final exportFolder = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-622.json')
+      .readAsStringSync()) as Map;
+  expect(exportFolder.keys, unorderedEquals(coastline.keys));
+  applyTransition(exportFolder);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
-  expect(bytes == canonicalJson({...fresh, 'source_bindings': bindings}), isTrue,
-      reason: 'module-semantics.json differs from fresh canonical Dart output. '
-          'Restore the fixture or review a new scratch export.');
+  final current = canonicalJson({...fresh, 'source_bindings': bindings});
+  expect(sha256.convert(utf8.encode(current)).toString(), edit['runtime_sha256'],
+      reason: 'Fresh canonical Dart output differs from the accepted Edit '
+          'randomization transition. Review a new scratch export.');
 }
 
 void main() {
