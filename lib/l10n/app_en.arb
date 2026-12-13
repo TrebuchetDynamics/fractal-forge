@@ -376,6 +376,7 @@
   "tooltipResetViewWithParams": "Reset View. Long press for Reset Params",
   "tooltipIncreaseIterationsWithDecrease": "Iterations +. Long press for −",
   "tooltipColorSchemeWithPalette": "Color Scheme. Long press for palette",
+  "tooltipRandomizeParamsWithControls": "Randomize parameters. Long press for controls",
   "tooltipRandomizePaletteWithSettings": "Randomize palette. Long press for palette settings",
   "tooltipQuickSaveWithOptions": "Save image. Long press for save and share options",
   "tooltipKaleidoscopeOn": "Kaleidoscope on",

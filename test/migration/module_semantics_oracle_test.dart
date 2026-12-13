@@ -122,8 +122,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   // The Edit randomization transition merged on top of the Mandelbrot
   // perturbation route, so it composes next.
   applyTransition(edit['source_bindings'] as Map);
-  // The palette maintenance stage follows the Edit randomization stage in the
-  // visual chain, so it composes on the bindings that stage left behind.
+  // The Edit tooltip label change follows every earlier Edit stage.
+  final editTooltip = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-604.json')
+      .readAsStringSync()) as Map;
+  expect(editTooltip.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(editTooltip);
+  // The palette maintenance stage is newest, so it composes on the bindings
+  // the Edit tooltip stage left behind.
   applyTransition(paletteCycles);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '

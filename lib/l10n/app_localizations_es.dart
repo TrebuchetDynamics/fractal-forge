@@ -1022,6 +1022,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Esquema de color. Mantén presionado para paleta';
 
   @override
+  String get tooltipRandomizeParamsWithControls =>
+      'Aleatorizar parámetros. Mantén presionado para abrir los controles';
+
+  @override
   String get tooltipRandomizePaletteWithSettings =>
       'Aleatorizar paleta. Mantén presionado para ajustes de paleta';
 

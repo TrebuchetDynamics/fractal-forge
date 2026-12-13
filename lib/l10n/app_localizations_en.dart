@@ -1011,6 +1011,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Color Scheme. Long press for palette';
 
   @override
+  String get tooltipRandomizeParamsWithControls =>
+      'Randomize parameters. Long press for controls';
+
+  @override
   String get tooltipRandomizePaletteWithSettings =>
       'Randomize palette. Long press for palette settings';
 
