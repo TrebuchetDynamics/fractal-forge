@@ -8,13 +8,22 @@ stops, saved custom palettes and non-repeating gradients are unchanged.
 The [audit test](../../test/palette/palette_cycle_test.dart) samples each ramp
 at 256 equally spaced positions including both endpoints, interpolating in
 sRGB. It computes [CIEDE2000](../../THIRD_PARTY_NOTICES.md) in D65 CIELAB and
-checks the formula against the 34 published vectors committed in
-`test/palette/fixtures/ciede2000_test_data.txt` to 1e-4.
+compares the results with the table below on every offline run.
 **Wrap** compares the last sample to the first; **max step** is the largest
 of the 255 other adjacent differences. A ramp is cyclic if wrap ≤ max step
 before rounding. The texture columns measure the 256 actual texels with 64
 colours per leg, before the shader's display transform. Set `PALETTE_AUDIT_TABLE`
 to an output file when running the test to regenerate the table.
+
+The formula also passed all 34 Sharma, Wu and Dalal pairs in both orders
+within 1e-4. The [authors' terms](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/)
+do not grant redistribution of the data. To repeat this check, save the
+[plain-text vectors](https://www.hajim.rochester.edu/ece/sites/gsharma/ciede2000/dataNprograms/ciede2000testdata.txt)
+outside the checkout and supply the path when running the test:
+
+```sh
+CIEDE2000_TEST_DATA=/path/to/ciede2000testdata.txt timeout 180 flutter test --no-pub test/palette/palette_cycle_test.dart
+```
 
 In a 512×512 smooth Mandelbrot Tex render using Fire, the largest ΔE00 across
 1,768 neighbouring pixel pairs at the repeat boundary fell from **64.4924 to

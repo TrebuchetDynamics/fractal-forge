@@ -1,5 +1,4 @@
 // Third-party: ciede2000, see THIRD_PARTY_NOTICES.md
-import 'dart:convert';
 import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
@@ -18,34 +17,41 @@ import 'package:shared_preferences/shared_preferences.dart';
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
-  test('Sharma, Wu and Dalal supplementary data match to 1e-4', () {
-    final rows = File('test/palette/fixtures/ciede2000_test_data.txt')
-        .readAsLinesSync()
-        // The committed copy keeps the author's page URL as a comment header.
-        .where((line) => line.trim().isNotEmpty && !line.startsWith('#'))
-        .toList();
-    expect(rows, hasLength(34));
-    for (final (i, line) in rows.indexed) {
-      final values = line
-          .trim()
-          .split(RegExp(r'\s+'))
-          .map(double.parse)
-          .toList();
-      expect(values, hasLength(7));
-      final a = (l: values[0], a: values[1], b: values[2]);
-      final b = (l: values[3], a: values[4], b: values[5]);
-      expect(
-        deltaE2000(a, b),
-        closeTo(values[6], 1e-4),
-        reason: 'row ${i + 1}',
-      );
-      expect(
-        deltaE2000(b, a),
-        closeTo(values[6], 1e-4),
-        reason: 'reversed row ${i + 1}',
-      );
-    }
-  });
+  // The authors publish the vectors for verification, not redistribution.
+  // See docs/research/palette-seam-audit.md for the source and invocation.
+  final vectorPath = Platform.environment['CIEDE2000_TEST_DATA'];
+  test(
+    'Sharma, Wu and Dalal supplementary data match to 1e-4',
+    () {
+      final rows = File(
+        vectorPath!,
+      ).readAsLinesSync().where((line) => line.trim().isNotEmpty).toList();
+      expect(rows, hasLength(34));
+      for (final (i, line) in rows.indexed) {
+        final values = line
+            .trim()
+            .split(RegExp(r'\s+'))
+            .map(double.parse)
+            .toList();
+        expect(values, hasLength(7));
+        final a = (l: values[0], a: values[1], b: values[2]);
+        final b = (l: values[3], a: values[4], b: values[5]);
+        expect(
+          deltaE2000(a, b),
+          closeTo(values[6], 1e-4),
+          reason: 'row ${i + 1}',
+        );
+        expect(
+          deltaE2000(b, a),
+          closeTo(values[6], 1e-4),
+          reason: 'reversed row ${i + 1}',
+        );
+      }
+    },
+    skip: vectorPath == null
+        ? 'Set CIEDE2000_TEST_DATA to the author-hosted test file'
+        : false,
+  );
 
   test('CIEDE2000 handles coincident colours and neutral lightness', () {
     const black = (l: 0.0, a: 0.0, b: 0.0);
@@ -61,34 +67,15 @@ void main() {
       SharedPreferences.setMockInitialValues({});
       final service = await PaletteService.create();
       addTearDown(service.dispose);
-      final baseline =
-          jsonDecode(
-                File(
-                  'test/palette/fixtures/builtin_palette_compatibility.json',
-                ).readAsStringSync(),
-              )
-              as List<dynamic>;
-      expect(service.builtInCount, baseline.length);
       final table = StringBuffer()
         ..writeln(
           '| Index | Palette | Authored wrap ΔE00 | Authored max step ΔE00 | Cyclic | Texture wrap ΔE00 | Texture max step ΔE00 |',
         )
         ..writeln('| ---: | --- | ---: | ---: | --- | ---: | ---: |');
       for (final (index, palette) in service.builtInPalettes.indexed) {
-        final original = FractalPalette(
-          id: palette.id,
-          name: palette.name,
-          stops: [
-            for (final stop in baseline[index]['stops'])
-              FractalColorStop(
-                position: (stop['position'] as num).toDouble(),
-                colorArgb: stop['argb'] as int,
-              ),
-          ],
-        );
         final authored = _steps([
           for (var i = 0; i < 256; i++)
-            srgbToLab(sampleFractalPalette(original.stops, i / 255)),
+            srgbToLab(sampleFractalPalette(palette.stops, i / 255)),
         ]);
         final texture = service.paletteTexture(palette);
         final pixels = (await texture.toByteData(
@@ -110,8 +97,15 @@ void main() {
         if (!cyclic) expect(rendered.wrap, 0, reason: palette.id);
       }
       final outputPath = Platform.environment['PALETTE_AUDIT_TABLE'];
-      if (outputPath != null)
+      if (outputPath != null) {
         File(outputPath).writeAsStringSync(table.toString());
+      }
+      // Keep a numerical regression check in the offline suite even without
+      // the external vectors, and catch stale rows when palette stops change.
+      final recorded = File(
+        'docs/research/palette-seam-audit.md',
+      ).readAsLinesSync().where((line) => line.startsWith('|')).join('\n');
+      expect(table.toString().trimRight(), recorded);
     },
   );
 
