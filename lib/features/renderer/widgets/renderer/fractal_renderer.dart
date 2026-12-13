@@ -14,6 +14,7 @@ import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bound
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/epicycles_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/shaders/shader_load_epoch.dart';
 import 'package:flutter_fractals/core/shaders/shader_resource_cache.dart';
 import 'package:flutter_fractals/core/services/diagnostics/crash_reporter.dart';
@@ -34,9 +35,11 @@ import 'package:flutter_fractals/features/renderer/policy/precision_ladder_polic
 import '../../policy/render_plan.dart';
 import '../canvas/attractor_trajectory_canvas.dart';
 import '../canvas/fractal_canvas.dart';
+import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
 import 'package:flutter_fractals/features/viewer/epicycles_view.dart';
 import 'package:flutter_fractals/features/viewer/langton_ant_view.dart';
+import 'package:flutter_fractals/features/viewer/tesseract_view.dart';
 import '../effects/fluid_warp_effect.dart';
 import 'shaders/shader_error_policy.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -415,7 +418,34 @@ class _FractalRendererState extends State<FractalRenderer>
     final controller = context.watch<FractalController>();
     final module = controller.module;
 
+    if (module.id == feedbackLoopId) {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return FeedbackLoopView(
+        key: ValueKey((controller, controller.viewJumpRevision)),
+        settings: feedbackLoopSettings(controller.params),
+        boundaryKey: widget.boundaryKey,
+        animationEnabled: widget.animationEnabled,
+        interactive: widget.gesturesEnabled,
+        wrapCanvas: (child) => !widget.gesturesEnabled
+            ? child
+            : GestureDetector(
+                onLongPressStart: _onLongPress,
+                onSecondaryTapUp: _onSecondaryTap,
+                child: child,
+              ),
+      );
+    }
+
     // Exact fields must win over generic CPU/precision overrides as well.
+    if (module.id == 'tesseract') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      return TesseractView(
+        key: ObjectKey(controller),
+        params: controller.params,
+        boundaryKey: widget.boundaryKey,
+      );
+    }
     if (module.id == 'epicycles') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       return EpicyclesView(

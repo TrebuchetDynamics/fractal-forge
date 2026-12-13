@@ -25,6 +25,7 @@ import 'package:flutter_fractals/core/models/wallpaper/wallpaper_options.dart';
 import 'package:flutter_fractals/core/modules/common_params.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/platform/ambient_sound_service.dart';
 import 'package:flutter_fractals/core/services/diagnostics/debug_runner_service.dart';
@@ -73,6 +74,7 @@ import 'package:flutter_fractals/features/viewer/calm_quick_palettes.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dart';
 import 'package:flutter_fractals/features/viewer/chrome/zoom_scale_readout.dart';
+import 'package:flutter_fractals/features/viewer/dialogs/coastline_measure_dialog.dart';
 import 'package:flutter_fractals/features/viewer/gaussian_moat_map.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_overlay_flow.dart';
@@ -918,7 +920,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _toggleLooper(BuildContext context) {
     final looper = _looperController;
     if (looper == null ||
-        _activeController(context).module.id == 'langton_ant') {
+        const {'langton_ant', feedbackLoopId}
+            .contains(_activeController(context).module.id)) {
       return;
     }
     if (looper.isPlaying) {
@@ -1131,7 +1134,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       }
     }
     if (controller.module.id == 'number_wall' ||
-        controller.module.id == 'langton_ant') {
+        controller.module.id == 'langton_ant' ||
+        controller.module.id == feedbackLoopId) {
       // A continuous run can visit these entries without enabling ordinary
       // Play, the looper, or unsupported effects on them.
       if (_autoExploreService?.isExploring != true ||
@@ -1370,7 +1374,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _openLooper(BuildContext context) {
     final looper = _looperController;
     if (looper == null ||
-        _activeController(context).module.id == 'langton_ant') {
+        const {'langton_ant', feedbackLoopId}
+            .contains(_activeController(context).module.id)) {
       return;
     }
     _log.info('action', 'Open looper');
@@ -2647,6 +2652,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
           }
           // R and the arrows belong to the HUD while editing an ant rule.
           return _gaussianWalk ||
+                  controller.module.id == feedbackLoopId ||
                   (controller.module.id == 'langton_ant' && _showControlsHud)
               ? KeyEventResult.ignored
               : _onKeyEvent(context, event);
@@ -2721,7 +2727,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final heldZoom = _zoomReadoutGestureStart;
               final interacting =
                   identical(heldZoom?.controller, activeController);
+              final hasFeedbackCanvas =
+                  activeController.module.id == feedbackLoopId;
               final scaleReadout = !_fullscreenUnobtrusive &&
+                      !hasFeedbackCanvas &&
                       activeController.module.dimension == FractalDimension.twoD
                   ? zoomScaleReadout(
                       interacting ? heldZoom!.zoom : activeController.view.zoom)
@@ -2749,16 +2758,21 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   56.0,
                   media.textScaler.scale(14) * 1.25 * (compactHeader ? 1 : 2) +
                       16);
-              final gaussianHeight = activeController.module.id ==
-                      'gaussian_prime_lattice'
-                  ? math.max(48.0, media.textScaler.scale(14) * 1.25 * 2 + 32) +
-                      8
-                  : 0.0;
+              final canMeasure =
+                  CoastlineMeasureDialog.supports(controller.module.id);
+              final headerActionHeight =
+                  activeController.module.id == 'gaussian_prime_lattice' ||
+                          canMeasure
+                      ? math.max(
+                            48.0, media.textScaler.scale(14) * 1.25 * 2 + 32,
+                          ) +
+                          8
+                      : 0.0;
               final readoutHeight = zoomReadout?.height ?? 0;
               const readoutGap = 4.0;
               final headerHeight = showSizeComparison
-                  ? titleHeight + gaussianHeight + readoutGap + readoutHeight
-                  : math.max(titleHeight + gaussianHeight, readoutHeight);
+                  ? titleHeight + headerActionHeight + readoutGap + readoutHeight
+                  : math.max(titleHeight + headerActionHeight, readoutHeight);
               final overlayTop = topInset +
                   (compactHeader
                       ? headerHeight + 8
@@ -2778,9 +2792,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               // belongs to [ViewerChromeLayout]. The screen only supplies the
               // inputs and draws the regions the layout names.
               final hudMetrics = ControlsHudMetrics.of(context);
-              final showZoomButtons =
-                  context.watch<AccessibilityService?>()?.zoomButtonsEnabled ??
-                      false;
+              final showZoomButtons = !hasFeedbackCanvas &&
+                  (context.watch<AccessibilityService?>()?.zoomButtonsEnabled ??
+                      false);
               final zoomButtonsHeight = showZoomButtons
                   ? hudMetrics.touchTarget + safeInsets.bottom + 8
                   : 0.0;
@@ -2975,7 +2989,26 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         },
                         child: Text(l10n.gaussianWalk),
                       )
-                    : null,
+                    : canMeasure
+                        ? FilledButton(
+                            key: const Key('viewerMeasureButton'),
+                            style: FilledButton.styleFrom(
+                              minimumSize: const Size(48, 48),
+                            ),
+                            onPressed: isNavigationBlocked
+                                ? null
+                                : () {
+                                    final id = controller.module.id;
+                                    showDialog<void>(
+                                      context: context,
+                                      builder: (_) => CoastlineMeasureDialog(
+                                        moduleId: id,
+                                      ),
+                                    );
+                                  },
+                            child: Text(l10n.coastlineMeasure),
+                          )
+                        : null,
               );
               final zoomButtons = showZoomButtons &&
                       viewerChrome.tools != ViewerChromeSlot.hidden
