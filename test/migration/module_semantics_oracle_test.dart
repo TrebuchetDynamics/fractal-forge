@@ -83,7 +83,6 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     tesseract,
     coastline,
     feedback,
-    paletteCycles,
   ]) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
@@ -110,6 +109,13 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   final selfBinding = perturbation['module_semantics_test_binding'] as Map;
   expect(selfBinding['before'], expectedBindings[self], reason: self);
   expectedBindings[self] = selfBinding['after'] as String;
+  // The palette maintenance stage follows the perturbation stage in the visual
+  // chain, so it composes on the bindings that stage left behind.
+  for (final entry in paletteCycles.entries) {
+    expect(entry.value['before'], expectedBindings[entry.key],
+        reason: '${entry.key}');
+    expectedBindings[entry.key as String] = entry.value['after'] as String;
+  }
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
