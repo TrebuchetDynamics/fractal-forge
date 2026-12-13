@@ -65,17 +65,20 @@ final class _LegacyReplayController {
   }
 }
 
-class _RepeatEditController extends FractalController {
-  _RepeatEditController() : super(ModuleRegistry());
+/// The randomization policy can legitimately leave a module unchanged, for
+/// example when no parameter can be redrawn and the preset fallback has no
+/// other candidate. That Edit must not add a second history step.
+class _UnchangedEditController extends FractalController {
+  _UnchangedEditController(ModuleRegistry registry) : super(registry);
 
   @override
-  void randomizeParams({bool animate = true, Random? random}) =>
-      super.randomizeParams(animate: animate, random: Random(1));
+  void randomizeParams({bool animate = true, Random? random}) {}
 }
 
 // Gate the real controller commit seam, not a simulated provider outcome.
 class _ControlledReplayController extends FractalController {
-  _ControlledReplayController() : super(ModuleRegistry());
+  _ControlledReplayController([ModuleRegistry? registry])
+      : super(registry ?? ModuleRegistry());
 
   Completer<void>? gate;
 
@@ -122,10 +125,9 @@ void main() {
     testWidgets('unchanged toolbar Edit does not duplicate the endpoint',
         (tester) async {
       final provider = HistoryProvider(store: await HistoryStore.create());
-      final controller = _RepeatEditController();
+      final controller = _UnchangedEditController(ModuleRegistry());
       addTearDown(provider.dispose);
       addTearDown(controller.dispose);
-      controller.randomizeParams(animate: false);
       controller.addListener(() => _recordController(provider, controller));
       provider.startEdit(controller);
       final start = provider.currentEntry;
@@ -140,9 +142,13 @@ void main() {
       testWidgets('interrupted Edit replay waits for acceptance: $interruption',
           (tester) async {
         final provider = HistoryProvider(store: await HistoryStore.create());
-        final controller = _ControlledReplayController();
+        final registry = ModuleRegistry();
+        final controller = _ControlledReplayController(registry);
         addTearDown(provider.dispose);
         addTearDown(controller.dispose);
+        // Only a module with redrawable parameters animates the Edit, and the
+        // animation is the change this matrix interrupts.
+        controller.selectModule(registry.byId('mandelbulb'), animate: false);
         controller.addListener(() => _recordController(provider, controller));
         provider.startEdit(controller);
         final start = provider.currentEntry;

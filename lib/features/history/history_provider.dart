@@ -90,7 +90,11 @@ class HistoryProvider extends ChangeNotifier {
       immediate: true,
     );
     controller.randomizeParams();
-    if (controller.paramAnimation case final animation?) {
+    // Own only the interpolation this Edit started. A randomization that
+    // changes the state without a live lerp (the preset fallback) has no frame
+    // to undo, and a stale timer is never this Edit's animation.
+    final animation = controller.paramAnimation;
+    if (animation != null && controller.isAnimatingParams) {
       _edit = (controller: controller, animation: animation);
     }
   }

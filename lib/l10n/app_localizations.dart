@@ -1852,6 +1852,12 @@ abstract class AppLocalizations {
   /// **'Color Scheme. Long press for palette'**
   String get tooltipColorSchemeWithPalette;
 
+  /// No description provided for @tooltipRandomizeParamsWithControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Randomize parameters. Long press for controls'**
+  String get tooltipRandomizeParamsWithControls;
+
   /// No description provided for @tooltipRandomizePaletteWithSettings.
   ///
   /// In en, this message translates to:

@@ -356,7 +356,7 @@ ViewerToolPresentation resolveViewerTool(
     case ViewerTool.controls:
       return ViewerToolPresentation(
         icon: Icons.tune_rounded,
-        semanticLabel: l10n.hudRandomizeTooltip,
+        semanticLabel: l10n.tooltipRandomizeParamsWithControls,
         caption: l10n.viewerEditCompact,
         onPressed: gated(commands.presentation.primaryEdit ??
             commands.presentation.randomizeParams),

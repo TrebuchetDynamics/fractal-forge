@@ -67,8 +67,10 @@ recording debounce. A changed frame enables Undo even at the first entry. Undo
 freezes that frame and replays the start through the same ownership and commit
 guards above; only acceptance makes the frozen frame the single Redo endpoint.
 Otherwise completion records the final location immediately, once, unless
-unchanged. Navigation, replacement or loss of viewer ownership cancels the
-owned interpolation. Holding Edit still opens Controls; Mix → Random options →
+unchanged. A randomization that changes the state without an interpolation —
+the built-in preset fallback — keeps the ordinary 500 ms recording debounce and
+owns no undoable frame. Navigation, replacement or loss of viewer ownership
+cancels the owned interpolation. Holding Edit still opens Controls; Mix → Random options →
 Parameters and Number Walls retain their own randomization paths.
 
 ### Renderer shader recovery
