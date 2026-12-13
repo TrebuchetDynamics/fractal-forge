@@ -23,13 +23,13 @@ import '../helpers/fractal_controller_widget_harness.dart';
 import 'shader_cache_recovery_gpu.dart' show pumpUntil;
 
 const deepJuliaZoom = 1e20;
-const deepFrameSize = 128;
+const _deepFrameSize = 128;
 const _bits = 256;
 
 // These off-axis parameters land the critical orbit on a repelling fixed
 // point (Z6, Z3 and Z5, respectively). Keep the decimal strings: binary64
 // centre coordinates would miss the structures at these zoom levels.
-final deepBurningShipCenter = DeepPoint.parse(
+final _burningShipCenter = DeepPoint.parse(
   '0.6716934933489540604199445907990651195844246888919515863869447514084736962394593004141',
   '-0.9045312000506884715516903599308937389253366559101426730760744212141747493902584211635',
   bits: _bits,
@@ -71,7 +71,7 @@ Future<void> expectDeepJuliaFrame(double zoom, {bool dendrite = false}) async {
 
 Future<void> expectDeepBurningShipFrame(double zoom) => _expectDirectFrame(
   'burning_ship',
-  deepBurningShipCenter,
+  _burningShipCenter,
   zoom,
   DeepOracleFormula.burningShip,
   iterations: 256,
@@ -107,12 +107,12 @@ Future<void> _expectDirectFrame(
     },
     transparentBackground: false,
   );
-  final actual = await _draw(module, state, deepFrameSize);
+  final actual = await _draw(module, state, _deepFrameSize);
   final juliaC = switch (juliaConstant) {
     (final cr, final ci) => DeepPoint.parse('$cr', '$ci', bits: _bits),
     null => null,
   };
-  await expectDeepFrameMatches(
+  await _expectDeepFrameMatches(
     actual,
     center: center,
     zoom: zoom,
@@ -123,7 +123,7 @@ Future<void> _expectDirectFrame(
 }
 
 /// Compare a 128px rendered frame with the high-precision host oracle.
-Future<void> expectDeepFrameMatches(
+Future<void> _expectDeepFrameMatches(
   Uint8List actual, {
   required DeepPoint center,
   required double zoom,
@@ -131,7 +131,7 @@ Future<void> expectDeepFrameMatches(
   required DeepOracleFormula formula,
   DeepPoint? juliaC,
 }) async {
-  const size = deepFrameSize;
+  const size = _deepFrameSize;
   final palette = PaletteShaderAdapter.instance.samplerPaletteTexture(0);
   final paletteData = (await palette.toByteData())!;
   final expected = renderDeepOracle(
@@ -282,6 +282,87 @@ void main() {
       await expectDeepMandelbrotFrame(zoom);
     });
   }
+
+  testWidgets('Burning Ship preset renders at the viewer zoom cap', (
+    tester,
+  ) async {
+    expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+    SharedPreferences.setMockInitialValues({});
+    final palettes = await tester.runAsync(PaletteService.create);
+    addTearDown(palettes!.dispose);
+    final harness = FractalControllerWidgetHarness();
+    final controller = harness.controller;
+    final module = harness.registry.byId('burning_ship');
+    final preset = module.defaultPreset;
+    // The viewer restores binary64 coordinates and caps views at 1e12.
+    // The direct 1e20 test binds the exact anchor directly in the module.
+    const zoom = 1e12;
+    final (x, y) = _burningShipCenter.toDouble();
+    final pan = Vector2(x, y);
+    controller.selectModule(module, animate: false);
+    await controller.applyPreset(
+      preset.copyWith(
+        params: {
+          ...preset.params,
+          'power': 2.0,
+          'bailout': 4.0,
+          'colorScheme': 0.0,
+          'colorCount': 64,
+          'iterations': 256,
+        },
+        view: preset.view.copyWith(pan: pan, zoom: zoom),
+      ),
+    );
+    final sink = FractalRenderSnapshotSink();
+    try {
+      await tester.pumpWidget(
+        harness.wrapScaffold(
+          Center(
+            child: SizedBox.square(
+              dimension: _deepFrameSize * 1.0,
+              child: FractalRenderer(
+                animationEnabled: false,
+                showRendererIndicator: false,
+                renderSnapshotSink: sink,
+              ),
+            ),
+          ),
+        ),
+      );
+      await pumpUntil(tester, () {
+        final snapshot = sink.snapshot;
+        final effective = snapshot?.module;
+        return effective is EscapeTimePerturbModule &&
+            effective.hasExactOrbit(snapshot!.state);
+      }, 'the exact Burning Ship perturbation frame');
+      final snapshot = sink.snapshot!;
+      final state = snapshot.state;
+      expect(state.view.zoom, zoom);
+      expect(state.view.pan, pan);
+      // Replay the effective viewer state through the same direct shader
+      // readback as the Mandelbrot switch test.
+      await tester.runAsync(() async {
+        const readbackTimeout = Duration(seconds: 30);
+        final actual = await _draw(
+          snapshot.module,
+          state,
+          _deepFrameSize,
+          time: snapshot.time,
+        ).timeout(readbackTimeout);
+        await _expectDeepFrameMatches(
+          actual,
+          center: state.view.effectiveCenter(_bits),
+          zoom: zoom,
+          iterations: (state.params['iterations'] as num).toInt(),
+          formula: DeepOracleFormula.burningShip,
+        ).timeout(readbackTimeout);
+      });
+      expect(tester.takeException(), isNull);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      harness.dispose();
+    }
+  });
 
   testWidgets('Mandelbrot viewer keeps color at the 1e10 shader switch', (
     tester,
