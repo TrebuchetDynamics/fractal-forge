@@ -64,6 +64,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
+  final editTooltip = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-604.json')
+      .readAsStringSync()) as Map;
+  expect(editTooltip.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
   final expectedBindings = Map.of(bindings);
   for (final transition in [
     mandelbrot,
@@ -71,6 +80,7 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     tesseract,
     coastline,
     feedback,
+    editTooltip,
   ]) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
