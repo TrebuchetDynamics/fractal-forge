@@ -133,13 +133,32 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(editTooltip);
-  // The palette maintenance stage is newest, so it composes on the bindings
-  // the Edit tooltip stage left behind.
   applyTransition(paletteCycles);
+  final startHerePalette = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-586.json')
+      .readAsStringSync()) as Map;
+  expect(startHerePalette.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
+    'lib/core/modules/fractals/julia_module.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(startHerePalette);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
-  final current = canonicalJson({...fresh, 'source_bindings': bindings});
+  // A partial Burning Ship preset and the two following iteration edits now
+  // keep the pre-#586 opening palette. Check these cells before comparing the
+  // rest of the capture to the unchanged Edit randomization receipt.
+  final normalized = jsonDecode(jsonEncode(fresh)) as Map;
+  final ship = (normalized['scenarios'] as List).cast<Map>().singleWhere(
+      (scenario) => scenario['id'] == 'burning_ship/session');
+  for (final step in (ship['steps'] as List).getRange(10, 13)) {
+    final params = step['state']['params'] as Map;
+    expect(params['colorScheme'], 1);
+    params['colorScheme'] = 0;
+  }
+  final current = canonicalJson({...normalized, 'source_bindings': bindings});
   expect(sha256.convert(utf8.encode(current)).toString(), edit['runtime_sha256'],
       reason: 'Fresh canonical Dart output differs from the accepted Edit '
           'randomization transition. Review a new scratch export.');
@@ -221,7 +240,9 @@ void main() {
       expect(full['state']['view'], full['input']['view'], reason: id);
       expect(full['state']['params'], full['input']['params'], reason: id);
       expect(partial['state']['params']['colorScheme'],
-          retainedDefaultPreset(id).params['colorScheme'],
+          id == 'burning_ship'
+              ? 1
+              : retainedDefaultPreset(id).params['colorScheme'],
           reason: id);
       expect(partial['state']['params']['colorScheme'],
           isNot(full['state']['params']['colorScheme']),
