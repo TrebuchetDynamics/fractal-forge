@@ -997,6 +997,11 @@ const maintenanceStages = <MaintenanceStage>[
       'lib/features/viewer/dialogs/coastline_measure_dialog.dart',
     },
   }),
+  MaintenanceStage('CONTROLS-HEADING-621', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'pubspec.yaml',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _deepPointPaths = {'lib/core/models/deep_point.dart'};
