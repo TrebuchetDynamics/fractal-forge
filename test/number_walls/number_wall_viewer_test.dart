@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:ui' as ui;
+import 'package:flutter/gestures.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
@@ -228,7 +229,6 @@ void main() {
       addTearDown(tester.view.resetViewPadding);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
       final semantics = tester.ensureSemantics();
-      addTearDown(semantics.dispose);
       final harness = MainAppA11yHarness();
       await harness.setUp();
       await harness.accessibilityService.setLargeTargets(true);
@@ -290,6 +290,9 @@ void main() {
           rect.left + (column + 0.5) * rect.width / grid.columnCount,
           rect.top + (row + 0.5) * rect.height / grid.rowCount,
         ));
+        // The canvas wrapper owns a double-tap zoom gesture, so the cell tap is
+        // only resolved once that arena window closes.
+        await tester.pump(kDoubleTapTimeout + const Duration(milliseconds: 50));
         await tester.pumpAndSettle();
       }
 
@@ -402,6 +405,7 @@ void main() {
           selected);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
+      semantics.dispose();
     });
   }
 
