@@ -1001,6 +1001,12 @@ const maintenanceStages = <MaintenanceStage>[
     'pubspec.yaml',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('NUMBER-WALLS-CELL-READOUT-620', [
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'lib/features/renderer/widgets/renderer/number_wall_exact_renderer.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _deepPointPaths = {'lib/core/models/deep_point.dart'};

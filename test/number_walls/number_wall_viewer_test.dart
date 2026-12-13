@@ -215,6 +215,196 @@ void main() {
     }
   }
 
+  for (final locale in const [Locale('en'), Locale('es')]) {
+    testWidgets(
+        'Number Walls cell readout clears zoom and toolbar at 375x667 ${locale.languageCode}',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(375, 667);
+      tester.platformDispatcher.textScaleFactorTestValue = 1;
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetPadding);
+      addTearDown(tester.view.resetViewPadding);
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      final semantics = tester.ensureSemantics();
+      addTearDown(semantics.dispose);
+      final harness = MainAppA11yHarness();
+      await harness.setUp();
+      await harness.accessibilityService.setLargeTargets(true);
+      await harness.accessibilityService.setReducedMotion(true);
+      await harness.accessibilityService.setZoomButtons(true);
+      await harness.rendererSettingsService.setBackendMode(
+        RendererBackendMode.cpuOnly,
+      );
+      await tester.pumpWidget(FlutterFractalsApp(
+        presetStore: harness.presetStore,
+        accessibilityService: harness.accessibilityService,
+        rendererSettingsService: harness.rendererSettingsService,
+        locale: locale,
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('catalogSearchToggleButton')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('catalogSearchField')),
+        locale.languageCode == 'es' ? 'Muros numéricos' : 'Number Walls',
+      );
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      final card =
+          find.byKey(const Key('catalogModuleCard_core.number_wall'));
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+
+      final plot = find.byKey(const Key('numberWallExactPlot'));
+      expect(plot, findsOneWidget);
+      final controller =
+          tester.element(plot).read<FractalController>();
+      final grid = controller.numberWallGrid!;
+      expect(grid.prime, BigInt.two);
+      expect(grid.rowCount, greaterThan(15));
+      final reportedColumn = 101 - grid.columnStart;
+      expect(reportedColumn, inInclusiveRange(0, grid.columnCount - 1));
+
+      String expectedCell(int row, int column) {
+        final value = grid.values[row][column];
+        final n = grid.columnStart + column;
+        final divisibility = value == BigInt.zero
+            ? (locale.languageCode == 'es'
+                ? 'Divisible por p'
+                : 'Divisible by p')
+            : (locale.languageCode == 'es'
+                ? 'No divisible por p'
+                : 'Not divisible by p');
+        return locale.languageCode == 'es'
+            ? 'Celda m=$row, n=$n, p=${grid.prime}, residuo=$value. $divisibility'
+            : 'Cell m=$row, n=$n, p=${grid.prime}, residue=$value. $divisibility';
+      }
+
+      Future<void> tapCell(int row, int column) async {
+        final rect = tester.getRect(plot);
+        await tester.tapAt(Offset(
+          rect.left + (column + 0.5) * rect.width / grid.columnCount,
+          rect.top + (row + 0.5) * rect.height / grid.rowCount,
+        ));
+        await tester.pumpAndSettle();
+      }
+
+      Future<List<int>> capturePlot() async {
+        RenderObject? node = tester.renderObject(plot);
+        while (node != null && node is! RenderRepaintBoundary) {
+          node = node.parent;
+        }
+        expect(node, isA<RenderRepaintBoundary>());
+        final bytes = await tester.runAsync(() async {
+          final image = await (node! as RenderRepaintBoundary).toImage();
+          try {
+            final data =
+                await image.toByteData(format: ui.ImageByteFormat.rawRgba);
+            return data!.buffer.asUint8List().toList();
+          } finally {
+            image.dispose();
+          }
+        });
+        return bytes!;
+      }
+
+      void expectClearReadout(String expected) {
+        final readout = find.text(expected);
+        expect(readout, findsOneWidget,
+            reason: '${locale.languageCode}: complete cell text');
+        final widget = tester.widget<Text>(readout);
+        expect(widget.maxLines, isNull);
+        expect(widget.overflow, isNot(TextOverflow.ellipsis));
+        final rect = tester.getRect(readout);
+        expect((Offset.zero & const Size(375, 667)).intersect(rect), rect,
+            reason: '${locale.languageCode}: readout $rect stays on screen');
+        for (final key in const [
+          'viewerFabColumn',
+          'viewerZoomInButton',
+          'viewerZoomOutButton',
+        ]) {
+          final chrome = find.byKey(ValueKey(key));
+          expect(chrome, findsOneWidget, reason: key);
+          expect(rect.overlaps(tester.getRect(chrome)), isFalse,
+              reason: '${locale.languageCode}: readout $rect vs $key');
+        }
+        expect(
+            find.ancestor(
+                of: readout, matching: find.byType(IgnorePointer)),
+            findsWidgets,
+            reason: 'the readout keeps pointer pass-through');
+        final data = tester.getSemantics(readout).getSemanticsData();
+        expect(data.flagsCollection.isLiveRegion, isTrue);
+        expect(data.label, expected);
+      }
+
+      await tapCell(15, reportedColumn);
+      final reported = expectedCell(15, reportedColumn);
+      expect(reported, contains('m=15, n=101, p=2, '));
+      expectClearReadout(reported);
+
+      final plotRect = tester.getRect(plot);
+      final beforeArrow = await capturePlot();
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pump();
+      final nextColumn = reportedColumn + 1;
+      final arrowExpected = expectedCell(15, nextColumn);
+      final arrowReadout = find.text(arrowExpected);
+      expect(arrowReadout, findsOneWidget);
+      expect(tester.getSemantics(arrowReadout).getSemanticsData().label,
+          arrowExpected);
+      expect(
+          tester
+              .getSemantics(arrowReadout)
+              .getSemanticsData()
+              .flagsCollection
+              .isLiveRegion,
+          isTrue);
+      expect(tester.getRect(plot), plotRect);
+      expect(await capturePlot(), beforeArrow);
+
+      final reportedValue = grid.values[15][reportedColumn];
+      final oppositeColumn = List<int>.generate(
+              grid.columnCount, (column) => column)
+          .firstWhere((column) =>
+              (grid.values[15][column] == BigInt.zero) !=
+              (reportedValue == BigInt.zero));
+      await tapCell(15, oppositeColumn);
+      final selected = expectedCell(15, oppositeColumn);
+      expectClearReadout(selected);
+
+      final beforeToggle = await capturePlot();
+      await harness.accessibilityService.setZoomButtons(false);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(plot), plotRect);
+      expect(await capturePlot(), beforeToggle);
+      expect(find.text(selected), findsOneWidget);
+      expect(
+          tester
+              .getSemantics(find.text(selected))
+              .getSemanticsData()
+              .label,
+          selected);
+      await harness.accessibilityService.setZoomButtons(true);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(plot), plotRect);
+      expect(await capturePlot(), beforeToggle);
+      expect(find.text(selected), findsOneWidget);
+      expect(
+          tester
+              .getSemantics(find.text(selected))
+              .getSemanticsData()
+              .label,
+          selected);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+    });
+  }
+
   testWidgets('Number Walls hides unsupported effects in the controls HUD',
       (tester) async {
     final controller = FractalController(ModuleRegistry());
