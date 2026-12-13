@@ -260,6 +260,31 @@ void main() {
         .singleWhere((policy) => policy.task == _performanceStageTask));
   });
 
+  test('visible catalog count rejects a resealed manifest change', () {
+    final stage = stageFor('VISIBLE-CATALOG-COUNT-634');
+    final maps = stage['binding_maps'] as Map;
+    final bound = maps.keys
+        .where((id) => maps[id]['before'].containsKey('pubspec.yaml'));
+    expect(bound, unorderedEquals([
+      'modules',
+      'parameters',
+      'presets',
+      'capabilities',
+      'shader-contracts',
+      'reference',
+    ]));
+    for (final id in bound) {
+      final bad = copy(stage);
+      bad['binding_maps'][id]['after']['pubspec.yaml'] = 'a' * 64;
+      seal(bad);
+      expect(
+          () => validateVisualStage(bad),
+          throwsA(isA<StateError>().having((e) => e.message, 'message',
+              'Visual presentation: visible catalog count manifest')),
+          reason: id);
+    }
+  });
+
   test('one maintenance record authorizes exactly its synthetic successor', () {
     const task = 'SYNTHETIC-MAINTENANCE';
     const id = 'physical-events';
