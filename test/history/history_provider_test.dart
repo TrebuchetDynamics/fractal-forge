@@ -138,6 +138,40 @@ void main() {
       expect(provider.canReplayBack(controller), isFalse);
     });
 
+    testWidgets('Edit supersedes pending wall replay without a stale debounce',
+        (tester) async {
+      final provider = HistoryProvider(store: await HistoryStore.create());
+      final registry = ModuleRegistry();
+      final controller = FractalController(registry);
+      addTearDown(provider.dispose);
+      addTearDown(controller.dispose);
+      provider.recordLocation(
+        moduleId: 'number_wall',
+        view: _view(1),
+        params: const {'prime': '7', 'rows': 4, 'columns': 16},
+        immediate: true,
+      );
+      controller.selectModule(registry.byId('mandelbulb'), animate: false);
+      controller.addListener(() => _recordController(provider, controller));
+      _recordController(provider, controller);
+      await tester.pump(const Duration(milliseconds: 501));
+      final start = controller.params;
+      final replay = provider.replayBack(controller);
+      expect(controller.numberWallPending, isTrue);
+      provider.startEdit(controller);
+      await tester.pump(const Duration(milliseconds: 610));
+      expect(await replay, isFalse);
+      expect(controller.module.id, 'mandelbulb');
+      expect(controller.params, isNot(start));
+      expect(provider.historyCount, 3);
+      expect(provider.currentEntry!.params, controller.params);
+      expect(await provider.replayBack(controller), isTrue);
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(controller.module.id, 'mandelbulb');
+      expect(controller.params, start);
+      expect(provider.currentPosition, 2);
+    });
+
     for (final interruption in ['reject', 'error', 'change', 'clear']) {
       testWidgets('interrupted Edit replay waits for acceptance: $interruption',
           (tester) async {

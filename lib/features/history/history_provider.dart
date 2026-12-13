@@ -90,13 +90,13 @@ class HistoryProvider extends ChangeNotifier {
       immediate: true,
     );
     controller.randomizeParams();
+    // Flush synchronous notifications before taking ownership. A preset is
+    // already the endpoint; cancelling a pending Number Wall replay merely
+    // repeats the baseline and must not leave a timer that stops this Edit.
+    _flushPendingRecord();
     final animation = controller.paramAnimation;
     if (animation != null && controller.isAnimatingParams) {
       _edit = (controller: controller, animation: animation);
-    } else {
-      // A preset-only Edit notifies synchronously. Commit that endpoint now;
-      // an unchanged randomization has no pending record.
-      _flushPendingRecord();
     }
   }
 

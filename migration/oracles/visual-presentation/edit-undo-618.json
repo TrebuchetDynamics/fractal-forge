@@ -4791,7 +4791,7 @@
         "lib/features/fourier/widgets/fourier_settings_sheet.dart": "c42d3a09d781610e15933164f730779d4d4ad0dc0bca4c95f30ed40de2fe6a68",
         "lib/features/fourier/widgets/fourier_spectrum_view.dart": "5322bb587f32ac91538aedd7675ff8ca01786aba0ffa73851062f7077735adc9",
         "lib/features/history/history_favorites.dart": "ca03fcdec63a3d2ce588cc8ac87f9337c409e881599d6134cecd6fee4a3adc16",
-        "lib/features/history/history_provider.dart": "85629ea630f961c8bdf02e0074b9c099248df265cfb9a591b2f49f5294ee032d",
+        "lib/features/history/history_provider.dart": "bb7734b1ec6a54cd7bce7a6fc6dc90606a8bffeaabe4866da83d7b43a5541ba4",
         "lib/features/history/history_replay.dart": "fd458a8d1e77c531a2709eb60c19f5296a87dd4c621ada1383b8a4e432e43a84",
         "lib/features/history/history_window.dart": "d6b86d6dc36861b0a347ed6ce7b8661532999cd7f129c18bd7dd5c5590cb3750",
         "lib/features/looper/looper_camera_sampler.dart": "b06e54f78d87f888deb71bf9d7b48b7efef641e19e07625c9e57c7d4e472fc3c",
@@ -10558,7 +10558,7 @@
       }
     }
   },
-  "candidate_identity": "ce7e34274ebce0bb8159ef0825b763913405f09556f54624f9c4338cc42077cd",
+  "candidate_identity": "cc50fa93328261f561de178f4b6412cd54497f7b4858b84df06465cdee1e7f0b",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},
