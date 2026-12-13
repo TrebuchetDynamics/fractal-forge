@@ -29,7 +29,7 @@ const _mandelbrotPaletteDeltaHash =
 const startHerePaletteTask = 'VISUAL-RICHNESS-START-HERE-PALETTE-586';
 // Pin just the approved palette and replay leaves; retain all original fixtures.
 const _startHerePaletteDeltaHash =
-    '8fd7018fe76ac30d72c547c66e44c35fabc59e6cfcc3bb61110938126666006a';
+    '92e426e664329d46c8b89fceb210494a5820933daebb41f8a18bbd5ef374c302';
 const shaderCacheRecoveryTask = 'SHADER-CACHE-RECOVERY-01';
 const viewerExportStateTask = 'VIEWER-EXPORT-STATE-01';
 const presetBatchExportTask = 'PRESET-BATCH-EXPORT-26';

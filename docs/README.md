@@ -15,6 +15,23 @@ The documentation tree is organized by responsibility:
 - `opensource_audits/` — harvested formula/audit packs.
 - `superpowers/` — pipeline plans and specs.
 
+## Catalog and rendering
+
+The [module registry](../lib/core/modules/module_registry.dart) contains 1106 production fractals. [Explore](../lib/features/catalog/data/catalog_repository.dart) hides 14 legacy copies, leaving 1,092 visible fractal entries. These counts exclude diagnostic modules, standalone visualizations, image effects and presets. The [catalog checks](../test/modules/readme_catalog_claims_test.dart) compare the published counts with the registry and Explore filters.
+
+Trace the [Julia module](../lib/core/modules/fractals/julia_module.dart) to its [GLSL shader](../shaders/escape_time_family/core/julia_gpu.frag). For GPU previews, native CPU precision and export support, see the [rendering interface](engineering/spec.md#rendering-interface), [backend matrix](engineering/rendering/renderer_backend_matrix.md) and [formula coverage](engineering/rendering/formula_coverage_limitation.md).
+
+## Math tools
+
+- [Number Walls and modular windows](engineering/spec.md#number-walls-and-modular-windows) — sequence input, prime validation, exact calculations and display.
+- [Gaussian prime walks](../PRD.md#gaussian-moat-walking-visualization) — reachability on a bounded map and platform checks.
+- [Fibonacci prime-degree Julia](../research/fibonacci-prime-degree-julia.md) — fixed-seed slice, finite iteration budget and [verification plan](engineering/test-plan.md#fibonacci-prime-degree-julia-verification).
+- [Fourier View and Fractal Uncertainty Lab](research/fractal-uncertainty-and-fourier-mode.md) — image spectra and the limits of finite-mask experiments.
+
+## Development priorities and verification
+
+Follow the [current priorities](../PRD.md#quality-first-planning-priority) for viewer navigation, defaults, controls and exports. The [cross-platform test plan](engineering/test-plan.md#accepted-cross-platform-release-journey) covers browsing, editing, inspecting formulas and comparing a PNG with the displayed view on Android, web and Linux. Check the [release contract](../PRD.md#active-release-contract) and [release records](engineering/release/) for published builds.
+
 ## Queues and history
 
 - **GitHub Issues / Orbi is the only execution queue and delivery path.** Use [repository issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) for scope, decisions, and acceptance. Orbi delivers each issue through its task branch and PR.

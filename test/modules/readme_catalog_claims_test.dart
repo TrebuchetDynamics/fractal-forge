@@ -3,20 +3,20 @@ import 'dart:io';
 
 import 'package:flutter_fractals/core/modules/common_params.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_filter.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:yaml/yaml.dart';
 
-/// Anchors the public copy in README.md (and the store listing) to the code.
-///
-/// If these fail, the registry or palette set changed size: update the
-/// numbers in README.md and docs/store_listing/ together with this test.
+/// The README counts visible fractals. Store copy counts the full registry.
 void main() {
   test('public production fractal counts match the registry', () {
-    final modules = ModuleRegistry().modules;
+    final registry = ModuleRegistry();
+    final modules = registry.modules;
     final diagnostics = modules
         .where((m) => m.shaderAsset.startsWith('shaders/diagnostic/'))
         .length;
-    final production = modules
+    final productionModules = modules
         .where((m) =>
             !m.shaderAsset.startsWith('shaders/diagnostic/') &&
             // Standalone visualizations and image effects are not fractals.
@@ -26,22 +26,45 @@ void main() {
               'tesseract',
               'feedback_loop',
             }.contains(m.id))
-        .length;
+        .toList();
+    final production = productionModules.length;
 
     expect(production, 1106,
         reason: 'Update the public count when adding a production fractal');
-    expect(diagnostics, 7,
-        reason: 'README.md says debug/test builds add 7 diagnostic modules');
+    expect(diagnostics, 7);
 
     final pubspec =
         loadYaml(File('pubspec.yaml').readAsStringSync()) as YamlMap;
     expect(pubspec['description'], contains('$production'),
         reason: 'pubspec description has a stale catalog count');
 
-    expect(
-      File('README.md').readAsStringSync(),
-      contains('$production production fractals'),
-    );
+    final productionIds = productionModules.map((m) => m.id).toSet();
+    final visible = CatalogRepository.fromRegistry(registry)
+        .exploreEntries
+        .where((entry) => productionIds.contains(entry.module.id))
+        .toList();
+    final docs = File('docs/README.md').readAsStringSync().replaceAll(',', '');
+    expect(docs, contains('$production production fractals'));
+    expect(docs, contains('${production - visible.length} legacy copies'));
+    expect(docs, contains('${visible.length} visible fractal entries'));
+
+    final readme = File('README.md').readAsStringSync();
+    expect(readme.replaceAll(',', ''),
+        contains('${visible.length} fractal entries'));
+    final counts = CatalogFilter.countCategories(visible);
+    var remaining = visible.length;
+    for (final family in [
+      'Complex dynamics',
+      'Maps, flows and attractors',
+      'IFS and geometric constructions',
+      'Cellular automata and growth',
+    ]) {
+      expect(readme, contains('$family (${counts[family]})'));
+      remaining -= counts[family]!;
+    }
+    expect(readme,
+        contains('Other families and unclassified entries ($remaining)'));
+
     expect(
       File('web/landing.html').readAsStringSync(),
       contains('<strong>$production</strong>'),
@@ -94,8 +117,9 @@ void main() {
   });
 
   test('README color scheme count is backed by the palette set', () {
-    expect(CommonFractalParams.paletteCount, greaterThanOrEqualTo(60),
-        reason: 'README.md advertises 60+ color schemes');
+    expect(CommonFractalParams.paletteCount, greaterThanOrEqualTo(60));
+    expect(File('README.md').readAsStringSync(),
+        contains('${CommonFractalParams.paletteCount} color schemes'));
   });
 
   test('public copy does not advertise undeclared device capabilities', () {
@@ -104,10 +128,8 @@ void main() {
     // experiments" reached thirteen locales and the published privacy policy
     // for an app that has never requested camera access.
     //
-    // Scope is deliberately store and legal surfaces only. README.md says
-    // "camera angles" about the fractal viewport, which is legitimate
-    // developer copy; a user reading a store listing cannot tell the two
-    // apart, which is exactly why the listing must not say it.
+    // Scope this to store and legal copy. The README's camera looper
+    // moves the fractal viewport and does not access a device camera.
     final manifest =
         File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
     final declared = RegExp(r'android:name="android\.permission\.([A-Z_]+)"')
