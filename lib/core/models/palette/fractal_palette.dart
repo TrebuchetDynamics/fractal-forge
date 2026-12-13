@@ -2,6 +2,8 @@ import 'dart:convert';
 
 import 'package:flutter/material.dart';
 
+import 'palette_color_difference.dart';
+
 const int maxFractalPaletteStops = 8;
 
 const List<FractalColorStop> fallbackFractalPaletteStops = [
@@ -91,6 +93,20 @@ double _clampPaletteStopPosition(double position) {
   return position.clamp(0.0, 1.0).toDouble();
 }
 
+/// Samples sorted, normalized stops with the renderer's sRGB interpolation.
+Color sampleFractalPalette(List<FractalColorStop> stops, double t) {
+  for (var i = 1; i < stops.length; i++) {
+    final next = stops[i];
+    if (t <= next.position) {
+      final previous = stops[i - 1];
+      final span = next.position - previous.position;
+      final localT = span <= 0 ? 0.0 : (t - previous.position) / span;
+      return Color.lerp(previous.color, next.color, localT)!;
+    }
+  }
+  return stops.last.color;
+}
+
 @immutable
 class FractalColorStop {
   final double position; // 0..1
@@ -131,6 +147,25 @@ class FractalPalette {
   final String name;
   final List<FractalColorStop> stops;
   final bool isBuiltIn;
+
+  /// Whether the authored wrap is no more visible than the largest internal
+  /// ΔE00 step, based on 256 equally spaced samples including both endpoints.
+  /// Derived from stops on first use; this is not stored in palette JSON.
+  late final bool isCyclic = _auditCycle();
+
+  bool _auditCycle() {
+    final normalized = normalizeFractalPaletteStops(stops);
+    final first = srgbToLab(sampleFractalPalette(normalized, 0));
+    final last = srgbToLab(sampleFractalPalette(normalized, 1));
+    final wrap = deltaE2000(last, first);
+    var previous = first;
+    for (var i = 1; i <= 255; i++) {
+      final next = srgbToLab(sampleFractalPalette(normalized, i / 255));
+      if (deltaE2000(previous, next) >= wrap) return true;
+      previous = next;
+    }
+    return false;
+  }
 
   FractalPalette({
     required this.id,

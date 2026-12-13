@@ -290,6 +290,14 @@ void main() {
       expect(tokenResult.filteredEntries.single.catalogId, 'core.levy_c_curve');
     });
 
+    test('Unclassified follows even a selected family with no matches', () {
+      const counts = {'B': 5, 'Unclassified': 10, 'A': 5, 'C': 9};
+      expect(CatalogFilter.sortCategories(counts),
+          ['C', 'A', 'B', 'Unclassified']);
+      expect(CatalogFilter.sortCategories(counts, selectedCategory: 'D'),
+          ['C', 'A', 'B', 'D', 'Unclassified']);
+    });
+
     test('selecting a category does not change the category order', () {
       const counts = {'B': 5, 'A': 5, 'C': 9, 'D': 1};
       final unselected = CatalogFilter.sortCategories(counts);

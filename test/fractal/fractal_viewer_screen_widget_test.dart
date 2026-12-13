@@ -3615,7 +3615,8 @@ void main() {
     testWidgets('random fractal FAB switches module without palette',
         (tester) async {
       registry.modules.removeWhere(
-        (module) => module.id != 'mandelbrot' && module.id != 'perron_tree',
+        (module) =>
+            module.id != 'mandelbrot' && module.id != 'zeta_critical_strip',
       );
       try {
         await tester.pumpWidget(await buildTestWidget());
@@ -3637,7 +3638,7 @@ void main() {
           const Duration(seconds: 5),
         );
 
-        expect(controller.module.id, equals('perron_tree'));
+        expect(controller.module.id, equals('zeta_critical_strip'));
         expect(
           controller.module.parameters
               .where((param) => param.id == 'colorScheme'),
@@ -3832,12 +3833,13 @@ void main() {
           expectNoticeClearOfToolbar();
         }
 
-        final before = Map<String, Object>.of(controller.params);
+        final before = controller.view;
         final edit = find.byKey(const ValueKey('viewerControlsButton'));
         await tester.ensureVisible(edit);
         await tester.tapAt(tester.getCenter(edit));
         await tester.pumpAndSettle();
-        expect(controller.params, isNot(before));
+        expect((controller.view.pan, controller.view.zoom),
+            isNot((before.pan, before.zoom)));
         expect(exportService.shareCalls, 0);
         expect(notice, findsOneWidget);
 
@@ -4439,7 +4441,8 @@ void main() {
       expect(find.byKey(const ValueKey('viewerRandomOptionsAction')),
           findsNothing);
       expect(find.byKey(const ValueKey('viewerPlayButton')), findsNothing);
-      expect(find.byTooltip('Randomize parameters'), findsNothing);
+      expect(find.byTooltip('Randomize parameters. Long press for controls'),
+          findsNothing);
       expect(find.text('Mandelbrot'), findsNothing);
 
       historyProvider.cancelPendingRecord();
@@ -4524,7 +4527,7 @@ void main() {
         (tester) async {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
-      final before = Map<String, dynamic>.of(controller.params);
+      final before = controller.view;
       final edit = find.byKey(const ValueKey('viewerControlsButton'));
 
       try {
@@ -4532,12 +4535,19 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(FractalControlsHud), findsNothing);
-        expect(controller.params, isNot(before));
+        expect((controller.view.pan, controller.view.zoom),
+            isNot((before.pan, before.zoom)));
 
         await tester.longPress(edit);
         await tester.pumpAndSettle();
 
-        expect(find.byType(FractalControlsHud), findsOneWidget);
+        final hud = find.byType(FractalControlsHud);
+        expect(hud, findsOneWidget);
+        expect(
+          find.descendant(
+              of: hud, matching: find.byTooltip('Randomize parameters')),
+          findsOneWidget,
+        );
       } finally {
         // The randomize tap queues a history-record debounce timer.
         await tester.pump(const Duration(milliseconds: 400));

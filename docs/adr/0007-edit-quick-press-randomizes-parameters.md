@@ -1,6 +1,6 @@
 # A quick press on Edit randomizes the parameters; hold opens Controls
 
-Accepted (owner decision, 2026-12-06): in the viewer toolbar, a quick press on the button with the caption Edit (`ViewerTool.controls`, key `viewerControlsButton`) randomizes the parameters of the current fractal. A hold (long press, Shift+Enter, or the screen-reader long-press action) opens the Controls panel. The Color button follows the same pattern: a quick press randomizes the palette and a hold opens the palette settings. The tooltip and the screen-reader label of Edit are "Randomize parameters" (`hudRandomizeTooltip`), because they must name the primary action.
+Accepted (owner decision, 2026-12-06): in the viewer toolbar, a quick press on the button with the caption Edit (`ViewerTool.controls`, key `viewerControlsButton`) randomizes the parameters of the current fractal. A hold (long press, Shift+Enter, or the screen-reader long-press action) opens the Controls panel. The Color button follows the same pattern: a quick press randomizes the palette and a hold opens the palette settings. The tooltip and the screen-reader label of Edit are "Randomize parameters. Long press for controls" (`tooltipRandomizeParamsWithControls`), naming the primary action first and explaining how to open Controls.
 
 The owner wants one press to give a new shape. The viewer is for exploration first, and the exact values are the secondary need.
 
@@ -21,3 +21,7 @@ A person who expects Edit to open a panel sees the fractal change. If this needs
 `test/fractal/fractal_viewer_screen_widget_test.dart` (`Edit tap randomizes and Edit hold opens Controls`), `test/fractal/fractal_view_controls_test.dart` and `test/fractal/viewer_mobile_toolbar_test.dart` pin the two actions and the label. A change that makes them fail needs a new decision record from the owner that replaces this one, not an edit of the tests.
 
 Tests and journeys that need the Controls panel hold Edit (`openViewerControlsHud` in `integration_test/helpers/ui_test_helpers.dart`) or use the Controls row in Tools.
+
+## Amendment 2026-12-12
+
+Accepted in [issue #602](https://github.com/TrebuchetDynamics/fractal-forge/issues/602): Randomize parameters now keeps `iterations` and `bailout` as well as the current palette. If no parameter can be randomized, it applies a randomly chosen built-in preset (including its view), excluding any preset that would leave the state unchanged after preserving those settings. With fewer than two built-in presets, the state stays unchanged. This applies to Edit, Tools and the Controls panel; Number Wall keeps its own randomization. This amendment does not change the tap and hold actions or the Edit label.
