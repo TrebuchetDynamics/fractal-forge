@@ -4441,7 +4441,8 @@ void main() {
       expect(find.byKey(const ValueKey('viewerRandomOptionsAction')),
           findsNothing);
       expect(find.byKey(const ValueKey('viewerPlayButton')), findsNothing);
-      expect(find.byTooltip('Randomize parameters'), findsNothing);
+      expect(find.byTooltip('Randomize parameters. Long press for controls'),
+          findsNothing);
       expect(find.text('Mandelbrot'), findsNothing);
 
       historyProvider.cancelPendingRecord();
@@ -4540,7 +4541,13 @@ void main() {
         await tester.longPress(edit);
         await tester.pumpAndSettle();
 
-        expect(find.byType(FractalControlsHud), findsOneWidget);
+        final hud = find.byType(FractalControlsHud);
+        expect(hud, findsOneWidget);
+        expect(
+          find.descendant(
+              of: hud, matching: find.byTooltip('Randomize parameters')),
+          findsOneWidget,
+        );
       } finally {
         // The randomize tap queues a history-record debounce timer.
         await tester.pump(const Duration(milliseconds: 400));

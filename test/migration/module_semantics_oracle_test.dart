@@ -108,8 +108,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   expect(selfBinding['before'], expectedBindings[self], reason: self);
   expectedBindings[self] = selfBinding['after'] as String;
   // The Edit randomization transition merged on top of the Mandelbrot
-  // perturbation route, so it composes last.
+  // perturbation route, so it composes next.
   applyTransition(edit['source_bindings'] as Map);
+  // The Edit tooltip label change follows every earlier Edit stage.
+  final editTooltip = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-604.json')
+      .readAsStringSync()) as Map;
+  expect(editTooltip.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(editTooltip);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
