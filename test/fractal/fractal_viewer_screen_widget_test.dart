@@ -3620,7 +3620,8 @@ void main() {
     testWidgets('random fractal FAB switches module without palette',
         (tester) async {
       registry.modules.removeWhere(
-        (module) => module.id != 'mandelbrot' && module.id != 'perron_tree',
+        (module) =>
+            module.id != 'mandelbrot' && module.id != 'zeta_critical_strip',
       );
       try {
         await tester.pumpWidget(await buildTestWidget());
@@ -3642,7 +3643,7 @@ void main() {
           const Duration(seconds: 5),
         );
 
-        expect(controller.module.id, equals('perron_tree'));
+        expect(controller.module.id, equals('zeta_critical_strip'));
         expect(
           controller.module.parameters
               .where((param) => param.id == 'colorScheme'),
@@ -3875,7 +3876,9 @@ void main() {
         addTearDown(
             tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
         service = _ScreenSizeExportService();
-        await tester.pumpWidget(await buildTestWidget(exportService: service));
+        await tester.pumpWidget(
+          await buildTestWidget(exportService: service, theme: AppTheme.dark),
+        );
         await tester.pumpAndSettle();
         return AppLocalizations.of(tester.element(save))!;
       }
@@ -3905,7 +3908,17 @@ void main() {
       testWidgets('has a localized close action without sharing', (tester) async {
         final l10n = await openViewer(tester);
         await saveImage(tester);
-        await tester.tap(find.byTooltip(l10n.actionClose));
+        final close = find.byTooltip(l10n.actionClose);
+        final icon = tester.element(
+            find.descendant(of: close, matching: find.byIcon(Icons.close)));
+        final foreground = IconTheme.of(icon).color!;
+        final background = SnackBarTheme.of(icon).backgroundColor!;
+        expect(
+          (foreground.computeLuminance() + 0.05) /
+              (background.computeLuminance() + 0.05),
+          greaterThanOrEqualTo(3),
+        );
+        await tester.tap(close);
         await tester.pumpAndSettle();
         expect(find.text(l10n.exportSaved), findsNothing);
         expect(service.shareCalls, 0);
@@ -3952,6 +3965,19 @@ void main() {
         });
       }
 
+      testWidgets('clears when navigating to the Gaussian walk', (tester) async {
+        controller.selectModule(registry.byId('gaussian_prime_lattice'),
+            animate: false);
+        final l10n = await openViewer(tester);
+        await saveImage(tester);
+        expect(find.text(l10n.exportSaved), findsOneWidget);
+        await tester.tap(find.text(l10n.gaussianWalk));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('gaussianMoatPlot')), findsOneWidget);
+        expect(find.text(l10n.exportSaved), findsNothing);
+        expect(service.shareCalls, 0);
+      });
+
       for (final change in ['a module switch', 'an effect edit']) {
         testWidgets('ignores an old save after $change', (tester) async {
           final l10n = await openViewer(tester);
@@ -3972,6 +3998,34 @@ void main() {
           expect(service.shareCalls, 0);
         });
       }
+    });
+
+    testWidgets('Langton ant export success also clears on Controls',
+        (tester) async {
+      controller.selectModule(registry.byId('langton_ant'), animate: false);
+      final service = _LooperExportService();
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      final save = find.byKey(const ValueKey('viewerSaveShareButton'));
+      final l10n = AppLocalizations.of(tester.element(save))!;
+      final computing = find.text(l10n.langtonAntComputing);
+      for (var i = 0; i < 300 && computing.evaluate().isNotEmpty; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)));
+        await tester.pump(const Duration(milliseconds: 1));
+      }
+      expect(computing, findsNothing);
+      await tester.longPress(save);
+      await tester.pumpAndSettle();
+      await tapVisibleAction(tester, 'viewerOpenExportAction');
+      await tester.pumpAndSettle();
+      expect(service.saveCalls, 1);
+      expect(find.text(l10n.exportSaved), findsOneWidget);
+      final controls = find.byKey(const ValueKey('viewerControlsButton'));
+      expect(controls.hitTestable(), findsOneWidget);
+      await tester.longPress(controls);
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.exportSaved), findsNothing);
     });
 
     testWidgets('quick save reports a share failure after leaving the viewer',

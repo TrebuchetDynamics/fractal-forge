@@ -543,21 +543,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         await _exportService.saveExportResult(result);
         if (share) await _exportService.shareExportResult(result);
         if (!mounted || noticeRevision != _noticeRevision) return;
-        if (shareCaption != null) {
-          _showExportCompletionSnackBar(
-            context,
-            l10n,
-            ViewerExportFeedback(result: result, usedFallback: false),
-            shareCaption: shareCaption,
-          );
-        } else {
-          messenger.showSnackBar(appFeedbackSnackBar(
-            message: result.galleryCopyFailed
-                ? l10n.exportSavedAppFolderOnly
-                : l10n.exportSaved,
-            success: true,
-          ));
-        }
+        _showExportCompletionSnackBar(
+          context,
+          l10n,
+          ViewerExportFeedback(result: result, usedFallback: false),
+          shareCaption: shareCaption,
+        );
       });
     } on ExportCancelledException {
       _log.info('export', 'Langton ant export cancelled');
@@ -839,6 +830,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final notice = noticeMessenger.showSnackBar(
       SnackBar(
         showCloseIcon: !feedback.shareFailed,
+        closeIconColor: SnackBarTheme.of(context).contentTextStyle?.color,
         action: shareCaption == null
             ? null
             : SnackBarAction(

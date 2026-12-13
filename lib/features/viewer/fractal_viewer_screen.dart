@@ -2692,7 +2692,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   Positioned.fill(
                       child: GaussianMoatMap(
                     boundaryKey: _fractalKeyA,
-                    onExplore: () => setState(() => _gaussianWalk = false),
+                    onExplore: () {
+                      _retireExportNotice();
+                      setState(() => _gaussianWalk = false);
+                    },
                     onExport: () => _openExport(context),
                     onQuaternionExport: (capture) =>
                         _exportQuaternion(context, capture),
@@ -2991,6 +2994,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         style: FilledButton.styleFrom(
                             minimumSize: const Size(48, 48)),
                         onPressed: () {
+                          _retireExportNotice();
                           if (_fourierEnabled) _toggleFourier();
                           _autoExploreService?.stop();
                           setState(() {
