@@ -329,6 +329,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == langtonAntPlaybackTask ||
           s['task'] == offsetDefaultViewsTask ||
           s['task'] == focalZoomClampTask ||
+          s['task'] == rotationLockFlingTask ||
           s['task'] == catalogStartHereTask ||
           s['task'] == catalogDefaultFramingTask ||
           s['task'] == mandelboxFramingTask ||

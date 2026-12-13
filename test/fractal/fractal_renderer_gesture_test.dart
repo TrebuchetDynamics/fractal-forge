@@ -126,6 +126,112 @@ void main() {
     });
   }
 
+  testWidgets(
+      'locked Mandelbulb keeps rotation through drag, release and momentum',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    await settings.setDragSensitivity(1);
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.selectModule(registry.byId('mandelbulb'), animate: false);
+    controller.updateView(controller.view.copyWith(
+      pan: Vector2.zero(),
+      rotation: Vector3.zero(),
+      zoom: 10,
+    ));
+    controller.setRotationLocked(true);
+    var ends = 0;
+    await tester.pumpWidget(buildTestWidget(controller,
+        settings: settings, onUserInteractionEnd: () => ends++));
+    await tester.pumpAndSettle();
+    final start = controller.view.rotation.clone();
+    final center = tester.getCenter(find.byType(FractalRenderer));
+    final gesture = await tester.startGesture(center);
+    for (var i = 1; i <= 4; i++) {
+      await gesture.moveBy(const Offset(25, 0),
+          timeStamp: Duration(milliseconds: i * 20));
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    final beforeRelease = controller.view.rotation.clone();
+    await gesture.up(timeStamp: const Duration(milliseconds: 80));
+    await tester.pump();
+    final onRelease = controller.view.rotation.clone();
+    await tester.pump(const Duration(milliseconds: 100));
+    final afterMomentum = controller.view.rotation.clone();
+    await tester.pumpAndSettle();
+    final settled = controller.view.rotation.clone();
+    for (final rotation in [beforeRelease, onRelease, afterMomentum, settled]) {
+      expect((rotation - start).length, lessThan(1e-12));
+    }
+    expect(ends, 1);
+  });
+
+  testWidgets('activating rotation lock during a 3D fling freezes the angle',
+      (tester) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.selectModule(registry.byId('mandelbulb'), animate: false);
+    controller.updateView(controller.view.copyWith(
+      pan: Vector2.zero(),
+      rotation: Vector3.zero(),
+      zoom: 10,
+    ));
+    var ends = 0;
+    await tester.pumpWidget(
+        buildTestWidget(controller, onUserInteractionEnd: () => ends++));
+    await tester.pumpAndSettle();
+    final start = controller.view.rotation.clone();
+    final center = tester.getCenter(find.byType(FractalRenderer));
+    final gesture = await tester.startGesture(center);
+    for (var i = 1; i <= 4; i++) {
+      await gesture.moveBy(const Offset(25, 0),
+          timeStamp: Duration(milliseconds: i * 20));
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    await gesture.up(timeStamp: const Duration(milliseconds: 80));
+    await tester.pump();
+    expect(ends, 0);
+    await tester.pump(const Duration(milliseconds: 32));
+    final lockedAt = controller.view.rotation.clone();
+    expect((lockedAt - start).length, greaterThan(0.01));
+    controller.setRotationLocked(true);
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(ends, 1);
+    await tester.pump(const Duration(milliseconds: 100));
+    expect((controller.view.rotation - lockedAt).length, lessThan(1e-12));
+    await tester.pump(const Duration(seconds: 2));
+    expect((controller.view.rotation - lockedAt).length, lessThan(1e-12));
+    expect(ends, 1);
+  });
+
+  testWidgets('rotation lock keeps 2D Mandelbrot pan drag and fling',
+      (tester) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.setRotationLocked(true);
+    await tester.pumpWidget(buildTestWidget(controller));
+    await tester.pumpAndSettle();
+    final start = controller.view.pan.clone();
+    final center = tester.getCenter(find.byType(FractalRenderer));
+    final gesture = await tester.startGesture(center);
+    for (var i = 1; i <= 4; i++) {
+      await gesture.moveBy(const Offset(25, 0),
+          timeStamp: Duration(milliseconds: i * 20));
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    final release = controller.view.pan.clone();
+    expect((release - start).length, greaterThan(0.01));
+    await gesture.up(timeStamp: const Duration(milliseconds: 80));
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 100));
+    expect((controller.view.pan - release).x.abs(), greaterThan(0.01));
+  });
+
   testWidgets('FractalRenderer drag updates pan; pinch updates zoom',
       (tester) async {
     TestWidgetsFlutterBinding.ensureInitialized();

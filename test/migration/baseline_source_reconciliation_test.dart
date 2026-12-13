@@ -233,6 +233,7 @@ void main() {
       epicyclesTask,
       tesseractTask,
       feedbackLoopTask,
+      rotationLockFlingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

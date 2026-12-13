@@ -260,6 +260,28 @@ void main() {
         .singleWhere((policy) => policy.task == _performanceStageTask));
   });
 
+  test('rotation lock fling successor corrects only the locked 3D handoff',
+      () {
+    final stages = _orderedVisualStages;
+    final stage = stages.last;
+    expect(stage['task'], rotationLockFlingTask);
+    expect(stages[stages.length - 2]['task'], 'VISIBLE-CATALOG-COUNT-634');
+    expect(stage['compiled_artifacts'], isEmpty);
+    final deltas =
+        (stage['semantic_deltas'] as Map)['physical-events'] as List;
+    expect(
+        deltas.map((delta) => delta['path']),
+        unorderedEquals([
+          '/scenarios/20/expected/3/state/view/rotation/0',
+          '/scenarios/20/expected/3/state/view/rotation/1',
+          '/scenarios/20/expected/4/state/view/rotation/0',
+          '/scenarios/20/expected/4/state/view/rotation/1',
+        ]));
+    for (final delta in deltas.cast<Map>()) {
+      expect(delta['after'], 0.0);
+    }
+  });
+
   test('visible catalog count rejects a resealed manifest change', () {
     final stage = stageFor('VISIBLE-CATALOG-COUNT-634');
     final maps = stage['binding_maps'] as Map;

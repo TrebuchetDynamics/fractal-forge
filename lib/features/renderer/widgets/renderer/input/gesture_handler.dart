@@ -203,6 +203,16 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     final view = controller.view;
     final module = controller.module;
 
+    // A lock activated mid-fling owns no further orbit. Stop before the next
+    // rotation write and let the existing completion path deliver the one end.
+    if (module.dimension == FractalDimension.threeD &&
+        controller.rotationLocked) {
+      _panVelocity = Offset.zero;
+      _panMomentumController.stop();
+      _completeGestureEndIfIdle();
+      return;
+    }
+
     // Integrate elapsed time, including the final tick at the animation limit.
     // The controller clears elapsed time before its completion notification.
     final elapsed = _panMomentumController.lastElapsedDuration ??
@@ -731,11 +741,17 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
         final vx = (newest.pos.dx - oldest.pos.dx) / dt * 16; // px/frame
         final vy = (newest.pos.dy - oldest.pos.dy) / dt * 16;
         _panVelocity = Offset(vx, vy);
+        // A locked 3D camera never starts an orbit fling; 2D pan still flings.
+        final lockedOrbit =
+            controller.module.dimension == FractalDimension.threeD &&
+                controller.rotationLocked;
         // Only fling if fast enough: 5 px/frame (equiv to 0.3 px/ms)
-        if (_panVelocity.distance > 5.0) {
+        if (_panVelocity.distance > 5.0 && !lockedOrbit) {
           _panMomentumElapsed = Duration.zero;
           _panMomentumController.duration = const Duration(seconds: 2);
           _panMomentumController.forward(from: 0);
+        } else if (lockedOrbit) {
+          _panVelocity = Offset.zero;
         }
       }
     }
