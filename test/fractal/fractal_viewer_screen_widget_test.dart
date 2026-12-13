@@ -3615,7 +3615,8 @@ void main() {
     testWidgets('random fractal FAB switches module without palette',
         (tester) async {
       registry.modules.removeWhere(
-        (module) => module.id != 'mandelbrot' && module.id != 'perron_tree',
+        (module) =>
+            module.id != 'mandelbrot' && module.id != 'zeta_critical_strip',
       );
       try {
         await tester.pumpWidget(await buildTestWidget());
@@ -3637,7 +3638,7 @@ void main() {
           const Duration(seconds: 5),
         );
 
-        expect(controller.module.id, equals('perron_tree'));
+        expect(controller.module.id, equals('zeta_critical_strip'));
         expect(
           controller.module.parameters
               .where((param) => param.id == 'colorScheme'),
@@ -4522,7 +4523,7 @@ void main() {
     });
 
     for (final prior in [true, false]) {
-      for (final elapsed in [160, 610, 1200]) {
+      for (final elapsed in [if (prior) 0, 160, 610, 1200]) {
         testWidgets('Undo toolbar Edit at ${elapsed}ms with prior=$prior',
             (tester) async {
           if (prior) {
@@ -4545,7 +4546,8 @@ void main() {
           await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
           await tester.pump(Duration(milliseconds: elapsed));
           final edited = controller.params;
-          expect(edited, isNot(start));
+          // With earlier history Undo is already enabled before frame one.
+          expect(edited, elapsed == 0 ? equals(start) : isNot(start));
           final undo =
               find.byKey(const ValueKey('viewerPreviousFractalButton'));
           expect(tester.widget<FloatingActionButtonWidget>(undo).onPressed,
@@ -4558,7 +4560,8 @@ void main() {
             expect(controller.params, start);
             expect(_cameraBytes(controller.view), camera);
             expect(historyProvider.currentPosition, count);
-            expect(historyProvider.historyCount, count + 1);
+            expect(historyProvider.historyCount,
+                elapsed == 0 ? count : count + 1);
             expect(historyProvider.history.last.params, edited);
           }
           await tester.pumpWidget(const SizedBox.shrink());

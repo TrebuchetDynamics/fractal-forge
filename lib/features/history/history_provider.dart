@@ -110,19 +110,26 @@ class HistoryProvider extends ChangeNotifier {
     }
   }
 
-  bool _hasChangedEdit(FractalController controller) =>
+  bool _ownsEdit(FractalController controller) =>
       identical(_edit?.controller, controller) &&
-      identical(_edit?.animation, controller.paramAnimation) &&
-      !haveSameHistoryParams(controller.params, _lastRecorded!.params);
+      identical(_edit?.animation, controller.paramAnimation);
 
   /// The viewer can undo a live Edit without a previous committed entry.
   bool canReplayBack(FractalController controller) =>
-      canGoBack || _hasChangedEdit(controller);
+      canGoBack ||
+      (_ownsEdit(controller) &&
+          !haveSameHistoryParams(controller.params, _lastRecorded!.params));
 
   /// Replays from the committed cursor; pending clicks never speculate a cursor.
   Future<bool> replayBack(FractalController controller,
       {bool Function()? shouldCommit}) {
-    if (_hasChangedEdit(controller)) {
+    if (_ownsEdit(controller)) {
+      // Undo can already be enabled by earlier history before frame one.
+      // Cancel the Edit without stepping past its start or adding a duplicate.
+      if (haveSameHistoryParams(controller.params, _lastRecorded!.params)) {
+        cancelEdit();
+        return Future.value(false);
+      }
       return _replay(currentEntry!, controller,
           favorite: false, shouldCommit: shouldCommit, interruptEdit: true);
     }
@@ -175,7 +182,7 @@ class HistoryProvider extends ChangeNotifier {
         // Branch only on acceptance. The frozen frame becomes Redo without
         // ever publishing it as a speculative cursor position.
         if (interruptEdit) {
-          _append(_pendingStart!);
+          _append(_withUniqueId(_pendingStart!));
           unawaited(_store.saveHistory(_history));
         }
         _pendingTarget = null;
@@ -332,13 +339,7 @@ class HistoryProvider extends ChangeNotifier {
       return null;
     }
 
-    // On web the Edit baseline and synchronous endpoint can share a clock
-    // tick. Replay selects by ID, so they must still be distinguishable.
-    var id = entry.visitedAt.microsecondsSinceEpoch;
-    while (_history.any((other) => other.id == entry.id)) {
-      entry = entry.copyWith(id: (++id).toString());
-    }
-
+    entry = _withUniqueId(entry);
     if (replace != null &&
         replace.moduleId == moduleId &&
         identical(currentEntry, replace) &&
@@ -350,6 +351,16 @@ class HistoryProvider extends ChangeNotifier {
     _lastRecorded = entry;
     unawaited(_store.saveHistory(_history));
     _notifyIfAlive();
+    return entry;
+  }
+
+  // A coarse browser clock can give the baseline and endpoint (including
+  // an interrupted frame) the same ID. Replay selects the cursor by ID.
+  HistoryEntry _withUniqueId(HistoryEntry entry) {
+    var id = entry.visitedAt.microsecondsSinceEpoch;
+    while (_history.any((other) => other.id == entry.id)) {
+      entry = entry.copyWith(id: (++id).toString());
+    }
     return entry;
   }
 
