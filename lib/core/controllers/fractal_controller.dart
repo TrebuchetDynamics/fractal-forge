@@ -523,7 +523,8 @@ class FractalController extends ChangeNotifier {
       _module = registry.byId('burning_ship');
       _applyPreset(preset.copyWith(
         moduleId: 'burning_ship',
-        params: {'power': power, ...preset.params},
+        // Retired degree modules keep their own missing-palette fallback.
+        params: {'power': power, 'colorScheme': 0, ...preset.params},
         view: burningShipDegreeView(preset.moduleId, preset.view),
       ));
       _applyKaleidoscopeModulePolicy(_module.id);
@@ -1118,12 +1119,13 @@ class FractalController extends ChangeNotifier {
   }
 
   Object _defaultForMissingParam(FractalParameter param) {
-    // New/reset presets supply an explicit scheme. Partial Mandelbrot replays
-    // use the previous opening scheme; the other 2D pilots keep their fallback.
-    if (param.id == 'colorScheme' && _curated2DPilotIds.contains(_module.id)) {
-      return _module.id == 'mandelbrot' ? 1 : 0;
-    }
-    return param.defaultValue;
+    // New/reset presets are explicit; partial replays keep the legacy palette.
+    if (param.id != 'colorScheme') return param.defaultValue;
+    return switch (_module.id) {
+      'mandelbrot' || 'burning_ship' => 1,
+      'newton_z3' => 0,
+      _ => param.defaultValue,
+    };
   }
 
   void _applyViewSnapshot(FractalViewState view) =>
@@ -1300,7 +1302,7 @@ class FractalController extends ChangeNotifier {
     targetModule ??= _module;
     cancelParamAnimation();
     if (burningShipDegrees[targetModule.id] case final power?) {
-      params = {'power': power, ...params};
+      params = {'power': power, 'colorScheme': 0, ...params};
       view = burningShipDegreeView(targetModule.id, view);
       targetModule = registry.byId('burning_ship');
     }

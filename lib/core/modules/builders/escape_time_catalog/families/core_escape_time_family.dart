@@ -150,7 +150,7 @@ final List<EscapeTimeConfig> _coreEscapeTimeFamilyCatalog = [
     defaultCenterX: -1.76,
     defaultCenterY: 0.015,
     defaultZoom: 12.0,
-    defaultColorScheme: 1,
+    defaultColorScheme: 19,
     // Preserve the original resolved Classic independently of the new default.
     classicPreset: catalogPreset(
       id: 'burning_ship-classic',
