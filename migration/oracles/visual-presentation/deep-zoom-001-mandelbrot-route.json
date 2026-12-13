@@ -116,7 +116,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -1518,7 +1518,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -2931,7 +2931,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -2971,7 +2971,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6ef652bfe6159ca71f27dc0eadd6541a7e15120b8f652818bc0383d7fa10d8ac"
+        "test/migration/support/visual_presentation_evolution.dart": "25ced7fdb8d5bcda9295699573463dce1c6332fc18de5cd39eaac8e9e9f406d4"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3256,7 +3256,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -4694,7 +4694,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -4877,7 +4877,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
-        "test/migration/support/visual_presentation_evolution.dart": "6ef652bfe6159ca71f27dc0eadd6541a7e15120b8f652818bc0383d7fa10d8ac"
+        "test/migration/support/visual_presentation_evolution.dart": "25ced7fdb8d5bcda9295699573463dce1c6332fc18de5cd39eaac8e9e9f406d4"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5339,7 +5339,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -5378,7 +5378,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6ef652bfe6159ca71f27dc0eadd6541a7e15120b8f652818bc0383d7fa10d8ac"
+        "test/migration/support/visual_presentation_evolution.dart": "25ced7fdb8d5bcda9295699573463dce1c6332fc18de5cd39eaac8e9e9f406d4"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5660,7 +5660,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -7073,7 +7073,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -7114,7 +7114,7 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6ef652bfe6159ca71f27dc0eadd6541a7e15120b8f652818bc0383d7fa10d8ac"
+        "test/migration/support/visual_presentation_evolution.dart": "25ced7fdb8d5bcda9295699573463dce1c6332fc18de5cd39eaac8e9e9f406d4"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7410,7 +7410,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -8040,7 +8040,7 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "6ef652bfe6159ca71f27dc0eadd6541a7e15120b8f652818bc0383d7fa10d8ac",
+        "test/migration/support/visual_presentation_evolution.dart": "25ced7fdb8d5bcda9295699573463dce1c6332fc18de5cd39eaac8e9e9f406d4",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -8918,7 +8918,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -10329,7 +10329,7 @@
         "lib/core/modules/fractals/ulam_spiral_module.dart": "e5ca3a4befa63f9f6c4d8bdfcd3710ef5663d9b7e44981011ff4168206b5811b",
         "lib/core/modules/fractals/zeta_critical_strip_module.dart": "ebfb88f8aa167d38236c59901044141a0569e16cef2ca35607fc13f56a2a3567",
         "lib/core/modules/life_like_rule.dart": "5289ee7fa2683372c6e2287fd80f618ca0b874679f4d965d43976432b4ab5ac3",
-        "lib/core/modules/mandelbrot_df2_module.dart": "6c7a6e788ec2e5950776c1b383a9eb5fe9531b40fc7b9e644f3e9ff8c5fa8be9",
+        "lib/core/modules/mandelbrot_df2_module.dart": "7df92eba068ef09fe49e346eed493787cac120a841a45551e5663a78f382aa2e",
         "lib/core/modules/module_registry.dart": "c037856f10ce579dfafa12c8ba6aab1892ee031fd5c6c65cb4d5632945bce0cf",
         "lib/core/modules/param_reader.dart": "d496a5c857f545671f2895faee46b80cf4620b2bd31815171cda28384fa9feeb",
         "lib/core/services/diagnostics/app_logger_service.dart": "a660ad91fd5dbf6660a7e4a732004188eb860fca49bc519af5fb3d6548e021ef",
@@ -10368,7 +10368,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6ef652bfe6159ca71f27dc0eadd6541a7e15120b8f652818bc0383d7fa10d8ac"
+        "test/migration/support/visual_presentation_evolution.dart": "25ced7fdb8d5bcda9295699573463dce1c6332fc18de5cd39eaac8e9e9f406d4"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -10536,10 +10536,10 @@
       }
     }
   },
-  "candidate_identity": "26050ce0c80dfd4365a622f1a9f6d086a4348b3b1184a6d58b49e2cb7de717aa",
+  "candidate_identity": "63fa60c237762bab0e1d9d3b8fc4adc670ce24d8f22d550be2562765d176262b",
   "compiled_artifacts": [],
   "module_semantics_test_binding": {
-    "after": "04779a19080bbc48d0636c52c16ac3257a6de9185351ef3ccf7823950ffe7ffb",
+    "after": "4ca8f8acee8b0fb35b245bac3ee6d1ea2757fa2c5ab3dab6eb0eda853e3b0f4a",
     "before": "c3e839abdde58f3d8b9a977c31b4684d5289e7944e5adad42f65194d00b6ffec"
   },
   "schema": 1,

@@ -6,6 +6,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/core/modules/mandelbrot_df2_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_shader_adapter.dart';
@@ -275,6 +276,38 @@ void main() {
       harness.dispose();
     }
   }, variant: TargetPlatformVariant({TargetPlatform.linux}));
+
+  test('Mandelbrot shader switch retains the anchored centre', () async {
+    expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+    final standard = ModuleRegistry().byId('mandelbrot');
+    final anchor = DeepPoint.parse('0.25', '0.5', bits: 128);
+    final view = standard.defaultPreset.view.copyWith(
+      deepAnchor: anchor,
+      pan: Vector2(0.05, 0.2),
+    );
+    const size = 32;
+    const center = (size * (size ~/ 2) + size ~/ 2) * 4;
+    Future<List<int>> pixel(FractalModule module, double zoom) async {
+      final rgba = await _draw(
+        module,
+        FractalRenderState(
+          view: view.copyWith(zoom: zoom),
+          params: const {'colorScheme': 50, 'iterations': 160, 'bailout': 4.0},
+          transparentBackground: false,
+        ),
+        size,
+      );
+      return rgba.sublist(center, center + 4);
+    }
+
+    final df2 = await pixel(buildMandelbrotDf2Module(standard), 9.9e9);
+    final perturbation = await pixel(
+      buildEscapeTimePerturbModule(standard),
+      1e10,
+    );
+    debugPrint('Mandelbrot anchored relief switch: $df2 → $perturbation');
+    expect(perturbation, orderedEquals(df2.map((c) => closeTo(c, 1))));
+  });
 
   testWidgets('viewer PNG export waits for the perturbation frame', (
     tester,
