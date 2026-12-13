@@ -2,21 +2,49 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_fractals/core/modules/common_params.dart';
+import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_filter.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:yaml/yaml.dart';
 
-/// Anchors the public copy in README.md (and the store listing) to the code.
-///
-/// If these fail, the registry or palette set changed size: update the
-/// numbers in README.md and docs/store_listing/ together with this test.
+// Only the explicit regeneration command in docs/README.md writes files.
+void _syncCounts(String path, int total, {Map<String, int> groups = const {}}) {
+  final file = File(path);
+  final original = file.readAsStringSync();
+  final format = NumberFormat.decimalPattern('en');
+  var updated = original;
+
+  void replaceCount(RegExp pattern, String replacement) {
+    expect(pattern.allMatches(updated), hasLength(1), reason: '$path: $pattern');
+    updated = updated.replaceFirst(pattern, replacement);
+  }
+
+  replaceCount(RegExp(r'[\d,]+ fractal entries'),
+      '${format.format(total)} fractal entries');
+  for (final group in groups.entries) {
+    final prefix = '| ${group.key} (';
+    replaceCount(RegExp('${RegExp.escape(prefix)}[0-9,]+'),
+        '$prefix${format.format(group.value)}');
+  }
+  if (updated == original) return;
+  if (const bool.fromEnvironment('UPDATE_CATALOG_COUNTS')) {
+    file.writeAsStringSync(updated);
+  } else {
+    fail('$path has stale counts. Regenerate them as described in docs/README.md.');
+  }
+}
+
 void main() {
   test('public production fractal counts match the registry', () {
-    final modules = ModuleRegistry().modules;
+    final registry = ModuleRegistry();
+    final modules = registry.modules;
     final diagnostics = modules
         .where((m) => m.shaderAsset.startsWith('shaders/diagnostic/'))
         .length;
-    final production = modules
+    final productionModules = modules
         .where((m) =>
             !m.shaderAsset.startsWith('shaders/diagnostic/') &&
             // Standalone visualizations and image effects are not fractals.
@@ -26,22 +54,50 @@ void main() {
               'tesseract',
               'feedback_loop',
             }.contains(m.id))
-        .length;
+        .toList();
+    final production = productionModules.length;
+
+    final productionIds = productionModules.map((m) => m.id).toSet();
+    final visible = CatalogRepository.fromRegistry(registry)
+        .exploreEntries
+        .where((entry) => productionIds.contains(entry.module.id))
+        .toList();
+
+    // A 3D or hypercomplex entry can also have a mathematical family.
+    // Group it here first so each visible entry contributes exactly once.
+    final planar = visible.where((entry) =>
+        entry.module.dimension != FractalDimension.threeD &&
+        !entry.module.shaderAsset.startsWith('shaders/3d_and_hypercomplex/'));
+    final counts = CatalogFilter.countCategories(planar);
+    final groups = {
+      '3D and hypercomplex': visible.length - planar.length,
+      for (final family in [
+        'Complex dynamics',
+        'Maps, flows and attractors',
+        'IFS and geometric constructions',
+        'Cellular automata and growth',
+        'Root finding',
+      ])
+        family: counts[family]!,
+    };
+    groups['Other'] = visible.length - groups.values.reduce((a, b) => a + b);
+
+    _syncCounts('README.md', visible.length, groups: groups);
+    _syncCounts('pubspec.yaml', visible.length);
+    final pubspec =
+        loadYaml(File('pubspec.yaml').readAsStringSync()) as YamlMap;
+    expect(pubspec['description'].toString().replaceAll(',', ''),
+        contains('${visible.length} fractal entries'));
 
     expect(production, 1106,
         reason: 'Update the public count when adding a production fractal');
-    expect(diagnostics, 7,
-        reason: 'README.md says debug/test builds add 7 diagnostic modules');
+    expect(diagnostics, 7);
 
-    final pubspec =
-        loadYaml(File('pubspec.yaml').readAsStringSync()) as YamlMap;
-    expect(pubspec['description'], contains('$production'),
-        reason: 'pubspec description has a stale catalog count');
+    final docs = File('docs/README.md').readAsStringSync().replaceAll(',', '');
+    expect(docs, contains('$production production fractals'));
+    expect(docs, contains('${production - visible.length} legacy copies'));
+    expect(docs, contains('${visible.length} visible fractal entries'));
 
-    expect(
-      File('README.md').readAsStringSync(),
-      contains('$production production fractals'),
-    );
     expect(
       File('web/landing.html').readAsStringSync(),
       contains('<strong>$production</strong>'),
@@ -94,8 +150,9 @@ void main() {
   });
 
   test('README color scheme count is backed by the palette set', () {
-    expect(CommonFractalParams.paletteCount, greaterThanOrEqualTo(60),
-        reason: 'README.md advertises 60+ color schemes');
+    expect(CommonFractalParams.paletteCount, greaterThanOrEqualTo(60));
+    expect(File('README.md').readAsStringSync(),
+        contains('${CommonFractalParams.paletteCount} color schemes'));
   });
 
   test('public copy does not advertise undeclared device capabilities', () {
@@ -104,10 +161,8 @@ void main() {
     // experiments" reached thirteen locales and the published privacy policy
     // for an app that has never requested camera access.
     //
-    // Scope is deliberately store and legal surfaces only. README.md says
-    // "camera angles" about the fractal viewport, which is legitimate
-    // developer copy; a user reading a store listing cannot tell the two
-    // apart, which is exactly why the listing must not say it.
+    // Scope this to store and legal copy. The README's camera looper
+    // moves the fractal viewport and does not access a device camera.
     final manifest =
         File('android/app/src/main/AndroidManifest.xml').readAsStringSync();
     final declared = RegExp(r'android:name="android\.permission\.([A-Z_]+)"')
