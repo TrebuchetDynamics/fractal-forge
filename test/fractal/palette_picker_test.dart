@@ -351,6 +351,27 @@ void main() {
       expect(firePreview.stops, [0.0, 0.35, 0.7, 1.0]);
     });
 
+    for (final (language, status) in [
+      ('en', 'Non-cyclic'),
+      ('es', 'No cíclica'),
+    ]) {
+      testWidgets('announces built-in cyclic status ($language)', (
+        tester,
+      ) async {
+        final semantics = tester.ensureSemantics();
+        controller.selectModule(
+          registry.byId('mandelbrot_tex'),
+          animate: false,
+        );
+        controller.updateParam('colorScheme', 0);
+        await openPicker(tester, locale: Locale(language));
+        final fire = tester.getSemantics(choice(0)).getSemanticsData();
+        semantics.dispose();
+        expect(fire.value, status);
+        expect(fire.flagsCollection.isSelected, Tristate.isTrue);
+      });
+    }
+
     testWidgets('marks exactly one palette as selected for screen readers',
         (tester) async {
       final handle = tester.ensureSemantics();
@@ -677,6 +698,15 @@ void main() {
           .map((d) => d.gradient)
           .whereType<LinearGradient>();
       expect(gradients, isEmpty);
+      expect(
+        tester
+            .widgetList<Semantics>(
+              find.descendant(of: row, matching: find.byType(Semantics)),
+            )
+            .where((node) => node.properties.selected != null)
+            .every((node) => node.properties.value == null),
+        isTrue,
+      );
       expect(find.byIcon(Icons.palette_outlined), findsWidgets);
       expect(
           tester

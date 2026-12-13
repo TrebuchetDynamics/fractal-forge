@@ -64,6 +64,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
+  final paletteCycles = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-584.json')
+      .readAsStringSync()) as Map;
+  expect(paletteCycles.keys, unorderedEquals([
+    'lib/core/models/palette/fractal_palette.dart',
+    'lib/core/models/palette/palette_color_difference.dart',
+    'lib/core/services/rendering/palette/palette_texture_cache.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
   final edit = jsonDecode(File('migration/oracles/module-semantics-edit-602.json')
       .readAsStringSync()) as Map;
   expect((edit['source_bindings'] as Map).keys, unorderedEquals([
@@ -121,6 +133,7 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(editTooltip);
+  applyTransition(paletteCycles);
   final startHerePalette = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-586.json')
       .readAsStringSync()) as Map;
