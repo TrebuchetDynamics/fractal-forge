@@ -324,10 +324,14 @@ final class CatalogFilter {
       });
 
     // Selecting a category never moves it. One with no matches (hidden by the
-    // dimension filter, say) stays listed at its count-0 place: last.
+    // dimension filter, say) stays listed at its count-0 place.
     if (selectedCategory != null && !categories.contains(selectedCategory)) {
       categories.add(selectedCategory);
     }
+
+    // Keep the fallback after all named families, regardless of count.
+    const fallback = 'Unclassified';
+    if (categories.remove(fallback)) categories.add(fallback);
 
     return List<String>.unmodifiable(categories);
   }

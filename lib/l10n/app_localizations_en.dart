@@ -3076,6 +3076,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paletteHuePink => 'Pink';
 
   @override
+  String get paletteCyclic => 'Cyclic';
+
+  @override
+  String get paletteNonCyclic => 'Non-cyclic';
+
+  @override
   String get palettePreviewUnavailable => 'Palette preview unavailable';
 
   @override
