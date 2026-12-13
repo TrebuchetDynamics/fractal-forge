@@ -90,12 +90,13 @@ class HistoryProvider extends ChangeNotifier {
       immediate: true,
     );
     controller.randomizeParams();
-    // Own only the interpolation this Edit started. A randomization that
-    // changes the state without a live lerp (the preset fallback) has no frame
-    // to undo, and a stale timer is never this Edit's animation.
     final animation = controller.paramAnimation;
     if (animation != null && controller.isAnimatingParams) {
       _edit = (controller: controller, animation: animation);
+    } else {
+      // A preset-only Edit notifies synchronously. Commit that endpoint now;
+      // an unchanged randomization has no pending record.
+      _flushPendingRecord();
     }
   }
 
@@ -320,7 +321,7 @@ class HistoryProvider extends ChangeNotifier {
     Map<String, Object> params, {
     HistoryEntry? replace,
   }) {
-    final entry = HistoryEntry.fromState(
+    var entry = HistoryEntry.fromState(
       moduleId: moduleId,
       view: view,
       params: params,
@@ -329,6 +330,13 @@ class HistoryProvider extends ChangeNotifier {
     // Skip if essentially the same location as the last entry
     if (_lastRecorded != null && _lastRecorded!.isSameLocation(entry)) {
       return null;
+    }
+
+    // On web the Edit baseline and synchronous endpoint can share a clock
+    // tick. Replay selects by ID, so they must still be distinguishable.
+    var id = entry.visitedAt.microsecondsSinceEpoch;
+    while (_history.any((other) => other.id == entry.id)) {
+      entry = entry.copyWith(id: (++id).toString());
     }
 
     if (replace != null &&

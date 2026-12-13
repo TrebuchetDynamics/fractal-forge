@@ -704,7 +704,7 @@ class FractalController extends ChangeNotifier {
     if (candidates.isEmpty) return;
 
     final (params, view) = candidates[random.nextInt(candidates.length)];
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     _params = params;
     _resetViewState(view);
     notifyListeners();

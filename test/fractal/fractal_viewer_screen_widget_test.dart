@@ -4602,15 +4602,57 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    for (final interruption in ['unmount', 'module', 'parameter', 'camera']) {
+    testWidgets('preset-only toolbar Edit is undoable before debounce', (
+      tester,
+    ) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(controller.module.id, 'mandelbrot');
+      final start = _cameraBytes(controller.view);
+      await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+      await tester.pump();
+      final edited = _cameraBytes(controller.view);
+      expect(edited, isNot(start));
+      expect(historyProvider.historyCount, 2);
+      await tester.tap(
+        find.byKey(const ValueKey('viewerPreviousFractalButton')),
+      );
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(_cameraBytes(controller.view), start);
+      expect(historyProvider.currentPosition, 1);
+      await tester.tap(await revealMoreAction(tester, 'viewerRedoButton'));
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), edited);
+      expect(historyProvider.currentPosition, 2);
+      expect(historyProvider.historyCount, 2);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    for (final interruption in [
+      'unmount',
+      'route',
+      'module',
+      'parameter',
+      'camera',
+    ]) {
       testWidgets('toolbar Edit yields to $interruption', (tester) async {
+        controller.selectModule(registry.byId('mandelbulb'), animate: false);
         await tester.pumpWidget(await buildTestWidget());
         await tester.pumpAndSettle();
         await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
         await tester.pump(const Duration(milliseconds: 160));
+        expect(controller.isAnimatingParams, isTrue);
+        expect(historyProvider.historyCount, 1);
         switch (interruption) {
           case 'unmount':
             await tester.pumpWidget(const SizedBox.shrink());
+          case 'route':
+            unawaited(
+              Navigator.of(
+                tester.element(find.byType(FractalViewerScreen)),
+              ).push(MaterialPageRoute<void>(builder: (_) => const SizedBox())),
+            );
+            await tester.pump();
           case 'module':
             controller.selectModule(registry.byId('julia'), animate: false);
           case 'parameter':
@@ -4623,8 +4665,9 @@ void main() {
         await tester.pump(const Duration(milliseconds: 1200));
         expect(controller.params, params);
         expect(_cameraBytes(controller.view), camera);
-        expect(historyProvider.historyCount, interruption == 'unmount' ? 1 : 2);
-        if (interruption != 'unmount') {
+        final lostViewer = interruption == 'unmount' || interruption == 'route';
+        expect(historyProvider.historyCount, lostViewer ? 1 : 2);
+        if (!lostViewer) {
           expect(historyProvider.currentEntry!.params, params);
           expect(historyProvider.currentEntry!.moduleId, controller.module.id);
         }
@@ -4659,7 +4702,6 @@ void main() {
           findsOneWidget,
         );
       } finally {
-        // The randomize tap queues a history-record debounce timer.
         await tester.pump(const Duration(milliseconds: 400));
         historyProvider.cancelPendingRecord();
         await tester.pumpWidget(const SizedBox.shrink());

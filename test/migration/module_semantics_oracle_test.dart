@@ -64,6 +64,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
+  final paletteCycles = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-584.json')
+      .readAsStringSync()) as Map;
+  expect(paletteCycles.keys, unorderedEquals([
+    'lib/core/models/palette/fractal_palette.dart',
+    'lib/core/models/palette/palette_color_difference.dart',
+    'lib/core/services/rendering/palette/palette_texture_cache.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
   final edit = jsonDecode(File('migration/oracles/module-semantics-edit-602.json')
       .readAsStringSync()) as Map;
   expect((edit['source_bindings'] as Map).keys, unorderedEquals([
@@ -121,7 +133,10 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(editTooltip);
-  // The viewer Edit/undo boundary follows the earlier Edit stages.
+  // The palette maintenance stage composes on the bindings
+  // the Edit tooltip stage left behind.
+  applyTransition(paletteCycles);
+  // The viewer Edit/undo boundary follows the palette maintenance stage.
   final editUndo = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-618.json')
       .readAsStringSync()) as Map;
