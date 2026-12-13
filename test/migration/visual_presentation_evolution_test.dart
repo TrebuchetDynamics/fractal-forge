@@ -263,9 +263,10 @@ void main() {
   test('rotation lock fling successor corrects only the locked 3D handoff',
       () {
     final stages = _orderedVisualStages;
-    final stage = stages.last;
-    expect(stage['task'], rotationLockFlingTask);
-    expect(stages[stages.length - 2]['task'], 'VISIBLE-CATALOG-COUNT-634');
+    final index = stages.indexWhere((s) => s['task'] == rotationLockFlingTask);
+    expect(index, greaterThan(0));
+    expect(stages[index - 1]['task'], startHerePaletteTask);
+    final stage = stages[index];
     expect(stage['compiled_artifacts'], isEmpty);
     final deltas =
         (stage['semantic_deltas'] as Map)['physical-events'] as List;
@@ -318,22 +319,20 @@ void main() {
     ];
     final historical = _provenanceStages;
     final candidates = _orderedVisualStages;
-    // The chain may end at a catalog addition; a maintenance successor
-    // carries only the common stage keys.
-    final stage = copy(candidates.last)
-      ..removeWhere((key, _) => const {
-            'kind',
-            'added_module_ids',
-            'added_paths',
-            'changed_paths',
-          }.contains(key))
-      ..['task'] = task
-      ..['semantic_deltas'] = <String, Object?>{}
-      ..['compiled_artifacts'] = [];
-    for (final record in (stage['binding_maps'] as Map).values) {
+    // Carry the terminal bindings, not its task-specific evidence.
+    final maps = copy(candidates.last['binding_maps'] as Map);
+    final stage = <String, Object?>{
+      'schema': 1,
+      'base_revision': candidates.last['base_revision'],
+      'binding_maps': maps,
+      'task': task,
+      'semantic_deltas': <String, Object?>{},
+      'compiled_artifacts': [],
+    };
+    for (final record in maps.values) {
       record['before'] = copy(record['after'] as Map);
     }
-    final after = stage['binding_maps'][id]['after'] as Map;
+    final after = maps[id]['after'] as Map;
     expect(after, contains(allowed));
     expect(after, contains(undeclared));
     after[allowed] = 'a' * 64;

@@ -7,10 +7,12 @@ import 'package:flutter_fractals/core/modules/param_reader.dart';
 import 'package:vector_math/vector_math_64.dart';
 
 FractalModule buildJuliaModule() {
+  // The opening preset is explicit; partial saves still use this schema default.
+  const legacyColorScheme = 0;
   final parameters = [
     CommonFractalParams.iterations(defaultValue: 160),
     CommonFractalParams.bailout(defaultValue: 4.0),
-    CommonFractalParams.colorScheme64(defaultValue: 0),
+    CommonFractalParams.colorScheme64(defaultValue: legacyColorScheme),
     FractalParameter(
       id: 'juliaCReal',
       label: (l10n) => l10n.paramJuliaCReal,
@@ -38,7 +40,7 @@ FractalModule buildJuliaModule() {
     params: {
       'iterations': 160,
       'bailout': 4.0,
-      'colorScheme': 0,
+      'colorScheme': 19,
       'juliaCReal': -0.8,
       'juliaCImag': 0.156,
     },
@@ -53,7 +55,11 @@ FractalModule buildJuliaModule() {
     parameters: parameters,
     defaultPreset: defaultPreset,
     builtInPresets: [
-      defaultPreset.copyWith(id: 'julia-classic', name: 'Classic'),
+      defaultPreset.copyWith(
+        id: 'julia-classic',
+        name: 'Classic',
+        params: {...defaultPreset.params, 'colorScheme': legacyColorScheme},
+      ),
       // Dendrite - branching lightning patterns
       defaultPreset.copyWith(
         id: 'julia-dendrite',

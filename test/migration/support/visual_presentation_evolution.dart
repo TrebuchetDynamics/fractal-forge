@@ -26,6 +26,14 @@ const mandelbrotPaletteTask = 'VISUAL-RICHNESS-MANDELBROT-PALETTE-578';
 // Only Mandelbrot's palette defaults and the live oracle cells they drive.
 const _mandelbrotPaletteDeltaHash =
     '77db820fdaa9dc0ca52b0a6cafc16c0f6aad644b3e4fec99d26da3b023ea2ab7';
+const editRandomizeTask = 'VISUAL-RICHNESS-EDIT-RANDOMIZE-602';
+// Pin the approved Dart randomization and interpolation changes without
+// rewriting the historical fixtures consumed by the Rust parity tests.
+const _editRandomizeDeltaHash = '11e30ad97fbe580127d340e1a7e508fa3a81161395c71237801f1e449ea3e335';
+const startHerePaletteTask = 'VISUAL-RICHNESS-START-HERE-PALETTE-586';
+// Pin just the approved palette and replay leaves; retain all original fixtures.
+const _startHerePaletteDeltaHash =
+    'a584d89231fa2b71b367dc65a6810c29aa33ac5f17fec26bc360373f03da8552';
 const shaderCacheRecoveryTask = 'SHADER-CACHE-RECOVERY-01';
 const viewerExportStateTask = 'VIEWER-EXPORT-STATE-01';
 const presetBatchExportTask = 'PRESET-BATCH-EXPORT-26';
@@ -42,6 +50,7 @@ const zetaCriticalStripTask = 'ZETA-CRITICAL-STRIP-65';
 const juliaUniformOrderTask = 'JULIA-UNIFORM-ORDER-71';
 const escapeTimeUniformDefaultsTask = 'ESCAPE-TIME-UNIFORM-DEFAULTS-72';
 const mandelbrotDf2Task = 'MANDELBROT-DF2-73';
+const mandelbrotPerturbationTask = 'DEEP-ZOOM-001-MANDELBROT-ROUTE';
 const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
 const _referenceOrbitWorker = 'lib/core/services/rendering/deep_reference_orbit.dart';
@@ -1001,8 +1010,43 @@ const maintenanceStages = <MaintenanceStage>[
     'pubspec.yaml',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('EDIT-TOOLTIP-604', [
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('PALETTE-CYCLES-584', [
+    'lib/core/models/palette/fractal_palette.dart',
+    'lib/core/services/rendering/palette/palette_texture_cache.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'capabilities': _paletteDifferencePaths,
+    'modules': _paletteDifferencePaths,
+    'param-interpolation': _paletteDifferencePaths,
+    'parameters': _paletteDifferencePaths,
+    'physical-events': _paletteDifferencePaths,
+    'precision-replay': _paletteDifferencePaths,
+    'presets': _paletteDifferencePaths,
+    'randomization': _paletteDifferencePaths,
+    'reference': _paletteDifferencePaths,
+    'shader-contracts': _paletteDifferencePaths,
+    'state-replay': _paletteDifferencePaths,
+  }),
+  MaintenanceStage('MIX-DARK-DEFAULTS-603', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
+const _paletteDifferencePaths = {
+  'lib/core/models/palette/palette_color_difference.dart',
+};
 const _deepPointPaths = {'lib/core/models/deep_point.dart'};
 
 const _catalogFavoritesStorePath =
@@ -1543,6 +1587,7 @@ void validateVisualStage(Map stage,
   final maintenancePolicy =
       policies.where((policy) => policy.task == stage['task']).firstOrNull;
   final catalogPolicy = _catalogAdditionPolicies[stage['task']];
+  final mandelbrotPerturbation = stage['task'] == mandelbrotPerturbationTask;
   visualRequire(
       _equal.equals(stage.keys.toSet(), {
         'schema',
@@ -1553,6 +1598,7 @@ void validateVisualStage(Map stage,
         'compiled_artifacts',
         'candidate_identity',
         if (catalogPolicy != null) ..._catalogStageKeys,
+        if (mandelbrotPerturbation) 'module_semantics_test_binding',
       }),
       'stage keys');
   if (catalogPolicy != null) {
@@ -1571,6 +1617,17 @@ void validateVisualStage(Map stage,
             'lib/core/controllers/fractal_controller.dart',
             'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
             'test/migration/support/physical_events_oracle.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
+        editRandomizeTask => const [
+            'lib/core/controllers/fractal_controller.dart',
+            'test/migration/param_interpolation_oracle_test.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
+        startHerePaletteTask => const [
+            'lib/core/controllers/fractal_controller.dart',
+            'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
+            'lib/core/modules/fractals/julia_module.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         juliaUniformOrderTask => const [
@@ -1616,6 +1673,16 @@ void validateVisualStage(Map stage,
             'lib/features/renderer/widgets/canvas/fractal_canvas.dart',
             'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
             _perturbationShader,
+            ..._maintenanceHelpers,
+          ],
+        mandelbrotPerturbationTask => const [
+            'lib/core/modules/escape_time_perturb_module.dart',
+            'lib/core/modules/mandelbrot_df2_module.dart',
+            'lib/features/renderer/policy/precision_ladder_policy.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            _perturbationShader,
+            'shaders/legacy/precision/mandelbrot_df2.frag',
+            'test/migration/support/replay_codec.dart',
             ..._maintenanceHelpers,
           ],
         mandelbrotDf2Task => const [
@@ -1674,6 +1741,7 @@ void validateVisualStage(Map stage,
           RegExp(r'^[a-f0-9]{40}$').hasMatch(stage['base_revision'] as String),
       'stage identity');
   final maintenance = maintenancePolicy != null;
+  final editRandomize = stage['task'] == editRandomizeTask;
   final catalogVisibility = stage['task'] == catalogStartHereTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
@@ -1774,6 +1842,8 @@ void validateVisualStage(Map stage,
                 ? const {_referenceOrbitWorker}
                 : const <String>{});
     if (maintenance ||
+        editRandomize ||
+        stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
         rotationLockFling ||
         catalogVisibility ||
@@ -1785,6 +1855,7 @@ void validateVisualStage(Map stage,
         reliefPaletteNames ||
         antPlayback ||
         precisionChange ||
+        mandelbrotPerturbation ||
         deepZoomPerturbation ||
         stage['task'] == juliaUniformOrderTask ||
         stage['task'] == escapeTimeUniformDefaultsTask) {
@@ -1854,6 +1925,12 @@ void validateVisualStage(Map stage,
   } else if (stage['task'] == mandelbrotPaletteTask) {
     visualRequire(visualHash(deltas) == _mandelbrotPaletteDeltaHash,
         'unapproved Mandelbrot palette default deltas');
+  } else if (editRandomize) {
+    visualRequire(visualHash(deltas) == _editRandomizeDeltaHash,
+        'unapproved Edit randomization deltas');
+  } else if (stage['task'] == startHerePaletteTask) {
+    visualRequire(visualHash(deltas) == _startHerePaletteDeltaHash,
+        'unapproved Julia/Burning Ship palette default deltas');
   } else if (offsetDefaultViews) {
     visualRequire(visualHash(deltas) == _offsetDefaultViewsDeltaHash,
         'unapproved offset default view semantic deltas');
@@ -1886,6 +1963,18 @@ void validateVisualStage(Map stage,
     final changes = deltas['shader-contracts'];
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
         'perturbation may update only its shader contract');
+  } else if (mandelbrotPerturbation) {
+    final self = stage['module_semantics_test_binding'] as Map;
+    visualRequire(
+        _equal.equals(self.keys.toSet(), {'before', 'after'}) &&
+            self.values.every(
+                (v) => v is String && RegExp(r'^[a-f0-9]{64}$').hasMatch(v)) &&
+            self['before'] != self['after'],
+        'module-semantics test binding');
+    visualRequire(
+        _equal.equals(deltas.keys.toSet(),
+            {'capabilities', 'precision-replay', 'shader-contracts'}),
+        'Mandelbrot perturbation semantic documents');
   } else if (precisionChange) {
     visualRequire(
         _equal
@@ -1955,6 +2044,8 @@ void validateVisualStage(Map stage,
             'binding_maps': maps,
             'semantic_deltas': deltas,
             'compiled_artifacts': stage['compiled_artifacts'],
+            if (mandelbrotPerturbation)
+              'module_semantics_test_binding': stage['module_semantics_test_binding'],
             if (catalogPolicy != null)
               for (final key in _catalogStageKeys) key: stage[key],
           }),
@@ -2405,8 +2496,76 @@ Object? _at(Object? document, List<String> path) {
   return document;
 }
 
+bool _mandelbrotPerturbationDelta(
+    String name, Map document, Map delta, List<String> path) {
+  if (name == 'precision-replay') {
+    if (path.length != 2 || path.first != 'expected') return false;
+    final inputs = document['inputs'] as List;
+    final i = int.tryParse(path.last);
+    if (i == null || i < 0 || i >= inputs.length) return false;
+    final input = inputs[i] as Map;
+    final zoom = input['zoom'];
+    final before = _at(document, path) as Map;
+    if (input['dimension'] != 'twoD' || zoom is! num) return false;
+    if (input['moduleId'] == 'mandelbrot' && zoom >= 1e10 && zoom < 1e30) {
+      return _equal.equals(delta['after'], {
+        ...before,
+        'renderPath': 'gpuPerturbation',
+        'tier': 'extendedGpu',
+        'exactness': 'extendedGpuPreview',
+        'cpuFallbackPending': false,
+      });
+    }
+    return false;
+  }
+  if (path.length < 3 || path[0] != 'payload' || path[1] != 'records') {
+    return false;
+  }
+  final records = document['payload']['records'] as List;
+  final index = int.tryParse(path[2]);
+  if (index == null || index < 0 || index >= records.length) return false;
+  final record = records[index] as Map;
+  if (name == 'shader-contracts' && path.length == 3) {
+    return record['asset'] == _perturbationShader &&
+        record['float_slot_count'] == 17 &&
+        _equal.equals(delta['after'], {
+          ...record,
+          'float_slot_count': 20,
+          'float_slots': [
+            ...record['float_slots'] as List,
+            {'name': 'uColorScheme', 'type': 'float', 'slot': 17, 'width': 1},
+            {'name': 'uAbsoluteCenter', 'type': 'vec2', 'slot': 18, 'width': 2},
+          ],
+        });
+  }
+  if (name != 'capabilities' || record['module_id'] != 'mandelbrot') {
+    return false;
+  }
+  if (path.length == 4 && path[3] == 'gpu_ceiling_zoom') {
+    return record['gpu_ceiling_zoom'] == 1e12 && delta['after'] == 1e30;
+  }
+  if (path.length != 5 || path[3] != 'precision_samples') return false;
+  final samples = record['precision_samples'] as List;
+  final i = int.tryParse(path.last);
+  if (i == null || i < 0 || i >= samples.length) return false;
+  final before = samples[i] as Map;
+  final zoom = before['zoom'] as num;
+  return zoom >= 1e10 && zoom < 1e30 &&
+      _equal.equals(delta['after'], {
+        ...before,
+        'path': 'gpuPerturbation',
+        'shader_asset': _perturbationShader,
+        'tier': 'extendedGpu',
+        'exactness': 'extendedGpuPreview',
+        'cpu_fallback_pending': false,
+      });
+}
+
 bool _allowedDelta(String name, Map document, Map delta, String task) {
   final path = (delta['path'] as String).split('/').skip(1).toList();
+  if (task == mandelbrotPerturbationTask) {
+    return _mandelbrotPerturbationDelta(name, document, delta, path);
+  }
   if (task == deepZoomPerturbationTask) {
     if (name != 'shader-contracts' || path.length != 3 ||
         path[0] != 'payload' || path[1] != 'records') return false;
@@ -2835,6 +2994,8 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
+              stage['task'] == editRandomizeTask ||
+              stage['task'] == startHerePaletteTask ||
               (stage['task'] == visualDefaultsTask &&
                   _curatedRuntimeDocuments.contains(name)) ||
               _allowedDelta(name, document, delta, stage['task'] as String),
