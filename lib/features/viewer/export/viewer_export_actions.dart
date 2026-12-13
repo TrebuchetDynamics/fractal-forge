@@ -443,6 +443,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
     final submission = await ExportOptionsSheet.show(
       context,
+      getPreferredExportDirectoryPath:
+          _exportService.getPreferredExportDirectoryPath,
       initialOptions: const ExportOptions().copyWith(
         quoteText: _activeQuoteText,
       ),

@@ -1374,6 +1374,15 @@ class AppLocalizationsEn extends AppLocalizations {
       'Saves to Pictures/FractalForge. No storage permission prompt.';
 
   @override
+  String exportSaveFolderHint(String path) {
+    return 'Saves to $path';
+  }
+
+  @override
+  String get exportChooseFolderHint =>
+      'Choose or confirm a folder when saving.';
+
+  @override
   String get exportFormatFallbackPng => 'PNG fallback';
 
   @override

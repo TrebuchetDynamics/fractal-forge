@@ -64,6 +64,10 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
+  final exportFolder = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-622.json')
+      .readAsStringSync()) as Map;
+  expect(exportFolder.keys, unorderedEquals(coastline.keys));
   final expectedBindings = Map.of(bindings);
   for (final transition in [
     mandelbrot,
@@ -71,6 +75,7 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     tesseract,
     coastline,
     feedback,
+    exportFolder,
   ]) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
