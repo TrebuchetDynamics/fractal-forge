@@ -8,13 +8,13 @@ import 'dart:ui' as ui;
 // ignore: depend_on_referenced_packages
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/painting.dart';
-import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/viewer/calm_quick_palettes.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-const _side = 128;
-const _size = ui.Size.square(_side * 1.0);
+import 'palette_frame.dart';
+
+const _side = paletteFrameSide;
 const _samples = 512;
 // All ten candidates from #577, including any that the audit excludes.
 const _issueCandidates = [3, 5, 7, 18, 19, 31, 32, 33, 34, 41];
@@ -65,40 +65,6 @@ List<double> _cosinePalette(double t, int scheme) {
     loudShare: loud / _samples,
     hueBins: bins.where((count) => count / _samples > 0.03).length,
   );
-}
-
-Future<ByteData> _openingFrame(
-  FractalModule module,
-  ui.FragmentProgram program,
-  int scheme,
-) async {
-  final preset = module.defaultPreset;
-  final shader = program.fragmentShader();
-  ui.Picture? picture;
-  ui.Image? frame;
-  try {
-    module.setUniforms(
-      shader,
-      FractalRenderState(
-        transparentBackground: false,
-        params: {...preset.params, 'colorScheme': scheme},
-        view: preset.view,
-      ),
-      _size,
-      0,
-    );
-    final recorder = ui.PictureRecorder();
-    ui.Canvas(
-      recorder,
-    ).drawRect(ui.Offset.zero & _size, ui.Paint()..shader = shader);
-    picture = recorder.endRecording();
-    frame = await picture.toImage(_side, _side);
-    return (await frame.toByteData(format: ui.ImageByteFormat.rawRgba))!;
-  } finally {
-    frame?.dispose();
-    picture?.dispose();
-    shader.dispose();
-  }
 }
 
 double _loudShare(ByteData rgba) {
@@ -169,7 +135,7 @@ void main() {
   test('measures loud pixels in Mandelbrot opening frames', () async {
     final module = ModuleRegistry().byId('mandelbrot');
     final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
-    final openingDefault = await _openingFrame(module, program, 1);
+    final openingDefault = await openingFrame(module, program, 1);
     expect(
       _loudShare(openingDefault),
       greaterThan(0),
@@ -177,7 +143,7 @@ void main() {
     );
     final eligible = <int>[];
     for (final scheme in _issueCandidates) {
-      final rgba = await _openingFrame(module, program, scheme);
+      final rgba = await openingFrame(module, program, scheme);
       expect(rgba.lengthInBytes, _side * _side * 4);
       final loudShare = _loudShare(rgba);
       final measure = _measurePalette(scheme);
