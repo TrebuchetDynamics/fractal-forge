@@ -71,20 +71,45 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   final expectedBindings = Map.of(bindings);
-  for (final transition in [
-    mandelbrot,
-    receipt['source_bindings'] as Map,
-    tesseract,
-    coastline,
-    feedback,
-    edit['source_bindings'] as Map,
-  ]) {
+  void applyTransition(Map transition) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
           reason: '${entry.key}');
       expectedBindings[entry.key as String] = entry.value['after'] as String;
     }
   }
+
+  for (final transition in [
+    mandelbrot,
+    receipt['source_bindings'] as Map,
+    tesseract,
+    coastline,
+    feedback,
+  ]) {
+    applyTransition(transition);
+  }
+  // Reuse the renderer dependency bindings from the visual successor.
+  // This oracle's collector also binds this test itself, outside the eleven
+  // visual maps. The retained receipts and replay payload stay unchanged.
+  final perturbation = jsonDecode(File(
+          'migration/oracles/visual-presentation/deep-zoom-001-mandelbrot-route.json')
+      .readAsStringSync()) as Map;
+  final replay = perturbation['binding_maps']['precision-replay'] as Map;
+  for (final path in [
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/modules/mandelbrot_df2_module.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+  ]) {
+    expect(replay['before'][path], expectedBindings[path], reason: path);
+    expectedBindings[path] = replay['after'][path] as String;
+  }
+  const self = 'test/migration/module_semantics_oracle_test.dart';
+  final selfBinding = perturbation['module_semantics_test_binding'] as Map;
+  expect(selfBinding['before'], expectedBindings[self], reason: self);
+  expectedBindings[self] = selfBinding['after'] as String;
+  // The Edit randomization transition merged on top of the Mandelbrot
+  // perturbation route, so it composes last.
+  applyTransition(edit['source_bindings'] as Map);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

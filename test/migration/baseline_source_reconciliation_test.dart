@@ -233,6 +233,7 @@ void main() {
       epicyclesTask,
       tesseractTask,
       feedbackLoopTask,
+      mandelbrotPerturbationTask,
       editRandomizeTask,
     ];
     final maintenanceTasks = [
