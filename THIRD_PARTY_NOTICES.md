@@ -27,6 +27,8 @@ Several files in one row are separated by `<br>`.
 <!-- registry:start -->
 | Id | Files | Work | Author | Source | Licence | Use |
 | --- | --- | --- | --- | --- | --- | --- |
+| readme-actions | README.md | Live Flutter and Rust workflow badges | GitHub | https://github.com/TrebuchetDynamics/fractal-forge/actions | not applicable (remote reference only) | reference |
+| readme-shields | README.md | Live release, license and Google Play badges | Shields.io contributors | https://shields.io/ | not applicable (remote reference only) | reference |
 | flutter-soloud | pubspec.yaml<br>web/index.html | flutter_soloud 5.5.2 | The flutter_soloud Authors | https://pub.dev/packages/flutter_soloud/versions/5.5.2 | MIT, https://github.com/alnitak/flutter_soloud/blob/v5.5.2/LICENSE | verbatim |
 | soloud-engine | pubspec.yaml | SoLoud engine bundled in flutter_soloud 5.5.2 | Jari Komppa | https://github.com/alnitak/flutter_soloud/tree/v5.5.2/src/soloud | Zlib/libpng, https://github.com/alnitak/flutter_soloud/blob/v5.5.2/src/soloud/LICENSE | verbatim |
 | mathr-minibrot-techniques | rust/crates/fractal-core/src/mandelbrot_copy.rs | Atom domains and Newton basins; Deriving the size estimate | Claude Heiland-Allen | https://mathr.co.uk/blog/2021-11-12_atom_domains_and_newton_basins.html; https://mathr.co.uk/blog/2016-12-24_deriving_the_size_estimate.html | not applicable (mathematical techniques only; the articles state no licence and no text or code was copied) | technique |
