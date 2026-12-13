@@ -21,9 +21,17 @@ def section(path, title):
 
 @pytest.mark.parametrize("path", ["README.md", "CONTRIBUTING.md"])
 def test_current_prerequisites_follow_repository_toolchain(path):
-    current = section(path, "Prerequisites").split("```", 1)[0]
-    assert "fdroid/flutter.version" in current
-    assert "AGENTS.md#common-offline-integration-gate" in current
+    if path == "README.md":
+        build = section(path, "Build from source")
+        current = build.split("```", 1)[0]
+        assert f"Flutter {PIN}" in current
+        assert f"git clone --branch {PIN} https://github.com/flutter/flutter.git" in current
+        assert "flutter pub get\nflutter run -d chrome" in build
+        assert "--offline" not in build
+    else:
+        current = section(path, "Prerequisites").split("```", 1)[0]
+        assert "fdroid/flutter.version" in current
+        assert "AGENTS.md#common-offline-integration-gate" in current
     assert all(v == PIN for v in re.findall(r"Flutter(?: SDK)? (\d+\.\d+\.\d+)", current))
     dart = re.search(r"Dart (\d+\.\d+\.\d+)", SETUP)[1]
     assert all(v == dart for v in re.findall(r"Dart (\d+\.\d+\.\d+)", current))
@@ -57,8 +65,7 @@ def test_current_mcp_guidance_does_not_mutate_a_shared_sdk():
 
 def test_current_queue_links_resolve_to_task_store():
     for path, title in (
-        ("README.md", "Current development priority"),
-        ("README.md", "Project references"),
+        ("docs/README.md", "Queues and history"),
         (RUNBOOK, "Queue and retained-check handoff"),
     ):
         current = section(path, title)
