@@ -1,12 +1,11 @@
 # Fractal Forge
 
-An open-source fractal explorer for 2D and 3D. Change a formula, choose a palette and save your view as a PNG.
+Fractal Forge is an open-source 2D and 3D explorer with deep zoom and a linked Mandelbrot/Julia viewer. Browse 1,092 fractal entries in **Explore**.
 
 [![Flutter checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml)
 [![Rust checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml)
 [![Latest release](https://img.shields.io/github/v/release/TrebuchetDynamics/fractal-forge)][releases]
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-5053a6)](LICENSE)
-[![Google Play](https://img.shields.io/badge/Google_Play-117a62)][play]
 
 **[Try in browser][web]** · **[Google Play][play]** · [Releases][releases]
 
@@ -14,16 +13,16 @@ An open-source fractal explorer for 2D and 3D. Change a formula, choose a palett
 
 *Julia · Coral Reef* — The same spiral repeats at smaller scales along each arm.
 
-[Try it](#try-it) · [Features](#features) · [Install](#platform-support) · [Controls](#controls) · [Build](#build-from-source) · [Privacy and accessibility](#privacy-and-accessibility) · [Contribute](#contributing)
+[Try it](#try-it) · [Features](#features) · [Install](#install) · [Controls](#controls) · [Build](#build-from-source) · [Privacy and accessibility](#privacy-and-accessibility) · [Contribute](#contributing)
 
 ## Try it
 
 Open the [browser preview][web] to see how one number changes a Julia set.
 
-1. Search the catalog for **Julia** and open the **Julia** card.
-2. Press and hold the canvas, then choose **Open Presets** → **Built-in** → **Coral Reef**. Look for the gold and blue spirals above.
-3. Hold **Color** and switch **Color Scheme** from **Ocean** to **Fire**. The shape stays the same.
-4. Hold **Edit** to open **Controls**. Change **Julia C (Imag)** from 0.01 to 0.02.
+1. Under **Start here**, open **Julia**.
+2. Right-click the image (on touch, press and hold). Choose **Open Presets**, then **Coral Reef** under **Built-in**.
+3. Open **Tools** and click the gear beside **Next palette**. In **Color Scheme**, switch from **Ocean** to **Fire**, then close the panel. The shape stays the same.
+4. Choose **Tools** → **Controls**. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
 
 <p align="center">
   <img src="assets/readme/julia-fire-001.webp" width="49%" alt="At 0.01, broad pink spirals fill the upper left and lower right corners.">
@@ -36,19 +35,21 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 **Explore two fractals side by side.** Open **Mandelbrot + Julia** and click or tap a point on the left. That point sets the seed for the Julia set on the right. Try a point just inside the Mandelbrot set, then one just outside. Watch where the Julia set breaks apart.
 
-**Browse the catalog.** Explore has **1,092 fractal entries** and the viewer offers **64 color schemes**. Search for a name below to get started.
+**Browse the catalog.** Search for a name below, then try one of **64 color schemes**. The [catalog badge](docs/README.md#catalog-and-rendering) includes legacy copies hidden from Explore. This table counts each visible fractal once.
 
-| Family in Explore | Try |
+| Group | Try |
 | --- | --- |
-| Complex dynamics (472) | Julia, Burning Ship, Phoenix |
+| Complex dynamics (466) | Julia, Burning Ship, Phoenix |
 | Maps, flows and attractors (255) | Clifford, Lorenz, Rössler |
-| IFS and geometric constructions (114) | Barnsley Fern, Sierpiński, Koch |
+| IFS and geometric constructions (99) | Barnsley Fern, Sierpiński, Koch |
 | Cellular automata and growth (102) | Wireworld, Langton |
-| Other families and unclassified entries (149) | Newton, Halley, Ulam |
+| 3D and hypercomplex (71) | Mandelbulb, Mandelbox, Quaternion Julia 3D |
+| Root finding (48) | Newton, Halley, Householder |
+| Other (51) | Penrose tiling, Ulam spiral, Number Walls |
 
 **Keep a view.** Save a preset to revisit the settings or export a PNG to share the image.
 
-**Zoom deeper.** On supported fractals, use **Extended GPU preview** to explore fine detail and **CPU Precision** to refine the view.
+**Zoom deeper.** On supported fractals, **Extended GPU preview** uses double-float arithmetic or perturbation to preserve detail as you zoom. **CPU Precision** takes longer to redraw the view at higher precision.
 
 <p align="center">
   <img src="assets/readme/mandelbrot-moonlit.webp" width="32%" alt="Mandelbrot detail with a silver spiral and a finely branched edge">
@@ -66,21 +67,19 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 - **Gaussian prime walks** show which primes you can reach with a given step limit.
 - **Fibonacci prime-degree Julia** shows escape bands along a diagonal slice.
 - **Fourier View** reveals the spatial frequencies in an image.
-- **Fractal Uncertainty Lab** lets you experiment with finite masks.
+- **Fractal Uncertainty Lab** shows how much of a signal’s energy can fit inside two fractal patterns, one on a grid and one in its frequency spectrum.
 
 [Read about the math and numerical limits](docs/README.md#math-tools).
 
-## Platform support
-
-Use the browser to explore and edit. For export, sharing, CPU precision and deep zoom, choose an installed build.
+## Install
 
 | Platform | Install and status | Known limits |
 | --- | --- | --- |
-| Android | Released on [Google Play][play] and as [signed APKs][releases] | Match the APK to your device’s CPU. |
+| Android | Released on [Google Play][play] and as [signed APKs][releases] | Choose `arm64-v8a` for most phones. |
 | Linux | [Release archive][releases] | x64 with GPU drivers. |
-| Web | [Browser preview][web] | WebGL 2.0 required. |
+| Web | [Browser preview][web] | Requires WebGL 2.0. Use an installed build for export, sharing, CPU precision and deep zoom. |
 | macOS, Windows | [Build from source](CONTRIBUTING.md#development-setup) | Native build tools and GPU drivers required. |
-| iOS | Build from source in Xcode | Mac and signing required for device installs. |
+| iOS | [Build in Xcode](https://docs.flutter.dev/platform-integration/ios/setup) | Mac and signing required for device installs. |
 
 ## Controls
 
@@ -94,7 +93,9 @@ With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and
 
 ## Build from source
 
-For a local web preview, install Git, [Flutter 3.47.9](https://docs.flutter.dev/install) with its bundled Dart SDK, and Chrome with WebGL 2.0.
+For a local web preview, use Git, Chrome with WebGL 2.0 and [Flutter 3.47.9](https://docs.flutter.dev/install/archive) with its bundled Dart SDK.
+
+Run `git clone --branch 3.47.9 https://github.com/flutter/flutter.git flutter-3.47.9` and add the new `flutter-3.47.9/bin` directory to your `PATH` before any other Flutter SDK.
 
 ```bash
 git clone https://github.com/TrebuchetDynamics/fractal-forge.git
@@ -124,5 +125,5 @@ Copyright 2026 Trebuchet Dynamics. Fractal Forge uses the [Apache License, Versi
 Built with Flutter, Rust and `flutter_rust_bridge`. Thanks to Inigo Quilez for work on cosine palettes, distance functions and relief shading, and to everyone who builds and tests the catalog.
 
 [web]: https://fractal.trebuchetdynamics.com/
-[play]: https://play.google.com/store/apps/details?id=com.trebuchetdynamics.fractal.forge&referrer=utm_source%3Dgithub%26utm_medium%3Dreadme%26utm_campaign%3Dget-it-on-play
+[play]: https://play.google.com/store/apps/details?id=com.trebuchetdynamics.fractal.forge
 [releases]: https://github.com/TrebuchetDynamics/fractal-forge/releases/latest

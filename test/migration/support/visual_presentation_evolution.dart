@@ -997,6 +997,10 @@ const maintenanceStages = <MaintenanceStage>[
       'lib/features/viewer/dialogs/coastline_measure_dialog.dart',
     },
   }),
+  MaintenanceStage('VISIBLE-CATALOG-COUNT-634', [
+    'pubspec.yaml',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('DEEP-ZOOM-001-BURNING-SHIP-DIFFABS', [
     'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
@@ -1708,6 +1712,17 @@ void validateVisualStage(Map stage,
         'binding record keys');
     final before = record['before'] as Map, after = record['after'] as Map;
     visualRequire(before.isNotEmpty && after.isNotEmpty, 'empty bindings');
+    if (stage['task'] == 'VISIBLE-CATALOG-COUNT-634' &&
+        before.containsKey('pubspec.yaml')) {
+      // Pin both manifests across all six collectors. The candidate seal
+      // alone can be recomputed after an unrelated manifest edit.
+      visualRequire(
+          before['pubspec.yaml'] ==
+                  '3a1944cd53d025234f73f1c0fa3cee3bbfd273e9344523ace58eae12f804b392' &&
+              after['pubspec.yaml'] ==
+                  '9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f',
+          'visible catalog count manifest');
+    }
     for (final map in [before, after]) {
       visualRequire(
           map.keys.every((k) => k is String) &&
@@ -2308,6 +2323,7 @@ void validateVisualSourceChain(
         .replaceFirst(smokeInputsRegistration, '')
         .replaceFirst(noticesRegistration, '');
     pubspec = pubspec
+        .replaceFirst('1,092 fractal entries', art5Count)
         .replaceFirst(art5Count, chaosCount)
         .replaceFirst(chaosRegistration, '')
         .replaceFirst(chaosCount, batch4Count)

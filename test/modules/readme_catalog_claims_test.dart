@@ -2,13 +2,41 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter_fractals/core/modules/common_params.dart';
+import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_filter.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:intl/intl.dart';
 import 'package:yaml/yaml.dart';
 
-/// The README counts visible fractals. Store copy counts the full registry.
+// Only the explicit regeneration command in docs/README.md writes files.
+void _syncCounts(String path, int total, {Map<String, int> groups = const {}}) {
+  final file = File(path);
+  final original = file.readAsStringSync();
+  final format = NumberFormat.decimalPattern('en');
+  var updated = original;
+
+  void replaceCount(RegExp pattern, String replacement) {
+    expect(pattern.allMatches(updated), hasLength(1), reason: '$path: $pattern');
+    updated = updated.replaceFirst(pattern, replacement);
+  }
+
+  replaceCount(RegExp(r'[\d,]+ fractal entries'),
+      '${format.format(total)} fractal entries');
+  for (final group in groups.entries) {
+    final prefix = '| ${group.key} (';
+    replaceCount(RegExp('${RegExp.escape(prefix)}[0-9,]+'),
+        '$prefix${format.format(group.value)}');
+  }
+  if (updated == original) return;
+  if (const bool.fromEnvironment('UPDATE_CATALOG_COUNTS')) {
+    file.writeAsStringSync(updated);
+  } else {
+    fail('$path has stale counts. Regenerate them as described in docs/README.md.');
+  }
+}
+
 void main() {
   test('public production fractal counts match the registry', () {
     final registry = ModuleRegistry();
@@ -29,41 +57,46 @@ void main() {
         .toList();
     final production = productionModules.length;
 
-    expect(production, 1106,
-        reason: 'Update the public count when adding a production fractal');
-    expect(diagnostics, 7);
-
-    final pubspec =
-        loadYaml(File('pubspec.yaml').readAsStringSync()) as YamlMap;
-    expect(pubspec['description'], contains('$production'),
-        reason: 'pubspec description has a stale catalog count');
-
     final productionIds = productionModules.map((m) => m.id).toSet();
     final visible = CatalogRepository.fromRegistry(registry)
         .exploreEntries
         .where((entry) => productionIds.contains(entry.module.id))
         .toList();
+
+    // A 3D or hypercomplex entry can also have a mathematical family.
+    // Group it here first so each visible entry contributes exactly once.
+    final planar = visible.where((entry) =>
+        entry.module.dimension != FractalDimension.threeD &&
+        !entry.module.shaderAsset.startsWith('shaders/3d_and_hypercomplex/'));
+    final counts = CatalogFilter.countCategories(planar);
+    final groups = {
+      '3D and hypercomplex': visible.length - planar.length,
+      for (final family in [
+        'Complex dynamics',
+        'Maps, flows and attractors',
+        'IFS and geometric constructions',
+        'Cellular automata and growth',
+        'Root finding',
+      ])
+        family: counts[family]!,
+    };
+    groups['Other'] = visible.length - groups.values.reduce((a, b) => a + b);
+
+    _syncCounts('README.md', visible.length, groups: groups);
+    _syncCounts('pubspec.yaml', visible.length);
+    final pubspec =
+        loadYaml(File('pubspec.yaml').readAsStringSync()) as YamlMap;
+    expect(pubspec['description'].toString().replaceAll(',', ''),
+        contains('${visible.length} fractal entries'));
+
+    expect(production, 1106,
+        reason: 'Update the public count when adding a production fractal');
+    expect(diagnostics, 7);
+
     final docs = File('docs/README.md').readAsStringSync().replaceAll(',', '');
     expect(docs, contains('$production production fractals'));
     expect(docs, contains('${production - visible.length} legacy copies'));
     expect(docs, contains('${visible.length} visible fractal entries'));
-
-    final readme = File('README.md').readAsStringSync();
-    expect(readme.replaceAll(',', ''),
-        contains('${visible.length} fractal entries'));
-    final counts = CatalogFilter.countCategories(visible);
-    var remaining = visible.length;
-    for (final family in [
-      'Complex dynamics',
-      'Maps, flows and attractors',
-      'IFS and geometric constructions',
-      'Cellular automata and growth',
-    ]) {
-      expect(readme, contains('$family (${counts[family]})'));
-      remaining -= counts[family]!;
-    }
-    expect(readme,
-        contains('Other families and unclassified entries ($remaining)'));
 
     expect(
       File('web/landing.html').readAsStringSync(),
