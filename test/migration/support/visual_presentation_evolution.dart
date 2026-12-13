@@ -1034,6 +1034,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shader-contracts': _paletteDifferencePaths,
     'state-replay': _paletteDifferencePaths,
   }),
+  MaintenanceStage('MIX-DARK-DEFAULTS-603', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('DEEP-ZOOM-001-BURNING-SHIP-DIFFABS', [
     'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
