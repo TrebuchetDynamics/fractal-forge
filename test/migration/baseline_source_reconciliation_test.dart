@@ -235,6 +235,7 @@ void main() {
       feedbackLoopTask,
       mandelbrotPerturbationTask,
       editRandomizeTask,
+      startHerePaletteTask,
       cantorFocalZoomTask,
     ];
     final maintenanceTasks = [
