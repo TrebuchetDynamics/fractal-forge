@@ -235,6 +235,7 @@ void main() {
       feedbackLoopTask,
       mandelbrotPerturbationTask,
       editRandomizeTask,
+      startHerePaletteTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
