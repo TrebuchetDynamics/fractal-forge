@@ -545,6 +545,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void didChangeDependencies() {
     super.didChangeDependencies();
     _explorationRoute = ModalRoute.of(context);
+    if (_explorationRoute?.isCurrent == false) _retireExportNotice();
     final settings = Provider.of<RendererSettingsService?>(context);
     final interval =
         !widget.captureMode && settings?.explorationReminderEnabled == true
@@ -588,6 +589,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     // Set up history + stats tracking
     if (_lastController != controller) {
+      _retireExportNotice();
       _resetHintGestureStart = null;
       _clearResetHint();
       _lastController?.removeListener(_onControllerChanged);
@@ -1081,6 +1083,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final moduleChanged =
         prevModuleId != null && prevModuleId != controller.module.id;
 
+    // Export temporarily changes transparency and restores it on completion.
+    if (moduleChanged || (!_exportFlowActive && _showingExportNotice)) {
+      _retireExportNotice();
+    }
+
     if (_zoomReadoutGestureStart case final gesture?
         when identical(gesture.controller, controller) &&
             (moduleChanged ||
@@ -1378,6 +1385,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             .contains(_activeController(context).module.id)) {
       return;
     }
+    _retireExportNotice();
     _log.info('action', 'Open looper');
     looper.stop();
     final wasShowingControls = _showControlsHud;
@@ -1398,6 +1406,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   void _toggleControlsHud() {
+    _retireExportNotice();
     _looperController?.stop();
     setState(() {
       _showLooperEditor = false;
@@ -1738,6 +1747,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _handleViewerBack(bool didPop) {
     if (didPop) {
       _leavingViewer = true;
+      _retireExportNotice();
       _ambientSound?.stop(this);
       _browserUrlSync?.dispose();
       return;
