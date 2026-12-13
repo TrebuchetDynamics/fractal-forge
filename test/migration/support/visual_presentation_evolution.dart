@@ -30,6 +30,10 @@ const editRandomizeTask = 'VISUAL-RICHNESS-EDIT-RANDOMIZE-602';
 // Pin the approved Dart randomization and interpolation changes without
 // rewriting the historical fixtures consumed by the Rust parity tests.
 const _editRandomizeDeltaHash = '11e30ad97fbe580127d340e1a7e508fa3a81161395c71237801f1e449ea3e335';
+const startHerePaletteTask = 'VISUAL-RICHNESS-START-HERE-PALETTE-586';
+// Pin just the approved palette and replay leaves; retain all original fixtures.
+const _startHerePaletteDeltaHash =
+    'a584d89231fa2b71b367dc65a6810c29aa33ac5f17fec26bc360373f03da8552';
 const shaderCacheRecoveryTask = 'SHADER-CACHE-RECOVERY-01';
 const viewerExportStateTask = 'VIEWER-EXPORT-STATE-01';
 const presetBatchExportTask = 'PRESET-BATCH-EXPORT-26';
@@ -1034,6 +1038,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shader-contracts': _paletteDifferencePaths,
     'state-replay': _paletteDifferencePaths,
   }),
+  MaintenanceStage('MIX-DARK-DEFAULTS-603', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('FOURIER-AVAILABILITY-623', [
     'lib/features/viewer/chrome/fractal_view_controls.dart',
     'lib/features/viewer/chrome/viewer_tools.dart',
@@ -1615,6 +1623,12 @@ void validateVisualStage(Map stage,
             'test/migration/param_interpolation_oracle_test.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        startHerePaletteTask => const [
+            'lib/core/controllers/fractal_controller.dart',
+            'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
+            'lib/core/modules/fractals/julia_module.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         juliaUniformOrderTask => const [
             'lib/core/modules/builders/escape_time/builder.dart',
             'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
@@ -1826,6 +1840,7 @@ void validateVisualStage(Map stage,
                 : const <String>{});
     if (maintenance ||
         editRandomize ||
+        stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
         catalogVisibility ||
         offsetDefaultViews ||
@@ -1909,6 +1924,9 @@ void validateVisualStage(Map stage,
   } else if (editRandomize) {
     visualRequire(visualHash(deltas) == _editRandomizeDeltaHash,
         'unapproved Edit randomization deltas');
+  } else if (stage['task'] == startHerePaletteTask) {
+    visualRequire(visualHash(deltas) == _startHerePaletteDeltaHash,
+        'unapproved Julia/Burning Ship palette default deltas');
   } else if (offsetDefaultViews) {
     visualRequire(visualHash(deltas) == _offsetDefaultViewsDeltaHash,
         'unapproved offset default view semantic deltas');
@@ -2969,6 +2987,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
               stage['task'] == editRandomizeTask ||
+              stage['task'] == startHerePaletteTask ||
               (stage['task'] == visualDefaultsTask &&
                   _curatedRuntimeDocuments.contains(name)) ||
               _allowedDelta(name, document, delta, stage['task'] as String),
