@@ -1,7 +1,7 @@
 {
   "lib/core/controllers/fractal_controller.dart": {
-    "after": "242834c6df868b025d547babe3936a7b81a27a9efbb11a2d31527320e7967760",
-    "before": "ab8e72456df3642c85272811f7e6c97eb58347a85550a4548c335e0a4ed903ec"
+    "after": "c4a987a2e4c469b5b204de5f206686380516b5513d4f295c87d3c7c2b06962f2",
+    "before": "325ee5daacf68cc418c909c0be30e53921ca275208dfb07020cf5815b7b4241c"
   },
   "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": {
     "after": "c799d61d91b4f0f70711b77128a692a2bc23da61c111b2f0b1457fa0532666ea",
@@ -12,7 +12,7 @@
     "before": "4b3f1338d4e8aa11bcf6e601d7f4c442d53cef90d5a3ed249f8fd991ff619c2b"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "a822bf328af848c8c636a93a0f29e5fda51ec5c77da06badc819cd2b00896d89",
-    "before": "c3e839abdde58f3d8b9a977c31b4684d5289e7944e5adad42f65194d00b6ffec"
+    "after": "f5d12aad312f5c81eba56ce11c02277ba386cce8183cfd635120b19764feb74d",
+    "before": "cd2be2ac7020522770ff3522be235c5788b0f7d3c42d87e6c93cbebfacad15c1"
   }
 }

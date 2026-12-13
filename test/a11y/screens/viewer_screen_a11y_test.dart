@@ -82,7 +82,7 @@ void main() {
       const toolbarNames = {
         'viewerPreviousFractalButton': 'Undo',
         'viewerPlayButton': 'Start auto-explore',
-        'viewerControlsButton': 'Randomize parameters',
+        'viewerControlsButton': 'Randomize parameters. Long press for controls',
         'viewerPaletteButton':
             'Randomize palette. Long press for palette settings',
         'viewerRandomFractalFab': 'Random Fractal',

@@ -12,7 +12,7 @@ import 'support/module_semantics_oracle.dart';
 
 void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   // Preserve the historical Rust parity oracle and compose the reviewed
-  // source-only transitions in their delivery order.
+  // transitions in their delivery order.
   final receipt = jsonDecode(
       File('migration/oracles/module-semantics-epicycles-579.json')
           .readAsStringSync()) as Map;
@@ -64,6 +64,63 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
+  final edit = jsonDecode(File('migration/oracles/module-semantics-edit-602.json')
+      .readAsStringSync()) as Map;
+  expect((edit['source_bindings'] as Map).keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  final expectedBindings = Map.of(bindings);
+  void applyTransition(Map transition) {
+    for (final entry in transition.entries) {
+      expect(entry.value['before'], expectedBindings[entry.key],
+          reason: '${entry.key}');
+      expectedBindings[entry.key as String] = entry.value['after'] as String;
+    }
+  }
+
+  for (final transition in [
+    mandelbrot,
+    receipt['source_bindings'] as Map,
+    tesseract,
+    coastline,
+    feedback,
+  ]) {
+    applyTransition(transition);
+  }
+  // Reuse the renderer dependency bindings from the visual successor.
+  // This oracle's collector also binds this test itself, outside the eleven
+  // visual maps. The retained receipts and replay payload stay unchanged.
+  final perturbation = jsonDecode(File(
+          'migration/oracles/visual-presentation/deep-zoom-001-mandelbrot-route.json')
+      .readAsStringSync()) as Map;
+  final replay = perturbation['binding_maps']['precision-replay'] as Map;
+  for (final path in [
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/modules/mandelbrot_df2_module.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+  ]) {
+    expect(replay['before'][path], expectedBindings[path], reason: path);
+    expectedBindings[path] = replay['after'][path] as String;
+  }
+  const self = 'test/migration/module_semantics_oracle_test.dart';
+  final selfBinding = perturbation['module_semantics_test_binding'] as Map;
+  expect(selfBinding['before'], expectedBindings[self], reason: self);
+  expectedBindings[self] = selfBinding['after'] as String;
+  // The Edit randomization transition merged on top of the Mandelbrot
+  // perturbation route, so it composes next.
+  applyTransition(edit['source_bindings'] as Map);
+  // The Edit tooltip label change follows every earlier Edit stage.
+  final editTooltip = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-604.json')
+      .readAsStringSync()) as Map;
+  expect(editTooltip.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(editTooltip);
   final startHerePalette = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-586.json')
       .readAsStringSync()) as Map;
@@ -73,38 +130,25 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/modules/fractals/julia_module.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
-  final expectedBindings = Map.of(bindings);
-  for (final transition in [
-    mandelbrot,
-    receipt['source_bindings'] as Map,
-    tesseract,
-    coastline,
-    feedback,
-    startHerePalette,
-  ]) {
-    for (final entry in transition.entries) {
-      expect(entry.value['before'], expectedBindings[entry.key],
-          reason: '${entry.key}');
-      expectedBindings[entry.key as String] = entry.value['after'] as String;
-    }
-  }
+  applyTransition(startHerePalette);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
-  // The partial Burning Ship preset now resolves to its pre-#586 opening
-  // palette (1). Retain the original capture for the Rust parity suite.
-  final ship = (stored['scenarios'] as List).cast<Map>().singleWhere(
+  // A partial Burning Ship preset and the two following iteration edits now
+  // keep the pre-#586 opening palette. Check these cells before comparing the
+  // rest of the capture to the unchanged Edit randomization receipt.
+  final normalized = jsonDecode(jsonEncode(fresh)) as Map;
+  final ship = (normalized['scenarios'] as List).cast<Map>().singleWhere(
       (scenario) => scenario['id'] == 'burning_ship/session');
-  final steps = ship['steps'] as List;
-  for (final step in steps.skip(10).take(3)) {
+  for (final step in (ship['steps'] as List).getRange(10, 13)) {
     final params = step['state']['params'] as Map;
-    expect(params['colorScheme'], 0);
-    params['colorScheme'] = 1;
+    expect(params['colorScheme'], 1);
+    params['colorScheme'] = 0;
   }
-  expect(canonicalJson(stored) ==
-      canonicalJson({...fresh, 'source_bindings': bindings}), isTrue,
-      reason: 'module-semantics.json differs from fresh canonical Dart output. '
-          'Restore the fixture or review a new scratch export.');
+  final current = canonicalJson({...normalized, 'source_bindings': bindings});
+  expect(sha256.convert(utf8.encode(current)).toString(), edit['runtime_sha256'],
+      reason: 'Fresh canonical Dart output differs from the accepted Edit '
+          'randomization transition. Review a new scratch export.');
 }
 
 void main() {
@@ -183,7 +227,9 @@ void main() {
       expect(full['state']['view'], full['input']['view'], reason: id);
       expect(full['state']['params'], full['input']['params'], reason: id);
       expect(partial['state']['params']['colorScheme'],
-          id == 'burning_ship' ? 1 : retainedDefaultPreset(id).params['colorScheme'],
+          id == 'burning_ship'
+              ? 1
+              : retainedDefaultPreset(id).params['colorScheme'],
           reason: id);
       expect(partial['state']['params']['colorScheme'],
           isNot(full['state']['params']['colorScheme']),
