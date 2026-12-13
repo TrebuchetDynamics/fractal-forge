@@ -47,6 +47,8 @@ Be respectful and inclusive. We welcome contributors of all experience levels an
 
 For provisioned offline work, follow the [common offline setup](AGENTS.md#common-offline-integration-gate). Use its existing SDK/cache and process-local environment; install nothing and do not change a shared SDK.
 
+For Linux, Android, Windows and macOS, follow the [native Rust setup](docs/engineering/development/DEVELOPMENT.md#rust-core-for-linux-android-windows-and-macos) before running the app.
+
 ### Running in Development
 
 ```bash
@@ -64,6 +66,24 @@ flutter test
 # Analyze code
 flutter analyze
 ```
+
+### Offline and device testing
+
+After selecting the [provisioned SDK and caches](AGENTS.md#common-offline-integration-gate), prepare locked dependencies and run the Flutter checks.
+
+```bash
+flutter pub get --offline --enforce-lockfile
+flutter analyze --no-pub
+flutter test --no-pub
+```
+
+For a local integration run, set `DEVICE_ID` to an authorized target ID from `flutter devices`.
+
+```bash
+flutter test --no-pub integration_test/ -d "${DEVICE_ID:?}"
+```
+
+Use the [designated Waydroid instance](docs/engineering/testing/waydroid-headless.md) for Android testing and the [reserved-port wrapper](docs/engineering/runbook.md#owned-linux-runtime-with-reserved-ports) for Linux host protocol tests.
 
 For the complete offline integration check, use the [common gate](docs/engineering/test-plan.md#common-offline-gate), not just the focused commands above. Execute its lockfile-enforced metadata preflight in each checkout/export; do not copy another checkout's `.dart_tool` binding. Device/browser qualification and publishing remain separate.
 
@@ -169,6 +189,8 @@ class FractalPreset {
 
 ## Submitting Changes
 
+Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) for scope and acceptance criteria. Orbi manages the task branch and pull request for each issue. See [queues and history](docs/README.md#queues-and-history).
+
 ### Branch Naming
 
 - `feature/description` — New features
@@ -227,6 +249,8 @@ test: add widget tests for preset sheet
 - [ ] Tested on at least one platform
 
 ## Building Release Artifacts
+
+Fractal Forge is the product name. `flutter_fractals` is the Dart package name. The version in [pubspec.yaml](pubspec.yaml) is the local build default. Release builds supply their own build name and number. See the [release identity rules](docs/engineering/release/PIPELINE.md#identity-rules) and [F-Droid version file](fdroid/version.properties).
 
 Use Flutter's release targets for local artifacts:
 
