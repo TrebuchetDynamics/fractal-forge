@@ -1011,6 +1011,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Color Scheme. Long press for palette';
 
   @override
+  String get tooltipRandomizeParamsWithControls =>
+      'Randomize parameters. Long press for controls';
+
+  @override
   String get tooltipRandomizePaletteWithSettings =>
       'Randomize palette. Long press for palette settings';
 
@@ -3070,6 +3074,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get paletteHuePink => 'Pink';
+
+  @override
+  String get paletteCyclic => 'Cyclic';
+
+  @override
+  String get paletteNonCyclic => 'Non-cyclic';
 
   @override
   String get palettePreviewUnavailable => 'Palette preview unavailable';

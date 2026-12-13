@@ -3837,12 +3837,13 @@ void main() {
           expectNoticeClearOfToolbar();
         }
 
-        final before = Map<String, Object>.of(controller.params);
+        final before = controller.view;
         final edit = find.byKey(const ValueKey('viewerControlsButton'));
         await tester.ensureVisible(edit);
         await tester.tapAt(tester.getCenter(edit));
         await tester.pumpAndSettle();
-        expect(controller.params, isNot(before));
+        expect((controller.view.pan, controller.view.zoom),
+            isNot((before.pan, before.zoom)));
         expect(exportService.shareCalls, 0);
         expect(notice, findsNothing);
 
@@ -3904,9 +3905,7 @@ void main() {
       testWidgets('has a localized close action without sharing', (tester) async {
         final l10n = await openViewer(tester);
         await saveImage(tester);
-        final close =
-            MaterialLocalizations.of(tester.element(save)).closeButtonTooltip;
-        await tester.tap(find.byTooltip(close));
+        await tester.tap(find.byTooltip(l10n.actionClose));
         await tester.pumpAndSettle();
         expect(find.text(l10n.exportSaved), findsNothing);
         expect(service.shareCalls, 0);
@@ -3953,20 +3952,26 @@ void main() {
         });
       }
 
-      testWidgets('ignores an old save after a module switch', (tester) async {
-        final l10n = await openViewer(tester);
-        final gate = Completer<void>();
-        service.saveGate = gate;
-        await tester.tap(save);
-        await tester.pump();
-        await tester.pump(const Duration(milliseconds: 100));
-        expect(service.savedResult, isNotNull);
-        controller.selectModule(registry.byId('julia'), animate: false);
-        gate.complete();
-        await tester.pumpAndSettle();
-        expect(find.text(l10n.exportSaved), findsNothing);
-        expect(service.shareCalls, 0);
-      });
+      for (final change in ['a module switch', 'an effect edit']) {
+        testWidgets('ignores an old save after $change', (tester) async {
+          final l10n = await openViewer(tester);
+          final gate = Completer<void>();
+          service.saveGate = gate;
+          await tester.tap(save);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 100));
+          expect(service.savedResult, isNotNull);
+          if (change == 'a module switch') {
+            controller.selectModule(registry.byId('julia'), animate: false);
+          } else {
+            controller.setGlowEnabled(!controller.glowEnabled);
+          }
+          gate.complete();
+          await tester.pumpAndSettle();
+          expect(find.text(l10n.exportSaved), findsNothing);
+          expect(service.shareCalls, 0);
+        });
+      }
     });
 
     testWidgets('quick save reports a share failure after leaving the viewer',
@@ -4560,7 +4565,8 @@ void main() {
       expect(find.byKey(const ValueKey('viewerRandomOptionsAction')),
           findsNothing);
       expect(find.byKey(const ValueKey('viewerPlayButton')), findsNothing);
-      expect(find.byTooltip('Randomize parameters'), findsNothing);
+      expect(find.byTooltip('Randomize parameters. Long press for controls'),
+          findsNothing);
       expect(find.text('Mandelbrot'), findsNothing);
 
       historyProvider.cancelPendingRecord();
@@ -4645,7 +4651,7 @@ void main() {
         (tester) async {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
-      final before = Map<String, dynamic>.of(controller.params);
+      final before = controller.view;
       final edit = find.byKey(const ValueKey('viewerControlsButton'));
 
       try {
@@ -4653,12 +4659,19 @@ void main() {
         await tester.pumpAndSettle();
 
         expect(find.byType(FractalControlsHud), findsNothing);
-        expect(controller.params, isNot(before));
+        expect((controller.view.pan, controller.view.zoom),
+            isNot((before.pan, before.zoom)));
 
         await tester.longPress(edit);
         await tester.pumpAndSettle();
 
-        expect(find.byType(FractalControlsHud), findsOneWidget);
+        final hud = find.byType(FractalControlsHud);
+        expect(hud, findsOneWidget);
+        expect(
+          find.descendant(
+              of: hud, matching: find.byTooltip('Randomize parameters')),
+          findsOneWidget,
+        );
       } finally {
         // The randomize tap queues a history-record debounce timer.
         await tester.pump(const Duration(milliseconds: 400));

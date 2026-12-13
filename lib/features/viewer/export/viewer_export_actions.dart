@@ -21,6 +21,19 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   int _noticeRevision = 0;
   bool _showingExportNotice = false;
 
+  // Only these synchronous controller notifications belong to the export.
+  // Edits during an await must still invalidate its pending success.
+  bool _settingExportTransparency = false;
+
+  void _setExportTransparency(FractalController controller, bool value) {
+    _settingExportTransparency = true;
+    try {
+      controller.setTransparentBackground(value);
+    } finally {
+      _settingExportTransparency = false;
+    }
+  }
+
   void _retireExportNotice() {
     _noticeRevision++;
     if (!_showingExportNotice) return;
@@ -671,7 +684,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       if (numberWallCapture == null &&
           fibonacciCapture == null &&
           options.transparentBackground != previousTransparency) {
-        controller.setTransparentBackground(options.transparentBackground);
+        _setExportTransparency(controller, options.transparentBackground);
         await Future.delayed(const Duration(milliseconds: 100));
       }
 
@@ -771,13 +784,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         await HapticService.heavy();
         if (!mounted) return;
         context.read<ExplorationStatsService?>()?.recordScreenshot();
-        if (shareError == null &&
-            (noticeRevision != _noticeRevision ||
-                !identical(controller, _activeController(context)) ||
-                controller.module != exportModule ||
-                !_FractalViewerScreenState._sameView(
-                    controller.view, exportView) ||
-                !mapEquals(controller.params, exportParams))) return;
+        if (shareError == null && noticeRevision != _noticeRevision) return;
         _showExportCompletionSnackBar(
           context,
           l10n,
@@ -802,7 +809,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       }
     } finally {
       if (numberWallCapture == null && fibonacciCapture == null) {
-        controller.setTransparentBackground(previousTransparency);
+        _setExportTransparency(controller, previousTransparency);
       }
       if (mounted) {
         setState(() {

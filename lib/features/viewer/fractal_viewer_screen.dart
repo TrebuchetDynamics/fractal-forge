@@ -18,6 +18,7 @@ import 'package:flutter_fractals/features/viewer/actions/viewer_session_tracker.
 import 'package:flutter_fractals/features/viewer/navigation/mix_flat_default_ids.dart';
 import 'package:vector_math/vector_math_64.dart' show Vector2;
 import 'package:flutter_fractals/core/models/export_options.dart';
+import 'package:flutter_fractals/core/models/fractal_palette.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/models/history/history_entry.dart';
@@ -1072,6 +1073,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   void _onControllerChanged() {
     if (!mounted) return;
+    if (!_settingExportTransparency &&
+        (_exportFlowActive || _showingExportNotice)) {
+      _retireExportNotice();
+    }
 
     final controller = _lastController!;
     if (_viewerSessionRestorePending) {
@@ -1082,11 +1087,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final prevModuleId = _sessionTracker?.lastModuleId;
     final moduleChanged =
         prevModuleId != null && prevModuleId != controller.module.id;
-
-    // Export temporarily changes transparency and restores it on completion.
-    if (moduleChanged || (!_exportFlowActive && _showingExportNotice)) {
-      _retireExportNotice();
-    }
 
     if (_zoomReadoutGestureStart case final gesture?
         when identical(gesture.controller, controller) &&
@@ -1423,6 +1423,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       await _editTextOverlay();
       return;
     }
+    _retireExportNotice();
     setState(() => _textOverlay.toggle());
     await _textOverlay.save();
   }
@@ -3819,16 +3820,27 @@ class _PaletteChoiceTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
-    final gradient = showPreview ? _paletteGradient(value) : null;
-    // Which palette is active is otherwise conveyed only by the check icon and
-    // the border colour, so a screen reader hears nine identical buttons.
+    final l10n = AppLocalizations.of(context)!;
+    final palette = showPreview ? _findPalette(value) : null;
+    final stops = palette?.stops;
+    final gradient = stops == null || stops.length < 2
+        ? null
+        : LinearGradient(
+            begin: Alignment.topLeft,
+            end: Alignment.bottomRight,
+            colors: stops.map((stop) => stop.color).toList(),
+            stops: stops.map((stop) => stop.position).toList(),
+          );
     return MergeSemantics(
       child: Semantics(
         selected: selected,
         button: true,
-        hint: gradient == null
-            ? AppLocalizations.of(context)!.palettePreviewUnavailable
-            : null,
+        value: palette == null
+            ? null
+            : palette.isCyclic
+                ? l10n.paletteCyclic
+                : l10n.paletteNonCyclic,
+        hint: gradient == null ? l10n.palettePreviewUnavailable : null,
         child: Material(
           color: Colors.transparent,
           child: InkWell(
@@ -3919,27 +3931,17 @@ class _PaletteChoiceTile extends StatelessWidget {
     );
   }
 
-  LinearGradient? _paletteGradient(Object value) {
-    if (value is num) {
-      try {
-        final palette = PaletteService.instance.paletteAtIndex(value.round());
-        final colors =
-            palette.stops.map((stop) => Color(stop.colorArgb)).toList();
-        if (colors.length >= 2) {
-          return LinearGradient(
-            begin: Alignment.topLeft,
-            end: Alignment.bottomRight,
-            colors: colors,
-            stops: palette.stops.map((stop) => stop.position).toList(),
-          );
-        }
-      } catch (_) {
-        // PaletteService is unavailable only in narrow widget harnesses.
-      }
+  FractalPalette? _findPalette(Object value) {
+    if (value is! num) return null;
+    try {
+      final service = PaletteService.instance;
+      final index = value.round();
+      if (index < 0 || index >= service.allPalettes.length) return null;
+      return service.paletteAtIndex(index);
+    } on StateError {
+      // Don't invent a palette status when the service is unavailable.
+      return null;
     }
-    // With no service the active renderer may use its own built-in path.
-    // Do not present an unrelated decorative gradient as that palette.
-    return null;
   }
 }
 

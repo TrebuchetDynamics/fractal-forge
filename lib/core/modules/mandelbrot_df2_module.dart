@@ -22,9 +22,14 @@ FractalModule buildMandelbrotDf2Module(FractalModule standardModule) {
       final bailout = readDouble(state.params, 'bailout', 4.0);
       final colorScheme = readDouble(state.params, 'colorScheme', 0);
 
-      // Split center.x and center.y into float32 hi+lo pairs.
-      final (cxHi, cxLo) = _splitDouble(state.view.pan.x);
-      final (cyHi, cyLo) = _splitDouble(state.view.pan.y);
+      // Match the perturbation path's centre: an anchored pan is an offset.
+      final view = state.view;
+      final pan = view.pan;
+      final (x, y) = view.deepAnchor == null
+          ? (pan.x, pan.y)
+          : view.effectiveCenter(0).toDouble();
+      final (cxHi, cxLo) = _splitDouble(x);
+      final (cyHi, cyLo) = _splitDouble(y);
 
       shader.setFloat(MandelbrotDf2UniformSlots.time, time);
       shader.setFloat(MandelbrotDf2UniformSlots.resolutionX, size.width);
@@ -37,8 +42,10 @@ FractalModule buildMandelbrotDf2Module(FractalModule standardModule) {
       shader.setFloat(MandelbrotDf2UniformSlots.iterations, iterations);
       shader.setFloat(MandelbrotDf2UniformSlots.bailout, bailout);
       shader.setFloat(MandelbrotDf2UniformSlots.colorScheme, colorScheme);
-      shader.setFloat(MandelbrotDf2UniformSlots.transparentBackground,
-          state.transparentBackground ? 1.0 : 0.0);
+      shader.setFloat(
+        MandelbrotDf2UniformSlots.transparentBackground,
+        state.transparentBackground ? 1.0 : 0.0,
+      );
     },
   );
 }

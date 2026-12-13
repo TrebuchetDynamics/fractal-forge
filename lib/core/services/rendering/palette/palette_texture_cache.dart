@@ -1,3 +1,4 @@
+// Third-party: cyclic-palette-narration, see THIRD_PARTY_NOTICES.md
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
@@ -36,11 +37,12 @@ class PaletteTextureCache {
     if (cached != null) return cached;
 
     final stops = normalizeFractalPaletteStops(palette.stops);
+    final mirror = _needsMirroring(palette);
     return _store(
       key,
       _drawPaletteTexture(
-        (t) => _colorAt(stops, t),
-        colorCount: count,
+        (t) => _sample(stops, t, mirror),
+        colorCount: mirror ? 2 * count : count,
       ),
     );
   }
@@ -65,16 +67,18 @@ class PaletteTextureCache {
     final t = mix256 / 256.0;
     final stopsA = normalizeFractalPaletteStops(a.stops);
     final stopsB = normalizeFractalPaletteStops(b.stops);
-    // Sample the original gradients so narrow highlights survive transitions.
+    final mirrorA = _needsMirroring(a);
+    final mirrorB = _needsMirroring(b);
+    // Apply each palette's wrap policy before blending its sampled colors.
     return _store(
       key,
       _drawPaletteTexture(
         (position) => Color.lerp(
-          _colorAt(stopsA, position),
-          _colorAt(stopsB, position),
+          _sample(stopsA, position, mirrorA),
+          _sample(stopsB, position, mirrorB),
           t,
         )!,
-        colorCount: count,
+        colorCount: mirrorA || mirrorB ? 2 * count : count,
       ),
     );
   }
@@ -91,10 +95,7 @@ class PaletteTextureCache {
     required int colorCount,
   }) {
     final rec = ui.PictureRecorder();
-    final canvas = Canvas(
-      rec,
-      Rect.fromLTWH(0, 0, textureWidth.toDouble(), 1),
-    );
+    final canvas = Canvas(rec, Rect.fromLTWH(0, 0, textureWidth.toDouble(), 1));
     final paint = Paint();
     var start = 0;
     var band = 0;
@@ -103,9 +104,10 @@ class PaletteTextureCache {
       // final pixel. Integer division differs at count=51, pixel=155.
       final nextBand = x == textureWidth
           ? colorCount
-          : (x / (textureWidth - 1) * colorCount)
-              .floor()
-              .clamp(0, colorCount - 1);
+          : (x / (textureWidth - 1) * colorCount).floor().clamp(
+              0,
+              colorCount - 1,
+            );
       if (nextBand == band) continue;
       // Each band is constant: sample and draw it once instead of per pixel.
       paint.color = colorAt((band + 0.5) / colorCount);
@@ -124,16 +126,9 @@ class PaletteTextureCache {
     }
   }
 
-  Color _colorAt(List<FractalColorStop> stops, double t) {
-    for (var i = 1; i < stops.length; i++) {
-      final next = stops[i];
-      if (t <= next.position) {
-        final prev = stops[i - 1];
-        final span = next.position - prev.position;
-        final localT = span <= 0 ? 0.0 : (t - prev.position) / span;
-        return Color.lerp(prev.color, next.color, localT)!;
-      }
-    }
-    return stops.last.color;
-  }
+  bool _needsMirroring(FractalPalette palette) =>
+      palette.isBuiltIn && !palette.isCyclic;
+
+  Color _sample(List<FractalColorStop> stops, double t, bool mirror) =>
+      sampleFractalPalette(stops, mirror ? 1 - (2 * t - 1).abs() : t);
 }
