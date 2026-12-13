@@ -3015,6 +3015,11 @@
     "capability": "static"
   },
   {
+    "id": "feedback_loop",
+    "shaderAsset": "",
+    "capability": "stepDriven"
+  },
+  {
     "id": "feigenbaum",
     "shaderAsset": "shaders/lyapunov_and_stability/feigenbaum_gpu.frag",
     "capability": "static"
@@ -5283,6 +5288,11 @@
     "id": "tessarine_julia",
     "shaderAsset": "shaders/3d_and_hypercomplex/hypercomplex_escape_time/tessarine_julia_gpu.frag",
     "capability": "timeDriven"
+  },
+  {
+    "id": "tesseract",
+    "shaderAsset": "",
+    "capability": "static"
   },
   {
     "id": "test_always_red",

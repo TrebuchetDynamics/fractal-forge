@@ -18,7 +18,7 @@ def links(content):
 
 @pytest.mark.parametrize("path,content", [
     ("docs/README.md", text("docs/README.md")),
-    ("README.md", text("README.md").split("## Project references", 1)[1]),
+    ("README.md", text("README.md")),
     ("AGENTS.md", text("AGENTS.md").split("## Subdirectories", 1)[0]),
     ("docs/planning/PRD.md", text("docs/planning/PRD.md").split("### 1.1", 1)[0]),
     ("docs/planning/PIPELINE_STATE.md", text("docs/planning/PIPELINE_STATE.md").split("## 1.", 1)[0]),
@@ -48,7 +48,8 @@ def test_queue_owners_are_distinct_and_reachable():
     assert "(../tasks/items/)" in index and "(../tasks/goals/)" in index
     assert "(../todo.archive.md)" in index and "not an execution queue" in index
     assert "Autowork is retired" in index
-    for path in ("README.md", "AGENTS.md", "PRD.md"):
+    assert "(docs/README.md)" in text("README.md")
+    for path in ("CONTRIBUTING.md", "AGENTS.md", "PRD.md"):
         assert "(docs/README.md#queues-and-history)" in text(path), path
 
 

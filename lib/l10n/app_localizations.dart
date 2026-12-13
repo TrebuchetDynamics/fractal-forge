@@ -1502,6 +1502,128 @@ abstract class AppLocalizations {
   /// **'Iterations'**
   String get paramIterations;
 
+  /// No description provided for @moduleFeedbackLoop.
+  ///
+  /// In en, this message translates to:
+  /// **'Feedback Loop'**
+  String get moduleFeedbackLoop;
+
+  /// No description provided for @feedbackRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation per frame (°)'**
+  String get feedbackRotation;
+
+  /// No description provided for @feedbackScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale per frame'**
+  String get feedbackScale;
+
+  /// No description provided for @feedbackOffsetX.
+  ///
+  /// In en, this message translates to:
+  /// **'Horizontal offset (fraction of width)'**
+  String get feedbackOffsetX;
+
+  /// No description provided for @feedbackOffsetY.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertical offset (fraction of height)'**
+  String get feedbackOffsetY;
+
+  /// No description provided for @feedbackHue.
+  ///
+  /// In en, this message translates to:
+  /// **'Hue shift per frame (°)'**
+  String get feedbackHue;
+
+  /// No description provided for @feedbackDecay.
+  ///
+  /// In en, this message translates to:
+  /// **'Decay per frame'**
+  String get feedbackDecay;
+
+  /// No description provided for @feedbackSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed shape'**
+  String get feedbackSeed;
+
+  /// No description provided for @feedbackDot.
+  ///
+  /// In en, this message translates to:
+  /// **'Dot'**
+  String get feedbackDot;
+
+  /// No description provided for @feedbackRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring'**
+  String get feedbackRing;
+
+  /// No description provided for @feedbackLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Line'**
+  String get feedbackLine;
+
+  /// No description provided for @feedbackTunnel.
+  ///
+  /// In en, this message translates to:
+  /// **'Tunnel'**
+  String get feedbackTunnel;
+
+  /// No description provided for @feedbackBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bloom'**
+  String get feedbackBloom;
+
+  /// No description provided for @feedbackStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get feedbackStep;
+
+  /// No description provided for @feedbackReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset feedback'**
+  String get feedbackReset;
+
+  /// No description provided for @feedbackFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Frame {count}'**
+  String feedbackFrame(int count);
+
+  /// No description provided for @feedbackSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate {rotation}°, scale {scale}, decay {decay}, offset {offsetX} horizontal and {offsetY} vertical, hue shift {hue}°, seed {seed}'**
+  String feedbackSettings(
+    double rotation,
+    double scale,
+    double decay,
+    double offsetX,
+    double offsetY,
+    int hue,
+    String seed,
+  );
+
+  /// No description provided for @feedbackReducedMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Reduced motion is on. Use Step to advance one frame.'**
+  String get feedbackReducedMotion;
+
+  /// No description provided for @feedbackRenderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not draw the feedback frame. Reset feedback and try Step.'**
+  String get feedbackRenderFailed;
+
   /// No description provided for @langtonAntRule.
   ///
   /// In en, this message translates to:
@@ -5539,6 +5661,204 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Circle and wave: the rotating point’s height traces a sine wave.'**
   String get epicyclesWaveValue;
+
+  /// No description provided for @param4DSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'4D Slice'**
+  String get param4DSlice;
+
+  /// No description provided for @moduleTesseract.
+  ///
+  /// In en, this message translates to:
+  /// **'Tesseract'**
+  String get moduleTesseract;
+
+  /// No description provided for @tesseractView.
+  ///
+  /// In en, this message translates to:
+  /// **'4D view'**
+  String get tesseractView;
+
+  /// No description provided for @tesseractWireframe.
+  ///
+  /// In en, this message translates to:
+  /// **'Tesseract wireframe'**
+  String get tesseractWireframe;
+
+  /// No description provided for @tesseractHypersphere.
+  ///
+  /// In en, this message translates to:
+  /// **'Hypersphere slice'**
+  String get tesseractHypersphere;
+
+  /// No description provided for @tesseractSlicePosition.
+  ///
+  /// In en, this message translates to:
+  /// **'Slice position (w)'**
+  String get tesseractSlicePosition;
+
+  /// No description provided for @tesseractAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'{plane} rotation'**
+  String tesseractAngle(String plane);
+
+  /// No description provided for @tesseractProjectionDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Projection distance (w)'**
+  String get tesseractProjectionDistance;
+
+  /// No description provided for @tesseractAxis.
+  ///
+  /// In en, this message translates to:
+  /// **'{axis} axis'**
+  String tesseractAxis(String axis);
+
+  /// No description provided for @tesseractRotationSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation: {angles}.'**
+  String tesseractRotationSummary(String angles);
+
+  /// No description provided for @tesseractEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Slice at w = {w}: empty. Move w between −1 and 1 to see a slice.'**
+  String tesseractEmpty(double w);
+
+  /// No description provided for @tesseractPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Slice at w = {w}: a point.'**
+  String tesseractPoint(double w);
+
+  /// No description provided for @tesseractBall.
+  ///
+  /// In en, this message translates to:
+  /// **'Slice at w = {w}: a ball of radius {radius}.'**
+  String tesseractBall(double w, double radius);
+
+  /// No description provided for @tesseractLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading 4D geometry…'**
+  String get tesseractLoading;
+
+  /// No description provided for @tesseractUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'4D geometry could not load. Restart the app or reload the page to try again.'**
+  String get tesseractUnavailable;
+
+  /// No description provided for @coastlineMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Measure'**
+  String get coastlineMeasure;
+
+  /// No description provided for @coastlineTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Coastline ruler'**
+  String get coastlineTitle;
+
+  /// No description provided for @coastlineShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Reference shape'**
+  String get coastlineShape;
+
+  /// No description provided for @coastlineSnowflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Koch snowflake'**
+  String get coastlineSnowflake;
+
+  /// No description provided for @coastlineOpenCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Koch curve'**
+  String get coastlineOpenCurve;
+
+  /// No description provided for @coastlineReference.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass steps on the reference curve. Lengths are in units of one base side.'**
+  String get coastlineReference;
+
+  /// No description provided for @coastlineRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruler length'**
+  String get coastlineRuler;
+
+  /// No description provided for @coastlineRulerValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruler length: {ruler}'**
+  String coastlineRulerValue(String ruler);
+
+  /// No description provided for @coastlineLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured length'**
+  String get coastlineLength;
+
+  /// No description provided for @coastlineLengthValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Measured length: {length}'**
+  String coastlineLengthValue(String length);
+
+  /// No description provided for @coastlineEstimate.
+  ///
+  /// In en, this message translates to:
+  /// **'Dimension estimate: {estimate}. Known: {known}.'**
+  String coastlineEstimate(String estimate, String known);
+
+  /// No description provided for @coastlineRange.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth {depth} · Ruler range: {small} to {large}'**
+  String coastlineRange(int depth, String small, String large);
+
+  /// No description provided for @coastlineChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Log-log fit · Dimension = 1 − slope'**
+  String get coastlineChart;
+
+  /// No description provided for @coastlineLogRuler.
+  ///
+  /// In en, this message translates to:
+  /// **'ln(ruler length)'**
+  String get coastlineLogRuler;
+
+  /// No description provided for @coastlineLogLength.
+  ///
+  /// In en, this message translates to:
+  /// **'ln(measured length)'**
+  String get coastlineLogLength;
+
+  /// No description provided for @coastlineTableRow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ruler length {ruler}; measured length {length}.'**
+  String coastlineTableRow(String ruler, String length);
+
+  /// No description provided for @coastlineLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Measuring the reference curve…'**
+  String get coastlineLoading;
+
+  /// No description provided for @coastlineUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load the measurement. Close Measure and reopen it to try again, or reload the app if the problem persists.'**
+  String get coastlineUnavailable;
 }
 
 class _AppLocalizationsDelegate

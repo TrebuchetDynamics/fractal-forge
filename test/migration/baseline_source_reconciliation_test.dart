@@ -231,6 +231,8 @@ void main() {
       mandelbrotPaletteTask,
       deepZoomPerturbationTask,
       epicyclesTask,
+      tesseractTask,
+      feedbackLoopTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

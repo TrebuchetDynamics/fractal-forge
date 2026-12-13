@@ -45,6 +45,19 @@ Future<EpicycleSeries?> epicyclePrepare(
 Float64List epicycleWave({required double time, required bool showTrace}) =>
     RustLib.instance.api.crateApiEpicycleWave(time: time, showTrace: showTrace);
 
+/// Rotate in XY, XZ, YZ, XW, YW, ZW order (degrees), then project to the screen.
+TesseractProjection? tesseractProject(
+        {required List<double> anglesDegrees, required double distance}) =>
+    RustLib.instance.api.crateApiTesseractProject(
+        anglesDegrees: anglesDegrees, distance: distance);
+
+/// Unit hypersphere section radius: a ball, a point (zero), or empty (None).
+double? hypersphereSliceRadius({required double w}) =>
+    RustLib.instance.api.crateApiHypersphereSliceRadius(w: w);
+
+Future<CoastlineMeasurement> coastlineMeasure({required bool snowflake}) =>
+    RustLib.instance.api.crateApiCoastlineMeasure(snowflake: snowflake);
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<Engine>>
 abstract class Engine implements RustOpaqueInterface {
   Capabilities capabilities();
@@ -709,6 +722,85 @@ class Capabilities {
           rendering == other.rendering;
 }
 
+class CoastlineMeasurement {
+  final int depth;
+
+  /// Interleaved x/y points of the reference polyline.
+  final Float64List curve;
+  final List<CoastlineReading> readings;
+  final double dimension;
+  final double knownDimension;
+
+  const CoastlineMeasurement({
+    required this.depth,
+    required this.curve,
+    required this.readings,
+    required this.dimension,
+    required this.knownDimension,
+  });
+
+  @override
+  int get hashCode =>
+      depth.hashCode ^
+      curve.hashCode ^
+      readings.hashCode ^
+      dimension.hashCode ^
+      knownDimension.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CoastlineMeasurement &&
+          runtimeType == other.runtimeType &&
+          depth == other.depth &&
+          curve == other.curve &&
+          readings == other.readings &&
+          dimension == other.dimension &&
+          knownDimension == other.knownDimension;
+}
+
+class CoastlineReading {
+  /// Ruler length is one over this denominator, in base-side units.
+  final int denominator;
+  final double length;
+
+  /// Interleaved x/y compass marks, including both ends of the walk.
+  final Float64List marks;
+  final double logRuler;
+  final double logLength;
+  final double fittedLogLength;
+
+  const CoastlineReading({
+    required this.denominator,
+    required this.length,
+    required this.marks,
+    required this.logRuler,
+    required this.logLength,
+    required this.fittedLogLength,
+  });
+
+  @override
+  int get hashCode =>
+      denominator.hashCode ^
+      length.hashCode ^
+      marks.hashCode ^
+      logRuler.hashCode ^
+      logLength.hashCode ^
+      fittedLogLength.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is CoastlineReading &&
+          runtimeType == other.runtimeType &&
+          denominator == other.denominator &&
+          length == other.length &&
+          marks == other.marks &&
+          logRuler == other.logRuler &&
+          logLength == other.logLength &&
+          fittedLogLength == other.fittedLogLength;
+}
+
 /// Detached neutral probe snapshot; never applied to the Flutter viewer.
 class EngineSnapshot {
   final BigInt sessionId;
@@ -1062,6 +1154,28 @@ class StateWorkStatus {
           snapshot == other.snapshot &&
           wallStatus == other.wallStatus &&
           stepsCompleted == other.stepsCompleted;
+}
+
+/// Flattened screen vertices (x, y) and edges (start, end, axis) of a tesseract.
+class TesseractProjection {
+  final Float64List vertices;
+  final Uint8List edges;
+
+  const TesseractProjection({
+    required this.vertices,
+    required this.edges,
+  });
+
+  @override
+  int get hashCode => vertices.hashCode ^ edges.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is TesseractProjection &&
+          runtimeType == other.runtimeType &&
+          vertices == other.vertices &&
+          edges == other.edges;
 }
 
 class ViewState {

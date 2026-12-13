@@ -804,6 +804,102 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paramIterations => 'Iteraciones';
 
   @override
+  String get moduleFeedbackLoop => 'Bucle de realimentación';
+
+  @override
+  String get feedbackRotation => 'Rotación por fotograma (°)';
+
+  @override
+  String get feedbackScale => 'Escala por fotograma';
+
+  @override
+  String get feedbackOffsetX =>
+      'Desplazamiento horizontal (fracción del ancho)';
+
+  @override
+  String get feedbackOffsetY => 'Desplazamiento vertical (fracción del alto)';
+
+  @override
+  String get feedbackHue => 'Cambio de tono por fotograma (°)';
+
+  @override
+  String get feedbackDecay => 'Atenuación por fotograma';
+
+  @override
+  String get feedbackSeed => 'Forma de la semilla';
+
+  @override
+  String get feedbackDot => 'Punto';
+
+  @override
+  String get feedbackRing => 'Anillo';
+
+  @override
+  String get feedbackLine => 'Línea';
+
+  @override
+  String get feedbackTunnel => 'Túnel';
+
+  @override
+  String get feedbackBloom => 'Floración';
+
+  @override
+  String get feedbackStep => 'Avanzar';
+
+  @override
+  String get feedbackReset => 'Reiniciar bucle';
+
+  @override
+  String feedbackFrame(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Fotograma $countString';
+  }
+
+  @override
+  String feedbackSettings(
+    double rotation,
+    double scale,
+    double decay,
+    double offsetX,
+    double offsetY,
+    int hue,
+    String seed,
+  ) {
+    final intl.NumberFormat rotationNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String rotationString = rotationNumberFormat.format(rotation);
+    final intl.NumberFormat scaleNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String scaleString = scaleNumberFormat.format(scale);
+    final intl.NumberFormat decayNumberFormat =
+        intl.NumberFormat.percentPattern(localeName);
+    final String decayString = decayNumberFormat.format(decay);
+    final intl.NumberFormat offsetXNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String offsetXString = offsetXNumberFormat.format(offsetX);
+    final intl.NumberFormat offsetYNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String offsetYString = offsetYNumberFormat.format(offsetY);
+    final intl.NumberFormat hueNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String hueString = hueNumberFormat.format(hue);
+
+    return 'Rotación $rotationString°, escala $scaleString, atenuación $decayString, desplazamiento $offsetXString horizontal y $offsetYString vertical, cambio de tono $hueString°, semilla $seed';
+  }
+
+  @override
+  String get feedbackReducedMotion =>
+      'El movimiento reducido está activado. Usa Avanzar para ver el siguiente fotograma.';
+
+  @override
+  String get feedbackRenderFailed =>
+      'No se pudo dibujar el fotograma. Reinicia el bucle y prueba Avanzar.';
+
+  @override
   String get langtonAntRule => 'Regla de giro (L/R)';
 
   @override
@@ -3108,4 +3204,146 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get epicyclesWaveValue =>
       'Círculo y onda: la altura del punto giratorio traza una onda senoidal.';
+
+  @override
+  String get param4DSlice => 'Corte 4D';
+
+  @override
+  String get moduleTesseract => 'Teseracto';
+
+  @override
+  String get tesseractView => 'Vista 4D';
+
+  @override
+  String get tesseractWireframe => 'Aristas del teseracto';
+
+  @override
+  String get tesseractHypersphere => 'Corte de la hiperesfera';
+
+  @override
+  String get tesseractSlicePosition => 'Posición del corte (w)';
+
+  @override
+  String tesseractAngle(String plane) {
+    return 'Rotación $plane';
+  }
+
+  @override
+  String get tesseractProjectionDistance => 'Distancia de proyección (w)';
+
+  @override
+  String tesseractAxis(String axis) {
+    return 'Eje $axis';
+  }
+
+  @override
+  String tesseractRotationSummary(String angles) {
+    return 'Rotación: $angles.';
+  }
+
+  @override
+  String tesseractEmpty(double w) {
+    final intl.NumberFormat wNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String wString = wNumberFormat.format(w);
+
+    return 'Corte en w = $wString: vacío. Mueve w entre −1 y 1 para ver un corte.';
+  }
+
+  @override
+  String tesseractPoint(double w) {
+    final intl.NumberFormat wNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String wString = wNumberFormat.format(w);
+
+    return 'Corte en w = $wString: un punto.';
+  }
+
+  @override
+  String tesseractBall(double w, double radius) {
+    final intl.NumberFormat wNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String wString = wNumberFormat.format(w);
+    final intl.NumberFormat radiusNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String radiusString = radiusNumberFormat.format(radius);
+
+    return 'Corte en w = $wString: una bola de radio $radiusString.';
+  }
+
+  @override
+  String get tesseractLoading => 'Cargando geometría 4D…';
+
+  @override
+  String get tesseractUnavailable =>
+      'No se pudo cargar la geometría 4D. Reinicia la aplicación o recarga la página para volver a intentarlo.';
+
+  @override
+  String get coastlineMeasure => 'Medir';
+
+  @override
+  String get coastlineTitle => 'Regla costera';
+
+  @override
+  String get coastlineShape => 'Figura de referencia';
+
+  @override
+  String get coastlineSnowflake => 'Copo de Koch';
+
+  @override
+  String get coastlineOpenCurve => 'Curva de Koch abierta';
+
+  @override
+  String get coastlineReference =>
+      'Pasos del compás sobre la curva de referencia. La unidad de longitud es un lado base.';
+
+  @override
+  String get coastlineRuler => 'Longitud de la regla';
+
+  @override
+  String coastlineRulerValue(String ruler) {
+    return 'Longitud de la regla: $ruler';
+  }
+
+  @override
+  String get coastlineLength => 'Longitud medida';
+
+  @override
+  String coastlineLengthValue(String length) {
+    return 'Longitud medida: $length';
+  }
+
+  @override
+  String coastlineEstimate(String estimate, String known) {
+    return 'Dimensión estimada: $estimate. Conocida: $known.';
+  }
+
+  @override
+  String coastlineRange(int depth, String small, String large) {
+    return 'Profundidad $depth · Rango de la regla: de $small a $large';
+  }
+
+  @override
+  String get coastlineChart => 'Ajuste log-log · Dimensión = 1 − pendiente';
+
+  @override
+  String get coastlineLogRuler => 'ln(longitud de la regla)';
+
+  @override
+  String get coastlineLogLength => 'ln(longitud medida)';
+
+  @override
+  String coastlineTableRow(String ruler, String length) {
+    return 'Longitud de la regla $ruler; longitud medida $length.';
+  }
+
+  @override
+  String get coastlineLoading => 'Midiendo la curva de referencia…';
+
+  @override
+  String get coastlineUnavailable =>
+      'No se pudo cargar la medición. Cierra y vuelve a abrir Medir para reintentar. Si el problema persiste, recarga la aplicación.';
 }

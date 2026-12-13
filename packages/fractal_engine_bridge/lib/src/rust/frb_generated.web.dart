@@ -576,10 +576,19 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   StateViewport dco_decode_box_autoadd_state_viewport(dynamic raw);
 
   @protected
+  TesseractProjection dco_decode_box_autoadd_tesseract_projection(dynamic raw);
+
+  @protected
   int dco_decode_box_autoadd_u_32(dynamic raw);
 
   @protected
   Capabilities dco_decode_capabilities(dynamic raw);
+
+  @protected
+  CoastlineMeasurement dco_decode_coastline_measurement(dynamic raw);
+
+  @protected
+  CoastlineReading dco_decode_coastline_reading(dynamic raw);
 
   @protected
   EngineSnapshot dco_decode_engine_snapshot(dynamic raw);
@@ -615,10 +624,16 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String> dco_decode_list_String(dynamic raw);
 
   @protected
+  List<CoastlineReading> dco_decode_list_coastline_reading(dynamic raw);
+
+  @protected
   List<List<String>> dco_decode_list_list_String(dynamic raw);
 
   @protected
   List<MandelbrotCopy> dco_decode_list_mandelbrot_copy(dynamic raw);
+
+  @protected
+  List<double> dco_decode_list_prim_f_64_loose(dynamic raw);
 
   @protected
   Float64List dco_decode_list_prim_f_64_strict(dynamic raw);
@@ -710,6 +725,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   StateViewport? dco_decode_opt_box_autoadd_state_viewport(dynamic raw);
 
   @protected
+  TesseractProjection? dco_decode_opt_box_autoadd_tesseract_projection(
+      dynamic raw);
+
+  @protected
   int? dco_decode_opt_box_autoadd_u_32(dynamic raw);
 
   @protected
@@ -778,6 +797,9 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   StateWorkStatus dco_decode_state_work_status(dynamic raw);
+
+  @protected
+  TesseractProjection dco_decode_tesseract_projection(dynamic raw);
 
   @protected
   int dco_decode_u_16(dynamic raw);
@@ -1257,10 +1279,21 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       SseDeserializer deserializer);
 
   @protected
+  TesseractProjection sse_decode_box_autoadd_tesseract_projection(
+      SseDeserializer deserializer);
+
+  @protected
   int sse_decode_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
   Capabilities sse_decode_capabilities(SseDeserializer deserializer);
+
+  @protected
+  CoastlineMeasurement sse_decode_coastline_measurement(
+      SseDeserializer deserializer);
+
+  @protected
+  CoastlineReading sse_decode_coastline_reading(SseDeserializer deserializer);
 
   @protected
   EngineSnapshot sse_decode_engine_snapshot(SseDeserializer deserializer);
@@ -1296,11 +1329,18 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   List<String> sse_decode_list_String(SseDeserializer deserializer);
 
   @protected
+  List<CoastlineReading> sse_decode_list_coastline_reading(
+      SseDeserializer deserializer);
+
+  @protected
   List<List<String>> sse_decode_list_list_String(SseDeserializer deserializer);
 
   @protected
   List<MandelbrotCopy> sse_decode_list_mandelbrot_copy(
       SseDeserializer deserializer);
+
+  @protected
+  List<double> sse_decode_list_prim_f_64_loose(SseDeserializer deserializer);
 
   @protected
   Float64List sse_decode_list_prim_f_64_strict(SseDeserializer deserializer);
@@ -1397,6 +1437,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       SseDeserializer deserializer);
 
   @protected
+  TesseractProjection? sse_decode_opt_box_autoadd_tesseract_projection(
+      SseDeserializer deserializer);
+
+  @protected
   int? sse_decode_opt_box_autoadd_u_32(SseDeserializer deserializer);
 
   @protected
@@ -1473,6 +1517,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
 
   @protected
   StateWorkStatus sse_decode_state_work_status(SseDeserializer deserializer);
+
+  @protected
+  TesseractProjection sse_decode_tesseract_projection(
+      SseDeserializer deserializer);
 
   @protected
   int sse_decode_u_16(SseDeserializer deserializer);
@@ -1955,10 +2003,22 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       StateViewport self, SseSerializer serializer);
 
   @protected
+  void sse_encode_box_autoadd_tesseract_projection(
+      TesseractProjection self, SseSerializer serializer);
+
+  @protected
   void sse_encode_box_autoadd_u_32(int self, SseSerializer serializer);
 
   @protected
   void sse_encode_capabilities(Capabilities self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_coastline_measurement(
+      CoastlineMeasurement self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_coastline_reading(
+      CoastlineReading self, SseSerializer serializer);
 
   @protected
   void sse_encode_engine_snapshot(
@@ -1995,12 +2055,20 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   void sse_encode_list_String(List<String> self, SseSerializer serializer);
 
   @protected
+  void sse_encode_list_coastline_reading(
+      List<CoastlineReading> self, SseSerializer serializer);
+
+  @protected
   void sse_encode_list_list_String(
       List<List<String>> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_mandelbrot_copy(
       List<MandelbrotCopy> self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_list_prim_f_64_loose(
+      List<double> self, SseSerializer serializer);
 
   @protected
   void sse_encode_list_prim_f_64_strict(
@@ -2101,6 +2169,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
       StateViewport? self, SseSerializer serializer);
 
   @protected
+  void sse_encode_opt_box_autoadd_tesseract_projection(
+      TesseractProjection? self, SseSerializer serializer);
+
+  @protected
   void sse_encode_opt_box_autoadd_u_32(int? self, SseSerializer serializer);
 
   @protected
@@ -2181,6 +2253,10 @@ abstract class RustLibApiImplPlatform extends BaseApiImpl<RustLibWire> {
   @protected
   void sse_encode_state_work_status(
       StateWorkStatus self, SseSerializer serializer);
+
+  @protected
+  void sse_encode_tesseract_projection(
+      TesseractProjection self, SseSerializer serializer);
 
   @protected
   void sse_encode_u_16(int self, SseSerializer serializer);

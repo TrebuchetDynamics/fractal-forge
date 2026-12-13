@@ -30,8 +30,48 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
     'test/migration/support/module_semantics_oracle.dart',
   ]));
+  final tesseract = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-580.json')
+      .readAsStringSync()) as Map;
+  expect(tesseract.keys, unorderedEquals([
+    'lib/core/modules/fractals/quaternion_julia_3d_module.dart',
+    'lib/core/modules/fractals/tesseract_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  final coastline = jsonDecode(
+      File('migration/oracles/module-semantics-coastline-581.json')
+          .readAsStringSync()) as Map;
+  expect(coastline.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  final feedback = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-582.json')
+      .readAsStringSync()) as Map;
+  expect(feedback.keys, unorderedEquals([
+    'lib/core/modules/fractals/feedback_loop_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
   final expectedBindings = Map.of(bindings);
-  for (final transition in [mandelbrot, receipt['source_bindings'] as Map]) {
+  for (final transition in [
+    mandelbrot,
+    receipt['source_bindings'] as Map,
+    tesseract,
+    coastline,
+    feedback,
+  ]) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
           reason: '${entry.key}');
