@@ -12,7 +12,7 @@
     "before": "fa1f5788f92dff29c2fa82ee18b9bad0c4fbdc76438947628a42ad651fbe7386"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "b45d001a786aae97eef23a94cdd635629c4b579537f583ade84ec1b469758ce4",
-    "before": "21b891bce585f30edc8b368cb1cc68322a350be27614c64eca89c7b7de2712c1"
+    "after": "975550762523eb9c69049f24fee91d541aaff0035b44e07b259c1fc433294837",
+    "before": "3a2592496a098bc0d546508bf804b769aab0e9d484d7e3e553368cc48bd1955c"
   }
 }
