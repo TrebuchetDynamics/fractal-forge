@@ -64,15 +64,6 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_es.dart',
     'test/migration/module_semantics_oracle_test.dart',
   ]));
-  final editTooltip = jsonDecode(File(
-          'migration/oracles/module-semantics-source-transition-604.json')
-      .readAsStringSync()) as Map;
-  expect(editTooltip.keys, unorderedEquals([
-    'lib/l10n/app_localizations.dart',
-    'lib/l10n/app_localizations_en.dart',
-    'lib/l10n/app_localizations_es.dart',
-    'test/migration/module_semantics_oracle_test.dart',
-  ]));
   final expectedBindings = Map.of(bindings);
   for (final transition in [
     mandelbrot,
@@ -80,7 +71,6 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     tesseract,
     coastline,
     feedback,
-    editTooltip,
   ]) {
     for (final entry in transition.entries) {
       expect(entry.value['before'], expectedBindings[entry.key],
@@ -107,6 +97,21 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   final selfBinding = perturbation['module_semantics_test_binding'] as Map;
   expect(selfBinding['before'], expectedBindings[self], reason: self);
   expectedBindings[self] = selfBinding['after'] as String;
+  // The Edit tooltip change follows the Mandelbrot perturbation stage.
+  final editTooltip = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-604.json')
+      .readAsStringSync()) as Map;
+  expect(editTooltip.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  for (final entry in editTooltip.entries) {
+    expect(entry.value['before'], expectedBindings[entry.key],
+        reason: '${entry.key}');
+    expectedBindings[entry.key as String] = entry.value['after'] as String;
+  }
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
