@@ -28,9 +28,8 @@ import '../helpers/catalog_id_collisions.dart';
 /// - Production modules excluding diagnostics  : 1110
 /// - Production fractals excluding visualizations and Feedback Loop : 1106
 ///
-/// The debug/test registry includes 7 diagnostic shader modules; public copy
-/// should use 1106 production fractals. The "196 GPU shaders" figure in TODO.md refers to fragment shader
-/// assets compiled at build time; it predates the full catalog expansion.
+/// The README and package description count the subset visible in Explore.
+/// See readme_catalog_claims_test.dart for the filter and regeneration check.
 void main() {
   // ---------------------------------------------------------------------------
   // 1. Escape-time catalog — raw entries

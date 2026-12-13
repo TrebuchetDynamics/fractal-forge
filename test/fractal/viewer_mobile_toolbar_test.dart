@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
@@ -200,11 +201,11 @@ void main() {
       final original = tester.getRect(tools);
       final toolbar =
           tester.getRect(find.byKey(const ValueKey('viewerFabColumn')));
-      expect(original.right, lessThanOrEqualTo(toolbar.right));
+      expect(toolbar.intersect(original), original);
       expect(original.width, greaterThanOrEqualTo(56));
       expect(original.height, greaterThanOrEqualTo(56));
-      expect(tester.getRect(find.text(label)).right,
-          lessThanOrEqualTo(original.right));
+      final caption = tester.getRect(find.text(label));
+      expect(original.intersect(caption), caption);
       expect(tools.hitTestable(), findsOneWidget);
       await tester.tap(tools);
       await tester.pumpAndSettle();
@@ -228,6 +229,33 @@ void main() {
       }
     });
   }
+
+  testWidgets('Tab reveals each overflowing action before pinned Tools',
+      (tester) async {
+    await pumpToolbar(tester,
+        size: const Size(375, 667),
+        locale: const Locale('es'),
+        largeTargets: true);
+    for (final key in const [
+      'viewerPreviousFractalButton',
+      'viewerPlayButton',
+      'viewerControlsButton',
+      'viewerPaletteButton',
+      'viewerRandomFractalFab',
+      'viewerSaveShareButton',
+      'viewerToolsButton',
+    ]) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      final action = find.byKey(ValueKey(key));
+      final gesture = find.descendant(
+        of: action,
+        matching: find.byType(GestureDetector),
+      );
+      expect(Focus.of(tester.element(gesture)).hasFocus, isTrue, reason: key);
+      expect(action.hitTestable(), findsOneWidget, reason: key);
+    }
+  });
 
   testWidgets(
       'large targets keep labeled actions balanced inside a narrow phone',
