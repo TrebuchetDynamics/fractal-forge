@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
@@ -64,6 +65,14 @@ final class _LegacyReplayController {
   }
 }
 
+class _RepeatEditController extends FractalController {
+  _RepeatEditController() : super(ModuleRegistry());
+
+  @override
+  void randomizeParams({bool animate = true, Random? random}) =>
+      super.randomizeParams(animate: animate, random: Random(1));
+}
+
 // Gate the real controller commit seam, not a simulated provider outcome.
 class _ControlledReplayController extends FractalController {
   _ControlledReplayController() : super(ModuleRegistry());
@@ -109,6 +118,65 @@ void main() {
       TestWidgetsFlutterBinding.ensureInitialized();
       SharedPreferences.setMockInitialValues({});
     });
+
+    testWidgets('unchanged toolbar Edit does not duplicate the endpoint',
+        (tester) async {
+      final provider = HistoryProvider(store: await HistoryStore.create());
+      final controller = _RepeatEditController();
+      addTearDown(provider.dispose);
+      addTearDown(controller.dispose);
+      controller.randomizeParams(animate: false);
+      controller.addListener(() => _recordController(provider, controller));
+      provider.startEdit(controller);
+      final start = provider.currentEntry;
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(provider.canReplayBack(controller), isFalse);
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(provider.history, [start]);
+      expect(provider.canReplayBack(controller), isFalse);
+    });
+
+    for (final interruption in ['reject', 'error', 'change', 'clear']) {
+      testWidgets('interrupted Edit replay waits for acceptance: $interruption',
+          (tester) async {
+        final provider = HistoryProvider(store: await HistoryStore.create());
+        final controller = _ControlledReplayController();
+        addTearDown(provider.dispose);
+        addTearDown(controller.dispose);
+        controller.addListener(() => _recordController(provider, controller));
+        provider.startEdit(controller);
+        final start = provider.currentEntry;
+        await tester.pump(const Duration(milliseconds: 160));
+        final interrupted = controller.params;
+        expect(interrupted, isNot(start!.params));
+        controller.gate = Completer<void>();
+        final undo = provider.replayBack(controller,
+            shouldCommit: () => interruption != 'reject');
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(controller.params, interrupted);
+        expect(provider.history, [start]);
+        expect(provider.currentEntry, same(start));
+        if (interruption == 'change') controller.updateParam('iterations', 444);
+        if (interruption == 'clear') await provider.clearHistory();
+        final latest = controller.params;
+        if (interruption == 'error') {
+          controller.gate!.completeError(StateError('replay failed'));
+          await expectLater(undo, throwsStateError);
+        } else {
+          controller.gate!.complete();
+          expect(await undo, isFalse);
+        }
+        expect(controller.params, latest);
+        expect(provider.currentEntry,
+            same(interruption == 'clear' ? null : start));
+        expect(provider.canGoForward, isFalse);
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(controller.params, latest);
+        if (interruption == 'change') {
+          expect(provider.currentEntry!.params, latest);
+        }
+      });
+    }
 
     testWidgets(
         'pending rejected replay keeps the committed cursor and forward entries',

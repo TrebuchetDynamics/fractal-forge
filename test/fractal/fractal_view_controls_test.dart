@@ -56,6 +56,7 @@ Future<bool> _pumpControls(
   VoidCallback? onOpenRandomFractal,
   VoidCallback? onOpenRandomCategories,
   VoidCallback? onOpenControls,
+  VoidCallback? onPrimaryEdit,
   VoidCallback? onRandomizeParams,
   VoidCallback? onCycleColorScheme,
   VoidCallback? onToggleFullscreen,
@@ -113,6 +114,7 @@ Future<bool> _pumpControls(
               ),
               presentation: ViewerPresentationCommands(
                 openControls: onOpenControls ?? () {},
+                primaryEdit: onPrimaryEdit,
                 randomizeParams: onRandomizeParams ?? () {},
                 openRandomFractal: onOpenRandomFractal ?? () {},
                 openRandomCategories: onOpenRandomCategories,
@@ -1157,6 +1159,22 @@ void main() {
       handle.dispose();
     });
   }
+
+  testWidgets('primary Edit and Mix parameters dispatch separately',
+      (tester) async {
+    var edits = 0;
+    var options = 0;
+    await _pumpControls(tester,
+        isExporting: false,
+        onPrimaryEdit: () => edits++,
+        onRandomizeParams: () => options++,
+        onOpenWallpaper: () {});
+    await _tapTool(tester, 'viewerControlsButton');
+    expect([edits, options], [1, 0]);
+    await _tapTool(tester, 'viewerRandomFractalFab', secondary: true);
+    await _tapTool(tester, 'randomOption_params');
+    expect([edits, options], [1, 1]);
+  });
 
   testWidgets('Random parameters keeps Controls closed and Tools opens it',
       (tester) async {

@@ -330,7 +330,7 @@ class FractalController extends ChangeNotifier {
     Map<String, Object> initialParams = const {},
   }) {
     if (burningShipDegrees[module.id] case final power?) {
-      _paramLerpTimer?.cancel();
+      cancelParamAnimation();
       cancelNumberWallRequest();
       final previousId = _module.id;
       _numberWallStatus = null;
@@ -352,7 +352,7 @@ class FractalController extends ChangeNotifier {
       return;
     }
     cancelNumberWallRequest();
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     if (module.id == 'number_wall') {
       if (_module.id != module.id && initialParams.isEmpty) {
         _module = module;
@@ -377,7 +377,6 @@ class FractalController extends ChangeNotifier {
       return;
     }
 
-    _paramLerpTimer?.cancel();
     _numberWallIngressGeneration++;
     final previousId = _module.id;
     _module = module;
@@ -495,7 +494,7 @@ class FractalController extends ChangeNotifier {
       return;
     }
     _cancelPendingNumberWallRequestForEdit();
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     _params = Map<String, Object>.from(_params);
     _params[id] = normalizeFractalParamValue(schema, value);
     notifyListeners();
@@ -509,7 +508,7 @@ class FractalController extends ChangeNotifier {
   /// Missing parameters use module defaults, except that the reframed 2D
   /// pilots retain the original palette fallback for partial saves.
   Future<void> applyPreset(FractalPreset preset) async {
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     if (preset.moduleId == 'number_wall') {
       await loadState(
           module: registry.byId(preset.moduleId),
@@ -562,7 +561,7 @@ class FractalController extends ChangeNotifier {
           transparentBackground: _transparentBackground));
       return;
     }
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     _params = _normalizedParamsForPreset(_module.defaultPreset);
     notifyListeners();
     _logChange('stateChange', 'reset', 'Reset params to default');
@@ -611,7 +610,7 @@ class FractalController extends ChangeNotifier {
           view: _module.defaultPreset.view));
       return;
     }
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     _applyPreset(_module.defaultPreset);
     // Pilot sessions keep their curated framing; other modules retain the
     // neutral session reset (distinct from applying a preset).
@@ -644,7 +643,7 @@ class FractalController extends ChangeNotifier {
             : randomFractalParamValue(param, source),
     };
     if (!animate) {
-      _paramLerpTimer?.cancel();
+      cancelParamAnimation();
       _params = target;
       notifyListeners();
     } else {
@@ -710,9 +709,22 @@ class FractalController extends ChangeNotifier {
       param.id == 'colorScheme' ||
       param.id == 'colorCycleSpeed';
 
+  /// Identity of the latest parameter animation, cleared on cancellation.
+  Object? get paramAnimation => _paramLerpTimer;
+
+  /// False on the final notification, while [paramAnimation] still identifies it.
+  bool get isAnimatingParams => _paramLerpTimer?.isActive ?? false;
+
+  /// Stops interpolation at the current values without publishing another frame.
+  void cancelParamAnimation() {
+    _paramLerpTimer?.cancel();
+    _paramLerpTimer = null;
+    _paramLerpTarget = null;
+  }
+
   void _startParamLerp(Map<String, Object> target) {
     final from = Map<String, Object>.from(_params);
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     final lerpTarget = _paramLerpTarget = Map<String, Object>.from(target);
 
     const duration = Duration(milliseconds: 600);
@@ -988,7 +1000,7 @@ class FractalController extends ChangeNotifier {
   void dispose() {
     _numberWallIngressGeneration++;
     _morphTimer?.cancel();
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     super.dispose();
   }
 
@@ -1198,7 +1210,7 @@ class FractalController extends ChangeNotifier {
       if (targetModule == null) return false;
     }
     targetModule ??= _module;
-    _paramLerpTimer?.cancel();
+    cancelParamAnimation();
     if (burningShipDegrees[targetModule.id] case final power?) {
       params = {'power': power, ...params};
       view = burningShipDegreeView(targetModule.id, view);

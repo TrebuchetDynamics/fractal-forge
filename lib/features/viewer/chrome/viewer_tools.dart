@@ -93,6 +93,7 @@ class ViewerPresentationCommands {
   const ViewerPresentationCommands({
     required this.openControls,
     required this.randomizeParams,
+    this.primaryEdit,
     required this.openRandomFractal,
     required this.toggleFullscreen,
     required this.cycleColorScheme,
@@ -110,6 +111,9 @@ class ViewerPresentationCommands {
 
   final VoidCallback openControls;
   final VoidCallback randomizeParams;
+
+  /// Quick Edit only. Random options always uses [randomizeParams].
+  final VoidCallback? primaryEdit;
   final VoidCallback openRandomFractal;
   final VoidCallback toggleFullscreen;
   final VoidCallback cycleColorScheme;
@@ -354,7 +358,8 @@ ViewerToolPresentation resolveViewerTool(
         icon: Icons.tune_rounded,
         semanticLabel: l10n.hudRandomizeTooltip,
         caption: l10n.viewerEditCompact,
-        onPressed: gated(commands.presentation.randomizeParams),
+        onPressed: gated(commands.presentation.primaryEdit ??
+            commands.presentation.randomizeParams),
         onLongPress: gated(commands.presentation.openControls),
       );
     case ViewerTool.palette:

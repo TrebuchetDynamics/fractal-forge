@@ -4519,6 +4519,117 @@ void main() {
       historyProvider.cancelPendingRecord();
     });
 
+    for (final prior in [true, false]) {
+      for (final elapsed in [160, 610, 1200]) {
+        testWidgets('Undo toolbar Edit at ${elapsed}ms with prior=$prior',
+            (tester) async {
+          if (prior) {
+            historyProvider.recordLocation(
+              moduleId: controller.module.id,
+              view: controller.view,
+              params: controller.params,
+              immediate: true,
+            );
+          }
+          controller.selectModule(registry.byId('mandelbulb'), animate: false);
+          controller.updateZoom(2);
+          await tester.pumpWidget(await buildTestWidget());
+          await tester.pump(const Duration(milliseconds: 600));
+          final start = controller.params;
+          final camera = _cameraBytes(controller.view);
+          final count = prior ? 2 : 1;
+          expect(historyProvider.historyCount, count);
+
+          await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+          await tester.pump(Duration(milliseconds: elapsed));
+          final edited = controller.params;
+          expect(edited, isNot(start));
+          final undo =
+              find.byKey(const ValueKey('viewerPreviousFractalButton'));
+          expect(tester.widget<FloatingActionButtonWidget>(undo).onPressed,
+              isNotNull);
+          await tester.tap(undo);
+          await tester.pump();
+          for (final delay in [0, 1200]) {
+            await tester.pump(Duration(milliseconds: delay));
+            expect(controller.module.id, 'mandelbulb');
+            expect(controller.params, start);
+            expect(_cameraBytes(controller.view), camera);
+            expect(historyProvider.currentPosition, count);
+            expect(historyProvider.historyCount, count + 1);
+            expect(historyProvider.history.last.params, edited);
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+        });
+      }
+    }
+
+    testWidgets('interrupted Edit redoes once and a new Edit branches',
+        (tester) async {
+      controller.selectModule(registry.byId('mandelbulb'), animate: false);
+      await tester.pumpWidget(await buildTestWidget());
+      // Edit before even the initial viewer record has debounced.
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(historyProvider.historyCount, 0);
+      final start = controller.params;
+      final edit = find.byKey(const ValueKey('viewerControlsButton'));
+      final undo = find.byKey(const ValueKey('viewerPreviousFractalButton'));
+      await tester.tap(edit);
+      await tester.pump(const Duration(milliseconds: 160));
+      final interrupted = controller.params;
+      expect(interrupted, isNot(start));
+      expect(historyProvider.historyCount, 1);
+      await tester.tap(undo);
+      await tester.pumpAndSettle();
+      expect(controller.params, start);
+      await tester.tap(await revealMoreAction(tester, 'viewerRedoButton'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(controller.params, interrupted);
+      expect(historyProvider.historyCount, 2);
+      expect(historyProvider.canGoForward, isFalse);
+      await tester.tap(undo);
+      await tester.pump();
+      expect(controller.params, start);
+      await tester.tap(edit);
+      await tester.pump(const Duration(milliseconds: 610));
+      expect(controller.params, isNot(start));
+      expect(historyProvider.history.map((e) => e.params),
+          [start, controller.params]);
+      expect(historyProvider.canGoForward, isFalse);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    for (final interruption in ['unmount', 'module', 'parameter', 'camera']) {
+      testWidgets('toolbar Edit yields to $interruption', (tester) async {
+        await tester.pumpWidget(await buildTestWidget());
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+        await tester.pump(const Duration(milliseconds: 160));
+        switch (interruption) {
+          case 'unmount':
+            await tester.pumpWidget(const SizedBox.shrink());
+          case 'module':
+            controller.selectModule(registry.byId('julia'), animate: false);
+          case 'parameter':
+            controller.updateParam('iterations', 444);
+          case 'camera':
+            controller.updateZoom(5);
+        }
+        final params = controller.params;
+        final camera = _cameraBytes(controller.view);
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(controller.params, params);
+        expect(_cameraBytes(controller.view), camera);
+        expect(historyProvider.historyCount, interruption == 'unmount' ? 1 : 2);
+        if (interruption != 'unmount') {
+          expect(historyProvider.currentEntry!.params, params);
+          expect(historyProvider.currentEntry!.moduleId, controller.module.id);
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
+
     // ADR 0007: a quick press on Edit randomizes; hold opens Controls.
     testWidgets('Edit tap randomizes and Edit hold opens Controls',
         (tester) async {

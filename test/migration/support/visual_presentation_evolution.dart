@@ -997,6 +997,14 @@ const maintenanceStages = <MaintenanceStage>[
       'lib/features/viewer/dialogs/coastline_measure_dialog.dart',
     },
   }),
+  MaintenanceStage('EDIT-UNDO-618', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/features/history/history_provider.dart',
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/navigation/viewer_history.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _deepPointPaths = {'lib/core/models/deep_point.dart'};

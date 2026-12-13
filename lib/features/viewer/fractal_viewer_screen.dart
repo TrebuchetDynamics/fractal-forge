@@ -562,7 +562,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     _syncExplorationReminder();
     _viewerSessionStore ??= context.read<ViewerSessionStore?>();
-    _historyProvider ??= context.read<HistoryProvider?>();
+    final history = context.read<HistoryProvider?>();
+    if (!identical(history, _historyProvider) ||
+        _explorationRoute?.isCurrent == false) {
+      _historyProvider?.cancelEdit();
+    }
+    _historyProvider = history;
     final controller = context.read<FractalController>();
     if (kIsWeb && !widget.captureMode) {
       _browserUrlSync ??= BrowserViewUrlSync(
@@ -590,6 +595,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (_lastController != controller) {
       _resetHintGestureStart = null;
       _clearResetHint();
+      if (_lastController != null) _historyProvider?.cancelEdit();
       _lastController?.removeListener(_onControllerChanged);
       _lastController = controller;
 
@@ -1738,6 +1744,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _handleViewerBack(bool didPop) {
     if (didPop) {
       _leavingViewer = true;
+      _historyProvider?.cancelEdit();
       _ambientSound?.stop(this);
       _browserUrlSync?.dispose();
       return;
@@ -2189,7 +2196,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       {required bool forward}) async {
     final history = context.read<HistoryProvider?>();
     if (history == null ||
-        !(forward ? history.canGoForward : history.canGoBack)) {
+        !(forward
+            ? history.canGoForward
+            : history.canReplayBack(_activeController(context)))) {
       return;
     }
     // Check before stopping playback so replay during auto-explore (or looper
@@ -2209,6 +2218,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final view = controller.view;
     bool ownsController() =>
         mounted &&
+        !_leavingViewer &&
+        identical(_historyProvider, history) &&
         (ModalRoute.of(this.context)?.isCurrent ?? true) &&
         identical(_activeController(this.context), controller);
     final replay = forward
@@ -3066,9 +3077,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         looperHasLoop: _looperController?.canLoop ?? false,
                         looperAvailable: _looperController != null &&
                             !activeController.module.hidesEffectControls,
-                        canGoPreviousFractal:
-                            context.watch<HistoryProvider?>()?.canGoBack ??
-                                false,
+                        canGoPreviousFractal: context
+                                .watch<HistoryProvider?>()
+                                ?.canReplayBack(activeController) ??
+                            false,
                         canGoNextFractal:
                             context.watch<HistoryProvider?>()?.canGoForward ??
                                 false,
@@ -3099,12 +3111,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           ),
                           presentation: ViewerPresentationCommands(
                             openControls: _openControlsHud,
-                            randomizeParams: () {
-                              HapticFeedback.mediumImpact();
-                              final activeController =
-                                  _activeController(context);
-                              activeController.randomizeParams();
-                            },
+                            primaryEdit: () => _viewerRandomizeParams(
+                                context, _activeController(context),
+                                primaryEdit: true),
+                            randomizeParams: () => _viewerRandomizeParams(
+                                context, _activeController(context)),
                             openRandomFractal: () =>
                                 _onRandomFractalFab(context),
                             toggleFullscreen: _toggleFullscreenUnobtrusive,
