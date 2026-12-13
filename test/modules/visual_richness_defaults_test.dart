@@ -10,6 +10,7 @@ import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_codec.dart';
 import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_thumbnail_cache.dart';
 import 'package:flutter_fractals/features/history/history_replay.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart' show Vector2, Vector3;
@@ -19,7 +20,8 @@ import '../migration/support/baseline_inventory.dart';
 // Frozen selection inputs, not derived from the implementation under test.
 const selected = {
   'mandelbrot': (x: -0.747, y: 0.1, zoom: 8.0, scheme: 19),
-  'burning_ship': (x: -1.76, y: 0.015, zoom: 12.0, scheme: 1),
+  'julia': (x: 0.0, y: 0.0, zoom: 1.0, scheme: 19),
+  'burning_ship': (x: -1.76, y: 0.015, zoom: 12.0, scheme: 19),
   'newton_z3': (x: 0.0, y: 0.0, zoom: 0.45, scheme: 2),
 };
 
@@ -36,11 +38,13 @@ void main() {
     final original = retainedBaselineRecord('presets', id);
 
     test('$id explicit framing, palette bounds and unchanged work/math', () {
-      final config = escapeTimeCatalog.singleWhere((c) => c.id == id);
       expect(module.dimension, FractalDimension.twoD);
-      expect(config.defaultCenterX, choice.x);
-      expect(config.defaultCenterY, choice.y);
-      expect(config.defaultZoom, choice.zoom);
+      if (id != 'julia') {
+        final config = escapeTimeCatalog.singleWhere((c) => c.id == id);
+        expect(config.defaultCenterX, choice.x);
+        expect(config.defaultCenterY, choice.y);
+        expect(config.defaultZoom, choice.zoom);
+      }
       final expected = jsonDecode(jsonEncode(original['default'])) as Map;
       expected['view']['panX'] = choice.x;
       expected['view']['panY'] = choice.y;
@@ -52,7 +56,11 @@ void main() {
       for (final parameter in module.parameters) {
         final value = module.defaultPreset.params[parameter.id] as num;
         expect(value, inInclusiveRange(parameter.min, parameter.max));
-        expect(value, parameter.defaultValue);
+        if (id == 'julia' && parameter.id == 'colorScheme') {
+          expect(parameter.defaultValue, 0, reason: 'Partial Julia replay');
+        } else {
+          expect(value, parameter.defaultValue);
+        }
       }
     });
 
@@ -84,9 +92,13 @@ void main() {
 
       final oldDefault = FractalPreset.fromJson(
           Map<String, Object?>.from(original['default'] as Map));
-      final legacyMandelbrot = oldDefault.copyWith(
-        id: 'saved-scheme-1',
-        params: {...oldDefault.params, 'colorScheme': 1},
+      final legacyScheme = switch (id) {
+        'mandelbrot' || 'burning_ship' => 1,
+        _ => oldDefault.params['colorScheme']!,
+      };
+      final oldOpening = module.defaultPreset.copyWith(
+        id: 'saved-previous-opening',
+        params: {...module.defaultPreset.params, 'colorScheme': legacyScheme},
       );
       final edited = oldDefault.copyWith(
         id: 'saved-edited',
@@ -103,7 +115,7 @@ void main() {
       );
       for (final saved in [
         oldDefault,
-        if (id == 'mandelbrot') legacyMandelbrot,
+        oldOpening,
         ...module.builtInPresets,
         edited,
         oldWithoutScheme,
@@ -112,8 +124,7 @@ void main() {
             jsonDecode(jsonEncode(saved.toJson())) as Map<String, Object?>);
         await controller.applyPreset(restored);
         final expectedParams = {
-          // A partial Mandelbrot replay uses the previous opening palette.
-          'colorScheme': id == 'mandelbrot' ? 1 : oldDefault.params['colorScheme']!,
+          'colorScheme': legacyScheme,
           ...saved.params,
           // Older named Burning Ship records omit power.
           if (id == 'burning_ship' && !saved.params.containsKey('power'))
@@ -132,7 +143,9 @@ void main() {
         );
         final restoredEntry = HistoryEntry.fromJson(
             jsonDecode(jsonEncode(entry.toJson())) as Map<String, Object?>);
-        controller.selectModule(registry.byId('julia'), animate: false);
+        controller.selectModule(
+            registry.byId(id == 'julia' ? 'mandelbrot' : 'julia'),
+            animate: false);
         expect(await applyHistoryEntryToController(restoredEntry, controller),
             isTrue);
         expect(controller.module.id, id);
@@ -154,72 +167,107 @@ void main() {
     });
   }
 
-  test(
-    'Mandelbrot share links and session snapshots replay the old palette',
-    () async {
-      final controller = FractalController(registry);
-      addTearDown(controller.dispose);
-      final module = registry.byId('mandelbrot');
-      final view = module.defaultPreset.view.copyWith(zoom: 2, pan: Vector2(0.125, -0.25));
-      for (final params in <Map<String, Object>>[
-        {'colorScheme': 1}, // Explicit pre-#578 share link/save.
-        {}, // Older partial link/save with no palette field.
-      ]) {
-        final link = DeepLinkCodec.buildWebUri(
-          moduleId: module.id,
-          params: params,
-          view: view,
+  for (final (id, legacyScheme) in [
+    ('mandelbrot', 1),
+    ('julia', 0),
+    ('burning_ship', 1),
+  ]) {
+    test(
+      '$id share links and session snapshots replay the old palette',
+      () async {
+        final controller = FractalController(registry);
+        addTearDown(controller.dispose);
+        final module = registry.byId(id);
+        final view = module.defaultPreset.view.copyWith(
+          zoom: 2,
+          pan: Vector2(0.125, -0.25),
         );
-        final data = DeepLinkCodec.parseBrowserUri(link)!;
-        expect(data.toParams(), params);
-        controller.resetSession();
-        expect(
-          await controller.loadState(
-            moduleId: data.type,
-            params: data.toParams(),
-            view: data.toViewState(),
-          ),
-          isTrue,
-        );
-        expect(controller.params['colorScheme'], 1);
-        expect(controller.view.pan, view.pan);
-        expect(controller.view.zoom, view.zoom);
-        expect(controller.view.rotation, view.rotation);
+        for (final params in <Map<String, Object>>[
+          {'colorScheme': legacyScheme},
+          {}, // Older partial link/save with no palette field.
+        ]) {
+          final link = DeepLinkCodec.buildWebUri(
+            moduleId: module.id,
+            params: params,
+            view: view,
+          );
+          final data = DeepLinkCodec.parseBrowserUri(link)!;
+          expect(data.toParams(), params);
+          controller.resetSession();
+          expect(
+            await controller.loadState(
+              moduleId: data.type,
+              params: data.toParams(),
+              view: data.toViewState(),
+            ),
+            isTrue,
+          );
+          expect(controller.params['colorScheme'], legacyScheme);
+          expect(controller.view.pan, view.pan);
+          expect(controller.view.zoom, view.zoom);
+          expect(controller.view.rotation, view.rotation);
 
-        final snapshot = ViewerSessionSnapshot.fromJson({
-          'schemaVersion': ViewerSessionSnapshot.schemaVersion,
-          'moduleId': module.id,
-          'params': params,
-          'view': {
-            'zoom': view.zoom,
-            'pan': [view.pan.x, view.pan.y],
-            'rotation': [0, 0, 0],
-          },
-          'transparentBackground': false,
-          'rotationLocked': false,
-          'glowEnabled': false,
-          'glowSigma': 1.0,
-          'glowIntensity': 0.0,
-          'fluidModeEnabled': false,
-          'fluidStrength': 0.0,
-          'kaleidoscopeEnabled': false,
-          'kaleidoscopeSectors': 4,
-          'kaleidoscopeMirror': false,
-          'kaleidoscopeRotation': 0.0,
-          'kaleidoscopeMirrorMode': 0,
-          'controlsVisible': false,
-          'fullscreenUnobtrusive': false,
-          'viewerActive': true,
-        });
-        controller.resetSession();
-        expect(await snapshot.applyToController(controller), isTrue);
-        expect(controller.params['colorScheme'], 1);
-        expect(controller.view.pan, view.pan);
-        expect(controller.view.zoom, view.zoom);
-        expect(controller.view.rotation, view.rotation);
-      }
-    },
-  );
+          final snapshot = ViewerSessionSnapshot.fromJson({
+            'schemaVersion': ViewerSessionSnapshot.schemaVersion,
+            'moduleId': module.id,
+            'params': params,
+            'view': {
+              'zoom': view.zoom,
+              'pan': [view.pan.x, view.pan.y],
+              'rotation': [0, 0, 0],
+            },
+            'transparentBackground': false,
+            'rotationLocked': false,
+            'glowEnabled': false,
+            'glowSigma': 1.0,
+            'glowIntensity': 0.0,
+            'fluidModeEnabled': false,
+            'fluidStrength': 0.0,
+            'kaleidoscopeEnabled': false,
+            'kaleidoscopeSectors': 4,
+            'kaleidoscopeMirror': false,
+            'kaleidoscopeRotation': 0.0,
+            'kaleidoscopeMirrorMode': 0,
+            'controlsVisible': false,
+            'fullscreenUnobtrusive': false,
+            'viewerActive': true,
+          });
+          controller.resetSession();
+          expect(await snapshot.applyToController(controller), isTrue);
+          expect(controller.params['colorScheme'], legacyScheme);
+          expect(controller.view.pan, view.pan);
+          expect(controller.view.zoom, view.zoom);
+          expect(controller.view.rotation, view.rotation);
+        }
+      },
+    );
+  }
+
+  test('opening palettes refresh Julia and Burning Ship thumbnails', () {
+    for (final (id, oldScheme) in [('julia', 0), ('burning_ship', 1)]) {
+      final module = registry.byId(id);
+      final catalogId = 'core.$id';
+      final previous = FractalModule(
+        id: module.id,
+        displayName: module.displayName,
+        dimension: module.dimension,
+        shaderAsset: module.shaderAsset,
+        parameters: module.parameters,
+        defaultPreset: module.defaultPreset.copyWith(
+          params: {...module.defaultPreset.params, 'colorScheme': oldScheme},
+        ),
+        builtInPresets: module.builtInPresets,
+        setUniforms: module.setUniforms,
+      );
+      expect(CatalogThumbnailCache.paletteIndexForModule(module), 19);
+      expect(
+        CatalogThumbnailCache.renderSignatureForModule(catalogId, module),
+        isNot(
+          CatalogThumbnailCache.renderSignatureForModule(catalogId, previous),
+        ),
+      );
+    }
+  });
 
   test(
       'explicit framing does not bypass first curated iterations or zoom clamp',
