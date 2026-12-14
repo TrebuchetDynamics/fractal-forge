@@ -209,6 +209,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSettings => 'Settings';
 
   @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System';
+
+  @override
+  String get settingsLanguageSaveFailed =>
+      'Could not save the language. Try again.';
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -1380,6 +1390,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exportSaveLocationHint =>
       'Saves to Pictures/FractalForge. No storage permission prompt.';
+
+  @override
+  String exportSaveFolderHint(String path) {
+    return 'Saves to $path';
+  }
+
+  @override
+  String get exportChooseFolderHint =>
+      'Choose or confirm a folder when saving.';
 
   @override
   String get exportFormatFallbackPng => 'PNG fallback';
@@ -3097,6 +3116,38 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get mathFibonacciStatus =>
       '2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.';
+
+  @override
+  String get moduleSleTrace => 'Schramm–Loewner trace (SLE)';
+
+  @override
+  String get sleDescription =>
+      'Follow a finite approximation to chordal SLE in the upper half-plane. A seeded Brownian driver with variance κt moves the slit. The theoretical dimension describes the limiting curve.';
+
+  @override
+  String get sleKappa => 'Diffusivity κ';
+
+  @override
+  String get sleSteps => 'Steps';
+
+  @override
+  String get sleMillis => 'Time step (× 0.001)';
+
+  @override
+  String get sleSeed => 'Seed';
+
+  @override
+  String get sleReseed => 'Reseed';
+
+  @override
+  String sleSettings(int seed, int steps) {
+    return 'Seed $seed · $steps steps';
+  }
+
+  @override
+  String sleTheory(String dimension) {
+    return 'Theoretical dimension 1 + κ/8 = $dimension';
+  }
 
   @override
   String get moduleEpicycles => 'Epicycles';

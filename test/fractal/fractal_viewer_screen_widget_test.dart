@@ -127,6 +127,7 @@ class _LooperExportService extends ExportService {
   final FractalController? cameraController;
   final VoidCallback? onCapture;
   final List<FractalViewState> capturedCameraViews = [];
+  int shareCalls = 0;
   int saveCalls = 0;
   int pickerCalls = 0;
   Uint8List? savedBytes;
@@ -178,6 +179,7 @@ class _LooperExportService extends ExportService {
 
   @override
   Future<void> shareFile(File file, {String? text}) async {
+    shareCalls++;
     sharedText = text;
     if (shareThrows) throw StateError('share unavailable');
   }
@@ -272,8 +274,11 @@ class _ScreenSizeExportService extends ExportService {
 
   final bool galleryCopyFailed;
   int exportCalls = 0;
+  int pickerCalls = 0;
+  bool allowDirectory = true;
   int shareCalls = 0;
   ExportOptions? exportOptions;
+  Object? gridAtCapture;
   bool? transparentBackgroundAtCapture;
   ExportResult? savedResult;
   ExportResult? sharedResult;
@@ -287,7 +292,10 @@ class _ScreenSizeExportService extends ExportService {
   double? physicalScreenHeight;
 
   @override
-  Future<bool> chooseLinuxExportDirectory() async => true;
+  Future<bool> chooseLinuxExportDirectory() async {
+    pickerCalls++;
+    return allowDirectory;
+  }
 
   @override
   Future<ExportResult> exportWithOptions(
@@ -303,6 +311,7 @@ class _ScreenSizeExportService extends ExportService {
   }) async {
     exportCalls++;
     exportOptions = options;
+    gridAtCapture = parameters['showGrid'];
     transparentBackgroundAtCapture = boundaryKey.currentContext
         ?.read<FractalController>()
         .transparentBackground;
@@ -311,12 +320,12 @@ class _ScreenSizeExportService extends ExportService {
     this.physicalScreenWidth = physicalScreenWidth;
     this.physicalScreenHeight = physicalScreenHeight;
     return ExportResult(
-      file: File('/tmp/screen.png'),
-      filename: 'screen.png',
+      file: File('/tmp/screen-$exportCalls.png'),
+      filename: 'screen-$exportCalls.png',
       format: ExportFormat.png,
       width: 1080,
       height: 1920,
-      fileSize: 0,
+      fileSize: exportCalls * 1024,
       galleryCopyFailed: galleryCopyFailed,
     );
   }
@@ -334,6 +343,17 @@ class _ScreenSizeExportService extends ExportService {
     shareText = text;
     await shareGate?.future;
     if (failShare) throw StateError('share unavailable');
+  }
+}
+
+class _WallExportService extends _ScreenSizeExportService {
+  int wallCaptures = 0;
+
+  @override
+  ExportService withRasterizer(
+      Future<Uint8List> Function(int, int, bool) rasterize) {
+    wallCaptures++;
+    return this;
   }
 }
 
@@ -3761,10 +3781,17 @@ void main() {
         final paletteParam = controller.module.parameters.firstWhere(
           (param) => param.id == 'colorScheme',
         );
+        // Mix excludes Julia's opening preset. Its legacy fallback is valid.
+        final openingPalette =
+            controller.module.defaultPreset.params['colorScheme']!;
         final selectedPalette = controller.params['colorScheme'];
         expect(
+          paletteParam.options.map((o) => o.value),
+          contains(selectedPalette),
+        );
+        expect(
           selectedPalette,
-          isNot(paletteParam.defaultValue),
+          isNot(openingPalette),
           reason: 'Random fractal must also choose a new palette',
         );
         expect(publishedPalettes, isNotEmpty);
@@ -3885,6 +3912,206 @@ void main() {
       debugDefaultTargetPlatformOverride = previousPlatform;
       // This value-provided fixture outlives the widget's fakeAsync scope.
       historyProvider.cancelPendingRecord();
+    });
+
+    group('image entry', () {
+      setUp(() {
+        final messenger =
+            TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+        messenger.setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+        addTearDown(() =>
+            messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+      });
+
+      FractalViewerRouteState route(WidgetTester tester) => tester
+          .state<FractalViewerRouteState>(find.byType(FractalViewerScreen));
+
+      VoidCallback action(WidgetTester tester, String name) {
+        final share = tester
+            .widget<FractalViewControls>(find.byType(FractalViewControls))
+            .commands.share;
+        return switch (name) {
+          'save' => share.quickSave!,
+          'share' => share.shareImage,
+          'options' => share.openExport,
+          _ => throw ArgumentError(name),
+        };
+      }
+
+      testWidgets('options freeze the completed wall for this export only',
+          (tester) async {
+        final exports = _WallExportService();
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        controller.selectModule(registry.byId('number_wall'), animate: false);
+        await tester.pumpAndSettle();
+        expect(controller.numberWallGrid, isNotNull);
+        final original = controller.params['showGrid'];
+        action(tester, 'options')();
+        await tester.pumpAndSettle();
+        controller.updateParam('showGrid', original != true);
+        expect(controller.params['showGrid'], isNot(original));
+        final save = find.byKey(const ValueKey('exportSaveButton'));
+        await tester.ensureVisible(save);
+        await tester.tap(save);
+        await tester.pumpAndSettle();
+        expect(exports.wallCaptures, 1);
+        expect(exports.gridAtCapture, original);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        controller.selectModule(registry.byId('mandelbrot'), animate: false);
+        await tester.pumpAndSettle();
+        action(tester, 'save')();
+        await tester.pumpAndSettle();
+        expect(exports.exportCalls, 2);
+        expect(exports.wallCaptures, 1);
+        expect(exports.gridAtCapture, isNull);
+      });
+
+      for (final name in ['save', 'share', 'options']) {
+        testWidgets('$name owns one session and rejects same-frame re-entry',
+            (tester) async {
+          final prefs = await SharedPreferences.getInstance();
+          await prefs.setBool('text_overlay_enabled', true);
+          await prefs.setString('text_overlay_text', '  Night sky  ');
+          final exports = _ScreenSizeExportService();
+          await tester.pumpWidget(await buildTestWidget(exportService: exports));
+          await tester.pumpAndSettle();
+          final service = tester.element(find.byType(FractalViewControls))
+              .read<AutoExploreService?>()!;
+          final viewer = route(tester);
+          final start = action(tester, name);
+          final retry = [
+            for (final other in ['save', 'share', 'options']) action(tester, other)
+          ];
+          service.start();
+          final playback = <bool>[];
+          void record() => playback.add(service.isPaused);
+          service.addListener(record);
+          start();
+          expect(viewer.isNavigationBlocked, isTrue);
+          expect(service.isPaused, isTrue);
+          for (final invoke in retry) {
+            invoke();
+          }
+          expect(playback, [true]);
+          await tester.pump();
+          if (name == 'options') {
+            await tester.pumpAndSettle();
+            expect(find.byType(ExportOptionsSheet), findsOneWidget);
+            expect(viewer.isNavigationBlocked, isTrue);
+            final button = find.byKey(const ValueKey('exportShareButton'));
+            await tester.ensureVisible(button);
+            await tester.tap(button);
+          }
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          service.removeListener(record);
+          expect(playback, [true, false]);
+          expect(viewer.isNavigationBlocked, isFalse);
+          service.stop();
+          await tester.pumpAndSettle();
+          expect(find.byType(ExportOptionsSheet), findsNothing);
+          expect(exports.exportCalls, 1);
+          expect(exports.shareCalls, name == 'save' ? 0 : 1);
+          expect(name == 'save' ? exports.savedResult : exports.sharedResult,
+              isNotNull);
+          expect(exports.exportOptions!.quoteText, 'Night sky');
+          if (name == 'share') {
+            expect(exports.exportOptions!.format, ExportFormat.jpg);
+            expect(exports.exportOptions!.resolution, ExportResolution.twitter);
+            expect(exports.exportOptions!.quality, 90);
+          } else if (name == 'save') {
+            expect(exports.exportOptions!.format, ExportFormat.png);
+            expect(exports.exportOptions!.resolution, ExportResolution.screen);
+            expect(find.byType(SnackBarAction), findsOneWidget);
+          }
+        });
+
+        testWidgets('$name rejects a pending wall before acquiring a session',
+            (tester) async {
+          final exports = _CountingCaptureExportService();
+          await tester.pumpWidget(await buildTestWidget(exportService: exports));
+          await tester.pumpAndSettle();
+          final start = action(tester, name);
+          final viewer = route(tester);
+          controller.selectModule(registry.byId('number_wall'), animate: false);
+          final service = tester
+              .element(find.byType(FractalViewControls))
+              .read<AutoExploreService?>()!;
+          service.start();
+          expect(controller.numberWallGrid, isNull);
+          start();
+          expect(viewer.isNavigationBlocked, isFalse);
+          expect(service.isPaused, isFalse);
+          service.stop();
+          expect(exports.pickerCalls, 0);
+          expect(exports.captures, 0);
+          await tester.pump();
+          // The renderer can show the same text independent of export feedback.
+          expect(
+            find.widgetWithText(SnackBar, 'Computing exact finite-field wall…'),
+            findsOneWidget,
+          );
+          expect(find.byType(ExportOptionsSheet), findsNothing);
+          await tester.pumpAndSettle();
+        });
+
+        testWidgets('$name captures the Ant once and keeps its share policy',
+            (tester) async {
+          controller.selectModule(registry.byId('langton_ant'), animate: false);
+          var captures = 0;
+          final exports = _LooperExportService(onCapture: () => captures++);
+          await tester.pumpWidget(await buildTestWidget(exportService: exports));
+          // The Ant prepares its exact frame in a real isolate.
+          final boundary = tester.widget<FractalRenderer>(
+              find.byType(FractalRenderer)).boundaryKey!;
+          for (var i = 0; i < 300 && boundary.currentContext == null; i++) {
+            await tester.runAsync(
+                () => Future<void>.delayed(const Duration(milliseconds: 10)));
+            await tester.pump(const Duration(milliseconds: 1));
+          }
+          expect(boundary.currentContext, isNotNull);
+          await tester.pumpAndSettle();
+          final viewer = route(tester);
+          final start = action(tester, name);
+          start();
+          expect(viewer.isNavigationBlocked, isTrue);
+          start();
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 400));
+          expect(viewer.isNavigationBlocked, isFalse);
+          expect(find.byType(ExportOptionsSheet), findsNothing);
+          expect(captures, 1);
+          expect(exports.pickerCalls, 1);
+          expect(exports.saveCalls, 1);
+          expect(exports.shareCalls, name == 'share' ? 1 : 0);
+          expect(find.byType(SnackBarAction),
+              name == 'save' ? findsOneWidget : findsNothing);
+        });
+
+        testWidgets('$name releases the session on picker failure or dismissal',
+            (tester) async {
+          final exports = _LooperExportService(pickerThrows: true);
+          await tester.pumpWidget(await buildTestWidget(exportService: exports));
+          await tester.pumpAndSettle();
+          final viewer = route(tester);
+          final service = tester.element(find.byType(FractalViewControls))
+              .read<AutoExploreService?>()!;
+          service.start();
+          service.pause();
+          action(tester, name)();
+          expect(viewer.isNavigationBlocked, isTrue);
+          await tester.pumpAndSettle();
+          if (name == 'options') {
+            Navigator.of(tester.element(find.byType(ExportOptionsSheet))).pop();
+            await tester.pumpAndSettle();
+          }
+          expect(viewer.isNavigationBlocked, isFalse);
+          expect(service.isPaused, isTrue);
+          expect(exports.pickerCalls, name == 'options' ? 0 : 1);
+          expect(exports.saveCalls, 0);
+          service.stop();
+        });
+      }
     });
 
     testWidgets('quick save exports one screen PNG and offers to share it',
@@ -4018,14 +4245,187 @@ void main() {
         expect((controller.view.pan, controller.view.zoom),
             isNot((before.pan, before.zoom)));
         expect(exportService.shareCalls, 0);
-        expect(notice, findsOneWidget);
+        expect(notice, findsNothing);
 
+        // Leave the viewer with a fresh success still visible.
+        await tester.pump(const Duration(seconds: 1));
+        await tester.pumpAndSettle();
+        await tester.ensureVisible(save);
+        await tester.tap(save);
+        await tester.pumpAndSettle();
+        expectNoticeClearOfToolbar();
         navigator.pop();
         await tester.pumpAndSettle();
         expect(find.text('Catalog route'), findsOneWidget);
         expect(notice, findsNothing);
       });
     }
+
+    group('quick save notice', () {
+      late _ScreenSizeExportService service;
+      final save = find.byKey(const ValueKey('viewerSaveShareButton'));
+
+      Future<AppLocalizations> openViewer(WidgetTester tester) async {
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+            SystemChannels.platform, (_) async => null);
+        addTearDown(() => tester.binding.defaultBinaryMessenger
+            .setMockMethodCallHandler(SystemChannels.platform, null));
+        tester.platformDispatcher.accessibilityFeaturesTestValue =
+            const FakeAccessibilityFeatures(accessibleNavigation: true);
+        addTearDown(
+            tester.platformDispatcher.clearAccessibilityFeaturesTestValue);
+        service = _ScreenSizeExportService();
+        await tester.pumpWidget(
+          await buildTestWidget(exportService: service, theme: AppTheme.dark),
+        );
+        await tester.pumpAndSettle();
+        return AppLocalizations.of(tester.element(save))!;
+      }
+
+      Future<void> saveImage(WidgetTester tester) async {
+        await tester.tap(save);
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(seconds: 10));
+      }
+
+      testWidgets('replaces the previous result and shares the latest file',
+          (tester) async {
+        final l10n = await openViewer(tester);
+        await saveImage(tester);
+        final first = service.savedResult!;
+        await saveImage(tester);
+        final second = service.savedResult!;
+        expect(second.filename, isNot(first.filename));
+        expect(find.textContaining(first.formattedSize), findsNothing);
+        expect(find.textContaining(second.formattedSize), findsOneWidget);
+        await tester.tap(find.widgetWithText(SnackBarAction, l10n.actionShare));
+        await tester.pumpAndSettle();
+        expect(service.shareCalls, 1);
+        expect(service.sharedResult, same(second));
+      });
+
+      testWidgets('has a localized close action without sharing', (tester) async {
+        final l10n = await openViewer(tester);
+        await saveImage(tester);
+        final close = find.byTooltip(l10n.actionClose);
+        final icon = tester.element(
+            find.descendant(of: close, matching: find.byIcon(Icons.close)));
+        final foreground = IconTheme.of(icon).color!;
+        final background = SnackBarTheme.of(icon).backgroundColor!;
+        expect(
+          (foreground.computeLuminance() + 0.05) /
+              (background.computeLuminance() + 0.05),
+          greaterThanOrEqualTo(3),
+        );
+        await tester.tap(close);
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.exportSaved), findsNothing);
+        expect(service.shareCalls, 0);
+      });
+
+      for (final action in ['Controls', 'Mix', 'looper']) {
+        testWidgets('clears on $action', (tester) async {
+          tester.view.devicePixelRatio = 1;
+          tester.view.physicalSize = const Size(1280, 720);
+          addTearDown(tester.view.resetDevicePixelRatio);
+          addTearDown(tester.view.resetPhysicalSize);
+          final l10n = await openViewer(tester);
+          await saveImage(tester);
+          expect(find.text(l10n.exportSaved), findsOneWidget);
+          if (action == 'Mix') {
+            await tester
+                .tap(find.byKey(const ValueKey('viewerRandomFractalFab')));
+          } else {
+            await tester.longPress(find.byKey(ValueKey(action == 'Controls'
+                ? 'viewerControlsButton'
+                : 'viewerPlayButton')));
+          }
+          await tester.pumpAndSettle();
+          expect(find.text(l10n.exportSaved), findsNothing);
+          if (action == 'looper') {
+            await tapVisibleAction(tester, 'looperSetAButton');
+            controller.updateZoom(controller.view.zoom * 2);
+            await tester.pump();
+            await tapVisibleAction(tester, 'looperSetBButton');
+            await tapVisibleAction(tester, 'looperPreviewButton');
+            await tester.pump(const Duration(milliseconds: 99));
+            final looper =
+                tester.widget<LooperSheet>(find.byType(LooperSheet)).controller;
+            expect(looper.isPlaying, isTrue);
+            await tester.tap(find.byKey(const ValueKey('looperPreviewButton')));
+            await tester.pumpAndSettle();
+            expect(looper.isPlaying, isFalse);
+            service.allowDirectory = false;
+            await tapVisibleAction(tester, 'looperExportGifButton');
+            await tester.pumpAndSettle();
+            expect(service.pickerCalls, 2);
+          }
+          expect(service.shareCalls, 0);
+        });
+      }
+
+      testWidgets('clears when navigating to the Gaussian walk', (tester) async {
+        controller.selectModule(registry.byId('gaussian_prime_lattice'),
+            animate: false);
+        final l10n = await openViewer(tester);
+        await saveImage(tester);
+        expect(find.text(l10n.exportSaved), findsOneWidget);
+        await tester.tap(find.text(l10n.gaussianWalk));
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('gaussianMoatPlot')), findsOneWidget);
+        expect(find.text(l10n.exportSaved), findsNothing);
+        expect(service.shareCalls, 0);
+      });
+
+      for (final change in ['a module switch', 'an effect edit']) {
+        testWidgets('ignores an old save after $change', (tester) async {
+          final l10n = await openViewer(tester);
+          final gate = Completer<void>();
+          service.saveGate = gate;
+          await tester.tap(save);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 100));
+          expect(service.savedResult, isNotNull);
+          if (change == 'a module switch') {
+            controller.selectModule(registry.byId('julia'), animate: false);
+          } else {
+            controller.setGlowEnabled(!controller.glowEnabled);
+          }
+          gate.complete();
+          await tester.pumpAndSettle();
+          expect(find.text(l10n.exportSaved), findsNothing);
+          expect(service.shareCalls, 0);
+        });
+      }
+    });
+
+    testWidgets('Langton ant export success also clears on Controls',
+        (tester) async {
+      controller.selectModule(registry.byId('langton_ant'), animate: false);
+      final service = _LooperExportService();
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      final save = find.byKey(const ValueKey('viewerSaveShareButton'));
+      final l10n = AppLocalizations.of(tester.element(save))!;
+      final computing = find.text(l10n.langtonAntComputing);
+      for (var i = 0; i < 300 && computing.evaluate().isNotEmpty; i++) {
+        await tester.runAsync(
+            () => Future<void>.delayed(const Duration(milliseconds: 10)));
+        await tester.pump(const Duration(milliseconds: 1));
+      }
+      expect(computing, findsNothing);
+      await tester.longPress(save);
+      await tester.pumpAndSettle();
+      await tapVisibleAction(tester, 'viewerOpenExportAction');
+      await tester.pumpAndSettle();
+      expect(service.saveCalls, 1);
+      expect(find.text(l10n.exportSaved), findsOneWidget);
+      final controls = find.byKey(const ValueKey('viewerControlsButton'));
+      expect(controls.hitTestable(), findsOneWidget);
+      await tester.longPress(controls);
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.exportSaved), findsNothing);
+    });
 
     testWidgets('quick save reports a share failure after leaving the viewer',
         (tester) async {
@@ -4699,6 +5099,182 @@ void main() {
       historyProvider.cancelPendingRecord();
     });
 
+    for (final prior in [true, false]) {
+      for (final elapsed in [if (prior) 0, 160, 610, 1200]) {
+        testWidgets('Undo toolbar Edit at ${elapsed}ms with prior=$prior',
+            (tester) async {
+          if (prior) {
+            historyProvider.recordLocation(
+              moduleId: controller.module.id,
+              view: controller.view,
+              params: controller.params,
+              immediate: true,
+            );
+          }
+          controller.selectModule(registry.byId('mandelbulb'), animate: false);
+          controller.updateZoom(2);
+          await tester.pumpWidget(await buildTestWidget());
+          await tester.pump(const Duration(milliseconds: 600));
+          final start = controller.params;
+          final camera = _cameraBytes(controller.view);
+          final count = prior ? 2 : 1;
+          expect(historyProvider.historyCount, count);
+
+          await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+          await tester.pump(Duration(milliseconds: elapsed));
+          final edited = controller.params;
+          // With earlier history Undo is already enabled before frame one.
+          expect(edited, elapsed == 0 ? equals(start) : isNot(start));
+          final undo =
+              find.byKey(const ValueKey('viewerPreviousFractalButton'));
+          expect(tester.widget<FloatingActionButtonWidget>(undo).onPressed,
+              isNotNull);
+          await tester.tap(undo);
+          await tester.pump();
+          for (final delay in [0, 1200]) {
+            await tester.pump(Duration(milliseconds: delay));
+            expect(controller.module.id, 'mandelbulb');
+            expect(controller.params, start);
+            expect(_cameraBytes(controller.view), camera);
+            expect(historyProvider.currentPosition, count);
+            expect(historyProvider.historyCount,
+                elapsed == 0 ? count : count + 1);
+            expect(historyProvider.history.last.params, edited);
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+        });
+      }
+    }
+
+    testWidgets('interrupted Edit redoes once and a new Edit branches',
+        (tester) async {
+      controller.selectModule(registry.byId('mandelbulb'), animate: false);
+      await tester.pumpWidget(await buildTestWidget());
+      // Edit before even the initial viewer record has debounced.
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(historyProvider.historyCount, 0);
+      final start = controller.params;
+      final edit = find.byKey(const ValueKey('viewerControlsButton'));
+      final undo = find.byKey(const ValueKey('viewerPreviousFractalButton'));
+      await tester.tap(edit);
+      await tester.pump(const Duration(milliseconds: 160));
+      final interrupted = controller.params;
+      expect(interrupted, isNot(start));
+      expect(historyProvider.historyCount, 1);
+      await tester.tap(undo);
+      await tester.pumpAndSettle();
+      expect(controller.params, start);
+      await tester.tap(await revealMoreAction(tester, 'viewerRedoButton'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(controller.params, interrupted);
+      expect(historyProvider.historyCount, 2);
+      expect(historyProvider.canGoForward, isFalse);
+      await tester.tap(undo);
+      await tester.pump();
+      expect(controller.params, start);
+      await tester.tap(edit);
+      await tester.pump(const Duration(milliseconds: 610));
+      expect(controller.params, isNot(start));
+      expect(historyProvider.history.map((e) => e.params),
+          [start, controller.params]);
+      expect(historyProvider.canGoForward, isFalse);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('preset-only toolbar Edit is undoable before debounce', (
+      tester,
+    ) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(controller.module.id, 'mandelbrot');
+      final start = _cameraBytes(controller.view);
+      await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+      await tester.pump();
+      final edited = _cameraBytes(controller.view);
+      expect(edited, isNot(start));
+      expect(historyProvider.historyCount, 2);
+      await tester.tap(
+        find.byKey(const ValueKey('viewerPreviousFractalButton')),
+      );
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(_cameraBytes(controller.view), start);
+      expect(historyProvider.currentPosition, 1);
+      await tester.tap(await revealMoreAction(tester, 'viewerRedoButton'));
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), edited);
+      expect(historyProvider.currentPosition, 2);
+      expect(historyProvider.historyCount, 2);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('replacing history releases the old toolbar Edit immediately',
+        (tester) async {
+      controller.selectModule(registry.byId('mandelbulb'), animate: false);
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(controller.isAnimatingParams, isTrue);
+      final interrupted = controller.params;
+      final previous = historyProvider;
+      addTearDown(previous.dispose);
+      historyProvider = HistoryProvider(store: historyStore);
+      await tester.pumpWidget(await buildTestWidget());
+      expect(controller.isAnimatingParams, isFalse);
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(controller.params, interrupted);
+      expect(previous.historyCount, 1);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    for (final interruption in [
+      'unmount',
+      'route',
+      'module',
+      'parameter',
+      'camera',
+    ]) {
+      testWidgets('toolbar Edit yields to $interruption', (tester) async {
+        controller.selectModule(registry.byId('mandelbulb'), animate: false);
+        await tester.pumpWidget(await buildTestWidget());
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+        await tester.pump(const Duration(milliseconds: 160));
+        expect(controller.isAnimatingParams, isTrue);
+        expect(historyProvider.historyCount, 1);
+        switch (interruption) {
+          case 'unmount':
+            await tester.pumpWidget(const SizedBox.shrink());
+          case 'route':
+            unawaited(
+              Navigator.of(
+                tester.element(find.byType(FractalViewerScreen)),
+              ).push(MaterialPageRoute<void>(builder: (_) => const SizedBox())),
+            );
+            await tester.pump();
+          case 'module':
+            controller.selectModule(registry.byId('julia'), animate: false);
+          case 'parameter':
+            controller.updateParam('iterations', 444);
+          case 'camera':
+            controller.updateZoom(5);
+        }
+        final params = controller.params;
+        final camera = _cameraBytes(controller.view);
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(controller.params, params);
+        expect(_cameraBytes(controller.view), camera);
+        final lostViewer = interruption == 'unmount' || interruption == 'route';
+        expect(historyProvider.historyCount, lostViewer ? 1 : 2);
+        if (!lostViewer) {
+          expect(historyProvider.currentEntry!.params, params);
+          expect(historyProvider.currentEntry!.moduleId, controller.module.id);
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
+
     // ADR 0007: a quick press on Edit randomizes; hold opens Controls.
     testWidgets('Edit tap randomizes and Edit hold opens Controls',
         (tester) async {
@@ -4726,7 +5302,6 @@ void main() {
           findsOneWidget,
         );
       } finally {
-        // The randomize tap queues a history-record debounce timer.
         await tester.pump(const Duration(milliseconds: 400));
         historyProvider.cancelPendingRecord();
         await tester.pumpWidget(const SizedBox.shrink());
