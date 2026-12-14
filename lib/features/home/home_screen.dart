@@ -236,7 +236,7 @@ class _HomeScreenState extends State<HomeScreen>
           initialLoop: loop,
         );
       } else if (_viewerKey.currentState case final viewer?) {
-        if (loop != null) viewer.loadLinkedLoop(loop);
+        viewer.applyLinkedPlayback(loop);
       } else {
         // A route (including a restored one) may be current before its viewer
         // builds. Install the loop from the last committed link on first build.
