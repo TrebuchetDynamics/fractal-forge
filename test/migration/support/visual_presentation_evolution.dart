@@ -1068,6 +1068,22 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/viewer_history.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-HEADING-621', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('VIEWER-IMAGE-ENTRY-631', [
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('LINUX-EXPORT-FOLDER-622', [
+    'lib/features/export/export_options_sheet.dart',
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('SELECTED-PALETTE-627', [
     'shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag',
     'shaders/cellular_and_stochastic/flow_lenia_gpu.frag',
