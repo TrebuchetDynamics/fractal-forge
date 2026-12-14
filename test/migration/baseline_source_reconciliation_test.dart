@@ -236,6 +236,7 @@ void main() {
       mandelbrotPerturbationTask,
       editRandomizeTask,
       startHerePaletteTask,
+      sleTraceTask,
       cantorFocalZoomTask,
     ];
     final maintenanceTasks = [
