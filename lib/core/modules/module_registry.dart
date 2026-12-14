@@ -21,6 +21,7 @@ import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_fr
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_gumowski_mira_catalog.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_hopalong_catalog.dart';
 import 'package:flutter_fractals/core/modules/fractals/epicycles_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/sle_trace_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
@@ -109,6 +110,7 @@ class ModuleRegistry {
       buildNumberWallModule(),
       buildEpicyclesModule(),
       buildFeedbackLoopModule(),
+      buildSleTraceModule(),
       buildDoubleDimerModule(),
       buildTesseractModule(),
       // Nova needs relaxation param instead of bailout

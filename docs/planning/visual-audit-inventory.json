@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1118,
+    "explore_core": 1119,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -1018,6 +1018,7 @@
       "core.sinh_cosh",
       "core.sinh_julia",
       "core.sinh_mandelbrot",
+      "core.sle_trace",
       "core.slice_multimin_0",
       "core.slice_multimin_30_60",
       "core.slice_multimin_45",
@@ -1254,6 +1255,20 @@
         "lib/features/catalog/data/catalog_repository.dart",
         "lib/core/modules/module_registry.dart",
         "shaders/escape_time_family/core/phoenix_gpu.frag"
+      ]
+    },
+    {
+      "id": "core.sle_trace",
+      "source_id": "sle_trace",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "sle_trace",
+      "shader": "",
+      "runtime_preview": "Finite chordal trace computed from a seeded Brownian driver on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/sle_trace_model.dart",
+        "lib/features/renderer/widgets/renderer/sle_trace_view.dart"
       ]
     },
     {
