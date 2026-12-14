@@ -227,13 +227,15 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ? const Icon(Icons.check)
                     : null,
                 onTap: () async {
+                  // The save can finish after the user leaves Settings.
+                  final messenger = ScaffoldMessenger.of(dialogContext);
                   Navigator.pop(dialogContext);
-                  if (await language.select(locale) || !mounted) return;
+                  if (await language.select(locale)) return;
                   // Resolve the message after the saved language is restored.
                   await WidgetsBinding.instance.endOfFrame;
-                  if (!mounted) return;
-                  final restored = AppLocalizations.of(context)!;
-                  ScaffoldMessenger.of(context).showSnackBar(
+                  if (!messenger.mounted) return;
+                  final restored = AppLocalizations.of(messenger.context)!;
+                  messenger.showSnackBar(
                     appFeedbackSnackBar(
                       message: restored.settingsLanguageSaveFailed,
                       success: false,

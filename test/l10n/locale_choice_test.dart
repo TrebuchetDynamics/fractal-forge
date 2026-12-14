@@ -396,6 +396,39 @@ void main() {
     expect(requests, 2);
   });
 
+  testWidgets('a delayed save error is still visible after leaving Settings', (
+    tester,
+  ) async {
+    final dispatcher = tester.binding.platformDispatcher;
+    dispatcher.localesTestValue = const [english];
+    addTearDown(dispatcher.clearLocalesTestValue);
+    final store = _LocaleStore();
+    SharedPreferencesStorePlatform.instance = store;
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      _links,
+      (_) async => null,
+    );
+    await tester.pumpWidget(const DeferredStartupApp());
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('homeSettingsButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Language'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Español'));
+    await tester.pumpAndSettle();
+    expect(store.writes, ['es']);
+    await tester.tap(find.byType(BackButton));
+    await tester.pumpAndSettle();
+    expect(find.byType(SettingsScreen), findsNothing);
+    store.release.complete(false);
+    await tester.pumpAndSettle();
+    expect(find.byTooltip('Settings'), findsOneWidget);
+    expect(
+      find.text('Could not save the language. Try again.'),
+      findsOneWidget,
+    );
+  });
+
   testWidgets(
     'failed write restores Spanish and reports the error in Spanish',
     (tester) async {
