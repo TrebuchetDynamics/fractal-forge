@@ -144,15 +144,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(startHerePalette);
+  final fourier = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-623.json')
+      .readAsStringSync()) as Map;
+  expect(fourier.keys, unorderedEquals(editTooltip.keys));
+  applyTransition(fourier);
   final localeChoice = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-638.json')
       .readAsStringSync()) as Map;
-  expect(localeChoice.keys, unorderedEquals([
-    'lib/l10n/app_localizations.dart',
-    'lib/l10n/app_localizations_en.dart',
-    'lib/l10n/app_localizations_es.dart',
-    'test/migration/module_semantics_oracle_test.dart',
-  ]));
+  expect(localeChoice.keys, unorderedEquals(editTooltip.keys));
   applyTransition(localeChoice);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
