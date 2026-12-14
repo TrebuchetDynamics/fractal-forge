@@ -1100,6 +1100,14 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_view_controls.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('FORMULA-MESSAGES-640', [
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/shared/widgets/fractal_math_summary.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('FRAME-UNIFORMS-630', [
     'lib/core/modules/builders/escape_time/builder.dart',
     'lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart',
