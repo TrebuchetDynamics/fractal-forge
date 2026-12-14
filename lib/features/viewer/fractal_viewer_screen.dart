@@ -1185,6 +1185,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         : l10n.viewerEditHintValue(param.label(l10n), label);
   }
 
+  static const _editHintPadding =
+      EdgeInsets.symmetric(horizontal: 16, vertical: 10);
+
   Widget _buildEditHint(FractalController controller, AppLocalizations l10n) {
     final value = _settledEditValue(controller, l10n);
     return IgnorePointer(
@@ -1194,7 +1197,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
           color: Theme.of(context).colorScheme.inverseSurface,
           borderRadius: BorderRadius.circular(16),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            padding: _editHintPadding,
             child: DefaultTextStyle(
               style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                     color: Theme.of(context).colorScheme.onInverseSurface,
@@ -3101,6 +3104,55 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       : 0.0;
               final indicatorOffset =
                   Offset(safeInsets.left + railClearance + 12, overlayTop);
+              // The exact cell readout shares the canvas but never the fixed
+              // tools' space. Reserve the safe area, the bottom toolbar with
+              // its zoom row, or the side rail; the plot and capture boundary
+              // keep their geometry.
+              final readoutToolsClearance = switch (viewerChrome.tools) {
+                ViewerChromeSlot.hidden => 0.0,
+                ViewerChromeSlot.fixed => fixedBottomTools
+                    ? toolsClearance
+                    : railStatusClearance +
+                        (showZoomButtons ? zoomButtonsHeight : 0.0),
+                ViewerChromeSlot.scrolled => 0.0,
+              };
+              final editHintBottom = (sideRail
+                      ? math.max(safeInsets.bottom, zoomButtonsHeight)
+                      : safeInsets.bottom + compactRowHeight + 16) +
+                  exploreStatusHeight +
+                  (exploreStatus == null ? 12 : 32);
+              var readoutBottomClearance =
+                  safeInsets.bottom + readoutToolsClearance;
+              if (_editHint != null &&
+                  activeController.module.id == 'number_wall') {
+                // A selected cell survives Edit. Reserve the wrapped hint above
+                // the tools so the cell description can sit above both.
+                final painter = TextPainter(
+                  text: TextSpan(
+                    text: l10n.viewerEditHint,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  textDirection: Directionality.of(context),
+                  textScaler: media.textScaler,
+                )..layout(
+                    maxWidth: math.max(0,
+                        headerWidth - railClearance - _editHintPadding.horizontal),
+                  );
+                readoutBottomClearance = editHintBottom +
+                    painter.height +
+                    _editHintPadding.vertical;
+                painter.dispose();
+              }
+              final readoutClearance = EdgeInsets.fromLTRB(
+                safeInsets.left +
+                    (sideRail &&
+                            viewerChrome.tools != ViewerChromeSlot.hidden
+                        ? railClearance
+                        : 0),
+                0,
+                safeInsets.right,
+                readoutBottomClearance,
+              );
               final hudTop = exploreStatus == null
                   ? constraints.maxHeight - viewerChrome.hudHeight
                   : viewerChrome.header == ViewerChromeSlot.fixed
@@ -3367,6 +3419,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
                                 indicatorOffset: indicatorOffset,
+                                readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
                                 onOpenControls: _usesCoreViewerChrome
@@ -3398,6 +3451,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             : FractalRenderer(
                                 boundaryKey: _fractalKeyA,
                                 indicatorOffset: indicatorOffset,
+                                readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
                                 renderSnapshotSink: _fourierRenderSnapshotSink,
@@ -3780,11 +3834,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     Positioned(
                       left: safeInsets.left + railClearance + 12,
                       right: safeInsets.right + 12,
-                      bottom: (sideRail
-                              ? math.max(safeInsets.bottom, zoomButtonsHeight)
-                              : safeInsets.bottom + compactRowHeight + 16) +
-                          exploreStatusHeight +
-                          (exploreStatus == null ? 12 : 32),
+                      bottom: editHintBottom,
                       child: _buildEditHint(activeController, l10n),
                     ),
 

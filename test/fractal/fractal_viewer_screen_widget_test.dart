@@ -5358,16 +5358,25 @@ void main() {
       );
     });
 
-    testWidgets('Edit hint yields to a Number Wall palette change',
+    testWidgets('Edit hint clears the wall readout and yields to a palette change',
         (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(375, 667);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
       await tester.pumpWidget(await buildTestWidget());
       controller.selectModule(registry.byId('number_wall'), animate: false);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('numberWallExactPlot')));
+      await tester.pump(const Duration(milliseconds: 400));
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
       await tester.pumpAndSettle();
       expect(controller.canUndoNumberWallRandomization, isTrue);
       final hint = find.textContaining('Hold Edit for Controls');
       expect(hint, findsOneWidget);
+      final cell = find.textContaining('Cell m=');
+      expect(tester.getBottomLeft(cell).dy, lessThan(tester.getTopLeft(hint).dy));
       final palette = find.byKey(const ValueKey('viewerPaletteButton'));
       final before = controller.params['colorScheme'];
       tester.widget<AppToolButton>(palette).onPressed!();
