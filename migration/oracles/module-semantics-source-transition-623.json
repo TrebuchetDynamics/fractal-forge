@@ -1,0 +1,18 @@
+{
+  "lib/l10n/app_localizations.dart": {
+    "after": "6043647b8083b052b2bbfa63ccc4ffe3fce62b628ddb2279fda8ac3760d2b56a",
+    "before": "8dc53b5972cca4b8f82f984a7bfe52f2b45b69d5a494171e6addbea6dbfb77ea"
+  },
+  "lib/l10n/app_localizations_en.dart": {
+    "after": "a293c9ee96724bc9dad8fa5079f2140e8913825a1994a148355888956ae065e0",
+    "before": "d3786a4f1ae1bf023c4c809a862a2d243ec76e50addd468661afdf300e83fbcd"
+  },
+  "lib/l10n/app_localizations_es.dart": {
+    "after": "156b8a37866634e1b401b3e5f32295fb7035283170864bd3e85dd5343c25778a",
+    "before": "fa1f5788f92dff29c2fa82ee18b9bad0c4fbdc76438947628a42ad651fbe7386"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "46f66f450a7113da18b66a04b7ea148896c4133df1845e32bf1e71f070d9ce34",
+    "before": "3a2592496a098bc0d546508bf804b769aab0e9d484d7e3e553368cc48bd1955c"
+  }
+}
