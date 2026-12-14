@@ -324,7 +324,7 @@ void main() {
 
     testWidgets('each module has valid shader asset', (tester) async {
       for (final module in registry.modules) {
-        if (const {'langton_ant', 'epicycles', 'tesseract', 'feedback_loop'}
+        if (const {'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'poisson_voronoi_crossing'}
             .contains(module.id)) {
           expect(module.shaderAsset, isEmpty);
           continue;

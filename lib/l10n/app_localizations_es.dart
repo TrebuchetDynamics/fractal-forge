@@ -3137,6 +3137,31 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sección inicial 2D de C², no invariante. Oscuro: sin escape en N, no demuestra acotación. Las comparaciones flotantes no son pruebas.';
 
   @override
+  String get modulePoissonVoronoiCrossing => 'Cruce de Poisson–Voronoi';
+
+  @override
+  String get vorDescription =>
+      'Aumenta p para ocupar más celdas sin cambiar sus marcas. Los colores agrupan celdas con aristas comunes. El dorado señala un cruce. Esta aproximación finita de Poisson usa hasta 180 sitios del cuadrado y omite los exteriores.';
+
+  @override
+  String get vorProbability => 'Probabilidad de ocupación p';
+
+  @override
+  String get vorSeed => 'Semilla';
+
+  @override
+  String get vorBudget => 'Límite de búsqueda (celdas)';
+
+  @override
+  String get vorFound => 'Cruce encontrado';
+
+  @override
+  String get vorAbsent => 'No hay cruce en esta ventana finita';
+
+  @override
+  String get vorCapped => 'Se alcanzó el límite de búsqueda';
+
+  @override
   String get moduleEpicycles => 'Epiciclos';
 
   @override

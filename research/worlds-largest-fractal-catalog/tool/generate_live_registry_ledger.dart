@@ -107,7 +107,7 @@ bool isDiagnosticModule(String id, String shaderAsset) {
 }
 
 bool isNonFractalModule(String id) =>
-    const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop'}
+    const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'poisson_voronoi_crossing'}
         .contains(id);
 
 String identityTypeFor(String category) {

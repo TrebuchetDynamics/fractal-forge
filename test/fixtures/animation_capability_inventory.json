@@ -4545,6 +4545,11 @@
     "capability": "static"
   },
   {
+    "id": "poisson_voronoi_crossing",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "pola_sierpinski",
     "shaderAsset": "shaders/ifs_and_geometric/pola_sierpinski_gpu.frag",
     "capability": "static"
