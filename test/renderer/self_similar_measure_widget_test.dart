@@ -31,8 +31,20 @@ void main() {
       expect(find.textContaining('Approximate'), findsOneWidget);
       expect(find.textContaining('min(1, h/χ)'), findsOneWidget);
       expect(find.byKey(key), findsOneWidget);
+
+      // Both maps now fix zero. Distinct slopes must not make the point
+      // mass appear one-dimensional, even for very weak contractions.
+      harness.controller
+        ..updateParam('shift2', 0)
+        ..updateParam('rate1', 10)
+        ..updateParam('rate2', 11);
+      await tester.pump();
+      expect(find.textContaining('min(1, h/χ) ≈ 0.000'), findsOneWidget);
+      expect(find.textContaining('Coincident maps'), findsOneWidget);
+
       await harness.controller.applyPreset(module.builtInPresets[2]);
       await tester.pump();
+      expect(find.textContaining('0.865'), findsOneWidget);
       expect(find.textContaining('Coincident maps'), findsOneWidget);
       expect(find.textContaining('Approximate'), findsOneWidget);
       expect(find.textContaining('H(p)'), findsNothing);

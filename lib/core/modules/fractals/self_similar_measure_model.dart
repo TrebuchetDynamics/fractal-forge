@@ -41,6 +41,9 @@ final class SelfSimilarMeasure {
       final fixed = a.shift / (12 - a.rate);
       endpoints.add(fixed);
       for (final b in active) {
+        // A shared fixed point already accounts for both images. Compare
+        // exactly so roundoff cannot widen a singleton hull.
+        if (a.shift * (12 - b.rate) == b.shift * (12 - a.rate)) continue;
         endpoints.add((b.rate * fixed + b.shift) / 12);
         endpoints.add(
           (12 * a.shift + a.rate * b.shift) / (144 - a.rate * b.rate),
@@ -81,6 +84,13 @@ final class SelfSimilarMeasure {
     denominator = scale;
     hasCoincidences = level.length < words;
 
+    // Maps fixing the same point commute: only the counts of each branch
+    // matter, so entropy grows sublinearly even with distinct slopes.
+    if (lower == upper) {
+      dimension = 0;
+      return;
+    }
+
     final sum = active.fold(0, (s, b) => s + b.weight);
     var chi = 0.0;
     for (final b in active) {
@@ -102,7 +112,7 @@ final class SelfSimilarMeasure {
     final center = (lower + upper) / 2;
     for (final entry in masses.entries) {
       final (r, t) = entry.key;
-      final x = (r * center + t) / denominator;
+      final x = lower == upper ? center : (r * center + t) / denominator;
       if (x < start || x > end) continue;
       final i = ((x - start) * bins / (end - start)).floor();
       counts[math.min(i, bins - 1)] += entry.value;

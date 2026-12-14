@@ -33,6 +33,18 @@ void main() {
     expect(m.upper, 0);
   });
 
+  test('different contractions fixing 1/11 still give a single atom', () {
+    final m = SelfSimilarMeasure([
+      (rate: -10, shift: 2, weight: 1),
+      (rate: 1, shift: 1, weight: 1),
+    ]);
+    expect(m.masses.length, greaterThan(1));
+    expect(m.dimension, 0);
+    expect(m.lower, 1 / 11);
+    expect(m.upper, 1 / 11);
+    expect(m.histogram(11)[1], m.total);
+  });
+
   test('a negative rate reflects the heavier half inside the right branch', () {
     final m = SelfSimilarMeasure([
       (rate: 6, shift: 0, weight: 1),

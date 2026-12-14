@@ -4710,7 +4710,7 @@
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "471cb446e611b7b211713be3d443d35cdf9af5619baf6247c9c36d208480f80a",
         "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
-        "lib/core/modules/fractals/self_similar_measure_model.dart": "ee1d21c590dfccdbb16699c0f4dc260196543304dc97eba4950f5e3abdf4ef6d",
+        "lib/core/modules/fractals/self_similar_measure_model.dart": "f33a8f8b34331494c30b7f1747fed58c2862e6d85b75a06a58661655df4aed22",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
         "lib/core/modules/fractals/test_shaders_module.dart": "5996264cc9ea6da77259c30b84651c0fcfe3da670b232e11dbb59dbc67af9552",
@@ -7440,7 +7440,7 @@
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "471cb446e611b7b211713be3d443d35cdf9af5619baf6247c9c36d208480f80a",
         "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
-        "lib/core/modules/fractals/self_similar_measure_model.dart": "ee1d21c590dfccdbb16699c0f4dc260196543304dc97eba4950f5e3abdf4ef6d",
+        "lib/core/modules/fractals/self_similar_measure_model.dart": "f33a8f8b34331494c30b7f1747fed58c2862e6d85b75a06a58661655df4aed22",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
         "lib/core/modules/fractals/test_shaders_module.dart": "5996264cc9ea6da77259c30b84651c0fcfe3da670b232e11dbb59dbc67af9552",
@@ -10581,7 +10581,7 @@
       }
     }
   },
-  "candidate_identity": "7e40d48e00248294fb26592ea5d0cb653c3d2bd60e60e865876288dc93052cee",
+  "candidate_identity": "329972c9bfcf10ce6be2085e7bfef04f1de363da9a73ba4cf4e417bfccd6030a",
   "changed_paths": [
     "lib/core/modules/module_registry.dart",
     "lib/features/catalog/data/catalog_repository.dart",
