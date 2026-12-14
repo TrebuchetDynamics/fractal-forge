@@ -66,7 +66,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 - **Number Walls** show patterns in a sequence when you take determinants modulo a prime.
 - **Gaussian prime walks** show which primes you can reach with a given step limit.
 - **Fibonacci prime-degree Julia** shows escape bands along a diagonal slice.
-- **Fourier View** reveals the spatial frequencies in an image.
+- **Fourier View** shows the spatial frequencies of the current image in the installed app. The browser preview keeps Fourier settings and the Uncertainty Lab available without spectrum analysis.
 - **Fractal Uncertainty Lab** shows how much of a signal’s energy can fit inside two fractal patterns, one on a grid and one in its frequency spectrum.
 
 [Read about the math and numerical limits](docs/README.md#math-tools).
