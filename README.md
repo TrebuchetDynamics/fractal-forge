@@ -1,6 +1,6 @@
 # Fractal Forge
 
-Fractal Forge is an open-source 2D and 3D explorer with deep zoom and a linked Mandelbrot/Julia viewer. Browse 1,092 fractal entries in **Explore**.
+Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a linked Mandelbrot/Julia viewer. Browse 1,092 fractal entries in **Explore**.
 
 [![Flutter checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml)
 [![Rust checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml)
@@ -21,12 +21,12 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 1. Under **Start here**, open **Julia**.
 2. Right-click the image (on touch, press and hold). Choose **Open Presets**, then **Coral Reef** under **Built-in**.
-3. Open **Tools** and click the gear beside **Next palette**. In **Color Scheme**, switch from **Ocean** to **Fire**, then close the panel. The shape stays the same.
+3. In **Tools**, click the gear beside **Next palette**. Choose **Fire**, then close the panel.
 4. Choose **Tools** → **Controls**. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
 
 <p align="center">
-  <img src="assets/readme/julia-fire-001.webp" width="49%" alt="At 0.01, broad pink spirals fill the upper left and lower right corners.">
-  <img src="assets/readme/julia-fire-002.webp" width="49%" alt="At 0.02, the broad spirals give way to two narrow curves with curled tips.">
+  <img src="assets/readme/julia-fire-001.webp" width="49%" alt="At 0.01, broad turquoise and gold spirals fill opposite corners of a pink field.">
+  <img src="assets/readme/julia-fire-002.webp" width="49%" alt="At 0.02, two thin blue curves curl into hooks against pink and violet.">
 </p>
 
 *Fire palette · 0.01 on the left, 0.02 on the right.* Zoom in on a curve, then choose **Coral Reef** again to reset the view.
@@ -35,31 +35,44 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 **Explore two fractals side by side.** Open **Mandelbrot + Julia** and click or tap a point on the left. That point sets the seed for the Julia set on the right. Try a point just inside the Mandelbrot set, then one just outside. Watch where the Julia set breaks apart.
 
-**Browse the catalog.** Search for a name below, then try one of **64 color schemes**. The [catalog badge](docs/README.md#catalog-and-rendering) includes legacy copies hidden from Explore. This table counts each visible fractal once.
+![The linked viewer shows a black Mandelbrot silhouette edged in cyan on the left and a chain of branching Julia islands on the right, both on pink.](assets/readme/linked-viewer.webp)
 
-| Group | Try |
+*Mandelbrot + Julia · Spiral Galaxy* — Press `-` six times to fit both shapes in the viewer.
+
+**Browse the catalog.** Search for a fractal below, then try one of **64 color schemes**. The pictures follow the table from left to right, one row at a time.
+
+| Group | Fractal · preset |
 | --- | --- |
-| Complex dynamics (466) | Julia, Burning Ship, Phoenix |
-| Maps, flows and attractors (255) | Clifford, Lorenz, Rössler |
-| IFS and geometric constructions (99) | Barnsley Fern, Sierpiński, Koch |
-| Cellular automata and growth (102) | Wireworld, Langton |
-| 3D and hypercomplex (71) | Mandelbulb, Mandelbox, Quaternion Julia 3D |
-| Root finding (48) | Newton, Halley, Householder |
-| Other (51) | Penrose tiling, Ulam spiral, Number Walls |
+| Complex dynamics (466) | Mandelbrot · Bas-Relief: Moonlit |
+| Maps, flows and attractors (255) | Lorenz Attractor (2D) · Default |
+| IFS and geometric constructions (99) | Sierpinski Carpet · Classic |
+| Cellular automata and growth (102) | Rule 90 Linear CA · Classic |
+| 3D and hypercomplex (71) | Mandelbulb · Classic Bulb<br>Mandelbox · Default |
+| Root finding (48) | Newton Fractal (z³ - 1) · Default |
+| Other (51) | Penrose Tiling (P3) · Classic |
+
+<p align="center">
+  <img src="assets/readme/mandelbrot-moonlit.webp" width="23%" alt="A silver Mandelbrot spiral with a finely branched edge curls into black.">
+  <img src="assets/readme/lorenz.webp" width="23%" alt="Yellow, cyan and purple Lorenz orbits trace two butterfly wings against black.">
+  <img src="assets/readme/sierpinski-carpet.webp" width="23%" alt="Tiny cyan and violet squares surround a large pink square in the Sierpinski carpet.">
+  <img src="assets/readme/rule-90.webp" width="23%" alt="Rule 90 builds nested triangles from rows of blue, green and pink cells on charcoal."><br>
+  <img src="assets/readme/mandelbulb-classic.webp" width="23%" alt="A bronze Mandelbulb has ridges covered in clusters of smaller lobes.">
+  <img src="assets/readme/mandelbox.webp" width="23%" alt="A stone-grey Mandelbox has a stepped silhouette and rows of finely carved recesses.">
+  <img src="assets/readme/newton.webp" width="23%" alt="Three Newton basins meet along chains of pink, yellow and turquoise lobes.">
+  <img src="assets/readme/penrose.webp" width="23%" alt="Violet lines form a Penrose tiling of interlocking stars and diamonds on black.">
+</p>
+
+*Default* is the opening view. For named presets, right-click the canvas or press and hold it, then choose **Open Presets**. [See all 50 views in the gallery](docs/gallery.md).
 
 **Keep a view.** Save a preset to revisit the settings or export a PNG to share the image.
 
 **Zoom deeper.** On supported fractals, **Extended GPU preview** uses double-float arithmetic or perturbation to preserve detail as you zoom. **CPU Precision** takes longer to redraw the view at higher precision.
 
-<p align="center">
-  <img src="assets/readme/mandelbrot-moonlit.webp" width="32%" alt="Mandelbrot detail with a silver spiral and a finely branched edge">
-  <img src="assets/readme/julia-embossed.webp" width="32%" alt="Embossed Julia with pink and gold branches twisting across black channels">
-  <img src="assets/readme/mandelbulb-classic.webp" width="32%" alt="Bronze 3D Mandelbulb with ridges and clusters of small lobes">
-</p>
+![Fine green and orange branches curl into a ring of spirals around a blue heart-shaped region in the Mandelbrot set.](assets/readme/mandelbrot-deep-spiral.webp)
 
-*From left to right, try Mandelbrot → Bas-Relief: Moonlit, Julia → Embossed Julia and Mandelbulb → Classic Bulb. Drag the bulb to see its ridges from another angle.*
+*Mandelbrot · Deep Spiral · 118,688×* — Start at the preset’s 500× zoom and press `=` 30 times without panning. [Reproduce the CPU render](docs/gallery.md#deep-spiral).
 
-<sub>All six images use the app’s shaders in Flutter’s software test renderer. Framing varies with screen shape.</sub>
+<sub>The linked viewer is a browser screenshot. The other images use the app’s renderers in Flutter tests. Framing varies with screen shape.</sub>
 
 ### Math tools
 
@@ -95,9 +108,9 @@ With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and
 
 For a local web preview, use Git, Chrome with WebGL 2.0 and [Flutter 3.47.9](https://docs.flutter.dev/install/archive) with its bundled Dart SDK.
 
-Run `git clone --branch 3.47.9 https://github.com/flutter/flutter.git flutter-3.47.9` and add the new `flutter-3.47.9/bin` directory to your `PATH` before any other Flutter SDK.
-
 ```bash
+git clone --branch 3.47.9 https://github.com/flutter/flutter.git flutter-3.47.9
+export PATH="$PWD/flutter-3.47.9/bin:$PATH"
 git clone https://github.com/TrebuchetDynamics/fractal-forge.git
 cd fractal-forge
 flutter pub get
