@@ -3108,6 +3108,38 @@ class AppLocalizationsEn extends AppLocalizations {
       '2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.';
 
   @override
+  String get moduleSleTrace => 'Schramm–Loewner trace (SLE)';
+
+  @override
+  String get sleDescription =>
+      'Follow a finite approximation to chordal SLE in the upper half-plane. A seeded Brownian driver with variance κt moves the slit. The theoretical dimension describes the limiting curve.';
+
+  @override
+  String get sleKappa => 'Diffusivity κ';
+
+  @override
+  String get sleSteps => 'Steps';
+
+  @override
+  String get sleMillis => 'Time step (× 0.001)';
+
+  @override
+  String get sleSeed => 'Seed';
+
+  @override
+  String get sleReseed => 'Reseed';
+
+  @override
+  String sleSettings(int seed, int steps) {
+    return 'Seed $seed · $steps steps';
+  }
+
+  @override
+  String sleTheory(String dimension) {
+    return 'Theoretical dimension 1 + κ/8 = $dimension';
+  }
+
+  @override
   String get moduleEpicycles => 'Epicycles';
 
   @override
