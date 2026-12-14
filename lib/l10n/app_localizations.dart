@@ -5572,6 +5572,751 @@ abstract class AppLocalizations {
   /// **'Palette preview unavailable'**
   String get palettePreviewUnavailable;
 
+  /// Limits of a finite orbit test. Preserve the distinction between failure to escape and proof of boundedness.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus'**
+  String get mathMilnorLimits;
+
+  /// No description provided for @mathTriangleUnion.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated-triangle union'**
+  String get mathTriangleUnion;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite approximation; not a zero-area set or continuous needle motion'**
+  String get mathPerronLimits;
+
+  /// No description provided for @mathImplicitSurface.
+  ///
+  /// In en, this message translates to:
+  /// **'3D implicit surface'**
+  String get mathImplicitSurface;
+
+  /// No description provided for @mathLevelSetIntersection.
+  ///
+  /// In en, this message translates to:
+  /// **'Conservative level-set intersection'**
+  String get mathLevelSetIntersection;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite sine-warped sphere; not an SDF or an infinite fractal'**
+  String get mathSineSphereLimits;
+
+  /// Keep the name and attribution to Íñigo Quílez.
+  ///
+  /// In en, this message translates to:
+  /// **'Inspired by Íñigo Quílez\'s domain warping'**
+  String get mathDomainWarping;
+
+  /// No description provided for @mathNumberWalls.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Walls'**
+  String get mathNumberWalls;
+
+  /// No description provided for @mathFiniteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite field'**
+  String get mathFiniteField;
+
+  /// No description provided for @mathDiscreteField.
+  ///
+  /// In en, this message translates to:
+  /// **'Discrete field'**
+  String get mathDiscreteField;
+
+  /// No description provided for @mathToeplitzDeterminants.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact Toeplitz determinants'**
+  String get mathToeplitzDeterminants;
+
+  /// No description provided for @mathWallSimilarity.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-similarity depends on sequence and modulus'**
+  String get mathWallSimilarity;
+
+  /// No description provided for @mathWallVariants.
+  ///
+  /// In en, this message translates to:
+  /// **'Sequence variants of one number wall'**
+  String get mathWallVariants;
+
+  /// No description provided for @mathComplexDynamics.
+  ///
+  /// In en, this message translates to:
+  /// **'Complex dynamics'**
+  String get mathComplexDynamics;
+
+  /// No description provided for @mathRootFinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Root finding'**
+  String get mathRootFinding;
+
+  /// No description provided for @mathGeometricConstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'IFS and geometric constructions'**
+  String get mathGeometricConstructions;
+
+  /// No description provided for @mathMapsAndFlows.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps, flows and attractors'**
+  String get mathMapsAndFlows;
+
+  /// No description provided for @mathTilings.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilings, substitutions and L-systems'**
+  String get mathTilings;
+
+  /// No description provided for @mathAutomata.
+  ///
+  /// In en, this message translates to:
+  /// **'Cellular automata and growth'**
+  String get mathAutomata;
+
+  /// No description provided for @mathScientificFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields, spectra and scientific visualization'**
+  String get mathScientificFields;
+
+  /// No description provided for @mathArtisticSystems.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedural and artistic systems'**
+  String get mathArtisticSystems;
+
+  /// No description provided for @mathUnclassified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclassified'**
+  String get mathUnclassified;
+
+  /// No description provided for @mathReviewedRecurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Source-reviewed recurrence'**
+  String get mathReviewedRecurrence;
+
+  /// No description provided for @mathNamedConfiguration.
+  ///
+  /// In en, this message translates to:
+  /// **'Named configuration'**
+  String get mathNamedConfiguration;
+
+  /// No description provided for @mathUnverifiedIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified identity'**
+  String get mathUnverifiedIdentity;
+
+  /// No description provided for @mathFormulaNotReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'Formula not reviewed'**
+  String get mathFormulaNotReviewed;
+
+  /// No description provided for @mathInspiredTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiling-inspired visualization'**
+  String get mathInspiredTiling;
+
+  /// No description provided for @mathInspiredPacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing-inspired construction'**
+  String get mathInspiredPacking;
+
+  /// No description provided for @mathParameters.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameter configuration'**
+  String get mathParameters;
+
+  /// No description provided for @mathExponentFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponent-family member'**
+  String get mathExponentFamily;
+
+  /// No description provided for @mathColoringVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Coloring variant'**
+  String get mathColoringVariant;
+
+  /// No description provided for @mathMeasurementVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Coloring/measurement variant'**
+  String get mathMeasurementVariant;
+
+  /// No description provided for @mathRelatedMethod.
+  ///
+  /// In en, this message translates to:
+  /// **'Related method'**
+  String get mathRelatedMethod;
+
+  /// No description provided for @mathDifferentRecurrence.
+  ///
+  /// In en, this message translates to:
+  /// **'Different recurrence'**
+  String get mathDifferentRecurrence;
+
+  /// No description provided for @mathParameterPlane.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameter plane'**
+  String get mathParameterPlane;
+
+  /// No description provided for @mathDynamicalPlane.
+  ///
+  /// In en, this message translates to:
+  /// **'Dynamical plane'**
+  String get mathDynamicalPlane;
+
+  /// No description provided for @mathRootBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Root basins'**
+  String get mathRootBasins;
+
+  /// No description provided for @mathEscapeView.
+  ///
+  /// In en, this message translates to:
+  /// **'Escape/boundedness view'**
+  String get mathEscapeView;
+
+  /// No description provided for @mathSlice2d.
+  ///
+  /// In en, this message translates to:
+  /// **'2D slice'**
+  String get mathSlice2d;
+
+  /// No description provided for @mathVolume3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D volume'**
+  String get mathVolume3d;
+
+  /// No description provided for @mathComplex.
+  ///
+  /// In en, this message translates to:
+  /// **'Complex'**
+  String get mathComplex;
+
+  /// The field of real numbers.
+  ///
+  /// In en, this message translates to:
+  /// **'Real'**
+  String get mathReal;
+
+  /// No description provided for @mathQuaternion.
+  ///
+  /// In en, this message translates to:
+  /// **'Quaternion'**
+  String get mathQuaternion;
+
+  /// No description provided for @mathBicomplex.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicomplex'**
+  String get mathBicomplex;
+
+  /// No description provided for @mathUnverified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified'**
+  String get mathUnverified;
+
+  /// No description provided for @mathDiscrete.
+  ///
+  /// In en, this message translates to:
+  /// **'Discrete'**
+  String get mathDiscrete;
+
+  /// No description provided for @mathView2d.
+  ///
+  /// In en, this message translates to:
+  /// **'2D view'**
+  String get mathView2d;
+
+  /// No description provided for @mathView3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D view'**
+  String get mathView3d;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Source-reviewed recurrence; named starting configuration'**
+  String get mathReviewedConfiguration;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Source-reviewed recurrence; numerical regularization may apply'**
+  String get mathNumericalRegularization;
+
+  /// Source inspection verifies the update rule only. A pixel color cannot establish mathematical convergence.
+  ///
+  /// In en, this message translates to:
+  /// **'Source-reviewed update; color does not prove convergence'**
+  String get mathConvergenceCaution;
+
+  /// The shader input for relaxation has no bound value. The effective update cannot be verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified effective update: relaxation uniform is not bound'**
+  String get mathUnboundUpdate;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiling-inspired; exact substitution tiling unverified'**
+  String get mathTilingLimits;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing-inspired; canonical tangency unverified'**
+  String get mathPackingLimits;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule-inspired procedural visualization'**
+  String get mathInspiredRule;
+
+  /// No description provided for @mathRuleView.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedural rule view'**
+  String get mathRuleView;
+
+  /// No description provided for @mathRuleVisualization.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedural rule visualization'**
+  String get mathRuleVisualization;
+
+  /// No description provided for @mathNearestRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Nearest-root basin coloring'**
+  String get mathNearestRoot;
+
+  /// No description provided for @mathInitialConditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Escape/boundedness of initial conditions, not orbit density'**
+  String get mathInitialConditions;
+
+  /// No description provided for @mathTimeSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'2D time-varying slice of 4D state'**
+  String get mathTimeSlice;
+
+  /// No description provided for @mathEscapeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Escape-time'**
+  String get mathEscapeTime;
+
+  /// No description provided for @mathOrbitTrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit-trap coloring'**
+  String get mathOrbitTrap;
+
+  /// No description provided for @mathHouseholder.
+  ///
+  /// In en, this message translates to:
+  /// **'Householder correction'**
+  String get mathHouseholder;
+
+  /// No description provided for @mathNoRelationship.
+  ///
+  /// In en, this message translates to:
+  /// **'No verified relationship'**
+  String get mathNoRelationship;
+
+  /// No description provided for @mathJuliaParameters.
+  ///
+  /// In en, this message translates to:
+  /// **'Parameter configuration of quadratic Julia'**
+  String get mathJuliaParameters;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponent-family member; not necessarily polynomial'**
+  String get mathExponentLimits;
+
+  /// No description provided for @mathPhoenixMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Different recurrence: memory term, not Julia coloring'**
+  String get mathPhoenixMemory;
+
+  /// No description provided for @mathMandelbrotColoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Coloring/measurement variant of quadratic Mandelbrot'**
+  String get mathMandelbrotColoring;
+
+  /// No description provided for @mathConjugatePower.
+  ///
+  /// In en, this message translates to:
+  /// **'Different recurrence: conjugate before powering'**
+  String get mathConjugatePower;
+
+  /// No description provided for @mathAbsolutePower.
+  ///
+  /// In en, this message translates to:
+  /// **'Different recurrence: componentwise absolute value before powering'**
+  String get mathAbsolutePower;
+
+  /// No description provided for @mathProceduralRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule configuration; procedural visualization, not verified CA evolution'**
+  String get mathProceduralRule;
+
+  /// No description provided for @mathRootMethods.
+  ///
+  /// In en, this message translates to:
+  /// **'Related root-finding methods; not aliases'**
+  String get mathRootMethods;
+
+  /// No description provided for @mathAperiodicTilings.
+  ///
+  /// In en, this message translates to:
+  /// **'Related aperiodic tilings; not aliases'**
+  String get mathAperiodicTilings;
+
+  /// No description provided for @mathInversiveConstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Related inversive constructions, different dimension; slice/projection unverified'**
+  String get mathInversiveConstructions;
+
+  /// No description provided for @mathAlgebraDimension.
+  ///
+  /// In en, this message translates to:
+  /// **'Underlying algebra differs from rendered dimension'**
+  String get mathAlgebraDimension;
+
+  /// No description provided for @mathDifferentAlgebra.
+  ///
+  /// In en, this message translates to:
+  /// **'Related method in a different algebra; not a complex alias'**
+  String get mathDifferentAlgebra;
+
+  /// No description provided for @mathUnverifiedFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified formula: this renderer has not been mathematically reviewed'**
+  String get mathUnverifiedFormula;
+
+  /// Catalog family for interactive audiovisual performance, not computational speed.
+  ///
+  /// In en, this message translates to:
+  /// **'Performance Fractals'**
+  String get mathPerformance;
+
+  /// No description provided for @mathProjectionXZ.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite 3D orbit projected to x-z'**
+  String get mathProjectionXZ;
+
+  /// No description provided for @mathProjectionOblique.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite 3D orbit projected to an orthonormal oblique plane'**
+  String get mathProjectionOblique;
+
+  /// No description provided for @mathFixedStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed-step RK4 trajectory'**
+  String get mathFixedStep;
+
+  /// This is a finite numerical approximation. Previously saved portraits represent initial conditions.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite numerical approximation (seed, step size, burn-in and sample count are saved); legacy views retain the prior portrait'**
+  String get mathTrajectoryLimits;
+
+  /// No description provided for @mathNumberTheory.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Theory'**
+  String get mathNumberTheory;
+
+  /// No description provided for @mathDomainColoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain colouring'**
+  String get mathDomainColoring;
+
+  /// No description provided for @mathBorwein.
+  ///
+  /// In en, this message translates to:
+  /// **'Borwein accelerated eta series with functional equation'**
+  String get mathBorwein;
+
+  /// Preserve the domain bounds and distinguish a visual illustration of the Riemann hypothesis from proof.
+  ///
+  /// In en, this message translates to:
+  /// **'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.'**
+  String get mathZetaLimits;
+
+  /// No description provided for @mathSquareGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Square grid'**
+  String get mathSquareGrid;
+
+  /// No description provided for @mathAntWalk.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact multicolour ant walk'**
+  String get mathAntWalk;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite walk on a bounded grid'**
+  String get mathAntLimits;
+
+  /// No description provided for @mathAntRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn-rule variants of one ant'**
+  String get mathAntRules;
+
+  /// No description provided for @mathIntegers.
+  ///
+  /// In en, this message translates to:
+  /// **'Integers'**
+  String get mathIntegers;
+
+  /// No description provided for @mathSquareSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Square spiral of integers'**
+  String get mathSquareSpiral;
+
+  /// No description provided for @mathUlam.
+  ///
+  /// In en, this message translates to:
+  /// **'Ulam prime spiral'**
+  String get mathUlam;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prime distribution on a finite square spiral, not a self-similar fractal'**
+  String get mathUlamLimits;
+
+  /// No description provided for @mathArchimedeanSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Archimedean spiral of integers'**
+  String get mathArchimedeanSpiral;
+
+  /// No description provided for @mathSacks.
+  ///
+  /// In en, this message translates to:
+  /// **'Sacks number spiral'**
+  String get mathSacks;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Prime distribution on a finite spiral, not a self-similar fractal'**
+  String get mathSacksLimits;
+
+  /// No description provided for @mathNumberLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Semicircles on the number line'**
+  String get mathNumberLine;
+
+  /// Sequence identifier OEIS A005132 must remain unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Arc diagram of OEIS A005132'**
+  String get mathRecaman;
+
+  /// Mathematical qualification. Preserve the stated limits on what the visualization establishes.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite integer-sequence diagram, not a self-similar fractal'**
+  String get mathRecamanLimits;
+
+  /// The initial preset name may differ from the current edited mathematical rule.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting configuration: {name}'**
+  String mathStartingName(String name);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; finite orbit of 0 only'**
+  String mathMilnorOrbit(String equation);
+
+  /// Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}, reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.'**
+  String mathZetaRule(String equation);
+
+  /// The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn by {turn}, set colour to (k + 1) mod rule length, then move one cell'**
+  String mathAntRule(String turn);
+
+  /// The equation includes the chosen first number. Keep the range 0–500 and k = 1 unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; k = 1 at the centre, then right, up, left, and down in expanding square rings. Primality is exact by trial division in rings 0–500.'**
+  String mathUlamRule(String equation);
+
+  /// Preserve n, √n and the angle 2π√n.
+  ///
+  /// In en, this message translates to:
+  /// **'n at radius √n, angle 2π√n; squares on the positive x-axis'**
+  String get mathSacksRule;
+
+  /// Keep signs and subscripts. Subtract only when the resulting positive integer has not occurred yet.
+  ///
+  /// In en, this message translates to:
+  /// **'a(0) = 0; a(n) = a(n−1) − n if positive and unused, otherwise a(n−1) + n'**
+  String get mathRecamanRule;
+
+  /// Numerical RK4 integration. Keep equation, seed coordinates, time step, discarded steps, retained samples and projection ID verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'{equations}; finite RK4 approximation from {seed}, dt={step}, burn-in={burnIn}, samples={samples}; projection={projection}; legacy saved views retain the initial-condition portrait'**
+  String mathTrajectoryRule(
+    String equations,
+    String seed,
+    String step,
+    String burnIn,
+    String samples,
+    String projection,
+  );
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; branch-selected real power (atan); {initial}; radius floor 1e-8'**
+  String mathFractionalPower(String equation, String initial);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; rational-map variant, not inverse iteration; {initial}; radius floor 1e-8'**
+  String mathNegativeDegree(String equation, String initial);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; integer-degree polynomial; {initial}; radius floor 1e-8'**
+  String mathIntegerDegree(String equation, String initial);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; quadratic Tricorn'**
+  String mathQuadraticTricorn(String equation);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; power-family member'**
+  String mathPowerMember(String equation);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; power-family member; branch-selected real power'**
+  String mathPowerBranch(String equation);
+
+  /// A mode number selects a display measurement. It leaves the underlying iteration unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; orbit-trap mode {mode} changes measurement/coloring, not recurrence'**
+  String mathTrapMode(String equation, String mode);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; transcendental components clamped to +/-20; safe log/division'**
+  String mathSineClamp(String equation);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; input components clamped to +/-12; safe log/division'**
+  String mathCosineClamp(String equation);
+
+  /// The rule is a literal birth/survival mask. The visual effect does not certify cellular evolution.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like {rule}; procedural rule visualization, not verified CA evolution'**
+  String mathLifeRule(String rule);
+
+  /// Keep the equation unchanged. Regularization affects division and displayed colors do not establish convergence.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; regularized division; color does not prove convergence'**
+  String mathNewtonRule(String equation);
+
+  /// The displayed shader formula is unverified because the relaxation uniform receives no value. Keep all symbols unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Unverified effective formula: shader {equation}; relaxation uniform not bound'**
+  String mathUnboundFormula(String equation);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; regularized division'**
+  String mathRegularizedRule(String equation);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equations}; initial state = 4*pixel; escape/boundedness view'**
+  String mathHenonRule(String equations);
+
+  /// Formula disclosure. Preserve all mathematical notation and technical parameters.
+  ///
+  /// In en, this message translates to:
+  /// **'{equation}; quaternion; {initial}'**
+  String mathQuaternionRule(String equation, String initial);
+
   /// No description provided for @mathStartingConfiguration.
   ///
   /// In en, this message translates to:
