@@ -555,6 +555,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void didChangeDependencies() {
     super.didChangeDependencies();
     _explorationRoute = ModalRoute.of(context);
+    if (_explorationRoute?.isCurrent == false) _retireExportNotice();
     final settings = Provider.of<RendererSettingsService?>(context);
     final interval =
         !widget.captureMode && settings?.explorationReminderEnabled == true
@@ -598,6 +599,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     // Set up history + stats tracking
     if (_lastController != controller) {
+      _retireExportNotice();
       _resetHintGestureStart = null;
       _clearResetHint();
       _lastController?.removeListener(_onControllerChanged);
@@ -1086,6 +1088,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   void _onControllerChanged() {
     if (!mounted) return;
+    if (!_settingExportTransparency &&
+        (_exportFlowActive || _showingExportNotice)) {
+      _retireExportNotice();
+    }
 
     final controller = _lastController!;
     if (_viewerSessionRestorePending) {
@@ -1395,6 +1401,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             .contains(_activeController(context).module.id)) {
       return;
     }
+    _retireExportNotice();
     _log.info('action', 'Open looper');
     looper.stop();
     final wasShowingControls = _showControlsHud;
@@ -1415,6 +1422,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   void _toggleControlsHud() {
+    _retireExportNotice();
     _looperController?.stop();
     setState(() {
       _showLooperEditor = false;
@@ -1431,6 +1439,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       await _editTextOverlay();
       return;
     }
+    _retireExportNotice();
     setState(() => _textOverlay.toggle());
     await _textOverlay.save();
   }
@@ -1770,6 +1779,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _handleViewerBack(bool didPop) {
     if (didPop) {
       _leavingViewer = true;
+      _retireExportNotice();
       _ambientSound?.stop(this);
       _browserUrlSync?.dispose();
       return;
@@ -2713,7 +2723,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   Positioned.fill(
                       child: GaussianMoatMap(
                     boundaryKey: _fractalKeyA,
-                    onExplore: () => setState(() => _gaussianWalk = false),
+                    onExplore: () {
+                      _retireExportNotice();
+                      setState(() => _gaussianWalk = false);
+                    },
                     onExport: () => _openExport(context),
                     onQuaternionExport: (capture) =>
                         _exportQuaternion(context, capture),
@@ -3012,6 +3025,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         style: FilledButton.styleFrom(
                             minimumSize: const Size(48, 48)),
                         onPressed: () {
+                          _retireExportNotice();
                           if (_fourierEnabled) _toggleFourier();
                           _autoExploreService?.stop();
                           setState(() {
