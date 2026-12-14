@@ -1055,6 +1055,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SAVE-NOTICE-617', [
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('USER-MESSAGES-639', [
     'lib/core/services/export/batch_export_service.dart',
     'lib/features/auto_explore/auto_explore_controls.dart',
