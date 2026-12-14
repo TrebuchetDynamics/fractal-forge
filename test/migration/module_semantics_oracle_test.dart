@@ -144,6 +144,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(startHerePalette);
+  final fourier = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-623.json')
+      .readAsStringSync()) as Map;
+  expect(fourier.keys, unorderedEquals(editTooltip.keys));
+  applyTransition(fourier);
   final editUndo = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-618.json')
       .readAsStringSync()) as Map;

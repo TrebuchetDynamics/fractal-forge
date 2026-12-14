@@ -68,6 +68,8 @@ abstract final class ViewerToolLayout {
       };
 }
 
+enum FourierActivation { enabled, failed, cancelled }
+
 /// Motion commands: anything that starts, stops or configures a time-driven
 /// behaviour, including the Fourier capture loop.
 class ViewerMotionCommands {
@@ -77,6 +79,8 @@ class ViewerMotionCommands {
     this.pauseMotion,
     this.openAutoExploreSettings,
     required this.toggleFourier,
+    this.fourierAvailable = true,
+    this.activateFourier,
     required this.openFourierSettings,
   });
 
@@ -85,6 +89,9 @@ class ViewerMotionCommands {
   final VoidCallback? pauseMotion;
   final VoidCallback? openAutoExploreSettings;
   final VoidCallback toggleFourier;
+  final bool fourierAvailable;
+  final Future<FourierActivation> Function(bool Function() isCurrent)?
+      activateFourier;
   final VoidCallback openFourierSettings;
 }
 
@@ -459,6 +466,7 @@ ViewerToolPresentation resolveViewerTool(
           : l10n.viewerSecondaryActionHint;
       return ViewerToolPresentation(
         icon: Icons.blur_on_rounded,
+        enabled: commands.motion.fourierAvailable,
         semanticLabel: context.fourierEnabled
             ? l10n.tooltipFourierOn
             : l10n.tooltipFourierOff,
@@ -468,9 +476,13 @@ ViewerToolPresentation resolveViewerTool(
         effectName: l10n.fourierSettingsTitle,
         settingsLabel: l10n.viewerActionSettingsFourier,
         settingsCaption: tiny ? l10n.viewerActionSettingsFourierCompact : null,
-        hint: '${l10n.fourierOptionsDescription} $secondaryHint',
+        hint: commands.motion.fourierAvailable
+            ? '${l10n.fourierOptionsDescription} $secondaryHint'
+            : l10n.fourierRequiresApp,
         selected: context.fourierEnabled,
-        onPressed: gated(commands.motion.toggleFourier),
+        onPressed: commands.motion.fourierAvailable
+            ? gated(commands.motion.toggleFourier)
+            : null,
         onLongPress: gated(commands.motion.openFourierSettings),
       );
     case ViewerTool.textOverlay:

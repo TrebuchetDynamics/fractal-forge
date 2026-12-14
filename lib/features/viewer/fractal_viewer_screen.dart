@@ -191,6 +191,13 @@ class FractalViewerScreen extends StatefulWidget {
   /// Worker seam used by lifecycle tests; production uses one isolate backend.
   final FourierAnalysisBackendFactory fourierBackendFactory;
 
+  /// Override only the platform decision, leaving custom backends available.
+  final bool fourierWebPlatform;
+
+  bool get fourierAvailable =>
+      !fourierWebPlatform ||
+      fourierBackendFactory != IsolateFourierAnalysisBackend.spawn;
+
   /// A loop to install once when the viewer first opens from a link.
   final DeepLinkLoop? initialLoop;
 
@@ -211,6 +218,7 @@ class FractalViewerScreen extends StatefulWidget {
     this.wallpaperService,
     this.restoreViewerSession = true,
     this.fourierBackendFactory = IsolateFourierAnalysisBackend.spawn,
+    this.fourierWebPlatform = kIsWeb,
     this.autoExploreFrameSampler,
     this.quickPaletteRandom,
   }) : super(key: key);
@@ -563,13 +571,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     _syncExplorationReminder();
     _viewerSessionStore ??= context.read<ViewerSessionStore?>();
-    final history = context.read<HistoryProvider?>();
+    final history = Provider.of<HistoryProvider?>(context);
+    final controller = context.read<FractalController>();
     if (!identical(history, _historyProvider) ||
+        !identical(controller, _lastController) ||
         _explorationRoute?.isCurrent == false) {
       _historyProvider?.cancelEdit();
     }
     _historyProvider = history;
-    final controller = context.read<FractalController>();
     if (kIsWeb && !widget.captureMode) {
       _browserUrlSync ??= BrowserViewUrlSync(
         readUri: () => _shareUriFor(_activeController(context)),
@@ -596,7 +605,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (_lastController != controller) {
       _resetHintGestureStart = null;
       _clearResetHint();
-      if (_lastController != null) _historyProvider?.cancelEdit();
       _lastController?.removeListener(_onControllerChanged);
       _lastController = controller;
 
@@ -1158,6 +1166,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
 
     if (moduleChanged) {
+      _fourierBackendLease.invalidate();
       _log.logState('action', 'Module changed', {
         'from': prevModuleId,
         'to': controller.module.id,
@@ -1445,40 +1454,55 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _disableFourier();
       return;
     }
-    _fourierCaptureSession++;
-    final activationGeneration = _fourierBackendLease.begin();
-    setState(() => _fourierEnabled = true);
+    if (await _activateFourier(() => mounted) == FourierActivation.failed &&
+        mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(AppLocalizations.of(context)!.fourierUnavailable)),
+      );
+    }
+  }
+
+  Future<FourierActivation> _activateFourier(bool Function() isCurrent) async {
+    if (!mounted || !widget.fourierAvailable || !isCurrent()) {
+      return FourierActivation.cancelled;
+    }
+    final generation = _fourierBackendLease.begin();
+    bool active() => mounted && !_fourierEnabled && isCurrent();
     try {
       final backend = await _fourierBackendLease.acquire(
-        generation: activationGeneration,
+        generation: generation,
         factory: widget.fourierBackendFactory,
-        isActive: () => mounted && _fourierEnabled,
+        isActive: active,
       );
-      if (backend == null) return;
+      if (backend == null) return FourierActivation.cancelled;
+      if (!active()) {
+        await backend.close();
+        return FourierActivation.cancelled;
+      }
       final controller = FourierAnalysisController(backend: backend)
         ..addListener(_onFourierAnalysisChanged);
       _log.debug('fourier', 'Analysis worker ready');
-      setState(() => _fourierController = controller);
+      setState(() {
+        _fourierCaptureSession++;
+        _fourierController = controller;
+        _fourierEnabled = true;
+      });
       _startFourierCaptureTimer();
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        unawaited(_captureFourierFrame());
+        if (mounted && identical(controller, _fourierController)) {
+          unawaited(_captureFourierFrame());
+        }
       });
       AccessibilityService.announce(
-        AppLocalizations.of(context)?.tooltipFourierOn ?? 'Fourier view on',
+        AppLocalizations.of(context)!.tooltipFourierOn,
       );
+      return FourierActivation.enabled;
     } catch (error) {
-      if (!mounted) return;
+      if (!mounted || !isCurrent()) return FourierActivation.cancelled;
       _log.debug('fourier', 'Analysis worker activation failed',
           data: {'error': '$error'});
       _disableFourier();
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)?.fourierUnavailable ??
-                'Fourier analysis unavailable',
-          ),
-        ),
-      );
+      return FourierActivation.failed;
     }
   }
 
@@ -3078,13 +3102,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         looperHasLoop: _looperController?.canLoop ?? false,
                         looperAvailable: _looperController != null &&
                             !activeController.module.hidesEffectControls,
-                        canGoPreviousFractal: context
-                                .watch<HistoryProvider?>()
-                                ?.canReplayBack(activeController) ??
-                            false,
-                        canGoNextFractal:
-                            context.watch<HistoryProvider?>()?.canGoForward ??
+                        canGoPreviousFractal:
+                            _historyProvider?.canReplayBack(activeController) ??
                                 false,
+                        canGoNextFractal:
+                            _historyProvider?.canGoForward ?? false,
                         fourierEnabled: _fourierEnabled,
                         textOverlayEnabled: _textOverlay.enabled,
                         showFractalReport: !kIsWeb &&
@@ -3100,6 +3122,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                               _looperController?.stop();
                             },
                             toggleFourier: _toggleFourier,
+                            fourierAvailable: widget.fourierAvailable,
+                            activateFourier: _activateFourier,
                             openFourierSettings: _openFourierSettings,
                             openAutoExploreSettings: () =>
                                 _overlayFlow.present<void>(
