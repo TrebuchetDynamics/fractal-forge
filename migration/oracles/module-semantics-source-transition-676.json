@@ -4,27 +4,27 @@
     "before": null
   },
   "lib/core/modules/module_registry.dart": {
-    "after": "042ccc3c0ef8480ae0448051022cc004268668169013e95d7f984c8b49084be3",
-    "before": "a072a0b2f2061003e4eac207068b30c3a3c2ccf8f47083e3ba98b735d410a47b"
+    "after": "d751fd1050ac6f21ff93308ff501b2089e2f46504ff329df0b0f74fb05355c5a",
+    "before": "ee55de24165cf5975909c3477ffc285f67602928d41d025b1633ba8b93147c65"
   },
   "lib/features/catalog/data/catalog_repository.dart": {
-    "after": "1f6e2abf6cbeadc6df99955895fd6ca5094437695572bf008943e8e973f25dec",
-    "before": "b7651faffa3f1fa1358d033989a71b85312faff9688404e0516c0fa69464216b"
+    "after": "891e6499a1d407d9aa52e6824201f649c96d43db1a834f3a7a92e5a1be4543f1",
+    "before": "a43d117105be856ce8997e89c2d3a84c7e6d7f8fbc911afd813fca989ec5d812"
   },
   "lib/l10n/app_localizations.dart": {
-    "after": "cde9b7a51ca1856dd79b980767809545aa213ed2b9d304cabc483601e048971a",
-    "before": "7b4ea85665f7f42ea80f4b84b9bb10f68cabfb65d761dfaca3b4ddd0c7e562f0"
+    "after": "4977099332e204323cb89415b8286c71015509f7fa835839bdb73b14051121f9",
+    "before": "e6c9a6c378c0a39ee3f82cd2bcdc631b5365c41773380cd537efbe38bdf36260"
   },
   "lib/l10n/app_localizations_en.dart": {
-    "after": "c99093f76a47d690cc1ed209077311239831941cf6a6f9c7b797f093b09f785c",
-    "before": "ac2487368b6087174cbc9fa167235bbd1907c0136b1c57beafba358cb132e4d3"
+    "after": "67ef5852f9d4233a6b9e3804cf97d235173b9b745966b64b2b2184452ba29b59",
+    "before": "7dc56218f55be83271c26a263e6727dda0899a96baed540d2256aea754481131"
   },
   "lib/l10n/app_localizations_es.dart": {
-    "after": "e9f6128adaa97d8207c6b4445840bde83c737d1e7da3840189aafd268b7ac3ca",
-    "before": "779ab75c39c2664368b311157dbaa68b1e871e12aee066e0ebb593be23cf8001"
+    "after": "2e52dd3611bc796f47bc4cd7ca58959db17888e9b80194dc435933c779d197d0",
+    "before": "97075b6f2b6a812773c5b93c073316c5f88c8859af8769661b2243d1fc9eea5b"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "18d3ea8d1fc1186c3012efb93d7b2264a5547eda0741072b81c81c31c768873b",
-    "before": "aa03985509d162e6054c645c0c4e9483d10889ce350782d410e470637510204c"
+    "after": "38dd7724ddc84822ed1fda9bcabe12e6d51d5dcad2868d1d4a8617e30bcd2787",
+    "before": "8f707e9d1888b921884ed24a8bdf8eea8237634197c3e5e4d9a935f34b63be71"
   }
 }
