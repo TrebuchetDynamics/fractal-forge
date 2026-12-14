@@ -490,7 +490,7 @@ void main() {
                 'hydrogen_orbital',
                 'epicycles',
                 'tesseract',
-                'feedback_loop', 'sle_trace', 'uniform_spanning_tree',
+                'feedback_loop', 'sle_trace', 'fk_random_cluster', 'uniform_spanning_tree',
               }.contains(m.id))
           .length;
       expect(find.textContaining('$production production fractals'),

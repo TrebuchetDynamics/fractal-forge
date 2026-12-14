@@ -28,6 +28,8 @@ void main() {
         'tesseract': 'lib/features/viewer/tesseract_view.dart',
         'sle_trace':
             'lib/features/renderer/widgets/renderer/sle_trace_view.dart',
+        'fk_random_cluster':
+            'lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart',
         'uniform_spanning_tree':
             'lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart',
         'feedback_loop':
