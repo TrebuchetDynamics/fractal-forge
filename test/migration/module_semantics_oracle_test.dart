@@ -149,6 +149,20 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(fourier.keys, unorderedEquals(editTooltip.keys));
   applyTransition(fourier);
+  final labels = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-641.json')
+      .readAsStringSync()) as Map;
+  expect(labels.keys, unorderedEquals([
+    'lib/core/models/fractal_parameter.dart',
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/modules/fractal_module.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/catalog_labels.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(labels);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

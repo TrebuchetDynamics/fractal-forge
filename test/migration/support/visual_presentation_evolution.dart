@@ -1051,8 +1051,33 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_es.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CATALOG-LABELS-641', [
+    'lib/core/models/fractal_parameter.dart',
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/modules/fractal_module.dart',
+    'lib/features/export/batch_export_dialog.dart',
+    'lib/features/presets/preset_sheet.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'capabilities': _catalogLabelPaths,
+    'modules': _catalogLabelPaths,
+    'param-interpolation': _catalogLabelPaths,
+    'parameters': _catalogLabelPaths,
+    'physical-events': _catalogLabelPaths,
+    'precision-replay': _catalogLabelPaths,
+    'presets': _catalogLabelPaths,
+    'randomization': _catalogLabelPaths,
+    'reference': _catalogLabelPaths,
+    'shader-contracts': _catalogLabelPaths,
+    'state-replay': _catalogLabelPaths,
+  }),
 ];
 
+const _catalogLabelPaths = {'lib/l10n/catalog_labels.dart'};
 const _paletteDifferencePaths = {
   'lib/core/models/palette/palette_color_difference.dart',
 };

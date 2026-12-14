@@ -355,7 +355,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                 itemBuilder: (context, index) {
                                   final item = _items[index];
                                   return _ExportThumbTile(
-                                    name: item.preset.name,
+                                    name: item.preset.displayName(l10n),
                                     file: item.file,
                                   );
                                 },

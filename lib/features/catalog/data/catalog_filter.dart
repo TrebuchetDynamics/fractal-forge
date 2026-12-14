@@ -3,6 +3,8 @@ import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_entry.dart';
 import 'package:flutter_fractals/features/catalog/data/featured_launch_set.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/app_localizations_en.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
 
 const _searchAccentReplacements = <String, String>{
   'á': 'a',
@@ -59,6 +61,7 @@ final class CatalogSearchQuery {
   /// Lower-case, trimmed query text.
   final String value;
   final List<String> _tokens;
+  static final _english = AppLocalizationsEn();
 
   bool get isEmpty => value.isEmpty;
 
@@ -68,11 +71,20 @@ final class CatalogSearchQuery {
 
   /// Lower scores are more relevant. Returns `null` when [entry] does not
   /// match this query.
-  int? relevanceScore(CatalogEntry entry, AppLocalizations l10n) {
+  int? relevanceScore(
+    CatalogEntry entry,
+    AppLocalizations l10n, {
+    String? localizedName,
+  }) {
     if (isEmpty) return 0;
 
-    final displayName = _normalizeSearchText(entry.module.displayName(l10n));
+    final displayName =
+        _normalizeSearchText(localizedName ?? entry.module.displayName(l10n));
     final aliases = entry.aliases.map(_normalizeSearchText).toList();
+    if (l10n.localeName != _english.localeName) {
+      final canonical = _normalizeSearchText(entry.module.displayName(_english));
+      if (canonical != displayName) aliases.add(canonical);
+    }
     final catalogId = _normalizeSearchText(entry.catalogId);
 
     if (displayName == value) return 0;
@@ -109,6 +121,7 @@ final class CatalogSearchQuery {
     AppLocalizations l10n,
   ) sync* {
     yield entry.category;
+    yield catalogCategory(l10n, entry.category);
     final math = entry.mathematics;
     yield math.family;
     yield math.algebra;
@@ -221,13 +234,10 @@ final class CatalogFilter {
       // Resolve expensive localized metadata once, never inside the comparator.
       final ranked = <CatalogSearchMatch>[];
       for (final entry in entries) {
-        final score = query.relevanceScore(entry, l10n);
+        final name = entry.module.displayName(l10n);
+        final score = query.relevanceScore(entry, l10n, localizedName: name);
         if (score == null) continue;
-        ranked.add((
-          entry: entry,
-          score: score,
-          name: entry.module.displayName(l10n),
-        ));
+        ranked.add((entry: entry, score: score, name: name));
       }
       ranked.sort(compareCatalogSearchMatches);
       matchesSearch = ranked.map((match) => match.entry).toList();

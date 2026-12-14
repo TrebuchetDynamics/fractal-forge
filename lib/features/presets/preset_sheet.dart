@@ -221,7 +221,7 @@ class _PresetSheetState extends State<PresetSheet> {
                 index: entry.key,
                 itemDelay: const Duration(milliseconds: 40),
                 child: _PresetChip(
-                  label: _presetName(context, entry.value),
+                  label: entry.value.displayName(l10n),
                   icon: Icons.auto_awesome_rounded,
                   isBuiltIn: true,
                   onTap: () {
@@ -496,28 +496,6 @@ class _PresetSheetState extends State<PresetSheet> {
           SnackBar(content: Text(l10n.presetRenameFailed)),
         );
       }
-    }
-  }
-
-  String _presetName(BuildContext context, FractalPreset preset) {
-    final l10n = AppLocalizations.of(context)!;
-    if (preset.isBuiltIn) {
-      if (preset.id == 'feedback_loop-tunnel') return l10n.feedbackTunnel;
-      if (preset.id == 'feedback_loop-bloom') return l10n.feedbackBloom;
-    }
-    switch (preset.name) {
-      case 'Default':
-        return l10n.presetDefault;
-      case 'Classic':
-        return l10n.presetClassic;
-      case 'Soft Glow':
-        return l10n.presetSoftGlow;
-      case 'Psychedelic':
-        return l10n.presetPsychedelic;
-      case 'Deep Bloom':
-        return l10n.presetDeepBloom;
-      default:
-        return preset.name;
     }
   }
 }
