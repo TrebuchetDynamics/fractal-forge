@@ -3693,6 +3693,19 @@ void main() {
           var previous = double.negativeInfinity;
           for (final tool in tools) {
             expect(tool, findsOneWidget);
+            if (!sideRail && tool == tools.last) {
+              // Tools can be fixed beside the scrollable strip. Offscreen
+              // actions then have centers beyond its trailing edge.
+              final strip = find.byKey(const Key('viewerToolbarScroll'));
+              if (find.ancestor(of: tool, matching: strip).evaluate().isEmpty) {
+                final rect = tester.getRect(tool);
+                expect(rect.left,
+                    greaterThanOrEqualTo(tester.getRect(strip).right));
+                expect(rect.right, lessThanOrEqualTo(toolbar.right));
+                expect(tool.hitTestable(), findsOneWidget);
+                continue;
+              }
+            }
             final center = tester.getCenter(tool);
             final offset = sideRail ? center.dy : center.dx;
             expect(offset, greaterThan(previous), reason: '$tool');
@@ -4666,6 +4679,17 @@ void main() {
       historyProvider.cancelPendingRecord();
     });
 
+    Future<void> openImageExport(WidgetTester tester) async {
+      final save = find.byKey(const ValueKey('viewerExportButton'));
+      await tester.ensureVisible(save);
+      await tester.pumpAndSettle();
+      expect(save.hitTestable(), findsOneWidget);
+      await tester.longPress(save);
+      await tester.pumpAndSettle();
+      await tapVisibleAction(tester, 'viewerOpenExportAction');
+      await tester.pumpAndSettle();
+    }
+
     testWidgets('screen export receives the view physical pixel dimensions',
         (tester) async {
       tester.view.devicePixelRatio = 2.625;
@@ -4676,10 +4700,7 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
-      await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
+      await openImageExport(tester);
       await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
       await tester.pumpAndSettle();
 
@@ -4691,10 +4712,7 @@ void main() {
 
     Future<void> submitCustomImageExport(
         WidgetTester tester, String width, String height) async {
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
-      await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
+      await openImageExport(tester);
       await tester.tap(find.text('Customize'));
       await tester.pumpAndSettle();
       final scrollable = find
@@ -4766,10 +4784,7 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
-      await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
+      await openImageExport(tester);
       await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
       await tester.pumpAndSettle();
 
