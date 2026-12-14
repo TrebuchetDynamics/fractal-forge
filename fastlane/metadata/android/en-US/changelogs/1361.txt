@@ -1,0 +1,1 @@
+Explore the Mandelbrot set with an automatic dive into a miniature copy. Save and reopen deep zooms at their exact center, or export a seamless zoom loop. Try Epicycles, Feedback Loop and four-dimensional slices. Mandelbrot, Julia and Burning Ship now open with calmer colors.
