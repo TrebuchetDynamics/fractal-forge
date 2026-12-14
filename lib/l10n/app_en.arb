@@ -67,6 +67,9 @@
   "quaternionListSemantic": "Prime-norm quaternion coordinates; activate a row to preview a point",
   "tabFavorites": "Favorites",
   "tabSettings": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System",
+  "settingsLanguageSaveFailed": "Could not save the language. Try again.",
   "settingsTitle": "Settings",
   "catalogTitle": "Fractal Catalog",
   "semanticExploreCatalog": "Explore catalog",
@@ -501,6 +504,13 @@
   "exportActionSaveImage": "Save image",
   "exportActionSaveAndShare": "Save & share",
   "exportSaveLocationHint": "Saves to Pictures/FractalForge. No storage permission prompt.",
+  "exportSaveFolderHint": "Saves to {path}",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {"type": "String"}
+    }
+  },
+  "exportChooseFolderHint": "Choose or confirm a folder when saving.",
   "exportFormatFallbackPng": "PNG fallback",
   "exportSavedShareFailed": "Export saved. Sharing did not open; try sharing the saved image from Photos.",
 
@@ -1333,6 +1343,32 @@
   "mathStartingConfiguration": "Starting configuration",
   "mathCurrentRule": "Current rule / formula",
   "mathFibonacciStatus": "2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.",
+  "moduleSleTrace": "Schramm–Loewner trace (SLE)",
+  "sleDescription": "Follow a finite approximation to chordal SLE in the upper half-plane. A seeded Brownian driver with variance κt moves the slit. The theoretical dimension describes the limiting curve.",
+  "sleKappa": "Diffusivity κ",
+  "sleSteps": "Steps",
+  "sleMillis": "Time step (× 0.001)",
+  "sleSeed": "Seed",
+  "sleReseed": "Reseed",
+  "sleSettings": "Seed {seed} · {steps} steps",
+  "@sleSettings": {
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "sleTheory": "Theoretical dimension 1 + κ/8 = {dimension}",
+  "@sleTheory": {
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
   "moduleEpicycles": "Epicycles",
   "epicyclesPath": "Path",
   "epicyclesStar": "Star",
