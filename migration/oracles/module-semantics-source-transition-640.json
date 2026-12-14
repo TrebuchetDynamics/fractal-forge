@@ -1,0 +1,22 @@
+{
+  "lib/core/modules/fractal_mathematics.dart": {
+    "after": "965544ff1b5aa26ab9e0237b32a006946369e039591ebc89149b9d3e7b05f28e",
+    "before": "7753511c2e3405465d413fe287ebd33b7e06c98773da95b1babdd93884267156"
+  },
+  "lib/l10n/app_localizations.dart": {
+    "after": "d1997354b74e80de57f32153f651e88b52a7449558a701e47771b22a724ad1ae",
+    "before": "6043647b8083b052b2bbfa63ccc4ffe3fce62b628ddb2279fda8ac3760d2b56a"
+  },
+  "lib/l10n/app_localizations_en.dart": {
+    "after": "a8a64be6364ef6febdf9d151d2a89f2481ec37e584128420245ba4d57ade0ea9",
+    "before": "a293c9ee96724bc9dad8fa5079f2140e8913825a1994a148355888956ae065e0"
+  },
+  "lib/l10n/app_localizations_es.dart": {
+    "after": "6fa43f34f8edaa02e38081adfa55bf8c6e03a60b52b7736b878011fb300bb1a4",
+    "before": "156b8a37866634e1b401b3e5f32295fb7035283170864bd3e85dd5343c25778a"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "cf8143817b80bdf61f85dfe445b3ecf7ba2565a8b997d87de670322964c55d05",
+    "before": "46f66f450a7113da18b66a04b7ea148896c4133df1845e32bf1e71f070d9ce34"
+  }
+}
