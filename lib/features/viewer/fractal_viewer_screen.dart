@@ -320,8 +320,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   ({
     Map<String, Object> before,
-    FractalViewState view,
-    Object? animation,
+    bool Function() ownsFrame,
     Timer timer,
   })? _editHint;
 
@@ -1117,11 +1116,28 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _viewerRandomizeParams(context, controller, primaryEdit: true);
     if (before == null) return;
 
+    final view = controller.view;
+    final animation = controller.paramAnimation;
+    final waitingForWall = controller.numberWallPending;
+    Map<String, Object>? wallResult;
+    bool ownsFrame() {
+      if (!_sameView(view, controller.view)) return false;
+      if (!waitingForWall) {
+        return animation != null &&
+            identical(animation, controller.paramAnimation);
+      }
+      // Number Wall publishes the result, then its Undo availability. Only
+      // those matching parameters belong to this asynchronous Edit.
+      if (controller.numberWallPending) return false;
+      final params = controller.params;
+      wallResult ??= params;
+      return mapEquals(wallResult, params);
+    }
+
     final timer = Timer(const Duration(seconds: 5), _dismissEditHint);
     setState(() => _editHint = (
           before: before,
-          view: controller.view,
-          animation: controller.paramAnimation,
+          ownsFrame: ownsFrame,
           timer: timer,
         ));
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -1214,14 +1230,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     // History releases the animation on its final notification. Check its
     // identity before recording history, so the settled frame still belongs.
-    if (_editHint case final hint?) {
-      final editFrame = hint.animation != null &&
-          identical(hint.animation, controller.paramAnimation);
-      if (moduleChanged ||
-          !_sameView(hint.view, controller.view) ||
-          (!editFrame && controller.module.id != 'number_wall')) {
-        _clearEditHint();
-      }
+    if (_editHint case final hint? when moduleChanged || !hint.ownsFrame()) {
+      _clearEditHint();
     }
 
     if (_zoomReadoutGestureStart case final gesture?
@@ -3770,8 +3780,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     Positioned(
                       left: safeInsets.left + railClearance + 12,
                       right: safeInsets.right + 12,
-                      bottom: safeInsets.bottom +
-                          toolsClearance +
+                      bottom: (sideRail
+                              ? math.max(safeInsets.bottom, zoomButtonsHeight)
+                              : safeInsets.bottom + compactRowHeight + 16) +
                           exploreStatusHeight +
                           (exploreStatus == null ? 12 : 32),
                       child: _buildEditHint(activeController, l10n),

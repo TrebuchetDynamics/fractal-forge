@@ -408,6 +408,13 @@
   "exportActionSaveImage": "Guardar imagen",
   "exportActionSaveAndShare": "Guardar y compartir",
   "exportSaveLocationHint": "Se guarda en Imágenes/FractalForge. No requiere permiso de almacenamiento.",
+  "exportSaveFolderHint": "Se guarda en {path}",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {"type": "String"}
+    }
+  },
+  "exportChooseFolderHint": "Elige o confirma una carpeta al guardar.",
   "exportFormatFallbackPng": "PNG de respaldo",
   "exportSavedShareFailed": "Exportación guardada. No se abrió compartir; intenta compartir la imagen guardada desde Fotos.",
 
