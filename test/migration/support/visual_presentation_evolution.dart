@@ -1068,6 +1068,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/viewer_history.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-HEADING-621', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _paletteDifferencePaths = {
