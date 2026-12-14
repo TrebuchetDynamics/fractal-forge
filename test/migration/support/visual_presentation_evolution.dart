@@ -1051,6 +1051,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_es.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('LINKED-PLAYBACK-615', [
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('SELECTED-PALETTE-627', [
     'shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag',
     'shaders/cellular_and_stochastic/flow_lenia_gpu.frag',
