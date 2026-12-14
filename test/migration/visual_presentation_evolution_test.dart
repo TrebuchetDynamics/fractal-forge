@@ -149,6 +149,32 @@ void _expectExactSourceOnlySuccessor(MaintenanceStage policy) {
 const _performanceStageTask = 'MIGRATION-TEST-PERFORMANCE-359';
 
 void main() {
+  test('Cantor minimum zoom changes only the final wheel pan', () {
+    final stage = _orderedVisualStages
+        .singleWhere((s) => s['task'] == cantorFocalZoomTask);
+    final changes = stage['semantic_deltas'] as Map;
+    expect(changes.keys, ['physical-events']);
+    final deltas = changes['physical-events'] as List;
+    expect(deltas.map((d) => d['path']), [
+      '/scenarios/62/expected/3/state/view/pan/0',
+      '/scenarios/62/expected/3/state/view/pan/1',
+    ]);
+    final file = File('migration/oracles/physical-events.json');
+    final document = evolveVisualDocument('physical-events',
+        jsonDecode(file.readAsStringSync()) as Map, _visualStages);
+    final scenario = document['scenarios'][62];
+    expect(scenario['id'], 'wheel/cantor_set');
+    final view = scenario['expected'][3]['state']['view'];
+    expect(view['zoom'], 0.2);
+    const scale = (1 / 10 - 1 / 0.2) / 240;
+    expect(view['pan'][0], closeTo(50 * scale, 1e-12));
+    expect(view['pan'][1], closeTo(-30 * scale, 1e-12));
+    final tampered = copy(stage);
+    tampered['semantic_deltas']['physical-events'][0]['after'] = -3.0;
+    seal(tampered);
+    expect(() => validateVisualStage(tampered), throwsStateError);
+  });
+
   test('active visual candidate order preserves all frozen stages', () {
     // Future stages can append without editing the frozen order through #251.
     const frozenOrder = [

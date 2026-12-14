@@ -2982,6 +2982,26 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   : safeInsets.left;
               final indicatorOffset =
                   Offset(startInset + railClearance + 12, overlayTop);
+              // The exact cell readout shares the canvas but never the fixed
+              // tools' space. Reserve the safe area, the bottom toolbar with
+              // its zoom row, or the side rail; the plot and capture boundary
+              // keep their geometry.
+              final readoutToolsClearance = switch (viewerChrome.tools) {
+                ViewerChromeSlot.hidden => 0.0,
+                ViewerChromeSlot.fixed => fixedBottomTools
+                    ? toolsClearance
+                    : railStatusClearance +
+                        (showZoomButtons ? zoomButtonsHeight : 0.0),
+                ViewerChromeSlot.scrolled => 0.0,
+              };
+              final readoutBottomClearance =
+                  safeInsets.bottom + readoutToolsClearance;
+              final readoutClearance = EdgeInsets.fromLTRB(
+                safeInsets.left + railInsets.left,
+                0,
+                safeInsets.right + railInsets.right,
+                readoutBottomClearance,
+              );
               final hudTop = exploreStatus == null
                   ? constraints.maxHeight - viewerChrome.hudHeight
                   : viewerChrome.header == ViewerChromeSlot.fixed
@@ -3247,6 +3267,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
                                 indicatorOffset: indicatorOffset,
+                                readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
                                 onOpenControls: _usesCoreViewerChrome
@@ -3278,6 +3299,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             : FractalRenderer(
                                 boundaryKey: _fractalKeyA,
                                 indicatorOffset: indicatorOffset,
+                                readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
                                 renderSnapshotSink: _fourierRenderSnapshotSink,

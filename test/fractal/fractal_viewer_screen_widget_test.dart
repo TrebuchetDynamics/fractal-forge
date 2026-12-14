@@ -3768,6 +3768,9 @@ void main() {
       final renderer =
           tester.widget<FractalRenderer>(find.byType(FractalRenderer));
       expect(914 - renderer.indicatorOffset!.dx, lessThan(rail.left));
+      expect(renderer.readoutClearance.left, 8);
+      expect(914 - renderer.readoutClearance.right,
+          lessThanOrEqualTo(rail.left));
       final sent = <Map>[];
       tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler(
         SystemChannels.accessibility,
