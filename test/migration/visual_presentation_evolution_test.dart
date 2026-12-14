@@ -265,7 +265,7 @@ void main() {
     final stages = _orderedVisualStages;
     final index = stages.indexWhere((s) => s['task'] == rotationLockFlingTask);
     expect(index, greaterThan(0));
-    expect(stages[index - 1]['task'], 'VIEWER-IMAGE-ENTRY-631');
+    expect(stages[index - 1]['task'], 'LINUX-EXPORT-FOLDER-622');
     final stage = stages[index];
     expect(stage['compiled_artifacts'], isEmpty);
     final deltas =
