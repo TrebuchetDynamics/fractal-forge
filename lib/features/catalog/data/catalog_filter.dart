@@ -31,6 +31,7 @@ const _searchAccentReplacements = <String, String>{
   'ü': 'u',
   'û': 'u',
   'ñ': 'n',
+  'ń': 'n',
   'ç': 'c',
 };
 

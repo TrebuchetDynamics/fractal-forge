@@ -13,6 +13,7 @@ import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/features/presets/preset_sheet.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -50,6 +51,13 @@ void main() {
       }
     }
 
+    for (final category in repo.entries.map((e) => e.category).toSet()) {
+      check(
+        'category/$category',
+        catalogCategory(en, category),
+        catalogCategory(es, category),
+      );
+    }
     for (final m in registry.modules) {
       if (m.shaderAsset.startsWith('shaders/diagnostic/')) continue;
       check(m.id, m.displayName(en), m.displayName(es));
@@ -125,8 +133,17 @@ void main() {
         aliases: const ['gasket'],
       );
       expect(entry.module.displayName(es), 'Triángulo de Sierpiński');
+      // Match the title itself, not a combination of title and ID tokens.
+      expect(
+        CatalogSearchQuery.fromText('triangulo de sierpinski')
+            .relevanceScore(entry, es),
+        0,
+      );
+      expect(
+        CatalogSearchQuery.fromText('Sierpiński Triangle').matches(entry, en),
+        isTrue,
+      );
       for (final query in [
-        'triangulo de sierpinski',
         'Sierpinski Triangle',
         'gasket',
         'core.sierpinski_triangle',
