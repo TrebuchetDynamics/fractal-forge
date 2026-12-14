@@ -237,6 +237,7 @@ void main() {
       editRandomizeTask,
       startHerePaletteTask,
       sleTraceTask,
+      cantorFocalZoomTask,
       uniformSpanningTreeTask,
     ];
     final maintenanceTasks = [

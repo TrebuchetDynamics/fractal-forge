@@ -9,6 +9,7 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 class UniformSpanningTreeView extends StatefulWidget {
   const UniformSpanningTreeView({
     super.key,
+    required this.clearance,
     required this.params,
     required this.boundaryKey,
     required this.view,
@@ -16,6 +17,7 @@ class UniformSpanningTreeView extends StatefulWidget {
     required this.wrapCanvas,
   });
 
+  final EdgeInsets clearance;
   final Map<String, Object> params;
   final GlobalKey? boundaryKey;
   final FractalViewState view;
@@ -80,12 +82,23 @@ class _TreeState extends State<UniformSpanningTreeView> {
       builder: (context, constraints) {
         final size = constraints.biggest;
         final view = widget.view;
-        final centerY = size.height * .44;
-        final span = math.min(size.width * .82, size.height * .56);
+        // Keep the grid and walk controls between the viewer header and tools.
+        final area = widget.clearance.deflateRect(Offset.zero & size);
+        if (area.isEmpty) return const SizedBox.shrink();
+        final controlsHeight = math.min(96.0, area.height * .4);
+        final plotHeight = area.height - controlsHeight;
+        final span = math.min(
+          area.width * .82,
+          math.min(size.height * .56, plotHeight),
+        );
+        final centerY = math.max(
+          area.top + span / 2,
+          math.min(size.height * .44, area.bottom - controlsHeight - span / 2),
+        );
         final stride = span * view.zoom / (n - 1);
         final pan = view.pan;
         final origin =
-            Offset(size.width / 2, centerY) -
+            Offset(area.center.dx, centerY) -
             Offset(pan.x, pan.y) * (size.shortestSide * view.zoom) -
             Offset(1, 1) * (stride * (n - 1) / 2);
         void select(TapUpDetails tap) {
@@ -113,9 +126,11 @@ class _TreeState extends State<UniformSpanningTreeView> {
           children: [
             widget.wrapCanvas?.call(canvas, select) ?? canvas,
             if (widget.wrapCanvas != null)
-              // Keep controls below the unzoomed grid even in short viewports.
               Positioned.fill(
+                left: widget.clearance.left,
+                right: widget.clearance.right,
                 top: centerY + span / 2 + 8,
+                bottom: widget.clearance.bottom,
                 child: Align(
                   alignment: Alignment.topCenter,
                   child: Container(

@@ -3,9 +3,51 @@ import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../a11y/shared/main_app_a11y_harness.dart';
 import '../helpers/fractal_controller_widget_harness.dart';
 
 void main() {
+  testWidgets(
+    'Explore opens a walk with controls clear of the viewer toolbar',
+    (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(800, 500);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final harness = MainAppA11yHarness();
+      await harness.setUp();
+      await harness.accessibilityService.setReducedMotion(true);
+      await tester.pumpWidget(harness.buildApp());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const Key('catalogSearchToggleButton')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const Key('catalogSearchField')),
+        'Uniform spanning tree',
+      );
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      final card = find.byKey(
+        const Key('catalogModuleCard_core.uniform_spanning_tree'),
+      );
+      await tester.ensureVisible(card);
+      await tester.pumpAndSettle();
+      await tester.tap(card);
+      await tester.pumpAndSettle();
+      final toolbar = tester.getRect(
+        find.byKey(const ValueKey('viewerFabColumn')),
+      );
+      final reset = find.byTooltip('Reset walk');
+      expect(tester.getRect(reset).bottom, lessThanOrEqualTo(toolbar.top));
+      await tester.tap(reset);
+      await tester.pumpAndSettle();
+      expect(find.text('Walk step 0'), findsOneWidget);
+      await tester.tap(find.byTooltip('Step'));
+      await tester.pumpAndSettle();
+      expect(find.text('Walk step 1'), findsOneWidget);
+    },
+  );
+
   testWidgets('walk controls leave the bottom row tappable in landscape', (
     tester,
   ) async {
