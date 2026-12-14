@@ -181,7 +181,7 @@ class FractalRenderer extends StatefulWidget {
   /// Whether to show backend/high-precision badges over the rendered image.
   final bool showRendererIndicator;
 
-  /// Top-left position of the status indicator, outside the capture boundary.
+  /// Top-start position of the status indicator, outside the capture boundary.
   final Offset? indicatorOffset;
 
   /// Stable sink for the effective base-field state used by visible GPU frames.
@@ -383,13 +383,13 @@ class _FractalRendererState extends State<FractalRenderer>
     return Stack(
       children: [
         Positioned.fill(child: child),
-        Positioned(
-          left: widget.indicatorOffset?.dx ?? 12,
+        PositionedDirectional(
+          start: widget.indicatorOffset?.dx ?? 12,
           top: widget.indicatorOffset?.dy ?? 12,
-          right: widget.indicatorOffset == null ? null : 12,
+          end: widget.indicatorOffset == null ? null : 12,
           child: IgnorePointer(
             child: Align(
-              alignment: Alignment.topLeft,
+              alignment: AlignmentDirectional.topStart,
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),

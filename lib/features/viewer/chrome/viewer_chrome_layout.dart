@@ -149,15 +149,19 @@ final class ViewerOverlaySlots {
       );
 
   /// Narrow trailing layer below the header. Used by banners and chips.
-  Widget topTrailing(Widget child, {double? maxWidth = 240}) => PositionedDirectional(
+  Widget topTrailing(Widget child, {double? maxWidth = 240}) =>
+      PositionedDirectional(
         top: overlayTop,
         end: 12,
-        child: maxWidth == null
-            ? child
-            : ConstrainedBox(
-                constraints: BoxConstraints(maxWidth: maxWidth),
-                child: child,
-              ),
+        child: Padding(
+          padding: insets.copyWith(top: 0, bottom: 0),
+          child: maxWidth == null
+              ? child
+              : ConstrainedBox(
+                  constraints: BoxConstraints(maxWidth: maxWidth),
+                  child: child,
+                ),
+        ),
       );
 
   /// Status pill on the canvas above the tools rail, away from the exit action.
@@ -166,20 +170,12 @@ final class ViewerOverlaySlots {
     required double toolsClearance,
     double trailingButtonWidth = 0,
   }) =>
-      Builder(builder: (context) {
-        // The status row already includes the physical safe insets.
-        final trailing = Directionality.of(context) == TextDirection.rtl
-            ? insets.left
-            : insets.right;
-        return PositionedDirectional(
-          bottom: insets.bottom + toolsClearance,
-          start: 0,
-          end: trailingButtonWidth == 0
-              ? 0
-              : math.max(0.0, AppSpacing.lg + trailingButtonWidth - trailing),
-          child: leadingStatus(child),
-        );
-      });
+      PositionedDirectional(
+        bottom: insets.bottom + toolsClearance,
+        start: 0,
+        end: trailingButtonWidth == 0 ? 0 : AppSpacing.lg + trailingButtonWidth,
+        child: leadingStatus(child),
+      );
 
   /// A canvas row next to chrome that owns its own vertical space.
   Widget leadingStatus(Widget child) => Padding(
@@ -199,6 +195,9 @@ final class ViewerOverlaySlots {
   Widget bottomTrailing(Widget child) => PositionedDirectional(
         end: AppSpacing.lg,
         bottom: bottomPadding + AppSpacing.xl,
-        child: child,
+        child: Padding(
+          padding: insets.copyWith(top: 0, bottom: 0),
+          child: child,
+        ),
       );
 }

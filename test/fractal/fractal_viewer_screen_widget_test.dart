@@ -3742,6 +3742,52 @@ void main() {
           reason: 'FAB column is unbounded and cannot scroll');
     });
 
+    testWidgets('RTL viewer reserves the right rail and announces the new fractal',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(914, 411);
+      tester.view.viewPadding = const FakeViewPadding(left: 8, right: 44);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetViewPadding);
+      registry.modules.removeWhere(
+          (module) => !{'mandelbrot', 'julia'}.contains(module.id));
+      await tester.pumpWidget(await buildTestWidget(
+          startAtCatalog: true, locale: const Locale('es')));
+      tester.state<NavigatorState>(find.byType(Navigator)).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const Directionality(
+                textDirection: TextDirection.rtl,
+                child: FractalViewerScreen(restoreViewerSession: false),
+              ),
+            ),
+          );
+      await tester.pumpAndSettle();
+      final rail = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+      expect(rail.left, greaterThan(457));
+      final renderer =
+          tester.widget<FractalRenderer>(find.byType(FractalRenderer));
+      expect(914 - renderer.indicatorOffset!.dx, lessThan(rail.left));
+      final sent = <Map>[];
+      tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler(
+        SystemChannels.accessibility,
+        (event) async {
+          if (event is Map && event['type'] == 'announce') {
+            sent.add(event['data'] as Map);
+          }
+          return null;
+        },
+      );
+      await tapVisibleAction(tester, 'viewerRandomFractalFab');
+      await tester.pumpAndSettle();
+      expect(controller.module.id, 'julia');
+      final l10n =
+          AppLocalizations.of(tester.element(find.byType(FractalRenderer)))!;
+      expect(sent.single['message'],
+          l10n.announceFractalLoaded(controller.module.displayName(l10n)));
+      expect(sent.single['textDirection'], TextDirection.rtl.index);
+    });
+
     testWidgets('random fractal FAB switches module with palette',
         (tester) async {
       // Keep a known flat default in the registry. Mix must skip it, leaving

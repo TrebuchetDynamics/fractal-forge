@@ -7,6 +7,7 @@ import 'package:flutter_fractals/core/services/platform/accessibility_service.da
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/widgets/accessibility_widgets.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
+import 'package:flutter_fractals/features/formulas/frm_formula_screen.dart';
 import 'package:flutter_fractals/features/home/home_screen.dart';
 import 'package:flutter_fractals/features/onboarding/splash_screen.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
@@ -132,6 +133,14 @@ void main() {
       expect(
         tester.getSemantics(forward).getSemanticsData().textDirection,
         direction,
+      );
+      expect(
+        tester.semantics.simulatedAccessibilityTraversal().map((n) => n.label),
+        containsAllInOrder([
+          'Search fractals',
+          tester.getSemantics(mode).label,
+          'Settings',
+        ]),
       );
       final searchFocus = Focus.of(
         tester.element(
@@ -306,6 +315,47 @@ void main() {
       }
     },
   );
+
+  testWidgets('Formula Lab keeps source order without changing the input', (
+    tester,
+  ) async {
+    _phone(tester);
+    const source = 'Julia {\n  c = (-0.8, 0.156)\n:\n  z = z*z + c\n}';
+    for (final direction in [TextDirection.rtl, TextDirection.ltr]) {
+      await tester.pumpWidget(_app(direction, const FrmFormulaScreen()));
+      final field = find.byType(TextField);
+      await tester.ensureVisible(field);
+      if (direction == TextDirection.rtl) await tester.enterText(field, source);
+      final editor = tester.widget<EditableText>(find.byType(EditableText));
+      expect(editor.textDirection, TextDirection.ltr);
+      expect(editor.controller.text, source);
+    }
+  });
+
+  testWidgets('Linux destination and action hints isolate only the path', (
+    tester,
+  ) async {
+    const path = '/home/فنان/-25';
+    final page = Scaffold(
+      body: ExportOptionsSheet(
+        initialOptions: const ExportOptions(),
+        fractalType: 'mandelbrot',
+        getPreferredExportDirectoryPath: () async => path,
+      ),
+    );
+    for (final direction in [TextDirection.rtl, TextDirection.ltr]) {
+      await tester.pumpWidget(_app(direction, page));
+      await tester.pumpAndSettle();
+      final display = direction == TextDirection.rtl
+          ? '\u2066$path\u2069'
+          : path;
+      final hint = 'Saves to $display';
+      expect(find.text(hint), findsOneWidget);
+      for (final key in ['exportSaveButton', 'exportShareButton']) {
+        expect(tester.getSemantics(find.byKey(ValueKey(key))).hint, hint);
+      }
+    }
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
   testWidgets(
     'formula sheet isolates the equation and ID at double text size',

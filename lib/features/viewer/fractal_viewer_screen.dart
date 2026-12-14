@@ -2974,8 +2974,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       ? hudMetrics.touchTarget +
                           20 // Rail padding and outer margin.
                       : 0.0;
+              final direction = Directionality.of(context);
+              final railInsets = EdgeInsetsDirectional.only(start: railClearance)
+                  .resolve(direction);
+              final startInset = direction == TextDirection.rtl
+                  ? safeInsets.right
+                  : safeInsets.left;
               final indicatorOffset =
-                  Offset(safeInsets.left + railClearance + 12, overlayTop);
+                  Offset(startInset + railClearance + 12, overlayTop);
               final hudTop = exploreStatus == null
                   ? constraints.maxHeight - viewerChrome.hudHeight
                   : viewerChrome.header == ViewerChromeSlot.fixed
@@ -3003,7 +3009,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           statusPadding -
                           exploreStatusHeight;
               // On a fixed rail the optional zoom row still sits at the
-              // bottom right, directly below the CPU banner.
+              // trailing edge, directly below the CPU banner.
               final bannerBottom = sideRail &&
                       showZoomButtons &&
                       viewerChrome.tools == ViewerChromeSlot.fixed
@@ -3477,9 +3483,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                               0,
                               constraints.maxWidth -
                                   24 -
-                                  (railClearance == 0
-                                      ? 0
-                                      : safeInsets.left + railClearance)),
+                                  safeInsets.horizontal -
+                                  railClearance),
                           media.textScaler.scale(240)),
                     ),
 
@@ -3747,10 +3752,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 body,
                 clearance: EdgeInsets.only(
                   // Floating SnackBars don't account for horizontal insets.
-                  left: safeInsets.left +
-                      (Directionality.of(context) == TextDirection.ltr ? railClearance : 0),
-                  right: safeInsets.right +
-                      (Directionality.of(context) == TextDirection.rtl ? railClearance : 0),
+                  left: safeInsets.left + railInsets.left,
+                  right: safeInsets.right + railInsets.right,
                   // Scaffold already offsets floating notices by viewPadding.
                   bottom: fixedBottomTools
                       ? toolsClearance +

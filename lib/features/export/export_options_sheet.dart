@@ -152,7 +152,11 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         ? l10n.exportSaveLocationHint
         : path == null
             ? l10n.exportChooseFolderHint
-            : l10n.exportSaveFolderHint(path);
+            : l10n.exportSaveFolderHint(
+                Directionality.of(context) == TextDirection.rtl
+                    ? '\u2066$path\u2069'
+                    : path,
+              );
 
     return AppDraggableBottomSheet(
       initialChildSize: 0.82,
