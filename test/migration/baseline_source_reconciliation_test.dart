@@ -253,6 +253,7 @@ void main() {
       editRandomizeTask,
       startHerePaletteTask,
       sleTraceTask,
+      cantorFocalZoomTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
