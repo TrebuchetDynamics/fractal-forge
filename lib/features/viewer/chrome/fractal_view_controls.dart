@@ -96,7 +96,7 @@ class FractalViewControls extends StatelessWidget {
     final toolbar = Padding(
       padding: insets,
       child: Align(
-        alignment: sideRail ? Alignment.topLeft : Alignment.bottomCenter,
+        alignment: sideRail ? AlignmentDirectional.topStart : Alignment.bottomCenter,
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
           child: SizedBox(
@@ -632,7 +632,7 @@ class FractalViewControls extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 4, 12, 12),
+                            padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 12, 12),
                             child: Row(children: [
                               Expanded(
                                 child: Semantics(

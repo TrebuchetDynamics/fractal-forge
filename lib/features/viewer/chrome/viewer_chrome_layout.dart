@@ -148,10 +148,10 @@ final class ViewerOverlaySlots {
         child: child,
       );
 
-  /// Narrow top-right layer below the header. Used by banners and chips.
-  Widget topTrailing(Widget child, {double? maxWidth = 240}) => Positioned(
+  /// Narrow trailing layer below the header. Used by banners and chips.
+  Widget topTrailing(Widget child, {double? maxWidth = 240}) => PositionedDirectional(
         top: overlayTop,
-        right: 12,
+        end: 12,
         child: maxWidth == null
             ? child
             : ConstrainedBox(
@@ -166,22 +166,27 @@ final class ViewerOverlaySlots {
     required double toolsClearance,
     double trailingButtonWidth = 0,
   }) =>
-      Positioned(
-        bottom: insets.bottom + toolsClearance,
-        left: 0,
-        // The status row already pads by the right safe inset.
-        right: trailingButtonWidth == 0
-            ? 0
-            : math.max(0.0, AppSpacing.lg + trailingButtonWidth - insets.right),
-        child: leadingStatus(child),
-      );
+      Builder(builder: (context) {
+        // The status row already includes the physical safe insets.
+        final trailing = Directionality.of(context) == TextDirection.rtl
+            ? insets.left
+            : insets.right;
+        return PositionedDirectional(
+          bottom: insets.bottom + toolsClearance,
+          start: 0,
+          end: trailingButtonWidth == 0
+              ? 0
+              : math.max(0.0, AppSpacing.lg + trailingButtonWidth - trailing),
+          child: leadingStatus(child),
+        );
+      });
 
   /// A canvas row next to chrome that owns its own vertical space.
   Widget leadingStatus(Widget child) => Padding(
         padding: EdgeInsets.fromLTRB(insets.left + statusPadding, statusPadding,
             insets.right + statusPadding, statusPadding),
         child: Align(
-          alignment: Alignment.centerLeft,
+          alignment: AlignmentDirectional.centerStart,
           heightFactor: 1,
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 240),
@@ -190,9 +195,9 @@ final class ViewerOverlaySlots {
         ),
       );
 
-  /// Bottom-right floating action. Used by the fullscreen exit control.
-  Widget bottomTrailing(Widget child) => Positioned(
-        right: AppSpacing.lg,
+  /// Bottom trailing floating action. Used by the fullscreen exit control.
+  Widget bottomTrailing(Widget child) => PositionedDirectional(
+        end: AppSpacing.lg,
         bottom: bottomPadding + AppSpacing.xl,
         child: child,
       );

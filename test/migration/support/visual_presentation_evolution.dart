@@ -1051,6 +1051,21 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_es.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DIRECTIONALITY-642', [
+    'lib/core/services/platform/accessibility_service.dart',
+    'lib/features/export/batch_export_dialog.dart',
+    'lib/features/export/export_options_sheet.dart',
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/chrome/viewer_chrome_layout.dart',
+    'lib/features/viewer/export/viewer_export_overlay.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/navigation/viewer_interactions.dart',
+    'lib/features/viewer/overlays/viewer_hud.dart',
+    'lib/shared/widgets/fractal_math_summary.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _paletteDifferencePaths = {

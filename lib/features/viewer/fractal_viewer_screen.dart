@@ -845,7 +845,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(appFeedbackSnackBar(message: message, success: success));
-    AccessibilityService.announce(message);
+    AccessibilityService.announce(context, message);
   }
 
   Future<void>? _onAutoExploreDiveComplete(bool Function() isCurrent) {
@@ -936,6 +936,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (looper.isPlaying) {
       looper.stop();
       AccessibilityService.announce(
+          context,
           AppLocalizations.of(context)!.tooltipPauseLooper);
       return;
     }
@@ -953,7 +954,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         service.toggle();
       }
       final l10n = AppLocalizations.of(context)!;
-      AccessibilityService.announce(status.isMotionActive
+      AccessibilityService.announce(context, status.isMotionActive
           ? l10n.tooltipPauseExplore
           : l10n.tooltipStartExplore);
       return;
@@ -961,6 +962,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _autoExploreService?.pause();
     looper.play();
     AccessibilityService.announce(
+        context,
         AppLocalizations.of(context)!.tooltipPlayLooper);
   }
 
@@ -1488,6 +1490,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         }
       });
       AccessibilityService.announce(
+        context,
         AppLocalizations.of(context)!.tooltipFourierOn,
       );
       return FourierActivation.enabled;
@@ -1752,6 +1755,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     });
     final l10n = AppLocalizations.of(context);
     AccessibilityService.announce(
+      context,
       _fullscreenUnobtrusive
           ? (l10n?.announceEnteredFullscreen ?? 'Entered fullscreen view')
           : (l10n?.announceExitedFullscreen ?? 'Exited fullscreen view'),
@@ -3714,8 +3718,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 body,
                 clearance: EdgeInsets.only(
                   // Floating SnackBars don't account for horizontal insets.
-                  left: safeInsets.left + railClearance,
-                  right: safeInsets.right,
+                  left: safeInsets.left +
+                      (Directionality.of(context) == TextDirection.ltr ? railClearance : 0),
+                  right: safeInsets.right +
+                      (Directionality.of(context) == TextDirection.rtl ? railClearance : 0),
                   // Scaffold already offsets floating notices by viewPadding.
                   bottom: fixedBottomTools
                       ? toolsClearance +
@@ -3903,10 +3909,10 @@ class _PaletteChoiceTile extends StatelessWidget {
                           // A capped sheet lets the swatch yield height to text.
                           Positioned.fill(
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                  top: compact ? 0 : 4, right: 4),
+                              padding: EdgeInsetsDirectional.only(
+                                  top: compact ? 0 : 4, end: 4),
                               child: Align(
-                                alignment: Alignment.topRight,
+                                alignment: AlignmentDirectional.topEnd,
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: DecoratedBox(

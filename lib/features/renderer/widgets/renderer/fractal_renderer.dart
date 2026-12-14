@@ -493,6 +493,10 @@ class _FractalRendererState extends State<FractalRenderer>
           onTapUp: widget.onPlotTap);
     }
 
+    // Keep panel hit testing identical on the shader and test surfaces.
+    final GestureTapUpCallback? panelTap = module.id == 'julia_dual'
+        ? (details) => _onJuliaDualTap(details.localPosition, controller)
+        : null;
     final trajectory = controller.view.trajectory;
     // Let shader-free trajectories and explicit CPU precision plans render in
     // widget tests; use a lightweight surface in place of GPU shaders.
@@ -509,7 +513,7 @@ class _FractalRendererState extends State<FractalRenderer>
           ),
         ),
       );
-      return _wrapWithGestures(content);
+      return _wrapWithGestures(content, onTapUp: panelTap);
     }
 
     if (trajectory != null) {
@@ -862,14 +866,7 @@ class _FractalRendererState extends State<FractalRenderer>
           : RepaintBoundary(key: widget.boundaryKey, child: fractalContent),
     );
 
-    return _wrapWithGestures(
-      content,
-      onTapUp: (module.id == 'julia_dual')
-          ? (details) {
-              _onJuliaDualTap(details.localPosition, controller);
-            }
-          : null,
-    );
+    return _wrapWithGestures(content, onTapUp: panelTap);
   }
 }
 

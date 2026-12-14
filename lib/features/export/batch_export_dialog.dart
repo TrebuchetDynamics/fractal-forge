@@ -16,6 +16,11 @@ import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 
+// Isolate only the path within the translated sentence. The file and the
+// strings used for saving and sharing keep their original contents.
+String _displayPath(BuildContext context, String path) =>
+    Directionality.of(context) == TextDirection.rtl ? '\u2066$path\u2069' : path;
+
 class BatchExportDialog extends StatefulWidget {
   final GlobalKey boundaryKey;
 
@@ -373,7 +378,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '${l10n.batchExportSavedTo} ${_outDir!.path}',
+                                '${l10n.batchExportSavedTo} ${_displayPath(context, _outDir!.path)}',
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTypography.bodySmall
@@ -384,7 +389,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                   padding:
                                       const EdgeInsets.only(top: AppSpacing.xs),
                                   child: Text(
-                                    '${l10n.batchExportContactSheet}: ${_contactSheet!.path}',
+                                    '${l10n.batchExportContactSheet}: ${_displayPath(context, _contactSheet!.path)}',
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: AppTypography.bodySmall.copyWith(

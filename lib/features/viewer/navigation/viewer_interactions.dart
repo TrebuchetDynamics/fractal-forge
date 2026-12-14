@@ -341,6 +341,6 @@ void _viewerOnRandomFractalFab(
   state._autoExploreService?.stop();
 
   state._jumpToRandomFractal(context);
-  AccessibilityService.announce('Random fractal selected');
+  AccessibilityService.announce(context, 'Random fractal selected');
   HapticService.light();
 }
