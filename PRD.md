@@ -328,7 +328,8 @@ Additionally in MVP:
 - Format: MP4 (H.264), seamless loop.
 
 ## 8) Localization (EN/ES)
-- All UI strings via Flutter localization (ARB) for `en` and `es`.
+- Keep English and Spanish UI strings in Flutter localization (ARB). The target is complete UI coverage for `en`, `es`, `pt-BR`, `hi`, `id`, `ru`, `de`, `fr`, `ja`, `tr`, `ar`, `vi`, `ko`, `it`, `pl`, `th`, `bn`, `ur`, `fil`, `zh-Hant`, `uk` and `fa`. This is a requirement, not a claim that all translations have shipped.
+- Follow device languages in preference order, falling back to English. Settings must offer System first and each installed, approved language once by native name. Apply the selection immediately without resetting work, save it locally across launches, and let System resume following the device.
 - Module `id` is stable and language-independent.
 
 ## 9) Architecture requirements (refined for shaders)
