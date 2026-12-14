@@ -49,6 +49,7 @@ const _addedAfterCapture = {
   // 4D visualization.
   'tesseract',
   // Viewer-local image feedback.
+  'self_similar_measure', // Finite measure on Canvas.
   'feedback_loop',
 };
 
