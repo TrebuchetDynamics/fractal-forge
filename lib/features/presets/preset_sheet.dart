@@ -377,10 +377,10 @@ class _PresetSheetState extends State<PresetSheet> {
       setState(() {
         _userPresetsFuture = presetStore.loadUserPresets(controller.module.id);
       });
-    } catch (e) {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.presetSaveFailed(e.toString()))),
+          SnackBar(content: Text(l10n.presetSaveFailed(l10n.failureStorage))),
         );
       }
     } finally {

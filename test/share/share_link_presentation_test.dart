@@ -108,25 +108,30 @@ void main() {
     }
   }
 
-  testWidgets('clipboard failures remain visible and do not dismiss the sheet',
-      (tester) async {
-    tester.binding.defaultBinaryMessenger
-        .setMockMethodCallHandler(SystemChannels.platform, (call) async {
-      if (call.method == 'Clipboard.setData')
-        throw PlatformException(code: 'clipboard unavailable');
-      return null;
+  for (final locale in ['en', 'es']) {
+    testWidgets('$locale: clipboard failures remain visible and do not dismiss the sheet',
+        (tester) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData')
+          throw PlatformException(code: 'clipboard unavailable');
+        return null;
+      });
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      final l10n = lookupAppLocalizations(Locale(locale));
+      await pumpLink(tester, locale: locale);
+      await tester.tap(find.text(l10n.shareViewLinkCopy));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('clipboard unavailable'), findsNothing);
+      final message = l10n.shareViewLinkFailed(l10n.shareViewLinkCopy, l10n.failureRetry);
+      expect(find.text(message).hitTestable(),
+          findsOneWidget,
+          reason: 'Failure feedback must be inside the modal, not behind it.');
+      expect(find.byType(ShareSheet), findsOneWidget);
+      expect(tester.takeException(), isNull);
     });
-    addTearDown(() => tester.binding.defaultBinaryMessenger
-        .setMockMethodCallHandler(SystemChannels.platform, null));
-    await pumpLink(tester);
-    await tester.tap(find.text('Copy link'));
-    await tester.pumpAndSettle();
-    expect(find.textContaining('clipboard unavailable').hitTestable(),
-        findsOneWidget,
-        reason: 'Failure feedback must be inside the modal, not behind it.');
-    expect(find.byType(ShareSheet), findsOneWidget);
-    expect(tester.takeException(), isNull);
-  });
+  }
 
   testWidgets('same-frame share activation starts only one native operation',
       (tester) async {

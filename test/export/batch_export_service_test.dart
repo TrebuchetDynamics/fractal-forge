@@ -15,6 +15,8 @@ import 'dart:async';
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/features/export/batch_export_dialog.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter/services.dart'
     show MethodCall, MethodChannel, PlatformException;
 import 'package:flutter_test/flutter_test.dart';
@@ -234,6 +236,7 @@ FractalPreset _makePreset(String name) => FractalPreset(
     );
 
 void main() {
+  final en = lookupAppLocalizations(const Locale('en'));
   TestWidgetsFlutterBinding.ensureInitialized();
 
   late Directory tmpDir;
@@ -270,7 +273,7 @@ void main() {
     List<FractalPreset> presets = const [],
     String moduleId = 'mandelbrot',
     String moduleDisplayName = 'Mandelbrot',
-    void Function(double overallProgress, String status)? onProgress,
+    void Function(double overallProgress, BatchExportStatus status)? onProgress,
     void Function(BatchExportItemResult item)? onItemDone,
     bool Function()? isCancelled,
   }) {
@@ -388,7 +391,7 @@ void main() {
       );
 
       expect(completion.progress, 1.0);
-      expect(completion.status, 'Done');
+      expect(batchExportStatus(completion, en), 'Done');
     });
 
     test('reports cancelled runs with bounded partial progress', () {
@@ -404,9 +407,9 @@ void main() {
       );
 
       expect(completion.progress, closeTo(1 / 3, 1e-12));
-      expect(completion.status, 'Cancelled after 1/3');
+      expect(batchExportStatus(completion, en), 'Cancelled after 1/3');
       expect(overrunCompletion.progress, 1.0);
-      expect(overrunCompletion.status, 'Cancelled after 3/3');
+      expect(batchExportStatus(overrunCompletion, en), 'Cancelled after 3/3');
     });
   });
 
@@ -955,7 +958,7 @@ void main() {
           applyCount++;
           if (applyCount == 2) coordinator.cancelActive();
         },
-        onProgress: (_, status) => progress.add(status),
+        onProgress: (_, status) => progress.add(batchExportStatus(status, en)),
       );
 
       expect(result.items, hasLength(1));
@@ -978,7 +981,7 @@ void main() {
           coordinator: coordinator,
         ),
         presets: [_makePreset('Item committed before cancellation')],
-        onProgress: (_, status) => progress.add(status),
+        onProgress: (_, status) => progress.add(batchExportStatus(status, en)),
         onItemDone: (_) => callbackCount++,
       );
 
@@ -1004,7 +1007,7 @@ void main() {
           coordinator: coordinator,
         ),
         presets: [_makePreset('Sheet committed before cancellation')],
-        onProgress: (_, status) => progress.add(status),
+        onProgress: (_, status) => progress.add(batchExportStatus(status, en)),
       );
 
       expect(result.contactSheet, isNotNull);
@@ -1271,7 +1274,7 @@ void main() {
       final export = runBatchExport(
         usingService: service,
         presets: [_makePreset('Contact Sheet')],
-        onProgress: (_, status) => progress.add(status),
+        onProgress: (_, status) => progress.add(batchExportStatus(status, en)),
       );
       await worker.started.future;
       expect(coordinator.cancelActive(), isTrue);
@@ -1309,7 +1312,7 @@ void main() {
         currentParameters: () => {},
         onProgress: (value, status) => progress.add((
           value: value,
-          status: status,
+          status: batchExportStatus(status, en),
         )),
         onItemDone: (_) => wasCancelled = true,
         isCancelled: () => wasCancelled,

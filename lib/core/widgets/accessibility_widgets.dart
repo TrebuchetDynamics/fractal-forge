@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
@@ -205,7 +206,8 @@ class AccessibleSlider extends StatelessWidget {
 
     return Semantics(
       label: label,
-      value: '$semanticValue ($currentPercent%)',
+      value: messagesOf(context)
+          .screenReaderSliderValue(semanticValue, currentPercent),
       slider: true,
       increasedValue: _getIncreasedValue(),
       decreasedValue: _getDecreasedValue(),

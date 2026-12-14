@@ -368,7 +368,7 @@ class _EpicyclesViewState extends State<EpicyclesView>
                         key: const Key('epicyclesTime'),
                         value: _manualTime,
                         semanticFormatterCallback: (value) =>
-                            '${l10n.epicyclesTime}: ${(value * 100).round()}%',
+                            l10n.epicyclesTimeValue((value * 100).round()),
                         onChanged: (value) =>
                             setState(() => _manualTime = value),
                       ),

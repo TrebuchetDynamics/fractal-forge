@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/core/services/diagnostics/crash_reporter.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 
@@ -50,11 +51,28 @@ class ErrorBoundaryConfig {
     this.actions,
   });
 
+  /// Resolve the built-in title at display time, preserving custom text.
+  String localizedTitle(AppLocalizations l10n) =>
+      title ??
+      switch (this) {
+        ErrorBoundaryConfig.shader => l10n.shaderErrorTitle,
+        ErrorBoundaryConfig.network => l10n.errorNetworkTitle,
+        ErrorBoundaryConfig.critical => l10n.errorCriticalTitle,
+        _ => l10n.errorGenericTitle,
+      };
+
+  /// Resolve recovery guidance in the current locale.
+  String localizedMessage(AppLocalizations l10n) =>
+      message ??
+      switch (this) {
+        ErrorBoundaryConfig.shader => l10n.errorShaderRecovery,
+        ErrorBoundaryConfig.network => l10n.errorNetworkRecovery,
+        ErrorBoundaryConfig.critical => l10n.errorCriticalRecovery,
+        _ => l10n.errorGenericRecovery,
+      };
+
   /// Default configuration for shader-related errors.
   static const shader = ErrorBoundaryConfig(
-    title: 'Shader Error',
-    message:
-        'Failed to compile or load the shader. Try a different fractal or restart the app.',
     showRetry: true,
     showDetails: true,
     severity: ErrorSeverity.error,
@@ -63,8 +81,6 @@ class ErrorBoundaryConfig {
 
   /// Default configuration for network errors.
   static const network = ErrorBoundaryConfig(
-    title: 'Connection Error',
-    message: 'Unable to connect. Check your internet connection.',
     showRetry: true,
     showDetails: false,
     severity: ErrorSeverity.warning,
@@ -73,8 +89,6 @@ class ErrorBoundaryConfig {
 
   /// Default configuration for critical errors.
   static const critical = ErrorBoundaryConfig(
-    title: 'Something Went Wrong',
-    message: 'An unexpected error occurred. Please restart the app.',
     showRetry: false,
     showDetails: true,
     severity: ErrorSeverity.critical,
@@ -289,8 +303,9 @@ class _DefaultErrorDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final title = config.title ?? 'An Error Occurred';
-    final message = config.message ?? 'Something went wrong. Please try again.';
+    final l10n = AppLocalizations.of(context)!;
+    final title = config.localizedTitle(l10n);
+    final message = config.localizedMessage(l10n);
 
     return Center(
       child: Padding(
@@ -406,7 +421,7 @@ class _DefaultErrorDisplay extends StatelessWidget {
             key: retryButtonKey,
             onPressed: onRetry,
             icon: const Icon(Icons.refresh_rounded, size: 18),
-            label: const Text('Try Again'),
+            label: Text(AppLocalizations.of(context)!.shaderErrorTryAgain),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
@@ -424,6 +439,7 @@ class _DefaultErrorDisplay extends StatelessWidget {
   }
 
   Widget _buildDetailsSection(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Column(
       children: [
         // Toggle button
@@ -433,7 +449,8 @@ class _DefaultErrorDisplay extends StatelessWidget {
             showDetails ? Icons.expand_less_rounded : Icons.expand_more_rounded,
             size: 18,
           ),
-          label: Text(showDetails ? 'Hide Details' : 'Show Details'),
+          label:
+              Text(showDetails ? l10n.errorHideDetails : l10n.errorShowDetails),
           style: TextButton.styleFrom(
             foregroundColor: AppColors.textMuted,
           ),
@@ -486,14 +503,14 @@ class _DefaultErrorDisplay extends StatelessWidget {
                     const Divider(height: 1),
                     const SizedBox(height: AppSpacing.md),
                     Text(
-                      'Stack Trace',
+                      l10n.errorStackTrace,
                       style: AppTypography.labelSmall.copyWith(
                         color: AppColors.textMuted,
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
                     SelectableText(
-                      _truncateStackTrace(stackTrace!),
+                      _truncateStackTrace(stackTrace!, l10n),
                       style: AppTypography.bodySmall.copyWith(
                         color: AppColors.textMuted,
                         fontFamily: 'monospace',
@@ -510,11 +527,11 @@ class _DefaultErrorDisplay extends StatelessWidget {
     );
   }
 
-  String _truncateStackTrace(StackTrace stack) {
+  String _truncateStackTrace(StackTrace stack, AppLocalizations l10n) {
     final lines = stack.toString().split('\n');
     final truncated = lines.take(10).join('\n');
     if (lines.length > 10) {
-      return '$truncated\n... and ${lines.length - 10} more lines';
+      return l10n.errorTruncatedTrace(truncated, lines.length - 10);
     }
     return truncated;
   }
@@ -645,6 +662,7 @@ class _ShaderErrorDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.xl),
@@ -683,7 +701,9 @@ class _ShaderErrorDisplay extends StatelessWidget {
             const SizedBox(height: AppSpacing.lg),
 
             Text(
-              permanentFailure ? 'Shader Failed to Load' : 'Shader Error',
+              permanentFailure
+                  ? l10n.errorShaderPermanent
+                  : l10n.shaderErrorTitle,
               style: AppTypography.titleLarge.copyWith(
                 color: AppColors.error,
               ),
@@ -692,8 +712,8 @@ class _ShaderErrorDisplay extends StatelessWidget {
 
             Text(
               permanentFailure
-                  ? 'This fractal is not compatible with your device. Try a different fractal.'
-                  : 'Failed to compile the shader. Attempt $retryCount of $maxRetries.',
+                  ? l10n.errorShaderIncompatible
+                  : l10n.errorShaderAttempt(retryCount, maxRetries),
               style: AppTypography.bodyMedium.copyWith(
                 color: AppColors.textSecondary,
               ),
@@ -711,7 +731,7 @@ class _ShaderErrorDisplay extends StatelessWidget {
                   ElevatedButton.icon(
                     onPressed: onRetry,
                     icon: const Icon(Icons.refresh_rounded, size: 18),
-                    label: const Text('Retry'),
+                    label: Text(l10n.actionRetry),
                     style: ElevatedButton.styleFrom(
                       backgroundColor: AppColors.primary,
                       foregroundColor: Colors.white,
@@ -721,7 +741,7 @@ class _ShaderErrorDisplay extends StatelessWidget {
                   OutlinedButton.icon(
                     onPressed: onSwitchFractal,
                     icon: const Icon(Icons.swap_horiz_rounded, size: 18),
-                    label: const Text('Switch Fractal'),
+                    label: Text(l10n.errorSwitchFractal),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.textSecondary,
                     ),

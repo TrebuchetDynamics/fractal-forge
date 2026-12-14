@@ -14,7 +14,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get milnorGpuOnly =>
-      'Esta órbita inspirada requiere el renderizador de shaders. La vista CPU no es compatible; no se muestra una imagen sustituta.';
+      'Esta órbita inspirada requiere el renderizador de sombreadores. La vista CPU no es compatible; no se muestra una imagen sustituta.';
 
   @override
   String get appTitle => 'Fractal Forge';
@@ -45,7 +45,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String gaussianReady(int count) {
-    return 'Listo: $count primos exactos';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count primos exactos',
+      one: '1 primo exacto',
+    );
+    return 'Listo: $_temp0';
   }
 
   @override
@@ -93,12 +99,30 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String gaussianPathState(int steps, int size, String truncated) {
-    return 'Recorrido: $steps pasos · componente: $size primos$truncated';
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps pasos',
+      one: '1 paso',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      size,
+      locale: localeName,
+      other: '$size primos',
+      one: '1 primo',
+    );
+    return 'Recorrido: $_temp0 · componente: $_temp1$truncated';
   }
 
   @override
   String gaussianRoot(int a, int b, int steps) {
-    return 'Inicio: ($a, $b) · $steps pasos';
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps pasos',
+      one: '1 paso',
+    );
+    return 'Inicio: ($a, $b) · $_temp0';
   }
 
   @override
@@ -144,7 +168,13 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String quaternionWalkState(int steps, int size, int slice, String boundary) {
-    return 'Recorrido: $steps pasos · componente $size · solo d=$slice fijo · $boundary';
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps pasos',
+      one: '1 paso',
+    );
+    return 'Recorrido: $_temp0 · componente $size · solo d=$slice fijo · $boundary';
   }
 
   @override
@@ -324,13 +354,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get controlsTitle => 'Controles';
 
   @override
-  String get presetsTitle => 'Presets';
+  String get presetsTitle => 'Preajustes';
 
   @override
   String get batchExportTitle => 'Exportación por lote';
 
   @override
-  String get batchExportAllPresets => 'Exportar todos los presets';
+  String get batchExportAllPresets => 'Exportar todos los preajustes';
 
   @override
   String get batchExportPreparing => 'Preparando…';
@@ -363,7 +393,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get batchExportNoPresets => 'No hay presets para exportar.';
+  String get batchExportNoPresets => 'No hay preajustes para exportar.';
 
   @override
   String get batchExportSavedTo => 'Guardado en:';
@@ -390,32 +420,32 @@ class AppLocalizationsEs extends AppLocalizations {
   String get builtInPresets => 'Incluidos';
 
   @override
-  String get userPresets => 'Tus presets';
+  String get userPresets => 'Tus preajustes';
 
   @override
-  String get loadingPresets => 'Cargando presets…';
+  String get loadingPresets => 'Cargando preajustes…';
 
   @override
-  String get noUserPresets => 'Aún no tienes presets guardados.';
+  String get noUserPresets => 'Aún no tienes preajustes guardados.';
 
   @override
-  String get presetsLoadFailed => 'No se pudieron cargar los presets.';
+  String get presetsLoadFailed => 'No se pudieron cargar los preajustes.';
 
   @override
-  String get savePreset => 'Guardar preset';
+  String get savePreset => 'Guardar preajuste';
 
   @override
-  String get presetNameHint => 'Nombre del preset';
+  String get presetNameHint => 'Nombre del preajuste';
 
   @override
-  String get presetSaved => 'Preset guardado';
+  String get presetSaved => 'Preajuste guardado';
 
   @override
-  String get presetNameRequired => 'Escribe un nombre para el preset.';
+  String get presetNameRequired => 'Escribe un nombre para el preajuste.';
 
   @override
-  String presetSaveFailed(Object error) {
-    return 'No se pudo guardar el preset: $error';
+  String presetSaveFailed(String error) {
+    return 'No se pudo guardar el preajuste: $error';
   }
 
   @override
@@ -473,7 +503,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportTitle => 'Exportar';
 
   @override
-  String get exportQuickPresets => 'Presets Rápidos';
+  String get exportQuickPresets => 'Preajustes Rápidos';
 
   @override
   String get exportPresetSocial => 'Social';
@@ -579,7 +609,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportTransparentPng => 'PNG transparente';
 
   @override
-  String exportFailed(Object error) {
+  String exportFailed(String error) {
     return 'Error al exportar: $error';
   }
 
@@ -607,7 +637,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get share => 'Compartir';
 
   @override
-  String get loadingShaders => 'Cargando shaders...';
+  String get loadingShaders => 'Cargando sombreadores...';
 
   @override
   String get moduleMandelbrot => 'Mandelbrot';
@@ -935,10 +965,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paramFractalType => 'Tipo de fractal';
 
   @override
-  String get paramJuliaCReal => 'Julia C (Real)';
+  String get paramJuliaCReal => 'Julia C (real)';
 
   @override
-  String get paramJuliaCImag => 'Julia C (Imag)';
+  String get paramJuliaCImag => 'Julia C (imag.)';
 
   @override
   String get paramPhoenixCReal => 'Fénix C (Real)';
@@ -998,7 +1028,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tooltipOpenControls => 'Controles';
 
   @override
-  String get tooltipOpenPresets => 'Presets';
+  String get tooltipOpenPresets => 'Preajustes';
 
   @override
   String get tooltipExport => 'Exportar';
@@ -1285,7 +1315,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get wallpaperTargetBoth => 'Ambos';
 
   @override
-  String get wallpaperPresets => 'Presets';
+  String get wallpaperPresets => 'Preajustes';
 
   @override
   String get wallpaperPresetPlain => 'Normal';
@@ -1324,7 +1354,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'La copia se guardó solo en la carpeta de la aplicación.';
 
   @override
-  String wallpaperFailedWithError(Object error) {
+  String wallpaperFailedWithError(String error) {
     return 'No se pudo aplicar el fondo: $error';
   }
 
@@ -1362,7 +1392,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get errorCameraNotReady => 'Cámara no lista';
 
   @override
-  String get shaderLoadFailed => 'Error al cargar el shader';
+  String get shaderLoadFailed => 'Error al cargar el sombreador';
 
   @override
   String get contextMenuResetView => 'Restablecer vista';
@@ -1371,7 +1401,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get contextMenuOpenControls => 'Abrir controles';
 
   @override
-  String get contextMenuOpenPresets => 'Abrir presets';
+  String get contextMenuOpenPresets => 'Abrir preajustes';
 
   @override
   String get contextMenuRandomize => 'Aleatorizar';
@@ -1534,7 +1564,7 @@ class AppLocalizationsEs extends AppLocalizations {
       'Abrir controles de parámetros del fractal';
 
   @override
-  String get semanticPresetsButton => 'Abrir presets guardados';
+  String get semanticPresetsButton => 'Abrir preajustes guardados';
 
   @override
   String get semanticRandomizeButton =>
@@ -1555,7 +1585,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get semanticLoadingShaders =>
-      'Cargando shaders de fractales, por favor espere';
+      'Cargando sombreadores de fractales, por favor espere';
 
   @override
   String semanticExportProgress(Object percent) {
@@ -1569,7 +1599,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String announcePresetApplied(Object name) {
-    return 'Preset $name aplicado';
+    return 'Preajuste $name aplicado';
   }
 
   @override
@@ -1718,7 +1748,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get videoSweepEnd => 'Valor Final';
 
   @override
-  String get videoPingPong => 'Ping-Pong';
+  String get videoPingPong => 'Ida y vuelta';
 
   @override
   String get videoPingPongHint => 'Animar de vuelta al valor inicial';
@@ -1771,7 +1801,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get videoExportComplete => 'Video exportado exitosamente';
 
   @override
-  String videoExportFailed(Object error) {
+  String videoExportFailed(String error) {
     return 'Exportación de video fallida: $error';
   }
 
@@ -1930,7 +1960,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get disable3dMessage =>
-      'Los fractales 3D están desactivados en este dispositivo.\n(La carga del shader Mandelbulb se detiene.)';
+      'Los fractales 3D están desactivados en este dispositivo.\n(La carga del sombreador Mandelbulb se detiene.)';
 
   @override
   String get deepZoomCpuFallback => 'Zoom profundo — toca para precisión CPU';
@@ -1951,7 +1981,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tooltipRandomFractal => 'Fractal aleatorio';
 
   @override
-  String get deletePresetTitle => 'Eliminar preset';
+  String get deletePresetTitle => 'Eliminar preajuste';
 
   @override
   String deletePresetMessage(Object name) {
@@ -1959,34 +1989,34 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get presetDeleted => 'Preset eliminado';
+  String get presetDeleted => 'Preajuste eliminado';
 
   @override
-  String get presetDeleteFailed => 'No se pudo eliminar el preset';
+  String get presetDeleteFailed => 'No se pudo eliminar el preajuste';
 
   @override
-  String get renamePresetTitle => 'Renombrar preset';
+  String get renamePresetTitle => 'Renombrar preajuste';
 
   @override
-  String get renamePresetHint => 'Nuevo nombre del preset';
+  String get renamePresetHint => 'Nuevo nombre del preajuste';
 
   @override
-  String get presetRenamed => 'Preset renombrado';
+  String get presetRenamed => 'Preajuste renombrado';
 
   @override
-  String get presetRenameFailed => 'No se pudo renombrar el preset';
+  String get presetRenameFailed => 'No se pudo renombrar el preajuste';
 
   @override
-  String get tooltipDeletePreset => 'Eliminar preset';
+  String get tooltipDeletePreset => 'Eliminar preajuste';
 
   @override
-  String get tooltipRenamePreset => 'Renombrar preset';
+  String get tooltipRenamePreset => 'Renombrar preajuste';
 
   @override
   String get quickActionSaveLocation => 'Guardar ubicación';
 
   @override
-  String get quickActionOpenPresets => 'Abrir presets';
+  String get quickActionOpenPresets => 'Abrir preajustes';
 
   @override
   String get quickActionRandomFractal => 'Fractal aleatorio';
@@ -2007,7 +2037,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get quickActionGpuDebugReport => 'Informe de depuración GPU';
 
   @override
-  String get debugReportOpenShaderLab => 'Abrir Shader Lab';
+  String get debugReportOpenShaderLab => 'Abrir el laboratorio de sombreadores';
 
   @override
   String get debugReportCopyJson => 'Copiar JSON';
@@ -2130,8 +2160,14 @@ class AppLocalizationsEs extends AppLocalizations {
       'Todos los fotogramas clave son iguales. Mueve la vista o cambia un parámetro y vuelve a fijar B.';
 
   @override
-  String looperReadyStatus(Object count) {
-    return '$count fotogramas clave listos. Previsualiza el bucle o expórtalo.';
+  String looperReadyStatus(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count fotogramas clave listos',
+      one: '1 fotograma clave listo',
+    );
+    return '$_temp0. Previsualiza el bucle o expórtalo.';
   }
 
   @override
@@ -2207,7 +2243,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get looperExportSuccess => 'GIF en bucle exportado';
 
   @override
-  String looperExportFailed(Object error) {
+  String looperExportFailed(String error) {
     return 'Error al exportar el GIF en bucle: $error';
   }
 
@@ -2227,8 +2263,14 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String logExportTitle(Object count) {
-    return 'Exportar registro ($count entradas)';
+  String logExportTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entradas',
+      one: '1 entrada',
+    );
+    return 'Exportar registro ($_temp0)';
   }
 
   @override
@@ -2244,7 +2286,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get logCopied => 'Registro copiado al portapapeles';
 
   @override
-  String logShareFailed(Object error) {
+  String logShareFailed(String error) {
     return 'Error al compartir: $error';
   }
 
@@ -2255,10 +2297,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get logFilterAll => 'Todos';
 
   @override
-  String get logFilterDebug => 'Debug+';
+  String get logFilterDebug => 'Depuración+';
 
   @override
-  String get logFilterInfo => 'Info+';
+  String get logFilterInfo => 'Información+';
 
   @override
   String get logFilterWarn => 'Advertencia+';
@@ -2277,7 +2319,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get exportSimpleModeHint =>
-      'Modo simple — elige un preset rápido, luego toca Guardar imagen o Guardar y compartir.';
+      'Modo simple — elige un preajuste rápido, luego toca Guardar imagen o Guardar y compartir.';
 
   @override
   String get exportCustomizeModeHint =>
@@ -2638,12 +2680,24 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String settingsExplorationReminderMinutes(int minutes) {
-    return '$minutes minutos';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutos',
+      one: '1 minuto',
+    );
+    return '$_temp0';
   }
 
   @override
   String viewerExplorationReminder(int minutes) {
-    return 'Llevas $minutes minutos explorando.';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutos',
+      one: '1 minuto',
+    );
+    return 'Llevas $_temp0 explorando.';
   }
 
   @override
@@ -2767,7 +2821,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String fractalReportFailed(Object error) {
+  String fractalReportFailed(String error) {
     return 'No se pudo generar el informe: $error';
   }
 
@@ -2943,7 +2997,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get perronGpuOnly =>
-      'Esta visualización finita del árbol de Perron requiere el renderizador de shaders. El renderizado por CPU no está disponible; no se muestra una imagen sustituta.';
+      'Esta visualización finita del árbol de Perron requiere el renderizador de sombreadores. El renderizado por CPU no está disponible; no se muestra una imagen sustituta.';
 
   @override
   String get recursiveSineSphereName => 'Esfera recursiva deformada por seno';
@@ -3356,4 +3410,495 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get coastlineUnavailable =>
       'No se pudo cargar la medición. Cierra y vuelve a abrir Medir para reintentar. Si el problema persiste, recarga la aplicación.';
+
+  @override
+  String get startupLoading => 'Cargando...';
+
+  @override
+  String get startupFailed => 'Error de inicio';
+
+  @override
+  String get startupRecovery =>
+      'La aplicación no pudo terminar de cargarse. Vuelve a intentarlo o inicia con SAFE_MODE=1 para el diagnóstico.';
+
+  @override
+  String get announceRandomFractal => 'Fractal aleatorio seleccionado';
+
+  @override
+  String get safeModeBanner =>
+      'MODO SEGURO: renderizado con sombreadores desactivado para diagnosticar fallos del dispositivo.';
+
+  @override
+  String get catalogListPreviewApproximate => 'Vista previa aproximada';
+
+  @override
+  String get gaussianQuaternionSlice => 'Sección de cuaterniones';
+
+  @override
+  String gaussianStepValue(int limit) {
+    return 'Paso máximo al cuadrado: $limit';
+  }
+
+  @override
+  String numberWallSeedValue(int seed) {
+    return 'Semilla aleatoria: $seed';
+  }
+
+  @override
+  String epicyclesTimeValue(int percent) {
+    return 'Tiempo: $percent%';
+  }
+
+  @override
+  String viewerColorSchemeNumber(int index) {
+    return 'Esquema de color $index';
+  }
+
+  @override
+  String looperCrossfadeLabel(String percent) {
+    return 'Fundido de la unión · $percent';
+  }
+
+  @override
+  String exportPresetLabel(String name, String details) {
+    return 'Preajuste de exportación $name, $details';
+  }
+
+  @override
+  String exportPresetSelected(String name, String details) {
+    return 'Preajuste de exportación $name, $details, seleccionado';
+  }
+
+  @override
+  String exportPlan(String format, String resolution) {
+    return '$format • $resolution';
+  }
+
+  @override
+  String exportFormatWithFallback(String format, String fallback) {
+    return '$format ($fallback)';
+  }
+
+  @override
+  String exportFileDetail(String resolution, String format, String size) {
+    return '$resolution • $format • $size';
+  }
+
+  @override
+  String get exportVideoDefaults =>
+      'La interfaz de exportación de vídeo es provisional. Pulsa Exportar para usar las opciones predeterminadas.';
+
+  @override
+  String shareFractalCaption(String name) {
+    return '$name en Fractal Forge.';
+  }
+
+  @override
+  String get shareDiagnosticLog =>
+      'Registro de diagnóstico de Flutter Fractal Forge';
+
+  @override
+  String get failureRetry => 'Vuelve a intentarlo.';
+
+  @override
+  String get failureStorage =>
+      'Comprueba el espacio libre y los permisos de escritura y vuelve a intentarlo.';
+
+  @override
+  String get failureDirectory =>
+      'No se pudo abrir la carpeta de destino. Comprueba los permisos y vuelve a intentarlo.';
+
+  @override
+  String get failureUnsupported =>
+      'Esta operación no está disponible en esta plataforma.';
+
+  @override
+  String get failureSize =>
+      'Elige un tamaño de imagen menor y vuelve a intentarlo.';
+
+  @override
+  String get failureBusy =>
+      'Espera a que termine la exportación actual y vuelve a intentarlo.';
+
+  @override
+  String get batchRestoreFailed =>
+      'No se pudo restaurar la vista original. Vuelve a abrir el fractal.';
+
+  @override
+  String batchExportItem(int index, int total, String name) {
+    return 'Exportando $index/$total: $name';
+  }
+
+  @override
+  String get batchBuildingSheet => 'Creando hoja de contactos…';
+
+  @override
+  String batchCancelledAfter(int count, int total) {
+    return 'Cancelado tras $count/$total';
+  }
+
+  @override
+  String batchExportLocation(String path) {
+    return 'Guardado en: $path';
+  }
+
+  @override
+  String batchSheetLocation(String path) {
+    return 'Hoja de contacto: $path';
+  }
+
+  @override
+  String batchGalleryStatus(String status, String warning) {
+    return '$status. $warning';
+  }
+
+  @override
+  String wallpaperCopyStatus(String status, String warning) {
+    return '$status. $warning';
+  }
+
+  @override
+  String frmSyntaxError(int position) {
+    return 'Se esperaba sintaxis FRM válida en el carácter $position. Consulta el ejemplo de abajo.';
+  }
+
+  @override
+  String frmUnknownVariable(String name) {
+    return 'Variable desconocida: $name';
+  }
+
+  @override
+  String get frmEvaluationFailed =>
+      'No se pudo evaluar la fórmula. Comprueba las variables y las operaciones.';
+
+  @override
+  String get cpuFallbackTitle => 'Renderizador estable activo';
+
+  @override
+  String get cpuRenderFailed =>
+      'Falló el renderizado con la CPU. Prueba con otro fractal.';
+
+  @override
+  String get cpuHighResolution => 'Alta resolución ✦';
+
+  @override
+  String get rendererHighPrecision => 'Alta precisión (CPU)';
+
+  @override
+  String get rendererFiniteTrajectory => 'Trayectoria RK4 finita';
+
+  @override
+  String get rendererPrecisionPending => 'Precisión pendiente';
+
+  @override
+  String get rendererDeepPreview => 'Vista previa de zoom profundo con GPU';
+
+  @override
+  String get rendererCpuPrecision => 'Precisión de CPU';
+
+  @override
+  String get fourierSpatialView => 'Vista espacial';
+
+  @override
+  String get fourierMagnitude => 'Magnitud de Fourier';
+
+  @override
+  String fourierAxis(String orientation, int degrees) {
+    String _temp0 = intl.Intl.pluralLogic(
+      degrees,
+      locale: localeName,
+      other: '$degrees grados',
+      one: '1 grado',
+    );
+    return 'Eje dominante de energía de Fourier: $orientation a $_temp0.';
+  }
+
+  @override
+  String fourierSummary(
+    int low,
+    int mid,
+    int high,
+    String axis,
+    String entropy,
+    String flatness,
+    String anisotropy,
+    String flux,
+  ) {
+    return 'Espectro de Fourier: potencia de baja frecuencia $low por ciento, potencia de frecuencia media $mid por ciento, potencia de alta frecuencia $high por ciento. $axis entropía espectral $entropy, planitud espectral $flatness, anisotropía $anisotropy, flujo espectral $flux. Análisis numérico finito del campo base de la vista actual.';
+  }
+
+  @override
+  String fourierRetainedSummary(String summary) {
+    return 'El espectro no está disponible para el fotograma actual. Se muestra el último resultado disponible. $summary';
+  }
+
+  @override
+  String uncertaintyDepthValue(int depth) {
+    return 'Profundidad de recursión: $depth';
+  }
+
+  @override
+  String uncertaintyGridValue(int side) {
+    return 'Cuadrícula de base 3: $side × $side';
+  }
+
+  @override
+  String uncertaintyMaskValue(String name, int occupied, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      occupied,
+      locale: localeName,
+      other: '$occupied celdas ocupadas',
+      one: '1 celda ocupada',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total celdas totales',
+      one: '1 celda total',
+    );
+    return '$name, $_temp0, $_temp1';
+  }
+
+  @override
+  String uncertaintyNormValue(String value) {
+    return 'Norma de Fourier restringida estimada: $value';
+  }
+
+  @override
+  String uncertaintyEnergyValue(String value) {
+    return 'Energía máxima retenida estimada: $value%';
+  }
+
+  @override
+  String uncertaintyLeakageValue(String value) {
+    return 'Fuga mínima estimada: $value%';
+  }
+
+  @override
+  String uncertaintyBoundValue(String value) {
+    return 'Cota de Hilbert–Schmidt: $value';
+  }
+
+  @override
+  String uncertaintyResidualValue(String value, int iterations, String status) {
+    String _temp0 = intl.Intl.pluralLogic(
+      iterations,
+      locale: localeName,
+      other: '$iterations iteraciones',
+      one: '1 iteración',
+    );
+    return 'Residuo de convergencia: $value, después de $_temp0 ($status)';
+  }
+
+  @override
+  String get shaderErrorTitle => 'Error de sombreador';
+
+  @override
+  String shaderAttempt(int attempt, int total) {
+    return 'Intento $attempt/$total';
+  }
+
+  @override
+  String get shaderCompilationFailed =>
+      'No se pudo compilar el sombreador. Es posible que este fractal no sea compatible con tu dispositivo.';
+
+  @override
+  String get shaderMissing =>
+      'No se encontró el archivo del sombreador. Vuelve a instalar la aplicación.';
+
+  @override
+  String get shaderMemory =>
+      'No hay suficiente memoria en la GPU. Prueba a cerrar otras aplicaciones.';
+
+  @override
+  String get shaderUnsupported =>
+      'La GPU no cumple los requisitos del sombreador de este fractal.';
+
+  @override
+  String get shaderCompilationTip =>
+      'Es posible que el sombreador de este fractal no sea compatible con tu GPU. Prueba con un fractal más sencillo.';
+
+  @override
+  String get shaderMissingTip =>
+      'Parece que falta el archivo del sombreador. Volver a instalar la aplicación podría resolver el problema.';
+
+  @override
+  String get shaderMemoryTip =>
+      'Cierra otras aplicaciones para liberar memoria de la GPU y vuelve a intentarlo.';
+
+  @override
+  String get shaderUnsupportedTip =>
+      'Es posible que la GPU del dispositivo no admita las funciones que requiere este fractal.';
+
+  @override
+  String get shaderRestartTip =>
+      'Si el problema persiste, reinicia la aplicación o el dispositivo.';
+
+  @override
+  String get errorShowDetails => 'Mostrar detalles';
+
+  @override
+  String get errorHideDetails => 'Ocultar detalles';
+
+  @override
+  String get errorStackTrace => 'Traza de la pila';
+
+  @override
+  String errorTruncatedTrace(String trace, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count líneas más',
+      one: '1 línea más',
+    );
+    return '$trace\n... y $_temp0';
+  }
+
+  @override
+  String get errorShaderRecovery =>
+      'No se pudo compilar o cargar el sombreador. Prueba con otro fractal o reinicia la aplicación.';
+
+  @override
+  String get errorNetworkTitle => 'Error de conexión';
+
+  @override
+  String get errorNetworkRecovery =>
+      'No se pudo conectar. Comprueba tu conexión a internet.';
+
+  @override
+  String get errorCriticalTitle => 'Algo salió mal';
+
+  @override
+  String get errorCriticalRecovery =>
+      'Se produjo un error inesperado. Reinicia la aplicación.';
+
+  @override
+  String get errorGenericTitle => 'Se produjo un error';
+
+  @override
+  String get errorGenericRecovery => 'Algo salió mal. Vuelve a intentarlo.';
+
+  @override
+  String get errorShaderPermanent => 'No se pudo cargar el sombreador';
+
+  @override
+  String get errorShaderIncompatible =>
+      'Este fractal no es compatible con tu dispositivo. Prueba con otro fractal.';
+
+  @override
+  String errorShaderAttempt(int attempt, int total) {
+    return 'No se pudo compilar el sombreador. Intento $attempt de $total.';
+  }
+
+  @override
+  String get errorSwitchFractal => 'Cambiar de fractal';
+
+  @override
+  String get shaderLabTitle => 'Laboratorio de sombreadores';
+
+  @override
+  String get shaderLabFailed => 'Error al cargar FragmentProgram';
+
+  @override
+  String get shaderLabLoading => 'FragmentProgram: cargando…';
+
+  @override
+  String get shaderLabLoaded => 'FragmentProgram: cargado';
+
+  @override
+  String get shaderLabRun => 'Ejecutar prueba';
+
+  @override
+  String get shaderLabRunning => 'En curso…';
+
+  @override
+  String get shaderLabSolid => '1) Color uniforme (Container)';
+
+  @override
+  String get shaderLabGradient => '2) LinearGradient integrado';
+
+  @override
+  String shaderLabRatio(String title, String ratio) {
+    return '$title  (proporción oscura: $ratio)';
+  }
+
+  @override
+  String get shaderLabLoadingShader => 'Cargando sombreador…';
+
+  @override
+  String viewerFourierHint(String action) {
+    return 'Muestra el fractal actual en los dominios espacial y de frecuencia. $action';
+  }
+
+  @override
+  String viewerZoomComparisonSpoken(String zoom, String comparison) {
+    return '$zoom $comparison';
+  }
+
+  @override
+  String tesseractRotationAndSlice(String rotation, String slice) {
+    return '$rotation $slice';
+  }
+
+  @override
+  String screenReaderSliderValue(String value, int percent) {
+    return '$value ($percent %)';
+  }
+
+  @override
+  String exportTooLarge(int width, int height, int limit) {
+    return 'La exportación es demasiado grande: $width×$height supera el límite de $limit píxeles. Elige un tamaño menor.';
+  }
+
+  @override
+  String mathConfigurationName(String name) {
+    return 'Configuración inicial: $name';
+  }
+
+  @override
+  String get performanceTitle => 'RENDIMIENTO';
+
+  @override
+  String get performanceShort => 'REND.';
+
+  @override
+  String get performanceUnavailable => 'No disponible';
+
+  @override
+  String get performanceBuild => 'CREACIÓN';
+
+  @override
+  String get performanceRaster => 'RÁSTER';
+
+  @override
+  String get performanceTotal => 'TOTAL';
+
+  @override
+  String get performanceLong => 'LARGOS';
+
+  @override
+  String get performanceMemory => 'MEMORIA';
+
+  @override
+  String get performanceExcellent => 'EXCELENTE';
+
+  @override
+  String get performanceGood => 'BUENO';
+
+  @override
+  String get performanceFair => 'REGULAR';
+
+  @override
+  String get performancePoor => 'BAJO';
+
+  @override
+  String performanceShaders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se detectaron $count compilaciones de sombreadores',
+      one: 'Se detectó 1 compilación de sombreador',
+    );
+    return '$_temp0';
+  }
 }

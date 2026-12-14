@@ -1,5 +1,7 @@
 import 'dart:ui';
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter_fractals/core/services/diagnostics/performance_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 
@@ -139,9 +141,9 @@ class _FullOverlay extends StatelessWidget {
                     ),
                   ),
                   const SizedBox(width: 6),
-                  const Text(
-                    'PERFORMANCE',
-                    style: TextStyle(
+                  Text(
+                    messagesOf(context).performanceTitle,
+                    style: const TextStyle(
                       color: Colors.white70,
                       fontSize: 10,
                       fontWeight: FontWeight.w600,
@@ -197,7 +199,7 @@ class _FpsDisplay extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final fpsColor = _getFpsColor(metrics.fps);
-    final rating = _getFpsRating(metrics.fps);
+    final rating = _getFpsRating(metrics.fps, messagesOf(context));
 
     return Row(
       crossAxisAlignment: CrossAxisAlignment.end,
@@ -339,8 +341,9 @@ class _StatsGrid extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = messagesOf(context);
     final memoryValue = metrics.memoryUsageMb == null
-        ? 'Unavailable'
+        ? l10n.performanceUnavailable
         : '${metrics.memoryUsageMb!.toStringAsFixed(1)} MB';
     return Column(
       children: [
@@ -348,13 +351,13 @@ class _StatsGrid extends StatelessWidget {
           children: [
             Expanded(
               child: _StatItem(
-                label: 'BUILD',
+                label: l10n.performanceBuild,
                 value: '${metrics.avgBuildTimeMs.toStringAsFixed(1)}ms',
               ),
             ),
             Expanded(
               child: _StatItem(
-                label: 'RASTER',
+                label: l10n.performanceRaster,
                 value: '${metrics.avgRasterTimeMs.toStringAsFixed(1)}ms',
               ),
             ),
@@ -365,7 +368,7 @@ class _StatsGrid extends StatelessWidget {
           children: [
             Expanded(
               child: _StatItem(
-                label: 'TOTAL',
+                label: l10n.performanceTotal,
                 value: '${metrics.avgFrameTimeMs.toStringAsFixed(1)}ms',
                 highlight: metrics.avgFrameTimeMs > 16.67,
               ),
@@ -384,14 +387,14 @@ class _StatsGrid extends StatelessWidget {
           children: [
             Expanded(
               child: _StatItem(
-                label: 'LONG',
+                label: l10n.performanceLong,
                 value: '${metrics.longFrames}',
                 highlight: metrics.longFrames > 0,
               ),
             ),
             Expanded(
               child: _StatItem(
-                label: 'MEMORY',
+                label: l10n.performanceMemory,
                 value: memoryValue,
               ),
             ),
@@ -476,7 +479,7 @@ class _ShaderWarning extends StatelessWidget {
           const SizedBox(width: 6),
           Expanded(
             child: Text(
-              '$count shader compilation${count > 1 ? 's' : ''} detected',
+              messagesOf(context).performanceShaders(count),
               style: const TextStyle(
                 color: Colors.purple,
                 fontSize: 10,
@@ -497,11 +500,11 @@ Color _getFpsColor(double fps) {
   return Colors.red;
 }
 
-String _getFpsRating(double fps) {
-  if (fps >= 58) return 'EXCELLENT';
-  if (fps >= 50) return 'GOOD';
-  if (fps >= 30) return 'FAIR';
-  return 'POOR';
+String _getFpsRating(double fps, AppLocalizations l10n) {
+  if (fps >= 58) return l10n.performanceExcellent;
+  if (fps >= 50) return l10n.performanceGood;
+  if (fps >= 30) return l10n.performanceFair;
+  return l10n.performancePoor;
 }
 
 /// A settings button to toggle the performance overlay.
@@ -545,7 +548,7 @@ class PerformanceToggleButton extends StatelessWidget {
             if (!compact) ...[
               const SizedBox(width: 6),
               Text(
-                'PERF',
+                messagesOf(context).performanceShort,
                 style: TextStyle(
                   color: isEnabled ? AppColors.primary : Colors.white70,
                   fontSize: 10,

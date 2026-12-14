@@ -869,7 +869,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   ) async {
     try {
       final snapshot = _seamlessSnapshot(
-        AppLocalizations.of(context)!,
         looper.controller,
         plan.module,
         plan.points.first,
@@ -1458,7 +1457,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         unawaited(_captureFourierFrame());
       });
       AccessibilityService.announce(
-        AppLocalizations.of(context)?.tooltipFourierOn ?? 'Fourier view on',
+        AppLocalizations.of(context)!.tooltipFourierOn,
       );
     } catch (error) {
       if (!mounted) return;
@@ -1468,8 +1467,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(
           content: Text(
-            AppLocalizations.of(context)?.fourierUnavailable ??
-                'Fourier analysis unavailable',
+            AppLocalizations.of(context)!.fourierUnavailable,
           ),
         ),
       );
@@ -1726,11 +1724,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     setState(() {
       _fullscreenUnobtrusive = !_fullscreenUnobtrusive;
     });
-    final l10n = AppLocalizations.of(context);
+    final l10n = AppLocalizations.of(context)!;
     AccessibilityService.announce(
       _fullscreenUnobtrusive
-          ? (l10n?.announceEnteredFullscreen ?? 'Entered fullscreen view')
-          : (l10n?.announceExitedFullscreen ?? 'Exited fullscreen view'),
+          ? l10n.announceEnteredFullscreen
+          : l10n.announceExitedFullscreen,
     );
     HapticService.light();
     _persistViewerSession();
@@ -1796,7 +1794,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     } catch (error) {
       if (!mounted || _leavingViewer) return null;
       ScaffoldMessenger.of(context).showSnackBar(appFeedbackSnackBar(
-        message: l10n.exportFailed(error.toString()),
+        message: l10n.exportFailed(_exportReason(error, l10n)),
         success: false,
       ));
     } finally {
@@ -2101,7 +2099,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
-          message: l10n.fractalReportFailed(error.toString()),
+          message: l10n.fractalReportFailed(_exportReason(error, l10n)),
           success: false,
         ),
       );
@@ -2133,7 +2131,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         labels[value] ??
             FractalParamOption(
               value: value,
-              label: (l10n) => '${l10n.paramColorScheme} $value',
+              label: (l10n) => l10n.viewerColorSchemeNumber(value),
             ),
     ];
   }

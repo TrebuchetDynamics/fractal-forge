@@ -82,7 +82,7 @@ class NumberWallRandomizationControls extends StatelessWidget {
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
       Text(l10n.numberWallUnsupportedTools),
       const SizedBox(height: 8),
-      Text('${l10n.numberWallSeed}: $seed'),
+      Text(l10n.numberWallSeedValue(seed)),
       Wrap(spacing: 8, children: [
         TextButton.icon(
             icon: const Icon(Icons.undo),

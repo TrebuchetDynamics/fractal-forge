@@ -262,7 +262,7 @@ class FractalMathSummary extends StatelessWidget {
         abbreviateFormula: !sourceFormula.startsWith('Unverified'),
         details: [
           Text(
-            '${l10n.mathStartingConfiguration}: ${module.displayName(l10n)}',
+            l10n.mathConfigurationName(module.displayName(l10n)),
             style: readableStyle,
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -285,7 +285,7 @@ class FractalMathSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${l10n.mathStartingConfiguration}: ${module.displayName(l10n)}',
+            l10n.mathConfigurationName(module.displayName(l10n)),
             style: style,
           ),
           const SizedBox(height: AppSpacing.xs),

@@ -3931,7 +3931,9 @@ void main() {
       final save = find.byKey(const ValueKey('viewerSaveShareButton'));
       await tester.tap(save);
       await tester.pumpAndSettle();
-      expect(find.text('Export failed: Bad state: picker unavailable'),
+      expect(
+          find.text(
+              'Export failed: Could not open the destination folder. Check access and try again.'),
           findsOneWidget);
       expect(find.byType(SnackBarAction), findsNothing);
       expect(tester.widget<AppToolButton>(save).onPressed, isNotNull);
@@ -5096,7 +5098,9 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(exportService.pickerCalls, attempt);
-        expect(find.textContaining('picker unavailable'), findsOneWidget);
+        expect(find.textContaining('Could not open the destination folder.'),
+            findsOneWidget);
+        expect(find.textContaining('picker unavailable'), findsNothing);
         // Let the failure message leave before the next attempt.
         await tester.pump(const Duration(seconds: 5));
         await tester.pumpAndSettle();

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/widgets/error_boundary.dart';
 import 'package:flutter_fractals/core/services/diagnostics/crash_reporter.dart';
 
 void main() {
+  final en = lookupAppLocalizations(const Locale('en'));
   setUpAll(() {
     // Initialize crash reporter for tests
     CrashReporter.install(maxEvents: 10);
@@ -47,7 +49,7 @@ void main() {
     test('shader config has correct values', () {
       const config = ErrorBoundaryConfig.shader;
 
-      expect(config.title, 'Shader Error');
+      expect(config.localizedTitle(en), 'Shader Error');
       expect(config.showRetry, isTrue);
       expect(config.severity, ErrorSeverity.error);
       expect(config.icon, Icons.memory_rounded);
@@ -56,7 +58,7 @@ void main() {
     test('network config has correct values', () {
       const config = ErrorBoundaryConfig.network;
 
-      expect(config.title, 'Connection Error');
+      expect(config.localizedTitle(en), 'Connection Error');
       expect(config.showRetry, isTrue);
       expect(config.showDetails, isFalse);
       expect(config.severity, ErrorSeverity.warning);
@@ -66,7 +68,7 @@ void main() {
     test('critical config has correct values', () {
       const config = ErrorBoundaryConfig.critical;
 
-      expect(config.title, 'Something Went Wrong');
+      expect(config.localizedTitle(en), 'Something Went Wrong');
       expect(config.showRetry, isFalse);
       expect(config.showDetails, isTrue);
       expect(config.severity, ErrorSeverity.critical);

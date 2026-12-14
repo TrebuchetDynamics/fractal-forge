@@ -7,7 +7,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/platform/haptic_service.dart';
 import 'package:flutter_fractals/core/widgets/animated_widgets.dart';
-import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter_fractals/shared/widgets/circular_tool_surface.dart';
 
 /// Circular tool input shared by viewer actions and sheet close buttons.
@@ -62,7 +62,7 @@ class _AppToolButtonState extends State<AppToolButton> {
     final reduceMotion = MediaQuery.of(context).disableAnimations ||
         (context.watch<AccessibilityService?>()?.reducedMotionEnabled ?? false);
     final disabled = widget.onPressed == null && widget.onLongPress == null;
-    final l10n = AppLocalizations.of(context);
+    final l10n = messagesOf(context);
     final touchHint = !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android ||
             defaultTargetPlatform == TargetPlatform.iOS);
@@ -70,10 +70,8 @@ class _AppToolButtonState extends State<AppToolButton> {
         (widget.onLongPress == null
             ? null
             : touchHint
-                ? l10n?.viewerSecondaryActionTouchHint ??
-                    'Long press opens the secondary action.'
-                : l10n?.viewerSecondaryActionHint ??
-                    'Long press or Shift+Enter opens the secondary action.');
+                ? l10n.viewerSecondaryActionTouchHint
+                : l10n.viewerSecondaryActionHint);
     final surface = CircularToolSurface(
       icon: widget.icon,
       selected: widget.isPrimary || widget.selected == true,

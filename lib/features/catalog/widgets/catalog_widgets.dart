@@ -1680,7 +1680,7 @@ class _PreviewThumbnailState extends State<_PreviewThumbnail>
                       child: Text(
                         gridBadge
                             ? l10n.catalogApproximatePreviewShort
-                            : 'Preview approximate',
+                            : l10n.catalogListPreviewApproximate,
                         textAlign: TextAlign.center,
                         style: gridBadge
                             ? _PreviewThumbnail._gridBadgeStyle

@@ -463,7 +463,7 @@ ViewerToolPresentation resolveViewerTool(
         effectName: l10n.fourierSettingsTitle,
         settingsLabel: l10n.viewerActionSettingsFourier,
         settingsCaption: tiny ? l10n.viewerActionSettingsFourierCompact : null,
-        hint: '${l10n.fourierOptionsDescription} $secondaryHint',
+        hint: l10n.viewerFourierHint(secondaryHint),
         selected: context.fourierEnabled,
         onPressed: gated(commands.motion.toggleFourier),
         onLongPress: gated(commands.motion.openFourierSettings),

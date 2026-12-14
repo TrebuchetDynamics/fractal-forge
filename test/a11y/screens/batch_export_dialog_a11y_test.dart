@@ -128,7 +128,8 @@ class _FakeBatchExportService implements BatchExportService {
     required String moduleId,
     required String moduleDisplayName,
     required Map<String, Object> Function() currentParameters,
-    required void Function(double overallProgress, String status)? onProgress,
+    required void Function(double overallProgress, BatchExportStatus status)?
+        onProgress,
     required void Function(BatchExportItemResult item)? onItemDone,
     required bool Function() isCancelled,
   }) async {
@@ -149,7 +150,8 @@ class _FakeBatchExportService implements BatchExportService {
         index: i,
       );
       items.add(item);
-      onProgress?.call((i + 1) / itemCount, 'Exporting ${i + 1}/$itemCount');
+      onProgress?.call((i + 1) / itemCount,
+          BatchExportingItem(i + 1, itemCount, item.preset.name));
       onItemDone?.call(item);
     }
     return BatchExportResult(
@@ -180,7 +182,8 @@ class _BlockingCancelledBatchExportService implements BatchExportService {
     required String moduleId,
     required String moduleDisplayName,
     required Map<String, Object> Function() currentParameters,
-    required void Function(double overallProgress, String status)? onProgress,
+    required void Function(double overallProgress, BatchExportStatus status)?
+        onProgress,
     required void Function(BatchExportItemResult item)? onItemDone,
     required bool Function() isCancelled,
   }) async {
@@ -311,7 +314,9 @@ void main() {
       deferred.releaseRestore.completeError(StateError('Restore failed'));
       await tester.pump();
       await tester.pump();
-      expect(find.textContaining('Restore failed'), findsOneWidget);
+      expect(find.textContaining('Could not restore the original view.'),
+          findsOneWidget);
+      expect(find.textContaining('Restore failed'), findsNothing);
       final popScope = find.byWidgetPredicate((widget) => widget is PopScope);
       expect(tester.widget<PopScope>(popScope).canPop, isTrue);
       expect(tester.takeException(), isNull);
@@ -379,7 +384,9 @@ void main() {
       await tester.tap(find.text('Open batch'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Export failed'), findsOneWidget);
-      expect(find.textContaining('Directory access denied'), findsOneWidget);
+      expect(find.textContaining('Check free space and write permissions'),
+          findsOneWidget);
+      expect(find.textContaining('Directory access denied'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();

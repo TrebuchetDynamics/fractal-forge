@@ -110,7 +110,7 @@ abstract class AppLocalizations {
   /// **'This inspired orbit requires the shader renderer. CPU viewing is not supported; no substitute image is shown.'**
   String get milnorGpuOnly;
 
-  /// No description provided for @appTitle.
+  /// Product name. Keep Fractal Forge unchanged.
   ///
   /// In en, this message translates to:
   /// **'Fractal Forge'**
@@ -161,7 +161,7 @@ abstract class AppLocalizations {
   /// No description provided for @gaussianReady.
   ///
   /// In en, this message translates to:
-  /// **'Ready: {count} exact primes'**
+  /// **'Ready: {count, plural, one{1 exact prime} other{{count} exact primes}}'**
   String gaussianReady(int count);
 
   /// No description provided for @gaussianError.
@@ -251,13 +251,13 @@ abstract class AppLocalizations {
   /// No description provided for @gaussianPathState.
   ///
   /// In en, this message translates to:
-  /// **'Path: {steps} steps · component: {size} primes{truncated}'**
+  /// **'Path: {steps, plural, one{1 step} other{{steps} steps}} · component: {size, plural, one{1 prime} other{{size} primes}}{truncated}'**
   String gaussianPathState(int steps, int size, String truncated);
 
   /// No description provided for @gaussianRoot.
   ///
   /// In en, this message translates to:
-  /// **'Start: ({a}, {b}) · {steps} steps'**
+  /// **'Start: ({a}, {b}) · {steps, plural, one{1 step} other{{steps} steps}}'**
   String gaussianRoot(int a, int b, int steps);
 
   /// No description provided for @gaussianCandidate.
@@ -329,7 +329,7 @@ abstract class AppLocalizations {
   /// No description provided for @quaternionWalkState.
   ///
   /// In en, this message translates to:
-  /// **'Walk: {steps} steps · component {size} · fixed d={slice} only · {boundary}'**
+  /// **'Walk: {steps, plural, one{1 step} other{{steps} steps}} · component {size} · fixed d={slice} only · {boundary}'**
   String quaternionWalkState(int steps, int size, int slice, String boundary);
 
   /// No description provided for @quaternionBoundaryMayContinue.
@@ -638,7 +638,7 @@ abstract class AppLocalizations {
   /// **'Controls'**
   String get controlsTitle;
 
-  /// No description provided for @presetsTitle.
+  /// Saved parameter configurations, not factory defaults only.
   ///
   /// In en, this message translates to:
   /// **'Presets'**
@@ -794,11 +794,11 @@ abstract class AppLocalizations {
   /// **'Enter a preset name.'**
   String get presetNameRequired;
 
-  /// No description provided for @presetSaveFailed.
+  /// The error is a localized reason or recovery instruction, never an exception.
   ///
   /// In en, this message translates to:
   /// **'Couldn’t save preset: {error}'**
-  String presetSaveFailed(Object error);
+  String presetSaveFailed(String error);
 
   /// No description provided for @sectionActions.
   ///
@@ -890,7 +890,7 @@ abstract class AppLocalizations {
   /// **'Double'**
   String get kaleidoscopeMirrorDouble;
 
-  /// No description provided for @kaleidoscopeMirrorTriple.
+  /// A kaleidoscope mirror mode using three reflections.
   ///
   /// In en, this message translates to:
   /// **'Triple'**
@@ -914,7 +914,7 @@ abstract class AppLocalizations {
   /// **'Quick Presets'**
   String get exportQuickPresets;
 
-  /// No description provided for @exportPresetSocial.
+  /// Image dimensions optimized for social networks.
   ///
   /// In en, this message translates to:
   /// **'Social'**
@@ -926,7 +926,7 @@ abstract class AppLocalizations {
   /// **'High Quality'**
   String get exportPresetHighQuality;
 
-  /// No description provided for @exportPresetWeb.
+  /// Small image for use on the web.
   ///
   /// In en, this message translates to:
   /// **'Web'**
@@ -1088,7 +1088,7 @@ abstract class AppLocalizations {
   /// **'Export Now'**
   String get exportNow;
 
-  /// No description provided for @exportPng.
+  /// Image file format. Keep the format name unchanged.
   ///
   /// In en, this message translates to:
   /// **'PNG'**
@@ -1100,11 +1100,11 @@ abstract class AppLocalizations {
   /// **'Transparent PNG'**
   String get exportTransparentPng;
 
-  /// No description provided for @exportFailed.
+  /// The error is a localized reason or recovery instruction, never an exception.
   ///
   /// In en, this message translates to:
   /// **'Export failed: {error}'**
-  String exportFailed(Object error);
+  String exportFailed(String error);
 
   /// No description provided for @exportSaved.
   ///
@@ -1130,7 +1130,7 @@ abstract class AppLocalizations {
   /// **'Exporting...'**
   String get exporting;
 
-  /// No description provided for @actionRetry.
+  /// Retry the failed operation, including startup.
   ///
   /// In en, this message translates to:
   /// **'Retry'**
@@ -1154,13 +1154,13 @@ abstract class AppLocalizations {
   /// **'Loading shaders...'**
   String get loadingShaders;
 
-  /// No description provided for @moduleMandelbrot.
+  /// Name of a fractal. Preserve the proper name.
   ///
   /// In en, this message translates to:
   /// **'Mandelbrot'**
   String get moduleMandelbrot;
 
-  /// No description provided for @moduleJulia.
+  /// Name of a fractal. Preserve the proper name.
   ///
   /// In en, this message translates to:
   /// **'Julia'**
@@ -1196,7 +1196,7 @@ abstract class AppLocalizations {
   /// **'Phoenix'**
   String get modulePhoenix;
 
-  /// No description provided for @moduleMandelbulb.
+  /// Name of a fractal. Preserve the proper name.
   ///
   /// In en, this message translates to:
   /// **'Mandelbulb'**
@@ -1454,19 +1454,19 @@ abstract class AppLocalizations {
   /// **'Rook'**
   String get numberWallRook;
 
-  /// No description provided for @numberWallThueMorse.
+  /// Mathematical sequence named after its authors.
   ///
   /// In en, this message translates to:
   /// **'Thue–Morse'**
   String get numberWallThueMorse;
 
-  /// No description provided for @numberWallRudinShapiro.
+  /// Mathematical sequence named after its authors.
   ///
   /// In en, this message translates to:
   /// **'Rudin–Shapiro'**
   String get numberWallRudinShapiro;
 
-  /// No description provided for @numberWallFibonacci.
+  /// Mathematical sequence named after its authors.
   ///
   /// In en, this message translates to:
   /// **'Fibonacci'**
@@ -1478,13 +1478,13 @@ abstract class AppLocalizations {
   /// **'Squares'**
   String get numberWallSquares;
 
-  /// No description provided for @dimension2d.
+  /// Compact abbreviation for spatial dimension.
   ///
   /// In en, this message translates to:
   /// **'2D'**
   String get dimension2d;
 
-  /// No description provided for @dimension3d.
+  /// Compact abbreviation for spatial dimension.
   ///
   /// In en, this message translates to:
   /// **'3D'**
@@ -1684,13 +1684,13 @@ abstract class AppLocalizations {
   /// **'Fractal Type'**
   String get paramFractalType;
 
-  /// No description provided for @paramJuliaCReal.
+  /// Real part of the complex constant C in the Julia formula.
   ///
   /// In en, this message translates to:
   /// **'Julia C (Real)'**
   String get paramJuliaCReal;
 
-  /// No description provided for @paramJuliaCImag.
+  /// Imaginary part of the complex constant C in the Julia formula.
   ///
   /// In en, this message translates to:
   /// **'Julia C (Imag)'**
@@ -1732,13 +1732,13 @@ abstract class AppLocalizations {
   /// **'Transparent Background'**
   String get paramTransparentBg;
 
-  /// No description provided for @fractalSection2d.
+  /// Compact abbreviation for spatial dimension.
   ///
   /// In en, this message translates to:
   /// **'2D'**
   String get fractalSection2d;
 
-  /// No description provided for @fractalSection3d.
+  /// Compact abbreviation for spatial dimension.
   ///
   /// In en, this message translates to:
   /// **'3D'**
@@ -1780,25 +1780,25 @@ abstract class AppLocalizations {
   /// **'Phoenix'**
   String get colorPhoenix;
 
-  /// No description provided for @fractalTypeMandelbulb.
+  /// Name of a fractal. Preserve the proper name.
   ///
   /// In en, this message translates to:
   /// **'Mandelbulb'**
   String get fractalTypeMandelbulb;
 
-  /// No description provided for @fractalTypeMandelbox.
+  /// Name of a fractal. Preserve the proper name.
   ///
   /// In en, this message translates to:
   /// **'Mandelbox'**
   String get fractalTypeMandelbox;
 
-  /// No description provided for @fractalTypeJulia.
+  /// Name of a fractal. Preserve the proper name.
   ///
   /// In en, this message translates to:
   /// **'Julia'**
   String get fractalTypeJulia;
 
-  /// No description provided for @fractalTypeSierpinski.
+  /// Name of a fractal. Preserve the proper name.
   ///
   /// In en, this message translates to:
   /// **'Sierpinski'**
@@ -2416,11 +2416,11 @@ abstract class AppLocalizations {
   /// **'The copy was saved in the app folder only.'**
   String get wallpaperCopySavedAppFolderOnly;
 
-  /// No description provided for @wallpaperFailedWithError.
+  /// The error is a localized recovery instruction.
   ///
   /// In en, this message translates to:
   /// **'Couldn’t apply wallpaper: {error}'**
-  String wallpaperFailedWithError(Object error);
+  String wallpaperFailedWithError(String error);
 
   /// No description provided for @presetDefault.
   ///
@@ -2818,7 +2818,7 @@ abstract class AppLocalizations {
   /// **'Parameters randomized'**
   String get announceParamsRandomized;
 
-  /// No description provided for @semanticSplashScreen.
+  /// Screen reader heading on first launch. Fractal Forge is the app name.
   ///
   /// In en, this message translates to:
   /// **'Fractal Forge splash screen'**
@@ -2878,7 +2878,7 @@ abstract class AppLocalizations {
   /// **'Share link'**
   String get shareViewLinkShare;
 
-  /// No description provided for @shareViewLinkFailed.
+  /// The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.
   ///
   /// In en, this message translates to:
   /// **'{action} failed: {error}'**
@@ -3064,7 +3064,7 @@ abstract class AppLocalizations {
   /// **'End Value'**
   String get videoSweepEnd;
 
-  /// No description provided for @videoPingPong.
+  /// Playback alternates between forward and reverse.
   ///
   /// In en, this message translates to:
   /// **'Ping-Pong'**
@@ -3166,11 +3166,11 @@ abstract class AppLocalizations {
   /// **'Video exported successfully'**
   String get videoExportComplete;
 
-  /// No description provided for @videoExportFailed.
+  /// The error is a localized reason or recovery instruction, never an exception.
   ///
   /// In en, this message translates to:
   /// **'Video export failed: {error}'**
-  String videoExportFailed(Object error);
+  String videoExportFailed(String error);
 
   /// No description provided for @tooltipExportVideo.
   ///
@@ -3811,8 +3811,8 @@ abstract class AppLocalizations {
   /// No description provided for @looperReadyStatus.
   ///
   /// In en, this message translates to:
-  /// **'{count} keyframes ready. Preview the loop or export it.'**
-  String looperReadyStatus(Object count);
+  /// **'{count, plural, one{1 keyframe ready} other{{count} keyframes ready}}. Preview the loop or export it.'**
+  String looperReadyStatus(int count);
 
   /// No description provided for @looperSetA.
   ///
@@ -3922,11 +3922,11 @@ abstract class AppLocalizations {
   /// **'Looper GIF exported'**
   String get looperExportSuccess;
 
-  /// No description provided for @looperExportFailed.
+  /// The error is a localized reason or recovery instruction, never an exception.
   ///
   /// In en, this message translates to:
   /// **'Looper GIF export failed: {error}'**
-  String looperExportFailed(Object error);
+  String looperExportFailed(String error);
 
   /// No description provided for @looperExportSavedShareFailed.
   ///
@@ -3955,8 +3955,8 @@ abstract class AppLocalizations {
   /// No description provided for @logExportTitle.
   ///
   /// In en, this message translates to:
-  /// **'Export Log ({count} entries)'**
-  String logExportTitle(Object count);
+  /// **'Export Log ({count, plural, one{1 entry} other{{count} entries}})'**
+  String logExportTitle(int count);
 
   /// No description provided for @logCopyText.
   ///
@@ -3982,11 +3982,11 @@ abstract class AppLocalizations {
   /// **'Log copied to clipboard'**
   String get logCopied;
 
-  /// No description provided for @logShareFailed.
+  /// The error is a localized reason or recovery instruction, never an exception.
   ///
   /// In en, this message translates to:
   /// **'Share failed: {error}'**
-  String logShareFailed(Object error);
+  String logShareFailed(String error);
 
   /// No description provided for @logFilterTooltip.
   ///
@@ -4018,7 +4018,7 @@ abstract class AppLocalizations {
   /// **'Warn+'**
   String get logFilterWarn;
 
-  /// No description provided for @logFilterError.
+  /// Minimum diagnostic severity, not an error notification.
   ///
   /// In en, this message translates to:
   /// **'Error'**
@@ -4054,7 +4054,7 @@ abstract class AppLocalizations {
   /// **'Customization enabled — full export controls visible.'**
   String get exportCustomizeModeHint;
 
-  /// No description provided for @exportButtonSimple.
+  /// The basic export mode, in contrast to advanced options.
   ///
   /// In en, this message translates to:
   /// **'Simple'**
@@ -4066,19 +4066,19 @@ abstract class AppLocalizations {
   /// **'Customize'**
   String get exportButtonCustomize;
 
-  /// No description provided for @exportFormatPng.
+  /// Image file format. Keep the format name unchanged.
   ///
   /// In en, this message translates to:
   /// **'PNG'**
   String get exportFormatPng;
 
-  /// No description provided for @exportFormatJpg.
+  /// Image file format. Keep the format name unchanged.
   ///
   /// In en, this message translates to:
   /// **'JPG'**
   String get exportFormatJpg;
 
-  /// No description provided for @exportFormatWebp.
+  /// Image file format. Keep the format name unchanged.
   ///
   /// In en, this message translates to:
   /// **'WebP'**
@@ -4156,7 +4156,7 @@ abstract class AppLocalizations {
   /// **'Alphabetical A-Z'**
   String get catalogSortAlphabetical;
 
-  /// No description provided for @catalogSortAlphabeticalShort.
+  /// Compact indicator for ascending alphabetical order.
   ///
   /// In en, this message translates to:
   /// **'A-Z'**
@@ -4639,13 +4639,13 @@ abstract class AppLocalizations {
   /// No description provided for @settingsExplorationReminderMinutes.
   ///
   /// In en, this message translates to:
-  /// **'{minutes} minutes'**
+  /// **'{minutes, plural, one{1 minute} other{{minutes} minutes}}'**
   String settingsExplorationReminderMinutes(int minutes);
 
   /// No description provided for @viewerExplorationReminder.
   ///
   /// In en, this message translates to:
-  /// **'You have been exploring for {minutes} minutes.'**
+  /// **'You have been exploring for {minutes, plural, one{1 minute} other{{minutes} minutes}}.'**
   String viewerExplorationReminder(int minutes);
 
   /// No description provided for @settingsAbout.
@@ -4702,43 +4702,43 @@ abstract class AppLocalizations {
   /// **'Screen'**
   String get exportResolutionScreen;
 
-  /// No description provided for @exportResolutionHd.
+  /// Export size in pixels, width × height. Preserve brand names and dimensions.
   ///
   /// In en, this message translates to:
   /// **'HD (1280×720)'**
   String get exportResolutionHd;
 
-  /// No description provided for @exportResolutionFullHd.
+  /// Export size in pixels, width × height. Preserve brand names and dimensions.
   ///
   /// In en, this message translates to:
   /// **'Full HD (1920×1080)'**
   String get exportResolutionFullHd;
 
-  /// No description provided for @exportResolutionQuadHd.
+  /// Export size in pixels, width × height. Preserve brand names and dimensions.
   ///
   /// In en, this message translates to:
   /// **'2K (2560×1440)'**
   String get exportResolutionQuadHd;
 
-  /// No description provided for @exportResolution4k.
+  /// Export size in pixels, width × height. Preserve brand names and dimensions.
   ///
   /// In en, this message translates to:
   /// **'4K (3840×2160)'**
   String get exportResolution4k;
 
-  /// No description provided for @exportResolutionInstagram.
+  /// Export size in pixels, width × height. Preserve brand names and dimensions.
   ///
   /// In en, this message translates to:
   /// **'Instagram (1080×1080)'**
   String get exportResolutionInstagram;
 
-  /// No description provided for @exportResolutionInstagramStory.
+  /// Export size in pixels, width × height. Preserve brand names and dimensions.
   ///
   /// In en, this message translates to:
   /// **'Instagram Story (1080×1920)'**
   String get exportResolutionInstagramStory;
 
-  /// No description provided for @exportResolutionTwitter.
+  /// Export size in pixels, width × height. Preserve brand names and dimensions.
   ///
   /// In en, this message translates to:
   /// **'Twitter (2400×1350)'**
@@ -4852,11 +4852,11 @@ abstract class AppLocalizations {
   /// **'Saved report: {path}'**
   String fractalReportSaved(Object path);
 
-  /// No description provided for @fractalReportFailed.
+  /// The error is a localized reason or recovery instruction, never an exception.
   ///
   /// In en, this message translates to:
   /// **'Report failed: {error}'**
-  String fractalReportFailed(Object error);
+  String fractalReportFailed(String error);
 
   /// No description provided for @reportDialogTitle.
   ///
@@ -5272,7 +5272,7 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get viewerEditCompact;
 
-  /// No description provided for @viewerColorCompact.
+  /// Short toolbar label for the color tool.
   ///
   /// In en, this message translates to:
   /// **'Color'**
@@ -5434,7 +5434,7 @@ abstract class AppLocalizations {
   /// **'Random choices'**
   String get viewerActionSettingsRandomCompact;
 
-  /// No description provided for @viewerActionSettingsFourierCompactTitle.
+  /// Fourier is a surname; compact heading for spectrum options.
   ///
   /// In en, this message translates to:
   /// **'Fourier'**
@@ -5506,7 +5506,7 @@ abstract class AppLocalizations {
   /// **'Violet'**
   String get paletteHueViolet;
 
-  /// No description provided for @paletteHueMagenta.
+  /// Name of a hue in the color palette.
   ///
   /// In en, this message translates to:
   /// **'Magenta'**
@@ -5877,6 +5877,693 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Could not load the measurement. Close Measure and reopen it to try again, or reload the app if the problem persists.'**
   String get coastlineUnavailable;
+
+  /// Shown while preferences and services load before Home.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading...'**
+  String get startupLoading;
+
+  /// No description provided for @startupFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Startup failed'**
+  String get startupFailed;
+
+  /// Keep the launch flag SAFE_MODE=1 exactly as written.
+  ///
+  /// In en, this message translates to:
+  /// **'The app could not finish loading. Try again, or launch with SAFE_MODE=1 for diagnostics.'**
+  String get startupRecovery;
+
+  /// Screen reader confirmation for the random fractal button, not random parameter changes.
+  ///
+  /// In en, this message translates to:
+  /// **'Random fractal selected'**
+  String get announceRandomFractal;
+
+  /// No description provided for @safeModeBanner.
+  ///
+  /// In en, this message translates to:
+  /// **'SAFE MODE: Shader rendering disabled for device crash triage.'**
+  String get safeModeBanner;
+
+  /// Short label on a lower quality thumbnail in the list.
+  ///
+  /// In en, this message translates to:
+  /// **'Preview approximate'**
+  String get catalogListPreviewApproximate;
+
+  /// Open a cross section of quaternion points, not a section of the menu.
+  ///
+  /// In en, this message translates to:
+  /// **'Quaternion slice'**
+  String get gaussianQuaternionSlice;
+
+  /// Squared length of one step on the Gaussian prime map.
+  ///
+  /// In en, this message translates to:
+  /// **'Maximum squared step: {limit}'**
+  String gaussianStepValue(int limit);
+
+  /// Seed integer used to reproduce a random sequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Random seed: {seed}'**
+  String numberWallSeedValue(int seed);
+
+  /// Position in the animation as a whole percentage.
+  ///
+  /// In en, this message translates to:
+  /// **'Time: {percent}%'**
+  String epicyclesTimeValue(int percent);
+
+  /// Numeric index of an unnamed color scheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Scheme {index}'**
+  String viewerColorSchemeNumber(int index);
+
+  /// Crossfade value including the percent sign.
+  ///
+  /// In en, this message translates to:
+  /// **'Seam crossfade · {percent}'**
+  String looperCrossfadeLabel(String percent);
+
+  /// Spoken export setting name followed by file format and pixel dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} export preset, {details}'**
+  String exportPresetLabel(String name, String details);
+
+  /// Spoken selected export setting name followed by file format and pixel dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} export preset, {details}, selected'**
+  String exportPresetSelected(String name, String details);
+
+  /// File format and resolution in pixels, displayed on an export option.
+  ///
+  /// In en, this message translates to:
+  /// **'{format} • {resolution}'**
+  String exportPlan(String format, String resolution);
+
+  /// File format and localized explanation of PNG fallback.
+  ///
+  /// In en, this message translates to:
+  /// **'{format} ({fallback})'**
+  String exportFormatWithFallback(String format, String fallback);
+
+  /// Image dimensions in pixels, format name and file size including unit (B, KB or MB).
+  ///
+  /// In en, this message translates to:
+  /// **'{resolution} • {format} • {size}'**
+  String exportFileDetail(String resolution, String format, String size);
+
+  /// No description provided for @exportVideoDefaults.
+  ///
+  /// In en, this message translates to:
+  /// **'Video export UI is scaffolded. Tap Export to run with default options.'**
+  String get exportVideoDefaults;
+
+  /// Name of the selected fractal. Fractal Forge is the product name.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} in Fractal Forge.'**
+  String shareFractalCaption(String name);
+
+  /// Keep the product name Flutter Fractal Forge.
+  ///
+  /// In en, this message translates to:
+  /// **'Flutter Fractal Forge diagnostic log'**
+  String get shareDiagnosticLog;
+
+  /// Recovery advice used as the reason in a failed operation message when the cause is unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again.'**
+  String get failureRetry;
+
+  /// No description provided for @failureStorage.
+  ///
+  /// In en, this message translates to:
+  /// **'Check free space and write permissions, then try again.'**
+  String get failureStorage;
+
+  /// No description provided for @failureDirectory.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open the destination folder. Check access and try again.'**
+  String get failureDirectory;
+
+  /// No description provided for @failureUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'This operation is unavailable on this platform.'**
+  String get failureUnsupported;
+
+  /// No description provided for @failureSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a smaller image size and try again.'**
+  String get failureSize;
+
+  /// No description provided for @failureBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait for the current export to finish and try again.'**
+  String get failureBusy;
+
+  /// No description provided for @batchRestoreFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not restore the original view. Reopen the fractal.'**
+  String get batchRestoreFailed;
+
+  /// One-based index and total number of presets; name may be user text.
+  ///
+  /// In en, this message translates to:
+  /// **'Exporting {index}/{total}: {name}'**
+  String batchExportItem(int index, int total, String name);
+
+  /// A sheet of exported image thumbnails.
+  ///
+  /// In en, this message translates to:
+  /// **'Building contact sheet…'**
+  String get batchBuildingSheet;
+
+  /// Completed and planned item counts at cancellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled after {count}/{total}'**
+  String batchCancelledAfter(int count, int total);
+
+  /// The local folder path is user data.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved to: {path}'**
+  String batchExportLocation(String path);
+
+  /// Path of the file showing all exported thumbnails.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact sheet: {path}'**
+  String batchSheetLocation(String path);
+
+  /// Batch outcome and a warning about images not copied to the gallery.
+  ///
+  /// In en, this message translates to:
+  /// **'{status}. {warning}'**
+  String batchGalleryStatus(String status, String warning);
+
+  /// Wallpaper outcome and a warning that a copy is only in the app folder.
+  ///
+  /// In en, this message translates to:
+  /// **'{status}. {warning}'**
+  String wallpaperCopyStatus(String status, String warning);
+
+  /// One-based position of a parser error in the entered formula. Keep FRM.
+  ///
+  /// In en, this message translates to:
+  /// **'Expected valid FRM syntax at character {position}. Check the example below.'**
+  String frmSyntaxError(int position);
+
+  /// Variable name typed into the formula editor; do not translate the name.
+  ///
+  /// In en, this message translates to:
+  /// **'Unknown var: {name}'**
+  String frmUnknownVariable(String name);
+
+  /// No description provided for @frmEvaluationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not evaluate the formula. Check the variables and operations.'**
+  String get frmEvaluationFailed;
+
+  /// The CPU fallback renderer is active.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable renderer active'**
+  String get cpuFallbackTitle;
+
+  /// No description provided for @cpuRenderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU rendering failed. Try another fractal.'**
+  String get cpuRenderFailed;
+
+  /// No description provided for @cpuHighResolution.
+  ///
+  /// In en, this message translates to:
+  /// **'High Res ✦'**
+  String get cpuHighResolution;
+
+  /// No description provided for @rendererHighPrecision.
+  ///
+  /// In en, this message translates to:
+  /// **'High precision (CPU)'**
+  String get rendererHighPrecision;
+
+  /// RK4 is the Runge–Kutta method; retain the abbreviation.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite RK4 trajectory'**
+  String get rendererFiniteTrajectory;
+
+  /// No description provided for @rendererPrecisionPending.
+  ///
+  /// In en, this message translates to:
+  /// **'Precision pending'**
+  String get rendererPrecisionPending;
+
+  /// No description provided for @rendererDeepPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep GPU preview'**
+  String get rendererDeepPreview;
+
+  /// No description provided for @rendererCpuPrecision.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU Precision'**
+  String get rendererCpuPrecision;
+
+  /// The image before the Fourier transform.
+  ///
+  /// In en, this message translates to:
+  /// **'Spatial view'**
+  String get fourierSpatialView;
+
+  /// Magnitude spectrum, not a physical size. Fourier is a surname.
+  ///
+  /// In en, this message translates to:
+  /// **'Fourier magnitude'**
+  String get fourierMagnitude;
+
+  /// Localized orientation and axis angle in whole degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Dominant Fourier-energy axis: {orientation} at {degrees, plural, one{1 degree} other{{degrees} degrees}}.'**
+  String fourierAxis(String orientation, int degrees);
+
+  /// Spoken spectrum. Low, mid and high are percentages. Axis is a localized sentence. Remaining statistics are dimensionless decimal values.
+  ///
+  /// In en, this message translates to:
+  /// **'Fourier spectrum. Low-frequency power {low} percent, mid-frequency power {mid} percent, high-frequency power {high} percent. {axis} Spectral entropy {entropy}, spectral flatness {flatness}, anisotropy {anisotropy}, spectral flux {flux}. Finite numerical base-field analysis of the current viewport.'**
+  String fourierSummary(
+    int low,
+    int mid,
+    int high,
+    String axis,
+    String entropy,
+    String flatness,
+    String anisotropy,
+    String flux,
+  );
+
+  /// Summary describes the retained spectrum, not a new sample.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectrum unavailable for the current frame. Showing the last available result. {summary}'**
+  String fourierRetainedSummary(String summary);
+
+  /// Number of recursive subdivisions.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursion depth: {depth}'**
+  String uncertaintyDepthValue(int depth);
+
+  /// Grid side length measured in cells.
+  ///
+  /// In en, this message translates to:
+  /// **'Base 3 grid: {side} × {side}'**
+  String uncertaintyGridValue(int side);
+
+  /// Spoken mask name and counts on the finite grid.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}, {occupied, plural, one{1 occupied cell} other{{occupied} occupied cells}}, {total, plural, one{1 total cell} other{{total} total cells}}'**
+  String uncertaintyMaskValue(String name, int occupied, int total);
+
+  /// Estimated norm, a dimensionless decimal.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated restricted Fourier norm: {value}'**
+  String uncertaintyNormValue(String value);
+
+  /// Percentage with one decimal place.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated maximum retained energy: {value}%'**
+  String uncertaintyEnergyValue(String value);
+
+  /// Percentage with one decimal place.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated minimum leakage: {value}%'**
+  String uncertaintyLeakageValue(String value);
+
+  /// Numeric upper bound; preserve both surnames.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilbert–Schmidt bound: {value}'**
+  String uncertaintyBoundValue(String value);
+
+  /// Residual in scientific notation, iteration count and convergence status.
+  ///
+  /// In en, this message translates to:
+  /// **'Convergence residual: {value}, after {iterations, plural, one{1 iteration} other{{iterations} iterations}} ({status})'**
+  String uncertaintyResidualValue(String value, int iterations, String status);
+
+  /// GPU program used to render the fractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Shader Error'**
+  String get shaderErrorTitle;
+
+  /// Current shader load attempt and retry limit.
+  ///
+  /// In en, this message translates to:
+  /// **'Attempt {attempt}/{total}'**
+  String shaderAttempt(int attempt, int total);
+
+  /// No description provided for @shaderCompilationFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Shader compilation failed. This fractal may not be compatible with your device.'**
+  String get shaderCompilationFailed;
+
+  /// No description provided for @shaderMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'Shader file not found. Please reinstall the app.'**
+  String get shaderMissing;
+
+  /// No description provided for @shaderMemory.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough GPU memory. Try closing other apps.'**
+  String get shaderMemory;
+
+  /// No description provided for @shaderUnsupported.
+  ///
+  /// In en, this message translates to:
+  /// **'Your GPU does not support this fractal\'s shader requirements.'**
+  String get shaderUnsupported;
+
+  /// No description provided for @shaderCompilationTip.
+  ///
+  /// In en, this message translates to:
+  /// **'This fractal\'s shader may not be compatible with your GPU. Try a simpler fractal type.'**
+  String get shaderCompilationTip;
+
+  /// No description provided for @shaderMissingTip.
+  ///
+  /// In en, this message translates to:
+  /// **'The shader file appears to be missing. Reinstalling the app may fix this issue.'**
+  String get shaderMissingTip;
+
+  /// No description provided for @shaderMemoryTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Close other apps to free up GPU memory, then try again.'**
+  String get shaderMemoryTip;
+
+  /// No description provided for @shaderUnsupportedTip.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device\'s GPU may not support the features required by this fractal.'**
+  String get shaderUnsupportedTip;
+
+  /// No description provided for @shaderRestartTip.
+  ///
+  /// In en, this message translates to:
+  /// **'If this problem persists, try restarting the app or your device.'**
+  String get shaderRestartTip;
+
+  /// No description provided for @errorShowDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Details'**
+  String get errorShowDetails;
+
+  /// No description provided for @errorHideDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Hide Details'**
+  String get errorHideDetails;
+
+  /// Diagnostic call stack, not a drawing trace.
+  ///
+  /// In en, this message translates to:
+  /// **'Stack Trace'**
+  String get errorStackTrace;
+
+  /// First lines of a diagnostic stack trace and number of omitted lines.
+  ///
+  /// In en, this message translates to:
+  /// **'{trace}\n... and {count, plural, one{1 more line} other{{count} more lines}}'**
+  String errorTruncatedTrace(String trace, int count);
+
+  /// No description provided for @errorShaderRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to compile or load the shader. Try a different fractal or restart the app.'**
+  String get errorShaderRecovery;
+
+  /// No description provided for @errorNetworkTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Connection Error'**
+  String get errorNetworkTitle;
+
+  /// No description provided for @errorNetworkRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Unable to connect. Check your internet connection.'**
+  String get errorNetworkRecovery;
+
+  /// No description provided for @errorCriticalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Something Went Wrong'**
+  String get errorCriticalTitle;
+
+  /// No description provided for @errorCriticalRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'An unexpected error occurred. Please restart the app.'**
+  String get errorCriticalRecovery;
+
+  /// No description provided for @errorGenericTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'An Error Occurred'**
+  String get errorGenericTitle;
+
+  /// No description provided for @errorGenericRecovery.
+  ///
+  /// In en, this message translates to:
+  /// **'Something went wrong. Please try again.'**
+  String get errorGenericRecovery;
+
+  /// No description provided for @errorShaderPermanent.
+  ///
+  /// In en, this message translates to:
+  /// **'Shader Failed to Load'**
+  String get errorShaderPermanent;
+
+  /// No description provided for @errorShaderIncompatible.
+  ///
+  /// In en, this message translates to:
+  /// **'This fractal is not compatible with your device. Try a different fractal.'**
+  String get errorShaderIncompatible;
+
+  /// Current attempt number and total allowed attempts.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed to compile the shader. Attempt {attempt} of {total}.'**
+  String errorShaderAttempt(int attempt, int total);
+
+  /// No description provided for @errorSwitchFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Switch Fractal'**
+  String get errorSwitchFractal;
+
+  /// No description provided for @shaderLabTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shader Lab'**
+  String get shaderLabTitle;
+
+  /// Keep the Flutter class name FragmentProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'FragmentProgram load error'**
+  String get shaderLabFailed;
+
+  /// Keep the Flutter class name FragmentProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'FragmentProgram: loading…'**
+  String get shaderLabLoading;
+
+  /// Keep the Flutter class name FragmentProgram.
+  ///
+  /// In en, this message translates to:
+  /// **'FragmentProgram: loaded'**
+  String get shaderLabLoaded;
+
+  /// No description provided for @shaderLabRun.
+  ///
+  /// In en, this message translates to:
+  /// **'Run test'**
+  String get shaderLabRun;
+
+  /// No description provided for @shaderLabRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Running…'**
+  String get shaderLabRunning;
+
+  /// Container is a Flutter class.
+  ///
+  /// In en, this message translates to:
+  /// **'1) Solid color (Container)'**
+  String get shaderLabSolid;
+
+  /// LinearGradient is a Flutter class.
+  ///
+  /// In en, this message translates to:
+  /// **'2) Built-in LinearGradient'**
+  String get shaderLabGradient;
+
+  /// Shader test title and proportion of dark pixels or a dash.
+  ///
+  /// In en, this message translates to:
+  /// **'{title}  (darkRatio: {ratio})'**
+  String shaderLabRatio(String title, String ratio);
+
+  /// No description provided for @shaderLabLoadingShader.
+  ///
+  /// In en, this message translates to:
+  /// **'Loading shader…'**
+  String get shaderLabLoadingShader;
+
+  /// Screen reader hint followed by the platform-specific action for opening settings.
+  ///
+  /// In en, this message translates to:
+  /// **'View the current fractal in spatial and frequency domains. {action}'**
+  String viewerFourierHint(String action);
+
+  /// Spoken zoom power and a localized comparison of physical widths.
+  ///
+  /// In en, this message translates to:
+  /// **'{zoom} {comparison}'**
+  String viewerZoomComparisonSpoken(String zoom, String comparison);
+
+  /// Rotation of the 4D object and the status of the current cross section.
+  ///
+  /// In en, this message translates to:
+  /// **'{rotation} {slice}'**
+  String tesseractRotationAndSlice(String rotation, String slice);
+
+  /// Current numeric value and position within the slider range.
+  ///
+  /// In en, this message translates to:
+  /// **'{value} ({percent}%)'**
+  String screenReaderSliderValue(String value, int percent);
+
+  /// Requested image width and height in pixels and maximum total pixel count.
+  ///
+  /// In en, this message translates to:
+  /// **'Export is too large: {width}×{height} exceeds {limit} pixels. Choose a smaller size.'**
+  String exportTooLarge(int width, int height, int limit);
+
+  /// Display name of the selected starting fractal, not the formula itself.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting configuration: {name}'**
+  String mathConfigurationName(String name);
+
+  /// Heading on the frame timing overlay.
+  ///
+  /// In en, this message translates to:
+  /// **'PERFORMANCE'**
+  String get performanceTitle;
+
+  /// Abbreviation for rendering performance.
+  ///
+  /// In en, this message translates to:
+  /// **'PERF'**
+  String get performanceShort;
+
+  /// No process memory measurement is available.
+  ///
+  /// In en, this message translates to:
+  /// **'Unavailable'**
+  String get performanceUnavailable;
+
+  /// Frame build time in milliseconds.
+  ///
+  /// In en, this message translates to:
+  /// **'BUILD'**
+  String get performanceBuild;
+
+  /// Rasterization time in milliseconds.
+  ///
+  /// In en, this message translates to:
+  /// **'RASTER'**
+  String get performanceRaster;
+
+  /// Total frame duration in milliseconds.
+  ///
+  /// In en, this message translates to:
+  /// **'TOTAL'**
+  String get performanceTotal;
+
+  /// Number of frames that took too long.
+  ///
+  /// In en, this message translates to:
+  /// **'LONG'**
+  String get performanceLong;
+
+  /// Process memory in MB.
+  ///
+  /// In en, this message translates to:
+  /// **'MEMORY'**
+  String get performanceMemory;
+
+  /// Frame rate rating.
+  ///
+  /// In en, this message translates to:
+  /// **'EXCELLENT'**
+  String get performanceExcellent;
+
+  /// Frame rate rating.
+  ///
+  /// In en, this message translates to:
+  /// **'GOOD'**
+  String get performanceGood;
+
+  /// Frame rate rating.
+  ///
+  /// In en, this message translates to:
+  /// **'FAIR'**
+  String get performanceFair;
+
+  /// Frame rate rating.
+  ///
+  /// In en, this message translates to:
+  /// **'POOR'**
+  String get performancePoor;
+
+  /// Number of shader compilations detected during rendering.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, one{1 shader compilation detected} other{{count} shader compilations detected}}'**
+  String performanceShaders(int count);
 }
 
 class _AppLocalizationsDelegate

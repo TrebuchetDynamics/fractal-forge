@@ -44,6 +44,7 @@ final class ViewerExportFeedback {
   }
 
   String detail(AppLocalizations l10n) {
-    return '${result.resolution} • ${formatLabel(l10n)} • ${result.formattedSize}';
+    return l10n.exportFileDetail(
+        result.resolution, formatLabel(l10n), result.formattedSize);
   }
 }

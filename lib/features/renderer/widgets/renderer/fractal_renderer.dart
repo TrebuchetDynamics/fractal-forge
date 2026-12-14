@@ -43,6 +43,7 @@ import 'package:flutter_fractals/features/viewer/tesseract_view.dart';
 import '../effects/fluid_warp_effect.dart';
 import 'shaders/shader_error_policy.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 
 export 'shaders/shader_error_policy.dart' show ShaderErrorType;
 
@@ -345,9 +346,9 @@ class _FractalRendererState extends State<FractalRenderer>
   /// for module-specific tap handling (e.g. julia_dual).
   Widget _wrapWithGestures(Widget content, {GestureTapUpCallback? onTapUp}) {
     if (!widget.gesturesEnabled) return content;
-    final l10n = AppLocalizations.of(context);
+    final l10n = messagesOf(context);
     return Semantics(
-      label: l10n?.semanticFractalCanvas ?? 'Interactive fractal canvas',
+      label: l10n.semanticFractalCanvas,
       image: true,
       child: Listener(
         onPointerDown: _onPointerDown,
@@ -377,7 +378,6 @@ class _FractalRendererState extends State<FractalRenderer>
     required bool highPrecisionActive,
   }) {
     if (!widget.showRendererIndicator || !highPrecisionActive) return child;
-    final highPrecisionLabel = mode == 'CPU' ? 'High precision (CPU)' : mode;
 
     return Stack(
       children: [
@@ -398,7 +398,7 @@ class _FractalRendererState extends State<FractalRenderer>
                   border: Border.all(color: Colors.white24),
                 ),
                 child: Text(
-                  highPrecisionLabel,
+                  mode,
                   style: const TextStyle(
                     color: Colors.white,
                     fontSize: 12,
@@ -415,6 +415,7 @@ class _FractalRendererState extends State<FractalRenderer>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = messagesOf(context);
     final controller = context.watch<FractalController>();
     final module = controller.module;
 
@@ -575,7 +576,7 @@ class _FractalRendererState extends State<FractalRenderer>
       return _wrapWithGestures(
         _withRendererIndicator(
           child: content,
-          mode: 'Finite RK4 trajectory',
+          mode: l10n.rendererFiniteTrajectory,
           highPrecisionActive: true,
         ),
         onTapUp: widget.onPlotTap,
@@ -597,7 +598,7 @@ class _FractalRendererState extends State<FractalRenderer>
         module.dimension == FractalDimension.twoD) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       final cpuContent = _withRendererIndicator(
-        mode: 'CPU',
+        mode: l10n.rendererHighPrecision,
         highPrecisionActive: true,
         child: RepaintBoundary(
           key: widget.boundaryKey,
@@ -650,9 +651,8 @@ class _FractalRendererState extends State<FractalRenderer>
     if (_shaderError != null) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       return _ShaderErrorDisplay(
-        errorMessage: _shaderError!,
         errorDetails: _shaderErrorDetails,
-        errorType: _shaderErrorType,
+        errorType: _shaderError!,
         retryCount: _shaderRetryCount,
         maxRetries: _ShaderLoaderMixin._maxShaderRetries,
         onRetry: _retryShaderLoad,
@@ -665,11 +665,10 @@ class _FractalRendererState extends State<FractalRenderer>
     if (_program == null || _loading) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       if (!widget.showRendererIndicator) return const SizedBox.expand();
-      final l10n = AppLocalizations.of(context);
       return Center(
         child: FractalLoadingIndicator(
           size: 80,
-          message: l10n?.loadingShaders ?? 'Loading shaders…',
+          message: l10n.loadingShaders,
         ),
       );
     }
@@ -850,7 +849,7 @@ class _FractalRendererState extends State<FractalRenderer>
     }
 
     final content = _withRendererIndicator(
-      mode: precisionDecision.statusLabel,
+      mode: precisionDecision.localizedStatus(l10n),
       highPrecisionActive: precisionDecision.usesExtendedGpu,
       child: effectiveModule is EscapeTimePerturbModule
           ? _ExactOrbitBoundary(

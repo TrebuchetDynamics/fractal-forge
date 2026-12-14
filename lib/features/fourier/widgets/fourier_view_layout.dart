@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 
 /// Presents the unchanged spatial renderer beside its Fourier magnitude.
 ///
@@ -17,13 +18,14 @@ class FourierViewLayout extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = messagesOf(context);
     return LayoutBuilder(
       builder: (context, constraints) {
         final landscape = constraints.maxWidth > constraints.maxHeight;
         final children = <Widget>[
           Expanded(
             child: _LabeledFourierPane(
-              semanticsLabel: 'Spatial view',
+              semanticsLabel: l10n.fourierSpatialView,
               child: spatial,
             ),
           ),
@@ -34,7 +36,7 @@ class FourierViewLayout extends StatelessWidget {
           ),
           Expanded(
             child: _LabeledFourierPane(
-              semanticsLabel: 'Fourier magnitude',
+              semanticsLabel: l10n.fourierMagnitude,
               child: spectrum,
             ),
           ),

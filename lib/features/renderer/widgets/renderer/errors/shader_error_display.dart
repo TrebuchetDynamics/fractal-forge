@@ -2,7 +2,6 @@ part of '../fractal_renderer.dart';
 
 /// Displays shader loading errors with recovery options.
 class _ShaderErrorDisplay extends StatefulWidget {
-  final String errorMessage;
   final String? errorDetails;
   final ShaderErrorType errorType;
   final int retryCount;
@@ -11,7 +10,6 @@ class _ShaderErrorDisplay extends StatefulWidget {
   final VoidCallback onGoBack;
 
   const _ShaderErrorDisplay({
-    required this.errorMessage,
     this.errorDetails,
     required this.errorType,
     required this.retryCount,
@@ -78,6 +76,7 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Container(
       color: AppColors.background,
       child: Center(
@@ -124,7 +123,7 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
 
               // Error title
               Text(
-                'Shader Error',
+                l10n.shaderErrorTitle,
                 style: AppTypography.titleLarge.copyWith(
                   color: _errorColor,
                 ),
@@ -143,7 +142,7 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    'Attempt ${widget.retryCount}/${widget.maxRetries}',
+                    l10n.shaderAttempt(widget.retryCount, widget.maxRetries),
                     style: AppTypography.labelSmall.copyWith(
                       color: AppColors.textMuted,
                     ),
@@ -162,7 +161,7 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
                   ),
                 ),
                 child: Text(
-                  widget.errorMessage,
+                  _shaderErrorPolicy.errorMessage(widget.errorType, l10n),
                   style: AppTypography.bodyMedium.copyWith(
                     color: AppColors.textSecondary,
                   ),
@@ -181,8 +180,7 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
                     ElevatedButton.icon(
                       onPressed: widget.onRetry,
                       icon: const Icon(Icons.refresh_rounded, size: 18),
-                      label: Text(
-                          AppLocalizations.of(context)!.shaderErrorTryAgain),
+                      label: Text(l10n.shaderErrorTryAgain),
                       style: ElevatedButton.styleFrom(
                         backgroundColor: AppColors.primary,
                         foregroundColor: Colors.white,
@@ -198,8 +196,7 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
                   OutlinedButton.icon(
                     onPressed: widget.onGoBack,
                     icon: const Icon(Icons.arrow_back_rounded, size: 18),
-                    label:
-                        Text(AppLocalizations.of(context)!.shaderErrorGoBack),
+                    label: Text(l10n.shaderErrorGoBack),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: AppColors.textSecondary,
                       side: BorderSide(
@@ -228,7 +225,9 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
                         : Icons.expand_more_rounded,
                     size: 18,
                   ),
-                  label: Text(_showDetails ? 'Hide Details' : 'Show Details'),
+                  label: Text(_showDetails
+                      ? l10n.errorHideDetails
+                      : l10n.errorShowDetails),
                   style: TextButton.styleFrom(
                     foregroundColor: AppColors.textMuted,
                   ),
@@ -283,7 +282,7 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
                     const SizedBox(width: AppSpacing.sm),
                     Expanded(
                       child: Text(
-                        _getTipForErrorType(),
+                        _shaderErrorPolicy.tipFor(widget.errorType, l10n),
                         style: AppTypography.bodySmall.copyWith(
                           color: AppColors.textSecondary,
                         ),
@@ -298,6 +297,4 @@ class _ShaderErrorDisplayState extends State<_ShaderErrorDisplay>
       ),
     );
   }
-
-  String _getTipForErrorType() => _shaderErrorPolicy.tipFor(widget.errorType);
 }

@@ -44,7 +44,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gaussianReady(int count) {
-    return 'Ready: $count exact primes';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count exact primes',
+      one: '1 exact prime',
+    );
+    return 'Ready: $_temp0';
   }
 
   @override
@@ -91,12 +97,30 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String gaussianPathState(int steps, int size, String truncated) {
-    return 'Path: $steps steps · component: $size primes$truncated';
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps steps',
+      one: '1 step',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      size,
+      locale: localeName,
+      other: '$size primes',
+      one: '1 prime',
+    );
+    return 'Path: $_temp0 · component: $_temp1$truncated';
   }
 
   @override
   String gaussianRoot(int a, int b, int steps) {
-    return 'Start: ($a, $b) · $steps steps';
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps steps',
+      one: '1 step',
+    );
+    return 'Start: ($a, $b) · $_temp0';
   }
 
   @override
@@ -142,7 +166,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String quaternionWalkState(int steps, int size, int slice, String boundary) {
-    return 'Walk: $steps steps · component $size · fixed d=$slice only · $boundary';
+    String _temp0 = intl.Intl.pluralLogic(
+      steps,
+      locale: localeName,
+      other: '$steps steps',
+      one: '1 step',
+    );
+    return 'Walk: $_temp0 · component $size · fixed d=$slice only · $boundary';
   }
 
   @override
@@ -411,7 +441,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get presetNameRequired => 'Enter a preset name.';
 
   @override
-  String presetSaveFailed(Object error) {
+  String presetSaveFailed(String error) {
     return 'Couldn’t save preset: $error';
   }
 
@@ -574,7 +604,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportTransparentPng => 'Transparent PNG';
 
   @override
-  String exportFailed(Object error) {
+  String exportFailed(String error) {
     return 'Export failed: $error';
   }
 
@@ -1309,7 +1339,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'The copy was saved in the app folder only.';
 
   @override
-  String wallpaperFailedWithError(Object error) {
+  String wallpaperFailedWithError(String error) {
     return 'Couldn’t apply wallpaper: $error';
   }
 
@@ -1745,7 +1775,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get videoExportComplete => 'Video exported successfully';
 
   @override
-  String videoExportFailed(Object error) {
+  String videoExportFailed(String error) {
     return 'Video export failed: $error';
   }
 
@@ -2102,8 +2132,14 @@ class AppLocalizationsEn extends AppLocalizations {
       'All keyframes are the same. Move the view or change a parameter, then set B again.';
 
   @override
-  String looperReadyStatus(Object count) {
-    return '$count keyframes ready. Preview the loop or export it.';
+  String looperReadyStatus(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count keyframes ready',
+      one: '1 keyframe ready',
+    );
+    return '$_temp0. Preview the loop or export it.';
   }
 
   @override
@@ -2178,7 +2214,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get looperExportSuccess => 'Looper GIF exported';
 
   @override
-  String looperExportFailed(Object error) {
+  String looperExportFailed(String error) {
     return 'Looper GIF export failed: $error';
   }
 
@@ -2198,8 +2234,14 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String logExportTitle(Object count) {
-    return 'Export Log ($count entries)';
+  String logExportTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count entries',
+      one: '1 entry',
+    );
+    return 'Export Log ($_temp0)';
   }
 
   @override
@@ -2215,7 +2257,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get logCopied => 'Log copied to clipboard';
 
   @override
-  String logShareFailed(Object error) {
+  String logShareFailed(String error) {
     return 'Share failed: $error';
   }
 
@@ -2605,12 +2647,24 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String settingsExplorationReminderMinutes(int minutes) {
-    return '$minutes minutes';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return '$_temp0';
   }
 
   @override
   String viewerExplorationReminder(int minutes) {
-    return 'You have been exploring for $minutes minutes.';
+    String _temp0 = intl.Intl.pluralLogic(
+      minutes,
+      locale: localeName,
+      other: '$minutes minutes',
+      one: '1 minute',
+    );
+    return 'You have been exploring for $_temp0.';
   }
 
   @override
@@ -2732,7 +2786,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String fractalReportFailed(Object error) {
+  String fractalReportFailed(String error) {
     return 'Report failed: $error';
   }
 
@@ -3318,4 +3372,491 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get coastlineUnavailable =>
       'Could not load the measurement. Close Measure and reopen it to try again, or reload the app if the problem persists.';
+
+  @override
+  String get startupLoading => 'Loading...';
+
+  @override
+  String get startupFailed => 'Startup failed';
+
+  @override
+  String get startupRecovery =>
+      'The app could not finish loading. Try again, or launch with SAFE_MODE=1 for diagnostics.';
+
+  @override
+  String get announceRandomFractal => 'Random fractal selected';
+
+  @override
+  String get safeModeBanner =>
+      'SAFE MODE: Shader rendering disabled for device crash triage.';
+
+  @override
+  String get catalogListPreviewApproximate => 'Preview approximate';
+
+  @override
+  String get gaussianQuaternionSlice => 'Quaternion slice';
+
+  @override
+  String gaussianStepValue(int limit) {
+    return 'Maximum squared step: $limit';
+  }
+
+  @override
+  String numberWallSeedValue(int seed) {
+    return 'Random seed: $seed';
+  }
+
+  @override
+  String epicyclesTimeValue(int percent) {
+    return 'Time: $percent%';
+  }
+
+  @override
+  String viewerColorSchemeNumber(int index) {
+    return 'Color Scheme $index';
+  }
+
+  @override
+  String looperCrossfadeLabel(String percent) {
+    return 'Seam crossfade · $percent';
+  }
+
+  @override
+  String exportPresetLabel(String name, String details) {
+    return '$name export preset, $details';
+  }
+
+  @override
+  String exportPresetSelected(String name, String details) {
+    return '$name export preset, $details, selected';
+  }
+
+  @override
+  String exportPlan(String format, String resolution) {
+    return '$format • $resolution';
+  }
+
+  @override
+  String exportFormatWithFallback(String format, String fallback) {
+    return '$format ($fallback)';
+  }
+
+  @override
+  String exportFileDetail(String resolution, String format, String size) {
+    return '$resolution • $format • $size';
+  }
+
+  @override
+  String get exportVideoDefaults =>
+      'Video export UI is scaffolded. Tap Export to run with default options.';
+
+  @override
+  String shareFractalCaption(String name) {
+    return '$name in Fractal Forge.';
+  }
+
+  @override
+  String get shareDiagnosticLog => 'Flutter Fractal Forge diagnostic log';
+
+  @override
+  String get failureRetry => 'Please try again.';
+
+  @override
+  String get failureStorage =>
+      'Check free space and write permissions, then try again.';
+
+  @override
+  String get failureDirectory =>
+      'Could not open the destination folder. Check access and try again.';
+
+  @override
+  String get failureUnsupported =>
+      'This operation is unavailable on this platform.';
+
+  @override
+  String get failureSize => 'Choose a smaller image size and try again.';
+
+  @override
+  String get failureBusy =>
+      'Wait for the current export to finish and try again.';
+
+  @override
+  String get batchRestoreFailed =>
+      'Could not restore the original view. Reopen the fractal.';
+
+  @override
+  String batchExportItem(int index, int total, String name) {
+    return 'Exporting $index/$total: $name';
+  }
+
+  @override
+  String get batchBuildingSheet => 'Building contact sheet…';
+
+  @override
+  String batchCancelledAfter(int count, int total) {
+    return 'Cancelled after $count/$total';
+  }
+
+  @override
+  String batchExportLocation(String path) {
+    return 'Saved to: $path';
+  }
+
+  @override
+  String batchSheetLocation(String path) {
+    return 'Contact sheet: $path';
+  }
+
+  @override
+  String batchGalleryStatus(String status, String warning) {
+    return '$status. $warning';
+  }
+
+  @override
+  String wallpaperCopyStatus(String status, String warning) {
+    return '$status. $warning';
+  }
+
+  @override
+  String frmSyntaxError(int position) {
+    return 'Expected valid FRM syntax at character $position. Check the example below.';
+  }
+
+  @override
+  String frmUnknownVariable(String name) {
+    return 'Unknown var: $name';
+  }
+
+  @override
+  String get frmEvaluationFailed =>
+      'Could not evaluate the formula. Check the variables and operations.';
+
+  @override
+  String get cpuFallbackTitle => 'Stable renderer active';
+
+  @override
+  String get cpuRenderFailed => 'CPU rendering failed. Try another fractal.';
+
+  @override
+  String get cpuHighResolution => 'High Res ✦';
+
+  @override
+  String get rendererHighPrecision => 'High precision (CPU)';
+
+  @override
+  String get rendererFiniteTrajectory => 'Finite RK4 trajectory';
+
+  @override
+  String get rendererPrecisionPending => 'Precision pending';
+
+  @override
+  String get rendererDeepPreview => 'Deep GPU preview';
+
+  @override
+  String get rendererCpuPrecision => 'CPU Precision';
+
+  @override
+  String get fourierSpatialView => 'Spatial view';
+
+  @override
+  String get fourierMagnitude => 'Fourier magnitude';
+
+  @override
+  String fourierAxis(String orientation, int degrees) {
+    String _temp0 = intl.Intl.pluralLogic(
+      degrees,
+      locale: localeName,
+      other: '$degrees degrees',
+      one: '1 degree',
+    );
+    return 'Dominant Fourier-energy axis: $orientation at $_temp0.';
+  }
+
+  @override
+  String fourierSummary(
+    int low,
+    int mid,
+    int high,
+    String axis,
+    String entropy,
+    String flatness,
+    String anisotropy,
+    String flux,
+  ) {
+    return 'Fourier spectrum. Low-frequency power $low percent, mid-frequency power $mid percent, high-frequency power $high percent. $axis Spectral entropy $entropy, spectral flatness $flatness, anisotropy $anisotropy, spectral flux $flux. Finite numerical base-field analysis of the current viewport.';
+  }
+
+  @override
+  String fourierRetainedSummary(String summary) {
+    return 'Spectrum unavailable for the current frame. Showing the last available result. $summary';
+  }
+
+  @override
+  String uncertaintyDepthValue(int depth) {
+    return 'Recursion depth: $depth';
+  }
+
+  @override
+  String uncertaintyGridValue(int side) {
+    return 'Base 3 grid: $side × $side';
+  }
+
+  @override
+  String uncertaintyMaskValue(String name, int occupied, int total) {
+    String _temp0 = intl.Intl.pluralLogic(
+      occupied,
+      locale: localeName,
+      other: '$occupied occupied cells',
+      one: '1 occupied cell',
+    );
+    String _temp1 = intl.Intl.pluralLogic(
+      total,
+      locale: localeName,
+      other: '$total total cells',
+      one: '1 total cell',
+    );
+    return '$name, $_temp0, $_temp1';
+  }
+
+  @override
+  String uncertaintyNormValue(String value) {
+    return 'Estimated restricted Fourier norm: $value';
+  }
+
+  @override
+  String uncertaintyEnergyValue(String value) {
+    return 'Estimated maximum retained energy: $value%';
+  }
+
+  @override
+  String uncertaintyLeakageValue(String value) {
+    return 'Estimated minimum leakage: $value%';
+  }
+
+  @override
+  String uncertaintyBoundValue(String value) {
+    return 'Hilbert–Schmidt bound: $value';
+  }
+
+  @override
+  String uncertaintyResidualValue(String value, int iterations, String status) {
+    String _temp0 = intl.Intl.pluralLogic(
+      iterations,
+      locale: localeName,
+      other: '$iterations iterations',
+      one: '1 iteration',
+    );
+    return 'Convergence residual: $value, after $_temp0 ($status)';
+  }
+
+  @override
+  String get shaderErrorTitle => 'Shader Error';
+
+  @override
+  String shaderAttempt(int attempt, int total) {
+    return 'Attempt $attempt/$total';
+  }
+
+  @override
+  String get shaderCompilationFailed =>
+      'Shader compilation failed. This fractal may not be compatible with your device.';
+
+  @override
+  String get shaderMissing =>
+      'Shader file not found. Please reinstall the app.';
+
+  @override
+  String get shaderMemory => 'Not enough GPU memory. Try closing other apps.';
+
+  @override
+  String get shaderUnsupported =>
+      'Your GPU does not support this fractal\'s shader requirements.';
+
+  @override
+  String get shaderCompilationTip =>
+      'This fractal\'s shader may not be compatible with your GPU. Try a simpler fractal type.';
+
+  @override
+  String get shaderMissingTip =>
+      'The shader file appears to be missing. Reinstalling the app may fix this issue.';
+
+  @override
+  String get shaderMemoryTip =>
+      'Close other apps to free up GPU memory, then try again.';
+
+  @override
+  String get shaderUnsupportedTip =>
+      'Your device\'s GPU may not support the features required by this fractal.';
+
+  @override
+  String get shaderRestartTip =>
+      'If this problem persists, try restarting the app or your device.';
+
+  @override
+  String get errorShowDetails => 'Show Details';
+
+  @override
+  String get errorHideDetails => 'Hide Details';
+
+  @override
+  String get errorStackTrace => 'Stack Trace';
+
+  @override
+  String errorTruncatedTrace(String trace, int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count more lines',
+      one: '1 more line',
+    );
+    return '$trace\n... and $_temp0';
+  }
+
+  @override
+  String get errorShaderRecovery =>
+      'Failed to compile or load the shader. Try a different fractal or restart the app.';
+
+  @override
+  String get errorNetworkTitle => 'Connection Error';
+
+  @override
+  String get errorNetworkRecovery =>
+      'Unable to connect. Check your internet connection.';
+
+  @override
+  String get errorCriticalTitle => 'Something Went Wrong';
+
+  @override
+  String get errorCriticalRecovery =>
+      'An unexpected error occurred. Please restart the app.';
+
+  @override
+  String get errorGenericTitle => 'An Error Occurred';
+
+  @override
+  String get errorGenericRecovery => 'Something went wrong. Please try again.';
+
+  @override
+  String get errorShaderPermanent => 'Shader Failed to Load';
+
+  @override
+  String get errorShaderIncompatible =>
+      'This fractal is not compatible with your device. Try a different fractal.';
+
+  @override
+  String errorShaderAttempt(int attempt, int total) {
+    return 'Failed to compile the shader. Attempt $attempt of $total.';
+  }
+
+  @override
+  String get errorSwitchFractal => 'Switch Fractal';
+
+  @override
+  String get shaderLabTitle => 'Shader Lab';
+
+  @override
+  String get shaderLabFailed => 'FragmentProgram load error';
+
+  @override
+  String get shaderLabLoading => 'FragmentProgram: loading…';
+
+  @override
+  String get shaderLabLoaded => 'FragmentProgram: loaded';
+
+  @override
+  String get shaderLabRun => 'Run test';
+
+  @override
+  String get shaderLabRunning => 'Running…';
+
+  @override
+  String get shaderLabSolid => '1) Solid color (Container)';
+
+  @override
+  String get shaderLabGradient => '2) Built-in LinearGradient';
+
+  @override
+  String shaderLabRatio(String title, String ratio) {
+    return '$title  (darkRatio: $ratio)';
+  }
+
+  @override
+  String get shaderLabLoadingShader => 'Loading shader…';
+
+  @override
+  String viewerFourierHint(String action) {
+    return 'View the current fractal in spatial and frequency domains. $action';
+  }
+
+  @override
+  String viewerZoomComparisonSpoken(String zoom, String comparison) {
+    return '$zoom $comparison';
+  }
+
+  @override
+  String tesseractRotationAndSlice(String rotation, String slice) {
+    return '$rotation $slice';
+  }
+
+  @override
+  String screenReaderSliderValue(String value, int percent) {
+    return '$value ($percent%)';
+  }
+
+  @override
+  String exportTooLarge(int width, int height, int limit) {
+    return 'Export is too large: $width×$height exceeds $limit pixels. Choose a smaller size.';
+  }
+
+  @override
+  String mathConfigurationName(String name) {
+    return 'Starting configuration: $name';
+  }
+
+  @override
+  String get performanceTitle => 'PERFORMANCE';
+
+  @override
+  String get performanceShort => 'PERF';
+
+  @override
+  String get performanceUnavailable => 'Unavailable';
+
+  @override
+  String get performanceBuild => 'BUILD';
+
+  @override
+  String get performanceRaster => 'RASTER';
+
+  @override
+  String get performanceTotal => 'TOTAL';
+
+  @override
+  String get performanceLong => 'LONG';
+
+  @override
+  String get performanceMemory => 'MEMORY';
+
+  @override
+  String get performanceExcellent => 'EXCELLENT';
+
+  @override
+  String get performanceGood => 'GOOD';
+
+  @override
+  String get performanceFair => 'FAIR';
+
+  @override
+  String get performancePoor => 'POOR';
+
+  @override
+  String performanceShaders(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count shader compilations detected',
+      one: '1 shader compilation detected',
+    );
+    return '$_temp0';
+  }
 }

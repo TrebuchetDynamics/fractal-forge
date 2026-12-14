@@ -1,3 +1,5 @@
+import 'package:flutter_fractals/l10n/app_localizations.dart';
+
 /// Types of shader errors for categorization and display.
 enum ShaderErrorType {
   /// Shader code failed to compile on the GPU.
@@ -37,36 +39,20 @@ class ShaderErrorPolicy {
     return ShaderErrorType.unknown;
   }
 
-  String errorMessage(Object error, ShaderErrorType type) {
-    switch (type) {
-      case ShaderErrorType.compilation:
-        return 'Shader compilation failed. This fractal may not be compatible with your device.';
-      case ShaderErrorType.assetNotFound:
-        return 'Shader file not found. Please reinstall the app.';
-      case ShaderErrorType.outOfMemory:
-        return 'Not enough GPU memory. Try closing other apps.';
-      case ShaderErrorType.gpuUnsupported:
-        return 'Your GPU does not support this fractal\'s shader requirements.';
-      case ShaderErrorType.unknown:
-        final text = error.toString();
-        final clipped =
-            text.length > 100 ? '${text.substring(0, 100)}...' : text;
-        return 'Failed to load shader: $clipped';
-    }
-  }
+  String errorMessage(ShaderErrorType type, AppLocalizations l10n) =>
+      switch (type) {
+        ShaderErrorType.compilation => l10n.shaderCompilationFailed,
+        ShaderErrorType.assetNotFound => l10n.shaderMissing,
+        ShaderErrorType.outOfMemory => l10n.shaderMemory,
+        ShaderErrorType.gpuUnsupported => l10n.shaderUnsupported,
+        ShaderErrorType.unknown => l10n.shaderLoadFailed,
+      };
 
-  String tipFor(ShaderErrorType type) {
-    switch (type) {
-      case ShaderErrorType.compilation:
-        return 'This fractal\'s shader may not be compatible with your GPU. Try a simpler fractal type.';
-      case ShaderErrorType.assetNotFound:
-        return 'The shader file appears to be missing. Reinstalling the app may fix this issue.';
-      case ShaderErrorType.outOfMemory:
-        return 'Close other apps to free up GPU memory, then try again.';
-      case ShaderErrorType.gpuUnsupported:
-        return 'Your device\'s GPU may not support the features required by this fractal.';
-      case ShaderErrorType.unknown:
-        return 'If this problem persists, try restarting the app or your device.';
-    }
-  }
+  String tipFor(ShaderErrorType type, AppLocalizations l10n) => switch (type) {
+        ShaderErrorType.compilation => l10n.shaderCompilationTip,
+        ShaderErrorType.assetNotFound => l10n.shaderMissingTip,
+        ShaderErrorType.outOfMemory => l10n.shaderMemoryTip,
+        ShaderErrorType.gpuUnsupported => l10n.shaderUnsupportedTip,
+        ShaderErrorType.unknown => l10n.shaderRestartTip,
+      };
 }

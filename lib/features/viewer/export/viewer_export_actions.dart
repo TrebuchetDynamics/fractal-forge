@@ -1,5 +1,15 @@
 part of '../fractal_viewer_screen.dart';
 
+enum _LoopCaptureFailure { cpuPrecision }
+
+String _exportReason(Object error, AppLocalizations l10n) => switch (error) {
+      _LoopCaptureFailure.cpuPrecision => l10n.looperSeamlessCpuPrecision,
+      ExportBusyException() => l10n.failureBusy,
+      FileSystemException() => l10n.failureStorage,
+      UnsupportedError() => l10n.failureUnsupported,
+      _ => l10n.failureRetry,
+    };
+
 /// Mixin that owns export/wallpaper action state and orchestration.
 ///
 /// Apply to `State<FractalViewerScreen>`.
@@ -99,13 +109,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final scale = math.min(1.0, 480 / size.longestSide);
     final width = math.max(1, (size.width * scale).round());
     final height = math.max(1, (size.height * scale).round());
-    final l10n = AppLocalizations.of(context)!;
     final renderer = FourierOffscreenRenderer();
     return (point) async {
       final image = await renderer.render(
         width: width,
         height: height,
-        snapshot: _seamlessSnapshot(l10n, controller, module, point),
+        snapshot: _seamlessSnapshot(controller, module, point),
       );
       try {
         final data = await image.toByteData(format: ui.ImageByteFormat.png);
@@ -118,14 +127,13 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   }
 
   FractalRenderSnapshot _seamlessSnapshot(
-    AppLocalizations l10n,
     FractalController controller,
     FractalModule module,
     LooperPoint point,
   ) {
     final precision = point.precisionFor(module);
     if (precision.usesCpuRenderer) {
-      throw StateError(l10n.looperSeamlessCpuPrecision);
+      throw _LoopCaptureFailure.cpuPrecision;
     }
     return FractalRenderSnapshot(
       module: RendererPlanModuleResolver().resolve(
@@ -195,11 +203,11 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final l10n = AppLocalizations.of(context)!;
     try {
       if (!await _exportService.chooseLinuxExportDirectory()) return;
-    } catch (error) {
+    } catch (_) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           appFeedbackSnackBar(
-            message: l10n.looperExportFailed(error.toString()),
+            message: l10n.looperExportFailed(l10n.failureDirectory),
             success: false,
           ),
         );
@@ -311,6 +319,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
           try {
             final caption = ViewerShareCaption.build(
+              l10n: l10n,
               fractalName: plan.module.displayName(l10n),
               shareUrl: link.uri.toString(),
             );
@@ -352,7 +361,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           appFeedbackSnackBar(
-            message: l10n.looperExportFailed(error.toString()),
+            message: l10n.looperExportFailed(_exportReason(error, l10n)),
             success: false,
           ),
         );
@@ -487,6 +496,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final controller = _activeController(context);
     final shareCaption = offerShare
         ? ViewerShareCaption.build(
+            l10n: l10n,
             fractalName: controller.module.displayName(l10n),
             shareUrl: _shareUriFor(controller).toString(),
           )
@@ -537,7 +547,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     } catch (error) {
       if (mounted) {
         messenger.showSnackBar(appFeedbackSnackBar(
-            message: l10n.exportFailed(error.toString()), success: false));
+            message: l10n.exportFailed(_exportReason(error, l10n)),
+            success: false));
       }
     } finally {
       if (mounted) setState(_finishExportFlow);
@@ -561,10 +572,13 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     );
     try {
       ExportSizePolicy.validateTargetDimensions(targetDims.$1, targetDims.$2);
-    } on StateError catch (error) {
+    } on StateError {
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
-          message: l10n.exportFailed(error.toString()),
+          message: targetDims.$1 <= 0 || targetDims.$2 <= 0
+              ? l10n.exportFailed(l10n.failureSize)
+              : l10n.exportTooLarge(
+                  targetDims.$1, targetDims.$2, ExportSizePolicy.maxPixelCount),
           success: false,
         ),
       );
@@ -587,6 +601,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       transparentBackground: options.transparentBackground,
     ).uri.toString();
     String shareCaption() => ViewerShareCaption.build(
+          l10n: l10n,
           fractalName: exportModule.displayName(l10n),
           shareUrl: exportShareUrl,
         );
@@ -627,12 +642,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final bool directoryChosen;
     try {
       directoryChosen = await _exportService.chooseLinuxExportDirectory();
-    } catch (error) {
+    } catch (_) {
       // The session is already open; a picker failure must not leave it open.
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
-          message: l10n.exportFailed(error.toString()),
+          message: l10n.exportFailed(l10n.failureDirectory),
           success: false,
         ),
       );
@@ -773,7 +788,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
           appFeedbackSnackBar(
-            message: l10n.exportFailed(e.toString()),
+            message: l10n.exportFailed(_exportReason(e, l10n)),
             success: false,
           ),
         );
@@ -984,7 +999,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
           message: galleryCopyFailed
-              ? '$message. ${l10n.wallpaperCopySavedAppFolderOnly}'
+              ? l10n.wallpaperCopyStatus(
+                  message, l10n.wallpaperCopySavedAppFolderOnly)
               : message,
           success: ok,
         ),
@@ -995,11 +1011,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       _log.warn('wallpaper', 'Set wallpaper failed',
           data: {'error': e.toString()});
       if (!mounted) return;
-      final message = l10n.wallpaperFailedWithError(e.toString());
+      final message = l10n.wallpaperFailedWithError(_exportReason(e, l10n));
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
           message: galleryCopyFailed
-              ? '$message\n${l10n.wallpaperCopySavedAppFolderOnly}'
+              ? l10n.wallpaperCopyStatus(
+                  message, l10n.wallpaperCopySavedAppFolderOnly)
               : message,
           success: false,
         ),

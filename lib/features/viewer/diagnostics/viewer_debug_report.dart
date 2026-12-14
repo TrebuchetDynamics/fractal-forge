@@ -153,7 +153,7 @@ mixin _DebugReportMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     } catch (e) {
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
-          message: l10n.exportFailed(e.toString()),
+          message: l10n.exportFailed(_exportReason(e, l10n)),
           success: false,
         ),
       );

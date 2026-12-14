@@ -113,7 +113,8 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   String _formatSummaryValue(ExportOptions options, AppLocalizations l10n) {
     final effectiveFormat = _effectiveFormatForExport(options);
     if (effectiveFormat != options.format) {
-      return '${effectiveFormat.displayName} (${l10n.exportFormatFallbackPng})';
+      return l10n.exportFormatWithFallback(
+          effectiveFormat.displayName, l10n.exportFormatFallbackPng);
     }
     return effectiveFormat.displayName;
   }
@@ -190,8 +191,8 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       screenWidth: screenSize.width,
       screenHeight: screenSize.height,
     ).label(screenResolutionLabel: l10n.exportScreenResolution);
-    final planText = '${_formatSummaryValue(effectiveOptions, l10n)} • '
-        '$resolutionText';
+    final planText = l10n.exportPlan(
+        _formatSummaryValue(effectiveOptions, l10n), resolutionText);
 
     final leading = Container(
       width: 44,
@@ -384,7 +385,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
 
   String _presetDetails(ExportOptions options, AppLocalizations l10n) {
     final format = _formatSummaryValue(options, l10n);
-    return '$format • ${_resolutionLabel(options.resolution, l10n)}';
+    return l10n.exportPlan(format, _resolutionLabel(options.resolution, l10n));
   }
 
   Widget _buildQuoteSection(BuildContext context, AppLocalizations l10n) {
@@ -875,6 +876,7 @@ class _QuickPresetCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final l10n = AppLocalizations.of(context)!;
     final selectedColor = theme.colorScheme.primary;
     final foreground = isSelected
         ? selectedColor
@@ -884,8 +886,8 @@ class _QuickPresetCard extends StatelessWidget {
       button: true,
       selected: isSelected,
       label: isSelected
-          ? '$label export preset, $details, selected'
-          : '$label export preset, $details',
+          ? l10n.exportPresetSelected(label, details)
+          : l10n.exportPresetLabel(label, details),
       child: SizedBox(
         width: width,
         child: InkWell(

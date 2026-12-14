@@ -1,7 +1,7 @@
 {
   "@@locale": "es",
   "moduleMilnorBrieskorn": "Milnor — Órbita de Brieskorn (Inspirada)",
-  "milnorGpuOnly": "Esta órbita inspirada requiere el renderizador de shaders. La vista CPU no es compatible; no se muestra una imagen sustituta.",
+  "milnorGpuOnly": "Esta órbita inspirada requiere el renderizador de sombreadores. La vista CPU no es compatible; no se muestra una imagen sustituta.",
   "appTitle": "Fractal Forge",
   "tabExplore": "Explorar",
   "gaussianWalk": "Caminar",
@@ -10,7 +10,7 @@
   "gaussianMapOnly": "Mapa exacto acotado — caminar y buscar componentes aún no están disponibles.",
   "gaussianDomain": "Dominio calculado B={bound}: −B ≤ a,b ≤ B; el exterior no está calculado",
   "gaussianComputing": "Calculando primos exactos…",
-  "gaussianReady": "Listo: {count} primos exactos",
+  "gaussianReady": "Listo: {count, plural, one{1 primo exacto} other{{count} primos exactos}}",
   "gaussianError": "El cálculo falló. Reintenta o reduce el dominio.",
   "gaussianBound": "Semiancho del dominio B (1–128)",
   "gaussianInvalidBound": "Introduce un entero de 1 a 128.",
@@ -25,9 +25,9 @@
   "gaussianResetPath": "Reiniciar recorrido",
   "gaussianBoundaryUnknown": " · puede continuar fuera del límite",
   "gaussianBoundaryContained": " · sin contacto con el límite",
-  "gaussianPathState": "Recorrido: {steps} pasos · componente: {size} primos{truncated}",
+  "gaussianPathState": "Recorrido: {steps, plural, one{1 paso} other{{steps} pasos}} · componente: {size, plural, one{1 primo} other{{size} primos}}{truncated}",
   "@gaussianPathState": {"placeholders": {"steps": {"type": "int"}, "size": {"type": "int"}, "truncated": {"type": "String"}}},
-  "gaussianRoot": "Inicio: ({a}, {b}) · {steps} pasos",
+  "gaussianRoot": "Inicio: ({a}, {b}) · {steps, plural, one{1 paso} other{{steps} pasos}}",
   "@gaussianRoot": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}, "steps": {"type": "int"}}},
   "gaussianCandidate": "Candidato: ({a}, {b}) · norma {norm} · {state}",
   "gaussianPrime": "primo gaussiano",
@@ -40,7 +40,7 @@
   "quaternionTitle": "Rebanada de cuaterniones de norma prima",
   "quaternionDisclosure": "Puntos enteros (a,b,c,d), −6 ≤ a,b,c ≤ 6 · d = {slice} · N(q)=a²+b²+c²+d² es primo ordinario; solo la rebanada fija d.",
   "quaternionSelected": "Seleccionado ({a}, {b}, {c}, {d}) · norma {norm}",
-  "quaternionWalkState": "Recorrido: {steps} pasos · componente {size} · solo d={slice} fijo · {boundary}",
+  "quaternionWalkState": "Recorrido: {steps, plural, one{1 paso} other{{steps} pasos}} · componente {size} · solo d={slice} fijo · {boundary}",
   "quaternionBoundaryMayContinue": "el límite puede continuar",
   "quaternionBoundaryContained": "componente dentro del límite",
   "quaternionStepLimit": "Límite del paso al cuadrado: {limit}",
@@ -97,16 +97,16 @@
   "viewerTitle": "Visor de fractales",
   "semanticFractalCanvas": "Lienzo fractal interactivo",
   "controlsTitle": "Controles",
-  "presetsTitle": "Presets",
+  "presetsTitle": "Preajustes",
   "batchExportTitle": "Exportación por lote",
-  "batchExportAllPresets": "Exportar todos los presets",
+  "batchExportAllPresets": "Exportar todos los preajustes",
   "batchExportPreparing": "Preparando…",
   "batchExportCancelling": "Cancelando…",
   "batchExportCancelled": "Cancelado",
   "batchExportDone": "Listo",
   "batchExportPartial": "{exported} de {total} exportados",
   "batchExportGalleryCopyFailed": "{count, plural, one{{count} imagen no se copió a la galería (guardada solo en la carpeta de la aplicación).} other{{count} imágenes no se copiaron a la galería (guardadas solo en la carpeta de la aplicación).}}",
-  "batchExportNoPresets": "No hay presets para exportar.",
+  "batchExportNoPresets": "No hay preajustes para exportar.",
   "batchExportSavedTo": "Guardado en:",
   "batchExportContactSheet": "Hoja de contacto",
   "batchExportCancel": "Cancelar",
@@ -115,15 +115,15 @@
   "actionCancel": "Cancelar",
   "actionApply": "Aplicar",
   "builtInPresets": "Incluidos",
-  "userPresets": "Tus presets",
-  "loadingPresets": "Cargando presets…",
-  "noUserPresets": "Aún no tienes presets guardados.",
-  "presetsLoadFailed": "No se pudieron cargar los presets.",
-  "savePreset": "Guardar preset",
-  "presetNameHint": "Nombre del preset",
-  "presetSaved": "Preset guardado",
-  "presetNameRequired": "Escribe un nombre para el preset.",
-  "presetSaveFailed": "No se pudo guardar el preset: {error}",
+  "userPresets": "Tus preajustes",
+  "loadingPresets": "Cargando preajustes…",
+  "noUserPresets": "Aún no tienes preajustes guardados.",
+  "presetsLoadFailed": "No se pudieron cargar los preajustes.",
+  "savePreset": "Guardar preajuste",
+  "presetNameHint": "Nombre del preajuste",
+  "presetSaved": "Preajuste guardado",
+  "presetNameRequired": "Escribe un nombre para el preajuste.",
+  "presetSaveFailed": "No se pudo guardar el preajuste: {error}",
   "sectionActions": "Acciones",
   "sectionParameters": "Parámetros",
   "sectionGlow": "Brillo",
@@ -142,7 +142,7 @@
   "kaleidoscopeMirrorTriple": "Triple",
   "kaleidoscopeMirrorNone": "Sin",
   "exportTitle": "Exportar",
-  "exportQuickPresets": "Presets Rápidos",
+  "exportQuickPresets": "Preajustes Rápidos",
   "exportPresetSocial": "Social",
   "exportPresetHighQuality": "Alta Calidad",
   "exportPresetWeb": "Web",
@@ -182,7 +182,7 @@
   "actionRetry": "Reintentar",
   "actionOpenSettings": "Abrir ajustes",
   "share": "Compartir",
-  "loadingShaders": "Cargando shaders...",
+  "loadingShaders": "Cargando sombreadores...",
   "moduleMandelbrot": "Mandelbrot",
   "moduleJulia": "Julia",
   "moduleFibonacciComplexJulia": "Julia de Fibonacci de grado primo",
@@ -269,8 +269,8 @@
   "paramPower": "Potencia",
   "paramColorScheme": "Esquema de color",
   "paramFractalType": "Tipo de fractal",
-  "paramJuliaCReal": "Julia C (Real)",
-  "paramJuliaCImag": "Julia C (Imag)",
+  "paramJuliaCReal": "Julia C (real)",
+  "paramJuliaCImag": "Julia C (imag.)",
   "paramPhoenixCReal": "Fénix C (Real)",
   "paramPhoenixCImag": "Fénix C (Imag)",
   "paramPhoenixP": "Fénix P (Memoria)",
@@ -290,7 +290,7 @@
   "fractalTypeJulia": "Julia",
   "fractalTypeSierpinski": "Sierpinski",
   "tooltipOpenControls": "Controles",
-  "tooltipOpenPresets": "Presets",
+  "tooltipOpenPresets": "Preajustes",
   "tooltipExport": "Exportar",
   "viewerActionsMenu": "Acciones del visor",
   "tooltipWallpaper": "Establecer como Fondo",
@@ -379,7 +379,7 @@
   "wallpaperTargetHome": "Inicio",
   "wallpaperTargetLock": "Bloqueo",
   "wallpaperTargetBoth": "Ambos",
-  "wallpaperPresets": "Presets",
+  "wallpaperPresets": "Preajustes",
   "wallpaperPresetPlain": "Normal",
   "wallpaperPresetHome": "Optimizado (Inicio)",
   "wallpaperPresetLock": "Optimizado (Bloqueo)",
@@ -416,23 +416,23 @@
   "tooltipNextParameter": "Parámetro siguiente",
   "errorOverlayNotReady": "Superposición no lista",
   "errorCameraNotReady": "Cámara no lista",
-  "shaderLoadFailed": "Error al cargar el shader",
+  "shaderLoadFailed": "Error al cargar el sombreador",
 
   "contextMenuResetView": "Restablecer vista",
   "contextMenuOpenControls": "Abrir controles",
-  "contextMenuOpenPresets": "Abrir presets",
+  "contextMenuOpenPresets": "Abrir preajustes",
   "contextMenuRandomize": "Aleatorizar",
   "contextMenuExport": "Exportar",
   "gestureDoubleTapReset": "Vista restablecida",
 
   "@exportFailed": {
     "placeholders": {
-      "error": {}
+      "error": {"type": "String"}
     }
   },
   "@presetSaveFailed": {
     "placeholders": {
-      "error": {}
+      "error": {"type": "String"}
     }
   },
 
@@ -483,7 +483,7 @@
   "semanticSearchField": "Buscar fractales por nombre",
   "semanticExportButton": "Exportar el fractal actual como imagen",
   "semanticControlsButton": "Abrir controles de parámetros del fractal",
-  "semanticPresetsButton": "Abrir presets guardados",
+  "semanticPresetsButton": "Abrir preajustes guardados",
   "semanticRandomizeButton": "Aleatorizar todos los parámetros del fractal",
   "semanticResetViewButton": "Restablecer la vista a la posición predeterminada",
   "semanticResetParamsButton": "Restablecer todos los parámetros a sus valores predeterminados",
@@ -493,7 +493,7 @@
       "percent": {}
     }
   },
-  "semanticLoadingShaders": "Cargando shaders de fractales, por favor espere",
+  "semanticLoadingShaders": "Cargando sombreadores de fractales, por favor espere",
   "semanticExportProgress": "Exportando imagen, {percent} por ciento completado",
   "@semanticExportProgress": {
     "placeholders": {
@@ -507,7 +507,7 @@
       "name": {}
     }
   },
-  "announcePresetApplied": "Preset {name} aplicado",
+  "announcePresetApplied": "Preajuste {name} aplicado",
   "@announcePresetApplied": {
     "placeholders": {
       "name": {}
@@ -592,7 +592,7 @@
   "videoSelectParameter": "Seleccionar Parámetro",
   "videoSweepStart": "Valor Inicial",
   "videoSweepEnd": "Valor Final",
-  "videoPingPong": "Ping-Pong",
+  "videoPingPong": "Ida y vuelta",
   "videoPingPongHint": "Animar de vuelta al valor inicial",
 
   "videoFormat": "Formato",
@@ -622,7 +622,7 @@
   "videoExportFailed": "Exportación de video fallida: {error}",
   "@videoExportFailed": {
     "placeholders": {
-      "error": {}
+      "error": {"type": "String"}
     }
   },
 
@@ -687,7 +687,7 @@
   "alreadyFavorite": "Ya guardado",
   "saveAsFavorite": "Guardar como favorito",
 
-  "disable3dMessage": "Los fractales 3D están desactivados en este dispositivo.\n(La carga del shader Mandelbulb se detiene.)",
+  "disable3dMessage": "Los fractales 3D están desactivados en este dispositivo.\n(La carga del sombreador Mandelbulb se detiene.)",
   "deepZoomCpuFallback": "Zoom profundo — toca para precisión CPU",
   "rendererAuto": "Preferencia de renderizado: Automático",
   "rendererCpu": "Preferencia de renderizado: Solo CPU",
@@ -695,24 +695,24 @@
   "tooltipGpuDebug": "Informe de depuración GPU",
   "tooltipRandomFractal": "Fractal aleatorio",
 
-  "deletePresetTitle": "Eliminar preset",
+  "deletePresetTitle": "Eliminar preajuste",
   "deletePresetMessage": "¿Eliminar \"{name}\"? Esto no se puede deshacer.",
   "@deletePresetMessage": {
     "placeholders": {
       "name": {}
     }
   },
-  "presetDeleted": "Preset eliminado",
-  "presetDeleteFailed": "No se pudo eliminar el preset",
-  "renamePresetTitle": "Renombrar preset",
-  "renamePresetHint": "Nuevo nombre del preset",
-  "presetRenamed": "Preset renombrado",
-  "presetRenameFailed": "No se pudo renombrar el preset",
-  "tooltipDeletePreset": "Eliminar preset",
-  "tooltipRenamePreset": "Renombrar preset",
+  "presetDeleted": "Preajuste eliminado",
+  "presetDeleteFailed": "No se pudo eliminar el preajuste",
+  "renamePresetTitle": "Renombrar preajuste",
+  "renamePresetHint": "Nuevo nombre del preajuste",
+  "presetRenamed": "Preajuste renombrado",
+  "presetRenameFailed": "No se pudo renombrar el preajuste",
+  "tooltipDeletePreset": "Eliminar preajuste",
+  "tooltipRenamePreset": "Renombrar preajuste",
 
   "quickActionSaveLocation": "Guardar ubicación",
-  "quickActionOpenPresets": "Abrir presets",
+  "quickActionOpenPresets": "Abrir preajustes",
   "quickActionRandomFractal": "Fractal aleatorio",
   "quickActionBackInHistory": "Atrás en el historial",
   "quickActionForwardInHistory": "Adelante en el historial",
@@ -720,7 +720,7 @@
   "quickActionViewLogs": "Ver registros",
   "quickActionGpuDebugReport": "Informe de depuración GPU",
 
-  "debugReportOpenShaderLab": "Abrir Shader Lab",
+  "debugReportOpenShaderLab": "Abrir el laboratorio de sombreadores",
   "debugReportCopyJson": "Copiar JSON",
 
   "rendererBackendTitle": "Motor de renderizado",
@@ -757,10 +757,10 @@
   "looperSetStartHint": "Ve a una vista inicial y fija A.",
   "looperSetEndHint": "Ve a la siguiente vista y fija B.",
   "looperIdenticalKeyframes": "Todos los fotogramas clave son iguales. Mueve la vista o cambia un parámetro y vuelve a fijar B.",
-  "looperReadyStatus": "{count} fotogramas clave listos. Previsualiza el bucle o expórtalo.",
+  "looperReadyStatus": "{count, plural, one{1 fotograma clave listo} other{{count} fotogramas clave listos}}. Previsualiza el bucle o expórtalo.",
   "@looperReadyStatus": {
     "placeholders": {
-      "count": {}
+      "count": {"type": "int"}
     }
   },
   "looperSetA": "Fijar A",
@@ -812,7 +812,7 @@
   "looperExportFailed": "Error al exportar el GIF en bucle: {error}",
   "@looperExportFailed": {
     "placeholders": {
-      "error": {}
+      "error": {"type": "String"}
     }
   },
   "looperExportSavedShareFailed": "GIF en bucle guardado. No se abrió compartir; comparte el archivo guardado manualmente.",
@@ -827,10 +827,10 @@
       "total": {}
     }
   },
-  "logExportTitle": "Exportar registro ({count} entradas)",
+  "logExportTitle": "Exportar registro ({count, plural, one{1 entrada} other{{count} entradas}})",
   "@logExportTitle": {
     "placeholders": {
-      "count": {}
+      "count": {"type": "int"}
     }
   },
   "logCopyText": "Copiar texto",
@@ -840,20 +840,20 @@
   "logShareFailed": "Error al compartir: {error}",
   "@logShareFailed": {
     "placeholders": {
-      "error": {}
+      "error": {"type": "String"}
     }
   },
   "logFilterTooltip": "Filtrar nivel",
   "logFilterAll": "Todos",
-  "logFilterDebug": "Debug+",
-  "logFilterInfo": "Info+",
+  "logFilterDebug": "Depuración+",
+  "logFilterInfo": "Información+",
   "logFilterWarn": "Advertencia+",
   "logFilterError": "Error",
   "logNoEntries": "Sin entradas de registro",
   "logTooltipExport": "Exportar",
   "logTooltipClear": "Limpiar",
 
-  "exportSimpleModeHint": "Modo simple — elige un preset rápido, luego toca Guardar imagen o Guardar y compartir.",
+  "exportSimpleModeHint": "Modo simple — elige un preajuste rápido, luego toca Guardar imagen o Guardar y compartir.",
   "exportCustomizeModeHint": "Personalización activada — todos los controles de exportación visibles.",
   "exportButtonSimple": "Simple",
   "exportButtonCustomize": "Personalizar",
@@ -979,8 +979,8 @@
   "ambientSoundUnavailable": "Sonido ambiental no disponible. Vuelve a activarlo para reintentar.",
   "settingsExplorationReminder": "Recordatorio de tiempo de exploración",
   "settingsExplorationReminderInterval": "Intervalo del recordatorio",
-  "settingsExplorationReminderMinutes": "{minutes} minutos",
-  "viewerExplorationReminder": "Llevas {minutes} minutos explorando.",
+  "settingsExplorationReminderMinutes": "{minutes, plural, one{1 minuto} other{{minutes} minutos}}",
+  "viewerExplorationReminder": "Llevas {minutes, plural, one{1 minuto} other{{minutes} minutos}} explorando.",
   "settingsAbout": "Acerca de",
   "settingsVersion": "Versión {version}",
   "@settingsVersion": {
@@ -1040,7 +1040,7 @@
   "fractalReportFailed": "No se pudo generar el informe: {error}",
   "@fractalReportFailed": {
     "placeholders": {
-      "error": {}
+      "error": {"type": "String"}
     }
   },
   "reportDialogTitle": "Informar de un problema de renderizado",
@@ -1098,7 +1098,7 @@
   "perronGeometric": "Geométrico",
   "perronLuminous": "Luminoso",
   "perronHue": "Tono",
-  "perronGpuOnly": "Esta visualización finita del árbol de Perron requiere el renderizador de shaders. El renderizado por CPU no está disponible; no se muestra una imagen sustituta.",
+  "perronGpuOnly": "Esta visualización finita del árbol de Perron requiere el renderizador de sombreadores. El renderizado por CPU no está disponible; no se muestra una imagen sustituta.",
   "recursiveSineSphereName": "Esfera recursiva deformada por seno",
   "recursiveSineSphereDepth": "Profundidad de deformación",
   "recursiveSineSphereStrength": "Intensidad de deformación",
@@ -1212,5 +1212,118 @@
   "coastlineLogLength": "ln(longitud medida)",
   "coastlineTableRow": "Longitud de la regla {ruler}; longitud medida {length}.",
   "coastlineLoading": "Midiendo la curva de referencia…",
-  "coastlineUnavailable": "No se pudo cargar la medición. Cierra y vuelve a abrir Medir para reintentar. Si el problema persiste, recarga la aplicación."
+  "coastlineUnavailable": "No se pudo cargar la medición. Cierra y vuelve a abrir Medir para reintentar. Si el problema persiste, recarga la aplicación.",
+  "startupLoading": "Cargando...",
+  "startupFailed": "Error de inicio",
+  "startupRecovery": "La aplicación no pudo terminar de cargarse. Vuelve a intentarlo o inicia con SAFE_MODE=1 para el diagnóstico.",
+  "announceRandomFractal": "Fractal aleatorio seleccionado",
+  "safeModeBanner": "MODO SEGURO: renderizado con sombreadores desactivado para diagnosticar fallos del dispositivo.",
+  "catalogListPreviewApproximate": "Vista previa aproximada",
+  "gaussianQuaternionSlice": "Sección de cuaterniones",
+  "gaussianStepValue": "Paso máximo al cuadrado: {limit}",
+  "numberWallSeedValue": "Semilla aleatoria: {seed}",
+  "epicyclesTimeValue": "Tiempo: {percent}%",
+  "viewerColorSchemeNumber": "Esquema de color {index}",
+  "looperCrossfadeLabel": "Fundido de la unión · {percent}",
+  "exportPresetLabel": "Preajuste de exportación {name}, {details}",
+  "exportPresetSelected": "Preajuste de exportación {name}, {details}, seleccionado",
+  "exportPlan": "{format} • {resolution}",
+  "exportFormatWithFallback": "{format} ({fallback})",
+  "exportFileDetail": "{resolution} • {format} • {size}",
+  "exportVideoDefaults": "La interfaz de exportación de vídeo es provisional. Pulsa Exportar para usar las opciones predeterminadas.",
+  "shareFractalCaption": "{name} en Fractal Forge.",
+  "shareDiagnosticLog": "Registro de diagnóstico de Flutter Fractal Forge",
+  "failureRetry": "Vuelve a intentarlo.",
+  "failureStorage": "Comprueba el espacio libre y los permisos de escritura y vuelve a intentarlo.",
+  "failureDirectory": "No se pudo abrir la carpeta de destino. Comprueba los permisos y vuelve a intentarlo.",
+  "failureUnsupported": "Esta operación no está disponible en esta plataforma.",
+  "failureSize": "Elige un tamaño de imagen menor y vuelve a intentarlo.",
+  "failureBusy": "Espera a que termine la exportación actual y vuelve a intentarlo.",
+  "batchRestoreFailed": "No se pudo restaurar la vista original. Vuelve a abrir el fractal.",
+  "batchExportItem": "Exportando {index}/{total}: {name}",
+  "batchBuildingSheet": "Creando hoja de contactos…",
+  "batchCancelledAfter": "Cancelado tras {count}/{total}",
+  "batchExportLocation": "Guardado en: {path}",
+  "batchSheetLocation": "Hoja de contacto: {path}",
+  "batchGalleryStatus": "{status}. {warning}",
+  "wallpaperCopyStatus": "{status}. {warning}",
+  "frmSyntaxError": "Se esperaba sintaxis FRM válida en el carácter {position}. Consulta el ejemplo de abajo.",
+  "frmUnknownVariable": "Variable desconocida: {name}",
+  "frmEvaluationFailed": "No se pudo evaluar la fórmula. Comprueba las variables y las operaciones.",
+  "cpuFallbackTitle": "Renderizador estable activo",
+  "cpuRenderFailed": "Falló el renderizado con la CPU. Prueba con otro fractal.",
+  "cpuHighResolution": "Alta resolución ✦",
+  "rendererHighPrecision": "Alta precisión (CPU)",
+  "rendererFiniteTrajectory": "Trayectoria RK4 finita",
+  "rendererPrecisionPending": "Precisión pendiente",
+  "rendererDeepPreview": "Vista previa de zoom profundo con GPU",
+  "rendererCpuPrecision": "Precisión de CPU",
+  "fourierSpatialView": "Vista espacial",
+  "fourierMagnitude": "Magnitud de Fourier",
+  "fourierAxis": "Eje dominante de energía de Fourier: {orientation} a {degrees, plural, one{1 grado} other{{degrees} grados}}.",
+  "fourierSummary": "Espectro de Fourier: potencia de baja frecuencia {low} por ciento, potencia de frecuencia media {mid} por ciento, potencia de alta frecuencia {high} por ciento. {axis} entropía espectral {entropy}, planitud espectral {flatness}, anisotropía {anisotropy}, flujo espectral {flux}. Análisis numérico finito del campo base de la vista actual.",
+  "fourierRetainedSummary": "El espectro no está disponible para el fotograma actual. Se muestra el último resultado disponible. {summary}",
+  "uncertaintyDepthValue": "Profundidad de recursión: {depth}",
+  "uncertaintyGridValue": "Cuadrícula de base 3: {side} × {side}",
+  "uncertaintyMaskValue": "{name}, {occupied, plural, one{1 celda ocupada} other{{occupied} celdas ocupadas}}, {total, plural, one{1 celda total} other{{total} celdas totales}}",
+  "uncertaintyNormValue": "Norma de Fourier restringida estimada: {value}",
+  "uncertaintyEnergyValue": "Energía máxima retenida estimada: {value}%",
+  "uncertaintyLeakageValue": "Fuga mínima estimada: {value}%",
+  "uncertaintyBoundValue": "Cota de Hilbert–Schmidt: {value}",
+  "uncertaintyResidualValue": "Residuo de convergencia: {value}, después de {iterations, plural, one{1 iteración} other{{iterations} iteraciones}} ({status})",
+  "shaderErrorTitle": "Error de sombreador",
+  "shaderAttempt": "Intento {attempt}/{total}",
+  "shaderCompilationFailed": "No se pudo compilar el sombreador. Es posible que este fractal no sea compatible con tu dispositivo.",
+  "shaderMissing": "No se encontró el archivo del sombreador. Vuelve a instalar la aplicación.",
+  "shaderMemory": "No hay suficiente memoria en la GPU. Prueba a cerrar otras aplicaciones.",
+  "shaderUnsupported": "La GPU no cumple los requisitos del sombreador de este fractal.",
+  "shaderCompilationTip": "Es posible que el sombreador de este fractal no sea compatible con tu GPU. Prueba con un fractal más sencillo.",
+  "shaderMissingTip": "Parece que falta el archivo del sombreador. Volver a instalar la aplicación podría resolver el problema.",
+  "shaderMemoryTip": "Cierra otras aplicaciones para liberar memoria de la GPU y vuelve a intentarlo.",
+  "shaderUnsupportedTip": "Es posible que la GPU del dispositivo no admita las funciones que requiere este fractal.",
+  "shaderRestartTip": "Si el problema persiste, reinicia la aplicación o el dispositivo.",
+  "errorShowDetails": "Mostrar detalles",
+  "errorHideDetails": "Ocultar detalles",
+  "errorStackTrace": "Traza de la pila",
+  "errorTruncatedTrace": "{trace}\n... y {count, plural, one{1 línea más} other{{count} líneas más}}",
+  "errorShaderRecovery": "No se pudo compilar o cargar el sombreador. Prueba con otro fractal o reinicia la aplicación.",
+  "errorNetworkTitle": "Error de conexión",
+  "errorNetworkRecovery": "No se pudo conectar. Comprueba tu conexión a internet.",
+  "errorCriticalTitle": "Algo salió mal",
+  "errorCriticalRecovery": "Se produjo un error inesperado. Reinicia la aplicación.",
+  "errorGenericTitle": "Se produjo un error",
+  "errorGenericRecovery": "Algo salió mal. Vuelve a intentarlo.",
+  "errorShaderPermanent": "No se pudo cargar el sombreador",
+  "errorShaderIncompatible": "Este fractal no es compatible con tu dispositivo. Prueba con otro fractal.",
+  "errorShaderAttempt": "No se pudo compilar el sombreador. Intento {attempt} de {total}.",
+  "errorSwitchFractal": "Cambiar de fractal",
+  "shaderLabTitle": "Laboratorio de sombreadores",
+  "shaderLabFailed": "Error al cargar FragmentProgram",
+  "shaderLabLoading": "FragmentProgram: cargando…",
+  "shaderLabLoaded": "FragmentProgram: cargado",
+  "shaderLabRun": "Ejecutar prueba",
+  "shaderLabRunning": "En curso…",
+  "shaderLabSolid": "1) Color uniforme (Container)",
+  "shaderLabGradient": "2) LinearGradient integrado",
+  "shaderLabRatio": "{title}  (proporción oscura: {ratio})",
+  "shaderLabLoadingShader": "Cargando sombreador…",
+  "viewerFourierHint": "Muestra el fractal actual en los dominios espacial y de frecuencia. {action}",
+  "viewerZoomComparisonSpoken": "{zoom} {comparison}",
+  "tesseractRotationAndSlice": "{rotation} {slice}",
+  "screenReaderSliderValue": "{value} ({percent} %)",
+  "exportTooLarge": "La exportación es demasiado grande: {width}×{height} supera el límite de {limit} píxeles. Elige un tamaño menor.",
+  "mathConfigurationName": "Configuración inicial: {name}",
+  "performanceTitle": "RENDIMIENTO",
+  "performanceShort": "REND.",
+  "performanceUnavailable": "No disponible",
+  "performanceBuild": "CREACIÓN",
+  "performanceRaster": "RÁSTER",
+  "performanceTotal": "TOTAL",
+  "performanceLong": "LARGOS",
+  "performanceMemory": "MEMORIA",
+  "performanceExcellent": "EXCELENTE",
+  "performanceGood": "BUENO",
+  "performanceFair": "REGULAR",
+  "performancePoor": "BAJO",
+  "performanceShaders": "{count, plural, one{Se detectó 1 compilación de sombreador} other{Se detectaron {count} compilaciones de sombreadores}}"
 }

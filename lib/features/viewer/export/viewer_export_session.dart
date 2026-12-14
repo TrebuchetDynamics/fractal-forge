@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_codec.dart';
@@ -69,10 +70,11 @@ class ViewerShareCaption {
   /// tappable, reproducible "coordinate drop" instead of plain text the viewer
   /// has to re-enter by hand.
   static String build({
+    required AppLocalizations l10n,
     required String fractalName,
     String? shareUrl,
   }) {
-    final lines = <String>['$fractalName in Fractal Forge.'];
+    final lines = <String>[l10n.shareFractalCaption(fractalName)];
     if (shareUrl != null && shareUrl.isNotEmpty) {
       lines.add(shareUrl);
     }
