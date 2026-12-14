@@ -170,6 +170,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(editUndo);
+  final exportFolder = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-622.json')
+      .readAsStringSync()) as Map;
+  expect(exportFolder.keys, unorderedEquals(coastline.keys));
+  applyTransition(exportFolder);
   final frameUniforms = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-630.json')
       .readAsStringSync()) as Map;

@@ -76,7 +76,7 @@
     "before": "9975e0338784ccb41bde56c79e993d6c8860fa0606b41b6483a7872ab7417249"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "0466da64fc9378bbc49fd5310b95eec353d20d750be81c23eb5d6d0fb163f17f",
-    "before": "7cddcd1a5bb20d2a0396ee06dd24495c61d422fbd1501b532b1226d738d8216b"
+    "after": "d768394169042639fb32318328a8c043177880cd65cc21767b523726ae0f75e3",
+    "before": "2d196de9647f92f49abe23c604b5edbf45d115274fd4b23e22601bc0a2771550"
   }
 }
