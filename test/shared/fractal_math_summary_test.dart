@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_fractals/core/modules/builders/escape_time_builder.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 
@@ -13,7 +15,200 @@ void main() {
   });
   tearDown(() => harness.dispose());
 
+  testWidgets('all catalog math labels have a Spanish presentation', (
+    tester,
+  ) async {
+    final labels = <String>{};
+    for (final entry in CatalogRepository.fromRegistry(
+      harness.registry,
+    ).entries) {
+      final math = entry.mathematics;
+      labels.addAll([
+        entry.category,
+        math.family,
+        math.algebra,
+        math.view,
+        math.method,
+        math.qualification,
+        math.relationship,
+      ]);
+    }
+    final missing = <String>[];
+    await tester.pumpWidget(
+      harness.wrapScaffold(
+        Builder(
+          builder: (context) {
+            for (final label in labels) {
+              // Proper names and the field of real numbers have identical spellings.
+              if (!const {'Newton', 'Halley', 'Real'}.contains(label) &&
+                  mathematicalLabel(context, label) == label) {
+                missing.add(label);
+              }
+            }
+            return const SizedBox.shrink();
+          },
+        ),
+        locale: const Locale('es'),
+      ),
+    );
+    expect(missing, isEmpty);
+  });
+
+  testWidgets('unknown technical tokens survive intact in Spanish', (
+    tester,
+  ) async {
+    const token =
+        'quaternion: initial state = radius floor + safe log/division';
+    await tester.pumpWidget(
+      harness.wrapScaffold(
+        Builder(builder: (context) => Text(mathematicalLabel(context, token))),
+        locale: const Locale('es'),
+      ),
+    );
+    expect(find.text(token), findsOneWidget);
+  });
+
+  testWidgets(
+    'the open trajectory sheet follows the locale and preserves equations',
+    (tester) async {
+      final language = ValueNotifier(const Locale('en'));
+      addTearDown(language.dispose);
+      final module = harness.registry.byId('four_wing');
+      await tester.pumpWidget(
+        ValueListenableBuilder<Locale>(
+          valueListenable: language,
+          builder: (_, locale, child) =>
+              harness.wrapScaffold(child!, locale: locale),
+          child: Builder(
+            builder: (context) => TextButton(
+              onPressed: () => showFractalMathDetails(
+                context,
+                module: module,
+                category: 'Maps, flows and attractors',
+                catalogId: 'core.four_wing',
+              ),
+              child: const Text('open'),
+            ),
+          ),
+        ),
+      );
+      await tester.tap(find.text('open'));
+      await tester.pumpAndSettle();
+      final finder = find.byKey(const Key('currentMathematicalFormula'));
+      final element = tester.element(finder);
+      const equations =
+          'dx/dt = 0.2x+yz; dy/dt = 0.01x-0.4y-xz; dz/dt = -z-xy+0.6';
+      expect(
+        tester.widget<Text>(finder).data,
+        startsWith('$equations; finite RK4'),
+      );
+      language.value = const Locale('es');
+      await tester.pumpAndSettle();
+      expect(tester.element(finder), same(element));
+      final formula = tester.widget<Text>(finder).data!;
+      expect(formula, startsWith('$equations; aproximación finita'));
+      expect(formula, contains('(1.0, 1.0, 1.0), dt=0.01'));
+      expect(formula, contains('5000'));
+      expect(formula, contains('20000'));
+      expect(formula, contains('proyección=xz'));
+      expect(
+        find.textContaining('Aproximación numérica finita'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Finite numerical'), findsNothing);
+    },
+  );
+
   for (final locale in const [Locale('en'), Locale('es')]) {
+    testWidgets('translated rules retain signs, bounds and proof limits ($locale)',
+        (tester) async {
+      final spanish = locale.languageCode == 'es';
+      await tester.pumpWidget(harness.wrapScaffold(
+        FractalMathSummary(module: harness.registry.byId('recaman_arcs')),
+        locale: locale,
+      ));
+      final formula = find.byKey(const Key('currentMathematicalFormula'));
+      expect(
+        tester.widget<Text>(formula).data,
+        spanish
+            ? 'a(0) = 0; a(n) = a(n−1) − n si el resultado es positivo y no se ha usado. En otro caso, a(n−1) + n'
+            : 'a(0) = 0; a(n) = a(n−1) − n if positive and unused, otherwise a(n−1) + n',
+      );
+
+      await tester.pumpWidget(harness.wrapScaffold(
+        FractalMathSummary(module: harness.registry.byId('zeta_critical_strip')),
+        locale: locale,
+      ));
+      expect(tester.widget<Text>(formula).data,
+          startsWith('ζ(s) = η(s)/(1 − 2^(1−s)),'));
+      expect(find.textContaining('−10 ≤ Re(s) ≤ 10'), findsOneWidget);
+      expect(find.textContaining('|Im(s)| ≤ 50'), findsOneWidget);
+      expect(
+          find.textContaining(spanish
+              ? 'ilustran la hipótesis de Riemann sin demostrarla.'
+              : 'illustrate the Riemann hypothesis; this is not a proof.'),
+          findsOneWidget);
+    });
+
+    testWidgets('combined qualifiers, unbound updates and rule tokens ($locale)',
+        (tester) async {
+      final unbound = buildEscapeTimeModule(
+        const EscapeTimeConfig(
+          id: 'unbound_halley',
+          name: 'Halley',
+          shaderAsset: 'shaders/root_finding/halley_gpu.frag',
+        ),
+      );
+      await tester.pumpWidget(
+        harness.wrapScaffold(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                FractalMathSummary(
+                  module: harness.registry.byId('tricorn'),
+                  params: const {'power': 3.5},
+                ),
+                FractalMathSummary(module: unbound),
+                FractalMathSummary(
+                  module: harness.registry.byId('langton_ant'),
+                  params: const {'rule': 'LRRL'},
+                ),
+              ],
+            ),
+          ),
+          locale: locale,
+        ),
+      );
+      final spanish = locale.languageCode == 'es';
+      const power = 'z(n+1) = conj(z(n))^3.5 + c; z(0) = 0';
+      const update =
+          "z(n+1) = z - relaxation*2*f*f'/(2*f'^2 - f*f''), f(z) = z^3 - 1";
+      expect(
+        find.text(spanish
+            ? '$power; miembro de una familia de potencias; potencia real con rama seleccionada'
+            : '$power; power-family member; branch-selected real power'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(spanish
+            ? 'Fórmula efectiva no verificada del shader $update; la relajación no está vinculada'
+            : 'Unverified effective formula: shader $update; relaxation uniform not bound'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(spanish
+            ? 'Actualización efectiva no verificada: la relajación no está vinculada'
+            : 'Unverified effective update: relaxation uniform is not bound'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(spanish
+            ? 'Gira según LRRL[k], cambia el color a (k + 1) mod la longitud de la regla y avanza una celda'
+            : 'Turn by LRRL[k], set colour to (k + 1) mod rule length, then move one cell'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets(
         'HUD distinguishes starting name from current edited Julia formula (${locale.languageCode})',
         (tester) async {
