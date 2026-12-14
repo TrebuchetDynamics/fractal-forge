@@ -17,6 +17,30 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   // Successful notices belong to this viewer, not to the app-wide queue.
   final _exportNoticeMessenger = GlobalKey<ScaffoldMessengerState>();
 
+  // A dismissed notice must stay dismissed even if its save is still pending.
+  int _noticeRevision = 0;
+  bool _showingExportNotice = false;
+
+  // Only these synchronous controller notifications belong to the export.
+  // Edits during an await must still invalidate its pending success.
+  bool _settingExportTransparency = false;
+
+  void _setExportTransparency(FractalController controller, bool value) {
+    _settingExportTransparency = true;
+    try {
+      controller.setTransparentBackground(value);
+    } finally {
+      _settingExportTransparency = false;
+    }
+  }
+
+  void _retireExportNotice() {
+    _noticeRevision++;
+    if (!_showingExportNotice) return;
+    _showingExportNotice = false;
+    _exportNoticeMessenger.currentState?.removeCurrentSnackBar();
+  }
+
   ViewerExportSession _session = const ViewerExportSession();
   ViewerExportSession get _exportSession => _session;
   set _exportSession(ViewerExportSession value) {
@@ -475,6 +499,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     bool share = false,
     bool offerShare = false,
   }) async {
+    _retireExportNotice();
+    final noticeRevision = _noticeRevision;
     final l10n = AppLocalizations.of(context)!;
     final boundary = _activeBoundaryKey();
     if (boundary.currentContext == null) {
@@ -516,21 +542,13 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         );
         await _exportService.saveExportResult(result);
         if (share) await _exportService.shareExportResult(result);
-        if (mounted && shareCaption != null) {
-          _showExportCompletionSnackBar(
-            context,
-            l10n,
-            ViewerExportFeedback(result: result, usedFallback: false),
-            shareCaption: shareCaption,
-          );
-        } else if (mounted) {
-          messenger.showSnackBar(appFeedbackSnackBar(
-            message: result.galleryCopyFailed
-                ? l10n.exportSavedAppFolderOnly
-                : l10n.exportSaved,
-            success: true,
-          ));
-        }
+        if (!mounted || noticeRevision != _noticeRevision) return;
+        _showExportCompletionSnackBar(
+          context,
+          l10n,
+          ViewerExportFeedback(result: result, usedFallback: false),
+          shareCaption: shareCaption,
+        );
       });
     } on ExportCancelledException {
       _log.info('export', 'Langton ant export cancelled');
@@ -550,6 +568,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     required bool shareAfterSave,
     bool offerShare = false,
   }) async {
+    _retireExportNotice();
+    final noticeRevision = _noticeRevision;
     final l10n = AppLocalizations.of(context)!;
     final boundarySize = MediaQuery.of(context).size;
     final physicalScreenSize = View.of(context).physicalSize;
@@ -655,7 +675,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       if (numberWallCapture == null &&
           fibonacciCapture == null &&
           options.transparentBackground != previousTransparency) {
-        controller.setTransparentBackground(options.transparentBackground);
+        _setExportTransparency(controller, options.transparentBackground);
         await Future.delayed(const Duration(milliseconds: 100));
       }
 
@@ -753,9 +773,9 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
       if (mounted) {
         await HapticService.heavy();
-        context.read<ExplorationStatsService?>()?.recordScreenshot();
-
         if (!mounted) return;
+        context.read<ExplorationStatsService?>()?.recordScreenshot();
+        if (shareError == null && noticeRevision != _noticeRevision) return;
         _showExportCompletionSnackBar(
           context,
           l10n,
@@ -780,7 +800,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       }
     } finally {
       if (numberWallCapture == null && fibonacciCapture == null) {
-        controller.setTransparentBackground(previousTransparency);
+        _setExportTransparency(controller, previousTransparency);
       }
       if (mounted) {
         setState(() {
@@ -806,13 +826,17 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final noticeMessenger =
         feedback.shareFailed ? messenger : _exportNoticeMessenger.currentState!;
 
-    noticeMessenger.showSnackBar(
+    final revision = _noticeRevision;
+    final notice = noticeMessenger.showSnackBar(
       SnackBar(
+        showCloseIcon: !feedback.shareFailed,
+        closeIconColor: SnackBarTheme.of(context).contentTextStyle?.color,
         action: shareCaption == null
             ? null
             : SnackBarAction(
                 label: l10n.actionShare,
                 onPressed: () async {
+                  if (!mounted || revision != _noticeRevision) return;
                   try {
                     await shareExportResult(feedback.result,
                         text: shareCaption);
@@ -857,6 +881,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         duration: Duration(seconds: feedback.shareFailed ? 6 : 4),
       ),
     );
+    if (!feedback.shareFailed) {
+      _showingExportNotice = true;
+      notice.closed.then((_) {
+        if (revision == _noticeRevision) _showingExportNotice = false;
+      });
+    }
   }
 
   Future<void> _openWallpaper(BuildContext context) async {
