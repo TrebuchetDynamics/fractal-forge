@@ -3147,6 +3147,38 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sección inicial 2D de C², no invariante. Oscuro: sin escape en N, no demuestra acotación. Las comparaciones flotantes no son pruebas.';
 
   @override
+  String get moduleSleTrace => 'Traza de Schramm–Loewner (SLE)';
+
+  @override
+  String get sleDescription =>
+      'Explora una aproximación finita de la SLE cordal en el semiplano superior. Un movimiento browniano con semilla y varianza κt desplaza la hendidura. La dimensión teórica describe la curva límite.';
+
+  @override
+  String get sleKappa => 'Difusividad κ';
+
+  @override
+  String get sleSteps => 'Pasos';
+
+  @override
+  String get sleMillis => 'Paso temporal (× 0,001)';
+
+  @override
+  String get sleSeed => 'Semilla';
+
+  @override
+  String get sleReseed => 'Cambiar semilla';
+
+  @override
+  String sleSettings(int seed, int steps) {
+    return 'Semilla $seed · $steps pasos';
+  }
+
+  @override
+  String sleTheory(String dimension) {
+    return 'Dimensión teórica 1 + κ/8 = $dimension';
+  }
+
+  @override
   String get moduleEpicycles => 'Epiciclos';
 
   @override
