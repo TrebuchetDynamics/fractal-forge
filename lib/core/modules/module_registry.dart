@@ -22,6 +22,7 @@ import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_gu
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_hopalong_catalog.dart';
 import 'package:flutter_fractals/core/modules/fractals/epicycles_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/sle_trace_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/fk_random_cluster_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_sampler_diag_module.dart';
@@ -110,6 +111,7 @@ class ModuleRegistry {
       buildEpicyclesModule(),
       buildFeedbackLoopModule(),
       buildSleTraceModule(),
+      buildFkRandomClusterModule(),
       buildTesseractModule(),
       // Nova needs relaxation param instead of bailout
       if (!catalogIds.contains('nova')) buildNovaModule(),
