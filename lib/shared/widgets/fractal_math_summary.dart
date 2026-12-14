@@ -212,6 +212,14 @@ class FractalMathSummary extends StatelessWidget {
         style: AppTypography.labelSmall,
       );
     }
+    if (module.id == 'fk_random_cluster') {
+      return Text(
+        AppLocalizations.of(context)!.fkDescription,
+        maxLines: compact ? 2 : null,
+        overflow: compact ? TextOverflow.ellipsis : null,
+        style: AppTypography.labelSmall,
+      );
+    }
     if (module.id == 'poisson_voronoi_crossing') {
       return Text(
         AppLocalizations.of(context)!.vorDescription,

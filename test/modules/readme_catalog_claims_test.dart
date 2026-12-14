@@ -52,7 +52,7 @@ void main() {
               'hydrogen_orbital',
               'epicycles',
               'tesseract',
-              'feedback_loop', 'sle_trace', 'poisson_voronoi_crossing',
+              'feedback_loop', 'sle_trace', 'fk_random_cluster', 'poisson_voronoi_crossing',
             }.contains(m.id))
         .toList();
     final production = productionModules.length;
