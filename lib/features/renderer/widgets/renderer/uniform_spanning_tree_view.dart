@@ -80,11 +80,12 @@ class _TreeState extends State<UniformSpanningTreeView> {
       builder: (context, constraints) {
         final size = constraints.biggest;
         final view = widget.view;
-        final stride =
-            math.min(size.width * .82, size.height * .56) * view.zoom / (n - 1);
+        final centerY = size.height * .44;
+        final span = math.min(size.width * .82, size.height * .56);
+        final stride = span * view.zoom / (n - 1);
         final pan = view.pan;
         final origin =
-            Offset(size.width / 2, size.height * .44) -
+            Offset(size.width / 2, centerY) -
             Offset(pan.x, pan.y) * (size.shortestSide * view.zoom) -
             Offset(1, 1) * (stride * (n - 1) / 2);
         void select(TapUpDetails tap) {
@@ -112,59 +113,63 @@ class _TreeState extends State<UniformSpanningTreeView> {
           children: [
             widget.wrapCanvas?.call(canvas, select) ?? canvas,
             if (widget.wrapCanvas != null)
-              Align(
-                alignment: const Alignment(0, .68),
-                child: Container(
-                  margin: const EdgeInsets.symmetric(horizontal: 32),
-                  padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(12),
-                    color: const Color(0xf2121931),
-                  ),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Semantics(
-                          liveRegion: true,
-                          child: Text(
-                            status,
-                            textAlign: TextAlign.center,
-                            style: const TextStyle(color: Colors.white),
+              // Keep controls below the unzoomed grid even in short viewports.
+              Positioned.fill(
+                top: centerY + span / 2 + 8,
+                child: Align(
+                  alignment: Alignment.topCenter,
+                  child: Container(
+                    margin: const EdgeInsets.symmetric(horizontal: 32),
+                    padding: const EdgeInsets.fromLTRB(12, 6, 12, 0),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: const Color(0xf2121931),
+                    ),
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Semantics(
+                            liveRegion: true,
+                            child: Text(
+                              status,
+                              textAlign: TextAlign.center,
+                              style: const TextStyle(color: Colors.white),
+                            ),
                           ),
-                        ),
-                        Wrap(
-                          children: [
-                            IconButton(
-                              tooltip: l.treeReset,
-                              icon: const Icon(Icons.replay),
-                              color: Colors.white,
-                              onPressed: () => setState(_reset),
-                            ),
-                            IconButton(
-                              tooltip: l.treeStep,
-                              disabledColor: const Color(0xff8390ab),
-                              icon: const Icon(Icons.skip_next),
-                              color: const Color(0xff75f5de),
-                              onPressed: _walk.capped
-                                  ? null
-                                  : () => setState(() {
-                                      if (_walk.complete) _reset();
-                                      _walk.step();
-                                    }),
-                            ),
-                            IconButton(
-                              tooltip: l.treeFinish,
-                              disabledColor: const Color(0xff8390ab),
-                              icon: const Icon(Icons.fast_forward),
-                              color: Colors.white,
-                              onPressed: _walk.complete || _walk.capped
-                                  ? null
-                                  : () => setState(_walk.finish),
-                            ),
-                          ],
-                        ),
-                      ],
+                          Wrap(
+                            children: [
+                              IconButton(
+                                tooltip: l.treeReset,
+                                icon: const Icon(Icons.replay),
+                                color: Colors.white,
+                                onPressed: () => setState(_reset),
+                              ),
+                              IconButton(
+                                tooltip: l.treeStep,
+                                disabledColor: const Color(0xff8390ab),
+                                icon: const Icon(Icons.skip_next),
+                                color: const Color(0xff75f5de),
+                                onPressed: _walk.capped
+                                    ? null
+                                    : () => setState(() {
+                                        if (_walk.complete) _reset();
+                                        _walk.step();
+                                      }),
+                              ),
+                              IconButton(
+                                tooltip: l.treeFinish,
+                                disabledColor: const Color(0xff8390ab),
+                                icon: const Icon(Icons.fast_forward),
+                                color: Colors.white,
+                                onPressed: _walk.complete || _walk.capped
+                                    ? null
+                                    : () => setState(_walk.finish),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
