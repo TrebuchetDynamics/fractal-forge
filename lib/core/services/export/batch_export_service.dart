@@ -96,12 +96,12 @@ sealed class BatchExportStatus {
   const BatchExportStatus();
 }
 
-/// One-based position and preset name for the current image.
+/// One-based position and preset for the current image.
 final class BatchExportingItem extends BatchExportStatus {
-  const BatchExportingItem(this.index, this.total, this.name);
+  const BatchExportingItem(this.index, this.total, this.preset);
   final int index;
   final int total;
-  final String name;
+  final FractalPreset preset;
 }
 
 /// The service has started assembling the thumbnail sheet.
@@ -304,7 +304,7 @@ class BatchExportService {
         final preset = entry.preset;
         onProgress?.call(
           entry.exportIndex / plan.total,
-          BatchExportingItem(entry.exportIndex + 1, plan.total, preset.name),
+          BatchExportingItem(entry.exportIndex + 1, plan.total, preset),
         );
 
         late final BatchExportItemResult item;

@@ -1113,7 +1113,11 @@ class AppLocalizationsEn extends AppLocalizations {
       'Finite numerical experiment—not a mathematical proof.';
 
   @override
-  String get fourierUnavailable => 'Fourier analysis unavailable';
+  String get fourierRequiresApp =>
+      'Fourier analysis requires an installed app.';
+
+  @override
+  String get fourierUnavailable => 'Fourier analysis could not start.';
 
   @override
   String get fourierUpdatingSpectrum => 'Updating spectrum…';
@@ -3391,6 +3395,37 @@ class AppLocalizationsEn extends AppLocalizations {
       'SAFE MODE: Shader rendering disabled for device crash triage.';
 
   @override
+  String get catalogFamilyComplexDynamics => 'Complex dynamics';
+
+  @override
+  String get catalogFamilyRootFinding => 'Root finding';
+
+  @override
+  String get catalogFamilyIfs => 'IFS and geometric constructions';
+
+  @override
+  String get catalogFamilyMaps => 'Maps, flows and attractors';
+
+  @override
+  String get catalogFamilyTilings => 'Tilings, substitutions and L-systems';
+
+  @override
+  String get catalogFamilyCellular => 'Cellular automata and growth';
+
+  @override
+  String get catalogFamilyScientific =>
+      'Fields, spectra and scientific visualization';
+
+  @override
+  String get catalogFamilyProcedural => 'Procedural and artistic systems';
+
+  @override
+  String get catalogFamilyNumberTheory => 'Number Theory';
+
+  @override
+  String get catalogFamilyUnclassified => 'Unclassified';
+
+  @override
   String get catalogListPreviewApproximate => 'Preview approximate';
 
   @override
@@ -3513,6 +3548,11 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String wallpaperFailedWithCopy(String error) {
+    return 'Couldn’t apply wallpaper: $error The copy was saved in the app folder only.';
+  }
+
+  @override
   String wallpaperCopyStatus(String status, String warning) {
     return '$status. $warning';
   }
@@ -3533,6 +3573,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cpuFallbackTitle => 'Stable renderer active';
+
+  @override
+  String get trajectoryRenderFailed =>
+      'Could not render the trajectory. Reset the view or try another fractal.';
+
+  @override
+  String cpuCheckPassed(String ratio) {
+    return 'CPU check: PASS ratio=$ratio';
+  }
+
+  @override
+  String cpuCheckWarning(String ratio) {
+    return 'CPU check: WARN ratio=$ratio';
+  }
 
   @override
   String get cpuRenderFailed => 'CPU rendering failed. Try another fractal.';
@@ -3569,7 +3623,7 @@ class AppLocalizationsEn extends AppLocalizations {
       other: '$degrees degrees',
       one: '1 degree',
     );
-    return 'Dominant Fourier-energy axis: $orientation at $_temp0.';
+    return 'Dominant Fourier-energy axis: $orientation at $_temp0';
   }
 
   @override
@@ -3583,7 +3637,7 @@ class AppLocalizationsEn extends AppLocalizations {
     String anisotropy,
     String flux,
   ) {
-    return 'Fourier spectrum. Low-frequency power $low percent, mid-frequency power $mid percent, high-frequency power $high percent. $axis Spectral entropy $entropy, spectral flatness $flatness, anisotropy $anisotropy, spectral flux $flux. Finite numerical base-field analysis of the current viewport.';
+    return 'Fourier spectrum. Low-frequency power $low percent, mid-frequency power $mid percent, high-frequency power $high percent. $axis. Spectral entropy $entropy, spectral flatness $flatness, anisotropy $anisotropy, spectral flux $flux. Finite numerical base-field analysis of the current viewport.';
   }
 
   @override

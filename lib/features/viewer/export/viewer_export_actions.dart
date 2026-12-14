@@ -1011,13 +1011,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       _log.warn('wallpaper', 'Set wallpaper failed',
           data: {'error': e.toString()});
       if (!mounted) return;
-      final message = l10n.wallpaperFailedWithError(_exportReason(e, l10n));
+      final reason = _exportReason(e, l10n);
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
           message: galleryCopyFailed
-              ? l10n.wallpaperCopyStatus(
-                  message, l10n.wallpaperCopySavedAppFolderOnly)
-              : message,
+              ? l10n.wallpaperFailedWithCopy(reason)
+              : l10n.wallpaperFailedWithError(reason),
           success: false,
         ),
       );

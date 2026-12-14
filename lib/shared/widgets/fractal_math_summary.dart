@@ -42,6 +42,33 @@ Future<void> showFractalMathDetails(
     );
 
 String mathematicalLabel(BuildContext context, String value) {
+  // Translate the category for display only. Filtering and saved choices
+  // continue to use the source family, not the localized chip text.
+  final l10n = AppLocalizations.of(context)!;
+  switch (value) {
+    case 'Number Walls':
+      return l10n.numberWalls;
+    case 'Complex dynamics':
+      return l10n.catalogFamilyComplexDynamics;
+    case 'Root finding':
+      return l10n.catalogFamilyRootFinding;
+    case 'IFS and geometric constructions':
+      return l10n.catalogFamilyIfs;
+    case 'Maps, flows and attractors':
+      return l10n.catalogFamilyMaps;
+    case 'Tilings, substitutions and L-systems':
+      return l10n.catalogFamilyTilings;
+    case 'Cellular automata and growth':
+      return l10n.catalogFamilyCellular;
+    case 'Fields, spectra and scientific visualization':
+      return l10n.catalogFamilyScientific;
+    case 'Procedural and artistic systems':
+      return l10n.catalogFamilyProcedural;
+    case 'Number Theory':
+      return l10n.catalogFamilyNumberTheory;
+    case 'Unclassified':
+      return l10n.catalogFamilyUnclassified;
+  }
   if (Localizations.localeOf(context).languageCode != 'es') return value;
   final label = const <String, String>{
     'Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus':
@@ -55,7 +82,6 @@ String mathematicalLabel(BuildContext context, String value) {
         'Esfera finita deformada por seno; no es un SDF ni un fractal infinito',
     "Inspired by Íñigo Quílez's domain warping":
         'Inspirada en la deformación de dominio de Íñigo Quílez',
-    'Number Walls': 'Muros numéricos',
     'Finite field': 'Campo finito',
     'Discrete field': 'Campo discreto',
     'Exact Toeplitz determinants': 'Determinantes de Toeplitz exactos',
@@ -63,17 +89,6 @@ String mathematicalLabel(BuildContext context, String value) {
         'La autosimilitud depende de la secuencia y del módulo',
     'Sequence variants of one number wall':
         'Variantes de secuencia de un muro numérico',
-    'Complex dynamics': 'Dinámica compleja',
-    'Root finding': 'Búsqueda de raíces',
-    'IFS and geometric constructions': 'IFS y construcciones geométricas',
-    'Maps, flows and attractors': 'Mapas, flujos y atractores',
-    'Tilings, substitutions and L-systems':
-        'Teselados, sustituciones y sistemas L',
-    'Cellular automata and growth': 'Autómatas celulares y crecimiento',
-    'Fields, spectra and scientific visualization':
-        'Campos, espectros y visualización científica',
-    'Procedural and artistic systems': 'Sistemas procedurales y artísticos',
-    'Unclassified': 'Sin clasificar',
     'Source-reviewed recurrence': 'Recurrencia revisada en código',
     'Named configuration': 'Configuración con nombre',
     'Unverified identity': 'Identidad no verificada',

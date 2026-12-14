@@ -1,20 +1,28 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/app/startup.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/export_options.dart';
+import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/modules/attractor_trajectory.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import 'package:flutter_fractals/core/services/export/batch_export_service.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/widgets/error_boundary.dart';
+import 'package:flutter_fractals/features/debug/log_viewer_screen.dart';
+import 'package:flutter_fractals/features/debug/shader_lab_screen.dart';
 import 'package:flutter_fractals/features/export/batch_export_dialog.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/features/formulas/frm_formula_screen.dart';
+import 'package:flutter_fractals/features/fourier/lab/fractal_uncertainty_lab_screen.dart';
 import 'package:flutter_fractals/features/fourier/widgets/fourier_view_layout.dart';
 import 'package:flutter_fractals/features/onboarding/splash_screen.dart';
+import 'package:flutter_fractals/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/shaders/shader_error_policy.dart';
 import 'package:flutter_fractals/features/viewer/export/viewer_export_session.dart';
 import 'package:flutter_fractals/features/viewer/rendering/cpu_fallback_pane.dart';
@@ -81,6 +89,18 @@ void main() {
       await tester.tap(find.text(l10n.actionRetry));
       await tester.pumpAndSettle();
       expect(attempts, 2);
+      final category = find.byKey(
+        const Key('catalogCategoryChip_number_theory'),
+      );
+      // Reveal the chip without scrolling the catalog past Start here.
+      await Scrollable.of(
+        tester.element(category),
+        axis: Axis.horizontal,
+      ).position.ensureVisible(tester.renderObject(category));
+      await tester.pumpAndSettle();
+      final family = es ? 'Teoría de números' : 'Number Theory';
+      expect(find.text(family), findsWidgets);
+      expect(tester.getSemantics(category).label, contains(family));
       final settings = find.byKey(const Key('homeSettingsButton'));
       expect(tester.getSemantics(settings).label, contains(l10n.tabSettings));
       await tester.tap(settings);
@@ -155,6 +175,8 @@ void main() {
       );
       expect(selected, contains(es ? 'seleccionado' : 'selected'));
       SharedPreferences.setMockInitialValues({});
+      await tester.binding.setSurfaceSize(const Size(320, 640));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
       final controller = FractalController(ModuleRegistry());
       addTearDown(controller.dispose);
       await tester.pumpWidget(
@@ -172,8 +194,12 @@ void main() {
         ),
       );
       await tester.pumpAndSettle();
-      final failure = l10n.exportFailed(l10n.failureRetry);
+      final failure = l10n.exportFailed(l10n.failureUnsupported);
       expect(find.text(failure), findsOneWidget);
+      final paragraph = tester.renderObject<RenderParagraph>(
+        find.text(failure),
+      );
+      expect(paragraph.didExceedMaxLines, isFalse);
       expect(
         find.bySemanticsLabel(RegExp(RegExp.escape(failure))),
         findsOneWidget,
@@ -205,11 +231,108 @@ void main() {
       );
     });
 
-    test('$language: progress, captions and nested plural forms', () {
+    testWidgets(
+      '$language: unsafe trajectory offers recovery without the diagnostic',
+      (tester) async {
+        final settings = OrbitTrajectorySettings.defaultsFor(
+          'lorenz_2d',
+        ).copyWith(seed: const OrbitPoint(1e20, 1e20, 1e20));
+        await tester.pumpWidget(
+          app(
+            AttractorTrajectoryCanvas(
+              settings: settings,
+              view: FractalViewState.initial(),
+              colorScheme: 0,
+              transparentBackground: false,
+            ),
+          ),
+        );
+        await tester.pump();
+        expect(find.text(l10n.trajectoryRenderFailed), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(l10n.trajectoryRenderFailed),
+          findsOneWidget,
+        );
+        expect(find.textContaining('Bad state'), findsNothing);
+        expect(find.textContaining('finite safety bounds'), findsNothing);
+      },
+    );
+
+    testWidgets(
+      '$language: uncertainty mask measurements and accessible counts',
+      (tester) async {
+        await tester.pumpWidget(
+          app(const FractalUncertaintyLabScreen(runInline: true)),
+        );
+        expect(find.text(l10n.uncertaintyDepthValue(2)), findsOneWidget);
+        expect(find.text(l10n.uncertaintyGridValue(9)), findsOneWidget);
+        expect(
+          find.bySemanticsLabel(
+            l10n.uncertaintyMaskValue(l10n.uncertaintySpatialMask, 16, 81),
+          ),
+          findsOneWidget,
+        );
+        final run = find.byKey(const ValueKey('runUncertaintyExperiment'));
+        await tester.scrollUntilVisible(run, 220, maxScrolls: 5);
+        await tester.pumpAndSettle();
+        await tester.tap(run);
+        await tester.pumpAndSettle();
+        await tester.drag(find.byType(ListView), const Offset(0, -400));
+        await tester.pumpAndSettle();
+        expect(
+          find.textContaining(l10n.uncertaintyConvergenceResidual),
+          findsOneWidget,
+        );
+      },
+    );
+
+    testWidgets('$language: shader lab and log export counts', (tester) async {
+      await tester.pumpWidget(app(const ShaderLabScreen()));
+      expect(find.text(l10n.shaderLabRun), findsOneWidget);
       expect(
-        batchExportStatus(const BatchExportingItem(2, 7, 'A&B'), l10n),
-        es ? 'Exportando 2/7: A&B' : 'Exporting 2/7: A&B',
+        find.text(l10n.shaderLabRatio(l10n.shaderLabSolid, '—')),
+        findsOneWidget,
       );
+      await tester.pump(const Duration(milliseconds: 450));
+      final logger = AppLogger.instance..clear();
+      addTearDown(logger.clear);
+      await tester.pumpWidget(app(const LogViewerScreen()));
+      for (final count in [0, 1, 3]) {
+        for (var i = logger.length; i < count; ++i) {
+          logger.info('test', 'sample');
+        }
+        await tester.pumpAndSettle();
+        await tester.tap(find.byIcon(Icons.file_upload_outlined));
+        await tester.pumpAndSettle();
+        final title = l10n.logExportTitle(count);
+        expect(find.text(title), findsOneWidget);
+        expect(
+          title,
+          contains(
+            es
+                ? (count == 1 ? '1 entrada)' : '$count entradas)')
+                : (count == 1 ? '1 entry)' : '$count entries)'),
+          ),
+        );
+        await tester.binding.handlePopRoute();
+      }
+      await tester.pumpAndSettle();
+    });
+
+    test('$language: progress, captions and nested plural forms', () {
+      final preset = ModuleRegistry().byId('mandelbrot').builtInPresets.first;
+      final classic = preset.copyWith(name: 'Classic', isBuiltIn: true);
+      expect(
+        batchExportStatus(BatchExportingItem(1, 7, classic), l10n),
+        l10n.batchExportItem(1, 7, l10n.presetClassic),
+      );
+      for (final name in ['A&B', 'Classic']) {
+        final user = preset.copyWith(name: name, isBuiltIn: false);
+        expect(
+          batchExportStatus(BatchExportingItem(2, 7, user), l10n),
+          es ? 'Exportando 2/7: $name' : 'Exporting 2/7: $name',
+        );
+      }
       expect(
         batchExportStatus(const BatchBuildingSheet(), l10n),
         l10n.batchBuildingSheet,

@@ -1042,6 +1042,15 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('FOURIER-AVAILABILITY-623', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('USER-MESSAGES-639', [
     'lib/core/services/export/batch_export_service.dart',
     'lib/features/auto_explore/auto_explore_controls.dart',
@@ -1056,6 +1065,7 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/presets/preset_sheet.dart',
     'lib/features/renderer/cpu/cpu_fractal_renderer.dart',
     'lib/features/renderer/policy/precision_ladder_policy.dart',
+    'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart',
     'lib/features/renderer/widgets/renderer/errors/shader_error_display.dart',
     'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
     'lib/features/renderer/widgets/renderer/shaders/shader_error_policy.dart',

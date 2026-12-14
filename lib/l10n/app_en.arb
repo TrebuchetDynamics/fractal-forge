@@ -12,7 +12,7 @@
   "@gaussianDomain": {"placeholders": {"bound": {"type": "int"}}},
   "gaussianComputing": "Computing exact primes…",
   "gaussianReady": "Ready: {count, plural, one{1 exact prime} other{{count} exact primes}}",
-  "@gaussianReady": {"placeholders": {"count": {"type": "int"}}},
+  "@gaussianReady": {"placeholders": {"count": {"description": "Number of exact Gaussian primes in the computed region.", "example": "8", "type": "int"}}},
   "gaussianError": "Computation failed. Retry or reduce the domain.",
   "gaussianBound": "Domain half-width B (1–128)",
   "gaussianInvalidBound": "Enter an integer from 1 to 128.",
@@ -28,9 +28,9 @@
   "gaussianBoundaryUnknown": " · boundary may continue",
   "gaussianBoundaryContained": " · no boundary contact found",
   "gaussianPathState": "Path: {steps, plural, one{1 step} other{{steps} steps}} · component: {size, plural, one{1 prime} other{{size} primes}}{truncated}",
-  "@gaussianPathState": {"placeholders": {"steps": {"type": "int"}, "size": {"type": "int"}, "truncated": {"type": "String"}}},
+  "@gaussianPathState": {"placeholders": {"steps": {"description": "Moves from the starting point, not points visited.", "example": "0", "type": "int"}, "size": {"description": "Number of Gaussian primes in the connected component.", "example": "7", "type": "int"}, "truncated": {"description": "Localized boundary status including the separator.", "example": " · boundary may continue", "type": "String"}}},
   "gaussianRoot": "Start: ({a}, {b}) · {steps, plural, one{1 step} other{{steps} steps}}",
-  "@gaussianRoot": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}, "steps": {"type": "int"}}},
+  "@gaussianRoot": {"placeholders": {"a": {"description": "Real coordinate of the starting Gaussian prime.", "example": "1", "type": "int"}, "b": {"description": "Imaginary coordinate of the starting Gaussian prime.", "example": "1", "type": "int"}, "steps": {"description": "Number of completed moves.", "example": "0", "type": "int"}}},
   "gaussianCandidate": "Candidate: ({a}, {b}) · norm {norm} · {state}",
   "@gaussianCandidate": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}, "norm": {"type": "int"}, "state": {"type": "String"}}},
   "gaussianPrime": "Gaussian prime",
@@ -46,7 +46,7 @@
   "quaternionSelected": "Selected ({a}, {b}, {c}, {d}) · norm {norm}",
   "@quaternionSelected": {"placeholders": {"a": {"type": "int"}, "b": {"type": "int"}, "c": {"type": "int"}, "d": {"type": "int"}, "norm": {"type": "int"}}},
   "quaternionWalkState": "Walk: {steps, plural, one{1 step} other{{steps} steps}} · component {size} · fixed d={slice} only · {boundary}",
-  "@quaternionWalkState": {"placeholders": {"steps": {"type": "int"}, "size": {"type": "int"}, "slice": {"type": "int"}, "boundary": {"type": "String"}}},
+  "@quaternionWalkState": {"placeholders": {"steps": {"description": "Number of completed moves.", "example": "1", "type": "int"}, "size": {"description": "Number of points in the connected component.", "example": "6", "type": "int"}, "slice": {"description": "Fixed integer value of the fourth quaternion coordinate d.", "example": "-1", "type": "int"}, "boundary": {"description": "Localized status of the finite slice boundary.", "example": "boundary contained", "type": "String"}}},
   "quaternionBoundaryMayContinue": "boundary may continue",
   "quaternionBoundaryContained": "boundary contained",
   "quaternionStepLimit": "Squared step limit: {limit}",
@@ -398,7 +398,8 @@
   "fourierOpenLab": "Open Fractal Uncertainty Lab",
   "fourierSpatialUnitsNote": "Spatial frequencies are cycles per viewport, not Hertz.",
   "fourierFiniteDisclaimer": "Finite numerical experiment—not a mathematical proof.",
-  "fourierUnavailable": "Fourier analysis unavailable",
+  "fourierRequiresApp": "Fourier analysis requires an installed app.",
+  "fourierUnavailable": "Fourier analysis could not start.",
   "fourierUpdatingSpectrum": "Updating spectrum…",
   "fourierFrameUnavailable": "Spectrum unavailable for this frame",
   "fourierFrameUnavailableRetained": "Spectrum unavailable for the current frame. Showing the last available result.",
@@ -908,7 +909,7 @@
   "looperReadyStatus": "{count, plural, one{1 keyframe ready} other{{count} keyframes ready}}. Preview the loop or export it.",
   "@looperReadyStatus": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {"description": "Number of keyframes in the loop, not output video frames.", "example": "3", "type": "int"}
     }
   },
   "looperSetA": "Set A",
@@ -979,7 +980,7 @@
   "logExportTitle": "Export Log ({count, plural, one{1 entry} other{{count} entries}})",
   "@logExportTitle": {
     "placeholders": {
-      "count": {"type": "int"}
+      "count": {"description": "Number of diagnostic entries to export.", "example": "0", "type": "int"}
     }
   },
   "logCopyText": "Copy Text",
@@ -1150,11 +1151,11 @@
   "settingsExplorationReminderInterval": "Reminder interval",
   "settingsExplorationReminderMinutes": "{minutes, plural, one{1 minute} other{{minutes} minutes}}",
   "@settingsExplorationReminderMinutes": {
-    "placeholders": {"minutes": {"type": "int"}}
+    "placeholders": {"minutes": {"description": "Reminder interval in minutes.", "example": "45", "type": "int"}}
   },
   "viewerExplorationReminder": "You have been exploring for {minutes, plural, one{1 minute} other{{minutes} minutes}}.",
   "@viewerExplorationReminder": {
-    "placeholders": {"minutes": {"type": "int"}}
+    "placeholders": {"minutes": {"description": "Elapsed exploration time in minutes.", "example": "45", "type": "int"}}
   },
   "settingsAbout": "About",
   "settingsVersion": "Version {version}",
@@ -1516,6 +1517,26 @@
   "announceRandomFractal": "Random fractal selected",
   "@announceRandomFractal": {"description": "Screen reader confirmation for the random fractal button, not random parameter changes."},
   "safeModeBanner": "SAFE MODE: Shader rendering disabled for device crash triage.",
+  "catalogFamilyComplexDynamics": "Complex dynamics",
+  "@catalogFamilyComplexDynamics": {"description": "Catalog filter and section title for a family of fractals."},
+  "catalogFamilyRootFinding": "Root finding",
+  "@catalogFamilyRootFinding": {"description": "Catalog filter and section title for a family of fractals."},
+  "catalogFamilyIfs": "IFS and geometric constructions",
+  "@catalogFamilyIfs": {"description": "Catalog filter and section title for a family of fractals. IFS means iterated function systems."},
+  "catalogFamilyMaps": "Maps, flows and attractors",
+  "@catalogFamilyMaps": {"description": "Catalog filter and section title for a family of fractals. Maps are mathematical transformations, not geographic maps."},
+  "catalogFamilyTilings": "Tilings, substitutions and L-systems",
+  "@catalogFamilyTilings": {"description": "Catalog filter and section title for a family of fractals."},
+  "catalogFamilyCellular": "Cellular automata and growth",
+  "@catalogFamilyCellular": {"description": "Catalog filter and section title for a family of fractals."},
+  "catalogFamilyScientific": "Fields, spectra and scientific visualization",
+  "@catalogFamilyScientific": {"description": "Catalog filter and section title for a family of fractals."},
+  "catalogFamilyProcedural": "Procedural and artistic systems",
+  "@catalogFamilyProcedural": {"description": "Catalog filter and section title for a family of fractals."},
+  "catalogFamilyNumberTheory": "Number Theory",
+  "@catalogFamilyNumberTheory": {"description": "Catalog filter and section title for a family of fractals. The mathematical study of integers."},
+  "catalogFamilyUnclassified": "Unclassified",
+  "@catalogFamilyUnclassified": {"description": "Catalog filter and section title for a family of fractals."},
   "catalogListPreviewApproximate": "Preview approximate",
   "@catalogListPreviewApproximate": {"description": "Short label on a lower quality thumbnail in the list."},
   "gaussianQuaternionSlice": "Quaternion slice",
@@ -1565,6 +1586,8 @@
   "@batchSheetLocation": {"description": "Path of the file showing all exported thumbnails.", "placeholders": {"path": {"type": "String"}}},
   "batchGalleryStatus": "{status}. {warning}",
   "@batchGalleryStatus": {"description": "Batch outcome and a warning about images not copied to the gallery.", "placeholders": {"status": {"type": "String"}, "warning": {"type": "String"}}},
+  "wallpaperFailedWithCopy": "Couldn’t apply wallpaper: {error} The copy was saved in the app folder only.",
+  "@wallpaperFailedWithCopy": {"description": "Applying the wallpaper failed after an app-only save. The localized recovery sentence includes final punctuation.", "placeholders": {"error": {"type": "String"}}},
   "wallpaperCopyStatus": "{status}. {warning}",
   "@wallpaperCopyStatus": {"description": "Wallpaper outcome and a warning that a copy is only in the app folder.", "placeholders": {"status": {"type": "String"}, "warning": {"type": "String"}}},
   "frmSyntaxError": "Expected valid FRM syntax at character {position}. Check the example below.",
@@ -1574,6 +1597,12 @@
   "frmEvaluationFailed": "Could not evaluate the formula. Check the variables and operations.",
   "cpuFallbackTitle": "Stable renderer active",
   "@cpuFallbackTitle": {"description": "The CPU fallback renderer is active."},
+  "trajectoryRenderFailed": "Could not render the trajectory. Reset the view or try another fractal.",
+  "@trajectoryRenderFailed": {"description": "Shown when an attractor orbit cannot be computed safely."},
+  "cpuCheckPassed": "CPU check: PASS ratio={ratio}",
+  "@cpuCheckPassed": {"description": "Debug overlay: fraction of non-black pixels in a valid CPU frame, from zero to one.", "placeholders": {"ratio": {"type": "String"}}},
+  "cpuCheckWarning": "CPU check: WARN ratio={ratio}",
+  "@cpuCheckWarning": {"description": "Debug overlay: fraction of non-black pixels in a suspect CPU frame, from zero to one.", "placeholders": {"ratio": {"type": "String"}}},
   "cpuRenderFailed": "CPU rendering failed. Try another fractal.",
   "cpuHighResolution": "High Res ✦",
   "rendererHighPrecision": "High precision (CPU)",
@@ -1586,10 +1615,10 @@
   "@fourierSpatialView": {"description": "The image before the Fourier transform."},
   "fourierMagnitude": "Fourier magnitude",
   "@fourierMagnitude": {"description": "Magnitude spectrum, not a physical size. Fourier is a surname."},
-  "fourierAxis": "Dominant Fourier-energy axis: {orientation} at {degrees, plural, one{1 degree} other{{degrees} degrees}}.",
+  "fourierAxis": "Dominant Fourier-energy axis: {orientation} at {degrees, plural, one{1 degree} other{{degrees} degrees}}",
   "@fourierAxis": {"description": "Localized orientation and axis angle in whole degrees.", "placeholders": {"orientation": {"type": "String"}, "degrees": {"type": "int"}}},
-  "fourierSummary": "Fourier spectrum. Low-frequency power {low} percent, mid-frequency power {mid} percent, high-frequency power {high} percent. {axis} Spectral entropy {entropy}, spectral flatness {flatness}, anisotropy {anisotropy}, spectral flux {flux}. Finite numerical base-field analysis of the current viewport.",
-  "@fourierSummary": {"description": "Spoken spectrum. Low, mid and high are percentages. Axis is a localized sentence. Remaining statistics are dimensionless decimal values.", "placeholders": {"low": {"type": "int"}, "mid": {"type": "int"}, "high": {"type": "int"}, "axis": {"type": "String"}, "entropy": {"type": "String"}, "flatness": {"type": "String"}, "anisotropy": {"type": "String"}, "flux": {"type": "String"}}},
+  "fourierSummary": "Fourier spectrum. Low-frequency power {low} percent, mid-frequency power {mid} percent, high-frequency power {high} percent. {axis}. Spectral entropy {entropy}, spectral flatness {flatness}, anisotropy {anisotropy}, spectral flux {flux}. Finite numerical base-field analysis of the current viewport.",
+  "@fourierSummary": {"description": "Spoken spectrum. Low, mid and high are percentages. Axis is a localized statement without final punctuation. Remaining statistics are dimensionless decimal values.", "placeholders": {"low": {"type": "int"}, "mid": {"type": "int"}, "high": {"type": "int"}, "axis": {"type": "String"}, "entropy": {"type": "String"}, "flatness": {"type": "String"}, "anisotropy": {"type": "String"}, "flux": {"type": "String"}}},
   "fourierRetainedSummary": "Spectrum unavailable for the current frame. Showing the last available result. {summary}",
   "@fourierRetainedSummary": {"description": "Summary describes the retained spectrum, not a new sample.", "placeholders": {"summary": {"type": "String"}}},
   "uncertaintyDepthValue": "Recursion depth: {depth}",

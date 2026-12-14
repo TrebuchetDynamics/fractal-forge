@@ -208,6 +208,23 @@ void main() {
       await disposeAccessibilityTestWidget(tester);
     });
 
+    for (final language in ['en', 'es']) {
+      testWidgets('$language: platform failure retains the app-only copy warning',
+          (tester) async {
+        exportService = _FakeExportService(galleryCopyFailed: true);
+        wallpaperService = _FakeWallpaperService(throws: true);
+        await applyWallpaper(tester, locale: Locale(language));
+        final failure = language == 'es'
+            ? 'No se pudo aplicar el fondo: Vuelve a intentarlo. '
+                'La copia se guardó solo en la carpeta de la aplicación.'
+            : 'Couldn’t apply wallpaper: Please try again. '
+                'The copy was saved in the app folder only.';
+        expect(find.text(failure), findsOneWidget);
+        expect(find.textContaining('channel unavailable'), findsNothing);
+        await disposeAccessibilityTestWidget(tester);
+      });
+    }
+
     testWidgets('a refused platform call is reported', (tester) async {
       wallpaperService = _FakeWallpaperService(ok: false);
       await applyWallpaper(tester);

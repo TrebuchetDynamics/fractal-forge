@@ -13,14 +13,16 @@ import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/features/presets/preset_sheet.dart'
+    show presetDisplayName;
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 
 /// Describes progress without exposing service diagnostics to the user.
 String batchExportStatus(BatchExportStatus status, AppLocalizations l10n) =>
     switch (status) {
-      BatchExportingItem() =>
-        l10n.batchExportItem(status.index, status.total, status.name),
+      BatchExportingItem() => l10n.batchExportItem(
+          status.index, status.total, presetDisplayName(status.preset, l10n)),
       BatchBuildingSheet() => l10n.batchBuildingSheet,
       BatchExportCompletion(wasCancelled: false) => l10n.batchExportDone,
       BatchExportCompletion(plannedItems: 0) => l10n.batchExportCancelled,
@@ -28,7 +30,7 @@ String batchExportStatus(BatchExportStatus status, AppLocalizations l10n) =>
           status.boundedCompletedItems, status.plannedItems),
     };
 
-enum _BatchFailure { unsupported, storage, export, restore }
+enum _BatchFailure { unsupported, storage, busy, export, restore }
 
 class BatchExportDialog extends StatefulWidget {
   final GlobalKey boundaryKey;
@@ -206,9 +208,12 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e is FileSystemException
-            ? _BatchFailure.storage
-            : _BatchFailure.export;
+        _error = switch (e) {
+          FileSystemException() => _BatchFailure.storage,
+          ExportBusyException() => _BatchFailure.busy,
+          UnsupportedError() => _BatchFailure.unsupported,
+          _ => _BatchFailure.export,
+        };
         // Left as-is this still read "Preparing…" under "Export failed".
         _status = '';
       });
@@ -332,12 +337,11 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                         l10n.failureUnsupported,
                                       _BatchFailure.storage =>
                                         l10n.failureStorage,
+                                      _BatchFailure.busy => l10n.failureBusy,
                                       _BatchFailure.export => l10n.failureRetry,
                                       _BatchFailure.restore =>
                                         l10n.batchRestoreFailed,
                                     }),
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
                                     style: AppTypography.bodySmall
                                         .copyWith(color: AppColors.error),
                                   ),
@@ -380,7 +384,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                 itemBuilder: (context, index) {
                                   final item = _items[index];
                                   return _ExportThumbTile(
-                                    name: item.preset.name,
+                                    name: presetDisplayName(item.preset, l10n),
                                     file: item.file,
                                   );
                                 },

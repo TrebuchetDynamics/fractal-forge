@@ -1124,7 +1124,11 @@ class AppLocalizationsEs extends AppLocalizations {
       'Experimento numérico finito, no una demostración matemática.';
 
   @override
-  String get fourierUnavailable => 'El análisis de Fourier no está disponible';
+  String get fourierRequiresApp =>
+      'El análisis de Fourier requiere la aplicación instalada.';
+
+  @override
+  String get fourierUnavailable => 'No se pudo iniciar el análisis de Fourier.';
 
   @override
   String get fourierUpdatingSpectrum => 'Actualizando el espectro…';
@@ -3429,6 +3433,37 @@ class AppLocalizationsEs extends AppLocalizations {
       'MODO SEGURO: renderizado con sombreadores desactivado para diagnosticar fallos del dispositivo.';
 
   @override
+  String get catalogFamilyComplexDynamics => 'Dinámica compleja';
+
+  @override
+  String get catalogFamilyRootFinding => 'Búsqueda de raíces';
+
+  @override
+  String get catalogFamilyIfs => 'IFS y construcciones geométricas';
+
+  @override
+  String get catalogFamilyMaps => 'Mapas, flujos y atractores';
+
+  @override
+  String get catalogFamilyTilings => 'Teselados, sustituciones y sistemas L';
+
+  @override
+  String get catalogFamilyCellular => 'Autómatas celulares y crecimiento';
+
+  @override
+  String get catalogFamilyScientific =>
+      'Campos, espectros y visualización científica';
+
+  @override
+  String get catalogFamilyProcedural => 'Sistemas procedurales y artísticos';
+
+  @override
+  String get catalogFamilyNumberTheory => 'Teoría de números';
+
+  @override
+  String get catalogFamilyUnclassified => 'Sin clasificar';
+
+  @override
   String get catalogListPreviewApproximate => 'Vista previa aproximada';
 
   @override
@@ -3553,6 +3588,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String wallpaperFailedWithCopy(String error) {
+    return 'No se pudo aplicar el fondo: $error La copia se guardó solo en la carpeta de la aplicación.';
+  }
+
+  @override
   String wallpaperCopyStatus(String status, String warning) {
     return '$status. $warning';
   }
@@ -3573,6 +3613,20 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get cpuFallbackTitle => 'Renderizador estable activo';
+
+  @override
+  String get trajectoryRenderFailed =>
+      'No se pudo renderizar la trayectoria. Restablece la vista o prueba con otro fractal.';
+
+  @override
+  String cpuCheckPassed(String ratio) {
+    return 'Comprobación de CPU: correcta, proporción=$ratio';
+  }
+
+  @override
+  String cpuCheckWarning(String ratio) {
+    return 'Comprobación de CPU: advertencia, proporción=$ratio';
+  }
 
   @override
   String get cpuRenderFailed =>
@@ -3610,7 +3664,7 @@ class AppLocalizationsEs extends AppLocalizations {
       other: '$degrees grados',
       one: '1 grado',
     );
-    return 'Eje dominante de energía de Fourier: $orientation a $_temp0.';
+    return 'Eje dominante de energía de Fourier: $orientation a $_temp0';
   }
 
   @override
@@ -3624,7 +3678,7 @@ class AppLocalizationsEs extends AppLocalizations {
     String anisotropy,
     String flux,
   ) {
-    return 'Espectro de Fourier: potencia de baja frecuencia $low por ciento, potencia de frecuencia media $mid por ciento, potencia de alta frecuencia $high por ciento. $axis entropía espectral $entropy, planitud espectral $flatness, anisotropía $anisotropy, flujo espectral $flux. Análisis numérico finito del campo base de la vista actual.';
+    return 'Espectro de Fourier: potencia de baja frecuencia $low por ciento, potencia de frecuencia media $mid por ciento, potencia de alta frecuencia $high por ciento. $axis; entropía espectral $entropy, planitud espectral $flatness, anisotropía $anisotropy, flujo espectral $flux. Análisis numérico finito del campo base de la vista actual.';
   }
 
   @override

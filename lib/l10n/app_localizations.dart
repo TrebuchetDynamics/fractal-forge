@@ -1984,10 +1984,16 @@ abstract class AppLocalizations {
   /// **'Finite numerical experiment—not a mathematical proof.'**
   String get fourierFiniteDisclaimer;
 
+  /// No description provided for @fourierRequiresApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Fourier analysis requires an installed app.'**
+  String get fourierRequiresApp;
+
   /// No description provided for @fourierUnavailable.
   ///
   /// In en, this message translates to:
-  /// **'Fourier analysis unavailable'**
+  /// **'Fourier analysis could not start.'**
   String get fourierUnavailable;
 
   /// No description provided for @fourierUpdatingSpectrum.
@@ -5908,6 +5914,66 @@ abstract class AppLocalizations {
   /// **'SAFE MODE: Shader rendering disabled for device crash triage.'**
   String get safeModeBanner;
 
+  /// Catalog filter and section title for a family of fractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Complex dynamics'**
+  String get catalogFamilyComplexDynamics;
+
+  /// Catalog filter and section title for a family of fractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Root finding'**
+  String get catalogFamilyRootFinding;
+
+  /// Catalog filter and section title for a family of fractals. IFS means iterated function systems.
+  ///
+  /// In en, this message translates to:
+  /// **'IFS and geometric constructions'**
+  String get catalogFamilyIfs;
+
+  /// Catalog filter and section title for a family of fractals. Maps are mathematical transformations, not geographic maps.
+  ///
+  /// In en, this message translates to:
+  /// **'Maps, flows and attractors'**
+  String get catalogFamilyMaps;
+
+  /// Catalog filter and section title for a family of fractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilings, substitutions and L-systems'**
+  String get catalogFamilyTilings;
+
+  /// Catalog filter and section title for a family of fractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Cellular automata and growth'**
+  String get catalogFamilyCellular;
+
+  /// Catalog filter and section title for a family of fractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Fields, spectra and scientific visualization'**
+  String get catalogFamilyScientific;
+
+  /// Catalog filter and section title for a family of fractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Procedural and artistic systems'**
+  String get catalogFamilyProcedural;
+
+  /// Catalog filter and section title for a family of fractals. The mathematical study of integers.
+  ///
+  /// In en, this message translates to:
+  /// **'Number Theory'**
+  String get catalogFamilyNumberTheory;
+
+  /// Catalog filter and section title for a family of fractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclassified'**
+  String get catalogFamilyUnclassified;
+
   /// Short label on a lower quality thumbnail in the list.
   ///
   /// In en, this message translates to:
@@ -6076,6 +6142,12 @@ abstract class AppLocalizations {
   /// **'{status}. {warning}'**
   String batchGalleryStatus(String status, String warning);
 
+  /// Applying the wallpaper failed after an app-only save. The localized recovery sentence includes final punctuation.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn’t apply wallpaper: {error} The copy was saved in the app folder only.'**
+  String wallpaperFailedWithCopy(String error);
+
   /// Wallpaper outcome and a warning that a copy is only in the app folder.
   ///
   /// In en, this message translates to:
@@ -6105,6 +6177,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Stable renderer active'**
   String get cpuFallbackTitle;
+
+  /// Shown when an attractor orbit cannot be computed safely.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not render the trajectory. Reset the view or try another fractal.'**
+  String get trajectoryRenderFailed;
+
+  /// Debug overlay: fraction of non-black pixels in a valid CPU frame, from zero to one.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU check: PASS ratio={ratio}'**
+  String cpuCheckPassed(String ratio);
+
+  /// Debug overlay: fraction of non-black pixels in a suspect CPU frame, from zero to one.
+  ///
+  /// In en, this message translates to:
+  /// **'CPU check: WARN ratio={ratio}'**
+  String cpuCheckWarning(String ratio);
 
   /// No description provided for @cpuRenderFailed.
   ///
@@ -6163,13 +6253,13 @@ abstract class AppLocalizations {
   /// Localized orientation and axis angle in whole degrees.
   ///
   /// In en, this message translates to:
-  /// **'Dominant Fourier-energy axis: {orientation} at {degrees, plural, one{1 degree} other{{degrees} degrees}}.'**
+  /// **'Dominant Fourier-energy axis: {orientation} at {degrees, plural, one{1 degree} other{{degrees} degrees}}'**
   String fourierAxis(String orientation, int degrees);
 
-  /// Spoken spectrum. Low, mid and high are percentages. Axis is a localized sentence. Remaining statistics are dimensionless decimal values.
+  /// Spoken spectrum. Low, mid and high are percentages. Axis is a localized statement without final punctuation. Remaining statistics are dimensionless decimal values.
   ///
   /// In en, this message translates to:
-  /// **'Fourier spectrum. Low-frequency power {low} percent, mid-frequency power {mid} percent, high-frequency power {high} percent. {axis} Spectral entropy {entropy}, spectral flatness {flatness}, anisotropy {anisotropy}, spectral flux {flux}. Finite numerical base-field analysis of the current viewport.'**
+  /// **'Fourier spectrum. Low-frequency power {low} percent, mid-frequency power {mid} percent, high-frequency power {high} percent. {axis}. Spectral entropy {entropy}, spectral flatness {flatness}, anisotropy {anisotropy}, spectral flux {flux}. Finite numerical base-field analysis of the current viewport.'**
   String fourierSummary(
     int low,
     int mid,

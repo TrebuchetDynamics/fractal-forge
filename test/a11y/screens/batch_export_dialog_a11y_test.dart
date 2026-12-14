@@ -151,7 +151,7 @@ class _FakeBatchExportService implements BatchExportService {
       );
       items.add(item);
       onProgress?.call((i + 1) / itemCount,
-          BatchExportingItem(i + 1, itemCount, item.preset.name));
+          BatchExportingItem(i + 1, itemCount, item.preset));
       onItemDone?.call(item);
     }
     return BatchExportResult(

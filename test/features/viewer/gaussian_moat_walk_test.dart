@@ -649,7 +649,7 @@ void main() {
     await tester.ensureVisible(find.text('Step to candidate'));
     await tester.tap(find.text('Step to candidate'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('Path: 1 step'), findsOneWidget);
+    expect(find.textContaining('Path: 1 step ·'), findsOneWidget);
     for (final point in [(1, 1), (2, 0), (1000, -1)]) {
       await tester.enterText(a, '${point.$1}');
       await tester.enterText(b, '${point.$2}');
@@ -664,7 +664,7 @@ void main() {
           find.widgetWithText(TextButton, 'Step to candidate'));
       expect(step.onPressed, isNull,
           reason: 'Repeated, composite and outside points cannot extend path');
-      expect(find.textContaining('Path: 1 step'), findsOneWidget);
+      expect(find.textContaining('Path: 1 step ·'), findsOneWidget);
     }
     await tester.ensureVisible(find.text('Undo step'));
     await tester.tap(find.text('Undo step'));
