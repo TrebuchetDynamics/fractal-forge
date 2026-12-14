@@ -120,6 +120,36 @@ void main() {
   );
 
   for (final locale in const [Locale('en'), Locale('es')]) {
+    testWidgets('translated rules retain signs, bounds and proof limits ($locale)',
+        (tester) async {
+      final spanish = locale.languageCode == 'es';
+      await tester.pumpWidget(harness.wrapScaffold(
+        FractalMathSummary(module: harness.registry.byId('recaman_arcs')),
+        locale: locale,
+      ));
+      final formula = find.byKey(const Key('currentMathematicalFormula'));
+      expect(
+        tester.widget<Text>(formula).data,
+        spanish
+            ? 'a(0) = 0; a(n) = a(n−1) − n si el resultado es positivo y no se ha usado. En otro caso, a(n−1) + n'
+            : 'a(0) = 0; a(n) = a(n−1) − n if positive and unused, otherwise a(n−1) + n',
+      );
+
+      await tester.pumpWidget(harness.wrapScaffold(
+        FractalMathSummary(module: harness.registry.byId('zeta_critical_strip')),
+        locale: locale,
+      ));
+      expect(tester.widget<Text>(formula).data,
+          startsWith('ζ(s) = η(s)/(1 − 2^(1−s)),'));
+      expect(find.textContaining('−10 ≤ Re(s) ≤ 10'), findsOneWidget);
+      expect(find.textContaining('|Im(s)| ≤ 50'), findsOneWidget);
+      expect(
+          find.textContaining(spanish
+              ? 'ilustran la hipótesis de Riemann sin demostrarla.'
+              : 'illustrate the Riemann hypothesis; this is not a proof.'),
+          findsOneWidget);
+    });
+
     testWidgets('combined qualifiers, unbound updates and rule tokens ($locale)',
         (tester) async {
       final unbound = buildEscapeTimeModule(
