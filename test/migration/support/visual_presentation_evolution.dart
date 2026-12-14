@@ -1055,6 +1055,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SAVE-NOTICE-617', [
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('EDIT-UNDO-618', [
     'lib/core/controllers/fractal_controller.dart',
     'lib/features/history/history_provider.dart',
