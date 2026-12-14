@@ -236,6 +236,7 @@ void main() {
       mandelbrotPerturbationTask,
       editRandomizeTask,
       startHerePaletteTask,
+      doubleDimerTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

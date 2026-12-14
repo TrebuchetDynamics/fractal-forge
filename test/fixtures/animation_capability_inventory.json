@@ -820,6 +820,11 @@
     "capability": "timeDriven"
   },
   {
+    "id": "double_dimer",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "dragon_curve",
     "shaderAsset": "shaders/ifs_and_geometric/dragon_curve_gpu.frag",
     "capability": "static"

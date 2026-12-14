@@ -3099,6 +3099,40 @@ class AppLocalizationsEn extends AppLocalizations {
       '2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.';
 
   @override
+  String get moduleDoubleDimer => 'Double-dimer loops';
+
+  @override
+  String get dimerDescription =>
+      'Compare two independent perfect matchings of a finite square grid. Shared edges appear once in gray. The remaining loops are colored by nesting depth. This finite model does not represent the half-plane scaling limit.';
+
+  @override
+  String get dimerLayer => 'Layer';
+
+  @override
+  String get dimerGrid => 'Grid size';
+
+  @override
+  String get dimerSeed => 'Seed';
+
+  @override
+  String get dimerBudget => 'Counting limit (states)';
+
+  @override
+  String get dimerOverlay => 'Superposition';
+
+  @override
+  String get dimerA => 'Matching A';
+
+  @override
+  String get dimerB => 'Matching B';
+
+  @override
+  String get dimerLoops => 'Loops only';
+
+  @override
+  String get dimerCapped => 'Counting incomplete · no sample';
+
+  @override
   String get moduleEpicycles => 'Epicycles';
 
   @override

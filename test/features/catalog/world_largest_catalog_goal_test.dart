@@ -26,6 +26,8 @@ void main() {
         'langton_ant': 'lib/features/viewer/langton_ant_view.dart',
         'epicycles': 'lib/features/viewer/epicycles_view.dart',
         'tesseract': 'lib/features/viewer/tesseract_view.dart',
+        'double_dimer':
+            'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
         'feedback_loop':
             'lib/features/renderer/widgets/renderer/feedback_loop_view.dart',
       };

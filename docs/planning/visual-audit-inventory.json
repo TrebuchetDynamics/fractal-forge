@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1117,
+    "explore_core": 1118,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -180,6 +180,7 @@
       "core.dla",
       "core.domain_coloring",
       "core.domain_warp_nebula",
+      "core.double_dimer",
       "core.dragon_curve",
       "core.drill",
       "core.druid",
@@ -1137,6 +1138,20 @@
     "performance": []
   },
   "rows": [
+    {
+      "id": "core.double_dimer",
+      "source_id": "double_dimer",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "double_dimer",
+      "shader": "",
+      "runtime_preview": "Two exact matchings and nested alternating cycles drawn on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/double_dimer_model.dart",
+        "lib/features/renderer/widgets/renderer/double_dimer_view.dart"
+      ]
+    },
     {
       "id": "core.fibonacci_complex_julia",
       "source_id": "fibonacci_complex_julia",

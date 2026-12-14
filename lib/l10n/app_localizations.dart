@@ -5560,6 +5560,72 @@ abstract class AppLocalizations {
   /// **'2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.'**
   String get mathFibonacciStatus;
 
+  /// No description provided for @moduleDoubleDimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-dimer loops'**
+  String get moduleDoubleDimer;
+
+  /// No description provided for @dimerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two independent perfect matchings of a finite square grid. Shared edges appear once in gray. The remaining loops are colored by nesting depth. This finite model does not represent the half-plane scaling limit.'**
+  String get dimerDescription;
+
+  /// No description provided for @dimerLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Layer'**
+  String get dimerLayer;
+
+  /// No description provided for @dimerGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid size'**
+  String get dimerGrid;
+
+  /// No description provided for @dimerSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get dimerSeed;
+
+  /// No description provided for @dimerBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting limit (states)'**
+  String get dimerBudget;
+
+  /// No description provided for @dimerOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Superposition'**
+  String get dimerOverlay;
+
+  /// No description provided for @dimerA.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching A'**
+  String get dimerA;
+
+  /// No description provided for @dimerB.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching B'**
+  String get dimerB;
+
+  /// No description provided for @dimerLoops.
+  ///
+  /// In en, this message translates to:
+  /// **'Loops only'**
+  String get dimerLoops;
+
+  /// No description provided for @dimerCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting incomplete · no sample'**
+  String get dimerCapped;
+
   /// No description provided for @moduleEpicycles.
   ///
   /// In en, this message translates to:

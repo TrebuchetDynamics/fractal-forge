@@ -52,7 +52,7 @@ void main() {
               'hydrogen_orbital',
               'epicycles',
               'tesseract',
-              'feedback_loop',
+              'feedback_loop', 'double_dimer',
             }.contains(m.id))
         .toList();
     final production = productionModules.length;
