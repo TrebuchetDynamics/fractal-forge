@@ -154,16 +154,18 @@ void main() {
       await gesture.moveBy(const Offset(25, 0),
           timeStamp: Duration(milliseconds: i * 20));
       await tester.pump(const Duration(milliseconds: 20));
+      expect((controller.view.rotation - start).length, lessThan(1e-12));
     }
-    final beforeRelease = controller.view.rotation.clone();
+    expect(ends, 0);
     await gesture.up(timeStamp: const Duration(milliseconds: 80));
-    await tester.pump();
     final onRelease = controller.view.rotation.clone();
+    expect(ends, 1);
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 100));
     final afterMomentum = controller.view.rotation.clone();
     await tester.pumpAndSettle();
     final settled = controller.view.rotation.clone();
-    for (final rotation in [beforeRelease, onRelease, afterMomentum, settled]) {
+    for (final rotation in [onRelease, afterMomentum, settled]) {
       expect((rotation - start).length, lessThan(1e-12));
     }
     expect(ends, 1);
@@ -200,6 +202,7 @@ void main() {
     expect((lockedAt - start).length, greaterThan(0.01));
     controller.setRotationLocked(true);
     await tester.pump(const Duration(milliseconds: 16));
+    expect((controller.view.rotation - lockedAt).length, lessThan(1e-12));
     expect(ends, 1);
     await tester.pump(const Duration(milliseconds: 100));
     expect((controller.view.rotation - lockedAt).length, lessThan(1e-12));
@@ -213,6 +216,7 @@ void main() {
     final registry = ModuleRegistry();
     final controller = FractalController(registry);
     addTearDown(controller.dispose);
+    controller.selectModule(registry.byId('mandelbrot'), animate: false);
     controller.setRotationLocked(true);
     await tester.pumpWidget(buildTestWidget(controller));
     await tester.pumpAndSettle();
@@ -1418,6 +1422,99 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(controller.view.zoom, greaterThanOrEqualTo(1e-9));
+  });
+
+  group('Cantor minimum zoom', () {
+    const offset = Offset(100, 60);
+    late FractalController controller;
+    late Offset center;
+    var now = DateTime(2026);
+    var ends = 0;
+
+    Future<void> open(WidgetTester tester, double zoom) async {
+      final registry = ModuleRegistry();
+      controller = FractalController(registry);
+      addTearDown(controller.dispose);
+      controller.selectModule(registry.byId('cantor_set'), animate: false);
+      controller.updateView(controller.view.copyWith(
+          zoom: zoom, pan: Vector2.zero(), rotation: Vector3.zero()));
+      ends = 0;
+      await tester.pumpWidget(buildTestWidget(controller,
+          gestureClock: () => now, onUserInteractionEnd: () => ends++));
+      await tester.pumpAndSettle();
+      center = tester.getCenter(find.byType(FractalRenderer));
+    }
+
+    void checkAnchor(double zoom, {Offset movement = Offset.zero}) {
+      final view = controller.view;
+      expect(view.zoom, 0.2);
+      final n = (offset + movement) / 300;
+      expect(view.pan.x + n.dx / view.zoom, closeTo(offset.dx / 300 / zoom, 1e-9));
+      expect(view.pan.y + n.dy / view.zoom, closeTo(offset.dy / 300 / zoom, 1e-9));
+    }
+
+    for (final zoom in [0.2, 0.21]) {
+      testWidgets('wheel from $zoom preserves both coordinates', (tester) async {
+        await open(tester, zoom);
+        await tester.sendEventToBinding(PointerScrollEvent(
+          position: center + offset,
+          scrollDelta: const Offset(0, 100),
+          kind: PointerDeviceKind.mouse,
+        ));
+        await tester.pumpAndSettle();
+        checkAnchor(zoom);
+      });
+    }
+
+    for (final (zoom, movement) in const [
+      (0.2, Offset.zero),
+      (0.2, Offset(12, -6)),
+      (0.4001, Offset.zero),
+    ]) {
+      testWidgets('pinch from $zoom with midpoint shift $movement',
+          (tester) async {
+        await open(tester, zoom);
+        final detector = tester
+            .widgetList<GestureDetector>(find.descendant(
+                of: find.byType(FractalRenderer),
+                matching: find.byType(GestureDetector)))
+            .firstWhere((widget) => widget.onScaleUpdate != null);
+        final focal = center + offset;
+        detector.onScaleStart!(
+            ScaleStartDetails(focalPoint: focal, pointerCount: 2));
+        detector.onScaleUpdate!(ScaleUpdateDetails(
+            focalPoint: focal + movement, pointerCount: 2, scale: 0.5));
+        await tester.pump();
+        // From 0.4001 only the inertia crosses the minimum.
+        if (zoom == 0.2) checkAnchor(zoom, movement: movement);
+        detector.onScaleEnd!(ScaleEndDetails());
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 16));
+        checkAnchor(zoom, movement: movement);
+        expect(ends, 1);
+        await tester.pumpAndSettle();
+        checkAnchor(zoom, movement: movement);
+        expect(ends, 1);
+      });
+    }
+
+    testWidgets('two-finger tap stays still throughout animation', (tester) async {
+      await open(tester, 0.2);
+      final midpoint = center + const Offset(60, 0);
+      final first = await tester.startGesture(midpoint - const Offset(40, 0));
+      final second = await tester.startGesture(midpoint + const Offset(40, 0));
+      now = now.add(const Duration(milliseconds: 80));
+      await tester.pump(const Duration(milliseconds: 80));
+      await second.up();
+      await tester.pump(const Duration(milliseconds: 10));
+      await first.up();
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 100));
+      checkAnchor(0.2);
+      await tester.pumpAndSettle();
+      checkAnchor(0.2);
+      expect(ends, 1);
+    });
   });
 
   for (final startZoom in [1e12, 9.9e11]) {
