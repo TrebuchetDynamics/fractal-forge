@@ -206,6 +206,37 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
+  testWidgets('Spanish search keeps the same favorite for category, title and ID',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'catalog_browse_collection': '@favorites',
+      'catalog_favorite_ids': ['core.mandelbrot', 'core.sierpinski_triangle'],
+    });
+    await pumpCatalog(tester, locale: const Locale('es'));
+    await showSearch(tester);
+
+    for (final query in [
+      'IFS y construcciones geométricas',
+      'triangulo de sierpinski',
+      'Sierpinski Triangle',
+      'core.sierpinski_triangle',
+    ]) {
+      await tester.enterText(find.byKey(const Key('catalogSearchField')), query);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pump();
+      final card =
+          find.byKey(const Key('catalogModuleCard_core.sierpinski_triangle'));
+      expect(
+        find.descendant(of: card, matching: find.text('Triángulo de Sierpiński')),
+        findsOneWidget,
+        reason: query,
+      );
+      expect(find.byKey(const Key('catalogModuleCard_core.mandelbrot')),
+          findsNothing, reason: query);
+    }
+    await tester.pump(const Duration(seconds: 3));
+  });
+
   testWidgets('Catalog jumps to the first result after the query changes',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(411, 914));

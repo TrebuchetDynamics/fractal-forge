@@ -149,8 +149,9 @@ void main() {
         'core.sierpinski_triangle',
       ]) {
         expect(
-          CatalogSearchQuery.fromText(query).matches(entry, es),
-          isTrue,
+          // Require an exact alias or ID, not just tokens found in metadata.
+          CatalogSearchQuery.fromText(query).relevanceScore(entry, es),
+          1,
           reason: query,
         );
       }

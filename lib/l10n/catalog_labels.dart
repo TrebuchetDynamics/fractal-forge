@@ -3,24 +3,18 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 /// Stable category keys are also used in preferences and search.
 String catalogCategory(AppLocalizations l10n, String category) =>
     switch (category) {
-      'Complex dynamics' => l10n.catalogCategoryComplexDynamics,
-      'Root finding' => l10n.catalogCategoryRootFinding,
-      'IFS and geometric constructions' =>
-        l10n.catalogCategoryIFSAndGeometricConstructions,
-      'Maps, flows and attractors' =>
-        l10n.catalogCategoryMapsFlowsAndAttractors,
-      'Tilings, substitutions and L-systems' =>
-        l10n.catalogCategoryTilingsSubstitutionsAndLSystems,
-      'Cellular automata and growth' =>
-        l10n.catalogCategoryCellularAutomataAndGrowth,
-      'Fields, spectra and scientific visualization' =>
-        l10n.catalogCategoryFieldsSpectraAndScientificVisualization,
-      'Procedural and artistic systems' =>
-        l10n.catalogCategoryProceduralAndArtisticSystems,
-      'Unclassified' => l10n.catalogCategoryUnclassified,
-      'Number Theory' => l10n.catalogCategoryNumberTheory,
-      'Number Walls' => l10n.numberWalls,
-      'Performance Fractals' => l10n.catalogCategoryPerformanceFractals,
+      'Complex dynamics' => l10n.mathComplexDynamics,
+      'Root finding' => l10n.mathRootFinding,
+      'IFS and geometric constructions' => l10n.mathGeometricConstructions,
+      'Maps, flows and attractors' => l10n.mathMapsAndFlows,
+      'Tilings, substitutions and L-systems' => l10n.mathTilings,
+      'Cellular automata and growth' => l10n.mathAutomata,
+      'Fields, spectra and scientific visualization' => l10n.mathScientificFields,
+      'Procedural and artistic systems' => l10n.mathArtisticSystems,
+      'Unclassified' => l10n.mathUnclassified,
+      'Number Theory' => l10n.mathNumberTheory,
+      'Number Walls' => l10n.mathNumberWalls,
+      'Performance Fractals' => l10n.mathPerformance,
       _ => category,
     };
 
@@ -1661,8 +1655,8 @@ final _presetNames = <String, String Function(AppLocalizations)>{
   'slice_multirot_planes-p1': (l10n) => l10n.catalogPresetPlane7020,
   'slice_multirot_planes-p2': (l10n) => l10n.catalogPresetPlane35115,
   'newton-z3-nova-relaxed': (l10n) => l10n.catalogPresetRelaxed,
-  'perron_tree-luminous': (l10n) => l10n.catalogPresetLuminous,
-  'perron_tree-geometric': (l10n) => l10n.catalogPresetGeometric,
+  'perron_tree-luminous': (l10n) => l10n.perronLuminous,
+  'perron_tree-geometric': (l10n) => l10n.perronGeometric,
   'milnor_brieskorn-close-up': (l10n) => l10n.catalogPresetCloseUp,
   'rook-2': (l10n) => l10n.catalogPresetRookMod2,
   'squares-2': (l10n) => l10n.catalogPresetSquaresMod2,
