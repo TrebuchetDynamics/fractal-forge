@@ -2554,6 +2554,18 @@ abstract class AppLocalizations {
   /// **'Saves to Pictures/FractalForge. No storage permission prompt.'**
   String get exportSaveLocationHint;
 
+  /// No description provided for @exportSaveFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves to {path}'**
+  String exportSaveFolderHint(String path);
+
+  /// No description provided for @exportChooseFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or confirm a folder when saving.'**
+  String get exportChooseFolderHint;
+
   /// No description provided for @exportFormatFallbackPng.
   ///
   /// In en, this message translates to:
