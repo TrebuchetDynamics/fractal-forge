@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:flutter_fractals/core/app_version.dart';
@@ -40,6 +41,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final language = context.watch<LocalePreference?>();
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabSettings)),
@@ -55,6 +57,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 padding: const EdgeInsets.all(AppSpacing.md),
                 sliver: SliverList(
                   delegate: SliverChildListDelegate([
+                    if (language != null) ...[
+                      _SettingsTile(
+                        icon: Icons.language,
+                        title: l10n.settingsLanguage,
+                        subtitle: nativeLanguageNames[language.choice] ??
+                            l10n.settingsLanguageSystem,
+                        onTap: () => _showLanguageSelector(language),
+                      ),
+                      const SizedBox(height: AppSpacing.md),
+                    ],
                     _SettingsTile(
                       icon: Icons.accessibility_new_rounded,
                       title: l10n.accessibilityTitle,
@@ -194,6 +206,46 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
         ),
       ),
+    );
+  }
+
+  void _showLanguageSelector(LocalePreference language) {
+    showDialog<void>(
+      context: context,
+      builder: (dialogContext) {
+        final l10n = AppLocalizations.of(dialogContext)!;
+        return SimpleDialog(
+          title: Text(l10n.settingsLanguage),
+          children: [
+            for (final locale in [null, ...supportedAppLocales])
+              ListTile(
+                title: Text(
+                  nativeLanguageNames[locale] ?? l10n.settingsLanguageSystem,
+                ),
+                selected: language.choice == locale,
+                trailing: language.choice == locale
+                    ? const Icon(Icons.check)
+                    : null,
+                onTap: () async {
+                  // The save can finish after the user leaves Settings.
+                  final messenger = ScaffoldMessenger.of(dialogContext);
+                  Navigator.pop(dialogContext);
+                  if (await language.select(locale)) return;
+                  // Resolve the message after the saved language is restored.
+                  await WidgetsBinding.instance.endOfFrame;
+                  if (!messenger.mounted) return;
+                  final restored = AppLocalizations.of(messenger.context)!;
+                  messenger.showSnackBar(
+                    appFeedbackSnackBar(
+                      message: restored.settingsLanguageSaveFailed,
+                      success: false,
+                    ),
+                  );
+                },
+              ),
+          ],
+        );
+      },
     );
   }
 
