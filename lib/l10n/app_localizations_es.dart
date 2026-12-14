@@ -211,6 +211,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tabSettings => 'Ajustes';
 
   @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get settingsLanguageSystem => 'Sistema';
+
+  @override
+  String get settingsLanguageSaveFailed =>
+      'No se pudo guardar el idioma. Inténtalo de nuevo.';
+
+  @override
   String get settingsTitle => 'Ajustes';
 
   @override
@@ -1395,6 +1405,15 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get exportSaveLocationHint =>
       'Se guarda en Imágenes/FractalForge. No requiere permiso de almacenamiento.';
+
+  @override
+  String exportSaveFolderHint(String path) {
+    return 'Se guarda en $path';
+  }
+
+  @override
+  String get exportChooseFolderHint =>
+      'Elige o confirma una carpeta al guardar.';
 
   @override
   String get exportFormatFallbackPng => 'PNG de respaldo';
