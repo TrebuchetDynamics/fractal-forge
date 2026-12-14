@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
+import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/main.dart';
@@ -28,8 +29,12 @@ void main() {
     });
 
     testWidgets('English locale shows English text', (tester) async {
+      SharedPreferences.setMockInitialValues({'app_locale': 'es'});
+      final language = LocalePreference(await SharedPreferences.getInstance());
+      addTearDown(language.dispose);
       await tester.pumpWidget(
         FlutterFractalsApp(
+          localePreference: language,
           presetStore: presetStore,
           accessibilityService: accessibilityService,
           rendererSettingsService: rendererSettingsService,
@@ -38,6 +43,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
+      expect(find.byTooltip('Settings'), findsOneWidget);
       expect(find.text('Fractal Forge'), findsOneWidget);
       expect(
           find.byKey(const Key('catalogSearchToggleButton')), findsOneWidget);
