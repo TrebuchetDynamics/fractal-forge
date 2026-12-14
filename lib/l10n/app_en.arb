@@ -1340,6 +1340,396 @@
   "paletteCyclic": "Cyclic",
   "paletteNonCyclic": "Non-cyclic",
   "palettePreviewUnavailable": "Palette preview unavailable",
+  "mathMilnorLimits": "Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus",
+  "@mathMilnorLimits": {
+    "description": "Limits of a finite orbit test. Preserve the distinction between failure to escape and proof of boundedness."
+  },
+  "mathTriangleUnion": "Translated-triangle union",
+  "mathPerronLimits": "Finite approximation; not a zero-area set or continuous needle motion",
+  "@mathPerronLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathImplicitSurface": "3D implicit surface",
+  "mathLevelSetIntersection": "Conservative level-set intersection",
+  "mathSineSphereLimits": "Finite sine-warped sphere; not an SDF or an infinite fractal",
+  "@mathSineSphereLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathDomainWarping": "Inspired by Íñigo Quílez's domain warping",
+  "@mathDomainWarping": {
+    "description": "Keep the name and attribution to Íñigo Quílez."
+  },
+  "mathNumberWalls": "Number Walls",
+  "mathFiniteField": "Finite field",
+  "mathDiscreteField": "Discrete field",
+  "mathToeplitzDeterminants": "Exact Toeplitz determinants",
+  "mathWallSimilarity": "Self-similarity depends on sequence and modulus",
+  "mathWallVariants": "Sequence variants of one number wall",
+  "mathComplexDynamics": "Complex dynamics",
+  "mathRootFinding": "Root finding",
+  "mathGeometricConstructions": "IFS and geometric constructions",
+  "mathMapsAndFlows": "Maps, flows and attractors",
+  "mathTilings": "Tilings, substitutions and L-systems",
+  "mathAutomata": "Cellular automata and growth",
+  "mathScientificFields": "Fields, spectra and scientific visualization",
+  "mathArtisticSystems": "Procedural and artistic systems",
+  "mathUnclassified": "Unclassified",
+  "mathReviewedRecurrence": "Source-reviewed recurrence",
+  "mathNamedConfiguration": "Named configuration",
+  "mathUnverifiedIdentity": "Unverified identity",
+  "mathFormulaNotReviewed": "Formula not reviewed",
+  "mathInspiredTiling": "Tiling-inspired visualization",
+  "mathInspiredPacking": "Packing-inspired construction",
+  "mathParameters": "Parameter configuration",
+  "mathExponentFamily": "Exponent-family member",
+  "mathColoringVariant": "Coloring variant",
+  "mathMeasurementVariant": "Coloring/measurement variant",
+  "mathRelatedMethod": "Related method",
+  "mathDifferentRecurrence": "Different recurrence",
+  "mathParameterPlane": "Parameter plane",
+  "mathDynamicalPlane": "Dynamical plane",
+  "mathRootBasins": "Root basins",
+  "mathEscapeView": "Escape/boundedness view",
+  "mathSlice2d": "2D slice",
+  "mathVolume3d": "3D volume",
+  "mathComplex": "Complex",
+  "mathReal": "Real",
+  "@mathReal": {
+    "description": "The field of real numbers."
+  },
+  "mathQuaternion": "Quaternion",
+  "mathBicomplex": "Bicomplex",
+  "mathUnverified": "Unverified",
+  "mathDiscrete": "Discrete",
+  "mathView2d": "2D view",
+  "mathView3d": "3D view",
+  "mathReviewedConfiguration": "Source-reviewed recurrence; named starting configuration",
+  "@mathReviewedConfiguration": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumericalRegularization": "Source-reviewed recurrence; numerical regularization may apply",
+  "@mathNumericalRegularization": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathConvergenceCaution": "Source-reviewed update; color does not prove convergence",
+  "@mathConvergenceCaution": {
+    "description": "Source inspection verifies the update rule only. A pixel color cannot establish mathematical convergence."
+  },
+  "mathUnboundUpdate": "Unverified effective update: relaxation uniform is not bound",
+  "@mathUnboundUpdate": {
+    "description": "The shader input for relaxation has no bound value. The effective update cannot be verified."
+  },
+  "mathTilingLimits": "Tiling-inspired; exact substitution tiling unverified",
+  "@mathTilingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPackingLimits": "Packing-inspired; canonical tangency unverified",
+  "@mathPackingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathInspiredRule": "Rule-inspired procedural visualization",
+  "@mathInspiredRule": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathRuleView": "Procedural rule view",
+  "mathRuleVisualization": "Procedural rule visualization",
+  "mathNearestRoot": "Nearest-root basin coloring",
+  "mathInitialConditions": "Escape/boundedness of initial conditions, not orbit density",
+  "mathTimeSlice": "2D time-varying slice of 4D state",
+  "mathEscapeTime": "Escape-time",
+  "mathOrbitTrap": "Orbit-trap coloring",
+  "mathHouseholder": "Householder correction",
+  "mathNoRelationship": "No verified relationship",
+  "mathJuliaParameters": "Parameter configuration of quadratic Julia",
+  "mathExponentLimits": "Exponent-family member; not necessarily polynomial",
+  "@mathExponentLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPhoenixMemory": "Different recurrence: memory term, not Julia coloring",
+  "mathMandelbrotColoring": "Coloring/measurement variant of quadratic Mandelbrot",
+  "mathConjugatePower": "Different recurrence: conjugate before powering",
+  "mathAbsolutePower": "Different recurrence: componentwise absolute value before powering",
+  "mathProceduralRule": "Rule configuration; procedural visualization, not verified CA evolution",
+  "mathRootMethods": "Related root-finding methods; not aliases",
+  "mathAperiodicTilings": "Related aperiodic tilings; not aliases",
+  "mathInversiveConstructions": "Related inversive constructions, different dimension; slice/projection unverified",
+  "mathAlgebraDimension": "Underlying algebra differs from rendered dimension",
+  "mathDifferentAlgebra": "Related method in a different algebra; not a complex alias",
+  "mathUnverifiedFormula": "Unverified formula: this renderer has not been mathematically reviewed",
+  "mathPerformance": "Performance Fractals",
+  "@mathPerformance": {
+    "description": "Catalog family for interactive audiovisual performance, not computational speed."
+  },
+  "mathProjectionXZ": "Finite 3D orbit projected to x-z",
+  "mathProjectionOblique": "Finite 3D orbit projected to an orthonormal oblique plane",
+  "mathFixedStep": "Fixed-step RK4 trajectory",
+  "mathTrajectoryLimits": "Finite numerical approximation (seed, step size, burn-in and sample count are saved); legacy views retain the prior portrait",
+  "@mathTrajectoryLimits": {
+    "description": "This is a finite numerical approximation. Previously saved portraits represent initial conditions."
+  },
+  "mathNumberTheory": "Number Theory",
+  "mathDomainColoring": "Domain colouring",
+  "mathBorwein": "Borwein accelerated eta series with functional equation",
+  "mathZetaLimits": "Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.",
+  "@mathZetaLimits": {
+    "description": "Preserve the domain bounds and distinguish a visual illustration of the Riemann hypothesis from proof."
+  },
+  "mathSquareGrid": "Square grid",
+  "mathAntWalk": "Exact multicolour ant walk",
+  "mathAntLimits": "Finite walk on a bounded grid",
+  "@mathAntLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathAntRules": "Turn-rule variants of one ant",
+  "mathIntegers": "Integers",
+  "mathSquareSpiral": "Square spiral of integers",
+  "mathUlam": "Ulam prime spiral",
+  "mathUlamLimits": "Prime distribution on a finite square spiral, not a self-similar fractal",
+  "@mathUlamLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathArchimedeanSpiral": "Archimedean spiral of integers",
+  "mathSacks": "Sacks number spiral",
+  "mathSacksLimits": "Prime distribution on a finite spiral, not a self-similar fractal",
+  "@mathSacksLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumberLine": "Semicircles on the number line",
+  "mathRecaman": "Arc diagram of OEIS A005132",
+  "@mathRecaman": {
+    "description": "Sequence identifier OEIS A005132 must remain unchanged."
+  },
+  "mathRecamanLimits": "Finite integer-sequence diagram, not a self-similar fractal",
+  "@mathRecamanLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathStartingName": "Starting configuration: {name}",
+  "@mathStartingName": {
+    "description": "The initial preset name may differ from the current edited mathematical rule.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMilnorOrbit": "{equation}; finite orbit of 0 only",
+  "@mathMilnorOrbit": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathZetaRule": "{equation}, reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.",
+  "@mathZetaRule": {
+    "description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathAntRule": "Turn by {turn}, set colour to (k + 1) mod rule length, then move one cell",
+  "@mathAntRule": {
+    "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUlamRule": "{equation}; k = 1 at the centre, then right, up, left, and down in expanding square rings. Primality is exact by trial division in rings 0–500.",
+  "@mathUlamRule": {
+    "description": "The equation includes the chosen first number. Keep the range 0–500 and k = 1 unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSacksRule": "n at radius √n, angle 2π√n; squares on the positive x-axis",
+  "@mathSacksRule": {
+    "description": "Preserve n, √n and the angle 2π√n."
+  },
+  "mathRecamanRule": "a(0) = 0; a(n) = a(n−1) − n if positive and unused, otherwise a(n−1) + n",
+  "@mathRecamanRule": {
+    "description": "Keep signs and subscripts. Subtract only when the resulting positive integer has not occurred yet."
+  },
+  "mathTrajectoryRule": "{equations}; finite RK4 approximation from {seed}, dt={step}, burn-in={burnIn}, samples={samples}; projection={projection}; legacy saved views retain the initial-condition portrait",
+  "@mathTrajectoryRule": {
+    "description": "Numerical RK4 integration. Keep equation, seed coordinates, time step, discarded steps, retained samples and projection ID verbatim.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      },
+      "seed": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      },
+      "burnIn": {
+        "type": "String"
+      },
+      "samples": {
+        "type": "String"
+      },
+      "projection": {
+        "type": "String"
+      }
+    }
+  },
+  "mathFractionalPower": "{equation}; branch-selected real power (atan); {initial}; radius floor 1e-8",
+  "@mathFractionalPower": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNegativeDegree": "{equation}; rational-map variant, not inverse iteration; {initial}; radius floor 1e-8",
+  "@mathNegativeDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathIntegerDegree": "{equation}; integer-degree polynomial; {initial}; radius floor 1e-8",
+  "@mathIntegerDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuadraticTricorn": "{equation}; quadratic Tricorn",
+  "@mathQuadraticTricorn": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerMember": "{equation}; power-family member",
+  "@mathPowerMember": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerBranch": "{equation}; power-family member; branch-selected real power",
+  "@mathPowerBranch": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathTrapMode": "{equation}; orbit-trap mode {mode} changes measurement/coloring, not recurrence",
+  "@mathTrapMode": {
+    "description": "A mode number selects a display measurement. It leaves the underlying iteration unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSineClamp": "{equation}; transcendental components clamped to +/-20; safe log/division",
+  "@mathSineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathCosineClamp": "{equation}; input components clamped to +/-12; safe log/division",
+  "@mathCosineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathLifeRule": "Life-like {rule}; procedural rule visualization, not verified CA evolution",
+  "@mathLifeRule": {
+    "description": "The rule is a literal birth/survival mask. The visual effect does not certify cellular evolution.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNewtonRule": "{equation}; regularized division; color does not prove convergence",
+  "@mathNewtonRule": {
+    "description": "Keep the equation unchanged. Regularization affects division and displayed colors do not establish convergence.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUnboundFormula": "Unverified effective formula: shader {equation}; relaxation uniform not bound",
+  "@mathUnboundFormula": {
+    "description": "The displayed shader formula is unverified because the relaxation uniform receives no value. Keep all symbols unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathRegularizedRule": "{equation}; regularized division",
+  "@mathRegularizedRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathHenonRule": "{equations}; initial state = 4*pixel; escape/boundedness view",
+  "@mathHenonRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuaternionRule": "{equation}; quaternion; {initial}",
+  "@mathQuaternionRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
   "mathStartingConfiguration": "Starting configuration",
   "mathCurrentRule": "Current rule / formula",
   "mathFibonacciStatus": "2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.",
