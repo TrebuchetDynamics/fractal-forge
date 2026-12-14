@@ -1096,6 +1096,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_es.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('PHONE-TOOLS-619', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('FRAME-UNIFORMS-630', [
     'lib/core/modules/builders/escape_time/builder.dart',
     'lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart',
