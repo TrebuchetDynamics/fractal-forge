@@ -14,3 +14,14 @@ HistoryEntry? _viewerRecordHistory(
         replace: replace,
       );
 }
+
+void _viewerRandomizeParams(BuildContext context, FractalController controller,
+    {bool primaryEdit = false}) {
+  HapticFeedback.mediumImpact();
+  final history = context.read<HistoryProvider?>();
+  if (primaryEdit && history != null && controller.module.id != 'number_wall') {
+    history.startEdit(controller);
+  } else {
+    controller.randomizeParams();
+  }
+}
