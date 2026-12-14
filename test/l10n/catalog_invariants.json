@@ -241,6 +241,10 @@
   "Preset names, L/R paths, sequences and equations": {
     "preset/fibonacci-2": "Fibonacci mod 2",
     "preset/fibonacci-complex-unit-disk": "c = 0",
+    "preset/fk-q-1": "q = 1",
+    "preset/fk-q-2": "q = 2",
+    "preset/fk-q-3": "q = 3",
+    "preset/fk-q-4": "q = 4",
     "preset/julia-dual-sanmarco": "San Marco",
     "preset/julia-sanmarco": "San Marco",
     "preset/langton_ant-LLRR": "LLRR",
