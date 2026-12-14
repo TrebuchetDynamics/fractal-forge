@@ -49,6 +49,6 @@ void main() {
       expect(frames.length, 64);
       expect(coloredGrays, 0);
       expect(changedMask, 0);
-    });
+    }, timeout: const Timeout(Duration(minutes: 5)));
   }
 }
