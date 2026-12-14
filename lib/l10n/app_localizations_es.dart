@@ -241,6 +241,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get tabSettings => 'Ajustes';
 
   @override
+  String get settingsLanguage => 'Idioma';
+
+  @override
+  String get settingsLanguageSystem => 'Sistema';
+
+  @override
+  String get settingsLanguageSaveFailed =>
+      'No se pudo guardar el idioma. Inténtalo de nuevo.';
+
+  @override
   String get settingsTitle => 'Ajustes';
 
   @override

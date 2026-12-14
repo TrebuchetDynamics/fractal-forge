@@ -10,11 +10,14 @@ import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/attractor_trajectory.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
+import 'package:flutter_fractals/core/services/diagnostics/performance_service.dart';
 import 'package:flutter_fractals/core/services/export/batch_export_service.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
+import 'package:flutter_fractals/core/widgets/accessibility_widgets.dart';
 import 'package:flutter_fractals/core/widgets/error_boundary.dart';
 import 'package:flutter_fractals/features/debug/log_viewer_screen.dart';
+import 'package:flutter_fractals/features/debug/performance_overlay.dart';
 import 'package:flutter_fractals/features/debug/shader_lab_screen.dart';
 import 'package:flutter_fractals/features/export/batch_export_dialog.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
@@ -37,6 +40,18 @@ class _UnavailableFolder extends ExportService {
       throw UnsupportedError('private diagnostic');
 }
 
+// Guidance and failure routes (#639), including the adjacent consumer suites:
+// • Launch: loading → recovery / Retry → Home; splash, safe mode, catalog
+//   previews, link / session recovery, Settings, reminders, FRM help and errors.
+// • Viewer: selection, fullscreen, auto-explore, secondary actions, zoom,
+//   sliders, Number Walls, prime walks, epicycles, tesseract, Fourier and masks.
+// • Rendering: CPU / GPU fallback, shader retries, unsafe trajectories,
+//   error boundaries, Shader Lab, performance and diagnostic log sharing.
+// • Save: preset storage, image size / folder / busy errors, batch progress,
+//   cancellation, gallery and restore warnings, GIF / video, wallpaper,
+//   clipboard, sharing and reports (see also test/a11y, test/share, test/fractal).
+// Mathematical names and examples, hardware and format abbreviations, units,
+// product names, diagnostic data, paths and user-provided names stay literal.
 void main() {
   for (final language in ['es', 'en']) {
     final locale = Locale(language);
@@ -285,6 +300,26 @@ void main() {
         );
       },
     );
+
+    testWidgets('$language: performance labels and spoken slider units', (
+      tester,
+    ) async {
+      final performance = PerformanceService();
+      addTearDown(performance.dispose);
+      await tester.pumpWidget(
+        app(FractalPerformanceOverlay(service: performance)),
+      );
+      expect(find.text(l10n.performanceTitle), findsOneWidget);
+      expect(find.text(l10n.performanceBuild), findsOneWidget);
+      expect(find.text(l10n.performanceUnavailable), findsOneWidget);
+      await tester.pumpWidget(
+        app(AccessibleSlider(value: 1, min: 0, max: 4, label: l10n.speedLabel)),
+      );
+      expect(
+        tester.getSemantics(find.byType(AccessibleSlider)).value,
+        contains(l10n.screenReaderSliderValue('1.00', 25)),
+      );
+    });
 
     testWidgets('$language: shader lab and log export counts', (tester) async {
       await tester.pumpWidget(app(const ShaderLabScreen()));

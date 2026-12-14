@@ -11,6 +11,7 @@ import 'package:flutter_fractals/core/services/platform/accessibility_service.da
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/services/storage/history_store.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_service.dart';
+import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart';
@@ -41,7 +42,8 @@ class DeferredStartupAppState extends State<DeferredStartupApp> {
   Widget? _fullApp;
   Object? _startupError;
   DeepLinkService? _deepLinkService;
-  Future<_StartupServices>? _pendingStartup;
+  Future<SharedPreferences>? _pendingStartup;
+  LocalePreference? _language;
   _StartupServices? _startupServices;
 
   @override
@@ -57,9 +59,15 @@ class DeferredStartupAppState extends State<DeferredStartupApp> {
       _deepLinkService ??= DeepLinkService();
     }
     final linksReady = _deepLinkService?.initialize();
-    final pending =
-        _pendingStartup = _StartupServices.create(widget.getPreferences);
-    final services = await pending;
+    final pending = _pendingStartup = _readPreferences(widget.getPreferences);
+    final preferences = await pending;
+    if (!identical(_pendingStartup, pending)) return null;
+    final language = LocalePreference(preferences);
+    final changed = _language?.choice != language.choice;
+    _language?.dispose();
+    _language = language;
+    if (changed) setState(() {});
+    final services = await _StartupServices.create();
     // Timeout or unmount can invalidate this attempt before its stores finish.
     if (!identical(_pendingStartup, pending)) {
       services.dispose();
@@ -69,7 +77,7 @@ class DeferredStartupAppState extends State<DeferredStartupApp> {
     _startupServices = services;
     await linksReady;
     if (!identical(_startupServices, services)) return null;
-    return services.buildApp(_deepLinkService);
+    return services.buildApp(_deepLinkService, language);
   }
 
   Future<void> _initServices() async {
@@ -107,6 +115,7 @@ class DeferredStartupAppState extends State<DeferredStartupApp> {
 
   @override
   void dispose() {
+    _language?.dispose();
     _deepLinkService?.dispose();
     _disposeStartupServices();
     super.dispose();
@@ -120,11 +129,13 @@ class DeferredStartupAppState extends State<DeferredStartupApp> {
     // Just enough to satisfy Android's process attach requirement.
     return MaterialApp(
       debugShowCheckedModeBanner: false,
+      locale: _language?.choice,
+      supportedLocales: supportedAppLocales,
+      localeListResolutionCallback: resolveAppLocale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
       theme: ThemeData.dark().copyWith(
         scaffoldBackgroundColor: AppColors.background,
       ),
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
       home: Builder(builder: _buildStartup),
     );
   }
@@ -187,6 +198,25 @@ class DeferredStartupAppState extends State<DeferredStartupApp> {
   }
 }
 
+Future<SharedPreferences> _readPreferences(
+  Future<SharedPreferences> Function() getPreferences,
+) async {
+  try {
+    return await getPreferences();
+  } on FormatException {
+    if (kIsWeb || !Platform.isLinux) rethrow;
+    final directory = await getApplicationSupportDirectory();
+    final file = File('${directory.path}/shared_preferences.json');
+    final timestamp = DateTime.now().microsecondsSinceEpoch;
+    final backup = await file.rename('${file.path}.corrupt-$timestamp');
+    AppLogger.instance.warn(
+      'startup',
+      'Moved corrupt Linux preferences to ${backup.path}',
+    );
+    return getPreferences();
+  }
+}
+
 class _StartupServices {
   final PresetStore presetStore;
   final HistoryStore historyStore;
@@ -204,25 +234,7 @@ class _StartupServices {
     required this.paletteService,
   });
 
-  static Future<_StartupServices> create(
-    Future<SharedPreferences> Function() getPreferences,
-  ) async {
-    if (!kIsWeb && Platform.isLinux) {
-      // Load the shared instance before the stores can all see the same error.
-      try {
-        await getPreferences();
-      } on FormatException {
-        final directory = await getApplicationSupportDirectory();
-        final file = File('${directory.path}/shared_preferences.json');
-        final timestamp = DateTime.now().microsecondsSinceEpoch;
-        final backup = await file.rename('${file.path}.corrupt-$timestamp');
-        AppLogger.instance.warn(
-          'startup',
-          'Moved corrupt Linux preferences to ${backup.path}',
-        );
-        await getPreferences();
-      }
-    }
+  static Future<_StartupServices> create() async {
     final results = await Future.wait([
       PresetStore.create(),
       HistoryStore.create(),
@@ -242,8 +254,9 @@ class _StartupServices {
     );
   }
 
-  Widget buildApp(DeepLinkService? deepLinkService) {
+  Widget buildApp(DeepLinkService? deepLinkService, LocalePreference language) {
     return FlutterFractalsApp(
+      localePreference: language,
       presetStore: presetStore,
       historyStore: historyStore,
       viewerSessionStore: viewerSessionStore,

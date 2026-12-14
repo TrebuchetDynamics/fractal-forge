@@ -185,6 +185,12 @@ class FractalRenderer extends StatefulWidget {
   /// Top-left position of the status indicator, outside the capture boundary.
   final Offset? indicatorOffset;
 
+  /// Extra inset for an exact renderer's cell readout, outside the plot.
+  ///
+  /// The viewer supplies its safe area and tool geometry so the readout clears
+  /// zoom buttons and the toolbar without moving the capture boundary.
+  final EdgeInsets readoutClearance;
+
   /// Stable sink for the effective base-field state used by visible GPU frames.
   final FractalRenderSnapshotSink? renderSnapshotSink;
 
@@ -215,6 +221,7 @@ class FractalRenderer extends StatefulWidget {
     this.renderPlan,
     this.showRendererIndicator = true,
     this.indicatorOffset,
+    this.readoutClearance = EdgeInsets.zero,
     this.renderSnapshotSink,
     this.gestureClock = DateTime.now,
     this.onShaderFrame,
@@ -495,6 +502,7 @@ class _FractalRendererState extends State<FractalRenderer>
             boundaryKey: widget.boundaryKey,
             showIndicator: widget.showRendererIndicator,
             indicatorOffset: widget.indicatorOffset,
+            readoutClearance: widget.readoutClearance,
             backendMode: mode == RendererBackendMode.auto &&
                     widget.renderPlan?.usesCpuRenderer == true
                 ? RendererBackendMode.cpuOnly

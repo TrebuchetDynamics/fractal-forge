@@ -8,6 +8,7 @@ import 'package:flutter_fractals/core/services/platform/accessibility_service.da
 import 'package:flutter_fractals/core/services/platform/ambient_sound_service.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/services/storage/history_store.dart';
+import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart';
@@ -62,9 +63,10 @@ class FlutterFractalsApp extends StatelessWidget {
   /// Optional factory seam for deterministic telemetry lifecycle tests.
   final PerformanceService Function()? performanceServiceFactory;
 
-  /// Optional locale override for testing.
-  ///
-  /// When null, the system locale is used.
+  /// Local choice owned by deferred startup.
+  final LocalePreference? localePreference;
+
+  /// Optional test override, taking precedence over saved and device locales.
   final Locale? locale;
 
   /// When true, skip the animated splash screen (e.g. deferred startup
@@ -81,6 +83,7 @@ class FlutterFractalsApp extends StatelessWidget {
     required this.rendererSettingsService,
     this.deepLinkService,
     this.performanceServiceFactory,
+    this.localePreference,
     this.locale,
     this.skipSplash = false,
   }) : super(key: key);
@@ -89,6 +92,10 @@ class FlutterFractalsApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
+        if (localePreference != null)
+          ChangeNotifierProvider<LocalePreference>.value(
+            value: localePreference!,
+          ),
         Provider<ModuleRegistry>(create: (_) => ModuleRegistry()),
         ChangeNotifierProvider<CatalogFavoritesStore>(
           create: (_) => CatalogFavoritesStore(),
@@ -197,11 +204,12 @@ class _AppShellState extends State<_AppShell> with WidgetsBindingObserver {
           return MaterialApp(
             // Home applies the captured launch URL once services are ready.
             initialRoute: '/',
-            locale: widget.locale,
+            locale: widget.locale ?? context.watch<LocalePreference?>()?.choice,
+            localeListResolutionCallback: resolveAppLocale,
             onGenerateTitle: (context) =>
                 AppLocalizations.of(context)!.appTitle,
             localizationsDelegates: AppLocalizations.localizationsDelegates,
-            supportedLocales: AppLocalizations.supportedLocales,
+            supportedLocales: supportedAppLocales,
             theme: theme,
             home: _AppBootstrap(
               skipSplash: widget.skipSplash,

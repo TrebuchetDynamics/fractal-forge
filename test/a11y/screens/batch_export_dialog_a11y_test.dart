@@ -187,6 +187,7 @@ class _BlockingCancelledBatchExportService implements BatchExportService {
     required void Function(BatchExportItemResult item)? onItemDone,
     required bool Function() isCancelled,
   }) async {
+    onProgress?.call(0.95, const BatchBuildingSheet());
     started.complete();
     await cancelled.future;
     throw const ExportCancelledException();
@@ -229,6 +230,7 @@ void main() {
       int itemCount = 9,
       bool throwError = false,
       bool withContactSheet = true,
+      Locale? locale = const Locale('en'),
       BatchExportService? batchExportService,
     }) async {
       if (size != null) {
@@ -242,7 +244,7 @@ void main() {
           Provider<PresetStore>.value(value: store),
         ],
         child: MaterialApp(
-          locale: const Locale('en'),
+          locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.dark,
@@ -517,6 +519,24 @@ void main() {
       expect(find.text('Saved to: ${dir.path}'), findsOneWidget);
       expect(find.textContaining(sheet.path), findsOneWidget);
       expect(find.textContaining('Export failed'), findsNothing);
+      await disposeAccessibilityTestWidget(tester);
+    });
+
+    testWidgets('batch progress follows a device language change mid-export',
+        (tester) async {
+      final dispatcher = tester.platformDispatcher;
+      dispatcher.localesTestValue = const [Locale('en')];
+      addTearDown(dispatcher.clearLocalesTestValue);
+      final service = _BlockingCancelledBatchExportService();
+      await pumpDialog(tester, batchExportService: service, locale: null);
+      expect(find.text('Building contact sheet…'), findsOneWidget);
+      dispatcher.localesTestValue = const [Locale('es')];
+      await tester.pumpAndSettle();
+      expect(find.text('Creando hoja de contactos…'), findsOneWidget);
+      expect(find.text('Building contact sheet…'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(find.text('Cancelado'), findsOneWidget);
       await disposeAccessibilityTestWidget(tester);
     });
 
