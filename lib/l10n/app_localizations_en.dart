@@ -3150,6 +3150,45 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get moduleFkRandomCluster => 'FK random clusters';
+
+  @override
+  String get fkDescription =>
+      'Colors group connected sites. Gold traces the longest interface loop. Wiring joins the boundary sites through the outer frame. At q = 1, bonds open independently with probability p. At higher q, 12 sweeps of bond updates may end before the sample reaches equilibrium.';
+
+  @override
+  String get fkSize => 'Sites per side';
+
+  @override
+  String get fkP => 'Bond parameter p';
+
+  @override
+  String get fkQ => 'Cluster weight q';
+
+  @override
+  String get fkSeed => 'Seed';
+
+  @override
+  String get fkWired => 'Wire boundary sites';
+
+  @override
+  String get fkFreeLabel => 'Free';
+
+  @override
+  String get fkWiredLabel => 'Wired';
+
+  @override
+  String fkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'clusters',
+      one: 'cluster',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
   String get moduleDoubleDimer => 'Double-dimer loops';
 
   @override

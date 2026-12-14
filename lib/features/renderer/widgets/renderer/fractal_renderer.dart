@@ -36,6 +36,7 @@ import '../../policy/render_plan.dart';
 import '../canvas/attractor_trajectory_canvas.dart';
 import '../canvas/fractal_canvas.dart';
 import 'sle_trace_view.dart';
+import 'fk_random_cluster_view.dart';
 import 'double_dimer_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
@@ -438,6 +439,18 @@ class _FractalRendererState extends State<FractalRenderer>
         onReseed: widget.gesturesEnabled
             ? (seed) => controller.updateParam('seed', seed)
             : null,
+      ));
+    }
+
+    if (module.id == 'fk_random_cluster') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(FkRandomClusterView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        interactive: widget.gesturesEnabled,
       ));
     }
 

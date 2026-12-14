@@ -50,6 +50,7 @@ const _addedAfterCapture = {
   'tesseract',
   // Viewer-local image feedback.
   'sle_trace', // Finite Loewner trace on Canvas.
+  'fk_random_cluster', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
   'feedback_loop',
 };

@@ -3060,6 +3060,11 @@
     "capability": "static"
   },
   {
+    "id": "fk_random_cluster",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "flow_lenia",
     "shaderAsset": "shaders/cellular_and_stochastic/flow_lenia_gpu.frag",
     "capability": "static"

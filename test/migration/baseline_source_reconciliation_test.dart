@@ -238,6 +238,7 @@ void main() {
       startHerePaletteTask,
       sleTraceTask,
       cantorFocalZoomTask,
+      fkRandomClusterTask,
       doubleDimerTask,
     ];
     final maintenanceTasks = [

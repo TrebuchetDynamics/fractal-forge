@@ -1369,6 +1369,23 @@
       }
     }
   },
+  "moduleFkRandomCluster": "FK random clusters",
+  "fkDescription": "Colors group connected sites. Gold traces the longest interface loop. Wiring joins the boundary sites through the outer frame. At q = 1, bonds open independently with probability p. At higher q, 12 sweeps of bond updates may end before the sample reaches equilibrium.",
+  "fkSize": "Sites per side",
+  "fkP": "Bond parameter p",
+  "fkQ": "Cluster weight q",
+  "fkSeed": "Seed",
+  "fkWired": "Wire boundary sites",
+  "fkFreeLabel": "Free",
+  "fkWiredLabel": "Wired",
+  "fkCount": "{count} {count, plural, =1{cluster} other{clusters}}",
+  "@fkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moduleDoubleDimer": "Double-dimer loops",
   "dimerDescription": "Compare two independent perfect matchings of a finite square grid. Shared edges appear once in gray. The remaining loops are colored by nesting depth. This finite model does not represent the half-plane scaling limit.",
   "dimerLayer": "Layer",
