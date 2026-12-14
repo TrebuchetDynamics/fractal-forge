@@ -260,6 +260,7 @@ void main() {
       startHerePaletteTask,
       sleTraceTask,
       cantorFocalZoomTask,
+      fkRandomClusterTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
