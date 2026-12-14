@@ -60,6 +60,9 @@
   "quaternionListSemantic": "Coordenadas de cuaterniones de norma prima; activa una fila para previsualizar un punto",
   "tabFavorites": "Favoritos",
   "tabSettings": "Ajustes",
+  "settingsLanguage": "Idioma",
+  "settingsLanguageSystem": "Sistema",
+  "settingsLanguageSaveFailed": "No se pudo guardar el idioma. Inténtalo de nuevo.",
   "settingsTitle": "Ajustes",
   "catalogTitle": "Catálogo de fractales",
   "semanticExploreCatalog": "Explorar catálogo",
@@ -408,6 +411,13 @@
   "exportActionSaveImage": "Guardar imagen",
   "exportActionSaveAndShare": "Guardar y compartir",
   "exportSaveLocationHint": "Se guarda en Imágenes/FractalForge. No requiere permiso de almacenamiento.",
+  "exportSaveFolderHint": "Se guarda en {path}",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {"type": "String"}
+    }
+  },
+  "exportChooseFolderHint": "Elige o confirma una carpeta al guardar.",
   "exportFormatFallbackPng": "PNG de respaldo",
   "exportSavedShareFailed": "Exportación guardada. No se abrió compartir; intenta compartir la imagen guardada desde Fotos.",
 
@@ -1160,6 +1170,15 @@
   "mathStartingConfiguration": "Configuración inicial",
   "mathCurrentRule": "Regla / fórmula actual",
   "mathFibonacciStatus": "Sección inicial 2D de C², no invariante. Oscuro: sin escape en N, no demuestra acotación. Las comparaciones flotantes no son pruebas.",
+  "moduleSleTrace": "Traza de Schramm–Loewner (SLE)",
+  "sleDescription": "Explora una aproximación finita de la SLE cordal en el semiplano superior. Un movimiento browniano con semilla y varianza κt desplaza la hendidura. La dimensión teórica describe la curva límite.",
+  "sleKappa": "Difusividad κ",
+  "sleSteps": "Pasos",
+  "sleMillis": "Paso temporal (× 0,001)",
+  "sleSeed": "Semilla",
+  "sleReseed": "Cambiar semilla",
+  "sleSettings": "Semilla {seed} · {steps} pasos",
+  "sleTheory": "Dimensión teórica 1 + κ/8 = {dimension}",
   "moduleEpicycles": "Epiciclos",
   "epicyclesPath": "Trayectoria",
   "epicyclesStar": "Estrella",

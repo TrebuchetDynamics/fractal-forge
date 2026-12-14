@@ -446,6 +446,24 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get tabSettings;
 
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the language. Try again.'**
+  String get settingsLanguageSaveFailed;
+
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
@@ -2553,6 +2571,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saves to Pictures/FractalForge. No storage permission prompt.'**
   String get exportSaveLocationHint;
+
+  /// No description provided for @exportSaveFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves to {path}'**
+  String exportSaveFolderHint(String path);
+
+  /// No description provided for @exportChooseFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or confirm a folder when saving.'**
+  String get exportChooseFolderHint;
 
   /// No description provided for @exportFormatFallbackPng.
   ///
@@ -5559,6 +5589,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.'**
   String get mathFibonacciStatus;
+
+  /// No description provided for @moduleSleTrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Schramm–Loewner trace (SLE)'**
+  String get moduleSleTrace;
+
+  /// No description provided for @sleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a finite approximation to chordal SLE in the upper half-plane. A seeded Brownian driver with variance κt moves the slit. The theoretical dimension describes the limiting curve.'**
+  String get sleDescription;
+
+  /// No description provided for @sleKappa.
+  ///
+  /// In en, this message translates to:
+  /// **'Diffusivity κ'**
+  String get sleKappa;
+
+  /// No description provided for @sleSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get sleSteps;
+
+  /// No description provided for @sleMillis.
+  ///
+  /// In en, this message translates to:
+  /// **'Time step (× 0.001)'**
+  String get sleMillis;
+
+  /// No description provided for @sleSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get sleSeed;
+
+  /// No description provided for @sleReseed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reseed'**
+  String get sleReseed;
+
+  /// No description provided for @sleSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed {seed} · {steps} steps'**
+  String sleSettings(int seed, int steps);
+
+  /// No description provided for @sleTheory.
+  ///
+  /// In en, this message translates to:
+  /// **'Theoretical dimension 1 + κ/8 = {dimension}'**
+  String sleTheory(String dimension);
 
   /// No description provided for @moduleEpicycles.
   ///
