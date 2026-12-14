@@ -1,3 +1,5 @@
+import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_julia_catalog.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_life_like_catalog.dart';
@@ -267,28 +269,42 @@ class FractalMathematics {
         relationship: relationship);
   }
 
-  /// Merge partial edits with defaults and mirror inspected uniform/shader selectors.
-  String formula(Map<String, dynamic> params) {
+  // Keep the existing locale-independent formula for source evidence.
+  static final _english = AppLocalizationsEn();
+
+  String formula(Map<String, dynamic> params) =>
+      describeFormula(_english, params).text;
+
+  /// Select prose alongside the inspected shader selector. Equations and
+  /// numeric tokens pass through verbatim, without parsing rendered text.
+  ({String text, bool warning}) describeFormula(
+    AppLocalizations l10n,
+    Map<String, dynamic> params,
+  ) {
+    ({String text, bool warning}) display(String text, {bool warning = false}) =>
+        (text: text, warning: warning);
+
     if (_module.id == 'milnor_brieskorn') {
-      return 'z(0) = 0; z(n+1) = z(n)^5 + z(n)^3 + 3*z(n)^2 + c; finite orbit of 0 only';
+      return display(l10n.mathMilnorOrbit(
+          'z(0) = 0; z(n+1) = z(n)^5 + z(n)^3 + 3*z(n)^2 + c'));
     }
     if (_module.id == 'zeta_critical_strip') {
-      return 'ζ(s) = η(s)/(1 − 2^(1−s)), reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.';
+      return display(l10n.mathZetaRule('ζ(s) = η(s)/(1 − 2^(1−s))'));
     }
     if (_module.id == 'langton_ant') {
       final rule = params['rule'] ?? _module.defaultPreset.params['rule'];
-      return 'Turn by $rule[k], set colour to (k + 1) mod rule length, then move one cell';
+      return display(l10n.mathAntRule('$rule[k]'));
     }
     if (_module.id == 'ulam_spiral') {
       final raw = params['startValue'];
       final start = raw is num && raw.isFinite ? raw.clamp(1, 100).round() : 1;
-      return 'n = $start + k − 1; k = 1 at the centre, then right, up, left, and down in expanding square rings. Primality is exact by trial division in rings 0–500.';
+      return display(l10n.mathUlamRule('n = $start + k − 1'));
     }
     if (_module.id == 'sacks_spiral') {
-      return 'n at radius √n, angle 2π√n; squares on the positive x-axis';
+      return display(l10n.mathSacksRule);
     }
     if (_module.id == 'recaman_arcs') {
-      return 'a(0) = 0; a(n) = a(n−1) − n if positive and unused, otherwise a(n−1) + n';
+      return display(l10n.mathRecamanRule);
     }
     if (_module.id == 'perron_tree') {
       final rawDepth = params['depth'];
@@ -299,8 +315,8 @@ class FractalMathematics {
       final alpha = rawAlpha is num && rawAlpha.isFinite
           ? rawAlpha.toDouble().clamp(.5, 1.0)
           : .8;
-      if (depth == 0) return 'N=1, a=$alpha; t_0=0';
-      return 'N=${1 << depth}, a=$alpha; t_j=-sum(bit_k(j) 2^k (2/sqrt(3)/N) [1+a^k(1-2a)]), k=0..${depth - 1}';
+      if (depth == 0) return display('N=1, a=$alpha; t_0=0');
+      return display('N=${1 << depth}, a=$alpha; t_j=-sum(bit_k(j) 2^k (2/sqrt(3)/N) [1+a^k(1-2a)]), k=0..${depth - 1}');
     }
     final values = {..._module.defaultPreset.params, ...params};
     double value(String key, [double fallback = 0]) {
@@ -333,38 +349,59 @@ class FractalMathematics {
         AttractorSystem.lorenz2d =>
           'dx/dt = 10(y-x); dy/dt = x(28-z)-y; dz/dt = xy-(8/3)z',
       };
-      return '$equations; finite RK4 approximation from (${trajectory.seed.x}, ${trajectory.seed.y}, ${trajectory.seed.z}), dt=${trajectory.stepSize}, burn-in=${trajectory.burnInSteps}, samples=${trajectory.retainedSteps}; projection=${trajectory.projection.name}; legacy saved views retain the initial-condition portrait';
+      final seed = trajectory.seed;
+      return display(l10n.mathTrajectoryRule(
+        equations,
+        '(${seed.x}, ${seed.y}, ${seed.z})',
+        trajectory.stepSize.toString(),
+        trajectory.burnInSteps.toString(),
+        trajectory.retainedSteps.toString(),
+        trajectory.projection.name,
+      ));
     }
     switch (file) {
       case 'recursive_sine_sphere_gpu.frag':
         final phase = values['animate'] == true ? 'phi+0.0002*t' : 'phi';
-        return 'C(x,y,z)=(y,z,x); q(0)=p; q(n+1)=q(n)+a*2^-n*sin(2^n*C(q(n))+phase(t)), 0<=n<N; |q(N)|-R=0; N=${bounded('depth').toInt()}, a=${bounded('strength')}, R=${bounded('radius')}, phi=${bounded('phase')}; phase(t)=$phase';
+        return display('C(x,y,z)=(y,z,x); q(0)=p; q(n+1)=q(n)+a*2^-n*sin(2^n*C(q(n))+phase(t)), 0<=n<N; |q(N)|-R=0; N=${bounded('depth').toInt()}, a=${bounded('strength')}, R=${bounded('radius')}, phi=${bounded('phase')}; phase(t)=$phase');
       case 'julia_gpu.frag':
-        return 'z(n+1) = z(n)^2 + c; c = (${value('juliaCReal')}, ${value('juliaCImag')}); z(0) = pixel';
+        return display('z(n+1) = z(n)^2 + c; c = (${value('juliaCReal')}, ${value('juliaCImag')}); z(0) = pixel');
       case 'phoenix_gpu.frag':
         final power = _module.id == 'phoenix'
             ? 2
             : (value('phoenixPower', 2) + 0.5).floor().clamp(2, 8);
-        return 'z(n+1) = z(n)^$power + c + p*z(n-1); c = (${value('phoenixCReal')}, ${value('phoenixCImag')}); p = ${value('phoenixP')}; z(-1) = 0; z(0) = pixel';
+        return display('z(n+1) = z(n)^$power + c + p*z(n-1); c = (${value('phoenixCReal')}, ${value('phoenixCImag')}); p = ${value('phoenixP')}; z(-1) = 0; z(0) = pixel');
       case 'multibrot3_gpu.frag':
         var power = bounded('power', 3).clamp(-8.0, 24.0);
         if (power.abs() < 0.001) power = 3;
-        final kind = power != power.truncateToDouble()
-            ? 'branch-selected real power (atan)'
-            : power < 0
-                ? 'rational-map variant, not inverse iteration'
-                : 'integer-degree polynomial';
-        return 'z(n+1) = z(n)^$power + c; $kind; z(0) = ${power < 0 ? 'c' : '0'}; radius floor 1e-8';
+        final equation = 'z(n+1) = z(n)^$power + c';
+        final initial = "z(0) = ${power < 0 ? 'c' : '0'}";
+        if (power != power.truncateToDouble()) {
+          return display(l10n.mathFractionalPower(equation, initial));
+        }
+        return display(power < 0
+            ? l10n.mathNegativeDegree(equation, initial)
+            : l10n.mathIntegerDegree(equation, initial));
       case 'tricorn_gpu.frag':
       case 'burning_ship_gpu.frag':
         final power = bounded('power', 2).abs().clamp(0.5, double.infinity);
         final base = file == 'tricorn_gpu.frag'
             ? 'conj(z(n))'
             : '(|Re(z(n))| + i*|Im(z(n))|)';
-        return 'z(n+1) = $base^$power + c; z(0) = 0; ${file == 'tricorn_gpu.frag' && power == 2 ? 'quadratic Tricorn' : 'power-family member'}${power != power.truncateToDouble() ? '; branch-selected real power' : ''}';
+        final equation = 'z(n+1) = $base^$power + c; z(0) = 0';
+        if (file == 'tricorn_gpu.frag' && power == 2) {
+          return display(l10n.mathQuadraticTricorn(equation));
+        }
+        return display(power != power.truncateToDouble()
+            ? l10n.mathPowerBranch(equation)
+            : l10n.mathPowerMember(equation));
       case 'mandel_step_smooth.frag':
       case 'mandelbrot_orbit_trap_gpu.frag':
-        return 'z(n+1) = z(n)^2 + c; z(0) = 0${file == 'mandelbrot_orbit_trap_gpu.frag' ? '; orbit-trap mode ${bounded('trapMode').toInt()} changes measurement/coloring, not recurrence' : ''}';
+        const equation = 'z(n+1) = z(n)^2 + c; z(0) = 0';
+        if (file == 'mandelbrot_orbit_trap_gpu.frag') {
+          final mode = bounded('trapMode').toInt();
+          return display(l10n.mathTrapMode(equation, mode.toString()));
+        }
+        return display(equation);
       case 'sine_mandelbrot_gpu.frag':
       case 'cosine_mandelbrot_gpu.frag':
         final variant = bounded('variant').toInt();
@@ -372,28 +409,36 @@ class FractalMathematics {
         final expressions = sine ? _sineExpressions : _cosineExpressions;
         final expression = expressions[
             variant >= 0 && variant < expressions.length ? variant : 0];
-        return 'z(n+1) = $expression; z(0) = ${sine && const {
-              9,
-              11,
-              12
-            }.contains(variant) ? 'c' : '0'}; ${sine ? 'transcendental components clamped to +/-20; safe log/division' : 'input components clamped to +/-12; safe log/division'}';
+        final initial = sine && const {9, 11, 12}.contains(variant) ? 'c' : '0';
+        final equation = 'z(n+1) = $expression; z(0) = $initial';
+        return display(sine
+            ? l10n.mathSineClamp(equation)
+            : l10n.mathCosineClamp(equation));
       case 'maze_ca_gpu.frag':
-        return 'Life-like ${lifeLikeRuleName(bounded('birthMask'), bounded('survivalMask'))}; procedural rule visualization, not verified CA evolution';
+        return display(l10n.mathLifeRule(lifeLikeRuleName(
+            bounded('birthMask'), bounded('survivalMask'))));
       case 'newton_z3_gpu.frag':
-        return 'z(n+1) = z - ${bounded('relaxation', 1)}*f/f\'; f(z) = z^3 - 1; regularized division; color does not prove convergence';
+        return display(l10n.mathNewtonRule(
+            'z(n+1) = z - ${bounded('relaxation', 1)}*f/f\'; f(z) = z^3 - 1'));
       case 'halley_gpu.frag':
         if (!_module.defaultPreset.params.containsKey('relaxation')) {
-          return 'Unverified effective formula: shader z(n+1) = z - relaxation*2*f*f\'/(2*f\'^2 - f*f\'\'), f(z) = z^3 - 1; relaxation uniform not bound';
+          return display(l10n.mathUnboundFormula(
+              'z(n+1) = z - relaxation*2*f*f\'/(2*f\'^2 - f*f\'\'), f(z) = z^3 - 1'), warning: true);
         }
-        return 'z(n+1) = z - ${bounded('relaxation', 1)}*2*f*f\'/(2*f\'^2 - f*f\'\'); f(z) = z^3 - 1; regularized division';
+        return display(l10n.mathRegularizedRule(
+            'z(n+1) = z - ${bounded('relaxation', 1)}*2*f*f\'/(2*f\'^2 - f*f\'\'); f(z) = z^3 - 1'));
       case 'householder_gpu.frag':
-        return 'z(n+1) = z - ${bounded('relaxation', 1)}*(u + 0.5*(f\'\'/f\')*u^2); u = f/f\'; f(z) = z^3 - 1; regularized division';
+        return display(l10n.mathRegularizedRule(
+            'z(n+1) = z - ${bounded('relaxation', 1)}*(u + 0.5*(f\'\'/f\')*u^2); u = f/f\'; f(z) = z^3 - 1'));
       case 'henon_gpu.frag':
-        return 'x(n+1) = 1 - 1.4*x(n)^2 + y(n); y(n+1) = 0.3*x(n); initial state = 4*pixel; escape/boundedness view';
+        return display(l10n.mathHenonRule(
+            'x(n+1) = 1 - 1.4*x(n)^2 + y(n); y(n+1) = 0.3*x(n)'));
       case 'quaternion_julia_2d_gpu.frag':
-        return 'q(n+1) = q(n)^2 + (-0.20, 0.74, 0.12, -0.08); quaternion; q(0) = (pixel.x, pixel.y, 0.25*sin(0.17*time), 0.25*cos(0.13*time))';
+        return display(l10n.mathQuaternionRule(
+            'q(n+1) = q(n)^2 + (-0.20, 0.74, 0.12, -0.08)',
+            'q(0) = (pixel.x, pixel.y, 0.25*sin(0.17*time), 0.25*cos(0.13*time))'));
       default:
-        return 'Unverified formula: this renderer has not been mathematically reviewed';
+        return display(l10n.mathUnverifiedFormula, warning: true);
     }
   }
 
