@@ -9,6 +9,7 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 class PoissonVoronoiCrossingView extends StatefulWidget {
   const PoissonVoronoiCrossingView({
     super.key,
+    required this.indicatorOffset,
     required this.params,
     required this.boundaryKey,
     required this.view,
@@ -16,6 +17,7 @@ class PoissonVoronoiCrossingView extends StatefulWidget {
     required this.interactive,
   });
 
+  final Offset? indicatorOffset;
   final Map<String, Object> params;
   final GlobalKey? boundaryKey;
   final FractalViewState view;
@@ -59,11 +61,17 @@ class _WindowState extends State<PoissonVoronoiCrossingView> {
         ),
         if (widget.interactive)
           Align(
-            alignment: const Alignment(0, .60),
+            // Use the viewer's status slot above the open parameter sliders.
+            alignment: Alignment.topLeft,
             child: Semantics(
               liveRegion: true,
               child: Container(
-                margin: const EdgeInsets.symmetric(horizontal: 32),
+                margin: EdgeInsets.fromLTRB(
+                  widget.indicatorOffset?.dx ?? 12,
+                  widget.indicatorOffset?.dy ?? 12,
+                  12,
+                  0,
+                ),
                 padding: const EdgeInsets.symmetric(
                   horizontal: 12,
                   vertical: 6,

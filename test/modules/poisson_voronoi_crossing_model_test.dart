@@ -59,7 +59,7 @@ void main() {
       final window = VoronoiWindow.seeded(17);
       final replay = VoronoiWindow.seeded(17);
       expect(window.cells, isNotEmpty);
-    expect(window.cells, replay.cells);
+      expect(window.cells, replay.cells);
       expect(window.sites, replay.sites);
       expect(window.sites, isNot(VoronoiWindow.seeded(18).sites));
       var previous = <int>{};
@@ -74,7 +74,7 @@ void main() {
       }
       expect(previous.length, window.cells.length);
       expect(window.cells, isNotEmpty);
-    expect(window.cells, replay.cells);
+      expect(window.cells, replay.cells);
       expect(window.sites, replay.sites);
     },
   );
