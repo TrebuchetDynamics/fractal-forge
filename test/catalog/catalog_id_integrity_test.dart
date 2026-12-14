@@ -18,14 +18,14 @@ import '../helpers/catalog_id_collisions.dart';
 ///
 /// - Escape-time catalog raw unique IDs       : 596
 /// - Raymarched-3D catalog unique IDs         :  59
-/// - Custom hand-built modules                :  24
+/// - Custom hand-built modules                :  25
 ///   (julia, julia_dual, phoenix, nova, mandelbulb, mandelbox,
 ///    hydrogen_orbital, quaternion_julia_3d, juliabulb_3d,
 ///    perron_tree, milnor_brieskorn, number_wall, fibonacci_complex_julia,
 ///    recursive_sine_sphere, recaman_arcs, ulam_spiral, sacks_spiral, zeta_critical_strip,
-///    langton_ant, epicycles, tesseract, feedback_loop, sle_trace, self_similar_measure)
-/// - Total ModuleRegistry modules (debug/test) : 1119
-/// - Production modules excluding diagnostics  : 1112
+///    langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure)
+/// - Total ModuleRegistry modules (debug/test) : 1120
+/// - Production modules excluding diagnostics  : 1113
 /// - Production fractals excluding visualizations and Feedback Loop : 1106
 ///
 /// The README and package description count the subset visible in Explore.
@@ -126,10 +126,10 @@ void main() {
       registry = ModuleRegistry();
     });
 
-    test('total module count is 1119 in debug/test', () {
+    test('total module count is 1120 in debug/test', () {
       // Debug/test builds include 7 diagnostic modules. The public fractal count
       // also excludes visualizations and image effects.
-      expect(registry.modules.length, 1119,
+      expect(registry.modules.length, 1120,
           reason: 'Update this constant when modules are intentionally '
               'added to or removed from the de-duplicated registry.');
     });
@@ -164,7 +164,7 @@ void main() {
           .toList();
       expect(
         empty,
-        unorderedEquals(['langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'self_similar_measure']),
+        unorderedEquals(['langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure']),
       );
     });
 
@@ -190,7 +190,7 @@ void main() {
         'number_wall',
         'langton_ant',
         'epicycles',
-        'feedback_loop', 'sle_trace', 'self_similar_measure',
+        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure',
         'tesseract',
         'fibonacci_complex_julia',
         'recaman_arcs',

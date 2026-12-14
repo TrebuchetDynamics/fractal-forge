@@ -1302,6 +1302,9 @@ const _feedbackLoopView =
 const sleTraceTask = 'SLE-TRACE-674';
 const _sleView =
     'lib/features/renderer/widgets/renderer/sle_trace_view.dart';
+const fkRandomClusterTask = 'FK-RANDOM-CLUSTER-678';
+const _fkView =
+    'lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart';
 const selfSimilarMeasureTask = 'SELF-SIMILAR-MEASURE-673';
 const _measureView =
     'lib/features/renderer/widgets/renderer/self_similar_measure_view.dart';
@@ -1312,6 +1315,25 @@ const _catalogAdditionPolicies = {
       'lib/core/modules/fractals/sle_trace_model.dart',
       'lib/core/modules/fractals/sle_trace_module.dart',
       _sleView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+
+  fkRandomClusterTask: {
+    'added_module_ids': ['fk_random_cluster'],
+    'added_paths': [
+      'lib/core/modules/fractals/fk_random_cluster_model.dart',
+      'lib/core/modules/fractals/fk_random_cluster_module.dart',
+      _fkView,
     ],
     'changed_paths': [
       'lib/core/modules/module_registry.dart',
@@ -1993,6 +2015,7 @@ void validateVisualStage(Map stage,
       epicyclesTask => _epicyclesView,
       tesseractTask => _tesseractView,
       sleTraceTask => _sleView,
+      fkRandomClusterTask => _fkView,
       selfSimilarMeasureTask => _measureView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
@@ -2191,6 +2214,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_tesseractView)) ||
             (module['id'] == 'sle_trace' &&
                 addedPaths.contains(_sleView)) ||
+            (module['id'] == 'fk_random_cluster' &&
+                addedPaths.contains(_fkView)) ||
             (module['id'] == 'self_similar_measure' &&
                 addedPaths.contains(_measureView)) ||
             (module['id'] == 'feedback_loop' &&

@@ -37,6 +37,7 @@ class CatalogRepository {
     'epicycles': 'Spectral Fractals',
     'tesseract': 'Scientific Visualization',
     'sle_trace': 'Maps, flows and attractors',
+    'fk_random_cluster': 'Cellular automata and growth',
     'self_similar_measure': 'IFS and geometric constructions',
     'feedback_loop': 'Procedural and artistic systems',
     // Phoenix is a custom module with no catalog config.
