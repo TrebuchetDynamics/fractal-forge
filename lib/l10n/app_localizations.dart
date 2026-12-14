@@ -6160,7 +6160,7 @@ abstract class AppLocalizations {
   /// **'{equation}, reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.'**
   String mathZetaRule(String equation);
 
-  /// The turn placeholder includes the rule letters and the index [k]. Preserve (k + 1).
+  /// The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.
   ///
   /// In en, this message translates to:
   /// **'Turn by {turn}, set colour to (k + 1) mod rule length, then move one cell'**

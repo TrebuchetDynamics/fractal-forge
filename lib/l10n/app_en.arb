@@ -1522,7 +1522,7 @@
   },
   "mathAntRule": "Turn by {turn}, set colour to (k + 1) mod rule length, then move one cell",
   "@mathAntRule": {
-    "description": "The turn placeholder includes the rule letters and the index [k]. Preserve (k + 1).",
+    "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
     "placeholders": {
       "turn": {
         "type": "String"

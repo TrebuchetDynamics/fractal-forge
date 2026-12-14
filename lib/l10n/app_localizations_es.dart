@@ -3480,7 +3480,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String mathAntRule(String turn) {
-    return 'Gira según $turn, cambia el color a (k + 1) módulo la longitud de la regla y avanza una celda';
+    return 'Gira según $turn, cambia el color a (k + 1) mod la longitud de la regla y avanza una celda';
   }
 
   @override

@@ -119,54 +119,66 @@ void main() {
     },
   );
 
-  testWidgets('combined power qualifiers and unbound updates keep exact tokens', (
-    tester,
-  ) async {
-    final unbound = buildEscapeTimeModule(
-      const EscapeTimeConfig(
-        id: 'unbound_halley',
-        name: 'Halley',
-        shaderAsset: 'shaders/root_finding/halley_gpu.frag',
-      ),
-    );
-    await tester.pumpWidget(
-      harness.wrapScaffold(
-        SingleChildScrollView(
-          child: Column(
-            children: [
-              FractalMathSummary(
-                module: harness.registry.byId('tricorn'),
-                params: const {'power': 3.5},
-              ),
-              FractalMathSummary(module: unbound),
-            ],
-          ),
-        ),
-        locale: const Locale('es'),
-      ),
-    );
-    expect(
-      find.text(
-        'z(n+1) = conj(z(n))^3.5 + c; z(0) = 0; '
-        'miembro de una familia de potencias; potencia real con rama seleccionada',
-      ),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining("relaxation*2*f*f'/(2*f'^2 - f*f'')"),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('Fórmula efectiva no verificada del shader'),
-      findsOneWidget,
-    );
-    expect(
-      find.textContaining('la relajación no está vinculada'),
-      findsWidgets,
-    );
-  });
-
   for (final locale in const [Locale('en'), Locale('es')]) {
+    testWidgets('combined qualifiers, unbound updates and rule tokens ($locale)',
+        (tester) async {
+      final unbound = buildEscapeTimeModule(
+        const EscapeTimeConfig(
+          id: 'unbound_halley',
+          name: 'Halley',
+          shaderAsset: 'shaders/root_finding/halley_gpu.frag',
+        ),
+      );
+      await tester.pumpWidget(
+        harness.wrapScaffold(
+          SingleChildScrollView(
+            child: Column(
+              children: [
+                FractalMathSummary(
+                  module: harness.registry.byId('tricorn'),
+                  params: const {'power': 3.5},
+                ),
+                FractalMathSummary(module: unbound),
+                FractalMathSummary(
+                  module: harness.registry.byId('langton_ant'),
+                  params: const {'rule': 'LRRL'},
+                ),
+              ],
+            ),
+          ),
+          locale: locale,
+        ),
+      );
+      final spanish = locale.languageCode == 'es';
+      const power = 'z(n+1) = conj(z(n))^3.5 + c; z(0) = 0';
+      const update =
+          "z(n+1) = z - relaxation*2*f*f'/(2*f'^2 - f*f''), f(z) = z^3 - 1";
+      expect(
+        find.text(spanish
+            ? '$power; miembro de una familia de potencias; potencia real con rama seleccionada'
+            : '$power; power-family member; branch-selected real power'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(spanish
+            ? 'Fórmula efectiva no verificada del shader $update; la relajación no está vinculada'
+            : 'Unverified effective formula: shader $update; relaxation uniform not bound'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(spanish
+            ? 'Actualización efectiva no verificada: la relajación no está vinculada'
+            : 'Unverified effective update: relaxation uniform is not bound'),
+        findsOneWidget,
+      );
+      expect(
+        find.text(spanish
+            ? 'Gira según LRRL[k], cambia el color a (k + 1) mod la longitud de la regla y avanza una celda'
+            : 'Turn by LRRL[k], set colour to (k + 1) mod rule length, then move one cell'),
+        findsOneWidget,
+      );
+    });
+
     testWidgets(
         'HUD distinguishes starting name from current edited Julia formula (${locale.languageCode})',
         (tester) async {
