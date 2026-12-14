@@ -554,6 +554,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void didChangeDependencies() {
     super.didChangeDependencies();
     _explorationRoute = ModalRoute.of(context);
+    if (_explorationRoute?.isCurrent == false) _retireExportNotice();
     final settings = Provider.of<RendererSettingsService?>(context);
     final interval =
         !widget.captureMode && settings?.explorationReminderEnabled == true
@@ -571,8 +572,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     _syncExplorationReminder();
     _viewerSessionStore ??= context.read<ViewerSessionStore?>();
-    _historyProvider ??= context.read<HistoryProvider?>();
+    final history = Provider.of<HistoryProvider?>(context);
     final controller = context.read<FractalController>();
+    if (!identical(history, _historyProvider) ||
+        !identical(controller, _lastController) ||
+        _explorationRoute?.isCurrent == false) {
+      _historyProvider?.cancelEdit();
+    }
+    _historyProvider = history;
     if (kIsWeb && !widget.captureMode) {
       _browserUrlSync ??= BrowserViewUrlSync(
         readUri: () => _shareUriFor(_activeController(context)),
@@ -597,6 +604,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     // Set up history + stats tracking
     if (_lastController != controller) {
+      _retireExportNotice();
       _resetHintGestureStart = null;
       _clearResetHint();
       _lastController?.removeListener(_onControllerChanged);
@@ -1085,6 +1093,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   void _onControllerChanged() {
     if (!mounted) return;
+    if (!_settingExportTransparency &&
+        (_exportFlowActive || _showingExportNotice)) {
+      _retireExportNotice();
+    }
 
     final controller = _lastController!;
     if (_viewerSessionRestorePending) {
@@ -1394,6 +1406,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             .contains(_activeController(context).module.id)) {
       return;
     }
+    _retireExportNotice();
     _log.info('action', 'Open looper');
     looper.stop();
     final wasShowingControls = _showControlsHud;
@@ -1414,6 +1427,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   void _toggleControlsHud() {
+    _retireExportNotice();
     _looperController?.stop();
     setState(() {
       _showLooperEditor = false;
@@ -1430,6 +1444,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       await _editTextOverlay();
       return;
     }
+    _retireExportNotice();
     setState(() => _textOverlay.toggle());
     await _textOverlay.save();
   }
@@ -1769,6 +1784,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _handleViewerBack(bool didPop) {
     if (didPop) {
       _leavingViewer = true;
+      _historyProvider?.cancelEdit();
+      _retireExportNotice();
       _ambientSound?.stop(this);
       _browserUrlSync?.dispose();
       return;
@@ -2220,7 +2237,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       {required bool forward}) async {
     final history = context.read<HistoryProvider?>();
     if (history == null ||
-        !(forward ? history.canGoForward : history.canGoBack)) {
+        !(forward
+            ? history.canGoForward
+            : history.canReplayBack(_activeController(context)))) {
       return;
     }
     // Check before stopping playback so replay during auto-explore (or looper
@@ -2240,6 +2259,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final view = controller.view;
     bool ownsController() =>
         mounted &&
+        !_leavingViewer &&
+        identical(_historyProvider, history) &&
         (ModalRoute.of(this.context)?.isCurrent ?? true) &&
         identical(_activeController(this.context), controller);
     final replay = forward
@@ -2712,7 +2733,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   Positioned.fill(
                       child: GaussianMoatMap(
                     boundaryKey: _fractalKeyA,
-                    onExplore: () => setState(() => _gaussianWalk = false),
+                    onExplore: () {
+                      _retireExportNotice();
+                      setState(() => _gaussianWalk = false);
+                    },
                     onExport: () => _openExport(context),
                     onQuaternionExport: (capture) =>
                         _exportQuaternion(context, capture),
@@ -3011,6 +3035,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         style: FilledButton.styleFrom(
                             minimumSize: const Size(48, 48)),
                         onPressed: () {
+                          _retireExportNotice();
                           if (_fourierEnabled) _toggleFourier();
                           _autoExploreService?.stop();
                           setState(() {
@@ -3098,11 +3123,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         looperAvailable: _looperController != null &&
                             !activeController.module.hidesEffectControls,
                         canGoPreviousFractal:
-                            context.watch<HistoryProvider?>()?.canGoBack ??
+                            _historyProvider?.canReplayBack(activeController) ??
                                 false,
                         canGoNextFractal:
-                            context.watch<HistoryProvider?>()?.canGoForward ??
-                                false,
+                            _historyProvider?.canGoForward ?? false,
                         fourierEnabled: _fourierEnabled,
                         textOverlayEnabled: _textOverlay.enabled,
                         showFractalReport: !kIsWeb &&
@@ -3132,12 +3156,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           ),
                           presentation: ViewerPresentationCommands(
                             openControls: _openControlsHud,
-                            randomizeParams: () {
-                              HapticFeedback.mediumImpact();
-                              final activeController =
-                                  _activeController(context);
-                              activeController.randomizeParams();
-                            },
+                            primaryEdit: () => _viewerRandomizeParams(
+                                context, _activeController(context),
+                                primaryEdit: true),
+                            randomizeParams: () => _viewerRandomizeParams(
+                                context, _activeController(context)),
                             openRandomFractal: () =>
                                 _onRandomFractalFab(context),
                             toggleFullscreen: _toggleFullscreenUnobtrusive,
