@@ -4884,6 +4884,182 @@ void main() {
       historyProvider.cancelPendingRecord();
     });
 
+    for (final prior in [true, false]) {
+      for (final elapsed in [if (prior) 0, 160, 610, 1200]) {
+        testWidgets('Undo toolbar Edit at ${elapsed}ms with prior=$prior',
+            (tester) async {
+          if (prior) {
+            historyProvider.recordLocation(
+              moduleId: controller.module.id,
+              view: controller.view,
+              params: controller.params,
+              immediate: true,
+            );
+          }
+          controller.selectModule(registry.byId('mandelbulb'), animate: false);
+          controller.updateZoom(2);
+          await tester.pumpWidget(await buildTestWidget());
+          await tester.pump(const Duration(milliseconds: 600));
+          final start = controller.params;
+          final camera = _cameraBytes(controller.view);
+          final count = prior ? 2 : 1;
+          expect(historyProvider.historyCount, count);
+
+          await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+          await tester.pump(Duration(milliseconds: elapsed));
+          final edited = controller.params;
+          // With earlier history Undo is already enabled before frame one.
+          expect(edited, elapsed == 0 ? equals(start) : isNot(start));
+          final undo =
+              find.byKey(const ValueKey('viewerPreviousFractalButton'));
+          expect(tester.widget<FloatingActionButtonWidget>(undo).onPressed,
+              isNotNull);
+          await tester.tap(undo);
+          await tester.pump();
+          for (final delay in [0, 1200]) {
+            await tester.pump(Duration(milliseconds: delay));
+            expect(controller.module.id, 'mandelbulb');
+            expect(controller.params, start);
+            expect(_cameraBytes(controller.view), camera);
+            expect(historyProvider.currentPosition, count);
+            expect(historyProvider.historyCount,
+                elapsed == 0 ? count : count + 1);
+            expect(historyProvider.history.last.params, edited);
+          }
+          await tester.pumpWidget(const SizedBox.shrink());
+        });
+      }
+    }
+
+    testWidgets('interrupted Edit redoes once and a new Edit branches',
+        (tester) async {
+      controller.selectModule(registry.byId('mandelbulb'), animate: false);
+      await tester.pumpWidget(await buildTestWidget());
+      // Edit before even the initial viewer record has debounced.
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(historyProvider.historyCount, 0);
+      final start = controller.params;
+      final edit = find.byKey(const ValueKey('viewerControlsButton'));
+      final undo = find.byKey(const ValueKey('viewerPreviousFractalButton'));
+      await tester.tap(edit);
+      await tester.pump(const Duration(milliseconds: 160));
+      final interrupted = controller.params;
+      expect(interrupted, isNot(start));
+      expect(historyProvider.historyCount, 1);
+      await tester.tap(undo);
+      await tester.pumpAndSettle();
+      expect(controller.params, start);
+      await tester.tap(await revealMoreAction(tester, 'viewerRedoButton'));
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(controller.params, interrupted);
+      expect(historyProvider.historyCount, 2);
+      expect(historyProvider.canGoForward, isFalse);
+      await tester.tap(undo);
+      await tester.pump();
+      expect(controller.params, start);
+      await tester.tap(edit);
+      await tester.pump(const Duration(milliseconds: 610));
+      expect(controller.params, isNot(start));
+      expect(historyProvider.history.map((e) => e.params),
+          [start, controller.params]);
+      expect(historyProvider.canGoForward, isFalse);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('preset-only toolbar Edit is undoable before debounce', (
+      tester,
+    ) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pump(const Duration(milliseconds: 300));
+      expect(controller.module.id, 'mandelbrot');
+      final start = _cameraBytes(controller.view);
+      await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+      await tester.pump();
+      final edited = _cameraBytes(controller.view);
+      expect(edited, isNot(start));
+      expect(historyProvider.historyCount, 2);
+      await tester.tap(
+        find.byKey(const ValueKey('viewerPreviousFractalButton')),
+      );
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(_cameraBytes(controller.view), start);
+      expect(historyProvider.currentPosition, 1);
+      await tester.tap(await revealMoreAction(tester, 'viewerRedoButton'));
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), edited);
+      expect(historyProvider.currentPosition, 2);
+      expect(historyProvider.historyCount, 2);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('replacing history releases the old toolbar Edit immediately',
+        (tester) async {
+      controller.selectModule(registry.byId('mandelbulb'), animate: false);
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(controller.isAnimatingParams, isTrue);
+      final interrupted = controller.params;
+      final previous = historyProvider;
+      addTearDown(previous.dispose);
+      historyProvider = HistoryProvider(store: historyStore);
+      await tester.pumpWidget(await buildTestWidget());
+      expect(controller.isAnimatingParams, isFalse);
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(controller.params, interrupted);
+      expect(previous.historyCount, 1);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    for (final interruption in [
+      'unmount',
+      'route',
+      'module',
+      'parameter',
+      'camera',
+    ]) {
+      testWidgets('toolbar Edit yields to $interruption', (tester) async {
+        controller.selectModule(registry.byId('mandelbulb'), animate: false);
+        await tester.pumpWidget(await buildTestWidget());
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+        await tester.pump(const Duration(milliseconds: 160));
+        expect(controller.isAnimatingParams, isTrue);
+        expect(historyProvider.historyCount, 1);
+        switch (interruption) {
+          case 'unmount':
+            await tester.pumpWidget(const SizedBox.shrink());
+          case 'route':
+            unawaited(
+              Navigator.of(
+                tester.element(find.byType(FractalViewerScreen)),
+              ).push(MaterialPageRoute<void>(builder: (_) => const SizedBox())),
+            );
+            await tester.pump();
+          case 'module':
+            controller.selectModule(registry.byId('julia'), animate: false);
+          case 'parameter':
+            controller.updateParam('iterations', 444);
+          case 'camera':
+            controller.updateZoom(5);
+        }
+        final params = controller.params;
+        final camera = _cameraBytes(controller.view);
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(controller.params, params);
+        expect(_cameraBytes(controller.view), camera);
+        final lostViewer = interruption == 'unmount' || interruption == 'route';
+        expect(historyProvider.historyCount, lostViewer ? 1 : 2);
+        if (!lostViewer) {
+          expect(historyProvider.currentEntry!.params, params);
+          expect(historyProvider.currentEntry!.moduleId, controller.module.id);
+        }
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
+
     // ADR 0007: a quick press on Edit randomizes; hold opens Controls.
     testWidgets('Edit tap randomizes and Edit hold opens Controls',
         (tester) async {
@@ -4911,7 +5087,6 @@ void main() {
           findsOneWidget,
         );
       } finally {
-        // The randomize tap queues a history-record debounce timer.
         await tester.pump(const Duration(milliseconds: 400));
         historyProvider.cancelPendingRecord();
         await tester.pumpWidget(const SizedBox.shrink());

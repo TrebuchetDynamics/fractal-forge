@@ -63,6 +63,7 @@ class HistoryProvider extends ChangeNotifier {
   int _replayGeneration = 0;
   HistoryEntry? _pendingTarget;
   HistoryEntry? _pendingStart;
+  ({FractalController controller, Object animation})? _edit;
 
   void _invalidateReplay() {
     ++_replayGeneration;
@@ -77,13 +78,66 @@ class HistoryProvider extends ChangeNotifier {
         params: controller.params,
       );
 
+  /// Commit the toolbar Edit baseline now, even if viewer entry is still pending.
+  void startEdit(FractalController controller) {
+    if (_disposed) return;
+    _invalidateReplay();
+    cancelEdit();
+    recordLocation(
+      moduleId: controller.module.id,
+      view: controller.view,
+      params: controller.params,
+      immediate: true,
+    );
+    controller.randomizeParams();
+    // Flush synchronous notifications before taking ownership. A preset is
+    // already the endpoint; cancelling a pending Number Wall replay merely
+    // repeats the baseline and must not leave a timer that stops this Edit.
+    _flushPendingRecord();
+    final animation = controller.paramAnimation;
+    if (animation != null && controller.isAnimatingParams) {
+      _edit = (controller: controller, animation: animation);
+    }
+  }
+
+  /// Discard only the interpolation started by this Edit, never its replacement.
+  void cancelEdit() {
+    final edit = _edit;
+    _edit = null;
+    if (edit != null &&
+        identical(edit.controller.paramAnimation, edit.animation)) {
+      edit.controller.cancelParamAnimation();
+    }
+  }
+
+  bool _ownsEdit(FractalController controller) =>
+      identical(_edit?.controller, controller) &&
+      identical(_edit?.animation, controller.paramAnimation);
+
+  /// The viewer can undo a live Edit without a previous committed entry.
+  bool canReplayBack(FractalController controller) =>
+      canGoBack ||
+      (_ownsEdit(controller) &&
+          !haveSameHistoryParams(controller.params, _lastRecorded!.params));
+
   /// Replays from the committed cursor; pending clicks never speculate a cursor.
   Future<bool> replayBack(FractalController controller,
-          {bool Function()? shouldCommit}) =>
-      canGoBack
-          ? replayEntry(_history[_currentIndex - 1], controller,
-              shouldCommit: shouldCommit)
-          : Future.value(false);
+      {bool Function()? shouldCommit}) {
+    if (_ownsEdit(controller)) {
+      // Undo can already be enabled by earlier history before frame one.
+      // Cancel the Edit without stepping past its start or adding a duplicate.
+      if (haveSameHistoryParams(controller.params, _lastRecorded!.params)) {
+        cancelEdit();
+        return Future.value(false);
+      }
+      return _replay(currentEntry!, controller,
+          favorite: false, shouldCommit: shouldCommit, interruptEdit: true);
+    }
+    return canGoBack
+        ? replayEntry(_history[_currentIndex - 1], controller,
+            shouldCommit: shouldCommit)
+        : Future.value(false);
+  }
 
   Future<bool> replayForward(FractalController controller,
           {bool Function()? shouldCommit}) =>
@@ -101,7 +155,9 @@ class HistoryProvider extends ChangeNotifier {
       _replay(entry, controller, favorite: true, shouldCommit: shouldCommit);
 
   Future<bool> _replay(HistoryEntry entry, FractalController controller,
-      {required bool favorite, bool Function()? shouldCommit}) async {
+      {required bool favorite,
+      bool Function()? shouldCommit,
+      bool interruptEdit = false}) async {
     if (_disposed) return false;
     _invalidateReplay();
     cancelPendingRecord();
@@ -123,6 +179,12 @@ class HistoryProvider extends ChangeNotifier {
         // This is the authoritative event, before controller observers run.
         // Never roll it back based on the Future result after a reentrant replay.
         final committed = _controllerSnapshot(controller);
+        // Branch only on acceptance. The frozen frame becomes Redo without
+        // ever publishing it as a speculative cursor position.
+        if (interruptEdit) {
+          _append(_withUniqueId(_pendingStart!));
+          unawaited(_store.saveHistory(_history));
+        }
         _pendingTarget = null;
         _pendingStart = null;
         if (favorite) {
@@ -208,6 +270,25 @@ class HistoryProvider extends ChangeNotifier {
     HistoryEntry? replace,
   }) {
     if (_disposed) return null;
+    final edit = _edit;
+    if (edit != null) {
+      // Only parameter frames belong to Edit. A new camera move takes over
+      // even when it would normally leave parameter interpolation running.
+      final start = _lastRecorded!;
+      if (!immediate &&
+          identical(edit.controller.paramAnimation, edit.animation) &&
+          moduleId == start.moduleId &&
+          view.pan == start.view.pan &&
+          view.zoom == start.view.zoom &&
+          view.rotation == start.view.rotation &&
+          view.deepAnchor == start.view.deepAnchor &&
+          view.trajectory == start.view.trajectory) {
+        if (edit.controller.isAnimatingParams) return null;
+        // The last frame is the endpoint, not the start of another debounce.
+        immediate = true;
+      }
+      cancelEdit();
+    }
     final pendingStart = _pendingStart;
     if (pendingStart != null) {
       if (isSameHistoryLocation(
@@ -247,7 +328,7 @@ class HistoryProvider extends ChangeNotifier {
     Map<String, Object> params, {
     HistoryEntry? replace,
   }) {
-    final entry = HistoryEntry.fromState(
+    var entry = HistoryEntry.fromState(
       moduleId: moduleId,
       view: view,
       params: params,
@@ -258,26 +339,40 @@ class HistoryProvider extends ChangeNotifier {
       return null;
     }
 
+    entry = _withUniqueId(entry);
     if (replace != null &&
         replace.moduleId == moduleId &&
         identical(currentEntry, replace) &&
         !canGoForward) {
       _history = List.of(_history)..[_currentIndex] = entry;
     } else {
-      final window = HistoryWindowPolicy.append(
-        entries: _history,
-        currentIndex: _currentIndex,
-        entry: entry,
-        maxEntries: HistoryStore.maxHistoryEntries,
-      );
-      _history = window.entries;
-      _currentIndex = window.currentIndex;
+      _append(entry);
     }
     _lastRecorded = entry;
-
     unawaited(_store.saveHistory(_history));
     _notifyIfAlive();
     return entry;
+  }
+
+  // A coarse browser clock can give the baseline and endpoint (including
+  // an interrupted frame) the same ID. Replay selects the cursor by ID.
+  HistoryEntry _withUniqueId(HistoryEntry entry) {
+    var id = entry.visitedAt.microsecondsSinceEpoch;
+    while (_history.any((other) => other.id == entry.id)) {
+      entry = entry.copyWith(id: (++id).toString());
+    }
+    return entry;
+  }
+
+  void _append(HistoryEntry entry) {
+    final window = HistoryWindowPolicy.append(
+      entries: _history,
+      currentIndex: _currentIndex,
+      entry: entry,
+      maxEntries: HistoryStore.maxHistoryEntries,
+    );
+    _history = window.entries;
+    _currentIndex = window.currentIndex;
   }
 
   /// Cursor-only compatibility API. Production navigation uses [replayBack].
@@ -406,8 +501,9 @@ class HistoryProvider extends ChangeNotifier {
   Future<bool> applyToController(HistoryEntry entry, Object controller) =>
       applyHistoryEntryToController(entry, controller);
 
-  /// Cancels any pending debounced history record.
+  /// Cancels pending recording, including any owned Edit animation.
   void cancelPendingRecord() {
+    cancelEdit();
     _debounceTimer?.cancel();
     _debounceTimer = null;
     _pendingRecord = null;
