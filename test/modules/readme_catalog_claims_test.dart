@@ -52,7 +52,7 @@ void main() {
               'hydrogen_orbital',
               'epicycles',
               'tesseract',
-              'feedback_loop', 'self_similar_measure',
+              'feedback_loop', 'sle_trace', 'self_similar_measure',
             }.contains(m.id))
         .toList();
     final production = productionModules.length;

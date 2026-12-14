@@ -150,10 +150,10 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   expect(fourier.keys, unorderedEquals(editTooltip.keys));
   applyTransition(fourier);
   final measure = jsonDecode(File(
-          'migration/oracles/module-semantics-source-transition-673.json')
+          'migration/oracles/module-semantics-source-transition-674.json')
       .readAsStringSync()) as Map;
   expect(measure.keys, unorderedEquals([
-    'lib/core/modules/fractals/self_similar_measure_module.dart',
+    'lib/core/modules/fractals/sle_trace_module.dart',
     'lib/core/modules/module_registry.dart',
     'lib/features/catalog/data/catalog_repository.dart',
     'lib/l10n/app_localizations.dart',
@@ -162,6 +162,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(measure);
+  final selfSimilarMeasure = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-673.json')
+      .readAsStringSync()) as Map;
+  expect(selfSimilarMeasure.keys, unorderedEquals([
+    'lib/core/modules/fractals/self_similar_measure_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(selfSimilarMeasure);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
