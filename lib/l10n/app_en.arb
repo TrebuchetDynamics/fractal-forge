@@ -1379,7 +1379,7 @@
   "dimerA": "Matching A",
   "dimerB": "Matching B",
   "dimerLoops": "Loops only",
-  "dimerCapped": "Counting incomplete · no sample",
+  "dimerCapped": "No sample: counting limit reached. Raise the limit or use a smaller grid.",
   "moduleEpicycles": "Epicycles",
   "epicyclesPath": "Path",
   "epicyclesStar": "Star",

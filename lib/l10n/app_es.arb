@@ -1189,7 +1189,7 @@
   "dimerA": "Emparejamiento A",
   "dimerB": "Emparejamiento B",
   "dimerLoops": "Solo bucles",
-  "dimerCapped": "Conteo incompleto · sin muestra",
+  "dimerCapped": "Sin muestra: se alcanzó el límite de conteo. Aumenta el límite o reduce la cuadrícula.",
   "moduleEpicycles": "Epiciclos",
   "epicyclesPath": "Trayectoria",
   "epicyclesStar": "Estrella",

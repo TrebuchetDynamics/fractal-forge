@@ -3219,7 +3219,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get dimerLoops => 'Solo bucles';
 
   @override
-  String get dimerCapped => 'Conteo incompleto · sin muestra';
+  String get dimerCapped =>
+      'Sin muestra: se alcanzó el límite de conteo. Aumenta el límite o reduce la cuadrícula.';
 
   @override
   String get moduleEpicycles => 'Epiciclos';

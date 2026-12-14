@@ -12,15 +12,15 @@
     "before": "b7651faffa3f1fa1358d033989a71b85312faff9688404e0516c0fa69464216b"
   },
   "lib/l10n/app_localizations.dart": {
-    "after": "568101481d3fec4ba2bb5e6e35ce3a8e4a7484e86135b9f7854e1588f2b7f2bf",
+    "after": "41b8b080398b7c0eff5278a6dd8aeb51aeb1f35f6e9ac942a5cd2c21b17d0bd5",
     "before": "7b4ea85665f7f42ea80f4b84b9bb10f68cabfb65d761dfaca3b4ddd0c7e562f0"
   },
   "lib/l10n/app_localizations_en.dart": {
-    "after": "1ccd3591f66b1df02ad72a12c67c8131b78f6e40a21ced4486d40c2c89acce50",
+    "after": "65e84a6273c8e3b7e0ce36d12b8f1c69608d7620ba734f097ed20d7cd08c3c5c",
     "before": "ac2487368b6087174cbc9fa167235bbd1907c0136b1c57beafba358cb132e4d3"
   },
   "lib/l10n/app_localizations_es.dart": {
-    "after": "14c6c85361633b912d4285c950c2f6694479f890999769912f74b03df586780b",
+    "after": "a8d9dc08556dcca7992d4575c02b3c83fc8326a1defb4be87ae9d6054e06126e",
     "before": "779ab75c39c2664368b311157dbaa68b1e871e12aee066e0ebb593be23cf8001"
   },
   "test/migration/module_semantics_oracle_test.dart": {

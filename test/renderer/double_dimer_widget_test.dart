@@ -1,3 +1,5 @@
+import 'dart:ui' show Locale;
+
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -29,8 +31,27 @@ void main() {
       }
       h.controller.updateParam('budget', 1);
       await tester.pump();
-      expect(find.text('Counting incomplete · no sample'), findsOneWidget);
+      expect(
+        find.text(
+          'No sample: counting limit reached. Raise the limit or use a smaller grid.',
+        ),
+        findsOneWidget,
+      );
       expect(find.text('Loops only'), findsNothing);
+
+      await tester.pumpWidget(
+        h.wrapScaffold(const FractalRenderer(), locale: const Locale('es')),
+      );
+      expect(
+        find.text(
+          'Sin muestra: se alcanzó el límite de conteo. Aumenta el límite o reduce la cuadrícula.',
+        ),
+        findsOneWidget,
+      );
+      h.controller.updateParam('budget', 10000);
+      await tester.pump();
+      expect(find.text('Solo bucles'), findsOneWidget);
+      expect(find.textContaining('Sin muestra'), findsNothing);
     },
   );
 }

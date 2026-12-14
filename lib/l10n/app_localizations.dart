@@ -5707,7 +5707,7 @@ abstract class AppLocalizations {
   /// No description provided for @dimerCapped.
   ///
   /// In en, this message translates to:
-  /// **'Counting incomplete · no sample'**
+  /// **'No sample: counting limit reached. Raise the limit or use a smaller grid.'**
   String get dimerCapped;
 
   /// No description provided for @moduleEpicycles.

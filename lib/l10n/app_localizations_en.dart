@@ -3181,7 +3181,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dimerLoops => 'Loops only';
 
   @override
-  String get dimerCapped => 'Counting incomplete · no sample';
+  String get dimerCapped =>
+      'No sample: counting limit reached. Raise the limit or use a smaller grid.';
 
   @override
   String get moduleEpicycles => 'Epicycles';
