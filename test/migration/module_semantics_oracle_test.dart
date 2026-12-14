@@ -162,6 +162,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(measure);
+  final editUndo = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-618.json')
+      .readAsStringSync()) as Map;
+  expect(editUndo.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(editUndo);
   final fkSample = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-678.json')
       .readAsStringSync()) as Map;
