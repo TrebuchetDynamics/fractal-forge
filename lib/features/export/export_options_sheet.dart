@@ -94,9 +94,11 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       // A hint is optional. Leave folder selection to the save flow.
       return;
     }
-    if (mounted && path != null) {
-      setState(() => _preferredDirectory = path);
+    // A popped sheet stays mounted during its exit animation.
+    if (!mounted || path == null || ModalRoute.of(context)?.isActive == false) {
+      return;
     }
+    setState(() => _preferredDirectory = path);
   }
 
   @override

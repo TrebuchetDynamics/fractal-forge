@@ -170,6 +170,23 @@ void main() {
     variant: TargetPlatformVariant.only(TargetPlatform.linux),
   );
 
+  testWidgets('Linux ignores a read while the dismissed sheet animates out',
+      (tester) async {
+    final pending = Completer<String?>();
+    final harness = await pumpSheet(
+      tester,
+      getPreferredExportDirectoryPath: () => pending.future,
+    );
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pump();
+    pending.complete('/previous folder');
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(find.byType(ExportOptionsSheet), findsOneWidget);
+    expect(find.text('Saves to /previous folder'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(harness.submission, isNull);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
   testWidgets('Linux ignores a late read after dismissal and reopening',
       (tester) async {
     final pending = Completer<String?>();
