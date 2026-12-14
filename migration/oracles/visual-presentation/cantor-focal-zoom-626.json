@@ -1,5 +1,5 @@
 {
-  "base_revision": "a32606887f70591fe89ca25cce5a17e283827d2b",
+  "base_revision": "ffe37e40a872e4a1f1cc5f2a08b5239d15f11b94",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -2981,7 +2981,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "52b1f9c0f9bb8f970c1951a96b2072c0ec0f398c0e2e54824e03a096af6cad25",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "99cca0af6b221fc8f71e2843a0cdb7e30ff1f30820edaa3ad7d53e8c91e93cea"
+        "test/migration/support/visual_presentation_evolution.dart": "f8b5ab78474303a2c98f2cde01b9a802f2f8562cfed363c873c63b5181922e3a"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -4897,7 +4897,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "52b1f9c0f9bb8f970c1951a96b2072c0ec0f398c0e2e54824e03a096af6cad25",
-        "test/migration/support/visual_presentation_evolution.dart": "99cca0af6b221fc8f71e2843a0cdb7e30ff1f30820edaa3ad7d53e8c91e93cea"
+        "test/migration/support/visual_presentation_evolution.dart": "f8b5ab78474303a2c98f2cde01b9a802f2f8562cfed363c873c63b5181922e3a"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5404,7 +5404,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "52b1f9c0f9bb8f970c1951a96b2072c0ec0f398c0e2e54824e03a096af6cad25",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "99cca0af6b221fc8f71e2843a0cdb7e30ff1f30820edaa3ad7d53e8c91e93cea"
+        "test/migration/support/visual_presentation_evolution.dart": "f8b5ab78474303a2c98f2cde01b9a802f2f8562cfed363c873c63b5181922e3a"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -7148,7 +7148,7 @@
         "test/migration/support/provenance_transition.dart": "52b1f9c0f9bb8f970c1951a96b2072c0ec0f398c0e2e54824e03a096af6cad25",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "99cca0af6b221fc8f71e2843a0cdb7e30ff1f30820edaa3ad7d53e8c91e93cea"
+        "test/migration/support/visual_presentation_evolution.dart": "f8b5ab78474303a2c98f2cde01b9a802f2f8562cfed363c873c63b5181922e3a"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -8080,7 +8080,7 @@
         "test/migration/support/provenance_transition.dart": "52b1f9c0f9bb8f970c1951a96b2072c0ec0f398c0e2e54824e03a096af6cad25",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "99cca0af6b221fc8f71e2843a0cdb7e30ff1f30820edaa3ad7d53e8c91e93cea",
+        "test/migration/support/visual_presentation_evolution.dart": "f8b5ab78474303a2c98f2cde01b9a802f2f8562cfed363c873c63b5181922e3a",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -10418,7 +10418,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "52b1f9c0f9bb8f970c1951a96b2072c0ec0f398c0e2e54824e03a096af6cad25",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "99cca0af6b221fc8f71e2843a0cdb7e30ff1f30820edaa3ad7d53e8c91e93cea"
+        "test/migration/support/visual_presentation_evolution.dart": "f8b5ab78474303a2c98f2cde01b9a802f2f8562cfed363c873c63b5181922e3a"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -10588,7 +10588,7 @@
       }
     }
   },
-  "candidate_identity": "786c99d709c7f66f42bd05d8e8937e98c09e4d0fcee899e6046a7b67dca68b80",
+  "candidate_identity": "9356395583eac4e5f3262eac78707fa34d09c98729cb4b773ffa9d0178939bbc",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {
