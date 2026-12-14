@@ -231,8 +231,8 @@ class FractalViewerScreen extends StatefulWidget {
 abstract class FractalViewerRouteState extends State<FractalViewerScreen> {
   bool get isNavigationBlocked;
 
-  /// Installs the linked loop after committing state into this viewer.
-  void loadLinkedLoop(DeepLinkLoop loop);
+  /// Stops previous motion after a link commits and loads any new loop paused.
+  void applyLinkedPlayback(DeepLinkLoop? loop);
 
   /// Number of GPU health-probe schedule requests, including ones that widget
   /// tests skip because they render a placeholder surface.
@@ -649,7 +649,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         exportIsBusy: () => _exporting || _exportService.coordinator.isBusy,
         onWillPlay: () => _autoExploreService?.pause(),
       );
-      if (widget.initialLoop case final loop?) loadLinkedLoop(loop);
+      if (widget.initialLoop case final loop?) applyLinkedPlayback(loop);
       _looperController!.addListener(_onLooperChanged);
       if (!_viewerSessionRestorePending) {
         _flushViewerSession();
@@ -664,9 +664,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   @override
-  void loadLinkedLoop(DeepLinkLoop loop) {
+  void applyLinkedPlayback(DeepLinkLoop? loop) {
+    _autoExploreService?.pause();
     final looper = _looperController;
-    if (looper == null || looper.controller.module.hidesEffectControls) return;
+    if (looper == null) return;
+    if (loop == null || looper.controller.module.hidesEffectControls) {
+      // Preserve same-module points without letting the next tick replace the link.
+      if (looper.isPlaying) looper.stop();
+      return;
+    }
     looper.loadPlan(
       [
         for (final point in loop.points)
