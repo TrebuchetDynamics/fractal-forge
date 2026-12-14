@@ -1060,6 +1060,42 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('EDIT-UNDO-618', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/features/history/history_provider.dart',
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/navigation/viewer_history.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('CONTROLS-HEADING-621', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('VIEWER-IMAGE-ENTRY-631', [
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('LINUX-EXPORT-FOLDER-622', [
+    'lib/features/export/export_options_sheet.dart',
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('NUMBER-WALLS-CELL-READOUT-620', [
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'lib/features/renderer/widgets/renderer/number_wall_exact_renderer.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('LOCALE-CHOICE-638', [
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _paletteDifferencePaths = {
@@ -1076,6 +1112,10 @@ const _historyReplayAddedPaths = {
 };
 
 const focalZoomClampTask = 'FOCAL-ZOOM-CLAMP-155';
+const cantorFocalZoomTask = 'CANTOR-FOCAL-ZOOM-626';
+// Only the last wheel/cantor_set pan changes: (50, -30) / 240 * (1/10 - 1/0.2).
+const _cantorFocalZoomDeltaHash =
+    'd14b22a7431a1261824159a9d872d04ee12b46a7190ad3d204b717774d2ae704';
 const focalZoomClampPaths = [
   'lib/features/renderer/widgets/renderer/input/gesture_handler.dart',
   'test/migration/support/provenance_transition.dart',
@@ -1667,7 +1707,7 @@ void validateVisualStage(Map stage,
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         offsetDefaultViewsTask => offsetDefaultViewsPaths,
-        focalZoomClampTask => focalZoomClampPaths,
+        focalZoomClampTask || cantorFocalZoomTask => focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
@@ -1774,6 +1814,7 @@ void validateVisualStage(Map stage,
   final catalogVisibility = stage['task'] == catalogStartHereTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
+  final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
@@ -1873,6 +1914,7 @@ void validateVisualStage(Map stage,
         editRandomize ||
         stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
+        cantorFocalZoom ||
         catalogVisibility ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
@@ -1962,6 +2004,9 @@ void validateVisualStage(Map stage,
   } else if (offsetDefaultViews) {
     visualRequire(visualHash(deltas) == _offsetDefaultViewsDeltaHash,
         'unapproved offset default view semantic deltas');
+  } else if (cantorFocalZoom) {
+    visualRequire(visualHash(deltas) == _cantorFocalZoomDeltaHash,
+        'unapproved Cantor focal zoom semantic deltas');
   } else if (focalZoomClamp) {
     visualRequire(visualHash(deltas) == _focalZoomClampDeltaHash,
         'unapproved focal zoom clamp semantic deltas');
@@ -3016,6 +3061,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == langtonAntPlaybackTask ||
               stage['task'] == offsetDefaultViewsTask ||
               stage['task'] == focalZoomClampTask ||
+              stage['task'] == cantorFocalZoomTask ||
               stage['task'] == catalogDefaultFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||

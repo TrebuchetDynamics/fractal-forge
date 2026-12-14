@@ -446,6 +446,24 @@ abstract class AppLocalizations {
   /// **'Settings'**
   String get tabSettings;
 
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsLanguageSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'System'**
+  String get settingsLanguageSystem;
+
+  /// No description provided for @settingsLanguageSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save the language. Try again.'**
+  String get settingsLanguageSaveFailed;
+
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:
@@ -2553,6 +2571,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saves to Pictures/FractalForge. No storage permission prompt.'**
   String get exportSaveLocationHint;
+
+  /// No description provided for @exportSaveFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Saves to {path}'**
+  String exportSaveFolderHint(String path);
+
+  /// No description provided for @exportChooseFolderHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose or confirm a folder when saving.'**
+  String get exportChooseFolderHint;
 
   /// No description provided for @exportFormatFallbackPng.
   ///

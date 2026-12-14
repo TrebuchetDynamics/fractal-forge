@@ -67,6 +67,9 @@
   "quaternionListSemantic": "Prime-norm quaternion coordinates; activate a row to preview a point",
   "tabFavorites": "Favorites",
   "tabSettings": "Settings",
+  "settingsLanguage": "Language",
+  "settingsLanguageSystem": "System",
+  "settingsLanguageSaveFailed": "Could not save the language. Try again.",
   "settingsTitle": "Settings",
   "catalogTitle": "Fractal Catalog",
   "semanticExploreCatalog": "Explore catalog",
@@ -501,6 +504,13 @@
   "exportActionSaveImage": "Save image",
   "exportActionSaveAndShare": "Save & share",
   "exportSaveLocationHint": "Saves to Pictures/FractalForge. No storage permission prompt.",
+  "exportSaveFolderHint": "Saves to {path}",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {"type": "String"}
+    }
+  },
+  "exportChooseFolderHint": "Choose or confirm a folder when saving.",
   "exportFormatFallbackPng": "PNG fallback",
   "exportSavedShareFailed": "Export saved. Sharing did not open; try sharing the saved image from Photos.",
 

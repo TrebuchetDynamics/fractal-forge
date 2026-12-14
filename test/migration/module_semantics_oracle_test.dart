@@ -162,6 +162,24 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(measure);
+  final editUndo = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-618.json')
+      .readAsStringSync()) as Map;
+  expect(editUndo.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(editUndo);
+  final exportFolder = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-622.json')
+      .readAsStringSync()) as Map;
+  expect(exportFolder.keys, unorderedEquals(coastline.keys));
+  applyTransition(exportFolder);
+  final localeChoice = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-638.json')
+      .readAsStringSync()) as Map;
+  expect(localeChoice.keys, unorderedEquals(editTooltip.keys));
+  applyTransition(localeChoice);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
