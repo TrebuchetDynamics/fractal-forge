@@ -5668,6 +5668,66 @@ abstract class AppLocalizations {
   /// **'Theoretical dimension 1 + κ/8 = {dimension}'**
   String sleTheory(String dimension);
 
+  /// No description provided for @moduleFkRandomCluster.
+  ///
+  /// In en, this message translates to:
+  /// **'FK random clusters'**
+  String get moduleFkRandomCluster;
+
+  /// No description provided for @fkDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors group connected sites. Gold traces the longest interface loop. Wiring joins the boundary sites through the outer frame. At q = 1, bonds open independently with probability p. At higher q, 12 sweeps of bond updates may end before the sample reaches equilibrium.'**
+  String get fkDescription;
+
+  /// No description provided for @fkSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites per side'**
+  String get fkSize;
+
+  /// No description provided for @fkP.
+  ///
+  /// In en, this message translates to:
+  /// **'Bond parameter p'**
+  String get fkP;
+
+  /// No description provided for @fkQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Cluster weight q'**
+  String get fkQ;
+
+  /// No description provided for @fkSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get fkSeed;
+
+  /// No description provided for @fkWired.
+  ///
+  /// In en, this message translates to:
+  /// **'Wire boundary sites'**
+  String get fkWired;
+
+  /// No description provided for @fkFreeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get fkFreeLabel;
+
+  /// No description provided for @fkWiredLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Wired'**
+  String get fkWiredLabel;
+
+  /// No description provided for @fkCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} {count, plural, =1{cluster} other{clusters}}'**
+  String fkCount(int count);
+
   /// No description provided for @moduleEpicycles.
   ///
   /// In en, this message translates to:

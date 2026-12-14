@@ -1373,6 +1373,23 @@
       }
     }
   },
+  "moduleFkRandomCluster": "FK random clusters",
+  "fkDescription": "Colors group connected sites. Gold traces the longest interface loop. Wiring joins the boundary sites through the outer frame. At q = 1, bonds open independently with probability p. At higher q, 12 sweeps of bond updates may end before the sample reaches equilibrium.",
+  "fkSize": "Sites per side",
+  "fkP": "Bond parameter p",
+  "fkQ": "Cluster weight q",
+  "fkSeed": "Seed",
+  "fkWired": "Wire boundary sites",
+  "fkFreeLabel": "Free",
+  "fkWiredLabel": "Wired",
+  "fkCount": "{count} {count, plural, =1{cluster} other{clusters}}",
+  "@fkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "moduleEpicycles": "Epicycles",
   "epicyclesPath": "Path",
   "epicyclesStar": "Star",
