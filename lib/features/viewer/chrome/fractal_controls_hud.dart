@@ -14,6 +14,7 @@ import 'package:flutter_fractals/features/controls/widgets/langton_ant_rule_cont
 import 'package:flutter_fractals/features/controls/widgets/number_wall_style_controls.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 
@@ -601,8 +602,9 @@ class _CompactHudSliderRow extends StatelessWidget {
     final slider = MergeSemantics(
       child: Semantics(
         label: semanticLabel,
-        value: valueLabel,
-        hint: l10n.semanticSliderAdjust(min, max),
+        value: isolateLtr(context, valueLabel),
+        hint: l10n.semanticSliderAdjust(
+            isolateLtr(context, '$min'), isolateLtr(context, '$max')),
         slider: true,
         child: SliderTheme(
           data: SliderTheme.of(context).copyWith(

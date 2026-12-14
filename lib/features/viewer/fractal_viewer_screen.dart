@@ -71,6 +71,7 @@ import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.d
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/features/viewer/calm_quick_palettes.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dart';
@@ -2146,7 +2147,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.fractalReportSaved(file.path))),
+        SnackBar(
+          content: Text(l10n.fractalReportSaved(isolateLtr(context, file.path))),
+        ),
       );
     } catch (error) {
       if (!mounted) return;

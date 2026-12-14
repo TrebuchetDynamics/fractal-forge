@@ -4176,6 +4176,43 @@ void main() {
       }
     });
 
+    testWidgets('RTL quick save keeps the output dimensions in width-first order',
+        (tester) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final exports = _ScreenSizeExportService();
+      await tester.pumpWidget(await buildTestWidget(startAtCatalog: true));
+      tester.state<NavigatorState>(find.byType(Navigator)).push(
+            MaterialPageRoute<void>(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: const TextScaler.linear(2)),
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: FractalViewerScreen(exportService: exports),
+                ),
+              ),
+            ),
+          );
+      await tester.pumpAndSettle();
+      await tapVisibleAction(tester, 'viewerSaveShareButton');
+      await tester.pumpAndSettle();
+      final detail = find.textContaining('1080×1920');
+      final semantics = tester.getSemantics(detail).getSemanticsData();
+      // The notice merges the RTL title and its LTR technical detail.
+      expect(semantics.label, contains('1080×1920'));
+      expect(semantics.textDirection, TextDirection.rtl);
+      expect(tester.widget<Text>(detail).textDirection, TextDirection.ltr);
+      expect(find.byType(SnackBarAction).hitTestable(), findsOneWidget);
+      expect(exports.savedResult?.resolution, '1080×1920');
+    });
+
     testWidgets('quick save exports one screen PNG and offers to share it',
         (tester) async {
       tester.binding.defaultBinaryMessenger

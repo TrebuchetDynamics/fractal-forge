@@ -292,6 +292,16 @@ void main() {
         }
         final slider = find.byType(Slider);
         expect(tester.getSize(slider).height, greaterThanOrEqualTo(48));
+        final data = tester.getSemantics(slider).getSemanticsData();
+        expect(data.textDirection, direction);
+        expect(
+          data.value,
+          direction == TextDirection.rtl ? '\u2066-0.75\u2069' : '-0.75',
+        );
+        expect(
+          data.hint,
+          contains(direction == TextDirection.rtl ? '\u2066-1.5\u2069' : '-1.5'),
+        );
         final minus = find.textContaining('-0.75');
         expect(
           tester.renderObject<RenderParagraph>(minus).textDirection,

@@ -7,6 +7,7 @@ import 'package:flutter_fractals/features/export/custom_export_dimensions.dart';
 import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/export/export_resolution_summary.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 import 'package:flutter_fractals/shared/widgets/sheet_section_label.dart';
@@ -152,11 +153,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         ? l10n.exportSaveLocationHint
         : path == null
             ? l10n.exportChooseFolderHint
-            : l10n.exportSaveFolderHint(
-                Directionality.of(context) == TextDirection.rtl
-                    ? '\u2066$path\u2069'
-                    : path,
-              );
+            : l10n.exportSaveFolderHint(isolateLtr(context, path));
 
     return AppDraggableBottomSheet(
       initialChildSize: 0.82,

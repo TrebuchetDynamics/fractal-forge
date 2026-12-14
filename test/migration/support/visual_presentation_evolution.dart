@@ -1100,6 +1100,14 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_view_controls.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('FORMULA-MESSAGES-640', [
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/shared/widgets/fractal_math_summary.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('DIRECTIONALITY-642', [
     'lib/core/services/platform/accessibility_service.dart',
     'lib/features/export/batch_export_dialog.dart',
@@ -1109,14 +1117,20 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_controls_hud.dart',
     'lib/features/viewer/chrome/fractal_view_controls.dart',
     'lib/features/viewer/chrome/viewer_chrome_layout.dart',
+    'lib/features/viewer/diagnostics/viewer_debug_report.dart',
+    'lib/features/viewer/export/viewer_export_actions.dart',
     'lib/features/viewer/export/viewer_export_overlay.dart',
     'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/gaussian_moat_map.dart',
     'lib/features/viewer/navigation/viewer_interactions.dart',
     'lib/features/viewer/overlays/viewer_hud.dart',
+    'lib/features/viewer/prime_norm_quaternion_slice.dart',
     'lib/features/viewer/rendering/compare_renderer.dart',
     'lib/shared/widgets/fractal_math_summary.dart',
     'test/migration/support/visual_presentation_evolution.dart',
-  ]),
+  ], addedPaths: {
+    'physical-events': {'lib/shared/utils/bidi.dart'},
+  }),
 ];
 
 const _paletteDifferencePaths = {
