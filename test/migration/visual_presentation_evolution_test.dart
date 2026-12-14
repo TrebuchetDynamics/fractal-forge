@@ -265,9 +265,7 @@ void main() {
     final stages = _orderedVisualStages;
     final index = stages.indexWhere((s) => s['task'] == rotationLockFlingTask);
     expect(index, greaterThan(0));
-    // The locked-fling correction follows the newest main bundle, so the
-    // physical-events delta composes on top of the linked-playback successor.
-    expect(stages[index - 1]['task'], 'LINKED-PLAYBACK-615');
+    expect(stages[index - 1]['task'], 'SAVE-NOTICE-617');
     final stage = stages[index];
     expect(stage['compiled_artifacts'], isEmpty);
     final deltas =
