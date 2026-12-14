@@ -1051,6 +1051,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_es.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('LINKED-PLAYBACK-615', [
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('CATALOG-LABELS-641', [
     'lib/core/models/fractal_parameter.dart',
     'lib/core/models/fractal_preset.dart',
