@@ -1068,6 +1068,14 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/viewer_history.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('EDIT-HOLD-HINT-624', [
+    'lib/core/services/storage/renderer_settings_service.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _paletteDifferencePaths = {

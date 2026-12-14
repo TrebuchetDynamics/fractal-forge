@@ -653,6 +653,19 @@ class _BlockingPublicationExportService extends ExportService {
   }
 }
 
+class _SinglePowerEditController extends FractalController {
+  _SinglePowerEditController(ModuleRegistry registry) : super(registry);
+
+  int edits = 0;
+
+  @override
+  void randomizeParams({bool animate = true, math.Random? random}) {
+    edits++;
+    // This draw changes Power but leaves Mandelbulb's ray steps at 120.
+    super.randomizeParams(animate: animate, random: math.Random(121));
+  }
+}
+
 class _ControlledReplayController extends FractalController {
   _ControlledReplayController(ModuleRegistry registry) : super(registry);
 
@@ -5027,6 +5040,9 @@ void main() {
         await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
         await tester.pump(const Duration(milliseconds: 160));
         expect(controller.isAnimatingParams, isTrue);
+        final hint =
+            find.textContaining('Hold Edit for Controls', skipOffstage: false);
+        expect(hint, findsOneWidget);
         expect(historyProvider.historyCount, 1);
         switch (interruption) {
           case 'unmount':
@@ -5048,6 +5064,7 @@ void main() {
         final params = controller.params;
         final camera = _cameraBytes(controller.view);
         await tester.pump(const Duration(milliseconds: 1200));
+        expect(hint, findsNothing);
         expect(controller.params, params);
         expect(_cameraBytes(controller.view), camera);
         final lostViewer = interruption == 'unmount' || interruption == 'route';
@@ -5059,6 +5076,151 @@ void main() {
         await tester.pumpWidget(const SizedBox.shrink());
       });
     }
+
+    testWidgets(
+      'first toolbar Edit teaches hold and shows only settled Power',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(360, 780));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        controller.dispose();
+        final bulb = _SinglePowerEditController(registry);
+        controller = bulb
+          ..selectModule(registry.byId('mandelbulb'), animate: false);
+        await tester.pumpWidget(await buildTestWidget());
+        await tester.pumpAndSettle();
+        final edit = find.byKey(const ValueKey('viewerControlsButton'));
+        final hint = find.text('Tap Edit to shuffle. Hold Edit for Controls.');
+        expect(hint, findsNothing);
+        await tester.tap(edit);
+        await tester.pump(const Duration(milliseconds: 160));
+        expect(controller.isAnimatingParams, isTrue);
+        expect(hint, findsOneWidget);
+        expect(find.textContaining('Power:'), findsNothing);
+        expect(
+          tester.getBottomLeft(hint).dy,
+          lessThan(tester.getTopLeft(edit).dy),
+        );
+        expect(hint.hitTestable(), findsNothing);
+
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(controller.isAnimatingParams, isFalse);
+        expect(bulb.edits, 1);
+        final settled = controller.params;
+        final power = (settled['power']! as num).toStringAsFixed(2);
+        expect(hint, findsOneWidget);
+        expect(find.text('Power: $power'), findsOneWidget);
+        await tester.longPress(edit);
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+        expect(find.byType(FractalControlsHud), findsOneWidget);
+        expect(controller.params, settled);
+        expect(find.text(power), findsWidgets);
+      },
+    );
+
+    testWidgets(
+      'Edit hint expires in Spanish with reduced motion and stays seen',
+      (tester) async {
+        await tester.binding.setSurfaceSize(const Size(320, 568));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        final accessibility = await AccessibilityService.create();
+        addTearDown(accessibility.dispose);
+        await accessibility.setReducedMotion(true);
+        Future<void> showViewer() async {
+          await tester.pumpWidget(
+            await buildTestWidget(
+              locale: const Locale('es'),
+              accessibility: accessibility,
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+
+        await showViewer();
+        final edit = find.byKey(const ValueKey('viewerControlsButton'));
+        final hint = find.text(
+          'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.',
+        );
+        await tester.tap(edit);
+        await tester.pumpAndSettle();
+        expect(hint, findsOneWidget);
+        expect(
+          tester.getBottomLeft(hint).dy,
+          lessThan(tester.getTopLeft(edit).dy),
+        );
+        await tester.pump(const Duration(seconds: 6));
+        expect(hint, findsNothing);
+        await tester.tap(edit);
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+
+        await tester.pumpWidget(const SizedBox.shrink());
+        rendererSettings.dispose();
+        rendererSettings = await RendererSettingsService.create();
+        await showViewer();
+        final before = controller.view;
+        await tester.tap(edit);
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+        expect((
+          controller.view.pan,
+          controller.view.zoom,
+        ), isNot((before.pan, before.zoom)));
+      },
+    );
+
+    testWidgets('Save retires the Edit hint before export feedback', (
+      tester,
+    ) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      final service = _ScreenSizeExportService()..saveGate = Completer<void>();
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
+      await tester.pumpAndSettle();
+      final hint = find.textContaining('Hold Edit for Controls');
+      expect(hint, findsOneWidget);
+      final save = find.byKey(const ValueKey('viewerSaveShareButton'));
+      tester.widget<AppToolButton>(save).onPressed!();
+      await tester.pump();
+      expect(hint, findsNothing);
+      service.saveGate!.complete();
+      await tester.pumpAndSettle();
+      expect(
+        find.text(AppLocalizations.of(tester.element(save))!.exportSaved),
+        findsOneWidget,
+      );
+      expect(hint, findsNothing);
+    });
+
+    testWidgets(
+      'hold and HUD randomization leave the Edit hint for a quick tap',
+      (tester) async {
+        await tester.pumpWidget(await buildTestWidget());
+        await tester.pumpAndSettle();
+        final edit = find.byKey(const ValueKey('viewerControlsButton'));
+        final hint = find.textContaining('Hold Edit for Controls');
+        await tester.longPress(edit);
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+        final random = find.byTooltip('Randomize parameters');
+        await tester.ensureVisible(random);
+        await tester.tap(random);
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+        await tester.tap(find.byTooltip('Close this dialog'));
+        await tester.pumpAndSettle();
+        await tester.tap(edit);
+        await tester.pumpAndSettle();
+        expect(hint, findsOneWidget);
+        await tester.tap(edit);
+        await tester.pumpAndSettle();
+        expect(hint, findsNothing);
+      },
+    );
 
     // ADR 0007: a quick press on Edit randomizes; hold opens Controls.
     testWidgets('Edit tap randomizes and Edit hold opens Controls',
@@ -5108,6 +5270,8 @@ void main() {
       await tester.tap(params);
       await tester.pumpAndSettle();
       expect(find.byType(FractalControlsHud), findsNothing);
+      expect(find.textContaining('Hold Edit for Controls'), findsNothing);
+      expect(rendererSettings.editHintSeen, isFalse);
 
       await tester
           .tap(await revealMoreAction(tester, 'viewerEditParametersAction'));

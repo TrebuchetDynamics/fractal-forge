@@ -170,6 +170,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(editUndo);
+  final editHint = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-624.json')
+      .readAsStringSync()) as Map;
+  expect(editHint.keys, unorderedEquals([
+    ...editTooltip.keys,
+    'lib/core/services/storage/renderer_settings_service.dart',
+  ]));
+  applyTransition(editHint);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
