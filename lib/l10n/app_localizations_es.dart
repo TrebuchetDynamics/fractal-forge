@@ -5852,6 +5852,15 @@ class AppLocalizationsEs extends AppLocalizations {
       'Se guarda en Imágenes/FractalForge. No requiere permiso de almacenamiento.';
 
   @override
+  String exportSaveFolderHint(String path) {
+    return 'Se guarda en $path';
+  }
+
+  @override
+  String get exportChooseFolderHint =>
+      'Elige o confirma una carpeta al guardar.';
+
+  @override
   String get exportFormatFallbackPng => 'PNG de respaldo';
 
   @override

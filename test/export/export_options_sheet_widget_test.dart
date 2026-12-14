@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/models/export_options.dart';
@@ -55,6 +57,7 @@ void main() {
     ExportOptions initialOptions = const ExportOptions(),
     double textScale = 1,
     Locale locale = const Locale('en'),
+    Future<String?> Function()? getPreferredExportDirectoryPath,
   }) async {
     final harness = _SheetHarness();
     await tester.pumpWidget(
@@ -77,6 +80,8 @@ void main() {
                     context,
                     initialOptions: initialOptions,
                     fractalType: 'mandelbrot',
+                    getPreferredExportDirectoryPath:
+                        getPreferredExportDirectoryPath,
                   );
                 },
                 child: const Text('Open'),
@@ -106,9 +111,115 @@ void main() {
     return harness.submission;
   }
 
+  void expectDestination(WidgetTester tester, String hint) {
+    expect(find.text(hint), findsOneWidget);
+    for (final key in ['exportSaveButton', 'exportShareButton']) {
+      final button = tester.getSemantics(find.byKey(ValueKey(key)));
+      expect(button.getSemanticsData().hint, hint);
+    }
+  }
+
+  testWidgets(
+    'Linux reads the exact folder once per opening for both actions',
+    (tester) async {
+      var folder = '/home/artist/Fractal projects/High resolution images/'
+          'December collection/Selected images for the winter exhibition';
+      var reads = 0;
+      final harness = await pumpSheet(
+        tester,
+        getPreferredExportDirectoryPath: () async {
+          reads++;
+          return folder;
+        },
+      );
+      expectDestination(tester, 'Saves to $folder');
+      await tester.tap(find.text('Customize'));
+      await tester.pumpAndSettle();
+      expect(reads, 1);
+      await tester.tapAt(const Offset(20, 20));
+      await tester.pumpAndSettle();
+      expect(harness.submission, isNull);
+
+      folder = '/home/artist/New exports';
+      await tester.tap(find.text('Open'));
+      await tester.pumpAndSettle();
+      expectDestination(tester, 'Saves to $folder');
+      expect(reads, 2);
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.linux),
+  );
+
+  testWidgets(
+    'Linux keeps save available without a folder or after a read error',
+    (tester) async {
+      for (final failRead in [false, true]) {
+        final harness = await pumpSheet(
+          tester,
+          getPreferredExportDirectoryPath: () async {
+            if (failRead) throw StateError('Preference unavailable');
+            return null;
+          },
+        );
+        expectDestination(tester, 'Choose or confirm a folder when saving.');
+        expect(find.textContaining('Pictures/FractalForge'), findsNothing);
+        await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+        await tester.pumpAndSettle();
+        expect(harness.submission?.action, ExportAction.saveOnly);
+      }
+    },
+    variant: TargetPlatformVariant.only(TargetPlatform.linux),
+  );
+
+  testWidgets('Linux ignores a read while the dismissed sheet animates out',
+      (tester) async {
+    final pending = Completer<String?>();
+    final harness = await pumpSheet(
+      tester,
+      getPreferredExportDirectoryPath: () => pending.future,
+    );
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pump();
+    pending.complete('/previous folder');
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(find.byType(ExportOptionsSheet), findsOneWidget);
+    expect(find.text('Saves to /previous folder'), findsNothing);
+    await tester.pumpAndSettle();
+    expect(harness.submission, isNull);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
+  testWidgets('Linux ignores a late read after dismissal and reopening',
+      (tester) async {
+    final pending = Completer<String?>();
+    var reads = 0;
+    final harness = await pumpSheet(
+      tester,
+      locale: const Locale('es'),
+      getPreferredExportDirectoryPath: () async =>
+          ++reads == 1 ? pending.future : '/nueva carpeta',
+    );
+    expectDestination(tester, 'Elige o confirma una carpeta al guardar.');
+    await tester.tapAt(const Offset(20, 20));
+    await tester.pumpAndSettle();
+    expect(harness.submission, isNull);
+    await tester.tap(find.text('Open'));
+    await tester.pumpAndSettle();
+    pending.complete('/anterior');
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expectDestination(tester, 'Se guarda en /nueva carpeta');
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
   testWidgets('shows explicit save actions and wallpaper action',
       (tester) async {
-    await pumpSheet(tester);
+    var reads = 0;
+    await pumpSheet(
+      tester,
+      getPreferredExportDirectoryPath: () async {
+        reads++;
+        return null;
+      },
+    );
+    expect(reads, 0);
 
     expect(find.text('Save image'), findsOneWidget);
     expect(find.text('Save & share'), findsOneWidget);
@@ -121,12 +232,11 @@ void main() {
       findsOneWidget,
     );
     expect(find.textContaining('tap Export or Share'), findsNothing);
-    expect(
-      find.text(
-          'Saves to Pictures/FractalForge. No storage permission prompt.'),
-      findsOneWidget,
+    expectDestination(
+      tester,
+      'Saves to Pictures/FractalForge. No storage permission prompt.',
     );
-  });
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
   testWidgets('simple phone sheet hugs actions above its safe area',
       (tester) async {

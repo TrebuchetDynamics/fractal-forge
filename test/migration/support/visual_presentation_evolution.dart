@@ -1072,6 +1072,18 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_controls_hud.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('VIEWER-IMAGE-ENTRY-631', [
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('LINUX-EXPORT-FOLDER-622', [
+    'lib/features/export/export_options_sheet.dart',
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('CATALOG-LABELS-641', [
     'lib/core/models/fractal_parameter.dart',
     'lib/core/models/fractal_preset.dart',
