@@ -573,8 +573,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     _syncExplorationReminder();
     _viewerSessionStore ??= context.read<ViewerSessionStore?>();
-    _historyProvider ??= context.read<HistoryProvider?>();
+    final history = Provider.of<HistoryProvider?>(context);
     final controller = context.read<FractalController>();
+    if (!identical(history, _historyProvider) ||
+        !identical(controller, _lastController) ||
+        _explorationRoute?.isCurrent == false) {
+      _historyProvider?.cancelEdit();
+    }
+    _historyProvider = history;
     if (kIsWeb && !widget.captureMode) {
       _browserUrlSync ??= BrowserViewUrlSync(
         readUri: () => _shareUriFor(_activeController(context)),
@@ -1779,6 +1785,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _handleViewerBack(bool didPop) {
     if (didPop) {
       _leavingViewer = true;
+      _historyProvider?.cancelEdit();
       _retireExportNotice();
       _ambientSound?.stop(this);
       _browserUrlSync?.dispose();
@@ -2231,7 +2238,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       {required bool forward}) async {
     final history = context.read<HistoryProvider?>();
     if (history == null ||
-        !(forward ? history.canGoForward : history.canGoBack)) {
+        !(forward
+            ? history.canGoForward
+            : history.canReplayBack(_activeController(context)))) {
       return;
     }
     // Check before stopping playback so replay during auto-explore (or looper
@@ -2251,6 +2260,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final view = controller.view;
     bool ownsController() =>
         mounted &&
+        !_leavingViewer &&
+        identical(_historyProvider, history) &&
         (ModalRoute.of(this.context)?.isCurrent ?? true) &&
         identical(_activeController(this.context), controller);
     final replay = forward
@@ -3113,11 +3124,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         looperAvailable: _looperController != null &&
                             !activeController.module.hidesEffectControls,
                         canGoPreviousFractal:
-                            context.watch<HistoryProvider?>()?.canGoBack ??
+                            _historyProvider?.canReplayBack(activeController) ??
                                 false,
                         canGoNextFractal:
-                            context.watch<HistoryProvider?>()?.canGoForward ??
-                                false,
+                            _historyProvider?.canGoForward ?? false,
                         fourierEnabled: _fourierEnabled,
                         textOverlayEnabled: _textOverlay.enabled,
                         showFractalReport: !kIsWeb &&
@@ -3147,12 +3157,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           ),
                           presentation: ViewerPresentationCommands(
                             openControls: _openControlsHud,
-                            randomizeParams: () {
-                              HapticFeedback.mediumImpact();
-                              final activeController =
-                                  _activeController(context);
-                              activeController.randomizeParams();
-                            },
+                            primaryEdit: () => _viewerRandomizeParams(
+                                context, _activeController(context),
+                                primaryEdit: true),
+                            randomizeParams: () => _viewerRandomizeParams(
+                                context, _activeController(context)),
                             openRandomFractal: () =>
                                 _onRandomFractalFab(context),
                             toggleFullscreen: _toggleFullscreenUnobtrusive,
