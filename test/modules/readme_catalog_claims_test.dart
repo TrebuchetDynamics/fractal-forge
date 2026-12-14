@@ -52,7 +52,7 @@ void main() {
               'hydrogen_orbital',
               'epicycles',
               'tesseract',
-              'feedback_loop',
+              'feedback_loop', 'fk_random_cluster',
             }.contains(m.id))
         .toList();
     final production = productionModules.length;

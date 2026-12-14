@@ -49,6 +49,7 @@ const _addedAfterCapture = {
   // 4D visualization.
   'tesseract',
   // Viewer-local image feedback.
+  'fk_random_cluster', // Finite geometry on Canvas.
   'feedback_loop',
 };
 

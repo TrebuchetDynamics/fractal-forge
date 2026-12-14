@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1117,
+    "explore_core": 1118,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -627,6 +627,7 @@
       "core.fibonacci_word",
       "core.fish",
       "core.fixed_point_iteration",
+      "core.fk_random_cluster",
       "core.flow_lenia",
       "core.ford_circles",
       "core.forest_fire",
@@ -1154,6 +1155,20 @@
         "test/cpu/fibonacci_complex_cpu_test.dart",
         "test/export/fibonacci_complex_export_test.dart",
         "research/fibonacci-prime-degree-julia.md"
+      ]
+    },
+    {
+      "id": "core.fk_random_cluster",
+      "source_id": "fk_random_cluster",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "fk_random_cluster",
+      "shader": "",
+      "runtime_preview": "Finite random-cluster bonds and interfaces on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/fk_random_cluster_model.dart",
+        "lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart"
       ]
     },
     {

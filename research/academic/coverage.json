@@ -1,6 +1,6 @@
 {
   "counts": {
-    "app": 1117,
+    "app": 1118,
     "planned": 1,
     "reference": 200,
     "registry": 1623
@@ -4895,6 +4895,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.fixed_point_iteration",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.fk_random_cluster",
       "name": "",
       "namespace": "app",
       "paper_ids": [],
