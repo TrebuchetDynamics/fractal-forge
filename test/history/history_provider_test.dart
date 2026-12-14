@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:math';
 
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
@@ -64,9 +65,20 @@ final class _LegacyReplayController {
   }
 }
 
+/// The randomization policy can legitimately leave a module unchanged, for
+/// example when no parameter can be redrawn and the preset fallback has no
+/// other candidate. That Edit must not add a second history step.
+class _UnchangedEditController extends FractalController {
+  _UnchangedEditController(ModuleRegistry registry) : super(registry);
+
+  @override
+  void randomizeParams({bool animate = true, Random? random}) {}
+}
+
 // Gate the real controller commit seam, not a simulated provider outcome.
 class _ControlledReplayController extends FractalController {
-  _ControlledReplayController() : super(ModuleRegistry());
+  _ControlledReplayController([ModuleRegistry? registry])
+      : super(registry ?? ModuleRegistry());
 
   Completer<void>? gate;
 
@@ -109,6 +121,102 @@ void main() {
       TestWidgetsFlutterBinding.ensureInitialized();
       SharedPreferences.setMockInitialValues({});
     });
+
+    testWidgets('unchanged toolbar Edit does not duplicate the endpoint',
+        (tester) async {
+      final provider = HistoryProvider(store: await HistoryStore.create());
+      final controller = _UnchangedEditController(ModuleRegistry());
+      addTearDown(provider.dispose);
+      addTearDown(controller.dispose);
+      controller.addListener(() => _recordController(provider, controller));
+      provider.startEdit(controller);
+      final start = provider.currentEntry;
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(provider.canReplayBack(controller), isFalse);
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(provider.history, [start]);
+      expect(provider.canReplayBack(controller), isFalse);
+    });
+
+    testWidgets('Edit supersedes pending wall replay without a stale debounce',
+        (tester) async {
+      final provider = HistoryProvider(store: await HistoryStore.create());
+      final registry = ModuleRegistry();
+      final controller = FractalController(registry);
+      addTearDown(provider.dispose);
+      addTearDown(controller.dispose);
+      provider.recordLocation(
+        moduleId: 'number_wall',
+        view: _view(1),
+        params: const {'prime': '7', 'rows': 4, 'columns': 16},
+        immediate: true,
+      );
+      controller.selectModule(registry.byId('mandelbulb'), animate: false);
+      controller.addListener(() => _recordController(provider, controller));
+      _recordController(provider, controller);
+      await tester.pump(const Duration(milliseconds: 501));
+      final start = controller.params;
+      final replay = provider.replayBack(controller);
+      expect(controller.numberWallPending, isTrue);
+      provider.startEdit(controller);
+      await tester.pump(const Duration(milliseconds: 610));
+      expect(await replay, isFalse);
+      expect(controller.module.id, 'mandelbulb');
+      expect(controller.params, isNot(start));
+      expect(provider.historyCount, 3);
+      expect(provider.currentEntry!.params, controller.params);
+      expect(await provider.replayBack(controller), isTrue);
+      await tester.pump(const Duration(milliseconds: 1200));
+      expect(controller.module.id, 'mandelbulb');
+      expect(controller.params, start);
+      expect(provider.currentPosition, 2);
+    });
+
+    for (final interruption in ['reject', 'error', 'change', 'clear']) {
+      testWidgets('interrupted Edit replay waits for acceptance: $interruption',
+          (tester) async {
+        final provider = HistoryProvider(store: await HistoryStore.create());
+        final registry = ModuleRegistry();
+        final controller = _ControlledReplayController(registry);
+        addTearDown(provider.dispose);
+        addTearDown(controller.dispose);
+        // Only a module with redrawable parameters animates the Edit, and the
+        // animation is the change this matrix interrupts.
+        controller.selectModule(registry.byId('mandelbulb'), animate: false);
+        controller.addListener(() => _recordController(provider, controller));
+        provider.startEdit(controller);
+        final start = provider.currentEntry;
+        await tester.pump(const Duration(milliseconds: 160));
+        final interrupted = controller.params;
+        expect(interrupted, isNot(start!.params));
+        controller.gate = Completer<void>();
+        final undo = provider.replayBack(controller,
+            shouldCommit: () => interruption != 'reject');
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(controller.params, interrupted);
+        expect(provider.history, [start]);
+        expect(provider.currentEntry, same(start));
+        if (interruption == 'change') controller.updateParam('iterations', 444);
+        if (interruption == 'clear') await provider.clearHistory();
+        final latest = controller.params;
+        if (interruption == 'error') {
+          controller.gate!.completeError(StateError('replay failed'));
+          await expectLater(undo, throwsStateError);
+        } else {
+          controller.gate!.complete();
+          expect(await undo, isFalse);
+        }
+        expect(controller.params, latest);
+        expect(provider.currentEntry,
+            same(interruption == 'clear' ? null : start));
+        expect(provider.canGoForward, isFalse);
+        await tester.pump(const Duration(milliseconds: 1200));
+        expect(controller.params, latest);
+        if (interruption == 'change') {
+          expect(provider.currentEntry!.params, latest);
+        }
+      });
+    }
 
     testWidgets(
         'pending rejected replay keeps the committed cursor and forward entries',
