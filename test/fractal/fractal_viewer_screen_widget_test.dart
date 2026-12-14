@@ -3781,10 +3781,17 @@ void main() {
         final paletteParam = controller.module.parameters.firstWhere(
           (param) => param.id == 'colorScheme',
         );
+        // Mix excludes Julia's opening preset. Its legacy fallback is valid.
+        final openingPalette =
+            controller.module.defaultPreset.params['colorScheme']!;
         final selectedPalette = controller.params['colorScheme'];
         expect(
+          paletteParam.options.map((o) => o.value),
+          contains(selectedPalette),
+        );
+        expect(
           selectedPalette,
-          isNot(paletteParam.defaultValue),
+          isNot(openingPalette),
           reason: 'Random fractal must also choose a new palette',
         );
         expect(publishedPalettes, isNotEmpty);
