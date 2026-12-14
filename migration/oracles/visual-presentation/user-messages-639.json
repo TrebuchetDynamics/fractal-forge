@@ -1,5 +1,5 @@
 {
-  "base_revision": "e679bc8bf78c349e88509223a65e67f6d8f42921",
+  "base_revision": "21821643fd0f720e5d633e30963af7c9126c2af6",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -2981,7 +2981,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6b84a493deecdd8a8a7c9307e077a5aadc37ef2776a78787e2e5e6098a9231d7"
+        "test/migration/support/visual_presentation_evolution.dart": "4d1ce0e671d527995232e82a90e439910c23a30073bc5c3dcb984e8952a52bef"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3150,7 +3150,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "64a3488e4150714523cae5a8fdd5984e4757f075db1c5cb646279046287a65bc"
+        "test/migration/support/visual_presentation_evolution.dart": "2acaee54d20c424fcb97b5b7c70f9ec3ad254b6a324bfd32a99bb58a2c7b31ae"
       }
     },
     "parameters": {
@@ -4862,7 +4862,7 @@
         "lib/features/viewer/epicycles_view.dart": "88ad4ca25be4b8948c510df12a2a2ada63c8e7c342d6ec642c5c388fa6c6c7eb",
         "lib/features/viewer/export/fibonacci_complex_export.dart": "3548e23c8ddb813d6a3caed198a43134c989cce65d497b91e5997f69dc496547",
         "lib/features/viewer/export/number_wall_export.dart": "ab153224c57dfb8d5b59a1a800407f10140e9f6c08f8e9090abf25a4b3f3cce4",
-        "lib/features/viewer/export/viewer_export_actions.dart": "8d68bf5c536b3c1af95c1fba03b6b7f5a93e57427b7c0eccfa2fb89489edc4ae",
+        "lib/features/viewer/export/viewer_export_actions.dart": "620ee9ee98d870073635330d6216db7b0af37d704208ff67b897a7878e340e9c",
         "lib/features/viewer/export/viewer_export_feedback.dart": "e5e96bf0d6492a1671b06d48a137b4704cd970fa6c3600bb819c0438f0fdbaf7",
         "lib/features/viewer/export/viewer_export_overlay.dart": "5f881a455d524727dc5563f7240ecd74b877b729355414195a6bc2f81f1ff3fe",
         "lib/features/viewer/export/viewer_export_session.dart": "927638ee9116d54b20bb08f7b88c1b44d24323ca1dd64bcf82c3af05ce9be6a4",
@@ -4898,7 +4898,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
-        "test/migration/support/visual_presentation_evolution.dart": "6b84a493deecdd8a8a7c9307e077a5aadc37ef2776a78787e2e5e6098a9231d7"
+        "test/migration/support/visual_presentation_evolution.dart": "4d1ce0e671d527995232e82a90e439910c23a30073bc5c3dcb984e8952a52bef"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5202,7 +5202,7 @@
         "lib/features/viewer/epicycles_view.dart": "fa333821992b4ead15179b7ef56495d898f48802a50eab4d76086c160d7546dd",
         "lib/features/viewer/export/fibonacci_complex_export.dart": "3548e23c8ddb813d6a3caed198a43134c989cce65d497b91e5997f69dc496547",
         "lib/features/viewer/export/number_wall_export.dart": "ab153224c57dfb8d5b59a1a800407f10140e9f6c08f8e9090abf25a4b3f3cce4",
-        "lib/features/viewer/export/viewer_export_actions.dart": "dba40a937b8de1981bbb25e8f7b560ac1fe93d90e90631a1c3880df1c66faca3",
+        "lib/features/viewer/export/viewer_export_actions.dart": "d4bf2358d4a77eb2b5878c36694cc97d2caa1a47b4645493abb33cc715a977f2",
         "lib/features/viewer/export/viewer_export_feedback.dart": "88ea493fdc93d8508fe1ca98793ac5eb1ab18f353bff65f347ef925aa0831289",
         "lib/features/viewer/export/viewer_export_overlay.dart": "2fd61aa8abfa64d9ba1a164428531590371f1596cad72306cf4251cc3d34af3e",
         "lib/features/viewer/export/viewer_export_session.dart": "d7e90fe75804a3a5adfcf44209b48019f3a088c094119f714ae04ffa07045eeb",
@@ -5237,7 +5237,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
-        "test/migration/support/visual_presentation_evolution.dart": "64a3488e4150714523cae5a8fdd5984e4757f075db1c5cb646279046287a65bc"
+        "test/migration/support/visual_presentation_evolution.dart": "2acaee54d20c424fcb97b5b7c70f9ec3ad254b6a324bfd32a99bb58a2c7b31ae"
       }
     },
     "precision-replay": {
@@ -5405,7 +5405,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6b84a493deecdd8a8a7c9307e077a5aadc37ef2776a78787e2e5e6098a9231d7"
+        "test/migration/support/visual_presentation_evolution.dart": "4d1ce0e671d527995232e82a90e439910c23a30073bc5c3dcb984e8952a52bef"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5571,7 +5571,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "64a3488e4150714523cae5a8fdd5984e4757f075db1c5cb646279046287a65bc"
+        "test/migration/support/visual_presentation_evolution.dart": "2acaee54d20c424fcb97b5b7c70f9ec3ad254b6a324bfd32a99bb58a2c7b31ae"
       }
     },
     "presets": {
@@ -7149,7 +7149,7 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6b84a493deecdd8a8a7c9307e077a5aadc37ef2776a78787e2e5e6098a9231d7"
+        "test/migration/support/visual_presentation_evolution.dart": "4d1ce0e671d527995232e82a90e439910c23a30073bc5c3dcb984e8952a52bef"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7319,7 +7319,7 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "64a3488e4150714523cae5a8fdd5984e4757f075db1c5cb646279046287a65bc"
+        "test/migration/support/visual_presentation_evolution.dart": "2acaee54d20c424fcb97b5b7c70f9ec3ad254b6a324bfd32a99bb58a2c7b31ae"
       }
     },
     "reference": {
@@ -8082,7 +8082,7 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "6b84a493deecdd8a8a7c9307e077a5aadc37ef2776a78787e2e5e6098a9231d7",
+        "test/migration/support/visual_presentation_evolution.dart": "4d1ce0e671d527995232e82a90e439910c23a30073bc5c3dcb984e8952a52bef",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -8844,7 +8844,7 @@
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "64a3488e4150714523cae5a8fdd5984e4757f075db1c5cb646279046287a65bc",
+        "test/migration/support/visual_presentation_evolution.dart": "2acaee54d20c424fcb97b5b7c70f9ec3ad254b6a324bfd32a99bb58a2c7b31ae",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -10420,7 +10420,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6b84a493deecdd8a8a7c9307e077a5aadc37ef2776a78787e2e5e6098a9231d7"
+        "test/migration/support/visual_presentation_evolution.dart": "4d1ce0e671d527995232e82a90e439910c23a30073bc5c3dcb984e8952a52bef"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -10586,11 +10586,11 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "308f3f23e7c47bc13edf7fb1ca545936a2ba595e450e23fbabe796e9eba56c73",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "64a3488e4150714523cae5a8fdd5984e4757f075db1c5cb646279046287a65bc"
+        "test/migration/support/visual_presentation_evolution.dart": "2acaee54d20c424fcb97b5b7c70f9ec3ad254b6a324bfd32a99bb58a2c7b31ae"
       }
     }
   },
-  "candidate_identity": "cf0c80e20cc767d7bd29a18e1196e0eb4d8071a0429fbee4a4515ce3a10ffb3f",
+  "candidate_identity": "748cbadf655034bd31c5356712e297ecd73eb059e1062b74475a94fb2cccb886",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},
