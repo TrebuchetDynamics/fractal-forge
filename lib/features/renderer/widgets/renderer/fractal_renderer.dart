@@ -35,6 +35,7 @@ import 'package:flutter_fractals/features/renderer/policy/precision_ladder_polic
 import '../../policy/render_plan.dart';
 import '../canvas/attractor_trajectory_canvas.dart';
 import '../canvas/fractal_canvas.dart';
+import 'sle_trace_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
 import 'package:flutter_fractals/features/viewer/epicycles_view.dart';
@@ -424,6 +425,20 @@ class _FractalRendererState extends State<FractalRenderer>
   Widget build(BuildContext context) {
     final controller = context.watch<FractalController>();
     final module = controller.module;
+
+    if (module.id == 'sle_trace') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(SleTraceView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        onReseed: widget.gesturesEnabled
+            ? (seed) => controller.updateParam('seed', seed)
+            : null,
+      ));
+    }
 
     if (module.id == feedbackLoopId) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
