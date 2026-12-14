@@ -1072,6 +1072,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_controls_hud.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('VIEWER-IMAGE-ENTRY-631', [
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('FRAME-UNIFORMS-630', [
     'lib/core/modules/builders/escape_time/builder.dart',
     'lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart',
