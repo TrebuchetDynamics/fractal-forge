@@ -180,6 +180,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(localeChoice.keys, unorderedEquals(editTooltip.keys));
   applyTransition(localeChoice);
+  final fkSample = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-678.json')
+      .readAsStringSync()) as Map;
+  expect(fkSample.keys, unorderedEquals([
+    'lib/core/modules/fractals/fk_random_cluster_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(fkSample);
   final userMessages = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-639.json')
       .readAsStringSync()) as Map;
