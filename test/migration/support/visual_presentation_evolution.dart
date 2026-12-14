@@ -1055,6 +1055,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SAVE-NOTICE-617', [
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _paletteDifferencePaths = {
@@ -1254,10 +1259,32 @@ const _quaternionJuliaShader =
 const feedbackLoopTask = 'FEEDBACK-LOOP-582';
 const _feedbackLoopView =
     'lib/features/renderer/widgets/renderer/feedback_loop_view.dart';
+const sleTraceTask = 'SLE-TRACE-674';
+const _sleView =
+    'lib/features/renderer/widgets/renderer/sle_trace_view.dart';
 const poissonVoronoiCrossingTask = 'POISSON-VORONOI-CROSSING-675';
 const _vorView =
     'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart';
 const _catalogAdditionPolicies = {
+  sleTraceTask: {
+    'added_module_ids': ['sle_trace'],
+    'added_paths': [
+      'lib/core/modules/fractals/sle_trace_model.dart',
+      'lib/core/modules/fractals/sle_trace_module.dart',
+      _sleView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+
   poissonVoronoiCrossingTask: {
     'added_module_ids': ['poisson_voronoi_crossing'],
     'added_paths': [
@@ -1923,6 +1950,7 @@ void validateVisualStage(Map stage,
     final canvasView = switch (stage['task']) {
       epicyclesTask => _epicyclesView,
       tesseractTask => _tesseractView,
+      sleTraceTask => _sleView,
       poissonVoronoiCrossingTask => _vorView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
@@ -2116,6 +2144,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
         ((module['id'] == 'epicycles' && addedPaths.contains(_epicyclesView)) ||
             (module['id'] == 'tesseract' &&
                 addedPaths.contains(_tesseractView)) ||
+            (module['id'] == 'sle_trace' &&
+                addedPaths.contains(_sleView)) ||
             (module['id'] == 'poisson_voronoi_crossing' &&
                 addedPaths.contains(_vorView)) ||
             (module['id'] == 'feedback_loop' &&

@@ -5010,6 +5010,11 @@
     "capability": "static"
   },
   {
+    "id": "sle_trace",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "slice_multimin_0",
     "shaderAsset": "shaders/escape_time_family/families/slice/planar_slice_4d_gpu.frag",
     "capability": "static"

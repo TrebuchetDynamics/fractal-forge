@@ -236,6 +236,7 @@ void main() {
       mandelbrotPerturbationTask,
       editRandomizeTask,
       startHerePaletteTask,
+      sleTraceTask,
       poissonVoronoiCrossingTask,
     ];
     final maintenanceTasks = [

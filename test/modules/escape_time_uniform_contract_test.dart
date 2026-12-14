@@ -14,6 +14,7 @@ const _uniformAuditExclusions = {
   'number_wall', // The viewer generates and binds the grid outside the setter.
   'epicycles', // Fourier geometry is drawn directly on Canvas.
   'tesseract', // Projected geometry is drawn directly on Canvas.
+  'sle_trace', // Finite Loewner trace on Canvas.
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'feedback_loop', // Viewer-local raster compositing has no shader uniforms.
   'langton_ant', // The exact Canvas view has no shader uniforms.

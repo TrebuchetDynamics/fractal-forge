@@ -49,6 +49,7 @@ const _addedAfterCapture = {
   // 4D visualization.
   'tesseract',
   // Viewer-local image feedback.
+  'sle_trace', // Finite Loewner trace on Canvas.
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'feedback_loop',
 };

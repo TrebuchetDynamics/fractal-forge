@@ -26,6 +26,8 @@ void main() {
         'langton_ant': 'lib/features/viewer/langton_ant_view.dart',
         'epicycles': 'lib/features/viewer/epicycles_view.dart',
         'tesseract': 'lib/features/viewer/tesseract_view.dart',
+        'sle_trace':
+            'lib/features/renderer/widgets/renderer/sle_trace_view.dart',
         'poisson_voronoi_crossing':
             'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart',
         'feedback_loop':

@@ -5560,6 +5560,60 @@ abstract class AppLocalizations {
   /// **'2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.'**
   String get mathFibonacciStatus;
 
+  /// No description provided for @moduleSleTrace.
+  ///
+  /// In en, this message translates to:
+  /// **'Schramm–Loewner trace (SLE)'**
+  String get moduleSleTrace;
+
+  /// No description provided for @sleDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Follow a finite approximation to chordal SLE in the upper half-plane. A seeded Brownian driver with variance κt moves the slit. The theoretical dimension describes the limiting curve.'**
+  String get sleDescription;
+
+  /// No description provided for @sleKappa.
+  ///
+  /// In en, this message translates to:
+  /// **'Diffusivity κ'**
+  String get sleKappa;
+
+  /// No description provided for @sleSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get sleSteps;
+
+  /// No description provided for @sleMillis.
+  ///
+  /// In en, this message translates to:
+  /// **'Time step (× 0.001)'**
+  String get sleMillis;
+
+  /// No description provided for @sleSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get sleSeed;
+
+  /// No description provided for @sleReseed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reseed'**
+  String get sleReseed;
+
+  /// No description provided for @sleSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed {seed} · {steps} steps'**
+  String sleSettings(int seed, int steps);
+
+  /// No description provided for @sleTheory.
+  ///
+  /// In en, this message translates to:
+  /// **'Theoretical dimension 1 + κ/8 = {dimension}'**
+  String sleTheory(String dimension);
+
   /// No description provided for @modulePoissonVoronoiCrossing.
   ///
   /// In en, this message translates to:
