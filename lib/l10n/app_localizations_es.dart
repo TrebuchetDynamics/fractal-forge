@@ -3188,6 +3188,45 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String get moduleFkRandomCluster => 'Cúmulos aleatorios de FK';
+
+  @override
+  String get fkDescription =>
+      'Los colores agrupan sitios conectados. El dorado traza el lazo de interfaz más largo. El marco exterior une los sitios del borde cuando se conectan. Con q = 1, los enlaces se abren de forma independiente con probabilidad p. Con q mayor, los 12 barridos de actualización pueden terminar antes de alcanzar el equilibrio.';
+
+  @override
+  String get fkSize => 'Sitios por lado';
+
+  @override
+  String get fkP => 'Parámetro de enlace p';
+
+  @override
+  String get fkQ => 'Peso de los cúmulos q';
+
+  @override
+  String get fkSeed => 'Semilla';
+
+  @override
+  String get fkWired => 'Conectar sitios del borde';
+
+  @override
+  String get fkFreeLabel => 'Libre';
+
+  @override
+  String get fkWiredLabel => 'Conectado';
+
+  @override
+  String fkCount(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'cúmulos',
+      one: 'cúmulo',
+    );
+    return '$count $_temp0';
+  }
+
+  @override
   String get moduleEpicycles => 'Epiciclos';
 
   @override
