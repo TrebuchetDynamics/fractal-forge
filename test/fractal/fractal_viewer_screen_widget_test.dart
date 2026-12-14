@@ -19,6 +19,9 @@ import 'package:flutter_fractals/core/services/export/wallpaper_service.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_fractals/features/fourier/services/fourier_analysis_backend.dart';
+import 'package:flutter_fractals/features/fourier/services/fourier_analysis_controller.dart';
+import 'package:flutter_fractals/features/fourier/widgets/fourier_spectrum_view.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_family.dart';
@@ -731,6 +734,22 @@ Color? _railSurface(WidgetTester tester, String key) {
   return (tester.widget<Container>(surface).decoration! as BoxDecoration).color;
 }
 
+final class _FourierBackend implements FourierAnalysisBackend {
+  int closes = 0;
+  int captures = 0;
+
+  @override
+  Future<FourierWorkerResult> analyze(FourierWorkerRequest request) async {
+    captures++;
+    throw StateError('No captured pixels in this test');
+  }
+
+  @override
+  Future<void> close() async {
+    closes++;
+  }
+}
+
 void main() {
   group('FractalViewerScreen', () {
     late ModuleRegistry registry;
@@ -765,6 +784,9 @@ void main() {
       Locale locale = const Locale('en'),
       ExportService? exportService,
       WallpaperService? wallpaperService,
+      bool fourierWebPlatform = false,
+      FourierAnalysisBackendFactory fourierBackendFactory =
+          IsolateFourierAnalysisBackend.spawn,
       bool provideViewerSessionStore = false,
       bool restoreViewerSession = true,
       bool startAtCatalog = false,
@@ -788,6 +810,8 @@ void main() {
             ? const Scaffold(body: Text('Catalog route'))
             : FractalViewerScreen(
                 catalogFamily: catalogFamily,
+                fourierBackendFactory: fourierBackendFactory,
+                fourierWebPlatform: fourierWebPlatform,
                 exportService: exportService,
                 wallpaperService: wallpaperService,
                 restoreViewerSession: restoreViewerSession,
@@ -3152,6 +3176,159 @@ void main() {
       semantics.dispose();
       historyProvider.cancelPendingRecord();
     });
+
+    testWidgets(
+      'Fourier Tools explains unavailable analysis before activation',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(375, 667);
+        addTearDown(tester.view.resetDevicePixelRatio);
+        addTearDown(tester.view.resetPhysicalSize);
+        await tester.pumpWidget(
+          await buildTestWidget(fourierWebPlatform: true),
+        );
+        await tester.pumpAndSettle();
+        final action = await revealMoreAction(tester, 'viewerFourierFab');
+        const reason = 'Fourier analysis requires an installed app.';
+        expect(find.text(reason), findsOneWidget);
+        expect(
+          tester.widgetList<Opacity>(find.ancestor(
+            of: find.text(reason),
+            matching: find.byType(Opacity),
+          )).map((widget) => widget.opacity),
+          everyElement(1.0),
+          reason: 'The disabled switch must not dim its explanation.',
+        );
+        final data = tester
+            .getSemantics(find.bySemanticsLabel('Fourier view'))
+            .getSemanticsData();
+        expect(data.hint, contains(reason));
+        expect(data.hasAction(SemanticsAction.tap), isFalse);
+        await tester.tap(action);
+        await tester.pumpAndSettle();
+        expect(find.byType(FourierSpectrumView), findsNothing);
+        expect(action, findsOneWidget);
+        await tapVisibleAction(tester, 'viewerFourierFabOptions');
+        await tester.pumpAndSettle();
+        expect(find.text('Open Fractal Uncertainty Lab'), findsOneWidget);
+        expect(find.byType(FourierSpectrumView), findsNothing);
+      },
+    );
+
+    testWidgets('Fourier Tools retains a failed attempt and retries once', (
+      tester,
+    ) async {
+      final backend = _FourierBackend();
+      var attempts = 0;
+      await tester.pumpWidget(
+        await buildTestWidget(
+          fourierWebPlatform: true,
+          fourierBackendFactory: () async {
+            if (++attempts == 1) throw StateError('failed to spawn');
+            return backend;
+          },
+        ),
+      );
+      await tester.pumpAndSettle();
+      final action = await revealMoreAction(tester, 'viewerFourierFab');
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(action, findsOneWidget);
+      expect(find.text('Fourier analysis could not start.'), findsOneWidget);
+      expect(find.byType(FourierSpectrumView), findsNothing);
+      expect(attempts, 1);
+      await tester.ensureVisible(find.text('Retry'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retry'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pump();
+      expect(attempts, 2);
+      expect(action, findsNothing);
+      expect(find.byType(FourierSpectrumView), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+      expect(backend.closes, 1);
+    });
+
+    testWidgets('Fourier Tools drops a superseded attempt when uncovered',
+        (tester) async {
+      final pending = Completer<FourierAnalysisBackend>();
+      final stale = _FourierBackend();
+      var attempts = 0;
+      await tester.pumpWidget(
+        await buildTestWidget(fourierBackendFactory: () async {
+          if (++attempts == 1) return pending.future;
+          throw StateError('current startup failure');
+        }),
+      );
+      await tester.pumpAndSettle();
+      final action = await revealMoreAction(tester, 'viewerFourierFab');
+      await tester.tap(action);
+      await tester.pump();
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(navigator.push(MaterialPageRoute<void>(
+        builder: (_) => const Scaffold(body: Text('Cover')),
+      )));
+      await tester.pumpAndSettle();
+      navigator.pop();
+      await tester.pumpAndSettle();
+      pending.complete(stale);
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(stale.closes, 1);
+      expect(find.byType(FourierSpectrumView), findsNothing);
+      expect(action, findsOneWidget);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(attempts, 2);
+      expect(find.text('Retry'), findsOneWidget);
+    });
+
+    for (final failed in [false, true]) {
+      testWidgets(
+        'Fourier Tools discards dismissed startup (failure=$failed)',
+        (tester) async {
+          final backend = _FourierBackend();
+          final pending = Completer<FourierAnalysisBackend>();
+          var attempts = 0;
+          await tester.pumpWidget(
+            await buildTestWidget(
+              fourierBackendFactory: () {
+                attempts++;
+                return pending.future;
+              },
+            ),
+          );
+          await tester.pumpAndSettle();
+          final action = await revealMoreAction(tester, 'viewerFourierFab');
+          await tester.tap(action);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+          expect(attempts, 1);
+          expect(action, findsOneWidget);
+          await tester.tap(action);
+          await tester.pump();
+          expect(attempts, 1);
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
+          await revealMoreAction(tester, 'viewerFourierFab');
+          if (failed) {
+            pending.completeError(StateError('late failure'));
+          } else {
+            pending.complete(backend);
+          }
+          await tester.pumpAndSettle();
+          await tester.pump(const Duration(seconds: 1));
+          expect(backend.closes, failed ? 0 : 1);
+          expect(backend.captures, 0);
+          expect(action, findsOneWidget);
+          expect(find.byType(FourierSpectrumView), findsNothing);
+          expect(find.text('Retry'), findsNothing);
+          expect(find.text('Fourier analysis could not start.'), findsNothing);
+        },
+      );
+    }
 
     testWidgets('promoted actions expose localized labels and hints',
         (tester) async {
