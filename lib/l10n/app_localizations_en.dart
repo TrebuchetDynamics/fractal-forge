@@ -209,6 +209,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tabSettings => 'Settings';
 
   @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsLanguageSystem => 'System';
+
+  @override
+  String get settingsLanguageSaveFailed =>
+      'Could not save the language. Try again.';
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override
@@ -1380,6 +1390,15 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get exportSaveLocationHint =>
       'Saves to Pictures/FractalForge. No storage permission prompt.';
+
+  @override
+  String exportSaveFolderHint(String path) {
+    return 'Saves to $path';
+  }
+
+  @override
+  String get exportChooseFolderHint =>
+      'Choose or confirm a folder when saving.';
 
   @override
   String get exportFormatFallbackPng => 'PNG fallback';
