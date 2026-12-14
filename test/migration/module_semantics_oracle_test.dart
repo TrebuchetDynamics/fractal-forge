@@ -193,6 +193,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(fkSample);
+  final formulas = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-640.json')
+      .readAsStringSync()) as Map;
+  expect(formulas.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(formulas);
   final poissonVoronoiCrossing = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-675.json')
       .readAsStringSync()) as Map;

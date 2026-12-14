@@ -143,7 +143,7 @@ void main() {
             mathematicalLabel(context, mathematics.qualification);
         expect(formula, isNotEmpty);
         expect(formula,
-            mathematicalLabel(context, mathematics.formula(controller.params)));
+            mathematics.describeFormula(l10n, controller.params).text);
         expect(find.text(qualification), findsOneWidget);
         if (entry.id == 'milnor_brieskorn') {
           expect(mathematics.qualification, startsWith('Inspired;'));
