@@ -18,6 +18,7 @@ import 'package:flutter_fractals/features/catalog/data/catalog_family.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/looper/looper_sheet.dart';
+import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/main.dart';
 import 'package:provider/provider.dart';
@@ -124,7 +125,8 @@ void main() {
       return service;
     }
 
-    Future<void> deliverLink(WidgetTester tester, String query) async {
+    Future<void> deliverLink(WidgetTester tester, String query,
+        {bool settle = true}) async {
       await testerMessenger.handlePlatformMessage(
         'com.fractalforge/deeplink',
         const StandardMethodCodec().encodeMethodCall(
@@ -132,7 +134,11 @@ void main() {
         ),
         (_) {},
       );
-      await tester.pumpAndSettle();
+      if (settle) {
+        await tester.pumpAndSettle();
+      } else {
+        await tester.pump();
+      }
     }
 
     Future<void> settleNumberWall(
@@ -356,18 +362,95 @@ void main() {
       expect(controller.view.trajectory, defaults);
     });
 
+    String payload(int seconds, Map<String, Object> delta) => base64Url
+        .encode(utf8.encode(jsonEncode({
+          'd': seconds,
+          'k': [delta]
+        })))
+        .replaceAll('=', '');
+
+    for (final suffix in ['', '&l=bad']) {
+      testWidgets("platform link stops preview with loop suffix '$suffix'",
+          (tester) async {
+        final links = await platformLinks();
+        final store = await ViewerSessionStore.create();
+        await tester.pumpWidget(linkedApp(links, store));
+        await tester.pumpAndSettle();
+        await deliverLink(tester, 't=julia&z=4&l=${payload(5, {'z': 6})}');
+        final play = find.byKey(const ValueKey('viewerPlayButton'));
+        await tester.longPress(play);
+        await tester.pumpAndSettle();
+        final looper =
+            tester.widget<LooperSheet>(find.byType(LooperSheet)).controller;
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        await tester.tap(play);
+        await tester.pump();
+        expect(looper.isPlaying, isTrue);
+
+        // The parser rejects duplicate loop keys before committing the view.
+        await deliverLink(tester, 't=julia&z=8&l=a&l=b', settle: false);
+        await tester.pump(const Duration(milliseconds: 99));
+        expect(looper.isPlaying, isTrue);
+        expect(looper.controller.view.zoom, inExclusiveRange(4, 6));
+
+        await deliverLink(tester, 't=julia&z=8$suffix', settle: false);
+        expect(looper.controller.view.zoom, 8);
+        await tester.pump(const Duration(milliseconds: 99));
+        expect(looper.controller.view.zoom, 8);
+        expect(looper.isPlaying, isFalse);
+        expect(looper.points.map((p) => p.view.zoom), [4, 6]);
+        await tester.tap(play);
+        await tester.pump(const Duration(milliseconds: 99));
+        expect(looper.isPlaying, isTrue);
+        expect(looper.controller.view.zoom, inExclusiveRange(4, 6));
+        looper.stop();
+        await tester.pumpAndSettle();
+      });
+    }
+
+    testWidgets('platform link installs a paused loop during auto-explore',
+        (tester) async {
+      final links = await platformLinks();
+      final store = await ViewerSessionStore.create();
+      await tester.pumpWidget(linkedApp(links, store));
+      await tester.pumpAndSettle();
+      await deliverLink(tester, 't=mandelbulb&z=2');
+      final controller = tester
+          .element(find.byType(FractalViewerScreen))
+          .read<FractalController>();
+      final play = find.byKey(const ValueKey('viewerPlayButton'));
+      await tester.tap(play);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 99));
+      expect(tester.widget<FloatingActionButtonWidget>(play).icon,
+          Icons.pause_rounded);
+
+      await deliverLink(tester, 't=mandelbulb&z=8&l=${payload(5, {'z': 10})}',
+          settle: false);
+      expect(controller.view.zoom, 8);
+      await tester.pump(const Duration(milliseconds: 99));
+      expect(controller.view.zoom, 8);
+      await tester.pump(const Duration(seconds: 1));
+      expect(controller.view.zoom, 8);
+      expect(tester.widget<FloatingActionButtonWidget>(play).icon,
+          Icons.play_arrow_rounded);
+      await tester.longPress(play);
+      await tester.pumpAndSettle();
+      final looper =
+          tester.widget<LooperSheet>(find.byType(LooperSheet)).controller;
+      expect(looper.isPlaying, isFalse);
+      expect(looper.points.map((p) => p.view.zoom), [8, 10]);
+      expect(looper.duration, const Duration(seconds: 5));
+      expect(controller.view.zoom, 8);
+    });
+
     testWidgets('linked loops open paused and survive a linked module switch',
         (tester) async {
       final links = await platformLinks();
       final store = await ViewerSessionStore.create();
       await tester.pumpWidget(linkedApp(links, store));
       await tester.pumpAndSettle();
-      String payload(int seconds, Map<String, Object> delta) => base64Url
-          .encode(utf8.encode(jsonEncode({
-            'd': seconds,
-            'k': [delta]
-          })))
-          .replaceAll('=', '');
       final viewer = find.byType(FractalViewerScreen);
       final play = find.byKey(const ValueKey('viewerPlayButton'));
       Future<LooperSheet> openLooper() async {
