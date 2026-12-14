@@ -130,7 +130,7 @@ void main() {
         'langton_ant',
         'epicycles',
         'tesseract',
-        'feedback_loop',
+        'feedback_loop', 'uniform_spanning_tree',
       });
     });
   });

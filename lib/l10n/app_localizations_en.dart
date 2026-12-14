@@ -3099,6 +3099,62 @@ class AppLocalizationsEn extends AppLocalizations {
       '2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.';
 
   @override
+  String get moduleUniformSpanningTree => 'Uniform spanning tree';
+
+  @override
+  String get treeDescription =>
+      'Wilson’s loop-erased walks on a finite square grid. Boundary vertices connect only to neighbors inside the grid. Tap a vertex for its path to the root. Reset to replay one move at a time.';
+
+  @override
+  String get treeSide => 'Grid side';
+
+  @override
+  String get treeRoot => 'Root';
+
+  @override
+  String get treeTopLeft => 'Top left';
+
+  @override
+  String get treeTopRight => 'Top right';
+
+  @override
+  String get treeBottomLeft => 'Bottom left';
+
+  @override
+  String get treeBottomRight => 'Bottom right';
+
+  @override
+  String get treeCenter => 'Center';
+
+  @override
+  String get treeSeed => 'Seed';
+
+  @override
+  String get treeBudget => 'Walk limit (steps)';
+
+  @override
+  String get treeReset => 'Reset walk';
+
+  @override
+  String get treeFinish => 'Finish walk';
+
+  @override
+  String get treeStep => 'Step';
+
+  @override
+  String treeStatus(int vertex, int root) {
+    return 'Vertex $vertex · Root $root';
+  }
+
+  @override
+  String treeWalking(int step) {
+    return 'Walk step $step';
+  }
+
+  @override
+  String get treeCapped => 'Walk stopped at the work cap';
+
+  @override
   String get moduleEpicycles => 'Epicycles';
 
   @override

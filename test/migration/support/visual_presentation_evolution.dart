@@ -1254,7 +1254,29 @@ const _quaternionJuliaShader =
 const feedbackLoopTask = 'FEEDBACK-LOOP-582';
 const _feedbackLoopView =
     'lib/features/renderer/widgets/renderer/feedback_loop_view.dart';
+const uniformSpanningTreeTask = 'UNIFORM-SPANNING-TREE-676';
+const _treeView =
+    'lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart';
 const _catalogAdditionPolicies = {
+  uniformSpanningTreeTask: {
+    'added_module_ids': ['uniform_spanning_tree'],
+    'added_paths': [
+      'lib/core/modules/fractals/uniform_spanning_tree_model.dart',
+      'lib/core/modules/fractals/uniform_spanning_tree_module.dart',
+      _treeView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+
   feedbackLoopTask: {
     'added_module_ids': ['feedback_loop'],
     'added_paths': [
@@ -1901,6 +1923,7 @@ void validateVisualStage(Map stage,
     final canvasView = switch (stage['task']) {
       epicyclesTask => _epicyclesView,
       tesseractTask => _tesseractView,
+      uniformSpanningTreeTask => _treeView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
     };
@@ -2093,6 +2116,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
         ((module['id'] == 'epicycles' && addedPaths.contains(_epicyclesView)) ||
             (module['id'] == 'tesseract' &&
                 addedPaths.contains(_tesseractView)) ||
+            (module['id'] == 'uniform_spanning_tree' &&
+                addedPaths.contains(_treeView)) ||
             (module['id'] == 'feedback_loop' &&
                 addedPaths.contains(_feedbackLoopView)))) {
       continue;

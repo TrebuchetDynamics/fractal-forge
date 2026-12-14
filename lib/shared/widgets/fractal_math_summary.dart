@@ -204,6 +204,14 @@ class FractalMathSummary extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    if (module.id == 'uniform_spanning_tree') {
+      return Text(
+        AppLocalizations.of(context)!.treeDescription,
+        maxLines: compact ? 2 : null,
+        overflow: compact ? TextOverflow.ellipsis : null,
+        style: AppTypography.labelSmall,
+      );
+    }
     if (module.id == 'fibonacci_complex_julia') {
       // Bound the catalog caption visually, retaining the complete legend in
       // Text's semantics and in the unabridged viewer details.

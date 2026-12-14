@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1117,
+    "explore_core": 1118,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -1110,6 +1110,7 @@
       "core.ulam_spiral",
       "core.ulam_warburton_toothpick",
       "core.undefined",
+      "core.uniform_spanning_tree",
       "core.vase",
       "core.vicsek_3d",
       "core.vicsek_fractal",
@@ -2033,6 +2034,20 @@
         "lib/features/catalog/data/catalog_repository.dart",
         "lib/core/modules/module_registry.dart",
         "shaders/ifs_and_geometric/self_similar_sets/menger_sponge_gpu.frag"
+      ]
+    },
+    {
+      "id": "core.uniform_spanning_tree",
+      "source_id": "uniform_spanning_tree",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "uniform_spanning_tree",
+      "shader": "",
+      "runtime_preview": "Seeded loop-erased walk and rooted tree on the finite grid.",
+      "references": [
+        "lib/core/modules/fractals/uniform_spanning_tree_model.dart",
+        "lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart"
       ]
     },
     {

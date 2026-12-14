@@ -486,7 +486,7 @@ void main() {
                 'hydrogen_orbital',
                 'epicycles',
                 'tesseract',
-                'feedback_loop',
+                'feedback_loop', 'uniform_spanning_tree',
               }.contains(m.id))
           .length;
       expect(find.textContaining('$production production fractals'),

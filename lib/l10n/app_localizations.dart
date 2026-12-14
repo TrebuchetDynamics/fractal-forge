@@ -5560,6 +5560,108 @@ abstract class AppLocalizations {
   /// **'2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.'**
   String get mathFibonacciStatus;
 
+  /// No description provided for @moduleUniformSpanningTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Uniform spanning tree'**
+  String get moduleUniformSpanningTree;
+
+  /// No description provided for @treeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Wilson’s loop-erased walks on a finite square grid. Boundary vertices connect only to neighbors inside the grid. Tap a vertex for its path to the root. Reset to replay one move at a time.'**
+  String get treeDescription;
+
+  /// No description provided for @treeSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid side'**
+  String get treeSide;
+
+  /// No description provided for @treeRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Root'**
+  String get treeRoot;
+
+  /// No description provided for @treeTopLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Top left'**
+  String get treeTopLeft;
+
+  /// No description provided for @treeTopRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Top right'**
+  String get treeTopRight;
+
+  /// No description provided for @treeBottomLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom left'**
+  String get treeBottomLeft;
+
+  /// No description provided for @treeBottomRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom right'**
+  String get treeBottomRight;
+
+  /// No description provided for @treeCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get treeCenter;
+
+  /// No description provided for @treeSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get treeSeed;
+
+  /// No description provided for @treeBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk limit (steps)'**
+  String get treeBudget;
+
+  /// No description provided for @treeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset walk'**
+  String get treeReset;
+
+  /// No description provided for @treeFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish walk'**
+  String get treeFinish;
+
+  /// No description provided for @treeStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get treeStep;
+
+  /// No description provided for @treeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertex {vertex} · Root {root}'**
+  String treeStatus(int vertex, int root);
+
+  /// No description provided for @treeWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk step {step}'**
+  String treeWalking(int step);
+
+  /// No description provided for @treeCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk stopped at the work cap'**
+  String get treeCapped;
+
   /// No description provided for @moduleEpicycles.
   ///
   /// In en, this message translates to:
