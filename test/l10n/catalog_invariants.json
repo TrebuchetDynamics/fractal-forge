@@ -254,6 +254,10 @@
     "preset/pagoda-2": "Pagoda mod 2",
     "preset/pagoda-3": "Pagoda mod 3",
     "preset/quaternion_julia_3d-norton": "Norton",
+    "preset/sle-kappa-2": "SLE · κ = 2",
+    "preset/sle-kappa-3": "SLE · κ = 3",
+    "preset/sle-kappa-4": "SLE · κ = 4",
+    "preset/sle-kappa-6": "SLE · κ = 6",
     "preset/thue-morse-2": "Thue–Morse mod 2"
   },
   "Shared English and Spanish spellings": {
