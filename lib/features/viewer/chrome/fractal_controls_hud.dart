@@ -150,6 +150,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
     final l10n = AppLocalizations.of(context)!;
 
     final metrics = ControlsHudMetrics.of(context);
+    final theme = Theme.of(context);
     final media = MediaQuery.of(context);
     final accessibility = context.watch<AccessibilityService?>();
     final reduceMotion =
@@ -210,9 +211,10 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                     l10n.controlsTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: _isCollapsed ? null : theme.colorScheme.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 AppToolButton(
@@ -397,7 +399,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
           filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
           child: Material(
             key: const ValueKey('controlsHudSurface'),
-            color: Theme.of(context).colorScheme.surface.withValues(
+            color: theme.colorScheme.surface.withValues(
                 alpha: media.highContrast ||
                         accessibility?.highContrastEnabled == true
                     ? 1
