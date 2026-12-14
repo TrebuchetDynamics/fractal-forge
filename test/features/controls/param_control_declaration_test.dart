@@ -130,7 +130,7 @@ void main() {
         'langton_ant',
         'epicycles',
         'tesseract',
-        'feedback_loop', 'sle_trace',
+        'feedback_loop', 'sle_trace', 'fk_random_cluster',
       });
     });
   });
