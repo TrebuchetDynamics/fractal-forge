@@ -1,5 +1,7 @@
 part of '../fractal_viewer_screen.dart';
 
+enum _ImageAction { save, share, options }
+
 /// Mixin that owns export/wallpaper action state and orchestration.
 ///
 /// Apply to `State<FractalViewerScreen>`.
@@ -398,80 +400,65 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     }
   }
 
-  Future<void> _saveCurrentImage(BuildContext context) async {
-    if (_exportSession.phase != ViewerExportPhase.idle) return;
-    if (_activeController(context).module.id == 'langton_ant') {
-      await _exportLangtonAnt(context, offerShare: true);
-      return;
-    }
-    if (!_freezeNumberWallForExport(context)) return;
-    _log.info('action', 'Quick save image');
-    final shouldResumeAutoExplore = _pauseAutoExploreForExportFlow();
-    setState(() {
-      _exportSession = _exportSession.openSheet(
-        resumeAutoExploreWhenFinished: shouldResumeAutoExplore,
-      );
-    });
+  Future<void> _saveCurrentImage(BuildContext context) =>
+      _startImageExport(context, _ImageAction.save);
 
-    await _performExport(
-      context,
-      const ExportOptions().copyWith(quoteText: _activeQuoteText),
-      shareAfterSave: false,
-      offerShare: true,
-    );
-  }
+  Future<void> _shareCurrentImage(BuildContext context) =>
+      _startImageExport(context, _ImageAction.share);
 
-  Future<void> _shareCurrentImage(BuildContext context) async {
-    if (_exportSession.phase != ViewerExportPhase.idle) return;
-    if (_activeController(context).module.id == 'langton_ant') {
-      await _exportLangtonAnt(context, share: true);
-      return;
-    }
-    if (!_freezeNumberWallForExport(context)) return;
-    _log.info('action', 'Quick share image');
-    final shouldResumeAutoExplore = _pauseAutoExploreForExportFlow();
-    setState(() {
-      _exportSession = _exportSession.openSheet(
-        resumeAutoExploreWhenFinished: shouldResumeAutoExplore,
-      );
-    });
+  Future<void> _openExport(BuildContext context) =>
+      _startImageExport(context, _ImageAction.options);
 
-    await _performExport(
-      context,
-      const ExportOptions(
-        format: ExportFormat.jpg,
-        resolution: ExportResolution.twitter,
-        quality: 90,
-      ).copyWith(
-        quoteText: _activeQuoteText,
-      ),
-      shareAfterSave: true,
-    );
-  }
-
-  Future<void> _openExport(BuildContext context) async {
+  Future<void> _startImageExport(
+    BuildContext context,
+    _ImageAction action,
+  ) async {
     if (_exportFlowActive) return;
-    if (_activeController(context).module.id == 'langton_ant') {
-      await _exportLangtonAnt(context);
-      return;
+    final controller = _activeController(context);
+    if (controller.module.id == 'langton_ant') {
+      return _exportLangtonAnt(
+        context,
+        share: action == _ImageAction.share,
+        offerShare: action == _ImageAction.save,
+      );
     }
     if (!_freezeNumberWallForExport(context)) return;
-    _log.info('action', 'Open export');
-    final controller = _activeController(context);
+    _log.info('action', switch (action) {
+      _ImageAction.save => 'Quick save image',
+      _ImageAction.share => 'Quick share image',
+      _ImageAction.options => 'Open export',
+    });
+    // Claim the session before a second callback can run in the same frame.
     final shouldResumeAutoExplore = _pauseAutoExploreForExportFlow();
     setState(() {
       _exportSession = _exportSession.openSheet(
         resumeAutoExploreWhenFinished: shouldResumeAutoExplore,
       );
     });
+
+    final share = action == _ImageAction.share;
+    final options = (share
+            ? const ExportOptions(
+                format: ExportFormat.jpg,
+                resolution: ExportResolution.twitter,
+                quality: 90,
+              )
+            : const ExportOptions())
+        .copyWith(quoteText: _activeQuoteText);
+    if (action != _ImageAction.options) {
+      return _performExport(
+        context,
+        options,
+        shareAfterSave: share,
+        offerShare: action == _ImageAction.save,
+      );
+    }
 
     final submission = await ExportOptionsSheet.show(
       context,
       getPreferredExportDirectoryPath:
           _exportService.getPreferredExportDirectoryPath,
-      initialOptions: const ExportOptions().copyWith(
-        quoteText: _activeQuoteText,
-      ),
+      initialOptions: options,
       fractalType: controller.module.id,
     );
 

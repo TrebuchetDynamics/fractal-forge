@@ -21,6 +21,27 @@ void seal(Map stage) => stage['candidate_identity'] = visualHash({
     });
 
 void main() {
+  test('image entry has one ordered preflight for all three actions', () {
+    final source = File('lib/features/viewer/export/viewer_export_actions.dart')
+        .readAsStringSync();
+    final entry = source.substring(
+      source.indexOf('Future<void> _saveCurrentImage('),
+      source.indexOf('Future<void> _exportLangtonAnt('),
+    );
+    var previous = -1;
+    for (final check in [
+      'if (_exportFlowActive) return;',
+      "module.id == 'langton_ant'",
+      '_freezeNumberWallForExport(context)',
+      '_pauseAutoExploreForExportFlow()',
+      '_exportSession.openSheet(',
+    ]) {
+      expect(check.allMatches(entry), hasLength(1), reason: check);
+      expect(entry.indexOf(check), greaterThan(previous), reason: check);
+      previous = entry.indexOf(check);
+    }
+  });
+
   const productionPaths = {
     'lib/features/viewer/diagnostics/gpu_health_probe.dart',
     'lib/features/viewer/diagnostics/viewer_gpu_health.dart',
