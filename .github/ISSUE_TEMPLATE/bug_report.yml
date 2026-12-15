@@ -52,9 +52,16 @@ body:
       required: true
 
   - type: input
+    id: app_version
+    attributes:
+      label: Fractal Forge version and install source
+      placeholder: "e.g. 1.1.133 from F-Droid, Google Play or GitHub Releases"
+
+  - type: input
     id: device
     attributes:
       label: Device / OS version
+      description: If you use a custom Android ROM, include its name and version.
       placeholder: "e.g. Pixel 8 Pro, Android 14 / iPhone 15, iOS 17 / Chrome 127 on Windows 11"
     validations:
       required: true
