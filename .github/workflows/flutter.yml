@@ -229,13 +229,12 @@ jobs:
       - name: Run changed Flutter tests
         if: github.event_name == 'pull_request'
         shell: bash
-        env:
-          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          # Compare the PR merge commit to its base. Treat renames as delete/add.
+          # The event base can lag behind the merge checkout. Its first parent
+          # is the actual base. Treat renames as delete/add.
           export TMPDIR="$RUNNER_TEMP/private-tmp"
           mkdir -m 700 "$TMPDIR"
-          timeout 60 git diff --no-renames --name-only -z --diff-filter=AMT "$BASE" HEAD -- \
+          timeout 60 git diff --no-renames --name-only -z --diff-filter=AMT HEAD^1 HEAD -- \
             'test/*_test.dart' > "$TMPDIR/changed-tests"
           mapfile -d '' -t files < "$TMPDIR/changed-tests"
           echo "Changed Flutter test files: ${#files[@]}"
