@@ -260,6 +260,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/services/storage/renderer_settings_service.dart',
   ]));
   applyTransition(editHint);
+  final poissonVoronoiCrossing = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-675.json')
+      .readAsStringSync()) as Map;
+  expect(poissonVoronoiCrossing.keys, unorderedEquals([
+    'lib/core/modules/fractals/poisson_voronoi_crossing_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(poissonVoronoiCrossing);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

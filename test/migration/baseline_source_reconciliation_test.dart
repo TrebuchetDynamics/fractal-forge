@@ -279,6 +279,7 @@ void main() {
       fkRandomClusterTask,
       selfSimilarMeasureTask,
       rotationLockFlingTask,
+      poissonVoronoiCrossingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

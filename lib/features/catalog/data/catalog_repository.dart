@@ -39,6 +39,7 @@ class CatalogRepository {
     'sle_trace': 'Maps, flows and attractors',
     'fk_random_cluster': 'Cellular automata and growth',
     'self_similar_measure': 'IFS and geometric constructions',
+    'poisson_voronoi_crossing': 'Cellular automata and growth',
     'feedback_loop': 'Procedural and artistic systems',
     // Phoenix is a custom module with no catalog config.
     'phoenix': 'Escape-Time',
