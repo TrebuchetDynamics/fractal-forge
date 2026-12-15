@@ -6,6 +6,7 @@
   "@appTitle": {
     "description": "Invariant: Fractal Forge is the product name."
   },
+  "deepestZoom": "Zoom máximo para este fractal",
   "catalogOption3Fold": "Simetria de ordem 3",
   "catalogOption6Fold": "Simetria de ordem 6",
   "catalogOptionBilateral": "Bilateral",
