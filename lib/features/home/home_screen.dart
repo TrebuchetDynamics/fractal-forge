@@ -640,13 +640,14 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
                               ),
                               const SizedBox(width: AppSpacing.sm),
                               Flexible(
-                                child: Text(
-                                  widget.title,
-                                  maxLines: 1,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTypography.titleLarge.copyWith(
-                                    fontWeight: FontWeight.w700,
-                                    letterSpacing: 0.5,
+                                child: FittedBox(
+                                  fit: BoxFit.scaleDown,
+                                  child: Text(
+                                    widget.title,
+                                    style: AppTypography.titleLarge.copyWith(
+                                      fontWeight: FontWeight.w700,
+                                      letterSpacing: 0.5,
+                                    ),
                                   ),
                                 ),
                               ),
