@@ -177,9 +177,9 @@ default branch also runs the five Android integration suites on the device runne
 
 Update of 2026-12-02: GitLab has no runners, so that pipeline does not run for
 ordinary development. The check for a pull request is the GitHub workflow
-[`flutter.yml`](../../../.github/workflows/flutter.yml): the analyzer and the
-full `flutter test` suite on the pinned Flutter SDK. It reads no secret and
-publishes nothing. The path-scoped `rust.yml` is the only other GitHub workflow.
+[`flutter.yml`](../../../.github/workflows/flutter.yml): the analyzer and changed
+Flutter tests on the pinned SDK. Pushes to `main` run the full Flutter suite.
+The workflow reads no secret and publishes nothing. The path-scoped `rust.yml` is the only other GitHub workflow.
 `.gitlab-ci.yml` and the GitLab dispatcher were removed on the same day; the GitLab passages in this document are historical.
 
 ### Legacy release jobs and gates

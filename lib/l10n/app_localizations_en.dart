@@ -3653,6 +3653,39 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get moduleSelfSimilarMeasure => 'Self-similar measure';
+
+  @override
+  String get measureDescription =>
+      'Compare how weighted maps fᵢ(x) = rᵢx + tᵢ distribute mass. The bars show bounding intervals. The strip shows a finite histogram. The formula uses probabilities of distinct composed maps and gives an estimate, even when maps overlap.';
+
+  @override
+  String measureRate(int index) {
+    return 'Rate $index (÷12)';
+  }
+
+  @override
+  String measureShift(int index) {
+    return 'Translation $index (÷12)';
+  }
+
+  @override
+  String measureWeight(int index) {
+    return 'Weight $index';
+  }
+
+  @override
+  String measureDimension(String value) {
+    return 'Approximate dimension · min(1, h/χ) ≈ $value';
+  }
+
+  @override
+  String get measureOverlap => 'Coincident maps combined';
+
+  @override
+  String get measureRebuild => 'Rebuild';
+
+  @override
   String get moduleEpicycles => 'Epicycles';
 
   @override

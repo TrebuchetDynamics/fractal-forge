@@ -1144,6 +1144,24 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/modules/fractals/phoenix_module.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SAVED-VIEW-629', [
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/models/history/history_entry.dart',
+    'lib/core/models/history/history_location.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'capabilities': _savedViewPaths,
+    'modules': _savedViewPaths,
+    'param-interpolation': _savedViewPaths,
+    'parameters': _savedViewPaths,
+    'physical-events': _savedViewPaths,
+    'precision-replay': _savedViewPaths,
+    'presets': _savedViewPaths,
+    'randomization': _savedViewPaths,
+    'reference': _savedViewPaths,
+    'shader-contracts': _savedViewPaths,
+    'state-replay': _savedViewPaths,
+  }),
   MaintenanceStage('EDIT-HOLD-HINT-624', [
     'lib/core/services/storage/renderer_settings_service.dart',
     'lib/features/viewer/fractal_viewer_screen.dart',
@@ -1154,6 +1172,7 @@ const maintenanceStages = <MaintenanceStage>[
   ]),
 ];
 
+const _savedViewPaths = {'lib/core/models/saved_view.dart'};
 const _paletteDifferencePaths = {
   'lib/core/models/palette/palette_color_difference.dart',
 };
@@ -1361,6 +1380,9 @@ const _sleView =
 const fkRandomClusterTask = 'FK-RANDOM-CLUSTER-678';
 const _fkView =
     'lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart';
+const selfSimilarMeasureTask = 'SELF-SIMILAR-MEASURE-673';
+const _measureView =
+    'lib/features/renderer/widgets/renderer/self_similar_measure_view.dart';
 const _catalogAdditionPolicies = {
   sleTraceTask: {
     'added_module_ids': ['sle_trace'],
@@ -1387,6 +1409,25 @@ const _catalogAdditionPolicies = {
       'lib/core/modules/fractals/fk_random_cluster_model.dart',
       'lib/core/modules/fractals/fk_random_cluster_module.dart',
       _fkView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+
+  selfSimilarMeasureTask: {
+    'added_module_ids': ['self_similar_measure'],
+    'added_paths': [
+      'lib/core/modules/fractals/self_similar_measure_model.dart',
+      'lib/core/modules/fractals/self_similar_measure_module.dart',
+      _measureView,
     ],
     'changed_paths': [
       'lib/core/modules/module_registry.dart',
@@ -2050,6 +2091,7 @@ void validateVisualStage(Map stage,
       tesseractTask => _tesseractView,
       sleTraceTask => _sleView,
       fkRandomClusterTask => _fkView,
+      selfSimilarMeasureTask => _measureView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
     };
@@ -2249,6 +2291,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_sleView)) ||
             (module['id'] == 'fk_random_cluster' &&
                 addedPaths.contains(_fkView)) ||
+            (module['id'] == 'self_similar_measure' &&
+                addedPaths.contains(_measureView)) ||
             (module['id'] == 'feedback_loop' &&
                 addedPaths.contains(_feedbackLoopView)))) {
       continue;
