@@ -2974,6 +2974,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewerEditCompact => 'Edit';
 
   @override
+  String get viewerEditHint => 'Tap Edit to shuffle. Hold Edit for Controls.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'On';
+
+  @override
+  String get viewerEditHintOff => 'Off';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override
@@ -3670,6 +3684,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get measureRebuild => 'Rebuild';
+
+  @override
+  String get modulePoissonVoronoiCrossing => 'Poisson–Voronoi crossing';
+
+  @override
+  String get vorDescription =>
+      'Raise p to occupy more cells without changing their marks. Colors group cells that share edges. Gold marks a crossing. This finite Poisson approximation samples up to 180 sites inside the square and ignores outside sites.';
+
+  @override
+  String get vorProbability => 'Occupation probability p';
+
+  @override
+  String get vorSeed => 'Seed';
+
+  @override
+  String get vorBudget => 'Search limit (cells)';
+
+  @override
+  String get vorFound => 'Crossing found';
+
+  @override
+  String get vorAbsent => 'No crossing in this finite window';
+
+  @override
+  String get vorCapped => 'Search stopped at the work cap';
 
   @override
   String get moduleDoubleDimer => 'Double-dimer loops';

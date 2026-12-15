@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1121,
+    "explore_core": 1122,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -927,6 +927,7 @@
       "core.pickover_biomorph",
       "core.pinwheel_tiling",
       "core.poincare_disk_tiling",
+      "core.poisson_voronoi_crossing",
       "core.pola_sierpinski",
       "core.polar_cowlick",
       "core.polylogarithm_julia",
@@ -1299,6 +1300,20 @@
       "references": [
         "lib/core/modules/fractals/self_similar_measure_model.dart",
         "lib/features/renderer/widgets/renderer/self_similar_measure_view.dart"
+      ]
+    },
+    {
+      "id": "core.poisson_voronoi_crossing",
+      "source_id": "poisson_voronoi_crossing",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "poisson_voronoi_crossing",
+      "shader": "",
+      "runtime_preview": "Clipped cell geometry, connected components and crossing path on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/poisson_voronoi_crossing_model.dart",
+        "lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart"
       ]
     },
     {

@@ -1162,6 +1162,37 @@ const maintenanceStages = <MaintenanceStage>[
     'shader-contracts': _savedViewPaths,
     'state-replay': _savedViewPaths,
   }),
+  MaintenanceStage('EDIT-HOLD-HINT-624', [
+    'lib/core/services/storage/renderer_settings_service.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('DIRECTIONALITY-642', [
+    'lib/core/services/platform/accessibility_service.dart',
+    'lib/features/export/batch_export_dialog.dart',
+    'lib/features/export/export_options_sheet.dart',
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'lib/features/renderer/widgets/renderer/number_wall_exact_renderer.dart',
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/chrome/viewer_chrome_layout.dart',
+    'lib/features/viewer/diagnostics/viewer_debug_report.dart',
+    'lib/features/viewer/export/viewer_export_actions.dart',
+    'lib/features/viewer/export/viewer_export_overlay.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/gaussian_moat_map.dart',
+    'lib/features/viewer/navigation/viewer_interactions.dart',
+    'lib/features/viewer/overlays/viewer_hud.dart',
+    'lib/features/viewer/prime_norm_quaternion_slice.dart',
+    'lib/features/viewer/rendering/compare_renderer.dart',
+    'lib/shared/widgets/fractal_math_summary.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'physical-events': {'lib/shared/utils/bidi.dart'},
+  }),
 ];
 
 const _savedViewPaths = {'lib/core/models/saved_view.dart'};
@@ -1192,6 +1223,11 @@ const focalZoomClampPaths = [
 // rotation, pan is (50, -30) / 240 * (1/10 - 1/1e12), not (50, -30) / 240 / 10.
 const _focalZoomClampDeltaHash =
     '1ae75e2f916a79e7814250305f7dec940ed6ad1a0d9b701b769f26bd3fba7bd3';
+const rotationLockFlingTask = 'ROTATION-LOCK-FLING-625';
+// The locked 3D pinch handoff keeps its starting orientation; only the X/Y
+// rotation of its two settled checkpoints changes.
+const _rotationLockFlingDeltaHash =
+    '32d0265612d0d167a633b11cadeab3f4f3f4db3e8642bb3ce0b1ca98df75b3b4';
 const licencesAndCreditsTask = 'LICENCES-AND-CREDITS-246';
 const viewerUndoRedoTask = 'VIEWER-UNDO-REDO-198';
 const catalogDefaultFramingTask = 'CATALOG-DEFAULT-FRAMING-232';
@@ -1375,6 +1411,9 @@ const _fkView =
 const selfSimilarMeasureTask = 'SELF-SIMILAR-MEASURE-673';
 const _measureView =
     'lib/features/renderer/widgets/renderer/self_similar_measure_view.dart';
+const poissonVoronoiCrossingTask = 'POISSON-VORONOI-CROSSING-675';
+const _vorView =
+    'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart';
 const doubleDimerTask = 'DOUBLE-DIMER-677';
 const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
@@ -1423,6 +1462,25 @@ const _catalogAdditionPolicies = {
       'lib/core/modules/fractals/self_similar_measure_model.dart',
       'lib/core/modules/fractals/self_similar_measure_module.dart',
       _measureView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+
+  poissonVoronoiCrossingTask: {
+    'added_module_ids': ['poisson_voronoi_crossing'],
+    'added_paths': [
+      'lib/core/modules/fractals/poisson_voronoi_crossing_model.dart',
+      'lib/core/modules/fractals/poisson_voronoi_crossing_module.dart',
+      _vorView,
     ],
     'changed_paths': [
       'lib/core/modules/module_registry.dart',
@@ -1840,7 +1898,8 @@ void validateVisualStage(Map stage,
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         offsetDefaultViewsTask => offsetDefaultViewsPaths,
-        focalZoomClampTask || cantorFocalZoomTask => focalZoomClampPaths,
+        focalZoomClampTask || cantorFocalZoomTask || rotationLockFlingTask =>
+          focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
@@ -1948,6 +2007,7 @@ void validateVisualStage(Map stage,
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
+  final rotationLockFling = stage['task'] == rotationLockFlingTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
@@ -2048,6 +2108,7 @@ void validateVisualStage(Map stage,
         stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
         cantorFocalZoom ||
+        rotationLockFling ||
         catalogVisibility ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
@@ -2106,6 +2167,7 @@ void validateVisualStage(Map stage,
       sleTraceTask => _sleView,
       fkRandomClusterTask => _fkView,
       selfSimilarMeasureTask => _measureView,
+      poissonVoronoiCrossingTask => _vorView,
       doubleDimerTask => _dimerView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
@@ -2146,6 +2208,9 @@ void validateVisualStage(Map stage,
   } else if (focalZoomClamp) {
     visualRequire(visualHash(deltas) == _focalZoomClampDeltaHash,
         'unapproved focal zoom clamp semantic deltas');
+  } else if (rotationLockFling) {
+    visualRequire(visualHash(deltas) == _rotationLockFlingDeltaHash,
+        'unapproved rotation lock fling semantic deltas');
   } else if (catalogDefaultFraming) {
     visualRequire(visualHash(deltas) == _catalogDefaultFramingDeltaHash,
         'unapproved catalog default framing semantic deltas');
@@ -2308,6 +2373,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_fkView)) ||
             (module['id'] == 'self_similar_measure' &&
                 addedPaths.contains(_measureView)) ||
+            (module['id'] == 'poisson_voronoi_crossing' &&
+                addedPaths.contains(_vorView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
             (module['id'] == 'feedback_loop' &&
@@ -3204,6 +3271,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == offsetDefaultViewsTask ||
               stage['task'] == focalZoomClampTask ||
               stage['task'] == cantorFocalZoomTask ||
+              stage['task'] == rotationLockFlingTask ||
               stage['task'] == catalogDefaultFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||

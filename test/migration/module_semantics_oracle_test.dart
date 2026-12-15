@@ -252,6 +252,27 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(selfSimilarMeasure);
+  final editHint = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-624.json')
+      .readAsStringSync()) as Map;
+  expect(editHint.keys, unorderedEquals([
+    ...editTooltip.keys,
+    'lib/core/services/storage/renderer_settings_service.dart',
+  ]));
+  applyTransition(editHint);
+  final poissonVoronoiCrossing = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-675.json')
+      .readAsStringSync()) as Map;
+  expect(poissonVoronoiCrossing.keys, unorderedEquals([
+    'lib/core/modules/fractals/poisson_voronoi_crossing_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(poissonVoronoiCrossing);
   final doubleDimer = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-677.json')
       .readAsStringSync()) as Map;

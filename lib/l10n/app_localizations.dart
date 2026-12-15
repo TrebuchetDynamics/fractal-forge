@@ -5308,6 +5308,30 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get viewerEditCompact;
 
+  /// No description provided for @viewerEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Edit to shuffle. Hold Edit for Controls.'**
+  String get viewerEditHint;
+
+  /// No description provided for @viewerEditHintValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String viewerEditHintValue(Object label, Object value);
+
+  /// No description provided for @viewerEditHintOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get viewerEditHintOn;
+
+  /// No description provided for @viewerEditHintOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get viewerEditHintOff;
+
   /// No description provided for @viewerColorCompact.
   ///
   /// In en, this message translates to:
@@ -6496,6 +6520,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rebuild'**
   String get measureRebuild;
+
+  /// No description provided for @modulePoissonVoronoiCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Poisson–Voronoi crossing'**
+  String get modulePoissonVoronoiCrossing;
+
+  /// No description provided for @vorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise p to occupy more cells without changing their marks. Colors group cells that share edges. Gold marks a crossing. This finite Poisson approximation samples up to 180 sites inside the square and ignores outside sites.'**
+  String get vorDescription;
+
+  /// No description provided for @vorProbability.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation probability p'**
+  String get vorProbability;
+
+  /// No description provided for @vorSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get vorSeed;
+
+  /// No description provided for @vorBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Search limit (cells)'**
+  String get vorBudget;
+
+  /// No description provided for @vorFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossing found'**
+  String get vorFound;
+
+  /// No description provided for @vorAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'No crossing in this finite window'**
+  String get vorAbsent;
+
+  /// No description provided for @vorCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stopped at the work cap'**
+  String get vorCapped;
 
   /// No description provided for @moduleDoubleDimer.
   ///

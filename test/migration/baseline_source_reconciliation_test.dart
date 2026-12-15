@@ -278,6 +278,8 @@ void main() {
       cantorFocalZoomTask,
       fkRandomClusterTask,
       selfSimilarMeasureTask,
+      rotationLockFlingTask,
+      poissonVoronoiCrossingTask,
       doubleDimerTask,
     ];
     final maintenanceTasks = [

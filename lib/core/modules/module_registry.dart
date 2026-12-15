@@ -24,6 +24,7 @@ import 'package:flutter_fractals/core/modules/fractals/epicycles_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/sle_trace_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/fk_random_cluster_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/self_similar_measure_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/poisson_voronoi_crossing_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
@@ -115,6 +116,7 @@ class ModuleRegistry {
       buildSleTraceModule(),
       buildFkRandomClusterModule(),
       buildSelfSimilarMeasureModule(),
+      buildPoissonVoronoiCrossingModule(),
       buildDoubleDimerModule(),
       buildTesseractModule(),
       // Nova needs relaxation param instead of bailout
