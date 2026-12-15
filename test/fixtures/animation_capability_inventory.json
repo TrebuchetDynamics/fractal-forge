@@ -820,6 +820,11 @@
     "capability": "timeDriven"
   },
   {
+    "id": "double_dimer",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "dragon_curve",
     "shaderAsset": "shaders/ifs_and_geometric/dragon_curve_gpu.frag",
     "capability": "static"
@@ -4550,6 +4555,11 @@
     "capability": "static"
   },
   {
+    "id": "poisson_voronoi_crossing",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "pola_sierpinski",
     "shaderAsset": "shaders/ifs_and_geometric/pola_sierpinski_gpu.frag",
     "capability": "static"
@@ -4907,6 +4917,11 @@
   {
     "id": "self_affine_finite_type",
     "shaderAsset": "shaders/ifs_and_geometric/self_affine_finite_type_gpu.frag",
+    "capability": "static"
+  },
+  {
+    "id": "self_similar_measure",
+    "shaderAsset": "",
     "capability": "static"
   },
   {
@@ -5478,6 +5493,11 @@
     "id": "undefined",
     "shaderAsset": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/undefined_gpu.frag",
     "capability": "static"
+  },
+  {
+    "id": "uniform_spanning_tree",
+    "shaderAsset": "",
+    "capability": "stepDriven"
   },
   {
     "id": "vase",

@@ -1441,6 +1441,7 @@ String catalogBuiltInName(AppLocalizations l10n, String id, String name) =>
     };
 
 final _presetNames = <String, String Function(AppLocalizations)>{
+  'self_similar_measure-overlap': (l10n) => l10n.catalogPresetExactOverlap,
   'mandelbrot-seahorse': (l10n) => l10n.catalogPresetSeahorseValley,
   'mandelbrot-elephant': (l10n) => l10n.catalogPresetElephantValley,
   'mandelbrot-spiral': (l10n) => l10n.catalogPresetDeepSpiral,

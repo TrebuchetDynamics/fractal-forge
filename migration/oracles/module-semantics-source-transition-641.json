@@ -4,31 +4,31 @@
     "before": "92186efad6ba7a517f04afb3aa4535612bf184db785cfc6ac936537fdeaa4b78"
   },
   "lib/core/models/fractal_preset.dart": {
-    "after": "0a6566e8787da7ef3b947b96000bc3bc4752f8f458876c37dd82242418194e95",
-    "before": "f68f9161b35c405cbd9c432f3011aed65c7eeee80b9006e0e03ed10ac18b4b87"
+    "after": "606cd80887ac32ec1e6ce457980ae955082fc07a5ac3345b9474cb8a3a9d57d5",
+    "before": "c363c8301d1e02169328707b38134c85c3d2cff1ecd5f58792fd3faf8c70f775"
   },
   "lib/core/modules/fractal_module.dart": {
     "after": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
     "before": "41576e518f6526ca6b3c3fc940341901a6b89179edf2d395f93ce0f4df73a776"
   },
   "lib/l10n/app_localizations.dart": {
-    "after": "754386c98a85653fbc36beb0039bd7ab097071e196cb471ddc4bbcbbd431a9ee",
-    "before": "f2565f879dabad80246cdcf4739f6430d907998d849149191f342725718a5ddb"
+    "after": "b20e4cca92deaefcf4cd5fc6eb9f5fdf6fd0f0be6a839450d1a540a84ece02df",
+    "before": "dbb84e731000cfff36ca66fa9c9251896126bf4ed760b2937a83141c6513c7ff"
   },
   "lib/l10n/app_localizations_en.dart": {
-    "after": "dc9997136dc316a8c082056973a948beaae6cef563b1302abec55823f44743de",
-    "before": "0a36546218f5ebf5d854f49328445923443300310afcb2e1abc408c300c7e25e"
+    "after": "f421892aeb38515a3ee9c944fbd6388fb7d6fea01fbd498b468397ba5a576ae3",
+    "before": "b0897f1439488cbca6ffad5e8ea0d7f3d3c4b379441558e53001361862021f7e"
   },
   "lib/l10n/app_localizations_es.dart": {
-    "after": "dfd8389d1291104bd6fc3a1a3d734f1ce6716780479b45859d5126b299d0dc7e",
-    "before": "7693bd6f7961f36d91bc022ff73500fb871c885418b36769c154c02cf7ee1b18"
+    "after": "ca3962d16878d0a17296cbc48dc81b16ff58351f644ba7ae892bc323e9882fd9",
+    "before": "fd01313071ece16a46906b88631c0302bf61e6d59f6f3cb792ca3dae15f20356"
   },
   "lib/l10n/catalog_labels.dart": {
-    "after": "fee5796e8a2ca7210f8446ac7fdc0c89167616063dc6a639fed80a5ab9597df4",
+    "after": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
     "before": null
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "f4d01f18b8e2be54b0790757ace5e450ab5f187784237d3b6edeb4ea9c9e9b08",
-    "before": "7145af25e384e7784a3af8f0015f47b3c716d3b9f9f9ad0c84069a2936d66ca7"
+    "after": "73a6a86967bcb060cfaa9ccb8feea9651be69ab1142b9b93a460ffbfed58e059",
+    "before": "ea721eda5808da57b5c89d4d899ecf798de47499ad8f4dc0589b461b287d24e6"
   }
 }

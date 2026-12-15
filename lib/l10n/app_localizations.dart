@@ -2678,6 +2678,12 @@ abstract class AppLocalizations {
   /// **'Emission'**
   String get catalogPresetEmission;
 
+  /// Preset where two different compositions of the self-similar maps coincide exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact overlap'**
+  String get catalogPresetExactOverlap;
+
   /// No description provided for @catalogPresetExponentialRelief.
   ///
   /// In en, this message translates to:
@@ -13708,6 +13714,30 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get viewerEditCompact;
 
+  /// No description provided for @viewerEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Edit to shuffle. Hold Edit for Controls.'**
+  String get viewerEditHint;
+
+  /// No description provided for @viewerEditHintValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String viewerEditHintValue(Object label, Object value);
+
+  /// No description provided for @viewerEditHintOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get viewerEditHintOn;
+
+  /// No description provided for @viewerEditHintOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get viewerEditHintOff;
+
   /// No description provided for @viewerColorCompact.
   ///
   /// In en, this message translates to:
@@ -14735,6 +14765,108 @@ abstract class AppLocalizations {
   /// **'2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.'**
   String get mathFibonacciStatus;
 
+  /// No description provided for @moduleUniformSpanningTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Uniform spanning tree'**
+  String get moduleUniformSpanningTree;
+
+  /// No description provided for @treeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Wilson’s loop-erased walks on a finite square grid. Boundary vertices connect only to neighbors inside the grid. Tap a vertex for its path to the root. Reset to replay one move at a time.'**
+  String get treeDescription;
+
+  /// No description provided for @treeSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid side'**
+  String get treeSide;
+
+  /// No description provided for @treeRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Root'**
+  String get treeRoot;
+
+  /// No description provided for @treeTopLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Top left'**
+  String get treeTopLeft;
+
+  /// No description provided for @treeTopRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Top right'**
+  String get treeTopRight;
+
+  /// No description provided for @treeBottomLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom left'**
+  String get treeBottomLeft;
+
+  /// No description provided for @treeBottomRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom right'**
+  String get treeBottomRight;
+
+  /// No description provided for @treeCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get treeCenter;
+
+  /// No description provided for @treeSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get treeSeed;
+
+  /// No description provided for @treeBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk limit (steps)'**
+  String get treeBudget;
+
+  /// No description provided for @treeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset walk'**
+  String get treeReset;
+
+  /// No description provided for @treeFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish walk'**
+  String get treeFinish;
+
+  /// No description provided for @treeStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get treeStep;
+
+  /// No description provided for @treeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertex {vertex} · Root {root}'**
+  String treeStatus(int vertex, int root);
+
+  /// No description provided for @treeWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk step {step}'**
+  String treeWalking(int step);
+
+  /// No description provided for @treeCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Step limit reached. Raise the walk limit or change the seed.'**
+  String get treeCapped;
+
   /// No description provided for @moduleSleTrace.
   ///
   /// In en, this message translates to:
@@ -14848,6 +14980,168 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} {count, plural, =1{cluster} other{clusters}}'**
   String fkCount(int count);
+
+  /// No description provided for @moduleSelfSimilarMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-similar measure'**
+  String get moduleSelfSimilarMeasure;
+
+  /// No description provided for @measureDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare how weighted maps fᵢ(x) = rᵢx + tᵢ distribute mass. The bars show bounding intervals. The strip shows a finite histogram. The formula uses probabilities of distinct composed maps and gives an estimate, even when maps overlap.'**
+  String get measureDescription;
+
+  /// No description provided for @measureRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {index} (÷12)'**
+  String measureRate(int index);
+
+  /// No description provided for @measureShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation {index} (÷12)'**
+  String measureShift(int index);
+
+  /// No description provided for @measureWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {index}'**
+  String measureWeight(int index);
+
+  /// No description provided for @measureDimension.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate dimension · min(1, h/χ) ≈ {value}'**
+  String measureDimension(String value);
+
+  /// No description provided for @measureOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Coincident maps combined'**
+  String get measureOverlap;
+
+  /// No description provided for @measureRebuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild'**
+  String get measureRebuild;
+
+  /// No description provided for @modulePoissonVoronoiCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Poisson–Voronoi crossing'**
+  String get modulePoissonVoronoiCrossing;
+
+  /// No description provided for @vorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise p to occupy more cells without changing their marks. Colors group cells that share edges. Gold marks a crossing. This finite Poisson approximation samples up to 180 sites inside the square and ignores outside sites.'**
+  String get vorDescription;
+
+  /// No description provided for @vorProbability.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation probability p'**
+  String get vorProbability;
+
+  /// No description provided for @vorSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get vorSeed;
+
+  /// No description provided for @vorBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Search limit (cells)'**
+  String get vorBudget;
+
+  /// No description provided for @vorFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossing found'**
+  String get vorFound;
+
+  /// No description provided for @vorAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'No crossing in this finite window'**
+  String get vorAbsent;
+
+  /// No description provided for @vorCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stopped at the work cap'**
+  String get vorCapped;
+
+  /// No description provided for @moduleDoubleDimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Double-dimer loops'**
+  String get moduleDoubleDimer;
+
+  /// No description provided for @dimerDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare two independent perfect matchings of a finite square grid. Shared edges appear once in gray. The remaining loops are colored by nesting depth. This finite model does not represent the half-plane scaling limit.'**
+  String get dimerDescription;
+
+  /// No description provided for @dimerLayer.
+  ///
+  /// In en, this message translates to:
+  /// **'Layer'**
+  String get dimerLayer;
+
+  /// No description provided for @dimerGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid size'**
+  String get dimerGrid;
+
+  /// No description provided for @dimerSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get dimerSeed;
+
+  /// No description provided for @dimerBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Counting limit (states)'**
+  String get dimerBudget;
+
+  /// No description provided for @dimerOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Superposition'**
+  String get dimerOverlay;
+
+  /// No description provided for @dimerA.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching A'**
+  String get dimerA;
+
+  /// No description provided for @dimerB.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching B'**
+  String get dimerB;
+
+  /// No description provided for @dimerLoops.
+  ///
+  /// In en, this message translates to:
+  /// **'Loops only'**
+  String get dimerLoops;
+
+  /// No description provided for @dimerCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'No sample: counting limit reached. Raise the limit or use a smaller grid.'**
+  String get dimerCapped;
 
   /// No description provided for @moduleEpicycles.
   ///

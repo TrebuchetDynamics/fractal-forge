@@ -286,6 +286,33 @@ void main() {
         .singleWhere((policy) => policy.task == _performanceStageTask));
   });
 
+  test('rotation lock fling successor corrects only the locked 3D handoff',
+      () {
+    final stages = _orderedVisualStages;
+    final index = stages.indexWhere((s) => s['task'] == rotationLockFlingTask);
+    expect(index, greaterThan(0));
+    expect(stages[index - 1]['task'], 'EDIT-HOLD-HINT-624');
+    final stage = stages[index];
+    expect(stage['compiled_artifacts'], isEmpty);
+    final deltas =
+        (stage['semantic_deltas'] as Map)['physical-events'] as List;
+    expect(
+        deltas.map((delta) => delta['path']),
+        unorderedEquals([
+          '/scenarios/20/expected/3/state/view/rotation/0',
+          '/scenarios/20/expected/3/state/view/rotation/1',
+          '/scenarios/20/expected/4/state/view/rotation/0',
+          '/scenarios/20/expected/4/state/view/rotation/1',
+        ]));
+    for (final delta in deltas.cast<Map>()) {
+      expect(delta['after'], 0.0);
+    }
+    final tampered = copy(stage);
+    tampered['semantic_deltas']['physical-events'][0]['after'] = -0.1;
+    seal(tampered);
+    expect(() => validateVisualStage(tampered), throwsStateError);
+  });
+
   test('visible catalog count rejects a resealed manifest change', () {
     final stage = stageFor('VISIBLE-CATALOG-COUNT-634');
     final maps = stage['binding_maps'] as Map;

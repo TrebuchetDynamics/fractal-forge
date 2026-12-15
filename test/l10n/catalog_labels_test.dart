@@ -34,6 +34,11 @@ void main() {
     final pairs = {
       for (final plane in ['XY', 'XZ', 'YZ', 'XW', 'YW', 'ZW'])
         (en.tesseractAngle(plane), es.tesseractAngle(plane)),
+      for (var i = 1; i <= 3; i++) ...[
+        (en.measureRate(i), es.measureRate(i)),
+        (en.measureShift(i), es.measureShift(i)),
+        (en.measureWeight(i), es.measureWeight(i)),
+      ],
       for (final key in english.keys)
         if (!key.startsWith('@')) (english[key], spanish[key]),
     };

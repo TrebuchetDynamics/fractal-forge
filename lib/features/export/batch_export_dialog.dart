@@ -14,6 +14,7 @@ import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 
 class BatchExportDialog extends StatefulWidget {
@@ -373,7 +374,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '${l10n.batchExportSavedTo} ${_outDir!.path}',
+                                '${l10n.batchExportSavedTo} ${isolateLtr(context, _outDir!.path)}',
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTypography.bodySmall
@@ -384,7 +385,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                   padding:
                                       const EdgeInsets.only(top: AppSpacing.xs),
                                   child: Text(
-                                    '${l10n.batchExportContactSheet}: ${_contactSheet!.path}',
+                                    '${l10n.batchExportContactSheet}: ${isolateLtr(context, _contactSheet!.path)}',
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: AppTypography.bodySmall.copyWith(

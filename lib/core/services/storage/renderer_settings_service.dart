@@ -49,6 +49,7 @@ class RendererSettingsService extends ChangeNotifier {
 
   static const _keyDragSensitivity = 'drag_sensitivity';
   static const _keyDoubleTapZoom = 'double_tap_zoom_enabled';
+  static const _keyEditHintSeen = 'viewer_edit_hint_seen';
   static const _keyViewerToolOrder = 'viewer_tool_order';
   static const _keyAutoExploreMiniCopy = 'auto_explore_mini_copy';
   static const _keyAutoExploreContinue = 'auto_explore_continue_to_next';
@@ -84,6 +85,7 @@ class RendererSettingsService extends ChangeNotifier {
   double _ambientSoundVolume;
   double _dragSensitivity;
   bool _doubleTapZoomEnabled;
+  bool _editHintSeen;
   bool _autoExploreMiniCopy;
   bool _autoExploreContinueToNext;
   int _autoExploreTourLength;
@@ -113,9 +115,23 @@ class RendererSettingsService extends ChangeNotifier {
             _prefs.get(_keyAutoExploreContinue) == true,
         _autoExploreTourLength =
             _decodeAutoExploreTourLength(_prefs.get(_keyAutoExploreTourLength)),
+        _editHintSeen = _prefs.get(_keyEditHintSeen) == true,
         _viewerToolOrder = _decodeOrder(_prefs.get(_keyViewerToolOrder)),
         _hiddenViewerTools = Set.unmodifiable(
             _decodeRailTools(_prefs.get(_keyHiddenViewerTools)) ?? const []);
+
+  /// Whether the viewer has already shown the first-tap Edit instruction.
+  bool get editHintSeen => _editHintSeen;
+
+  /// Remember the display in this session even if storage is unavailable.
+  Future<void> markEditHintSeen() async {
+    _editHintSeen = true;
+    try {
+      await _prefs.setBool(_keyEditHintSeen, true);
+    } catch (_) {
+      // A failed tip preference must not interrupt editing.
+    }
+  }
 
   static Future<RendererSettingsService> create() async {
     final prefs = await SharedPreferences.getInstance();
