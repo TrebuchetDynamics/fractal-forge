@@ -26,6 +26,7 @@ import 'package:flutter_fractals/core/modules/fractals/fk_random_cluster_module.
 import 'package:flutter_fractals/core/modules/fractals/self_similar_measure_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/poisson_voronoi_crossing_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/uniform_spanning_tree_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_sampler_diag_module.dart';
@@ -118,6 +119,7 @@ class ModuleRegistry {
       buildSelfSimilarMeasureModule(),
       buildPoissonVoronoiCrossingModule(),
       buildUniformSpanningTreeModule(),
+      buildDoubleDimerModule(),
       buildTesseractModule(),
       // Nova needs relaxation param instead of bailout
       if (!catalogIds.contains('nova')) buildNovaModule(),
