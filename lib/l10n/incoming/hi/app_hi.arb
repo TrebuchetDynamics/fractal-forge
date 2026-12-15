@@ -311,7 +311,7 @@
   },
   "catalogParamRelaxation": "शिथिलन",
   "catalogParamResonanceMode": "अनुनाद विधि",
-  "catalogParamRiddleScale": "पहेली का पैमाना",
+  "catalogParamRiddleScale": "छिद्रों का पैमाना",
   "catalogParamRidgeMix": "धारियों का मिश्रण",
   "catalogParamRingCount": "वलयों की संख्या",
   "catalogParamRingRadius": "वलय की त्रिज्या",
@@ -1429,7 +1429,7 @@
   "catalogTitleOrbitTrapCirclePickoverStalks": "कक्षा जाल: वृत्ताकार Pickover डंठल",
   "catalogTitleOrbitTrapCompositeMultiShape": "कक्षा जाल: कई आकृतियों का मेल",
   "catalogTitleOrbitTrapConcentricRings": "कक्षा जाल: संकेंद्री वलय",
-  "catalogTitleOrbitTrapCross": "कक्षा जाल: क्रॉस",
+  "catalogTitleOrbitTrapCross": "क्रॉस के आकार का कक्षा जाल",
   "catalogTitleOrbitTrapEpicycloid": "कक्षा जाल: बाह्यचक्रीय वक्र",
   "catalogTitleOrbitTrapFieldLines": "कक्षा जाल: क्षेत्र रेखाएँ",
   "catalogTitleOrbitTrapHeartCurve": "कक्षा जाल: दिल का वक्र",
@@ -1613,7 +1613,10 @@
   "catalogTitleSingularity": "विलक्षणता",
   "catalogTitleSinhFractal": "sinh फ्रैक्टल",
   "catalogTitleSinhJulia": "अतिपरवलयिक ज्या Julia",
-  "catalogTitleSinhMandelbrot": "अतिपरवलयिक ज्या Mandelbrot",
+  "catalogTitleSinhMandelbrot": "Sinh Mandelbrot",
+  "@catalogTitleSinhMandelbrot": {
+    "description": "Invariant: Sinh is function notation and Mandelbrot is a proper name. Keep this entry distinct from Hyperbolic Sine Mandelbrot."
+  },
   "catalogTitleSlowBlobB367S23478": "धीमा धब्बा B367/S23478",
   "@catalogTitleSlowBlobB367S23478": {
     "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
@@ -1693,7 +1696,10 @@
   "catalogTitleTangentJulia": "स्पर्शज्या Julia",
   "catalogTitleTangentMandelbrot": "स्पर्शज्या Mandelbrot",
   "catalogTitleTanhJulia": "अतिपरवलयिक स्पर्शज्या Julia",
-  "catalogTitleTanhMandelbrot": "अतिपरवलयिक स्पर्शज्या Mandelbrot",
+  "catalogTitleTanhMandelbrot": "Tanh Mandelbrot",
+  "@catalogTitleTanhMandelbrot": {
+    "description": "Invariant: Tanh is function notation and Mandelbrot is a proper name. Keep this entry distinct from Hyperbolic Tangent Mandelbrot."
+  },
   "catalogTitleTaylorSeriesFractal": "Taylor श्रेणी फ्रैक्टल",
   "catalogTitleTempestAuroraTides": "तूफ़ानी ध्रुवीय ज्योति की लहरें",
   "catalogTitleTentMap": "तंबू प्रतिचित्र",
@@ -4026,9 +4032,9 @@
   },
   "epicyclesWaveValue": "वृत्त और तरंग: घूमते बिंदु की ऊँचाई से ज्या तरंग बनती है।",
   "param4DSlice": "4D काट",
-  "moduleTesseract": "चतुर्आयामी घन",
+  "moduleTesseract": "चार आयामों वाला घन",
   "tesseractView": "4D दृश्य",
-  "tesseractWireframe": "चतुर्आयामी घन का तारों वाला ढाँचा",
+  "tesseractWireframe": "चार आयामों वाले घन का रेखीय ढाँचा",
   "tesseractHypersphere": "अतिगोले की काट",
   "tesseractSlicePosition": "काट की स्थिति (w)",
   "tesseractAngle": "{plane} में घुमाव",
@@ -4138,7 +4144,7 @@
       }
     }
   },
-  "coastlineChart": "लॉग-लॉग आसंजन · आयाम = 1 − ढाल",
+  "coastlineChart": "लॉग-लॉग आलेख की सर्वोत्तम सन्निकट रेखा · आयाम = 1 − ढाल",
   "coastlineLogRuler": "ln(पैमाने की लंबाई)",
   "coastlineLogLength": "ln(मापी गई लंबाई)",
   "coastlineTableRow": "पैमाने की लंबाई {ruler}; मापी गई लंबाई {length}।",
