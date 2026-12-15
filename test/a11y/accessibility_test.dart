@@ -229,10 +229,11 @@ void main() {
     });
 
     testWidgets('Semantic announcements work', (tester) async {
-      // Note: SemanticsService.announce can't be easily tested in unit tests,
-      // but we can verify the AccessibilityService.announce method exists
+      await tester.pumpWidget(const Directionality(
+          textDirection: TextDirection.ltr, child: SizedBox()));
       expect(
-        () => AccessibilityService.announce('Test announcement'),
+        () => AccessibilityService.announce(
+            tester.element(find.byType(SizedBox)), 'Test announcement'),
         returnsNormally,
       );
     });

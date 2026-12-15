@@ -213,10 +213,10 @@ class _NumberWallExactRendererState extends State<NumberWallExactRenderer> {
                     RepaintBoundary(
                         key: ready ? widget.boundaryKey : null, child: plot),
                     if (widget.showIndicator && grid != null)
-                      Positioned(
+                      PositionedDirectional(
                           top: widget.indicatorOffset?.dy ?? 8,
-                          left: widget.indicatorOffset?.dx ?? 8,
-                          right: 8,
+                          start: widget.indicatorOffset?.dx ?? 8,
+                          end: 8,
                           child: IgnorePointer(
                               child: Text(
                                   gpu

@@ -2974,6 +2974,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewerEditCompact => 'Edit';
 
   @override
+  String get viewerEditHint => 'Tap Edit to shuffle. Hold Edit for Controls.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'On';
+
+  @override
+  String get viewerEditHintOff => 'Off';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override
@@ -3568,6 +3582,63 @@ class AppLocalizationsEn extends AppLocalizations {
       '2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.';
 
   @override
+  String get moduleUniformSpanningTree => 'Uniform spanning tree';
+
+  @override
+  String get treeDescription =>
+      'Wilson’s loop-erased walks on a finite square grid. Boundary vertices connect only to neighbors inside the grid. Tap a vertex for its path to the root. Reset to replay one move at a time.';
+
+  @override
+  String get treeSide => 'Grid side';
+
+  @override
+  String get treeRoot => 'Root';
+
+  @override
+  String get treeTopLeft => 'Top left';
+
+  @override
+  String get treeTopRight => 'Top right';
+
+  @override
+  String get treeBottomLeft => 'Bottom left';
+
+  @override
+  String get treeBottomRight => 'Bottom right';
+
+  @override
+  String get treeCenter => 'Center';
+
+  @override
+  String get treeSeed => 'Seed';
+
+  @override
+  String get treeBudget => 'Walk limit (steps)';
+
+  @override
+  String get treeReset => 'Reset walk';
+
+  @override
+  String get treeFinish => 'Finish walk';
+
+  @override
+  String get treeStep => 'Step';
+
+  @override
+  String treeStatus(int vertex, int root) {
+    return 'Vertex $vertex · Root $root';
+  }
+
+  @override
+  String treeWalking(int step) {
+    return 'Walk step $step';
+  }
+
+  @override
+  String get treeCapped =>
+      'Step limit reached. Raise the walk limit or change the seed.';
+
+  @override
   String get moduleSleTrace => 'Schramm–Loewner trace (SLE)';
 
   @override
@@ -3670,6 +3741,31 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get measureRebuild => 'Rebuild';
+
+  @override
+  String get modulePoissonVoronoiCrossing => 'Poisson–Voronoi crossing';
+
+  @override
+  String get vorDescription =>
+      'Raise p to occupy more cells without changing their marks. Colors group cells that share edges. Gold marks a crossing. This finite Poisson approximation samples up to 180 sites inside the square and ignores outside sites.';
+
+  @override
+  String get vorProbability => 'Occupation probability p';
+
+  @override
+  String get vorSeed => 'Seed';
+
+  @override
+  String get vorBudget => 'Search limit (cells)';
+
+  @override
+  String get vorFound => 'Crossing found';
+
+  @override
+  String get vorAbsent => 'No crossing in this finite window';
+
+  @override
+  String get vorCapped => 'Search stopped at the work cap';
 
   @override
   String get moduleEpicycles => 'Epicycles';

@@ -1295,6 +1295,10 @@
   "viewerRedo": "Redo",
   "viewerPlayCompact": "Play",
   "viewerEditCompact": "Edit",
+  "viewerEditHint": "Tap Edit to shuffle. Hold Edit for Controls.",
+  "viewerEditHintValue": "{label}: {value}",
+  "viewerEditHintOn": "On",
+  "viewerEditHintOff": "Off",
   "viewerColorCompact": "Color",
   "viewerMixCompact": "Mix",
   "viewerSaveCompact": "Save",
@@ -1733,6 +1737,40 @@
   "mathStartingConfiguration": "Starting configuration",
   "mathCurrentRule": "Current rule / formula",
   "mathFibonacciStatus": "2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.",
+  "moduleUniformSpanningTree": "Uniform spanning tree",
+  "treeDescription": "Wilson’s loop-erased walks on a finite square grid. Boundary vertices connect only to neighbors inside the grid. Tap a vertex for its path to the root. Reset to replay one move at a time.",
+  "treeSide": "Grid side",
+  "treeRoot": "Root",
+  "treeTopLeft": "Top left",
+  "treeTopRight": "Top right",
+  "treeBottomLeft": "Bottom left",
+  "treeBottomRight": "Bottom right",
+  "treeCenter": "Center",
+  "treeSeed": "Seed",
+  "treeBudget": "Walk limit (steps)",
+  "treeReset": "Reset walk",
+  "treeFinish": "Finish walk",
+  "treeStep": "Step",
+  "treeStatus": "Vertex {vertex} · Root {root}",
+  "@treeStatus": {
+    "placeholders": {
+      "vertex": {
+        "type": "int"
+      },
+      "root": {
+        "type": "int"
+      }
+    }
+  },
+  "treeWalking": "Walk step {step}",
+  "@treeWalking": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "treeCapped": "Step limit reached. Raise the walk limit or change the seed.",
   "moduleSleTrace": "Schramm–Loewner trace (SLE)",
   "sleDescription": "Follow a finite approximation to chordal SLE in the upper half-plane. A seeded Brownian driver with variance κt moves the slit. The theoretical dimension describes the limiting curve.",
   "sleKappa": "Diffusivity κ",
@@ -1812,6 +1850,14 @@
   },
   "measureOverlap": "Coincident maps combined",
   "measureRebuild": "Rebuild",
+  "modulePoissonVoronoiCrossing": "Poisson–Voronoi crossing",
+  "vorDescription": "Raise p to occupy more cells without changing their marks. Colors group cells that share edges. Gold marks a crossing. This finite Poisson approximation samples up to 180 sites inside the square and ignores outside sites.",
+  "vorProbability": "Occupation probability p",
+  "vorSeed": "Seed",
+  "vorBudget": "Search limit (cells)",
+  "vorFound": "Crossing found",
+  "vorAbsent": "No crossing in this finite window",
+  "vorCapped": "Search stopped at the work cap",
   "moduleEpicycles": "Epicycles",
   "epicyclesPath": "Path",
   "epicyclesStar": "Star",

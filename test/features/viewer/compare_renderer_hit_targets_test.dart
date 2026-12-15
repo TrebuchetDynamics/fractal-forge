@@ -8,6 +8,47 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
 void main() {
+  testWidgets('side-by-side compare keeps A on the left when reading RTL',
+      (tester) async {
+    final registry = ModuleRegistry();
+    final a = FractalController(registry);
+    final b = FractalController(registry);
+    addTearDown(a.dispose);
+    addTearDown(b.dispose);
+    var active = 0;
+    final panels = ChangeNotifierProvider.value(
+      value: a,
+      child: Scaffold(
+        body: CompareRenderer(
+          keyA: GlobalKey(),
+          keyB: GlobalKey(),
+          controllerB: b,
+          sliderMode: false,
+          divider: .5,
+          activePane: active,
+          onDividerChanged: (_) {},
+          onActivePaneChanged: (v) => active = v,
+          onOpenControls: () {},
+          onOpenPresets: () {},
+          onOpenExport: () {},
+          freezeFrame: true,
+        ),
+      ),
+    );
+    for (final direction in [TextDirection.rtl, TextDirection.ltr]) {
+      await tester.pumpWidget(MaterialApp(
+        home: Directionality(textDirection: direction, child: panels),
+      ));
+      await tester.pumpAndSettle();
+      expect(tester.getCenter(find.text('A')).dx, lessThan(400));
+      expect(tester.getCenter(find.text('B')).dx, greaterThan(400));
+      active = 0;
+      await tester.tapAt(const Offset(600, 300));
+      await tester.pumpAndSettle();
+      expect(active, 1);
+    }
+  });
+
   for (final large in [false, true]) {
     testWidgets('divider edges own drag, adjacent artwork owns pan ($large)',
         (tester) async {

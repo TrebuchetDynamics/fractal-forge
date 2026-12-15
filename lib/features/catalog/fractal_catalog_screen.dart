@@ -350,6 +350,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       final count = _filteredCatalog!.result.filteredEntries.length;
       final l10n = AppLocalizations.of(context)!;
       AccessibilityService.announce(
+        context,
         count == 0
             ? l10n.catalogSearchEmpty
             : l10n.catalogResultsCount(count),
@@ -573,7 +574,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(appFeedbackSnackBar(message: message, success: false));
-    AccessibilityService.announce(message);
+    AccessibilityService.announce(context, message);
   }
 
   void _recordRecentlyViewed(String catalogId) {
@@ -841,7 +842,10 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     if (_isSearchFocused) return;
     final velocity = details.primaryVelocity ?? 0;
     if (velocity.abs() < _categorySwipeVelocity) return;
-    _selectRelativeCategory(filterResult, velocity < 0 ? 1 : -1);
+    final forward = Directionality.of(context) == TextDirection.rtl
+        ? velocity > 0
+        : velocity < 0;
+    _selectRelativeCategory(filterResult, forward ? 1 : -1);
   }
 
   void _selectRelativeCategory(CatalogFilterResult filterResult, int offset) {
@@ -853,7 +857,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     final nextCategory = choices[nextIndex];
     if (nextCategory == _selectedCategory) return;
     _setSelectedCategory(nextCategory);
-    AccessibilityService.announce(_categoryDisplayLabel(nextCategory));
+    AccessibilityService.announce(context, _categoryDisplayLabel(nextCategory));
   }
 
   String _categoryDisplayLabel(String? category) {

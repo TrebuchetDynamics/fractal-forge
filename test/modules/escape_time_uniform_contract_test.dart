@@ -17,6 +17,8 @@ const _uniformAuditExclusions = {
   'sle_trace', // Finite Loewner trace on Canvas.
   'fk_random_cluster', // Finite geometry on Canvas.
   'self_similar_measure', // Finite measure on Canvas.
+  'poisson_voronoi_crossing', // Finite geometry on Canvas.
+  'uniform_spanning_tree', // Finite geometry on Canvas.
   'feedback_loop', // Viewer-local raster compositing has no shader uniforms.
   'langton_ant', // The exact Canvas view has no shader uniforms.
 };

@@ -5308,6 +5308,30 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get viewerEditCompact;
 
+  /// No description provided for @viewerEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Edit to shuffle. Hold Edit for Controls.'**
+  String get viewerEditHint;
+
+  /// No description provided for @viewerEditHintValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String viewerEditHintValue(Object label, Object value);
+
+  /// No description provided for @viewerEditHintOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get viewerEditHintOn;
+
+  /// No description provided for @viewerEditHintOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get viewerEditHintOff;
+
   /// No description provided for @viewerColorCompact.
   ///
   /// In en, this message translates to:
@@ -6335,6 +6359,108 @@ abstract class AppLocalizations {
   /// **'2D initial slice of C², not invariant. Dark: not escaped within N, not proven bounded. Floating comparisons are not proofs.'**
   String get mathFibonacciStatus;
 
+  /// No description provided for @moduleUniformSpanningTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Uniform spanning tree'**
+  String get moduleUniformSpanningTree;
+
+  /// No description provided for @treeDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Wilson’s loop-erased walks on a finite square grid. Boundary vertices connect only to neighbors inside the grid. Tap a vertex for its path to the root. Reset to replay one move at a time.'**
+  String get treeDescription;
+
+  /// No description provided for @treeSide.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid side'**
+  String get treeSide;
+
+  /// No description provided for @treeRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Root'**
+  String get treeRoot;
+
+  /// No description provided for @treeTopLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Top left'**
+  String get treeTopLeft;
+
+  /// No description provided for @treeTopRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Top right'**
+  String get treeTopRight;
+
+  /// No description provided for @treeBottomLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom left'**
+  String get treeBottomLeft;
+
+  /// No description provided for @treeBottomRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Bottom right'**
+  String get treeBottomRight;
+
+  /// No description provided for @treeCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Center'**
+  String get treeCenter;
+
+  /// No description provided for @treeSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get treeSeed;
+
+  /// No description provided for @treeBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk limit (steps)'**
+  String get treeBudget;
+
+  /// No description provided for @treeReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset walk'**
+  String get treeReset;
+
+  /// No description provided for @treeFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish walk'**
+  String get treeFinish;
+
+  /// No description provided for @treeStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Step'**
+  String get treeStep;
+
+  /// No description provided for @treeStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertex {vertex} · Root {root}'**
+  String treeStatus(int vertex, int root);
+
+  /// No description provided for @treeWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk step {step}'**
+  String treeWalking(int step);
+
+  /// No description provided for @treeCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Step limit reached. Raise the walk limit or change the seed.'**
+  String get treeCapped;
+
   /// No description provided for @moduleSleTrace.
   ///
   /// In en, this message translates to:
@@ -6496,6 +6622,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Rebuild'**
   String get measureRebuild;
+
+  /// No description provided for @modulePoissonVoronoiCrossing.
+  ///
+  /// In en, this message translates to:
+  /// **'Poisson–Voronoi crossing'**
+  String get modulePoissonVoronoiCrossing;
+
+  /// No description provided for @vorDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Raise p to occupy more cells without changing their marks. Colors group cells that share edges. Gold marks a crossing. This finite Poisson approximation samples up to 180 sites inside the square and ignores outside sites.'**
+  String get vorDescription;
+
+  /// No description provided for @vorProbability.
+  ///
+  /// In en, this message translates to:
+  /// **'Occupation probability p'**
+  String get vorProbability;
+
+  /// No description provided for @vorSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get vorSeed;
+
+  /// No description provided for @vorBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Search limit (cells)'**
+  String get vorBudget;
+
+  /// No description provided for @vorFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossing found'**
+  String get vorFound;
+
+  /// No description provided for @vorAbsent.
+  ///
+  /// In en, this message translates to:
+  /// **'No crossing in this finite window'**
+  String get vorAbsent;
+
+  /// No description provided for @vorCapped.
+  ///
+  /// In en, this message translates to:
+  /// **'Search stopped at the work cap'**
+  String get vorCapped;
 
   /// No description provided for @moduleEpicycles.
   ///

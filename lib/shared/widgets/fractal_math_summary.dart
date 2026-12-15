@@ -34,7 +34,8 @@ Future<void> showFractalMathDetails(
               Text(l10n.catalogApproximatePreview,
                   style: AppTypography.bodySmall),
               const SizedBox(height: AppSpacing.md),
-              Text(catalogId, style: AppTypography.labelSmall),
+              Text(catalogId,
+                  textDirection: TextDirection.ltr, style: AppTypography.labelSmall),
             ],
           ),
         );
@@ -192,6 +193,22 @@ class FractalMathSummary extends StatelessWidget {
         style: AppTypography.labelSmall,
       );
     }
+    if (module.id == 'poisson_voronoi_crossing') {
+      return Text(
+        AppLocalizations.of(context)!.vorDescription,
+        maxLines: compact ? 2 : null,
+        overflow: compact ? TextOverflow.ellipsis : null,
+        style: AppTypography.labelSmall,
+      );
+    }
+    if (module.id == 'uniform_spanning_tree') {
+      return Text(
+        AppLocalizations.of(context)!.treeDescription,
+        maxLines: compact ? 2 : null,
+        overflow: compact ? TextOverflow.ellipsis : null,
+        style: AppTypography.labelSmall,
+      );
+    }
     if (module.id == 'fibonacci_complex_julia') {
       // Bound the catalog caption visually, retaining the complete legend in
       // Text's semantics and in the unabridged viewer details.
@@ -235,6 +252,7 @@ class FractalMathSummary extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text(formula.text,
+              textDirection: TextDirection.ltr,
               maxLines: 2, overflow: TextOverflow.ellipsis, style: style),
           Text(qualification,
               maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
@@ -285,6 +303,7 @@ class FractalMathSummary extends StatelessWidget {
                 AppTypography.labelSmall.copyWith(color: AppColors.textPrimary),
           ),
           Text(formula.text,
+              textDirection: TextDirection.ltr,
               key: const Key('currentMathematicalFormula'), style: style),
           Text(
             [math.family, math.algebra, math.view, math.method]
@@ -341,6 +360,7 @@ class _MathDisclosureState extends State<_MathDisclosure> {
           children: [
             Text(AppLocalizations.of(context)!.mathCurrentRule, style: style),
             Text(widget.formula,
+                textDirection: TextDirection.ltr,
                 key: const Key('currentMathematicalFormula'),
                 maxLines: abbreviate ? 2 : null,
                 overflow: abbreviate ? TextOverflow.ellipsis : null,

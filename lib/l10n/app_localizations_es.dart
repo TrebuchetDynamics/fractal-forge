@@ -3010,6 +3010,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerEditCompact => 'Editar';
 
   @override
+  String get viewerEditHint =>
+      'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'Sí';
+
+  @override
+  String get viewerEditHintOff => 'No';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override
@@ -3613,6 +3628,63 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sección inicial 2D de C², no invariante. Oscuro: sin escape en N, no demuestra acotación. Las comparaciones flotantes no son pruebas.';
 
   @override
+  String get moduleUniformSpanningTree => 'Árbol de expansión uniforme';
+
+  @override
+  String get treeDescription =>
+      'Caminatas de Wilson con borrado de bucles en una cuadrícula finita. Los vértices del borde solo se conectan con vecinos dentro de la cuadrícula. Toca un vértice para ver su ruta a la raíz. Reinicia para avanzar paso a paso.';
+
+  @override
+  String get treeSide => 'Lado de la cuadrícula';
+
+  @override
+  String get treeRoot => 'Raíz';
+
+  @override
+  String get treeTopLeft => 'Superior izquierda';
+
+  @override
+  String get treeTopRight => 'Superior derecha';
+
+  @override
+  String get treeBottomLeft => 'Inferior izquierda';
+
+  @override
+  String get treeBottomRight => 'Inferior derecha';
+
+  @override
+  String get treeCenter => 'Centro';
+
+  @override
+  String get treeSeed => 'Semilla';
+
+  @override
+  String get treeBudget => 'Límite de la caminata (pasos)';
+
+  @override
+  String get treeReset => 'Reiniciar caminata';
+
+  @override
+  String get treeFinish => 'Completar caminata';
+
+  @override
+  String get treeStep => 'Avanzar';
+
+  @override
+  String treeStatus(int vertex, int root) {
+    return 'Vértice $vertex · Raíz $root';
+  }
+
+  @override
+  String treeWalking(int step) {
+    return 'Paso $step de la caminata';
+  }
+
+  @override
+  String get treeCapped =>
+      'Límite de pasos alcanzado. Aumenta el límite o cambia la semilla.';
+
+  @override
   String get moduleSleTrace => 'Traza de Schramm–Loewner (SLE)';
 
   @override
@@ -3715,6 +3787,31 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get measureRebuild => 'Reconstruir';
+
+  @override
+  String get modulePoissonVoronoiCrossing => 'Cruce de Poisson–Voronoi';
+
+  @override
+  String get vorDescription =>
+      'Aumenta p para ocupar más celdas sin cambiar sus marcas. Los colores agrupan celdas con aristas comunes. El dorado señala un cruce. Esta aproximación finita de Poisson usa hasta 180 sitios del cuadrado y omite los exteriores.';
+
+  @override
+  String get vorProbability => 'Probabilidad de ocupación p';
+
+  @override
+  String get vorSeed => 'Semilla';
+
+  @override
+  String get vorBudget => 'Límite de búsqueda (celdas)';
+
+  @override
+  String get vorFound => 'Cruce encontrado';
+
+  @override
+  String get vorAbsent => 'No hay cruce en esta ventana finita';
+
+  @override
+  String get vorCapped => 'Se alcanzó el límite de búsqueda';
 
   @override
   String get moduleEpicycles => 'Epiciclos';

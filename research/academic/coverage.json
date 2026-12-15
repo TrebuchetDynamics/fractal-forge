@@ -1,6 +1,6 @@
 {
   "counts": {
-    "app": 1120,
+    "app": 1122,
     "planned": 1,
     "reference": 200,
     "registry": 1623
@@ -7294,6 +7294,14 @@
     },
     {
       "alias_review": "unresolved",
+      "identity": "core.poisson_voronoi_crossing",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
       "identity": "core.pola_sierpinski",
       "name": "",
       "namespace": "app",
@@ -8783,6 +8791,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.undefined",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.uniform_spanning_tree",
       "name": "",
       "namespace": "app",
       "paper_ids": [],
