@@ -1162,6 +1162,14 @@ const maintenanceStages = <MaintenanceStage>[
     'shader-contracts': _savedViewPaths,
     'state-replay': _savedViewPaths,
   }),
+  MaintenanceStage('EDIT-HOLD-HINT-624', [
+    'lib/core/services/storage/renderer_settings_service.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _savedViewPaths = {'lib/core/models/saved_view.dart'};

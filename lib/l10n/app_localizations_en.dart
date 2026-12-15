@@ -2974,6 +2974,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewerEditCompact => 'Edit';
 
   @override
+  String get viewerEditHint => 'Tap Edit to shuffle. Hold Edit for Controls.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'On';
+
+  @override
+  String get viewerEditHintOff => 'Off';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override

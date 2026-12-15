@@ -3,6 +3,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 
+class _ReadOnlyPreferences implements SharedPreferences {
+  @override
+  Object? get(String key) => null;
+
+  @override
+  bool? getBool(String key) => null;
+
+  @override
+  Future<bool> setBool(String key, bool value) async =>
+      throw StateError('Storage unavailable');
+
+  @override
+  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+}
+
 void main() {
   group('RendererSettingsService', () {
     setUp(() {
@@ -21,6 +36,17 @@ void main() {
       addTearDown(service.dispose);
       expectControlDefaults(service);
     });
+
+    test(
+      'Edit hint stays seen in memory when preferences cannot be written',
+      () async {
+        final service = RendererSettingsService(_ReadOnlyPreferences());
+        addTearDown(service.dispose);
+        expect(service.editHintSeen, isFalse);
+        await service.markEditHintSeen();
+        expect(service.editHintSeen, isTrue);
+      },
+    );
 
     test('every controls change persists and notifies', () async {
       final prefs = await SharedPreferences.getInstance();
