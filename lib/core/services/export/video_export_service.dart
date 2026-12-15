@@ -130,6 +130,7 @@ final class VideoStartView {
     return VideoStartView._(
       view: FractalViewState(
         pan: normalizedPan,
+        deepAnchor: startView.deepAnchor,
         zoom: zoom,
         rotation: normalizedRotation,
         trajectory: startView.trajectory,

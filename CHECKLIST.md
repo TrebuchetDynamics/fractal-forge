@@ -1003,7 +1003,7 @@ See [`docs/engineering/performance/SHADER_OPTIMIZATIONS.md`](docs/engineering/pe
 
 ### P1-4: Arbitrary Precision for Extreme Zoom (CPU)
 
-**Current Limit:** Double precision ~1e12 with df2 shader, then arbitrary precision CPU.
+**Current Limit:** 1e30 on a healthy GPU for Mandelbrot, Julia and quadratic Burning Ship; 1e12 otherwise.
 
 **Implementation Options:**
 

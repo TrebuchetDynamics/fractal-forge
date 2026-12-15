@@ -140,6 +140,7 @@ class GpuHealthProbe {
       moduleId: controller.module.id,
       dimension: controller.module.dimension,
       zoom: controller.view.zoom,
+      anchored: controller.view.deepAnchor != null,
       power: (controller.params['power'] as num?)?.toDouble() ?? 2,
     );
   }
@@ -149,6 +150,7 @@ class GpuHealthProbe {
       moduleId: controller.module.id,
       dimension: controller.module.dimension,
       zoom: controller.view.zoom,
+      anchored: controller.view.deepAnchor != null,
       power: (controller.params['power'] as num?)?.toDouble() ?? 2,
     );
     _precisionPowerCache =

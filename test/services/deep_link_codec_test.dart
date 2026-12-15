@@ -62,15 +62,18 @@ void main() {
       );
       expect(double.parse(query[zoomKey]!), 1e15);
       expect(double.parse(query['dz']!), view.zoom);
+      // The browser route can turn an escaped plus into a literal '+',
+      // which query decoding would interpret as a space on reload.
+      expect(query['dz'], isNot(contains('+')));
       expect(double.parse(query['x']!), x);
       expect(double.parse(query['y']!), y);
       final restored = legacy.DeepLinkService.parseIncomingLink(
         uri.toString(),
       )!.toViewState();
-      expect(restored.pan, Vector2(x, y));
+      expect(restored.centerAsDouble, Vector2(x, y));
       expect(restored.zoom, view.zoom);
       expect(restored.rotation, view.rotation);
-      expect(restored.deepAnchor, isNull);
+      expect(restored.deepAnchor, center);
     }
 
     final compact = legacy.DeepLinkService.buildWebUri;
@@ -115,8 +118,8 @@ void main() {
       final restored = legacy.DeepLinkService.parseIncomingLink(
         uri.toString(),
       )!.toViewState();
-      expect(restored.pan, Vector2(x, y));
-      expect(restored.deepAnchor, isNull);
+      expect(restored.centerAsDouble, Vector2(x, y));
+      expect(restored.deepAnchor, center);
     },
   );
 
@@ -150,7 +153,10 @@ void main() {
     expect(parse('$valid&dz=1e30')!.toViewState().zoom, 1e30);
     expect(parse('$valid&dz=1e31')!.toViewState().zoom, 1e15);
     expect(parse('$valid&dz=NaN')!.toViewState().zoom, 1e15);
-    expect(parse('$valid&dz=1e30')!.toViewState().pan, Vector2(-1.75, 1e-22));
+    expect(
+      parse('$valid&dz=1e30')!.toViewState().centerAsDouble,
+      Vector2(-1.75, 1e-22),
+    );
     expect(parse(('$valid&padding=').padRight(4097, 'a')), isNull);
   });
 

@@ -4,6 +4,7 @@
   "milnorGpuOnly": "Esta órbita inspirada requiere el renderizador de sombreadores. La vista CPU no es compatible; no se muestra una imagen sustituta.",
   "appTitle": "Fractal Forge",
   "@appTitle": {"description": "Invariant: Fractal Forge is the product name."},
+  "deepestZoom": "Zoom máximo para este fractal",
   "catalogOption3Fold": "Triple",
   "catalogOption6Fold": "Séxtuple",
   "catalogOptionBilateral": "Bilateral",

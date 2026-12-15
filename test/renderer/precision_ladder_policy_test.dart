@@ -5,6 +5,24 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   const policy = PrecisionLadderPolicy();
 
+  test(
+    'anchored navigation stays on perturbation at the inclusive ceiling',
+    () {
+      for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
+        final ladder = PrecisionLadderHysteresis();
+        for (var frame = 0; frame < 3; frame++) {
+          final decision = ladder.update(
+            moduleId: id,
+            dimension: FractalDimension.twoD,
+            zoom: 1e30,
+            anchored: true,
+          );
+          expect(decision.usesPerturbationGpu, isTrue);
+        }
+      }
+    },
+  );
+
   group('PrecisionLadderPolicy.gpuRenderableCeilingZoom', () {
     test('uses the perturbation ceiling for perturbation-capable modules', () {
       // Perturbation extends the GPU range well past the stale float32

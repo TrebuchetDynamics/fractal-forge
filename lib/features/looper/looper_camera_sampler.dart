@@ -15,7 +15,7 @@ FractalViewState? sampleLooperCamera({
   if (view.trajectory != null ||
       !view.zoom.isFinite ||
       view.zoom < FractalViewInputBounds.minZoomForModule(module.id) ||
-      view.zoom > FractalViewInputBounds.maxZoom ||
+      view.zoom > FractalViewInputBounds.legacyMaxZoom ||
       view.pan.x < FractalViewInputBounds.minPan ||
       view.pan.x > FractalViewInputBounds.maxPan ||
       view.pan.y < FractalViewInputBounds.minPan ||

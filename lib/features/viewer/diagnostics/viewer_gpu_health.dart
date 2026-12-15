@@ -18,6 +18,7 @@ mixin _GpuHealthMixin on State<FractalViewerScreen> {
   final GpuHealthProbe _gpuProbe = GpuHealthProbe();
 
   Timer? _gpuHealthTimer;
+  RendererBackendMode? _appliedBackendMode;
 
   // Re-evaluates a backend switch that the probe refused as too recent.
   Timer? _backendDebounceTimer;
@@ -50,6 +51,7 @@ mixin _GpuHealthMixin on State<FractalViewerScreen> {
   void _refreshBackendDecision() {
     final controller = context.read<FractalController>();
     final mode = context.read<RendererSettingsService>().backendMode;
+    _appliedBackendMode = mode;
     final update = _gpuProbe.decide(
       mode: mode,
       moduleId: controller.module.id,
@@ -57,6 +59,12 @@ mixin _GpuHealthMixin on State<FractalViewerScreen> {
       isWeb: kIsWeb,
       controller: controller,
     );
+    final healthyGpu =
+        _backendDecision.backend == RendererBackend.gpu &&
+        !_gpuProbe.gpuHealthFailed &&
+        mode != RendererBackendMode.cpuOnly &&
+        !kForceCpuFallback;
+    controller.deepZoomBackend.value = healthyGpu;
     if (update.captureSnapshot) unawaited(_captureLastGpuSnapshot());
     _backendDebounceTimer?.cancel();
     _backendDebounceTimer = null;

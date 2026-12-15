@@ -405,8 +405,9 @@ final class _PerturbOrbits extends ChangeNotifier {
     shader.setFloat(0, time);
     shader.setFloat(1, size.width);
     shader.setFloat(2, size.height);
-    shader.setFloat(3, state.view.pan.x);
-    shader.setFloat(4, state.view.pan.y);
+    final (x, y) = desired.center.toDouble();
+    shader.setFloat(3, x);
+    shader.setFloat(4, y);
     shader.setFloat(5, desired.zoom);
     shader.setFloat(6, params.iterations.toDouble());
     shader.setFloat(7, params.bailout);

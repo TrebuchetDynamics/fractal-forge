@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import 'package:vector_math/vector_math_64.dart';
 
@@ -20,12 +21,9 @@ FractalViewState fitPlaneBounds(Rect bounds, Size viewport) {
   );
 }
 
-/// Restores a saved camera without enabling deep navigation yet.
-///
-/// When both saved coordinates are valid, use their nearest finite binary64
-/// values and the optional [deepZoom] (already range-checked by the link codec).
-/// Ignore incomplete or invalid deep data together, leaving the legacy view
-/// usable. JSON values may be non-strings; those are invalid too.
+/// Restores a saved camera at the active backend's precision. Storage codecs
+/// pass null before a backend is attached: keep valid exact data until the
+/// controller can apply the actual module parameters and backend limits.
 FractalViewState restoreSavedView({
   required String moduleId,
   required double panX,
@@ -33,15 +31,38 @@ FractalViewState restoreSavedView({
   required double zoom,
   Object? deepX,
   Object? deepY,
+  Object? deepBits,
   double? deepZoom,
+  bool? deepZoomBackend = false,
+  Map<String, Object> params = const {},
 }) {
+  DeepPoint? center;
   if (deepX != null || deepY != null) {
     final x = _parseSavedCoordinate(deepX);
     final y = _parseSavedCoordinate(deepY);
     if (x != null && y != null) {
+      final savedZoom = deepZoom ?? zoom;
+      if (savedZoom.isFinite &&
+          savedZoom > FractalViewInputBounds.legacyMaxZoom &&
+          deepZoomBackend != false) {
+        // The shortest decimals round-trip on the original grid, which may
+        // have widened during a pan or a previous, deeper zoom.
+        final bits = deepBits is int && deepBits >= 0 && deepBits <= 16384
+            ? deepBits
+            : DeepPoint.bitsForZoom(savedZoom);
+        try {
+          center = DeepPoint.parse(
+            deepX as String,
+            deepY as String,
+            bits: bits,
+          );
+        } on FormatException {
+          // A legacy coordinate may exceed the exact parser's digit budget.
+        }
+      }
       panX = x;
       panY = y;
-      zoom = deepZoom ?? zoom;
+      zoom = savedZoom;
     } else {
       AppLogger.instance.warn(
         'storage',
@@ -50,10 +71,22 @@ FractalViewState restoreSavedView({
       );
     }
   }
-  return FractalViewState(
-    pan: Vector2(panX, panY),
+  final view = FractalViewState(
+    pan: center == null ? Vector2(panX, panY) : Vector2.zero(),
+    deepAnchor: center,
     zoom: zoom,
     rotation: Vector3.zero(),
+  );
+  if (deepZoomBackend == null) return view;
+  return FractalViewInputBounds.normalizeView(
+    candidate: view,
+    current: FractalViewState.initial(),
+    moduleId: moduleId,
+    maxZoom: FractalViewInputBounds.maxZoomFor(
+      moduleId: moduleId,
+      params: params,
+      deepZoomBackend: deepZoomBackend,
+    ),
   );
 }
 
@@ -101,9 +134,13 @@ class FractalViewState {
   /// - Values < 1.0 zoom out (shrink)
   /// - Value of 1.0 is the default view
   ///
-  /// Controller updates currently clamp this to `1e-9` through `1e12`.
-  /// An exact [deepAnchor] changes the centre's precision, not the zoom limit.
+  /// Supported GPU views use [deepAnchor] above the legacy `1e12` ceiling.
   final double zoom;
+
+  /// Only deep navigation needs grid metadata. Shallow anchored snapshots
+  /// retain their original serialized form.
+  bool get isDeepZoom =>
+      deepAnchor != null && zoom > FractalViewInputBounds.legacyMaxZoom;
 
   /// Explicit finite trajectory representation, or null for the legacy portrait.
   final OrbitTrajectorySettings? trajectory;
@@ -153,6 +190,13 @@ class FractalViewState {
     return anchor
         .withBits(math.max(bits, anchor.bits))
         .translate(_pan.x, _pan.y);
+  }
+
+  /// Absolute world centre for consumers that only accept binary64.
+  Vector2 get centerAsDouble {
+    if (deepAnchor == null) return pan;
+    final (x, y) = effectiveCenter(0).toDouble();
+    return Vector2(x, y);
   }
 
   /// Compensates for the narrower horizontal field of a height-scaled 3D

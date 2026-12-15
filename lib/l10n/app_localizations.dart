@@ -116,6 +116,12 @@ abstract class AppLocalizations {
   /// **'Fractal Forge'**
   String get appTitle;
 
+  /// No description provided for @deepestZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Deepest zoom for this fractal'**
+  String get deepestZoom;
+
   /// No description provided for @catalogOption3Fold.
   ///
   /// In en, this message translates to:
