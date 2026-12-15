@@ -6,6 +6,7 @@ Fractal Forge is an open-source 2D and 3D explorer with deep zoom and a linked M
 [![Rust checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml)
 [![Latest release](https://img.shields.io/github/v/release/TrebuchetDynamics/fractal-forge)][releases]
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-5053a6)](LICENSE)
+[![Orbi deliveries](https://beta.orbi.build/proof/TrebuchetDynamics/fractal-forge/badge.svg)](https://beta.orbi.build/proof/TrebuchetDynamics/fractal-forge?ref=badge-fractal-forge)
 
 **[Try in browser][web]** · **[Google Play][play]** · [Releases][releases]
 

@@ -277,6 +277,7 @@ void main() {
       sleTraceTask,
       cantorFocalZoomTask,
       fkRandomClusterTask,
+      selfSimilarMeasureTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
