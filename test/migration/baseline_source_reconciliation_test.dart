@@ -298,11 +298,10 @@ void main() {
         recovery['base_revision'], '6031f27314ad6cbe58cca3cebf9e60d10af4aaf1');
     expect(recovery['semantic_deltas'], isEmpty);
     expect(recovery['compiled_artifacts'], isEmpty);
-    const allowed = {
-      'lib/features/renderer/widgets/renderer/shaders/shader_loader.dart',
-      'test/migration/support/provenance_transition.dart',
-      'test/migration/support/visual_presentation_evolution.dart',
-    };
+    const loader =
+        'lib/features/renderer/widgets/renderer/shaders/shader_loader.dart';
+    final localized =
+        candidates.singleWhere((s) => s['task'] == 'USER-MESSAGES-639');
     final maps = recovery['binding_maps'] as Map;
     expect(maps.length, 11);
     for (final order in [candidates, candidates.reversed.toList()]) {
@@ -318,19 +317,23 @@ void main() {
         expect(before, proof['binding_maps'][id]['after'], reason: id);
         expect(after.keys.toSet(), before.keys.toSet(), reason: id);
         for (final path in after.keys.cast<String>()) {
-          const historicalHelpers = {
+          const historicalHashes = {
+            loader:
+                '78ac9b5fe864ef9be8a92690bafe9154f34832fce07275e052565c1520131da2',
             'test/migration/support/provenance_transition.dart':
                 '2ca789e4a08ba67d41129b00ec7632d5c93c0489980079c6c9ad2d55dc6a3fca',
             'test/migration/support/visual_presentation_evolution.dart':
                 'e9b0ec2a49982b7dcb5f7a92c55c2a00dd206a716d58cbf6cd8c58125171c914',
           };
-          expect(
-              after[path],
-              historicalHelpers[path] ??
-                  (allowed.contains(path)
-                      ? sha256.convert(File(path).readAsBytesSync()).toString()
-                      : before[path]),
+          expect(after[path], historicalHashes[path] ?? before[path],
               reason: '$id: $path');
+          if (path == loader) {
+            final binding = localized['binding_maps'][id] as Map;
+            expect(binding['before'][path], after[path], reason: id);
+            expect(binding['after'][path],
+                sha256.convert(File(path).readAsBytesSync()).toString(),
+                reason: id);
+          }
         }
         verifySourceStages(
             id,

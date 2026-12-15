@@ -17,6 +17,20 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 
+/// Describes progress without exposing service diagnostics to the user.
+String batchExportStatus(BatchExportStatus status, AppLocalizations l10n) =>
+    switch (status) {
+      BatchExportingItem() => l10n.batchExportItem(
+          status.index, status.total, status.preset.displayName(l10n)),
+      BatchBuildingSheet() => l10n.batchBuildingSheet,
+      BatchExportCompletion(wasCancelled: false) => l10n.batchExportDone,
+      BatchExportCompletion(plannedItems: 0) => l10n.batchExportCancelled,
+      BatchExportCompletion() => l10n.batchCancelledAfter(
+          status.boundedCompletedItems, status.plannedItems),
+    };
+
+enum _BatchFailure { unsupported, storage, busy, export, restore }
+
 class BatchExportDialog extends StatefulWidget {
   final GlobalKey boundaryKey;
 
@@ -51,11 +65,12 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
   bool _running = true;
   bool _cancelled = false;
   double _progress = 0;
-  String _status = '';
+  String Function(AppLocalizations)? _status = (l10n) =>
+      l10n.batchExportPreparing;
   Directory? _outDir;
   File? _contactSheet;
   final List<BatchExportItemResult> _items = [];
-  Object? _error;
+  _BatchFailure? _error;
 
   @override
   void initState() {
@@ -70,7 +85,8 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     if (kIsWeb) {
       setState(() {
         _running = false;
-        _error = UnsupportedError('Batch export is not supported on web');
+        _error = _BatchFailure.unsupported;
+        _status = null;
       });
       return;
     }
@@ -83,16 +99,12 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     final initialView = controller.view;
     final initialTransparent = controller.transparentBackground;
 
-    setState(() {
-      _status = l10n.batchExportPreparing;
-    });
-
     try {
       if (!await _exportService.chooseLinuxExportDirectory()) {
         if (!mounted) return;
         setState(() {
           _cancelled = true;
-          _status = l10n.batchExportCancelled;
+          _status = (l10n) => l10n.batchExportCancelled;
         });
         return;
       }
@@ -105,7 +117,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
 
       if (presets.isEmpty) {
         setState(() {
-          _status = l10n.batchExportNoPresets;
+          _status = (l10n) => l10n.batchExportNoPresets;
         });
         return;
       }
@@ -151,7 +163,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
           if (!mounted) return;
           setState(() {
             _progress = p;
-            _status = status;
+            _status = (l10n) => batchExportStatus(status, l10n);
           });
         },
         onItemDone: (item) {
@@ -167,34 +179,42 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
       setState(() {
         _outDir = result.directory;
         _contactSheet = result.contactSheet;
-        final String completionStatus;
-        if (_cancelled) {
-          completionStatus = l10n.batchExportCancelled;
-        } else if (result.failedItems > 0) {
-          final exported = result.items.length;
-          completionStatus =
-              l10n.batchExportPartial(exported, exported + result.failedItems);
-        } else {
-          completionStatus = l10n.batchExportDone;
-        }
+        final exported = result.items.length;
+        final failed = result.failedItems;
         final failures = result.galleryCopyFailures;
-        _status = failures > 0
-            ? '$completionStatus. ${l10n.batchExportGalleryCopyFailed(failures)}'
-            : completionStatus;
+        final cancelled = _cancelled;
+        _status = (l10n) {
+          final status = cancelled
+              ? l10n.batchExportCancelled
+              : failed > 0
+              ? l10n.batchExportPartial(exported, exported + failed)
+              : l10n.batchExportDone;
+          return failures > 0
+              ? l10n.batchGalleryStatus(
+                  status,
+                  l10n.batchExportGalleryCopyFailed(failures),
+                )
+              : status;
+        };
         _progress = 1.0;
       });
     } on ExportCancelledException {
       if (!mounted) return;
       setState(() {
         _cancelled = true;
-        _status = l10n.batchExportCancelled;
+        _status = (l10n) => l10n.batchExportCancelled;
       });
     } catch (e) {
       if (!mounted) return;
       setState(() {
-        _error = e;
+        _error = switch (e) {
+          FileSystemException() => _BatchFailure.storage,
+          ExportBusyException() => _BatchFailure.busy,
+          UnsupportedError() => _BatchFailure.unsupported,
+          _ => _BatchFailure.export,
+        };
         // Left as-is this still read "Preparing…" under "Export failed".
-        _status = '';
+        _status = null;
       });
     } finally {
       // Number Walls certifies presets and restores its grid asynchronously.
@@ -207,11 +227,11 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
           transparentBackground: initialTransparent,
           animateModule: false,
         );
-      } catch (e) {
+      } catch (_) {
         if (mounted) {
           setState(() {
-            _error = e;
-            _status = '';
+            _error = _BatchFailure.restore;
+            _status = null;
           });
         }
       } finally {
@@ -221,7 +241,6 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
   }
 
   void _cancelOrClose() {
-    final l10n = AppLocalizations.of(context)!;
     if (!_running) {
       Navigator.of(context).pop();
       return;
@@ -229,7 +248,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
 
     setState(() {
       _cancelled = true;
-      _status = l10n.batchExportCancelling;
+      _status = (l10n) => l10n.batchExportCancelling;
     });
     _service.cancelActiveExport();
   }
@@ -275,7 +294,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              _status,
+                              _status?.call(l10n) ?? '',
                               style: AppTypography.bodyMedium.copyWith(
                                 color: AppColors.textSecondary,
                               ),
@@ -292,7 +311,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                         ),
                       ),
                       const SizedBox(height: AppSpacing.lg),
-                      if (_error != null)
+                      if (_error case final failure?)
                         Padding(
                           padding: const EdgeInsets.all(AppSpacing.lg),
                           child: Container(
@@ -311,9 +330,16 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                 const SizedBox(width: AppSpacing.md),
                                 Expanded(
                                   child: Text(
-                                    l10n.exportFailed(_error.toString()),
-                                    maxLines: 3,
-                                    overflow: TextOverflow.ellipsis,
+                                    l10n.exportFailed(switch (failure) {
+                                      _BatchFailure.unsupported =>
+                                        l10n.failureUnsupported,
+                                      _BatchFailure.storage =>
+                                        l10n.failureStorage,
+                                      _BatchFailure.busy => l10n.failureBusy,
+                                      _BatchFailure.export => l10n.failureRetry,
+                                      _BatchFailure.restore =>
+                                        l10n.batchRestoreFailed,
+                                    }),
                                     style: AppTypography.bodySmall
                                         .copyWith(color: AppColors.error),
                                   ),
@@ -374,7 +400,9 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                '${l10n.batchExportSavedTo} ${isolateLtr(context, _outDir!.path)}',
+                                l10n.batchExportLocation(
+                                  isolateLtr(context, _outDir!.path),
+                                ),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTypography.bodySmall
@@ -385,7 +413,9 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                   padding:
                                       const EdgeInsets.only(top: AppSpacing.xs),
                                   child: Text(
-                                    '${l10n.batchExportContactSheet}: ${isolateLtr(context, _contactSheet!.path)}',
+                                    l10n.batchSheetLocation(
+                                      isolateLtr(context, _contactSheet!.path),
+                                    ),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: AppTypography.bodySmall.copyWith(

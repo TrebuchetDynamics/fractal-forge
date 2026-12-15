@@ -149,7 +149,7 @@ class ShareSheet extends StatefulWidget {
 class _ShareSheetState extends State<ShareSheet> {
   bool _showFullLink = false;
   bool _busy = false;
-  String? _failure;
+  bool? _failedCopy;
 
   Future<void> _send({required bool copy}) async {
     if (_busy) return;
@@ -162,7 +162,7 @@ class _ShareSheetState extends State<ShareSheet> {
     HapticService.medium();
     setState(() {
       _busy = true;
-      _failure = null;
+      _failedCopy = null;
     });
     try {
       if (copy) {
@@ -179,13 +179,10 @@ class _ShareSheetState extends State<ShareSheet> {
         messenger.showSnackBar(
             appFeedbackSnackBar(message: l10n.linkCopied, success: true));
       }
-    } catch (error) {
+    } catch (_) {
       if (!mounted || route?.isCurrent == false) return;
       setState(() {
-        _failure = l10n.shareViewLinkFailed(
-          copy ? l10n.shareViewLinkCopy : l10n.shareViewLinkShare,
-          error.toString(),
-        );
+        _failedCopy = copy;
       });
     } finally {
       if (mounted) setState(() => _busy = false);
@@ -257,7 +254,7 @@ class _ShareSheetState extends State<ShareSheet> {
                   textDirection: TextDirection.ltr,
                   style: theme.textTheme.bodyMedium),
             ),
-          if (_failure != null) ...[
+          if (_failedCopy case final copy?) ...[
             const SizedBox(height: AppSpacing.md),
             Semantics(
               key: const ValueKey('shareLinkActionError'),
@@ -267,7 +264,12 @@ class _ShareSheetState extends State<ShareSheet> {
                 borderRadius: BorderRadius.circular(12),
                 child: Padding(
                   padding: const EdgeInsets.all(12),
-                  child: Text(_failure!,
+                  child: Text(
+                      l10n.shareViewLinkFailed(
+                          copy
+                              ? l10n.shareViewLinkCopy
+                              : l10n.shareViewLinkShare,
+                          l10n.failureRetry),
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: theme.colorScheme.onErrorContainer,
                       )),

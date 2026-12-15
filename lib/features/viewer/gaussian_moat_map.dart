@@ -266,7 +266,7 @@ class _GaussianMoatMapState extends State<GaussianMoatMap>
           _stopGrowth();
           _domainSheet();
         }),
-        _button('Quaternion slice', () {
+        _button(l10n.gaussianQuaternionSlice, () {
           _stopGrowth();
           setState(() => _showQuaternionSlice = true);
         }),
@@ -312,7 +312,7 @@ class _GaussianMoatMapState extends State<GaussianMoatMap>
                     });
                   }
                 : null),
-        Text('${l10n.gaussianStepLimit}: $_maxSquaredStep'),
+        Text(l10n.gaussianStepValue(_maxSquaredStep)),
         Slider(
           key: const Key('gaussianGrowthScrubber'),
           value: _previewSquaredStep.toDouble(),

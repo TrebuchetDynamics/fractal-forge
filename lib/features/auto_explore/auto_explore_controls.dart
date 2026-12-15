@@ -7,7 +7,7 @@ import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore_control_status.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore_service.dart';
-import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 
 /// Compact play/pause button shown in the viewer FAB stack.
@@ -32,7 +32,7 @@ class AutoExploreButton extends StatelessWidget {
       isPaused: service.isPaused,
       pausedByUserCorrection: service.pausedByUserCorrection,
     );
-    final l10n = AppLocalizations.of(context);
+    final l10n = messagesOf(context);
     return Stack(
       clipBehavior: Clip.none,
       children: [
@@ -41,10 +41,9 @@ class AutoExploreButton extends StatelessWidget {
               ? Icons.pause_rounded
               : Icons.explore_rounded,
           tooltip: status.tooltip(
-            startLabel: l10n?.tooltipStartExplore ?? 'Start auto-explore',
-            pauseLabel: l10n?.tooltipPauseExplore ?? 'Pause auto-explore',
-            yieldedLabel:
-                l10n?.autoExplorePausedUserCorrection ?? 'Auto-pilot paused',
+            startLabel: l10n.tooltipStartExplore,
+            pauseLabel: l10n.tooltipPauseExplore,
+            yieldedLabel: l10n.autoExplorePausedUserCorrection,
           ),
           selected: status.isMotionActive,
           onPressed: () => _runPrimaryAction(status.primaryAction, service),
@@ -96,7 +95,7 @@ class AutoExploreSettingsSheet extends StatelessWidget {
       isPaused: svc.isPaused,
       pausedByUserCorrection: svc.pausedByUserCorrection,
     );
-    final l10n = AppLocalizations.of(context);
+    final l10n = messagesOf(context);
 
     final primaryAction = ElevatedButton.icon(
       onPressed: () => _runPrimaryAction(status.primaryAction, svc),
@@ -105,46 +104,43 @@ class AutoExploreSettingsSheet extends StatelessWidget {
           : Icons.play_arrow_rounded),
       label: Text(
         status.primaryActionLabel(
-          startLabel: l10n?.actionPlay ?? 'Play',
-          pauseLabel: l10n?.actionPause ?? 'Pause',
-          resumeLabel: l10n?.actionResume ?? 'Resume',
+          startLabel: l10n.actionPlay,
+          pauseLabel: l10n.actionPause,
+          resumeLabel: l10n.actionResume,
         ),
       ),
     );
     final stopAction = OutlinedButton.icon(
       onPressed: svc.stop,
       icon: const Icon(Icons.stop_rounded),
-      label: Text(l10n?.actionStop ?? 'Stop'),
+      label: Text(l10n.actionStop),
     );
 
     return AppOptionsSheet(
       maxHeightFactor: 0.82,
       icon: Icons.explore_rounded,
-      title: l10n?.autoExploreTitle ?? 'Auto-Explore',
-      subtitle: l10n?.autoExploreSubtitle ??
-          'Automatically discover interesting areas',
+      title: l10n.autoExploreTitle,
+      subtitle: l10n.autoExploreSubtitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           if (status.showsYieldBadge) ...[
             _AutoExploreInfoCard(
               icon: Icons.pause_circle_outline_rounded,
-              text: l10n?.autoExplorePausedUserCorrection ??
-                  'Auto-pilot paused while you adjust the view.',
+              text: l10n.autoExplorePausedUserCorrection,
               emphasized: true,
             ),
             const SizedBox(height: AppSpacing.sm),
           ],
           _AutoExploreInfoCard(
             icon: Icons.zoom_in_map_rounded,
-            text: l10n?.autoExploreZoomOnlyDescription ??
-                'Auto Explore pans toward detail in 2D fractals. In 3D, it only zooms.',
+            text: l10n.autoExploreZoomOnlyDescription,
           ),
           const SizedBox(height: AppSpacing.lg),
           LayoutBuilder(
             builder: (context, constraints) {
               final label = Text(
-                l10n?.speedLabel ?? 'Speed',
+                l10n.speedLabel,
                 style: AppTypography.labelLarge,
               );
               final value = Container(
@@ -191,24 +187,21 @@ class AutoExploreSettingsSheet extends StatelessWidget {
           if (svc.supportsMiniCopy)
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
-              title:
-                  Text(l10n?.autoExploreMiniCopyTitle ?? 'Dive to a mini copy'),
+              title: Text(l10n.autoExploreMiniCopyTitle),
               value: settings.autoExploreMiniCopy,
               onChanged: settings.setAutoExploreMiniCopy,
             ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            title: Text(
-                l10n?.autoExploreContinueTitle ?? 'Continue to next fractal'),
-            subtitle: Text(l10n?.autoExploreContinueSubtitle ??
-                'Explore a random fractal after each dive.'),
+            title: Text(l10n.autoExploreContinueTitle),
+            subtitle: Text(l10n.autoExploreContinueSubtitle),
             value: settings.autoExploreContinueToNext,
             onChanged: settings.setAutoExploreContinueToNext,
           ),
           if (settings.autoExploreContinueToNext)
             DropdownButtonFormField<int>(
               decoration: InputDecoration(
-                labelText: l10n?.autoExploreTourLength ?? 'Tour length',
+                labelText: l10n.autoExploreTourLength,
               ),
               initialValue: settings.autoExploreTourLength,
               isExpanded: true,
@@ -219,7 +212,7 @@ class AutoExploreSettingsSheet extends StatelessWidget {
                     value: length,
                     child: Text(
                         length == RendererSettingsService.endlessAutoExploreTour
-                            ? l10n?.autoExploreEndlessTour ?? 'Endless'
+                            ? l10n.autoExploreEndlessTour
                             : '$length'),
                   ),
               ],

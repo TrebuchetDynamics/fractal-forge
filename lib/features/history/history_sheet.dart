@@ -689,8 +689,10 @@ class _HistoryEntryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final timeFormat = DateFormat.Hm();
-    final dateFormat = DateFormat.MMMd();
+    final timeFormat =
+        DateFormat.Hm(Localizations.localeOf(context).languageCode);
+    final dateFormat =
+        DateFormat.MMMd(Localizations.localeOf(context).languageCode);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -831,7 +833,8 @@ class _FavoriteEntryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateFormat = DateFormat.yMMMd();
+    final dateFormat =
+        DateFormat.yMMMd(Localizations.localeOf(context).languageCode);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),

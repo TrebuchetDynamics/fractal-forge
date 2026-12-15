@@ -34,7 +34,7 @@ test('production web quaternion companion opens, rotates, and captures a PNG', a
   // Semantic controls bind the exported bytes to actual list/Step state, not
   // merely to a changed screenshot after an unverified canvas-coordinate tap.
   await page.evaluate(() => document.querySelector('flt-semantics-placeholder')?.click());
-  const walk = page.locator('flt-semantics').getByText(/^Walk: \d+ steps/);
+  const walk = page.locator('flt-semantics').getByText(/^Walk: \d+ steps? ·/);
   const selectedState = page.locator('flt-semantics').getByText(/^Selected \(/);
   await expect(walk).toContainText('Walk: 0 steps');
   await expect(walk).toContainText('component 3 · fixed d=0 only');
@@ -82,7 +82,7 @@ test('production web quaternion companion opens, rotates, and captures a PNG', a
   await page.getByText('(-6, -5, -6, 0) · N=97', { exact: true }).click();
   await expect(selectedState).toHaveText('Selected (-6, -5, -6, 0) · norm 97');
   await page.getByRole('button', { name: 'Step', exact: true }).click();
-  await expect(walk).toContainText('Walk: 1 steps');
+  await expect(walk).toContainText('Walk: 1 step ·');
   await page.getByRole('button', { name: '3D view', exact: true }).click();
   const afterState = { walk: await walk.textContent(), selected: await selectedState.textContent() };
   const selected = await page.screenshot();

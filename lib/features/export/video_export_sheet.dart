@@ -42,7 +42,7 @@ class VideoExportSheet extends StatelessWidget {
     return AppSheetScaffold(
       maxHeightFactor: 0.85,
       icon: Icons.movie_creation_outlined,
-      title: legacyExport == null ? l10n.videoExportTitle : 'Export Video',
+      title: l10n.videoExportTitle,
       onClose: () => Navigator.of(context).pop(),
       bodyPadding: const EdgeInsets.all(AppSpacing.xl),
       body: Column(
@@ -53,7 +53,7 @@ class VideoExportSheet extends StatelessWidget {
             legacyExport == null
                 ? l10n.looperGifSummary(
                     l10n.looperSeconds(initialOptions.duration.inSeconds))
-                : 'Video export UI is scaffolded. Tap Export to run with default options.',
+                : l10n.exportVideoDefaults,
             style:
                 AppTypography.bodyMedium.copyWith(color: AppColors.textMuted),
           ),

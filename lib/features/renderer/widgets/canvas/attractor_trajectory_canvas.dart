@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/attractor_trajectory.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/fractal_canvas.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 
 final AttractorTrajectoryCache _trajectoryCache = AttractorTrajectoryCache();
 
@@ -112,7 +113,7 @@ class _AttractorTrajectoryCanvasState extends State<AttractorTrajectoryCanvas> {
     if (_error != null) {
       return Center(
         child: Text(
-          'Trajectory rendering failed: $_error',
+          messagesOf(context).trajectoryRenderFailed,
           key: const Key('attractorTrajectoryError'),
           textAlign: TextAlign.center,
         ),

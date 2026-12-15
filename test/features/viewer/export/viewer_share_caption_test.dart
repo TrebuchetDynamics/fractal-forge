@@ -2,9 +2,12 @@ import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/viewer/export/viewer_export_session.dart';
+import 'dart:ui' show Locale;
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  final en = lookupAppLocalizations(const Locale('en'));
   test('compact and readable viewer links carry fluid mode and strength', () {
     final controller = FractalController(ModuleRegistry())
       ..setFluidModeEnabled(true)
@@ -43,7 +46,8 @@ void main() {
   });
 
   test('share caption carries brand handle, hashtag, and fractal name', () {
-    final caption = ViewerShareCaption.build(fractalName: 'Mandelbulb');
+    final caption =
+        ViewerShareCaption.build(l10n: en, fractalName: 'Mandelbulb');
 
     expect(caption, contains('Mandelbulb'));
     expect(caption, contains('@FractalForgeApp'));
@@ -54,6 +58,7 @@ void main() {
     const url =
         'https://fractal.trebuchetdynamics.com/?type=mandelbrot&zoom=10';
     final caption = ViewerShareCaption.build(
+      l10n: en,
       fractalName: 'Mandelbrot',
       shareUrl: url,
     );
@@ -63,7 +68,7 @@ void main() {
   });
 
   test('share caption omits the link line when no url is available', () {
-    final caption = ViewerShareCaption.build(fractalName: 'Julia');
+    final caption = ViewerShareCaption.build(l10n: en, fractalName: 'Julia');
 
     expect(caption, isNot(contains('https://')));
     // Still discoverable: handle + hashtag are always present.

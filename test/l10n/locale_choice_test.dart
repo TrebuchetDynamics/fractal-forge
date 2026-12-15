@@ -271,7 +271,8 @@ void main() {
         FlutterError.onError = previous;
       }
       expect(errors.single.exception, isA<TimeoutException>());
-      await tester.tap(find.text('Retry'));
+      expect(find.text('Error de inicio'), findsOneWidget);
+      await tester.tap(find.text('Reintentar'));
       await tester.pump();
       await tester.pump();
       expect(shellLocale(), english);

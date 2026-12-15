@@ -455,7 +455,7 @@ class _HomeScreenState extends State<HomeScreen>
                       backgroundColor:
                           AppColors.warning.withValues(alpha: 0.15),
                       content: Text(
-                        'SAFE MODE: Shader rendering disabled for device crash triage.',
+                        l10n.safeModeBanner,
                         style: Theme.of(context)
                             .textTheme
                             .bodyMedium

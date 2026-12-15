@@ -454,14 +454,25 @@ void main() {
     expect(stage['compiled_artifacts'], isEmpty);
   });
 
+  // The catalog additions still bind the original Canvas source. Only the
+  // user-message transition replaces it with the localized source on disk.
+  void expectLocalizedCanvasBinding(Map addition, String view) {
+    final messages = _orderedVisualStages
+        .singleWhere((s) => s['task'] == 'USER-MESSAGES-639');
+    final reference = messages['binding_maps']['reference'];
+    expect(addition['binding_maps']['reference']['after'][view],
+        reference['before'][view]);
+    expect(reference['after'][view],
+        sha256.convert(File(view).readAsBytesSync()).toString());
+  }
+
   test('Epicycles extends the catalog with a bound Canvas renderer', () {
     const view = 'lib/features/viewer/epicycles_view.dart';
     final stage =
         _orderedVisualStages.singleWhere((s) => s['task'] == epicyclesTask);
     expect(stage['kind'], 'catalog-addition');
     expect(stage['added_module_ids'], ['epicycles']);
-    expect(stage['binding_maps']['reference']['after'][view],
-        sha256.convert(File(view).readAsBytesSync()).toString());
+    expectLocalizedCanvasBinding(stage, view);
     expect(stage['compiled_artifacts'], isEmpty);
   });
 
@@ -474,8 +485,7 @@ void main() {
     expect(additions[additions.indexOf(stage) - 1]['task'], epicyclesTask);
     expect(stage['kind'], 'catalog-addition');
     expect(stage['added_module_ids'], ['tesseract']);
-    expect(stage['binding_maps']['reference']['after'][view],
-        sha256.convert(File(view).readAsBytesSync()).toString());
+    expectLocalizedCanvasBinding(stage, view);
     expect(stage['compiled_artifacts'], isEmpty);
   });
 

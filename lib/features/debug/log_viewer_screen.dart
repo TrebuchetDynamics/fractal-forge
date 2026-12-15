@@ -122,6 +122,7 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
 
   Future<void> _shareText(String content, String filename) async {
     try {
+      final l10n = AppLocalizations.of(context)!;
       const exportService = ExportService();
       if (!await exportService.chooseLinuxExportDirectory()) return;
       if (!mounted) return;
@@ -131,14 +132,13 @@ class _LogViewerScreenState extends State<LogViewerScreen> {
       );
       await const AppShareService().shareFile(
         file,
-        text: 'Flutter Fractal Forge diagnostic log',
+        text: l10n.shareDiagnosticLog,
       );
-    } catch (e) {
+    } catch (_) {
       if (!mounted) return;
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
-            content: Text(
-                AppLocalizations.of(context)!.logShareFailed(e.toString()))),
+        SnackBar(content: Text(l10n.logShareFailed(l10n.failureRetry))),
       );
     }
   }

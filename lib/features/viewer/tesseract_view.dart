@@ -99,7 +99,7 @@ class _TesseractViewState extends State<TesseractView> {
                         : l10n.tesseractWireframe,
                     value: sliceStatus == null
                         ? rotation
-                        : '$rotation $sliceStatus',
+                        : l10n.tesseractRotationAndSlice(rotation, sliceStatus),
                     child: CustomPaint(
                       painter: _TesseractPainter(projection, radius),
                     ),

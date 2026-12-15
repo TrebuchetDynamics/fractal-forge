@@ -277,7 +277,7 @@ class LooperSheet extends StatelessWidget {
                     child: Text(l10n.looperSuggestMiniCopy),
                   ),
                 ExcludeSemantics(
-                    child: Text('${l10n.looperCrossfade} · $crossfadeLabel')),
+                    child: Text(l10n.looperCrossfadeLabel(crossfadeLabel))),
                 MergeSemantics(
                   child: Semantics(
                     label: l10n.looperCrossfade,

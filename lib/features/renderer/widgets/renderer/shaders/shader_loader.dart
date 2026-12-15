@@ -25,9 +25,8 @@ mixin _ShaderLoaderMixin on State<FractalRenderer> {
   ui.FragmentShader? _cachedFragmentShader;
   String? _shaderAsset;
   bool _loading = false;
-  String? _shaderError;
+  ShaderErrorType? _shaderError;
   String? _shaderErrorDetails;
-  ShaderErrorType _shaderErrorType = ShaderErrorType.unknown;
   int _shaderRetryCount = 0;
   DateTime? _shaderLoadStartedAt;
   bool _firstFrameLogged = false;
@@ -78,7 +77,6 @@ mixin _ShaderLoaderMixin on State<FractalRenderer> {
     _shaderRetryCount = 0;
     _shaderError = null;
     _shaderErrorDetails = null;
-    _shaderErrorType = ShaderErrorType.unknown;
     _loading = false;
   }
 
@@ -206,9 +204,8 @@ mixin _ShaderLoaderMixin on State<FractalRenderer> {
         // Final failure
         if (mounted) {
           setState(() {
-            _shaderError = _shaderErrorPolicy.errorMessage(e, errorType);
+            _shaderError = errorType;
             _shaderErrorDetails = e.toString();
-            _shaderErrorType = errorType;
             _shaderRetryCount = attempt;
           });
         }

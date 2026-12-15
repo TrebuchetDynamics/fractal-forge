@@ -301,7 +301,8 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      final yieldedData = _semanticsDataForLabel(tester, 'Auto-pilot paused');
+      final yieldedData = _semanticsDataForLabel(
+          tester, 'Auto-pilot paused while you adjust the view.');
       final activeData = _semanticsDataForLabel(tester, 'Pause auto-explore');
 
       expect(yieldedData, hasLength(1));

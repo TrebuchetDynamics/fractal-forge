@@ -258,7 +258,11 @@ async function openSurface(page, row, c) {
       await page.mouse.move(canvasX + 40, 44, { steps: 8 });
       await page.mouse.up();
       await activateByKey(b('looperSetB'));
-      return surface('looperTitle', { marker: t(c.name('looperReadyStatus').replace('{count}', '2')),
+      // A and B render the two-keyframe plural, not the raw ICU template.
+      const ready = row.inputs.locale === 'es'
+        ? '2 fotogramas clave listos. Previsualiza el bucle o expórtalo.'
+        : '2 keyframes ready. Preview the loop or export it.';
+      return surface('looperTitle', { marker: t(ready),
         actions: [b('looperExportGif')], scrollActions: true, inlinePanel: true });
     }
     case 'fourier-settings':

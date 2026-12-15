@@ -91,12 +91,30 @@ class BatchExportPlan {
   }
 }
 
+/// Progress data, translated by the export dialog rather than the worker.
+sealed class BatchExportStatus {
+  const BatchExportStatus();
+}
+
+/// One-based position and preset for the current image.
+final class BatchExportingItem extends BatchExportStatus {
+  const BatchExportingItem(this.index, this.total, this.preset);
+  final int index;
+  final int total;
+  final FractalPreset preset;
+}
+
+/// The service has started assembling the thumbnail sheet.
+final class BatchBuildingSheet extends BatchExportStatus {
+  const BatchBuildingSheet();
+}
+
 /// Replayable final progress/status for a batch export run.
 ///
 /// Cancellation can occur after a subset of planned presets has been written.
 /// Keep that completion state explicit so partial runs are not reported as a
 /// successful 100% `Done` export.
-class BatchExportCompletion {
+class BatchExportCompletion extends BatchExportStatus {
   final int completedItems;
   final int plannedItems;
   final bool wasCancelled;
@@ -108,20 +126,14 @@ class BatchExportCompletion {
   })  : assert(completedItems >= 0),
         assert(plannedItems >= 0);
 
-  int get _boundedCompletedItems {
+  int get boundedCompletedItems {
     if (plannedItems <= 0) return 0;
     return completedItems.clamp(0, plannedItems).toInt();
   }
 
   double get progress {
     if (!wasCancelled || plannedItems <= 0) return 1.0;
-    return (_boundedCompletedItems / plannedItems).clamp(0.0, 1.0).toDouble();
-  }
-
-  String get status {
-    if (!wasCancelled) return 'Done';
-    if (plannedItems <= 0) return 'Cancelled';
-    return 'Cancelled after $_boundedCompletedItems/$plannedItems';
+    return (boundedCompletedItems / plannedItems).clamp(0.0, 1.0).toDouble();
   }
 }
 
@@ -263,7 +275,8 @@ class BatchExportService {
     required String moduleId,
     required String moduleDisplayName,
     required Map<String, Object> Function() currentParameters,
-    required void Function(double overallProgress, String status)? onProgress,
+    required void Function(double overallProgress, BatchExportStatus status)?
+        onProgress,
     required void Function(BatchExportItemResult item)? onItemDone,
     required bool Function() isCancelled,
   }) async {
@@ -291,7 +304,7 @@ class BatchExportService {
         final preset = entry.preset;
         onProgress?.call(
           entry.exportIndex / plan.total,
-          'Exporting ${entry.exportIndex + 1}/${plan.total}: ${preset.name}',
+          BatchExportingItem(entry.exportIndex + 1, plan.total, preset),
         );
 
         late final BatchExportItemResult item;
@@ -369,7 +382,7 @@ class BatchExportService {
         if (isCancelled() || token.isCancelled) {
           wasCancelled = true;
         } else {
-          onProgress?.call(0.95, 'Building contact sheet…');
+          onProgress?.call(0.95, const BatchBuildingSheet());
           final slug = slugify(moduleId, emptyFallback: 'untitled')!;
           final sheets = _contactSheetChunks(
             [for (final result in results) result.file.path],
@@ -426,7 +439,7 @@ class BatchExportService {
         plannedItems: plan.total,
         wasCancelled: wasCancelled,
       );
-      onProgress?.call(completion.progress, completion.status);
+      onProgress?.call(completion.progress, completion);
       return BatchExportResult(
         directory: directory,
         items: results,
