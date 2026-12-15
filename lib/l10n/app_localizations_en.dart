@@ -3122,6 +3122,456 @@ class AppLocalizationsEn extends AppLocalizations {
   String get palettePreviewUnavailable => 'Palette preview unavailable';
 
   @override
+  String get mathMilnorLimits =>
+      'Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus';
+
+  @override
+  String get mathTriangleUnion => 'Translated-triangle union';
+
+  @override
+  String get mathPerronLimits =>
+      'Finite approximation; not a zero-area set or continuous needle motion';
+
+  @override
+  String get mathImplicitSurface => '3D implicit surface';
+
+  @override
+  String get mathLevelSetIntersection => 'Conservative level-set intersection';
+
+  @override
+  String get mathSineSphereLimits =>
+      'Finite sine-warped sphere; not an SDF or an infinite fractal';
+
+  @override
+  String get mathDomainWarping => 'Inspired by Íñigo Quílez\'s domain warping';
+
+  @override
+  String get mathNumberWalls => 'Number Walls';
+
+  @override
+  String get mathFiniteField => 'Finite field';
+
+  @override
+  String get mathDiscreteField => 'Discrete field';
+
+  @override
+  String get mathToeplitzDeterminants => 'Exact Toeplitz determinants';
+
+  @override
+  String get mathWallSimilarity =>
+      'Self-similarity depends on sequence and modulus';
+
+  @override
+  String get mathWallVariants => 'Sequence variants of one number wall';
+
+  @override
+  String get mathComplexDynamics => 'Complex dynamics';
+
+  @override
+  String get mathRootFinding => 'Root finding';
+
+  @override
+  String get mathGeometricConstructions => 'IFS and geometric constructions';
+
+  @override
+  String get mathMapsAndFlows => 'Maps, flows and attractors';
+
+  @override
+  String get mathTilings => 'Tilings, substitutions and L-systems';
+
+  @override
+  String get mathAutomata => 'Cellular automata and growth';
+
+  @override
+  String get mathScientificFields =>
+      'Fields, spectra and scientific visualization';
+
+  @override
+  String get mathArtisticSystems => 'Procedural and artistic systems';
+
+  @override
+  String get mathUnclassified => 'Unclassified';
+
+  @override
+  String get mathReviewedRecurrence => 'Source-reviewed recurrence';
+
+  @override
+  String get mathNamedConfiguration => 'Named configuration';
+
+  @override
+  String get mathUnverifiedIdentity => 'Unverified identity';
+
+  @override
+  String get mathFormulaNotReviewed => 'Formula not reviewed';
+
+  @override
+  String get mathInspiredTiling => 'Tiling-inspired visualization';
+
+  @override
+  String get mathInspiredPacking => 'Packing-inspired construction';
+
+  @override
+  String get mathParameters => 'Parameter configuration';
+
+  @override
+  String get mathExponentFamily => 'Exponent-family member';
+
+  @override
+  String get mathColoringVariant => 'Coloring variant';
+
+  @override
+  String get mathMeasurementVariant => 'Coloring/measurement variant';
+
+  @override
+  String get mathRelatedMethod => 'Related method';
+
+  @override
+  String get mathDifferentRecurrence => 'Different recurrence';
+
+  @override
+  String get mathParameterPlane => 'Parameter plane';
+
+  @override
+  String get mathDynamicalPlane => 'Dynamical plane';
+
+  @override
+  String get mathRootBasins => 'Root basins';
+
+  @override
+  String get mathEscapeView => 'Escape/boundedness view';
+
+  @override
+  String get mathSlice2d => '2D slice';
+
+  @override
+  String get mathVolume3d => '3D volume';
+
+  @override
+  String get mathComplex => 'Complex';
+
+  @override
+  String get mathReal => 'Real';
+
+  @override
+  String get mathQuaternion => 'Quaternion';
+
+  @override
+  String get mathBicomplex => 'Bicomplex';
+
+  @override
+  String get mathUnverified => 'Unverified';
+
+  @override
+  String get mathDiscrete => 'Discrete';
+
+  @override
+  String get mathView2d => '2D view';
+
+  @override
+  String get mathView3d => '3D view';
+
+  @override
+  String get mathReviewedConfiguration =>
+      'Source-reviewed recurrence; named starting configuration';
+
+  @override
+  String get mathNumericalRegularization =>
+      'Source-reviewed recurrence; numerical regularization may apply';
+
+  @override
+  String get mathConvergenceCaution =>
+      'Source-reviewed update; color does not prove convergence';
+
+  @override
+  String get mathUnboundUpdate =>
+      'Unverified effective update: relaxation uniform is not bound';
+
+  @override
+  String get mathTilingLimits =>
+      'Tiling-inspired; exact substitution tiling unverified';
+
+  @override
+  String get mathPackingLimits =>
+      'Packing-inspired; canonical tangency unverified';
+
+  @override
+  String get mathInspiredRule => 'Rule-inspired procedural visualization';
+
+  @override
+  String get mathRuleView => 'Procedural rule view';
+
+  @override
+  String get mathRuleVisualization => 'Procedural rule visualization';
+
+  @override
+  String get mathNearestRoot => 'Nearest-root basin coloring';
+
+  @override
+  String get mathInitialConditions =>
+      'Escape/boundedness of initial conditions, not orbit density';
+
+  @override
+  String get mathTimeSlice => '2D time-varying slice of 4D state';
+
+  @override
+  String get mathEscapeTime => 'Escape-time';
+
+  @override
+  String get mathOrbitTrap => 'Orbit-trap coloring';
+
+  @override
+  String get mathHouseholder => 'Householder correction';
+
+  @override
+  String get mathNoRelationship => 'No verified relationship';
+
+  @override
+  String get mathJuliaParameters =>
+      'Parameter configuration of quadratic Julia';
+
+  @override
+  String get mathExponentLimits =>
+      'Exponent-family member; not necessarily polynomial';
+
+  @override
+  String get mathPhoenixMemory =>
+      'Different recurrence: memory term, not Julia coloring';
+
+  @override
+  String get mathMandelbrotColoring =>
+      'Coloring/measurement variant of quadratic Mandelbrot';
+
+  @override
+  String get mathConjugatePower =>
+      'Different recurrence: conjugate before powering';
+
+  @override
+  String get mathAbsolutePower =>
+      'Different recurrence: componentwise absolute value before powering';
+
+  @override
+  String get mathProceduralRule =>
+      'Rule configuration; procedural visualization, not verified CA evolution';
+
+  @override
+  String get mathRootMethods => 'Related root-finding methods; not aliases';
+
+  @override
+  String get mathAperiodicTilings => 'Related aperiodic tilings; not aliases';
+
+  @override
+  String get mathInversiveConstructions =>
+      'Related inversive constructions, different dimension; slice/projection unverified';
+
+  @override
+  String get mathAlgebraDimension =>
+      'Underlying algebra differs from rendered dimension';
+
+  @override
+  String get mathDifferentAlgebra =>
+      'Related method in a different algebra; not a complex alias';
+
+  @override
+  String get mathUnverifiedFormula =>
+      'Unverified formula: this renderer has not been mathematically reviewed';
+
+  @override
+  String get mathPerformance => 'Performance Fractals';
+
+  @override
+  String get mathProjectionXZ => 'Finite 3D orbit projected to x-z';
+
+  @override
+  String get mathProjectionOblique =>
+      'Finite 3D orbit projected to an orthonormal oblique plane';
+
+  @override
+  String get mathFixedStep => 'Fixed-step RK4 trajectory';
+
+  @override
+  String get mathTrajectoryLimits =>
+      'Finite numerical approximation (seed, step size, burn-in and sample count are saved); legacy views retain the prior portrait';
+
+  @override
+  String get mathNumberTheory => 'Number Theory';
+
+  @override
+  String get mathDomainColoring => 'Domain colouring';
+
+  @override
+  String get mathBorwein =>
+      'Borwein accelerated eta series with functional equation';
+
+  @override
+  String get mathZetaLimits =>
+      'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
+
+  @override
+  String get mathSquareGrid => 'Square grid';
+
+  @override
+  String get mathAntWalk => 'Exact multicolour ant walk';
+
+  @override
+  String get mathAntLimits => 'Finite walk on a bounded grid';
+
+  @override
+  String get mathAntRules => 'Turn-rule variants of one ant';
+
+  @override
+  String get mathIntegers => 'Integers';
+
+  @override
+  String get mathSquareSpiral => 'Square spiral of integers';
+
+  @override
+  String get mathUlam => 'Ulam prime spiral';
+
+  @override
+  String get mathUlamLimits =>
+      'Prime distribution on a finite square spiral, not a self-similar fractal';
+
+  @override
+  String get mathArchimedeanSpiral => 'Archimedean spiral of integers';
+
+  @override
+  String get mathSacks => 'Sacks number spiral';
+
+  @override
+  String get mathSacksLimits =>
+      'Prime distribution on a finite spiral, not a self-similar fractal';
+
+  @override
+  String get mathNumberLine => 'Semicircles on the number line';
+
+  @override
+  String get mathRecaman => 'Arc diagram of OEIS A005132';
+
+  @override
+  String get mathRecamanLimits =>
+      'Finite integer-sequence diagram, not a self-similar fractal';
+
+  @override
+  String mathStartingName(String name) {
+    return 'Starting configuration: $name';
+  }
+
+  @override
+  String mathMilnorOrbit(String equation) {
+    return '$equation; finite orbit of 0 only';
+  }
+
+  @override
+  String mathZetaRule(String equation) {
+    return '$equation, reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.';
+  }
+
+  @override
+  String mathAntRule(String turn) {
+    return 'Turn by $turn, set colour to (k + 1) mod rule length, then move one cell';
+  }
+
+  @override
+  String mathUlamRule(String equation) {
+    return '$equation; k = 1 at the centre, then right, up, left, and down in expanding square rings. Primality is exact by trial division in rings 0–500.';
+  }
+
+  @override
+  String get mathSacksRule =>
+      'n at radius √n, angle 2π√n; squares on the positive x-axis';
+
+  @override
+  String get mathRecamanRule =>
+      'a(0) = 0; a(n) = a(n−1) − n if positive and unused, otherwise a(n−1) + n';
+
+  @override
+  String mathTrajectoryRule(
+    String equations,
+    String seed,
+    String step,
+    String burnIn,
+    String samples,
+    String projection,
+  ) {
+    return '$equations; finite RK4 approximation from $seed, dt=$step, burn-in=$burnIn, samples=$samples; projection=$projection; legacy saved views retain the initial-condition portrait';
+  }
+
+  @override
+  String mathFractionalPower(String equation, String initial) {
+    return '$equation; branch-selected real power (atan); $initial; radius floor 1e-8';
+  }
+
+  @override
+  String mathNegativeDegree(String equation, String initial) {
+    return '$equation; rational-map variant, not inverse iteration; $initial; radius floor 1e-8';
+  }
+
+  @override
+  String mathIntegerDegree(String equation, String initial) {
+    return '$equation; integer-degree polynomial; $initial; radius floor 1e-8';
+  }
+
+  @override
+  String mathQuadraticTricorn(String equation) {
+    return '$equation; quadratic Tricorn';
+  }
+
+  @override
+  String mathPowerMember(String equation) {
+    return '$equation; power-family member';
+  }
+
+  @override
+  String mathPowerBranch(String equation) {
+    return '$equation; power-family member; branch-selected real power';
+  }
+
+  @override
+  String mathTrapMode(String equation, String mode) {
+    return '$equation; orbit-trap mode $mode changes measurement/coloring, not recurrence';
+  }
+
+  @override
+  String mathSineClamp(String equation) {
+    return '$equation; transcendental components clamped to +/-20; safe log/division';
+  }
+
+  @override
+  String mathCosineClamp(String equation) {
+    return '$equation; input components clamped to +/-12; safe log/division';
+  }
+
+  @override
+  String mathLifeRule(String rule) {
+    return 'Life-like $rule; procedural rule visualization, not verified CA evolution';
+  }
+
+  @override
+  String mathNewtonRule(String equation) {
+    return '$equation; regularized division; color does not prove convergence';
+  }
+
+  @override
+  String mathUnboundFormula(String equation) {
+    return 'Unverified effective formula: shader $equation; relaxation uniform not bound';
+  }
+
+  @override
+  String mathRegularizedRule(String equation) {
+    return '$equation; regularized division';
+  }
+
+  @override
+  String mathHenonRule(String equations) {
+    return '$equations; initial state = 4*pixel; escape/boundedness view';
+  }
+
+  @override
+  String mathQuaternionRule(String equation, String initial) {
+    return '$equation; quaternion; $initial';
+  }
+
+  @override
   String get mathStartingConfiguration => 'Starting configuration';
 
   @override

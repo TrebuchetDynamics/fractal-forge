@@ -5420,12 +5420,12 @@ void main() {
           await tester.pumpAndSettle();
         }
 
-        await showViewer();
         final edit = find.byKey(const ValueKey('viewerControlsButton'));
+        await showViewer();
         final hint = find.text(
           'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.',
         );
-        await tester.tap(edit);
+        await tapVisibleAction(tester, 'viewerControlsButton');
         await tester.pumpAndSettle();
         expect(hint, findsOneWidget);
         expect(
@@ -5434,7 +5434,7 @@ void main() {
         );
         await tester.pump(const Duration(seconds: 6));
         expect(hint, findsNothing);
-        await tester.tap(edit);
+        await tapVisibleAction(tester, 'viewerControlsButton');
         await tester.pumpAndSettle();
         expect(hint, findsNothing);
 
@@ -5443,7 +5443,7 @@ void main() {
         rendererSettings = await RendererSettingsService.create();
         await showViewer();
         final before = controller.view;
-        await tester.tap(edit);
+        await tapVisibleAction(tester, 'viewerControlsButton');
         await tester.pumpAndSettle();
         expect(hint, findsNothing);
         expect((
