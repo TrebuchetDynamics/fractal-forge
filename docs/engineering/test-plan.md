@@ -190,7 +190,7 @@ Run from the repository root with the Flutter SDK and dependencies available:
 | Real GPU rendering | `flutter test integration_test/rendering/` on a supported desktop/device GPU | The selected rendering assertions and image checks pass on the named backend. Preserve screenshots/reports when the target test emits them. |
 | Full catalog visual audit | `python3 scripts/audit-linux-fractals.py` on Linux with its documented display/GPU setup | Audit report records each selected module's render result and visual metrics. A timeout or omitted module is incomplete evidence. |
 
-On pull requests, [`flutter.yml`](../../.github/workflows/flutter.yml) runs one Linux job named `check`. It uses the Flutter version in `fdroid/flutter.version`, runs `flutter pub get --enforce-lockfile` and `flutter analyze`, then tests added, renamed or modified `test/**/*_test.dart` files. When no test files changed, the job ends after analysis and file selection. A passing PR check does not cover unchanged tests.
+On pull requests, [`flutter.yml`](../../.github/workflows/flutter.yml) runs one Linux job named `check`. It uses the Flutter version in `fdroid/flutter.version`, runs `flutter pub get --enforce-lockfile` and `flutter analyze --no-pub`, then tests added, renamed or modified `test/**/*_test.dart` files. When no test files changed, the job ends after analysis and file selection. A passing PR check does not cover unchanged tests.
 
 On pushes to `main`, the workflow runs analysis and all Flutter tests in four parallel test jobs. [`tool/ci_test_shard.py`](../../tool/ci_test_shard.py) assigns whole test files to the jobs, because some files share state between their test cases, and balances the long migration files by their measured cost.
 

@@ -63,13 +63,13 @@ jobs:
         run: &install_flutter |
           version="$(cat fdroid/flutter.version)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          timeout 120 git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+          timeout 180 "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
       - name: Resolve dependencies from the lockfile
-        run: flutter pub get --enforce-lockfile
+        run: timeout 180 flutter pub get --enforce-lockfile
       - name: Analyze
-        run: flutter analyze
+        run: timeout 900 flutter analyze --no-pub
 
   test:
     if: github.event_name == 'push'
@@ -126,12 +126,7 @@ jobs:
       # The release-platform-lanes test reads .dart_tool/package_config.json.
       - name: Install the pinned Flutter SDK
         shell: bash
-        run: |
-          version="$(cat fdroid/flutter.version)"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          timeout 120 git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          timeout 180 "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+        run: *install_flutter
       - name: Resolve dependencies from the lockfile
         run: timeout 180 flutter pub get --enforce-lockfile
       - name: Install Python test dependencies
@@ -227,10 +222,10 @@ jobs:
         run: *install_flutter
       - name: Resolve dependencies from the lockfile
         if: github.event_name == 'pull_request'
-        run: flutter pub get --enforce-lockfile
+        run: timeout 180 flutter pub get --enforce-lockfile
       - name: Analyze
         if: github.event_name == 'pull_request'
-        run: flutter analyze
+        run: timeout 900 flutter analyze --no-pub
       - name: Run changed Flutter tests
         if: github.event_name == 'pull_request'
         shell: bash
@@ -240,12 +235,12 @@ jobs:
           # Compare the PR merge commit to its base. Treat renames as delete/add.
           export TMPDIR="$RUNNER_TEMP/private-tmp"
           mkdir -m 700 "$TMPDIR"
-          git diff --no-renames --name-only -z --diff-filter=AMT "$BASE" HEAD -- \
+          timeout 60 git diff --no-renames --name-only -z --diff-filter=AMT "$BASE" HEAD -- \
             'test/*_test.dart' > "$TMPDIR/changed-tests"
           mapfile -d '' -t files < "$TMPDIR/changed-tests"
           echo "Changed Flutter test files: ${#files[@]}"
           if (( ${#files[@]} )); then
-            flutter test --no-pub --concurrency=4 "${files[@]}"
+            timeout 6600 flutter test --no-pub --concurrency=4 "${files[@]}"
           fi
       - name: Require analysis and all selected tests
         if: github.event_name == 'push'
