@@ -1,57 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
-import 'package:vector_math/vector_math_64.dart';
-import 'attractor_trajectory_settings.dart';
 import 'fractal_view_state.dart';
-
-FractalViewState _snapshotPresetView(FractalViewState view) {
-  return FractalViewState(
-    pan: view.pan,
-    zoom: view.zoom,
-    rotation: view.rotation,
-    trajectory: view.trajectory,
-    deepAnchor: view.deepAnchor,
-  );
-}
-
-Map<String, Object> _snapshotPresetParams(Map<String, Object> params) {
-  return Map<String, Object>.unmodifiable({
-    for (final entry in params.entries)
-      entry.key: _snapshotPresetParamValue(entry.value),
-  });
-}
-
-Map<String, Object> _decodePresetParams(Map params) {
-  final decoded = <String, Object>{};
-  for (final entry in params.entries) {
-    final key = entry.key;
-    final value = entry.value;
-    if (key == null || value == null) continue;
-    decoded[key.toString()] = _snapshotPresetParamValue(value as Object);
-  }
-  return Map<String, Object>.unmodifiable(decoded);
-}
-
-Object _snapshotPresetParamValue(Object value) {
-  if (value is List) {
-    return List<Object?>.unmodifiable([
-      for (final item in value)
-        item is Object ? _snapshotPresetParamValue(item) : item,
-    ]);
-  }
-
-  if (value is Map) {
-    return Map<String, Object?>.unmodifiable({
-      for (final entry in value.entries)
-        entry.key.toString(): entry.value is Object
-            ? _snapshotPresetParamValue(entry.value as Object)
-            : entry.value,
-    });
-  }
-
-  return value;
-}
+import 'saved_view.dart';
 
 /// A saved configuration of fractal parameters and view state.
 ///
@@ -142,8 +93,8 @@ class FractalPreset {
     required this.createdAt,
     this.isBuiltIn = false,
     this.thumbnailPath,
-  })  : params = _snapshotPresetParams(params),
-        view = _snapshotPresetView(view);
+  })  : params = snapshotSavedParams(params),
+        view = view.copyWith();
 
   /// Creates a copy of this preset with the given fields replaced.
   ///
@@ -182,29 +133,12 @@ class FractalPreset {
   ///
   /// Used for persistent storage in SharedPreferences.
   Map<String, Object?> toJson() {
-    final center = view.deepAnchor == null ? null : view.effectiveCenter(0);
-    final pan = view.pan;
-    final (panX, panY) = center?.toDouble() ?? (pan.x, pan.y);
     return {
       'id': id,
       'moduleId': moduleId,
       'name': name,
       'params': params,
-      'view': {
-        'panX': panX,
-        'panY': panY,
-        'zoom': view.zoom,
-        if (center?.toDecimalStrings(preserveDouble: true)
-            case (final deepX, final deepY)) ...{
-          'deepX': deepX,
-          'deepY': deepY,
-        },
-        'rotX': view.rotation.x,
-        'rotY': view.rotation.y,
-        'rotZ': view.rotation.z,
-        if (view.trajectory case final trajectory?)
-          'trajectory': trajectory.toJson(),
-      },
+      'view': encodeSavedView(view),
       'createdAt': createdAt.toIso8601String(),
       'isBuiltIn': isBuiltIn,
       'thumbnailPath': thumbnailPath,
@@ -221,22 +155,8 @@ class FractalPreset {
       id: json['id'] as String,
       moduleId: moduleId,
       name: json['name'] as String,
-      params: _decodePresetParams(json['params'] as Map),
-      view: restoreSavedView(
-        moduleId: moduleId,
-        panX: (view['panX'] as num? ?? 0).toDouble(),
-        panY: (view['panY'] as num? ?? 0).toDouble(),
-        zoom: (view['zoom'] as num? ?? 1).toDouble(),
-        deepX: view['deepX'],
-        deepY: view['deepY'],
-      ).copyWith(
-        rotation: Vector3(
-          (view['rotX'] as num? ?? 0).toDouble(),
-          (view['rotY'] as num? ?? 0).toDouble(),
-          (view['rotZ'] as num? ?? 0).toDouble(),
-        ),
-        trajectory: decodeOrbitTrajectorySettings(view['trajectory']),
-      ),
+      params: normalizeSavedParams(json['params'] as Map),
+      view: decodeSavedView(moduleId, view),
       createdAt: DateTime.tryParse(json['createdAt'] as String? ?? '') ??
           DateTime.now(),
       isBuiltIn: json['isBuiltIn'] as bool? ?? false,
