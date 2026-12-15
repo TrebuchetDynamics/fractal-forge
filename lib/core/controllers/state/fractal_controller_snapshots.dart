@@ -22,6 +22,7 @@ FractalViewState snapshotFractalControllerView(FractalViewState view) {
   return FractalViewState(
     pan: Vector2.copy(view.pan),
     zoom: view.zoom,
+    deepAnchor: view.deepAnchor,
     rotation: Vector3.copy(view.rotation),
     trajectory: view.trajectory,
   );

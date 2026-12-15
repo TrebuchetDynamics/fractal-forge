@@ -52,7 +52,7 @@ way: `math/` ← `formulas/` ← `pipeline/` ← the root widget.
 ### Gesture System
 
 - Single-finger drag: pan (2D) or rotate (3D)
-- Pinch-to-zoom: smooth zoom with momentum
+- Pinch-to-zoom: clamp before focal pan. A healthy GPU supports Mandelbrot, Julia and quadratic Burning Ship through 1e30; otherwise the limit is 1e12. Above 1e12, pan is local to the deep anchor.
 - Two-finger rotation: Z-axis rotation (3D)
 - Double-tap: reset view
 

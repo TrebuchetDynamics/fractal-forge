@@ -73,6 +73,7 @@ class FractalReportService {
     DateTime? now,
   }) {
     final createdAt = (now ?? DateTime.now()).toUtc();
+    final center = view.centerAsDouble;
     final payload = {
       'createdAt': createdAt.toIso8601String(),
       'moduleId': moduleId,
@@ -83,8 +84,8 @@ class FractalReportService {
       'params': params,
       'view': {
         'zoom': view.zoom,
-        'x': view.pan.x,
-        'y': view.pan.y,
+        'x': center.x,
+        'y': center.y,
         'rotX': view.rotation.x,
         'rotY': view.rotation.y,
         'rotZ': view.rotation.z,

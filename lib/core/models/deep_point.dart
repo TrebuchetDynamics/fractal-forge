@@ -62,6 +62,14 @@ final class DeepPoint {
     return DeepPoint._(x, y, offset.bits);
   }
 
+  /// Bounds both coordinates without rounding the in-range axis to binary64.
+  DeepPoint clampMagnitude(int limit) {
+    final bound = BigInt.from(limit) << bits;
+    final x = mx.abs() <= bound ? mx : (mx.isNegative ? -bound : bound);
+    final y = my.abs() <= bound ? my : (my.isNegative ? -bound : bound);
+    return x == mx && y == my ? this : DeepPoint._(x, y, bits);
+  }
+
   /// Returns the nearest binary64 coordinates, rounding ties to even.
   (double, double) toDouble() => (_double(mx), _double(my));
 

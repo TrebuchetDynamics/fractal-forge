@@ -91,10 +91,10 @@ Size: 55.7 MB
 | GPU renderer (escape-time) | ✅ Shipped | 196 shaders pass audit (196/196 PASS, edge 0.01–0.99) | P0 |
 | CPU fallback auto-switch | ✅ Shipped | GPU health fallback triggers after 2 invalid frames; deep-zoom CPU Precision is routed by `PrecisionLadderPolicy` | P0 |
 | Smooth escape-time coloring | ✅ Shipped | `float(it) - log2(log2(...))` on 10 core shaders | P0 |
-| Perturbation theory (Mandelbrot) | ✅ Shipped | double-double CPU ref orbit + delta GPU shader, ~1e30 range | P1 |
-| Perturbation (all escape-time) | ⚠️ Planned | Julia, Burning Ship, Celtic, Buffalo, Tricorn, Phoenix, Multibrot 3/4/5 | P1 |
+| Perturbation (Mandelbrot, Julia, quadratic Burning Ship) | ✅ Shipped | Anchored reference orbit + GPU deltas through 1e30 on a healthy GPU | P1 |
+| Perturbation (all escape-time) | ⚠️ Planned | Deep navigation beyond 1e12 for other escape-time modules | P1 |
 | Pan gesture | ✅ Shipped | Rubber-banding at ±3.0; no lag; momentum on release | P0 |
-| Pinch-to-zoom | ✅ Shipped | Anchored to midpoint; momentum; clamped [1e-10, 1e10] | P0 |
+| Pinch-to-zoom | ✅ Shipped | Anchored to midpoint; momentum; module-specific floor, ceiling 1e12 or 1e30 as above | P0 |
 | Double-tap zoom | ✅ Shipped | 2× zoom anchored to tap coordinate | P0 |
 | Two-finger tilt | ✅ Shipped | ±67.5° clamp; tested in gesture suite | P1 |
 | Two-finger rotation | ✅ Shipped | 0.12 rad threshold; lock-out during zoom/pan | P1 |
@@ -223,8 +223,8 @@ scripts/headless-emulator-test.sh flutter test integration_test/screenshots/full
 
 ### 5.4 Deep Zoom Behavior
 - **Policy:** `PrecisionLadderPolicy`
-  - Mandelbrot: double-float GPU preview handles up to 1e12, then CPU Precision when native CPU support is available
-  - Perturbation-enabled (julia, burning_ship, celtic, buffalo, tricorn, phoenix): GPU preview handles up to 1e30
+  - Mandelbrot, Julia and Burning Ship (power 2): anchored GPU perturbation above 1e12 through 1e30.
+  - All other modules and CPU-only or failed GPU backends: navigation stops at 1e12. On fallback the centre is rounded to the nearest double.
   - Unknown/default: GPU stays approximate; synthetic CPU previews are not labeled CPU Precision
   - Hysteresis: 2 consecutive CPU-eligible samples before CPU Precision activation
 - **Test coverage:** `precision_ladder_policy_test.dart`, `deep_zoom_precision_policy_test.dart`, and `deep_zoom_quality_test.dart` cover threshold/status routing

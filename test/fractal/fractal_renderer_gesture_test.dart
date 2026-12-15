@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/gestures.dart';
+import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
@@ -17,6 +18,7 @@ import 'package:vector_math/vector_math_64.dart' show Vector2, Vector3;
 void main() {
   Widget buildTestWidget(
     FractalController controller, {
+    Locale? locale,
     Size surfaceSize = const Size(300, 300),
     RendererSettingsService? settings,
     VoidCallback? onOpenControls,
@@ -33,10 +35,12 @@ void main() {
         if (settings != null) ChangeNotifierProvider.value(value: settings),
       ],
       child: MaterialApp(
+        locale: locale,
         localizationsDelegates: const [
           AppLocalizations.delegate,
           GlobalMaterialLocalizations.delegate,
           GlobalWidgetsLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
         ],
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -1516,6 +1520,102 @@ void main() {
       expect(ends, 1);
     });
   });
+
+  for (final pinch in [false, true]) {
+    testWidgets('deep ${pinch ? "pinch" : "wheel"} preserves the focal pixel', (
+      tester,
+    ) async {
+      final c = FractalController(ModuleRegistry());
+      addTearDown(c.dispose);
+      c.deepZoomBackend.value = true;
+      c.updatePan(Vector2(-0.75, 0.25));
+      c.updateZoom(1e25);
+      await tester.pumpWidget(buildTestWidget(c));
+      await tester.pumpAndSettle();
+      final renderer = find.byType(FractalRenderer);
+      final focal = tester.getCenter(renderer) + const Offset(100, 60);
+      final detector = tester
+          .widgetList<GestureDetector>(
+            find.descendant(
+              of: renderer,
+              matching: find.byType(GestureDetector),
+            ),
+          )
+          .firstWhere((widget) => widget.onScaleUpdate != null);
+      if (pinch) {
+        detector.onScaleStart!(
+          ScaleStartDetails(focalPoint: focal, pointerCount: 2),
+        );
+        detector.onScaleUpdate!(
+          ScaleUpdateDetails(focalPoint: focal, pointerCount: 2, scale: 2),
+        );
+      } else {
+        await tester.sendEventToBinding(
+          PointerScrollEvent(
+            position: focal,
+            scrollDelta: const Offset(0, -100),
+            kind: PointerDeviceKind.mouse,
+          ),
+        );
+      }
+      final view = c.view;
+      expect(view.zoom, greaterThan(1e25));
+      final delta = view.effectiveCenter(0).translate(0.75, -0.25).toDouble();
+      expect((100 / 1e25 - delta.$1 * 300) * view.zoom, closeTo(100, 1));
+      expect((60 / 1e25 - delta.$2 * 300) * view.zoom, closeTo(60, 1));
+      if (pinch) detector.onScaleEnd!(ScaleEndDetails());
+      await tester.pumpAndSettle();
+    });
+  }
+
+  for (final (language, message) in [
+    ('en', 'Deepest zoom for this fractal'),
+    ('es', 'Zoom máximo para este fractal'),
+  ]) {
+    testWidgets('limit appears and is announced once per pinch ($language)', (
+      tester,
+    ) async {
+      final c = FractalController(ModuleRegistry());
+      addTearDown(c.dispose);
+      c.deepZoomBackend.value = true;
+      c.updateZoom(1e30);
+      await tester.pumpWidget(buildTestWidget(c, locale: Locale(language)));
+      await tester.pumpAndSettle();
+      final sent = <Object?>[];
+      tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler(
+        SystemChannels.accessibility,
+        (event) async {
+          if (event is Map && event['type'] == 'announce') {
+            sent.add(event['data']['message']);
+          }
+          return null;
+        },
+      );
+      final renderer = find.byType(FractalRenderer);
+      final focal = tester.getCenter(renderer);
+      final detector = tester
+          .widgetList<GestureDetector>(
+            find.descendant(
+              of: renderer,
+              matching: find.byType(GestureDetector),
+            ),
+          )
+          .firstWhere((widget) => widget.onScaleUpdate != null);
+      detector.onScaleStart!(
+        ScaleStartDetails(focalPoint: focal, pointerCount: 2),
+      );
+      for (final scale in [1.5, 2.0, 2.1]) {
+        detector.onScaleUpdate!(
+          ScaleUpdateDetails(focalPoint: focal, pointerCount: 2, scale: scale),
+        );
+      }
+      await tester.pump();
+      expect(find.text(message), findsOneWidget);
+      expect(sent, [message]);
+      detector.onScaleEnd!(ScaleEndDetails());
+      await tester.pumpAndSettle();
+    });
+  }
 
   for (final startZoom in [1e12, 9.9e11]) {
     testWidgets('Off-centre wheel keeps its focal point from $startZoom',

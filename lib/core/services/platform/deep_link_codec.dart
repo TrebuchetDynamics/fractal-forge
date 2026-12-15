@@ -96,6 +96,7 @@ class DeepLinkData {
   DeepLinkData({
     required this.type,
     String? loopPayload,
+    int? deepBits,
     String? deepX,
     String? deepY,
     double? deepZoom,
@@ -130,6 +131,8 @@ class DeepLinkData {
           panX: x ?? 0.0,
           panY: y ?? 0.0,
           zoom: zoom ?? 1.0,
+          deepZoomBackend: null,
+          deepBits: deepBits,
           deepX: deepX,
           deepY: deepY,
           deepZoom: deepZoom,
@@ -302,6 +305,7 @@ class _DeepLinkQuery {
 
   static final recognizedNames = {
     'type',
+    'db',
     'dx',
     'dy',
     'dz',
@@ -730,6 +734,7 @@ class DeepLinkCodec {
     final deepZoom = double.tryParse(query['dz'] ?? '');
     return DeepLinkData(
       type: type,
+      deepBits: int.tryParse(query['db'] ?? ''),
       deepX: query['dx'],
       deepY: query['dy'],
       deepZoom: deepZoom != null &&
@@ -959,10 +964,12 @@ class DeepLinkCodec {
     var zoom = view.zoom;
     if (center != null) {
       final (x, y) = center.toDecimalStrings(preserveDouble: true);
+      if (view.isDeepZoom) queryParams['db'] = center.bits.toString();
       queryParams['dx'] = x;
       queryParams['dy'] = y;
       if (zoom.isFinite && zoom > _DeepLinkViewQueryBounds.maxAcceptedZoom) {
-        queryParams['dz'] = zoom.toString();
+        // URL sync may expose a literal '+' (decoded as a space on reload).
+        queryParams['dz'] = zoom.toString().replaceFirst('e+', 'e');
         zoom = _DeepLinkViewQueryBounds.maxAcceptedZoom;
       }
     }
@@ -1161,7 +1168,9 @@ class DeepLinkCodec {
     }
 
     final zoom = double.tryParse(query['zoom'] ?? '') ?? 1.0;
-    shorten('zoom', _stripDecimalZeros(zoom.toStringAsPrecision(7)));
+    if (!view.isDeepZoom) {
+      shorten('zoom', _stripDecimalZeros(zoom.toStringAsPrecision(7)));
+    }
     // 0.01 pixel on a 4096-pixel short edge, even at the requested zoom.
     final decimals = math.max(0, (math.log(zoom * 409600) / math.ln10).ceil());
     // Exact dx/dy/dz never go through compact rounding. For an anchored

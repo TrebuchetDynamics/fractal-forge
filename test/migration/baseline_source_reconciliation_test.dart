@@ -220,7 +220,11 @@ void main() {
           expect(terminalMaps[id]['after'][path],
               sha256.convert(File(path).readAsBytesSync()).toString());
         } else {
+          // Deep camera replay changes only the live legacy-controller adapter.
+          expect(path, 'lib/features/history/history_replay.dart');
           expect(record['after'][path],
+              'fd458a8d1e77c531a2709eb60c19f5296a87dd4c621ada1383b8a4e432e43a84');
+          expect(terminalMaps[id]['after'][path],
               sha256.convert(File(path).readAsBytesSync()).toString());
         }
       }

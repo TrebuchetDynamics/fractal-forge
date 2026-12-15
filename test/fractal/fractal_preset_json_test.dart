@@ -96,6 +96,29 @@ void main() {
     expect(FractalPreset.listToPrefs(presets), legacy);
   });
 
+  test(
+    'saved camera restores exact coordinates only on supported backends',
+    () {
+      const x = '-0.75000000000000000000000000000001';
+      FractalViewState restore(bool gpu) => restoreSavedView(
+        moduleId: 'mandelbrot',
+        panX: 0,
+        panY: 0,
+        zoom: 1e29,
+        deepX: x,
+        deepY: '0.25',
+        deepZoomBackend: gpu,
+      );
+      expect(
+        restore(true).deepAnchor,
+        DeepPoint.parse(x, '0.25', bits: DeepPoint.bitsForZoom(1e29)),
+      );
+      expect(restore(false).zoom, 1e12);
+      expect(restore(false).pan, Vector2(-0.75, 0.25));
+      expect(restore(false).deepAnchor, isNull);
+    },
+  );
+
   test('preset payload saves the exact effective deep centre', () {
     final anchor = DeepPoint.parse(
       '-1.7490251040983431437590214358213',
@@ -135,10 +158,10 @@ void main() {
       ),
       center,
     );
-    expect(restored.pan, Vector2(x, y));
+    expect(restored.centerAsDouble, Vector2(x, y));
     expect(restored.zoom, 1e29);
     expect(restored.rotation, view.rotation);
-    expect(restored.deepAnchor, isNull);
+    expect(restored.deepAnchor, center);
 
     final before = AppLogger.instance.length;
     savedView['deepX'] = false;

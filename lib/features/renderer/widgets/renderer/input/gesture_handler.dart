@@ -1,12 +1,27 @@
 part of '../fractal_renderer.dart';
 
+/// Non-modal feedback shared by keyboard and pointer zoom controls.
+void showZoomLimit(BuildContext context) {
+  // Renderers can also be embedded without viewer chrome.
+  final message = AppLocalizations.of(context)?.deepestZoom;
+  final messenger = ScaffoldMessenger.maybeOf(context);
+  if (message == null || messenger == null) return;
+  messenger
+    ..removeCurrentSnackBar()
+    ..showSnackBar(
+      SnackBar(content: Text(message), duration: const Duration(seconds: 2)),
+    );
+  AccessibilityService.announce(context, message);
+}
+
 /// Mixin that handles all gesture input for the fractal renderer.
 ///
 /// Provides pan, zoom, rotate, double-tap, two-finger-tap, fling, and
 /// context-menu gestures. Apply alongside `TickerProviderStateMixin`.
 mixin _GestureHandlerMixin on State<FractalRenderer> {
   // Gesture tuning constants
-  static const double _kMaxZoom = RendererGestureViewBounds.maxZoom;
+  bool _limitShown = false;
+  late FractalViewState _startView;
   static const double _kPanMin = RendererGestureViewBounds.minPan;
   static const double _kPanMax = RendererGestureViewBounds.maxPan;
   static const double _kRubberBandStrength =
@@ -31,8 +46,6 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
 
   // Gesture anchors so interactions feel 1:1 with fingers.
   double _dragSensitivity = RendererSettingsService.defaultDragSensitivity;
-  double _startZoom = 1.0;
-  Vector2 _startPan = Vector2.zero();
   Offset _startFocalPoint = Offset.zero;
   Offset _panStartFocalPoint = Offset.zero;
   Offset? _primaryPointerDownLocal;
@@ -163,7 +176,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     }
     if (_zoomVelocity == 0 ||
         targetZoom == FractalViewInputBounds.minZoomForModule(controller.module.id) ||
-        targetZoom == _kMaxZoom) {
+        targetZoom == controller.maxZoom) {
       _zoomMomentumController.stop();
       _zoomVelocity = 0;
       _completeGestureEndIfIdle();
@@ -316,8 +329,8 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     final settings = context.read<RendererSettingsService?>();
     _dragSensitivity = settings?.dragSensitivity ??
         RendererSettingsService.defaultDragSensitivity;
-    _startZoom = controller.view.zoom;
-    _startPan = controller.view.pan;
+    _limitShown = false;
+    _startView = controller.view;
     _startFocalPoint = localFocal;
     _panStartFocalPoint = details.pointerCount == 1
         ? (_primaryPointerDownLocal ?? localFocal)
@@ -358,7 +371,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
       });
     } else {
       AppLogger.instance.debug('gesture', 'zoom_start', data: {
-        'scale': _startZoom.toStringAsExponential(3),
+        'scale': _startView.zoom.toStringAsExponential(3),
         'pointers': details.pointerCount,
       });
     }
@@ -455,19 +468,20 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
   }
 
   // Anchor against the zoom the controller will store, including module floors.
-  double _effectiveZoom(FractalController controller, double candidate) =>
-      FractalViewInputBounds.normalizeZoom(
-        candidate: candidate,
-        currentZoom: controller.view.zoom,
-        moduleId: controller.module.id,
-      );
+  double _effectiveZoom(FractalController controller, double candidate) {
+    if (candidate > controller.maxZoom && !_limitShown) {
+      _limitShown = true;
+      showZoomLimit(context);
+    }
+    return RendererGestureViewBounds.effectiveZoom(controller, candidate);
+  }
 
   void _applyZoomAroundFocal({
     required FractalController controller,
     required double targetZoom,
     required Offset focalPoint,
     double? explicitRotationZ,
-    ({Vector2 pan, double zoom})? origin,
+    FractalViewState? origin,
   }) {
     final view = controller.view;
     final renderBox = context.findRenderObject() as RenderBox?;
@@ -495,7 +509,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     }
 
     controller.updateView(
-      view.copyWith(pan: nextPan, zoom: zoom),
+      (origin ?? view).copyWith(pan: nextPan, zoom: zoom),
       adaptIterationsForZoom: true,
     );
   }
@@ -505,14 +519,14 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     // One zoom octave per 100 logical pixels, anchored at the second down.
     final dy = localFocal.dy - _panStartFocalPoint.dy;
     final targetZoom =
-        _effectiveZoom(controller, _startZoom * math.pow(2, dy / 100));
+        _effectiveZoom(controller, _startView.zoom * math.pow(2, dy / 100));
     if (targetZoom == controller.view.zoom) return;
     _applyZoomAroundFocal(
       controller: controller,
       targetZoom: targetZoom,
       focalPoint: _panStartFocalPoint,
       // Keep the original anchor even if a previous update hit a pan limit.
-      origin: (pan: _startPan, zoom: _startZoom),
+      origin: _startView,
     );
   }
 
@@ -611,8 +625,8 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     // --- 2+ fingers: pinch zoom + camera pan + optional twist ---
     _zoomMomentumFocal = localFocal;
     var gestureScale = details.scale;
-    var gestureStartPan = _startPan;
-    var gestureStartZoom = _startZoom;
+    var gestureStartPan = _startView.pan;
+    var gestureStartZoom = _startView.zoom;
     var gestureStartFocalPoint = _startFocalPoint;
     var gestureFocalPoint = localFocal;
     if (module.dimension == FractalDimension.threeD &&
@@ -664,7 +678,8 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
       final startRotationZ = _screenMappingRotationZFor2d(_startRotationZ);
       final currentRotationZ = _screenMappingRotationZFor2d(newRotationZ);
       final worldAtStart =
-          _rotateInv2d(startN, startRotationZ) / _startZoom + _startPan;
+          _rotateInv2d(startN, startRotationZ) / _startView.zoom +
+          _startView.pan;
       final newCenter =
           worldAtStart - (_rotateInv2d(curN, currentRotationZ) / newZoom);
 
@@ -683,7 +698,9 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
 
     _lastScalePointerCount = details.pointerCount;
     controller.updateView(
-      view.copyWith(pan: nextPan, zoom: newZoom, rotation: nextRotation),
+      // The interpolated pan belongs to the original anchor, even after a
+      // fold or a crossing of the deep-zoom threshold mid-gesture.
+      _startView.copyWith(pan: nextPan, zoom: newZoom, rotation: nextRotation),
       adaptIterationsForZoom: true,
     );
 
@@ -779,6 +796,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     final controller = context.read<FractalController>();
     final view = controller.view;
     final currentZoom = view.zoom;
+    _limitShown = false;
     final targetZoom = _effectiveZoom(controller, currentZoom * 2.0);
 
     // Compute target pan once so the tapped world-point stays fixed on screen.
@@ -1030,6 +1048,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     if (event is! PointerScrollEvent) return;
     final controller = context.read<FractalController>();
     final factor = math.exp(-event.scrollDelta.dy * 0.001);
+    _limitShown = false;
     final targetZoom = controller.view.zoom * factor;
     _applyZoomAroundFocal(
       controller: controller,
@@ -1102,6 +1121,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
 
     final curve =
         CurvedAnimation(parent: _zoomAnimation!, curve: Curves.easeOutCubic);
+    final startView = controller.view;
     _zoomAnimation!.addListener(() {
       final t = curve.value;
       final zoom = fromZoom + (toZoom - fromZoom) * t;
@@ -1109,7 +1129,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
       // same t as zoom makes the tapped detail drift between the endpoints.
       final panT = t * toZoom / zoom;
       controller.updateView(
-        controller.view.copyWith(
+        startView.copyWith(
           pan: Vector2(
             startPan.x + (targetPan.x - startPan.x) * panT,
             startPan.y + (targetPan.y - startPan.y) * panT,

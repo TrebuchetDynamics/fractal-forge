@@ -20,6 +20,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'Fractal Forge';
 
   @override
+  String get deepestZoom => 'Zoom máximo para este fractal';
+
+  @override
   String get catalogOption3Fold => 'Triple';
 
   @override

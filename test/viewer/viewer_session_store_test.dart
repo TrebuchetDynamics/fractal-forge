@@ -137,10 +137,10 @@ void main() {
         ),
         center,
       );
-      expect(restored.pan, Vector2(x, y));
+      expect(restored.centerAsDouble, Vector2(x, y));
       expect(restored.zoom, 1e29);
       expect(restored.rotation, view.rotation);
-      expect(restored.deepAnchor, isNull);
+      expect(restored.deepAnchor, center);
 
       savedView['deepX'] = 'broken';
       savedView['pan'] = [-0.75, y];

@@ -1,3 +1,4 @@
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 
 /// Shared gesture viewport bounds for the renderer input layer.
@@ -8,7 +9,15 @@ import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bound
 /// prematurely damped by stale magic constants.
 final class RendererGestureViewBounds {
   static const double minZoom = FractalViewInputBounds.defaultMinZoom;
-  static const double maxZoom = FractalViewInputBounds.maxZoom;
+  static const double maxZoom = FractalViewInputBounds.legacyMaxZoom;
+
+  static double effectiveZoom(FractalController controller, double candidate) =>
+      FractalViewInputBounds.normalizeZoom(
+        candidate: candidate,
+        currentZoom: controller.view.zoom,
+        maxZoom: controller.maxZoom,
+        moduleId: controller.module.id,
+      );
   static const double minPan = FractalViewInputBounds.minPan;
   static const double maxPan = FractalViewInputBounds.maxPan;
   static const double defaultRubberBandStrength = 0.5;

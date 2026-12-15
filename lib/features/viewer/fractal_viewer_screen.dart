@@ -596,6 +596,18 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         readUri: () => _shareUriFor(_activeController(context)),
       );
     }
+    if (_lastController != controller) {
+      // Restore against the selected backend, not the controller's CPU-safe
+      // default. The first session commit may complete synchronously.
+      _gpuProbe.resetHealth();
+      _refreshPrecisionDecision(controller);
+      _refreshBackendDecision();
+    } else if (settings?.backendMode != _appliedBackendMode) {
+      // A settings change can clamp a deep camera and notify its listeners.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) setState(_refreshBackendDecision);
+      });
+    }
     if (!_viewerSessionRestored && widget.restoreViewerSession) {
       _viewerSessionRestored = true;
       unawaited(_restoreViewerSession(controller));
@@ -619,7 +631,13 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _resetHintGestureStart = null;
       _clearResetHint();
       _lastController?.removeListener(_onControllerChanged);
+      _lastController?.prepareDeepZoomRestore = null;
       _lastController = controller;
+      controller.prepareDeepZoomRestore = () {
+        if (_backendDecision.reasonCode == FallbackReasonCode.deepZoomPrecision) {
+          _refreshBackendDecision();
+        }
+      };
 
       _sessionTracker!.attach(controller);
 
@@ -630,9 +648,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         _recordHistory(context);
       }
 
-      _gpuProbe.resetHealth();
-      _refreshPrecisionDecision(controller);
-      _refreshBackendDecision();
       _scheduleGpuHealthCheck();
       _detectEmulatorProfile();
 
@@ -1096,6 +1111,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   static bool _sameView(FractalViewState a, FractalViewState b) =>
       a.zoom == b.zoom &&
+      a.deepAnchor == b.deepAnchor &&
       a.pan == b.pan &&
       a.rotation == b.rotation &&
       a.trajectory == b.trajectory;
@@ -1502,6 +1518,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _fourierSpectrumImage?.dispose();
     _historyProvider?.cancelPendingRecord();
     _lastController?.removeListener(_onControllerChanged);
+    _lastController?.prepareDeepZoomRestore = null;
     _lastController?.cancelNumberWallRequest();
     _sessionTracker?.end();
 
@@ -3283,8 +3300,13 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 onPressed: () {
                                   if (isNavigationBlocked) return;
                                   final zoom = activeController.view.zoom;
-                                  activeController.updateZoom(
-                                      zoomIn ? zoom * 1.2 : zoom / 1.2);
+                                  final target = zoomIn
+                                      ? zoom * 1.2
+                                      : zoom / 1.2;
+                                  if (target > activeController.maxZoom) {
+                                    showZoomLimit(context);
+                                  }
+                                  activeController.updateZoom(target);
                                   _onAutoExploreUserCorrection();
                                 },
                               ),

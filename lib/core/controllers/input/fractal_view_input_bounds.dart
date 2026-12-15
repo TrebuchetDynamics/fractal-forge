@@ -1,3 +1,4 @@
+import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:vector_math/vector_math_64.dart';
 
@@ -10,7 +11,24 @@ import 'package:vector_math/vector_math_64.dart';
 /// Rotation has no explicit UI bounds, but shader uniforms still require finite
 /// values; non-finite rotation components fall back to last known-good angles.
 final class FractalViewInputBounds {
-  static const double maxZoom = 1e12;
+  /// Upper bound for unanchored input, including looper cameras.
+  static const double legacyMaxZoom = 1e12;
+  static const double maxZoom = legacyMaxZoom;
+
+  /// Deep navigation requires an active GPU and a supported recurrence.
+  static double maxZoomFor({
+    required String moduleId,
+    required Map<String, Object> params,
+    required bool deepZoomBackend,
+  }) {
+    if (!deepZoomBackend) return legacyMaxZoom;
+    return switch (moduleId) {
+      'mandelbrot' || 'julia' => 1e30,
+      'burning_ship' when params['power'] == 2 => 1e30,
+      _ => legacyMaxZoom,
+    };
+  }
+
   static const double defaultMinZoom = 1e-9;
   static const double cantorSetMinZoom = 0.2;
   static const double minPan = -3.0;
@@ -31,6 +49,7 @@ final class FractalViewInputBounds {
   static double normalizeZoom({
     required double candidate,
     required double currentZoom,
+    double maxZoom = legacyMaxZoom,
     required String moduleId,
   }) {
     final minZoom = minZoomForModule(moduleId);
@@ -75,22 +94,57 @@ final class FractalViewInputBounds {
     required FractalViewState candidate,
     required FractalViewState current,
     required String moduleId,
+    double maxZoom = legacyMaxZoom,
   }) {
+    final zoom = normalizeZoom(
+      candidate: candidate.zoom,
+      currentZoom: current.zoom,
+      moduleId: moduleId,
+      maxZoom: maxZoom,
+    );
+    var pan = candidate.pan;
+    var anchor = candidate.deepAnchor;
+    if (anchor == null) {
+      pan = Vector2(
+        normalizePanComponent(candidate: pan.x, current: current.pan.x),
+        normalizePanComponent(candidate: pan.y, current: current.pan.y),
+      );
+      if (zoom > legacyMaxZoom) {
+        anchor = DeepPoint.fromDouble(
+          pan.x,
+          pan.y,
+          DeepPoint.bitsForZoom(zoom),
+        );
+        pan = Vector2.zero();
+      }
+    } else {
+      // Pan is local: only the sum is subject to the world bounds.
+      if (pan.x.isNaN) pan.x = current.pan.x;
+      if (pan.y.isNaN) pan.y = current.pan.y;
+      final bits = DeepPoint.bitsForZoom(zoom);
+      if (anchor.bits < bits) anchor = anchor.withBits(bits);
+      final center = anchor.translate(
+        pan.x.clamp(-6.0, 6.0),
+        pan.y.clamp(-6.0, 6.0),
+      );
+      final bounded = center.clampMagnitude(maxPan.toInt());
+      if (zoom <= legacyMaxZoom) {
+        final (x, y) = bounded.toDouble();
+        pan = Vector2(x, y);
+        anchor = null;
+      } else if (bounded != center || pan.length * zoom > 1e3) {
+        anchor = bounded;
+        pan = Vector2.zero();
+      }
+    }
     final trajectory = candidate.trajectory;
     return candidate.copyWith(
       clearTrajectory:
           trajectory != null && !trajectory.isCompatibleWith(moduleId),
-      pan: Vector2(
-        normalizePanComponent(
-            candidate: candidate.pan.x, current: current.pan.x),
-        normalizePanComponent(
-            candidate: candidate.pan.y, current: current.pan.y),
-      ),
-      zoom: normalizeZoom(
-        candidate: candidate.zoom,
-        currentZoom: current.zoom,
-        moduleId: moduleId,
-      ),
+      pan: pan,
+      deepAnchor: anchor,
+      clearDeepAnchor: anchor == null,
+      zoom: zoom,
       rotation: normalizeRotation(
         candidate: candidate.rotation,
         current: current.rotation,
