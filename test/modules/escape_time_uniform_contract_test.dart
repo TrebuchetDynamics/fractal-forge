@@ -16,6 +16,7 @@ const _uniformAuditExclusions = {
   'tesseract', // Projected geometry is drawn directly on Canvas.
   'sle_trace', // Finite Loewner trace on Canvas.
   'fk_random_cluster', // Finite geometry on Canvas.
+  'self_similar_measure', // Finite measure on Canvas.
   'feedback_loop', // Viewer-local raster compositing has no shader uniforms.
   'langton_ant', // The exact Canvas view has no shader uniforms.
 };

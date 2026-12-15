@@ -277,6 +277,7 @@ void main() {
       sleTraceTask,
       cantorFocalZoomTask,
       fkRandomClusterTask,
+      selfSimilarMeasureTask,
       rotationLockFlingTask,
     ];
     final maintenanceTasks = [

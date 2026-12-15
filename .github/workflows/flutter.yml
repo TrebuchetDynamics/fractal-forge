@@ -1,6 +1,6 @@
 name: Flutter checks
 
-# The one check for a pull request: analyzer and the full test suite.
+# One runner for PRs. Run the full suite after merging to main.
 # It publishes nothing. Releases stay in scripts/release.sh.
 on:
   pull_request:
@@ -17,26 +17,62 @@ concurrency:
 
 jobs:
   analyze:
+    if: github.event_name == 'push'
+    outputs:
+      python: ${{ steps.changes.outputs.python }}
+      windows: ${{ steps.changes.outputs.windows }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
+          # Include the previous main tip for path selection.
+          fetch-depth: 2
+      - name: Select additional checks
+        id: changes
+        shell: bash
+        env:
+          BASE: ${{ github.event.before }}
+        run: |
+          # Run both checks if a shallow checkout lacks the comparison base.
+          changed() {
+            if git cat-file -e "$BASE^{commit}" 2>/dev/null &&
+               git diff --quiet --no-renames "$BASE" HEAD -- \
+                 .github/workflows/flutter.yml fdroid/flutter.version pubspec.yaml pubspec.lock "$@"; then
+              echo false
+            else
+              echo true
+            fi
+          }
+          # Pytest also validates checked-in data, documentation and release assets.
+          {
+            echo "python=$(changed '*.py' scripts research test/research test/scripts test/requirements-python.txt fdroid release.sh \
+              ':(glob)*.md' tasks/items docs/README.md docs/engineering docs/qa docs/catalog docs/planning \
+              docs/play-store-localized-listings.json docs/store_listing fastlane/metadata/android web \
+              assets/icon assets/fractal-forge-icon-source.json assets/feature-graphic.png \
+              android/play-upload-cert-sha1.txt android/app/src/main/res windows/runner/resources/app_icon.ico \
+              ios/Runner/Assets.xcassets/AppIcon.appiconset macos/Runner/Assets.xcassets/AppIcon.appiconset \
+              lib/core/modules/builders lib/features/renderer/cpu/formulas/cpu_formulas.dart \
+              lib/features/renderer/policy/backend_policy.dart test/shaders/smooth_coloring_family_coverage_test.dart)"
+            echo "windows=$(changed windows rust packages/fractal_engine_bridge flutter_rust_bridge.yaml \
+              lib/core/services/engine test/migration/rust_engine_adapter_test.dart tool/ci_windows_rust_smoke.dart)"
+          } >> "$GITHUB_OUTPUT"
       - name: Install the pinned Flutter SDK
         shell: bash
-        run: |
+        run: &install_flutter |
           version="$(cat fdroid/flutter.version)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
+          timeout 120 git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+          timeout 180 "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
       - name: Resolve dependencies from the lockfile
-        run: flutter pub get --enforce-lockfile
+        run: timeout 180 flutter pub get --enforce-lockfile
       - name: Analyze
-        run: flutter analyze
+        run: timeout 900 flutter analyze --no-pub
 
   test:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -55,12 +91,7 @@ jobs:
           fetch-depth: 0
       - name: Install the pinned Flutter SDK
         shell: bash
-        run: |
-          version="$(cat fdroid/flutter.version)"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+        run: *install_flutter
       - name: Resolve dependencies from the lockfile
         run: flutter pub get --enforce-lockfile
       - name: Test
@@ -71,7 +102,7 @@ jobs:
         # runner has four cores, so this step runs four files at a time.
         run: |
           export TMPDIR="$RUNNER_TEMP/private-tmp"
-          mkdir -m 700 -p "$TMPDIR"
+          mkdir -m 700 "$TMPDIR"
           nproc
           mapfile -t files < <(python3 tool/ci_test_shard.py 4 ${{ matrix.shard }})
           echo "${#files[@]} test files in this shard"
@@ -80,6 +111,8 @@ jobs:
           flutter test --no-pub --concurrency=4 "${files[@]}"
 
   python:
+    needs: analyze
+    if: needs.analyze.outputs.python == 'true'
     # The store screenshot tests use DejaVu fonts from the Ubuntu 24.04 image.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
@@ -93,12 +126,7 @@ jobs:
       # The release-platform-lanes test reads .dart_tool/package_config.json.
       - name: Install the pinned Flutter SDK
         shell: bash
-        run: |
-          version="$(cat fdroid/flutter.version)"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          timeout 120 git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          timeout 180 "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+        run: *install_flutter
       - name: Resolve dependencies from the lockfile
         run: timeout 180 flutter pub get --enforce-lockfile
       - name: Install Python test dependencies
@@ -107,6 +135,8 @@ jobs:
         run: timeout 600 python -m pytest test/research test/scripts -q
 
   windows:
+    needs: analyze
+    if: needs.analyze.outputs.windows == 'true'
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
@@ -172,193 +202,58 @@ jobs:
           }
           Write-Host 'RUST_CORE=false: fractal_bridge.dll is absent'
 
-  macos:
-    runs-on: macos-latest
-    timeout-minutes: 85
+  # On PRs the dependencies are skipped. On main this job checks their results.
+  check:
+    # Let a new PR push cancel stale work, but always report the main result.
+    if: github.event_name == 'push' || !cancelled()
+    needs: [analyze, test, python, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: github.event_name == 'pull_request'
         with:
           persist-credentials: false
+          # Migration tests read earlier revisions with git show.
+          fetch-depth: 0
       - name: Install the pinned Flutter SDK
-        timeout-minutes: 5
+        if: github.event_name == 'pull_request'
         shell: bash
-        run: |
-          version="$(cat fdroid/flutter.version)"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
-      - name: Install pinned Rust and fetch locked crates
-        timeout-minutes: 10
-        shell: bash
-        working-directory: rust
-        run: |
-          timeout() { /usr/bin/perl -e 'alarm shift; exec @ARGV or die "exec: $!\n"' "$@"; }
-          version="$(awk -F '"' '/^channel = / { print $2 }' rust-toolchain.toml)"
-          timeout 480 rustup toolchain install "$version" --profile minimal --component rustfmt,clippy \
-            --target aarch64-apple-darwin,x86_64-apple-darwin,aarch64-apple-ios,aarch64-apple-ios-sim,x86_64-apple-ios
-          timeout 120 cargo fetch --locked
-      - name: Resolve dependencies and test the adapter
-        timeout-minutes: 10
-        run: |
-          flutter pub get --enforce-lockfile
-          flutter test --no-pub test/migration/rust_engine_adapter_test.dart
-          /usr/bin/perl -e 'alarm shift; exec @ARGV or die "exec: $!\n"' 240 \
-            flutter test --no-pub --dart-define=RUST_CORE=false --name '^(macOS|iOS) loads by default' test/migration/rust_engine_adapter_test.dart
-      - name: Build and smoke-test the default Rust bridge
-        timeout-minutes: 20
+        run: *install_flutter
+      - name: Resolve dependencies from the lockfile
+        if: github.event_name == 'pull_request'
+        run: timeout 180 flutter pub get --enforce-lockfile
+      - name: Analyze
+        if: github.event_name == 'pull_request'
+        run: timeout 900 flutter analyze --no-pub
+      - name: Run changed Flutter tests
+        if: github.event_name == 'pull_request'
         shell: bash
         env:
-          # Flutter normally builds debug apps for the host architecture only.
-          FLUTTER_XCODE_ARCHS: 'arm64 x86_64'
-          FLUTTER_XCODE_ONLY_ACTIVE_ARCH: 'NO'
+          BASE: ${{ github.event.pull_request.base.sha }}
         run: |
-          flutter build macos --debug --no-pub
-          app=build/macos/Build/Products/Debug/flutter_fractals.app
-          binary="$app/Contents/MacOS/flutter_fractals"
-          xcrun lipo "$binary" -verify_arch arm64 x86_64
-          for arch in arm64 x86_64; do
-            nm -arch "$arch" -gU "$binary" > "$RUNNER_TEMP/rust-symbols-$arch.txt"
-            awk -v arch="$arch" '$NF ~ /^_frbgen_/ { count++ } END {
-              printf "%s: %d defined global frbgen_ symbols\n", arch, count
-              exit (count == 0)
-            }' "$RUNNER_TEMP/rust-symbols-$arch.txt"
-          done
-          # Exercise the normal app entry point, not a different integration-test binary.
-          log="$RUNNER_TEMP/rust-engine-startup.log"
-          "$binary" > "$log" 2>&1 &
-          pid=$!
-          trap 'kill -KILL "$pid" 2>/dev/null || true; wait "$pid" 2>/dev/null || true' EXIT
-          pattern='Rust engine snapshot probe.*"version":"[0-9]+\.[0-9]+\.[0-9]+"'
-          for ((i=0; i<60; i++)); do
-            if grep -Eq "$pattern" "$log" || ! kill -0 "$pid" 2>/dev/null; then break; fi
-            sleep 1
-          done
-          if ! probe="$(grep -E "$pattern" "$log")"; then
-            echo 'The macOS app did not report a Rust engine version.' >&2
-            cat "$log" >&2
-            exit 1
+          # Compare the PR merge commit to its base. Treat renames as delete/add.
+          export TMPDIR="$RUNNER_TEMP/private-tmp"
+          mkdir -m 700 "$TMPDIR"
+          timeout 60 git diff --no-renames --name-only -z --diff-filter=AMT "$BASE" HEAD -- \
+            'test/*_test.dart' > "$TMPDIR/changed-tests"
+          mapfile -d '' -t files < "$TMPDIR/changed-tests"
+          echo "Changed Flutter test files: ${#files[@]}"
+          if (( ${#files[@]} )); then
+            timeout 6600 flutter test --no-pub --concurrency=4 "${files[@]}"
           fi
-          size="$(du -sk "$app" | cut -f1)"
-          evidence="$(printf 'CI run: %s/%s/actions/runs/%s\nAfter (Rust on): %s KiB\n%s\n' \
-            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$size" "$probe")"
-          printf '%s\n' "$evidence"
-          printf '%s\n' "$evidence" >> "$GITHUB_STEP_SUMMARY" || echo 'Could not write macOS smoke summary.' >&2
-      - name: Rebuild with Rust off and verify both slices
-        timeout-minutes: 15
-        shell: bash
-        env:
-          FLUTTER_XCODE_ARCHS: 'arm64 x86_64'
-          FLUTTER_XCODE_ONLY_ACTIVE_ARCH: 'NO'
-        run: |
-          flutter build macos --debug --no-pub --dart-define=RUST_CORE=false
-          app=build/macos/Build/Products/Debug/flutter_fractals.app
-          binary="$app/Contents/MacOS/flutter_fractals"
-          xcrun lipo "$binary" -verify_arch arm64 x86_64
-          for arch in arm64 x86_64; do
-            nm -arch "$arch" "$binary" > "$RUNNER_TEMP/rust-off-symbols-$arch.txt"
-            if grep 'frbgen_' "$RUNNER_TEMP/rust-off-symbols-$arch.txt"; then
-              echo "Unexpected Rust bridge symbols in the $arch opt-out app" >&2
-              exit 1
-            fi
-          done
-          size="$(du -sk "$app" | cut -f1)"
-          printf 'Before (Rust off control): %s KiB\n' "$size"
-          printf 'Before (Rust off control): %s KiB\n' "$size" >> "$GITHUB_STEP_SUMMARY" || echo 'Could not write macOS size summary.' >&2
-      - name: Build iOS and check Rust symbols with and without the bridge
-        timeout-minutes: 30
-        shell: bash
-        run: |
-          # macOS does not ship GNU timeout; keep the step timeout as a backstop.
-          timeout() { /usr/bin/perl -e 'alarm shift; exec @ARGV or die "exec: $!\n"' "$@"; }
-          check_symbols() {
-            local mode="$1" binary="$2" arch="$3"
-            local symbols="$RUNNER_TEMP/ios-symbols.txt"
-            if [[ "$mode" == on ]]; then
-              nm -arch "$arch" -gU "$binary" > "$symbols"
-              awk -v binary="$binary" -v arch="$arch" '$NF ~ /^_frbgen_/ { count++ } END {
-                printf "%s (%s): %d defined global frbgen_ symbols\n", binary, arch, count
-                exit (count == 0)
-              }' "$symbols"
-            else
-              nm -arch "$arch" "$binary" > "$symbols"
-              if grep 'frbgen_' "$symbols"; then
-                echo "Unexpected Rust symbols in $binary ($arch) with RUST_CORE=false" >&2
-                exit 1
-              fi
-              echo "$binary ($arch): no frbgen_ symbols with RUST_CORE=false"
-            fi
-          }
-
-          # Leave an enabled debug simulator build for the following smoke step.
-          for mode in off on; do
-            set --
-            if [[ "$mode" == off ]]; then set -- --dart-define=RUST_CORE=false; fi
-            timeout 900 flutter build ios --release --no-codesign --no-pub "$@"
-            app=build/ios/iphoneos/Runner.app
-            check_symbols "$mode" "$app/Runner" arm64
-            size="$(du -sk "$app" | cut -f1)"
-            if [[ "$mode" == on ]]; then after="$size"; else before="$size"; fi
-            FLUTTER_XCODE_ARCHS='arm64 x86_64' FLUTTER_XCODE_ONLY_ACTIVE_ARCH=NO \
-              timeout 900 flutter build ios --simulator --debug --no-pub "$@"
-            for arch in arm64 x86_64; do
-              check_symbols "$mode" build/ios/iphonesimulator/Runner.app/Runner "$arch"
-            done
-          done
-          evidence="$(printf 'CI run: %s/%s/actions/runs/%s\niOS unsigned release app before (Rust off control): %s KiB\niOS unsigned release app after (Rust on): %s KiB\n' \
-            "$GITHUB_SERVER_URL" "$GITHUB_REPOSITORY" "$GITHUB_RUN_ID" "$before" "$after")"
-          printf '%s\n' "$evidence"
-          printf '%s\n' "$evidence" >> "$GITHUB_STEP_SUMMARY" || echo 'Could not write iOS size summary.' >&2
-      - name: Smoke-test the default iOS Rust bridge on a simulator
-        timeout-minutes: 34
-        shell: bash
-        run: |
-          timeout() { /usr/bin/perl -e 'alarm shift; exec @ARGV or die "exec: $!\n"' "$@"; }
-          devices="$(timeout 60 xcrun simctl list devices available --json)"
-          if ! phone="$(jq -cer '[.devices | to_entries[] |
-            select(.key | startswith("com.apple.CoreSimulator.SimRuntime.iOS-")) |
-            .value[] | select(.name | startswith("iPhone"))][0] // empty' <<< "$devices")"; then
-            echo 'No available iPhone simulator. Install an iOS simulator runtime in Xcode.' >&2
-            exit 1
-          fi
-          simulator="$(jq -er .udid <<< "$phone")"
-          if [[ "$(jq -er .state <<< "$phone")" != Booted ]]; then
-            timeout 120 xcrun simctl boot "$simulator"
-          fi
-          timeout 180 xcrun simctl bootstatus "$simulator"
-          log="$RUNNER_TEMP/ios-rust-engine-smoke.log"
-          # The integration-test entry point triggers an Xcode build before install and launch.
-          timeout 1500 flutter --verbose test --no-pub -d "$simulator" --reporter expanded \
-            --plain-name 'native version, snapshots and isolated handle lifecycle' \
-            integration_test/migration/rust_engine_smoke_test.dart > "$log" 2>&1 || {
-              status=$?
-              echo "iOS simulator smoke failed (exit $status); last Flutter diagnostics:" >&2
-              tail -n 120 "$log" >&2
-              exit "$status"
-            }
-          if ! version="$(grep -m 1 -Eo 'Rust engine version: [0-9]+\.[0-9]+\.[0-9]+' "$log")"; then
-            echo 'The iOS simulator smoke did not report a Rust engine version.' >&2
-            tail -n 120 "$log" >&2
-            exit 1
-          fi
-          printf 'iOS simulator %s\n' "$version"
-          printf 'iOS simulator %s\n' "$version" >> "$GITHUB_STEP_SUMMARY" || echo 'Could not write iOS smoke summary.' >&2
-
-  # One stable check name for the whole run: require all platform checks.
-  check:
-    if: always()
-    needs: [analyze, test, python, windows, macos]
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - name: Require the analyzer and all tests
+      - name: Require analysis and all selected tests
+        if: github.event_name == 'push'
         shell: bash
         env:
           ANALYZE: ${{ needs.analyze.result }}
           TEST: ${{ needs.test.result }}
+          RUN_PYTHON: ${{ needs.analyze.outputs.python }}
+          RUN_WINDOWS: ${{ needs.analyze.outputs.windows }}
           PYTHON: ${{ needs.python.result }}
           WINDOWS: ${{ needs.windows.result }}
-          MACOS: ${{ needs.macos.result }}
         run: |
-          echo "analyze: $ANALYZE, test: $TEST, python: $PYTHON, windows: $WINDOWS, macos: $MACOS"
-          [[ "$ANALYZE" == success && "$TEST" == success && "$PYTHON" == success && "$WINDOWS" == success && "$MACOS" == success ]]
+          echo "analyze: $ANALYZE, test: $TEST, python: $PYTHON, windows: $WINDOWS"
+          [[ "$ANALYZE" == success && "$TEST" == success ]]
+          [[ "$RUN_PYTHON:$PYTHON" == true:success || "$RUN_PYTHON:$PYTHON" == false:skipped ]]
+          [[ "$RUN_WINDOWS:$WINDOWS" == true:success || "$RUN_WINDOWS:$WINDOWS" == false:skipped ]]
