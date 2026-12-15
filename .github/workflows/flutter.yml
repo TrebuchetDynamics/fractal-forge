@@ -65,9 +65,26 @@ jobs:
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           timeout 120 git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
           echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
+          echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
+          echo "PUB_CACHE=$HOME/.pub-cache" >> "$GITHUB_ENV"
           timeout 180 "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+      - name: Check translation sources
+        run: timeout 30 python3 tool/check_translations.py
       - name: Resolve dependencies from the lockfile
         run: timeout 180 flutter pub get --enforce-lockfile
+      - name: Check generated messages
+        shell: bash
+        run: &translations |
+          # gen-l10n needs pub's package config to format like a prepared checkout.
+          # Remove tracked outputs first: gen-l10n does not delete obsolete files.
+          git ls-files -z -- 'lib/l10n/app_localizations*.dart' | xargs -0 -r rm --
+          timeout 120 flutter gen-l10n
+          changes=$(git status --porcelain --untracked-files=all -- 'lib/l10n/app_localizations*.dart')
+          if [[ -n $changes ]]; then
+            echo 'Run flutter gen-l10n and commit the complete generated file set:' >&2
+            echo "$changes" >&2
+            exit 1
+          fi
       - name: Analyze
         run: timeout 900 flutter analyze --no-pub
 
@@ -220,9 +237,16 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: bash
         run: *install_flutter
+      - name: Check translation sources
+        if: github.event_name == 'pull_request'
+        run: timeout 30 python3 tool/check_translations.py
       - name: Resolve dependencies from the lockfile
         if: github.event_name == 'pull_request'
         run: timeout 180 flutter pub get --enforce-lockfile
+      - name: Check generated messages
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: *translations
       - name: Analyze
         if: github.event_name == 'pull_request'
         run: timeout 900 flutter analyze --no-pub
@@ -236,6 +260,9 @@ jobs:
           mkdir -m 700 "$TMPDIR"
           timeout 60 git diff --no-renames --name-only -z --diff-filter=AMT HEAD^1 HEAD -- \
             'test/*_test.dart' > "$TMPDIR/changed-tests"
+          # ARB-only and layout-only PRs must also exercise the picker and screens.
+          printf '%s\0' test/l10n/*_test.dart test/screens/localization_widget_test.dart >> "$TMPDIR/changed-tests"
+          sort -zu -o "$TMPDIR/changed-tests" "$TMPDIR/changed-tests"
           mapfile -d '' -t files < "$TMPDIR/changed-tests"
           echo "Changed Flutter test files: ${#files[@]}"
           if (( ${#files[@]} )); then
