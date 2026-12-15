@@ -280,6 +280,7 @@ void main() {
       selfSimilarMeasureTask,
       rotationLockFlingTask,
       poissonVoronoiCrossingTask,
+      uniformSpanningTreeTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

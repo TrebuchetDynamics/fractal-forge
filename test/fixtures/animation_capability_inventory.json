@@ -5490,6 +5490,11 @@
     "capability": "static"
   },
   {
+    "id": "uniform_spanning_tree",
+    "shaderAsset": "",
+    "capability": "stepDriven"
+  },
+  {
     "id": "vase",
     "shaderAsset": "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag",
     "capability": "static"

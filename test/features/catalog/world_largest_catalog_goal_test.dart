@@ -34,6 +34,8 @@ void main() {
             'lib/features/renderer/widgets/renderer/self_similar_measure_view.dart',
         'poisson_voronoi_crossing':
             'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart',
+        'uniform_spanning_tree':
+            'lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart',
         'feedback_loop':
             'lib/features/renderer/widgets/renderer/feedback_loop_view.dart',
       };
