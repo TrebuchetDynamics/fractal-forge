@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/models/history/history_entry.dart';
+import 'package:flutter_fractals/core/models/history/history_location.dart';
 import 'package:vector_math/vector_math_64.dart';
 
 HistoryEntry _entry({
@@ -274,6 +275,16 @@ void main() {
         'name': null,
       });
 
+      final stops = <Object?>[0.0, null, {'position': null}];
+      final standalone = decodeHistoryParams({
+        'iterations': 120,
+        'staleNull': null,
+        'paletteStops': stops,
+      });
+      stops.clear();
+      expect(standalone, restored.params);
+      expect(standalone.clear, throwsUnsupportedError);
+      expect((standalone['paletteStops'] as List).clear, throwsUnsupportedError);
       expect(restored.id, 'entry-with-stale-param');
       expect(restored.params, {
         'iterations': 120,
