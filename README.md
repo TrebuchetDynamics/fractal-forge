@@ -10,6 +10,9 @@ Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a 
 
 **[Try in browser][web]** · **[Google Play][play]** · [Releases][releases]
 
+<!-- Third-party: readme-fdroid, see THIRD_PARTY_NOTICES.md -->
+[<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60">][fdroid]
+
 ![Two large golden spirals curl across a violet field. Smaller blue spirals repeat along their edges.](assets/readme/julia-coral-reef.webp)
 
 *Julia · Coral Reef* — The same spiral repeats at smaller scales along each arm.
@@ -89,7 +92,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 | Platform | Install and status | Known limits |
 | --- | --- | --- |
-| Android | Released on [Google Play][play] and as [signed APKs][releases] | Choose `arm64-v8a` for most phones. |
+| Android | [Google Play][play], [F-Droid][fdroid] or [signed APKs][releases] | For manual APK installs, choose `arm64-v8a` for most phones. |
 | Linux | [Release archive][releases] | x64 with GPU drivers. |
 | Web | [Browser preview][web] | Requires WebGL 2.0. Use an installed build for export, sharing, CPU precision and deep zoom. |
 | macOS, Windows | [Build from source](CONTRIBUTING.md#development-setup) | Native build tools and GPU drivers required. |
@@ -140,4 +143,5 @@ Built with Flutter, Rust and `flutter_rust_bridge`. Thanks to Inigo Quilez for w
 
 [web]: https://fractal.trebuchetdynamics.com/
 [play]: https://play.google.com/store/apps/details?id=com.trebuchetdynamics.fractal.forge
+[fdroid]: https://f-droid.org/packages/com.trebuchetdynamics.fractal.forge/
 [releases]: https://github.com/TrebuchetDynamics/fractal-forge/releases/latest
