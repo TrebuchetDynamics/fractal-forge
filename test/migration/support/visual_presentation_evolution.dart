@@ -1144,8 +1144,27 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/modules/fractals/phoenix_module.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SAVED-VIEW-629', [
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/models/history/history_entry.dart',
+    'lib/core/models/history/history_location.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'capabilities': _savedViewPaths,
+    'modules': _savedViewPaths,
+    'param-interpolation': _savedViewPaths,
+    'parameters': _savedViewPaths,
+    'physical-events': _savedViewPaths,
+    'precision-replay': _savedViewPaths,
+    'presets': _savedViewPaths,
+    'randomization': _savedViewPaths,
+    'reference': _savedViewPaths,
+    'shader-contracts': _savedViewPaths,
+    'state-replay': _savedViewPaths,
+  }),
 ];
 
+const _savedViewPaths = {'lib/core/models/saved_view.dart'};
 const _paletteDifferencePaths = {
   'lib/core/models/palette/palette_color_difference.dart',
 };
