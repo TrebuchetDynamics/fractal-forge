@@ -1193,6 +1193,10 @@ const maintenanceStages = <MaintenanceStage>[
   ], addedPaths: {
     'physical-events': {'lib/shared/utils/bidi.dart'},
   }),
+  MaintenanceStage('DEEP-ZOOM-001-BURNING-SHIP-DIFFABS', [
+    'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('CATALOG-LABELS-641', [
     'lib/core/models/fractal_parameter.dart',
     'lib/core/models/fractal_preset.dart',

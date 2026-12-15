@@ -1,5 +1,5 @@
 {
-  "base_revision": "78acd96e648c8dab5c60f82fd7d2d2836f2f8243",
+  "base_revision": "37f98e00f3e68254a810a87ea0b3b309dac82ddb",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -228,7 +228,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -936,7 +936,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -1647,7 +1647,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -2355,7 +2355,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -3014,7 +3014,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6e07b974cd1b8e8b0d790f81d0dff40a2c71217dfaa0c4bd9b4393ef42c65cb2"
+        "test/migration/support/visual_presentation_evolution.dart": "ac77fbead4193b932eea4f73b0cbd157301ace3d97619d91d42e5bc8bf9cbee4"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3189,7 +3189,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "e90a8ac86192c54e82dfb31e20765f3a5d2f8c620b8a78cfa3915eccda6879f9"
+        "test/migration/support/visual_presentation_evolution.dart": "e6ac15d14eb204cabff8ca6917054313c47f50795881ff21eeea3e1f6c5cce05"
       }
     },
     "parameters": {
@@ -3419,7 +3419,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -4127,7 +4127,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -4967,7 +4967,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
-        "test/migration/support/visual_presentation_evolution.dart": "6e07b974cd1b8e8b0d790f81d0dff40a2c71217dfaa0c4bd9b4393ef42c65cb2"
+        "test/migration/support/visual_presentation_evolution.dart": "ac77fbead4193b932eea4f73b0cbd157301ace3d97619d91d42e5bc8bf9cbee4"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5323,7 +5323,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
-        "test/migration/support/visual_presentation_evolution.dart": "e90a8ac86192c54e82dfb31e20765f3a5d2f8c620b8a78cfa3915eccda6879f9"
+        "test/migration/support/visual_presentation_evolution.dart": "e6ac15d14eb204cabff8ca6917054313c47f50795881ff21eeea3e1f6c5cce05"
       }
     },
     "precision-replay": {
@@ -5498,7 +5498,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6e07b974cd1b8e8b0d790f81d0dff40a2c71217dfaa0c4bd9b4393ef42c65cb2"
+        "test/migration/support/visual_presentation_evolution.dart": "ac77fbead4193b932eea4f73b0cbd157301ace3d97619d91d42e5bc8bf9cbee4"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5670,7 +5670,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "e90a8ac86192c54e82dfb31e20765f3a5d2f8c620b8a78cfa3915eccda6879f9"
+        "test/migration/support/visual_presentation_evolution.dart": "e6ac15d14eb204cabff8ca6917054313c47f50795881ff21eeea3e1f6c5cce05"
       }
     },
     "presets": {
@@ -5900,7 +5900,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -6608,7 +6608,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -7268,7 +7268,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6e07b974cd1b8e8b0d790f81d0dff40a2c71217dfaa0c4bd9b4393ef42c65cb2"
+        "test/migration/support/visual_presentation_evolution.dart": "ac77fbead4193b932eea4f73b0cbd157301ace3d97619d91d42e5bc8bf9cbee4"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7444,7 +7444,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "e90a8ac86192c54e82dfb31e20765f3a5d2f8c620b8a78cfa3915eccda6879f9"
+        "test/migration/support/visual_presentation_evolution.dart": "e6ac15d14eb204cabff8ca6917054313c47f50795881ff21eeea3e1f6c5cce05"
       }
     },
     "reference": {
@@ -7739,7 +7739,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -8223,7 +8223,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "6e07b974cd1b8e8b0d790f81d0dff40a2c71217dfaa0c4bd9b4393ef42c65cb2",
+        "test/migration/support/visual_presentation_evolution.dart": "ac77fbead4193b932eea4f73b0cbd157301ace3d97619d91d42e5bc8bf9cbee4",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -8517,7 +8517,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -9001,7 +9001,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "e90a8ac86192c54e82dfb31e20765f3a5d2f8c620b8a78cfa3915eccda6879f9",
+        "test/migration/support/visual_presentation_evolution.dart": "e6ac15d14eb204cabff8ca6917054313c47f50795881ff21eeea3e1f6c5cce05",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -9233,7 +9233,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -9941,7 +9941,7 @@
         "shaders/diagnostic/test_gl_fragcoord.frag": "82b99d72f2824f6325e42a6357e7e071bbc3df411cb0e127a2cddf632da21809",
         "shaders/diagnostic/test_minimal.frag": "56032770e5ea1d0f9b28b05bb901f7dfa0d378aa847659eeac63c34124bcfb8c",
         "shaders/diagnostic/test_uniform_only.frag": "60f5fcdb20cd30421bd78d19c503c169f51c784e495cadcde017733710ef4068",
-        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "6e43d84bf2627220057aed082b60fa4a198e2270b4bddaaeabc49a17559555b4",
+        "shaders/escape_time_family/core/escape_time_perturb_gpu.frag": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
         "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
         "shaders/escape_time_family/core/mandel_julia_dual_gpu.frag": "19a4c8add9c04ade5a2d57ad1c811add695c2914bee5992c6bb4c8336e7a5dfe",
         "shaders/escape_time_family/core/phoenix_gpu.frag": "c1cd14ec7668e86542d8ca3490274e7b568e4a74dedad0a23e322e2bf98962ae",
@@ -10597,7 +10597,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "6e07b974cd1b8e8b0d790f81d0dff40a2c71217dfaa0c4bd9b4393ef42c65cb2"
+        "test/migration/support/visual_presentation_evolution.dart": "ac77fbead4193b932eea4f73b0cbd157301ace3d97619d91d42e5bc8bf9cbee4"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -10769,11 +10769,11 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "e90a8ac86192c54e82dfb31e20765f3a5d2f8c620b8a78cfa3915eccda6879f9"
+        "test/migration/support/visual_presentation_evolution.dart": "e6ac15d14eb204cabff8ca6917054313c47f50795881ff21eeea3e1f6c5cce05"
       }
     }
   },
-  "candidate_identity": "f3676299c3ac0fa1827cb411e080b2b9156b37a4ffc7a7200b4d32539b1ee5c3",
+  "candidate_identity": "718aa6ef831d822308d8a43d089a9f1416f4c457c2c760f11caa978862f2207c",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},

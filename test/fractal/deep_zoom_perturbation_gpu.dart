@@ -1,3 +1,4 @@
+import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -22,42 +23,115 @@ import '../helpers/fractal_controller_widget_harness.dart';
 import 'shader_cache_recovery_gpu.dart' show pumpUntil;
 
 const deepJuliaZoom = 1e20;
+const _deepFrameSize = 128;
+const _bits = 256;
+
+// These off-axis parameters land the critical orbit on a repelling fixed
+// point (Z6, Z3 and Z5, respectively). Keep the decimal strings: binary64
+// centre coordinates would miss the structures at these zoom levels.
+final _burningShipCenter = DeepPoint.parse(
+  '0.6716934933489540604199445907990651195844246888919515863869447514084736962394593004141',
+  '-0.9045312000506884715516903599308937389253366559101426730760744212141747493902584211635',
+  bits: _bits,
+);
+final _buffaloCenter = DeepPoint.parse(
+  '-1.862803966286588861580567403410708490275552301334465071055770417586203336238767280999',
+  '0.09923353901189049229978999909666672990813209336946403938454961301875475486958323005201',
+  bits: _bits,
+);
+final _celticCenter = DeepPoint.parse(
+  '-0.6836793679873203656391369448597650384994842038339887736541200338616497135873090863068',
+  '1.513658688657060247238820610664909600485220623592921490336603986916747705200312632993',
+  bits: _bits,
+);
 
 Future<void> expectDeepJuliaFrame(double zoom, {bool dendrite = false}) async {
-  SharedPreferences.setMockInitialValues({});
-  final palettes = await PaletteService.create();
-  addTearDown(palettes.dispose);
-  const size = 128;
   // Use enough iterations for the two views to escape after growing from
   // subpixel deltas, with a longer budget at the higher zoom. Long chaotic
   // tails at this slow Julia boundary diverge between float32 and binary64.
   final iterations = dendrite ? 500 : (zoom == deepJuliaZoom ? 840 : 1150);
-  const bits = 256;
   final center = dendrite
-      ? DeepPoint.parse('0', '0', bits: bits)
+      ? DeepPoint.parse('0', '0', bits: _bits)
       // The repelling fixed point used by deep_zoom_oracle_test.dart.
       : DeepPoint.parse(
           '-0.52750311864353461078974640244491533756674594781170816033987519700320301109745138718922408418720970362853',
           '0.0759121783522878670718141948263480463664221948479780225397325934491868915030789599073183885536208357915215',
-          bits: bits,
+          bits: _bits,
         );
   final (cr, ci) = dendrite ? (0.0, 1.0) : (-0.8, 0.156);
-  final julia = ModuleRegistry().byId('julia');
-  final module = buildEscapeTimePerturbModule(julia);
+  await _expectDirectFrame(
+    'julia',
+    center,
+    zoom,
+    DeepOracleFormula.julia,
+    iterations: iterations,
+    juliaConstant: (cr, ci),
+  );
+}
+
+Future<void> expectDeepBurningShipFrame(double zoom) => _expectDirectFrame(
+  'burning_ship',
+  _burningShipCenter,
+  zoom,
+  DeepOracleFormula.burningShip,
+  iterations: 256,
+);
+
+Future<void> _expectDirectFrame(
+  String id,
+  DeepPoint center,
+  double zoom,
+  DeepOracleFormula formula, {
+  required int iterations,
+  (double, double)? juliaConstant,
+}) async {
+  SharedPreferences.setMockInitialValues({});
+  final palettes = await PaletteService.create();
+  addTearDown(palettes.dispose);
+  final standard = ModuleRegistry().byId(id);
+  final module = buildEscapeTimePerturbModule(standard);
   final state = FractalRenderState(
-    view: julia.defaultPreset.view.copyWith(
+    view: standard.defaultPreset.view.copyWith(
       deepAnchor: center,
       pan: Vector2.zero(),
       zoom: zoom,
     ),
     params: {
       'iterations': iterations,
-      'juliaCReal': cr,
-      'juliaCImag': ci,
+      if (id == 'burning_ship') 'power': 2.0,
+      if (juliaConstant case (final cr, final ci)) ...{
+        'juliaCReal': cr,
+        'juliaCImag': ci,
+      },
       'bailout': 4.0,
     },
     transparentBackground: false,
   );
+  final actual = await _draw(module, state, _deepFrameSize);
+  final juliaC = switch (juliaConstant) {
+    (final cr, final ci) => DeepPoint.parse('$cr', '$ci', bits: _bits),
+    null => null,
+  };
+  await _expectDeepFrameMatches(
+    actual,
+    center: center,
+    zoom: zoom,
+    iterations: iterations,
+    formula: formula,
+    juliaC: juliaC,
+  );
+}
+
+/// Compare a 128px rendered frame with the high-precision host oracle.
+Future<void> _expectDeepFrameMatches(
+  Uint8List actual, {
+  required DeepPoint center,
+  required double zoom,
+  required int iterations,
+  required DeepOracleFormula formula,
+  DeepPoint? juliaC,
+}) async {
+  const size = _deepFrameSize;
   final palette = PaletteShaderAdapter.instance.samplerPaletteTexture(0);
   final paletteData = (await palette.toByteData())!;
   final expected = renderDeepOracle(
@@ -65,12 +139,26 @@ Future<void> expectDeepJuliaFrame(double zoom, {bool dendrite = false}) async {
     zoom: zoom,
     size: size,
     iterations: iterations,
-    formula: DeepOracleFormula.julia,
-    juliaC: DeepPoint.parse('$cr', '$ci', bits: bits),
+    formula: formula,
+    juliaC: juliaC,
     palette: DeepOraclePalette.texture(paletteData.buffer.asUint8List()),
   );
-  final actual = await _draw(module, state, size);
-  _expectOracleMatch(actual, expected, size, 'Julia c=$cr+$ci i at $zoom');
+  final label = juliaC == null
+      ? '${formula.name} at $zoom'
+      : 'Julia c=${juliaC.toDouble()} at $zoom';
+  if (juliaC == null) {
+    final columns = <String>{};
+    final column = Uint8List(size * 4);
+    for (var x = 0; x < size; x++) {
+      for (var y = 0; y < size; y++) {
+        column.setRange(y * 4, y * 4 + 4, expected, (y * size + x) * 4);
+      }
+      columns.add(base64Encode(column));
+    }
+    debugPrint('$label: ${columns.length} distinct oracle columns');
+    expect(columns.length, greaterThanOrEqualTo(32), reason: label);
+  }
+  _expectOracleMatch(actual, expected, size, label);
 }
 
 Future<void> expectDeepMandelbrotFrame(double zoom) async {
@@ -173,11 +261,108 @@ void main() {
   }
 
   for (final zoom in [1e15, 1e20, 1e29]) {
+    test('Burning Ship oracle at $zoom', () async {
+      expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+      await expectDeepBurningShipFrame(zoom);
+    });
+  }
+  for (final (id, center, formula) in [
+    ('buffalo', _buffaloCenter, DeepOracleFormula.buffalo),
+    ('celtic', _celticCenter, DeepOracleFormula.celtic),
+  ]) {
+    test('$id oracle at 1e15', () async {
+      expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+      await _expectDirectFrame(id, center, 1e15, formula, iterations: 256);
+    });
+  }
+
+  for (final zoom in [1e15, 1e20, 1e29]) {
     test('Mandelbrot oracle at $zoom (c=i)', () async {
       expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
       await expectDeepMandelbrotFrame(zoom);
     });
   }
+
+  testWidgets('Burning Ship preset renders at the viewer zoom cap', (
+    tester,
+  ) async {
+    expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+    SharedPreferences.setMockInitialValues({});
+    final palettes = await tester.runAsync(PaletteService.create);
+    addTearDown(palettes!.dispose);
+    final harness = FractalControllerWidgetHarness();
+    final controller = harness.controller;
+    final module = harness.registry.byId('burning_ship');
+    final preset = module.defaultPreset;
+    // The viewer restores binary64 coordinates and caps views at 1e12.
+    // The direct 1e20 test binds the exact anchor directly in the module.
+    const zoom = 1e12;
+    final (x, y) = _burningShipCenter.toDouble();
+    final pan = Vector2(x, y);
+    controller.selectModule(module, animate: false);
+    await controller.applyPreset(
+      preset.copyWith(
+        params: {
+          ...preset.params,
+          'power': 2.0,
+          'bailout': 4.0,
+          'colorScheme': 0.0,
+          'colorCount': 64,
+          'iterations': 256,
+        },
+        view: preset.view.copyWith(pan: pan, zoom: zoom),
+      ),
+    );
+    final sink = FractalRenderSnapshotSink();
+    try {
+      await tester.pumpWidget(
+        harness.wrapScaffold(
+          Center(
+            child: SizedBox.square(
+              dimension: _deepFrameSize * 1.0,
+              child: FractalRenderer(
+                animationEnabled: false,
+                showRendererIndicator: false,
+                renderSnapshotSink: sink,
+              ),
+            ),
+          ),
+        ),
+      );
+      await pumpUntil(tester, () {
+        final snapshot = sink.snapshot;
+        final effective = snapshot?.module;
+        return effective is EscapeTimePerturbModule &&
+            effective.hasExactOrbit(snapshot!.state);
+      }, 'the exact Burning Ship perturbation frame');
+      final snapshot = sink.snapshot!;
+      final state = snapshot.state;
+      expect(state.view.zoom, zoom);
+      expect(state.view.pan, pan);
+      // Replay the effective viewer state through the same direct shader
+      // readback as the Mandelbrot switch test.
+      await tester.runAsync(() async {
+        const readbackTimeout = Duration(seconds: 30);
+        final actual = await _draw(
+          snapshot.module,
+          state,
+          _deepFrameSize,
+          time: snapshot.time,
+        ).timeout(readbackTimeout);
+        await _expectDeepFrameMatches(
+          actual,
+          center: state.view.effectiveCenter(_bits),
+          zoom: zoom,
+          iterations: (state.params['iterations'] as num).toInt(),
+          formula: DeepOracleFormula.burningShip,
+        ).timeout(readbackTimeout);
+      });
+      expect(tester.takeException(), isNull);
+    } finally {
+      await tester.pumpWidget(const SizedBox.shrink());
+      harness.dispose();
+    }
+  });
 
   testWidgets('Mandelbrot viewer keeps color at the 1e10 shader switch', (
     tester,
