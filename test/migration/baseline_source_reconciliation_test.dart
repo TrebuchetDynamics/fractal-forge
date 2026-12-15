@@ -277,6 +277,11 @@ void main() {
       sleTraceTask,
       cantorFocalZoomTask,
       fkRandomClusterTask,
+      selfSimilarMeasureTask,
+      rotationLockFlingTask,
+      poissonVoronoiCrossingTask,
+      uniformSpanningTreeTask,
+      doubleDimerTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

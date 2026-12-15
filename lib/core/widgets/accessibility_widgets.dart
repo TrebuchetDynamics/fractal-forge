@@ -295,6 +295,7 @@ extension SemanticAnnouncer on BuildContext {
   /// to users of assistive technology.
   void announce(String message, {bool assertive = false}) {
     AccessibilityService.announce(
+      this,
       message,
       politeness: assertive ? Assertiveness.assertive : Assertiveness.polite,
     );

@@ -872,6 +872,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
                   Text(feedback.title(l10n)),
                   Text(
                     feedback.detail(l10n),
+                    textDirection: TextDirection.ltr,
                     style: AppTypography.bodySmall.copyWith(
                       color: Colors.white.withValues(alpha: 0.7),
                     ),

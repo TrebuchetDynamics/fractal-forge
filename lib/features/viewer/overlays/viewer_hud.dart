@@ -17,7 +17,7 @@ class _ViewerAutoExplorePill extends StatelessWidget {
       elevation: 3,
       shape: const StadiumBorder(),
       child: Padding(
-        padding: const EdgeInsets.only(left: 12),
+        padding: const EdgeInsetsDirectional.only(start: 12),
         child: Row(
           mainAxisSize: MainAxisSize.min,
           children: [
@@ -47,7 +47,7 @@ class _ViewerAutoExplorePill extends StatelessWidget {
                     semanticLabel: l10n.tooltipPauseExplore),
                 onPressed: () {
                   service.pause();
-                  AccessibilityService.announce(l10n.tooltipPauseExplore);
+                  AccessibilityService.announce(context, l10n.tooltipPauseExplore);
                 },
               ),
             ),
@@ -304,7 +304,7 @@ Widget? _viewerBuildFavoriteButton(
       ..hideCurrentSnackBar()
       ..showSnackBar(
           appFeedbackSnackBar(message: message, success: added != null));
-    AccessibilityService.announce(message);
+    AccessibilityService.announce(context, message);
   }
 
   return MergeSemantics(

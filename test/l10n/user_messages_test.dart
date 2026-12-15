@@ -132,14 +132,20 @@ void main() {
         tester.getSemantics(mix).label,
         contains(l10n.tooltipRandomFractal),
       );
+      // Keep Mix deterministic and verify the single committed announcement.
+      final context = tester.element(mix);
+      final controller = context.read<FractalController>();
+      context.read<ModuleRegistry>().modules.removeWhere(
+        (module) => module.id != 'mandelbrot' && module.id != 'julia',
+      );
+      tester.takeAnnouncements();
       await tester.tap(mix);
-      await tester.pump();
+      await tester.pumpAndSettle();
+      expect(controller.module.id, 'julia');
       expect(
-        tester.takeAnnouncements(),
-        contains(
-          isAccessibilityAnnouncement(
-            es ? 'Fractal aleatorio seleccionado' : 'Random fractal selected',
-          ),
+        tester.takeAnnouncements().single,
+        isAccessibilityAnnouncement(
+          l10n.announceFractalLoaded(controller.module.displayName(l10n)),
         ),
       );
       await tester.pumpWidget(const SizedBox.shrink());

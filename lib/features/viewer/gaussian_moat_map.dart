@@ -10,6 +10,7 @@ import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dar
 import 'package:flutter_fractals/features/viewer/gaussian_moat_plot.dart';
 import 'package:flutter_fractals/features/viewer/prime_norm_quaternion_slice.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:provider/provider.dart';
 
@@ -271,11 +272,13 @@ class _GaussianMoatMapState extends State<GaussianMoatMap>
         }),
         TextField(
             key: const Key('gaussianCoordinateA'),
+            textDirection: TextDirection.ltr,
             controller: _a,
             decoration: const InputDecoration(labelText: 'a'),
             keyboardType: const TextInputType.numberWithOptions(signed: true)),
         TextField(
             key: const Key('gaussianCoordinateB'),
+            textDirection: TextDirection.ltr,
             controller: _b,
             decoration: const InputDecoration(labelText: 'b'),
             keyboardType: const TextInputType.numberWithOptions(signed: true)),
@@ -441,7 +444,8 @@ class _GaussianMoatMapState extends State<GaussianMoatMap>
               : _map == null
                   ? l10n.gaussianComputing
                   : l10n.gaussianReady(_map!.points.length))),
-      Text(l10n.gaussianRoot(_root.a, _root.b, _path.length - 1)),
+      Text(isolateLtr(context, '(${_root.a}, ${_root.b})',
+          within: l10n.gaussianRoot(_root.a, _root.b, _path.length - 1))),
       Text(l10n.gaussianPathState(
           _path.length - 1,
           _component.length,
@@ -449,8 +453,9 @@ class _GaussianMoatMapState extends State<GaussianMoatMap>
               ? l10n.gaussianBoundaryUnknown
               : l10n.gaussianBoundaryContained)),
       if (p != null)
-        Text(l10n.gaussianCandidate(
-            p.a, p.b, p.a * p.a + p.b * p.b, _candidateState(l10n, p))),
+        Text(isolateLtr(context, '(${p.a}, ${p.b})',
+            within: l10n.gaussianCandidate(
+                p.a, p.b, p.a * p.a + p.b * p.b, _candidateState(l10n, p)))),
     ]);
     return ChangeNotifierProvider.value(
         value: _camera!,

@@ -231,6 +231,7 @@ class _ShareSheetState extends State<ShareSheet> {
               style: theme.textTheme.bodyMedium),
           const SizedBox(height: AppSpacing.md),
           Text(displayLink,
+              textDirection: TextDirection.ltr,
               style: theme.textTheme.labelLarge,
               maxLines: 2,
               overflow: TextOverflow.ellipsis),
@@ -250,6 +251,7 @@ class _ShareSheetState extends State<ShareSheet> {
             Padding(
               padding: const EdgeInsets.symmetric(vertical: AppSpacing.md),
               child: SelectableText(uri.toString(),
+                  textDirection: TextDirection.ltr,
                   style: theme.textTheme.bodyMedium),
             ),
           if (_failedCopy case final copy?) ...[

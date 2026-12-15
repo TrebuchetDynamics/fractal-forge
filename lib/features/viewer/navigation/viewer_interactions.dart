@@ -279,6 +279,11 @@ Future<void>? _viewerJumpToRandomFractal(
   void onCommitted() {
     if (manualMix) {
       state._recordHistory(context, immediate: true);
+      final l10n = AppLocalizations.of(context)!;
+      AccessibilityService.announce(
+        context,
+        l10n.announceFractalLoaded(controller.module.displayName(l10n)),
+      );
     } else {
       state._tourFractalsVisited++;
     }
@@ -341,7 +346,5 @@ void _viewerOnRandomFractalFab(
   state._autoExploreService?.stop();
 
   state._jumpToRandomFractal(context);
-  AccessibilityService.announce(
-      AppLocalizations.of(context)!.announceRandomFractal);
   HapticService.light();
 }

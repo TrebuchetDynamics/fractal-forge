@@ -23,7 +23,7 @@ void main() {
     final skipped = ledger['skipped']! as Map<String, Object>;
 
     expect(entries.length, greaterThanOrEqualTo(890));
-    expect(skipped['nonFractal'], 6);
+    expect(skipped['nonFractal'], 10);
     expect(skipped['missingThumbnail'], 0);
     expect(skipped['unknownFamily'], 0);
     expect(File(ledgerPath).existsSync(), isTrue);
@@ -45,7 +45,7 @@ void main() {
     expect(ant['renderer_path'], 'lib/features/viewer/langton_ant_view.dart');
     expect(
       decodedEntries.any((entry) =>
-          const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster'}
+          const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer'}
               .contains(entry['stable_id'])),
       isFalse,
     );

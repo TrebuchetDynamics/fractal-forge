@@ -3064,6 +3064,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerEditCompact => 'Editar';
 
   @override
+  String get viewerEditHint =>
+      'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'Sí';
+
+  @override
+  String get viewerEditHintOff => 'No';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override
@@ -3667,6 +3682,63 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sección inicial 2D de C², no invariante. Oscuro: sin escape en N, no demuestra acotación. Las comparaciones flotantes no son pruebas.';
 
   @override
+  String get moduleUniformSpanningTree => 'Árbol de expansión uniforme';
+
+  @override
+  String get treeDescription =>
+      'Caminatas de Wilson con borrado de bucles en una cuadrícula finita. Los vértices del borde solo se conectan con vecinos dentro de la cuadrícula. Toca un vértice para ver su ruta a la raíz. Reinicia para avanzar paso a paso.';
+
+  @override
+  String get treeSide => 'Lado de la cuadrícula';
+
+  @override
+  String get treeRoot => 'Raíz';
+
+  @override
+  String get treeTopLeft => 'Superior izquierda';
+
+  @override
+  String get treeTopRight => 'Superior derecha';
+
+  @override
+  String get treeBottomLeft => 'Inferior izquierda';
+
+  @override
+  String get treeBottomRight => 'Inferior derecha';
+
+  @override
+  String get treeCenter => 'Centro';
+
+  @override
+  String get treeSeed => 'Semilla';
+
+  @override
+  String get treeBudget => 'Límite de la caminata (pasos)';
+
+  @override
+  String get treeReset => 'Reiniciar caminata';
+
+  @override
+  String get treeFinish => 'Completar caminata';
+
+  @override
+  String get treeStep => 'Avanzar';
+
+  @override
+  String treeStatus(int vertex, int root) {
+    return 'Vértice $vertex · Raíz $root';
+  }
+
+  @override
+  String treeWalking(int step) {
+    return 'Paso $step de la caminata';
+  }
+
+  @override
+  String get treeCapped =>
+      'Límite de pasos alcanzado. Aumenta el límite o cambia la semilla.';
+
+  @override
   String get moduleSleTrace => 'Traza de Schramm–Loewner (SLE)';
 
   @override
@@ -3736,6 +3808,99 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$count $_temp0';
   }
+
+  @override
+  String get moduleSelfSimilarMeasure => 'Medida autosimilar';
+
+  @override
+  String get measureDescription =>
+      'Compara cómo distribuyen la masa las funciones ponderadas fᵢ(x) = rᵢx + tᵢ. Las barras muestran los intervalos envolventes y la franja muestra un histograma finito. La fórmula usa las probabilidades de las composiciones distintas y da una estimación, incluso si hay solapamiento.';
+
+  @override
+  String measureRate(int index) {
+    return 'Razón $index (÷12)';
+  }
+
+  @override
+  String measureShift(int index) {
+    return 'Traslación $index (÷12)';
+  }
+
+  @override
+  String measureWeight(int index) {
+    return 'Peso $index';
+  }
+
+  @override
+  String measureDimension(String value) {
+    return 'Dimensión aproximada · min(1, h/χ) ≈ $value';
+  }
+
+  @override
+  String get measureOverlap => 'Se agruparon las funciones coincidentes';
+
+  @override
+  String get measureRebuild => 'Reconstruir';
+
+  @override
+  String get modulePoissonVoronoiCrossing => 'Cruce de Poisson–Voronoi';
+
+  @override
+  String get vorDescription =>
+      'Aumenta p para ocupar más celdas sin cambiar sus marcas. Los colores agrupan celdas con aristas comunes. El dorado señala un cruce. Esta aproximación finita de Poisson usa hasta 180 sitios del cuadrado y omite los exteriores.';
+
+  @override
+  String get vorProbability => 'Probabilidad de ocupación p';
+
+  @override
+  String get vorSeed => 'Semilla';
+
+  @override
+  String get vorBudget => 'Límite de búsqueda (celdas)';
+
+  @override
+  String get vorFound => 'Cruce encontrado';
+
+  @override
+  String get vorAbsent => 'No hay cruce en esta ventana finita';
+
+  @override
+  String get vorCapped => 'Se alcanzó el límite de búsqueda';
+
+  @override
+  String get moduleDoubleDimer => 'Bucles de dímeros dobles';
+
+  @override
+  String get dimerDescription =>
+      'Compara dos emparejamientos perfectos independientes en una cuadrícula finita. Las aristas compartidas aparecen una vez en gris. El color de los demás bucles indica su nivel de anidamiento. Este modelo finito no representa el límite de escala del semiplano.';
+
+  @override
+  String get dimerLayer => 'Capa';
+
+  @override
+  String get dimerGrid => 'Tamaño de cuadrícula';
+
+  @override
+  String get dimerSeed => 'Semilla';
+
+  @override
+  String get dimerBudget => 'Límite de conteo (estados)';
+
+  @override
+  String get dimerOverlay => 'Superposición';
+
+  @override
+  String get dimerA => 'Emparejamiento A';
+
+  @override
+  String get dimerB => 'Emparejamiento B';
+
+  @override
+  String get dimerLoops => 'Solo bucles';
+
+  @override
+  String get dimerCapped =>
+      'Sin muestra: se alcanzó el límite de conteo. Aumenta el límite o reduce la cuadrícula.';
 
   @override
   String get moduleEpicycles => 'Epiciclos';
@@ -3971,9 +4136,6 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get startupRecovery =>
       'La aplicación no pudo terminar de cargarse. Vuelve a intentarlo o inicia con SAFE_MODE=1 para el diagnóstico.';
-
-  @override
-  String get announceRandomFractal => 'Fractal aleatorio seleccionado';
 
   @override
   String get safeModeBanner =>

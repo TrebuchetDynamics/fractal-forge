@@ -1,6 +1,6 @@
 {
   "counts": {
-    "app": 1119,
+    "app": 1123,
     "planned": 1,
     "reference": 200,
     "registry": 1623
@@ -1319,6 +1319,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.domain_warp_nebula",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.double_dimer",
       "name": "",
       "namespace": "app",
       "paper_ids": [],
@@ -7294,6 +7302,14 @@
     },
     {
       "alias_review": "unresolved",
+      "identity": "core.poisson_voronoi_crossing",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
       "identity": "core.pola_sierpinski",
       "name": "",
       "namespace": "app",
@@ -7863,6 +7879,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.self_affine_finite_type",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.self_similar_measure",
       "name": "",
       "namespace": "app",
       "paper_ids": [],
@@ -8775,6 +8799,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.undefined",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.uniform_spanning_tree",
       "name": "",
       "namespace": "app",
       "paper_ids": [],

@@ -152,6 +152,7 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
               ),
               const SizedBox(height: 12),
               TextField(
+                textDirection: TextDirection.ltr,
                 controller: _controller,
                 maxLines: 8,
                 minLines: 4,

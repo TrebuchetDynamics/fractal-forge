@@ -239,6 +239,66 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(savedView);
+  final selfSimilarMeasure = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-673.json')
+      .readAsStringSync()) as Map;
+  expect(selfSimilarMeasure.keys, unorderedEquals([
+    'lib/core/modules/fractals/self_similar_measure_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(selfSimilarMeasure);
+  final editHint = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-624.json')
+      .readAsStringSync()) as Map;
+  expect(editHint.keys, unorderedEquals([
+    ...editTooltip.keys,
+    'lib/core/services/storage/renderer_settings_service.dart',
+  ]));
+  applyTransition(editHint);
+  final poissonVoronoiCrossing = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-675.json')
+      .readAsStringSync()) as Map;
+  expect(poissonVoronoiCrossing.keys, unorderedEquals([
+    'lib/core/modules/fractals/poisson_voronoi_crossing_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(poissonVoronoiCrossing);
+  final tree = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-676.json')
+      .readAsStringSync()) as Map;
+  expect(tree.keys, unorderedEquals([
+    'lib/core/modules/fractals/uniform_spanning_tree_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(tree);
+  final doubleDimer = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-677.json')
+      .readAsStringSync()) as Map;
+  expect(doubleDimer.keys, unorderedEquals([
+    'lib/core/modules/fractals/double_dimer_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(doubleDimer);
   final userMessages = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-639.json')
       .readAsStringSync()) as Map;

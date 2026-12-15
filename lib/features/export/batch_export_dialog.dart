@@ -16,6 +16,7 @@ import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/features/presets/preset_sheet.dart'
     show presetDisplayName;
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 
 /// Describes progress without exposing service diagnostics to the user.
@@ -401,7 +402,9 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                l10n.batchExportLocation(_outDir!.path),
+                                l10n.batchExportLocation(
+                                  isolateLtr(context, _outDir!.path),
+                                ),
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                                 style: AppTypography.bodySmall
@@ -413,7 +416,8 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                       const EdgeInsets.only(top: AppSpacing.xs),
                                   child: Text(
                                     l10n.batchSheetLocation(
-                                        _contactSheet!.path),
+                                      isolateLtr(context, _contactSheet!.path),
+                                    ),
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                     style: AppTypography.bodySmall.copyWith(
