@@ -331,6 +331,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == offsetDefaultViewsTask ||
           s['task'] == focalZoomClampTask ||
           s['task'] == cantorFocalZoomTask ||
+          s['task'] == rotationLockFlingTask ||
           s['task'] == catalogStartHereTask ||
           s['task'] == catalogDefaultFramingTask ||
           s['task'] == mandelboxFramingTask ||
