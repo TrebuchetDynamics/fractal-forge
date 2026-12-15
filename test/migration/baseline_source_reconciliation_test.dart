@@ -278,6 +278,7 @@ void main() {
       cantorFocalZoomTask,
       fkRandomClusterTask,
       selfSimilarMeasureTask,
+      rotationLockFlingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

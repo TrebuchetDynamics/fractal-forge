@@ -1223,6 +1223,11 @@ const focalZoomClampPaths = [
 // rotation, pan is (50, -30) / 240 * (1/10 - 1/1e12), not (50, -30) / 240 / 10.
 const _focalZoomClampDeltaHash =
     '1ae75e2f916a79e7814250305f7dec940ed6ad1a0d9b701b769f26bd3fba7bd3';
+const rotationLockFlingTask = 'ROTATION-LOCK-FLING-625';
+// The locked 3D pinch handoff keeps its starting orientation; only the X/Y
+// rotation of its two settled checkpoints changes.
+const _rotationLockFlingDeltaHash =
+    '32d0265612d0d167a633b11cadeab3f4f3f4db3e8642bb3ce0b1ca98df75b3b4';
 const licencesAndCreditsTask = 'LICENCES-AND-CREDITS-246';
 const viewerUndoRedoTask = 'VIEWER-UNDO-REDO-198';
 const catalogDefaultFramingTask = 'CATALOG-DEFAULT-FRAMING-232';
@@ -1849,7 +1854,8 @@ void validateVisualStage(Map stage,
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         offsetDefaultViewsTask => offsetDefaultViewsPaths,
-        focalZoomClampTask || cantorFocalZoomTask => focalZoomClampPaths,
+        focalZoomClampTask || cantorFocalZoomTask || rotationLockFlingTask =>
+          focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
@@ -1957,6 +1963,7 @@ void validateVisualStage(Map stage,
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
+  final rotationLockFling = stage['task'] == rotationLockFlingTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
@@ -2057,6 +2064,7 @@ void validateVisualStage(Map stage,
         stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
         cantorFocalZoom ||
+        rotationLockFling ||
         catalogVisibility ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
@@ -2154,6 +2162,9 @@ void validateVisualStage(Map stage,
   } else if (focalZoomClamp) {
     visualRequire(visualHash(deltas) == _focalZoomClampDeltaHash,
         'unapproved focal zoom clamp semantic deltas');
+  } else if (rotationLockFling) {
+    visualRequire(visualHash(deltas) == _rotationLockFlingDeltaHash,
+        'unapproved rotation lock fling semantic deltas');
   } else if (catalogDefaultFraming) {
     visualRequire(visualHash(deltas) == _catalogDefaultFramingDeltaHash,
         'unapproved catalog default framing semantic deltas');
@@ -3210,6 +3221,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == offsetDefaultViewsTask ||
               stage['task'] == focalZoomClampTask ||
               stage['task'] == cantorFocalZoomTask ||
+              stage['task'] == rotationLockFlingTask ||
               stage['task'] == catalogDefaultFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
