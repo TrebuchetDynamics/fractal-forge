@@ -148,12 +148,13 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
       classicPreset: config.classicPreset,
     ),
     setUniforms: (shader, state, size, time) {
-      shader.setFloat(EscapeTimeUniformSlots.time, time);
-      shader.setFloat(EscapeTimeUniformSlots.resolutionX, size.width);
-      shader.setFloat(EscapeTimeUniformSlots.resolutionY, size.height);
-      shader.setFloat(EscapeTimeUniformSlots.centerX, state.view.pan.x);
-      shader.setFloat(EscapeTimeUniformSlots.centerY, state.view.pan.y);
-      shader.setFloat(EscapeTimeUniformSlots.zoom, state.view.zoom);
+      set2DFrameUniforms(
+        setFloat: shader.setFloat,
+        time: time,
+        width: size.width,
+        height: size.height,
+        view: state.view,
+      );
       shader.setFloat(EscapeTimeUniformSlots.iterations,
           readDouble(state.params, 'iterations', defaults.iterations));
       shader.setFloat(EscapeTimeUniformSlots.bailout,
