@@ -44,8 +44,16 @@ jobs:
               echo true
             fi
           }
+          # Pytest also validates checked-in data, documentation and release assets.
           {
-            echo "python=$(changed '*.py' scripts research test/research test/scripts test/requirements-python.txt fdroid release.sh)"
+            echo "python=$(changed '*.py' scripts research test/research test/scripts test/requirements-python.txt fdroid release.sh \
+              ':(glob)*.md' tasks/items docs/README.md docs/engineering docs/qa docs/catalog docs/planning \
+              docs/play-store-localized-listings.json docs/store_listing fastlane/metadata/android web \
+              assets/icon assets/fractal-forge-icon-source.json assets/feature-graphic.png \
+              android/play-upload-cert-sha1.txt android/app/src/main/res windows/runner/resources/app_icon.ico \
+              ios/Runner/Assets.xcassets/AppIcon.appiconset macos/Runner/Assets.xcassets/AppIcon.appiconset \
+              lib/core/modules/builders lib/features/renderer/cpu/formulas/cpu_formulas.dart \
+              lib/features/renderer/policy/backend_policy.dart test/shaders/smooth_coloring_family_coverage_test.dart)"
             echo "windows=$(changed windows rust packages/fractal_engine_bridge flutter_rust_bridge.yaml \
               lib/core/services/engine test/migration/rust_engine_adapter_test.dart tool/ci_windows_rust_smoke.dart)"
           } >> "$GITHUB_OUTPUT"
