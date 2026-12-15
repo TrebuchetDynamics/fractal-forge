@@ -50,6 +50,9 @@ void main() {
         valid.replaceFirst('star{', 'estrella{'),
         valid.replaceFirst('one{Uno}', ''),
         valid.replaceFirst('many{', 'some{'),
+        valid.replaceFirst('many{', '=99{'),
+        valid.replaceFirst('many{', '=1{'),
+        valid.replaceFirst('many{{n} cosas}', 'many{cosas}'),
         valid.replaceFirst('other{{n} cosas}', 'other{cosas}'),
         valid.replaceFirst('other{{n} cosas}', ''),
         valid.replaceFirst('one{Uno}', 'one{}'),
@@ -71,6 +74,26 @@ void main() {
       ).exitCode,
       0,
     );
+  });
+
+  test('require the singular only where the locale uses it', () {
+    final dir = _temporary().path;
+    void write(String locale, String cases) {
+      File('$dir/app_$locale.arb').writeAsStringSync(
+        jsonEncode({'@@locale': locale, 'result': '{n, plural, $cases}'}),
+      );
+    }
+
+    write('en', 'one{One result} other{{n} results}');
+    write('es', 'one{Un resultado} other{{n} resultados}');
+    write('ja', 'other{{n}件}');
+    expect(_validate(dir).exitCode, 0);
+    write('de', 'other{{n} Ergebnisse}');
+    final missing = _validate(dir);
+    expect(missing.exitCode, isNonZero);
+    expect(missing.stderr, contains('app_de.arb: result: missing plural one'));
+    write('de', '=1{Ein Ergebnis} other{{n} Ergebnisse}');
+    expect(_validate(dir).exitCode, 0);
   });
 
   final staged = Platform.environment['STAGED_LOCALE'];
@@ -202,6 +225,12 @@ void main() {
       expect(invalid.exitCode, isNonZero);
       expect(invalid.stderr, contains('app_de.arb: settingsLanguage'));
       fixture['settingsLanguage'] = 'Sprache';
+      fixture['@@locale'] = 'en';
+      input.writeAsStringSync(jsonEncode(fixture));
+      final fallback = await stage('de');
+      expect(fallback.exitCode, isNonZero);
+      expect(fallback.stderr, contains('app_de.arb: @@locale: expected de'));
+      fixture['@@locale'] = 'de';
       input.writeAsStringSync(jsonEncode(fixture));
       final valid = await stage('de');
       expect(valid.exitCode, 0, reason: '${valid.stdout}\n${valid.stderr}');

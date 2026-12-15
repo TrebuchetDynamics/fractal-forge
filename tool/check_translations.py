@@ -52,8 +52,13 @@ def signature(text):
             pos += 1
             if kind == 'plural':
                 for category in branches:
-                    if not re.fullmatch(r'zero|one|two|few|many|other|=\d+', category):
+                    if not re.fullmatch(r'zero|one|two|few|many|other|=[012]', category):
                         raise ValueError(f'invalid plural category {category}')
+                # gen-l10n maps each pair to the same Intl.pluralLogic
+                # argument, dropping the first case with only a warning.
+                for number, word in enumerate(('zero', 'one', 'two')):
+                    if f'={number}' in branches and word in branches:
+                        raise ValueError(f'duplicate plural cases ={number} and {word}')
         if kind and (name, kind) in arguments:
             raise ValueError(f'duplicate {kind} for {name}')
         arguments[name, kind] = branches
@@ -68,8 +73,16 @@ def compare(source, target, language):
         if arg[1] == 'select' and expected.keys() != actual.keys():
             raise ValueError(f'select labels differ: {expected.keys() ^ actual.keys()}')
         if arg[1] == 'plural':
-            for label in expected:
-                if (label.startswith('=') or language in ('en', 'es')) and label not in actual:
+            # Among the approved picker languages these have only 'other'
+            # in the pinned intl cardinal rules. Don't require English 'one'
+            # there, or let its deletion pass for e.g. German.
+            other_only = language in ('id', 'ja', 'ko', 'th', 'vi', 'zh')
+            if 'one' in expected and '=1' in actual:
+                actual = actual.copy()
+                actual['one'] = actual.pop('=1')
+            for label in expected.keys() - actual.keys():
+                if (label.startswith('=') or language in ('en', 'es')
+                        or (label == 'one' and not other_only)):
                     raise ValueError(f'missing plural {label}')
         for label, branch in actual.items():
             if label in expected:
@@ -79,8 +92,15 @@ def compare(source, target, language):
                         and branch == {(arg[0], None): {}}):
                     continue
                 compare(expected[label], branch, language)
-            elif branch and branch != expected['other']:
-                raise ValueError(f'placeholder mismatch in plural {label}')
+            else:
+                # Additional categories must retain the other branch's
+                # variables. A fixed quantity can express the count in words.
+                required = expected['other'].copy()
+                if label in ('zero', 'one', 'two', '=0', '=1', '=2'):
+                    required.pop((arg[0], None), None)
+                    branch = branch.copy()
+                    branch.pop((arg[0], None), None)
+                compare(required, branch, language)
 
 
 def read(path):

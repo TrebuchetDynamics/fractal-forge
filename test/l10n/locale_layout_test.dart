@@ -45,6 +45,9 @@ void _visible(WidgetTester tester, Finder finder) {
   }
   if (box is RenderParagraph &&
       (box.didExceedMaxLines ||
+          (!box.softWrap &&
+              box.getMaxIntrinsicWidth(double.infinity) >
+                  box.size.width + .1) ||
           box.getMaxIntrinsicHeight(box.size.width) > box.size.height + .1)) {
     fail('Clipped $finder: ${box.constraints} -> ${box.size}');
   }
@@ -203,6 +206,10 @@ void main() {
                 overflow: TextOverflow.ellipsis,
               ),
             ),
+            const SizedBox(
+              width: 20,
+              child: Text('Unwrapped copy', softWrap: false),
+            ),
             const Center(
               child: ClipRect(
                 child: SizedBox(
@@ -224,6 +231,10 @@ void main() {
     );
     expect(
       () => _visible(tester, find.text('Essential copy')),
+      throwsA(isA<TestFailure>()),
+    );
+    expect(
+      () => _visible(tester, find.text('Unwrapped copy')),
       throwsA(isA<TestFailure>()),
     );
     expect(
@@ -286,10 +297,11 @@ void main() {
           _visible(tester, anchor);
         }
 
-        Future<void> tap(Finder action, String label) async {
+        Future<void> tap(Finder action, String label, {Finder? caption}) async {
           await tester.ensureVisible(action);
           await tester.pumpAndSettle();
           _action(tester, action, label);
+          if (caption != null) _visible(tester, caption);
           await tester.tap(action);
           await tester.pumpAndSettle();
         }
@@ -331,10 +343,13 @@ void main() {
           expect(tester.takeException(), isA<StateError>());
           await tester.pumpAndSettle();
           await screen('error', find.text(l.startupRecovery));
+          _visible(tester, find.text(l.startupFailed));
           await tap(find.text(l.actionRetry), l.actionRetry);
           final settings = byKey('homeSettingsButton');
           await screen('explore', settings);
           _visible(tester, find.text(l.appTitle));
+          _visible(tester, find.text(l.tabExplore));
+          _visible(tester, find.text(l.catalogStartHere));
           _action(
             tester,
             byKey('catalogSearchToggleButton'),
@@ -348,32 +363,54 @@ void main() {
           await tester.ensureVisible(choice);
           await tester.pumpAndSettle();
           await screen('picker', choice);
-          _visible(
-            tester,
-            find.descendant(of: choice, matching: find.text(native)),
+          await tap(
+            choice,
+            native,
+            caption: find.descendant(of: choice, matching: find.text(native)),
           );
-          await tap(choice, native);
           expect(
             (await SharedPreferences.getInstance()).getString('app_locale'),
             tag,
           );
           expect(find.byType(SimpleDialog), findsNothing);
+          // A picker override must survive a device locale change. Otherwise
+          // following the system could look like a successful selection.
+          tester.platformDispatcher.localesTestValue = [
+            locale.languageCode == 'en'
+                ? const Locale('es')
+                : const Locale('en'),
+          ];
+          await tester.pumpAndSettle();
           await screen('selected', find.text(l.settingsLanguage));
           await tester.binding.handlePopRoute();
           await tester.pumpAndSettle();
+          final card = byKey('catalogStartHereCard_core.mandelbrot');
           await tap(
-            byKey('catalogStartHereCard_core.mandelbrot'),
+            card,
             l.moduleMandelbrot,
+            caption: find.descendant(
+              of: card,
+              matching: find.text(l.moduleMandelbrot),
+            ),
           );
           final tools = byKey('viewerToolsButton');
           await screen('viewer', tools);
-          await tap(tools, l.viewerMoreTools);
+          await tap(
+            tools,
+            l.viewerMoreTools,
+            caption: find.text(l.viewerToolsCompact),
+          );
           await tap(
             byKey('viewerSaveShareOptions'),
             l.viewerActionSectionSaveShare,
+            caption: find.text(l.viewerActionSectionSaveShare),
           );
           await screen('share', find.text(l.viewerActionSectionSaveShare));
-          await tap(byKey('viewerOpenExportAction'), l.tooltipExport);
+          await tap(
+            byKey('viewerOpenExportAction'),
+            l.tooltipExport,
+            caption: find.text(l.tooltipExport),
+          );
           await screen('save', find.text(l.exportActionSaveImage));
           final save = byKey('exportSaveButton');
           _action(tester, save, l.exportActionSaveImage);

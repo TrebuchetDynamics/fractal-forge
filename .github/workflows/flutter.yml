@@ -68,10 +68,14 @@ jobs:
           echo "FLUTTER_ROOT=$RUNNER_TEMP/flutter" >> "$GITHUB_ENV"
           echo "PUB_CACHE=$HOME/.pub-cache" >> "$GITHUB_ENV"
           timeout 180 "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
-      - name: Check translations and generated messages
+      - name: Check translation sources
+        run: timeout 30 python3 tool/check_translations.py
+      - name: Resolve dependencies from the lockfile
+        run: timeout 180 flutter pub get --enforce-lockfile
+      - name: Check generated messages
         shell: bash
         run: &translations |
-          timeout 30 python3 tool/check_translations.py
+          # gen-l10n needs pub's package config to format like a prepared checkout.
           # Remove tracked outputs first: gen-l10n does not delete obsolete files.
           git ls-files -z -- 'lib/l10n/app_localizations*.dart' | xargs -0 -r rm --
           timeout 120 flutter gen-l10n
@@ -81,8 +85,6 @@ jobs:
             echo "$changes" >&2
             exit 1
           fi
-      - name: Resolve dependencies from the lockfile
-        run: timeout 180 flutter pub get --enforce-lockfile
       - name: Analyze
         run: timeout 900 flutter analyze --no-pub
 
@@ -235,13 +237,16 @@ jobs:
         if: github.event_name == 'pull_request'
         shell: bash
         run: *install_flutter
-      - name: Check translations and generated messages
+      - name: Check translation sources
         if: github.event_name == 'pull_request'
-        shell: bash
-        run: *translations
+        run: timeout 30 python3 tool/check_translations.py
       - name: Resolve dependencies from the lockfile
         if: github.event_name == 'pull_request'
         run: timeout 180 flutter pub get --enforce-lockfile
+      - name: Check generated messages
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: *translations
       - name: Analyze
         if: github.event_name == 'pull_request'
         run: timeout 900 flutter analyze --no-pub
