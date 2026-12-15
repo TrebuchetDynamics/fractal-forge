@@ -3010,6 +3010,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerEditCompact => 'Editar';
 
   @override
+  String get viewerEditHint =>
+      'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'Sí';
+
+  @override
+  String get viewerEditHintOff => 'No';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override
@@ -3146,6 +3161,463 @@ class AppLocalizationsEs extends AppLocalizations {
       'Vista previa de paleta no disponible';
 
   @override
+  String get mathMilnorLimits =>
+      'Inspirada; no es una esfera exótica. Sin escape en N no demuestra acotación; solo la órbita de 0, no el lugar completo de conexidad';
+
+  @override
+  String get mathTriangleUnion => 'Unión de triángulos trasladados';
+
+  @override
+  String get mathPerronLimits =>
+      'Aproximación finita; no es un conjunto de área cero ni un movimiento continuo de aguja';
+
+  @override
+  String get mathImplicitSurface => 'Superficie implícita 3D';
+
+  @override
+  String get mathLevelSetIntersection => 'Intersección conservadora de nivel';
+
+  @override
+  String get mathSineSphereLimits =>
+      'Esfera finita deformada por seno; no es un SDF ni un fractal infinito';
+
+  @override
+  String get mathDomainWarping =>
+      'Inspirada en la deformación de dominio de Íñigo Quílez';
+
+  @override
+  String get mathNumberWalls => 'Muros numéricos';
+
+  @override
+  String get mathFiniteField => 'Campo finito';
+
+  @override
+  String get mathDiscreteField => 'Campo discreto';
+
+  @override
+  String get mathToeplitzDeterminants => 'Determinantes de Toeplitz exactos';
+
+  @override
+  String get mathWallSimilarity =>
+      'La autosimilitud depende de la secuencia y del módulo';
+
+  @override
+  String get mathWallVariants => 'Variantes de secuencia de un muro numérico';
+
+  @override
+  String get mathComplexDynamics => 'Dinámica compleja';
+
+  @override
+  String get mathRootFinding => 'Búsqueda de raíces';
+
+  @override
+  String get mathGeometricConstructions => 'IFS y construcciones geométricas';
+
+  @override
+  String get mathMapsAndFlows => 'Mapas, flujos y atractores';
+
+  @override
+  String get mathTilings => 'Teselados, sustituciones y sistemas L';
+
+  @override
+  String get mathAutomata => 'Autómatas celulares y crecimiento';
+
+  @override
+  String get mathScientificFields =>
+      'Campos, espectros y visualización científica';
+
+  @override
+  String get mathArtisticSystems => 'Sistemas procedurales y artísticos';
+
+  @override
+  String get mathUnclassified => 'Sin clasificar';
+
+  @override
+  String get mathReviewedRecurrence => 'Recurrencia revisada en código';
+
+  @override
+  String get mathNamedConfiguration => 'Configuración con nombre';
+
+  @override
+  String get mathUnverifiedIdentity => 'Identidad no verificada';
+
+  @override
+  String get mathFormulaNotReviewed => 'Fórmula no revisada';
+
+  @override
+  String get mathInspiredTiling => 'Visualización inspirada en teselados';
+
+  @override
+  String get mathInspiredPacking =>
+      'Construcción inspirada en empaquetamientos';
+
+  @override
+  String get mathParameters => 'Configuración de parámetros';
+
+  @override
+  String get mathExponentFamily => 'Miembro de una familia de exponentes';
+
+  @override
+  String get mathColoringVariant => 'Variante de coloreado';
+
+  @override
+  String get mathMeasurementVariant => 'Variante de coloreado o medición';
+
+  @override
+  String get mathRelatedMethod => 'Método relacionado';
+
+  @override
+  String get mathDifferentRecurrence => 'Recurrencia diferente';
+
+  @override
+  String get mathParameterPlane => 'Plano de parámetros';
+
+  @override
+  String get mathDynamicalPlane => 'Plano dinámico';
+
+  @override
+  String get mathRootBasins => 'Cuencas de raíces';
+
+  @override
+  String get mathEscapeView => 'Vista de escape o acotación';
+
+  @override
+  String get mathSlice2d => 'Sección 2D';
+
+  @override
+  String get mathVolume3d => 'Volumen 3D';
+
+  @override
+  String get mathComplex => 'Complejo';
+
+  @override
+  String get mathReal => 'Real';
+
+  @override
+  String get mathQuaternion => 'Cuaternión';
+
+  @override
+  String get mathBicomplex => 'Bicomplejo';
+
+  @override
+  String get mathUnverified => 'No verificado';
+
+  @override
+  String get mathDiscrete => 'Discreto';
+
+  @override
+  String get mathView2d => 'Vista 2D';
+
+  @override
+  String get mathView3d => 'Vista 3D';
+
+  @override
+  String get mathReviewedConfiguration =>
+      'Recurrencia revisada en código; configuración inicial con nombre';
+
+  @override
+  String get mathNumericalRegularization =>
+      'Recurrencia revisada en código; puede tener regularización numérica';
+
+  @override
+  String get mathConvergenceCaution =>
+      'Actualización revisada en código; el color no demuestra convergencia';
+
+  @override
+  String get mathUnboundUpdate =>
+      'Actualización efectiva no verificada: la relajación no está vinculada';
+
+  @override
+  String get mathTilingLimits =>
+      'Inspirado en teselados; sustitución exacta no verificada';
+
+  @override
+  String get mathPackingLimits =>
+      'Inspirado en empaquetamientos; tangencia canónica no verificada';
+
+  @override
+  String get mathInspiredRule => 'Visualización procedural inspirada en reglas';
+
+  @override
+  String get mathRuleView => 'Vista procedural de reglas';
+
+  @override
+  String get mathRuleVisualization => 'Visualización procedural de reglas';
+
+  @override
+  String get mathNearestRoot => 'Coloreado según la raíz más cercana';
+
+  @override
+  String get mathInitialConditions =>
+      'Escape o acotación de condiciones iniciales, no densidad de órbitas';
+
+  @override
+  String get mathTimeSlice =>
+      'Sección 2D variable en el tiempo de un estado 4D';
+
+  @override
+  String get mathEscapeTime => 'Tiempo de escape';
+
+  @override
+  String get mathOrbitTrap => 'Coloreado por trampas orbitales';
+
+  @override
+  String get mathHouseholder => 'Corrección de Householder';
+
+  @override
+  String get mathNoRelationship => 'Sin relación verificada';
+
+  @override
+  String get mathJuliaParameters =>
+      'Configuración de parámetros de Julia cuadrática';
+
+  @override
+  String get mathExponentLimits =>
+      'Miembro de una familia de exponentes; no necesariamente polinómico';
+
+  @override
+  String get mathPhoenixMemory =>
+      'Recurrencia diferente: término de memoria, no coloreado de Julia';
+
+  @override
+  String get mathMandelbrotColoring =>
+      'Variante de coloreado o medición de Mandelbrot cuadrático';
+
+  @override
+  String get mathConjugatePower =>
+      'Recurrencia diferente: conjugación antes de elevar a la potencia';
+
+  @override
+  String get mathAbsolutePower =>
+      'Recurrencia diferente: valor absoluto por componente antes de elevar';
+
+  @override
+  String get mathProceduralRule =>
+      'Configuración de reglas; visualización procedural, no evolución celular verificada';
+
+  @override
+  String get mathRootMethods =>
+      'Métodos relacionados de búsqueda de raíces; no son alias';
+
+  @override
+  String get mathAperiodicTilings =>
+      'Teselados aperiódicos relacionados; no son alias';
+
+  @override
+  String get mathInversiveConstructions =>
+      'Construcciones inversivas relacionadas de distinta dimensión; sección o proyección no verificada';
+
+  @override
+  String get mathAlgebraDimension =>
+      'El álgebra subyacente es distinta de la dimensión representada';
+
+  @override
+  String get mathDifferentAlgebra =>
+      'Método relacionado en otra álgebra; no es un alias complejo';
+
+  @override
+  String get mathUnverifiedFormula =>
+      'Fórmula no verificada: este renderizador no se ha revisado matemáticamente';
+
+  @override
+  String get mathPerformance => 'Fractales de interpretación en vivo';
+
+  @override
+  String get mathProjectionXZ => 'Órbita 3D finita proyectada sobre x-z';
+
+  @override
+  String get mathProjectionOblique =>
+      'Órbita 3D finita proyectada sobre un plano oblicuo ortonormal';
+
+  @override
+  String get mathFixedStep => 'Trayectoria RK4 de paso fijo';
+
+  @override
+  String get mathTrajectoryLimits =>
+      'Aproximación numérica finita (se guardan la semilla, el paso, las iteraciones descartadas y la cantidad de muestras). Las vistas anteriores conservan el retrato previo';
+
+  @override
+  String get mathNumberTheory => 'Teoría de números';
+
+  @override
+  String get mathDomainColoring => 'Coloreado del dominio';
+
+  @override
+  String get mathBorwein =>
+      'Serie eta acelerada por el método de Borwein con ecuación funcional';
+
+  @override
+  String get mathZetaLimits =>
+      'Cálculo numérico de ζ para −10 ≤ Re(s) ≤ 10 y |Im(s)| ≤ 50. Los colores se juntan en los ceros. Los ceros triviales están en los enteros pares negativos del eje real. Los ceros no triviales que se muestran en Re(s) = ½ ilustran la hipótesis de Riemann sin demostrarla.';
+
+  @override
+  String get mathSquareGrid => 'Cuadrícula';
+
+  @override
+  String get mathAntWalk => 'Recorrido multicolor exacto de la hormiga';
+
+  @override
+  String get mathAntLimits => 'Recorrido finito en una cuadrícula acotada';
+
+  @override
+  String get mathAntRules =>
+      'Variantes de las reglas de giro de una misma hormiga';
+
+  @override
+  String get mathIntegers => 'Enteros';
+
+  @override
+  String get mathSquareSpiral => 'Espiral cuadrada de números enteros';
+
+  @override
+  String get mathUlam => 'Espiral de números primos de Ulam';
+
+  @override
+  String get mathUlamLimits =>
+      'Distribución de primos en una espiral cuadrada finita, sin autosimilitud fractal';
+
+  @override
+  String get mathArchimedeanSpiral =>
+      'Espiral de Arquímedes de números enteros';
+
+  @override
+  String get mathSacks => 'Espiral numérica de Sacks';
+
+  @override
+  String get mathSacksLimits =>
+      'Distribución de primos en una espiral finita, sin autosimilitud fractal';
+
+  @override
+  String get mathNumberLine => 'Semicírculos sobre la recta numérica';
+
+  @override
+  String get mathRecaman => 'Diagrama de arcos de OEIS A005132';
+
+  @override
+  String get mathRecamanLimits =>
+      'Diagrama finito de una sucesión de enteros, sin autosimilitud fractal';
+
+  @override
+  String mathStartingName(String name) {
+    return 'Configuración inicial: $name';
+  }
+
+  @override
+  String mathMilnorOrbit(String equation) {
+    return '$equation; solo la órbita finita de 0';
+  }
+
+  @override
+  String mathZetaRule(String equation) {
+    return '$equation, con reflexión para Re(s) < ½. El tono indica arg ζ(s) y las bandas opcionales muestran log|ζ(s)|. La guía brillante marca Re(s) = ½ y las tenues marcan Re(s) = 0 y 1.';
+  }
+
+  @override
+  String mathAntRule(String turn) {
+    return 'Gira según $turn, cambia el color a (k + 1) mod la longitud de la regla y avanza una celda';
+  }
+
+  @override
+  String mathUlamRule(String equation) {
+    return '$equation; k = 1 en el centro. Sigue hacia la derecha, arriba, izquierda y abajo en anillos cuadrados cada vez mayores. La división por tentativa determina con exactitud la primalidad en los anillos 0–500.';
+  }
+
+  @override
+  String get mathSacksRule =>
+      'n con radio √n y ángulo 2π√n; los cuadrados se sitúan en el semieje x positivo';
+
+  @override
+  String get mathRecamanRule =>
+      'a(0) = 0; a(n) = a(n−1) − n si el resultado es positivo y no se ha usado. En otro caso, a(n−1) + n';
+
+  @override
+  String mathTrajectoryRule(
+    String equations,
+    String seed,
+    String step,
+    String burnIn,
+    String samples,
+    String projection,
+  ) {
+    return '$equations; aproximación finita mediante RK4 desde $seed, dt=$step, iteraciones descartadas=$burnIn, muestras=$samples; proyección=$projection; las vistas guardadas anteriores conservan el retrato de condiciones iniciales';
+  }
+
+  @override
+  String mathFractionalPower(String equation, String initial) {
+    return '$equation; potencia real con rama seleccionada (atan); $initial; radio mínimo 1e-8';
+  }
+
+  @override
+  String mathNegativeDegree(String equation, String initial) {
+    return '$equation; variante de mapa racional, no iteración inversa; $initial; radio mínimo 1e-8';
+  }
+
+  @override
+  String mathIntegerDegree(String equation, String initial) {
+    return '$equation; polinomio de grado entero; $initial; radio mínimo 1e-8';
+  }
+
+  @override
+  String mathQuadraticTricorn(String equation) {
+    return '$equation; Tricorn cuadrático';
+  }
+
+  @override
+  String mathPowerMember(String equation) {
+    return '$equation; miembro de una familia de potencias';
+  }
+
+  @override
+  String mathPowerBranch(String equation) {
+    return '$equation; miembro de una familia de potencias; potencia real con rama seleccionada';
+  }
+
+  @override
+  String mathTrapMode(String equation, String mode) {
+    return '$equation; el modo de trampa orbital $mode cambia la medición o el coloreado, no la recurrencia';
+  }
+
+  @override
+  String mathSineClamp(String equation) {
+    return '$equation; componentes trascendentes limitados a +/-20; logaritmo y división protegidos';
+  }
+
+  @override
+  String mathCosineClamp(String equation) {
+    return '$equation; componentes de entrada limitados a +/-12; logaritmo y división protegidos';
+  }
+
+  @override
+  String mathLifeRule(String rule) {
+    return 'Regla tipo Life $rule; visualización procedural de reglas, no evolución celular verificada';
+  }
+
+  @override
+  String mathNewtonRule(String equation) {
+    return '$equation; división regularizada; el color no demuestra convergencia';
+  }
+
+  @override
+  String mathUnboundFormula(String equation) {
+    return 'Fórmula efectiva no verificada del shader $equation; la relajación no está vinculada';
+  }
+
+  @override
+  String mathRegularizedRule(String equation) {
+    return '$equation; división regularizada';
+  }
+
+  @override
+  String mathHenonRule(String equations) {
+    return '$equations; estado inicial = 4*pixel; vista de escape o acotación';
+  }
+
+  @override
+  String mathQuaternionRule(String equation, String initial) {
+    return '$equation; cuaternión; $initial';
+  }
+
+  @override
   String get mathStartingConfiguration => 'Configuración inicial';
 
   @override
@@ -3154,6 +3626,63 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get mathFibonacciStatus =>
       'Sección inicial 2D de C², no invariante. Oscuro: sin escape en N, no demuestra acotación. Las comparaciones flotantes no son pruebas.';
+
+  @override
+  String get moduleUniformSpanningTree => 'Árbol de expansión uniforme';
+
+  @override
+  String get treeDescription =>
+      'Caminatas de Wilson con borrado de bucles en una cuadrícula finita. Los vértices del borde solo se conectan con vecinos dentro de la cuadrícula. Toca un vértice para ver su ruta a la raíz. Reinicia para avanzar paso a paso.';
+
+  @override
+  String get treeSide => 'Lado de la cuadrícula';
+
+  @override
+  String get treeRoot => 'Raíz';
+
+  @override
+  String get treeTopLeft => 'Superior izquierda';
+
+  @override
+  String get treeTopRight => 'Superior derecha';
+
+  @override
+  String get treeBottomLeft => 'Inferior izquierda';
+
+  @override
+  String get treeBottomRight => 'Inferior derecha';
+
+  @override
+  String get treeCenter => 'Centro';
+
+  @override
+  String get treeSeed => 'Semilla';
+
+  @override
+  String get treeBudget => 'Límite de la caminata (pasos)';
+
+  @override
+  String get treeReset => 'Reiniciar caminata';
+
+  @override
+  String get treeFinish => 'Completar caminata';
+
+  @override
+  String get treeStep => 'Avanzar';
+
+  @override
+  String treeStatus(int vertex, int root) {
+    return 'Vértice $vertex · Raíz $root';
+  }
+
+  @override
+  String treeWalking(int step) {
+    return 'Paso $step de la caminata';
+  }
+
+  @override
+  String get treeCapped =>
+      'Límite de pasos alcanzado. Aumenta el límite o cambia la semilla.';
 
   @override
   String get moduleSleTrace => 'Traza de Schramm–Loewner (SLE)';
@@ -3225,6 +3754,99 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$count $_temp0';
   }
+
+  @override
+  String get moduleSelfSimilarMeasure => 'Medida autosimilar';
+
+  @override
+  String get measureDescription =>
+      'Compara cómo distribuyen la masa las funciones ponderadas fᵢ(x) = rᵢx + tᵢ. Las barras muestran los intervalos envolventes y la franja muestra un histograma finito. La fórmula usa las probabilidades de las composiciones distintas y da una estimación, incluso si hay solapamiento.';
+
+  @override
+  String measureRate(int index) {
+    return 'Razón $index (÷12)';
+  }
+
+  @override
+  String measureShift(int index) {
+    return 'Traslación $index (÷12)';
+  }
+
+  @override
+  String measureWeight(int index) {
+    return 'Peso $index';
+  }
+
+  @override
+  String measureDimension(String value) {
+    return 'Dimensión aproximada · min(1, h/χ) ≈ $value';
+  }
+
+  @override
+  String get measureOverlap => 'Se agruparon las funciones coincidentes';
+
+  @override
+  String get measureRebuild => 'Reconstruir';
+
+  @override
+  String get modulePoissonVoronoiCrossing => 'Cruce de Poisson–Voronoi';
+
+  @override
+  String get vorDescription =>
+      'Aumenta p para ocupar más celdas sin cambiar sus marcas. Los colores agrupan celdas con aristas comunes. El dorado señala un cruce. Esta aproximación finita de Poisson usa hasta 180 sitios del cuadrado y omite los exteriores.';
+
+  @override
+  String get vorProbability => 'Probabilidad de ocupación p';
+
+  @override
+  String get vorSeed => 'Semilla';
+
+  @override
+  String get vorBudget => 'Límite de búsqueda (celdas)';
+
+  @override
+  String get vorFound => 'Cruce encontrado';
+
+  @override
+  String get vorAbsent => 'No hay cruce en esta ventana finita';
+
+  @override
+  String get vorCapped => 'Se alcanzó el límite de búsqueda';
+
+  @override
+  String get moduleDoubleDimer => 'Bucles de dímeros dobles';
+
+  @override
+  String get dimerDescription =>
+      'Compara dos emparejamientos perfectos independientes en una cuadrícula finita. Las aristas compartidas aparecen una vez en gris. El color de los demás bucles indica su nivel de anidamiento. Este modelo finito no representa el límite de escala del semiplano.';
+
+  @override
+  String get dimerLayer => 'Capa';
+
+  @override
+  String get dimerGrid => 'Tamaño de cuadrícula';
+
+  @override
+  String get dimerSeed => 'Semilla';
+
+  @override
+  String get dimerBudget => 'Límite de conteo (estados)';
+
+  @override
+  String get dimerOverlay => 'Superposición';
+
+  @override
+  String get dimerA => 'Emparejamiento A';
+
+  @override
+  String get dimerB => 'Emparejamiento B';
+
+  @override
+  String get dimerLoops => 'Solo bucles';
+
+  @override
+  String get dimerCapped =>
+      'Sin muestra: se alcanzó el límite de conteo. Aumenta el límite o reduce la cuadrícula.';
 
   @override
   String get moduleEpicycles => 'Epiciclos';

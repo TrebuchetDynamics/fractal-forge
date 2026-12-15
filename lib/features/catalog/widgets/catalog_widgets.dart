@@ -120,7 +120,7 @@ class _SectionHeader extends StatelessWidget {
             ExcludeSemantics(
               child: Icon(
                 collapsed
-                    ? Icons.keyboard_arrow_right_rounded
+                    ? Icons.chevron_right_rounded
                     : Icons.keyboard_arrow_down_rounded,
                 size: 18,
                 color: AppColors.textSecondary,
@@ -341,8 +341,8 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
           ),
         ),
         if (_canScrollBack)
-          Positioned(
-            left: 0,
+          PositionedDirectional(
+            start: 0,
             child: _edgeButton(
               key: const Key('catalogCategoryScrollBackButton'),
               icon: Icons.chevron_left_rounded,
@@ -351,8 +351,8 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
             ),
           ),
         if (_canScrollForward)
-          Positioned(
-            right: 0,
+          PositionedDirectional(
+            end: 0,
             child: _edgeButton(
               key: const Key('catalogCategoryScrollForwardButton'),
               icon: Icons.chevron_right_rounded,
@@ -365,7 +365,7 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
   }
 }
 
-/// A soft right-edge fade marks a horizontally clipped rail on phones and
+/// A soft trailing fade marks a horizontally clipped rail on phones and
 /// tablets. Wide layouts have no clipped tail, so they keep crisp chips.
 class _ScrollEdgeFade extends StatelessWidget {
   final Widget child;
@@ -375,14 +375,15 @@ class _ScrollEdgeFade extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     if (MediaQuery.sizeOf(context).width >= 1200) return child;
+    final direction = Directionality.of(context);
     return ShaderMask(
       blendMode: BlendMode.dstIn,
       shaderCallback: (bounds) => const LinearGradient(
-        begin: Alignment.centerLeft,
-        end: Alignment.centerRight,
+        begin: AlignmentDirectional.centerStart,
+        end: AlignmentDirectional.centerEnd,
         colors: [Colors.white, Colors.white, Colors.transparent],
         stops: [0, 0.94, 1],
-      ).createShader(bounds),
+      ).createShader(bounds, textDirection: direction),
       child: child,
     );
   }
