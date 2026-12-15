@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter_fractals/core/services/diagnostics/crash_reporter.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 
@@ -303,7 +304,7 @@ class _DefaultErrorDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = messagesOf(context);
     final title = config.localizedTitle(l10n);
     final message = config.localizedMessage(l10n);
 
@@ -421,7 +422,7 @@ class _DefaultErrorDisplay extends StatelessWidget {
             key: retryButtonKey,
             onPressed: onRetry,
             icon: const Icon(Icons.refresh_rounded, size: 18),
-            label: Text(AppLocalizations.of(context)!.shaderErrorTryAgain),
+            label: Text(messagesOf(context).shaderErrorTryAgain),
             style: ElevatedButton.styleFrom(
               backgroundColor: AppColors.primary,
               foregroundColor: Colors.white,
@@ -439,7 +440,7 @@ class _DefaultErrorDisplay extends StatelessWidget {
   }
 
   Widget _buildDetailsSection(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = messagesOf(context);
     return Column(
       children: [
         // Toggle button
@@ -573,8 +574,7 @@ class ShaderErrorBoundary extends StatefulWidget {
 }
 
 class _ShaderErrorBoundaryState extends State<ShaderErrorBoundary> {
-  Object? _error;
-  StackTrace? _stackTrace;
+  bool _failed = false;
   int _retryCount = 0;
   bool _permanentFailure = false;
 
@@ -595,8 +595,7 @@ class _ShaderErrorBoundaryState extends State<ShaderErrorBoundary> {
 
     if (mounted) {
       setState(() {
-        _error = error;
-        _stackTrace = stack;
+        _failed = true;
         _retryCount++;
         _permanentFailure = _retryCount >= widget.maxRetries;
       });
@@ -607,20 +606,17 @@ class _ShaderErrorBoundaryState extends State<ShaderErrorBoundary> {
     if (_permanentFailure) return;
 
     setState(() {
-      _error = null;
-      _stackTrace = null;
+      _failed = false;
     });
   }
 
   @override
   Widget build(BuildContext context) {
-    if (_error != null) {
+    if (_failed) {
       if (widget.fallback != null) {
         return widget.fallback!;
       }
       return _ShaderErrorDisplay(
-        error: _error!,
-        stackTrace: _stackTrace,
         retryCount: _retryCount,
         maxRetries: widget.maxRetries,
         permanentFailure: _permanentFailure,
@@ -642,8 +638,6 @@ class _ShaderErrorBoundaryState extends State<ShaderErrorBoundary> {
 }
 
 class _ShaderErrorDisplay extends StatelessWidget {
-  final Object error;
-  final StackTrace? stackTrace;
   final int retryCount;
   final int maxRetries;
   final bool permanentFailure;
@@ -651,8 +645,6 @@ class _ShaderErrorDisplay extends StatelessWidget {
   final VoidCallback? onSwitchFractal;
 
   const _ShaderErrorDisplay({
-    required this.error,
-    required this.stackTrace,
     required this.retryCount,
     required this.maxRetries,
     required this.permanentFailure,
@@ -662,7 +654,7 @@ class _ShaderErrorDisplay extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = messagesOf(context);
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.xl),
@@ -747,26 +739,6 @@ class _ShaderErrorDisplay extends StatelessWidget {
                     ),
                   ),
               ],
-            ),
-
-            // Error details
-            const SizedBox(height: AppSpacing.xl),
-            Container(
-              padding: const EdgeInsets.all(AppSpacing.md),
-              decoration: BoxDecoration(
-                color: AppColors.surface,
-                borderRadius: BorderRadius.circular(8),
-              ),
-              child: SelectableText(
-                error.toString().length > 200
-                    ? '${error.toString().substring(0, 200)}...'
-                    : error.toString(),
-                style: AppTypography.bodySmall.copyWith(
-                  color: AppColors.textMuted,
-                  fontFamily: 'monospace',
-                  fontSize: 10,
-                ),
-              ),
             ),
           ],
         ),

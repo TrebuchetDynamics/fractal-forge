@@ -130,6 +130,46 @@ void main() {
       expect(find.text('Shader Content'), findsOneWidget);
     });
 
+    for (final language in ['en', 'es']) {
+      testWidgets('$language: shader recovery keeps diagnostics out of the UI',
+          (tester) async {
+        final locale = Locale(language);
+        final l10n = lookupAppLocalizations(locale);
+        await tester.pumpWidget(MaterialApp(
+          locale: locale,
+          supportedLocales: AppLocalizations.supportedLocales,
+          // English also covers embedding the boundary in a plain MaterialApp.
+          localizationsDelegates: language == 'en'
+              ? null
+              : AppLocalizations.localizationsDelegates,
+          home: const Scaffold(
+            body: ShaderErrorBoundary(maxRetries: 2, child: Text('Preview')),
+          ),
+        ));
+
+        Future<void> reportFailure() async {
+          final boundary =
+              tester.widget<ErrorBoundary>(find.byType(ErrorBoundary));
+          boundary.onError!(StateError('private shader diagnostic'), null);
+          await tester.pumpAndSettle();
+          expect(find.bySemanticsLabel(RegExp('private shader diagnostic')),
+              findsNothing);
+          expect(find.textContaining('private shader diagnostic'), findsNothing);
+          expect(find.byType(SelectableText), findsNothing);
+        }
+
+        await reportFailure();
+        expect(find.text(l10n.errorShaderAttempt(1, 2)), findsOneWidget);
+        await tester.tap(find.text(l10n.actionRetry));
+        await tester.pump();
+        expect(find.text('Preview'), findsOneWidget);
+        await reportFailure();
+        expect(find.text(l10n.errorShaderPermanent), findsOneWidget);
+        expect(find.text(l10n.errorShaderIncompatible), findsOneWidget);
+        expect(find.text(l10n.actionRetry), findsNothing);
+      });
+    }
+
     testWidgets('accepts custom fallback widget', (tester) async {
       await tester.pumpWidget(
         MaterialApp(
