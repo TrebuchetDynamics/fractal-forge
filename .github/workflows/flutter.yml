@@ -1,6 +1,6 @@
 name: Flutter checks
 
-# Always analyze and test Flutter. Select additional checks by changed paths.
+# One runner for PRs. Run the full suite after merging to main.
 # It publishes nothing. Releases stay in scripts/release.sh.
 on:
   pull_request:
@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   analyze:
+    if: github.event_name == 'push'
     outputs:
       python: ${{ steps.changes.outputs.python }}
       windows: ${{ steps.changes.outputs.windows }}
@@ -26,13 +27,13 @@ jobs:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
         with:
           persist-credentials: false
-          # Include the PR merge commit's first parent or the previous main tip.
+          # Include the previous main tip for path selection.
           fetch-depth: 2
       - name: Select additional checks
         id: changes
         shell: bash
         env:
-          BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+          BASE: ${{ github.event.before }}
         run: |
           # Run both checks if a shallow checkout lacks the comparison base.
           changed() {
@@ -59,7 +60,7 @@ jobs:
           } >> "$GITHUB_OUTPUT"
       - name: Install the pinned Flutter SDK
         shell: bash
-        run: |
+        run: &install_flutter |
           version="$(cat fdroid/flutter.version)"
           [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
           git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
@@ -71,6 +72,7 @@ jobs:
         run: flutter analyze
 
   test:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 120
     strategy:
@@ -89,12 +91,7 @@ jobs:
           fetch-depth: 0
       - name: Install the pinned Flutter SDK
         shell: bash
-        run: |
-          version="$(cat fdroid/flutter.version)"
-          [[ "$version" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          git clone --depth 1 --branch "$version" https://github.com/flutter/flutter.git "$RUNNER_TEMP/flutter"
-          echo "$RUNNER_TEMP/flutter/bin" >> "$GITHUB_PATH"
-          "$RUNNER_TEMP/flutter/bin/flutter" config --no-analytics
+        run: *install_flutter
       - name: Resolve dependencies from the lockfile
         run: flutter pub get --enforce-lockfile
       - name: Test
@@ -210,14 +207,48 @@ jobs:
           }
           Write-Host 'RUST_CORE=false: fractal_bridge.dll is absent'
 
-  # A skipped job is valid only when its paths were unchanged.
+  # On PRs the dependencies are skipped. On main this job checks their results.
   check:
-    if: always()
+    # Let a new PR push cancel stale work, but always report the main result.
+    if: github.event_name == 'push' || !cancelled()
     needs: [analyze, test, python, windows]
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 120
     steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        if: github.event_name == 'pull_request'
+        with:
+          persist-credentials: false
+          # Migration tests read earlier revisions with git show.
+          fetch-depth: 0
+      - name: Install the pinned Flutter SDK
+        if: github.event_name == 'pull_request'
+        shell: bash
+        run: *install_flutter
+      - name: Resolve dependencies from the lockfile
+        if: github.event_name == 'pull_request'
+        run: flutter pub get --enforce-lockfile
+      - name: Analyze
+        if: github.event_name == 'pull_request'
+        run: flutter analyze
+      - name: Run changed Flutter tests
+        if: github.event_name == 'pull_request'
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          # Compare the PR merge commit to its base. Treat renames as delete/add.
+          export TMPDIR="$RUNNER_TEMP/private-tmp"
+          mkdir -m 700 "$TMPDIR"
+          git diff --no-renames --name-only -z --diff-filter=AMT "$BASE" HEAD -- \
+            'test/*_test.dart' > "$TMPDIR/changed-tests"
+          mapfile -d '' -t files < "$TMPDIR/changed-tests"
+          echo "Changed Flutter test files: ${#files[@]}"
+          if (( ${#files[@]} )); then
+            flutter test --no-pub --concurrency=4 "${files[@]}"
+          fi
       - name: Require analysis and all selected tests
+        if: github.event_name == 'push'
         shell: bash
         env:
           ANALYZE: ${{ needs.analyze.result }}
