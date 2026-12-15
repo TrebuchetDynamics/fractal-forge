@@ -72,6 +72,7 @@ import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.d
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/features/viewer/calm_quick_palettes.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
@@ -2443,7 +2444,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   key: ValueKey('randomCategory:$category'),
                   value: selected.contains(category),
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: Text(mathematicalLabel(context, category)),
+                  title: Text(catalogCategory(l10n, category)),
                   onChanged: selected.length == 1 && selected.contains(category)
                       ? null
                       : (value) => setSheetState(() {

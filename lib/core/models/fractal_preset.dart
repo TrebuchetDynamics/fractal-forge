@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
 import 'fractal_view_state.dart';
 import 'saved_view.dart';
 
@@ -51,6 +53,10 @@ class FractalPreset {
   ///
   /// Should be descriptive and unique within the module's presets.
   final String name;
+
+  /// Only built-ins have translated labels. Keep custom names verbatim.
+  String displayName(AppLocalizations l10n) =>
+      isBuiltIn ? catalogBuiltInName(l10n, id, name) : name;
 
   /// The fractal parameter values.
   ///

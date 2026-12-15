@@ -328,7 +328,7 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
                       chipKey: Key(
                         'catalogCategoryChip_${slugify(category, emptyFallback: '')!}',
                       ),
-                      label: mathematicalLabel(context, category),
+                      label: catalogCategory(l10n, category),
                       count: widget.categoryCounts[category] ?? 0,
                       selected: widget.selectedCategory == category,
                       onTap: () => _select(category),
@@ -1190,7 +1190,7 @@ class _ModuleCardState extends State<_ModuleCard>
                       _buildTitle(name),
                       const SizedBox(height: 4),
                       Text(
-                        '$dimensionLabel / ${mathematicalLabel(context, widget.entry.category)}',
+                        '$dimensionLabel / ${catalogCategory(widget.l10n, widget.entry.category)}',
                         style: AppTypography.bodySmall,
                       ),
                       const SizedBox(height: 4),
