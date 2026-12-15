@@ -62,11 +62,11 @@ class _WindowState extends State<PoissonVoronoiCrossingView> {
         if (widget.interactive)
           Align(
             // Use the viewer's status slot above the open parameter sliders.
-            alignment: Alignment.topLeft,
+            alignment: AlignmentDirectional.topStart,
             child: Semantics(
               liveRegion: true,
               child: Container(
-                margin: EdgeInsets.fromLTRB(
+                margin: EdgeInsetsDirectional.fromSTEB(
                   widget.indicatorOffset?.dx ?? 12,
                   widget.indicatorOffset?.dy ?? 12,
                   12,

@@ -22,7 +22,10 @@ void main() {
           const Stack(
             fit: StackFit.expand,
             children: [
-              FractalRenderer(indicatorOffset: Offset(12, 80)),
+              Directionality(
+                textDirection: TextDirection.rtl,
+                child: FractalRenderer(indicatorOffset: Offset(72, 80)),
+              ),
               Positioned(
                 left: 0,
                 right: 0,
@@ -48,6 +51,9 @@ void main() {
       void expectVisible(String message) {
         final status = tester.getRect(find.text(message));
         final hud = find.byKey(const ValueKey('controlsHudSurface'));
+        final canvas = tester.getRect(find.byType(FractalRenderer));
+        // The RTL viewer reserves 72 pixels on the right for its tool rail.
+        expect(status.right, closeTo(canvas.right - 72 - 12, .01));
         expect(status.top, greaterThanOrEqualTo(80));
         expect(status.bottom, lessThan(tester.getTopLeft(hud).dy));
       }
