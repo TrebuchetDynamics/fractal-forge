@@ -19,12 +19,19 @@ class NumberWallExactRenderer extends StatefulWidget {
       this.boundaryKey,
       this.backendMode = RendererBackendMode.auto,
       this.showIndicator = true,
-      this.indicatorOffset});
+      this.indicatorOffset,
+      this.readoutClearance = EdgeInsets.zero});
 
   final GlobalKey? boundaryKey;
   final RendererBackendMode backendMode;
   final bool showIndicator;
   final Offset? indicatorOffset;
+
+  /// Extra inset for the wrapping cell description.
+  ///
+  /// The plot and its capture boundary keep their geometry; only the readout
+  /// moves so it clears the viewer's tools and zoom buttons.
+  final EdgeInsets readoutClearance;
 
   @override
   State<NumberWallExactRenderer> createState() =>
@@ -206,10 +213,10 @@ class _NumberWallExactRendererState extends State<NumberWallExactRenderer> {
                     RepaintBoundary(
                         key: ready ? widget.boundaryKey : null, child: plot),
                     if (widget.showIndicator && grid != null)
-                      Positioned(
+                      PositionedDirectional(
                           top: widget.indicatorOffset?.dy ?? 8,
-                          left: widget.indicatorOffset?.dx ?? 8,
-                          right: 8,
+                          start: widget.indicatorOffset?.dx ?? 8,
+                          end: 8,
                           child: IgnorePointer(
                               child: Text(
                                   gpu
@@ -232,11 +239,12 @@ class _NumberWallExactRendererState extends State<NumberWallExactRenderer> {
                                       backgroundColor: Colors.black)))),
                     if (description != null)
                       Positioned(
-                          bottom: 8,
-                          left: 8,
-                          right: 8,
+                          bottom: 8 + widget.readoutClearance.bottom,
+                          left: 8 + widget.readoutClearance.left,
+                          right: 8 + widget.readoutClearance.right,
                           child: IgnorePointer(
                               child: Semantics(
+                                  container: true,
                                   liveRegion: true,
                                   child: Text(description,
                                       style: const TextStyle(

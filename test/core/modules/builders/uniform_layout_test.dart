@@ -5,6 +5,8 @@ import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/builders/uniform_layout.dart';
 import 'package:vector_math/vector_math_64.dart';
 
+import 'counting_pan_view.dart';
+
 void main() {
   group('builder uniform layouts', () {
     test('escape-time slots expose the shader contract without gaps', () {
@@ -19,6 +21,29 @@ void main() {
       expect(EscapeTimeUniformSlots.colorScheme, 8);
       expect(EscapeTimeUniformSlots.transparentBackground, 9);
       expect(EscapeTimeUniformSlots.extraStart, 10);
+    });
+
+    test('2D frame writes only slots zero through five in order', () {
+      final writes = <(int, double)>[];
+      final view = CountingPanView();
+      set2DFrameUniforms(
+        setFloat: (slot, value) => writes.add((slot, value)),
+        time: 1.25,
+        width: 427,
+        height: 241,
+        view: view,
+      );
+      expect(writes, [
+        (0, 1.25),
+        (1, 427.0),
+        (2, 241.0),
+        (3, 0.375),
+        (4, -0.625),
+        (5, 2.75),
+      ]);
+      expect(view.reads, 1);
+      expect(view.pan, Vector2(0.375, -0.625));
+      expect(view.zoom, 2.75);
     });
 
     test('raymarched 3D slots expose the shader contract without gaps', () {

@@ -149,6 +149,170 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(fourier.keys, unorderedEquals(editTooltip.keys));
   applyTransition(fourier);
+  final measure = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-674.json')
+      .readAsStringSync()) as Map;
+  expect(measure.keys, unorderedEquals([
+    'lib/core/modules/fractals/sle_trace_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(measure);
+  final editUndo = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-618.json')
+      .readAsStringSync()) as Map;
+  expect(editUndo.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(editUndo);
+  final exportFolder = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-622.json')
+      .readAsStringSync()) as Map;
+  expect(exportFolder.keys, unorderedEquals(coastline.keys));
+  applyTransition(exportFolder);
+  final localeChoice = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-638.json')
+      .readAsStringSync()) as Map;
+  expect(localeChoice.keys, unorderedEquals(editTooltip.keys));
+  applyTransition(localeChoice);
+  final fkSample = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-678.json')
+      .readAsStringSync()) as Map;
+  expect(fkSample.keys, unorderedEquals([
+    'lib/core/modules/fractals/fk_random_cluster_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(fkSample);
+  final formulas = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-640.json')
+      .readAsStringSync()) as Map;
+  expect(formulas.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(formulas);
+  final frameUniforms = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-630.json')
+      .readAsStringSync()) as Map;
+  expect(frameUniforms.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time/builder.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_gumowski_mira_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_hopalong_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_life_like_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_lozi_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_tinkerbell_catalog.dart',
+    'lib/core/modules/builders/uniform_layout.dart',
+    'lib/core/modules/fractals/julia_dual_module.dart',
+    'lib/core/modules/fractals/julia_module.dart',
+    'lib/core/modules/fractals/nova_module.dart',
+    'lib/core/modules/fractals/phoenix_module.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(frameUniforms);
+  final savedView = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-629.json')
+      .readAsStringSync()) as Map;
+  expect(savedView.keys, unorderedEquals([
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/models/saved_view.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(savedView);
+  final selfSimilarMeasure = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-673.json')
+      .readAsStringSync()) as Map;
+  expect(selfSimilarMeasure.keys, unorderedEquals([
+    'lib/core/modules/fractals/self_similar_measure_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(selfSimilarMeasure);
+  final editHint = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-624.json')
+      .readAsStringSync()) as Map;
+  expect(editHint.keys, unorderedEquals([
+    ...editTooltip.keys,
+    'lib/core/services/storage/renderer_settings_service.dart',
+  ]));
+  applyTransition(editHint);
+  final poissonVoronoiCrossing = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-675.json')
+      .readAsStringSync()) as Map;
+  expect(poissonVoronoiCrossing.keys, unorderedEquals([
+    'lib/core/modules/fractals/poisson_voronoi_crossing_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(poissonVoronoiCrossing);
+  final tree = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-676.json')
+      .readAsStringSync()) as Map;
+  expect(tree.keys, unorderedEquals([
+    'lib/core/modules/fractals/uniform_spanning_tree_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(tree);
+  final doubleDimer = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-677.json')
+      .readAsStringSync()) as Map;
+  expect(doubleDimer.keys, unorderedEquals([
+    'lib/core/modules/fractals/double_dimer_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(doubleDimer);
+  final labels = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-641.json')
+      .readAsStringSync()) as Map;
+  expect(labels.keys, unorderedEquals([
+    'lib/core/models/fractal_parameter.dart',
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/modules/fractal_module.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/catalog_labels.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(labels);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

@@ -5,6 +5,7 @@ import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/models/prime_norm_quaternion_model.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 
 /// Captures a painted quaternion slice boundary as a PNG byte buffer.
 Future<Uint8List?> captureQuaternionPng(RenderRepaintBoundary boundary) async {
@@ -150,8 +151,9 @@ class _PrimeNormQuaternionSliceViewState
                 if (_selected case final p?)
                   Semantics(
                       liveRegion: true,
-                      child: Text(l10n.quaternionSelected(p.a, p.b, p.c, p.d,
-                          p.a * p.a + p.b * p.b + p.c * p.c + p.d * p.d))),
+                      child: Text(isolateLtr(context, '(${p.a}, ${p.b}, ${p.c}, ${p.d})',
+                          within: l10n.quaternionSelected(p.a, p.b, p.c, p.d,
+                              p.a * p.a + p.b * p.b + p.c * p.c + p.d * p.d)))),
                 Semantics(
                     liveRegion: true,
                     child: Text(l10n.quaternionWalkState(
@@ -223,7 +225,7 @@ class _PrimeNormQuaternionSliceViewState
                           : null,
                       icon: const Icon(Icons.remove),
                       tooltip: l10n.quaternionDecreaseSlice),
-                  Text('d = $_d'),
+                  Text('d = $_d', textDirection: TextDirection.ltr),
                   IconButton(
                       onPressed: _d < 12
                           ? () {
@@ -264,7 +266,8 @@ class _PrimeNormQuaternionSliceViewState
                                   final p = slice.points[index];
                                   return ListTile(
                                       title: Text(
-                                          '(${p.a}, ${p.b}, ${p.c}, ${p.d}) · N=${p.a * p.a + p.b * p.b + p.c * p.c + p.d * p.d}'),
+                                          '(${p.a}, ${p.b}, ${p.c}, ${p.d}) · N=${p.a * p.a + p.b * p.b + p.c * p.c + p.d * p.d}',
+                                          textDirection: TextDirection.ltr),
                                       selected: p == _selected,
                                       onTap: () =>
                                           setState(() => _selected = p));

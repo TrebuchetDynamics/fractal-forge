@@ -47,6 +47,7 @@ import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/renderer/policy/render_plan.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore_zoom_planner.dart';
+import 'package:flutter_fractals/features/controls/param_control_plan.dart';
 import 'package:flutter_fractals/features/debug/shader_lab_screen.dart';
 import 'package:flutter_fractals/features/export/batch_export_dialog.dart';
 import 'package:flutter_fractals/features/export/export_actions.dart';
@@ -71,6 +72,8 @@ import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.d
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/features/viewer/calm_quick_palettes.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dart';
@@ -231,8 +234,8 @@ class FractalViewerScreen extends StatefulWidget {
 abstract class FractalViewerRouteState extends State<FractalViewerScreen> {
   bool get isNavigationBlocked;
 
-  /// Installs the linked loop after committing state into this viewer.
-  void loadLinkedLoop(DeepLinkLoop loop);
+  /// Stops previous motion after a link commits and loads any new loop paused.
+  void applyLinkedPlayback(DeepLinkLoop? loop);
 
   /// Number of GPU health-probe schedule requests, including ones that widget
   /// tests skip because they render a placeholder surface.
@@ -316,6 +319,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   bool _stoppingAutoExploreForRedo = false;
 
   ViewerSessionTracker? _sessionTracker;
+
+  ({
+    Map<String, Object> before,
+    bool Function() ownsFrame,
+    Timer timer,
+  })? _editHint;
 
   // Match auto-explore's inward-leg floor, including near-black playtest frames
   // with variances of 0.00012 and 0.000007.
@@ -426,6 +435,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _autoExploreService?.setAppVisible(visible);
     if (!visible) _looperController?.stop();
     if (!visible) {
+      _clearEditHint();
       _lastController?.cancelNumberWallRequest();
       _fourierCaptureTimer?.cancel();
       _fourierCaptureTimer = null;
@@ -554,6 +564,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void didChangeDependencies() {
     super.didChangeDependencies();
     _explorationRoute = ModalRoute.of(context);
+    if (_explorationRoute?.isCurrent == false) _retireExportNotice();
     final settings = Provider.of<RendererSettingsService?>(context);
     final interval =
         !widget.captureMode && settings?.explorationReminderEnabled == true
@@ -571,8 +582,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     _syncExplorationReminder();
     _viewerSessionStore ??= context.read<ViewerSessionStore?>();
-    _historyProvider ??= context.read<HistoryProvider?>();
+    final history = Provider.of<HistoryProvider?>(context);
     final controller = context.read<FractalController>();
+    if (!identical(history, _historyProvider) ||
+        !identical(controller, _lastController) ||
+        _explorationRoute?.isCurrent == false) {
+      _clearEditHint();
+      _historyProvider?.cancelEdit();
+    }
+    _historyProvider = history;
     if (kIsWeb && !widget.captureMode) {
       _browserUrlSync ??= BrowserViewUrlSync(
         readUri: () => _shareUriFor(_activeController(context)),
@@ -597,6 +615,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     // Set up history + stats tracking
     if (_lastController != controller) {
+      _retireExportNotice();
       _resetHintGestureStart = null;
       _clearResetHint();
       _lastController?.removeListener(_onControllerChanged);
@@ -647,7 +666,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         exportIsBusy: () => _exporting || _exportService.coordinator.isBusy,
         onWillPlay: () => _autoExploreService?.pause(),
       );
-      if (widget.initialLoop case final loop?) loadLinkedLoop(loop);
+      if (widget.initialLoop case final loop?) applyLinkedPlayback(loop);
       _looperController!.addListener(_onLooperChanged);
       if (!_viewerSessionRestorePending) {
         _flushViewerSession();
@@ -662,9 +681,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   @override
-  void loadLinkedLoop(DeepLinkLoop loop) {
+  void applyLinkedPlayback(DeepLinkLoop? loop) {
+    _autoExploreService?.pause();
     final looper = _looperController;
-    if (looper == null || looper.controller.module.hidesEffectControls) return;
+    if (looper == null) return;
+    if (loop == null || looper.controller.module.hidesEffectControls) {
+      // Preserve same-module points without letting the next tick replace the link.
+      if (looper.isPlaying) looper.stop();
+      return;
+    }
     looper.loadPlan(
       [
         for (final point in loop.points)
@@ -745,7 +770,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   void _hideChrome() => setState(() => _chromeHidden = true);
 
-  void _onChromeInput(PointerEvent _) => _revealChrome();
+  void _onChromeInput(PointerEvent event) {
+    if (event is PointerDownEvent || event is PointerSignalEvent) {
+      _dismissEditHint();
+    }
+    _revealChrome();
+  }
 
   void _revealChrome() {
     final timer = _chromeIdleTimer;
@@ -757,7 +787,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   KeyEventResult _onChromeKeyEvent(KeyEvent event) {
     // Observe even keys consumed by a focused toolbar button or shortcut.
-    if (_keyboardFocusNode.hasFocus) _revealChrome();
+    if (_keyboardFocusNode.hasFocus) {
+      if (event is KeyDownEvent) _dismissEditHint();
+      _revealChrome();
+    }
     return KeyEventResult.ignored;
   }
 
@@ -845,7 +878,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(appFeedbackSnackBar(message: message, success: success));
-    AccessibilityService.announce(message);
+    AccessibilityService.announce(context, message);
   }
 
   Future<void>? _onAutoExploreDiveComplete(bool Function() isCurrent) {
@@ -936,6 +969,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (looper.isPlaying) {
       looper.stop();
       AccessibilityService.announce(
+          context,
           AppLocalizations.of(context)!.tooltipPauseLooper);
       return;
     }
@@ -953,7 +987,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         service.toggle();
       }
       final l10n = AppLocalizations.of(context)!;
-      AccessibilityService.announce(status.isMotionActive
+      AccessibilityService.announce(context, status.isMotionActive
           ? l10n.tooltipPauseExplore
           : l10n.tooltipStartExplore);
       return;
@@ -961,6 +995,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _autoExploreService?.pause();
     looper.play();
     AccessibilityService.announce(
+        context,
         AppLocalizations.of(context)!.tooltipPlayLooper);
   }
 
@@ -1077,8 +1112,120 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   BrowserViewUrlSync? _browserUrlSync;
 
+  void _primaryEdit(BuildContext context) {
+    final controller = _activeController(context);
+    final settings = context.read<RendererSettingsService?>();
+    final before = settings?.editHintSeen == false ? controller.params : null;
+    _dismissEditHint();
+    _viewerRandomizeParams(context, controller, primaryEdit: true);
+    if (before == null) return;
+
+    final view = controller.view;
+    final animation = controller.paramAnimation;
+    final waitingForWall = controller.numberWallPending;
+    Map<String, Object>? wallResult;
+    bool ownsFrame() {
+      if (!_sameView(view, controller.view)) return false;
+      if (!waitingForWall) {
+        return animation != null &&
+            identical(animation, controller.paramAnimation);
+      }
+      // Number Wall publishes the result, then its Undo availability. Only
+      // those matching parameters belong to this asynchronous Edit.
+      if (controller.numberWallPending) return false;
+      final params = controller.params;
+      wallResult ??= params;
+      return mapEquals(wallResult, params);
+    }
+
+    final timer = Timer(const Duration(seconds: 5), _dismissEditHint);
+    setState(() => _editHint = (
+          before: before,
+          ownsFrame: ownsFrame,
+          timer: timer,
+        ));
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (timer.isActive) unawaited(settings!.markEditHintSeen());
+    });
+  }
+
+  void _clearEditHint() {
+    _editHint?.timer.cancel();
+    _editHint = null;
+  }
+
+  void _dismissEditHint() {
+    if (_editHint != null) setState(_clearEditHint);
+  }
+
+  String? _settledEditValue(
+      FractalController controller, AppLocalizations l10n) {
+    if (controller.isAnimatingParams || controller.numberWallPending) {
+      return null;
+    }
+    final before = _editHint!.before;
+    final params = controller.params;
+    final param = controller.module.parameters
+        .where((p) => before[p.id] != params[p.id])
+        .singleOrNull;
+    if (param == null) return null;
+    final value = params[param.id] ?? param.defaultValue;
+    final label = switch (param.resolvedControl) {
+      FractalParamControl.slider => isolateLtr(
+          context,
+          NumericParamControlPlan.fromParam(param: param, value: value)
+              .valueLabel,
+        ),
+      FractalParamControl.chips =>
+        param.options.where((o) => o.value == value).firstOrNull?.label(l10n),
+      FractalParamControl.toggle =>
+        value == true ? l10n.viewerEditHintOn : l10n.viewerEditHintOff,
+      FractalParamControl.color =>
+        '#${(value as num).toInt().toRadixString(16).padLeft(6, '0').toUpperCase()}',
+      FractalParamControl.prime ||
+      FractalParamControl.turnRule =>
+        value.toString(),
+    };
+    return label == null
+        ? null
+        : l10n.viewerEditHintValue(param.label(l10n), label);
+  }
+
+  static const _editHintPadding =
+      EdgeInsets.symmetric(horizontal: 16, vertical: 10);
+
+  Widget _buildEditHint(FractalController controller, AppLocalizations l10n) {
+    final value = _settledEditValue(controller, l10n);
+    return IgnorePointer(
+      child: Align(
+        heightFactor: 1,
+        child: Material(
+          color: Theme.of(context).colorScheme.inverseSurface,
+          borderRadius: BorderRadius.circular(16),
+          child: Padding(
+            padding: _editHintPadding,
+            child: DefaultTextStyle(
+              style: Theme.of(context).textTheme.bodyMedium!.copyWith(
+                    color: Theme.of(context).colorScheme.onInverseSurface,
+                  ),
+              textAlign: TextAlign.center,
+              child: Column(mainAxisSize: MainAxisSize.min, children: [
+                Text(l10n.viewerEditHint),
+                if (value != null) Text(value),
+              ]),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+
   void _onControllerChanged() {
     if (!mounted) return;
+    if (!_settingExportTransparency &&
+        (_exportFlowActive || _showingExportNotice)) {
+      _retireExportNotice();
+    }
 
     final controller = _lastController!;
     if (_viewerSessionRestorePending) {
@@ -1089,6 +1236,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final prevModuleId = _sessionTracker?.lastModuleId;
     final moduleChanged =
         prevModuleId != null && prevModuleId != controller.module.id;
+
+    // History releases the animation on its final notification. Check its
+    // identity before recording history, so the settled frame still belongs.
+    if (_editHint case final hint? when moduleChanged || !hint.ownsFrame()) {
+      _clearEditHint();
+    }
 
     if (_zoomReadoutGestureStart case final gesture?
         when identical(gesture.controller, controller) &&
@@ -1358,6 +1511,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _autoExploreFade.dispose();
     _discoveryChipTimer?.cancel();
     _clearResetHint();
+    _clearEditHint();
     _debugRunner?.dispose();
     _autoExploreService?.dispose();
     // Detach before disposing: LooperController.stop() notifies, and a
@@ -1388,6 +1542,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             .contains(_activeController(context).module.id)) {
       return;
     }
+    _retireExportNotice();
+    _clearEditHint();
     _log.info('action', 'Open looper');
     looper.stop();
     final wasShowingControls = _showControlsHud;
@@ -1408,6 +1564,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   void _toggleControlsHud() {
+    _clearEditHint();
+    _retireExportNotice();
     _looperController?.stop();
     setState(() {
       _showLooperEditor = false;
@@ -1424,6 +1582,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       await _editTextOverlay();
       return;
     }
+    _retireExportNotice();
     setState(() => _textOverlay.toggle());
     await _textOverlay.save();
   }
@@ -1488,6 +1647,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         }
       });
       AccessibilityService.announce(
+        context,
         AppLocalizations.of(context)!.tooltipFourierOn,
       );
       return FourierActivation.enabled;
@@ -1752,6 +1912,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     });
     final l10n = AppLocalizations.of(context);
     AccessibilityService.announce(
+      context,
       _fullscreenUnobtrusive
           ? (l10n?.announceEnteredFullscreen ?? 'Entered fullscreen view')
           : (l10n?.announceExitedFullscreen ?? 'Exited fullscreen view'),
@@ -1763,6 +1924,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _handleViewerBack(bool didPop) {
     if (didPop) {
       _leavingViewer = true;
+      _historyProvider?.cancelEdit();
+      _retireExportNotice();
       _ambientSound?.stop(this);
       _browserUrlSync?.dispose();
       return;
@@ -2119,7 +2282,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.fractalReportSaved(file.path))),
+        SnackBar(
+          content: Text(l10n.fractalReportSaved(isolateLtr(context, file.path))),
+        ),
       );
     } catch (error) {
       if (!mounted) return;
@@ -2214,7 +2379,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       {required bool forward}) async {
     final history = context.read<HistoryProvider?>();
     if (history == null ||
-        !(forward ? history.canGoForward : history.canGoBack)) {
+        !(forward
+            ? history.canGoForward
+            : history.canReplayBack(_activeController(context)))) {
       return;
     }
     // Check before stopping playback so replay during auto-explore (or looper
@@ -2234,6 +2401,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final view = controller.view;
     bool ownsController() =>
         mounted &&
+        !_leavingViewer &&
+        identical(_historyProvider, history) &&
         (ModalRoute.of(this.context)?.isCurrent ?? true) &&
         identical(_activeController(this.context), controller);
     final replay = forward
@@ -2275,7 +2444,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   key: ValueKey('randomCategory:$category'),
                   value: selected.contains(category),
                   controlAffinity: ListTileControlAffinity.leading,
-                  title: Text(mathematicalLabel(context, category)),
+                  title: Text(catalogCategory(l10n, category)),
                   onChanged: selected.length == 1 && selected.contains(category)
                       ? null
                       : (value) => setSheetState(() {
@@ -2706,7 +2875,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   Positioned.fill(
                       child: GaussianMoatMap(
                     boundaryKey: _fractalKeyA,
-                    onExplore: () => setState(() => _gaussianWalk = false),
+                    onExplore: () {
+                      _retireExportNotice();
+                      setState(() => _gaussianWalk = false);
+                    },
                     onExport: () => _openExport(context),
                     onQuaternionExport: (capture) =>
                         _exportQuaternion(context, capture),
@@ -2940,8 +3112,59 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       ? hudMetrics.touchTarget +
                           20 // Rail padding and outer margin.
                       : 0.0;
+              final direction = Directionality.of(context);
+              final railInsets = EdgeInsetsDirectional.only(start: railClearance)
+                  .resolve(direction);
+              final startInset = direction == TextDirection.rtl
+                  ? safeInsets.right
+                  : safeInsets.left;
               final indicatorOffset =
-                  Offset(safeInsets.left + railClearance + 12, overlayTop);
+                  Offset(startInset + railClearance + 12, overlayTop);
+              // The exact cell readout shares the canvas but never the fixed
+              // tools' space. Reserve the safe area, the bottom toolbar with
+              // its zoom row, or the side rail; the plot and capture boundary
+              // keep their geometry.
+              final readoutToolsClearance = switch (viewerChrome.tools) {
+                ViewerChromeSlot.hidden => 0.0,
+                ViewerChromeSlot.fixed => fixedBottomTools
+                    ? toolsClearance
+                    : railStatusClearance +
+                        (showZoomButtons ? zoomButtonsHeight : 0.0),
+                ViewerChromeSlot.scrolled => 0.0,
+              };
+              final editHintBottom = (sideRail
+                      ? math.max(safeInsets.bottom, zoomButtonsHeight)
+                      : safeInsets.bottom + compactRowHeight + 16) +
+                  exploreStatusHeight +
+                  (exploreStatus == null ? 12 : 32);
+              var readoutBottomClearance =
+                  safeInsets.bottom + readoutToolsClearance;
+              if (_editHint != null &&
+                  activeController.module.id == 'number_wall') {
+                // A selected cell survives Edit. Reserve the wrapped hint above
+                // the tools so the cell description can sit above both.
+                final painter = TextPainter(
+                  text: TextSpan(
+                    text: l10n.viewerEditHint,
+                    style: Theme.of(context).textTheme.bodyMedium,
+                  ),
+                  textDirection: Directionality.of(context),
+                  textScaler: media.textScaler,
+                )..layout(
+                    maxWidth: math.max(0,
+                        headerWidth - railClearance - _editHintPadding.horizontal),
+                  );
+                readoutBottomClearance = editHintBottom +
+                    painter.height +
+                    _editHintPadding.vertical;
+                painter.dispose();
+              }
+              final readoutClearance = EdgeInsets.fromLTRB(
+                safeInsets.left + railInsets.left,
+                0,
+                safeInsets.right + railInsets.right,
+                readoutBottomClearance,
+              );
               final hudTop = exploreStatus == null
                   ? constraints.maxHeight - viewerChrome.hudHeight
                   : viewerChrome.header == ViewerChromeSlot.fixed
@@ -2969,7 +3192,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           statusPadding -
                           exploreStatusHeight;
               // On a fixed rail the optional zoom row still sits at the
-              // bottom right, directly below the CPU banner.
+              // trailing edge, directly below the CPU banner.
               final bannerBottom = sideRail &&
                       showZoomButtons &&
                       viewerChrome.tools == ViewerChromeSlot.fixed
@@ -3005,6 +3228,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         style: FilledButton.styleFrom(
                             minimumSize: const Size(48, 48)),
                         onPressed: () {
+                          _retireExportNotice();
                           if (_fourierEnabled) _toggleFourier();
                           _autoExploreService?.stop();
                           setState(() {
@@ -3092,11 +3316,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         looperAvailable: _looperController != null &&
                             !activeController.module.hidesEffectControls,
                         canGoPreviousFractal:
-                            context.watch<HistoryProvider?>()?.canGoBack ??
+                            _historyProvider?.canReplayBack(activeController) ??
                                 false,
                         canGoNextFractal:
-                            context.watch<HistoryProvider?>()?.canGoForward ??
-                                false,
+                            _historyProvider?.canGoForward ?? false,
                         fourierEnabled: _fourierEnabled,
                         textOverlayEnabled: _textOverlay.enabled,
                         showFractalReport: !kIsWeb &&
@@ -3126,12 +3349,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           ),
                           presentation: ViewerPresentationCommands(
                             openControls: _openControlsHud,
-                            randomizeParams: () {
-                              HapticFeedback.mediumImpact();
-                              final activeController =
-                                  _activeController(context);
-                              activeController.randomizeParams();
-                            },
+                            primaryEdit: () => _primaryEdit(context),
+                            randomizeParams: () => _viewerRandomizeParams(
+                                context, _activeController(context)),
                             openRandomFractal: () =>
                                 _onRandomFractalFab(context),
                             toggleFullscreen: _toggleFullscreenUnobtrusive,
@@ -3163,7 +3383,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 _openRandomCategories(context),
                           ),
                           share: ViewerShareCommands(
-                            quickSave: () => _saveCurrentImage(context),
+                            quickSave: () {
+                              _dismissEditHint();
+                              _saveCurrentImage(context);
+                            },
                             openExport: () => _openExport(context),
                             shareLink: () => _openShareLink(context),
                             shareImage: () => _shareCurrentImage(context),
@@ -3208,6 +3431,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
                                 indicatorOffset: indicatorOffset,
+                                readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
                                 onOpenControls: _usesCoreViewerChrome
@@ -3239,6 +3463,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             : FractalRenderer(
                                 boundaryKey: _fractalKeyA,
                                 indicatorOffset: indicatorOffset,
+                                readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
                                 animationEnabled: _liveRenderingEnabled,
                                 renderSnapshotSink: _fourierRenderSnapshotSink,
@@ -3444,9 +3669,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                               0,
                               constraints.maxWidth -
                                   24 -
-                                  (railClearance == 0
-                                      ? 0
-                                      : safeInsets.left + railClearance)),
+                                  safeInsets.horizontal -
+                                  railClearance),
                           media.textScaler.scale(240)),
                     ),
 
@@ -3615,6 +3839,16 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       ]),
                     ),
 
+                  if (_editHint != null &&
+                      !widget.captureMode &&
+                      !isNavigationBlocked)
+                    Positioned(
+                      left: safeInsets.left + railInsets.left + 12,
+                      right: safeInsets.right + railInsets.right + 12,
+                      bottom: editHintBottom,
+                      child: _buildEditHint(activeController, l10n),
+                    ),
+
                   // Controls HUD overlay (replaces bottom sheet modal)
                   if (viewerChrome.hudVisible)
                     Positioned(
@@ -3714,8 +3948,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 body,
                 clearance: EdgeInsets.only(
                   // Floating SnackBars don't account for horizontal insets.
-                  left: safeInsets.left + railClearance,
-                  right: safeInsets.right,
+                  left: safeInsets.left + railInsets.left,
+                  right: safeInsets.right + railInsets.right,
                   // Scaffold already offsets floating notices by viewPadding.
                   bottom: fixedBottomTools
                       ? toolsClearance +
@@ -3903,10 +4137,10 @@ class _PaletteChoiceTile extends StatelessWidget {
                           // A capped sheet lets the swatch yield height to text.
                           Positioned.fill(
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                  top: compact ? 0 : 4, right: 4),
+                              padding: EdgeInsetsDirectional.only(
+                                  top: compact ? 0 : 4, end: 4),
                               child: Align(
-                                alignment: Alignment.topRight,
+                                alignment: AlignmentDirectional.topEnd,
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: DecoratedBox(

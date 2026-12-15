@@ -32,6 +32,7 @@ import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dar
     show isShortLandscape;
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
 import 'package:flutter_fractals/shared/utils/slugify.dart';
 import 'package:flutter_fractals/shared/widgets/app_feedback_snack_bar.dart';
 
@@ -350,6 +351,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       final count = _filteredCatalog!.result.filteredEntries.length;
       final l10n = AppLocalizations.of(context)!;
       AccessibilityService.announce(
+        context,
         count == 0
             ? l10n.catalogSearchEmpty
             : l10n.catalogResultsCount(count),
@@ -573,7 +575,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(appFeedbackSnackBar(message: message, success: false));
-    AccessibilityService.announce(message);
+    AccessibilityService.announce(context, message);
   }
 
   void _recordRecentlyViewed(String catalogId) {
@@ -596,15 +598,17 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     required CatalogSearchQuery query,
     required CatalogViewMode viewMode,
   }) {
-    final searchMatches = <CatalogEntry, CatalogSearchMatch>{
-      if (!query.isEmpty)
-        for (final entry in entries)
-          entry: (
-            entry: entry,
-            score: query.relevanceScore(entry, l10n) ?? 999,
-            name: entry.module.displayName(l10n),
-          ),
-    };
+    final searchMatches = <CatalogEntry, CatalogSearchMatch>{};
+    if (!query.isEmpty) {
+      for (final entry in entries) {
+        final name = entry.module.displayName(l10n);
+        searchMatches[entry] = (
+          entry: entry,
+          score: query.relevanceScore(entry, l10n, localizedName: name) ?? 999,
+          name: name,
+        );
+      }
+    }
     final grouped = <String, List<CatalogEntry>>{};
     for (final entry in entries) {
       grouped.putIfAbsent(entry.category, () => []).add(entry);
@@ -642,7 +646,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
               ? comparison
               : a.catalogId.compareTo(b.catalogId);
         });
-      final familyLabel = mathematicalLabel(context, section.key);
+      final familyLabel = catalogCategory(l10n, section.key);
       if (viewMode != CatalogViewMode.list) {
         sections[familyLabel] = sorted;
         continue;
@@ -841,7 +845,10 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     if (_isSearchFocused) return;
     final velocity = details.primaryVelocity ?? 0;
     if (velocity.abs() < _categorySwipeVelocity) return;
-    _selectRelativeCategory(filterResult, velocity < 0 ? 1 : -1);
+    final forward = Directionality.of(context) == TextDirection.rtl
+        ? velocity > 0
+        : velocity < 0;
+    _selectRelativeCategory(filterResult, forward ? 1 : -1);
   }
 
   void _selectRelativeCategory(CatalogFilterResult filterResult, int offset) {
@@ -853,7 +860,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     final nextCategory = choices[nextIndex];
     if (nextCategory == _selectedCategory) return;
     _setSelectedCategory(nextCategory);
-    AccessibilityService.announce(_categoryDisplayLabel(nextCategory));
+    AccessibilityService.announce(context, _categoryDisplayLabel(nextCategory));
   }
 
   String _categoryDisplayLabel(String? category) {
@@ -861,7 +868,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     if (category == null) return l10n.randomCategoriesAll;
     if (category == _favoritesCategory) return l10n.tabFavorites;
     if (category == _recentCategory) return l10n.catalogRecent;
-    return mathematicalLabel(context, category);
+    return catalogCategory(l10n, category);
   }
 
   void _toggleCategorySection(String category) {

@@ -35,6 +35,12 @@ import 'package:flutter_fractals/features/renderer/policy/precision_ladder_polic
 import '../../policy/render_plan.dart';
 import '../canvas/attractor_trajectory_canvas.dart';
 import '../canvas/fractal_canvas.dart';
+import 'sle_trace_view.dart';
+import 'fk_random_cluster_view.dart';
+import 'self_similar_measure_view.dart';
+import 'poisson_voronoi_crossing_view.dart';
+import 'uniform_spanning_tree_view.dart';
+import 'double_dimer_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
 import 'package:flutter_fractals/features/viewer/epicycles_view.dart';
@@ -180,8 +186,14 @@ class FractalRenderer extends StatefulWidget {
   /// Whether to show backend/high-precision badges over the rendered image.
   final bool showRendererIndicator;
 
-  /// Top-left position of the status indicator, outside the capture boundary.
+  /// Top-start position of the status indicator, outside the capture boundary.
   final Offset? indicatorOffset;
+
+  /// Extra inset for an exact renderer's cell readout, outside the plot.
+  ///
+  /// The viewer supplies its safe area and tool geometry so the readout clears
+  /// zoom buttons and the toolbar without moving the capture boundary.
+  final EdgeInsets readoutClearance;
 
   /// Stable sink for the effective base-field state used by visible GPU frames.
   final FractalRenderSnapshotSink? renderSnapshotSink;
@@ -213,6 +225,7 @@ class FractalRenderer extends StatefulWidget {
     this.renderPlan,
     this.showRendererIndicator = true,
     this.indicatorOffset,
+    this.readoutClearance = EdgeInsets.zero,
     this.renderSnapshotSink,
     this.gestureClock = DateTime.now,
     this.onShaderFrame,
@@ -382,13 +395,13 @@ class _FractalRendererState extends State<FractalRenderer>
     return Stack(
       children: [
         Positioned.fill(child: child),
-        Positioned(
-          left: widget.indicatorOffset?.dx ?? 12,
+        PositionedDirectional(
+          start: widget.indicatorOffset?.dx ?? 12,
           top: widget.indicatorOffset?.dy ?? 12,
-          right: widget.indicatorOffset == null ? null : 12,
+          end: widget.indicatorOffset == null ? null : 12,
           child: IgnorePointer(
             child: Align(
-              alignment: Alignment.topLeft,
+              alignment: AlignmentDirectional.topStart,
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -417,6 +430,84 @@ class _FractalRendererState extends State<FractalRenderer>
   Widget build(BuildContext context) {
     final controller = context.watch<FractalController>();
     final module = controller.module;
+
+    if (module.id == 'sle_trace') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(SleTraceView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        onReseed: widget.gesturesEnabled
+            ? (seed) => controller.updateParam('seed', seed)
+            : null,
+      ));
+    }
+
+    if (module.id == 'fk_random_cluster') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(FkRandomClusterView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        interactive: widget.gesturesEnabled,
+      ));
+    }
+
+    if (module.id == 'self_similar_measure') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(SelfSimilarMeasureView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        onRebuild: widget.gesturesEnabled ? controller.resetView : null,
+      ));
+    }
+
+    if (module.id == 'poisson_voronoi_crossing') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(PoissonVoronoiCrossingView(
+        indicatorOffset: widget.indicatorOffset,
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        interactive: widget.gesturesEnabled,
+      ));
+    }
+
+    if (module.id == 'uniform_spanning_tree') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return UniformSpanningTreeView(
+        clearance: widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy),
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        wrapCanvas: widget.gesturesEnabled
+            ? (child, select) => _wrapWithGestures(child, onTapUp: select)
+            : null,
+      );
+    }
+
+    if (module.id == 'double_dimer') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(DoubleDimerView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        interactive: widget.gesturesEnabled,
+      ));
+    }
 
     if (module.id == feedbackLoopId) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
@@ -479,6 +570,7 @@ class _FractalRendererState extends State<FractalRenderer>
             boundaryKey: widget.boundaryKey,
             showIndicator: widget.showRendererIndicator,
             indicatorOffset: widget.indicatorOffset,
+            readoutClearance: widget.readoutClearance,
             backendMode: mode == RendererBackendMode.auto &&
                     widget.renderPlan?.usesCpuRenderer == true
                 ? RendererBackendMode.cpuOnly
@@ -493,6 +585,10 @@ class _FractalRendererState extends State<FractalRenderer>
           onTapUp: widget.onPlotTap);
     }
 
+    // Keep panel hit testing identical on the shader and test surfaces.
+    final GestureTapUpCallback? panelTap = module.id == 'julia_dual'
+        ? (details) => _onJuliaDualTap(details.localPosition, controller)
+        : null;
     final trajectory = controller.view.trajectory;
     // Let shader-free trajectories and explicit CPU precision plans render in
     // widget tests; use a lightweight surface in place of GPU shaders.
@@ -509,7 +605,7 @@ class _FractalRendererState extends State<FractalRenderer>
           ),
         ),
       );
-      return _wrapWithGestures(content);
+      return _wrapWithGestures(content, onTapUp: panelTap);
     }
 
     if (trajectory != null) {
@@ -862,14 +958,7 @@ class _FractalRendererState extends State<FractalRenderer>
           : RepaintBoundary(key: widget.boundaryKey, child: fractalContent),
     );
 
-    return _wrapWithGestures(
-      content,
-      onTapUp: (module.id == 'julia_dual')
-          ? (details) {
-              _onJuliaDualTap(details.localPosition, controller);
-            }
-          : null,
-    );
+    return _wrapWithGestures(content, onTapUp: panelTap);
   }
 }
 

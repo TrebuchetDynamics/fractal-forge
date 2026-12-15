@@ -95,14 +95,16 @@ mixin _DebugReportMixin on State<FractalViewerScreen>, _GpuHealthMixin {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  l10n.debugReportSavedReport(reportFile.path),
+                  l10n.debugReportSavedReport(
+                      isolateLtr(sheetContext, reportFile.path)),
                   style: AppTypography.bodySmall.copyWith(
                     color: AppColors.textSecondary,
                   ),
                 ),
                 if (screenshotFile != null)
                   Text(
-                    l10n.debugReportSavedScreenshot(screenshotFile.path),
+                    l10n.debugReportSavedScreenshot(
+                        isolateLtr(sheetContext, screenshotFile.path)),
                     style: AppTypography.bodySmall.copyWith(
                       color: AppColors.textSecondary,
                     ),
@@ -115,6 +117,7 @@ mixin _DebugReportMixin on State<FractalViewerScreen>, _GpuHealthMixin {
                   child: SingleChildScrollView(
                     child: SelectableText(
                       reportText,
+                      textDirection: TextDirection.ltr,
                       style: AppTypography.bodySmall.copyWith(
                         fontFamily: 'monospace',
                         color: AppColors.textPrimary,

@@ -184,7 +184,7 @@ void main() {
                 .widget<Text>(
                     find.byKey(const Key('currentMathematicalFormula')))
                 .data,
-            mathematicalLabel(context, mathInfo.formula(controller.params)));
+            mathInfo.describeFormula(l10n, controller.params).text);
         expect(find.text(mathematicalLabel(context, mathInfo.qualification)),
             findsOneWidget);
         expect(

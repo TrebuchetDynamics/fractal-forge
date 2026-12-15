@@ -14,6 +14,7 @@ import 'package:flutter_fractals/features/controls/widgets/langton_ant_rule_cont
 import 'package:flutter_fractals/features/controls/widgets/number_wall_style_controls.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 
@@ -150,6 +151,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
     final l10n = AppLocalizations.of(context)!;
 
     final metrics = ControlsHudMetrics.of(context);
+    final theme = Theme.of(context);
     final media = MediaQuery.of(context);
     final accessibility = context.watch<AccessibilityService?>();
     final reduceMotion =
@@ -201,7 +203,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
             ),
           ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(12, 6, 4, 2),
+            padding: const EdgeInsetsDirectional.fromSTEB(12, 6, 4, 2),
             child: Row(
               children: [
                 if (widget.leading != null) widget.leading!,
@@ -210,9 +212,10 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                     l10n.controlsTitle,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                          fontWeight: FontWeight.w600,
-                        ),
+                    style: theme.textTheme.titleSmall?.copyWith(
+                      color: _isCollapsed ? null : theme.colorScheme.onSurface,
+                      fontWeight: FontWeight.w600,
+                    ),
                   ),
                 ),
                 AppToolButton(
@@ -243,7 +246,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
         onPressed: widget.onClose ?? () => Navigator.of(context).pop(),
       );
       header = Padding(
-        padding: const EdgeInsets.fromLTRB(10, 4, 4, 0),
+        padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 4, 0),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           // A full-height HUD owns navigation too. Give its chooser a whole
           // row so large text cannot be squeezed between Back and Close.
@@ -255,7 +258,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                 key: const ValueKey('controlsHudParameterChooser'),
                 style: TextButton.styleFrom(
                   minimumSize: Size(metrics.touchTarget, metrics.touchTarget),
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                 ),
                 onPressed: () => setState(() => _selectedParameterId = null),
                 icon: const Icon(Icons.tune_rounded),
@@ -397,7 +400,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
           filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
           child: Material(
             key: const ValueKey('controlsHudSurface'),
-            color: Theme.of(context).colorScheme.surface.withValues(
+            color: theme.colorScheme.surface.withValues(
                 alpha: media.highContrast ||
                         accessibility?.highContrastEnabled == true
                     ? 1
@@ -463,7 +466,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
               style: TextButton.styleFrom(
                 minimumSize:
                     Size.square(ControlsHudMetrics.of(context).touchTarget),
-                alignment: Alignment.centerLeft,
+                alignment: AlignmentDirectional.centerStart,
               ),
               onPressed: () => setState(() {
                 _selectedParameterId = param.id;
@@ -479,7 +482,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                           color: AppColors.textSecondary,
                           fontSize: 13,
                           fontWeight: FontWeight.w500)),
-                  Text(plan.valueLabel),
+                  Text(plan.valueLabel, textDirection: TextDirection.ltr),
                   const Icon(Icons.chevron_right_rounded, size: 18),
                 ],
               ),
@@ -526,7 +529,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                 child: Row(
                   children: param.options
                       .map((option) => Padding(
-                            padding: const EdgeInsets.only(right: 4),
+                            padding: const EdgeInsetsDirectional.only(end: 4),
                             child: _HudChip(
                               label: option.label(l10n),
                               selected: option.value == value,
@@ -563,7 +566,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
   }
 }
 
-/// A compact HUD slider row with label on left, value on right.
+/// A compact HUD slider row with a leading label and trailing value.
 class _CompactHudSliderRow extends StatelessWidget {
   final Key? sliderKey;
   final String label;
@@ -599,8 +602,9 @@ class _CompactHudSliderRow extends StatelessWidget {
     final slider = MergeSemantics(
       child: Semantics(
         label: semanticLabel,
-        value: valueLabel,
-        hint: l10n.semanticSliderAdjust(min, max),
+        value: isolateLtr(context, valueLabel),
+        hint: l10n.semanticSliderAdjust(
+            isolateLtr(context, '$min'), isolateLtr(context, '$max')),
         slider: true,
         child: SliderTheme(
           data: SliderTheme.of(context).copyWith(
@@ -624,14 +628,18 @@ class _CompactHudSliderRow extends StatelessWidget {
           // the track, thumb or overlay, which stay centred in it.
           child: SizedBox(
             height: ControlsHudMetrics.of(context).touchTarget,
-            child: Slider(
-              key: sliderKey,
-              value: value.clamp(min, max),
-              min: min,
-              max: max,
-              divisions: divisions,
-              onChanged: onChanged,
-              onChangeEnd: (v) => HapticFeedback.lightImpact(),
+            // Numeric axes increase to the right regardless of chrome order.
+            child: Directionality(
+              textDirection: TextDirection.ltr,
+              child: Slider(
+                key: sliderKey,
+                value: value.clamp(min, max),
+                min: min,
+                max: max,
+                divisions: divisions,
+                onChanged: onChanged,
+                onChangeEnd: (v) => HapticFeedback.lightImpact(),
+              ),
             ),
           ),
         ),
@@ -639,7 +647,7 @@ class _CompactHudSliderRow extends StatelessWidget {
     );
     // At large text sizes, put the buttons alongside the slider track so
     // the label and value can use the whole width. Neither adds a row.
-    final besideTrack = MediaQuery.textScalerOf(context).scale(14) > 28;
+    final besideTrack = MediaQuery.textScalerOf(context).scale(14) >= 28;
     Widget withStepButtons(Widget child) => stepButtons.isEmpty
         ? child
         : Row(
@@ -669,6 +677,7 @@ class _CompactHudSliderRow extends StatelessWidget {
               Flexible(
                 child: Text(
                   valueLabel,
+                  textDirection: TextDirection.ltr,
                   textAlign: TextAlign.end,
                   style: TextStyle(
                     color: colors.secondary,

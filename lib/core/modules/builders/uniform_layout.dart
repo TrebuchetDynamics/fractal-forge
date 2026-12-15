@@ -41,6 +41,23 @@ abstract final class Raymarched3DUniformSlots {
   static const int extraStart = 16;
 }
 
+/// Writes only slots 0–5. Each 2D family owns the remaining uniforms.
+void set2DFrameUniforms({
+  required void Function(int slot, double value) setFloat,
+  required double time,
+  required double width,
+  required double height,
+  required FractalViewState view,
+}) {
+  final pan = view.pan;
+  setFloat(EscapeTimeUniformSlots.time, time);
+  setFloat(EscapeTimeUniformSlots.resolutionX, width);
+  setFloat(EscapeTimeUniformSlots.resolutionY, height);
+  setFloat(EscapeTimeUniformSlots.centerX, pan.x);
+  setFloat(EscapeTimeUniformSlots.centerY, pan.y);
+  setFloat(EscapeTimeUniformSlots.zoom, view.zoom);
+}
+
 /// Writes the shared frame and camera prefix used by ray-marched 3D shaders.
 ///
 /// Keeping this mapping in one place prevents per-fractal setters from silently

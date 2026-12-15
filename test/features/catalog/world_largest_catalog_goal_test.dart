@@ -26,6 +26,18 @@ void main() {
         'langton_ant': 'lib/features/viewer/langton_ant_view.dart',
         'epicycles': 'lib/features/viewer/epicycles_view.dart',
         'tesseract': 'lib/features/viewer/tesseract_view.dart',
+        'sle_trace':
+            'lib/features/renderer/widgets/renderer/sle_trace_view.dart',
+        'fk_random_cluster':
+            'lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart',
+        'self_similar_measure':
+            'lib/features/renderer/widgets/renderer/self_similar_measure_view.dart',
+        'poisson_voronoi_crossing':
+            'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart',
+        'uniform_spanning_tree':
+            'lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart',
+        'double_dimer':
+            'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
         'feedback_loop':
             'lib/features/renderer/widgets/renderer/feedback_loop_view.dart',
       };

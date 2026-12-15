@@ -7,6 +7,7 @@ import 'package:flutter_fractals/features/export/custom_export_dimensions.dart';
 import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/export/export_resolution_summary.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 import 'package:flutter_fractals/shared/widgets/sheet_section_label.dart';
@@ -16,16 +17,21 @@ class ExportOptionsSheet extends StatefulWidget {
   final ExportOptions initialOptions;
   final String fractalType;
 
+  /// Reads the existing Linux destination without opening the folder picker.
+  final Future<String?> Function()? getPreferredExportDirectoryPath;
+
   const ExportOptionsSheet({
     Key? key,
     required this.initialOptions,
     required this.fractalType,
+    this.getPreferredExportDirectoryPath,
   }) : super(key: key);
 
   static Future<ExportSheetSubmission?> show(
     BuildContext context, {
     required ExportOptions initialOptions,
     required String fractalType,
+    Future<String?> Function()? getPreferredExportDirectoryPath,
   }) {
     return showAppBottomSheet<ExportSheetSubmission>(
       context: context,
@@ -33,6 +39,7 @@ class ExportOptionsSheet extends StatefulWidget {
       builder: (_) => ExportOptionsSheet(
         initialOptions: initialOptions,
         fractalType: fractalType,
+        getPreferredExportDirectoryPath: getPreferredExportDirectoryPath,
       ),
     );
   }
@@ -48,10 +55,14 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   late TextEditingController _quoteController;
   bool _showAdvanced = false;
   bool _showCustomization = false;
+  String? _preferredDirectory;
+
+  bool get _isLinux => !kIsWeb && defaultTargetPlatform == TargetPlatform.linux;
 
   @override
   void initState() {
     super.initState();
+    if (_isLinux) _loadPreferredDirectory();
     final initialFormat = const ExportService()
         .resolveEffectiveFormat(widget.initialOptions.format);
     _options = widget.initialOptions.copyWith(
@@ -74,6 +85,21 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     if (_options.resolution == ExportResolution.custom) {
       _options = _effectiveOptionsForExport();
     }
+  }
+
+  Future<void> _loadPreferredDirectory() async {
+    final String? path;
+    try {
+      path = await widget.getPreferredExportDirectoryPath?.call();
+    } catch (_) {
+      // A hint is optional. Leave folder selection to the save flow.
+      return;
+    }
+    // A popped sheet stays mounted during its exit animation.
+    if (!mounted || path == null || ModalRoute.of(context)?.isActive == false) {
+      return;
+    }
+    setState(() => _preferredDirectory = path);
   }
 
   @override
@@ -122,6 +148,13 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    final path = _preferredDirectory;
+    final destinationHint = !_isLinux
+        ? l10n.exportSaveLocationHint
+        : path == null
+            ? l10n.exportChooseFolderHint
+            : l10n.exportSaveFolderHint(isolateLtr(context, path));
+
     return AppDraggableBottomSheet(
       initialChildSize: 0.82,
       minChildSize: 0.5,
@@ -139,7 +172,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
             controller: scrollController,
             padding: const EdgeInsets.symmetric(horizontal: 20),
             children: [
-              _buildSimpleModeCard(context, l10n),
+              _buildSimpleModeCard(context, l10n, destinationHint),
               const SizedBox(height: 12),
               if (_showCustomization) ...[
                 _buildQuoteSection(context, l10n),
@@ -173,14 +206,18 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
             maxHeight: MediaQuery.sizeOf(context).height * 0.35,
           ),
           child: SingleChildScrollView(
-            child: _buildExportActions(context, l10n),
+            child: _buildExportActions(context, l10n, destinationHint),
           ),
         ),
       ],
     );
   }
 
-  Widget _buildSimpleModeCard(BuildContext context, AppLocalizations l10n) {
+  Widget _buildSimpleModeCard(
+    BuildContext context,
+    AppLocalizations l10n,
+    String destinationHint,
+  ) {
     final theme = Theme.of(context);
     final effectiveOptions = _effectiveOptionsForExport();
     final screenSize =
@@ -210,6 +247,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       children: [
         Text(
           planText,
+          textDirection: TextDirection.ltr,
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w700,
           ),
@@ -291,7 +329,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
           ),
           const SizedBox(height: 12),
           Text(
-            l10n.exportSaveLocationHint,
+            destinationHint,
             style: theme.textTheme.bodySmall?.copyWith(
               color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
             ),
@@ -558,6 +596,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     required ValueChanged<int> onChanged,
   }) {
     return TextField(
+      textDirection: TextDirection.ltr,
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
@@ -623,11 +662,12 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           children: [
-            Text(
-              l10n.exportAdvancedOptions,
-              style: sheetSectionLabelStyle(theme),
+            Expanded(
+              child: Text(
+                l10n.exportAdvancedOptions,
+                style: sheetSectionLabelStyle(theme),
+              ),
             ),
-            const Spacer(),
             Icon(
               _showAdvanced ? Icons.expand_less : Icons.expand_more,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
@@ -769,7 +809,11 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     );
   }
 
-  Widget _buildExportActions(BuildContext context, AppLocalizations l10n) {
+  Widget _buildExportActions(
+    BuildContext context,
+    AppLocalizations l10n,
+    String destinationHint,
+  ) {
     final effectiveOptions = _effectiveOptionsForExport();
     final canSaveAndShare = ExportActionAvailability.canSaveAndShare(
       isWeb: kIsWeb,
@@ -779,49 +823,44 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       platform: defaultTargetPlatform,
     );
 
-    final saveButton = Semantics(
-      button: true,
-      label: l10n.exportActionSaveImage,
-      hint: l10n.exportSaveLocationHint,
-      child: FilledButton.icon(
-        key: const ValueKey('exportSaveButton'),
-        onPressed: () {
-          Navigator.of(context).pop(
-            ExportSheetSubmission(
-              options: effectiveOptions,
-              action: ExportAction.saveOnly,
-            ),
-          );
-        },
-        icon: const Icon(Icons.save_alt_rounded),
-        label: Text(l10n.exportActionSaveImage),
-        style: FilledButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-        ),
+    final saveButton = FilledButton.icon(
+      key: const ValueKey('exportSaveButton'),
+      onPressed: () {
+        Navigator.of(context).pop(
+          ExportSheetSubmission(
+            options: effectiveOptions,
+            action: ExportAction.saveOnly,
+          ),
+        );
+      },
+      icon: const Icon(Icons.save_alt_rounded),
+      label: Semantics(
+        hint: destinationHint,
+        child: Text(l10n.exportActionSaveImage),
+      ),
+      style: FilledButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 16),
       ),
     );
-    final shareButton = Semantics(
-      button: true,
-      enabled: canSaveAndShare,
-      label: l10n.exportActionSaveAndShare,
-      hint: l10n.exportSaveLocationHint,
-      child: OutlinedButton.icon(
-        key: const ValueKey('exportShareButton'),
-        onPressed: canSaveAndShare
-            ? () {
-                Navigator.of(context).pop(
-                  ExportSheetSubmission(
-                    options: effectiveOptions,
-                    action: ExportAction.saveAndShare,
-                  ),
-                );
-              }
-            : null,
-        icon: const Icon(Icons.share_rounded),
-        label: Text(l10n.exportActionSaveAndShare),
-        style: OutlinedButton.styleFrom(
-          padding: const EdgeInsets.symmetric(vertical: 16),
-        ),
+    final shareButton = OutlinedButton.icon(
+      key: const ValueKey('exportShareButton'),
+      onPressed: canSaveAndShare
+          ? () {
+              Navigator.of(context).pop(
+                ExportSheetSubmission(
+                  options: effectiveOptions,
+                  action: ExportAction.saveAndShare,
+                ),
+              );
+            }
+          : null,
+      icon: const Icon(Icons.share_rounded),
+      label: Semantics(
+        hint: destinationHint,
+        child: Text(l10n.exportActionSaveAndShare),
+      ),
+      style: OutlinedButton.styleFrom(
+        padding: const EdgeInsets.symmetric(vertical: 16),
       ),
     );
 
@@ -1001,6 +1040,7 @@ class _SummaryChip extends StatelessWidget {
           ),
           Text(
             value,
+            textDirection: TextDirection.ltr,
             style: theme.textTheme.bodySmall?.copyWith(
               fontWeight: FontWeight.w700,
             ),

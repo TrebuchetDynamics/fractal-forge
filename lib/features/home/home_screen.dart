@@ -204,7 +204,7 @@ class _HomeScreenState extends State<HomeScreen>
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(message: message, success: false),
       );
-      AccessibilityService.announce(message);
+      AccessibilityService.announce(context, message);
       return;
     }
 
@@ -236,7 +236,7 @@ class _HomeScreenState extends State<HomeScreen>
           initialLoop: loop,
         );
       } else if (_viewerKey.currentState case final viewer?) {
-        if (loop != null) viewer.loadLinkedLoop(loop);
+        viewer.applyLinkedPlayback(loop);
       } else {
         // A route (including a restored one) may be current before its viewer
         // builds. Install the loop from the last committed link on first build.
@@ -564,19 +564,12 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
             // Shimmer sweeps left-to-right across the bottom border only.
             final sweep = _shimmerAnim.value;
             return Container(
-              decoration: BoxDecoration(
-                color: AppColors.surface.withValues(alpha: 0.85),
-                border: Border(
-                  bottom: BorderSide(
-                    color: AppColors.border.withValues(alpha: 0.3),
-                  ),
-                ),
-              ),
+              color: AppColors.surface.withValues(alpha: 0.85),
               foregroundDecoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
                     color: Color.lerp(
-                      AppColors.border.withValues(alpha: 0.0),
+                      AppColors.border.withValues(alpha: 0.3),
                       AppColors.primaryLight.withValues(alpha: 0.55),
                       // Bell-curve brightness: peak at sweep == 0.5
                       (1.0 - (sweep - 0.5).abs() * 2.0).clamp(0.0, 1.0),
@@ -590,184 +583,205 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
           },
           child: SafeArea(
             bottom: false,
-            child: SizedBox(
-              height: kToolbarHeight,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Logo + App name on the left
-                  Positioned(
-                    left: AppSpacing.lg,
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
+            child: Semantics(
+              container: true,
+              explicitChildNodes: true,
+              textDirection: Directionality.of(context),
+              child: SizedBox(
+                height: kToolbarHeight,
+                child: LayoutBuilder(
+                  builder: (context, constraints) {
+                    final showBadge =
+                        constraints.maxWidth >= 440 &&
+                        MediaQuery.textScalerOf(context).scale(10) <= 12;
+                    return Row(
                       children: [
-                        Container(
-                          width: 32,
-                          height: 32,
-                          decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            boxShadow: [
-                              BoxShadow(
-                                color: AppColors.primary.withValues(alpha: 0.3),
-                                blurRadius: 8,
-                                offset: const Offset(0, 2),
+                        const SizedBox(width: AppSpacing.lg),
+                        Expanded(
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 32,
+                                height: 32,
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: AppColors.primary.withValues(
+                                        alpha: 0.3,
+                                      ),
+                                      blurRadius: 8,
+                                      offset: const Offset(0, 2),
+                                    ),
+                                  ],
+                                ),
+                                child: ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: Image.asset(
+                                    'assets/icon/logo_64.png',
+                                    cacheWidth: 64,
+                                    cacheHeight: 64,
+                                    fit: BoxFit.cover,
+                                    errorBuilder: (context, error, stackTrace) {
+                                      return Container(
+                                        color: AppColors.primary.withValues(
+                                          alpha: 0.2,
+                                        ),
+                                        child: const Icon(
+                                          Icons.blur_circular,
+                                          color: AppColors.primary,
+                                          size: 24,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(width: AppSpacing.sm),
+                              Flexible(
+                                child: Text(
+                                  widget.title,
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: AppTypography.titleLarge.copyWith(
+                                    fontWeight: FontWeight.w700,
+                                    letterSpacing: 0.5,
+                                  ),
+                                ),
                               ),
                             ],
                           ),
-                          child: ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: Image.asset(
-                              'assets/icon/logo_64.png',
-                              cacheWidth: 64,
-                              cacheHeight: 64,
-                              fit: BoxFit.cover,
-                              errorBuilder: (context, error, stackTrace) {
-                                return Container(
-                                  color:
-                                      AppColors.primary.withValues(alpha: 0.2),
-                                  child: const Icon(
-                                    Icons.blur_circular,
-                                    color: AppColors.primary,
-                                    size: 24,
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
                         ),
-                        const SizedBox(width: AppSpacing.sm),
-                        Text(
-                          widget.title,
-                          style: AppTypography.titleLarge.copyWith(
-                            fontWeight: FontWeight.w700,
-                            letterSpacing: 0.5,
+                        Padding(
+                          padding: const EdgeInsetsDirectional.only(
+                            end: AppSpacing.sm,
+                          ),
+                          child: AnimatedBuilder(
+                            animation: widget.catalogToolbarController,
+                            builder: (context, _) {
+                              final l10n = AppLocalizations.of(context)!;
+                              final toolbar = widget.catalogToolbarController;
+                              return Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (showBadge)
+                                    Container(
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: AppSpacing.sm,
+                                        vertical: 3,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: AppColors.primary.withValues(
+                                          alpha: 0.12,
+                                        ),
+                                        borderRadius: BorderRadius.circular(20),
+                                        border: Border.all(
+                                          color: AppColors.primary.withValues(
+                                            alpha: 0.28,
+                                          ),
+                                          width: 1,
+                                        ),
+                                      ),
+                                      child: Text(
+                                        l10n.homeFractalCountBadge,
+                                        style: AppTypography.labelSmall.copyWith(
+                                          color: AppColors.primaryLight,
+                                          fontWeight: FontWeight.w600,
+                                          fontSize: 10,
+                                          letterSpacing: 0.2,
+                                        ),
+                                      ),
+                                    ),
+                                  Semantics(
+                                    label: l10n.catalogSearchHint,
+                                    button: true,
+                                    onTap: toolbar.toggleSearch,
+                                    excludeSemantics: true,
+                                    child: IconButton(
+                                      key: const Key('catalogSearchToggleButton'),
+                                      tooltip: l10n.catalogSearchHint,
+                                      style: IconButton.styleFrom(
+                                        minimumSize: minimumControlSize,
+                                        foregroundColor: toolbar.isSearchVisible
+                                            ? AppColors.primary
+                                            : AppColors.textSecondary,
+                                        backgroundColor: toolbar.isSearchVisible
+                                            ? AppColors.primary.withValues(
+                                                alpha: 0.16,
+                                              )
+                                            : Colors.transparent,
+                                      ),
+                                      icon: const Icon(
+                                        Icons.search_rounded,
+                                        size: 20,
+                                      ),
+                                      onPressed: toolbar.toggleSearch,
+                                    ),
+                                  ),
+                                  Semantics(
+                                    label: switch (toolbar.viewMode) {
+                                      CatalogViewMode.grid =>
+                                        l10n.catalogSwitchToList,
+                                      CatalogViewMode.list =>
+                                        l10n.catalogSwitchToMiniatures,
+                                      CatalogViewMode.miniatures =>
+                                        l10n.catalogSwitchToGrid,
+                                    },
+                                    button: true,
+                                    onTap: toolbar.toggleViewMode,
+                                    excludeSemantics: true,
+                                    child: IconButton(
+                                      key: const Key('catalogViewToggleButton'),
+                                      style: IconButton.styleFrom(
+                                        minimumSize: minimumControlSize,
+                                      ),
+                                      tooltip: switch (toolbar.viewMode) {
+                                        CatalogViewMode.grid =>
+                                          l10n.catalogSwitchToList,
+                                        CatalogViewMode.list =>
+                                          l10n.catalogSwitchToMiniatures,
+                                        CatalogViewMode.miniatures =>
+                                          l10n.catalogSwitchToGrid,
+                                      },
+                                      icon: Icon(switch (toolbar.viewMode) {
+                                        CatalogViewMode.grid =>
+                                          Icons.view_list_rounded,
+                                        CatalogViewMode.list =>
+                                          Icons.view_module_rounded,
+                                        CatalogViewMode.miniatures =>
+                                          Icons.grid_view_rounded,
+                                      }, size: 20),
+                                      onPressed: toolbar.toggleViewMode,
+                                    ),
+                                  ),
+                                  Semantics(
+                                    label: l10n.tabSettings,
+                                    button: true,
+                                    onTap: widget.onSettingsTap,
+                                    excludeSemantics: true,
+                                    child: IconButton(
+                                      key: const ValueKey('homeSettingsButton'),
+                                      style: IconButton.styleFrom(
+                                        minimumSize: minimumControlSize,
+                                      ),
+                                      tooltip: l10n.tabSettings,
+                                      icon: const Icon(
+                                        Icons.settings_rounded,
+                                        size: 20,
+                                      ),
+                                      onPressed: widget.onSettingsTap,
+                                    ),
+                                  ),
+                                ],
+                              );
+                            },
                           ),
                         ),
                       ],
-                    ),
-                  ),
-                  Positioned(
-                    right: AppSpacing.sm,
-                    child: AnimatedBuilder(
-                      animation: widget.catalogToolbarController,
-                      builder: (context, _) {
-                        final l10n = AppLocalizations.of(context)!;
-                        final toolbar = widget.catalogToolbarController;
-                        final showBadge =
-                            MediaQuery.sizeOf(context).width >= 440;
-                        return Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (showBadge)
-                              Container(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: AppSpacing.sm,
-                                  vertical: 3,
-                                ),
-                                decoration: BoxDecoration(
-                                  color:
-                                      AppColors.primary.withValues(alpha: 0.12),
-                                  borderRadius: BorderRadius.circular(20),
-                                  border: Border.all(
-                                    color: AppColors.primary
-                                        .withValues(alpha: 0.28),
-                                    width: 1,
-                                  ),
-                                ),
-                                child: Text(
-                                  l10n.homeFractalCountBadge,
-                                  style: AppTypography.labelSmall.copyWith(
-                                    color: AppColors.primaryLight,
-                                    fontWeight: FontWeight.w600,
-                                    fontSize: 10,
-                                    letterSpacing: 0.2,
-                                  ),
-                                ),
-                              ),
-                            Semantics(
-                              label: l10n.catalogSearchHint,
-                              button: true,
-                              onTap: toolbar.toggleSearch,
-                              excludeSemantics: true,
-                              child: IconButton(
-                                key: const Key('catalogSearchToggleButton'),
-                                tooltip: l10n.catalogSearchHint,
-                                style: IconButton.styleFrom(
-                                  minimumSize: minimumControlSize,
-                                  foregroundColor: toolbar.isSearchVisible
-                                      ? AppColors.primary
-                                      : AppColors.textSecondary,
-                                  backgroundColor: toolbar.isSearchVisible
-                                      ? AppColors.primary
-                                          .withValues(alpha: 0.16)
-                                      : Colors.transparent,
-                                ),
-                                icon:
-                                    const Icon(Icons.search_rounded, size: 20),
-                                onPressed: toolbar.toggleSearch,
-                              ),
-                            ),
-                            Semantics(
-                              label: switch (toolbar.viewMode) {
-                                CatalogViewMode.grid =>
-                                  l10n.catalogSwitchToList,
-                                CatalogViewMode.list =>
-                                  l10n.catalogSwitchToMiniatures,
-                                CatalogViewMode.miniatures =>
-                                  l10n.catalogSwitchToGrid,
-                              },
-                              button: true,
-                              onTap: toolbar.toggleViewMode,
-                              excludeSemantics: true,
-                              child: IconButton(
-                                key: const Key('catalogViewToggleButton'),
-                                style: IconButton.styleFrom(
-                                  minimumSize: minimumControlSize,
-                                ),
-                                tooltip: switch (toolbar.viewMode) {
-                                  CatalogViewMode.grid =>
-                                    l10n.catalogSwitchToList,
-                                  CatalogViewMode.list =>
-                                    l10n.catalogSwitchToMiniatures,
-                                  CatalogViewMode.miniatures =>
-                                    l10n.catalogSwitchToGrid,
-                                },
-                                icon: Icon(
-                                  switch (toolbar.viewMode) {
-                                    CatalogViewMode.grid =>
-                                      Icons.view_list_rounded,
-                                    CatalogViewMode.list =>
-                                      Icons.view_module_rounded,
-                                    CatalogViewMode.miniatures =>
-                                      Icons.grid_view_rounded,
-                                  },
-                                  size: 20,
-                                ),
-                                onPressed: toolbar.toggleViewMode,
-                              ),
-                            ),
-                            Semantics(
-                              label: l10n.tabSettings,
-                              button: true,
-                              onTap: widget.onSettingsTap,
-                              excludeSemantics: true,
-                              child: IconButton(
-                                key: const ValueKey('homeSettingsButton'),
-                                style: IconButton.styleFrom(
-                                  minimumSize: minimumControlSize,
-                                ),
-                                tooltip: l10n.tabSettings,
-                                icon: const Icon(Icons.settings_rounded,
-                                    size: 20),
-                                onPressed: widget.onSettingsTap,
-                              ),
-                            ),
-                          ],
-                        );
-                      },
-                    ),
-                  ),
-                ],
+                    );
+                  },
+                ),
               ),
             ),
           ),

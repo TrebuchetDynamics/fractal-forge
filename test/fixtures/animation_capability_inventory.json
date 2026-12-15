@@ -820,6 +820,11 @@
     "capability": "timeDriven"
   },
   {
+    "id": "double_dimer",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "dragon_curve",
     "shaderAsset": "shaders/ifs_and_geometric/dragon_curve_gpu.frag",
     "capability": "static"
@@ -3055,6 +3060,11 @@
     "capability": "static"
   },
   {
+    "id": "fk_random_cluster",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "flow_lenia",
     "shaderAsset": "shaders/cellular_and_stochastic/flow_lenia_gpu.frag",
     "capability": "static"
@@ -4545,6 +4555,11 @@
     "capability": "static"
   },
   {
+    "id": "poisson_voronoi_crossing",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "pola_sierpinski",
     "shaderAsset": "shaders/ifs_and_geometric/pola_sierpinski_gpu.frag",
     "capability": "static"
@@ -4905,6 +4920,11 @@
     "capability": "static"
   },
   {
+    "id": "self_similar_measure",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "shape_modulus_julia",
     "shaderAsset": "shaders/escape_time_family/julia_variants/shape_modulus_julia_gpu.frag",
     "capability": "static"
@@ -5002,6 +5022,11 @@
   {
     "id": "sinh_mandelbrot",
     "shaderAsset": "shaders/trigonometric_and_transcendental/hyperbolic/sinh_mandelbrot_gpu.frag",
+    "capability": "static"
+  },
+  {
+    "id": "sle_trace",
+    "shaderAsset": "",
     "capability": "static"
   },
   {
@@ -5468,6 +5493,11 @@
     "id": "undefined",
     "shaderAsset": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/undefined_gpu.frag",
     "capability": "static"
+  },
+  {
+    "id": "uniform_spanning_tree",
+    "shaderAsset": "",
+    "capability": "stepDriven"
   },
   {
     "id": "vase",

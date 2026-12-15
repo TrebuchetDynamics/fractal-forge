@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1117,
+    "explore_core": 1123,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -180,6 +180,7 @@
       "core.dla",
       "core.domain_coloring",
       "core.domain_warp_nebula",
+      "core.double_dimer",
       "core.dragon_curve",
       "core.drill",
       "core.druid",
@@ -627,6 +628,7 @@
       "core.fibonacci_word",
       "core.fish",
       "core.fixed_point_iteration",
+      "core.fk_random_cluster",
       "core.flow_lenia",
       "core.ford_circles",
       "core.forest_fire",
@@ -925,6 +927,7 @@
       "core.pickover_biomorph",
       "core.pinwheel_tiling",
       "core.poincare_disk_tiling",
+      "core.poisson_voronoi_crossing",
       "core.pola_sierpinski",
       "core.polar_cowlick",
       "core.polylogarithm_julia",
@@ -997,6 +1000,7 @@
       "core.secant_mandelbrot",
       "core.seeds_ca",
       "core.self_affine_finite_type",
+      "core.self_similar_measure",
       "core.shape_modulus_julia",
       "core.shark_fin",
       "core.shimizu_morioka",
@@ -1017,6 +1021,7 @@
       "core.sinh_cosh",
       "core.sinh_julia",
       "core.sinh_mandelbrot",
+      "core.sle_trace",
       "core.slice_multimin_0",
       "core.slice_multimin_30_60",
       "core.slice_multimin_45",
@@ -1110,6 +1115,7 @@
       "core.ulam_spiral",
       "core.ulam_warburton_toothpick",
       "core.undefined",
+      "core.uniform_spanning_tree",
       "core.vase",
       "core.vicsek_3d",
       "core.vicsek_fractal",
@@ -1138,6 +1144,20 @@
   },
   "rows": [
     {
+      "id": "core.double_dimer",
+      "source_id": "double_dimer",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "double_dimer",
+      "shader": "",
+      "runtime_preview": "Two exact matchings and nested alternating cycles drawn on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/double_dimer_model.dart",
+        "lib/features/renderer/widgets/renderer/double_dimer_view.dart"
+      ]
+    },
+    {
       "id": "core.fibonacci_complex_julia",
       "source_id": "fibonacci_complex_julia",
       "source": "Explore",
@@ -1154,6 +1174,20 @@
         "test/cpu/fibonacci_complex_cpu_test.dart",
         "test/export/fibonacci_complex_export_test.dart",
         "research/fibonacci-prime-degree-julia.md"
+      ]
+    },
+    {
+      "id": "core.fk_random_cluster",
+      "source_id": "fk_random_cluster",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "fk_random_cluster",
+      "shader": "",
+      "runtime_preview": "Finite random-cluster bonds and interfaces on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/fk_random_cluster_model.dart",
+        "lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart"
       ]
     },
     {
@@ -1239,6 +1273,48 @@
         "lib/features/catalog/data/catalog_repository.dart",
         "lib/core/modules/module_registry.dart",
         "shaders/escape_time_family/core/phoenix_gpu.frag"
+      ]
+    },
+    {
+      "id": "core.sle_trace",
+      "source_id": "sle_trace",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "sle_trace",
+      "shader": "",
+      "runtime_preview": "Finite chordal trace computed from a seeded Brownian driver on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/sle_trace_model.dart",
+        "lib/features/renderer/widgets/renderer/sle_trace_view.dart"
+      ]
+    },
+    {
+      "id": "core.self_similar_measure",
+      "source_id": "self_similar_measure",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "self_similar_measure",
+      "shader": "",
+      "runtime_preview": "Finite weighted histogram and interval layers on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/self_similar_measure_model.dart",
+        "lib/features/renderer/widgets/renderer/self_similar_measure_view.dart"
+      ]
+    },
+    {
+      "id": "core.poisson_voronoi_crossing",
+      "source_id": "poisson_voronoi_crossing",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "poisson_voronoi_crossing",
+      "shader": "",
+      "runtime_preview": "Clipped cell geometry, connected components and crossing path on Canvas.",
+      "references": [
+        "lib/core/modules/fractals/poisson_voronoi_crossing_model.dart",
+        "lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart"
       ]
     },
     {
@@ -2033,6 +2109,20 @@
         "lib/features/catalog/data/catalog_repository.dart",
         "lib/core/modules/module_registry.dart",
         "shaders/ifs_and_geometric/self_similar_sets/menger_sponge_gpu.frag"
+      ]
+    },
+    {
+      "id": "core.uniform_spanning_tree",
+      "source_id": "uniform_spanning_tree",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "uniform_spanning_tree",
+      "shader": "",
+      "runtime_preview": "Seeded loop-erased walk and rooted tree on the finite grid.",
+      "references": [
+        "lib/core/modules/fractals/uniform_spanning_tree_model.dart",
+        "lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart"
       ]
     },
     {

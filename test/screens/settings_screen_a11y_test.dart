@@ -8,6 +8,7 @@ import 'package:flutter/semantics.dart';
 import 'package:flutter_fractals/core/app_version.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
+import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/settings/settings_screen.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
@@ -28,12 +29,15 @@ Future<AccessibilityService> _pumpScreen(
   SharedPreferences.setMockInitialValues({});
   final accessibility = await AccessibilityService.create();
   addTearDown(accessibility.dispose);
+  final language = LocalePreference(await SharedPreferences.getInstance());
+  addTearDown(language.dispose);
   final settings = await RendererSettingsService.create();
   addTearDown(settings.dispose);
 
   await tester.pumpWidget(
     MultiProvider(
       providers: [
+        ChangeNotifierProvider<LocalePreference>.value(value: language),
         ChangeNotifierProvider<AccessibilityService>.value(
             value: accessibility),
         ChangeNotifierProvider<RendererSettingsService>.value(value: settings),
@@ -486,7 +490,7 @@ void main() {
                 'hydrogen_orbital',
                 'epicycles',
                 'tesseract',
-                'feedback_loop',
+                'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer',
               }.contains(m.id))
           .length;
       expect(find.textContaining('$production production fractals'),
@@ -495,11 +499,21 @@ void main() {
       expect(find.text('View Fractal Forge on GitHub ↗'), findsOneWidget);
     });
 
-    testWidgets('does not expose an unfinished language selector',
+    testWidgets('language selector names the active choice and each option',
         (tester) async {
       await _pumpScreen(tester);
 
-      expect(find.text('Language'), findsNothing);
+      expect(
+        find.bySemanticsLabel(RegExp(r'Language\s+System')),
+        findsOneWidget,
+      );
+      await tester.tap(find.text('Language'));
+      await tester.pumpAndSettle();
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+      await expectLater(tester, meetsGuideline(androidTapTargetGuideline));
+      for (final title in ['System', 'English', 'Español']) {
+        expect(find.widgetWithText(ListTile, title), findsOneWidget);
+      }
       expect(find.text('English / Español'), findsNothing);
     });
 
@@ -559,6 +573,8 @@ void main() {
       await _pumpScreen(tester, locale: const Locale('es'));
 
       for (final label in const [
+        'Idioma',
+        'Sistema',
         'Accesibilidad',
         'Alto contraste, movimiento reducido, objetivos grandes',
         'Personaliza las paletas de color',

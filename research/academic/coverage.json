@@ -1,6 +1,6 @@
 {
   "counts": {
-    "app": 1117,
+    "app": 1123,
     "planned": 1,
     "reference": 200,
     "registry": 1623
@@ -1319,6 +1319,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.domain_warp_nebula",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.double_dimer",
       "name": "",
       "namespace": "app",
       "paper_ids": [],
@@ -4902,6 +4910,14 @@
     },
     {
       "alias_review": "unresolved",
+      "identity": "core.fk_random_cluster",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
       "identity": "core.flow_lenia",
       "name": "",
       "namespace": "app",
@@ -7286,6 +7302,14 @@
     },
     {
       "alias_review": "unresolved",
+      "identity": "core.poisson_voronoi_crossing",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
       "identity": "core.pola_sierpinski",
       "name": "",
       "namespace": "app",
@@ -7862,6 +7886,14 @@
     },
     {
       "alias_review": "unresolved",
+      "identity": "core.self_similar_measure",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
       "identity": "core.shape_modulus_julia",
       "name": "",
       "namespace": "app",
@@ -8015,6 +8047,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.sinh_mandelbrot",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.sle_trace",
       "name": "",
       "namespace": "app",
       "paper_ids": [],
@@ -8759,6 +8799,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.undefined",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.uniform_spanning_tree",
       "name": "",
       "namespace": "app",
       "paper_ids": [],

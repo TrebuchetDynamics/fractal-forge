@@ -53,7 +53,7 @@ enum AppThemeMode {
 /// }
 ///
 /// // Announce to screen readers
-/// accessibility.announce('Fractal loaded');
+/// AccessibilityService.announce(context, 'Fractal loaded');
 /// ```
 class AccessibilityService extends ChangeNotifier {
   static const String _keyHighContrast = 'accessibility_high_contrast';
@@ -251,18 +251,17 @@ class AccessibilityService extends ChangeNotifier {
   /// - [Assertiveness.polite]: Waits for current speech to finish
   /// - [Assertiveness.assertive]: Interrupts current speech (use sparingly)
   static void announce(
+    BuildContext context,
     String message, {
     Assertiveness politeness = Assertiveness.polite,
   }) {
-    // sendAnnouncement requires an explicit FlutterView. This app is
-    // single-window, so the implicit view is the correct target; bail out if
-    // there is no view to announce into.
-    final view = WidgetsBinding.instance.platformDispatcher.implicitView;
+    // Announce only in the originating view, using its current reading order.
+    final view = View.maybeOf(context);
     if (view == null) return;
     SemanticsService.sendAnnouncement(
       view,
       message,
-      TextDirection.ltr,
+      Directionality.of(context),
       assertiveness: politeness,
     );
   }

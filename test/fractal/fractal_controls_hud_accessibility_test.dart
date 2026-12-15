@@ -9,6 +9,85 @@ import 'package:flutter_test/flutter_test.dart';
 import '../helpers/fractal_controller_widget_harness.dart';
 
 void main() {
+  const phone = Size(375, 667);
+  for (final highContrast in [false, true]) {
+    testWidgets('expanded Controls title meets AA over dark and bright artwork '
+        '(high contrast: $highContrast)', (tester) async {
+      final harness = FractalControllerWidgetHarness();
+      addTearDown(harness.dispose);
+      await tester.binding.setSurfaceSize(phone);
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(
+        harness.wrapScaffold(
+          MediaQuery(
+            data: MediaQueryData(size: phone, highContrast: highContrast),
+            child: const FractalControlsHud(),
+          ),
+          theme: highContrast ? AppTheme.highContrast : AppTheme.dark,
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final title = find.descendant(
+        of: find.text('Controls'),
+        matching: find.byType(RichText),
+      );
+      final style = tester.widget<RichText>(title).text.style!;
+      final ink = style.foreground?.color ?? style.color;
+      expect(ink, isNotNull,
+          reason: 'Controls must not fall back to the black web text default');
+      final panel = tester
+          .widget<Material>(find.byKey(const ValueKey('controlsHudSurface')))
+          .color!;
+      for (final artwork in [Colors.black, Colors.white]) {
+        final background = Color.alphaBlend(panel, artwork);
+        final fg = Color.alphaBlend(ink!, background).computeLuminance();
+        final bg = background.computeLuminance();
+        final contrast = fg > bg
+            ? (fg + .05) / (bg + .05)
+            : (bg + .05) / (fg + .05);
+        expect(
+          contrast,
+          greaterThanOrEqualTo(4.5),
+          reason: 'Controls: $ink on $background over $artwork',
+        );
+      }
+    });
+  }
+
+  testWidgets('expanded Controls header fits at 200% text on a phone', (
+    tester,
+  ) async {
+    final harness = FractalControllerWidgetHarness();
+    addTearDown(harness.dispose);
+    await tester.binding.setSurfaceSize(phone);
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await tester.pumpWidget(
+      harness.wrapScaffold(
+        const MediaQuery(
+          data: MediaQueryData(size: phone, textScaler: TextScaler.linear(2)),
+          child: FractalControlsHud(),
+        ),
+        theme: AppTheme.dark,
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    expect(find.bySemanticsLabel('Controls'), findsOneWidget);
+    final header = tester.getRect(
+      find.byKey(const ValueKey('controlsHudDragHandle')),
+    );
+    final title = tester.getRect(find.text('Controls'));
+    final collapse = tester.getRect(find.byTooltip('Collapse'));
+    final close = tester.getRect(find.byTooltip('Close this dialog'));
+    expect(header.intersect(Offset.zero & phone), header);
+    for (final rect in [title, collapse, close]) {
+      expect(header.intersect(rect), rect);
+    }
+    expect(title.right, lessThanOrEqualTo(collapse.left));
+    expect(collapse.right, lessThanOrEqualTo(close.left));
+  });
+
   testWidgets('live HUD keyboard reaches effect toggles and operates them',
       (tester) async {
     final harness = FractalControllerWidgetHarness();

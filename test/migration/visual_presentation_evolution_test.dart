@@ -149,6 +149,32 @@ void _expectExactSourceOnlySuccessor(MaintenanceStage policy) {
 const _performanceStageTask = 'MIGRATION-TEST-PERFORMANCE-359';
 
 void main() {
+  test('Cantor minimum zoom changes only the final wheel pan', () {
+    final stage = _orderedVisualStages
+        .singleWhere((s) => s['task'] == cantorFocalZoomTask);
+    final changes = stage['semantic_deltas'] as Map;
+    expect(changes.keys, ['physical-events']);
+    final deltas = changes['physical-events'] as List;
+    expect(deltas.map((d) => d['path']), [
+      '/scenarios/62/expected/3/state/view/pan/0',
+      '/scenarios/62/expected/3/state/view/pan/1',
+    ]);
+    final file = File('migration/oracles/physical-events.json');
+    final document = evolveVisualDocument('physical-events',
+        jsonDecode(file.readAsStringSync()) as Map, _visualStages);
+    final scenario = document['scenarios'][62];
+    expect(scenario['id'], 'wheel/cantor_set');
+    final view = scenario['expected'][3]['state']['view'];
+    expect(view['zoom'], 0.2);
+    const scale = (1 / 10 - 1 / 0.2) / 240;
+    expect(view['pan'][0], closeTo(50 * scale, 1e-12));
+    expect(view['pan'][1], closeTo(-30 * scale, 1e-12));
+    final tampered = copy(stage);
+    tampered['semantic_deltas']['physical-events'][0]['after'] = -3.0;
+    seal(tampered);
+    expect(() => validateVisualStage(tampered), throwsStateError);
+  });
+
   test('active visual candidate order preserves all frozen stages', () {
     // Future stages can append without editing the frozen order through #251.
     const frozenOrder = [
@@ -258,6 +284,33 @@ void main() {
     // Keep the migration test inventory unchanged when binding this refactor.
     _expectExactSourceOnlySuccessor(maintenanceStages
         .singleWhere((policy) => policy.task == _performanceStageTask));
+  });
+
+  test('rotation lock fling successor corrects only the locked 3D handoff',
+      () {
+    final stages = _orderedVisualStages;
+    final index = stages.indexWhere((s) => s['task'] == rotationLockFlingTask);
+    expect(index, greaterThan(0));
+    expect(stages[index - 1]['task'], 'EDIT-HOLD-HINT-624');
+    final stage = stages[index];
+    expect(stage['compiled_artifacts'], isEmpty);
+    final deltas =
+        (stage['semantic_deltas'] as Map)['physical-events'] as List;
+    expect(
+        deltas.map((delta) => delta['path']),
+        unorderedEquals([
+          '/scenarios/20/expected/3/state/view/rotation/0',
+          '/scenarios/20/expected/3/state/view/rotation/1',
+          '/scenarios/20/expected/4/state/view/rotation/0',
+          '/scenarios/20/expected/4/state/view/rotation/1',
+        ]));
+    for (final delta in deltas.cast<Map>()) {
+      expect(delta['after'], 0.0);
+    }
+    final tampered = copy(stage);
+    tampered['semantic_deltas']['physical-events'][0]['after'] = -0.1;
+    seal(tampered);
+    expect(() => validateVisualStage(tampered), throwsStateError);
   });
 
   test('visible catalog count rejects a resealed manifest change', () {
