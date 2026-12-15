@@ -5308,6 +5308,30 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get viewerEditCompact;
 
+  /// No description provided for @viewerEditHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Edit to shuffle. Hold Edit for Controls.'**
+  String get viewerEditHint;
+
+  /// No description provided for @viewerEditHintValue.
+  ///
+  /// In en, this message translates to:
+  /// **'{label}: {value}'**
+  String viewerEditHintValue(Object label, Object value);
+
+  /// No description provided for @viewerEditHintOn.
+  ///
+  /// In en, this message translates to:
+  /// **'On'**
+  String get viewerEditHintOn;
+
+  /// No description provided for @viewerEditHintOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get viewerEditHintOff;
+
   /// No description provided for @viewerColorCompact.
   ///
   /// In en, this message translates to:

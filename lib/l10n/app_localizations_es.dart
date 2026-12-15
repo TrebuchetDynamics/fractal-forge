@@ -3010,6 +3010,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerEditCompact => 'Editar';
 
   @override
+  String get viewerEditHint =>
+      'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'Sí';
+
+  @override
+  String get viewerEditHintOff => 'No';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override
