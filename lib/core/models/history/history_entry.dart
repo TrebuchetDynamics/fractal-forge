@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:vector_math/vector_math_64.dart';
-import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/models/history/history_location.dart';
+import 'package:flutter_fractals/core/models/saved_view.dart';
 
 /// Represents a visited location in fractal exploration history.
 ///
@@ -49,8 +48,8 @@ class HistoryEntry {
     required Map<String, Object> params,
     required this.visitedAt,
     this.name,
-  })  : view = snapshotHistoryView(view),
-        params = snapshotHistoryParams(params);
+  })  : view = view.copyWith(),
+        params = snapshotSavedParams(params);
 
   /// Creates a history entry from the current fractal state.
   factory HistoryEntry.fromState({
@@ -91,27 +90,10 @@ class HistoryEntry {
 
   /// Serializes this entry to a JSON-compatible map.
   Map<String, Object?> toJson() {
-    final center = view.deepAnchor == null ? null : view.effectiveCenter(0);
-    final pan = view.pan;
-    final (panX, panY) = center?.toDouble() ?? (pan.x, pan.y);
     return {
       'id': id,
       'moduleId': moduleId,
-      'view': {
-        'panX': panX,
-        'panY': panY,
-        'zoom': view.zoom,
-        if (center?.toDecimalStrings(preserveDouble: true)
-            case (final deepX, final deepY)) ...{
-          'deepX': deepX,
-          'deepY': deepY,
-        },
-        'rotX': view.rotation.x,
-        'rotY': view.rotation.y,
-        'rotZ': view.rotation.z,
-        if (view.trajectory case final trajectory?)
-          'trajectory': trajectory.toJson(),
-      },
+      'view': encodeSavedView(view),
       'params': params,
       'visitedAt': visitedAt.toIso8601String(),
       'name': name,
@@ -125,22 +107,8 @@ class HistoryEntry {
     return HistoryEntry(
       id: json['id'] as String,
       moduleId: moduleId,
-      view: restoreSavedView(
-        moduleId: moduleId,
-        panX: (viewJson['panX'] as num? ?? 0).toDouble(),
-        panY: (viewJson['panY'] as num? ?? 0).toDouble(),
-        zoom: (viewJson['zoom'] as num? ?? 1).toDouble(),
-        deepX: viewJson['deepX'],
-        deepY: viewJson['deepY'],
-      ).copyWith(
-        rotation: Vector3(
-          (viewJson['rotX'] as num? ?? 0).toDouble(),
-          (viewJson['rotY'] as num? ?? 0).toDouble(),
-          (viewJson['rotZ'] as num? ?? 0).toDouble(),
-        ),
-        trajectory: decodeOrbitTrajectorySettings(viewJson['trajectory']),
-      ),
-      params: decodeHistoryParams(json['params'] as Map?),
+      view: decodeSavedView(moduleId, viewJson),
+      params: normalizeSavedParams(json['params'] as Map? ?? const {}),
       visitedAt: DateTime.tryParse(json['visitedAt'] as String? ?? '') ??
           DateTime.now(),
       name: json['name'] as String?,

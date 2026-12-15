@@ -59,6 +59,22 @@ void main() {
     }
   });
 
+  test('saved view adds only the shared model to all eleven source maps', () {
+    final stage = _visualStages.singleWhere((s) => s['task'] == 'SAVED-VIEW-629');
+    expect(stage['semantic_deltas'], isEmpty);
+    expect(stage['compiled_artifacts'], isEmpty);
+    final maps = stage['binding_maps'] as Map;
+    expect(maps, hasLength(11));
+    for (final entry in maps.entries) {
+      final before = entry.value['before'] as Map;
+      final after = entry.value['after'] as Map;
+      const model = 'lib/core/models/saved_view.dart';
+      expect(before.containsKey(model), isFalse, reason: entry.key as String);
+      expect(after.keys.toSet(), {...before.keys, model},
+          reason: entry.key as String);
+    }
+  });
+
   test(
       'baseline-only stage composes unchanged maps without widening task policy',
       () {
