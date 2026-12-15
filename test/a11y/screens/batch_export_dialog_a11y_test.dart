@@ -128,7 +128,8 @@ class _FakeBatchExportService implements BatchExportService {
     required String moduleId,
     required String moduleDisplayName,
     required Map<String, Object> Function() currentParameters,
-    required void Function(double overallProgress, String status)? onProgress,
+    required void Function(double overallProgress, BatchExportStatus status)?
+        onProgress,
     required void Function(BatchExportItemResult item)? onItemDone,
     required bool Function() isCancelled,
   }) async {
@@ -149,7 +150,8 @@ class _FakeBatchExportService implements BatchExportService {
         index: i,
       );
       items.add(item);
-      onProgress?.call((i + 1) / itemCount, 'Exporting ${i + 1}/$itemCount');
+      onProgress?.call((i + 1) / itemCount,
+          BatchExportingItem(i + 1, itemCount, item.preset));
       onItemDone?.call(item);
     }
     return BatchExportResult(
@@ -180,10 +182,12 @@ class _BlockingCancelledBatchExportService implements BatchExportService {
     required String moduleId,
     required String moduleDisplayName,
     required Map<String, Object> Function() currentParameters,
-    required void Function(double overallProgress, String status)? onProgress,
+    required void Function(double overallProgress, BatchExportStatus status)?
+        onProgress,
     required void Function(BatchExportItemResult item)? onItemDone,
     required bool Function() isCancelled,
   }) async {
+    onProgress?.call(0.95, const BatchBuildingSheet());
     started.complete();
     await cancelled.future;
     throw const ExportCancelledException();
@@ -227,6 +231,7 @@ void main() {
       int itemCount = 9,
       bool throwError = false,
       bool withContactSheet = true,
+      Locale? locale = const Locale('en'),
       BatchExportService? batchExportService,
     }) async {
       if (size != null) {
@@ -240,7 +245,7 @@ void main() {
           Provider<PresetStore>.value(value: store),
         ],
         child: MaterialApp(
-          locale: const Locale('en'),
+          locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           theme: AppTheme.dark,
@@ -312,7 +317,9 @@ void main() {
       deferred.releaseRestore.completeError(StateError('Restore failed'));
       await tester.pump();
       await tester.pump();
-      expect(find.textContaining('Restore failed'), findsOneWidget);
+      expect(find.textContaining('Could not restore the original view.'),
+          findsOneWidget);
+      expect(find.textContaining('Restore failed'), findsNothing);
       final popScope = find.byWidgetPredicate((widget) => widget is PopScope);
       expect(tester.widget<PopScope>(popScope).canPop, isTrue);
       expect(tester.takeException(), isNull);
@@ -380,7 +387,9 @@ void main() {
       await tester.tap(find.text('Open batch'));
       await tester.pumpAndSettle();
       expect(find.textContaining('Export failed'), findsOneWidget);
-      expect(find.textContaining('Directory access denied'), findsOneWidget);
+      expect(find.textContaining('Check free space and write permissions'),
+          findsOneWidget);
+      expect(find.textContaining('Directory access denied'), findsNothing);
       expect(tester.takeException(), isNull);
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -521,6 +530,24 @@ void main() {
       expect(find.text('Saved to: ${dir.path}'), findsOneWidget);
       expect(find.textContaining(sheet.path), findsOneWidget);
       expect(find.textContaining('Export failed'), findsNothing);
+      await disposeAccessibilityTestWidget(tester);
+    });
+
+    testWidgets('batch progress follows a device language change mid-export',
+        (tester) async {
+      final dispatcher = tester.platformDispatcher;
+      dispatcher.localesTestValue = const [Locale('en')];
+      addTearDown(dispatcher.clearLocalesTestValue);
+      final service = _BlockingCancelledBatchExportService();
+      await pumpDialog(tester, batchExportService: service, locale: null);
+      expect(find.text('Building contact sheet…'), findsOneWidget);
+      dispatcher.localesTestValue = const [Locale('es')];
+      await tester.pumpAndSettle();
+      expect(find.text('Creando hoja de contactos…'), findsOneWidget);
+      expect(find.text('Building contact sheet…'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pump();
+      expect(find.text('Cancelado'), findsOneWidget);
       await disposeAccessibilityTestWidget(tester);
     });
 

@@ -313,6 +313,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(labels);
+  final userMessages = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-639.json')
+      .readAsStringSync()) as Map;
+  expect(userMessages.keys, unorderedEquals([
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(userMessages);
   // The deep input and renderer dependencies share the precision replay
   // bindings. This oracle also binds its own test outside the eleven maps.
   final zoom = jsonDecode(File(

@@ -25,8 +25,16 @@ def test_current_prerequisites_follow_repository_toolchain(path):
         build = section(path, "Build from source")
         current = build.split("```", 1)[0]
         assert f"Flutter {PIN}" in current
-        assert f"git clone --branch {PIN} https://github.com/flutter/flutter.git" in current
-        assert "flutter pub get\nflutter run -d chrome" in build
+        blocks = re.findall(r"```bash\n(.*?)```", build, re.S)
+        assert len(blocks) == 1
+        assert blocks[0].splitlines() == [
+            f"git clone --branch {PIN} https://github.com/flutter/flutter.git flutter-{PIN}",
+            f'export PATH="$PWD/flutter-{PIN}/bin:$PATH"',
+            "git clone https://github.com/TrebuchetDynamics/fractal-forge.git",
+            "cd fractal-forge",
+            "flutter pub get",
+            "flutter run -d chrome",
+        ]
         assert "--offline" not in build
     else:
         current = section(path, "Prerequisites").split("```", 1)[0]

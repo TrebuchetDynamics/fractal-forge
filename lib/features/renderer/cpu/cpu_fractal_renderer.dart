@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter/material.dart';
 import 'package:vector_math/vector_math_64.dart' show Vector2;
 
@@ -607,7 +608,7 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
     if (_error != null) {
       return Center(
         child: Text(
-          'CPU render failed: $_error',
+          messagesOf(context).cpuRenderFailed,
           style: const TextStyle(color: Colors.redAccent),
           textAlign: TextAlign.center,
         ),
@@ -655,9 +656,9 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
                     border:
                         Border.all(color: Colors.cyan.withValues(alpha: 0.7)),
                   ),
-                  child: const Text(
-                    'High Res ✦',
-                    style: TextStyle(
+                  child: Text(
+                    messagesOf(context).cpuHighResolution,
+                    style: const TextStyle(
                       color: Colors.cyan,
                       fontSize: 11,
                       fontWeight: FontWeight.w700,
@@ -677,7 +678,11 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
                     borderRadius: BorderRadius.circular(8),
                   ),
                   child: Text(
-                    'CPU check: ${_lastValidation!.pass ? 'PASS' : 'WARN'} ratio=${_lastValidation!.nonBlackRatio.toStringAsFixed(3)}',
+                    _lastValidation!.pass
+                        ? messagesOf(context).cpuCheckPassed(
+                            _lastValidation!.nonBlackRatio.toStringAsFixed(3))
+                        : messagesOf(context).cpuCheckWarning(
+                            _lastValidation!.nonBlackRatio.toStringAsFixed(3)),
                     style: const TextStyle(
                       color: Colors.white,
                       fontSize: 11,

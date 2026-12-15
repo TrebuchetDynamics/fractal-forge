@@ -56,7 +56,8 @@ void main() {
     await tester.tap(find.text('Share link'));
     await tester.pumpAndSettle();
 
-    expect(find.textContaining('share unavailable'), findsOneWidget);
+    expect(find.text('Share link failed: Please try again.'), findsOneWidget);
+    expect(find.textContaining('share unavailable'), findsNothing);
     expect(find.text('Share view link'), findsOneWidget);
   });
 

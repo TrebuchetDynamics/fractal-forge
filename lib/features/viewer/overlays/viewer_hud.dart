@@ -198,7 +198,9 @@ Widget _viewerBuildViewerTitleChip(
           container: true,
           liveRegion: true,
           excludeSemantics: true,
-          label: comparison == null ? spoken : '$spoken $comparison',
+          label: comparison == null
+              ? spoken
+              : l10n.viewerZoomComparisonSpoken(spoken, comparison),
           child: Container(
             constraints: BoxConstraints(maxWidth: maxWidth),
             padding: padding,

@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/features/formulas/frm/frm_ast.dart';
 import 'package:flutter_fractals/features/formulas/frm/frm_engine.dart';
 import 'package:flutter_fractals/features/formulas/frm/frm_parser.dart';
 
@@ -38,7 +39,7 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
       TextEditingController(text: _examples['Mandelbrot']);
 
   ui.Image? _image;
-  String? _error;
+  Object? _error;
   bool _rendering = false;
   int _renderSeq = 0;
 
@@ -89,7 +90,7 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
     } catch (error) {
       if (!mounted || seq != _renderSeq) return;
       setState(() {
-        _error = error is FormatException ? error.message : error.toString();
+        _error = error;
         _rendering = false;
       });
     }
@@ -180,7 +181,13 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
   }
 
   Widget _buildPreview(ThemeData theme, AppLocalizations l10n) {
-    final error = _error;
+    final error = switch (_error) {
+      null => null,
+      FormatException(:final offset?) => l10n.frmSyntaxError(offset + 1),
+      FrmEvaluationException(cause: FrmUnknownVariable(:final name)) =>
+        l10n.frmUnknownVariable(name),
+      _ => l10n.frmEvaluationFailed,
+    };
     final image = _image;
     final errorView = error == null
         ? null

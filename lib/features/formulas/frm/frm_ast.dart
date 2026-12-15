@@ -48,6 +48,13 @@ double evalFrmRealScalarComponent(
   );
 }
 
+/// An identifier missing from the formula evaluation context.
+final class FrmUnknownVariable extends StateError {
+  final String name;
+
+  FrmUnknownVariable(this.name) : super('Unknown var: $name');
+}
+
 final class FrmVar extends FrmExpr {
   const FrmVar(this.name);
 
@@ -55,7 +62,7 @@ final class FrmVar extends FrmExpr {
 
   @override
   Complex eval(FrmEvalContext ctx) =>
-      ctx.vars[name] ?? (throw StateError('Unknown var: $name'));
+      ctx.vars[name] ?? (throw FrmUnknownVariable(name));
 }
 
 enum FrmBinaryOp { add, sub, mul, div, pow }

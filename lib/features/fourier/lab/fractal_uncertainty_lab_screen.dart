@@ -149,7 +149,7 @@ class _FractalUncertaintyLabScreenState
             Text(l10n.uncertaintyLineObstructionExplanation),
           ],
           const SizedBox(height: 16),
-          Text('${l10n.uncertaintyRecursionDepth}: $_recursion'),
+          Text(l10n.uncertaintyDepthValue(_recursion)),
           Slider(
             value: _recursion.toDouble(),
             min: 1,
@@ -164,8 +164,7 @@ class _FractalUncertaintyLabScreenState
                     }),
           ),
           Text(
-            '${l10n.uncertaintyBaseGrid}: ${masks.spatial.sideLength} × '
-            '${masks.spatial.sideLength}',
+            l10n.uncertaintyGridValue(masks.spatial.sideLength),
           ),
           const SizedBox(height: 12),
           LayoutBuilder(
@@ -173,14 +172,10 @@ class _FractalUncertaintyLabScreenState
               final panels = <Widget>[
                 _MaskPanel(
                   label: l10n.uncertaintySpatialMask,
-                  occupiedLabel: l10n.uncertaintyOccupiedCells,
-                  totalLabel: l10n.uncertaintyTotalCells,
                   mask: masks.spatial,
                 ),
                 _MaskPanel(
                   label: l10n.uncertaintyFourierMask,
-                  occupiedLabel: l10n.uncertaintyOccupiedCells,
-                  totalLabel: l10n.uncertaintyTotalCells,
                   mask: masks.spectral,
                 ),
               ];
@@ -237,21 +232,17 @@ class _FractalUncertaintyLabScreenState
 class _MaskPanel extends StatelessWidget {
   const _MaskPanel({
     required this.label,
-    required this.occupiedLabel,
-    required this.totalLabel,
     required this.mask,
   });
 
   final String label;
-  final String occupiedLabel;
-  final String totalLabel;
   final DiscreteCantorMask mask;
 
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: '$label, ${mask.cardinality} $occupiedLabel, '
-          '${mask.sideLength * mask.sideLength} $totalLabel',
+      label: AppLocalizations.of(context)!.uncertaintyMaskValue(
+          label, mask.cardinality, mask.sideLength * mask.sideLength),
       image: true,
       excludeSemantics: true,
       child: Column(
@@ -314,24 +305,17 @@ class _EstimatePanel extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            '${l10n.uncertaintyEstimatedNorm}: '
-            '${estimate.sigma.toStringAsFixed(6)}',
-          ),
-          Text('${l10n.uncertaintyRetainedEnergy}: '
-              '${retained.toStringAsFixed(1)}%'),
-          Text('${l10n.uncertaintyWorstLeakage}: '
-              '${leakage.toStringAsFixed(1)}%'),
-          Text(
-            '${l10n.uncertaintyHilbertSchmidt}: '
-            '${estimate.hilbertSchmidtBound.toStringAsFixed(6)}',
-          ),
-          Text(
-            '${l10n.uncertaintyConvergenceResidual}: '
-            '${estimate.residual.toStringAsExponential(2)}, '
-            '${l10n.uncertaintyAfterIterations} ${estimate.iterations} '
-            '(${estimate.converged ? l10n.uncertaintyConverged : l10n.uncertaintyNotConverged})',
-          ),
+          Text(l10n.uncertaintyNormValue(estimate.sigma.toStringAsFixed(6))),
+          Text(l10n.uncertaintyEnergyValue(retained.toStringAsFixed(1))),
+          Text(l10n.uncertaintyLeakageValue(leakage.toStringAsFixed(1))),
+          Text(l10n.uncertaintyBoundValue(
+              estimate.hilbertSchmidtBound.toStringAsFixed(6))),
+          Text(l10n.uncertaintyResidualValue(
+              estimate.residual.toStringAsExponential(2),
+              estimate.iterations,
+              estimate.converged
+                  ? l10n.uncertaintyConverged
+                  : l10n.uncertaintyNotConverged)),
           Text(l10n.uncertaintyFiniteEstimate),
         ],
       ),

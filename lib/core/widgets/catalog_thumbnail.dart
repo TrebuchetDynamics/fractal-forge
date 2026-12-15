@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
@@ -725,7 +726,7 @@ class _CatalogThumbnailState extends State<CatalogThumbnail>
                       borderRadius: BorderRadius.circular(4),
                     ),
                     child: Text(
-                      'Preview approximate',
+                      messagesOf(context).catalogListPreviewApproximate,
                       textAlign: TextAlign.center,
                       style: AppTypography.labelSmall.copyWith(
                         color: Colors.white70,

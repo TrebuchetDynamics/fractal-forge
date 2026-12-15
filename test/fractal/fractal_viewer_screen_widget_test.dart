@@ -1055,6 +1055,30 @@ void main() {
       });
     }
 
+    testWidgets('deep replay leaves the previous module’s CPU precision mode',
+        (tester) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      controller.updateZoom(1e25);
+      controller.updatePan(Vector2(1e-26, -2e-26));
+      final saved = controller.view;
+      controller.selectModule(registry.byId('newton_z3'), animate: false);
+      // Two samples activate the precision ladder's automatic CPU route.
+      controller.updateZoom(1e11);
+      controller.updateZoom(1e12);
+      expect(controller.deepZoomBackend.value, isFalse);
+
+      await controller.loadState(
+        moduleId: 'mandelbrot',
+        params: const {},
+        view: saved,
+      );
+      expect(controller.deepZoomBackend.value, isTrue);
+      expect(controller.view.zoom, saved.zoom);
+      expect(controller.view.effectiveCenter(0), saved.effectiveCenter(0));
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
     testWidgets('switching to CPU at depth drops the anchor before fallback', (
       tester,
     ) async {
@@ -4669,7 +4693,9 @@ void main() {
       final save = find.byKey(const ValueKey('viewerSaveShareButton'));
       await tester.tap(save);
       await tester.pumpAndSettle();
-      expect(find.text('Export failed: Bad state: picker unavailable'),
+      expect(
+          find.text(
+              'Export failed: Could not open the destination folder. Check access and try again.'),
           findsOneWidget);
       expect(find.byType(SnackBarAction), findsNothing);
       expect(tester.widget<AppToolButton>(save).onPressed, isNotNull);
@@ -6236,7 +6262,9 @@ void main() {
 
         expect(tester.takeException(), isNull);
         expect(exportService.pickerCalls, attempt);
-        expect(find.textContaining('picker unavailable'), findsOneWidget);
+        expect(find.textContaining('Could not open the destination folder.'),
+            findsOneWidget);
+        expect(find.textContaining('picker unavailable'), findsNothing);
         // Let the failure message leave before the next attempt.
         await tester.pump(const Duration(seconds: 5));
         await tester.pumpAndSettle();

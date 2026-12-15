@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/features/fourier/models/fourier_spectrum_features.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 
 class FourierSpectrumView extends StatelessWidget {
   const FourierSpectrumView({
@@ -21,14 +22,13 @@ class FourierSpectrumView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context);
+    final l10n = messagesOf(context);
     final currentImage = image;
     final currentFeatures = features;
     if (currentImage == null || currentFeatures == null) {
       final status = unavailable
-          ? (l10n?.fourierFrameUnavailable ??
-              'Spectrum unavailable for this frame')
-          : (l10n?.fourierUpdatingSpectrum ?? 'Updating spectrum…');
+          ? (l10n.fourierFrameUnavailable)
+          : (l10n.fourierUpdatingSpectrum);
       return Semantics(
         container: true,
         liveRegion: true,
@@ -54,8 +54,8 @@ class FourierSpectrumView extends StatelessWidget {
       image: true,
       liveRegion: unavailable,
       label: unavailable
-          ? '${l10n?.fourierFrameUnavailableRetained ?? 'Spectrum unavailable for the current frame. Showing the last available result.'} '
-              '${describeFourierSpectrum(currentFeatures, l10n: l10n)}'
+          ? l10n.fourierRetainedSummary(
+              describeFourierSpectrum(currentFeatures, l10n: l10n))
           : describeFourierSpectrum(currentFeatures, l10n: l10n),
       child: Stack(
         fit: StackFit.expand,
@@ -83,8 +83,7 @@ class FourierSpectrumView extends StatelessWidget {
             Align(
               alignment: Alignment.bottomCenter,
               child: _StatusBanner(
-                l10n?.fourierFrameUnavailable ??
-                    'Spectrum unavailable for this frame',
+                l10n.fourierFrameUnavailable,
               ),
             ),
         ],
@@ -97,47 +96,36 @@ String describeFourierSpectrum(
   FourierSpectrumFeatures features, {
   AppLocalizations? l10n,
 }) {
-  final low = (features.lowPowerRatio * 100).round();
-  final mid = (features.midPowerRatio * 100).round();
-  final high = (features.highPowerRatio * 100).round();
+  l10n ??= lookupAppLocalizations(const Locale('en'));
   final degrees = features.dominantOrientation * 180 / math.pi;
   final normalizedDegrees = (degrees % 180 + 180) % 180;
-  final direction = _orientationLabel(normalizedDegrees, l10n);
-  final orientationDescription = features.orientationStrength < 0.08
-      ? '${l10n?.fourierNoStrongDirectionalAxis ?? 'No strong directional axis detected'}.'
-      : '${l10n?.fourierDominantVariation ?? 'Dominant Fourier-energy axis'}: '
-          '$direction ${l10n?.fourierAt ?? 'at'} '
-          '${normalizedDegrees.round()} ${l10n?.fourierDegrees ?? 'degrees'}.';
-  return '${l10n?.fourierSpectrumSemantic ?? 'Fourier spectrum'}. '
-      '${l10n?.fourierLowPower ?? 'Low-frequency power'} $low '
-      '${l10n?.fourierPercent ?? 'percent'}, '
-      '${l10n?.fourierMidPower ?? 'mid-frequency power'} $mid '
-      '${l10n?.fourierPercent ?? 'percent'}, '
-      '${l10n?.fourierHighPower ?? 'high-frequency power'} $high '
-      '${l10n?.fourierPercent ?? 'percent'}. '
-      '$orientationDescription '
-      '${l10n?.fourierEntropy ?? 'Spectral entropy'} '
-      '${features.entropy.toStringAsFixed(2)}, '
-      '${l10n?.fourierFlatness ?? 'spectral flatness'} '
-      '${features.flatness.toStringAsFixed(2)}, '
-      '${l10n?.fourierAnisotropy ?? 'anisotropy'} '
-      '${features.orientationStrength.toStringAsFixed(2)}, '
-      '${l10n?.fourierFlux ?? 'spectral flux'} '
-      '${features.spectralFlux.toStringAsFixed(2)}. '
-      '${l10n?.fourierViewportAnalysis ?? 'Finite numerical image analysis of the current viewport.'}';
+  final axis = features.orientationStrength < 0.08
+      ? l10n.fourierNoStrongDirectionalAxis
+      : l10n.fourierAxis(_orientationLabel(normalizedDegrees, l10n),
+          normalizedDegrees.round());
+  return l10n.fourierSummary(
+    (features.lowPowerRatio * 100).round(),
+    (features.midPowerRatio * 100).round(),
+    (features.highPowerRatio * 100).round(),
+    axis,
+    features.entropy.toStringAsFixed(2),
+    features.flatness.toStringAsFixed(2),
+    features.orientationStrength.toStringAsFixed(2),
+    features.spectralFlux.toStringAsFixed(2),
+  );
 }
 
-String _orientationLabel(double degrees, AppLocalizations? l10n) {
+String _orientationLabel(double degrees, AppLocalizations l10n) {
   if (degrees < 22.5 || degrees >= 157.5) {
-    return l10n?.fourierOrientationHorizontal ?? 'horizontal';
+    return l10n.fourierOrientationHorizontal;
   }
   if (degrees < 67.5) {
-    return l10n?.fourierOrientationDiagonal ?? 'diagonal';
+    return l10n.fourierOrientationDiagonal;
   }
   if (degrees < 112.5) {
-    return l10n?.fourierOrientationVertical ?? 'vertical';
+    return l10n.fourierOrientationVertical;
   }
-  return l10n?.fourierOrientationDiagonal ?? 'diagonal';
+  return l10n.fourierOrientationDiagonal;
 }
 
 class _StatusBanner extends StatelessWidget {

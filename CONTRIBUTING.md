@@ -87,6 +87,51 @@ Use the [designated Waydroid instance](docs/engineering/testing/waydroid-headles
 
 For the complete offline integration check, use the [common gate](docs/engineering/test-plan.md#common-offline-gate), not just the focused commands above. Execute its lockfile-enforced metadata preflight in each checkout/export; do not copy another checkout's `.dart_tool` binding. Device/browser qualification and publishing remain separate.
 
+### Translations and narrow screens
+
+Use `lib/l10n/app_en.arb` as the template. Update **every installed**
+`app_*.arb` in that directory, including Spanish. In `@key.description`, say
+where the copy appears, what the control does and any space or spoken-label
+constraints. Describe variable types, examples and units in `placeholders`.
+Keep placeholder names, ICU `select` labels, explicit number cases and `other`;
+translate the branch text and use the target language's plural categories.
+Never translate storage or module IDs. For a reviewed identical string, give
+that **locale and key** its own reason, for example
+`"@appTitle": {"description": "Invariant: Fractal Forge is the product name."}`.
+Keep any existing context and placeholder metadata.
+
+With the [pinned offline setup](AGENTS.md#common-offline-integration-gate):
+
+```bash
+python3 tool/check_translations.py
+flutter pub get --offline --enforce-lockfile
+flutter gen-l10n
+git status --porcelain --untracked-files=all -- 'lib/l10n/app_localizations*.dart'
+flutter test --no-pub test/l10n test/screens/localization_widget_test.dart
+```
+
+Fix reported locale/key errors in ARB, not Dart. Commit the regenerated set,
+including additions and removal of obsolete outputs. CI regenerates from
+scratch, checks for untracked files and tests the public picker and screens at
+360×800 (1× and 2× text) and 1024×768 (1×) for each active locale.
+
+For an **uncommitted** language, put `app_de.arb` (`@@locale`: `de`) under
+`lib/l10n/incoming/de/` and run `tool/check_locale.sh de` on Linux. Use the
+approved picker tag as the directory and argument. For `pt-BR` supply both
+`app_pt_BR.arb` and `app_pt.arb`; for `zh-Hant` supply `app_zh_Hant.arb` and
+`app_zh.arb`. Match `@@locale` to the file suffix, including underscores.
+Keep these files out of the active directory until integration. The command
+uses the pinned `FLUTTER_ROOT` and `PUB_CACHE` (or the shared offline cache),
+regenerates in a disposable copy and prints a separate temporary directory for
+PNGs, semantics and font reports. Review then delete that directory.
+
+Check the font report separately: SDK Roboto is a test substitute. If a script
+font is missing, install fontconfig and a font covering the language and rerun;
+layout alone cannot certify glyphs or translation quality. For a clipped or
+blocked control, reproduce the logged locale/size/scale and route, record the
+widget and constraints with its PNG and semantics, and fix the layout rather
+than shortening correct translations to hide the failure.
+
 ### IDE Configuration
 
 **VS Code** (recommended):

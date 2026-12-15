@@ -683,7 +683,8 @@ test('Gaussian catalog walk exports a frozen paused PNG', async ({ page }, testI
   const stepButton = page.getByRole('button', { name: /step to candidate/i });
   await stepButton.focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByText(/Path: 1 steps/)).toBeVisible();
+  const oneStep = page.getByText(/Path: 1 step ·/);
+  await expect(oneStep).toBeVisible();
   await page.getByRole('button', { name: /play radius growth/i }).click({ force: true });
   await expect(page.getByRole('button', { name: /pause radius growth/i })).toBeVisible();
   await page.waitForTimeout(650);
@@ -691,11 +692,11 @@ test('Gaussian catalog walk exports a frozen paused PNG', async ({ page }, testI
   await expect(page.getByRole('button', { name: /play radius growth/i })).toBeVisible();
   await page.getByRole('button', { name: /step to candidate/i }).focus();
   await page.keyboard.press('Enter');
-  await expect(page.getByText(/Path: 1 steps/)).toBeVisible();
+  await expect(oneStep).toBeVisible();
 
   const paused = await saveGaussianPng('gaussian-paused-walk.png');
   browserObservation.componentSize = Number(
-    (await page.getByText(/Path: 1 steps/).innerText()).match(/component: (\d+) primes/i)?.[1],
+    (await oneStep.innerText()).match(/component: (\d+) primes/i)?.[1],
   );
   browserObservation.pausedJsHeapUsedBytes = await page.evaluate(
     () => performance.memory?.usedJSHeapSize ?? null,

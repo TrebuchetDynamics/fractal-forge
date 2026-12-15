@@ -477,7 +477,7 @@ ViewerToolPresentation resolveViewerTool(
         settingsLabel: l10n.viewerActionSettingsFourier,
         settingsCaption: tiny ? l10n.viewerActionSettingsFourierCompact : null,
         hint: commands.motion.fourierAvailable
-            ? '${l10n.fourierOptionsDescription} $secondaryHint'
+            ? l10n.viewerFourierHint(secondaryHint)
             : l10n.fourierRequiresApp,
         selected: context.fourierEnabled,
         onPressed: commands.motion.fourierAvailable

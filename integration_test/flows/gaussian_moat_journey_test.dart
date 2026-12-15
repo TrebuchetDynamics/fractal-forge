@@ -99,7 +99,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('Candidate: (1, -1)'), findsOneWidget);
       await _pressStep(tester);
-      expect(find.textContaining('Path: 1 steps'), findsOneWidget);
+      expect(find.textContaining('Path: 1 step ·'), findsOneWidget);
 
       await tester.tap(find.text('Play radius growth'));
       await tester.pump(const Duration(milliseconds: 650));
@@ -107,7 +107,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Play radius growth'), findsOneWidget);
       await _pressStep(tester);
-      expect(find.textContaining('Path: 1 steps'), findsOneWidget);
+      expect(find.textContaining('Path: 1 step ·'), findsOneWidget);
 
       final pausedState = _walkState(tester);
       final pausedPng = await _exportHdPng(tester, exportDirectory);

@@ -1,6 +1,8 @@
 import 'dart:math' as math;
+import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart';
@@ -69,14 +71,19 @@ class PrecisionLadderDecision {
   bool get showPrecisionIndicator =>
       tier != PrecisionLadderTier.realtimeGpu || cpuFallbackPending;
 
-  String get statusLabel {
+  /// English label retained for renderer parity snapshots.
+  String get statusLabel =>
+      localizedStatus(lookupAppLocalizations(const Locale('en')));
+
+  /// Localized status for the viewer's precision indicator.
+  String localizedStatus(AppLocalizations l10n) {
     switch (tier) {
       case PrecisionLadderTier.realtimeGpu:
-        return cpuFallbackPending ? 'Precision pending' : 'GPU';
+        return cpuFallbackPending ? l10n.rendererPrecisionPending : 'GPU';
       case PrecisionLadderTier.extendedGpu:
-        return 'Deep GPU preview';
+        return l10n.rendererDeepPreview;
       case PrecisionLadderTier.precisionRefine:
-        return 'CPU Precision';
+        return l10n.rendererCpuPrecision;
     }
   }
 

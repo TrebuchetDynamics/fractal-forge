@@ -16,6 +16,7 @@ import sys
 # Approximate is fine: these only balance the shards.
 KNOWN_SECONDS = {
     "test/migration/catalog_addition_test.dart": 876,
+    "test/l10n/translation_contract_test.dart": 660,  # cold isolated Flutter build
     "test/migration/baseline_contracts_test.dart": 590,
     "test/migration/baseline_source_reconciliation_test.dart": 524,
     "test/migration/visual_presentation_evolution_test.dart": 352,
@@ -25,6 +26,7 @@ KNOWN_SECONDS = {
     "test/migration/reference_source_transition_test.dart": 157,
     "test/migration/physical_events_oracle_test.dart": 120,
     "test/migration/viewer_export_source_transition_test.dart": 45,
+    "test/l10n/locale_layout_test.dart": 21,
 }
 DEFAULT_SECONDS = 2
 

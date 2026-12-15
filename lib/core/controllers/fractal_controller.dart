@@ -169,12 +169,19 @@ class FractalController extends ChangeNotifier {
   /// Set by the viewer while the active GPU backend is healthy.
   final deepZoomBackend = ValueNotifier<bool>(false);
 
+  /// The viewer may need to leave automatic CPU precision mode when a saved
+  /// camera also changes the module or its recurrence.
+  VoidCallback? prepareDeepZoomRestore;
+
   /// Current input ceiling, shared by gestures and programmatic moves.
-  double get maxZoom => FractalViewInputBounds.maxZoomFor(
-    moduleId: _module.id,
-    params: _params,
-    deepZoomBackend: deepZoomBackend.value,
-  );
+  double get maxZoom => _maxZoomForBackend(deepZoomBackend.value);
+
+  double _maxZoomForBackend(bool healthyGpu) =>
+      FractalViewInputBounds.maxZoomFor(
+        moduleId: _module.id,
+        params: _params,
+        deepZoomBackend: healthyGpu,
+      );
 
   void _backendChanged() {
     if (_view.zoom > maxZoom) updateZoom(maxZoom);
@@ -1109,8 +1116,16 @@ class FractalController extends ChangeNotifier {
     };
   }
 
-  void _applyViewSnapshot(FractalViewState view) =>
-      _resetViewState(_normalizedViewForSnapshot(view));
+  void _applyViewSnapshot(FractalViewState view) {
+    // The destination module and parameters are known now. Waiting until the
+    // change notification would irreversibly round an incoming deep centre.
+    if (view.zoom > FractalViewInputBounds.legacyMaxZoom &&
+        !deepZoomBackend.value &&
+        _maxZoomForBackend(true) > FractalViewInputBounds.legacyMaxZoom) {
+      prepareDeepZoomRestore?.call();
+    }
+    _resetViewState(_normalizedViewForSnapshot(view));
+  }
 
   FractalViewState _normalizedViewForSnapshot(FractalViewState view) {
     // Recognize legacy shader-space coordinates within the old intended

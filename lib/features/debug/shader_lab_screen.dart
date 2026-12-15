@@ -3,6 +3,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter/rendering.dart';
 
 /// Diagnostic screen to isolate whether the device can render:
@@ -123,7 +124,7 @@ class _ShaderLabScreenState extends State<ShaderLabScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
           child: Text(
-            '$title  (darkRatio: $ratioText)',
+            messagesOf(context).shaderLabRatio(title, ratioText),
             maxLines: 2,
             overflow: TextOverflow.ellipsis,
             style: const TextStyle(color: Colors.white70, fontSize: 12),
@@ -152,19 +153,18 @@ class _ShaderLabScreenState extends State<ShaderLabScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = messagesOf(context);
     final shaderStatus = _loadError != null
-        ? 'FragmentProgram load error: $_loadError'
-        : (_program == null
-            ? 'FragmentProgram: loading…'
-            : 'FragmentProgram: loaded');
+        ? l10n.shaderLabFailed
+        : (_program == null ? l10n.shaderLabLoading : l10n.shaderLabLoaded);
 
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         // Both bounded: at a 3x text scale the title and the action together
         // overran the bar by up to 49px on a narrow screen.
-        title: const Text(
-          'Shader Lab',
+        title: Text(
+          l10n.shaderLabTitle,
           maxLines: 1,
           overflow: TextOverflow.ellipsis,
         ),
@@ -175,7 +175,7 @@ class _ShaderLabScreenState extends State<ShaderLabScreen> {
             child: TextButton(
               onPressed: _running ? null : _run,
               child: Text(
-                _running ? 'Running…' : 'Run test',
+                _running ? l10n.shaderLabRunning : l10n.shaderLabRun,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: const TextStyle(color: Colors.amber),
@@ -211,7 +211,7 @@ class _ShaderLabScreenState extends State<ShaderLabScreen> {
                     child: Column(
                       children: [
                         _tile(
-                          title: '1) Solid color (Container)',
+                          title: l10n.shaderLabSolid,
                           boundaryKey: _keySolid,
                           ratio: _darkSolid,
                           previewHeight: previewHeight,
@@ -219,7 +219,7 @@ class _ShaderLabScreenState extends State<ShaderLabScreen> {
                         ),
                         const SizedBox(height: 12),
                         _tile(
-                          title: '2) Built-in LinearGradient',
+                          title: l10n.shaderLabGradient,
                           boundaryKey: _keyGradient,
                           ratio: _darkGradient,
                           previewHeight: previewHeight,
@@ -244,10 +244,11 @@ class _ShaderLabScreenState extends State<ShaderLabScreen> {
                           ratio: _darkFrag,
                           previewHeight: previewHeight,
                           child: _program == null
-                              ? const Center(
+                              ? Center(
                                   child: Text(
-                                    'Loading shader…',
-                                    style: TextStyle(color: Colors.white54),
+                                    l10n.shaderLabLoadingShader,
+                                    style:
+                                        const TextStyle(color: Colors.white54),
                                   ),
                                 )
                               : CustomPaint(

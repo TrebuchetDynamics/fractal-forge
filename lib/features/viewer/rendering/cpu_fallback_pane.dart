@@ -80,10 +80,10 @@ class _CpuFallbackPaneState extends State<CpuFallbackPane> {
     }
 
     if (module.dimension != FractalDimension.twoD) {
-      return const Center(
+      return Center(
         child: Text(
-          '3D fractals are disabled on this device.\n(Mandelbulb shader load stalls.)',
-          style: TextStyle(color: Colors.white70),
+          AppLocalizations.of(context)!.disable3dMessage,
+          style: const TextStyle(color: Colors.white70),
           textAlign: TextAlign.center,
         ),
       );
@@ -164,9 +164,9 @@ class CpuFallbackBanner extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Text(
-            'Stable renderer active',
-            style: TextStyle(
+          Text(
+            AppLocalizations.of(context)!.cpuFallbackTitle,
+            style: const TextStyle(
               color: Colors.white,
               fontSize: 12,
               fontWeight: FontWeight.w700,
