@@ -47,6 +47,7 @@ void main() {
 
   Future<void> open(WidgetTester tester,
       {String locale = 'en',
+      TextDirection direction = TextDirection.ltr,
       double scale = 1,
       bool reducedMotion = false,
       GaussianMoatMapGenerator? mapGenerator}) async {
@@ -68,7 +69,7 @@ void main() {
             data: MediaQuery.of(context).copyWith(
                 textScaler: TextScaler.linear(scale),
                 disableAnimations: reducedMotion),
-            child: child!),
+            child: Directionality(textDirection: direction, child: child!)),
         home: const FractalViewerScreen(),
       ),
     ));
@@ -629,6 +630,29 @@ void main() {
       expect(startButton.onPressed, isNull);
     }
     expect(find.textContaining('uncomputed — outside domain'), findsOneWidget);
+    await tester.pumpWidget(const SizedBox());
+  });
+
+  testWidgets('RTL keeps signed coordinate input and candidate order',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await open(tester, scale: 2, direction: TextDirection.rtl);
+    await tester.tap(find.text('Controls'));
+    await tester.pumpAndSettle();
+    for (final (axis, value) in [('A', '-1'), ('B', '2')]) {
+      final field = find.byKey(Key('gaussianCoordinate$axis'));
+      await tester.ensureVisible(field);
+      await tester.enterText(field, value);
+      expect(tester.widget<TextField>(field).textDirection, TextDirection.ltr);
+    }
+    final select = find.text('Select candidate');
+    await tester.ensureVisible(select);
+    await tester.pumpAndSettle();
+    await tester.tap(select);
+    await tester.pumpAndSettle();
+    expect(painter(tester).candidate, (a: -1, b: 2));
+    expect(find.textContaining('\u2066(-1, 2)\u2069'), findsOneWidget);
     await tester.pumpWidget(const SizedBox());
   });
 

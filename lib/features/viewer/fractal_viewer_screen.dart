@@ -72,6 +72,7 @@ import 'package:flutter_fractals/features/catalog/data/catalog_favorites_store.d
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/features/viewer/calm_quick_palettes.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dart';
@@ -876,7 +877,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     ScaffoldMessenger.of(context)
       ..hideCurrentSnackBar()
       ..showSnackBar(appFeedbackSnackBar(message: message, success: success));
-    AccessibilityService.announce(message);
+    AccessibilityService.announce(context, message);
   }
 
   Future<void>? _onAutoExploreDiveComplete(bool Function() isCurrent) {
@@ -967,6 +968,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (looper.isPlaying) {
       looper.stop();
       AccessibilityService.announce(
+          context,
           AppLocalizations.of(context)!.tooltipPauseLooper);
       return;
     }
@@ -984,7 +986,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         service.toggle();
       }
       final l10n = AppLocalizations.of(context)!;
-      AccessibilityService.announce(status.isMotionActive
+      AccessibilityService.announce(context, status.isMotionActive
           ? l10n.tooltipPauseExplore
           : l10n.tooltipStartExplore);
       return;
@@ -992,6 +994,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _autoExploreService?.pause();
     looper.play();
     AccessibilityService.announce(
+        context,
         AppLocalizations.of(context)!.tooltipPlayLooper);
   }
 
@@ -1167,9 +1170,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (param == null) return null;
     final value = params[param.id] ?? param.defaultValue;
     final label = switch (param.resolvedControl) {
-      FractalParamControl.slider =>
-        NumericParamControlPlan.fromParam(param: param, value: value)
-            .valueLabel,
+      FractalParamControl.slider => isolateLtr(
+          context,
+          NumericParamControlPlan.fromParam(param: param, value: value)
+              .valueLabel,
+        ),
       FractalParamControl.chips =>
         param.options.where((o) => o.value == value).firstOrNull?.label(l10n),
       FractalParamControl.toggle =>
@@ -1641,6 +1646,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         }
       });
       AccessibilityService.announce(
+        context,
         AppLocalizations.of(context)!.tooltipFourierOn,
       );
       return FourierActivation.enabled;
@@ -1905,6 +1911,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     });
     final l10n = AppLocalizations.of(context);
     AccessibilityService.announce(
+      context,
       _fullscreenUnobtrusive
           ? (l10n?.announceEnteredFullscreen ?? 'Entered fullscreen view')
           : (l10n?.announceExitedFullscreen ?? 'Exited fullscreen view'),
@@ -2274,7 +2281,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       );
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(content: Text(l10n.fractalReportSaved(file.path))),
+        SnackBar(
+          content: Text(l10n.fractalReportSaved(isolateLtr(context, file.path))),
+        ),
       );
     } catch (error) {
       if (!mounted) return;
@@ -3102,8 +3111,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       ? hudMetrics.touchTarget +
                           20 // Rail padding and outer margin.
                       : 0.0;
+              final direction = Directionality.of(context);
+              final railInsets = EdgeInsetsDirectional.only(start: railClearance)
+                  .resolve(direction);
+              final startInset = direction == TextDirection.rtl
+                  ? safeInsets.right
+                  : safeInsets.left;
               final indicatorOffset =
-                  Offset(safeInsets.left + railClearance + 12, overlayTop);
+                  Offset(startInset + railClearance + 12, overlayTop);
               // The exact cell readout shares the canvas but never the fixed
               // tools' space. Reserve the safe area, the bottom toolbar with
               // its zoom row, or the side rail; the plot and capture boundary
@@ -3144,13 +3159,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 painter.dispose();
               }
               final readoutClearance = EdgeInsets.fromLTRB(
-                safeInsets.left +
-                    (sideRail &&
-                            viewerChrome.tools != ViewerChromeSlot.hidden
-                        ? railClearance
-                        : 0),
+                safeInsets.left + railInsets.left,
                 0,
-                safeInsets.right,
+                safeInsets.right + railInsets.right,
                 readoutBottomClearance,
               );
               final hudTop = exploreStatus == null
@@ -3180,7 +3191,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           statusPadding -
                           exploreStatusHeight;
               // On a fixed rail the optional zoom row still sits at the
-              // bottom right, directly below the CPU banner.
+              // trailing edge, directly below the CPU banner.
               final bannerBottom = sideRail &&
                       showZoomButtons &&
                       viewerChrome.tools == ViewerChromeSlot.fixed
@@ -3657,9 +3668,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                               0,
                               constraints.maxWidth -
                                   24 -
-                                  (railClearance == 0
-                                      ? 0
-                                      : safeInsets.left + railClearance)),
+                                  safeInsets.horizontal -
+                                  railClearance),
                           media.textScaler.scale(240)),
                     ),
 
@@ -3832,8 +3842,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       !widget.captureMode &&
                       !isNavigationBlocked)
                     Positioned(
-                      left: safeInsets.left + railClearance + 12,
-                      right: safeInsets.right + 12,
+                      left: safeInsets.left + railInsets.left + 12,
+                      right: safeInsets.right + railInsets.right + 12,
                       bottom: editHintBottom,
                       child: _buildEditHint(activeController, l10n),
                     ),
@@ -3937,8 +3947,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 body,
                 clearance: EdgeInsets.only(
                   // Floating SnackBars don't account for horizontal insets.
-                  left: safeInsets.left + railClearance,
-                  right: safeInsets.right,
+                  left: safeInsets.left + railInsets.left,
+                  right: safeInsets.right + railInsets.right,
                   // Scaffold already offsets floating notices by viewPadding.
                   bottom: fixedBottomTools
                       ? toolsClearance +
@@ -4126,10 +4136,10 @@ class _PaletteChoiceTile extends StatelessWidget {
                           // A capped sheet lets the swatch yield height to text.
                           Positioned.fill(
                             child: Padding(
-                              padding: EdgeInsets.only(
-                                  top: compact ? 0 : 4, right: 4),
+                              padding: EdgeInsetsDirectional.only(
+                                  top: compact ? 0 : 4, end: 4),
                               child: Align(
-                                alignment: Alignment.topRight,
+                                alignment: AlignmentDirectional.topEnd,
                                 child: FittedBox(
                                   fit: BoxFit.scaleDown,
                                   child: DecoratedBox(
