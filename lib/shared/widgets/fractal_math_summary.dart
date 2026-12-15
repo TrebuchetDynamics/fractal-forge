@@ -41,149 +41,113 @@ Future<void> showFractalMathDetails(
       },
     );
 
+/// These exact source labels are also catalog grouping keys. Never rewrite
+/// substrings in an unknown label or in a shader expression.
 String mathematicalLabel(BuildContext context, String value) {
-  if (Localizations.localeOf(context).languageCode != 'es') return value;
-  final label = const <String, String>{
-    'Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus':
-        'Inspirada; no es una esfera exótica. Sin escape en N no demuestra acotación; solo la órbita de 0, no el lugar completo de conexidad',
-    'Translated-triangle union': 'Unión de triángulos trasladados',
-    'Finite approximation; not a zero-area set or continuous needle motion':
-        'Aproximación finita; no es un conjunto de área cero ni un movimiento continuo de aguja',
-    '3D implicit surface': 'Superficie implícita 3D',
-    'Conservative level-set intersection': 'Intersección conservadora de nivel',
-    'Finite sine-warped sphere; not an SDF or an infinite fractal':
-        'Esfera finita deformada por seno; no es un SDF ni un fractal infinito',
-    "Inspired by Íñigo Quílez's domain warping":
-        'Inspirada en la deformación de dominio de Íñigo Quílez',
-    'Number Walls': 'Muros numéricos',
-    'Finite field': 'Campo finito',
-    'Discrete field': 'Campo discreto',
-    'Exact Toeplitz determinants': 'Determinantes de Toeplitz exactos',
-    'Self-similarity depends on sequence and modulus':
-        'La autosimilitud depende de la secuencia y del módulo',
-    'Sequence variants of one number wall':
-        'Variantes de secuencia de un muro numérico',
-    'Complex dynamics': 'Dinámica compleja',
-    'Root finding': 'Búsqueda de raíces',
-    'IFS and geometric constructions': 'IFS y construcciones geométricas',
-    'Maps, flows and attractors': 'Mapas, flujos y atractores',
-    'Tilings, substitutions and L-systems':
-        'Teselados, sustituciones y sistemas L',
-    'Cellular automata and growth': 'Autómatas celulares y crecimiento',
-    'Fields, spectra and scientific visualization':
-        'Campos, espectros y visualización científica',
-    'Procedural and artistic systems': 'Sistemas procedurales y artísticos',
-    'Unclassified': 'Sin clasificar',
-    'Source-reviewed recurrence': 'Recurrencia revisada en código',
-    'Named configuration': 'Configuración con nombre',
-    'Unverified identity': 'Identidad no verificada',
-    'Formula not reviewed': 'Fórmula no revisada',
-    'Tiling-inspired visualization': 'Visualización inspirada en teselados',
-    'Packing-inspired construction':
-        'Construcción inspirada en empaquetamientos',
-    'Parameter configuration': 'Configuración de parámetros',
-    'Exponent-family member': 'Miembro de una familia de exponentes',
-    'Coloring variant': 'Variante de coloreado',
-    'Coloring/measurement variant': 'Variante de coloreado o medición',
-    'Related method': 'Método relacionado',
-    'Different recurrence': 'Recurrencia diferente',
-    'Parameter plane': 'Plano de parámetros',
-    'Dynamical plane': 'Plano dinámico',
-    'Root basins': 'Cuencas de raíces',
-    'Escape/boundedness view': 'Vista de escape o acotación',
-    '2D slice': 'Sección 2D',
-    '3D volume': 'Volumen 3D',
-    'Complex': 'Complejo',
-    'Real': 'Real',
-    'Quaternion': 'Cuaternión',
-    'Bicomplex': 'Bicomplejo',
-    'Unverified': 'No verificado',
-    'Discrete': 'Discreto',
-    '2D view': 'Vista 2D',
-    '3D view': 'Vista 3D',
-    'Source-reviewed recurrence; named starting configuration':
-        'Recurrencia revisada en código; configuración inicial con nombre',
-    'Source-reviewed recurrence; numerical regularization may apply':
-        'Recurrencia revisada en código; puede tener regularización numérica',
-    'Source-reviewed update; color does not prove convergence':
-        'Actualización revisada en código; el color no demuestra convergencia',
-    'Unverified effective update: relaxation uniform is not bound':
-        'Actualización efectiva no verificada: la relajación no está vinculada',
-    'Tiling-inspired; exact substitution tiling unverified':
-        'Inspirado en teselados; sustitución exacta no verificada',
-    'Packing-inspired; canonical tangency unverified':
-        'Inspirado en empaquetamientos; tangencia canónica no verificada',
-    'Rule-inspired procedural visualization':
-        'Visualización procedural inspirada en reglas',
-    'Procedural rule view': 'Vista procedural de reglas',
-    'Procedural rule visualization': 'Visualización procedural de reglas',
-    'Nearest-root basin coloring': 'Coloreado según la raíz más cercana',
-    'Escape/boundedness of initial conditions, not orbit density':
-        'Escape o acotación de condiciones iniciales, no densidad de órbitas',
-    '2D time-varying slice of 4D state':
-        'Sección 2D variable en el tiempo de un estado 4D',
-    'Escape-time': 'Tiempo de escape',
-    'Orbit-trap coloring': 'Coloreado por trampas orbitales',
-    'Householder correction': 'Corrección de Householder',
-    'No verified relationship': 'Sin relación verificada',
-    'Parameter configuration of quadratic Julia':
-        'Configuración de parámetros de Julia cuadrática',
-    'Exponent-family member; not necessarily polynomial':
-        'Miembro de una familia de exponentes; no necesariamente polinómico',
-    'Different recurrence: memory term, not Julia coloring':
-        'Recurrencia diferente: término de memoria, no coloreado de Julia',
-    'Coloring/measurement variant of quadratic Mandelbrot':
-        'Variante de coloreado o medición de Mandelbrot cuadrático',
-    'Different recurrence: conjugate before powering':
-        'Recurrencia diferente: conjugación antes de elevar a la potencia',
-    'Different recurrence: componentwise absolute value before powering':
-        'Recurrencia diferente: valor absoluto por componente antes de elevar',
-    'Rule configuration; procedural visualization, not verified CA evolution':
-        'Configuración de reglas; visualización procedural, no evolución celular verificada',
-    'Related root-finding methods; not aliases':
-        'Métodos relacionados de búsqueda de raíces; no son alias',
-    'Related aperiodic tilings; not aliases':
-        'Teselados aperiódicos relacionados; no son alias',
-    'Related inversive constructions, different dimension; slice/projection unverified':
-        'Construcciones inversivas relacionadas de distinta dimensión; sección o proyección no verificada',
-    'Underlying algebra differs from rendered dimension':
-        'El álgebra subyacente es distinta de la dimensión representada',
-    'Related method in a different algebra; not a complex alias':
-        'Método relacionado en otra álgebra; no es un alias complejo',
-    'Unverified formula: this renderer has not been mathematically reviewed':
-        'Fórmula no verificada: este renderizador no se ha revisado matemáticamente',
-  }[value];
-  if (label != null) return label;
-  var translated = value;
-  for (final entry in const <String, String>{
-    'Unverified effective formula': 'Fórmula efectiva no verificada',
-    'relaxation uniform not bound': 'relajación no vinculada',
-    'branch-selected real power': 'potencia real con rama seleccionada',
-    'rational-map variant, not inverse iteration':
-        'variante de mapa racional, no iteración inversa',
-    'integer-degree polynomial': 'polinomio de grado entero',
-    'radius floor': 'radio mínimo',
-    'power-family member': 'miembro de una familia de potencias',
-    'quadratic Tricorn': 'Tricorn cuadrático',
-    'changes measurement/coloring, not recurrence':
-        'cambia la medición o el coloreado, no la recurrencia',
-    'orbit-trap mode': 'modo de trampa orbital',
-    'procedural rule visualization, not verified CA evolution':
-        'visualización procedural de reglas, no evolución celular verificada',
-    'color does not prove convergence': 'el color no demuestra convergencia',
-    'regularized division': 'división regularizada',
-    'initial state': 'estado inicial',
-    'finite orbit of 0 only': 'solo la órbita finita de 0',
-    'escape/boundedness view': 'vista de escape o acotación',
-    'transcendental components clamped to':
-        'componentes trascendentes limitados a',
-    'input components clamped to': 'componentes de entrada limitados a',
-    'safe log/division': 'logaritmo y división protegidos',
-    'quaternion': 'cuaternión',
-  }.entries) {
-    translated = translated.replaceAll(entry.key, entry.value);
-  }
-  return translated;
+  final l10n = AppLocalizations.of(context)!;
+  return switch (value) {
+    'Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus' => l10n.mathMilnorLimits,
+    'Translated-triangle union' => l10n.mathTriangleUnion,
+    'Finite approximation; not a zero-area set or continuous needle motion' => l10n.mathPerronLimits,
+    '3D implicit surface' => l10n.mathImplicitSurface,
+    'Conservative level-set intersection' => l10n.mathLevelSetIntersection,
+    'Finite sine-warped sphere; not an SDF or an infinite fractal' => l10n.mathSineSphereLimits,
+    "Inspired by Íñigo Quílez's domain warping" => l10n.mathDomainWarping,
+    'Number Walls' => l10n.mathNumberWalls,
+    'Finite field' => l10n.mathFiniteField,
+    'Discrete field' => l10n.mathDiscreteField,
+    'Exact Toeplitz determinants' => l10n.mathToeplitzDeterminants,
+    'Self-similarity depends on sequence and modulus' => l10n.mathWallSimilarity,
+    'Sequence variants of one number wall' => l10n.mathWallVariants,
+    'Complex dynamics' => l10n.mathComplexDynamics,
+    'Root finding' => l10n.mathRootFinding,
+    'IFS and geometric constructions' => l10n.mathGeometricConstructions,
+    'Maps, flows and attractors' => l10n.mathMapsAndFlows,
+    'Tilings, substitutions and L-systems' => l10n.mathTilings,
+    'Cellular automata and growth' => l10n.mathAutomata,
+    'Fields, spectra and scientific visualization' => l10n.mathScientificFields,
+    'Procedural and artistic systems' => l10n.mathArtisticSystems,
+    'Unclassified' => l10n.mathUnclassified,
+    'Source-reviewed recurrence' => l10n.mathReviewedRecurrence,
+    'Named configuration' => l10n.mathNamedConfiguration,
+    'Unverified identity' => l10n.mathUnverifiedIdentity,
+    'Formula not reviewed' => l10n.mathFormulaNotReviewed,
+    'Tiling-inspired visualization' => l10n.mathInspiredTiling,
+    'Packing-inspired construction' => l10n.mathInspiredPacking,
+    'Parameter configuration' => l10n.mathParameters,
+    'Exponent-family member' => l10n.mathExponentFamily,
+    'Coloring variant' => l10n.mathColoringVariant,
+    'Coloring/measurement variant' => l10n.mathMeasurementVariant,
+    'Related method' => l10n.mathRelatedMethod,
+    'Different recurrence' => l10n.mathDifferentRecurrence,
+    'Parameter plane' => l10n.mathParameterPlane,
+    'Dynamical plane' => l10n.mathDynamicalPlane,
+    'Root basins' => l10n.mathRootBasins,
+    'Escape/boundedness view' => l10n.mathEscapeView,
+    '2D slice' => l10n.mathSlice2d,
+    '3D volume' => l10n.mathVolume3d,
+    'Complex' => l10n.mathComplex,
+    'Real' => l10n.mathReal,
+    'Quaternion' => l10n.mathQuaternion,
+    'Bicomplex' => l10n.mathBicomplex,
+    'Unverified' => l10n.mathUnverified,
+    'Discrete' => l10n.mathDiscrete,
+    '2D view' => l10n.mathView2d,
+    '3D view' => l10n.mathView3d,
+    'Source-reviewed recurrence; named starting configuration' => l10n.mathReviewedConfiguration,
+    'Source-reviewed recurrence; numerical regularization may apply' => l10n.mathNumericalRegularization,
+    'Source-reviewed update; color does not prove convergence' => l10n.mathConvergenceCaution,
+    'Unverified effective update: relaxation uniform is not bound' => l10n.mathUnboundUpdate,
+    'Tiling-inspired; exact substitution tiling unverified' => l10n.mathTilingLimits,
+    'Packing-inspired; canonical tangency unverified' => l10n.mathPackingLimits,
+    'Rule-inspired procedural visualization' => l10n.mathInspiredRule,
+    'Procedural rule view' => l10n.mathRuleView,
+    'Procedural rule visualization' => l10n.mathRuleVisualization,
+    'Nearest-root basin coloring' => l10n.mathNearestRoot,
+    'Escape/boundedness of initial conditions, not orbit density' => l10n.mathInitialConditions,
+    '2D time-varying slice of 4D state' => l10n.mathTimeSlice,
+    'Escape-time' => l10n.mathEscapeTime,
+    'Orbit-trap coloring' => l10n.mathOrbitTrap,
+    'Householder correction' => l10n.mathHouseholder,
+    'No verified relationship' => l10n.mathNoRelationship,
+    'Parameter configuration of quadratic Julia' => l10n.mathJuliaParameters,
+    'Exponent-family member; not necessarily polynomial' => l10n.mathExponentLimits,
+    'Different recurrence: memory term, not Julia coloring' => l10n.mathPhoenixMemory,
+    'Coloring/measurement variant of quadratic Mandelbrot' => l10n.mathMandelbrotColoring,
+    'Different recurrence: conjugate before powering' => l10n.mathConjugatePower,
+    'Different recurrence: componentwise absolute value before powering' => l10n.mathAbsolutePower,
+    'Rule configuration; procedural visualization, not verified CA evolution' => l10n.mathProceduralRule,
+    'Related root-finding methods; not aliases' => l10n.mathRootMethods,
+    'Related aperiodic tilings; not aliases' => l10n.mathAperiodicTilings,
+    'Related inversive constructions, different dimension; slice/projection unverified' => l10n.mathInversiveConstructions,
+    'Underlying algebra differs from rendered dimension' => l10n.mathAlgebraDimension,
+    'Related method in a different algebra; not a complex alias' => l10n.mathDifferentAlgebra,
+    'Unverified formula: this renderer has not been mathematically reviewed' => l10n.mathUnverifiedFormula,
+    'Performance Fractals' => l10n.mathPerformance,
+    'Finite 3D orbit projected to x-z' => l10n.mathProjectionXZ,
+    'Finite 3D orbit projected to an orthonormal oblique plane' => l10n.mathProjectionOblique,
+    'Fixed-step RK4 trajectory' => l10n.mathFixedStep,
+    'Finite numerical approximation (seed, step size, burn-in and sample count are saved); legacy views retain the prior portrait' => l10n.mathTrajectoryLimits,
+    'Number Theory' => l10n.mathNumberTheory,
+    'Domain colouring' => l10n.mathDomainColoring,
+    'Borwein accelerated eta series with functional equation' => l10n.mathBorwein,
+    'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.' => l10n.mathZetaLimits,
+    'Square grid' => l10n.mathSquareGrid,
+    'Exact multicolour ant walk' => l10n.mathAntWalk,
+    'Finite walk on a bounded grid' => l10n.mathAntLimits,
+    'Turn-rule variants of one ant' => l10n.mathAntRules,
+    'Integers' => l10n.mathIntegers,
+    'Square spiral of integers' => l10n.mathSquareSpiral,
+    'Ulam prime spiral' => l10n.mathUlam,
+    'Prime distribution on a finite square spiral, not a self-similar fractal' => l10n.mathUlamLimits,
+    'Archimedean spiral of integers' => l10n.mathArchimedeanSpiral,
+    'Sacks number spiral' => l10n.mathSacks,
+    'Prime distribution on a finite spiral, not a self-similar fractal' => l10n.mathSacksLimits,
+    'Semicircles on the number line' => l10n.mathNumberLine,
+    'Arc diagram of OEIS A005132' => l10n.mathRecaman,
+    'Finite integer-sequence diagram, not a self-similar fractal' => l10n.mathRecamanLimits,
+    _ => value,
+  };
 }
 
 class FractalMathSummary extends StatelessWidget {
@@ -254,8 +218,11 @@ class FractalMathSummary extends StatelessWidget {
       return legend;
     }
     final math = FractalMathematics.forModule(module, category: category);
-    final sourceFormula = math.formula(params ?? module.defaultPreset.params);
-    final formula = mathematicalLabel(context, sourceFormula);
+    final l10n = AppLocalizations.of(context)!;
+    final formula = math.describeFormula(
+      l10n,
+      params ?? module.defaultPreset.params,
+    );
     final qualification = mathematicalLabel(context, math.qualification);
     final style = AppTypography.labelSmall.copyWith(
       color: AppColors.textSecondary,
@@ -267,26 +234,25 @@ class FractalMathSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         mainAxisSize: MainAxisSize.min,
         children: [
-          Text(formula,
+          Text(formula.text,
               maxLines: 2, overflow: TextOverflow.ellipsis, style: style),
           Text(qualification,
               maxLines: 1, overflow: TextOverflow.ellipsis, style: style),
         ],
       );
     }
-    final l10n = AppLocalizations.of(context)!;
     if (collapsible) {
       final colors = Theme.of(context).colorScheme;
       final readableStyle = style.copyWith(color: colors.onSurface);
       return _MathDisclosure(
-        formula: formula,
+        formula: formula.text,
         qualification: qualification,
         // A formula can itself be the warning (unknown source or unbound
         // relaxation). Such warnings must not be visually abbreviated.
-        abbreviateFormula: !sourceFormula.startsWith('Unverified'),
+        abbreviateFormula: !formula.warning,
         details: [
           Text(
-            '${l10n.mathStartingConfiguration}: ${module.displayName(l10n)}',
+            l10n.mathStartingName(module.displayName(l10n)),
             style: readableStyle,
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -309,7 +275,7 @@ class FractalMathSummary extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            '${l10n.mathStartingConfiguration}: ${module.displayName(l10n)}',
+            l10n.mathStartingName(module.displayName(l10n)),
             style: style,
           ),
           const SizedBox(height: AppSpacing.xs),
@@ -318,7 +284,7 @@ class FractalMathSummary extends StatelessWidget {
             style:
                 AppTypography.labelSmall.copyWith(color: AppColors.textPrimary),
           ),
-          Text(formula,
+          Text(formula.text,
               key: const Key('currentMathematicalFormula'), style: style),
           Text(
             [math.family, math.algebra, math.view, math.method]

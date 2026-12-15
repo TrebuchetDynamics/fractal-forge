@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'dart:ui' show Tristate;
+import 'dart:ui' show FragmentProgram, Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -20,6 +20,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/overflow_guard.dart';
 import '../helpers/viewer_test_app.dart';
+import '../modules/palette_frame.dart';
 
 void main() {
   group('palette picker', () {
@@ -179,6 +180,27 @@ void main() {
       final button = find.byKey(const ValueKey('viewerPaletteButton'));
       expect(button.hitTestable(), findsOneWidget);
       return button;
+    }
+
+    for (final id in selectedPaletteModules) {
+      testWidgets('picker recolors the opening frame of $id', (tester) async {
+        final button = await showSeededColorButton(tester, id);
+        expect(controller.params['colorScheme'], 0);
+        await tester.longPress(button);
+        await tester.pumpAndSettle();
+        await tester.tap(choice(1));
+        await tester.pumpAndSettle();
+        final selected = controller.params['colorScheme'];
+        expect(selected, 1);
+        final module = controller.module;
+        final changed = await tester.runAsync(() async {
+          final program = await FragmentProgram.fromAsset(module.shaderAsset);
+          final before = await openingFrame(module, program, 0);
+          final after = await openingFrame(module, program, selected as int);
+          return changedForeground(before, after);
+        });
+        expect(changed, greaterThan(100));
+      });
     }
 
     testWidgets('Color enters the calm list and reaches every entry', (
