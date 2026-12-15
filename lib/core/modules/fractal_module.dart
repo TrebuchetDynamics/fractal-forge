@@ -4,6 +4,7 @@ import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
 
 /// A function that returns a localized display name for a fractal module.
 ///
@@ -95,7 +96,10 @@ class FractalModule {
   /// Returns the localized display name for this fractal.
   ///
   /// Example: `(l10n) => l10n.moduleMandelbrot`
-  final ModuleNameBuilder displayName;
+  String displayName(AppLocalizations l10n) =>
+      catalogModuleName(l10n, id, _displayName);
+
+  final ModuleNameBuilder _displayName;
 
   /// Whether this is a 2D or 3D fractal.
   ///
@@ -154,7 +158,7 @@ class FractalModule {
   /// All parameters are required to ensure a complete module definition.
   const FractalModule({
     required this.id,
-    required this.displayName,
+    required ModuleNameBuilder displayName,
     required this.dimension,
     this.horizontalOrbitSign = -1,
     this.animationCapability = FractalAnimationCapability.static,
@@ -164,7 +168,8 @@ class FractalModule {
     required this.defaultPreset,
     required this.builtInPresets,
     required this.setUniforms,
-  }) : assert(horizontalOrbitSign == -1 || horizontalOrbitSign == 1);
+  }) : _displayName = displayName,
+       assert(horizontalOrbitSign == -1 || horizontalOrbitSign == 1);
 }
 
 /// Snapshot of the current fractal rendering state.

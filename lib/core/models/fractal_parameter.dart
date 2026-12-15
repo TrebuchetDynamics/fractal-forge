@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/l10n/catalog_labels.dart';
 
 /// A function that returns a localized string for the current locale.
 ///
@@ -94,13 +95,15 @@ class FractalParamOption {
   final Object value;
 
   /// Returns the localized display label for this option.
-  final LocalizedText label;
+  String label(AppLocalizations l10n) => catalogOption(l10n, _label(l10n));
+
+  final LocalizedText _label;
 
   /// Creates a new parameter option.
   const FractalParamOption({
     required this.value,
-    required this.label,
-  });
+    required LocalizedText label,
+  }) : _label = label;
 }
 
 /// Defines the schema for a configurable fractal parameter.
@@ -140,7 +143,9 @@ class FractalParameter {
   /// Returns the localized display label for this parameter.
   ///
   /// Shown in the controls UI next to the input widget.
-  final LocalizedText label;
+  String label(AppLocalizations l10n) => catalogParameter(l10n, id, _label(l10n));
+
+  final LocalizedText _label;
 
   /// The data type of this parameter.
   ///
@@ -209,7 +214,7 @@ class FractalParameter {
   /// all valid choices.
   const FractalParameter({
     required this.id,
-    required this.label,
+    required LocalizedText label,
     required this.type,
     required this.min,
     required this.max,
@@ -219,5 +224,5 @@ class FractalParameter {
     this.control,
     this.showInControls = true,
     this.preserveOnRandomize = false,
-  });
+  }) : _label = label;
 }

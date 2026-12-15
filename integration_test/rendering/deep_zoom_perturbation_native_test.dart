@@ -15,4 +15,10 @@ void main() {
   ) async {
     await tester.runAsync(() => expectDeepMandelbrotFrame(1e29));
   });
+
+  testWidgets('native Burning Ship at 1e20 matches the deep oracle', (
+    tester,
+  ) async {
+    await tester.runAsync(() => expectDeepBurningShipFrame(1e20));
+  });
 }

@@ -20,6 +20,4418 @@ class AppLocalizationsEs extends AppLocalizations {
   String get appTitle => 'Fractal Forge';
 
   @override
+  String get catalogOption3Fold => 'Triple';
+
+  @override
+  String get catalogOption6Fold => 'Séxtuple';
+
+  @override
+  String get catalogOptionBilateral => 'Bilateral';
+
+  @override
+  String get catalogOptionBlueYellowOpponent => 'Contraste azul y amarillo';
+
+  @override
+  String get catalogOptionClassicBubbles => 'Burbujas clásicas';
+
+  @override
+  String get catalogOptionCrystalline => 'Cristalino';
+
+  @override
+  String get catalogOptionCube => 'Cubo';
+
+  @override
+  String get catalogOptionCubicVoids => 'Huecos cúbicos';
+
+  @override
+  String get catalogOptionCubicZZz => 'Cúbica z(zz)';
+
+  @override
+  String get catalogOptionCubicZzZ => 'Cúbica (zz)z';
+
+  @override
+  String get catalogOptionCustom => 'Personalizada';
+
+  @override
+  String get catalogOptionDensity => 'Densidad';
+
+  @override
+  String get catalogOptionHighContrastMono => 'Monocromo de alto contraste';
+
+  @override
+  String get catalogOptionHorseshoe => 'Herradura';
+
+  @override
+  String get catalogOptionHydrogenBlue => 'Azul de hidrógeno';
+
+  @override
+  String get catalogOptionLinear => 'Lineal';
+
+  @override
+  String get catalogOptionMagmaCore => 'Núcleo de magma';
+
+  @override
+  String get catalogOptionNone => 'Ninguna';
+
+  @override
+  String get catalogOptionOctahedron => 'Octaedro';
+
+  @override
+  String get catalogOptionOrganic => 'Orgánico';
+
+  @override
+  String get catalogOptionPearlDrift => 'Perlas a la deriva';
+
+  @override
+  String get catalogOptionQuadratic => 'Cuadrática';
+
+  @override
+  String get catalogOptionQuadraticJulia => 'Julia cuadrática';
+
+  @override
+  String get catalogOptionSinusoidal => 'Sinusoidal';
+
+  @override
+  String get catalogOptionSpectral => 'Espectral';
+
+  @override
+  String get catalogOptionSphere => 'Esfera';
+
+  @override
+  String get catalogOptionSpherical => 'Esférica';
+
+  @override
+  String get catalogOptionSpiral => 'Espiral';
+
+  @override
+  String get catalogOptionSwirl => 'Remolino';
+
+  @override
+  String get catalogOptionTetrahedral => 'Tetraédrico';
+
+  @override
+  String get catalogOptionTorus => 'Toro';
+
+  @override
+  String get catalogOptionViridisDepth => 'Profundidad Viridis';
+
+  @override
+  String get catalogOptionWarmCoolRelief => 'Relieve cálido y frío';
+
+  @override
+  String get catalogParamAImag => 'Parte imaginaria de a';
+
+  @override
+  String get catalogParamAReal => 'Parte real de a';
+
+  @override
+  String get catalogParamAdvection => 'Advección';
+
+  @override
+  String get catalogParamAffineScale => 'Escala afín';
+
+  @override
+  String get catalogParamAffineWeight => 'Peso afín';
+
+  @override
+  String get catalogParamAlpha => 'Alfa';
+
+  @override
+  String get catalogParamAlphaWeight => 'Peso alfa';
+
+  @override
+  String get catalogParamAngularRepeats => 'Repeticiones angulares';
+
+  @override
+  String get catalogParamArchesPerSpan => 'Arcos por tramo';
+
+  @override
+  String get catalogParamAutomatonMode => 'Modo del autómata';
+
+  @override
+  String get catalogParamBImag => 'Parte imaginaria de b';
+
+  @override
+  String get catalogParamBReal => 'Parte real de b';
+
+  @override
+  String get catalogParamBarThickness => 'Grosor de la barra';
+
+  @override
+  String get catalogParamBaseFrequency => 'Frecuencia base';
+
+  @override
+  String get catalogParamBasinCount => 'Número de cuencas';
+
+  @override
+  String get catalogParamBetaWeight => 'Peso beta';
+
+  @override
+  String get catalogParamBirthMask => 'Máscara de nacimiento';
+
+  @override
+  String get catalogParamBranchAngle => 'Ángulo de ramificación';
+
+  @override
+  String get catalogParamBranchDensity => 'Densidad de ramas';
+
+  @override
+  String get catalogParamBranchPoint => 'Punto de ramificación';
+
+  @override
+  String get catalogParamBranchRatio => 'Proporción de las ramas';
+
+  @override
+  String get catalogParamBranchScale => 'Escala de rama';
+
+  @override
+  String get catalogParamBranchSpread => 'Amplitud de ramificación';
+
+  @override
+  String get catalogParamBulbPower => 'Potencia del bulbo';
+
+  @override
+  String get catalogParamC2Imag => 'Parte imaginaria de C2';
+
+  @override
+  String get catalogParamC2Real => 'Parte real de C2';
+
+  @override
+  String get catalogParamCImag => 'Parte imaginaria de C';
+
+  @override
+  String get catalogParamCImagLabel => 'Parte imaginaria de C';
+
+  @override
+  String get catalogParamCReal => 'Parte real de C';
+
+  @override
+  String get catalogParamCRealLabel => 'Parte real de C';
+
+  @override
+  String get catalogParamCanopySpread => 'Amplitud de la copa';
+
+  @override
+  String get catalogParamCellJitter => 'Perturbación de celdas';
+
+  @override
+  String get catalogParamCellScale => 'Escala de celda';
+
+  @override
+  String get catalogParamCellsPerUnit => 'Celdas por unidad';
+
+  @override
+  String get catalogParamChamberGrowth => 'Crecimiento de la cámara';
+
+  @override
+  String get catalogParamChildDivisor => 'Divisor de la subfigura';
+
+  @override
+  String get catalogParamChildRatio => 'Proporción de la subfigura';
+
+  @override
+  String get catalogParamChildScale => 'Escala de la subfigura';
+
+  @override
+  String get catalogParamChirpPeriod => 'Período del barrido de frecuencia';
+
+  @override
+  String get catalogParamCircleRadius => 'Radio del círculo';
+
+  @override
+  String get catalogParamCircles => 'Círculos';
+
+  @override
+  String get catalogParamCoefficientDecay => 'Decaimiento del coeficiente';
+
+  @override
+  String get catalogParamColorCount => 'Número de colores';
+
+  @override
+  String get catalogParamColorMode => 'Modo de color';
+
+  @override
+  String get catalogParamColorSpeed => 'Velocidad del color';
+
+  @override
+  String get catalogParamColourCycle => 'Ciclo de color';
+
+  @override
+  String get catalogParamComplexity => 'Complejidad';
+
+  @override
+  String get catalogParamConformalWarp => 'Deformación conforme';
+
+  @override
+  String get catalogParamConstant => 'Constante';
+
+  @override
+  String get catalogParamConstantImag => 'Parte imaginaria de la constante';
+
+  @override
+  String get catalogParamConstantReal => 'Parte real de la constante';
+
+  @override
+  String get catalogParamControlSeed => 'Semilla de control';
+
+  @override
+  String get catalogParamCoupling => 'Acoplamiento';
+
+  @override
+  String get catalogParamCriticalOrbitMode => 'Modo de órbita crítica';
+
+  @override
+  String get catalogParamCriticalPerturbation => 'Perturbación crítica';
+
+  @override
+  String get catalogParamCriticalPointIm =>
+      'Parte imaginaria del punto crítico';
+
+  @override
+  String get catalogParamCriticalPointRe => 'Parte real del punto crítico';
+
+  @override
+  String get catalogParamCurvature => 'Curvatura';
+
+  @override
+  String get catalogParamCurveMode => 'Modo de curva';
+
+  @override
+  String get catalogParamCutRadius => 'Radio de corte';
+
+  @override
+  String get catalogParamDamping => 'Amortiguación';
+
+  @override
+  String get catalogParamDeformMode => 'Modo de deformación';
+
+  @override
+  String get catalogParamDegree => 'Grado';
+
+  @override
+  String get catalogParamDensityGain => 'Ganancia de densidad';
+
+  @override
+  String get catalogParamDepth => 'Profundidad';
+
+  @override
+  String get catalogParamDiffractionMode => 'Modo de difracción';
+
+  @override
+  String get catalogParamDiffusionU => 'Difusión de U';
+
+  @override
+  String get catalogParamDiffusionV => 'Difusión de V';
+
+  @override
+  String get catalogParamDigitBase => 'Base de numeración';
+
+  @override
+  String get catalogParamDiscSize => 'Tamaño del disco';
+
+  @override
+  String get catalogParamDiscView => 'Vista del disco';
+
+  @override
+  String get catalogParamDiskTilt => 'Inclinación del disco';
+
+  @override
+  String get catalogParamDispersion => 'Dispersión';
+
+  @override
+  String get catalogParamDivergenceAngle => 'Ángulo de divergencia';
+
+  @override
+  String get catalogParamDomainWarp => 'Deformación del dominio';
+
+  @override
+  String get catalogParamDrosteScale => 'Escala de Droste';
+
+  @override
+  String get catalogParamDualCoupling => 'Acoplamiento dual';
+
+  @override
+  String get catalogParamEchoScale => 'Escala del eco';
+
+  @override
+  String get catalogParamEdgeFraction => 'Fracción del borde';
+
+  @override
+  String get catalogParamEdgeWeight => 'Peso de la arista';
+
+  @override
+  String get catalogParamEpsilon => 'Épsilon';
+
+  @override
+  String get catalogParamEquipotentialBands => 'Bandas equipotenciales';
+
+  @override
+  String get catalogParamExponentBase => 'Base del exponente';
+
+  @override
+  String get catalogParamExponentN1 => 'Exponente n1';
+
+  @override
+  String get catalogParamExponentN2 => 'Exponente n2';
+
+  @override
+  String get catalogParamFamilyMix => 'Mezcla de familias';
+
+  @override
+  String get catalogParamFeedRate => 'Tasa de alimentación';
+
+  @override
+  String get catalogParamFiberWinding => 'Enrollado de la fibra';
+
+  @override
+  String get catalogParamFieldMode => 'Modo de campo';
+
+  @override
+  String get catalogParamFiligree => 'Filigrana';
+
+  @override
+  String get catalogParamFlowStrength => 'Intensidad del flujo';
+
+  @override
+  String get catalogParamFoldAxis => 'Eje de plegado';
+
+  @override
+  String get catalogParamFoldLimit => 'Límite de plegado';
+
+  @override
+  String get catalogParamFoldRotation => 'Rotación del pliegue';
+
+  @override
+  String get catalogParamFoldScale => 'Escala de plegado';
+
+  @override
+  String get catalogParamFolding => 'Plegado';
+
+  @override
+  String get catalogParamFoldingVariant => 'Variante de plegado';
+
+  @override
+  String get catalogParamFractalFormula => 'Fórmula fractal';
+
+  @override
+  String get catalogParamFriction => 'Fricción';
+
+  @override
+  String get catalogParamGammaWeight => 'Peso gamma';
+
+  @override
+  String get catalogParamGeneratorCount => 'Número de generadores';
+
+  @override
+  String get catalogParamGraphThickness => 'Grosor de la gráfica';
+
+  @override
+  String get catalogParamGratingAperture => 'Apertura de la rejilla';
+
+  @override
+  String get catalogParamGrowthCenter => 'Centro de crecimiento';
+
+  @override
+  String get catalogParamGrowthSpeed => 'Velocidad de crecimiento';
+
+  @override
+  String get catalogParamGrowthWidth => 'Anchura de crecimiento';
+
+  @override
+  String get catalogParamHamiltonianEnergy => 'Energía hamiltoniana';
+
+  @override
+  String get catalogParamInnerScale => 'Escala interior';
+
+  @override
+  String get catalogParamIntegrationStep => 'Paso de integración';
+
+  @override
+  String get catalogParamIntermittency => 'Intermitencia';
+
+  @override
+  String get catalogParamInversionRadius => 'Radio de inversión';
+
+  @override
+  String get catalogParamInvolutionA => 'Involución a';
+
+  @override
+  String get catalogParamIterationScheme => 'Esquema de iteración';
+
+  @override
+  String get catalogParamJuliaCIm => 'Parte imaginaria de c de Julia';
+
+  @override
+  String get catalogParamJuliaCImaginary => 'Parte imaginaria de c de Julia';
+
+  @override
+  String get catalogParamJuliaCRe => 'Parte real de c de Julia';
+
+  @override
+  String get catalogParamJuliaCReal => 'Parte real de c de Julia';
+
+  @override
+  String get catalogParamJuliaImag => 'Parte imaginaria de Julia';
+
+  @override
+  String get catalogParamJuliaMode => 'Modo Julia';
+
+  @override
+  String get catalogParamJuliaReal => 'Parte real de Julia';
+
+  @override
+  String get catalogParamJumpRatio => 'Proporción del salto';
+
+  @override
+  String get catalogParamJumpiness => 'Frecuencia de saltos';
+
+  @override
+  String get catalogParamKeepProbability => 'Probabilidad de conservación';
+
+  @override
+  String get catalogParamKernelRadius => 'Radio del núcleo';
+
+  @override
+  String get catalogParamKeyframePhase => 'Fase del fotograma clave';
+
+  @override
+  String get catalogParamKillRate => 'Tasa de eliminación';
+
+  @override
+  String get catalogParamKnotTurns => 'Vueltas del nudo';
+
+  @override
+  String get catalogParamLacunarity => 'Lacunaridad';
+
+  @override
+  String get catalogParamLambdaIm => 'Parte imaginaria de lambda';
+
+  @override
+  String get catalogParamLambdaRe => 'Parte real de lambda';
+
+  @override
+  String get catalogParamLatticeDensity => 'Densidad de la retícula';
+
+  @override
+  String get catalogParamLatticeMode => 'Modo de retícula';
+
+  @override
+  String get catalogParamLatticeScale => 'Escala de la retícula';
+
+  @override
+  String get catalogParamLensMass => 'Masa de la lente';
+
+  @override
+  String get catalogParamLineThickness => 'Grosor de línea';
+
+  @override
+  String get catalogParamLineWeight => 'Peso de línea';
+
+  @override
+  String get catalogParamLoxodromicTwist => 'Torsión loxodrómica';
+
+  @override
+  String get catalogParamMapVariant => 'Variante del mapa';
+
+  @override
+  String get catalogParamMinEscapeIterations => 'Iteraciones mínimas de escape';
+
+  @override
+  String get catalogParamMirrorFolds => 'Pliegues en espejo';
+
+  @override
+  String get catalogParamMobiusP => 'p de Möbius';
+
+  @override
+  String get catalogParamMobiusQ => 'q de Möbius';
+
+  @override
+  String get catalogParamMobiusR => 'r de Möbius';
+
+  @override
+  String get catalogParamMobiusS => 's de Möbius';
+
+  @override
+  String get catalogParamMode => 'Modo';
+
+  @override
+  String get catalogParamModulus => 'Módulo';
+
+  @override
+  String get catalogParamModulusK => 'Módulo k';
+
+  @override
+  String get catalogParamMomentumKickL => 'Impulso de momento L';
+
+  @override
+  String get catalogParamMortality => 'Mortalidad';
+
+  @override
+  String get catalogParamMosaicMode => 'Modo de mosaico';
+
+  @override
+  String get catalogParamMotifIdentityFixed => 'Identidad del motivo (fija)';
+
+  @override
+  String get catalogParamMotionRate => 'Velocidad de movimiento';
+
+  @override
+  String get catalogParamMultiplier => 'Multiplicador';
+
+  @override
+  String get catalogParamNesting => 'Anidamiento';
+
+  @override
+  String get catalogParamNewtonDamping => 'Amortiguación de Newton';
+
+  @override
+  String get catalogParamNodalSharpness => 'Nitidez nodal';
+
+  @override
+  String get catalogParamNomeQ => 'Nomo elíptico q';
+
+  @override
+  String get catalogParamOffsetImag => 'Desplazamiento imaginario';
+
+  @override
+  String get catalogParamOffsetReal => 'Desplazamiento real';
+
+  @override
+  String get catalogParamOrbitDwell => 'Permanencia orbital';
+
+  @override
+  String get catalogParamOrbitSeedIm =>
+      'Parte imaginaria de la semilla orbital';
+
+  @override
+  String get catalogParamOrbitSeedRe => 'Parte real de la semilla orbital';
+
+  @override
+  String get catalogParamOrbitalScale => 'Escala orbital';
+
+  @override
+  String get catalogParamOrder => 'Orden';
+
+  @override
+  String get catalogParamOrderNu => 'Orden (nu)';
+
+  @override
+  String get catalogParamOuterNoise => 'Ruido exterior';
+
+  @override
+  String get catalogParamPackingScale => 'Escala de empaquetamiento';
+
+  @override
+  String get catalogParamPaletteShift => 'Desplazamiento de paleta';
+
+  @override
+  String get catalogParamPathMode => 'Modo de trayectoria';
+
+  @override
+  String get catalogParamPatternScale => 'Escala del patrón';
+
+  @override
+  String get catalogParamPearlRadius => 'Radio de la perla';
+
+  @override
+  String get catalogParamPetalCount => 'Número de pétalos';
+
+  @override
+  String get catalogParamPhase => 'Fase';
+
+  @override
+  String get catalogParamPhoenixCImaginary => 'Parte imaginaria de c de Fénix';
+
+  @override
+  String get catalogParamPhoenixCReal => 'Parte real de c de Fénix';
+
+  @override
+  String get catalogParamPhoenixDegree => 'Grado de Fénix';
+
+  @override
+  String get catalogParamPhoenixFeedback => 'Realimentación de Fénix';
+
+  @override
+  String get catalogParamPlaneAngleA => 'Ángulo del plano A';
+
+  @override
+  String get catalogParamPlaneAngleB => 'Ángulo del plano B';
+
+  @override
+  String get catalogParamPlantDiffusion => 'Difusión de la vegetación';
+
+  @override
+  String get catalogParamPoints => 'Puntos';
+
+  @override
+  String get catalogParamPolygonSides => 'Lados del polígono';
+
+  @override
+  String get catalogParamPolygonSidesP => 'Lados del polígono p';
+
+  @override
+  String get catalogParamPolygonSpread => 'Extensión del polígono';
+
+  @override
+  String get catalogParamPolygonsPerVertexQ => 'Polígonos por vértice q';
+
+  @override
+  String get catalogParamPolylogOrder => 'Orden del polilogaritmo';
+
+  @override
+  String get catalogParamPolynomial => 'Polinomio';
+
+  @override
+  String get catalogParamPolynomialDegree => 'Grado del polinomio';
+
+  @override
+  String get catalogParamPolynomialOrder => 'Orden del polinomio';
+
+  @override
+  String get catalogParamPositionKickK => 'Impulso de posición K';
+
+  @override
+  String get catalogParamPowerD => 'Potencia (d)';
+
+  @override
+  String get catalogParamPowerM => 'Potencia m';
+
+  @override
+  String get catalogParamPowerN => 'Potencia n';
+
+  @override
+  String get catalogParamPredation => 'Depredación';
+
+  @override
+  String get catalogParamPredatorDeath => 'Mortalidad de los depredadores';
+
+  @override
+  String get catalogParamPredatorDiffusion => 'Difusión de los depredadores';
+
+  @override
+  String get catalogParamPresetScale => 'Escala del preajuste';
+
+  @override
+  String get catalogParamPreyDiffusion => 'Difusión de las presas';
+
+  @override
+  String get catalogParamPreyGrowth => 'Crecimiento de las presas';
+
+  @override
+  String get catalogParamPrimeP => 'Primo p';
+
+  @override
+  String get catalogParamQDeformation => 'Deformación q';
+
+  @override
+  String get catalogParamQuasiFuchsianBend => 'Curvatura cuasifuchsiana';
+
+  @override
+  String get catalogParamQuasiperiodicForcing => 'Forzamiento cuasiperiódico';
+
+  @override
+  String get catalogParamRadialRepeats => 'Repeticiones radiales';
+
+  @override
+  String get catalogParamRadialSymmetry => 'Simetría radial';
+
+  @override
+  String get catalogParamRadiusRatio => 'Proporción de radios';
+
+  @override
+  String get catalogParamRainfall => 'Precipitación';
+
+  @override
+  String get catalogParamRandomSeed => 'Semilla aleatoria';
+
+  @override
+  String get catalogParamRayDensity => 'Densidad de rayos';
+
+  @override
+  String get catalogParamRaySteps => 'Pasos del rayo';
+
+  @override
+  String get catalogParamRecursiveDetail => 'Detalle recursivo';
+
+  @override
+  String get catalogParamRefractoryPeriod => 'Período refractario';
+
+  @override
+  String get catalogParamRelaxation => 'Relajación';
+
+  @override
+  String get catalogParamResonanceMode => 'Modo de resonancia';
+
+  @override
+  String get catalogParamRiddleScale => 'Escala de perforación';
+
+  @override
+  String get catalogParamRidgeMix => 'Mezcla de crestas';
+
+  @override
+  String get catalogParamRingCount => 'Número de anillos';
+
+  @override
+  String get catalogParamRingRadius => 'Radio del anillo';
+
+  @override
+  String get catalogParamRingsPerRing => 'Anillos por anillo';
+
+  @override
+  String get catalogParamRotationPhase => 'Fase de rotación';
+
+  @override
+  String get catalogParamRotationRate => 'Velocidad de rotación';
+
+  @override
+  String get catalogParamRotationTurns => 'Rotación (vueltas)';
+
+  @override
+  String get catalogParamRoughness => 'Rugosidad';
+
+  @override
+  String get catalogParamRule => 'Regla';
+
+  @override
+  String get catalogParamSampleRadius => 'Radio de muestreo';
+
+  @override
+  String get catalogParamSamples => 'Muestras';
+
+  @override
+  String get catalogParamScale => 'Escala';
+
+  @override
+  String get catalogParamSectionRoll => 'Giro de la sección';
+
+  @override
+  String get catalogParamSeed => 'Semilla';
+
+  @override
+  String get catalogParamSeedImaginary => 'Parte imaginaria de la semilla';
+
+  @override
+  String get catalogParamSeedReal => 'Parte real de la semilla';
+
+  @override
+  String get catalogParamSeedSize => 'Tamaño de semilla';
+
+  @override
+  String get catalogParamSeeds => 'Semillas';
+
+  @override
+  String get catalogParamSeriesTerms => 'Términos de la serie';
+
+  @override
+  String get catalogParamSeriesWeight => 'Peso de la serie';
+
+  @override
+  String get catalogParamSettleSteps => 'Pasos de estabilización';
+
+  @override
+  String get catalogParamShading => 'Sombreado';
+
+  @override
+  String get catalogParamShape => 'Forma';
+
+  @override
+  String get catalogParamShapeScale => 'Escala de la forma';
+
+  @override
+  String get catalogParamSharpness => 'Nitidez';
+
+  @override
+  String get catalogParamSides => 'Lados';
+
+  @override
+  String get catalogParamSpeedFactor => 'Factor de velocidad';
+
+  @override
+  String get catalogParamSphereRadius => 'Radio de la esfera';
+
+  @override
+  String get catalogParamSpin => 'Giro';
+
+  @override
+  String get catalogParamSpiralArmsA => 'Brazos de espiral A';
+
+  @override
+  String get catalogParamSpiralArmsB => 'Brazos de espiral B';
+
+  @override
+  String get catalogParamStarPoints => 'Puntas de la estrella';
+
+  @override
+  String get catalogParamStates => 'Estados';
+
+  @override
+  String get catalogParamStopChance => 'Probabilidad de detenerse';
+
+  @override
+  String get catalogParamSturmianSlope => 'Pendiente sturmiana';
+
+  @override
+  String get catalogParamSubstitutionSequence => 'Secuencia de sustitución';
+
+  @override
+  String get catalogParamSurvivalMask => 'Máscara de supervivencia';
+
+  @override
+  String get catalogParamSymmetry => 'Simetría';
+
+  @override
+  String get catalogParamSymmetryM => 'Simetría m';
+
+  @override
+  String get catalogParamSymmetryOrder => 'Orden de simetría';
+
+  @override
+  String get catalogParamSystemVariant => 'Variante del sistema';
+
+  @override
+  String get catalogParamTermAAmplitude => 'Amplitud del término A';
+
+  @override
+  String get catalogParamTermAPower => 'Potencia del término A';
+
+  @override
+  String get catalogParamTermDAmplitude => 'Amplitud del término D';
+
+  @override
+  String get catalogParamTermDPower => 'Potencia del término D';
+
+  @override
+  String get catalogParamTermGAmplitude => 'Amplitud del término G';
+
+  @override
+  String get catalogParamTermGPower => 'Potencia del término G';
+
+  @override
+  String get catalogParamThetaFamily => 'Familia theta';
+
+  @override
+  String get catalogParamThreshold => 'Umbral';
+
+  @override
+  String get catalogParamThueMorseRows => 'Filas de Thue-Morse';
+
+  @override
+  String get catalogParamTileMotif => 'Motivo de tesela';
+
+  @override
+  String get catalogParamTilePhase => 'Fase de tesela';
+
+  @override
+  String get catalogParamTileScale => 'Escala de tesela';
+
+  @override
+  String get catalogParamTileShape => 'Forma de tesela';
+
+  @override
+  String get catalogParamTilesAroundVertex => 'Teselas por vértice';
+
+  @override
+  String get catalogParamTilt => 'Inclinación';
+
+  @override
+  String get catalogParamTipScale => 'Escala de punta';
+
+  @override
+  String get catalogParamTongueMode => 'Modo de lengua';
+
+  @override
+  String get catalogParamTraceImag => 'Parte imaginaria de la traza';
+
+  @override
+  String get catalogParamTraceReal => 'Parte real de la traza';
+
+  @override
+  String get catalogParamTrackedRoot => 'Raíz seguida';
+
+  @override
+  String get catalogParamTrapImag => 'Trampa (parte imaginaria)';
+
+  @override
+  String get catalogParamTrapMode => 'Modo de trampa';
+
+  @override
+  String get catalogParamTrapReal => 'Trampa (parte real)';
+
+  @override
+  String get catalogParamTurnsPerTurn => 'Vueltas por vuelta';
+
+  @override
+  String get catalogParamTwist => 'Torsión';
+
+  @override
+  String get catalogParamVariant => 'Variante';
+
+  @override
+  String get catalogParamVariant0Pascal1Ulam => 'Variante (0 Pascal, 1 Ulam)';
+
+  @override
+  String get catalogParamVariation => 'Variación';
+
+  @override
+  String get catalogParamVertices => 'Vértices';
+
+  @override
+  String get catalogParamViewMode => 'Modo de vista';
+
+  @override
+  String get catalogParamVolumeSteps => 'Pasos de volumen';
+
+  @override
+  String get catalogParamWalkerJitter => 'Perturbación del caminante';
+
+  @override
+  String get catalogParamWarpStrength => 'Intensidad de deformación';
+
+  @override
+  String get catalogParamWaterDiffusion => 'Difusión del agua';
+
+  @override
+  String get catalogParamWindowAngle => 'Ángulo de la ventana';
+
+  @override
+  String get catalogParamWireScale => 'Escala del alambre';
+
+  @override
+  String get catalogParamWireWidth => 'Grosor del alambre';
+
+  @override
+  String get catalogParamYScale => 'Escala de y';
+
+  @override
+  String get catalogPreset3DFractalRelief => 'Fractal 3D en relieve';
+
+  @override
+  String get catalogPresetAngryRelief => 'Furia en relieve';
+
+  @override
+  String get catalogPresetArmada => 'Flota';
+
+  @override
+  String get catalogPresetAshFlame => 'Ceniza y llama';
+
+  @override
+  String get catalogPresetAsymmetricN5M2 => 'Asimétrico (n=5,m=2)';
+
+  @override
+  String get catalogPresetAuroraBorealis => 'Aurora boreal';
+
+  @override
+  String get catalogPresetAxis => 'Eje';
+
+  @override
+  String get catalogPresetBarnsleyJ1Relief => 'Barnsley J1 en relieve';
+
+  @override
+  String get catalogPresetBarnsleyJ2Relief => 'Barnsley J2 en relieve';
+
+  @override
+  String get catalogPresetBarnsleyJ3Relief => 'Barnsley J3 en relieve';
+
+  @override
+  String get catalogPresetBasReliefDawn => 'Bajorrelieve al amanecer';
+
+  @override
+  String get catalogPresetBasReliefDusk => 'Bajorrelieve al anochecer';
+
+  @override
+  String get catalogPresetBasReliefForge => 'Bajorrelieve de fragua';
+
+  @override
+  String get catalogPresetBasReliefHull => 'Bajorrelieve del casco';
+
+  @override
+  String get catalogPresetBasReliefIron => 'Bajorrelieve de hierro';
+
+  @override
+  String get catalogPresetBasReliefJade => 'Bajorrelieve de jade';
+
+  @override
+  String get catalogPresetBasReliefKnot => 'Bajorrelieve de nudo';
+
+  @override
+  String get catalogPresetBasReliefMoonlit =>
+      'Bajorrelieve a la luz de la luna';
+
+  @override
+  String get catalogPresetBasReliefPlains => 'Bajorrelieve de llanuras';
+
+  @override
+  String get catalogPresetBasReliefQuad => 'Bajorrelieve cuádruple';
+
+  @override
+  String get catalogPresetBasReliefQuint => 'Bajorrelieve quíntuple';
+
+  @override
+  String get catalogPresetBasReliefSeahorse =>
+      'Bajorrelieve de caballito de mar';
+
+  @override
+  String get catalogPresetBasReliefStampede => 'Bajorrelieve de estampida';
+
+  @override
+  String get catalogPresetBasReliefStorm => 'Bajorrelieve de tormenta';
+
+  @override
+  String get catalogPresetBasReliefSunrise => 'Bajorrelieve al salir el sol';
+
+  @override
+  String get catalogPresetBasReliefTrine => 'Bajorrelieve triple';
+
+  @override
+  String get catalogPresetBicomplexRelief => 'Bicomplejo en relieve';
+
+  @override
+  String get catalogPresetBiomorphRelief => 'Biomorfo en relieve';
+
+  @override
+  String get catalogPresetBlaschkeRelief => 'Blaschke en relieve';
+
+  @override
+  String get catalogPresetBoundaryGlow => 'Resplandor del borde';
+
+  @override
+  String get catalogPresetBoundedSphere => 'Esfera acotada';
+
+  @override
+  String get catalogPresetBranching => 'Ramificación';
+
+  @override
+  String get catalogPresetBreathingForm => 'Forma palpitante';
+
+  @override
+  String get catalogPresetBulbilCluster => 'Racimo de bulbillos';
+
+  @override
+  String get catalogPresetBulletShotRelief => 'Disparo en relieve';
+
+  @override
+  String get catalogPresetBurningShipD100 => 'Barco ardiente d=10.0';
+
+  @override
+  String get catalogPresetBurningShipD110 => 'Barco ardiente d=11.0';
+
+  @override
+  String get catalogPresetBurningShipD120 => 'Barco ardiente d=12.0';
+
+  @override
+  String get catalogPresetBurningShipD15 => 'Barco ardiente d=1.5';
+
+  @override
+  String get catalogPresetBurningShipD25 => 'Barco ardiente d=2.5';
+
+  @override
+  String get catalogPresetBurningShipD30 => 'Barco ardiente d=3.0';
+
+  @override
+  String get catalogPresetBurningShipD40 => 'Barco ardiente d=4.0';
+
+  @override
+  String get catalogPresetBurningShipD50 => 'Barco ardiente d=5.0';
+
+  @override
+  String get catalogPresetBurningShipD60 => 'Barco ardiente d=6.0';
+
+  @override
+  String get catalogPresetBurningShipD70 => 'Barco ardiente d=7.0';
+
+  @override
+  String get catalogPresetBurningShipD80 => 'Barco ardiente d=8.0';
+
+  @override
+  String get catalogPresetBurningShipD90 => 'Barco ardiente d=9.0';
+
+  @override
+  String get catalogPresetCactusRelief => 'Cactus en relieve';
+
+  @override
+  String get catalogPresetCantorCircles => 'Círculos de Cantor';
+
+  @override
+  String get catalogPresetCarRoadRelief => 'Carretera en relieve';
+
+  @override
+  String get catalogPresetCathedral => 'Catedral';
+
+  @override
+  String get catalogPresetChebyshevRelief => 'Chebyshev en relieve';
+
+  @override
+  String get catalogPresetClassicBulb => 'Bulbo clásico';
+
+  @override
+  String get catalogPresetClassicM3 => 'Clásico m=3';
+
+  @override
+  String get catalogPresetCleanY20 => 'Y20 limpio';
+
+  @override
+  String get catalogPresetCloseUp => 'Primer plano';
+
+  @override
+  String get catalogPresetCollatzRelief => 'Collatz en relieve';
+
+  @override
+  String get catalogPresetCompactWirebox => 'Caja de alambre compacta';
+
+  @override
+  String get catalogPresetContusedFieldsRelief =>
+      'Campos magullados en relieve';
+
+  @override
+  String get catalogPresetCoralReef => 'Arrecife de coral';
+
+  @override
+  String get catalogPresetCoshRelief => 'Cosh en relieve';
+
+  @override
+  String get catalogPresetCosineRelief => 'Coseno en relieve';
+
+  @override
+  String get catalogPresetCosmicRebirth => 'Renacimiento cósmico';
+
+  @override
+  String get catalogPresetCosmicWeb => 'Red cósmica';
+
+  @override
+  String get catalogPresetCowlickRelief => 'Remolino en relieve';
+
+  @override
+  String get catalogPresetCrazybrotRelief => 'Crazybrot en relieve';
+
+  @override
+  String get catalogPresetCrossBasins => 'Cuencas en cruz';
+
+  @override
+  String get catalogPresetCrystal => 'Cristal';
+
+  @override
+  String get catalogPresetCrystalCathedral => 'Catedral de cristal';
+
+  @override
+  String get catalogPresetCrystalPyramid => 'Pirámide de cristal';
+
+  @override
+  String get catalogPresetCubicBasins => 'Cuencas cúbicas';
+
+  @override
+  String get catalogPresetCurvatureBands => 'Bandas de curvatura';
+
+  @override
+  String get catalogPresetCurvatureRelief => 'Curvatura en relieve';
+
+  @override
+  String get catalogPresetCymbalLace => 'Encaje de platillo';
+
+  @override
+  String get catalogPresetDamagedDoubleBrotRelief =>
+      'DoubleBrot dañado en relieve';
+
+  @override
+  String get catalogPresetDecagonalBoundary => 'Frontera decagonal';
+
+  @override
+  String get catalogPresetDeepOcean => 'Océano profundo';
+
+  @override
+  String get catalogPresetDeepSeaWreck => 'Naufragio en las profundidades';
+
+  @override
+  String get catalogPresetDeepSlice => 'Corte profundo';
+
+  @override
+  String get catalogPresetDeepSpiral => 'Espiral profunda';
+
+  @override
+  String get catalogPresetDeepTrap => 'Trampa profunda';
+
+  @override
+  String get catalogPresetDendrite => 'Dendrita';
+
+  @override
+  String get catalogPresetDendriteGrowth => 'Crecimiento dendrítico';
+
+  @override
+  String get catalogPresetDenseStripe => 'Franjas densas';
+
+  @override
+  String get catalogPresetDouadyRabbit => 'Conejo de Douady';
+
+  @override
+  String get catalogPresetDragonGlow => 'Resplandor de dragón';
+
+  @override
+  String get catalogPresetDragonRelief => 'Dragón en relieve';
+
+  @override
+  String get catalogPresetDragonSBreath => 'Aliento de dragón';
+
+  @override
+  String get catalogPresetDrillRelief => 'Taladro en relieve';
+
+  @override
+  String get catalogPresetDruidRelief => 'Druida en relieve';
+
+  @override
+  String get catalogPresetDuckyRelief => 'Patito en relieve';
+
+  @override
+  String get catalogPresetEatenRelief => 'Mordisco en relieve';
+
+  @override
+  String get catalogPresetElectricStorm => 'Tormenta eléctrica';
+
+  @override
+  String get catalogPresetElephantValley => 'Valle de los elefantes';
+
+  @override
+  String get catalogPresetEmberGlow => 'Resplandor de brasas';
+
+  @override
+  String get catalogPresetEmberKnot => 'Nudo de brasas';
+
+  @override
+  String get catalogPresetEmberVault => 'Bóveda de brasas';
+
+  @override
+  String get catalogPresetEmbossedJulia => 'Julia en relieve';
+
+  @override
+  String get catalogPresetEmbossedPhoenix => 'Fénix en relieve';
+
+  @override
+  String get catalogPresetEmission => 'Emisión';
+
+  @override
+  String get catalogPresetExactOverlap => 'Solapamiento exacto';
+
+  @override
+  String get catalogPresetExponentialRelief => 'Exponencial en relieve';
+
+  @override
+  String get catalogPresetFatouRelief => 'Fatou en relieve';
+
+  @override
+  String get catalogPresetFeatherRelief => 'Pluma en relieve';
+
+  @override
+  String get catalogPresetFeatheredWings => 'Alas emplumadas';
+
+  @override
+  String get catalogPresetFilamentJuliaRelief =>
+      'Julia de filamentos en relieve';
+
+  @override
+  String get catalogPresetFilamentRelief => 'Filamento en relieve';
+
+  @override
+  String get catalogPresetFilamentStorm => 'Tormenta de filamentos';
+
+  @override
+  String get catalogPresetFineDetail => 'Detalle fino';
+
+  @override
+  String get catalogPresetFirePentagon => 'Pentágono de fuego';
+
+  @override
+  String get catalogPresetFirebird => 'Pájaro de fuego';
+
+  @override
+  String get catalogPresetFishRelief => 'Pez en relieve';
+
+  @override
+  String get catalogPresetFlameRelief => 'Llama en relieve';
+
+  @override
+  String get catalogPresetFoldRelief => 'Pliegue en relieve';
+
+  @override
+  String get catalogPresetFoldedSpace => 'Espacio plegado';
+
+  @override
+  String get catalogPresetFullSet => 'Conjunto completo';
+
+  @override
+  String get catalogPresetGhostShip => 'Barco fantasma';
+
+  @override
+  String get catalogPresetGlynnRelief => 'Glynn en relieve';
+
+  @override
+  String get catalogPresetGoldenBubbles => 'Burbujas doradas';
+
+  @override
+  String get catalogPresetGoldenOrnaments => 'Adornos dorados';
+
+  @override
+  String get catalogPresetHalfPowerRelief => 'Potencia media en relieve';
+
+  @override
+  String get catalogPresetHerdRelief => 'Manada en relieve';
+
+  @override
+  String get catalogPresetHornRelief => 'Cuerno en relieve';
+
+  @override
+  String get catalogPresetHorseshoeKaleidoscope =>
+      'Caleidoscopio de herraduras';
+
+  @override
+  String get catalogPresetIceCrystal => 'Cristal de hielo';
+
+  @override
+  String get catalogPresetIceLantern => 'Farol de hielo';
+
+  @override
+  String get catalogPresetInfernoBox => 'Caja infernal';
+
+  @override
+  String get catalogPresetInfernoCore => 'Núcleo infernal';
+
+  @override
+  String get catalogPresetInverseMandelbrotRelief =>
+      'Mandelbrot inverso en relieve';
+
+  @override
+  String get catalogPresetJuliaFilaments => 'Filamentos de Julia';
+
+  @override
+  String get catalogPresetLaceRosette => 'Roseta de encaje';
+
+  @override
+  String get catalogPresetLambdaRelief => 'Lambda en relieve';
+
+  @override
+  String get catalogPresetLambertWRelief => 'Lambert W en relieve';
+
+  @override
+  String get catalogPresetLatticeCrown => 'Corona reticular';
+
+  @override
+  String get catalogPresetLichenPattern => 'Patrón de liquen';
+
+  @override
+  String get catalogPresetLightningRelief => 'Relámpago en relieve';
+
+  @override
+  String get catalogPresetLightningStrike => 'Rayo';
+
+  @override
+  String get catalogPresetLightningTree => 'Árbol de rayos';
+
+  @override
+  String get catalogPresetMagnetIIRelief => 'Magnet II en relieve';
+
+  @override
+  String get catalogPresetMagnetRelief => 'Magnet en relieve';
+
+  @override
+  String get catalogPresetMandalaFence => 'Cerca de mandalas';
+
+  @override
+  String get catalogPresetManowarRelief => 'Manowar en relieve';
+
+  @override
+  String get catalogPresetMastRigging => 'Mástil y aparejos';
+
+  @override
+  String get catalogPresetMembraneGlow => 'Resplandor de membrana';
+
+  @override
+  String get catalogPresetMidnightPhoenix => 'Fénix de medianoche';
+
+  @override
+  String get catalogPresetMiniMandelbrot => 'Mini Mandelbrot';
+
+  @override
+  String get catalogPresetMirrorRelief => 'Espejo en relieve';
+
+  @override
+  String get catalogPresetNecklaceRelief => 'Collar en relieve';
+
+  @override
+  String get catalogPresetNecklaceRing => 'Anillo de cuentas';
+
+  @override
+  String get catalogPresetNeonVoyage => 'Viaje de neón';
+
+  @override
+  String get catalogPresetNovaClassic => 'Nova clásica';
+
+  @override
+  String get catalogPresetNovaSpiral => 'Espiral de Nova';
+
+  @override
+  String get catalogPresetOcticBoundary => 'Frontera octogonal';
+
+  @override
+  String get catalogPresetOcticCrown => 'Corona de octavo grado';
+
+  @override
+  String get catalogPresetOpeningRosette => 'Roseta en flor';
+
+  @override
+  String get catalogPresetOrganicFlow => 'Flujo orgánico';
+
+  @override
+  String get catalogPresetOverRelaxed => 'Sobrerrelajación';
+
+  @override
+  String get catalogPresetPearlNecklace => 'Collar de perlas';
+
+  @override
+  String get catalogPresetPentagonalBasins => 'Cuencas pentagonales';
+
+  @override
+  String get catalogPresetPlane2070 => 'Plano 20/70';
+
+  @override
+  String get catalogPresetPlane35115 => 'Plano 35/115';
+
+  @override
+  String get catalogPresetPlane7020 => 'Plano 70/20';
+
+  @override
+  String get catalogPresetPlasmaSheet => 'Lámina de plasma';
+
+  @override
+  String get catalogPresetPlateFigure => 'Figura de placa';
+
+  @override
+  String get catalogPresetPowerSumRelief => 'Suma de potencias en relieve';
+
+  @override
+  String get catalogPresetPrairieThunder => 'Trueno en la pradera';
+
+  @override
+  String get catalogPresetPrisonRelief => 'Prisión en relieve';
+
+  @override
+  String get catalogPresetQuadSymmetry => 'Simetría cuádruple';
+
+  @override
+  String get catalogPresetQuadraticBody => 'Cuerpo cuadrático';
+
+  @override
+  String get catalogPresetQuantumJellyfish => 'Medusa cuántica';
+
+  @override
+  String get catalogPresetQuarticAttraction => 'Atracción cuártica';
+
+  @override
+  String get catalogPresetQuarticRings => 'Anillos cuárticos';
+
+  @override
+  String get catalogPresetQuaternionRelief => 'Cuaternión en relieve';
+
+  @override
+  String get catalogPresetRationalMapRelief => 'Mapa racional en relieve';
+
+  @override
+  String get catalogPresetRationalRelief => 'Racional en relieve';
+
+  @override
+  String get catalogPresetRauzyWindow => 'Ventana de Rauzy';
+
+  @override
+  String get catalogPresetRelaxed => 'Relajado';
+
+  @override
+  String get catalogPresetRelaxedQuartic => 'Cuártica relajada';
+
+  @override
+  String get catalogPresetRelief => '℘ en relieve';
+
+  @override
+  String get catalogPresetReliefGlow => 'Resplandor en relieve';
+
+  @override
+  String get catalogPresetRising => 'Ascenso';
+
+  @override
+  String get catalogPresetRookMod2 => 'Torre mod 2';
+
+  @override
+  String get catalogPresetSapphireQuatrefoil => 'Cuadrifolio de zafiro';
+
+  @override
+  String get catalogPresetSeahorseValley => 'Valle de los caballitos de mar';
+
+  @override
+  String get catalogPresetSharkFinRelief => 'Aleta de tiburón en relieve';
+
+  @override
+  String get catalogPresetSiegelDisk => 'Disco de Siegel';
+
+  @override
+  String get catalogPresetSimonbrotRelief => 'Simonbrot en relieve';
+
+  @override
+  String get catalogPresetSinZ2Relief => 'sin(z²) en relieve';
+
+  @override
+  String get catalogPresetSineMandelbrotRelief =>
+      'Mandelbrot de seno en relieve';
+
+  @override
+  String get catalogPresetSineRelief => 'Seno en relieve';
+
+  @override
+  String get catalogPresetSingularityRelief => 'Singularidad en relieve';
+
+  @override
+  String get catalogPresetSinhRelief => 'Sinh en relieve';
+
+  @override
+  String get catalogPresetSolarFlare => 'Llamarada solar';
+
+  @override
+  String get catalogPresetSpaceFractalRelief => 'Fractal espacial en relieve';
+
+  @override
+  String get catalogPresetSpiderRelief => 'Araña en relieve';
+
+  @override
+  String get catalogPresetSpikyVariant => 'Variante con púas';
+
+  @override
+  String get catalogPresetSpiralArms => 'Brazos de espiral';
+
+  @override
+  String get catalogPresetSpiralGalaxy => 'Galaxia espiral';
+
+  @override
+  String get catalogPresetSpiralWeb => 'Red en espiral';
+
+  @override
+  String get catalogPresetSplitComplexRelief =>
+      'Complejo hiperbólico en relieve';
+
+  @override
+  String get catalogPresetSquareLattice => 'Retícula cuadrada';
+
+  @override
+  String get catalogPresetSquaresMod2 => 'Cuadrados mod 2';
+
+  @override
+  String get catalogPresetStoneFold => 'Pliegue de piedra';
+
+  @override
+  String get catalogPresetStripeRelief => 'Franja en relieve';
+
+  @override
+  String get catalogPresetSwirlTriad => 'Tríada de remolinos';
+
+  @override
+  String get catalogPresetSymmetric => 'Simétrico';
+
+  @override
+  String get catalogPresetSymmetricN3M3 => 'Simétrico (n=3,m=3)';
+
+  @override
+  String get catalogPresetTIARelief => 'TIA en relieve';
+
+  @override
+  String get catalogPresetTalisRelief => 'Talis en relieve';
+
+  @override
+  String get catalogPresetTangentRelief => 'Tangente en relieve';
+
+  @override
+  String get catalogPresetTanhRelief => 'Tanh en relieve';
+
+  @override
+  String get catalogPresetTessarineRelief => 'Tesarina en relieve';
+
+  @override
+  String get catalogPresetTetrationRelief => 'Tetración en relieve';
+
+  @override
+  String get catalogPresetTheVessel => 'El navío';
+
+  @override
+  String get catalogPresetThreeBasins => 'Tres cuencas';
+
+  @override
+  String get catalogPresetThreeRoots => 'Tres raíces';
+
+  @override
+  String get catalogPresetToroidalFold => 'Pliegue toroidal';
+
+  @override
+  String get catalogPresetTrefoilBasins => 'Cuencas en trébol';
+
+  @override
+  String get catalogPresetTripleHorn => 'Cuerno triple';
+
+  @override
+  String get catalogPresetTwinHourglass => 'Reloj de arena doble';
+
+  @override
+  String get catalogPresetTwoAndHalfRelief => 'Dos y medio en relieve';
+
+  @override
+  String get catalogPresetUndefinedRelief => 'Indefinido en relieve';
+
+  @override
+  String get catalogPresetVaseRelief => 'Jarrón en relieve';
+
+  @override
+  String get catalogPresetVeil => 'Velo';
+
+  @override
+  String get catalogPresetVioletCathedral => 'Catedral violeta';
+
+  @override
+  String get catalogPresetVioletShell => 'Capa violeta';
+
+  @override
+  String get catalogPresetVirialRelief => 'Virial en relieve';
+
+  @override
+  String get catalogPresetVolcanicAsh => 'Ceniza volcánica';
+
+  @override
+  String get catalogPresetWeierstrassRelief => 'Weierstrass en relieve';
+
+  @override
+  String get catalogPresetWhiteCore => 'Núcleo blanco';
+
+  @override
+  String get catalogPresetWovenShell => 'Concha tejida';
+
+  @override
+  String get catalogPresetZetaRelief => 'Zeta en relieve';
+
+  @override
+  String get catalogPresetZirconZityRelief => 'Zircon Zity en relieve';
+
+  @override
+  String get catalogTitle34LifeB34S34 => 'Vida 3/4 B34/S34';
+
+  @override
+  String get catalogTitle3DApollonianSpherePacking =>
+      'Empaquetamiento apoloniano de esferas 3D';
+
+  @override
+  String get catalogTitleAbelianSandpile => 'Pila de arena abeliana';
+
+  @override
+  String get catalogTitleAirplaneJulia => 'Julia de avión';
+
+  @override
+  String get catalogTitleAizawaAttractor => 'Atractor de Aizawa';
+
+  @override
+  String get catalogTitleAlternatedIteration => 'Iteración alternada';
+
+  @override
+  String get catalogTitleAmazingBox => 'Caja asombrosa';
+
+  @override
+  String get catalogTitleAmmannBeenkerTiling => 'Teselado de Ammann-Beenker';
+
+  @override
+  String get catalogTitleAnnealB4678S35678 => 'Recocido B4678/S35678';
+
+  @override
+  String get catalogTitleAntiBuddhabrot => 'Antibuddhabrot';
+
+  @override
+  String get catalogTitleApollonianGasket => 'Tamiz de Apolonio';
+
+  @override
+  String get catalogTitleArneodoAttractor => 'Atractor de Arneodo';
+
+  @override
+  String get catalogTitleArnoldSCatMap => 'Mapa del gato de Arnold';
+
+  @override
+  String get catalogTitleArnoldTonguesCircleMap =>
+      'Lenguas de Arnold y mapa circular';
+
+  @override
+  String get catalogTitleArnouxRauzyFractal => 'Fractal de Arnoux-Rauzy';
+
+  @override
+  String get catalogTitleAstralSigilLoom => 'Telar de sellos astrales';
+
+  @override
+  String get catalogTitleAstroidFractal => 'Fractal astroide';
+
+  @override
+  String get catalogTitleBakerWanderingDomainMap =>
+      'Mapa del panadero y dominio errante';
+
+  @override
+  String get catalogTitleBarnsleyFern => 'Helecho de Barnsley';
+
+  @override
+  String get catalogTitleBasilicaJulia => 'Julia de basílica';
+
+  @override
+  String get catalogTitleBasinEntropyUncertaintyMap =>
+      'Entropía de cuencas y mapa de incertidumbre';
+
+  @override
+  String get catalogTitleBedfordMcMullenCarpet =>
+      'Alfombra de Bedford-McMullen';
+
+  @override
+  String get catalogTitleBenesiFractal => 'Fractal de Benesi';
+
+  @override
+  String get catalogTitleBesselZeroField => 'Campo de ceros de Bessel';
+
+  @override
+  String get catalogTitleBicomplexMandelbrot => 'Mandelbrot bicomplejo';
+
+  @override
+  String get catalogTitleBifurcationDiagramExplorer =>
+      'Explorador de diagramas de bifurcación';
+
+  @override
+  String get catalogTitleBiomorph => 'Biomorfo';
+
+  @override
+  String get catalogTitleBlaschkeProduct => 'Producto de Blaschke';
+
+  @override
+  String get catalogTitleBogdanovMap => 'Mapa de Bogdanov';
+
+  @override
+  String get catalogTitleBoualiAttractor => 'Atractor de Bouali';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ05C =>
+      'Potencia con rama seleccionada z^0.5 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ125C =>
+      'Potencia con rama seleccionada z^1.25 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ27C =>
+      'Potencia con rama seleccionada z^2.7 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ35C =>
+      'Potencia con rama seleccionada z^3.5 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ45C =>
+      'Potencia con rama seleccionada z^4.5 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ55C =>
+      'Potencia con rama seleccionada z^5.5 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ65C =>
+      'Potencia con rama seleccionada z^6.5 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ75C =>
+      'Potencia con rama seleccionada z^7.5 + c';
+
+  @override
+  String get catalogTitleBranchSelectedPowerZ85C =>
+      'Potencia con rama seleccionada z^8.5 + c';
+
+  @override
+  String get catalogTitleBranchingTree3D => 'Árbol ramificado 3D';
+
+  @override
+  String get catalogTitleBrianSBrain => 'Cerebro de Brian';
+
+  @override
+  String get catalogTitleBroccoliJulia => 'Julia de brócoli';
+
+  @override
+  String get catalogTitleBuddhabrotApprox => 'Buddhabrot (aprox.)';
+
+  @override
+  String get catalogTitleBuddhabrotFull => 'Buddhabrot completo';
+
+  @override
+  String get catalogTitleBuffaloCubic => 'Buffalo cúbico';
+
+  @override
+  String get catalogTitleBuffaloCubicJulia => 'Julia de Buffalo cúbico';
+
+  @override
+  String get catalogTitleBuffaloPower7 => 'Buffalo de potencia 7';
+
+  @override
+  String get catalogTitleBugsB3567S15678 => 'Insectos B3567/S15678';
+
+  @override
+  String get catalogTitleBulbils => 'Bulbillos';
+
+  @override
+  String get catalogTitleBulletShot => 'Disparo';
+
+  @override
+  String get catalogTitleBurkeShawAttractor => 'Atractor de Burke-Shaw';
+
+  @override
+  String get catalogTitleBurningShip4 => 'Barco ardiente ⁴';
+
+  @override
+  String get catalogTitleBurningShip4Julia => 'Julia de barco ardiente⁴';
+
+  @override
+  String get catalogTitleBurningShip5 => 'Barco ardiente ⁵';
+
+  @override
+  String get catalogTitleBurningShip5Julia => 'Julia de barco ardiente⁵';
+
+  @override
+  String get catalogTitleBurningShip6 => 'Barco ardiente⁶';
+
+  @override
+  String get catalogTitleBurningShip6Julia => 'Julia de barco ardiente⁶';
+
+  @override
+  String get catalogTitleBurningShipCubicJulia =>
+      'Julia de barco ardiente cúbico';
+
+  @override
+  String get catalogTitleBurningShipD10 => 'Barco ardiente d=10';
+
+  @override
+  String get catalogTitleBurningShipD11 => 'Barco ardiente d=11';
+
+  @override
+  String get catalogTitleBurningShipD12 => 'Barco ardiente d=12';
+
+  @override
+  String get catalogTitleBurningShipD7 => 'Barco ardiente d=7';
+
+  @override
+  String get catalogTitleBurningShipD8 => 'Barco ardiente d=8';
+
+  @override
+  String get catalogTitleBurningShipD9 => 'Barco ardiente d=9';
+
+  @override
+  String get catalogTitleBurningShipJulia => 'Julia de barco ardiente';
+
+  @override
+  String get catalogTitleBurningShipLogPolarTessellation =>
+      'Teselado logopolar de barco ardiente';
+
+  @override
+  String get catalogTitleBurningShipPower7 => 'Barco ardiente de potencia 7';
+
+  @override
+  String get catalogTitleBurningShipPower7Julia =>
+      'Julia de barco ardiente de potencia 7';
+
+  @override
+  String get catalogTitleBurningShipZ15 => 'Barco ardiente z^1.5';
+
+  @override
+  String get catalogTitleBurningShipZ25 => 'Barco ardiente z^2.5';
+
+  @override
+  String get catalogTitleCactusFractal => 'Fractal de cactus';
+
+  @override
+  String get catalogTitleCactusJulia => 'Julia de cactus';
+
+  @override
+  String get catalogTitleCantorCrossCrystal => 'Cristal de cruces de Cantor';
+
+  @override
+  String get catalogTitleCantorDust => 'Polvo de Cantor';
+
+  @override
+  String get catalogTitleCantorDust3D => 'Polvo de Cantor 3D';
+
+  @override
+  String get catalogTitleCantorSet => 'Conjunto de Cantor';
+
+  @override
+  String get catalogTitleCarRoad => 'Carretera';
+
+  @override
+  String get catalogTitleCauliflowerBulbJulia => 'Julia de bulbo de coliflor';
+
+  @override
+  String get catalogTitleCayleyGraphFractal => 'Fractal del grafo de Cayley';
+
+  @override
+  String get catalogTitleCelticCubic => 'Celtic cúbico';
+
+  @override
+  String get catalogTitleCelticCubicJulia => 'Julia de Celtic cúbico';
+
+  @override
+  String get catalogTitleCelticHeart => 'Corazón Celtic';
+
+  @override
+  String get catalogTitleCelticPower7 => 'Celtic de potencia 7';
+
+  @override
+  String get catalogTitleCentrallySymmetricJulia =>
+      'Julia con simetría central';
+
+  @override
+  String get catalogTitleCesaroFractal => 'Fractal de Cesàro';
+
+  @override
+  String get catalogTitleChairTiling => 'Teselado de sillas';
+
+  @override
+  String get catalogTitleChebyshevFractal => 'Fractal de Chebyshev';
+
+  @override
+  String get catalogTitleChebyshevHalleyParam =>
+      'Parámetro de Chebyshev-Halley';
+
+  @override
+  String get catalogTitleChebyshevNodalLantern => 'Farol nodal de Chebyshev';
+
+  @override
+  String get catalogTitleChenAttractor => 'Atractor de Chen';
+
+  @override
+  String get catalogTitleChenLeeAttractor => 'Atractor de Chen-Lee';
+
+  @override
+  String get catalogTitleChladniNodalField => 'Campo nodal de Chladni';
+
+  @override
+  String get catalogTitleChromaticArachnidLattice =>
+      'Retícula arácnida cromática';
+
+  @override
+  String get catalogTitleChuaSCircuit => 'Circuito de Chua';
+
+  @override
+  String get catalogTitleChuaSCircuitDoubleScroll =>
+      'Circuito de Chua de doble espiral';
+
+  @override
+  String get catalogTitleCircleInversionGasket => 'Tamiz de inversión circular';
+
+  @override
+  String get catalogTitleCircleMapLyapunov => 'Lyapunov del mapa circular';
+
+  @override
+  String get catalogTitleCirclePackingConformalMap =>
+      'Mapa conforme de empaquetamiento de círculos';
+
+  @override
+  String get catalogTitleCliffordArms => 'Brazos de Clifford';
+
+  @override
+  String get catalogTitleCliffordAttractor => 'Atractor de Clifford';
+
+  @override
+  String get catalogTitleCliffordButterfly => 'Mariposa de Clifford';
+
+  @override
+  String get catalogTitleCliffordCoral => 'Coral de Clifford';
+
+  @override
+  String get catalogTitleCliffordCrystal => 'Cristal de Clifford';
+
+  @override
+  String get catalogTitleCliffordDisk => 'Disco de Clifford';
+
+  @override
+  String get catalogTitleCliffordDunes => 'Dunas de Clifford';
+
+  @override
+  String get catalogTitleCliffordFan => 'Abanico de Clifford';
+
+  @override
+  String get catalogTitleCliffordFlame => 'Llama de Clifford';
+
+  @override
+  String get catalogTitleCliffordFlower => 'Flor de Clifford';
+
+  @override
+  String get catalogTitleCliffordGalaxy => 'Galaxia de Clifford';
+
+  @override
+  String get catalogTitleCliffordHearts => 'Corazones de Clifford';
+
+  @override
+  String get catalogTitleCliffordInfinity => 'Infinito de Clifford';
+
+  @override
+  String get catalogTitleCliffordKnot => 'Nudo de Clifford';
+
+  @override
+  String get catalogTitleCliffordLace => 'Encaje de Clifford';
+
+  @override
+  String get catalogTitleCliffordMist => 'Neblina de Clifford';
+
+  @override
+  String get catalogTitleCliffordMoth => 'Polilla de Clifford';
+
+  @override
+  String get catalogTitleCliffordNebula => 'Nebulosa de Clifford';
+
+  @override
+  String get catalogTitleCliffordOcean => 'Océano de Clifford';
+
+  @override
+  String get catalogTitleCliffordRibbon => 'Cinta de Clifford';
+
+  @override
+  String get catalogTitleCliffordRose => 'Rosa de Clifford';
+
+  @override
+  String get catalogTitleCliffordScroll => 'Voluta de Clifford';
+
+  @override
+  String get catalogTitleCliffordShell => 'Concha de Clifford';
+
+  @override
+  String get catalogTitleCliffordSpirals => 'Espirales de Clifford';
+
+  @override
+  String get catalogTitleCliffordStar => 'Estrella de Clifford';
+
+  @override
+  String get catalogTitleCliffordSwirl => 'Remolino de Clifford';
+
+  @override
+  String get catalogTitleCliffordTendrils => 'Zarcillos de Clifford';
+
+  @override
+  String get catalogTitleCliffordTornado => 'Tornado de Clifford';
+
+  @override
+  String get catalogTitleCliffordTorus => 'Toro de Clifford';
+
+  @override
+  String get catalogTitleCliffordVeil => 'Velo de Clifford';
+
+  @override
+  String get catalogTitleCliffordVortex => 'Vórtice de Clifford';
+
+  @override
+  String get catalogTitleCliffordWeb => 'Red de Clifford';
+
+  @override
+  String get catalogTitleCliffordWhirl => 'Torbellino de Clifford';
+
+  @override
+  String get catalogTitleCoagulationsB378S => 'Coagulaciones B378/S';
+
+  @override
+  String get catalogTitleCoiledCoil => 'Espiral enrollada';
+
+  @override
+  String get catalogTitleCollatzFractal => 'Fractal de Collatz';
+
+  @override
+  String get catalogTitleComplexHenonJuliaSlice =>
+      'Corte de Julia de Hénon complejo';
+
+  @override
+  String get catalogTitleContusedFields => 'Campos magullados';
+
+  @override
+  String get catalogTitleConwaySGameOfLifeB3S23 =>
+      'Juego de la vida de Conway B3/S23';
+
+  @override
+  String get catalogTitleCoralGrowth2D => 'Crecimiento de coral (2D)';
+
+  @override
+  String get catalogTitleCoralGrowth3D => 'Crecimiento de coral (3D)';
+
+  @override
+  String get catalogTitleCosecantJulia => 'Julia de cosecante';
+
+  @override
+  String get catalogTitleCosecantMandelbrot => 'Mandelbrot de cosecante';
+
+  @override
+  String get catalogTitleCoshJulia => 'Julia de cosh';
+
+  @override
+  String get catalogTitleCoshMandelbrot => 'Mandelbrot de cosh';
+
+  @override
+  String get catalogTitleCosineJulia => 'Julia de coseno';
+
+  @override
+  String get catalogTitleCosineMandelbrot => 'Mandelbrot de coseno';
+
+  @override
+  String get catalogTitleCotangentJulia => 'Julia de cotangente';
+
+  @override
+  String get catalogTitleCotangentMandelbrot => 'Mandelbrot de cotangente';
+
+  @override
+  String get catalogTitleCoulletAttractor => 'Atractor de Coullet';
+
+  @override
+  String get catalogTitleCoulletSystem => 'Sistema de Coullet';
+
+  @override
+  String get catalogTitleCoupledLogisticMapLattice =>
+      'Retícula de mapas logísticos acoplados';
+
+  @override
+  String get catalogTitleCubeFlake => 'Copo de cubos';
+
+  @override
+  String get catalogTitleCubicBurningShip => 'Barco ardiente cúbico';
+
+  @override
+  String get catalogTitleCubicConnectednessLocus => 'Lugar de conexidad cúbico';
+
+  @override
+  String get catalogTitleCurvatureChaosGame => 'Juego del caos de curvatura';
+
+  @override
+  String get catalogTitleCyclicCA => 'Autómata celular cíclico';
+
+  @override
+  String get catalogTitleCyclicCAN16 => 'Autómata celular cíclico (n=16)';
+
+  @override
+  String get catalogTitleCyclicCAN4 => 'Autómata celular cíclico (n=4)';
+
+  @override
+  String get catalogTitleCyclicCellularAutomaton => 'Autómata celular cíclico';
+
+  @override
+  String get catalogTitleCyclosorusFern => 'Helecho Cyclosorus';
+
+  @override
+  String get catalogTitleDLAApproximation => 'DLA (aproximación)';
+
+  @override
+  String get catalogTitleDadrasAttractor => 'Atractor de Dadras';
+
+  @override
+  String get catalogTitleDamagedDoubleBrot => 'DoubleBrot dañado';
+
+  @override
+  String get catalogTitleDampedNewton => 'Newton amortiguado';
+
+  @override
+  String get catalogTitleDayAndNightB3678S34678 => 'Día y noche B3678/S34678';
+
+  @override
+  String get catalogTitleDayNight => 'Día y noche';
+
+  @override
+  String get catalogTitleDeJongButterfly => 'Mariposa de de Jong';
+
+  @override
+  String get catalogTitleDeJongCascade => 'Cascada de de Jong';
+
+  @override
+  String get catalogTitleDeJongClassic => 'Clásico de de Jong';
+
+  @override
+  String get catalogTitleDeJongCloud => 'Nube de de Jong';
+
+  @override
+  String get catalogTitleDeJongCoral => 'Coral de de Jong';
+
+  @override
+  String get catalogTitleDeJongCrescent => 'Media luna de de Jong';
+
+  @override
+  String get catalogTitleDeJongDouble => 'Doble de de Jong';
+
+  @override
+  String get catalogTitleDeJongEye => 'Ojo de de Jong';
+
+  @override
+  String get catalogTitleDeJongFiligree => 'Filigrana de de Jong';
+
+  @override
+  String get catalogTitleDeJongFlame => 'Llama de de Jong';
+
+  @override
+  String get catalogTitleDeJongFlow => 'Flujo de de Jong';
+
+  @override
+  String get catalogTitleDeJongHurricane => 'Huracán de de Jong';
+
+  @override
+  String get catalogTitleDeJongLeaf => 'Hoja de de Jong';
+
+  @override
+  String get catalogTitleDeJongMaze => 'Laberinto de de Jong';
+
+  @override
+  String get catalogTitleDeJongMesh => 'Malla de de Jong';
+
+  @override
+  String get catalogTitleDeJongPeacock => 'Pavo real de de Jong';
+
+  @override
+  String get catalogTitleDeJongPetals => 'Pétalos de de Jong';
+
+  @override
+  String get catalogTitleDeJongRibbon => 'Cinta de de Jong';
+
+  @override
+  String get catalogTitleDeJongSpirals => 'Espirales de de Jong';
+
+  @override
+  String get catalogTitleDeJongStorm => 'Tormenta de de Jong';
+
+  @override
+  String get catalogTitleDeJongWeb => 'Red de de Jong';
+
+  @override
+  String get catalogTitleDeJongWhirlpool => 'Remolino de de Jong';
+
+  @override
+  String get catalogTitleDeRhamSelfAffineCurveFamily =>
+      'Familia de curvas autoafines de de Rham';
+
+  @override
+  String get catalogTitleDedekindEtaFractalField =>
+      'Campo fractal de la eta de Dedekind';
+
+  @override
+  String get catalogTitleDeltoidFractal => 'Fractal deltoide';
+
+  @override
+  String get catalogTitleDendriteJulia => 'Julia dendrítica';
+
+  @override
+  String get catalogTitleDendriticTreeJulia => 'Julia de árbol dendrítico';
+
+  @override
+  String get catalogTitleDequanLiAttractor => 'Atractor de Dequan Li';
+
+  @override
+  String get catalogTitleDielectricBreakdown => 'Ruptura dieléctrica';
+
+  @override
+  String get catalogTitleDirichletEta => 'Eta de Dirichlet';
+
+  @override
+  String get catalogTitleDodecahedralKIFS => 'KIFS dodecaédrico';
+
+  @override
+  String get catalogTitleDomainColoring => 'Coloreado de dominio';
+
+  @override
+  String get catalogTitleDomainWarpNebula => 'Nebulosa de dominio deformado';
+
+  @override
+  String get catalogTitleDotLifeB3S023 => 'Vida de puntos B3/S023';
+
+  @override
+  String get catalogTitleDoyleSpiralPacking =>
+      'Empaquetamiento en espiral de Doyle';
+
+  @override
+  String get catalogTitleDragonCurve => 'Curva del dragón';
+
+  @override
+  String get catalogTitleDragonJulia => 'Julia de dragón';
+
+  @override
+  String get catalogTitleDrighLifeB367S23 => 'Vida de Drigh B367/S23';
+
+  @override
+  String get catalogTitleDrillFractal => 'Fractal de taladro';
+
+  @override
+  String get catalogTitleDrosteSpiral => 'Espiral de Droste';
+
+  @override
+  String get catalogTitleDruidFractal => 'Fractal druida';
+
+  @override
+  String get catalogTitleDualComplexFractal => 'Fractal de complejos duales';
+
+  @override
+  String get catalogTitleDualQuaternionJulia => 'Julia de cuaterniones duales';
+
+  @override
+  String get catalogTitleDualSubstitutionTiling =>
+      'Teselado por sustitución dual';
+
+  @override
+  String get catalogTitleDuckyFractal => 'Fractal de patito';
+
+  @override
+  String get catalogTitleDuffingMap => 'Mapa de Duffing';
+
+  @override
+  String get catalogTitleDuffingOscillatorForced =>
+      'Oscilador forzado de Duffing';
+
+  @override
+  String get catalogTitleEaten => 'Mordisco';
+
+  @override
+  String get catalogTitleEdenGrowthModel => 'Modelo de crecimiento de Eden';
+
+  @override
+  String get catalogTitleEightLifeB3S238 => 'Vida de ocho B3/S238';
+
+  @override
+  String get catalogTitleEisensteinFractal => 'Fractal de Eisenstein';
+
+  @override
+  String get catalogTitleEisensteinSeriesModularField =>
+      'Campo modular de series de Eisenstein';
+
+  @override
+  String get catalogTitleElephantValleyJulia =>
+      'Julia del valle de los elefantes';
+
+  @override
+  String get catalogTitleExpAdditiveMandelbrot =>
+      'Mandelbrot exponencial aditivo';
+
+  @override
+  String get catalogTitleExponentialFractal => 'Fractal exponencial';
+
+  @override
+  String get catalogTitleExponentialJulia => 'Julia exponencial';
+
+  @override
+  String get catalogTitleExternalRaysEquipotentialOverlay =>
+      'Superposición de rayos externos y equipotenciales';
+
+  @override
+  String get catalogTitleF0212StandardMapChirikovLabel =>
+      'Mapa estándar de Chirikov';
+
+  @override
+  String get catalogTitleF1162OrbitTrapMultiLinesCrossLabel =>
+      'Trampa orbital de cruz';
+
+  @override
+  String get catalogTitleFareyDiagram => 'Diagrama de Farey';
+
+  @override
+  String get catalogTitleFatouDustJulia => 'Julia de polvo de Fatou';
+
+  @override
+  String get catalogTitleFatouExponential => 'Fatou exponencial';
+
+  @override
+  String get catalogTitleFatouSet => 'Conjunto de Fatou';
+
+  @override
+  String get catalogTitleFeatherFractal => 'Fractal de pluma';
+
+  @override
+  String get catalogTitleFeatherJulia => 'Julia de pluma';
+
+  @override
+  String get catalogTitleFeigenbaumLogisticMap =>
+      'Mapa logístico de Feigenbaum';
+
+  @override
+  String get catalogTitleFibonacciConeBloom =>
+      'Floración de conos de Fibonacci';
+
+  @override
+  String get catalogTitleFibonacciSpiralFractal =>
+      'Fractal de espiral de Fibonacci';
+
+  @override
+  String get catalogTitleFibonacciWordFractal =>
+      'Fractal de la palabra de Fibonacci';
+
+  @override
+  String get catalogTitleFiligreeJulia => 'Julia de filigrana';
+
+  @override
+  String get catalogTitleFishFractal => 'Fractal de pez';
+
+  @override
+  String get catalogTitleFixedPointIterationFractal =>
+      'Fractal de iteración de punto fijo';
+
+  @override
+  String get catalogTitleFlockB3S12 => 'Bandada B3/S12';
+
+  @override
+  String get catalogTitleFlowerJulia => 'Julia de flor';
+
+  @override
+  String get catalogTitleFlyingBirdJulia => 'Julia de ave en vuelo';
+
+  @override
+  String get catalogTitleFordCircles => 'Círculos de Ford';
+
+  @override
+  String get catalogTitleFordCirclesCayleyDisc =>
+      'Círculos de Ford (disco de Cayley)';
+
+  @override
+  String get catalogTitleForestFireCA => 'Autómata de incendio forestal';
+
+  @override
+  String get catalogTitleForestFireModel => 'Modelo de incendio forestal';
+
+  @override
+  String get catalogTitleFourWingAttractor => 'Atractor de cuatro alas';
+
+  @override
+  String get catalogTitleFourWingChaotic => 'Caos de cuatro alas';
+
+  @override
+  String get catalogTitleFourfoldMotifMetamorphosis =>
+      'Metamorfosis de cuatro motivos';
+
+  @override
+  String get catalogTitleFractalAntennaMinkowskiHTree =>
+      'Antena fractal, Minkowski y árbol H';
+
+  @override
+  String get catalogTitleFractalCanopy => 'Copa fractal';
+
+  @override
+  String get catalogTitleFractalDream => 'Sueño fractal';
+
+  @override
+  String get catalogTitleFractalFlame => 'Llama fractal';
+
+  @override
+  String get catalogTitleFractalFlameV0Linear => 'Llama fractal V0 · Lineal';
+
+  @override
+  String get catalogTitleFractalFlameV10Hyperbolic =>
+      'Llama fractal V10 · Hiperbólica';
+
+  @override
+  String get catalogTitleFractalFlameV11Diamond =>
+      'Llama fractal V11 · Diamante';
+
+  @override
+  String get catalogTitleFractalFlameV12Ex => 'Llama fractal V12 · Ex';
+
+  @override
+  String get catalogTitleFractalFlameV13Julia => 'Llama fractal V13 · Julia';
+
+  @override
+  String get catalogTitleFractalFlameV14Bent => 'Llama fractal V14 · Curvada';
+
+  @override
+  String get catalogTitleFractalFlameV15Waves => 'Llama fractal V15 · Ondas';
+
+  @override
+  String get catalogTitleFractalFlameV16Fisheye =>
+      'Llama fractal V16 · Ojo de pez';
+
+  @override
+  String get catalogTitleFractalFlameV17Popcorn =>
+      'Llama fractal V17 · Popcorn';
+
+  @override
+  String get catalogTitleFractalFlameV18Exponential =>
+      'Llama fractal V18 · Exponencial';
+
+  @override
+  String get catalogTitleFractalFlameV19Power => 'Llama fractal V19 · Potencia';
+
+  @override
+  String get catalogTitleFractalFlameV1Sinusoidal =>
+      'Llama fractal V1 · Sinusoidal';
+
+  @override
+  String get catalogTitleFractalFlameV20Cosine => 'Llama fractal V20 · Coseno';
+
+  @override
+  String get catalogTitleFractalFlameV21Rings => 'Llama fractal V21 · Anillos';
+
+  @override
+  String get catalogTitleFractalFlameV22Fan => 'Llama fractal V22 · Abanico';
+
+  @override
+  String get catalogTitleFractalFlameV23Blob => 'Llama fractal V23 · Masa';
+
+  @override
+  String get catalogTitleFractalFlameV24PDJ => 'Llama fractal V24 · PDJ';
+
+  @override
+  String get catalogTitleFractalFlameV25Fan2 => 'Llama fractal V25 · Abanico 2';
+
+  @override
+  String get catalogTitleFractalFlameV26Rings2 =>
+      'Llama fractal V26 · Anillos 2';
+
+  @override
+  String get catalogTitleFractalFlameV27Eyefish =>
+      'Llama fractal V27 · Eyefish';
+
+  @override
+  String get catalogTitleFractalFlameV28Bubble => 'Llama fractal V28 · Burbuja';
+
+  @override
+  String get catalogTitleFractalFlameV29Cylinder =>
+      'Llama fractal V29 · Cilindro';
+
+  @override
+  String get catalogTitleFractalFlameV2Spherical =>
+      'Llama fractal V2 · Esférica';
+
+  @override
+  String get catalogTitleFractalFlameV30Perspective =>
+      'Llama fractal V30 · Perspectiva';
+
+  @override
+  String get catalogTitleFractalFlameV31Noise => 'Llama fractal V31 · Ruido';
+
+  @override
+  String get catalogTitleFractalFlameV32JuliaN => 'Llama fractal V32 · JuliaN';
+
+  @override
+  String get catalogTitleFractalFlameV33JuliaScope =>
+      'Llama fractal V33 · JuliaScope';
+
+  @override
+  String get catalogTitleFractalFlameV34Blur =>
+      'Llama fractal V34 · Desenfoque';
+
+  @override
+  String get catalogTitleFractalFlameV35GaussianBlur =>
+      'Llama fractal V35 · Desenfoque gaussiano';
+
+  @override
+  String get catalogTitleFractalFlameV36RadialBlur =>
+      'Llama fractal V36 · Desenfoque radial';
+
+  @override
+  String get catalogTitleFractalFlameV37Pie =>
+      'Llama fractal V37 · Sector circular';
+
+  @override
+  String get catalogTitleFractalFlameV38Ngon =>
+      'Llama fractal V38 · Polígono de n lados';
+
+  @override
+  String get catalogTitleFractalFlameV39Curl => 'Llama fractal V39 · Rizo';
+
+  @override
+  String get catalogTitleFractalFlameV3Swirl => 'Llama fractal V3 · Remolino';
+
+  @override
+  String get catalogTitleFractalFlameV40Rectangles =>
+      'Llama fractal V40 · Rectángulos';
+
+  @override
+  String get catalogTitleFractalFlameV4Horseshoe =>
+      'Llama fractal V4 · Herradura';
+
+  @override
+  String get catalogTitleFractalFlameV5Polar => 'Llama fractal V5 · Polar';
+
+  @override
+  String get catalogTitleFractalFlameV6Handkerchief =>
+      'Llama fractal V6 · Pañuelo';
+
+  @override
+  String get catalogTitleFractalFlameV7Heart => 'Llama fractal V7 · Corazón';
+
+  @override
+  String get catalogTitleFractalFlameV8Disc => 'Llama fractal V8 · Disco';
+
+  @override
+  String get catalogTitleFractalFlameV9Spiral => 'Llama fractal V9 · Espiral';
+
+  @override
+  String get catalogTitleFractalInterpolationCurves =>
+      'Curvas de interpolación fractal';
+
+  @override
+  String get catalogTitleFractalInterpolationRelief =>
+      'Relieve de interpolación fractal';
+
+  @override
+  String get catalogTitleFractalSpirograph => 'Espirógrafo fractal';
+
+  @override
+  String get catalogTitleFractalTalbotCarpet => 'Alfombra fractal de Talbot';
+
+  @override
+  String get catalogTitleFractalTerrainNoise => 'Ruido de terreno fractal';
+
+  @override
+  String get catalogTitleFractionalComplexCosineMap =>
+      'Mapa de coseno complejo fraccionario';
+
+  @override
+  String get catalogTitleFredkinSReplicatorB1357S02468 =>
+      'Replicador de Fredkin B1357/S02468';
+
+  @override
+  String get catalogTitleFuchsianQuasiFuchsianLimitSet =>
+      'Conjunto límite fuchsiano y cuasifuchsiano';
+
+  @override
+  String get catalogTitleGalaxyJulia => 'Julia de galaxia';
+
+  @override
+  String get catalogTitleGammaFractal => 'Fractal gamma';
+
+  @override
+  String get catalogTitleGaussMap => 'Mapa de Gauss';
+
+  @override
+  String get catalogTitleGaussianPrimeLattice =>
+      'Retícula de primos gaussianos';
+
+  @override
+  String get catalogTitleGeneralizedMcMullen => 'McMullen generalizado';
+
+  @override
+  String get catalogTitleGenesioTesiAttractor => 'Atractor de Genesio-Tesi';
+
+  @override
+  String get catalogTitleGerhardtSchusterTysonCA =>
+      'Autómata celular de Gerhardt-Schuster-Tyson';
+
+  @override
+  String get catalogTitleGingerbreadmanMap => 'Mapa de Gingerbreadman';
+
+  @override
+  String get catalogTitleGloboToroidAttractor => 'Atractor de Globo-Toroid';
+
+  @override
+  String get catalogTitleGlynnFractal => 'Fractal de Glynn';
+
+  @override
+  String get catalogTitleGnarlB1S1 => 'Nudo B1/S1';
+
+  @override
+  String get catalogTitleGoldenDragon => 'Dragón dorado';
+
+  @override
+  String get catalogTitleGosperCurve => 'Curva de Gosper';
+
+  @override
+  String get catalogTitleGossamerJulia => 'Julia de telaraña';
+
+  @override
+  String get catalogTitleGrainyJulia => 'Julia granulada';
+
+  @override
+  String get catalogTitleGrayScottRd => 'Reacción-difusión de Gray-Scott';
+
+  @override
+  String get catalogTitleGreekCrossFractal => 'Fractal de cruz griega';
+
+  @override
+  String get catalogTitleGreenbergHastingsCA =>
+      'Autómata celular de Greenberg-Hastings';
+
+  @override
+  String get catalogTitleGumowskiMiraButterfly => 'Mariposa de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraCoralReef =>
+      'Arrecife de coral de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraCrown => 'Corona de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraFlowers => 'Flores de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraGalaxy => 'Galaxia de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraJellyfish => 'Medusa de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraLace => 'Encaje de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraLamp => 'Lámpara de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraMap => 'Mapa de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraOctopus => 'Pulpo de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraPeacock => 'Pavo real de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraPropeller => 'Hélice de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraSeaUrchin =>
+      'Erizo de mar de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraShell => 'Concha de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraSkulls => 'Calaveras de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraSpirals => 'Espirales de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGumowskiMiraStorm => 'Tormenta de Gumowski-Mira';
+
+  @override
+  String get catalogTitleGyroidEchoReliquary => 'Relicario de ecos giroides';
+
+  @override
+  String get catalogTitleHTree => 'Árbol H';
+
+  @override
+  String get catalogTitleHadleyCirculation => 'Circulación de Hadley';
+
+  @override
+  String get catalogTitleHalfMix23 => 'Mezcla al 50 % 2+3';
+
+  @override
+  String get catalogTitleHalleySFractal => 'Fractal de Halley';
+
+  @override
+  String get catalogTitleHalvorsenAttractor => 'Atractor de Halvorsen';
+
+  @override
+  String get catalogTitleHeartFractal => 'Fractal de corazón';
+
+  @override
+  String get catalogTitleHeartJulia => 'Julia de corazón';
+
+  @override
+  String get catalogTitleHenonHeilesEscapeBasins =>
+      'Cuencas de escape de Hénon–Heiles';
+
+  @override
+  String get catalogTitleHenonMap => 'Mapa de Hénon';
+
+  @override
+  String get catalogTitleHermanRingToralBandFatou =>
+      'Anillo de Herman y banda toroidal de Fatou';
+
+  @override
+  String get catalogTitleHermiteFractal => 'Fractal de Hermite';
+
+  @override
+  String get catalogTitleHexaflake => 'Hexacopo';
+
+  @override
+  String get catalogTitleHiddenHyperchaoticAttractor =>
+      'Atractor hipercaótico oculto';
+
+  @override
+  String get catalogTitleHigherOrderRootBasinFamily =>
+      'Familia de cuencas de raíces de orden superior';
+
+  @override
+  String get catalogTitleHilbertCurve => 'Curva de Hilbert';
+
+  @override
+  String get catalogTitleHitomezashiStitching => 'Bordado Hitomezashi';
+
+  @override
+  String get catalogTitleHodgepodgeMachine => 'Máquina de mezclas';
+
+  @override
+  String get catalogTitleHodgepodgeMachineSpiral =>
+      'Máquina de mezclas (espiral)';
+
+  @override
+  String get catalogTitleHofstadterButterfly => 'Mariposa de Hofstadter';
+
+  @override
+  String get catalogTitleHoneyLifeB38S238 => 'Vida de miel B38/S238';
+
+  @override
+  String get catalogTitleHopalongAttractor => 'Atractor de Hopalong';
+
+  @override
+  String get catalogTitleHouseholderFractal => 'Fractal de Householder';
+
+  @override
+  String get catalogTitleHydrogenOrbital => 'Orbital de hidrógeno';
+
+  @override
+  String get catalogTitleHyperbolicChaosGame => 'Juego del caos hiperbólico';
+
+  @override
+  String get catalogTitleHyperbolicCosineMandelbrot =>
+      'Mandelbrot de coseno hiperbólico';
+
+  @override
+  String get catalogTitleHyperbolicJulia => 'Julia hiperbólica';
+
+  @override
+  String get catalogTitleHyperbolicSineMandelbrot =>
+      'Mandelbrot de seno hiperbólico';
+
+  @override
+  String get catalogTitleHyperbolicTangentMandelbrot =>
+      'Mandelbrot de tangente hiperbólica';
+
+  @override
+  String get catalogTitleHyperbolicTiling => 'Teselado hiperbólico';
+
+  @override
+  String get catalogTitleHypercomplexNewtonQuaternionZ31 =>
+      'Newton hipercomplejo (cuaternión z³ - 1)';
+
+  @override
+  String get catalogTitleIceballsB25678S5678 => 'Bolas de hielo B25678/S5678';
+
+  @override
+  String get catalogTitleIcosahedralKIFS => 'KIFS icosaédrico';
+
+  @override
+  String get catalogTitleIcosidodecahedralKIFS => 'KIFS icosidodecaédrico';
+
+  @override
+  String get catalogTitleIkedaMap => 'Mapa de Ikeda';
+
+  @override
+  String get catalogTitleImplicitAffineFractalSurface =>
+      'Superficie fractal afín implícita';
+
+  @override
+  String get catalogTitleInfinityJulia => 'Julia de infinito';
+
+  @override
+  String get catalogTitleInverseLifeB0123478S34678 =>
+      'Vida inversa B0123478/S34678';
+
+  @override
+  String get catalogTitleInverseMandelbrot => 'Mandelbrot inverso';
+
+  @override
+  String get catalogTitleInverseQuadratic => 'Cuadrática inversa';
+
+  @override
+  String get catalogTitleInversionFoldLattice =>
+      'Retícula de pliegues de inversión';
+
+  @override
+  String get catalogTitleInversiveLimitSet3D => 'Conjunto límite inversivo 3D';
+
+  @override
+  String get catalogTitleInvertedMengerSponge => 'Esponja de Menger invertida';
+
+  @override
+  String get catalogTitleJacobiSn => 'Sn de Jacobi';
+
+  @override
+  String get catalogTitleJacobiThetaFunctionField =>
+      'Campo de la función theta de Jacobi';
+
+  @override
+  String get catalogTitleJerusalemCube2DCrossSection =>
+      'Cubo de Jerusalén (sección 2D)';
+
+  @override
+  String get catalogTitleJerusalemCube3D => 'Cubo de Jerusalén 3D';
+
+  @override
+  String get catalogTitleJuliaDEGlow => 'Resplandor DE de Julia';
+
+  @override
+  String get catalogTitleJuliaLogPolarTessellation =>
+      'Teselado logopolar de Julia';
+
+  @override
+  String get catalogTitleJumpingJackJulia => 'Julia de saltarín';
+
+  @override
+  String get catalogTitleKIFSMengerSponge => 'Esponja de Menger KIFS';
+
+  @override
+  String get catalogTitleKIFSSierpinskiTetrahedron =>
+      'Tetraedro de Sierpiński KIFS';
+
+  @override
+  String get catalogTitleKIFSSnowflake3D => 'Copo de nieve KIFS 3D';
+
+  @override
+  String get catalogTitleKaleidoscopeBasic => 'Caleidoscopio básico';
+
+  @override
+  String get catalogTitleKaleidoscopeCrystal => 'Cristal de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeFlower => 'Flor de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeFractal => 'Caleidoscopio fractal';
+
+  @override
+  String get catalogTitleKaleidoscopeGeometric => 'Caleidoscopio geométrico';
+
+  @override
+  String get catalogTitleKaleidoscopeJewel => 'Joya de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeJulia => 'Julia de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeMandala => 'Mandala de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeNebula => 'Nebulosa de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeRays => 'Rayos de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeRing => 'Anillo de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeRosette => 'Roseta de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeSnowflake =>
+      'Copo de nieve de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeSpiral => 'Espiral de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeStar => 'Estrella de caleidoscopio';
+
+  @override
+  String get catalogTitleKaleidoscopeWave => 'Ola de caleidoscopio';
+
+  @override
+  String get catalogTitleKaliMandala => 'Mandala de Kali';
+
+  @override
+  String get catalogTitleKickedHarperResonanceWeb =>
+      'Red de resonancia de Harper impulsado';
+
+  @override
+  String get catalogTitleKickedRotator => 'Rotor impulsado';
+
+  @override
+  String get catalogTitleKlausmeierVegetation => 'Vegetación de Klausmeier';
+
+  @override
+  String get catalogTitleKleinJInvariantModularField =>
+      'Campo modular del invariante j de Klein';
+
+  @override
+  String get catalogTitleKleinianLimitSet => 'Conjunto límite kleiniano';
+
+  @override
+  String get catalogTitleKleinianSchottkyNecklace =>
+      'Collar kleiniano de Schottky';
+
+  @override
+  String get catalogTitleKochAntiSnowflake => 'Anticopo de Koch';
+
+  @override
+  String get catalogTitleKochSnowflake => 'Copo de nieve de Koch';
+
+  @override
+  String get catalogTitleLSystemPlantsTrees =>
+      'Plantas y árboles de sistemas L';
+
+  @override
+  String get catalogTitleLaceworkJulia => 'Julia de encaje';
+
+  @override
+  String get catalogTitleLacunaryNaturalBoundary =>
+      'Frontera natural lacunaria';
+
+  @override
+  String get catalogTitleLaguerreFractal => 'Fractal de Laguerre';
+
+  @override
+  String get catalogTitleLambdaFractal => 'Fractal lambda';
+
+  @override
+  String get catalogTitleLambdaWFractal => 'Fractal de Lambda W';
+
+  @override
+  String get catalogTitleLandRushB35S234578 =>
+      'Fiebre por la tierra B35/S234578';
+
+  @override
+  String get catalogTitleLangtonSAnt => 'Hormiga de Langton';
+
+  @override
+  String get catalogTitleLattesMapJuliaSet =>
+      'Conjunto de Julia del mapa de Lattès';
+
+  @override
+  String get catalogTitleLegendreFractal => 'Fractal de Legendre';
+
+  @override
+  String get catalogTitleLevyCCurve => 'Curva C de Lévy';
+
+  @override
+  String get catalogTitleLevyFlightBrownianPaths =>
+      'Vuelo de Lévy y trayectorias brownianas';
+
+  @override
+  String get catalogTitleLevyTapestry => 'Tapiz de Lévy';
+
+  @override
+  String get catalogTitleLichtenbergGrowth => 'Crecimiento de Lichtenberg';
+
+  @override
+  String get catalogTitleLifeLikeB0123S => 'Tipo Vida B0123/S';
+
+  @override
+  String get catalogTitleLifeLikeB012S => 'Tipo Vida B012/S';
+
+  @override
+  String get catalogTitleLifeLikeB013S => 'Tipo Vida B013/S';
+
+  @override
+  String get catalogTitleLifeLikeB01S => 'Tipo Vida B01/S';
+
+  @override
+  String get catalogTitleLifeLikeB023S => 'Tipo Vida B023/S';
+
+  @override
+  String get catalogTitleLifeLikeB02S => 'Tipo Vida B02/S';
+
+  @override
+  String get catalogTitleLifeLikeB03S => 'Tipo Vida B03/S';
+
+  @override
+  String get catalogTitleLifeLikeB04S => 'Tipo Vida B04/S';
+
+  @override
+  String get catalogTitleLifeLikeB0S => 'Tipo Vida B0/S';
+
+  @override
+  String get catalogTitleLifeLikeB123S => 'Tipo Vida B123/S';
+
+  @override
+  String get catalogTitleLifeLikeB12S => 'Tipo Vida B12/S';
+
+  @override
+  String get catalogTitleLifeLikeB13S => 'Tipo Vida B13/S';
+
+  @override
+  String get catalogTitleLifeLikeB1S => 'Tipo Vida B1/S';
+
+  @override
+  String get catalogTitleLifeLikeB23S => 'Tipo Vida B23/S';
+
+  @override
+  String get catalogTitleLifeLikeB2S => 'Tipo Vida B2/S';
+
+  @override
+  String get catalogTitleLifeLikeB3S => 'Tipo Vida B3/S';
+
+  @override
+  String get catalogTitleLifeLikeB4S => 'Tipo Vida B4/S';
+
+  @override
+  String get catalogTitleLifeLikeBS => 'Tipo Vida B/S';
+
+  @override
+  String get catalogTitleLifeWithoutDeathB3S012345678 =>
+      'Vida sin muerte B3/S012345678';
+
+  @override
+  String get catalogTitleLightningJulia => 'Julia de relámpago';
+
+  @override
+  String get catalogTitleLiuChaoticSystem => 'Sistema caótico de Liu';
+
+  @override
+  String get catalogTitleLiuChenAttractor => 'Atractor de Liu-Chen';
+
+  @override
+  String get catalogTitleLiveFreeOrDieB2S0 => 'Vive libre o muere B2/S0';
+
+  @override
+  String get catalogTitleLogSpiralFractal => 'Fractal de espiral logarítmica';
+
+  @override
+  String get catalogTitleLogisticLyapunov => 'Lyapunov logístico';
+
+  @override
+  String get catalogTitleLongLifeB345S5 => 'Vida larga B345/S5';
+
+  @override
+  String get catalogTitleLorenzAttractor2D => 'Atractor de Lorenz (2D)';
+
+  @override
+  String get catalogTitleLorenzSystem => 'Sistema de Lorenz';
+
+  @override
+  String get catalogTitleLoziClassic => 'Clásico de Lozi';
+
+  @override
+  String get catalogTitleLoziCompact => 'Vista compacta de Lozi';
+
+  @override
+  String get catalogTitleLoziEdge => 'Borde de Lozi';
+
+  @override
+  String get catalogTitleLoziMap => 'Mapa de Lozi';
+
+  @override
+  String get catalogTitleLoziSaddle => 'Punto de silla de Lozi';
+
+  @override
+  String get catalogTitleLoziStrange => 'Atractor extraño de Lozi';
+
+  @override
+  String get catalogTitleLoziWide => 'Vista amplia de Lozi';
+
+  @override
+  String get catalogTitleLuChenAttractor => 'Atractor de Lu-Chen';
+
+  @override
+  String get catalogTitleLuSystem => 'Sistema de Lü';
+
+  @override
+  String get catalogTitleLuminousFoldLattice =>
+      'Retícula de pliegues luminosos';
+
+  @override
+  String get catalogTitleLyapunovFractal => 'Fractal de Lyapunov';
+
+  @override
+  String get catalogTitleMagnetFractalTypeI => 'Fractal Magnet (tipo I)';
+
+  @override
+  String get catalogTitleMagnetFractalTypeII => 'Fractal Magnet (tipo II)';
+
+  @override
+  String get catalogTitleMagnetFractalTypeIII => 'Fractal Magnet (tipo III)';
+
+  @override
+  String get catalogTitleMagnetTypeI => 'Magnet tipo I';
+
+  @override
+  String get catalogTitleMagneticPendulum => 'Péndulo magnético';
+
+  @override
+  String get catalogTitleManAirFire => 'Hombre-Aire-Fuego';
+
+  @override
+  String get catalogTitleMandelJuliaDual => 'Mandel y Julia dual';
+
+  @override
+  String get catalogTitleMandelStepEscape => 'Escape por pasos de Mandel';
+
+  @override
+  String get catalogTitleMandelbarCubicTricorn3 =>
+      'Mandelbar cúbico (Tricorn ³)';
+
+  @override
+  String get catalogTitleMandelboxShapeInversion =>
+      'Inversión de forma de Mandelbox';
+
+  @override
+  String get catalogTitleMandelbrotCurvatureAvg =>
+      'Curvatura media de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotDEGlow => 'Resplandor DE de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotHardgrad =>
+      'Mandelbrot de gradiente abrupto';
+
+  @override
+  String get catalogTitleMandelbrotLogPolarTessellation =>
+      'Teselado logopolar de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotMix152 => 'Mezcla de Mandelbrot 1.5+2';
+
+  @override
+  String get catalogTitleMandelbrotMix22 => 'Mezcla de Mandelbrot 2-2';
+
+  @override
+  String get catalogTitleMandelbrotMix225 => 'Mezcla de Mandelbrot 2+2.5';
+
+  @override
+  String get catalogTitleMandelbrotMix23 => 'Mezcla de Mandelbrot 2+3';
+
+  @override
+  String get catalogTitleMandelbrotMix24 => 'Mezcla de Mandelbrot 2+4';
+
+  @override
+  String get catalogTitleMandelbrotMix3234 =>
+      'Mezcla triple de Mandelbrot 2+3+4';
+
+  @override
+  String get catalogTitleMandelbrotMix3246 =>
+      'Mezcla triple de Mandelbrot 2+4+6';
+
+  @override
+  String get catalogTitleMandelbrotMix3357 =>
+      'Mezcla triple de Mandelbrot 3+5+7';
+
+  @override
+  String get catalogTitleMandelbrotMix34 => 'Mezcla de Mandelbrot 3+4';
+
+  @override
+  String get catalogTitleMandelbrotMix3Balanced =>
+      'Mezcla triple equilibrada de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotMix3Fractional =>
+      'Mezcla triple fraccionaria de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotMix3InverseTail =>
+      'Mezcla triple de Mandelbrot con cola inversa';
+
+  @override
+  String get catalogTitleMandelbrotMixJulia23 =>
+      'Mezcla de Mandelbrot y Julia 2+3';
+
+  @override
+  String get catalogTitleMandelbrotMixJuliaDendrite =>
+      'Mezcla de Mandelbrot y Julia dendrítica';
+
+  @override
+  String get catalogTitleMandelbrotOrbitTrap => 'Trampa orbital de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotPercolationCarpet =>
+      'Alfombra de percolación de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotSimple => 'Mandelbrot simple';
+
+  @override
+  String get catalogTitleMandelbrotStripeAverage =>
+      'Promedio de franjas de Mandelbrot';
+
+  @override
+  String get catalogTitleMandelbrotTex => 'Mandelbrot con textura';
+
+  @override
+  String get catalogTitleMandelpinskiNecklaces => 'Collares de Mandelpinski';
+
+  @override
+  String get catalogTitleManowarFractal => 'Fractal Manowar';
+
+  @override
+  String get catalogTitleMartinHopalongClassic => 'Clásico de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongCloud => 'Nube de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongCrystal => 'Cristal de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongDiamond => 'Diamante de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongGalaxy => 'Galaxia de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongMosaic => 'Mosaico de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongRosette => 'Roseta de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongSpider => 'Araña de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongSpiral => 'Espiral de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongStorm => 'Tormenta de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongTight =>
+      'Vista estrecha de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongVortex => 'Vórtice de Martin Hopalong';
+
+  @override
+  String get catalogTitleMartinHopalongWide =>
+      'Vista amplia de Martin Hopalong';
+
+  @override
+  String get catalogTitleMatrixLogisticSpectrum =>
+      'Espectro logístico matricial';
+
+  @override
+  String get catalogTitleMazeB3S12345 => 'Laberinto B3/S12345';
+
+  @override
+  String get catalogTitleMazeCA => 'Autómata de laberinto';
+
+  @override
+  String get catalogTitleMazeJulia => 'Julia de laberinto';
+
+  @override
+  String get catalogTitleMazeWithMiceB37S12345 =>
+      'Laberinto con ratones B37/S12345';
+
+  @override
+  String get catalogTitleMcMullenMap => 'Mapa de McMullen';
+
+  @override
+  String get catalogTitleMcWorterSPentigree => 'Pentigree de McWorter';
+
+  @override
+  String get catalogTitleMedusaJulia => 'Julia de medusa';
+
+  @override
+  String get catalogTitleMengerCross3D => 'Cruz de Menger 3D';
+
+  @override
+  String get catalogTitleMengerGeode => 'Geoda de Menger';
+
+  @override
+  String get catalogTitleMengerSponge2DCrossSection =>
+      'Esponja de Menger (sección 2D)';
+
+  @override
+  String get catalogTitleMengerSponge3DSlice => 'Esponja de Menger (corte 3D)';
+
+  @override
+  String get catalogTitleMeromorphicSineJuliaZsinZ =>
+      'Julia de seno meromorfo (z·sin z)';
+
+  @override
+  String get catalogTitleMimuraMurrayPredatorPrey =>
+      'Depredador y presa de Mimura-Murray';
+
+  @override
+  String get catalogTitleMinkowskiQuestionMarkSternBrocot =>
+      'Función de interrogación de Minkowski y árbol de Stern-Brocot';
+
+  @override
+  String get catalogTitleMixDegenerateMandelbrot =>
+      'Mezcla degenerada (Mandelbrot)';
+
+  @override
+  String get catalogTitleMobiusEchoNest => 'Nido de ecos de Möbius';
+
+  @override
+  String get catalogTitleMobiusRotationAngle07 =>
+      'Ángulo de rotación de Möbius 0.7';
+
+  @override
+  String get catalogTitleMobiusTransformationJulia =>
+      'Julia de transformación de Möbius';
+
+  @override
+  String get catalogTitleModularTimesTable => 'Tabla de multiplicar modular';
+
+  @override
+  String get catalogTitleMondrianSubdivision => 'Subdivisión de Mondrian';
+
+  @override
+  String get catalogTitleMooreCurve => 'Curva de Moore';
+
+  @override
+  String get catalogTitleMooreSpiegelAttractor => 'Atractor de Moore-Spiegel';
+
+  @override
+  String get catalogTitleMoselySnowflake => 'Copo de nieve de Mosely';
+
+  @override
+  String get catalogTitleMoselySnowflakeHeavier =>
+      'Copo de nieve de Mosely (más denso)';
+
+  @override
+  String get catalogTitleMoveB368S245 => 'Movimiento B368/S245';
+
+  @override
+  String get catalogTitleMultifractalPlasmaCascade =>
+      'Cascada de plasma multifractal';
+
+  @override
+  String get catalogTitleMultiminSlice00 => 'Corte de Multimin 0/0';
+
+  @override
+  String get catalogTitleMultiminSlice3060 => 'Corte de Multimin 30/60';
+
+  @override
+  String get catalogTitleMultiminSlice4545 => 'Corte de Multimin 45/45';
+
+  @override
+  String get catalogTitleMultiminSlice9045 => 'Corte de Multimin 90/45';
+
+  @override
+  String get catalogTitleMultirotCubicCut => 'Corte cúbico de Multirot';
+
+  @override
+  String get catalogTitleMultirotSixPlaneCut =>
+      'Corte de Multirot en seis planos';
+
+  @override
+  String get catalogTitleNearBoundaryJulia => 'Julia cerca de la frontera';
+
+  @override
+  String get catalogTitleNearElephantJulia => 'Julia cercana al elefante';
+
+  @override
+  String get catalogTitleNebulabrotApprox => 'Nebulabrot (aprox.)';
+
+  @override
+  String get catalogTitleNewtonCosineEscape => 'Escape de Newton con coseno';
+
+  @override
+  String get catalogTitleNewtonFlowStreamlines =>
+      'Líneas de corriente del flujo de Newton';
+
+  @override
+  String get catalogTitleNewtonFractalZ31 => 'Fractal de Newton (z³ - 1)';
+
+  @override
+  String get catalogTitleNewtonFractalZ41 => 'Fractal de Newton (z⁴ - 1)';
+
+  @override
+  String get catalogTitleNewtonLeipnikAttractor => 'Atractor de Newton-Leipnik';
+
+  @override
+  String get catalogTitleNewtonParameterPlane =>
+      'Plano de parámetros de Newton';
+
+  @override
+  String get catalogTitleNorthernLightJulia => 'Julia de aurora boreal';
+
+  @override
+  String get catalogTitleNoseHooverAttractor => 'Atractor de Nosé-Hoover';
+
+  @override
+  String get catalogTitleNovaCubic => 'Nova cúbica';
+
+  @override
+  String get catalogTitleNovaCubicJulia => 'Julia de Nova cúbica';
+
+  @override
+  String get catalogTitleNovaDegree5 => 'Nova de grado 5';
+
+  @override
+  String get catalogTitleNovaDegree5Julia => 'Julia de Nova de grado 5';
+
+  @override
+  String get catalogTitleOctahedralCrystalBloom =>
+      'Floración de cristales octaédricos';
+
+  @override
+  String get catalogTitleOctahedronFlake => 'Copo de octaedros';
+
+  @override
+  String get catalogTitleOrbitTrap3CuspHypocycloid =>
+      'Trampa orbital de hipocicloide de tres cúspides';
+
+  @override
+  String get catalogTitleOrbitTrap5PointStar =>
+      'Trampa orbital de estrella de cinco puntas';
+
+  @override
+  String get catalogTitleOrbitTrapAstroid => 'Trampa orbital de astroide';
+
+  @override
+  String get catalogTitleOrbitTrapCardioid => 'Trampa orbital de cardioide';
+
+  @override
+  String get catalogTitleOrbitTrapCirclePickoverStalks =>
+      'Trampa orbital de círculo de tallos de Pickover';
+
+  @override
+  String get catalogTitleOrbitTrapCompositeMultiShape =>
+      'Trampa orbital de figura compuesta';
+
+  @override
+  String get catalogTitleOrbitTrapConcentricRings =>
+      'Trampa orbital de anillos concéntricos';
+
+  @override
+  String get catalogTitleOrbitTrapCross => 'Trampa orbital en cruz';
+
+  @override
+  String get catalogTitleOrbitTrapEpicycloid => 'Trampa orbital de epicicloide';
+
+  @override
+  String get catalogTitleOrbitTrapFieldLines =>
+      'Trampa orbital de líneas de campo';
+
+  @override
+  String get catalogTitleOrbitTrapHeartCurve =>
+      'Trampa orbital de curva de corazón';
+
+  @override
+  String get catalogTitleOrbitTrapHexagonalLattice =>
+      'Trampa orbital de retícula hexagonal';
+
+  @override
+  String get catalogTitleOrbitTrapImaginaryAxisLine =>
+      'Trampa orbital de eje imaginario';
+
+  @override
+  String get catalogTitleOrbitTrapLemniscate => 'Trampa orbital de lemniscata';
+
+  @override
+  String get catalogTitleOrbitTrapLimacon =>
+      'Trampa orbital de caracol de Pascal';
+
+  @override
+  String get catalogTitleOrbitTrapPoint => 'Trampa orbital de punto';
+
+  @override
+  String get catalogTitleOrbitTrapPointCustom =>
+      'Trampa orbital de punto personalizado';
+
+  @override
+  String get catalogTitleOrbitTrapPointOrigin =>
+      'Trampa orbital de punto de origen';
+
+  @override
+  String get catalogTitleOrbitTrapRealAxisLine => 'Trampa orbital de eje real';
+
+  @override
+  String get catalogTitleOrbitTrapRing => 'Trampa orbital de anillo';
+
+  @override
+  String get catalogTitleOrbitTrapRoseCurve =>
+      'Trampa orbital de curva de rosa';
+
+  @override
+  String get catalogTitleOrbitTrapSpiral => 'Trampa orbital de espiral';
+
+  @override
+  String get catalogTitleOrbitTrapSquare => 'Trampa orbital de cuadrado';
+
+  @override
+  String get catalogTitleOrbitTrapSquareLattice =>
+      'Trampa orbital de retícula cuadrada';
+
+  @override
+  String get catalogTitleOrbitTrapTextA => 'Trampa orbital de texto A';
+
+  @override
+  String get catalogTitleOrbitTrapTextM => 'Trampa orbital de texto M';
+
+  @override
+  String get catalogTitleOstrowskiSquaredOrder16 =>
+      'Ostrowski al cuadrado (orden 16)';
+
+  @override
+  String get catalogTitlePAdicMandelbrotAnnuli =>
+      'Anillos p-ádicos de Mandelbrot';
+
+  @override
+  String get catalogTitlePaperfoldingCurveAtlas =>
+      'Atlas de curvas de plegado de papel';
+
+  @override
+  String get catalogTitlePappusChain => 'Cadena de Papo';
+
+  @override
+  String get catalogTitleParabolicPetalLeauFatouJulia =>
+      'Julia de pétalo parabólico (Leau-Fatou)';
+
+  @override
+  String get catalogTitlePascalUlamNumberFractals =>
+      'Fractales numéricos de Pascal y Ulam';
+
+  @override
+  String get catalogTitlePeanoCurve => 'Curva de Peano';
+
+  @override
+  String get catalogTitlePedestrianLifeB38S23 => 'Vida peatonal B38/S23';
+
+  @override
+  String get catalogTitlePenroseTilingP3 => 'Teselado de Penrose (P3)';
+
+  @override
+  String get catalogTitlePentaflake => 'Pentacopo';
+
+  @override
+  String get catalogTitlePercolationCluster => 'Cúmulo de percolación';
+
+  @override
+  String get catalogTitlePeriod3Julia => 'Julia de período 3';
+
+  @override
+  String get catalogTitlePeriod4Julia => 'Julia de período 4';
+
+  @override
+  String get catalogTitlePeriod5Julia => 'Julia de período 5';
+
+  @override
+  String get catalogTitlePeriod6Julia => 'Julia de período 6';
+
+  @override
+  String get catalogTitlePeriod7Julia => 'Julia de período 7';
+
+  @override
+  String get catalogTitlePeriod8Julia => 'Julia de período 8';
+
+  @override
+  String get catalogTitlePeriod9Julia => 'Julia de período 9';
+
+  @override
+  String get catalogTitlePerpBSCubicJulia =>
+      'Julia de barco ardiente cúbico perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularBS4 => 'Barco ardiente perpendicular⁴';
+
+  @override
+  String get catalogTitlePerpendicularBS5 => 'Barco ardiente perpendicular⁵';
+
+  @override
+  String get catalogTitlePerpendicularBSCubic =>
+      'Barco ardiente cúbico perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularBSJulia =>
+      'Julia de barco ardiente perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularBuffalo => 'Buffalo perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularBurningShip =>
+      'Barco ardiente perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularCeltic => 'Celtic perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularCelticCubic =>
+      'Celtic cúbico perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularJulia => 'Julia perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularMandelbrot => 'Mandelbrot perpendicular';
+
+  @override
+  String get catalogTitlePerpendicularShipJulia =>
+      'Julia de barco perpendicular';
+
+  @override
+  String get catalogTitlePeterDeJongAttractor => 'Atractor de Peter de Jong';
+
+  @override
+  String get catalogTitlePhasePortrait => 'Retrato de fase';
+
+  @override
+  String get catalogTitlePhoenixD2 => 'Fénix d=2';
+
+  @override
+  String get catalogTitlePhoenixD3 => 'Fénix d=3';
+
+  @override
+  String get catalogTitlePhoenixD4 => 'Fénix d=4';
+
+  @override
+  String get catalogTitlePhoenixJulia => 'Julia de Fénix';
+
+  @override
+  String get catalogTitlePickoverBiomorph => 'Biomorfo de Pickover';
+
+  @override
+  String get catalogTitlePinwheelTiling => 'Teselado de molinetes';
+
+  @override
+  String get catalogTitlePlowWorldB378S012345678 =>
+      'Mundo arado B378/S012345678';
+
+  @override
+  String get catalogTitlePoincareDiskTiling => 'Teselado del disco de Poincaré';
+
+  @override
+  String get catalogTitlePolaSierpinskiHybrid => 'Híbrido Pola-Sierpiński';
+
+  @override
+  String get catalogTitlePolarCowlick => 'Remolino polar';
+
+  @override
+  String get catalogTitlePolygonWhirlPentagon =>
+      'Torbellino poligonal (pentágono)';
+
+  @override
+  String get catalogTitlePolygonWhirlSquare =>
+      'Torbellino poligonal (cuadrado)';
+
+  @override
+  String get catalogTitlePolylogarithmJuliaField =>
+      'Campo de Julia de polilogaritmo';
+
+  @override
+  String get catalogTitlePopcornFractal => 'Fractal Popcorn';
+
+  @override
+  String get catalogTitlePowerSumFractal => 'Fractal de suma de potencias';
+
+  @override
+  String get catalogTitlePrison => 'Prisión';
+
+  @override
+  String get catalogTitleProuhetTernaryQuilt => 'Colcha ternaria de Prouhet';
+
+  @override
+  String get catalogTitlePseudoKleinian => 'Seudokleiniano';
+
+  @override
+  String get catalogTitlePseudoLifeB357S238 => 'Seudovida B357/S238';
+
+  @override
+  String get catalogTitlePuzzleBall => 'Esfera rompecabezas';
+
+  @override
+  String get catalogTitlePythagorasCubeTree => 'Árbol de cubos de Pitágoras';
+
+  @override
+  String get catalogTitlePythagoreanTree => 'Árbol de Pitágoras';
+
+  @override
+  String get catalogTitleQExponentialJuliaField =>
+      'Campo de Julia de exponencial q';
+
+  @override
+  String get catalogTitleQiChaoticSystem => 'Sistema caótico de Qi';
+
+  @override
+  String get catalogTitleQiChenAttractor => 'Atractor de Qi-Chen';
+
+  @override
+  String get catalogTitleQuadraticKochIsland => 'Isla cuadrática de Koch';
+
+  @override
+  String get catalogTitleQuasicrystalInterference =>
+      'Interferencia de cuasicristales';
+
+  @override
+  String get catalogTitleQuaternionJulia2DSlice =>
+      'Julia de cuaterniones (corte 2D)';
+
+  @override
+  String get catalogTitleQuaternionJulia3D => 'Julia de cuaterniones 3D';
+
+  @override
+  String get catalogTitleQuaternionMandelbrot3D =>
+      'Mandelbrot de cuaterniones 3D';
+
+  @override
+  String get catalogTitleRabinovichFabrikantAttractor =>
+      'Atractor de Rabinovich-Fabrikant';
+
+  @override
+  String get catalogTitleRadialCubicMap => 'Mapa cúbico radial';
+
+  @override
+  String get catalogTitleRationalMapFractal => 'Fractal de mapa racional';
+
+  @override
+  String get catalogTitleRationalMapZ3C => 'Mapa racional z^-3 + c';
+
+  @override
+  String get catalogTitleRationalMapZ4C => 'Mapa racional z^-4 + c';
+
+  @override
+  String get catalogTitleRationalMapZ5C => 'Mapa racional z^-5 + c';
+
+  @override
+  String get catalogTitleRationalPhyllotaxisSpokes =>
+      'Radios de filotaxis racional';
+
+  @override
+  String get catalogTitleRauzyFractal => 'Fractal de Rauzy';
+
+  @override
+  String get catalogTitleRayleighBenardAttractor =>
+      'Atractor de Rayleigh-Bénard';
+
+  @override
+  String get catalogTitleRecursiveAqueduct => 'Acueducto recursivo';
+
+  @override
+  String get catalogTitleRecursiveArcanaFrames => 'Marcos arcanos recursivos';
+
+  @override
+  String get catalogTitleRecursiveCubeFrame => 'Armazón de cubo recursivo';
+
+  @override
+  String get catalogTitleRecursiveOctagramField =>
+      'Campo recursivo de octagramas';
+
+  @override
+  String get catalogTitleRecursivePagoda => 'Pagoda recursiva';
+
+  @override
+  String get catalogTitleRecursiveRingCircles =>
+      'Círculos en anillos recursivos';
+
+  @override
+  String get catalogTitleRecursiveStarRosette =>
+      'Roseta de estrellas recursivas';
+
+  @override
+  String get catalogTitleRelativisticBlackHoleLensing =>
+      'Efecto de lente relativista de un agujero negro';
+
+  @override
+  String get catalogTitleRepTileExplorer =>
+      'Explorador de teselas autorreplicantes';
+
+  @override
+  String get catalogTitleReplicator4B1357S03567 => 'Replicador 4 B1357/S03567';
+
+  @override
+  String get catalogTitleReplicatorB1357S1357 => 'Replicador B1357/S1357';
+
+  @override
+  String get catalogTitleReplicatorCA => 'Autómata replicador';
+
+  @override
+  String get catalogTitleRidgedFractalMountains =>
+      'Montañas fractales con crestas';
+
+  @override
+  String get catalogTitleRiemannZetaFractal => 'Fractal de la zeta de Riemann';
+
+  @override
+  String get catalogTitleRiemannZetaNewtonBasins =>
+      'Cuencas de Newton de la zeta de Riemann';
+
+  @override
+  String get catalogTitleRikitakeDynamo => 'Dinamo de Rikitake';
+
+  @override
+  String get catalogTitleRingOfRings => 'Anillo de anillos';
+
+  @override
+  String get catalogTitleRobinsonAttractor => 'Atractor de Robinson';
+
+  @override
+  String get catalogTitleRosslerAttractor => 'Atractor de Rössler';
+
+  @override
+  String get catalogTitleRosslerAttractor2D => 'Atractor de Rossler (2D)';
+
+  @override
+  String get catalogTitleRucklidgeAttractor => 'Atractor de Rucklidge';
+
+  @override
+  String get catalogTitleRule150LinearCA => 'Autómata lineal de regla 150';
+
+  @override
+  String get catalogTitleRule90LinearCA => 'Autómata lineal de regla 90';
+
+  @override
+  String get catalogTitleSakaryaAttractor => 'Atractor de Sakarya';
+
+  @override
+  String get catalogTitleSchottkyLimitSet => 'Conjunto límite de Schottky';
+
+  @override
+  String get catalogTitleSchroderSFractal => 'Fractal de Schröder';
+
+  @override
+  String get catalogTitleScrollWavesAttractor => 'Atractor de ondas espirales';
+
+  @override
+  String get catalogTitleSeahorseValleyJulia =>
+      'Julia del valle de los caballitos de mar';
+
+  @override
+  String get catalogTitleSeashellHorn => 'Cuerno de caracola';
+
+  @override
+  String get catalogTitleSecantCosecantMap => 'Mapa de secante y cosecante';
+
+  @override
+  String get catalogTitleSecantFractal => 'Fractal de secante';
+
+  @override
+  String get catalogTitleSecantJulia => 'Julia de secante';
+
+  @override
+  String get catalogTitleSecantMandelbrot => 'Mandelbrot de secante';
+
+  @override
+  String get catalogTitleSeedsCA => 'Autómata de semillas';
+
+  @override
+  String get catalogTitleSeedsCAB2S => 'Autómata de semillas B2/S';
+
+  @override
+  String get catalogTitleSelfAffineFiniteTypeFractal =>
+      'Fractal autoafín de tipo finito';
+
+  @override
+  String get catalogTitleServiettesB234S => 'Servilletas B234/S';
+
+  @override
+  String get catalogTitleShapeModulusJulia => 'Julia de módulo de forma';
+
+  @override
+  String get catalogTitleSharkFin => 'Aleta de tiburón';
+
+  @override
+  String get catalogTitleShimizuMoriokaAttractor =>
+      'Atractor de Shimizu-Morioka';
+
+  @override
+  String get catalogTitleSiegelDiskJulia => 'Julia de disco de Siegel';
+
+  @override
+  String get catalogTitleSierpinskiArrowhead => 'Punta de flecha de Sierpiński';
+
+  @override
+  String get catalogTitleSierpinskiCarpet => 'Alfombra de Sierpiński';
+
+  @override
+  String get catalogTitleSierpinskiCurveJulia => 'Julia de curva de Sierpiński';
+
+  @override
+  String get catalogTitleSierpinskiJuliaRational =>
+      'Julia racional de Sierpiński';
+
+  @override
+  String get catalogTitleSierpinskiOctahedron3D => 'Octaedro de Sierpiński 3D';
+
+  @override
+  String get catalogTitleSierpinskiPentagon => 'Pentágono de Sierpiński';
+
+  @override
+  String get catalogTitleSierpinskiTetrahedron2DProjection =>
+      'Tetraedro de Sierpiński (proyección 2D)';
+
+  @override
+  String get catalogTitleSierpinskiTriangle => 'Triángulo de Sierpiński';
+
+  @override
+  String get catalogTitleSineJulia => 'Julia de seno';
+
+  @override
+  String get catalogTitleSineMandelbrot => 'Mandelbrot de seno';
+
+  @override
+  String get catalogTitleSineMapLyapunov => 'Lyapunov del mapa seno';
+
+  @override
+  String get catalogTitleSingularity => 'Singularidad';
+
+  @override
+  String get catalogTitleSinhFractal => 'Fractal de seno hiperbólico';
+
+  @override
+  String get catalogTitleSinhJulia => 'Julia de sinh';
+
+  @override
+  String get catalogTitleSinhMandelbrot => 'Mandelbrot de sinh';
+
+  @override
+  String get catalogTitleSlowBlobB367S23478 => 'Masa lenta B367/S23478';
+
+  @override
+  String get catalogTitleSlowStainsB36S378 => 'Manchas lentas B36/S378';
+
+  @override
+  String get catalogTitleSnowCrystal => 'Cristal de nieve';
+
+  @override
+  String get catalogTitleSnowflakesB1S12345678 => 'Copos de nieve B1/S12345678';
+
+  @override
+  String get catalogTitleSpaceFractal => 'Fractal espacial';
+
+  @override
+  String get catalogTitleSparseDustJulia => 'Julia de polvo disperso';
+
+  @override
+  String get catalogTitleSphereflake => 'Copo de esferas';
+
+  @override
+  String get catalogTitleSphericalChaosGame => 'Juego del caos esférico';
+
+  @override
+  String get catalogTitleSphinxTiling => 'Teselado de esfinges';
+
+  @override
+  String get catalogTitleSpiderFractal => 'Fractal de araña';
+
+  @override
+  String get catalogTitleSpiderJulia => 'Julia de araña';
+
+  @override
+  String get catalogTitleSpiralJulia => 'Julia espiral';
+
+  @override
+  String get catalogTitleSplitComplexFractal =>
+      'Fractal de complejos hiperbólicos';
+
+  @override
+  String get catalogTitleSpringJulia => 'Julia de resorte';
+
+  @override
+  String get catalogTitleSprottCaseA => 'Caso A de Sprott';
+
+  @override
+  String get catalogTitleSprottCaseB => 'Caso B de Sprott';
+
+  @override
+  String get catalogTitleSprottCaseC => 'Caso C de Sprott';
+
+  @override
+  String get catalogTitleSprottCaseD => 'Caso D de Sprott';
+
+  @override
+  String get catalogTitleSprottCaseE => 'Caso E de Sprott';
+
+  @override
+  String get catalogTitleSprottCaseF => 'Caso F de Sprott';
+
+  @override
+  String get catalogTitleStableSquareTuringModel =>
+      'Modelo de Turing de cuadrados estables';
+
+  @override
+  String get catalogTitleStainsB3678S235678 => 'Manchas B3678/S235678';
+
+  @override
+  String get catalogTitleStandardMapChirikov => 'Mapa estándar (Chirikov)';
+
+  @override
+  String get catalogTitleStandardMapChirikovK097 =>
+      'Mapa estándar (Chirikov K=0.97)';
+
+  @override
+  String get catalogTitleStandardMapK20 => 'Mapa estándar K=2.0';
+
+  @override
+  String get catalogTitleStandardMapK60 => 'Mapa estándar K=6.0';
+
+  @override
+  String get catalogTitleStarJulia => 'Julia de estrella';
+
+  @override
+  String get catalogTitleSteffensenOrder8 => 'Steffensen de orden 8';
+
+  @override
+  String get catalogTitleSteinerChain => 'Cadena de Steiner';
+
+  @override
+  String get catalogTitleStrangeNonchaoticAttractor =>
+      'Atractor extraño no caótico';
+
+  @override
+  String get catalogTitleSubstitutionDiffractionField =>
+      'Campo de difracción por sustitución';
+
+  @override
+  String get catalogTitleSuperexponential => 'Superexponencial';
+
+  @override
+  String get catalogTitleSuperformulaBloom => 'Floración de la superfórmula';
+
+  @override
+  String get catalogTitleSuperfractalMorphRandomIFS =>
+      'Transformación superfractal (IFS aleatorio)';
+
+  @override
+  String get catalogTitleSvenssonArc => 'Arco de Svensson';
+
+  @override
+  String get catalogTitleSvenssonAttractor => 'Atractor de Svensson';
+
+  @override
+  String get catalogTitleSvenssonBay => 'Bahía de Svensson';
+
+  @override
+  String get catalogTitleSvenssonBloom => 'Floración de Svensson';
+
+  @override
+  String get catalogTitleSvenssonClassic => 'Clásico de Svensson';
+
+  @override
+  String get catalogTitleSvenssonCoral => 'Coral de Svensson';
+
+  @override
+  String get catalogTitleSvenssonCyclone => 'Ciclón de Svensson';
+
+  @override
+  String get catalogTitleSvenssonDisk => 'Disco de Svensson';
+
+  @override
+  String get catalogTitleSvenssonEye => 'Ojo de Svensson';
+
+  @override
+  String get catalogTitleSvenssonFan => 'Abanico de Svensson';
+
+  @override
+  String get catalogTitleSvenssonHalo => 'Halo de Svensson';
+
+  @override
+  String get catalogTitleSvenssonIris => 'Iris de Svensson';
+
+  @override
+  String get catalogTitleSvenssonLace => 'Encaje de Svensson';
+
+  @override
+  String get catalogTitleSvenssonMandala => 'Mandala de Svensson';
+
+  @override
+  String get catalogTitleSvenssonMist => 'Neblina de Svensson';
+
+  @override
+  String get catalogTitleSvenssonNet => 'Red de Svensson';
+
+  @override
+  String get catalogTitleSvenssonPetals => 'Pétalos de Svensson';
+
+  @override
+  String get catalogTitleSvenssonStorm => 'Tormenta de Svensson';
+
+  @override
+  String get catalogTitleSvenssonTornado => 'Tornado de Svensson';
+
+  @override
+  String get catalogTitleSvenssonTwist => 'Torsión de Svensson';
+
+  @override
+  String get catalogTitleSvenssonWave => 'Ola de Svensson';
+
+  @override
+  String get catalogTitleSwirlJulia => 'Julia de remolino';
+
+  @override
+  String get catalogTitleSymmetricIcon => 'Icono simétrico';
+
+  @override
+  String get catalogTitleTORTOISEToroidalFractal => 'Fractal toroidal TORTOISE';
+
+  @override
+  String get catalogTitleTSUCSAttractor => 'Atractor de TSUCS';
+
+  @override
+  String get catalogTitleTSquareFractal => 'Fractal del cuadrado T';
+
+  @override
+  String get catalogTitleTakagiBlancmangeDevilStaircase =>
+      'Takagi, Blancmange y escalera del diablo';
+
+  @override
+  String get catalogTitleTalisFractal => 'Fractal de Talis';
+
+  @override
+  String get catalogTitleTamariAttractor => 'Atractor de Tamari';
+
+  @override
+  String get catalogTitleTangentFractal => 'Fractal de tangente';
+
+  @override
+  String get catalogTitleTangentJulia => 'Julia de tangente';
+
+  @override
+  String get catalogTitleTangentMandelbrot => 'Mandelbrot de tangente';
+
+  @override
+  String get catalogTitleTanhJulia => 'Julia de tanh';
+
+  @override
+  String get catalogTitleTanhMandelbrot => 'Mandelbrot de tanh';
+
+  @override
+  String get catalogTitleTaylorSeriesFractal => 'Fractal de la serie de Taylor';
+
+  @override
+  String get catalogTitleTempestAuroraTides => 'Mareas de aurora tempestuosa';
+
+  @override
+  String get catalogTitleTentMap => 'Mapa tienda';
+
+  @override
+  String get catalogTitleTerdragon => 'Terdragón';
+
+  @override
+  String get catalogTitleTernaryCayleyLumen => 'Luz ternaria de Cayley';
+
+  @override
+  String get catalogTitleTessarineJulia => 'Julia de tesarinas';
+
+  @override
+  String get catalogTitleTetrahedralOrbitLantern =>
+      'Farol de órbitas tetraédricas';
+
+  @override
+  String get catalogTitleTetrationFractal => 'Fractal de tetración';
+
+  @override
+  String get catalogTitleTgladSFormula => 'Fórmula de Tglad';
+
+  @override
+  String get catalogTitleTheHatMonotile => 'Monotesela del sombrero';
+
+  @override
+  String get catalogTitleTheSpectreMonotile => 'Monotesela del espectro';
+
+  @override
+  String get catalogTitleThistleJulia => 'Julia de cardo';
+
+  @override
+  String get catalogTitleThomaePopcornFunction => 'Función de Thomae';
+
+  @override
+  String get catalogTitleThomasAttractor => 'Atractor de Thomas';
+
+  @override
+  String get catalogTitleThueMorseQuilt => 'Colcha de Thue-Morse';
+
+  @override
+  String get catalogTitleTimeModulatedMandelbulb =>
+      'Mandelbulb con modulación temporal';
+
+  @override
+  String get catalogTitleTinkerbellClassic => 'Clásico de Tinkerbell';
+
+  @override
+  String get catalogTitleTinkerbellDistorted => 'Distorsión de Tinkerbell';
+
+  @override
+  String get catalogTitleTinkerbellMap => 'Mapa de Tinkerbell';
+
+  @override
+  String get catalogTitleTinkerbellRing => 'Anillo de Tinkerbell';
+
+  @override
+  String get catalogTitleTinkerbellWing => 'Ala de Tinkerbell';
+
+  @override
+  String get catalogTitleTranscendentalSin => 'Seno trascendente';
+
+  @override
+  String get catalogTitleTricornCubic => 'Tricorn cúbico';
+
+  @override
+  String get catalogTitleTricornCubicJulia => 'Julia de Tricorn cúbico';
+
+  @override
+  String get catalogTitleTricornLogPolarTessellation =>
+      'Teselado logopolar de Tricorn';
+
+  @override
+  String get catalogTitleTruchetFractalMosaic => 'Mosaico fractal de Truchet';
+
+  @override
+  String get catalogTitleTurmite => 'Turmita';
+
+  @override
+  String get catalogTitleTwinDragon => 'Dragón gemelo';
+
+  @override
+  String get catalogTitleTwinSpiralJulia => 'Julia de espiral doble';
+
+  @override
+  String get catalogTitleTwistedRingCircles => 'Círculos en anillos retorcidos';
+
+  @override
+  String get catalogTitleUlamWarburtonToothpickAutomata =>
+      'Autómatas de Ulam-Warburton y palillos';
+
+  @override
+  String get catalogTitleUndefinedFractal => 'Fractal indefinido';
+
+  @override
+  String get catalogTitleVase => 'Jarrón';
+
+  @override
+  String get catalogTitleVicsekFractal => 'Fractal de Vicsek';
+
+  @override
+  String get catalogTitleVirialFractal => 'Fractal virial';
+
+  @override
+  String get catalogTitleVogelPhyllotaxis => 'Filotaxis de Vogel';
+
+  @override
+  String get catalogTitleVoronoiFractalCrackle =>
+      'Craquelado fractal de Voronói';
+
+  @override
+  String get catalogTitleWadaRiddledBasinVisualizer =>
+      'Visualizador de cuencas de Wada y cuencas perforadas';
+
+  @override
+  String get catalogTitleWalledCitiesB45678S2345 =>
+      'Ciudades amuralladas B45678/S2345';
+
+  @override
+  String get catalogTitleWangSunAttractor => 'Atractor de Wang-Sun';
+
+  @override
+  String get catalogTitleWangSunCangAttractor => 'Atractor de Wang-Sun-Cang';
+
+  @override
+  String get catalogTitleWashedAway => 'Arrastrado por el agua';
+
+  @override
+  String get catalogTitleWeierstrassElliptic => 'Elíptica de Weierstrass';
+
+  @override
+  String get catalogTitleWeierstrassFunction => 'Función de Weierstrass';
+
+  @override
+  String get catalogTitleWeierstrassFunctionA03B7 =>
+      'Función de Weierstrass (a=0.3, b=7)';
+
+  @override
+  String get catalogTitleWeierstrassRoots => 'Raíces de Weierstrass';
+
+  @override
+  String get catalogTitleWildKnotPearlLimitSet =>
+      'Conjunto límite de perlas de nudo salvaje';
+
+  @override
+  String get catalogTitleWolframRule30 => 'Regla 30 de Wolfram';
+
+  @override
+  String get catalogTitleXORMunchingSquares => 'Cuadrados devoradores XOR';
+
+  @override
+  String get catalogTitleYuWangAttractor => 'Atractor de Yu-Wang';
+
+  @override
+  String get catalogTitleZOrderCurveMorton => 'Curva de orden Z (Morton)';
+
+  @override
+  String get catalogTitleZaslavskiiMap => 'Mapa de Zaslavskii';
+
+  @override
+  String get catalogTitleZaslavskyMap => 'Mapa de Zaslavsky';
+
+  @override
+  String get catalogTitleZhouChenAttractor => 'Atractor de Zhou-Chen';
+
+  @override
+  String get catalogTitleZigZagJulia => 'Julia en zigzag';
+
+  @override
+  String get catalogTitleZonePlateMoire => 'Muaré de placa de zonas';
+
+  @override
   String get tabExplore => 'Explorar';
 
   @override
@@ -975,10 +5387,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get paramFractalType => 'Tipo de fractal';
 
   @override
-  String get paramJuliaCReal => 'Julia C (real)';
+  String get paramJuliaCReal => 'Parte real de C de Julia';
 
   @override
-  String get paramJuliaCImag => 'Julia C (imag.)';
+  String get paramJuliaCImag => 'Parte imaginaria de C de Julia';
 
   @override
   String get paramPhoenixCReal => 'Fénix C (Real)';

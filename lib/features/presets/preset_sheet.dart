@@ -221,7 +221,7 @@ class _PresetSheetState extends State<PresetSheet> {
                 index: entry.key,
                 itemDelay: const Duration(milliseconds: 40),
                 child: _PresetChip(
-                  label: presetDisplayName(entry.value, l10n),
+                  label: entry.value.displayName(l10n),
                   icon: Icons.auto_awesome_rounded,
                   isBuiltIn: true,
                   onTap: () {
@@ -498,21 +498,6 @@ class _PresetSheetState extends State<PresetSheet> {
       }
     }
   }
-}
-
-/// Keep user names verbatim, even when they match a built-in label.
-String presetDisplayName(FractalPreset preset, AppLocalizations l10n) {
-  if (!preset.isBuiltIn) return preset.name;
-  if (preset.id == 'feedback_loop-tunnel') return l10n.feedbackTunnel;
-  if (preset.id == 'feedback_loop-bloom') return l10n.feedbackBloom;
-  return switch (preset.name) {
-    'Default' => l10n.presetDefault,
-    'Classic' => l10n.presetClassic,
-    'Soft Glow' => l10n.presetSoftGlow,
-    'Psychedelic' => l10n.presetPsychedelic,
-    'Deep Bloom' => l10n.presetDeepBloom,
-    _ => preset.name,
-  };
 }
 
 /// Keyboard apply stays local so nested rename/delete retain their own actions.

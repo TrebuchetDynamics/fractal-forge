@@ -13,8 +13,6 @@ import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
-import 'package:flutter_fractals/features/presets/preset_sheet.dart'
-    show presetDisplayName;
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
@@ -23,7 +21,7 @@ import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 String batchExportStatus(BatchExportStatus status, AppLocalizations l10n) =>
     switch (status) {
       BatchExportingItem() => l10n.batchExportItem(
-          status.index, status.total, presetDisplayName(status.preset, l10n)),
+          status.index, status.total, status.preset.displayName(l10n)),
       BatchBuildingSheet() => l10n.batchBuildingSheet,
       BatchExportCompletion(wasCancelled: false) => l10n.batchExportDone,
       BatchExportCompletion(plannedItems: 0) => l10n.batchExportCancelled,
@@ -384,7 +382,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                 itemBuilder: (context, index) {
                                   final item = _items[index];
                                   return _ExportThumbTile(
-                                    name: presetDisplayName(item.preset, l10n),
+                                    name: item.preset.displayName(l10n),
                                     file: item.file,
                                   );
                                 },

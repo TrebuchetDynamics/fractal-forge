@@ -116,6 +116,8412 @@ abstract class AppLocalizations {
   /// **'Fractal Forge'**
   String get appTitle;
 
+  /// No description provided for @catalogOption3Fold.
+  ///
+  /// In en, this message translates to:
+  /// **'3-fold'**
+  String get catalogOption3Fold;
+
+  /// No description provided for @catalogOption6Fold.
+  ///
+  /// In en, this message translates to:
+  /// **'6-fold'**
+  String get catalogOption6Fold;
+
+  /// No description provided for @catalogOptionBilateral.
+  ///
+  /// In en, this message translates to:
+  /// **'Bilateral'**
+  String get catalogOptionBilateral;
+
+  /// No description provided for @catalogOptionBlueYellowOpponent.
+  ///
+  /// In en, this message translates to:
+  /// **'Blue Yellow Opponent'**
+  String get catalogOptionBlueYellowOpponent;
+
+  /// No description provided for @catalogOptionClassicBubbles.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Bubbles'**
+  String get catalogOptionClassicBubbles;
+
+  /// No description provided for @catalogOptionCrystalline.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystalline'**
+  String get catalogOptionCrystalline;
+
+  /// No description provided for @catalogOptionCube.
+  ///
+  /// In en, this message translates to:
+  /// **'Cube'**
+  String get catalogOptionCube;
+
+  /// No description provided for @catalogOptionCubicVoids.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic Voids'**
+  String get catalogOptionCubicVoids;
+
+  /// No description provided for @catalogOptionCubicZZz.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic z(zz)'**
+  String get catalogOptionCubicZZz;
+
+  /// No description provided for @catalogOptionCubicZzZ.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic (zz)z'**
+  String get catalogOptionCubicZzZ;
+
+  /// No description provided for @catalogOptionCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Custom'**
+  String get catalogOptionCustom;
+
+  /// No description provided for @catalogOptionDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Density'**
+  String get catalogOptionDensity;
+
+  /// No description provided for @catalogOptionHighContrastMono.
+  ///
+  /// In en, this message translates to:
+  /// **'High Contrast Mono'**
+  String get catalogOptionHighContrastMono;
+
+  /// No description provided for @catalogOptionHorseshoe.
+  ///
+  /// In en, this message translates to:
+  /// **'Horseshoe'**
+  String get catalogOptionHorseshoe;
+
+  /// No description provided for @catalogOptionHydrogenBlue.
+  ///
+  /// In en, this message translates to:
+  /// **'Hydrogen blue'**
+  String get catalogOptionHydrogenBlue;
+
+  /// No description provided for @catalogOptionLinear.
+  ///
+  /// In en, this message translates to:
+  /// **'Linear'**
+  String get catalogOptionLinear;
+
+  /// No description provided for @catalogOptionMagmaCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Magma Core'**
+  String get catalogOptionMagmaCore;
+
+  /// No description provided for @catalogOptionNone.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get catalogOptionNone;
+
+  /// No description provided for @catalogOptionOctahedron.
+  ///
+  /// In en, this message translates to:
+  /// **'Octahedron'**
+  String get catalogOptionOctahedron;
+
+  /// No description provided for @catalogOptionOrganic.
+  ///
+  /// In en, this message translates to:
+  /// **'Organic'**
+  String get catalogOptionOrganic;
+
+  /// No description provided for @catalogOptionPearlDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl Drift'**
+  String get catalogOptionPearlDrift;
+
+  /// No description provided for @catalogOptionQuadratic.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratic'**
+  String get catalogOptionQuadratic;
+
+  /// No description provided for @catalogOptionQuadraticJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratic Julia'**
+  String get catalogOptionQuadraticJulia;
+
+  /// No description provided for @catalogOptionSinusoidal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sinusoidal'**
+  String get catalogOptionSinusoidal;
+
+  /// No description provided for @catalogOptionSpectral.
+  ///
+  /// In en, this message translates to:
+  /// **'Spectral'**
+  String get catalogOptionSpectral;
+
+  /// No description provided for @catalogOptionSphere.
+  ///
+  /// In en, this message translates to:
+  /// **'Sphere'**
+  String get catalogOptionSphere;
+
+  /// No description provided for @catalogOptionSpherical.
+  ///
+  /// In en, this message translates to:
+  /// **'Spherical'**
+  String get catalogOptionSpherical;
+
+  /// No description provided for @catalogOptionSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiral'**
+  String get catalogOptionSpiral;
+
+  /// No description provided for @catalogOptionSwirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl'**
+  String get catalogOptionSwirl;
+
+  /// No description provided for @catalogOptionTetrahedral.
+  ///
+  /// In en, this message translates to:
+  /// **'Tetrahedral'**
+  String get catalogOptionTetrahedral;
+
+  /// No description provided for @catalogOptionTorus.
+  ///
+  /// In en, this message translates to:
+  /// **'Torus'**
+  String get catalogOptionTorus;
+
+  /// No description provided for @catalogOptionViridisDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Viridis Depth'**
+  String get catalogOptionViridisDepth;
+
+  /// No description provided for @catalogOptionWarmCoolRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Warm Cool Relief'**
+  String get catalogOptionWarmCoolRelief;
+
+  /// No description provided for @catalogParamAImag.
+  ///
+  /// In en, this message translates to:
+  /// **'a (imag)'**
+  String get catalogParamAImag;
+
+  /// No description provided for @catalogParamAReal.
+  ///
+  /// In en, this message translates to:
+  /// **'a (real)'**
+  String get catalogParamAReal;
+
+  /// No description provided for @catalogParamAdvection.
+  ///
+  /// In en, this message translates to:
+  /// **'Advection'**
+  String get catalogParamAdvection;
+
+  /// No description provided for @catalogParamAffineScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Affine Scale'**
+  String get catalogParamAffineScale;
+
+  /// No description provided for @catalogParamAffineWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Affine Weight'**
+  String get catalogParamAffineWeight;
+
+  /// No description provided for @catalogParamAlpha.
+  ///
+  /// In en, this message translates to:
+  /// **'Alpha'**
+  String get catalogParamAlpha;
+
+  /// No description provided for @catalogParamAlphaWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Alpha Weight'**
+  String get catalogParamAlphaWeight;
+
+  /// No description provided for @catalogParamAngularRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Angular Repeats'**
+  String get catalogParamAngularRepeats;
+
+  /// No description provided for @catalogParamArchesPerSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Arches per Span'**
+  String get catalogParamArchesPerSpan;
+
+  /// No description provided for @catalogParamAutomatonMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Automaton Mode'**
+  String get catalogParamAutomatonMode;
+
+  /// No description provided for @catalogParamBImag.
+  ///
+  /// In en, this message translates to:
+  /// **'b (imag)'**
+  String get catalogParamBImag;
+
+  /// No description provided for @catalogParamBReal.
+  ///
+  /// In en, this message translates to:
+  /// **'b (real)'**
+  String get catalogParamBReal;
+
+  /// No description provided for @catalogParamBarThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Bar Thickness'**
+  String get catalogParamBarThickness;
+
+  /// No description provided for @catalogParamBaseFrequency.
+  ///
+  /// In en, this message translates to:
+  /// **'Base Frequency'**
+  String get catalogParamBaseFrequency;
+
+  /// Number of basins of attraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Basin Count'**
+  String get catalogParamBasinCount;
+
+  /// No description provided for @catalogParamBetaWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Beta Weight'**
+  String get catalogParamBetaWeight;
+
+  /// Cellular automata bit mask for the neighbour counts that create a cell.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth mask'**
+  String get catalogParamBirthMask;
+
+  /// Angle between recursive branches.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch Angle'**
+  String get catalogParamBranchAngle;
+
+  /// No description provided for @catalogParamBranchDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch Density'**
+  String get catalogParamBranchDensity;
+
+  /// No description provided for @catalogParamBranchPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch Point'**
+  String get catalogParamBranchPoint;
+
+  /// No description provided for @catalogParamBranchRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch Ratio'**
+  String get catalogParamBranchRatio;
+
+  /// No description provided for @catalogParamBranchScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch Scale'**
+  String get catalogParamBranchScale;
+
+  /// No description provided for @catalogParamBranchSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch Spread'**
+  String get catalogParamBranchSpread;
+
+  /// No description provided for @catalogParamBulbPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulb Power'**
+  String get catalogParamBulbPower;
+
+  /// No description provided for @catalogParamC2Imag.
+  ///
+  /// In en, this message translates to:
+  /// **'C2 imag'**
+  String get catalogParamC2Imag;
+
+  /// No description provided for @catalogParamC2Real.
+  ///
+  /// In en, this message translates to:
+  /// **'C2 real'**
+  String get catalogParamC2Real;
+
+  /// No description provided for @catalogParamCImag.
+  ///
+  /// In en, this message translates to:
+  /// **'C Imag'**
+  String get catalogParamCImag;
+
+  /// No description provided for @catalogParamCImagLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'C imag'**
+  String get catalogParamCImagLabel;
+
+  /// No description provided for @catalogParamCReal.
+  ///
+  /// In en, this message translates to:
+  /// **'C Real'**
+  String get catalogParamCReal;
+
+  /// No description provided for @catalogParamCRealLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'C real'**
+  String get catalogParamCRealLabel;
+
+  /// No description provided for @catalogParamCanopySpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Canopy Spread'**
+  String get catalogParamCanopySpread;
+
+  /// No description provided for @catalogParamCellJitter.
+  ///
+  /// In en, this message translates to:
+  /// **'Cell Jitter'**
+  String get catalogParamCellJitter;
+
+  /// No description provided for @catalogParamCellScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Cell Scale'**
+  String get catalogParamCellScale;
+
+  /// No description provided for @catalogParamCellsPerUnit.
+  ///
+  /// In en, this message translates to:
+  /// **'Cells per Unit'**
+  String get catalogParamCellsPerUnit;
+
+  /// No description provided for @catalogParamChamberGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Chamber Growth'**
+  String get catalogParamChamberGrowth;
+
+  /// No description provided for @catalogParamChildDivisor.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Divisor'**
+  String get catalogParamChildDivisor;
+
+  /// No description provided for @catalogParamChildRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Ratio'**
+  String get catalogParamChildRatio;
+
+  /// No description provided for @catalogParamChildScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Child Scale'**
+  String get catalogParamChildScale;
+
+  /// No description provided for @catalogParamChirpPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Chirp Period'**
+  String get catalogParamChirpPeriod;
+
+  /// No description provided for @catalogParamCircleRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle Radius'**
+  String get catalogParamCircleRadius;
+
+  /// No description provided for @catalogParamCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Circles'**
+  String get catalogParamCircles;
+
+  /// No description provided for @catalogParamCoefficientDecay.
+  ///
+  /// In en, this message translates to:
+  /// **'Coefficient Decay'**
+  String get catalogParamCoefficientDecay;
+
+  /// No description provided for @catalogParamColorCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Color count'**
+  String get catalogParamColorCount;
+
+  /// No description provided for @catalogParamColorMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Color Mode'**
+  String get catalogParamColorMode;
+
+  /// No description provided for @catalogParamColorSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Color speed'**
+  String get catalogParamColorSpeed;
+
+  /// No description provided for @catalogParamColourCycle.
+  ///
+  /// In en, this message translates to:
+  /// **'Colour Cycle'**
+  String get catalogParamColourCycle;
+
+  /// No description provided for @catalogParamComplexity.
+  ///
+  /// In en, this message translates to:
+  /// **'Complexity'**
+  String get catalogParamComplexity;
+
+  /// No description provided for @catalogParamConformalWarp.
+  ///
+  /// In en, this message translates to:
+  /// **'Conformal Warp'**
+  String get catalogParamConformalWarp;
+
+  /// No description provided for @catalogParamConstant.
+  ///
+  /// In en, this message translates to:
+  /// **'Constant'**
+  String get catalogParamConstant;
+
+  /// No description provided for @catalogParamConstantImag.
+  ///
+  /// In en, this message translates to:
+  /// **'Constant Imag'**
+  String get catalogParamConstantImag;
+
+  /// No description provided for @catalogParamConstantReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Constant Real'**
+  String get catalogParamConstantReal;
+
+  /// No description provided for @catalogParamControlSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Control Seed'**
+  String get catalogParamControlSeed;
+
+  /// No description provided for @catalogParamCoupling.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupling'**
+  String get catalogParamCoupling;
+
+  /// No description provided for @catalogParamCriticalOrbitMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical Orbit Mode'**
+  String get catalogParamCriticalOrbitMode;
+
+  /// No description provided for @catalogParamCriticalPerturbation.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical Perturbation'**
+  String get catalogParamCriticalPerturbation;
+
+  /// No description provided for @catalogParamCriticalPointIm.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical Point Im'**
+  String get catalogParamCriticalPointIm;
+
+  /// No description provided for @catalogParamCriticalPointRe.
+  ///
+  /// In en, this message translates to:
+  /// **'Critical Point Re'**
+  String get catalogParamCriticalPointRe;
+
+  /// No description provided for @catalogParamCurvature.
+  ///
+  /// In en, this message translates to:
+  /// **'Curvature'**
+  String get catalogParamCurvature;
+
+  /// No description provided for @catalogParamCurveMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Curve Mode'**
+  String get catalogParamCurveMode;
+
+  /// No description provided for @catalogParamCutRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Cut Radius'**
+  String get catalogParamCutRadius;
+
+  /// No description provided for @catalogParamDamping.
+  ///
+  /// In en, this message translates to:
+  /// **'Damping'**
+  String get catalogParamDamping;
+
+  /// No description provided for @catalogParamDeformMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Deform Mode'**
+  String get catalogParamDeformMode;
+
+  /// No description provided for @catalogParamDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Degree'**
+  String get catalogParamDegree;
+
+  /// No description provided for @catalogParamDensityGain.
+  ///
+  /// In en, this message translates to:
+  /// **'Density Gain'**
+  String get catalogParamDensityGain;
+
+  /// No description provided for @catalogParamDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth'**
+  String get catalogParamDepth;
+
+  /// No description provided for @catalogParamDiffractionMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Diffraction Mode'**
+  String get catalogParamDiffractionMode;
+
+  /// No description provided for @catalogParamDiffusionU.
+  ///
+  /// In en, this message translates to:
+  /// **'Diffusion U'**
+  String get catalogParamDiffusionU;
+
+  /// No description provided for @catalogParamDiffusionV.
+  ///
+  /// In en, this message translates to:
+  /// **'Diffusion V'**
+  String get catalogParamDiffusionV;
+
+  /// No description provided for @catalogParamDigitBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Digit Base'**
+  String get catalogParamDigitBase;
+
+  /// No description provided for @catalogParamDiscSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Disc Size'**
+  String get catalogParamDiscSize;
+
+  /// No description provided for @catalogParamDiscView.
+  ///
+  /// In en, this message translates to:
+  /// **'Disc View'**
+  String get catalogParamDiscView;
+
+  /// No description provided for @catalogParamDiskTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Disk Tilt'**
+  String get catalogParamDiskTilt;
+
+  /// No description provided for @catalogParamDispersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispersion'**
+  String get catalogParamDispersion;
+
+  /// No description provided for @catalogParamDivergenceAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Divergence Angle'**
+  String get catalogParamDivergenceAngle;
+
+  /// No description provided for @catalogParamDomainWarp.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain Warp'**
+  String get catalogParamDomainWarp;
+
+  /// No description provided for @catalogParamDrosteScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Droste Scale'**
+  String get catalogParamDrosteScale;
+
+  /// No description provided for @catalogParamDualCoupling.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual Coupling'**
+  String get catalogParamDualCoupling;
+
+  /// No description provided for @catalogParamEchoScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Echo Scale'**
+  String get catalogParamEchoScale;
+
+  /// No description provided for @catalogParamEdgeFraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge Fraction'**
+  String get catalogParamEdgeFraction;
+
+  /// No description provided for @catalogParamEdgeWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Edge Weight'**
+  String get catalogParamEdgeWeight;
+
+  /// No description provided for @catalogParamEpsilon.
+  ///
+  /// In en, this message translates to:
+  /// **'Epsilon'**
+  String get catalogParamEpsilon;
+
+  /// No description provided for @catalogParamEquipotentialBands.
+  ///
+  /// In en, this message translates to:
+  /// **'Equipotential Bands'**
+  String get catalogParamEquipotentialBands;
+
+  /// No description provided for @catalogParamExponentBase.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponent Base'**
+  String get catalogParamExponentBase;
+
+  /// No description provided for @catalogParamExponentN1.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponent n1'**
+  String get catalogParamExponentN1;
+
+  /// No description provided for @catalogParamExponentN2.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponent n2'**
+  String get catalogParamExponentN2;
+
+  /// No description provided for @catalogParamFamilyMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Family Mix'**
+  String get catalogParamFamilyMix;
+
+  /// Rate at which the reaction-diffusion system receives fresh reactant.
+  ///
+  /// In en, this message translates to:
+  /// **'Feed Rate'**
+  String get catalogParamFeedRate;
+
+  /// No description provided for @catalogParamFiberWinding.
+  ///
+  /// In en, this message translates to:
+  /// **'Fiber Winding'**
+  String get catalogParamFiberWinding;
+
+  /// No description provided for @catalogParamFieldMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Field Mode'**
+  String get catalogParamFieldMode;
+
+  /// No description provided for @catalogParamFiligree.
+  ///
+  /// In en, this message translates to:
+  /// **'Filigree'**
+  String get catalogParamFiligree;
+
+  /// No description provided for @catalogParamFlowStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Flow Strength'**
+  String get catalogParamFlowStrength;
+
+  /// No description provided for @catalogParamFoldAxis.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold Axis'**
+  String get catalogParamFoldAxis;
+
+  /// Boundary at which the Mandelbox reflection applies.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold Limit'**
+  String get catalogParamFoldLimit;
+
+  /// No description provided for @catalogParamFoldRotation.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold Rotation'**
+  String get catalogParamFoldRotation;
+
+  /// No description provided for @catalogParamFoldScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold Scale'**
+  String get catalogParamFoldScale;
+
+  /// No description provided for @catalogParamFolding.
+  ///
+  /// In en, this message translates to:
+  /// **'Folding'**
+  String get catalogParamFolding;
+
+  /// No description provided for @catalogParamFoldingVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Folding Variant'**
+  String get catalogParamFoldingVariant;
+
+  /// No description provided for @catalogParamFractalFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Formula'**
+  String get catalogParamFractalFormula;
+
+  /// No description provided for @catalogParamFriction.
+  ///
+  /// In en, this message translates to:
+  /// **'Friction'**
+  String get catalogParamFriction;
+
+  /// No description provided for @catalogParamGammaWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamma Weight'**
+  String get catalogParamGammaWeight;
+
+  /// No description provided for @catalogParamGeneratorCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Generator Count'**
+  String get catalogParamGeneratorCount;
+
+  /// No description provided for @catalogParamGraphThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Graph Thickness'**
+  String get catalogParamGraphThickness;
+
+  /// No description provided for @catalogParamGratingAperture.
+  ///
+  /// In en, this message translates to:
+  /// **'Grating Aperture'**
+  String get catalogParamGratingAperture;
+
+  /// No description provided for @catalogParamGrowthCenter.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth Center'**
+  String get catalogParamGrowthCenter;
+
+  /// No description provided for @catalogParamGrowthSpeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth Speed'**
+  String get catalogParamGrowthSpeed;
+
+  /// No description provided for @catalogParamGrowthWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Growth Width'**
+  String get catalogParamGrowthWidth;
+
+  /// No description provided for @catalogParamHamiltonianEnergy.
+  ///
+  /// In en, this message translates to:
+  /// **'Hamiltonian Energy'**
+  String get catalogParamHamiltonianEnergy;
+
+  /// No description provided for @catalogParamInnerScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner Scale'**
+  String get catalogParamInnerScale;
+
+  /// No description provided for @catalogParamIntegrationStep.
+  ///
+  /// In en, this message translates to:
+  /// **'Integration Step'**
+  String get catalogParamIntegrationStep;
+
+  /// No description provided for @catalogParamIntermittency.
+  ///
+  /// In en, this message translates to:
+  /// **'Intermittency'**
+  String get catalogParamIntermittency;
+
+  /// No description provided for @catalogParamInversionRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Inversion Radius'**
+  String get catalogParamInversionRadius;
+
+  /// No description provided for @catalogParamInvolutionA.
+  ///
+  /// In en, this message translates to:
+  /// **'Involution a'**
+  String get catalogParamInvolutionA;
+
+  /// No description provided for @catalogParamIterationScheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Iteration Scheme'**
+  String get catalogParamIterationScheme;
+
+  /// No description provided for @catalogParamJuliaCIm.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia c Im'**
+  String get catalogParamJuliaCIm;
+
+  /// No description provided for @catalogParamJuliaCImaginary.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia c imaginary'**
+  String get catalogParamJuliaCImaginary;
+
+  /// No description provided for @catalogParamJuliaCRe.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia c Re'**
+  String get catalogParamJuliaCRe;
+
+  /// No description provided for @catalogParamJuliaCReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia c real'**
+  String get catalogParamJuliaCReal;
+
+  /// No description provided for @catalogParamJuliaImag.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia Imag'**
+  String get catalogParamJuliaImag;
+
+  /// No description provided for @catalogParamJuliaMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia Mode'**
+  String get catalogParamJuliaMode;
+
+  /// No description provided for @catalogParamJuliaReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia Real'**
+  String get catalogParamJuliaReal;
+
+  /// No description provided for @catalogParamJumpRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Jump Ratio'**
+  String get catalogParamJumpRatio;
+
+  /// No description provided for @catalogParamJumpiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumpiness'**
+  String get catalogParamJumpiness;
+
+  /// Probability of retaining a subcell, from 0 to 1.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Probability'**
+  String get catalogParamKeepProbability;
+
+  /// No description provided for @catalogParamKernelRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Kernel Radius'**
+  String get catalogParamKernelRadius;
+
+  /// No description provided for @catalogParamKeyframePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Keyframe Phase'**
+  String get catalogParamKeyframePhase;
+
+  /// Removal rate in the reaction-diffusion system.
+  ///
+  /// In en, this message translates to:
+  /// **'Kill Rate'**
+  String get catalogParamKillRate;
+
+  /// No description provided for @catalogParamKnotTurns.
+  ///
+  /// In en, this message translates to:
+  /// **'Knot Turns'**
+  String get catalogParamKnotTurns;
+
+  /// A measure of the distribution of gaps in a fractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Lacunarity'**
+  String get catalogParamLacunarity;
+
+  /// No description provided for @catalogParamLambdaIm.
+  ///
+  /// In en, this message translates to:
+  /// **'Lambda Im'**
+  String get catalogParamLambdaIm;
+
+  /// No description provided for @catalogParamLambdaRe.
+  ///
+  /// In en, this message translates to:
+  /// **'Lambda Re'**
+  String get catalogParamLambdaRe;
+
+  /// No description provided for @catalogParamLatticeDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Lattice Density'**
+  String get catalogParamLatticeDensity;
+
+  /// No description provided for @catalogParamLatticeMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Lattice Mode'**
+  String get catalogParamLatticeMode;
+
+  /// Scale of a regular mathematical lattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Lattice Scale'**
+  String get catalogParamLatticeScale;
+
+  /// No description provided for @catalogParamLensMass.
+  ///
+  /// In en, this message translates to:
+  /// **'Lens Mass'**
+  String get catalogParamLensMass;
+
+  /// No description provided for @catalogParamLineThickness.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Thickness'**
+  String get catalogParamLineThickness;
+
+  /// No description provided for @catalogParamLineWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Line Weight'**
+  String get catalogParamLineWeight;
+
+  /// No description provided for @catalogParamLoxodromicTwist.
+  ///
+  /// In en, this message translates to:
+  /// **'Loxodromic Twist'**
+  String get catalogParamLoxodromicTwist;
+
+  /// No description provided for @catalogParamMapVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Map Variant'**
+  String get catalogParamMapVariant;
+
+  /// Minimum iteration count before escape can be reported.
+  ///
+  /// In en, this message translates to:
+  /// **'Min escape iterations'**
+  String get catalogParamMinEscapeIterations;
+
+  /// No description provided for @catalogParamMirrorFolds.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror Folds'**
+  String get catalogParamMirrorFolds;
+
+  /// No description provided for @catalogParamMobiusP.
+  ///
+  /// In en, this message translates to:
+  /// **'Möbius p'**
+  String get catalogParamMobiusP;
+
+  /// No description provided for @catalogParamMobiusQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Möbius q'**
+  String get catalogParamMobiusQ;
+
+  /// No description provided for @catalogParamMobiusR.
+  ///
+  /// In en, this message translates to:
+  /// **'Möbius r'**
+  String get catalogParamMobiusR;
+
+  /// No description provided for @catalogParamMobiusS.
+  ///
+  /// In en, this message translates to:
+  /// **'Möbius s'**
+  String get catalogParamMobiusS;
+
+  /// No description provided for @catalogParamMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mode'**
+  String get catalogParamMode;
+
+  /// No description provided for @catalogParamModulus.
+  ///
+  /// In en, this message translates to:
+  /// **'Modulus'**
+  String get catalogParamModulus;
+
+  /// No description provided for @catalogParamModulusK.
+  ///
+  /// In en, this message translates to:
+  /// **'Modulus k'**
+  String get catalogParamModulusK;
+
+  /// No description provided for @catalogParamMomentumKickL.
+  ///
+  /// In en, this message translates to:
+  /// **'Momentum Kick L'**
+  String get catalogParamMomentumKickL;
+
+  /// No description provided for @catalogParamMortality.
+  ///
+  /// In en, this message translates to:
+  /// **'Mortality'**
+  String get catalogParamMortality;
+
+  /// No description provided for @catalogParamMosaicMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosaic Mode'**
+  String get catalogParamMosaicMode;
+
+  /// No description provided for @catalogParamMotifIdentityFixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Motif Identity (fixed)'**
+  String get catalogParamMotifIdentityFixed;
+
+  /// No description provided for @catalogParamMotionRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion Rate'**
+  String get catalogParamMotionRate;
+
+  /// No description provided for @catalogParamMultiplier.
+  ///
+  /// In en, this message translates to:
+  /// **'Multiplier'**
+  String get catalogParamMultiplier;
+
+  /// No description provided for @catalogParamNesting.
+  ///
+  /// In en, this message translates to:
+  /// **'Nesting'**
+  String get catalogParamNesting;
+
+  /// No description provided for @catalogParamNewtonDamping.
+  ///
+  /// In en, this message translates to:
+  /// **'Newton Damping'**
+  String get catalogParamNewtonDamping;
+
+  /// No description provided for @catalogParamNodalSharpness.
+  ///
+  /// In en, this message translates to:
+  /// **'Nodal Sharpness'**
+  String get catalogParamNodalSharpness;
+
+  /// Elliptic nome. Leave the mathematical symbol q unchanged.
+  ///
+  /// In en, this message translates to:
+  /// **'Nome q'**
+  String get catalogParamNomeQ;
+
+  /// No description provided for @catalogParamOffsetImag.
+  ///
+  /// In en, this message translates to:
+  /// **'Offset Imag'**
+  String get catalogParamOffsetImag;
+
+  /// No description provided for @catalogParamOffsetReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Offset Real'**
+  String get catalogParamOffsetReal;
+
+  /// No description provided for @catalogParamOrbitDwell.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Dwell'**
+  String get catalogParamOrbitDwell;
+
+  /// Imaginary component of the initial orbit value.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Seed Im'**
+  String get catalogParamOrbitSeedIm;
+
+  /// Real component of the initial orbit value.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Seed Re'**
+  String get catalogParamOrbitSeedRe;
+
+  /// No description provided for @catalogParamOrbitalScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbital Scale'**
+  String get catalogParamOrbitalScale;
+
+  /// No description provided for @catalogParamOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Order'**
+  String get catalogParamOrder;
+
+  /// No description provided for @catalogParamOrderNu.
+  ///
+  /// In en, this message translates to:
+  /// **'Order (nu)'**
+  String get catalogParamOrderNu;
+
+  /// No description provided for @catalogParamOuterNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Outer Noise'**
+  String get catalogParamOuterNoise;
+
+  /// No description provided for @catalogParamPackingScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Packing Scale'**
+  String get catalogParamPackingScale;
+
+  /// No description provided for @catalogParamPaletteShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Palette Shift'**
+  String get catalogParamPaletteShift;
+
+  /// No description provided for @catalogParamPathMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Path Mode'**
+  String get catalogParamPathMode;
+
+  /// No description provided for @catalogParamPatternScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Pattern Scale'**
+  String get catalogParamPatternScale;
+
+  /// No description provided for @catalogParamPearlRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl Radius'**
+  String get catalogParamPearlRadius;
+
+  /// No description provided for @catalogParamPetalCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Petal Count'**
+  String get catalogParamPetalCount;
+
+  /// No description provided for @catalogParamPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase'**
+  String get catalogParamPhase;
+
+  /// No description provided for @catalogParamPhoenixCImaginary.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix c imaginary'**
+  String get catalogParamPhoenixCImaginary;
+
+  /// No description provided for @catalogParamPhoenixCReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix c real'**
+  String get catalogParamPhoenixCReal;
+
+  /// No description provided for @catalogParamPhoenixDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix degree'**
+  String get catalogParamPhoenixDegree;
+
+  /// No description provided for @catalogParamPhoenixFeedback.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix feedback'**
+  String get catalogParamPhoenixFeedback;
+
+  /// No description provided for @catalogParamPlaneAngleA.
+  ///
+  /// In en, this message translates to:
+  /// **'Plane Angle A'**
+  String get catalogParamPlaneAngleA;
+
+  /// No description provided for @catalogParamPlaneAngleB.
+  ///
+  /// In en, this message translates to:
+  /// **'Plane Angle B'**
+  String get catalogParamPlaneAngleB;
+
+  /// No description provided for @catalogParamPlantDiffusion.
+  ///
+  /// In en, this message translates to:
+  /// **'Plant Diffusion'**
+  String get catalogParamPlantDiffusion;
+
+  /// No description provided for @catalogParamPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Points'**
+  String get catalogParamPoints;
+
+  /// No description provided for @catalogParamPolygonSides.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygon Sides'**
+  String get catalogParamPolygonSides;
+
+  /// No description provided for @catalogParamPolygonSidesP.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygon Sides p'**
+  String get catalogParamPolygonSidesP;
+
+  /// No description provided for @catalogParamPolygonSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygon Spread'**
+  String get catalogParamPolygonSpread;
+
+  /// No description provided for @catalogParamPolygonsPerVertexQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygons per Vertex q'**
+  String get catalogParamPolygonsPerVertexQ;
+
+  /// No description provided for @catalogParamPolylogOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Polylog Order'**
+  String get catalogParamPolylogOrder;
+
+  /// No description provided for @catalogParamPolynomial.
+  ///
+  /// In en, this message translates to:
+  /// **'Polynomial'**
+  String get catalogParamPolynomial;
+
+  /// No description provided for @catalogParamPolynomialDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Polynomial Degree'**
+  String get catalogParamPolynomialDegree;
+
+  /// No description provided for @catalogParamPolynomialOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Polynomial Order'**
+  String get catalogParamPolynomialOrder;
+
+  /// No description provided for @catalogParamPositionKickK.
+  ///
+  /// In en, this message translates to:
+  /// **'Position Kick K'**
+  String get catalogParamPositionKickK;
+
+  /// No description provided for @catalogParamPowerD.
+  ///
+  /// In en, this message translates to:
+  /// **'Power (d)'**
+  String get catalogParamPowerD;
+
+  /// No description provided for @catalogParamPowerM.
+  ///
+  /// In en, this message translates to:
+  /// **'Power m'**
+  String get catalogParamPowerM;
+
+  /// No description provided for @catalogParamPowerN.
+  ///
+  /// In en, this message translates to:
+  /// **'Power n'**
+  String get catalogParamPowerN;
+
+  /// No description provided for @catalogParamPredation.
+  ///
+  /// In en, this message translates to:
+  /// **'Predation'**
+  String get catalogParamPredation;
+
+  /// No description provided for @catalogParamPredatorDeath.
+  ///
+  /// In en, this message translates to:
+  /// **'Predator Death'**
+  String get catalogParamPredatorDeath;
+
+  /// No description provided for @catalogParamPredatorDiffusion.
+  ///
+  /// In en, this message translates to:
+  /// **'Predator Diffusion'**
+  String get catalogParamPredatorDiffusion;
+
+  /// No description provided for @catalogParamPresetScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Preset Scale'**
+  String get catalogParamPresetScale;
+
+  /// No description provided for @catalogParamPreyDiffusion.
+  ///
+  /// In en, this message translates to:
+  /// **'Prey Diffusion'**
+  String get catalogParamPreyDiffusion;
+
+  /// No description provided for @catalogParamPreyGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Prey Growth'**
+  String get catalogParamPreyGrowth;
+
+  /// No description provided for @catalogParamPrimeP.
+  ///
+  /// In en, this message translates to:
+  /// **'Prime p'**
+  String get catalogParamPrimeP;
+
+  /// No description provided for @catalogParamQDeformation.
+  ///
+  /// In en, this message translates to:
+  /// **'q Deformation'**
+  String get catalogParamQDeformation;
+
+  /// No description provided for @catalogParamQuasiFuchsianBend.
+  ///
+  /// In en, this message translates to:
+  /// **'Quasi-Fuchsian Bend'**
+  String get catalogParamQuasiFuchsianBend;
+
+  /// No description provided for @catalogParamQuasiperiodicForcing.
+  ///
+  /// In en, this message translates to:
+  /// **'Quasiperiodic Forcing'**
+  String get catalogParamQuasiperiodicForcing;
+
+  /// No description provided for @catalogParamRadialRepeats.
+  ///
+  /// In en, this message translates to:
+  /// **'Radial Repeats'**
+  String get catalogParamRadialRepeats;
+
+  /// No description provided for @catalogParamRadialSymmetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Radial Symmetry'**
+  String get catalogParamRadialSymmetry;
+
+  /// No description provided for @catalogParamRadiusRatio.
+  ///
+  /// In en, this message translates to:
+  /// **'Radius Ratio'**
+  String get catalogParamRadiusRatio;
+
+  /// No description provided for @catalogParamRainfall.
+  ///
+  /// In en, this message translates to:
+  /// **'Rainfall'**
+  String get catalogParamRainfall;
+
+  /// No description provided for @catalogParamRandomSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Random Seed'**
+  String get catalogParamRandomSeed;
+
+  /// No description provided for @catalogParamRayDensity.
+  ///
+  /// In en, this message translates to:
+  /// **'Ray Density'**
+  String get catalogParamRayDensity;
+
+  /// Maximum number of ray marching steps.
+  ///
+  /// In en, this message translates to:
+  /// **'Ray Steps'**
+  String get catalogParamRaySteps;
+
+  /// No description provided for @catalogParamRecursiveDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Detail'**
+  String get catalogParamRecursiveDetail;
+
+  /// Duration of the inactive phase of a cell after excitation.
+  ///
+  /// In en, this message translates to:
+  /// **'Refractory Period'**
+  String get catalogParamRefractoryPeriod;
+
+  /// No description provided for @catalogParamRelaxation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxation'**
+  String get catalogParamRelaxation;
+
+  /// No description provided for @catalogParamResonanceMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Resonance Mode'**
+  String get catalogParamResonanceMode;
+
+  /// No description provided for @catalogParamRiddleScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Riddle Scale'**
+  String get catalogParamRiddleScale;
+
+  /// No description provided for @catalogParamRidgeMix.
+  ///
+  /// In en, this message translates to:
+  /// **'Ridge Mix'**
+  String get catalogParamRidgeMix;
+
+  /// No description provided for @catalogParamRingCount.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring Count'**
+  String get catalogParamRingCount;
+
+  /// No description provided for @catalogParamRingRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring Radius'**
+  String get catalogParamRingRadius;
+
+  /// No description provided for @catalogParamRingsPerRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Rings per Ring'**
+  String get catalogParamRingsPerRing;
+
+  /// No description provided for @catalogParamRotationPhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation Phase'**
+  String get catalogParamRotationPhase;
+
+  /// No description provided for @catalogParamRotationRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation Rate'**
+  String get catalogParamRotationRate;
+
+  /// Rotation measured in complete revolutions, not degrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation (turns)'**
+  String get catalogParamRotationTurns;
+
+  /// No description provided for @catalogParamRoughness.
+  ///
+  /// In en, this message translates to:
+  /// **'Roughness'**
+  String get catalogParamRoughness;
+
+  /// No description provided for @catalogParamRule.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule'**
+  String get catalogParamRule;
+
+  /// No description provided for @catalogParamSampleRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Sample Radius'**
+  String get catalogParamSampleRadius;
+
+  /// No description provided for @catalogParamSamples.
+  ///
+  /// In en, this message translates to:
+  /// **'Samples'**
+  String get catalogParamSamples;
+
+  /// No description provided for @catalogParamScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Scale'**
+  String get catalogParamScale;
+
+  /// No description provided for @catalogParamSectionRoll.
+  ///
+  /// In en, this message translates to:
+  /// **'Section Roll'**
+  String get catalogParamSectionRoll;
+
+  /// No description provided for @catalogParamSeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed'**
+  String get catalogParamSeed;
+
+  /// No description provided for @catalogParamSeedImaginary.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed Imaginary'**
+  String get catalogParamSeedImaginary;
+
+  /// No description provided for @catalogParamSeedReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed Real'**
+  String get catalogParamSeedReal;
+
+  /// No description provided for @catalogParamSeedSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Seed Size'**
+  String get catalogParamSeedSize;
+
+  /// No description provided for @catalogParamSeeds.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeds'**
+  String get catalogParamSeeds;
+
+  /// No description provided for @catalogParamSeriesTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Series Terms'**
+  String get catalogParamSeriesTerms;
+
+  /// No description provided for @catalogParamSeriesWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Series Weight'**
+  String get catalogParamSeriesWeight;
+
+  /// No description provided for @catalogParamSettleSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Settle Steps'**
+  String get catalogParamSettleSteps;
+
+  /// No description provided for @catalogParamShading.
+  ///
+  /// In en, this message translates to:
+  /// **'Shading'**
+  String get catalogParamShading;
+
+  /// No description provided for @catalogParamShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get catalogParamShape;
+
+  /// No description provided for @catalogParamShapeScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape Scale'**
+  String get catalogParamShapeScale;
+
+  /// No description provided for @catalogParamSharpness.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharpness'**
+  String get catalogParamSharpness;
+
+  /// No description provided for @catalogParamSides.
+  ///
+  /// In en, this message translates to:
+  /// **'Sides'**
+  String get catalogParamSides;
+
+  /// No description provided for @catalogParamSpeedFactor.
+  ///
+  /// In en, this message translates to:
+  /// **'Speed Factor'**
+  String get catalogParamSpeedFactor;
+
+  /// No description provided for @catalogParamSphereRadius.
+  ///
+  /// In en, this message translates to:
+  /// **'Sphere Radius'**
+  String get catalogParamSphereRadius;
+
+  /// No description provided for @catalogParamSpin.
+  ///
+  /// In en, this message translates to:
+  /// **'Spin'**
+  String get catalogParamSpin;
+
+  /// No description provided for @catalogParamSpiralArmsA.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiral Arms A'**
+  String get catalogParamSpiralArmsA;
+
+  /// No description provided for @catalogParamSpiralArmsB.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiral Arms B'**
+  String get catalogParamSpiralArmsB;
+
+  /// No description provided for @catalogParamStarPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Points'**
+  String get catalogParamStarPoints;
+
+  /// No description provided for @catalogParamStates.
+  ///
+  /// In en, this message translates to:
+  /// **'States'**
+  String get catalogParamStates;
+
+  /// No description provided for @catalogParamStopChance.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop Chance'**
+  String get catalogParamStopChance;
+
+  /// No description provided for @catalogParamSturmianSlope.
+  ///
+  /// In en, this message translates to:
+  /// **'Sturmian Slope'**
+  String get catalogParamSturmianSlope;
+
+  /// No description provided for @catalogParamSubstitutionSequence.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitution Sequence'**
+  String get catalogParamSubstitutionSequence;
+
+  /// Cellular automata bit mask for the neighbour counts that keep a cell alive.
+  ///
+  /// In en, this message translates to:
+  /// **'Survival mask'**
+  String get catalogParamSurvivalMask;
+
+  /// No description provided for @catalogParamSymmetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetry'**
+  String get catalogParamSymmetry;
+
+  /// No description provided for @catalogParamSymmetryM.
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetry m'**
+  String get catalogParamSymmetryM;
+
+  /// No description provided for @catalogParamSymmetryOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetry Order'**
+  String get catalogParamSymmetryOrder;
+
+  /// No description provided for @catalogParamSystemVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'System Variant'**
+  String get catalogParamSystemVariant;
+
+  /// No description provided for @catalogParamTermAAmplitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Term A Amplitude'**
+  String get catalogParamTermAAmplitude;
+
+  /// No description provided for @catalogParamTermAPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Term A Power'**
+  String get catalogParamTermAPower;
+
+  /// No description provided for @catalogParamTermDAmplitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Term D Amplitude'**
+  String get catalogParamTermDAmplitude;
+
+  /// No description provided for @catalogParamTermDPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Term D Power'**
+  String get catalogParamTermDPower;
+
+  /// No description provided for @catalogParamTermGAmplitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Term G Amplitude'**
+  String get catalogParamTermGAmplitude;
+
+  /// No description provided for @catalogParamTermGPower.
+  ///
+  /// In en, this message translates to:
+  /// **'Term G Power'**
+  String get catalogParamTermGPower;
+
+  /// No description provided for @catalogParamThetaFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Theta Family'**
+  String get catalogParamThetaFamily;
+
+  /// No description provided for @catalogParamThreshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Threshold'**
+  String get catalogParamThreshold;
+
+  /// No description provided for @catalogParamThueMorseRows.
+  ///
+  /// In en, this message translates to:
+  /// **'Thue-Morse Rows'**
+  String get catalogParamThueMorseRows;
+
+  /// No description provided for @catalogParamTileMotif.
+  ///
+  /// In en, this message translates to:
+  /// **'Tile Motif'**
+  String get catalogParamTileMotif;
+
+  /// No description provided for @catalogParamTilePhase.
+  ///
+  /// In en, this message translates to:
+  /// **'Tile Phase'**
+  String get catalogParamTilePhase;
+
+  /// No description provided for @catalogParamTileScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Tile Scale'**
+  String get catalogParamTileScale;
+
+  /// No description provided for @catalogParamTileShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Tile Shape'**
+  String get catalogParamTileShape;
+
+  /// No description provided for @catalogParamTilesAroundVertex.
+  ///
+  /// In en, this message translates to:
+  /// **'Tiles Around Vertex'**
+  String get catalogParamTilesAroundVertex;
+
+  /// No description provided for @catalogParamTilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Tilt'**
+  String get catalogParamTilt;
+
+  /// No description provided for @catalogParamTipScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Tip Scale'**
+  String get catalogParamTipScale;
+
+  /// No description provided for @catalogParamTongueMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Tongue Mode'**
+  String get catalogParamTongueMode;
+
+  /// No description provided for @catalogParamTraceImag.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace imag'**
+  String get catalogParamTraceImag;
+
+  /// No description provided for @catalogParamTraceReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace real'**
+  String get catalogParamTraceReal;
+
+  /// No description provided for @catalogParamTrackedRoot.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracked Root'**
+  String get catalogParamTrackedRoot;
+
+  /// No description provided for @catalogParamTrapImag.
+  ///
+  /// In en, this message translates to:
+  /// **'Trap (Imag)'**
+  String get catalogParamTrapImag;
+
+  /// No description provided for @catalogParamTrapMode.
+  ///
+  /// In en, this message translates to:
+  /// **'Trap Mode'**
+  String get catalogParamTrapMode;
+
+  /// No description provided for @catalogParamTrapReal.
+  ///
+  /// In en, this message translates to:
+  /// **'Trap (Real)'**
+  String get catalogParamTrapReal;
+
+  /// No description provided for @catalogParamTurnsPerTurn.
+  ///
+  /// In en, this message translates to:
+  /// **'Turns per Turn'**
+  String get catalogParamTurnsPerTurn;
+
+  /// No description provided for @catalogParamTwist.
+  ///
+  /// In en, this message translates to:
+  /// **'Twist'**
+  String get catalogParamTwist;
+
+  /// No description provided for @catalogParamVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant'**
+  String get catalogParamVariant;
+
+  /// No description provided for @catalogParamVariant0Pascal1Ulam.
+  ///
+  /// In en, this message translates to:
+  /// **'Variant (0 Pascal, 1 Ulam)'**
+  String get catalogParamVariant0Pascal1Ulam;
+
+  /// No description provided for @catalogParamVariation.
+  ///
+  /// In en, this message translates to:
+  /// **'Variation'**
+  String get catalogParamVariation;
+
+  /// No description provided for @catalogParamVertices.
+  ///
+  /// In en, this message translates to:
+  /// **'Vertices'**
+  String get catalogParamVertices;
+
+  /// No description provided for @catalogParamViewMode.
+  ///
+  /// In en, this message translates to:
+  /// **'View Mode'**
+  String get catalogParamViewMode;
+
+  /// No description provided for @catalogParamVolumeSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Volume Steps'**
+  String get catalogParamVolumeSteps;
+
+  /// No description provided for @catalogParamWalkerJitter.
+  ///
+  /// In en, this message translates to:
+  /// **'Walker Jitter'**
+  String get catalogParamWalkerJitter;
+
+  /// No description provided for @catalogParamWarpStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Warp Strength'**
+  String get catalogParamWarpStrength;
+
+  /// No description provided for @catalogParamWaterDiffusion.
+  ///
+  /// In en, this message translates to:
+  /// **'Water Diffusion'**
+  String get catalogParamWaterDiffusion;
+
+  /// No description provided for @catalogParamWindowAngle.
+  ///
+  /// In en, this message translates to:
+  /// **'Window Angle'**
+  String get catalogParamWindowAngle;
+
+  /// No description provided for @catalogParamWireScale.
+  ///
+  /// In en, this message translates to:
+  /// **'Wire Scale'**
+  String get catalogParamWireScale;
+
+  /// No description provided for @catalogParamWireWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Wire Width'**
+  String get catalogParamWireWidth;
+
+  /// No description provided for @catalogParamYScale.
+  ///
+  /// In en, this message translates to:
+  /// **'y scale'**
+  String get catalogParamYScale;
+
+  /// No description provided for @catalogPreset3DFractalRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Fractal Relief'**
+  String get catalogPreset3DFractalRelief;
+
+  /// No description provided for @catalogPresetAngryRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Angry Relief'**
+  String get catalogPresetAngryRelief;
+
+  /// No description provided for @catalogPresetArmada.
+  ///
+  /// In en, this message translates to:
+  /// **'Armada'**
+  String get catalogPresetArmada;
+
+  /// No description provided for @catalogPresetAshFlame.
+  ///
+  /// In en, this message translates to:
+  /// **'Ash & Flame'**
+  String get catalogPresetAshFlame;
+
+  /// No description provided for @catalogPresetAsymmetricN5M2.
+  ///
+  /// In en, this message translates to:
+  /// **'Asymmetric (n=5,m=2)'**
+  String get catalogPresetAsymmetricN5M2;
+
+  /// No description provided for @catalogPresetAuroraBorealis.
+  ///
+  /// In en, this message translates to:
+  /// **'Aurora Borealis'**
+  String get catalogPresetAuroraBorealis;
+
+  /// No description provided for @catalogPresetAxis.
+  ///
+  /// In en, this message translates to:
+  /// **'Axis'**
+  String get catalogPresetAxis;
+
+  /// No description provided for @catalogPresetBarnsleyJ1Relief.
+  ///
+  /// In en, this message translates to:
+  /// **'Barnsley J1 Relief'**
+  String get catalogPresetBarnsleyJ1Relief;
+
+  /// No description provided for @catalogPresetBarnsleyJ2Relief.
+  ///
+  /// In en, this message translates to:
+  /// **'Barnsley J2 Relief'**
+  String get catalogPresetBarnsleyJ2Relief;
+
+  /// No description provided for @catalogPresetBarnsleyJ3Relief.
+  ///
+  /// In en, this message translates to:
+  /// **'Barnsley J3 Relief'**
+  String get catalogPresetBarnsleyJ3Relief;
+
+  /// No description provided for @catalogPresetBasReliefDawn.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Dawn'**
+  String get catalogPresetBasReliefDawn;
+
+  /// No description provided for @catalogPresetBasReliefDusk.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Dusk'**
+  String get catalogPresetBasReliefDusk;
+
+  /// No description provided for @catalogPresetBasReliefForge.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Forge'**
+  String get catalogPresetBasReliefForge;
+
+  /// No description provided for @catalogPresetBasReliefHull.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Hull'**
+  String get catalogPresetBasReliefHull;
+
+  /// No description provided for @catalogPresetBasReliefIron.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Iron'**
+  String get catalogPresetBasReliefIron;
+
+  /// No description provided for @catalogPresetBasReliefJade.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Jade'**
+  String get catalogPresetBasReliefJade;
+
+  /// No description provided for @catalogPresetBasReliefKnot.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Knot'**
+  String get catalogPresetBasReliefKnot;
+
+  /// No description provided for @catalogPresetBasReliefMoonlit.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Moonlit'**
+  String get catalogPresetBasReliefMoonlit;
+
+  /// No description provided for @catalogPresetBasReliefPlains.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Plains'**
+  String get catalogPresetBasReliefPlains;
+
+  /// No description provided for @catalogPresetBasReliefQuad.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Quad'**
+  String get catalogPresetBasReliefQuad;
+
+  /// No description provided for @catalogPresetBasReliefQuint.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Quint'**
+  String get catalogPresetBasReliefQuint;
+
+  /// No description provided for @catalogPresetBasReliefSeahorse.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Seahorse'**
+  String get catalogPresetBasReliefSeahorse;
+
+  /// No description provided for @catalogPresetBasReliefStampede.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Stampede'**
+  String get catalogPresetBasReliefStampede;
+
+  /// No description provided for @catalogPresetBasReliefStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Storm'**
+  String get catalogPresetBasReliefStorm;
+
+  /// No description provided for @catalogPresetBasReliefSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Sunrise'**
+  String get catalogPresetBasReliefSunrise;
+
+  /// No description provided for @catalogPresetBasReliefTrine.
+  ///
+  /// In en, this message translates to:
+  /// **'Bas-Relief: Trine'**
+  String get catalogPresetBasReliefTrine;
+
+  /// No description provided for @catalogPresetBicomplexRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicomplex Relief'**
+  String get catalogPresetBicomplexRelief;
+
+  /// No description provided for @catalogPresetBiomorphRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Biomorph Relief'**
+  String get catalogPresetBiomorphRelief;
+
+  /// No description provided for @catalogPresetBlaschkeRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Blaschke Relief'**
+  String get catalogPresetBlaschkeRelief;
+
+  /// No description provided for @catalogPresetBoundaryGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Boundary Glow'**
+  String get catalogPresetBoundaryGlow;
+
+  /// No description provided for @catalogPresetBoundedSphere.
+  ///
+  /// In en, this message translates to:
+  /// **'Bounded sphere'**
+  String get catalogPresetBoundedSphere;
+
+  /// No description provided for @catalogPresetBranching.
+  ///
+  /// In en, this message translates to:
+  /// **'Branching'**
+  String get catalogPresetBranching;
+
+  /// No description provided for @catalogPresetBreathingForm.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathing Form'**
+  String get catalogPresetBreathingForm;
+
+  /// No description provided for @catalogPresetBulbilCluster.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulbil Cluster'**
+  String get catalogPresetBulbilCluster;
+
+  /// No description provided for @catalogPresetBulletShotRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullet Shot Relief'**
+  String get catalogPresetBulletShotRelief;
+
+  /// No description provided for @catalogPresetBurningShipD100.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=10.0'**
+  String get catalogPresetBurningShipD100;
+
+  /// No description provided for @catalogPresetBurningShipD110.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=11.0'**
+  String get catalogPresetBurningShipD110;
+
+  /// No description provided for @catalogPresetBurningShipD120.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=12.0'**
+  String get catalogPresetBurningShipD120;
+
+  /// No description provided for @catalogPresetBurningShipD15.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=1.5'**
+  String get catalogPresetBurningShipD15;
+
+  /// No description provided for @catalogPresetBurningShipD25.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=2.5'**
+  String get catalogPresetBurningShipD25;
+
+  /// No description provided for @catalogPresetBurningShipD30.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=3.0'**
+  String get catalogPresetBurningShipD30;
+
+  /// No description provided for @catalogPresetBurningShipD40.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=4.0'**
+  String get catalogPresetBurningShipD40;
+
+  /// No description provided for @catalogPresetBurningShipD50.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=5.0'**
+  String get catalogPresetBurningShipD50;
+
+  /// No description provided for @catalogPresetBurningShipD60.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=6.0'**
+  String get catalogPresetBurningShipD60;
+
+  /// No description provided for @catalogPresetBurningShipD70.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=7.0'**
+  String get catalogPresetBurningShipD70;
+
+  /// No description provided for @catalogPresetBurningShipD80.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=8.0'**
+  String get catalogPresetBurningShipD80;
+
+  /// No description provided for @catalogPresetBurningShipD90.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=9.0'**
+  String get catalogPresetBurningShipD90;
+
+  /// No description provided for @catalogPresetCactusRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Cactus Relief'**
+  String get catalogPresetCactusRelief;
+
+  /// No description provided for @catalogPresetCantorCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantor Circles'**
+  String get catalogPresetCantorCircles;
+
+  /// No description provided for @catalogPresetCarRoadRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Car Road Relief'**
+  String get catalogPresetCarRoadRelief;
+
+  /// No description provided for @catalogPresetCathedral.
+  ///
+  /// In en, this message translates to:
+  /// **'Cathedral'**
+  String get catalogPresetCathedral;
+
+  /// No description provided for @catalogPresetChebyshevRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Chebyshev Relief'**
+  String get catalogPresetChebyshevRelief;
+
+  /// No description provided for @catalogPresetClassicBulb.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic Bulb'**
+  String get catalogPresetClassicBulb;
+
+  /// No description provided for @catalogPresetClassicM3.
+  ///
+  /// In en, this message translates to:
+  /// **'Classic m=3'**
+  String get catalogPresetClassicM3;
+
+  /// No description provided for @catalogPresetCleanY20.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean Y20'**
+  String get catalogPresetCleanY20;
+
+  /// No description provided for @catalogPresetCloseUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Close-up'**
+  String get catalogPresetCloseUp;
+
+  /// No description provided for @catalogPresetCollatzRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Collatz Relief'**
+  String get catalogPresetCollatzRelief;
+
+  /// No description provided for @catalogPresetCompactWirebox.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact Wirebox'**
+  String get catalogPresetCompactWirebox;
+
+  /// No description provided for @catalogPresetContusedFieldsRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Contused Fields Relief'**
+  String get catalogPresetContusedFieldsRelief;
+
+  /// No description provided for @catalogPresetCoralReef.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral Reef'**
+  String get catalogPresetCoralReef;
+
+  /// No description provided for @catalogPresetCoshRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosh Relief'**
+  String get catalogPresetCoshRelief;
+
+  /// No description provided for @catalogPresetCosineRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosine Relief'**
+  String get catalogPresetCosineRelief;
+
+  /// No description provided for @catalogPresetCosmicRebirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosmic Rebirth'**
+  String get catalogPresetCosmicRebirth;
+
+  /// No description provided for @catalogPresetCosmicWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosmic Web'**
+  String get catalogPresetCosmicWeb;
+
+  /// No description provided for @catalogPresetCowlickRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Cowlick Relief'**
+  String get catalogPresetCowlickRelief;
+
+  /// No description provided for @catalogPresetCrazybrotRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Crazybrot Relief'**
+  String get catalogPresetCrazybrotRelief;
+
+  /// No description provided for @catalogPresetCrossBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Cross Basins'**
+  String get catalogPresetCrossBasins;
+
+  /// No description provided for @catalogPresetCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal'**
+  String get catalogPresetCrystal;
+
+  /// No description provided for @catalogPresetCrystalCathedral.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal Cathedral'**
+  String get catalogPresetCrystalCathedral;
+
+  /// No description provided for @catalogPresetCrystalPyramid.
+  ///
+  /// In en, this message translates to:
+  /// **'Crystal Pyramid'**
+  String get catalogPresetCrystalPyramid;
+
+  /// No description provided for @catalogPresetCubicBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic Basins'**
+  String get catalogPresetCubicBasins;
+
+  /// No description provided for @catalogPresetCurvatureBands.
+  ///
+  /// In en, this message translates to:
+  /// **'Curvature Bands'**
+  String get catalogPresetCurvatureBands;
+
+  /// No description provided for @catalogPresetCurvatureRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Curvature Relief'**
+  String get catalogPresetCurvatureRelief;
+
+  /// No description provided for @catalogPresetCymbalLace.
+  ///
+  /// In en, this message translates to:
+  /// **'Cymbal Lace'**
+  String get catalogPresetCymbalLace;
+
+  /// No description provided for @catalogPresetDamagedDoubleBrotRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged DoubleBrot Relief'**
+  String get catalogPresetDamagedDoubleBrotRelief;
+
+  /// No description provided for @catalogPresetDecagonalBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'Decagonal Boundary'**
+  String get catalogPresetDecagonalBoundary;
+
+  /// No description provided for @catalogPresetDeepOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Ocean'**
+  String get catalogPresetDeepOcean;
+
+  /// No description provided for @catalogPresetDeepSeaWreck.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Sea Wreck'**
+  String get catalogPresetDeepSeaWreck;
+
+  /// No description provided for @catalogPresetDeepSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Slice'**
+  String get catalogPresetDeepSlice;
+
+  /// No description provided for @catalogPresetDeepSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Spiral'**
+  String get catalogPresetDeepSpiral;
+
+  /// No description provided for @catalogPresetDeepTrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep Trap'**
+  String get catalogPresetDeepTrap;
+
+  /// No description provided for @catalogPresetDendrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Dendrite'**
+  String get catalogPresetDendrite;
+
+  /// No description provided for @catalogPresetDendriteGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Dendrite Growth'**
+  String get catalogPresetDendriteGrowth;
+
+  /// No description provided for @catalogPresetDenseStripe.
+  ///
+  /// In en, this message translates to:
+  /// **'Dense Stripe'**
+  String get catalogPresetDenseStripe;
+
+  /// No description provided for @catalogPresetDouadyRabbit.
+  ///
+  /// In en, this message translates to:
+  /// **'Douady Rabbit'**
+  String get catalogPresetDouadyRabbit;
+
+  /// No description provided for @catalogPresetDragonGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon Glow'**
+  String get catalogPresetDragonGlow;
+
+  /// No description provided for @catalogPresetDragonRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon Relief'**
+  String get catalogPresetDragonRelief;
+
+  /// No description provided for @catalogPresetDragonSBreath.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon\'s Breath'**
+  String get catalogPresetDragonSBreath;
+
+  /// No description provided for @catalogPresetDrillRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Drill Relief'**
+  String get catalogPresetDrillRelief;
+
+  /// No description provided for @catalogPresetDruidRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Druid Relief'**
+  String get catalogPresetDruidRelief;
+
+  /// No description provided for @catalogPresetDuckyRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Ducky Relief'**
+  String get catalogPresetDuckyRelief;
+
+  /// No description provided for @catalogPresetEatenRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Eaten Relief'**
+  String get catalogPresetEatenRelief;
+
+  /// No description provided for @catalogPresetElectricStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Electric Storm'**
+  String get catalogPresetElectricStorm;
+
+  /// No description provided for @catalogPresetElephantValley.
+  ///
+  /// In en, this message translates to:
+  /// **'Elephant Valley'**
+  String get catalogPresetElephantValley;
+
+  /// No description provided for @catalogPresetEmberGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Ember Glow'**
+  String get catalogPresetEmberGlow;
+
+  /// No description provided for @catalogPresetEmberKnot.
+  ///
+  /// In en, this message translates to:
+  /// **'Ember Knot'**
+  String get catalogPresetEmberKnot;
+
+  /// No description provided for @catalogPresetEmberVault.
+  ///
+  /// In en, this message translates to:
+  /// **'Ember Vault'**
+  String get catalogPresetEmberVault;
+
+  /// No description provided for @catalogPresetEmbossedJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Embossed Julia'**
+  String get catalogPresetEmbossedJulia;
+
+  /// No description provided for @catalogPresetEmbossedPhoenix.
+  ///
+  /// In en, this message translates to:
+  /// **'Embossed Phoenix'**
+  String get catalogPresetEmbossedPhoenix;
+
+  /// No description provided for @catalogPresetEmission.
+  ///
+  /// In en, this message translates to:
+  /// **'Emission'**
+  String get catalogPresetEmission;
+
+  /// Preset where two different compositions of the self-similar maps coincide exactly.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact overlap'**
+  String get catalogPresetExactOverlap;
+
+  /// No description provided for @catalogPresetExponentialRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponential Relief'**
+  String get catalogPresetExponentialRelief;
+
+  /// No description provided for @catalogPresetFatouRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatou Relief'**
+  String get catalogPresetFatouRelief;
+
+  /// No description provided for @catalogPresetFeatherRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Feather Relief'**
+  String get catalogPresetFeatherRelief;
+
+  /// No description provided for @catalogPresetFeatheredWings.
+  ///
+  /// In en, this message translates to:
+  /// **'Feathered Wings'**
+  String get catalogPresetFeatheredWings;
+
+  /// No description provided for @catalogPresetFilamentJuliaRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament Julia Relief'**
+  String get catalogPresetFilamentJuliaRelief;
+
+  /// No description provided for @catalogPresetFilamentRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament Relief'**
+  String get catalogPresetFilamentRelief;
+
+  /// No description provided for @catalogPresetFilamentStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Filament Storm'**
+  String get catalogPresetFilamentStorm;
+
+  /// No description provided for @catalogPresetFineDetail.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine detail'**
+  String get catalogPresetFineDetail;
+
+  /// No description provided for @catalogPresetFirePentagon.
+  ///
+  /// In en, this message translates to:
+  /// **'Fire Pentagon'**
+  String get catalogPresetFirePentagon;
+
+  /// No description provided for @catalogPresetFirebird.
+  ///
+  /// In en, this message translates to:
+  /// **'Firebird'**
+  String get catalogPresetFirebird;
+
+  /// No description provided for @catalogPresetFishRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish Relief'**
+  String get catalogPresetFishRelief;
+
+  /// No description provided for @catalogPresetFlameRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Flame Relief'**
+  String get catalogPresetFlameRelief;
+
+  /// No description provided for @catalogPresetFoldRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Fold Relief'**
+  String get catalogPresetFoldRelief;
+
+  /// No description provided for @catalogPresetFoldedSpace.
+  ///
+  /// In en, this message translates to:
+  /// **'Folded Space'**
+  String get catalogPresetFoldedSpace;
+
+  /// No description provided for @catalogPresetFullSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Full Set'**
+  String get catalogPresetFullSet;
+
+  /// No description provided for @catalogPresetGhostShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Ghost Ship'**
+  String get catalogPresetGhostShip;
+
+  /// No description provided for @catalogPresetGlynnRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Glynn Relief'**
+  String get catalogPresetGlynnRelief;
+
+  /// No description provided for @catalogPresetGoldenBubbles.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Bubbles'**
+  String get catalogPresetGoldenBubbles;
+
+  /// No description provided for @catalogPresetGoldenOrnaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Ornaments'**
+  String get catalogPresetGoldenOrnaments;
+
+  /// No description provided for @catalogPresetHalfPowerRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Half-Power Relief'**
+  String get catalogPresetHalfPowerRelief;
+
+  /// No description provided for @catalogPresetHerdRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Herd Relief'**
+  String get catalogPresetHerdRelief;
+
+  /// No description provided for @catalogPresetHornRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Horn Relief'**
+  String get catalogPresetHornRelief;
+
+  /// No description provided for @catalogPresetHorseshoeKaleidoscope.
+  ///
+  /// In en, this message translates to:
+  /// **'Horseshoe Kaleidoscope'**
+  String get catalogPresetHorseshoeKaleidoscope;
+
+  /// No description provided for @catalogPresetIceCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice Crystal'**
+  String get catalogPresetIceCrystal;
+
+  /// No description provided for @catalogPresetIceLantern.
+  ///
+  /// In en, this message translates to:
+  /// **'Ice Lantern'**
+  String get catalogPresetIceLantern;
+
+  /// No description provided for @catalogPresetInfernoBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inferno Box'**
+  String get catalogPresetInfernoBox;
+
+  /// No description provided for @catalogPresetInfernoCore.
+  ///
+  /// In en, this message translates to:
+  /// **'Inferno Core'**
+  String get catalogPresetInfernoCore;
+
+  /// No description provided for @catalogPresetInverseMandelbrotRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Inverse Mandelbrot Relief'**
+  String get catalogPresetInverseMandelbrotRelief;
+
+  /// No description provided for @catalogPresetJuliaFilaments.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia Filaments'**
+  String get catalogPresetJuliaFilaments;
+
+  /// No description provided for @catalogPresetLaceRosette.
+  ///
+  /// In en, this message translates to:
+  /// **'Lace Rosette'**
+  String get catalogPresetLaceRosette;
+
+  /// No description provided for @catalogPresetLambdaRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Lambda Relief'**
+  String get catalogPresetLambdaRelief;
+
+  /// No description provided for @catalogPresetLambertWRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Lambert W Relief'**
+  String get catalogPresetLambertWRelief;
+
+  /// No description provided for @catalogPresetLatticeCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Lattice Crown'**
+  String get catalogPresetLatticeCrown;
+
+  /// No description provided for @catalogPresetLichenPattern.
+  ///
+  /// In en, this message translates to:
+  /// **'Lichen Pattern'**
+  String get catalogPresetLichenPattern;
+
+  /// No description provided for @catalogPresetLightningRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning Relief'**
+  String get catalogPresetLightningRelief;
+
+  /// No description provided for @catalogPresetLightningStrike.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning Strike'**
+  String get catalogPresetLightningStrike;
+
+  /// No description provided for @catalogPresetLightningTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning Tree'**
+  String get catalogPresetLightningTree;
+
+  /// No description provided for @catalogPresetMagnetIIRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet II Relief'**
+  String get catalogPresetMagnetIIRelief;
+
+  /// No description provided for @catalogPresetMagnetRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet Relief'**
+  String get catalogPresetMagnetRelief;
+
+  /// No description provided for @catalogPresetMandalaFence.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandala Fence'**
+  String get catalogPresetMandalaFence;
+
+  /// No description provided for @catalogPresetManowarRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Manowar Relief'**
+  String get catalogPresetManowarRelief;
+
+  /// No description provided for @catalogPresetMastRigging.
+  ///
+  /// In en, this message translates to:
+  /// **'Mast & Rigging'**
+  String get catalogPresetMastRigging;
+
+  /// No description provided for @catalogPresetMembraneGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Membrane Glow'**
+  String get catalogPresetMembraneGlow;
+
+  /// No description provided for @catalogPresetMidnightPhoenix.
+  ///
+  /// In en, this message translates to:
+  /// **'Midnight Phoenix'**
+  String get catalogPresetMidnightPhoenix;
+
+  /// No description provided for @catalogPresetMiniMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Mini Mandelbrot'**
+  String get catalogPresetMiniMandelbrot;
+
+  /// No description provided for @catalogPresetMirrorRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Mirror Relief'**
+  String get catalogPresetMirrorRelief;
+
+  /// No description provided for @catalogPresetNecklaceRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Necklace Relief'**
+  String get catalogPresetNecklaceRelief;
+
+  /// No description provided for @catalogPresetNecklaceRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Necklace Ring'**
+  String get catalogPresetNecklaceRing;
+
+  /// No description provided for @catalogPresetNeonVoyage.
+  ///
+  /// In en, this message translates to:
+  /// **'Neon Voyage'**
+  String get catalogPresetNeonVoyage;
+
+  /// No description provided for @catalogPresetNovaClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Nova Classic'**
+  String get catalogPresetNovaClassic;
+
+  /// No description provided for @catalogPresetNovaSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Nova Spiral'**
+  String get catalogPresetNovaSpiral;
+
+  /// No description provided for @catalogPresetOcticBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'Octic Boundary'**
+  String get catalogPresetOcticBoundary;
+
+  /// No description provided for @catalogPresetOcticCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Octic Crown'**
+  String get catalogPresetOcticCrown;
+
+  /// No description provided for @catalogPresetOpeningRosette.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening Rosette'**
+  String get catalogPresetOpeningRosette;
+
+  /// No description provided for @catalogPresetOrganicFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Organic Flow'**
+  String get catalogPresetOrganicFlow;
+
+  /// No description provided for @catalogPresetOverRelaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Over-Relaxed'**
+  String get catalogPresetOverRelaxed;
+
+  /// No description provided for @catalogPresetPearlNecklace.
+  ///
+  /// In en, this message translates to:
+  /// **'Pearl Necklace'**
+  String get catalogPresetPearlNecklace;
+
+  /// No description provided for @catalogPresetPentagonalBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Pentagonal Basins'**
+  String get catalogPresetPentagonalBasins;
+
+  /// No description provided for @catalogPresetPlane2070.
+  ///
+  /// In en, this message translates to:
+  /// **'Plane 20/70'**
+  String get catalogPresetPlane2070;
+
+  /// No description provided for @catalogPresetPlane35115.
+  ///
+  /// In en, this message translates to:
+  /// **'Plane 35/115'**
+  String get catalogPresetPlane35115;
+
+  /// No description provided for @catalogPresetPlane7020.
+  ///
+  /// In en, this message translates to:
+  /// **'Plane 70/20'**
+  String get catalogPresetPlane7020;
+
+  /// No description provided for @catalogPresetPlasmaSheet.
+  ///
+  /// In en, this message translates to:
+  /// **'Plasma Sheet'**
+  String get catalogPresetPlasmaSheet;
+
+  /// No description provided for @catalogPresetPlateFigure.
+  ///
+  /// In en, this message translates to:
+  /// **'Plate Figure'**
+  String get catalogPresetPlateFigure;
+
+  /// No description provided for @catalogPresetPowerSumRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Power Sum Relief'**
+  String get catalogPresetPowerSumRelief;
+
+  /// No description provided for @catalogPresetPrairieThunder.
+  ///
+  /// In en, this message translates to:
+  /// **'Prairie Thunder'**
+  String get catalogPresetPrairieThunder;
+
+  /// No description provided for @catalogPresetPrisonRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Prison Relief'**
+  String get catalogPresetPrisonRelief;
+
+  /// No description provided for @catalogPresetQuadSymmetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Quad Symmetry'**
+  String get catalogPresetQuadSymmetry;
+
+  /// No description provided for @catalogPresetQuadraticBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratic Body'**
+  String get catalogPresetQuadraticBody;
+
+  /// No description provided for @catalogPresetQuantumJellyfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantum Jellyfish'**
+  String get catalogPresetQuantumJellyfish;
+
+  /// No description provided for @catalogPresetQuarticAttraction.
+  ///
+  /// In en, this message translates to:
+  /// **'Quartic Attraction'**
+  String get catalogPresetQuarticAttraction;
+
+  /// No description provided for @catalogPresetQuarticRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Quartic Rings'**
+  String get catalogPresetQuarticRings;
+
+  /// No description provided for @catalogPresetQuaternionRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Quaternion Relief'**
+  String get catalogPresetQuaternionRelief;
+
+  /// No description provided for @catalogPresetRationalMapRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational Map Relief'**
+  String get catalogPresetRationalMapRelief;
+
+  /// No description provided for @catalogPresetRationalRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational Relief'**
+  String get catalogPresetRationalRelief;
+
+  /// No description provided for @catalogPresetRauzyWindow.
+  ///
+  /// In en, this message translates to:
+  /// **'Rauzy Window'**
+  String get catalogPresetRauzyWindow;
+
+  /// No description provided for @catalogPresetRelaxed.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed'**
+  String get catalogPresetRelaxed;
+
+  /// No description provided for @catalogPresetRelaxedQuartic.
+  ///
+  /// In en, this message translates to:
+  /// **'Relaxed Quartic'**
+  String get catalogPresetRelaxedQuartic;
+
+  /// No description provided for @catalogPresetRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'℘ Relief'**
+  String get catalogPresetRelief;
+
+  /// No description provided for @catalogPresetReliefGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Relief Glow'**
+  String get catalogPresetReliefGlow;
+
+  /// No description provided for @catalogPresetRising.
+  ///
+  /// In en, this message translates to:
+  /// **'Rising'**
+  String get catalogPresetRising;
+
+  /// No description provided for @catalogPresetRookMod2.
+  ///
+  /// In en, this message translates to:
+  /// **'Rook mod 2'**
+  String get catalogPresetRookMod2;
+
+  /// No description provided for @catalogPresetSapphireQuatrefoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Sapphire Quatrefoil'**
+  String get catalogPresetSapphireQuatrefoil;
+
+  /// No description provided for @catalogPresetSeahorseValley.
+  ///
+  /// In en, this message translates to:
+  /// **'Seahorse Valley'**
+  String get catalogPresetSeahorseValley;
+
+  /// No description provided for @catalogPresetSharkFinRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Shark Fin Relief'**
+  String get catalogPresetSharkFinRelief;
+
+  /// No description provided for @catalogPresetSiegelDisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Siegel Disk'**
+  String get catalogPresetSiegelDisk;
+
+  /// No description provided for @catalogPresetSimonbrotRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Simonbrot Relief'**
+  String get catalogPresetSimonbrotRelief;
+
+  /// No description provided for @catalogPresetSinZ2Relief.
+  ///
+  /// In en, this message translates to:
+  /// **'sin(z²) Relief'**
+  String get catalogPresetSinZ2Relief;
+
+  /// No description provided for @catalogPresetSineMandelbrotRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Sine Mandelbrot Relief'**
+  String get catalogPresetSineMandelbrotRelief;
+
+  /// No description provided for @catalogPresetSineRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Sine Relief'**
+  String get catalogPresetSineRelief;
+
+  /// No description provided for @catalogPresetSingularityRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Singularity Relief'**
+  String get catalogPresetSingularityRelief;
+
+  /// No description provided for @catalogPresetSinhRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Sinh Relief'**
+  String get catalogPresetSinhRelief;
+
+  /// No description provided for @catalogPresetSolarFlare.
+  ///
+  /// In en, this message translates to:
+  /// **'Solar Flare'**
+  String get catalogPresetSolarFlare;
+
+  /// No description provided for @catalogPresetSpaceFractalRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Space Fractal Relief'**
+  String get catalogPresetSpaceFractalRelief;
+
+  /// No description provided for @catalogPresetSpiderRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Spider Relief'**
+  String get catalogPresetSpiderRelief;
+
+  /// No description provided for @catalogPresetSpikyVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiky Variant'**
+  String get catalogPresetSpikyVariant;
+
+  /// No description provided for @catalogPresetSpiralArms.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiral Arms'**
+  String get catalogPresetSpiralArms;
+
+  /// No description provided for @catalogPresetSpiralGalaxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiral Galaxy'**
+  String get catalogPresetSpiralGalaxy;
+
+  /// No description provided for @catalogPresetSpiralWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiral Web'**
+  String get catalogPresetSpiralWeb;
+
+  /// No description provided for @catalogPresetSplitComplexRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Split-Complex Relief'**
+  String get catalogPresetSplitComplexRelief;
+
+  /// No description provided for @catalogPresetSquareLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Square Lattice'**
+  String get catalogPresetSquareLattice;
+
+  /// No description provided for @catalogPresetSquaresMod2.
+  ///
+  /// In en, this message translates to:
+  /// **'Squares mod 2'**
+  String get catalogPresetSquaresMod2;
+
+  /// No description provided for @catalogPresetStoneFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Stone Fold'**
+  String get catalogPresetStoneFold;
+
+  /// No description provided for @catalogPresetStripeRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Stripe Relief'**
+  String get catalogPresetStripeRelief;
+
+  /// No description provided for @catalogPresetSwirlTriad.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl Triad'**
+  String get catalogPresetSwirlTriad;
+
+  /// No description provided for @catalogPresetSymmetric.
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetric'**
+  String get catalogPresetSymmetric;
+
+  /// No description provided for @catalogPresetSymmetricN3M3.
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetric (n=3,m=3)'**
+  String get catalogPresetSymmetricN3M3;
+
+  /// No description provided for @catalogPresetTIARelief.
+  ///
+  /// In en, this message translates to:
+  /// **'TIA Relief'**
+  String get catalogPresetTIARelief;
+
+  /// No description provided for @catalogPresetTalisRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Talis Relief'**
+  String get catalogPresetTalisRelief;
+
+  /// No description provided for @catalogPresetTangentRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Tangent Relief'**
+  String get catalogPresetTangentRelief;
+
+  /// No description provided for @catalogPresetTanhRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanh Relief'**
+  String get catalogPresetTanhRelief;
+
+  /// No description provided for @catalogPresetTessarineRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Tessarine Relief'**
+  String get catalogPresetTessarineRelief;
+
+  /// No description provided for @catalogPresetTetrationRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Tetration Relief'**
+  String get catalogPresetTetrationRelief;
+
+  /// No description provided for @catalogPresetTheVessel.
+  ///
+  /// In en, this message translates to:
+  /// **'The Vessel'**
+  String get catalogPresetTheVessel;
+
+  /// No description provided for @catalogPresetThreeBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Three Basins'**
+  String get catalogPresetThreeBasins;
+
+  /// No description provided for @catalogPresetThreeRoots.
+  ///
+  /// In en, this message translates to:
+  /// **'Three Roots'**
+  String get catalogPresetThreeRoots;
+
+  /// No description provided for @catalogPresetToroidalFold.
+  ///
+  /// In en, this message translates to:
+  /// **'Toroidal Fold'**
+  String get catalogPresetToroidalFold;
+
+  /// No description provided for @catalogPresetTrefoilBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Trefoil Basins'**
+  String get catalogPresetTrefoilBasins;
+
+  /// No description provided for @catalogPresetTripleHorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Triple Horn'**
+  String get catalogPresetTripleHorn;
+
+  /// No description provided for @catalogPresetTwinHourglass.
+  ///
+  /// In en, this message translates to:
+  /// **'Twin Hourglass'**
+  String get catalogPresetTwinHourglass;
+
+  /// No description provided for @catalogPresetTwoAndHalfRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Two-and-Half Relief'**
+  String get catalogPresetTwoAndHalfRelief;
+
+  /// No description provided for @catalogPresetUndefinedRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Undefined Relief'**
+  String get catalogPresetUndefinedRelief;
+
+  /// No description provided for @catalogPresetVaseRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Vase Relief'**
+  String get catalogPresetVaseRelief;
+
+  /// No description provided for @catalogPresetVeil.
+  ///
+  /// In en, this message translates to:
+  /// **'Veil'**
+  String get catalogPresetVeil;
+
+  /// No description provided for @catalogPresetVioletCathedral.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet Cathedral'**
+  String get catalogPresetVioletCathedral;
+
+  /// No description provided for @catalogPresetVioletShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Violet Shell'**
+  String get catalogPresetVioletShell;
+
+  /// No description provided for @catalogPresetVirialRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Virial Relief'**
+  String get catalogPresetVirialRelief;
+
+  /// No description provided for @catalogPresetVolcanicAsh.
+  ///
+  /// In en, this message translates to:
+  /// **'Volcanic Ash'**
+  String get catalogPresetVolcanicAsh;
+
+  /// No description provided for @catalogPresetWeierstrassRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Weierstrass Relief'**
+  String get catalogPresetWeierstrassRelief;
+
+  /// No description provided for @catalogPresetWhiteCore.
+  ///
+  /// In en, this message translates to:
+  /// **'White Core'**
+  String get catalogPresetWhiteCore;
+
+  /// No description provided for @catalogPresetWovenShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Woven Shell'**
+  String get catalogPresetWovenShell;
+
+  /// No description provided for @catalogPresetZetaRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Zeta Relief'**
+  String get catalogPresetZetaRelief;
+
+  /// No description provided for @catalogPresetZirconZityRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Zircon Zity Relief'**
+  String get catalogPresetZirconZityRelief;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'3/4 Life B34/S34'**
+  String get catalogTitle34LifeB34S34;
+
+  /// No description provided for @catalogTitle3DApollonianSpherePacking.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Apollonian Sphere Packing'**
+  String get catalogTitle3DApollonianSpherePacking;
+
+  /// No description provided for @catalogTitleAbelianSandpile.
+  ///
+  /// In en, this message translates to:
+  /// **'Abelian Sandpile'**
+  String get catalogTitleAbelianSandpile;
+
+  /// No description provided for @catalogTitleAirplaneJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Airplane Julia'**
+  String get catalogTitleAirplaneJulia;
+
+  /// No description provided for @catalogTitleAizawaAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Aizawa Attractor'**
+  String get catalogTitleAizawaAttractor;
+
+  /// No description provided for @catalogTitleAlternatedIteration.
+  ///
+  /// In en, this message translates to:
+  /// **'Alternated Iteration'**
+  String get catalogTitleAlternatedIteration;
+
+  /// No description provided for @catalogTitleAmazingBox.
+  ///
+  /// In en, this message translates to:
+  /// **'Amazing Box'**
+  String get catalogTitleAmazingBox;
+
+  /// No description provided for @catalogTitleAmmannBeenkerTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Ammann-Beenker Tiling'**
+  String get catalogTitleAmmannBeenkerTiling;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Anneal B4678/S35678'**
+  String get catalogTitleAnnealB4678S35678;
+
+  /// No description provided for @catalogTitleAntiBuddhabrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Anti-Buddhabrot'**
+  String get catalogTitleAntiBuddhabrot;
+
+  /// No description provided for @catalogTitleApollonianGasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Apollonian Gasket'**
+  String get catalogTitleApollonianGasket;
+
+  /// No description provided for @catalogTitleArneodoAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Arneodo Attractor'**
+  String get catalogTitleArneodoAttractor;
+
+  /// No description provided for @catalogTitleArnoldSCatMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Arnold\'s Cat Map'**
+  String get catalogTitleArnoldSCatMap;
+
+  /// No description provided for @catalogTitleArnoldTonguesCircleMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Arnold Tongues / Circle Map'**
+  String get catalogTitleArnoldTonguesCircleMap;
+
+  /// No description provided for @catalogTitleArnouxRauzyFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Arnoux-Rauzy Fractal'**
+  String get catalogTitleArnouxRauzyFractal;
+
+  /// No description provided for @catalogTitleAstralSigilLoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Astral Sigil Loom'**
+  String get catalogTitleAstralSigilLoom;
+
+  /// No description provided for @catalogTitleAstroidFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Astroid Fractal'**
+  String get catalogTitleAstroidFractal;
+
+  /// No description provided for @catalogTitleBakerWanderingDomainMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Baker / Wandering-Domain Map'**
+  String get catalogTitleBakerWanderingDomainMap;
+
+  /// No description provided for @catalogTitleBarnsleyFern.
+  ///
+  /// In en, this message translates to:
+  /// **'Barnsley Fern'**
+  String get catalogTitleBarnsleyFern;
+
+  /// No description provided for @catalogTitleBasilicaJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Basilica Julia'**
+  String get catalogTitleBasilicaJulia;
+
+  /// No description provided for @catalogTitleBasinEntropyUncertaintyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Basin Entropy / Uncertainty Map'**
+  String get catalogTitleBasinEntropyUncertaintyMap;
+
+  /// No description provided for @catalogTitleBedfordMcMullenCarpet.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedford-McMullen Carpet'**
+  String get catalogTitleBedfordMcMullenCarpet;
+
+  /// No description provided for @catalogTitleBenesiFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Benesi Fractal'**
+  String get catalogTitleBenesiFractal;
+
+  /// No description provided for @catalogTitleBesselZeroField.
+  ///
+  /// In en, this message translates to:
+  /// **'Bessel Zero Field'**
+  String get catalogTitleBesselZeroField;
+
+  /// No description provided for @catalogTitleBicomplexMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Bicomplex Mandelbrot'**
+  String get catalogTitleBicomplexMandelbrot;
+
+  /// No description provided for @catalogTitleBifurcationDiagramExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Bifurcation Diagram Explorer'**
+  String get catalogTitleBifurcationDiagramExplorer;
+
+  /// No description provided for @catalogTitleBiomorph.
+  ///
+  /// In en, this message translates to:
+  /// **'Biomorph'**
+  String get catalogTitleBiomorph;
+
+  /// No description provided for @catalogTitleBlaschkeProduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Blaschke Product'**
+  String get catalogTitleBlaschkeProduct;
+
+  /// No description provided for @catalogTitleBogdanovMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Bogdanov Map'**
+  String get catalogTitleBogdanovMap;
+
+  /// No description provided for @catalogTitleBoualiAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Bouali Attractor'**
+  String get catalogTitleBoualiAttractor;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ05C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^0.5 + c'**
+  String get catalogTitleBranchSelectedPowerZ05C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ125C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^1.25 + c'**
+  String get catalogTitleBranchSelectedPowerZ125C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ27C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^2.7 + c'**
+  String get catalogTitleBranchSelectedPowerZ27C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ35C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^3.5 + c'**
+  String get catalogTitleBranchSelectedPowerZ35C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ45C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^4.5 + c'**
+  String get catalogTitleBranchSelectedPowerZ45C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ55C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^5.5 + c'**
+  String get catalogTitleBranchSelectedPowerZ55C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ65C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^6.5 + c'**
+  String get catalogTitleBranchSelectedPowerZ65C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ75C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^7.5 + c'**
+  String get catalogTitleBranchSelectedPowerZ75C;
+
+  /// No description provided for @catalogTitleBranchSelectedPowerZ85C.
+  ///
+  /// In en, this message translates to:
+  /// **'Branch-selected power z^8.5 + c'**
+  String get catalogTitleBranchSelectedPowerZ85C;
+
+  /// No description provided for @catalogTitleBranchingTree3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Branching Tree 3D'**
+  String get catalogTitleBranchingTree3D;
+
+  /// No description provided for @catalogTitleBrianSBrain.
+  ///
+  /// In en, this message translates to:
+  /// **'Brian\'s Brain'**
+  String get catalogTitleBrianSBrain;
+
+  /// No description provided for @catalogTitleBroccoliJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Broccoli Julia'**
+  String get catalogTitleBroccoliJulia;
+
+  /// No description provided for @catalogTitleBuddhabrotApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddhabrot (Approx)'**
+  String get catalogTitleBuddhabrotApprox;
+
+  /// No description provided for @catalogTitleBuddhabrotFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Buddhabrot Full'**
+  String get catalogTitleBuddhabrotFull;
+
+  /// No description provided for @catalogTitleBuffaloCubic.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffalo Cubic'**
+  String get catalogTitleBuffaloCubic;
+
+  /// No description provided for @catalogTitleBuffaloCubicJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffalo Cubic Julia'**
+  String get catalogTitleBuffaloCubicJulia;
+
+  /// No description provided for @catalogTitleBuffaloPower7.
+  ///
+  /// In en, this message translates to:
+  /// **'Buffalo Power7'**
+  String get catalogTitleBuffaloPower7;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Bugs B3567/S15678'**
+  String get catalogTitleBugsB3567S15678;
+
+  /// No description provided for @catalogTitleBulbils.
+  ///
+  /// In en, this message translates to:
+  /// **'Bulbils'**
+  String get catalogTitleBulbils;
+
+  /// No description provided for @catalogTitleBulletShot.
+  ///
+  /// In en, this message translates to:
+  /// **'Bullet Shot'**
+  String get catalogTitleBulletShot;
+
+  /// No description provided for @catalogTitleBurkeShawAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Burke-Shaw Attractor'**
+  String get catalogTitleBurkeShawAttractor;
+
+  /// No description provided for @catalogTitleBurningShip4.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship ⁴'**
+  String get catalogTitleBurningShip4;
+
+  /// No description provided for @catalogTitleBurningShip4Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship⁴ Julia'**
+  String get catalogTitleBurningShip4Julia;
+
+  /// No description provided for @catalogTitleBurningShip5.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship ⁵'**
+  String get catalogTitleBurningShip5;
+
+  /// No description provided for @catalogTitleBurningShip5Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship⁵ Julia'**
+  String get catalogTitleBurningShip5Julia;
+
+  /// No description provided for @catalogTitleBurningShip6.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship⁶'**
+  String get catalogTitleBurningShip6;
+
+  /// No description provided for @catalogTitleBurningShip6Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship⁶ Julia'**
+  String get catalogTitleBurningShip6Julia;
+
+  /// No description provided for @catalogTitleBurningShipCubicJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship Cubic Julia'**
+  String get catalogTitleBurningShipCubicJulia;
+
+  /// No description provided for @catalogTitleBurningShipD10.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=10'**
+  String get catalogTitleBurningShipD10;
+
+  /// No description provided for @catalogTitleBurningShipD11.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=11'**
+  String get catalogTitleBurningShipD11;
+
+  /// No description provided for @catalogTitleBurningShipD12.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=12'**
+  String get catalogTitleBurningShipD12;
+
+  /// No description provided for @catalogTitleBurningShipD7.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=7'**
+  String get catalogTitleBurningShipD7;
+
+  /// No description provided for @catalogTitleBurningShipD8.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=8'**
+  String get catalogTitleBurningShipD8;
+
+  /// No description provided for @catalogTitleBurningShipD9.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship d=9'**
+  String get catalogTitleBurningShipD9;
+
+  /// No description provided for @catalogTitleBurningShipJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship Julia'**
+  String get catalogTitleBurningShipJulia;
+
+  /// No description provided for @catalogTitleBurningShipLogPolarTessellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship Log-Polar Tessellation'**
+  String get catalogTitleBurningShipLogPolarTessellation;
+
+  /// No description provided for @catalogTitleBurningShipPower7.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship Power7'**
+  String get catalogTitleBurningShipPower7;
+
+  /// No description provided for @catalogTitleBurningShipPower7Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship Power7 Julia'**
+  String get catalogTitleBurningShipPower7Julia;
+
+  /// No description provided for @catalogTitleBurningShipZ15.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship z^1.5'**
+  String get catalogTitleBurningShipZ15;
+
+  /// No description provided for @catalogTitleBurningShipZ25.
+  ///
+  /// In en, this message translates to:
+  /// **'Burning Ship z^2.5'**
+  String get catalogTitleBurningShipZ25;
+
+  /// No description provided for @catalogTitleCactusFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cactus Fractal'**
+  String get catalogTitleCactusFractal;
+
+  /// No description provided for @catalogTitleCactusJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cactus Julia'**
+  String get catalogTitleCactusJulia;
+
+  /// No description provided for @catalogTitleCantorCrossCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantor Cross Crystal'**
+  String get catalogTitleCantorCrossCrystal;
+
+  /// No description provided for @catalogTitleCantorDust.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantor Dust'**
+  String get catalogTitleCantorDust;
+
+  /// No description provided for @catalogTitleCantorDust3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantor Dust 3D'**
+  String get catalogTitleCantorDust3D;
+
+  /// No description provided for @catalogTitleCantorSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Cantor Set'**
+  String get catalogTitleCantorSet;
+
+  /// No description provided for @catalogTitleCarRoad.
+  ///
+  /// In en, this message translates to:
+  /// **'Car Road'**
+  String get catalogTitleCarRoad;
+
+  /// No description provided for @catalogTitleCauliflowerBulbJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cauliflower Bulb Julia'**
+  String get catalogTitleCauliflowerBulbJulia;
+
+  /// No description provided for @catalogTitleCayleyGraphFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cayley Graph Fractal'**
+  String get catalogTitleCayleyGraphFractal;
+
+  /// No description provided for @catalogTitleCelticCubic.
+  ///
+  /// In en, this message translates to:
+  /// **'Celtic Cubic'**
+  String get catalogTitleCelticCubic;
+
+  /// No description provided for @catalogTitleCelticCubicJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Celtic Cubic Julia'**
+  String get catalogTitleCelticCubicJulia;
+
+  /// No description provided for @catalogTitleCelticHeart.
+  ///
+  /// In en, this message translates to:
+  /// **'Celtic Heart'**
+  String get catalogTitleCelticHeart;
+
+  /// No description provided for @catalogTitleCelticPower7.
+  ///
+  /// In en, this message translates to:
+  /// **'Celtic Power7'**
+  String get catalogTitleCelticPower7;
+
+  /// No description provided for @catalogTitleCentrallySymmetricJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Centrally Symmetric Julia'**
+  String get catalogTitleCentrallySymmetricJulia;
+
+  /// No description provided for @catalogTitleCesaroFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Cesàro Fractal'**
+  String get catalogTitleCesaroFractal;
+
+  /// No description provided for @catalogTitleChairTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Chair Tiling'**
+  String get catalogTitleChairTiling;
+
+  /// No description provided for @catalogTitleChebyshevFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Chebyshev Fractal'**
+  String get catalogTitleChebyshevFractal;
+
+  /// No description provided for @catalogTitleChebyshevHalleyParam.
+  ///
+  /// In en, this message translates to:
+  /// **'Chebyshev Halley Param'**
+  String get catalogTitleChebyshevHalleyParam;
+
+  /// No description provided for @catalogTitleChebyshevNodalLantern.
+  ///
+  /// In en, this message translates to:
+  /// **'Chebyshev Nodal Lantern'**
+  String get catalogTitleChebyshevNodalLantern;
+
+  /// No description provided for @catalogTitleChenAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Chen Attractor'**
+  String get catalogTitleChenAttractor;
+
+  /// No description provided for @catalogTitleChenLeeAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Chen-Lee Attractor'**
+  String get catalogTitleChenLeeAttractor;
+
+  /// No description provided for @catalogTitleChladniNodalField.
+  ///
+  /// In en, this message translates to:
+  /// **'Chladni Nodal Field'**
+  String get catalogTitleChladniNodalField;
+
+  /// No description provided for @catalogTitleChromaticArachnidLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Chromatic Arachnid Lattice'**
+  String get catalogTitleChromaticArachnidLattice;
+
+  /// No description provided for @catalogTitleChuaSCircuit.
+  ///
+  /// In en, this message translates to:
+  /// **'Chua\'s Circuit'**
+  String get catalogTitleChuaSCircuit;
+
+  /// No description provided for @catalogTitleChuaSCircuitDoubleScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Chua\'s Circuit Double Scroll'**
+  String get catalogTitleChuaSCircuitDoubleScroll;
+
+  /// No description provided for @catalogTitleCircleInversionGasket.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle Inversion Gasket'**
+  String get catalogTitleCircleInversionGasket;
+
+  /// No description provided for @catalogTitleCircleMapLyapunov.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle Map Lyapunov'**
+  String get catalogTitleCircleMapLyapunov;
+
+  /// No description provided for @catalogTitleCirclePackingConformalMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Circle-Packing Conformal Map'**
+  String get catalogTitleCirclePackingConformalMap;
+
+  /// No description provided for @catalogTitleCliffordArms.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Arms'**
+  String get catalogTitleCliffordArms;
+
+  /// No description provided for @catalogTitleCliffordAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Attractor'**
+  String get catalogTitleCliffordAttractor;
+
+  /// No description provided for @catalogTitleCliffordButterfly.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Butterfly'**
+  String get catalogTitleCliffordButterfly;
+
+  /// No description provided for @catalogTitleCliffordCoral.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Coral'**
+  String get catalogTitleCliffordCoral;
+
+  /// No description provided for @catalogTitleCliffordCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Crystal'**
+  String get catalogTitleCliffordCrystal;
+
+  /// No description provided for @catalogTitleCliffordDisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Disk'**
+  String get catalogTitleCliffordDisk;
+
+  /// No description provided for @catalogTitleCliffordDunes.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Dunes'**
+  String get catalogTitleCliffordDunes;
+
+  /// No description provided for @catalogTitleCliffordFan.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Fan'**
+  String get catalogTitleCliffordFan;
+
+  /// No description provided for @catalogTitleCliffordFlame.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Flame'**
+  String get catalogTitleCliffordFlame;
+
+  /// No description provided for @catalogTitleCliffordFlower.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Flower'**
+  String get catalogTitleCliffordFlower;
+
+  /// No description provided for @catalogTitleCliffordGalaxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Galaxy'**
+  String get catalogTitleCliffordGalaxy;
+
+  /// No description provided for @catalogTitleCliffordHearts.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Hearts'**
+  String get catalogTitleCliffordHearts;
+
+  /// No description provided for @catalogTitleCliffordInfinity.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Infinity'**
+  String get catalogTitleCliffordInfinity;
+
+  /// No description provided for @catalogTitleCliffordKnot.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Knot'**
+  String get catalogTitleCliffordKnot;
+
+  /// No description provided for @catalogTitleCliffordLace.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Lace'**
+  String get catalogTitleCliffordLace;
+
+  /// No description provided for @catalogTitleCliffordMist.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Mist'**
+  String get catalogTitleCliffordMist;
+
+  /// No description provided for @catalogTitleCliffordMoth.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Moth'**
+  String get catalogTitleCliffordMoth;
+
+  /// No description provided for @catalogTitleCliffordNebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Nebula'**
+  String get catalogTitleCliffordNebula;
+
+  /// No description provided for @catalogTitleCliffordOcean.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Ocean'**
+  String get catalogTitleCliffordOcean;
+
+  /// No description provided for @catalogTitleCliffordRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Ribbon'**
+  String get catalogTitleCliffordRibbon;
+
+  /// No description provided for @catalogTitleCliffordRose.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Rose'**
+  String get catalogTitleCliffordRose;
+
+  /// No description provided for @catalogTitleCliffordScroll.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Scroll'**
+  String get catalogTitleCliffordScroll;
+
+  /// No description provided for @catalogTitleCliffordShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Shell'**
+  String get catalogTitleCliffordShell;
+
+  /// No description provided for @catalogTitleCliffordSpirals.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Spirals'**
+  String get catalogTitleCliffordSpirals;
+
+  /// No description provided for @catalogTitleCliffordStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Star'**
+  String get catalogTitleCliffordStar;
+
+  /// No description provided for @catalogTitleCliffordSwirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Swirl'**
+  String get catalogTitleCliffordSwirl;
+
+  /// No description provided for @catalogTitleCliffordTendrils.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Tendrils'**
+  String get catalogTitleCliffordTendrils;
+
+  /// No description provided for @catalogTitleCliffordTornado.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Tornado'**
+  String get catalogTitleCliffordTornado;
+
+  /// No description provided for @catalogTitleCliffordTorus.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Torus'**
+  String get catalogTitleCliffordTorus;
+
+  /// No description provided for @catalogTitleCliffordVeil.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Veil'**
+  String get catalogTitleCliffordVeil;
+
+  /// No description provided for @catalogTitleCliffordVortex.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Vortex'**
+  String get catalogTitleCliffordVortex;
+
+  /// No description provided for @catalogTitleCliffordWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Web'**
+  String get catalogTitleCliffordWeb;
+
+  /// No description provided for @catalogTitleCliffordWhirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Clifford Whirl'**
+  String get catalogTitleCliffordWhirl;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Coagulations B378/S'**
+  String get catalogTitleCoagulationsB378S;
+
+  /// No description provided for @catalogTitleCoiledCoil.
+  ///
+  /// In en, this message translates to:
+  /// **'Coiled Coil'**
+  String get catalogTitleCoiledCoil;
+
+  /// No description provided for @catalogTitleCollatzFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Collatz Fractal'**
+  String get catalogTitleCollatzFractal;
+
+  /// No description provided for @catalogTitleComplexHenonJuliaSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'Complex Hénon Julia Slice'**
+  String get catalogTitleComplexHenonJuliaSlice;
+
+  /// No description provided for @catalogTitleContusedFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Contused Fields'**
+  String get catalogTitleContusedFields;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Conway\'s Game of Life B3/S23'**
+  String get catalogTitleConwaySGameOfLifeB3S23;
+
+  /// No description provided for @catalogTitleCoralGrowth2D.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral Growth (2D)'**
+  String get catalogTitleCoralGrowth2D;
+
+  /// No description provided for @catalogTitleCoralGrowth3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Coral Growth (3D)'**
+  String get catalogTitleCoralGrowth3D;
+
+  /// No description provided for @catalogTitleCosecantJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosecant Julia'**
+  String get catalogTitleCosecantJulia;
+
+  /// No description provided for @catalogTitleCosecantMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosecant Mandelbrot'**
+  String get catalogTitleCosecantMandelbrot;
+
+  /// No description provided for @catalogTitleCoshJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosh Julia'**
+  String get catalogTitleCoshJulia;
+
+  /// No description provided for @catalogTitleCoshMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosh Mandelbrot'**
+  String get catalogTitleCoshMandelbrot;
+
+  /// No description provided for @catalogTitleCosineJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosine Julia'**
+  String get catalogTitleCosineJulia;
+
+  /// No description provided for @catalogTitleCosineMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Cosine Mandelbrot'**
+  String get catalogTitleCosineMandelbrot;
+
+  /// No description provided for @catalogTitleCotangentJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cotangent Julia'**
+  String get catalogTitleCotangentJulia;
+
+  /// No description provided for @catalogTitleCotangentMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Cotangent Mandelbrot'**
+  String get catalogTitleCotangentMandelbrot;
+
+  /// No description provided for @catalogTitleCoulletAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Coullet Attractor'**
+  String get catalogTitleCoulletAttractor;
+
+  /// No description provided for @catalogTitleCoulletSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Coullet System'**
+  String get catalogTitleCoulletSystem;
+
+  /// No description provided for @catalogTitleCoupledLogisticMapLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupled Logistic Map Lattice'**
+  String get catalogTitleCoupledLogisticMapLattice;
+
+  /// No description provided for @catalogTitleCubeFlake.
+  ///
+  /// In en, this message translates to:
+  /// **'Cube Flake'**
+  String get catalogTitleCubeFlake;
+
+  /// No description provided for @catalogTitleCubicBurningShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic Burning Ship'**
+  String get catalogTitleCubicBurningShip;
+
+  /// No description provided for @catalogTitleCubicConnectednessLocus.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic Connectedness Locus'**
+  String get catalogTitleCubicConnectednessLocus;
+
+  /// No description provided for @catalogTitleCurvatureChaosGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Curvature Chaos Game'**
+  String get catalogTitleCurvatureChaosGame;
+
+  /// No description provided for @catalogTitleCyclicCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic CA'**
+  String get catalogTitleCyclicCA;
+
+  /// No description provided for @catalogTitleCyclicCAN16.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic CA (n=16)'**
+  String get catalogTitleCyclicCAN16;
+
+  /// No description provided for @catalogTitleCyclicCAN4.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic CA (n=4)'**
+  String get catalogTitleCyclicCAN4;
+
+  /// No description provided for @catalogTitleCyclicCellularAutomaton.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclic Cellular Automaton'**
+  String get catalogTitleCyclicCellularAutomaton;
+
+  /// No description provided for @catalogTitleCyclosorusFern.
+  ///
+  /// In en, this message translates to:
+  /// **'Cyclosorus Fern'**
+  String get catalogTitleCyclosorusFern;
+
+  /// No description provided for @catalogTitleDLAApproximation.
+  ///
+  /// In en, this message translates to:
+  /// **'DLA (Approximation)'**
+  String get catalogTitleDLAApproximation;
+
+  /// No description provided for @catalogTitleDadrasAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Dadras Attractor'**
+  String get catalogTitleDadrasAttractor;
+
+  /// No description provided for @catalogTitleDamagedDoubleBrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Damaged DoubleBrot'**
+  String get catalogTitleDamagedDoubleBrot;
+
+  /// No description provided for @catalogTitleDampedNewton.
+  ///
+  /// In en, this message translates to:
+  /// **'Damped Newton'**
+  String get catalogTitleDampedNewton;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Day and Night B3678/S34678'**
+  String get catalogTitleDayAndNightB3678S34678;
+
+  /// No description provided for @catalogTitleDayNight.
+  ///
+  /// In en, this message translates to:
+  /// **'Day & Night'**
+  String get catalogTitleDayNight;
+
+  /// No description provided for @catalogTitleDeJongButterfly.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Butterfly'**
+  String get catalogTitleDeJongButterfly;
+
+  /// No description provided for @catalogTitleDeJongCascade.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Cascade'**
+  String get catalogTitleDeJongCascade;
+
+  /// No description provided for @catalogTitleDeJongClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Classic'**
+  String get catalogTitleDeJongClassic;
+
+  /// No description provided for @catalogTitleDeJongCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Cloud'**
+  String get catalogTitleDeJongCloud;
+
+  /// No description provided for @catalogTitleDeJongCoral.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Coral'**
+  String get catalogTitleDeJongCoral;
+
+  /// No description provided for @catalogTitleDeJongCrescent.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Crescent'**
+  String get catalogTitleDeJongCrescent;
+
+  /// No description provided for @catalogTitleDeJongDouble.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Double'**
+  String get catalogTitleDeJongDouble;
+
+  /// No description provided for @catalogTitleDeJongEye.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Eye'**
+  String get catalogTitleDeJongEye;
+
+  /// No description provided for @catalogTitleDeJongFiligree.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Filigree'**
+  String get catalogTitleDeJongFiligree;
+
+  /// No description provided for @catalogTitleDeJongFlame.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Flame'**
+  String get catalogTitleDeJongFlame;
+
+  /// No description provided for @catalogTitleDeJongFlow.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Flow'**
+  String get catalogTitleDeJongFlow;
+
+  /// No description provided for @catalogTitleDeJongHurricane.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Hurricane'**
+  String get catalogTitleDeJongHurricane;
+
+  /// No description provided for @catalogTitleDeJongLeaf.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Leaf'**
+  String get catalogTitleDeJongLeaf;
+
+  /// No description provided for @catalogTitleDeJongMaze.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Maze'**
+  String get catalogTitleDeJongMaze;
+
+  /// No description provided for @catalogTitleDeJongMesh.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Mesh'**
+  String get catalogTitleDeJongMesh;
+
+  /// No description provided for @catalogTitleDeJongPeacock.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Peacock'**
+  String get catalogTitleDeJongPeacock;
+
+  /// No description provided for @catalogTitleDeJongPetals.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Petals'**
+  String get catalogTitleDeJongPetals;
+
+  /// No description provided for @catalogTitleDeJongRibbon.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Ribbon'**
+  String get catalogTitleDeJongRibbon;
+
+  /// No description provided for @catalogTitleDeJongSpirals.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Spirals'**
+  String get catalogTitleDeJongSpirals;
+
+  /// No description provided for @catalogTitleDeJongStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Storm'**
+  String get catalogTitleDeJongStorm;
+
+  /// No description provided for @catalogTitleDeJongWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Web'**
+  String get catalogTitleDeJongWeb;
+
+  /// No description provided for @catalogTitleDeJongWhirlpool.
+  ///
+  /// In en, this message translates to:
+  /// **'de Jong Whirlpool'**
+  String get catalogTitleDeJongWhirlpool;
+
+  /// No description provided for @catalogTitleDeRhamSelfAffineCurveFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'de Rham Self-Affine Curve Family'**
+  String get catalogTitleDeRhamSelfAffineCurveFamily;
+
+  /// No description provided for @catalogTitleDedekindEtaFractalField.
+  ///
+  /// In en, this message translates to:
+  /// **'Dedekind Eta Fractal Field'**
+  String get catalogTitleDedekindEtaFractalField;
+
+  /// No description provided for @catalogTitleDeltoidFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Deltoid Fractal'**
+  String get catalogTitleDeltoidFractal;
+
+  /// No description provided for @catalogTitleDendriteJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dendrite Julia'**
+  String get catalogTitleDendriteJulia;
+
+  /// No description provided for @catalogTitleDendriticTreeJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dendritic Tree Julia'**
+  String get catalogTitleDendriticTreeJulia;
+
+  /// No description provided for @catalogTitleDequanLiAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Dequan Li Attractor'**
+  String get catalogTitleDequanLiAttractor;
+
+  /// No description provided for @catalogTitleDielectricBreakdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Dielectric Breakdown'**
+  String get catalogTitleDielectricBreakdown;
+
+  /// No description provided for @catalogTitleDirichletEta.
+  ///
+  /// In en, this message translates to:
+  /// **'Dirichlet Eta'**
+  String get catalogTitleDirichletEta;
+
+  /// No description provided for @catalogTitleDodecahedralKIFS.
+  ///
+  /// In en, this message translates to:
+  /// **'Dodecahedral KIFS'**
+  String get catalogTitleDodecahedralKIFS;
+
+  /// No description provided for @catalogTitleDomainColoring.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain Coloring'**
+  String get catalogTitleDomainColoring;
+
+  /// No description provided for @catalogTitleDomainWarpNebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Domain Warp Nebula'**
+  String get catalogTitleDomainWarpNebula;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Dot Life B3/S023'**
+  String get catalogTitleDotLifeB3S023;
+
+  /// No description provided for @catalogTitleDoyleSpiralPacking.
+  ///
+  /// In en, this message translates to:
+  /// **'Doyle Spiral Packing'**
+  String get catalogTitleDoyleSpiralPacking;
+
+  /// No description provided for @catalogTitleDragonCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon Curve'**
+  String get catalogTitleDragonCurve;
+
+  /// No description provided for @catalogTitleDragonJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dragon Julia'**
+  String get catalogTitleDragonJulia;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Drigh Life B367/S23'**
+  String get catalogTitleDrighLifeB367S23;
+
+  /// No description provided for @catalogTitleDrillFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Drill Fractal'**
+  String get catalogTitleDrillFractal;
+
+  /// No description provided for @catalogTitleDrosteSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Droste Spiral'**
+  String get catalogTitleDrosteSpiral;
+
+  /// No description provided for @catalogTitleDruidFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Druid Fractal'**
+  String get catalogTitleDruidFractal;
+
+  /// No description provided for @catalogTitleDualComplexFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual-Complex Fractal'**
+  String get catalogTitleDualComplexFractal;
+
+  /// No description provided for @catalogTitleDualQuaternionJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual-Quaternion Julia'**
+  String get catalogTitleDualQuaternionJulia;
+
+  /// No description provided for @catalogTitleDualSubstitutionTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Dual Substitution Tiling'**
+  String get catalogTitleDualSubstitutionTiling;
+
+  /// No description provided for @catalogTitleDuckyFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Ducky Fractal'**
+  String get catalogTitleDuckyFractal;
+
+  /// No description provided for @catalogTitleDuffingMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Duffing Map'**
+  String get catalogTitleDuffingMap;
+
+  /// No description provided for @catalogTitleDuffingOscillatorForced.
+  ///
+  /// In en, this message translates to:
+  /// **'Duffing Oscillator Forced'**
+  String get catalogTitleDuffingOscillatorForced;
+
+  /// No description provided for @catalogTitleEaten.
+  ///
+  /// In en, this message translates to:
+  /// **'Eaten'**
+  String get catalogTitleEaten;
+
+  /// No description provided for @catalogTitleEdenGrowthModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Eden Growth Model'**
+  String get catalogTitleEdenGrowthModel;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'EightLife B3/S238'**
+  String get catalogTitleEightLifeB3S238;
+
+  /// No description provided for @catalogTitleEisensteinFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Eisenstein Fractal'**
+  String get catalogTitleEisensteinFractal;
+
+  /// No description provided for @catalogTitleEisensteinSeriesModularField.
+  ///
+  /// In en, this message translates to:
+  /// **'Eisenstein Series Modular Field'**
+  String get catalogTitleEisensteinSeriesModularField;
+
+  /// No description provided for @catalogTitleElephantValleyJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Elephant Valley Julia'**
+  String get catalogTitleElephantValleyJulia;
+
+  /// No description provided for @catalogTitleExpAdditiveMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Exp Additive Mandelbrot'**
+  String get catalogTitleExpAdditiveMandelbrot;
+
+  /// No description provided for @catalogTitleExponentialFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponential Fractal'**
+  String get catalogTitleExponentialFractal;
+
+  /// No description provided for @catalogTitleExponentialJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Exponential Julia'**
+  String get catalogTitleExponentialJulia;
+
+  /// No description provided for @catalogTitleExternalRaysEquipotentialOverlay.
+  ///
+  /// In en, this message translates to:
+  /// **'External Rays / Equipotential Overlay'**
+  String get catalogTitleExternalRaysEquipotentialOverlay;
+
+  /// No description provided for @catalogTitleF0212StandardMapChirikovLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Map Chirikov'**
+  String get catalogTitleF0212StandardMapChirikovLabel;
+
+  /// No description provided for @catalogTitleF1162OrbitTrapMultiLinesCrossLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Cross'**
+  String get catalogTitleF1162OrbitTrapMultiLinesCrossLabel;
+
+  /// No description provided for @catalogTitleFareyDiagram.
+  ///
+  /// In en, this message translates to:
+  /// **'Farey Diagram'**
+  String get catalogTitleFareyDiagram;
+
+  /// No description provided for @catalogTitleFatouDustJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatou Dust Julia'**
+  String get catalogTitleFatouDustJulia;
+
+  /// No description provided for @catalogTitleFatouExponential.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatou Exponential'**
+  String get catalogTitleFatouExponential;
+
+  /// No description provided for @catalogTitleFatouSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Fatou Set'**
+  String get catalogTitleFatouSet;
+
+  /// No description provided for @catalogTitleFeatherFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Feather Fractal'**
+  String get catalogTitleFeatherFractal;
+
+  /// No description provided for @catalogTitleFeatherJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Feather Julia'**
+  String get catalogTitleFeatherJulia;
+
+  /// No description provided for @catalogTitleFeigenbaumLogisticMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Feigenbaum Logistic Map'**
+  String get catalogTitleFeigenbaumLogisticMap;
+
+  /// No description provided for @catalogTitleFibonacciConeBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibonacci Cone Bloom'**
+  String get catalogTitleFibonacciConeBloom;
+
+  /// No description provided for @catalogTitleFibonacciSpiralFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibonacci Spiral Fractal'**
+  String get catalogTitleFibonacciSpiralFractal;
+
+  /// No description provided for @catalogTitleFibonacciWordFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fibonacci Word Fractal'**
+  String get catalogTitleFibonacciWordFractal;
+
+  /// No description provided for @catalogTitleFiligreeJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Filigree Julia'**
+  String get catalogTitleFiligreeJulia;
+
+  /// No description provided for @catalogTitleFishFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fish Fractal'**
+  String get catalogTitleFishFractal;
+
+  /// No description provided for @catalogTitleFixedPointIterationFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed-Point Iteration Fractal'**
+  String get catalogTitleFixedPointIterationFractal;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Flock B3/S12'**
+  String get catalogTitleFlockB3S12;
+
+  /// No description provided for @catalogTitleFlowerJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower Julia'**
+  String get catalogTitleFlowerJulia;
+
+  /// No description provided for @catalogTitleFlyingBirdJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Flying Bird Julia'**
+  String get catalogTitleFlyingBirdJulia;
+
+  /// No description provided for @catalogTitleFordCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Ford Circles'**
+  String get catalogTitleFordCircles;
+
+  /// No description provided for @catalogTitleFordCirclesCayleyDisc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ford Circles (Cayley Disc)'**
+  String get catalogTitleFordCirclesCayleyDisc;
+
+  /// No description provided for @catalogTitleForestFireCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest Fire CA'**
+  String get catalogTitleForestFireCA;
+
+  /// No description provided for @catalogTitleForestFireModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Forest Fire Model'**
+  String get catalogTitleForestFireModel;
+
+  /// No description provided for @catalogTitleFourWingAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Four-Wing Attractor'**
+  String get catalogTitleFourWingAttractor;
+
+  /// No description provided for @catalogTitleFourWingChaotic.
+  ///
+  /// In en, this message translates to:
+  /// **'Four-Wing Chaotic'**
+  String get catalogTitleFourWingChaotic;
+
+  /// No description provided for @catalogTitleFourfoldMotifMetamorphosis.
+  ///
+  /// In en, this message translates to:
+  /// **'Fourfold Motif Metamorphosis'**
+  String get catalogTitleFourfoldMotifMetamorphosis;
+
+  /// No description provided for @catalogTitleFractalAntennaMinkowskiHTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Antenna / Minkowski / H-Tree'**
+  String get catalogTitleFractalAntennaMinkowskiHTree;
+
+  /// No description provided for @catalogTitleFractalCanopy.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Canopy'**
+  String get catalogTitleFractalCanopy;
+
+  /// No description provided for @catalogTitleFractalDream.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Dream'**
+  String get catalogTitleFractalDream;
+
+  /// No description provided for @catalogTitleFractalFlame.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame'**
+  String get catalogTitleFractalFlame;
+
+  /// No description provided for @catalogTitleFractalFlameV0Linear.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V0 Linear'**
+  String get catalogTitleFractalFlameV0Linear;
+
+  /// No description provided for @catalogTitleFractalFlameV10Hyperbolic.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V10 Hyperbolic'**
+  String get catalogTitleFractalFlameV10Hyperbolic;
+
+  /// No description provided for @catalogTitleFractalFlameV11Diamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V11 Diamond'**
+  String get catalogTitleFractalFlameV11Diamond;
+
+  /// No description provided for @catalogTitleFractalFlameV12Ex.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V12 Ex'**
+  String get catalogTitleFractalFlameV12Ex;
+
+  /// No description provided for @catalogTitleFractalFlameV13Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V13 Julia'**
+  String get catalogTitleFractalFlameV13Julia;
+
+  /// No description provided for @catalogTitleFractalFlameV14Bent.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V14 Bent'**
+  String get catalogTitleFractalFlameV14Bent;
+
+  /// No description provided for @catalogTitleFractalFlameV15Waves.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V15 Waves'**
+  String get catalogTitleFractalFlameV15Waves;
+
+  /// No description provided for @catalogTitleFractalFlameV16Fisheye.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V16 Fisheye'**
+  String get catalogTitleFractalFlameV16Fisheye;
+
+  /// No description provided for @catalogTitleFractalFlameV17Popcorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V17 Popcorn'**
+  String get catalogTitleFractalFlameV17Popcorn;
+
+  /// No description provided for @catalogTitleFractalFlameV18Exponential.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V18 Exponential'**
+  String get catalogTitleFractalFlameV18Exponential;
+
+  /// No description provided for @catalogTitleFractalFlameV19Power.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V19 Power'**
+  String get catalogTitleFractalFlameV19Power;
+
+  /// No description provided for @catalogTitleFractalFlameV1Sinusoidal.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V1 Sinusoidal'**
+  String get catalogTitleFractalFlameV1Sinusoidal;
+
+  /// No description provided for @catalogTitleFractalFlameV20Cosine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V20 Cosine'**
+  String get catalogTitleFractalFlameV20Cosine;
+
+  /// No description provided for @catalogTitleFractalFlameV21Rings.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V21 Rings'**
+  String get catalogTitleFractalFlameV21Rings;
+
+  /// No description provided for @catalogTitleFractalFlameV22Fan.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V22 Fan'**
+  String get catalogTitleFractalFlameV22Fan;
+
+  /// No description provided for @catalogTitleFractalFlameV23Blob.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V23 Blob'**
+  String get catalogTitleFractalFlameV23Blob;
+
+  /// No description provided for @catalogTitleFractalFlameV24PDJ.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V24 PDJ'**
+  String get catalogTitleFractalFlameV24PDJ;
+
+  /// No description provided for @catalogTitleFractalFlameV25Fan2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V25 Fan2'**
+  String get catalogTitleFractalFlameV25Fan2;
+
+  /// No description provided for @catalogTitleFractalFlameV26Rings2.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V26 Rings2'**
+  String get catalogTitleFractalFlameV26Rings2;
+
+  /// No description provided for @catalogTitleFractalFlameV27Eyefish.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V27 Eyefish'**
+  String get catalogTitleFractalFlameV27Eyefish;
+
+  /// No description provided for @catalogTitleFractalFlameV28Bubble.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V28 Bubble'**
+  String get catalogTitleFractalFlameV28Bubble;
+
+  /// No description provided for @catalogTitleFractalFlameV29Cylinder.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V29 Cylinder'**
+  String get catalogTitleFractalFlameV29Cylinder;
+
+  /// No description provided for @catalogTitleFractalFlameV2Spherical.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V2 Spherical'**
+  String get catalogTitleFractalFlameV2Spherical;
+
+  /// No description provided for @catalogTitleFractalFlameV30Perspective.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V30 Perspective'**
+  String get catalogTitleFractalFlameV30Perspective;
+
+  /// No description provided for @catalogTitleFractalFlameV31Noise.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V31 Noise'**
+  String get catalogTitleFractalFlameV31Noise;
+
+  /// No description provided for @catalogTitleFractalFlameV32JuliaN.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V32 JuliaN'**
+  String get catalogTitleFractalFlameV32JuliaN;
+
+  /// No description provided for @catalogTitleFractalFlameV33JuliaScope.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V33 JuliaScope'**
+  String get catalogTitleFractalFlameV33JuliaScope;
+
+  /// No description provided for @catalogTitleFractalFlameV34Blur.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V34 Blur'**
+  String get catalogTitleFractalFlameV34Blur;
+
+  /// No description provided for @catalogTitleFractalFlameV35GaussianBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V35 Gaussian Blur'**
+  String get catalogTitleFractalFlameV35GaussianBlur;
+
+  /// No description provided for @catalogTitleFractalFlameV36RadialBlur.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V36 Radial Blur'**
+  String get catalogTitleFractalFlameV36RadialBlur;
+
+  /// No description provided for @catalogTitleFractalFlameV37Pie.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V37 Pie'**
+  String get catalogTitleFractalFlameV37Pie;
+
+  /// No description provided for @catalogTitleFractalFlameV38Ngon.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V38 Ngon'**
+  String get catalogTitleFractalFlameV38Ngon;
+
+  /// No description provided for @catalogTitleFractalFlameV39Curl.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V39 Curl'**
+  String get catalogTitleFractalFlameV39Curl;
+
+  /// No description provided for @catalogTitleFractalFlameV3Swirl.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V3 Swirl'**
+  String get catalogTitleFractalFlameV3Swirl;
+
+  /// No description provided for @catalogTitleFractalFlameV40Rectangles.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V40 Rectangles'**
+  String get catalogTitleFractalFlameV40Rectangles;
+
+  /// No description provided for @catalogTitleFractalFlameV4Horseshoe.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V4 Horseshoe'**
+  String get catalogTitleFractalFlameV4Horseshoe;
+
+  /// No description provided for @catalogTitleFractalFlameV5Polar.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V5 Polar'**
+  String get catalogTitleFractalFlameV5Polar;
+
+  /// No description provided for @catalogTitleFractalFlameV6Handkerchief.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V6 Handkerchief'**
+  String get catalogTitleFractalFlameV6Handkerchief;
+
+  /// No description provided for @catalogTitleFractalFlameV7Heart.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V7 Heart'**
+  String get catalogTitleFractalFlameV7Heart;
+
+  /// No description provided for @catalogTitleFractalFlameV8Disc.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V8 Disc'**
+  String get catalogTitleFractalFlameV8Disc;
+
+  /// No description provided for @catalogTitleFractalFlameV9Spiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Flame V9 Spiral'**
+  String get catalogTitleFractalFlameV9Spiral;
+
+  /// No description provided for @catalogTitleFractalInterpolationCurves.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Interpolation Curves'**
+  String get catalogTitleFractalInterpolationCurves;
+
+  /// No description provided for @catalogTitleFractalInterpolationRelief.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Interpolation Relief'**
+  String get catalogTitleFractalInterpolationRelief;
+
+  /// No description provided for @catalogTitleFractalSpirograph.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Spirograph'**
+  String get catalogTitleFractalSpirograph;
+
+  /// No description provided for @catalogTitleFractalTalbotCarpet.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Talbot Carpet'**
+  String get catalogTitleFractalTalbotCarpet;
+
+  /// No description provided for @catalogTitleFractalTerrainNoise.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractal Terrain Noise'**
+  String get catalogTitleFractalTerrainNoise;
+
+  /// No description provided for @catalogTitleFractionalComplexCosineMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Fractional Complex Cosine Map'**
+  String get catalogTitleFractionalComplexCosineMap;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Fredkin\'s Replicator B1357/S02468'**
+  String get catalogTitleFredkinSReplicatorB1357S02468;
+
+  /// No description provided for @catalogTitleFuchsianQuasiFuchsianLimitSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Fuchsian / Quasi-Fuchsian Limit Set'**
+  String get catalogTitleFuchsianQuasiFuchsianLimitSet;
+
+  /// No description provided for @catalogTitleGalaxyJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Galaxy Julia'**
+  String get catalogTitleGalaxyJulia;
+
+  /// No description provided for @catalogTitleGammaFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Gamma Fractal'**
+  String get catalogTitleGammaFractal;
+
+  /// No description provided for @catalogTitleGaussMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Gauss Map'**
+  String get catalogTitleGaussMap;
+
+  /// No description provided for @catalogTitleGaussianPrimeLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Gaussian Prime Lattice'**
+  String get catalogTitleGaussianPrimeLattice;
+
+  /// No description provided for @catalogTitleGeneralizedMcMullen.
+  ///
+  /// In en, this message translates to:
+  /// **'Generalized McMullen'**
+  String get catalogTitleGeneralizedMcMullen;
+
+  /// No description provided for @catalogTitleGenesioTesiAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Genesio-Tesi Attractor'**
+  String get catalogTitleGenesioTesiAttractor;
+
+  /// No description provided for @catalogTitleGerhardtSchusterTysonCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Gerhardt-Schuster-Tyson CA'**
+  String get catalogTitleGerhardtSchusterTysonCA;
+
+  /// No description provided for @catalogTitleGingerbreadmanMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Gingerbreadman Map'**
+  String get catalogTitleGingerbreadmanMap;
+
+  /// No description provided for @catalogTitleGloboToroidAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Globo-Toroid Attractor'**
+  String get catalogTitleGloboToroidAttractor;
+
+  /// No description provided for @catalogTitleGlynnFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Glynn Fractal'**
+  String get catalogTitleGlynnFractal;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Gnarl B1/S1'**
+  String get catalogTitleGnarlB1S1;
+
+  /// No description provided for @catalogTitleGoldenDragon.
+  ///
+  /// In en, this message translates to:
+  /// **'Golden Dragon'**
+  String get catalogTitleGoldenDragon;
+
+  /// No description provided for @catalogTitleGosperCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Gosper Curve'**
+  String get catalogTitleGosperCurve;
+
+  /// No description provided for @catalogTitleGossamerJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Gossamer Julia'**
+  String get catalogTitleGossamerJulia;
+
+  /// No description provided for @catalogTitleGrainyJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Grainy Julia'**
+  String get catalogTitleGrainyJulia;
+
+  /// No description provided for @catalogTitleGrayScottRd.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray Scott Rd'**
+  String get catalogTitleGrayScottRd;
+
+  /// No description provided for @catalogTitleGreekCrossFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Greek Cross Fractal'**
+  String get catalogTitleGreekCrossFractal;
+
+  /// No description provided for @catalogTitleGreenbergHastingsCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Greenberg-Hastings CA'**
+  String get catalogTitleGreenbergHastingsCA;
+
+  /// No description provided for @catalogTitleGumowskiMiraButterfly.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Butterfly'**
+  String get catalogTitleGumowskiMiraButterfly;
+
+  /// No description provided for @catalogTitleGumowskiMiraCoralReef.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Coral Reef'**
+  String get catalogTitleGumowskiMiraCoralReef;
+
+  /// No description provided for @catalogTitleGumowskiMiraCrown.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Crown'**
+  String get catalogTitleGumowskiMiraCrown;
+
+  /// No description provided for @catalogTitleGumowskiMiraFlowers.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Flowers'**
+  String get catalogTitleGumowskiMiraFlowers;
+
+  /// No description provided for @catalogTitleGumowskiMiraGalaxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Galaxy'**
+  String get catalogTitleGumowskiMiraGalaxy;
+
+  /// No description provided for @catalogTitleGumowskiMiraJellyfish.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Jellyfish'**
+  String get catalogTitleGumowskiMiraJellyfish;
+
+  /// No description provided for @catalogTitleGumowskiMiraLace.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Lace'**
+  String get catalogTitleGumowskiMiraLace;
+
+  /// No description provided for @catalogTitleGumowskiMiraLamp.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Lamp'**
+  String get catalogTitleGumowskiMiraLamp;
+
+  /// No description provided for @catalogTitleGumowskiMiraMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Map'**
+  String get catalogTitleGumowskiMiraMap;
+
+  /// No description provided for @catalogTitleGumowskiMiraOctopus.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Octopus'**
+  String get catalogTitleGumowskiMiraOctopus;
+
+  /// No description provided for @catalogTitleGumowskiMiraPeacock.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Peacock'**
+  String get catalogTitleGumowskiMiraPeacock;
+
+  /// No description provided for @catalogTitleGumowskiMiraPropeller.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Propeller'**
+  String get catalogTitleGumowskiMiraPropeller;
+
+  /// No description provided for @catalogTitleGumowskiMiraSeaUrchin.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Sea Urchin'**
+  String get catalogTitleGumowskiMiraSeaUrchin;
+
+  /// No description provided for @catalogTitleGumowskiMiraShell.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Shell'**
+  String get catalogTitleGumowskiMiraShell;
+
+  /// No description provided for @catalogTitleGumowskiMiraSkulls.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Skulls'**
+  String get catalogTitleGumowskiMiraSkulls;
+
+  /// No description provided for @catalogTitleGumowskiMiraSpirals.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Spirals'**
+  String get catalogTitleGumowskiMiraSpirals;
+
+  /// No description provided for @catalogTitleGumowskiMiraStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Gumowski-Mira Storm'**
+  String get catalogTitleGumowskiMiraStorm;
+
+  /// No description provided for @catalogTitleGyroidEchoReliquary.
+  ///
+  /// In en, this message translates to:
+  /// **'Gyroid Echo Reliquary'**
+  String get catalogTitleGyroidEchoReliquary;
+
+  /// No description provided for @catalogTitleHTree.
+  ///
+  /// In en, this message translates to:
+  /// **'H-Tree'**
+  String get catalogTitleHTree;
+
+  /// No description provided for @catalogTitleHadleyCirculation.
+  ///
+  /// In en, this message translates to:
+  /// **'Hadley Circulation'**
+  String get catalogTitleHadleyCirculation;
+
+  /// No description provided for @catalogTitleHalfMix23.
+  ///
+  /// In en, this message translates to:
+  /// **'Half Mix 2+3'**
+  String get catalogTitleHalfMix23;
+
+  /// No description provided for @catalogTitleHalleySFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Halley\'s Fractal'**
+  String get catalogTitleHalleySFractal;
+
+  /// No description provided for @catalogTitleHalvorsenAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Halvorsen Attractor'**
+  String get catalogTitleHalvorsenAttractor;
+
+  /// No description provided for @catalogTitleHeartFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Fractal'**
+  String get catalogTitleHeartFractal;
+
+  /// No description provided for @catalogTitleHeartJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Heart Julia'**
+  String get catalogTitleHeartJulia;
+
+  /// No description provided for @catalogTitleHenonHeilesEscapeBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Hénon–Heiles Escape Basins'**
+  String get catalogTitleHenonHeilesEscapeBasins;
+
+  /// No description provided for @catalogTitleHenonMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Hénon Map'**
+  String get catalogTitleHenonMap;
+
+  /// No description provided for @catalogTitleHermanRingToralBandFatou.
+  ///
+  /// In en, this message translates to:
+  /// **'Herman Ring / Toral-Band Fatou'**
+  String get catalogTitleHermanRingToralBandFatou;
+
+  /// No description provided for @catalogTitleHermiteFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Hermite Fractal'**
+  String get catalogTitleHermiteFractal;
+
+  /// No description provided for @catalogTitleHexaflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Hexaflake'**
+  String get catalogTitleHexaflake;
+
+  /// No description provided for @catalogTitleHiddenHyperchaoticAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Hidden Hyperchaotic Attractor'**
+  String get catalogTitleHiddenHyperchaoticAttractor;
+
+  /// No description provided for @catalogTitleHigherOrderRootBasinFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Higher-Order Root Basin Family'**
+  String get catalogTitleHigherOrderRootBasinFamily;
+
+  /// No description provided for @catalogTitleHilbertCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Hilbert Curve'**
+  String get catalogTitleHilbertCurve;
+
+  /// No description provided for @catalogTitleHitomezashiStitching.
+  ///
+  /// In en, this message translates to:
+  /// **'Hitomezashi Stitching'**
+  String get catalogTitleHitomezashiStitching;
+
+  /// No description provided for @catalogTitleHodgepodgeMachine.
+  ///
+  /// In en, this message translates to:
+  /// **'Hodgepodge Machine'**
+  String get catalogTitleHodgepodgeMachine;
+
+  /// No description provided for @catalogTitleHodgepodgeMachineSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Hodgepodge Machine (Spiral)'**
+  String get catalogTitleHodgepodgeMachineSpiral;
+
+  /// No description provided for @catalogTitleHofstadterButterfly.
+  ///
+  /// In en, this message translates to:
+  /// **'Hofstadter Butterfly'**
+  String get catalogTitleHofstadterButterfly;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Honey Life B38/S238'**
+  String get catalogTitleHoneyLifeB38S238;
+
+  /// No description provided for @catalogTitleHopalongAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Hopalong Attractor'**
+  String get catalogTitleHopalongAttractor;
+
+  /// No description provided for @catalogTitleHouseholderFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Householder Fractal'**
+  String get catalogTitleHouseholderFractal;
+
+  /// No description provided for @catalogTitleHydrogenOrbital.
+  ///
+  /// In en, this message translates to:
+  /// **'Hydrogen Orbital'**
+  String get catalogTitleHydrogenOrbital;
+
+  /// No description provided for @catalogTitleHyperbolicChaosGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyperbolic Chaos Game'**
+  String get catalogTitleHyperbolicChaosGame;
+
+  /// No description provided for @catalogTitleHyperbolicCosineMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyperbolic Cosine Mandelbrot'**
+  String get catalogTitleHyperbolicCosineMandelbrot;
+
+  /// No description provided for @catalogTitleHyperbolicJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyperbolic Julia'**
+  String get catalogTitleHyperbolicJulia;
+
+  /// No description provided for @catalogTitleHyperbolicSineMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyperbolic Sine Mandelbrot'**
+  String get catalogTitleHyperbolicSineMandelbrot;
+
+  /// No description provided for @catalogTitleHyperbolicTangentMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyperbolic Tangent Mandelbrot'**
+  String get catalogTitleHyperbolicTangentMandelbrot;
+
+  /// No description provided for @catalogTitleHyperbolicTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Hyperbolic Tiling'**
+  String get catalogTitleHyperbolicTiling;
+
+  /// No description provided for @catalogTitleHypercomplexNewtonQuaternionZ31.
+  ///
+  /// In en, this message translates to:
+  /// **'Hypercomplex Newton (Quaternion z³ - 1)'**
+  String get catalogTitleHypercomplexNewtonQuaternionZ31;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Iceballs B25678/S5678'**
+  String get catalogTitleIceballsB25678S5678;
+
+  /// No description provided for @catalogTitleIcosahedralKIFS.
+  ///
+  /// In en, this message translates to:
+  /// **'Icosahedral KIFS'**
+  String get catalogTitleIcosahedralKIFS;
+
+  /// No description provided for @catalogTitleIcosidodecahedralKIFS.
+  ///
+  /// In en, this message translates to:
+  /// **'Icosidodecahedral KIFS'**
+  String get catalogTitleIcosidodecahedralKIFS;
+
+  /// No description provided for @catalogTitleIkedaMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Ikeda Map'**
+  String get catalogTitleIkedaMap;
+
+  /// No description provided for @catalogTitleImplicitAffineFractalSurface.
+  ///
+  /// In en, this message translates to:
+  /// **'Implicit Affine Fractal Surface'**
+  String get catalogTitleImplicitAffineFractalSurface;
+
+  /// No description provided for @catalogTitleInfinityJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Infinity Julia'**
+  String get catalogTitleInfinityJulia;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Inverse Life B0123478/S34678'**
+  String get catalogTitleInverseLifeB0123478S34678;
+
+  /// No description provided for @catalogTitleInverseMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Inverse Mandelbrot'**
+  String get catalogTitleInverseMandelbrot;
+
+  /// No description provided for @catalogTitleInverseQuadratic.
+  ///
+  /// In en, this message translates to:
+  /// **'Inverse Quadratic'**
+  String get catalogTitleInverseQuadratic;
+
+  /// No description provided for @catalogTitleInversionFoldLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Inversion Fold Lattice'**
+  String get catalogTitleInversionFoldLattice;
+
+  /// No description provided for @catalogTitleInversiveLimitSet3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Inversive Limit Set 3D'**
+  String get catalogTitleInversiveLimitSet3D;
+
+  /// No description provided for @catalogTitleInvertedMengerSponge.
+  ///
+  /// In en, this message translates to:
+  /// **'Inverted Menger Sponge'**
+  String get catalogTitleInvertedMengerSponge;
+
+  /// No description provided for @catalogTitleJacobiSn.
+  ///
+  /// In en, this message translates to:
+  /// **'Jacobi Sn'**
+  String get catalogTitleJacobiSn;
+
+  /// No description provided for @catalogTitleJacobiThetaFunctionField.
+  ///
+  /// In en, this message translates to:
+  /// **'Jacobi Theta Function Field'**
+  String get catalogTitleJacobiThetaFunctionField;
+
+  /// No description provided for @catalogTitleJerusalemCube2DCrossSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Jerusalem Cube (2D Cross-Section)'**
+  String get catalogTitleJerusalemCube2DCrossSection;
+
+  /// No description provided for @catalogTitleJerusalemCube3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Jerusalem Cube 3D'**
+  String get catalogTitleJerusalemCube3D;
+
+  /// No description provided for @catalogTitleJuliaDEGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia DE Glow'**
+  String get catalogTitleJuliaDEGlow;
+
+  /// No description provided for @catalogTitleJuliaLogPolarTessellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Julia Log-Polar Tessellation'**
+  String get catalogTitleJuliaLogPolarTessellation;
+
+  /// No description provided for @catalogTitleJumpingJackJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Jumping Jack Julia'**
+  String get catalogTitleJumpingJackJulia;
+
+  /// No description provided for @catalogTitleKIFSMengerSponge.
+  ///
+  /// In en, this message translates to:
+  /// **'KIFS Menger Sponge'**
+  String get catalogTitleKIFSMengerSponge;
+
+  /// No description provided for @catalogTitleKIFSSierpinskiTetrahedron.
+  ///
+  /// In en, this message translates to:
+  /// **'KIFS Sierpinski Tetrahedron'**
+  String get catalogTitleKIFSSierpinskiTetrahedron;
+
+  /// No description provided for @catalogTitleKIFSSnowflake3D.
+  ///
+  /// In en, this message translates to:
+  /// **'KIFS Snowflake 3D'**
+  String get catalogTitleKIFSSnowflake3D;
+
+  /// No description provided for @catalogTitleKaleidoscopeBasic.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Basic'**
+  String get catalogTitleKaleidoscopeBasic;
+
+  /// No description provided for @catalogTitleKaleidoscopeCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Crystal'**
+  String get catalogTitleKaleidoscopeCrystal;
+
+  /// No description provided for @catalogTitleKaleidoscopeFlower.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Flower'**
+  String get catalogTitleKaleidoscopeFlower;
+
+  /// No description provided for @catalogTitleKaleidoscopeFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Fractal'**
+  String get catalogTitleKaleidoscopeFractal;
+
+  /// No description provided for @catalogTitleKaleidoscopeGeometric.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Geometric'**
+  String get catalogTitleKaleidoscopeGeometric;
+
+  /// No description provided for @catalogTitleKaleidoscopeJewel.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Jewel'**
+  String get catalogTitleKaleidoscopeJewel;
+
+  /// No description provided for @catalogTitleKaleidoscopeJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Julia'**
+  String get catalogTitleKaleidoscopeJulia;
+
+  /// No description provided for @catalogTitleKaleidoscopeMandala.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Mandala'**
+  String get catalogTitleKaleidoscopeMandala;
+
+  /// No description provided for @catalogTitleKaleidoscopeNebula.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Nebula'**
+  String get catalogTitleKaleidoscopeNebula;
+
+  /// No description provided for @catalogTitleKaleidoscopeRays.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Rays'**
+  String get catalogTitleKaleidoscopeRays;
+
+  /// No description provided for @catalogTitleKaleidoscopeRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Ring'**
+  String get catalogTitleKaleidoscopeRing;
+
+  /// No description provided for @catalogTitleKaleidoscopeRosette.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Rosette'**
+  String get catalogTitleKaleidoscopeRosette;
+
+  /// No description provided for @catalogTitleKaleidoscopeSnowflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Snowflake'**
+  String get catalogTitleKaleidoscopeSnowflake;
+
+  /// No description provided for @catalogTitleKaleidoscopeSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Spiral'**
+  String get catalogTitleKaleidoscopeSpiral;
+
+  /// No description provided for @catalogTitleKaleidoscopeStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Star'**
+  String get catalogTitleKaleidoscopeStar;
+
+  /// No description provided for @catalogTitleKaleidoscopeWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope Wave'**
+  String get catalogTitleKaleidoscopeWave;
+
+  /// No description provided for @catalogTitleKaliMandala.
+  ///
+  /// In en, this message translates to:
+  /// **'Kali Mandala'**
+  String get catalogTitleKaliMandala;
+
+  /// No description provided for @catalogTitleKickedHarperResonanceWeb.
+  ///
+  /// In en, this message translates to:
+  /// **'Kicked Harper Resonance Web'**
+  String get catalogTitleKickedHarperResonanceWeb;
+
+  /// No description provided for @catalogTitleKickedRotator.
+  ///
+  /// In en, this message translates to:
+  /// **'Kicked Rotator'**
+  String get catalogTitleKickedRotator;
+
+  /// No description provided for @catalogTitleKlausmeierVegetation.
+  ///
+  /// In en, this message translates to:
+  /// **'Klausmeier Vegetation'**
+  String get catalogTitleKlausmeierVegetation;
+
+  /// No description provided for @catalogTitleKleinJInvariantModularField.
+  ///
+  /// In en, this message translates to:
+  /// **'Klein j-Invariant Modular Field'**
+  String get catalogTitleKleinJInvariantModularField;
+
+  /// No description provided for @catalogTitleKleinianLimitSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Kleinian Limit Set'**
+  String get catalogTitleKleinianLimitSet;
+
+  /// No description provided for @catalogTitleKleinianSchottkyNecklace.
+  ///
+  /// In en, this message translates to:
+  /// **'Kleinian / Schottky Necklace'**
+  String get catalogTitleKleinianSchottkyNecklace;
+
+  /// No description provided for @catalogTitleKochAntiSnowflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Koch Anti-Snowflake'**
+  String get catalogTitleKochAntiSnowflake;
+
+  /// No description provided for @catalogTitleKochSnowflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Koch Snowflake'**
+  String get catalogTitleKochSnowflake;
+
+  /// No description provided for @catalogTitleLSystemPlantsTrees.
+  ///
+  /// In en, this message translates to:
+  /// **'L-System Plants / Trees'**
+  String get catalogTitleLSystemPlantsTrees;
+
+  /// No description provided for @catalogTitleLaceworkJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Lacework Julia'**
+  String get catalogTitleLaceworkJulia;
+
+  /// No description provided for @catalogTitleLacunaryNaturalBoundary.
+  ///
+  /// In en, this message translates to:
+  /// **'Lacunary Natural Boundary'**
+  String get catalogTitleLacunaryNaturalBoundary;
+
+  /// No description provided for @catalogTitleLaguerreFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Laguerre Fractal'**
+  String get catalogTitleLaguerreFractal;
+
+  /// No description provided for @catalogTitleLambdaFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Lambda Fractal'**
+  String get catalogTitleLambdaFractal;
+
+  /// No description provided for @catalogTitleLambdaWFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Lambda W Fractal'**
+  String get catalogTitleLambdaWFractal;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Land Rush B35/S234578'**
+  String get catalogTitleLandRushB35S234578;
+
+  /// No description provided for @catalogTitleLangtonSAnt.
+  ///
+  /// In en, this message translates to:
+  /// **'Langton\'s Ant'**
+  String get catalogTitleLangtonSAnt;
+
+  /// No description provided for @catalogTitleLattesMapJuliaSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Lattès Map Julia Set'**
+  String get catalogTitleLattesMapJuliaSet;
+
+  /// No description provided for @catalogTitleLegendreFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legendre Fractal'**
+  String get catalogTitleLegendreFractal;
+
+  /// No description provided for @catalogTitleLevyCCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Lévy C Curve'**
+  String get catalogTitleLevyCCurve;
+
+  /// No description provided for @catalogTitleLevyFlightBrownianPaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Lévy Flight / Brownian Paths'**
+  String get catalogTitleLevyFlightBrownianPaths;
+
+  /// No description provided for @catalogTitleLevyTapestry.
+  ///
+  /// In en, this message translates to:
+  /// **'Lévy Tapestry'**
+  String get catalogTitleLevyTapestry;
+
+  /// No description provided for @catalogTitleLichtenbergGrowth.
+  ///
+  /// In en, this message translates to:
+  /// **'Lichtenberg Growth'**
+  String get catalogTitleLichtenbergGrowth;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B0123/S'**
+  String get catalogTitleLifeLikeB0123S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B012/S'**
+  String get catalogTitleLifeLikeB012S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B013/S'**
+  String get catalogTitleLifeLikeB013S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B01/S'**
+  String get catalogTitleLifeLikeB01S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B023/S'**
+  String get catalogTitleLifeLikeB023S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B02/S'**
+  String get catalogTitleLifeLikeB02S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B03/S'**
+  String get catalogTitleLifeLikeB03S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B04/S'**
+  String get catalogTitleLifeLikeB04S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B0/S'**
+  String get catalogTitleLifeLikeB0S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B123/S'**
+  String get catalogTitleLifeLikeB123S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B12/S'**
+  String get catalogTitleLifeLikeB12S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B13/S'**
+  String get catalogTitleLifeLikeB13S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B1/S'**
+  String get catalogTitleLifeLikeB1S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B23/S'**
+  String get catalogTitleLifeLikeB23S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B2/S'**
+  String get catalogTitleLifeLikeB2S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B3/S'**
+  String get catalogTitleLifeLikeB3S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B4/S'**
+  String get catalogTitleLifeLikeB4S;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life-like B/S'**
+  String get catalogTitleLifeLikeBS;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Life without Death B3/S012345678'**
+  String get catalogTitleLifeWithoutDeathB3S012345678;
+
+  /// No description provided for @catalogTitleLightningJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Lightning Julia'**
+  String get catalogTitleLightningJulia;
+
+  /// No description provided for @catalogTitleLiuChaoticSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Liu Chaotic System'**
+  String get catalogTitleLiuChaoticSystem;
+
+  /// No description provided for @catalogTitleLiuChenAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Liu-Chen Attractor'**
+  String get catalogTitleLiuChenAttractor;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Live Free or Die B2/S0'**
+  String get catalogTitleLiveFreeOrDieB2S0;
+
+  /// No description provided for @catalogTitleLogSpiralFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Log Spiral Fractal'**
+  String get catalogTitleLogSpiralFractal;
+
+  /// No description provided for @catalogTitleLogisticLyapunov.
+  ///
+  /// In en, this message translates to:
+  /// **'Logistic Lyapunov'**
+  String get catalogTitleLogisticLyapunov;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Long Life B345/S5'**
+  String get catalogTitleLongLifeB345S5;
+
+  /// No description provided for @catalogTitleLorenzAttractor2D.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorenz Attractor (2D)'**
+  String get catalogTitleLorenzAttractor2D;
+
+  /// No description provided for @catalogTitleLorenzSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorenz System'**
+  String get catalogTitleLorenzSystem;
+
+  /// No description provided for @catalogTitleLoziClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Lozi Classic'**
+  String get catalogTitleLoziClassic;
+
+  /// No description provided for @catalogTitleLoziCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Lozi Compact'**
+  String get catalogTitleLoziCompact;
+
+  /// No description provided for @catalogTitleLoziEdge.
+  ///
+  /// In en, this message translates to:
+  /// **'Lozi Edge'**
+  String get catalogTitleLoziEdge;
+
+  /// No description provided for @catalogTitleLoziMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Lozi Map'**
+  String get catalogTitleLoziMap;
+
+  /// No description provided for @catalogTitleLoziSaddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Lozi Saddle'**
+  String get catalogTitleLoziSaddle;
+
+  /// No description provided for @catalogTitleLoziStrange.
+  ///
+  /// In en, this message translates to:
+  /// **'Lozi Strange'**
+  String get catalogTitleLoziStrange;
+
+  /// No description provided for @catalogTitleLoziWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Lozi Wide'**
+  String get catalogTitleLoziWide;
+
+  /// No description provided for @catalogTitleLuChenAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Lu-Chen Attractor'**
+  String get catalogTitleLuChenAttractor;
+
+  /// No description provided for @catalogTitleLuSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Lü System'**
+  String get catalogTitleLuSystem;
+
+  /// No description provided for @catalogTitleLuminousFoldLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Luminous Fold Lattice'**
+  String get catalogTitleLuminousFoldLattice;
+
+  /// No description provided for @catalogTitleLyapunovFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyapunov Fractal'**
+  String get catalogTitleLyapunovFractal;
+
+  /// No description provided for @catalogTitleMagnetFractalTypeI.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet Fractal (Type I)'**
+  String get catalogTitleMagnetFractalTypeI;
+
+  /// No description provided for @catalogTitleMagnetFractalTypeII.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet Fractal (Type II)'**
+  String get catalogTitleMagnetFractalTypeII;
+
+  /// No description provided for @catalogTitleMagnetFractalTypeIII.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet Fractal (Type III)'**
+  String get catalogTitleMagnetFractalTypeIII;
+
+  /// No description provided for @catalogTitleMagnetTypeI.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnet Type I'**
+  String get catalogTitleMagnetTypeI;
+
+  /// No description provided for @catalogTitleMagneticPendulum.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic Pendulum'**
+  String get catalogTitleMagneticPendulum;
+
+  /// No description provided for @catalogTitleManAirFire.
+  ///
+  /// In en, this message translates to:
+  /// **'Man-Air-Fire'**
+  String get catalogTitleManAirFire;
+
+  /// No description provided for @catalogTitleMandelJuliaDual.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandel Julia Dual'**
+  String get catalogTitleMandelJuliaDual;
+
+  /// No description provided for @catalogTitleMandelStepEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandel Step Escape'**
+  String get catalogTitleMandelStepEscape;
+
+  /// No description provided for @catalogTitleMandelbarCubicTricorn3.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbar Cubic (Tricorn ³)'**
+  String get catalogTitleMandelbarCubicTricorn3;
+
+  /// No description provided for @catalogTitleMandelboxShapeInversion.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbox Shape Inversion'**
+  String get catalogTitleMandelboxShapeInversion;
+
+  /// No description provided for @catalogTitleMandelbrotCurvatureAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Curvature Avg'**
+  String get catalogTitleMandelbrotCurvatureAvg;
+
+  /// No description provided for @catalogTitleMandelbrotDEGlow.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot DE Glow'**
+  String get catalogTitleMandelbrotDEGlow;
+
+  /// No description provided for @catalogTitleMandelbrotHardgrad.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Hardgrad'**
+  String get catalogTitleMandelbrotHardgrad;
+
+  /// No description provided for @catalogTitleMandelbrotLogPolarTessellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Log-Polar Tessellation'**
+  String get catalogTitleMandelbrotLogPolarTessellation;
+
+  /// No description provided for @catalogTitleMandelbrotMix152.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix 1.5+2'**
+  String get catalogTitleMandelbrotMix152;
+
+  /// No description provided for @catalogTitleMandelbrotMix22.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix 2-2'**
+  String get catalogTitleMandelbrotMix22;
+
+  /// No description provided for @catalogTitleMandelbrotMix225.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix 2+2.5'**
+  String get catalogTitleMandelbrotMix225;
+
+  /// No description provided for @catalogTitleMandelbrotMix23.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix 2+3'**
+  String get catalogTitleMandelbrotMix23;
+
+  /// No description provided for @catalogTitleMandelbrotMix24.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix 2+4'**
+  String get catalogTitleMandelbrotMix24;
+
+  /// No description provided for @catalogTitleMandelbrotMix3234.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix3 2+3+4'**
+  String get catalogTitleMandelbrotMix3234;
+
+  /// No description provided for @catalogTitleMandelbrotMix3246.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix3 2+4+6'**
+  String get catalogTitleMandelbrotMix3246;
+
+  /// No description provided for @catalogTitleMandelbrotMix3357.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix3 3+5+7'**
+  String get catalogTitleMandelbrotMix3357;
+
+  /// No description provided for @catalogTitleMandelbrotMix34.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix 3+4'**
+  String get catalogTitleMandelbrotMix34;
+
+  /// No description provided for @catalogTitleMandelbrotMix3Balanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix3 Balanced'**
+  String get catalogTitleMandelbrotMix3Balanced;
+
+  /// No description provided for @catalogTitleMandelbrotMix3Fractional.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix3 Fractional'**
+  String get catalogTitleMandelbrotMix3Fractional;
+
+  /// No description provided for @catalogTitleMandelbrotMix3InverseTail.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix3 Inverse Tail'**
+  String get catalogTitleMandelbrotMix3InverseTail;
+
+  /// No description provided for @catalogTitleMandelbrotMixJulia23.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix Julia 2+3'**
+  String get catalogTitleMandelbrotMixJulia23;
+
+  /// No description provided for @catalogTitleMandelbrotMixJuliaDendrite.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Mix Julia Dendrite'**
+  String get catalogTitleMandelbrotMixJuliaDendrite;
+
+  /// No description provided for @catalogTitleMandelbrotOrbitTrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Orbit Trap'**
+  String get catalogTitleMandelbrotOrbitTrap;
+
+  /// No description provided for @catalogTitleMandelbrotPercolationCarpet.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Percolation Carpet'**
+  String get catalogTitleMandelbrotPercolationCarpet;
+
+  /// No description provided for @catalogTitleMandelbrotSimple.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Simple'**
+  String get catalogTitleMandelbrotSimple;
+
+  /// No description provided for @catalogTitleMandelbrotStripeAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Stripe Average'**
+  String get catalogTitleMandelbrotStripeAverage;
+
+  /// No description provided for @catalogTitleMandelbrotTex.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelbrot Tex'**
+  String get catalogTitleMandelbrotTex;
+
+  /// No description provided for @catalogTitleMandelpinskiNecklaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandelpinski Necklaces'**
+  String get catalogTitleMandelpinskiNecklaces;
+
+  /// No description provided for @catalogTitleManowarFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Manowar Fractal'**
+  String get catalogTitleManowarFractal;
+
+  /// No description provided for @catalogTitleMartinHopalongClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong (Classic)'**
+  String get catalogTitleMartinHopalongClassic;
+
+  /// No description provided for @catalogTitleMartinHopalongCloud.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Cloud'**
+  String get catalogTitleMartinHopalongCloud;
+
+  /// No description provided for @catalogTitleMartinHopalongCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Crystal'**
+  String get catalogTitleMartinHopalongCrystal;
+
+  /// No description provided for @catalogTitleMartinHopalongDiamond.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Diamond'**
+  String get catalogTitleMartinHopalongDiamond;
+
+  /// No description provided for @catalogTitleMartinHopalongGalaxy.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Galaxy'**
+  String get catalogTitleMartinHopalongGalaxy;
+
+  /// No description provided for @catalogTitleMartinHopalongMosaic.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Mosaic'**
+  String get catalogTitleMartinHopalongMosaic;
+
+  /// No description provided for @catalogTitleMartinHopalongRosette.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Rosette'**
+  String get catalogTitleMartinHopalongRosette;
+
+  /// No description provided for @catalogTitleMartinHopalongSpider.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Spider'**
+  String get catalogTitleMartinHopalongSpider;
+
+  /// No description provided for @catalogTitleMartinHopalongSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Spiral'**
+  String get catalogTitleMartinHopalongSpiral;
+
+  /// No description provided for @catalogTitleMartinHopalongStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Storm'**
+  String get catalogTitleMartinHopalongStorm;
+
+  /// No description provided for @catalogTitleMartinHopalongTight.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Tight'**
+  String get catalogTitleMartinHopalongTight;
+
+  /// No description provided for @catalogTitleMartinHopalongVortex.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Vortex'**
+  String get catalogTitleMartinHopalongVortex;
+
+  /// No description provided for @catalogTitleMartinHopalongWide.
+  ///
+  /// In en, this message translates to:
+  /// **'Martin Hopalong Wide'**
+  String get catalogTitleMartinHopalongWide;
+
+  /// No description provided for @catalogTitleMatrixLogisticSpectrum.
+  ///
+  /// In en, this message translates to:
+  /// **'Matrix Logistic Spectrum'**
+  String get catalogTitleMatrixLogisticSpectrum;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Maze B3/S12345'**
+  String get catalogTitleMazeB3S12345;
+
+  /// No description provided for @catalogTitleMazeCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Maze CA'**
+  String get catalogTitleMazeCA;
+
+  /// No description provided for @catalogTitleMazeJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Maze Julia'**
+  String get catalogTitleMazeJulia;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Maze with Mice B37/S12345'**
+  String get catalogTitleMazeWithMiceB37S12345;
+
+  /// No description provided for @catalogTitleMcMullenMap.
+  ///
+  /// In en, this message translates to:
+  /// **'McMullen Map'**
+  String get catalogTitleMcMullenMap;
+
+  /// No description provided for @catalogTitleMcWorterSPentigree.
+  ///
+  /// In en, this message translates to:
+  /// **'McWorter\'s Pentigree'**
+  String get catalogTitleMcWorterSPentigree;
+
+  /// No description provided for @catalogTitleMedusaJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Medusa Julia'**
+  String get catalogTitleMedusaJulia;
+
+  /// No description provided for @catalogTitleMengerCross3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Menger Cross 3D'**
+  String get catalogTitleMengerCross3D;
+
+  /// No description provided for @catalogTitleMengerGeode.
+  ///
+  /// In en, this message translates to:
+  /// **'Menger Geode'**
+  String get catalogTitleMengerGeode;
+
+  /// No description provided for @catalogTitleMengerSponge2DCrossSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Menger Sponge (2D Cross-Section)'**
+  String get catalogTitleMengerSponge2DCrossSection;
+
+  /// No description provided for @catalogTitleMengerSponge3DSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'Menger Sponge (3D Slice)'**
+  String get catalogTitleMengerSponge3DSlice;
+
+  /// No description provided for @catalogTitleMeromorphicSineJuliaZsinZ.
+  ///
+  /// In en, this message translates to:
+  /// **'Meromorphic Sine Julia (z·sin z)'**
+  String get catalogTitleMeromorphicSineJuliaZsinZ;
+
+  /// No description provided for @catalogTitleMimuraMurrayPredatorPrey.
+  ///
+  /// In en, this message translates to:
+  /// **'Mimura-Murray Predator-Prey'**
+  String get catalogTitleMimuraMurrayPredatorPrey;
+
+  /// No description provided for @catalogTitleMinkowskiQuestionMarkSternBrocot.
+  ///
+  /// In en, this message translates to:
+  /// **'Minkowski Question-Mark / Stern-Brocot'**
+  String get catalogTitleMinkowskiQuestionMarkSternBrocot;
+
+  /// No description provided for @catalogTitleMixDegenerateMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Mix Degenerate (Mandelbrot)'**
+  String get catalogTitleMixDegenerateMandelbrot;
+
+  /// No description provided for @catalogTitleMobiusEchoNest.
+  ///
+  /// In en, this message translates to:
+  /// **'Möbius Echo Nest'**
+  String get catalogTitleMobiusEchoNest;
+
+  /// No description provided for @catalogTitleMobiusRotationAngle07.
+  ///
+  /// In en, this message translates to:
+  /// **'Möbius rotation angle 0.7'**
+  String get catalogTitleMobiusRotationAngle07;
+
+  /// No description provided for @catalogTitleMobiusTransformationJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Möbius Transformation Julia'**
+  String get catalogTitleMobiusTransformationJulia;
+
+  /// No description provided for @catalogTitleModularTimesTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Modular Times Table'**
+  String get catalogTitleModularTimesTable;
+
+  /// No description provided for @catalogTitleMondrianSubdivision.
+  ///
+  /// In en, this message translates to:
+  /// **'Mondrian Subdivision'**
+  String get catalogTitleMondrianSubdivision;
+
+  /// No description provided for @catalogTitleMooreCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Moore Curve'**
+  String get catalogTitleMooreCurve;
+
+  /// No description provided for @catalogTitleMooreSpiegelAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Moore-Spiegel Attractor'**
+  String get catalogTitleMooreSpiegelAttractor;
+
+  /// No description provided for @catalogTitleMoselySnowflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosely Snowflake'**
+  String get catalogTitleMoselySnowflake;
+
+  /// No description provided for @catalogTitleMoselySnowflakeHeavier.
+  ///
+  /// In en, this message translates to:
+  /// **'Mosely Snowflake (Heavier)'**
+  String get catalogTitleMoselySnowflakeHeavier;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Move B368/S245'**
+  String get catalogTitleMoveB368S245;
+
+  /// No description provided for @catalogTitleMultifractalPlasmaCascade.
+  ///
+  /// In en, this message translates to:
+  /// **'Multifractal Plasma Cascade'**
+  String get catalogTitleMultifractalPlasmaCascade;
+
+  /// No description provided for @catalogTitleMultiminSlice00.
+  ///
+  /// In en, this message translates to:
+  /// **'Multimin Slice 0/0'**
+  String get catalogTitleMultiminSlice00;
+
+  /// No description provided for @catalogTitleMultiminSlice3060.
+  ///
+  /// In en, this message translates to:
+  /// **'Multimin Slice 30/60'**
+  String get catalogTitleMultiminSlice3060;
+
+  /// No description provided for @catalogTitleMultiminSlice4545.
+  ///
+  /// In en, this message translates to:
+  /// **'Multimin Slice 45/45'**
+  String get catalogTitleMultiminSlice4545;
+
+  /// No description provided for @catalogTitleMultiminSlice9045.
+  ///
+  /// In en, this message translates to:
+  /// **'Multimin Slice 90/45'**
+  String get catalogTitleMultiminSlice9045;
+
+  /// No description provided for @catalogTitleMultirotCubicCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Multirot Cubic Cut'**
+  String get catalogTitleMultirotCubicCut;
+
+  /// No description provided for @catalogTitleMultirotSixPlaneCut.
+  ///
+  /// In en, this message translates to:
+  /// **'Multirot Six-Plane Cut'**
+  String get catalogTitleMultirotSixPlaneCut;
+
+  /// No description provided for @catalogTitleNearBoundaryJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Near-Boundary Julia'**
+  String get catalogTitleNearBoundaryJulia;
+
+  /// No description provided for @catalogTitleNearElephantJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Near-Elephant Julia'**
+  String get catalogTitleNearElephantJulia;
+
+  /// No description provided for @catalogTitleNebulabrotApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Nebulabrot (Approx)'**
+  String get catalogTitleNebulabrotApprox;
+
+  /// No description provided for @catalogTitleNewtonCosineEscape.
+  ///
+  /// In en, this message translates to:
+  /// **'Newton cosine escape'**
+  String get catalogTitleNewtonCosineEscape;
+
+  /// No description provided for @catalogTitleNewtonFlowStreamlines.
+  ///
+  /// In en, this message translates to:
+  /// **'Newton-Flow Streamlines'**
+  String get catalogTitleNewtonFlowStreamlines;
+
+  /// No description provided for @catalogTitleNewtonFractalZ31.
+  ///
+  /// In en, this message translates to:
+  /// **'Newton Fractal (z³ - 1)'**
+  String get catalogTitleNewtonFractalZ31;
+
+  /// No description provided for @catalogTitleNewtonFractalZ41.
+  ///
+  /// In en, this message translates to:
+  /// **'Newton Fractal (z⁴ - 1)'**
+  String get catalogTitleNewtonFractalZ41;
+
+  /// No description provided for @catalogTitleNewtonLeipnikAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Newton-Leipnik Attractor'**
+  String get catalogTitleNewtonLeipnikAttractor;
+
+  /// No description provided for @catalogTitleNewtonParameterPlane.
+  ///
+  /// In en, this message translates to:
+  /// **'Newton Parameter Plane'**
+  String get catalogTitleNewtonParameterPlane;
+
+  /// No description provided for @catalogTitleNorthernLightJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Northern Light Julia'**
+  String get catalogTitleNorthernLightJulia;
+
+  /// No description provided for @catalogTitleNoseHooverAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Nosé-Hoover Attractor'**
+  String get catalogTitleNoseHooverAttractor;
+
+  /// No description provided for @catalogTitleNovaCubic.
+  ///
+  /// In en, this message translates to:
+  /// **'Nova Cubic'**
+  String get catalogTitleNovaCubic;
+
+  /// No description provided for @catalogTitleNovaCubicJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Nova Cubic Julia'**
+  String get catalogTitleNovaCubicJulia;
+
+  /// No description provided for @catalogTitleNovaDegree5.
+  ///
+  /// In en, this message translates to:
+  /// **'Nova Degree5'**
+  String get catalogTitleNovaDegree5;
+
+  /// No description provided for @catalogTitleNovaDegree5Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Nova Degree5 Julia'**
+  String get catalogTitleNovaDegree5Julia;
+
+  /// No description provided for @catalogTitleOctahedralCrystalBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Octahedral Crystal Bloom'**
+  String get catalogTitleOctahedralCrystalBloom;
+
+  /// No description provided for @catalogTitleOctahedronFlake.
+  ///
+  /// In en, this message translates to:
+  /// **'Octahedron Flake'**
+  String get catalogTitleOctahedronFlake;
+
+  /// No description provided for @catalogTitleOrbitTrap3CuspHypocycloid.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: 3-Cusp Hypocycloid'**
+  String get catalogTitleOrbitTrap3CuspHypocycloid;
+
+  /// No description provided for @catalogTitleOrbitTrap5PointStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: 5-Point Star'**
+  String get catalogTitleOrbitTrap5PointStar;
+
+  /// No description provided for @catalogTitleOrbitTrapAstroid.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Astroid'**
+  String get catalogTitleOrbitTrapAstroid;
+
+  /// No description provided for @catalogTitleOrbitTrapCardioid.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Cardioid'**
+  String get catalogTitleOrbitTrapCardioid;
+
+  /// No description provided for @catalogTitleOrbitTrapCirclePickoverStalks.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Circle Pickover Stalks'**
+  String get catalogTitleOrbitTrapCirclePickoverStalks;
+
+  /// No description provided for @catalogTitleOrbitTrapCompositeMultiShape.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Composite Multi-Shape'**
+  String get catalogTitleOrbitTrapCompositeMultiShape;
+
+  /// No description provided for @catalogTitleOrbitTrapConcentricRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Concentric Rings'**
+  String get catalogTitleOrbitTrapConcentricRings;
+
+  /// No description provided for @catalogTitleOrbitTrapCross.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap Cross'**
+  String get catalogTitleOrbitTrapCross;
+
+  /// No description provided for @catalogTitleOrbitTrapEpicycloid.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Epicycloid'**
+  String get catalogTitleOrbitTrapEpicycloid;
+
+  /// No description provided for @catalogTitleOrbitTrapFieldLines.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Field Lines'**
+  String get catalogTitleOrbitTrapFieldLines;
+
+  /// No description provided for @catalogTitleOrbitTrapHeartCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Heart Curve'**
+  String get catalogTitleOrbitTrapHeartCurve;
+
+  /// No description provided for @catalogTitleOrbitTrapHexagonalLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Hexagonal Lattice'**
+  String get catalogTitleOrbitTrapHexagonalLattice;
+
+  /// No description provided for @catalogTitleOrbitTrapImaginaryAxisLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Imaginary Axis Line'**
+  String get catalogTitleOrbitTrapImaginaryAxisLine;
+
+  /// No description provided for @catalogTitleOrbitTrapLemniscate.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Lemniscate'**
+  String get catalogTitleOrbitTrapLemniscate;
+
+  /// No description provided for @catalogTitleOrbitTrapLimacon.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Limaçon'**
+  String get catalogTitleOrbitTrapLimacon;
+
+  /// No description provided for @catalogTitleOrbitTrapPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap Point'**
+  String get catalogTitleOrbitTrapPoint;
+
+  /// No description provided for @catalogTitleOrbitTrapPointCustom.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Point Custom'**
+  String get catalogTitleOrbitTrapPointCustom;
+
+  /// No description provided for @catalogTitleOrbitTrapPointOrigin.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Point Origin'**
+  String get catalogTitleOrbitTrapPointOrigin;
+
+  /// No description provided for @catalogTitleOrbitTrapRealAxisLine.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Real Axis Line'**
+  String get catalogTitleOrbitTrapRealAxisLine;
+
+  /// No description provided for @catalogTitleOrbitTrapRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap Ring'**
+  String get catalogTitleOrbitTrapRing;
+
+  /// No description provided for @catalogTitleOrbitTrapRoseCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Rose Curve'**
+  String get catalogTitleOrbitTrapRoseCurve;
+
+  /// No description provided for @catalogTitleOrbitTrapSpiral.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Spiral'**
+  String get catalogTitleOrbitTrapSpiral;
+
+  /// No description provided for @catalogTitleOrbitTrapSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Square'**
+  String get catalogTitleOrbitTrapSquare;
+
+  /// No description provided for @catalogTitleOrbitTrapSquareLattice.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Square Lattice'**
+  String get catalogTitleOrbitTrapSquareLattice;
+
+  /// No description provided for @catalogTitleOrbitTrapTextA.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Text A'**
+  String get catalogTitleOrbitTrapTextA;
+
+  /// No description provided for @catalogTitleOrbitTrapTextM.
+  ///
+  /// In en, this message translates to:
+  /// **'Orbit Trap: Text M'**
+  String get catalogTitleOrbitTrapTextM;
+
+  /// No description provided for @catalogTitleOstrowskiSquaredOrder16.
+  ///
+  /// In en, this message translates to:
+  /// **'Ostrowski Squared (Order 16)'**
+  String get catalogTitleOstrowskiSquaredOrder16;
+
+  /// No description provided for @catalogTitlePAdicMandelbrotAnnuli.
+  ///
+  /// In en, this message translates to:
+  /// **'p-adic Mandelbrot Annuli'**
+  String get catalogTitlePAdicMandelbrotAnnuli;
+
+  /// No description provided for @catalogTitlePaperfoldingCurveAtlas.
+  ///
+  /// In en, this message translates to:
+  /// **'Paperfolding Curve Atlas'**
+  String get catalogTitlePaperfoldingCurveAtlas;
+
+  /// No description provided for @catalogTitlePappusChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Pappus Chain'**
+  String get catalogTitlePappusChain;
+
+  /// No description provided for @catalogTitleParabolicPetalLeauFatouJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Parabolic Petal (Leau-Fatou) Julia'**
+  String get catalogTitleParabolicPetalLeauFatouJulia;
+
+  /// No description provided for @catalogTitlePascalUlamNumberFractals.
+  ///
+  /// In en, this message translates to:
+  /// **'Pascal / Ulam Number Fractals'**
+  String get catalogTitlePascalUlamNumberFractals;
+
+  /// No description provided for @catalogTitlePeanoCurve.
+  ///
+  /// In en, this message translates to:
+  /// **'Peano Curve'**
+  String get catalogTitlePeanoCurve;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Pedestrian Life B38/S23'**
+  String get catalogTitlePedestrianLifeB38S23;
+
+  /// No description provided for @catalogTitlePenroseTilingP3.
+  ///
+  /// In en, this message translates to:
+  /// **'Penrose Tiling (P3)'**
+  String get catalogTitlePenroseTilingP3;
+
+  /// No description provided for @catalogTitlePentaflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Pentaflake'**
+  String get catalogTitlePentaflake;
+
+  /// No description provided for @catalogTitlePercolationCluster.
+  ///
+  /// In en, this message translates to:
+  /// **'Percolation Cluster'**
+  String get catalogTitlePercolationCluster;
+
+  /// No description provided for @catalogTitlePeriod3Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Period-3 Julia'**
+  String get catalogTitlePeriod3Julia;
+
+  /// No description provided for @catalogTitlePeriod4Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Period-4 Julia'**
+  String get catalogTitlePeriod4Julia;
+
+  /// No description provided for @catalogTitlePeriod5Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Period-5 Julia'**
+  String get catalogTitlePeriod5Julia;
+
+  /// No description provided for @catalogTitlePeriod6Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Period-6 Julia'**
+  String get catalogTitlePeriod6Julia;
+
+  /// No description provided for @catalogTitlePeriod7Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Period-7 Julia'**
+  String get catalogTitlePeriod7Julia;
+
+  /// No description provided for @catalogTitlePeriod8Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Period-8 Julia'**
+  String get catalogTitlePeriod8Julia;
+
+  /// No description provided for @catalogTitlePeriod9Julia.
+  ///
+  /// In en, this message translates to:
+  /// **'Period-9 Julia'**
+  String get catalogTitlePeriod9Julia;
+
+  /// No description provided for @catalogTitlePerpBSCubicJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Perp. BS Cubic Julia'**
+  String get catalogTitlePerpBSCubicJulia;
+
+  /// No description provided for @catalogTitlePerpendicularBS4.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular BS⁴'**
+  String get catalogTitlePerpendicularBS4;
+
+  /// No description provided for @catalogTitlePerpendicularBS5.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular BS⁵'**
+  String get catalogTitlePerpendicularBS5;
+
+  /// No description provided for @catalogTitlePerpendicularBSCubic.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular BS Cubic'**
+  String get catalogTitlePerpendicularBSCubic;
+
+  /// No description provided for @catalogTitlePerpendicularBSJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular BS Julia'**
+  String get catalogTitlePerpendicularBSJulia;
+
+  /// No description provided for @catalogTitlePerpendicularBuffalo.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular Buffalo'**
+  String get catalogTitlePerpendicularBuffalo;
+
+  /// No description provided for @catalogTitlePerpendicularBurningShip.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular Burning Ship'**
+  String get catalogTitlePerpendicularBurningShip;
+
+  /// No description provided for @catalogTitlePerpendicularCeltic.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular Celtic'**
+  String get catalogTitlePerpendicularCeltic;
+
+  /// No description provided for @catalogTitlePerpendicularCelticCubic.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular Celtic Cubic'**
+  String get catalogTitlePerpendicularCelticCubic;
+
+  /// No description provided for @catalogTitlePerpendicularJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular Julia'**
+  String get catalogTitlePerpendicularJulia;
+
+  /// No description provided for @catalogTitlePerpendicularMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular Mandelbrot'**
+  String get catalogTitlePerpendicularMandelbrot;
+
+  /// No description provided for @catalogTitlePerpendicularShipJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Perpendicular Ship Julia'**
+  String get catalogTitlePerpendicularShipJulia;
+
+  /// No description provided for @catalogTitlePeterDeJongAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Peter de Jong Attractor'**
+  String get catalogTitlePeterDeJongAttractor;
+
+  /// No description provided for @catalogTitlePhasePortrait.
+  ///
+  /// In en, this message translates to:
+  /// **'Phase Portrait'**
+  String get catalogTitlePhasePortrait;
+
+  /// No description provided for @catalogTitlePhoenixD2.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix d=2'**
+  String get catalogTitlePhoenixD2;
+
+  /// No description provided for @catalogTitlePhoenixD3.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix d=3'**
+  String get catalogTitlePhoenixD3;
+
+  /// No description provided for @catalogTitlePhoenixD4.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix d=4'**
+  String get catalogTitlePhoenixD4;
+
+  /// No description provided for @catalogTitlePhoenixJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Phoenix Julia'**
+  String get catalogTitlePhoenixJulia;
+
+  /// No description provided for @catalogTitlePickoverBiomorph.
+  ///
+  /// In en, this message translates to:
+  /// **'Pickover Biomorph'**
+  String get catalogTitlePickoverBiomorph;
+
+  /// No description provided for @catalogTitlePinwheelTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Pinwheel Tiling'**
+  String get catalogTitlePinwheelTiling;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Plow World B378/S012345678'**
+  String get catalogTitlePlowWorldB378S012345678;
+
+  /// No description provided for @catalogTitlePoincareDiskTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Poincaré Disk Tiling'**
+  String get catalogTitlePoincareDiskTiling;
+
+  /// No description provided for @catalogTitlePolaSierpinskiHybrid.
+  ///
+  /// In en, this message translates to:
+  /// **'Pola-Sierpinski Hybrid'**
+  String get catalogTitlePolaSierpinskiHybrid;
+
+  /// No description provided for @catalogTitlePolarCowlick.
+  ///
+  /// In en, this message translates to:
+  /// **'Polar Cowlick'**
+  String get catalogTitlePolarCowlick;
+
+  /// No description provided for @catalogTitlePolygonWhirlPentagon.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygon Whirl (Pentagon)'**
+  String get catalogTitlePolygonWhirlPentagon;
+
+  /// No description provided for @catalogTitlePolygonWhirlSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Polygon Whirl (Square)'**
+  String get catalogTitlePolygonWhirlSquare;
+
+  /// No description provided for @catalogTitlePolylogarithmJuliaField.
+  ///
+  /// In en, this message translates to:
+  /// **'Polylogarithm Julia Field'**
+  String get catalogTitlePolylogarithmJuliaField;
+
+  /// No description provided for @catalogTitlePopcornFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Popcorn Fractal'**
+  String get catalogTitlePopcornFractal;
+
+  /// No description provided for @catalogTitlePowerSumFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Power Sum Fractal'**
+  String get catalogTitlePowerSumFractal;
+
+  /// No description provided for @catalogTitlePrison.
+  ///
+  /// In en, this message translates to:
+  /// **'Prison'**
+  String get catalogTitlePrison;
+
+  /// No description provided for @catalogTitleProuhetTernaryQuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Prouhet Ternary Quilt'**
+  String get catalogTitleProuhetTernaryQuilt;
+
+  /// No description provided for @catalogTitlePseudoKleinian.
+  ///
+  /// In en, this message translates to:
+  /// **'Pseudo-Kleinian'**
+  String get catalogTitlePseudoKleinian;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Pseudo Life B357/S238'**
+  String get catalogTitlePseudoLifeB357S238;
+
+  /// No description provided for @catalogTitlePuzzleBall.
+  ///
+  /// In en, this message translates to:
+  /// **'Puzzle Ball'**
+  String get catalogTitlePuzzleBall;
+
+  /// No description provided for @catalogTitlePythagorasCubeTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Pythagoras Cube Tree'**
+  String get catalogTitlePythagorasCubeTree;
+
+  /// No description provided for @catalogTitlePythagoreanTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Pythagorean Tree'**
+  String get catalogTitlePythagoreanTree;
+
+  /// No description provided for @catalogTitleQExponentialJuliaField.
+  ///
+  /// In en, this message translates to:
+  /// **'q-Exponential Julia Field'**
+  String get catalogTitleQExponentialJuliaField;
+
+  /// No description provided for @catalogTitleQiChaoticSystem.
+  ///
+  /// In en, this message translates to:
+  /// **'Qi Chaotic System'**
+  String get catalogTitleQiChaoticSystem;
+
+  /// No description provided for @catalogTitleQiChenAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Qi-Chen Attractor'**
+  String get catalogTitleQiChenAttractor;
+
+  /// No description provided for @catalogTitleQuadraticKochIsland.
+  ///
+  /// In en, this message translates to:
+  /// **'Quadratic Koch Island'**
+  String get catalogTitleQuadraticKochIsland;
+
+  /// No description provided for @catalogTitleQuasicrystalInterference.
+  ///
+  /// In en, this message translates to:
+  /// **'Quasicrystal Interference'**
+  String get catalogTitleQuasicrystalInterference;
+
+  /// No description provided for @catalogTitleQuaternionJulia2DSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'Quaternion Julia (2D Slice)'**
+  String get catalogTitleQuaternionJulia2DSlice;
+
+  /// No description provided for @catalogTitleQuaternionJulia3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Quaternion Julia 3D'**
+  String get catalogTitleQuaternionJulia3D;
+
+  /// No description provided for @catalogTitleQuaternionMandelbrot3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Quaternion Mandelbrot 3D'**
+  String get catalogTitleQuaternionMandelbrot3D;
+
+  /// No description provided for @catalogTitleRabinovichFabrikantAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rabinovich-Fabrikant Attractor'**
+  String get catalogTitleRabinovichFabrikantAttractor;
+
+  /// No description provided for @catalogTitleRadialCubicMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Radial Cubic Map'**
+  String get catalogTitleRadialCubicMap;
+
+  /// No description provided for @catalogTitleRationalMapFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational Map Fractal'**
+  String get catalogTitleRationalMapFractal;
+
+  /// No description provided for @catalogTitleRationalMapZ3C.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational map z^-3 + c'**
+  String get catalogTitleRationalMapZ3C;
+
+  /// No description provided for @catalogTitleRationalMapZ4C.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational map z^-4 + c'**
+  String get catalogTitleRationalMapZ4C;
+
+  /// No description provided for @catalogTitleRationalMapZ5C.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational map z^-5 + c'**
+  String get catalogTitleRationalMapZ5C;
+
+  /// No description provided for @catalogTitleRationalPhyllotaxisSpokes.
+  ///
+  /// In en, this message translates to:
+  /// **'Rational Phyllotaxis Spokes'**
+  String get catalogTitleRationalPhyllotaxisSpokes;
+
+  /// No description provided for @catalogTitleRauzyFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Rauzy Fractal'**
+  String get catalogTitleRauzyFractal;
+
+  /// No description provided for @catalogTitleRayleighBenardAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rayleigh-Bénard Attractor'**
+  String get catalogTitleRayleighBenardAttractor;
+
+  /// No description provided for @catalogTitleRecursiveAqueduct.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Aqueduct'**
+  String get catalogTitleRecursiveAqueduct;
+
+  /// No description provided for @catalogTitleRecursiveArcanaFrames.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Arcana Frames'**
+  String get catalogTitleRecursiveArcanaFrames;
+
+  /// No description provided for @catalogTitleRecursiveCubeFrame.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Cube Frame'**
+  String get catalogTitleRecursiveCubeFrame;
+
+  /// No description provided for @catalogTitleRecursiveOctagramField.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Octagram Field'**
+  String get catalogTitleRecursiveOctagramField;
+
+  /// No description provided for @catalogTitleRecursivePagoda.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Pagoda'**
+  String get catalogTitleRecursivePagoda;
+
+  /// No description provided for @catalogTitleRecursiveRingCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Ring Circles'**
+  String get catalogTitleRecursiveRingCircles;
+
+  /// No description provided for @catalogTitleRecursiveStarRosette.
+  ///
+  /// In en, this message translates to:
+  /// **'Recursive Star Rosette'**
+  String get catalogTitleRecursiveStarRosette;
+
+  /// No description provided for @catalogTitleRelativisticBlackHoleLensing.
+  ///
+  /// In en, this message translates to:
+  /// **'Relativistic Black Hole Lensing'**
+  String get catalogTitleRelativisticBlackHoleLensing;
+
+  /// No description provided for @catalogTitleRepTileExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Rep-Tile Explorer'**
+  String get catalogTitleRepTileExplorer;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Replicator 4 B1357/S03567'**
+  String get catalogTitleReplicator4B1357S03567;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Replicator B1357/S1357'**
+  String get catalogTitleReplicatorB1357S1357;
+
+  /// No description provided for @catalogTitleReplicatorCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Replicator CA'**
+  String get catalogTitleReplicatorCA;
+
+  /// No description provided for @catalogTitleRidgedFractalMountains.
+  ///
+  /// In en, this message translates to:
+  /// **'Ridged Fractal Mountains'**
+  String get catalogTitleRidgedFractalMountains;
+
+  /// No description provided for @catalogTitleRiemannZetaFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Riemann Zeta Fractal'**
+  String get catalogTitleRiemannZetaFractal;
+
+  /// No description provided for @catalogTitleRiemannZetaNewtonBasins.
+  ///
+  /// In en, this message translates to:
+  /// **'Riemann Zeta Newton Basins'**
+  String get catalogTitleRiemannZetaNewtonBasins;
+
+  /// No description provided for @catalogTitleRikitakeDynamo.
+  ///
+  /// In en, this message translates to:
+  /// **'Rikitake Dynamo'**
+  String get catalogTitleRikitakeDynamo;
+
+  /// No description provided for @catalogTitleRingOfRings.
+  ///
+  /// In en, this message translates to:
+  /// **'Ring of Rings'**
+  String get catalogTitleRingOfRings;
+
+  /// No description provided for @catalogTitleRobinsonAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Robinson Attractor'**
+  String get catalogTitleRobinsonAttractor;
+
+  /// No description provided for @catalogTitleRosslerAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rössler Attractor'**
+  String get catalogTitleRosslerAttractor;
+
+  /// No description provided for @catalogTitleRosslerAttractor2D.
+  ///
+  /// In en, this message translates to:
+  /// **'Rossler Attractor (2D)'**
+  String get catalogTitleRosslerAttractor2D;
+
+  /// No description provided for @catalogTitleRucklidgeAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Rucklidge Attractor'**
+  String get catalogTitleRucklidgeAttractor;
+
+  /// No description provided for @catalogTitleRule150LinearCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule 150 Linear CA'**
+  String get catalogTitleRule150LinearCA;
+
+  /// No description provided for @catalogTitleRule90LinearCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Rule 90 Linear CA'**
+  String get catalogTitleRule90LinearCA;
+
+  /// No description provided for @catalogTitleSakaryaAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Sakarya Attractor'**
+  String get catalogTitleSakaryaAttractor;
+
+  /// No description provided for @catalogTitleSchottkyLimitSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Schottky Limit Set'**
+  String get catalogTitleSchottkyLimitSet;
+
+  /// No description provided for @catalogTitleSchroderSFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Schröder\'s Fractal'**
+  String get catalogTitleSchroderSFractal;
+
+  /// No description provided for @catalogTitleScrollWavesAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Scroll Waves Attractor'**
+  String get catalogTitleScrollWavesAttractor;
+
+  /// No description provided for @catalogTitleSeahorseValleyJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Seahorse Valley Julia'**
+  String get catalogTitleSeahorseValleyJulia;
+
+  /// No description provided for @catalogTitleSeashellHorn.
+  ///
+  /// In en, this message translates to:
+  /// **'Seashell Horn'**
+  String get catalogTitleSeashellHorn;
+
+  /// No description provided for @catalogTitleSecantCosecantMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Secant/Cosecant Map'**
+  String get catalogTitleSecantCosecantMap;
+
+  /// No description provided for @catalogTitleSecantFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Secant Fractal'**
+  String get catalogTitleSecantFractal;
+
+  /// No description provided for @catalogTitleSecantJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Secant Julia'**
+  String get catalogTitleSecantJulia;
+
+  /// No description provided for @catalogTitleSecantMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Secant Mandelbrot'**
+  String get catalogTitleSecantMandelbrot;
+
+  /// No description provided for @catalogTitleSeedsCA.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeds CA'**
+  String get catalogTitleSeedsCA;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Seeds CA B2/S'**
+  String get catalogTitleSeedsCAB2S;
+
+  /// No description provided for @catalogTitleSelfAffineFiniteTypeFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-Affine Finite-Type Fractal'**
+  String get catalogTitleSelfAffineFiniteTypeFractal;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Serviettes B234/S'**
+  String get catalogTitleServiettesB234S;
+
+  /// No description provided for @catalogTitleShapeModulusJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape Modulus Julia'**
+  String get catalogTitleShapeModulusJulia;
+
+  /// No description provided for @catalogTitleSharkFin.
+  ///
+  /// In en, this message translates to:
+  /// **'Shark Fin'**
+  String get catalogTitleSharkFin;
+
+  /// No description provided for @catalogTitleShimizuMoriokaAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Shimizu-Morioka Attractor'**
+  String get catalogTitleShimizuMoriokaAttractor;
+
+  /// No description provided for @catalogTitleSiegelDiskJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Siegel Disk Julia'**
+  String get catalogTitleSiegelDiskJulia;
+
+  /// No description provided for @catalogTitleSierpinskiArrowhead.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpinski Arrowhead'**
+  String get catalogTitleSierpinskiArrowhead;
+
+  /// No description provided for @catalogTitleSierpinskiCarpet.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpinski Carpet'**
+  String get catalogTitleSierpinskiCarpet;
+
+  /// No description provided for @catalogTitleSierpinskiCurveJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpiński-Curve Julia'**
+  String get catalogTitleSierpinskiCurveJulia;
+
+  /// No description provided for @catalogTitleSierpinskiJuliaRational.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpinski Julia Rational'**
+  String get catalogTitleSierpinskiJuliaRational;
+
+  /// No description provided for @catalogTitleSierpinskiOctahedron3D.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpinski Octahedron 3D'**
+  String get catalogTitleSierpinskiOctahedron3D;
+
+  /// No description provided for @catalogTitleSierpinskiPentagon.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpinski Pentagon'**
+  String get catalogTitleSierpinskiPentagon;
+
+  /// No description provided for @catalogTitleSierpinskiTetrahedron2DProjection.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpinski Tetrahedron (2D Projection)'**
+  String get catalogTitleSierpinskiTetrahedron2DProjection;
+
+  /// Preserve the proper name Sierpiński in the translated title.
+  ///
+  /// In en, this message translates to:
+  /// **'Sierpinski Triangle'**
+  String get catalogTitleSierpinskiTriangle;
+
+  /// No description provided for @catalogTitleSineJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sine Julia'**
+  String get catalogTitleSineJulia;
+
+  /// No description provided for @catalogTitleSineMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Sine Mandelbrot'**
+  String get catalogTitleSineMandelbrot;
+
+  /// No description provided for @catalogTitleSineMapLyapunov.
+  ///
+  /// In en, this message translates to:
+  /// **'Sine Map Lyapunov'**
+  String get catalogTitleSineMapLyapunov;
+
+  /// No description provided for @catalogTitleSingularity.
+  ///
+  /// In en, this message translates to:
+  /// **'Singularity'**
+  String get catalogTitleSingularity;
+
+  /// No description provided for @catalogTitleSinhFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Sinh Fractal'**
+  String get catalogTitleSinhFractal;
+
+  /// No description provided for @catalogTitleSinhJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sinh Julia'**
+  String get catalogTitleSinhJulia;
+
+  /// No description provided for @catalogTitleSinhMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Sinh Mandelbrot'**
+  String get catalogTitleSinhMandelbrot;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow Blob B367/S23478'**
+  String get catalogTitleSlowBlobB367S23478;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Slow Stains B36/S378'**
+  String get catalogTitleSlowStainsB36S378;
+
+  /// No description provided for @catalogTitleSnowCrystal.
+  ///
+  /// In en, this message translates to:
+  /// **'Snow Crystal'**
+  String get catalogTitleSnowCrystal;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Snowflakes B1/S12345678'**
+  String get catalogTitleSnowflakesB1S12345678;
+
+  /// No description provided for @catalogTitleSpaceFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Space Fractal'**
+  String get catalogTitleSpaceFractal;
+
+  /// No description provided for @catalogTitleSparseDustJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Sparse Dust Julia'**
+  String get catalogTitleSparseDustJulia;
+
+  /// No description provided for @catalogTitleSphereflake.
+  ///
+  /// In en, this message translates to:
+  /// **'Sphereflake'**
+  String get catalogTitleSphereflake;
+
+  /// No description provided for @catalogTitleSphericalChaosGame.
+  ///
+  /// In en, this message translates to:
+  /// **'Spherical Chaos Game'**
+  String get catalogTitleSphericalChaosGame;
+
+  /// No description provided for @catalogTitleSphinxTiling.
+  ///
+  /// In en, this message translates to:
+  /// **'Sphinx Tiling'**
+  String get catalogTitleSphinxTiling;
+
+  /// No description provided for @catalogTitleSpiderFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Spider Fractal'**
+  String get catalogTitleSpiderFractal;
+
+  /// No description provided for @catalogTitleSpiderJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Spider Julia'**
+  String get catalogTitleSpiderJulia;
+
+  /// No description provided for @catalogTitleSpiralJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiral Julia'**
+  String get catalogTitleSpiralJulia;
+
+  /// No description provided for @catalogTitleSplitComplexFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Split-Complex Fractal'**
+  String get catalogTitleSplitComplexFractal;
+
+  /// No description provided for @catalogTitleSpringJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Spring Julia'**
+  String get catalogTitleSpringJulia;
+
+  /// No description provided for @catalogTitleSprottCaseA.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprott Case A'**
+  String get catalogTitleSprottCaseA;
+
+  /// No description provided for @catalogTitleSprottCaseB.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprott Case B'**
+  String get catalogTitleSprottCaseB;
+
+  /// No description provided for @catalogTitleSprottCaseC.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprott Case C'**
+  String get catalogTitleSprottCaseC;
+
+  /// No description provided for @catalogTitleSprottCaseD.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprott Case D'**
+  String get catalogTitleSprottCaseD;
+
+  /// No description provided for @catalogTitleSprottCaseE.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprott Case E'**
+  String get catalogTitleSprottCaseE;
+
+  /// No description provided for @catalogTitleSprottCaseF.
+  ///
+  /// In en, this message translates to:
+  /// **'Sprott Case F'**
+  String get catalogTitleSprottCaseF;
+
+  /// No description provided for @catalogTitleStableSquareTuringModel.
+  ///
+  /// In en, this message translates to:
+  /// **'Stable-Square Turing Model'**
+  String get catalogTitleStableSquareTuringModel;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Stains B3678/S235678'**
+  String get catalogTitleStainsB3678S235678;
+
+  /// No description provided for @catalogTitleStandardMapChirikov.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Map (Chirikov)'**
+  String get catalogTitleStandardMapChirikov;
+
+  /// No description provided for @catalogTitleStandardMapChirikovK097.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Map (Chirikov K=0.97)'**
+  String get catalogTitleStandardMapChirikovK097;
+
+  /// No description provided for @catalogTitleStandardMapK20.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Map K=2.0'**
+  String get catalogTitleStandardMapK20;
+
+  /// No description provided for @catalogTitleStandardMapK60.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard Map K=6.0'**
+  String get catalogTitleStandardMapK60;
+
+  /// No description provided for @catalogTitleStarJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Star Julia'**
+  String get catalogTitleStarJulia;
+
+  /// No description provided for @catalogTitleSteffensenOrder8.
+  ///
+  /// In en, this message translates to:
+  /// **'Steffensen Order8'**
+  String get catalogTitleSteffensenOrder8;
+
+  /// No description provided for @catalogTitleSteinerChain.
+  ///
+  /// In en, this message translates to:
+  /// **'Steiner Chain'**
+  String get catalogTitleSteinerChain;
+
+  /// No description provided for @catalogTitleStrangeNonchaoticAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Strange Nonchaotic Attractor'**
+  String get catalogTitleStrangeNonchaoticAttractor;
+
+  /// No description provided for @catalogTitleSubstitutionDiffractionField.
+  ///
+  /// In en, this message translates to:
+  /// **'Substitution Diffraction Field'**
+  String get catalogTitleSubstitutionDiffractionField;
+
+  /// No description provided for @catalogTitleSuperexponential.
+  ///
+  /// In en, this message translates to:
+  /// **'Superexponential'**
+  String get catalogTitleSuperexponential;
+
+  /// No description provided for @catalogTitleSuperformulaBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Superformula Bloom'**
+  String get catalogTitleSuperformulaBloom;
+
+  /// No description provided for @catalogTitleSuperfractalMorphRandomIFS.
+  ///
+  /// In en, this message translates to:
+  /// **'Superfractal Morph (Random IFS)'**
+  String get catalogTitleSuperfractalMorphRandomIFS;
+
+  /// No description provided for @catalogTitleSvenssonArc.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Arc'**
+  String get catalogTitleSvenssonArc;
+
+  /// No description provided for @catalogTitleSvenssonAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Attractor'**
+  String get catalogTitleSvenssonAttractor;
+
+  /// No description provided for @catalogTitleSvenssonBay.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Bay'**
+  String get catalogTitleSvenssonBay;
+
+  /// No description provided for @catalogTitleSvenssonBloom.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Bloom'**
+  String get catalogTitleSvenssonBloom;
+
+  /// No description provided for @catalogTitleSvenssonClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Classic'**
+  String get catalogTitleSvenssonClassic;
+
+  /// No description provided for @catalogTitleSvenssonCoral.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Coral'**
+  String get catalogTitleSvenssonCoral;
+
+  /// No description provided for @catalogTitleSvenssonCyclone.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Cyclone'**
+  String get catalogTitleSvenssonCyclone;
+
+  /// No description provided for @catalogTitleSvenssonDisk.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Disk'**
+  String get catalogTitleSvenssonDisk;
+
+  /// No description provided for @catalogTitleSvenssonEye.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Eye'**
+  String get catalogTitleSvenssonEye;
+
+  /// No description provided for @catalogTitleSvenssonFan.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Fan'**
+  String get catalogTitleSvenssonFan;
+
+  /// No description provided for @catalogTitleSvenssonHalo.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Halo'**
+  String get catalogTitleSvenssonHalo;
+
+  /// No description provided for @catalogTitleSvenssonIris.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Iris'**
+  String get catalogTitleSvenssonIris;
+
+  /// No description provided for @catalogTitleSvenssonLace.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Lace'**
+  String get catalogTitleSvenssonLace;
+
+  /// No description provided for @catalogTitleSvenssonMandala.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Mandala'**
+  String get catalogTitleSvenssonMandala;
+
+  /// No description provided for @catalogTitleSvenssonMist.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Mist'**
+  String get catalogTitleSvenssonMist;
+
+  /// No description provided for @catalogTitleSvenssonNet.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Net'**
+  String get catalogTitleSvenssonNet;
+
+  /// No description provided for @catalogTitleSvenssonPetals.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Petals'**
+  String get catalogTitleSvenssonPetals;
+
+  /// No description provided for @catalogTitleSvenssonStorm.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Storm'**
+  String get catalogTitleSvenssonStorm;
+
+  /// No description provided for @catalogTitleSvenssonTornado.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Tornado'**
+  String get catalogTitleSvenssonTornado;
+
+  /// No description provided for @catalogTitleSvenssonTwist.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Twist'**
+  String get catalogTitleSvenssonTwist;
+
+  /// No description provided for @catalogTitleSvenssonWave.
+  ///
+  /// In en, this message translates to:
+  /// **'Svensson Wave'**
+  String get catalogTitleSvenssonWave;
+
+  /// No description provided for @catalogTitleSwirlJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Swirl Julia'**
+  String get catalogTitleSwirlJulia;
+
+  /// No description provided for @catalogTitleSymmetricIcon.
+  ///
+  /// In en, this message translates to:
+  /// **'Symmetric Icon'**
+  String get catalogTitleSymmetricIcon;
+
+  /// No description provided for @catalogTitleTORTOISEToroidalFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'TORTOISE Toroidal Fractal'**
+  String get catalogTitleTORTOISEToroidalFractal;
+
+  /// No description provided for @catalogTitleTSUCSAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'TSUCS Attractor'**
+  String get catalogTitleTSUCSAttractor;
+
+  /// No description provided for @catalogTitleTSquareFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'T-Square Fractal'**
+  String get catalogTitleTSquareFractal;
+
+  /// No description provided for @catalogTitleTakagiBlancmangeDevilStaircase.
+  ///
+  /// In en, this message translates to:
+  /// **'Takagi / Blancmange / Devil Staircase'**
+  String get catalogTitleTakagiBlancmangeDevilStaircase;
+
+  /// No description provided for @catalogTitleTalisFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Talis Fractal'**
+  String get catalogTitleTalisFractal;
+
+  /// No description provided for @catalogTitleTamariAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Tamari Attractor'**
+  String get catalogTitleTamariAttractor;
+
+  /// No description provided for @catalogTitleTangentFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tangent Fractal'**
+  String get catalogTitleTangentFractal;
+
+  /// No description provided for @catalogTitleTangentJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Tangent Julia'**
+  String get catalogTitleTangentJulia;
+
+  /// No description provided for @catalogTitleTangentMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Tangent Mandelbrot'**
+  String get catalogTitleTangentMandelbrot;
+
+  /// No description provided for @catalogTitleTanhJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanh Julia'**
+  String get catalogTitleTanhJulia;
+
+  /// No description provided for @catalogTitleTanhMandelbrot.
+  ///
+  /// In en, this message translates to:
+  /// **'Tanh Mandelbrot'**
+  String get catalogTitleTanhMandelbrot;
+
+  /// No description provided for @catalogTitleTaylorSeriesFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Taylor Series Fractal'**
+  String get catalogTitleTaylorSeriesFractal;
+
+  /// No description provided for @catalogTitleTempestAuroraTides.
+  ///
+  /// In en, this message translates to:
+  /// **'Tempest Aurora Tides'**
+  String get catalogTitleTempestAuroraTides;
+
+  /// No description provided for @catalogTitleTentMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tent Map'**
+  String get catalogTitleTentMap;
+
+  /// No description provided for @catalogTitleTerdragon.
+  ///
+  /// In en, this message translates to:
+  /// **'Terdragon'**
+  String get catalogTitleTerdragon;
+
+  /// No description provided for @catalogTitleTernaryCayleyLumen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ternary Cayley Lumen'**
+  String get catalogTitleTernaryCayleyLumen;
+
+  /// No description provided for @catalogTitleTessarineJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Tessarine Julia'**
+  String get catalogTitleTessarineJulia;
+
+  /// No description provided for @catalogTitleTetrahedralOrbitLantern.
+  ///
+  /// In en, this message translates to:
+  /// **'Tetrahedral Orbit Lantern'**
+  String get catalogTitleTetrahedralOrbitLantern;
+
+  /// No description provided for @catalogTitleTetrationFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tetration Fractal'**
+  String get catalogTitleTetrationFractal;
+
+  /// No description provided for @catalogTitleTgladSFormula.
+  ///
+  /// In en, this message translates to:
+  /// **'Tglad\'s Formula'**
+  String get catalogTitleTgladSFormula;
+
+  /// No description provided for @catalogTitleTheHatMonotile.
+  ///
+  /// In en, this message translates to:
+  /// **'The Hat Monotile'**
+  String get catalogTitleTheHatMonotile;
+
+  /// No description provided for @catalogTitleTheSpectreMonotile.
+  ///
+  /// In en, this message translates to:
+  /// **'The Spectre Monotile'**
+  String get catalogTitleTheSpectreMonotile;
+
+  /// No description provided for @catalogTitleThistleJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Thistle Julia'**
+  String get catalogTitleThistleJulia;
+
+  /// No description provided for @catalogTitleThomaePopcornFunction.
+  ///
+  /// In en, this message translates to:
+  /// **'Thomae Popcorn Function'**
+  String get catalogTitleThomaePopcornFunction;
+
+  /// No description provided for @catalogTitleThomasAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Thomas Attractor'**
+  String get catalogTitleThomasAttractor;
+
+  /// No description provided for @catalogTitleThueMorseQuilt.
+  ///
+  /// In en, this message translates to:
+  /// **'Thue-Morse Quilt'**
+  String get catalogTitleThueMorseQuilt;
+
+  /// No description provided for @catalogTitleTimeModulatedMandelbulb.
+  ///
+  /// In en, this message translates to:
+  /// **'Time-Modulated Mandelbulb'**
+  String get catalogTitleTimeModulatedMandelbulb;
+
+  /// No description provided for @catalogTitleTinkerbellClassic.
+  ///
+  /// In en, this message translates to:
+  /// **'Tinkerbell Classic'**
+  String get catalogTitleTinkerbellClassic;
+
+  /// No description provided for @catalogTitleTinkerbellDistorted.
+  ///
+  /// In en, this message translates to:
+  /// **'Tinkerbell Distorted'**
+  String get catalogTitleTinkerbellDistorted;
+
+  /// No description provided for @catalogTitleTinkerbellMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tinkerbell Map'**
+  String get catalogTitleTinkerbellMap;
+
+  /// No description provided for @catalogTitleTinkerbellRing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tinkerbell Ring'**
+  String get catalogTitleTinkerbellRing;
+
+  /// No description provided for @catalogTitleTinkerbellWing.
+  ///
+  /// In en, this message translates to:
+  /// **'Tinkerbell Wing'**
+  String get catalogTitleTinkerbellWing;
+
+  /// No description provided for @catalogTitleTranscendentalSin.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcendental Sin'**
+  String get catalogTitleTranscendentalSin;
+
+  /// No description provided for @catalogTitleTricornCubic.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricorn Cubic'**
+  String get catalogTitleTricornCubic;
+
+  /// No description provided for @catalogTitleTricornCubicJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricorn Cubic Julia'**
+  String get catalogTitleTricornCubicJulia;
+
+  /// No description provided for @catalogTitleTricornLogPolarTessellation.
+  ///
+  /// In en, this message translates to:
+  /// **'Tricorn Log-Polar Tessellation'**
+  String get catalogTitleTricornLogPolarTessellation;
+
+  /// No description provided for @catalogTitleTruchetFractalMosaic.
+  ///
+  /// In en, this message translates to:
+  /// **'Truchet Fractal Mosaic'**
+  String get catalogTitleTruchetFractalMosaic;
+
+  /// No description provided for @catalogTitleTurmite.
+  ///
+  /// In en, this message translates to:
+  /// **'Turmite'**
+  String get catalogTitleTurmite;
+
+  /// No description provided for @catalogTitleTwinDragon.
+  ///
+  /// In en, this message translates to:
+  /// **'Twin Dragon'**
+  String get catalogTitleTwinDragon;
+
+  /// No description provided for @catalogTitleTwinSpiralJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Twin Spiral Julia'**
+  String get catalogTitleTwinSpiralJulia;
+
+  /// No description provided for @catalogTitleTwistedRingCircles.
+  ///
+  /// In en, this message translates to:
+  /// **'Twisted Ring Circles'**
+  String get catalogTitleTwistedRingCircles;
+
+  /// No description provided for @catalogTitleUlamWarburtonToothpickAutomata.
+  ///
+  /// In en, this message translates to:
+  /// **'Ulam-Warburton / Toothpick Automata'**
+  String get catalogTitleUlamWarburtonToothpickAutomata;
+
+  /// No description provided for @catalogTitleUndefinedFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Undefined Fractal'**
+  String get catalogTitleUndefinedFractal;
+
+  /// No description provided for @catalogTitleVase.
+  ///
+  /// In en, this message translates to:
+  /// **'Vase'**
+  String get catalogTitleVase;
+
+  /// No description provided for @catalogTitleVicsekFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Vicsek Fractal'**
+  String get catalogTitleVicsekFractal;
+
+  /// No description provided for @catalogTitleVirialFractal.
+  ///
+  /// In en, this message translates to:
+  /// **'Virial Fractal'**
+  String get catalogTitleVirialFractal;
+
+  /// No description provided for @catalogTitleVogelPhyllotaxis.
+  ///
+  /// In en, this message translates to:
+  /// **'Vogel Phyllotaxis'**
+  String get catalogTitleVogelPhyllotaxis;
+
+  /// No description provided for @catalogTitleVoronoiFractalCrackle.
+  ///
+  /// In en, this message translates to:
+  /// **'Voronoi Fractal Crackle'**
+  String get catalogTitleVoronoiFractalCrackle;
+
+  /// No description provided for @catalogTitleWadaRiddledBasinVisualizer.
+  ///
+  /// In en, this message translates to:
+  /// **'Wada / Riddled Basin Visualizer'**
+  String get catalogTitleWadaRiddledBasinVisualizer;
+
+  /// Automaton name. Preserve the B/S birth and survival rule verbatim.
+  ///
+  /// In en, this message translates to:
+  /// **'Walled Cities B45678/S2345'**
+  String get catalogTitleWalledCitiesB45678S2345;
+
+  /// No description provided for @catalogTitleWangSunAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Wang-Sun Attractor'**
+  String get catalogTitleWangSunAttractor;
+
+  /// No description provided for @catalogTitleWangSunCangAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Wang-Sun-Cang Attractor'**
+  String get catalogTitleWangSunCangAttractor;
+
+  /// No description provided for @catalogTitleWashedAway.
+  ///
+  /// In en, this message translates to:
+  /// **'Washed Away'**
+  String get catalogTitleWashedAway;
+
+  /// No description provided for @catalogTitleWeierstrassElliptic.
+  ///
+  /// In en, this message translates to:
+  /// **'Weierstrass Elliptic'**
+  String get catalogTitleWeierstrassElliptic;
+
+  /// No description provided for @catalogTitleWeierstrassFunction.
+  ///
+  /// In en, this message translates to:
+  /// **'Weierstrass Function'**
+  String get catalogTitleWeierstrassFunction;
+
+  /// No description provided for @catalogTitleWeierstrassFunctionA03B7.
+  ///
+  /// In en, this message translates to:
+  /// **'Weierstrass Function (a=0.3, b=7)'**
+  String get catalogTitleWeierstrassFunctionA03B7;
+
+  /// No description provided for @catalogTitleWeierstrassRoots.
+  ///
+  /// In en, this message translates to:
+  /// **'Weierstrass Roots'**
+  String get catalogTitleWeierstrassRoots;
+
+  /// No description provided for @catalogTitleWildKnotPearlLimitSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wild-Knot Pearl Limit Set'**
+  String get catalogTitleWildKnotPearlLimitSet;
+
+  /// No description provided for @catalogTitleWolframRule30.
+  ///
+  /// In en, this message translates to:
+  /// **'Wolfram Rule 30'**
+  String get catalogTitleWolframRule30;
+
+  /// No description provided for @catalogTitleXORMunchingSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'XOR Munching Squares'**
+  String get catalogTitleXORMunchingSquares;
+
+  /// No description provided for @catalogTitleYuWangAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Yu-Wang Attractor'**
+  String get catalogTitleYuWangAttractor;
+
+  /// No description provided for @catalogTitleZOrderCurveMorton.
+  ///
+  /// In en, this message translates to:
+  /// **'Z-Order Curve (Morton)'**
+  String get catalogTitleZOrderCurveMorton;
+
+  /// No description provided for @catalogTitleZaslavskiiMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Zaslavskii Map'**
+  String get catalogTitleZaslavskiiMap;
+
+  /// No description provided for @catalogTitleZaslavskyMap.
+  ///
+  /// In en, this message translates to:
+  /// **'Zaslavsky Map'**
+  String get catalogTitleZaslavskyMap;
+
+  /// No description provided for @catalogTitleZhouChenAttractor.
+  ///
+  /// In en, this message translates to:
+  /// **'Zhou-Chen Attractor'**
+  String get catalogTitleZhouChenAttractor;
+
+  /// No description provided for @catalogTitleZigZagJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Zig-Zag Julia'**
+  String get catalogTitleZigZagJulia;
+
+  /// No description provided for @catalogTitleZonePlateMoire.
+  ///
+  /// In en, this message translates to:
+  /// **'Zone Plate Moire'**
+  String get catalogTitleZonePlateMoire;
+
   /// No description provided for @tabExplore.
   ///
   /// In en, this message translates to:
@@ -5674,19 +14080,19 @@ abstract class AppLocalizations {
   /// **'Sequence variants of one number wall'**
   String get mathWallVariants;
 
-  /// Catalog filter and section title for a family of fractals.
+  /// Iteration of functions of a complex variable.
   ///
   /// In en, this message translates to:
   /// **'Complex dynamics'**
   String get mathComplexDynamics;
 
-  /// Catalog filter and section title for a family of fractals.
+  /// Mathematical methods for finding zeros of functions.
   ///
   /// In en, this message translates to:
   /// **'Root finding'**
   String get mathRootFinding;
 
-  /// Catalog filter and section title for a family of fractals. IFS means iterated function systems.
+  /// IFS stands for iterated function systems.
   ///
   /// In en, this message translates to:
   /// **'IFS and geometric constructions'**

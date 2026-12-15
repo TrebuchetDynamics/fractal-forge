@@ -299,6 +299,20 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(doubleDimer);
+  final labels = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-641.json')
+      .readAsStringSync()) as Map;
+  expect(labels.keys, unorderedEquals([
+    'lib/core/models/fractal_parameter.dart',
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/modules/fractal_module.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/catalog_labels.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(labels);
   final userMessages = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-639.json')
       .readAsStringSync()) as Map;
