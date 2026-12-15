@@ -37,6 +37,7 @@ import '../canvas/attractor_trajectory_canvas.dart';
 import '../canvas/fractal_canvas.dart';
 import 'sle_trace_view.dart';
 import 'fk_random_cluster_view.dart';
+import 'self_similar_measure_view.dart';
 import 'uniform_spanning_tree_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
@@ -183,7 +184,7 @@ class FractalRenderer extends StatefulWidget {
   /// Whether to show backend/high-precision badges over the rendered image.
   final bool showRendererIndicator;
 
-  /// Top-left position of the status indicator, outside the capture boundary.
+  /// Top-start position of the status indicator, outside the capture boundary.
   final Offset? indicatorOffset;
 
   /// Extra inset for an exact renderer's cell readout, outside the plot.
@@ -392,13 +393,13 @@ class _FractalRendererState extends State<FractalRenderer>
     return Stack(
       children: [
         Positioned.fill(child: child),
-        Positioned(
-          left: widget.indicatorOffset?.dx ?? 12,
+        PositionedDirectional(
+          start: widget.indicatorOffset?.dx ?? 12,
           top: widget.indicatorOffset?.dy ?? 12,
-          right: widget.indicatorOffset == null ? null : 12,
+          end: widget.indicatorOffset == null ? null : 12,
           child: IgnorePointer(
             child: Align(
-              alignment: Alignment.topLeft,
+              alignment: AlignmentDirectional.topStart,
               child: Container(
                 padding:
                     const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
@@ -451,6 +452,18 @@ class _FractalRendererState extends State<FractalRenderer>
         boundaryKey: widget.boundaryKey,
         transparent: controller.transparentBackground,
         interactive: widget.gesturesEnabled,
+      ));
+    }
+
+    if (module.id == 'self_similar_measure') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(SelfSimilarMeasureView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        onRebuild: widget.gesturesEnabled ? controller.resetView : null,
       ));
     }
 
@@ -545,6 +558,10 @@ class _FractalRendererState extends State<FractalRenderer>
           onTapUp: widget.onPlotTap);
     }
 
+    // Keep panel hit testing identical on the shader and test surfaces.
+    final GestureTapUpCallback? panelTap = module.id == 'julia_dual'
+        ? (details) => _onJuliaDualTap(details.localPosition, controller)
+        : null;
     final trajectory = controller.view.trajectory;
     // Let shader-free trajectories and explicit CPU precision plans render in
     // widget tests; use a lightweight surface in place of GPU shaders.
@@ -561,7 +578,7 @@ class _FractalRendererState extends State<FractalRenderer>
           ),
         ),
       );
-      return _wrapWithGestures(content);
+      return _wrapWithGestures(content, onTapUp: panelTap);
     }
 
     if (trajectory != null) {
@@ -914,14 +931,7 @@ class _FractalRendererState extends State<FractalRenderer>
           : RepaintBoundary(key: widget.boundaryKey, child: fractalContent),
     );
 
-    return _wrapWithGestures(
-      content,
-      onTapUp: (module.id == 'julia_dual')
-          ? (details) {
-              _onJuliaDualTap(details.localPosition, controller);
-            }
-          : null,
-    );
+    return _wrapWithGestures(content, onTapUp: panelTap);
   }
 }
 

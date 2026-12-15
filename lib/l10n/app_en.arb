@@ -1295,6 +1295,10 @@
   "viewerRedo": "Redo",
   "viewerPlayCompact": "Play",
   "viewerEditCompact": "Edit",
+  "viewerEditHint": "Tap Edit to shuffle. Hold Edit for Controls.",
+  "viewerEditHintValue": "{label}: {value}",
+  "viewerEditHintOn": "On",
+  "viewerEditHintOff": "Off",
   "viewerColorCompact": "Color",
   "viewerMixCompact": "Mix",
   "viewerSaveCompact": "Save",
@@ -1810,6 +1814,42 @@
       }
     }
   },
+  "moduleSelfSimilarMeasure": "Self-similar measure",
+  "measureDescription": "Compare how weighted maps fᵢ(x) = rᵢx + tᵢ distribute mass. The bars show bounding intervals. The strip shows a finite histogram. The formula uses probabilities of distinct composed maps and gives an estimate, even when maps overlap.",
+  "measureRate": "Rate {index} (÷12)",
+  "@measureRate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureShift": "Translation {index} (÷12)",
+  "@measureShift": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureWeight": "Weight {index}",
+  "@measureWeight": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureDimension": "Approximate dimension · min(1, h/χ) ≈ {value}",
+  "@measureDimension": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measureOverlap": "Coincident maps combined",
+  "measureRebuild": "Rebuild",
   "moduleEpicycles": "Epicycles",
   "epicyclesPath": "Path",
   "epicyclesStar": "Star",

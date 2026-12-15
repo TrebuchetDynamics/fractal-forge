@@ -4910,6 +4910,11 @@
     "capability": "static"
   },
   {
+    "id": "self_similar_measure",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "shape_modulus_julia",
     "shaderAsset": "shaders/escape_time_family/julia_variants/shape_modulus_julia_gpu.frag",
     "capability": "static"

@@ -3010,6 +3010,21 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerEditCompact => 'Editar';
 
   @override
+  String get viewerEditHint =>
+      'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.';
+
+  @override
+  String viewerEditHintValue(Object label, Object value) {
+    return '$label: $value';
+  }
+
+  @override
+  String get viewerEditHintOn => 'Sí';
+
+  @override
+  String get viewerEditHintOff => 'No';
+
+  @override
   String get viewerColorCompact => 'Color';
 
   @override
@@ -3739,6 +3754,39 @@ class AppLocalizationsEs extends AppLocalizations {
     );
     return '$count $_temp0';
   }
+
+  @override
+  String get moduleSelfSimilarMeasure => 'Medida autosimilar';
+
+  @override
+  String get measureDescription =>
+      'Compara cómo distribuyen la masa las funciones ponderadas fᵢ(x) = rᵢx + tᵢ. Las barras muestran los intervalos envolventes y la franja muestra un histograma finito. La fórmula usa las probabilidades de las composiciones distintas y da una estimación, incluso si hay solapamiento.';
+
+  @override
+  String measureRate(int index) {
+    return 'Razón $index (÷12)';
+  }
+
+  @override
+  String measureShift(int index) {
+    return 'Traslación $index (÷12)';
+  }
+
+  @override
+  String measureWeight(int index) {
+    return 'Peso $index';
+  }
+
+  @override
+  String measureDimension(String value) {
+    return 'Dimensión aproximada · min(1, h/χ) ≈ $value';
+  }
+
+  @override
+  String get measureOverlap => 'Se agruparon las funciones coincidentes';
+
+  @override
+  String get measureRebuild => 'Reconstruir';
 
   @override
   String get moduleEpicycles => 'Epiciclos';
