@@ -230,6 +230,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(frameUniforms);
+  final savedView = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-629.json')
+      .readAsStringSync()) as Map;
+  expect(savedView.keys, unorderedEquals([
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/models/saved_view.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(savedView);
   final userMessages = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-639.json')
       .readAsStringSync()) as Map;

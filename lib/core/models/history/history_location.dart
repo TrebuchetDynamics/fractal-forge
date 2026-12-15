@@ -1,70 +1,18 @@
-import 'package:vector_math/vector_math_64.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/models/saved_view.dart';
 
-/// Creates an immutable-by-convention history snapshot of a mutable view state.
-///
-/// [FractalViewState] stores mutable vector_math objects, so history must clone
-/// those vectors at the record boundary to keep debounced writes replayable.
-FractalViewState snapshotHistoryView(FractalViewState view) {
-  return FractalViewState(
-    pan: Vector2.copy(view.pan),
-    zoom: view.zoom,
-    rotation: Vector3.copy(view.rotation),
-    trajectory: view.trajectory,
-    deepAnchor: view.deepAnchor,
-  );
-}
+/// Detach the view before a delayed history write or replay.
+FractalViewState snapshotHistoryView(FractalViewState view) => view.copyWith();
 
-/// Creates a deep JSON-like snapshot of parameters at the record boundary.
-Map<String, Object> snapshotHistoryParams(Map<String, Object> params) {
-  return Map<String, Object>.unmodifiable({
-    for (final entry in params.entries)
-      entry.key: snapshotHistoryParamValue(entry.value),
-  });
-}
+Map<String, Object> snapshotHistoryParams(Map<String, Object> params) =>
+    snapshotSavedParams(params);
 
-/// Decodes persisted history params without letting one stale null field drop
-/// an otherwise replayable entry.
-Map<String, Object> decodeHistoryParams(Map? params) {
-  if (params == null) return const <String, Object>{};
+/// Standalone callers still receive a deep, immutable snapshot.
+Map<String, Object> decodeHistoryParams(Map? params) => params == null
+    ? const <String, Object>{}
+    : snapshotSavedParams(normalizeSavedParams(params));
 
-  final decoded = <String, Object>{};
-  for (final entry in params.entries) {
-    final key = entry.key;
-    final value = entry.value;
-    if (key == null || value == null) continue;
-    decoded[key.toString()] = snapshotHistoryParamValue(value as Object);
-  }
-  return Map<String, Object>.unmodifiable(decoded);
-}
-
-/// Deep-copies JSON-like parameter values so history replay is not affected by
-/// later mutations of nested list/map values owned by controllers or widgets.
-///
-/// Nested map keys are normalized to strings because history entries are
-/// persisted as JSON objects. Without this, a controller-owned metadata map
-/// with enum/int keys can make the whole history save fail during jsonEncode.
-/// Returned collections are unmodifiable so public [HistoryEntry] reads cannot
-/// mutate stored history without going through provider methods.
-Object snapshotHistoryParamValue(Object value) {
-  if (value is List) {
-    return List<Object?>.unmodifiable([
-      for (final item in value)
-        item is Object ? snapshotHistoryParamValue(item) : item,
-    ]);
-  }
-
-  if (value is Map) {
-    return Map<String, Object?>.unmodifiable({
-      for (final entry in value.entries)
-        entry.key.toString(): entry.value is Object
-            ? snapshotHistoryParamValue(entry.value as Object)
-            : entry.value,
-    });
-  }
-
-  return value;
-}
+Object snapshotHistoryParamValue(Object value) => snapshotSavedParamValue(value);
 
 /// Pure location-equivalence contract for history de-duplication.
 ///
@@ -88,9 +36,11 @@ bool isSameHistoryLocation({
   if (view.pan.x != otherView.pan.x || view.pan.y != otherView.pan.y) {
     return false;
   }
-  if (view.rotation.x != otherView.rotation.x ||
-      view.rotation.y != otherView.rotation.y ||
-      view.rotation.z != otherView.rotation.z) {
+  final rotation = view.rotation;
+  final otherRotation = otherView.rotation;
+  if (rotation.x != otherRotation.x ||
+      rotation.y != otherRotation.y ||
+      rotation.z != otherRotation.z) {
     return false;
   }
   if (view.trajectory != otherView.trajectory) return false;
