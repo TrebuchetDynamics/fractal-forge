@@ -47,7 +47,7 @@ const _helpers = <String,
   ),
   'iqPalette': (
     canonicalFile: _color,
-    canonicalCount: 175,
+    canonicalCount: 186,
     variants: [
       // Uses more digits of tau in the cosine phase.
       (
@@ -60,7 +60,7 @@ const _helpers = <String,
   'cmul': (canonicalFile: _complex, canonicalCount: 212, variants: []),
   'getPaletteColor': (
     canonicalFile: _color,
-    canonicalCount: 129,
+    canonicalCount: 140,
     variants: [
       // Keeps the alternate procedural coefficients and scheme 1 phases.
       (
