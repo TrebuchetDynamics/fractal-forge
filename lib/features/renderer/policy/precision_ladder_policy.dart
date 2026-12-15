@@ -200,6 +200,7 @@ class PrecisionLadderPolicy {
     required FractalDimension dimension,
     required double zoom,
     bool cpuFallbackActive = true,
+    bool anchored = false,
     double power = 2,
   }) {
     if (dimension != FractalDimension.twoD) {
@@ -215,7 +216,11 @@ class PrecisionLadderPolicy {
 
     // The Burning Ship perturbation recurrence is quadratic only.
     if ((moduleId != 'burning_ship' || power == 2) &&
-        _shouldUsePerturbationGpu(moduleId: moduleId, zoom: zoom)) {
+        _shouldUsePerturbationGpu(
+          moduleId: moduleId,
+          zoom: zoom,
+          anchored: anchored,
+        )) {
       return PrecisionLadderDecision(
         moduleId: moduleId,
         dimension: dimension,
@@ -270,6 +275,7 @@ class PrecisionLadderPolicy {
   }
 
   bool _shouldUsePerturbationGpu({
+    required bool anchored,
     required String moduleId,
     required double zoom,
   }) {
@@ -277,7 +283,16 @@ class PrecisionLadderPolicy {
     final lower = moduleId == 'mandelbrot'
         ? kMandelbrotPerturbationLowerZoom
         : _extendedGpuLowerZoom;
-    return zoom >= lower && zoom < _perturbationUpperZoom;
+    // Only anchored cameras can use the inclusive deep navigation endpoint.
+    return zoom >= lower &&
+        (zoom < _perturbationUpperZoom ||
+            (anchored &&
+                zoom == _perturbationUpperZoom &&
+                const {
+                  'mandelbrot',
+                  'julia',
+                  'burning_ship',
+                }.contains(moduleId)));
   }
 
   bool _supportsPerturbationGpu(String moduleId) =>
@@ -382,12 +397,14 @@ class PrecisionLadderHysteresis {
     required String moduleId,
     required FractalDimension dimension,
     required double zoom,
+    bool anchored = false,
     double power = 2,
   }) {
     final candidate = policy.decide(
       moduleId: moduleId,
       dimension: dimension,
       zoom: zoom,
+      anchored: anchored,
       power: power,
     );
 
@@ -402,6 +419,7 @@ class PrecisionLadderHysteresis {
       dimension: dimension,
       zoom: zoom,
       cpuFallbackActive: _state.cpuActive,
+      anchored: anchored,
       power: power,
     );
   }

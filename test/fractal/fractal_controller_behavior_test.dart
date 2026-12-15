@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:flutter_fractals/core/models/deep_point.dart';
+import 'package:vector_math/vector_math_64.dart' show Vector2;
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -32,6 +34,88 @@ void main() {
 
       controller.updateZoom(1.25);
       expect(controller.view.zoom, 1.25);
+    });
+
+    test('deep input is gated by backend, module and Burning Ship power', () {
+      final registry = ModuleRegistry();
+      final c = FractalController(registry);
+      addTearDown(c.dispose);
+      expect(c.deepZoomBackend.value, isFalse);
+      for (final id in ['mandelbrot', 'julia', 'burning_ship', 'newton_z3']) {
+        c.selectModule(registry.byId(id), animate: false);
+        c.updateZoom(1e31);
+        expect(c.view.zoom, 1e12);
+        c.deepZoomBackend.value = true;
+        c.updateZoom(1e31);
+        expect(c.view.zoom, id == 'newton_z3' ? 1e12 : 1e30);
+        if (id == 'burning_ship') {
+          c.updateParam('power', 3.0);
+          expect(c.view.zoom, 1e12);
+          expect(c.view.deepAnchor, isNull);
+          c.updateZoom(1e25);
+          expect(c.view.zoom, 1e12);
+        }
+        c.deepZoomBackend.value = false;
+      }
+    });
+
+    test(
+      'deep pan retains subpixel steps, folds and clamps the effective centre',
+      () {
+        final c = FractalController(ModuleRegistry());
+        addTearDown(c.dispose);
+        c.deepZoomBackend.value = true;
+        c.updatePan(Vector2(-0.75, 0.25));
+        c.updateZoom(1e29);
+        expect(c.view.zoom, 1e29);
+        final start = DeepPoint.fromDouble(
+          -0.75,
+          0.25,
+          DeepPoint.bitsForZoom(1e29),
+        );
+        expect(c.view.deepAnchor, start);
+        expect(c.view.pan, Vector2.zero());
+        for (var i = 0; i < 1000; i++) {
+          c.updatePan(c.view.pan + Vector2(1e-32, 0));
+        }
+        final delta = c.view
+            .effectiveCenter(0)
+            .translate(0.75, -0.25)
+            .toDouble();
+        expect(delta.$1 * 1e29 * 1000, closeTo(1000, 1e-3));
+        expect(delta.$2, 0);
+        c.updatePan(Vector2(2e-26, 0));
+        expect(c.view.pan, Vector2.zero());
+        expect(c.view.deepAnchor, start.translate(2e-26, 0));
+        c.updateZoom(1e30);
+        expect(
+          c.view.deepAnchor!.bits,
+          greaterThanOrEqualTo(DeepPoint.bitsForZoom(1e30)),
+        );
+        c.updatePan(Vector2(-3, 3));
+        expect(c.view.effectiveCenter(0).toDouble(), (-3.0, 3.0));
+      },
+    );
+
+    test('incoming anchor survives snapshots, reset replay and backend loss', () {
+      final c = FractalController(ModuleRegistry());
+      addTearDown(c.dispose);
+      c.deepZoomBackend.value = true;
+      final anchor = DeepPoint.parse('-1.750000000000000000000001', '0.5', bits: 200);
+      c.updateView(c.view.copyWith(zoom: 1e25, pan: Vector2(1e-26, 0), deepAnchor: anchor));
+      final saved = c.view;
+      expect(saved.deepAnchor, anchor);
+      c.resetView();
+      expect(c.view.deepAnchor, isNull);
+      c.updateView(saved);
+      c.updateZoom(1e12);
+      expect(c.view.pan, Vector2(-1.75, 0.5));
+      expect(c.view.deepAnchor, isNull);
+      c.updateView(saved);
+      c.deepZoomBackend.value = false;
+      expect(c.view.zoom, 1e12);
+      expect(c.view.pan, Vector2(-1.75, 0.5));
+      expect(c.view.deepAnchor, isNull);
     });
 
     test('randomizeParams keeps values within schema bounds/options', () {

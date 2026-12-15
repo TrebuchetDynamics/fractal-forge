@@ -1055,6 +1055,25 @@ void main() {
       });
     }
 
+    testWidgets('switching to CPU at depth drops the anchor before fallback', (
+      tester,
+    ) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      controller.updateZoom(1e30);
+      await tester.pump();
+      expect(controller.view.zoom, 1e30);
+      expect(controller.view.deepAnchor, isNotNull);
+      await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);
+      await tester.pump();
+      await tester.pump();
+      expect(controller.deepZoomBackend.value, isFalse);
+      expect(controller.view.zoom, 1e12);
+      expect(controller.view.deepAnchor, isNull);
+      expect(find.text('Try GPU'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
     testWidgets('Try GPU schedules a fresh GPU health probe', (tester) async {
       await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);
       await tester.pumpWidget(await buildTestWidget());
@@ -5702,6 +5721,26 @@ void main() {
       expect(find.text('Transparent background'), findsNothing);
       expect(find.text('Iterations'), findsNothing);
       expect(find.text('Bailout'), findsNothing);
+    });
+
+    testWidgets('healthy GPU keyboard zoom and pan at 1e25', (tester) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      expect(controller.deepZoomBackend.value, isTrue);
+      controller.updateZoom(1e25);
+      final center = controller.view.effectiveCenter(0);
+      await tester.sendKeyEvent(LogicalKeyboardKey.equal);
+      final view = controller.view;
+      expect(view.zoom, 1e25 * 1.2);
+      expect(view.effectiveCenter(0), center.withBits(view.deepAnchor!.bits));
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      expect(controller.view.pan.x * view.zoom, closeTo(0.1, 1e-12));
+      controller.updateZoom(1e30);
+      await tester.sendKeyEvent(LogicalKeyboardKey.equal);
+      await tester.pump();
+      expect(find.text('Deepest zoom for this fractal'), findsOneWidget);
+      expect(controller.view.zoom, 1e30);
+      await tester.pump(const Duration(milliseconds: 700));
     });
 
     testWidgets('keyboard arrow keys pan view', (tester) async {

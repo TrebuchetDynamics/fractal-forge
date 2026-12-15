@@ -21,6 +21,8 @@ import 'package:flutter_fractals/core/services/diagnostics/crash_reporter.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/widgets/animation_effects.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
+import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
+import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import '../../cpu/cpu_fractal_renderer.dart';
@@ -684,6 +686,7 @@ class _FractalRendererState extends State<FractalRenderer>
             moduleId: module.id,
             dimension: module.dimension,
             zoom: controller.view.zoom,
+            anchored: controller.view.deepAnchor != null,
             power: (controller.params['power'] as num?)?.toDouble() ?? 2,
           ),
         );

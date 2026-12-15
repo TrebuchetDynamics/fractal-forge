@@ -6,6 +6,27 @@ import 'package:flutter_fractals/features/auto_explore/auto_explore_zoom_planner
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  test('deep cycle applies headroom to the active camera and GPU ceiling', () {
+    const planner = AutoExploreZoomPlanner(
+      config: AutoExploreConfig(),
+      deepZoomBackend: true,
+      params: {'power': 2},
+    );
+    for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
+      expect(planner.hardMaxZoomFor(id), 1e30 * 0.92);
+      expect(
+        planner.computePeakZoom(baseZoom: 1e25, moduleId: id),
+        greaterThan(1e25),
+      );
+    }
+    const cubic = AutoExploreZoomPlanner(
+      config: AutoExploreConfig(),
+      deepZoomBackend: true,
+      params: {'power': 3},
+    );
+    expect(cubic.hardMaxZoomFor('burning_ship'), 1e12 * 0.92);
+  });
+
   test('mini copy framing uses the shorter side and rejects unsafe zooms', () {
     const planner = AutoExploreZoomPlanner(config: AutoExploreConfig());
     const copy = MandelbrotCopy(x: -1.75, y: 0, period: 3, size: 0.02);
@@ -22,7 +43,9 @@ void main() {
         MandelbrotCopy(x: -1.75, y: 0, period: 3, size: 6.3e-13);
     const beyondViewBounds =
         MandelbrotCopy(x: -1.75, y: 0, period: 3, size: 1e-13);
-    expect(planner.planMiniCopy([beyondOldDf2Headroom], currentZoom: 8)!.zoom,
+    expect(planner.planMiniCopy([beyondOldDf2Headroom], currentZoom: 8), isNull);
+    const deep = AutoExploreZoomPlanner(config: AutoExploreConfig(), deepZoomBackend: true);
+    expect(deep.planMiniCopy([beyondOldDf2Headroom], currentZoom: 8)!.zoom,
         inInclusiveRange(9.2e11, 1e12));
     expect(planner.planMiniCopy([beyondViewBounds], currentZoom: 8), isNull);
     expect(
@@ -150,7 +173,7 @@ void main() {
     });
 
     test('keeps Mandelbrot at the camera limit and others conservative', () {
-      expect(planner.hardMaxZoomFor('mandelbrot'), 1e12);
+      expect(planner.hardMaxZoomFor('mandelbrot'), 9.2e11);
       // A float32-only / unlisted module stays near its 1e7 threshold.
       expect(planner.hardMaxZoomFor('some_unknown_module'), lessThan(1e7));
     });
@@ -708,7 +731,7 @@ void main() {
         candidates.spanLimitedPeakZoom,
         moreOrLessEquals(15848.9319, epsilon: 1e-4),
       );
-      expect(candidates.hardMaxZoom, 1e12);
+      expect(candidates.hardMaxZoom, 9.2e11);
       expect(candidates.desiredPeakZoom, 1200.0);
       expect(candidates.precisionCappedDesiredZoom, 1200.0);
       expect(candidates.minimumProgressCappedBySpan, isFalse);

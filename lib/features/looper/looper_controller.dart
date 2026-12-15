@@ -7,6 +7,7 @@ import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/controllers/params/fractal_param_value_normalizer.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/features/renderer/policy/precision_ladder_policy.dart';
 import 'looper_camera_sampler.dart';
 import 'package:vector_math/vector_math_64.dart';
@@ -418,6 +419,7 @@ class LooperController extends ChangeNotifier {
   }
 
   void addPointFromCurrent() {
+    if (controller.view.zoom > FractalViewInputBounds.legacyMaxZoom) return;
     _stopPreviewForEdit();
     _points.add(LooperPoint.fromController(controller));
     notifyListeners();
@@ -480,6 +482,7 @@ class LooperController extends ChangeNotifier {
   }
 
   void setPointFromCurrent(int index) {
+    if (controller.view.zoom > FractalViewInputBounds.legacyMaxZoom) return;
     if (index < 0 || index > _points.length) return;
     _stopPreviewForEdit();
     _savePoint(index, LooperPoint.fromController(controller));
@@ -510,7 +513,8 @@ class LooperController extends ChangeNotifier {
       {required double x, required double y, required double zoom}) {
     if (_kind != LooperKind.seamlessZoom || _points.isEmpty) return;
     final start = _points.first;
-    if (zoom <= start.view.zoom) return;
+    if (zoom <= start.view.zoom || zoom > FractalViewInputBounds.legacyMaxZoom)
+      return;
     _stopPreviewForEdit();
     _savePoint(
         1,
@@ -522,6 +526,8 @@ class LooperController extends ChangeNotifier {
 
   /// Replaces the loop for the current module without starting playback.
   void loadPlan(List<LooperPoint> points, Duration duration) {
+    if (points.any((p) => p.view.zoom > FractalViewInputBounds.legacyMaxZoom))
+      return;
     _stopPreviewForEdit();
     final module = controller.module;
     _moduleId = module.id;

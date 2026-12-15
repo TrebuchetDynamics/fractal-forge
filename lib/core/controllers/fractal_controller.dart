@@ -80,6 +80,11 @@ class FractalController extends ChangeNotifier {
 
   @override
   void notifyListeners() {
+    // A power edit (including a randomization frame) can end deep eligibility.
+    if (_view.zoom > maxZoom) {
+      _view = _normalizeView(_view);
+      _lastAdaptiveZoom = _view.zoom;
+    }
     if (!_notificationsSuppressed) super.notifyListeners();
   }
 
@@ -154,10 +159,25 @@ class FractalController extends ChangeNotifier {
   /// Optionally accepts a [logger] for test instrumentation.
   /// Initializes with the first module in the registry.
   FractalController(this.registry, {TestLogger? logger}) : _logger = logger {
+    deepZoomBackend.addListener(_backendChanged);
     _module = registry.modules.first;
     _applyPreset(_module.defaultPreset);
     _applyKaleidoscopeModulePolicy(_module.id);
     _lastAdaptiveZoom = _view.zoom;
+  }
+
+  /// Set by the viewer while the active GPU backend is healthy.
+  final deepZoomBackend = ValueNotifier<bool>(false);
+
+  /// Current input ceiling, shared by gestures and programmatic moves.
+  double get maxZoom => FractalViewInputBounds.maxZoomFor(
+    moduleId: _module.id,
+    params: _params,
+    deepZoomBackend: deepZoomBackend.value,
+  );
+
+  void _backendChanged() {
+    if (_view.zoom > maxZoom) updateZoom(maxZoom);
   }
 
   /// Whether a module morph transition is in progress.
@@ -885,31 +905,7 @@ class FractalController extends ChangeNotifier {
     bool adaptIterationsForZoom = false,
   }) {
     cancelNumberWallRequest();
-    final pan = view.pan;
-    final normalized = FractalViewState(
-      pan: Vector2(
-        FractalViewInputBounds.normalizePanComponent(
-          candidate: pan.x,
-          current: _view.pan.x,
-        ),
-        FractalViewInputBounds.normalizePanComponent(
-          candidate: pan.y,
-          current: _view.pan.y,
-        ),
-      ),
-      zoom: FractalViewInputBounds.normalizeZoom(
-        candidate: view.zoom,
-        currentZoom: _view.zoom,
-        moduleId: _module.id,
-      ),
-      rotation: FractalViewInputBounds.normalizeRotation(
-        candidate: view.rotation,
-        current: _view.rotation,
-      ),
-      trajectory: view.trajectory?.isCompatibleWith(_module.id) == true
-          ? view.trajectory
-          : null,
-    );
+    final normalized = _normalizeView(view);
     final zoomingIn =
         normalized.zoom > (_lastAdaptiveZoom * _adaptiveZoomEpsilon);
     _view = normalized;
@@ -925,17 +921,12 @@ class FractalController extends ChangeNotifier {
 
   /// Updates the zoom level.
   ///
-  /// The [zoom] value is clamped to range [moduleMinZoom, 1e12] to support
-  /// deep-zoom exploration before precision fallback kicks in.
+  /// Clamps to the current module and backend's supported range.
   void updateZoom(double zoom) {
     cancelNumberWallRequest();
-    final clampedZoom = FractalViewInputBounds.normalizeZoom(
-      candidate: zoom,
-      currentZoom: _view.zoom,
-      moduleId: _module.id,
-    );
+    _view = _normalizeView(_view.copyWith(zoom: zoom));
+    final clampedZoom = _view.zoom;
     final zoomingIn = clampedZoom > (_lastAdaptiveZoom * _adaptiveZoomEpsilon);
-    _view = _view.copyWith(zoom: clampedZoom);
     _lastAdaptiveZoom = clampedZoom;
 
     final autoIterations = _applyAdaptiveIterationsForZoom(
@@ -956,18 +947,7 @@ class FractalController extends ChangeNotifier {
   /// Used for 2D fractals to navigate the complex plane.
   void updatePan(Vector2 pan) {
     cancelNumberWallRequest();
-    _view = _view.copyWith(
-      pan: Vector2(
-        FractalViewInputBounds.normalizePanComponent(
-          candidate: pan.x,
-          current: _view.pan.x,
-        ),
-        FractalViewInputBounds.normalizePanComponent(
-          candidate: pan.y,
-          current: _view.pan.y,
-        ),
-      ),
-    );
+    _view = _normalizeView(_view.copyWith(pan: pan));
     notifyListeners();
     _logChange('userAction', 'pan', 'Pan updated',
         metadata: {'x': pan.x, 'y': pan.y});
@@ -1089,6 +1069,7 @@ class FractalController extends ChangeNotifier {
     _numberWallIngressGeneration++;
     _morphTimer?.cancel();
     cancelParamAnimation();
+    deepZoomBackend.dispose();
     super.dispose();
   }
 
@@ -1152,7 +1133,12 @@ class FractalController extends ChangeNotifier {
         pan.x = localPan(pan.x, 10.0);
         view = view.copyWith(pan: pan);
     }
+    return _normalizeView(view);
+  }
+
+  FractalViewState _normalizeView(FractalViewState view) {
     return FractalViewInputBounds.normalizeView(
+      maxZoom: maxZoom,
       candidate: view,
       current: _view,
       moduleId: _module.id,

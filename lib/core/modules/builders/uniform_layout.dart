@@ -49,7 +49,7 @@ void set2DFrameUniforms({
   required double height,
   required FractalViewState view,
 }) {
-  final pan = view.pan;
+  final pan = view.centerAsDouble;
   setFloat(EscapeTimeUniformSlots.time, time);
   setFloat(EscapeTimeUniformSlots.resolutionX, width);
   setFloat(EscapeTimeUniformSlots.resolutionY, height);

@@ -313,6 +313,33 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(labels);
+  // The deep input and renderer dependencies share the precision replay
+  // bindings. This oracle also binds its own test outside the eleven maps.
+  final zoom = jsonDecode(File(
+          'migration/oracles/visual-presentation/deep-zoom-limit-551.json')
+      .readAsStringSync()) as Map;
+  final zoomReplay = zoom['binding_maps']['precision-replay'] as Map;
+  applyTransition({
+    self: zoom['module_semantics_test_binding'],
+    for (final path in const [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/controllers/input/fractal_view_input_bounds.dart',
+      'lib/core/controllers/state/fractal_controller_snapshots.dart',
+      'lib/core/models/deep_point.dart',
+      'lib/core/models/fractal_view_state.dart',
+      'lib/core/models/saved_view.dart',
+      'lib/core/modules/builders/uniform_layout.dart',
+      'lib/core/modules/escape_time_perturb_module.dart',
+      'lib/features/renderer/policy/precision_ladder_policy.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+    ])
+      path: {
+        'before': zoomReplay['before'][path],
+        'after': zoomReplay['after'][path],
+      },
+  });
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

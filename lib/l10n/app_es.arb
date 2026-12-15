@@ -3,6 +3,7 @@
   "moduleMilnorBrieskorn": "Milnor — Órbita de Brieskorn (Inspirada)",
   "milnorGpuOnly": "Esta órbita inspirada requiere el renderizador de shaders. La vista CPU no es compatible; no se muestra una imagen sustituta.",
   "appTitle": "Fractal Forge",
+  "deepestZoom": "Zoom máximo para este fractal",
   "catalogOption3Fold": "Triple",
   "catalogOption6Fold": "Séxtuple",
   "catalogOptionBilateral": "Bilateral",

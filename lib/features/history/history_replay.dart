@@ -67,7 +67,7 @@ final class HistoryControllerReplayPlan {
       target.updateView(view);
     } on NoSuchMethodError {
       target.updateZoom(view.zoom);
-      target.updatePan(view.pan);
+      target.updatePan(view.centerAsDouble);
       target.updateRotation(view.rotation);
     }
   }

@@ -8,6 +8,8 @@ import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
+import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
+import 'package:flutter_fractals/features/renderer/policy/backend_policy.dart';
 import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/catalog/fractal_catalog_screen.dart';
@@ -72,6 +74,16 @@ class _HomeScreenState extends State<HomeScreen>
     unawaited(_restoreInterruptedViewerSession());
   }
 
+  // Cold links and session resumes commit before the viewer's first probe.
+  // Active viewers already own their decision, including any health failures.
+  void _prepareInitialBackend() {
+    if (_viewerRoute != null) return;
+    _exploreController.deepZoomBackend.value =
+        !kForceCpuFallback &&
+        context.read<RendererSettingsService?>()?.backendMode !=
+            RendererBackendMode.cpuOnly;
+  }
+
   Future<void> _restoreInterruptedViewerSession() async {
     if (!mounted || _handledInitialLink) return;
     final smokeModuleId = RuntimeModeService.playwrightCatalogSmoke
@@ -101,6 +113,7 @@ class _HomeScreenState extends State<HomeScreen>
     try {
       // Validate renamed/removed module IDs before applying the snapshot.
       _registry.byId(snapshot.moduleId);
+      _prepareInitialBackend();
       final committed = await snapshot.applyToController(_exploreController,
           shouldCommit: shouldCommit);
       if (!committed || !shouldCommit()) return;
@@ -216,6 +229,7 @@ class _HomeScreenState extends State<HomeScreen>
       final module = _registry.byId(alias?.key ?? data.type);
       // Also invalidate a restoration route that has not built its viewer yet.
       _handledInitialLink = true;
+      _prepareInitialBackend();
       final committed = await _exploreController.loadState(
         module: module,
         params: data.toParams(),
@@ -297,6 +311,7 @@ class _HomeScreenState extends State<HomeScreen>
   void _openSmokeModule(String moduleId) {
     try {
       final module = _registry.byId(moduleId);
+      _prepareInitialBackend();
       final overrides = _smokeViewOverrides(moduleId);
       if (overrides != null) {
         // Apply curated framing/params from the query so launch-still captures

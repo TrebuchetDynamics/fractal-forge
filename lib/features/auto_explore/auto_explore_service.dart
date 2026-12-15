@@ -54,8 +54,10 @@ class AutoExploreService extends ChangeNotifier {
   /// Reports that no mini copy could be reached from the current view.
   final VoidCallback? onMiniCopyUnavailable;
 
-  late final AutoExploreZoomPlanner _zoomPlanner = AutoExploreZoomPlanner(
+  AutoExploreZoomPlanner get _zoomPlanner => AutoExploreZoomPlanner(
     config: config,
+    deepZoomBackend: controller.deepZoomBackend.value,
+    params: controller.params,
   );
 
   bool _appVisible = true;
@@ -595,7 +597,12 @@ class AutoExploreService extends ChangeNotifier {
       endZoom: targetZoom,
       speed: initialSpeed,
     );
-    final startView = controller.view;
+    // Mini-copy nuclei are absolute coordinates. Detail targets are local
+    // offsets from the leg's initial anchor, including after a pan fold.
+    final view = controller.view;
+    final startView = nucleus == null
+        ? view
+        : view.copyWith(pan: view.centerAsDouble, clearDeepAnchor: true);
     // The 2D renderer uses the unrotated screen axes, just like gesture pan.
     final worldDelta = nucleus != null
         ? nucleus - startView.pan
@@ -638,7 +645,7 @@ class AutoExploreService extends ChangeNotifier {
       _isApplyingMotion = true;
       try {
         controller.updateView(
-          controller.view.copyWith(
+          startView.copyWith(
             pan: progress.reachedEnd ? nucleus ?? pan : pan,
             zoom: zoom,
           ),

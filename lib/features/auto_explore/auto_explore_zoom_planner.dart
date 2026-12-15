@@ -102,7 +102,7 @@ class AutoExploreFrameSample {
 /// Auto-zoom configuration.
 class AutoExploreConfig {
   static const double defaultMinZoom = 0.2;
-  static const double defaultMaxZoom = 1e12;
+  static const double defaultMaxZoom = 1e30;
 
   /// Minimum and maximum zoom targets for the auto cycle.
   final double minZoom;
@@ -522,7 +522,7 @@ class AutoExploreZoomBounds {
     );
     final configuredMax = _positiveFiniteOrDefault(
       config.maxZoom,
-      AutoExploreConfig.defaultMaxZoom,
+      FractalViewInputBounds.legacyMaxZoom,
     );
 
     return AutoExploreZoomBounds(
@@ -819,10 +819,14 @@ class AutoExploreZoomTargetPlan {
 class AutoExploreZoomPlanner {
   final AutoExploreConfig config;
   final PrecisionLadderPolicy precisionPolicy;
+  final bool deepZoomBackend;
+  final Map<String, Object> params;
 
   const AutoExploreZoomPlanner({
     required this.config,
     this.precisionPolicy = const PrecisionLadderPolicy(),
+    this.deepZoomBackend = false,
+    this.params = const {},
   });
 
   AutoExploreZoomBounds get _bounds => AutoExploreZoomBounds.fromConfig(config);
@@ -832,7 +836,14 @@ class AutoExploreZoomPlanner {
   double clampZoom(double zoom) => _bounds.clamp(zoom);
 
   double _precisionLimit(String moduleId) =>
-      precisionPolicy.gpuRenderableCeilingZoom(moduleId) *
+      min(
+        FractalViewInputBounds.maxZoomFor(
+          moduleId: moduleId,
+          params: params,
+          deepZoomBackend: deepZoomBackend,
+        ),
+        precisionPolicy.gpuRenderableCeilingZoom(moduleId),
+      ) *
       AutoExplorePrecisionHeadroom.normalize(config.precisionHeadroom);
 
   double hardMaxZoomFor(String moduleId) =>
@@ -846,7 +857,7 @@ class AutoExploreZoomPlanner {
   }) {
     final bounds = _bounds;
     final hardMax = min(
-      min(bounds.maxZoom, FractalViewInputBounds.maxZoom),
+      bounds.maxZoom,
       _precisionLimit('mandelbrot'),
     );
     for (final copy in candidates) {

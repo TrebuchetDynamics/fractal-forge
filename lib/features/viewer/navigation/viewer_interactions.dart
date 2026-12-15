@@ -24,7 +24,9 @@ KeyEventResult _viewerOnKeyEvent(
   }
 
   final controller = state._activeController(context);
-  const panStep = 0.08;
+  final panStep = controller.view.deepAnchor == null
+      ? 0.08
+      : 0.1 / controller.view.zoom;
 
   if (event.logicalKey == LogicalKeyboardKey.arrowLeft) {
     final view = controller.view;
@@ -64,7 +66,9 @@ KeyEventResult _viewerOnKeyEvent(
   if (event.logicalKey == LogicalKeyboardKey.equal ||
       event.logicalKey == LogicalKeyboardKey.numpadAdd) {
     final view = controller.view;
-    controller.updateZoom(view.zoom * 1.2);
+    final target = view.zoom * 1.2;
+    if (target > controller.maxZoom) showZoomLimit(context);
+    controller.updateZoom(target);
     state._onAutoExploreUserCorrection();
     return KeyEventResult.handled;
   }

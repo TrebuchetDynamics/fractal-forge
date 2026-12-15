@@ -18,6 +18,7 @@ Map<String, Object?> encodeSavedView(FractalViewState view) {
       final deepX,
       final deepY,
     )) ...{
+      if (view.isDeepZoom) 'deepBits': center!.bits,
       'deepX': deepX,
       'deepY': deepY,
     },
@@ -35,6 +36,8 @@ FractalViewState decodeSavedView(String moduleId, Map<String, Object?> view) {
     panX: (view['panX'] as num? ?? 0).toDouble(),
     panY: (view['panY'] as num? ?? 0).toDouble(),
     zoom: (view['zoom'] as num? ?? 1).toDouble(),
+    deepZoomBackend: null,
+    deepBits: view['deepBits'],
     deepX: view['deepX'],
     deepY: view['deepY'],
   ).copyWith(

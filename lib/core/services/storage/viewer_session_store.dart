@@ -118,6 +118,7 @@ class ViewerSessionSnapshot {
         'zoom': view.zoom,
         if (center?.toDecimalStrings(preserveDouble: true)
             case (final deepX, final deepY)) ...{
+          if (view.isDeepZoom) 'deepBits': center!.bits,
           'deepX': deepX,
           'deepY': deepY,
         },
@@ -173,6 +174,8 @@ class ViewerSessionSnapshot {
         panX: pan[0],
         panY: pan[1],
         zoom: zoom,
+        deepZoomBackend: null,
+        deepBits: rawView['deepBits'],
         deepX: rawView['deepX'],
         deepY: rawView['deepY'],
       ).copyWith(

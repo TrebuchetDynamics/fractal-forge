@@ -1221,6 +1221,43 @@ const maintenanceStages = <MaintenanceStage>[
     'shader-contracts': _catalogLabelPaths,
     'state-replay': _catalogLabelPaths,
   }),
+  MaintenanceStage('DEEP-ZOOM-LIMIT-551', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/controllers/state/fractal_controller_snapshots.dart',
+    'lib/core/models/deep_point.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/models/saved_view.dart',
+    'lib/core/modules/builders/uniform_layout.dart',
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/services/export/video_export_service.dart',
+    'lib/core/services/platform/deep_link_codec.dart',
+    'lib/core/services/rendering/fractal_report_service.dart',
+    'lib/core/services/storage/viewer_session_store.dart',
+    'lib/features/auto_explore/auto_explore_service.dart',
+    'lib/features/auto_explore/auto_explore_zoom_planner.dart',
+    'lib/features/history/history_replay.dart',
+    'lib/features/looper/looper_camera_sampler.dart',
+    'lib/features/looper/looper_controller.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'lib/features/renderer/widgets/renderer/input/gesture_handler.dart',
+    'lib/features/renderer/widgets/renderer/input/gesture_view_bounds.dart',
+    'lib/features/viewer/diagnostics/gpu_health_probe.dart',
+    'lib/features/viewer/diagnostics/viewer_gpu_health.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/navigation/viewer_interactions.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ], addedPaths: {
+    'capabilities': {'lib/core/controllers/input/fractal_view_input_bounds.dart'},
+    'modules': {'lib/core/controllers/input/fractal_view_input_bounds.dart'},
+    'parameters': {'lib/core/controllers/input/fractal_view_input_bounds.dart'},
+    'presets': {'lib/core/controllers/input/fractal_view_input_bounds.dart'},
+    'shader-contracts': {'lib/core/controllers/input/fractal_view_input_bounds.dart'},
+  }),
 ];
 
 const _catalogLabelPaths = {'lib/l10n/catalog_labels.dart'};
@@ -1900,6 +1937,8 @@ void validateVisualStage(Map stage,
       policies.where((policy) => policy.task == stage['task']).firstOrNull;
   final catalogPolicy = _catalogAdditionPolicies[stage['task']];
   final mandelbrotPerturbation = stage['task'] == mandelbrotPerturbationTask;
+  final bindsSemanticsTest =
+      mandelbrotPerturbation || stage['task'] == 'DEEP-ZOOM-LIMIT-551';
   visualRequire(
       _equal.equals(stage.keys.toSet(), {
         'schema',
@@ -1910,7 +1949,7 @@ void validateVisualStage(Map stage,
         'compiled_artifacts',
         'candidate_identity',
         if (catalogPolicy != null) ..._catalogStageKeys,
-        if (mandelbrotPerturbation) 'module_semantics_test_binding',
+        if (bindsSemanticsTest) 'module_semantics_test_binding',
       }),
       'stage keys');
   if (catalogPolicy != null) {
@@ -1919,6 +1958,15 @@ void validateVisualStage(Map stage,
       visualRequire(_equal.equals(stage[entry.key], entry.value),
           'catalog addition policy ${entry.key}');
     }
+  }
+  if (bindsSemanticsTest) {
+    final self = stage['module_semantics_test_binding'] as Map;
+    visualRequire(
+        _equal.equals(self.keys.toSet(), {'before', 'after'}) &&
+            self.values.every(
+                (v) => v is String && RegExp(r'^[a-f0-9]{64}$').hasMatch(v)) &&
+            self['before'] != self['after'],
+        'module-semantics test binding');
   }
   final allowed = maintenancePolicy?.allowedPaths ??
       switch (stage['task']) {
@@ -2287,13 +2335,6 @@ void validateVisualStage(Map stage,
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
         'perturbation may update only its shader contract');
   } else if (mandelbrotPerturbation) {
-    final self = stage['module_semantics_test_binding'] as Map;
-    visualRequire(
-        _equal.equals(self.keys.toSet(), {'before', 'after'}) &&
-            self.values.every(
-                (v) => v is String && RegExp(r'^[a-f0-9]{64}$').hasMatch(v)) &&
-            self['before'] != self['after'],
-        'module-semantics test binding');
     visualRequire(
         _equal.equals(deltas.keys.toSet(),
             {'capabilities', 'precision-replay', 'shader-contracts'}),
@@ -2367,7 +2408,7 @@ void validateVisualStage(Map stage,
             'binding_maps': maps,
             'semantic_deltas': deltas,
             'compiled_artifacts': stage['compiled_artifacts'],
-            if (mandelbrotPerturbation)
+            if (bindsSemanticsTest)
               'module_semantics_test_binding': stage['module_semantics_test_binding'],
             if (catalogPolicy != null)
               for (final key in _catalogStageKeys) key: stage[key],
