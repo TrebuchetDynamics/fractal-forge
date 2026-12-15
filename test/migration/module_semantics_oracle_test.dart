@@ -286,6 +286,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(tree);
+  final doubleDimer = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-677.json')
+      .readAsStringSync()) as Map;
+  expect(doubleDimer.keys, unorderedEquals([
+    'lib/core/modules/fractals/double_dimer_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(doubleDimer);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

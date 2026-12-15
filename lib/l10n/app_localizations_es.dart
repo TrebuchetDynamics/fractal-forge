@@ -3814,6 +3814,41 @@ class AppLocalizationsEs extends AppLocalizations {
   String get vorCapped => 'Se alcanzó el límite de búsqueda';
 
   @override
+  String get moduleDoubleDimer => 'Bucles de dímeros dobles';
+
+  @override
+  String get dimerDescription =>
+      'Compara dos emparejamientos perfectos independientes en una cuadrícula finita. Las aristas compartidas aparecen una vez en gris. El color de los demás bucles indica su nivel de anidamiento. Este modelo finito no representa el límite de escala del semiplano.';
+
+  @override
+  String get dimerLayer => 'Capa';
+
+  @override
+  String get dimerGrid => 'Tamaño de cuadrícula';
+
+  @override
+  String get dimerSeed => 'Semilla';
+
+  @override
+  String get dimerBudget => 'Límite de conteo (estados)';
+
+  @override
+  String get dimerOverlay => 'Superposición';
+
+  @override
+  String get dimerA => 'Emparejamiento A';
+
+  @override
+  String get dimerB => 'Emparejamiento B';
+
+  @override
+  String get dimerLoops => 'Solo bucles';
+
+  @override
+  String get dimerCapped =>
+      'Sin muestra: se alcanzó el límite de conteo. Aumenta el límite o reduce la cuadrícula.';
+
+  @override
   String get moduleEpicycles => 'Epiciclos';
 
   @override

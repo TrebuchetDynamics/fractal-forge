@@ -40,6 +40,7 @@ import 'fk_random_cluster_view.dart';
 import 'self_similar_measure_view.dart';
 import 'poisson_voronoi_crossing_view.dart';
 import 'uniform_spanning_tree_view.dart';
+import 'double_dimer_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
 import 'package:flutter_fractals/features/viewer/epicycles_view.dart';
@@ -494,6 +495,18 @@ class _FractalRendererState extends State<FractalRenderer>
             ? (child, select) => _wrapWithGestures(child, onTapUp: select)
             : null,
       );
+    }
+
+    if (module.id == 'double_dimer') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(DoubleDimerView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        interactive: widget.gesturesEnabled,
+      ));
     }
 
     if (module.id == feedbackLoopId) {

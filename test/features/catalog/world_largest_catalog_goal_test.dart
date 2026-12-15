@@ -36,6 +36,8 @@ void main() {
             'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart',
         'uniform_spanning_tree':
             'lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart',
+        'double_dimer':
+            'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
         'feedback_loop':
             'lib/features/renderer/widgets/renderer/feedback_loop_view.dart',
       };

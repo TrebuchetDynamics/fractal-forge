@@ -281,6 +281,7 @@ void main() {
       rotationLockFlingTask,
       poissonVoronoiCrossingTask,
       uniformSpanningTreeTask,
+      doubleDimerTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
