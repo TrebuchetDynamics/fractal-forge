@@ -1,5 +1,6 @@
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/modules/builders/built_in_preset_contract.dart';
+import 'package:flutter_fractals/core/modules/builders/uniform_layout.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/common_params.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
@@ -221,12 +222,13 @@ FractalModule buildJuliaModule() {
       final juliaCReal = readDouble(state.params, 'juliaCReal', -0.8);
       final juliaCImag = readDouble(state.params, 'juliaCImag', 0.156);
 
-      shader.setFloat(0, time);
-      shader.setFloat(1, size.width);
-      shader.setFloat(2, size.height);
-      shader.setFloat(3, state.view.pan.x);
-      shader.setFloat(4, state.view.pan.y);
-      shader.setFloat(5, state.view.zoom);
+      set2DFrameUniforms(
+        setFloat: shader.setFloat,
+        time: time,
+        width: size.width,
+        height: size.height,
+        view: state.view,
+      );
       shader.setFloat(6, iterations);
       shader.setFloat(7, bailout);
       shader.setFloat(8, colorScheme);
