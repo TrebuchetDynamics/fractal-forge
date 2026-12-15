@@ -204,6 +204,41 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(formulas);
+  final frameUniforms = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-630.json')
+      .readAsStringSync()) as Map;
+  expect(frameUniforms.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time/builder.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_gumowski_mira_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_hopalong_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_life_like_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_lozi_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_tinkerbell_catalog.dart',
+    'lib/core/modules/builders/uniform_layout.dart',
+    'lib/core/modules/fractals/julia_dual_module.dart',
+    'lib/core/modules/fractals/julia_module.dart',
+    'lib/core/modules/fractals/nova_module.dart',
+    'lib/core/modules/fractals/phoenix_module.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(frameUniforms);
+  final savedView = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-629.json')
+      .readAsStringSync()) as Map;
+  expect(savedView.keys, unorderedEquals([
+    'lib/core/models/fractal_preset.dart',
+    'lib/core/models/saved_view.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(savedView);
   final doubleDimer = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-677.json')
       .readAsStringSync()) as Map;
