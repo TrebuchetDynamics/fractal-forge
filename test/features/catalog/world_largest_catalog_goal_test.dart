@@ -30,6 +30,8 @@ void main() {
             'lib/features/renderer/widgets/renderer/sle_trace_view.dart',
         'fk_random_cluster':
             'lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart',
+        'self_similar_measure':
+            'lib/features/renderer/widgets/renderer/self_similar_measure_view.dart',
         'double_dimer':
             'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
         'feedback_loop':

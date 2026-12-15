@@ -184,6 +184,14 @@ class FractalMathSummary extends StatelessWidget {
         style: AppTypography.labelSmall,
       );
     }
+    if (module.id == 'self_similar_measure') {
+      return Text(
+        AppLocalizations.of(context)!.measureDescription,
+        maxLines: compact ? 2 : null,
+        overflow: compact ? TextOverflow.ellipsis : null,
+        style: AppTypography.labelSmall,
+      );
+    }
     if (module.id == 'double_dimer') {
       return Text(
         AppLocalizations.of(context)!.dimerDescription,

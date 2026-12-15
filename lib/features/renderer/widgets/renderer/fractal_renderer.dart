@@ -37,6 +37,7 @@ import '../canvas/attractor_trajectory_canvas.dart';
 import '../canvas/fractal_canvas.dart';
 import 'sle_trace_view.dart';
 import 'fk_random_cluster_view.dart';
+import 'self_similar_measure_view.dart';
 import 'double_dimer_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
@@ -451,6 +452,18 @@ class _FractalRendererState extends State<FractalRenderer>
         boundaryKey: widget.boundaryKey,
         transparent: controller.transparentBackground,
         interactive: widget.gesturesEnabled,
+      ));
+    }
+
+    if (module.id == 'self_similar_measure') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(SelfSimilarMeasureView(
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        onRebuild: widget.gesturesEnabled ? controller.resetView : null,
       ));
     }
 

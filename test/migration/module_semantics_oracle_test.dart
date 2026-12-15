@@ -239,6 +239,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/module_semantics_oracle_test.dart',
   ]));
   applyTransition(savedView);
+  final selfSimilarMeasure = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-673.json')
+      .readAsStringSync()) as Map;
+  expect(selfSimilarMeasure.keys, unorderedEquals([
+    'lib/core/modules/fractals/self_similar_measure_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(selfSimilarMeasure);
   final doubleDimer = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-677.json')
       .readAsStringSync()) as Map;

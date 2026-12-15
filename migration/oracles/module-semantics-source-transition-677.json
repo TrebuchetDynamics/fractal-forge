@@ -4,27 +4,27 @@
     "before": null
   },
   "lib/core/modules/module_registry.dart": {
-    "after": "b0e7ad3aac1039fa268538f9732215a5979884b839976e301a29a0195c323040",
-    "before": "ee55de24165cf5975909c3477ffc285f67602928d41d025b1633ba8b93147c65"
+    "after": "78f5205574d93bda272f3ed9788fd5744057c4d319bdd3e162f909348c9724c2",
+    "before": "4dfe0e76672ba4605df2d9b01424e3952afcbb7c50abbfdc279875581b7e0ec4"
   },
   "lib/features/catalog/data/catalog_repository.dart": {
-    "after": "d42ab3a0b5c600a81a2e083649fd1a7072f1f21bca1235d1b05294a2490e02e5",
-    "before": "a43d117105be856ce8997e89c2d3a84c7e6d7f8fbc911afd813fca989ec5d812"
+    "after": "26ae65e15b2c0b915ce4a45273f61e9e859cb79cf3d7406be872818a68511df7",
+    "before": "1342e4b29e9eee1c477f37b6d8a1c4b7196686db1735c4ebed8be105460dee2c"
   },
   "lib/l10n/app_localizations.dart": {
-    "after": "7eab6c45a911c6efeea1aee2ad01f577d704668d5dc39df92e2ea83cd717c928",
-    "before": "f2565f879dabad80246cdcf4739f6430d907998d849149191f342725718a5ddb"
+    "after": "61928b30b707e9694f28789fcd868a5f8cae25fe0452bd99a502a29d9908b1c7",
+    "before": "695105e82553c0798bb124e8ac5658fd86777b8aac3864a886a091aad1fcf18c"
   },
   "lib/l10n/app_localizations_en.dart": {
-    "after": "1f3c7177ab59643dba675a43dbdcea2854b52c5faad2fc84da41daf070f58441",
-    "before": "0a36546218f5ebf5d854f49328445923443300310afcb2e1abc408c300c7e25e"
+    "after": "c5fee5ad53cae9d369a6a716cd9615589a1eda670ee1b442416a4a29d07b86ad",
+    "before": "66ec22139749747062d58cf088b1ebf5ec19dbe2f72efbc5a7985d8b7a82190f"
   },
   "lib/l10n/app_localizations_es.dart": {
-    "after": "037ac53dce9ee793170a464d9b74ad471bda0ebe9f19ce51f1270e3546d2272b",
-    "before": "7693bd6f7961f36d91bc022ff73500fb871c885418b36769c154c02cf7ee1b18"
+    "after": "2d5f9b1084b687514b8d251b8275e5a158b9f689900009a6e7c5f65960ddfca7",
+    "before": "f4b79c7fcd79f28154ac6a0cd8fe8a2f4f7e93568c8ff5c913528223966c9812"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "21a41dec10ee52d34e91e36069a1d6628f59aa03b8f3562540f211dff73363bc",
-    "before": "160f5570f7bcea6268dab2d6b12de69842c2b2ea185087d6759dca31a8b1001d"
+    "after": "014b647fc63ad94a074b250421ca6c59fc90f0cbba4dab7cea07bab73076e760",
+    "before": "1daf5000137400aa24a03fbe0024779bafd4a9d764ec42466fdd57441a7d9c60"
   }
 }

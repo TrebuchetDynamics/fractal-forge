@@ -51,6 +51,7 @@ const _addedAfterCapture = {
   // Viewer-local image feedback.
   'sle_trace', // Finite Loewner trace on Canvas.
   'fk_random_cluster', // Finite geometry on Canvas.
+  'self_similar_measure', // Finite measure on Canvas.
   'double_dimer', // Finite geometry on Canvas.
   'feedback_loop',
 };

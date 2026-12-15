@@ -1372,6 +1372,9 @@ const _sleView =
 const fkRandomClusterTask = 'FK-RANDOM-CLUSTER-678';
 const _fkView =
     'lib/features/renderer/widgets/renderer/fk_random_cluster_view.dart';
+const selfSimilarMeasureTask = 'SELF-SIMILAR-MEASURE-673';
+const _measureView =
+    'lib/features/renderer/widgets/renderer/self_similar_measure_view.dart';
 const doubleDimerTask = 'DOUBLE-DIMER-677';
 const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
@@ -1401,6 +1404,25 @@ const _catalogAdditionPolicies = {
       'lib/core/modules/fractals/fk_random_cluster_model.dart',
       'lib/core/modules/fractals/fk_random_cluster_module.dart',
       _fkView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+
+  selfSimilarMeasureTask: {
+    'added_module_ids': ['self_similar_measure'],
+    'added_paths': [
+      'lib/core/modules/fractals/self_similar_measure_model.dart',
+      'lib/core/modules/fractals/self_similar_measure_module.dart',
+      _measureView,
     ],
     'changed_paths': [
       'lib/core/modules/module_registry.dart',
@@ -2083,6 +2105,7 @@ void validateVisualStage(Map stage,
       tesseractTask => _tesseractView,
       sleTraceTask => _sleView,
       fkRandomClusterTask => _fkView,
+      selfSimilarMeasureTask => _measureView,
       doubleDimerTask => _dimerView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
@@ -2283,6 +2306,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_sleView)) ||
             (module['id'] == 'fk_random_cluster' &&
                 addedPaths.contains(_fkView)) ||
+            (module['id'] == 'self_similar_measure' &&
+                addedPaths.contains(_measureView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
             (module['id'] == 'feedback_loop' &&
