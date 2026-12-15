@@ -280,6 +280,7 @@ void main() {
       selfSimilarMeasureTask,
       rotationLockFlingTask,
       poissonVoronoiCrossingTask,
+      uniformSpanningTreeTask,
       doubleDimerTask,
     ];
     final maintenanceTasks = [

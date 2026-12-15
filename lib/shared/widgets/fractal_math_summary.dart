@@ -201,6 +201,14 @@ class FractalMathSummary extends StatelessWidget {
         style: AppTypography.labelSmall,
       );
     }
+    if (module.id == 'uniform_spanning_tree') {
+      return Text(
+        AppLocalizations.of(context)!.treeDescription,
+        maxLines: compact ? 2 : null,
+        overflow: compact ? TextOverflow.ellipsis : null,
+        style: AppTypography.labelSmall,
+      );
+    }
     if (module.id == 'double_dimer') {
       return Text(
         AppLocalizations.of(context)!.dimerDescription,

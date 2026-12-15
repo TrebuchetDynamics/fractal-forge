@@ -3628,6 +3628,63 @@ class AppLocalizationsEs extends AppLocalizations {
       'Sección inicial 2D de C², no invariante. Oscuro: sin escape en N, no demuestra acotación. Las comparaciones flotantes no son pruebas.';
 
   @override
+  String get moduleUniformSpanningTree => 'Árbol de expansión uniforme';
+
+  @override
+  String get treeDescription =>
+      'Caminatas de Wilson con borrado de bucles en una cuadrícula finita. Los vértices del borde solo se conectan con vecinos dentro de la cuadrícula. Toca un vértice para ver su ruta a la raíz. Reinicia para avanzar paso a paso.';
+
+  @override
+  String get treeSide => 'Lado de la cuadrícula';
+
+  @override
+  String get treeRoot => 'Raíz';
+
+  @override
+  String get treeTopLeft => 'Superior izquierda';
+
+  @override
+  String get treeTopRight => 'Superior derecha';
+
+  @override
+  String get treeBottomLeft => 'Inferior izquierda';
+
+  @override
+  String get treeBottomRight => 'Inferior derecha';
+
+  @override
+  String get treeCenter => 'Centro';
+
+  @override
+  String get treeSeed => 'Semilla';
+
+  @override
+  String get treeBudget => 'Límite de la caminata (pasos)';
+
+  @override
+  String get treeReset => 'Reiniciar caminata';
+
+  @override
+  String get treeFinish => 'Completar caminata';
+
+  @override
+  String get treeStep => 'Avanzar';
+
+  @override
+  String treeStatus(int vertex, int root) {
+    return 'Vértice $vertex · Raíz $root';
+  }
+
+  @override
+  String treeWalking(int step) {
+    return 'Paso $step de la caminata';
+  }
+
+  @override
+  String get treeCapped =>
+      'Límite de pasos alcanzado. Aumenta el límite o cambia la semilla.';
+
+  @override
   String get moduleSleTrace => 'Traza de Schramm–Loewner (SLE)';
 
   @override

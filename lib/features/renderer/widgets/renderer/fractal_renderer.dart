@@ -39,6 +39,7 @@ import 'sle_trace_view.dart';
 import 'fk_random_cluster_view.dart';
 import 'self_similar_measure_view.dart';
 import 'poisson_voronoi_crossing_view.dart';
+import 'uniform_spanning_tree_view.dart';
 import 'double_dimer_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
@@ -479,6 +480,21 @@ class _FractalRendererState extends State<FractalRenderer>
         transparent: controller.transparentBackground,
         interactive: widget.gesturesEnabled,
       ));
+    }
+
+    if (module.id == 'uniform_spanning_tree') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      return UniformSpanningTreeView(
+        clearance: widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy),
+        params: controller.params,
+        view: controller.view,
+        boundaryKey: widget.boundaryKey,
+        transparent: controller.transparentBackground,
+        wrapCanvas: widget.gesturesEnabled
+            ? (child, select) => _wrapWithGestures(child, onTapUp: select)
+            : null,
+      );
     }
 
     if (module.id == 'double_dimer') {

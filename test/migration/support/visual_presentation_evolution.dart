@@ -1414,6 +1414,9 @@ const _measureView =
 const poissonVoronoiCrossingTask = 'POISSON-VORONOI-CROSSING-675';
 const _vorView =
     'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart';
+const uniformSpanningTreeTask = 'UNIFORM-SPANNING-TREE-676';
+const _treeView =
+    'lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart';
 const doubleDimerTask = 'DOUBLE-DIMER-677';
 const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
@@ -1481,6 +1484,25 @@ const _catalogAdditionPolicies = {
       'lib/core/modules/fractals/poisson_voronoi_crossing_model.dart',
       'lib/core/modules/fractals/poisson_voronoi_crossing_module.dart',
       _vorView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+
+  uniformSpanningTreeTask: {
+    'added_module_ids': ['uniform_spanning_tree'],
+    'added_paths': [
+      'lib/core/modules/fractals/uniform_spanning_tree_model.dart',
+      'lib/core/modules/fractals/uniform_spanning_tree_module.dart',
+      _treeView,
     ],
     'changed_paths': [
       'lib/core/modules/module_registry.dart',
@@ -2168,6 +2190,7 @@ void validateVisualStage(Map stage,
       fkRandomClusterTask => _fkView,
       selfSimilarMeasureTask => _measureView,
       poissonVoronoiCrossingTask => _vorView,
+      uniformSpanningTreeTask => _treeView,
       doubleDimerTask => _dimerView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
@@ -2375,6 +2398,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_measureView)) ||
             (module['id'] == 'poisson_voronoi_crossing' &&
                 addedPaths.contains(_vorView)) ||
+            (module['id'] == 'uniform_spanning_tree' &&
+                addedPaths.contains(_treeView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
             (module['id'] == 'feedback_loop' &&

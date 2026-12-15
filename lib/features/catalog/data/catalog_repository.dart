@@ -40,6 +40,7 @@ class CatalogRepository {
     'fk_random_cluster': 'Cellular automata and growth',
     'self_similar_measure': 'IFS and geometric constructions',
     'poisson_voronoi_crossing': 'Cellular automata and growth',
+    'uniform_spanning_tree': 'Cellular automata and growth',
     'double_dimer': 'Cellular automata and growth',
     'feedback_loop': 'Procedural and artistic systems',
     // Phoenix is a custom module with no catalog config.
