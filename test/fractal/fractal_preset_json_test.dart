@@ -4,10 +4,83 @@ import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/models/history/history_entry.dart';
+import 'package:flutter_fractals/core/models/saved_view.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';
 
 void main() {
+  for (final preset in [true, false]) {
+    test('${preset ? "preset" : "history"} normalizes before one snapshot', () {
+      Map<String, Object?> decode(Map<String, Object?> fields) {
+        final input = <String, Object?>{
+          'id': 'id',
+          'moduleId': 'mandelbrot',
+          'name': 'Saved',
+          ...fields,
+        };
+        return preset
+            ? FractalPreset.fromJson(input).toJson()
+            : HistoryEntry.fromJson(input).toJson();
+      }
+
+      if (preset) {
+        expect(() => decode({}), throwsA(isA<TypeError>()));
+      } else {
+        expect(decode({})['params'], isEmpty);
+      }
+      for (final bad in [
+        {'rotY': false},
+        {'panX': '0'},
+        {'zoom': []},
+      ]) {
+        expect(
+          () => decode({'params': {}, 'view': bad}),
+          throwsA(isA<TypeError>()),
+        );
+      }
+      expect(
+        () => decode({
+          'params': {},
+          'view': {'trajectory': true},
+        }),
+        throwsFormatException,
+      );
+
+      final discarded = _CountingKey();
+      final retained = _CountingKey();
+      final nested = <Object?, Object?>{retained: 2, 3: null};
+      final list = <Object?>[null, nested];
+      final input = {
+        null: 9,
+        'stale': null,
+        7: {discarded: 1},
+        '7': list,
+      };
+      // The adapter hands off the original child to the constructor.
+      expect(normalizeSavedParams(input)['7'], same(list));
+      final record = decode({
+        'params': input,
+        'view': {'panY': 2, 'deepX': '1e0'},
+      });
+      expect(
+        jsonEncode(record['view']),
+        '{"panX":0.0,"panY":2.0,"zoom":1.0,"rotX":0.0,"rotY":0.0,"rotZ":0.0}',
+      );
+      nested.clear();
+      list.clear();
+      final params = record['params']! as Map;
+      expect(jsonEncode(params), '{"7":[null,{"key":2,"3":null}]}');
+      final saved = params['7'] as List;
+      expect(params.clear, throwsUnsupportedError);
+      expect(saved.clear, throwsUnsupportedError);
+      expect((saved.last as Map).clear, throwsUnsupportedError);
+      expect(retained.reads, 1);
+      // The last normalized key wins before any nested values are copied.
+      expect(discarded.reads, 0);
+    });
+  }
+
   test('legacy preset loads and writes byte-for-byte', () {
     const legacy =
         '[{"id":"p1","moduleId":"mandelbrot","name":"Saved",'
@@ -275,4 +348,14 @@ void main() {
       expect(decoded[1].params['iterations'], 200);
     });
   });
+}
+
+class _CountingKey {
+  int reads = 0;
+
+  @override
+  String toString() {
+    reads++;
+    return 'key';
+  }
 }
