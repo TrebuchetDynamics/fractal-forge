@@ -279,6 +279,7 @@ void main() {
       fkRandomClusterTask,
       selfSimilarMeasureTask,
       rotationLockFlingTask,
+      poissonVoronoiCrossingTask,
       uniformSpanningTreeTask,
     ];
     final maintenanceTasks = [
