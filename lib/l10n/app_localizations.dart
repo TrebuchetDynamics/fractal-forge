@@ -6449,6 +6449,54 @@ abstract class AppLocalizations {
   /// **'{count} {count, plural, =1{cluster} other{clusters}}'**
   String fkCount(int count);
 
+  /// No description provided for @moduleSelfSimilarMeasure.
+  ///
+  /// In en, this message translates to:
+  /// **'Self-similar measure'**
+  String get moduleSelfSimilarMeasure;
+
+  /// No description provided for @measureDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare how weighted maps fᵢ(x) = rᵢx + tᵢ distribute mass. The bars show bounding intervals. The strip shows a finite histogram. The formula uses probabilities of distinct composed maps and gives an estimate, even when maps overlap.'**
+  String get measureDescription;
+
+  /// No description provided for @measureRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate {index} (÷12)'**
+  String measureRate(int index);
+
+  /// No description provided for @measureShift.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation {index} (÷12)'**
+  String measureShift(int index);
+
+  /// No description provided for @measureWeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Weight {index}'**
+  String measureWeight(int index);
+
+  /// No description provided for @measureDimension.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximate dimension · min(1, h/χ) ≈ {value}'**
+  String measureDimension(String value);
+
+  /// No description provided for @measureOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Coincident maps combined'**
+  String get measureOverlap;
+
+  /// No description provided for @measureRebuild.
+  ///
+  /// In en, this message translates to:
+  /// **'Rebuild'**
+  String get measureRebuild;
+
   /// No description provided for @moduleEpicycles.
   ///
   /// In en, this message translates to:
