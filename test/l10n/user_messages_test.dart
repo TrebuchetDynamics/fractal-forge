@@ -28,6 +28,7 @@ import 'package:flutter_fractals/features/onboarding/splash_screen.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/shaders/shader_error_policy.dart';
 import 'package:flutter_fractals/features/viewer/export/viewer_export_session.dart';
+import 'package:flutter_fractals/features/viewer/prime_norm_quaternion_slice.dart';
 import 'package:flutter_fractals/features/viewer/rendering/cpu_fallback_pane.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -358,6 +359,37 @@ void main() {
         await tester.binding.handlePopRoute();
       }
       await tester.pumpAndSettle();
+    });
+
+    testWidgets('$language: quaternion walk announces zero and one step', (
+      tester,
+    ) async {
+      await tester.pumpWidget(app(PrimeNormQuaternionSliceView(onBack: () {})));
+      await tester.pumpAndSettle();
+      Future<void> tap(String label) async {
+        final target = find.text(label);
+        await tester.ensureVisible(target);
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      expect(
+        find.textContaining(es ? 'Recorrido: 0 pasos ·' : 'Walk: 0 steps ·'),
+        findsOneWidget,
+      );
+      await tap(l10n.quaternionCoordinateList);
+      await tap('(-6, -5, -6, 0) · N=97');
+      await tap(l10n.quaternionStep);
+      final status = l10n.quaternionWalkState(
+        1,
+        3,
+        0,
+        l10n.quaternionBoundaryMayContinue,
+      );
+      expect(status, startsWith(es ? 'Recorrido: 1 paso ·' : 'Walk: 1 step ·'));
+      await tester.ensureVisible(find.text(status));
+      await tester.pumpAndSettle();
+      expect(find.bySemanticsLabel(status), findsOneWidget);
     });
 
     test('$language: progress, captions and nested plural forms', () {

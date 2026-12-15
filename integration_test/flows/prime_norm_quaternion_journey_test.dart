@@ -84,7 +84,7 @@ void main() {
     await tester.ensureVisible(find.text('Step'));
     await tester.tap(find.text('Step'));
     await tester.pump();
-    expect(find.textContaining('Walk: 1 steps'), findsOneWidget);
+    expect(find.textContaining('Walk: 1 step ·'), findsOneWidget);
 
     await tester.ensureVisible(find.text('3D view'));
     await tester.tap(find.text('3D view'));
