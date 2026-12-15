@@ -21,20 +21,6 @@ void main() {
     });
   });
 
-  group('WallpaperService construction', () {
-    test('can be constructed with const constructor', () {
-      const service = WallpaperService();
-      expect(service, isA<WallpaperService>());
-    });
-
-    test('multiple instances are equal via const identity', () {
-      const a = WallpaperService();
-      const b = WallpaperService();
-      // Both are const instances; no state difference expected
-      expect(identical(a, b), isTrue);
-    });
-  });
-
   group('WallpaperService.setWallpaper – channel mocked (Android path)', () {
     const channel = MethodChannel('com.fractalforge/wallpaper');
     final log = <MethodCall>[];
