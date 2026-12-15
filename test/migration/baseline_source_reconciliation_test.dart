@@ -37,6 +37,28 @@ void _seal(Map stage) {
 }
 
 void main() {
+  test('shared 2D frame writer binds existing sources only', () {
+    final stage = _visualStages.singleWhere((s) => s['task'] == 'FRAME-UNIFORMS-630');
+    expect(stage['semantic_deltas'], isEmpty);
+    expect(stage['compiled_artifacts'], isEmpty);
+    final maps = stage['binding_maps'] as Map;
+    expect(maps, hasLength(11));
+    final sites = maintenanceStages
+        .singleWhere((s) => s.task == 'FRAME-UNIFORMS-630')
+        .allowedPaths
+        .where((path) => path.startsWith('lib/'))
+        .toSet();
+    expect(sites, hasLength(19)); // The writer and its 18 callers.
+    for (final record in maps.values.cast<Map>()) {
+      final before = record['before'] as Map;
+      final after = record['after'] as Map;
+      expect(after.keys.toSet(), before.keys.toSet());
+      expect(after.keys.where((path) =>
+          (path as String).startsWith('lib/') && before[path] != after[path]),
+          unorderedEquals(sites));
+    }
+  });
+
   test(
       'baseline-only stage composes unchanged maps without widening task policy',
       () {
