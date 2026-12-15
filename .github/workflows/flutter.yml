@@ -173,7 +173,8 @@ jobs:
           Write-Host 'RUST_CORE=false: fractal_bridge.dll is absent'
 
   macos:
-    runs-on: macos-latest
+    # GitHub repeatedly abandoned jobs in the arm64 queue before checkout (#707).
+    runs-on: macos-26-intel
     timeout-minutes: 85
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
