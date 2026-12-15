@@ -222,6 +222,7 @@ void main() {
     Future<void> pumpDialog(
       WidgetTester tester, {
       double textScale = 1.0,
+      TextDirection direction = TextDirection.ltr,
       Size? size,
       int itemCount = 9,
       bool throwError = false,
@@ -246,7 +247,7 @@ void main() {
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context)
                 .copyWith(textScaler: TextScaler.linear(textScale)),
-            child: child!,
+            child: Directionality(textDirection: direction, child: child!),
           ),
           home: BatchExportDialog(
             boundaryKey: GlobalKey(),
@@ -492,6 +493,16 @@ void main() {
       expect(find.textContaining('Export failed'), findsOneWidget);
       expect(find.text('Preparing…'), findsNothing);
       expect(find.text('Done'), findsNothing);
+      await disposeAccessibilityTestWidget(tester);
+    });
+
+    testWidgets('RTL batch export isolates only the displayed paths',
+        (tester) async {
+      await pumpDialog(tester, direction: TextDirection.rtl,
+          size: const Size(360, 800), textScale: 2);
+      expect(find.text('Saved to: \u2066${dir.path}\u2069'), findsOneWidget);
+      expect(find.textContaining('\u2066${dir.path}/contact.png\u2069'),
+          findsOneWidget);
       await disposeAccessibilityTestWidget(tester);
     });
 

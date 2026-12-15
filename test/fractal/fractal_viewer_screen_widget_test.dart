@@ -3768,6 +3768,85 @@ void main() {
           reason: 'FAB column is unbounded and cannot scroll');
     });
 
+    testWidgets('RTL Edit hint clears the right rail and isolates its value',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(568, 320);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      controller.dispose();
+      controller = _SinglePowerEditController(registry)
+        ..selectModule(registry.byId('mandelbulb'), animate: false);
+      await tester.pumpWidget(await buildTestWidget(startAtCatalog: true));
+      tester.state<NavigatorState>(find.byType(Navigator)).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const Directionality(
+                textDirection: TextDirection.rtl,
+                child: FractalViewerScreen(restoreViewerSession: false),
+              ),
+            ),
+          );
+      await tester.pumpAndSettle();
+      await tapVisibleAction(tester, 'viewerControlsButton');
+      await tester.pump(const Duration(milliseconds: 160));
+      final hint = find.textContaining('Hold Edit for Controls');
+      final rail = find.byKey(const Key('viewerFabColumn'));
+      expect(tester.getRect(hint).right, lessThan(tester.getRect(rail).left));
+      await tester.pump(const Duration(milliseconds: 600));
+      expect(controller.isAnimatingParams, isFalse);
+      final power = (controller.params['power']! as num).toStringAsFixed(2);
+      expect(find.text('Power: \u2066$power\u2069'), findsOneWidget);
+    });
+
+    testWidgets('RTL viewer reserves the right rail and announces the new fractal',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(914, 411);
+      tester.view.viewPadding = const FakeViewPadding(left: 8, right: 44);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      addTearDown(tester.view.resetViewPadding);
+      registry.modules.removeWhere(
+          (module) => !{'mandelbrot', 'julia'}.contains(module.id));
+      await tester.pumpWidget(await buildTestWidget(
+          startAtCatalog: true, locale: const Locale('es')));
+      tester.state<NavigatorState>(find.byType(Navigator)).push(
+            MaterialPageRoute<void>(
+              builder: (_) => const Directionality(
+                textDirection: TextDirection.rtl,
+                child: FractalViewerScreen(restoreViewerSession: false),
+              ),
+            ),
+          );
+      await tester.pumpAndSettle();
+      final rail = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+      expect(rail.left, greaterThan(457));
+      final renderer =
+          tester.widget<FractalRenderer>(find.byType(FractalRenderer));
+      expect(914 - renderer.indicatorOffset!.dx, lessThan(rail.left));
+      expect(renderer.readoutClearance.left, 8);
+      expect(914 - renderer.readoutClearance.right,
+          lessThanOrEqualTo(rail.left));
+      final sent = <Map>[];
+      tester.binding.defaultBinaryMessenger.setMockDecodedMessageHandler(
+        SystemChannels.accessibility,
+        (event) async {
+          if (event is Map && event['type'] == 'announce') {
+            sent.add(event['data'] as Map);
+          }
+          return null;
+        },
+      );
+      await tapVisibleAction(tester, 'viewerRandomFractalFab');
+      await tester.pumpAndSettle();
+      expect(controller.module.id, 'julia');
+      final l10n =
+          AppLocalizations.of(tester.element(find.byType(FractalRenderer)))!;
+      expect(sent.single['message'],
+          l10n.announceFractalLoaded(controller.module.displayName(l10n)));
+      expect(sent.single['textDirection'], TextDirection.rtl.index);
+    });
+
     testWidgets('random fractal FAB switches module with palette',
         (tester) async {
       // Keep a known flat default in the registry. Mix must skip it, leaving
@@ -4138,6 +4217,43 @@ void main() {
           service.stop();
         });
       }
+    });
+
+    testWidgets('RTL quick save keeps the output dimensions in width-first order',
+        (tester) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final exports = _ScreenSizeExportService();
+      await tester.pumpWidget(await buildTestWidget(startAtCatalog: true));
+      tester.state<NavigatorState>(find.byType(Navigator)).push(
+            MaterialPageRoute<void>(
+              builder: (context) => MediaQuery(
+                data: MediaQuery.of(context)
+                    .copyWith(textScaler: const TextScaler.linear(2)),
+                child: Directionality(
+                  textDirection: TextDirection.rtl,
+                  child: FractalViewerScreen(exportService: exports),
+                ),
+              ),
+            ),
+          );
+      await tester.pumpAndSettle();
+      await tapVisibleAction(tester, 'viewerSaveShareButton');
+      await tester.pumpAndSettle();
+      final detail = find.textContaining('1080×1920');
+      final semantics = tester.getSemantics(detail).getSemanticsData();
+      // The notice merges the RTL title and its LTR technical detail.
+      expect(semantics.label, contains('1080×1920'));
+      expect(semantics.textDirection, TextDirection.rtl);
+      expect(tester.widget<Text>(detail).textDirection, TextDirection.ltr);
+      expect(find.byType(SnackBarAction).hitTestable(), findsOneWidget);
+      expect(exports.savedResult?.resolution, '1080×1920');
     });
 
     testWidgets('quick save exports one screen PNG and offers to share it',

@@ -7,6 +7,7 @@ import 'package:flutter_fractals/features/export/custom_export_dimensions.dart';
 import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/export/export_resolution_summary.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 import 'package:flutter_fractals/shared/widgets/sheet_section_label.dart';
@@ -152,7 +153,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         ? l10n.exportSaveLocationHint
         : path == null
             ? l10n.exportChooseFolderHint
-            : l10n.exportSaveFolderHint(path);
+            : l10n.exportSaveFolderHint(isolateLtr(context, path));
 
     return AppDraggableBottomSheet(
       initialChildSize: 0.82,
@@ -246,6 +247,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       children: [
         Text(
           planText,
+          textDirection: TextDirection.ltr,
           style: theme.textTheme.titleMedium?.copyWith(
             fontWeight: FontWeight.w700,
           ),
@@ -594,6 +596,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     required ValueChanged<int> onChanged,
   }) {
     return TextField(
+      textDirection: TextDirection.ltr,
       controller: controller,
       decoration: InputDecoration(
         labelText: label,
@@ -659,11 +662,12 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         padding: const EdgeInsets.symmetric(vertical: 8),
         child: Row(
           children: [
-            Text(
-              l10n.exportAdvancedOptions,
-              style: sheetSectionLabelStyle(theme),
+            Expanded(
+              child: Text(
+                l10n.exportAdvancedOptions,
+                style: sheetSectionLabelStyle(theme),
+              ),
             ),
-            const Spacer(),
             Icon(
               _showAdvanced ? Icons.expand_less : Icons.expand_more,
               color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
@@ -1036,6 +1040,7 @@ class _SummaryChip extends StatelessWidget {
           ),
           Text(
             value,
+            textDirection: TextDirection.ltr,
             style: theme.textTheme.bodySmall?.copyWith(
               fontWeight: FontWeight.w700,
             ),

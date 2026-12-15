@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/semantics.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
@@ -594,18 +595,22 @@ void main() {
       expect(notifyCount, 1);
     });
 
-    test('announce static method does not throw', () async {
-      // SemanticsService.announce is a no-op in the test environment;
-      // the only requirement is that the call does not throw.
+    testWidgets('announce static method does not throw', (tester) async {
+      await tester.pumpWidget(const Directionality(
+          textDirection: TextDirection.ltr, child: SizedBox()));
       expect(
-        () => AccessibilityService.announce('Test message'),
+        () => AccessibilityService.announce(
+            tester.element(find.byType(SizedBox)), 'Test message'),
         returnsNormally,
       );
     });
 
-    test('announce with assertive politeness does not throw', () {
+    testWidgets('announce with assertive politeness does not throw', (tester) async {
+      await tester.pumpWidget(const Directionality(
+          textDirection: TextDirection.rtl, child: SizedBox()));
       expect(
         () => AccessibilityService.announce(
+          tester.element(find.byType(SizedBox)),
           'Urgent message',
           politeness: Assertiveness.assertive,
         ),

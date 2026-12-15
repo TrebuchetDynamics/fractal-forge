@@ -95,7 +95,9 @@ class CompareRenderer extends StatelessWidget {
     );
 
     if (!sliderMode) {
+      // Match the wipe divider's physical A (left) and B (right) hit areas.
       return Row(
+        textDirection: TextDirection.ltr,
         children: [
           Expanded(child: paneA),
           Container(
