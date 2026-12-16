@@ -1,0 +1,4778 @@
+{
+  "@@locale": "ko",
+  "moduleMilnorBrieskorn": "Milnor — Brieskorn에서 착안한 궤도",
+  "milnorGpuOnly": "이 궤도는 셰이더로만 렌더링할 수 있습니다. CPU에서는 볼 수 없으며 대체 이미지도 표시되지 않습니다.",
+  "appTitle": "Fractal Forge",
+  "@appTitle": {
+    "description": "Invariant: Fractal Forge is the product name. Product name. Keep Fractal Forge unchanged."
+  },
+  "deepestZoom": "이 프랙탈의 최고 확대 배율",
+  "catalogOption3Fold": "3회전 대칭",
+  "catalogOption6Fold": "6회전 대칭",
+  "catalogOptionBilateral": "좌우 대칭",
+  "catalogOptionBlueYellowOpponent": "파랑·노랑 대립색",
+  "catalogOptionClassicBubbles": "기본 비눗방울",
+  "catalogOptionCrystalline": "결정 구조",
+  "catalogOptionCube": "정육면체",
+  "catalogOptionCubicVoids": "정육면체 빈 공간",
+  "catalogOptionCubicZZz": "3차 z(zz)",
+  "catalogOptionCubicZzZ": "3차 (zz)z",
+  "catalogOptionCustom": "사용자 지정",
+  "catalogOptionDensity": "밀도",
+  "catalogOptionHighContrastMono": "고대비 흑백",
+  "catalogOptionHorseshoe": "말발굽",
+  "catalogOptionHydrogenBlue": "수소의 푸른빛",
+  "catalogOptionLinear": "선형",
+  "catalogOptionMagmaCore": "마그마 중심부",
+  "catalogOptionNone": "없음",
+  "catalogOptionOctahedron": "정팔면체",
+  "catalogOptionOrganic": "유기적 형태",
+  "catalogOptionPearlDrift": "떠다니는 진주",
+  "catalogOptionQuadratic": "2차",
+  "catalogOptionQuadraticJulia": "2차 Julia",
+  "catalogOptionSinusoidal": "사인파",
+  "catalogOptionSpectral": "스펙트럼",
+  "catalogOptionSphere": "구",
+  "catalogOptionSpherical": "구형",
+  "catalogOptionSpiral": "나선",
+  "catalogOptionSwirl": "소용돌이",
+  "catalogOptionTetrahedral": "정사면체형",
+  "catalogOptionTorus": "원환면",
+  "catalogOptionViridisDepth": "Viridis 깊이",
+  "catalogOptionWarmCoolRelief": "난색·한색 부조",
+  "catalogParamAImag": "a (허수부)",
+  "catalogParamAReal": "a (실수부)",
+  "catalogParamAdvection": "이류",
+  "catalogParamAffineScale": "아핀 변환 배율",
+  "catalogParamAffineWeight": "아핀 변환 가중치",
+  "catalogParamAlpha": "알파",
+  "catalogParamAlphaWeight": "알파 가중치",
+  "catalogParamAngularRepeats": "각도별 반복 횟수",
+  "catalogParamArchesPerSpan": "경간당 아치 수",
+  "catalogParamAutomatonMode": "오토마톤 모드",
+  "catalogParamBImag": "b (허수부)",
+  "catalogParamBReal": "b (실수부)",
+  "catalogParamBarThickness": "막대 두께",
+  "catalogParamBaseFrequency": "기본 주파수",
+  "catalogParamBasinCount": "끌림 영역 수",
+  "@catalogParamBasinCount": {
+    "description": "Number of basins of attraction."
+  },
+  "catalogParamBetaWeight": "베타 가중치",
+  "catalogParamBirthMask": "탄생 마스크",
+  "@catalogParamBirthMask": {
+    "description": "Cellular automata bit mask for the neighbour counts that create a cell."
+  },
+  "catalogParamBranchAngle": "분기 각도",
+  "@catalogParamBranchAngle": {
+    "description": "Angle between recursive branches."
+  },
+  "catalogParamBranchDensity": "가지 밀도",
+  "catalogParamBranchPoint": "분기점",
+  "catalogParamBranchRatio": "분기 비율",
+  "catalogParamBranchScale": "가지 배율",
+  "catalogParamBranchSpread": "가지 퍼짐",
+  "catalogParamBulbPower": "구근 지수",
+  "catalogParamC2Imag": "C2 허수부",
+  "catalogParamC2Real": "C2 실수부",
+  "catalogParamCImag": "C 허수부",
+  "catalogParamCImagLabel": "C 허수부",
+  "catalogParamCReal": "C 실수부",
+  "catalogParamCRealLabel": "C 실수부",
+  "catalogParamCanopySpread": "나무갓 퍼짐",
+  "catalogParamCellJitter": "셀 위치 흔들림",
+  "catalogParamCellScale": "셀 배율",
+  "catalogParamCellsPerUnit": "단위당 셀 수",
+  "catalogParamChamberGrowth": "방의 성장률",
+  "catalogParamChildDivisor": "하위 요소의 제수",
+  "catalogParamChildRatio": "하위 요소 비율",
+  "catalogParamChildScale": "하위 요소 배율",
+  "catalogParamChirpPeriod": "처프 주기",
+  "catalogParamCircleRadius": "원 반지름",
+  "catalogParamCircles": "원 개수",
+  "catalogParamCoefficientDecay": "계수 감쇠",
+  "catalogParamColorCount": "색상 수",
+  "catalogParamColorMode": "색상 모드",
+  "catalogParamColorSpeed": "색상 변화 속도",
+  "catalogParamColourCycle": "색상 순환",
+  "catalogParamComplexity": "복잡도",
+  "catalogParamConformalWarp": "등각 변형",
+  "catalogParamConstant": "상수",
+  "catalogParamConstantImag": "상수 허수부",
+  "catalogParamConstantReal": "상수 실수부",
+  "catalogParamControlSeed": "제어 시드",
+  "catalogParamCoupling": "결합",
+  "catalogParamCriticalOrbitMode": "임계 궤도 모드",
+  "catalogParamCriticalPerturbation": "임계 섭동",
+  "catalogParamCriticalPointIm": "임계점 허수부",
+  "catalogParamCriticalPointRe": "임계점 실수부",
+  "catalogParamCurvature": "곡률",
+  "catalogParamCurveMode": "곡선 모드",
+  "catalogParamCutRadius": "절단 반지름",
+  "catalogParamDamping": "감쇠",
+  "catalogParamDeformMode": "변형 모드",
+  "catalogParamDegree": "차수",
+  "catalogParamDensityGain": "밀도 증폭",
+  "catalogParamDepth": "깊이",
+  "catalogParamDiffractionMode": "회절 모드",
+  "catalogParamDiffusionU": "U 확산",
+  "catalogParamDiffusionV": "V 확산",
+  "catalogParamDigitBase": "진법의 밑",
+  "catalogParamDiscSize": "원판 크기",
+  "catalogParamDiscView": "원판 보기",
+  "catalogParamDiskTilt": "원반 기울기",
+  "catalogParamDispersion": "분산",
+  "catalogParamDivergenceAngle": "발산각",
+  "catalogParamDomainWarp": "정의역 변형",
+  "catalogParamDrosteScale": "Droste 배율",
+  "catalogParamDualCoupling": "이중 결합",
+  "catalogParamEchoScale": "메아리 배율",
+  "catalogParamEdgeFraction": "변의 비율",
+  "catalogParamEdgeWeight": "변의 가중치",
+  "catalogParamEpsilon": "엡실론",
+  "catalogParamEquipotentialBands": "등전위 띠",
+  "catalogParamExponentBase": "지수함수의 밑",
+  "catalogParamExponentN1": "지수 n1",
+  "catalogParamExponentN2": "지수 n2",
+  "catalogParamFamilyMix": "계열 혼합",
+  "catalogParamFeedRate": "공급률",
+  "@catalogParamFeedRate": {
+    "description": "Rate at which the reaction-diffusion system receives fresh reactant."
+  },
+  "catalogParamFiberWinding": "섬유 감김",
+  "catalogParamFieldMode": "장 모드",
+  "catalogParamFiligree": "세공 무늬",
+  "catalogParamFlowStrength": "흐름 강도",
+  "catalogParamFoldAxis": "접기 축",
+  "catalogParamFoldLimit": "접기 한계",
+  "@catalogParamFoldLimit": {
+    "description": "Boundary at which the Mandelbox reflection applies."
+  },
+  "catalogParamFoldRotation": "접기 회전",
+  "catalogParamFoldScale": "접기 배율",
+  "catalogParamFolding": "접기",
+  "catalogParamFoldingVariant": "접기 유형",
+  "catalogParamFractalFormula": "프랙탈 수식",
+  "catalogParamFriction": "마찰",
+  "catalogParamGammaWeight": "감마 가중치",
+  "catalogParamGeneratorCount": "생성자 수",
+  "catalogParamGraphThickness": "그래프 두께",
+  "catalogParamGratingAperture": "격자 개구부",
+  "catalogParamGrowthCenter": "성장 중심",
+  "catalogParamGrowthSpeed": "성장 속도",
+  "catalogParamGrowthWidth": "성장 폭",
+  "catalogParamHamiltonianEnergy": "해밀토니안 에너지",
+  "catalogParamInnerScale": "내부 배율",
+  "catalogParamIntegrationStep": "적분 간격",
+  "catalogParamIntermittency": "간헐성",
+  "catalogParamInversionRadius": "반전 반지름",
+  "catalogParamInvolutionA": "대합 변환 a",
+  "catalogParamIterationScheme": "반복 방식",
+  "catalogParamJuliaCIm": "Julia c 허수부",
+  "catalogParamJuliaCImaginary": "Julia c 허수부",
+  "catalogParamJuliaCRe": "Julia c 실수부",
+  "catalogParamJuliaCReal": "Julia c 실수부",
+  "catalogParamJuliaImag": "Julia 허수부",
+  "catalogParamJuliaMode": "Julia 모드",
+  "catalogParamJuliaReal": "Julia 실수부",
+  "catalogParamJumpRatio": "도약 비율",
+  "catalogParamJumpiness": "도약 정도",
+  "catalogParamKeepProbability": "유지 확률",
+  "@catalogParamKeepProbability": {
+    "description": "Probability of retaining a subcell, from 0 to 1."
+  },
+  "catalogParamKernelRadius": "커널 반지름",
+  "catalogParamKeyframePhase": "키프레임 위상",
+  "catalogParamKillRate": "제거율",
+  "@catalogParamKillRate": {
+    "description": "Removal rate in the reaction-diffusion system."
+  },
+  "catalogParamKnotTurns": "매듭 감김 수",
+  "catalogParamLacunarity": "공극 분포도",
+  "@catalogParamLacunarity": {
+    "description": "A measure of the distribution of gaps in a fractal."
+  },
+  "catalogParamLambdaIm": "람다 허수부",
+  "catalogParamLambdaRe": "람다 실수부",
+  "catalogParamLatticeDensity": "격자 밀도",
+  "catalogParamLatticeMode": "격자 모드",
+  "catalogParamLatticeScale": "격자 배율",
+  "@catalogParamLatticeScale": {
+    "description": "Scale of a regular mathematical lattice."
+  },
+  "catalogParamLensMass": "렌즈 질량",
+  "catalogParamLineThickness": "선 두께",
+  "catalogParamLineWeight": "선 가중치",
+  "catalogParamLoxodromicTwist": "항정선 비틀림",
+  "catalogParamMapVariant": "사상 유형",
+  "catalogParamMinEscapeIterations": "탈출 판정 최소 반복 횟수",
+  "@catalogParamMinEscapeIterations": {
+    "description": "Minimum iteration count before escape can be reported."
+  },
+  "catalogParamMirrorFolds": "거울 접기 횟수",
+  "catalogParamMobiusP": "Möbius p",
+  "@catalogParamMobiusP": {
+    "description": "Invariant: Möbius p identifies a Möbius coefficient by surname and symbol."
+  },
+  "catalogParamMobiusQ": "Möbius q",
+  "@catalogParamMobiusQ": {
+    "description": "Invariant: Möbius q identifies a Möbius coefficient by surname and symbol."
+  },
+  "catalogParamMobiusR": "Möbius r",
+  "@catalogParamMobiusR": {
+    "description": "Invariant: Möbius r identifies a Möbius coefficient by surname and symbol."
+  },
+  "catalogParamMobiusS": "Möbius s",
+  "@catalogParamMobiusS": {
+    "description": "Invariant: Möbius s identifies a Möbius coefficient by surname and symbol."
+  },
+  "catalogParamMode": "모드",
+  "catalogParamModulus": "법",
+  "catalogParamModulusK": "법 k",
+  "catalogParamMomentumKickL": "운동량 충격 L",
+  "catalogParamMortality": "사망률",
+  "catalogParamMosaicMode": "모자이크 모드",
+  "catalogParamMotifIdentityFixed": "모티프 식별자(고정)",
+  "catalogParamMotionRate": "움직임 속도",
+  "catalogParamMultiplier": "배수",
+  "catalogParamNesting": "중첩",
+  "catalogParamNewtonDamping": "Newton 감쇠",
+  "catalogParamNodalSharpness": "마디 선명도",
+  "catalogParamNomeQ": "타원 노름 q",
+  "@catalogParamNomeQ": {
+    "description": "Elliptic nome. Leave the mathematical symbol q unchanged."
+  },
+  "catalogParamOffsetImag": "오프셋 허수부",
+  "catalogParamOffsetReal": "오프셋 실수부",
+  "catalogParamOrbitDwell": "궤도 체류 시간",
+  "catalogParamOrbitSeedIm": "궤도 초깃값 허수부",
+  "@catalogParamOrbitSeedIm": {
+    "description": "Imaginary component of the initial orbit value."
+  },
+  "catalogParamOrbitSeedRe": "궤도 초깃값 실수부",
+  "@catalogParamOrbitSeedRe": {
+    "description": "Real component of the initial orbit value."
+  },
+  "catalogParamOrbitalScale": "궤도 배율",
+  "catalogParamOrder": "차수",
+  "catalogParamOrderNu": "차수(nu)",
+  "catalogParamOuterNoise": "외부 잡음",
+  "catalogParamPackingScale": "채우기 배율",
+  "catalogParamPaletteShift": "팔레트 이동",
+  "catalogParamPathMode": "경로 모드",
+  "catalogParamPatternScale": "무늬 배율",
+  "catalogParamPearlRadius": "진주 반지름",
+  "catalogParamPetalCount": "꽃잎 수",
+  "catalogParamPhase": "위상",
+  "catalogParamPhoenixCImaginary": "Phoenix c 허수부",
+  "catalogParamPhoenixCReal": "Phoenix c 실수부",
+  "catalogParamPhoenixDegree": "Phoenix 차수",
+  "catalogParamPhoenixFeedback": "Phoenix 피드백",
+  "catalogParamPlaneAngleA": "평면 각도 A",
+  "catalogParamPlaneAngleB": "평면 각도 B",
+  "catalogParamPlantDiffusion": "식생 확산",
+  "catalogParamPoints": "점 개수",
+  "catalogParamPolygonSides": "다각형 변의 수",
+  "catalogParamPolygonSidesP": "다각형 변의 수 p",
+  "catalogParamPolygonSpread": "다각형 퍼짐",
+  "catalogParamPolygonsPerVertexQ": "꼭짓점당 다각형 수 q",
+  "catalogParamPolylogOrder": "다중로그 차수",
+  "catalogParamPolynomial": "다항식",
+  "catalogParamPolynomialDegree": "다항식 차수",
+  "catalogParamPolynomialOrder": "다항식 차수",
+  "catalogParamPositionKickK": "위치 충격 K",
+  "catalogParamPowerD": "지수(d)",
+  "catalogParamPowerM": "지수 m",
+  "catalogParamPowerN": "지수 n",
+  "catalogParamPredation": "포식",
+  "catalogParamPredatorDeath": "포식자 사망",
+  "catalogParamPredatorDiffusion": "포식자 확산",
+  "catalogParamPresetScale": "프리셋 배율",
+  "catalogParamPreyDiffusion": "피식자 확산",
+  "catalogParamPreyGrowth": "피식자 증가",
+  "catalogParamPrimeP": "소수 p",
+  "catalogParamQDeformation": "q 변형",
+  "catalogParamQuasiFuchsianBend": "준 Fuchs 군 굽힘",
+  "catalogParamQuasiperiodicForcing": "준주기 외력",
+  "catalogParamRadialRepeats": "방사형 반복 횟수",
+  "catalogParamRadialSymmetry": "방사 대칭",
+  "catalogParamRadiusRatio": "반지름 비율",
+  "catalogParamRainfall": "강수량",
+  "catalogParamRandomSeed": "난수 시드",
+  "catalogParamRayDensity": "광선 밀도",
+  "catalogParamRaySteps": "광선 진행 단계 수",
+  "@catalogParamRaySteps": {
+    "description": "Maximum number of ray marching steps."
+  },
+  "catalogParamRecursiveDetail": "재귀 세부 수준",
+  "catalogParamRefractoryPeriod": "불응기",
+  "@catalogParamRefractoryPeriod": {
+    "description": "Duration of the inactive phase of a cell after excitation."
+  },
+  "catalogParamRelaxation": "완화",
+  "catalogParamResonanceMode": "공명 모드",
+  "catalogParamRiddleScale": "수수께끼 배율",
+  "catalogParamRidgeMix": "능선 혼합",
+  "catalogParamRingCount": "고리 수",
+  "catalogParamRingRadius": "고리 반지름",
+  "catalogParamRingsPerRing": "고리당 하위 고리 수",
+  "catalogParamRotationPhase": "회전 위상",
+  "catalogParamRotationRate": "회전 속도",
+  "catalogParamRotationTurns": "회전(바퀴)",
+  "@catalogParamRotationTurns": {
+    "description": "Rotation measured in complete revolutions, not degrees."
+  },
+  "catalogParamRoughness": "거칠기",
+  "catalogParamRule": "규칙",
+  "catalogParamSampleRadius": "표본 반지름",
+  "catalogParamSamples": "표본 수",
+  "catalogParamScale": "배율",
+  "catalogParamSectionRoll": "단면 회전",
+  "catalogParamSeed": "시드",
+  "catalogParamSeedImaginary": "시드 허수부",
+  "catalogParamSeedReal": "시드 실수부",
+  "catalogParamSeedSize": "시드 크기",
+  "catalogParamSeeds": "시드 수",
+  "catalogParamSeriesTerms": "급수 항 수",
+  "catalogParamSeriesWeight": "급수 가중치",
+  "catalogParamSettleSteps": "안정화 단계 수",
+  "catalogParamShading": "음영",
+  "catalogParamShape": "모양",
+  "catalogParamShapeScale": "모양 배율",
+  "catalogParamSharpness": "선명도",
+  "catalogParamSides": "변의 수",
+  "catalogParamSpeedFactor": "속도 배수",
+  "catalogParamSphereRadius": "구 반지름",
+  "catalogParamSpin": "자전",
+  "catalogParamSpiralArmsA": "나선팔 A",
+  "catalogParamSpiralArmsB": "나선팔 B",
+  "catalogParamStarPoints": "별의 꼭짓점 수",
+  "catalogParamStates": "상태 수",
+  "catalogParamStopChance": "정지 확률",
+  "catalogParamSturmianSlope": "Sturm 수열 기울기",
+  "catalogParamSubstitutionSequence": "치환 수열",
+  "catalogParamSurvivalMask": "생존 마스크",
+  "@catalogParamSurvivalMask": {
+    "description": "Cellular automata bit mask for the neighbour counts that keep a cell alive."
+  },
+  "catalogParamSymmetry": "대칭",
+  "catalogParamSymmetryM": "대칭 m",
+  "catalogParamSymmetryOrder": "대칭 차수",
+  "catalogParamSystemVariant": "시스템 유형",
+  "catalogParamTermAAmplitude": "A항 진폭",
+  "catalogParamTermAPower": "A항 지수",
+  "catalogParamTermDAmplitude": "D항 진폭",
+  "catalogParamTermDPower": "D항 지수",
+  "catalogParamTermGAmplitude": "G항 진폭",
+  "catalogParamTermGPower": "G항 지수",
+  "catalogParamThetaFamily": "세타 함수 계열",
+  "catalogParamThreshold": "임곗값",
+  "catalogParamThueMorseRows": "Thue-Morse 행 수",
+  "catalogParamTileMotif": "타일 무늬",
+  "catalogParamTilePhase": "타일 위상",
+  "catalogParamTileScale": "타일 배율",
+  "catalogParamTileShape": "타일 모양",
+  "catalogParamTilesAroundVertex": "꼭짓점 주위 타일 수",
+  "catalogParamTilt": "기울기",
+  "catalogParamTipScale": "끝부분 배율",
+  "catalogParamTongueMode": "혀 모양 모드",
+  "catalogParamTraceImag": "대각합 허수부",
+  "catalogParamTraceReal": "대각합 실수부",
+  "catalogParamTrackedRoot": "추적할 근",
+  "catalogParamTrapImag": "트랩(허수부)",
+  "catalogParamTrapMode": "트랩 모드",
+  "catalogParamTrapReal": "트랩(실수부)",
+  "catalogParamTurnsPerTurn": "한 바퀴당 회전 수",
+  "catalogParamTwist": "비틀림",
+  "catalogParamVariant": "유형",
+  "catalogParamVariant0Pascal1Ulam": "유형(0 Pascal, 1 Ulam)",
+  "catalogParamVariation": "변형",
+  "catalogParamVertices": "꼭짓점 수",
+  "catalogParamViewMode": "보기 모드",
+  "catalogParamVolumeSteps": "볼륨 단계 수",
+  "catalogParamWalkerJitter": "보행자 흔들림",
+  "catalogParamWarpStrength": "변형 강도",
+  "catalogParamWaterDiffusion": "물 확산",
+  "catalogParamWindowAngle": "창 각도",
+  "catalogParamWireScale": "철사 배율",
+  "catalogParamWireWidth": "철사 굵기",
+  "catalogParamYScale": "y 배율",
+  "catalogPreset3DFractalRelief": "3D 프랙탈 부조",
+  "catalogPresetAngryRelief": "분노의 부조",
+  "catalogPresetArmada": "대함대",
+  "catalogPresetAshFlame": "재와 불꽃",
+  "catalogPresetAsymmetricN5M2": "비대칭(n=5,m=2)",
+  "catalogPresetAuroraBorealis": "북극광",
+  "catalogPresetAxis": "축",
+  "catalogPresetBarnsleyJ1Relief": "Barnsley J1 부조",
+  "catalogPresetBarnsleyJ2Relief": "Barnsley J2 부조",
+  "catalogPresetBarnsleyJ3Relief": "Barnsley J3 부조",
+  "catalogPresetBasReliefDawn": "얕은 부조: 새벽",
+  "catalogPresetBasReliefDusk": "얕은 부조: 황혼",
+  "catalogPresetBasReliefForge": "얕은 부조: 대장간",
+  "catalogPresetBasReliefHull": "얕은 부조: 선체",
+  "catalogPresetBasReliefIron": "얕은 부조: 철",
+  "catalogPresetBasReliefJade": "얕은 부조: 비취",
+  "catalogPresetBasReliefKnot": "얕은 부조: 매듭",
+  "catalogPresetBasReliefMoonlit": "얕은 부조: 달빛",
+  "catalogPresetBasReliefPlains": "얕은 부조: 평원",
+  "catalogPresetBasReliefQuad": "얕은 부조: 사중주",
+  "catalogPresetBasReliefQuint": "얕은 부조: 오중주",
+  "catalogPresetBasReliefSeahorse": "얕은 부조: 해마",
+  "catalogPresetBasReliefStampede": "얕은 부조: 질주",
+  "catalogPresetBasReliefStorm": "얕은 부조: 폭풍",
+  "catalogPresetBasReliefSunrise": "얕은 부조: 일출",
+  "catalogPresetBasReliefTrine": "얕은 부조: 삼각 구도",
+  "catalogPresetBicomplexRelief": "이중복소수 부조",
+  "catalogPresetBiomorphRelief": "생물 형상 부조",
+  "catalogPresetBlaschkeRelief": "Blaschke 부조",
+  "catalogPresetBoundaryGlow": "빛나는 경계",
+  "catalogPresetBoundedSphere": "유계 구",
+  "catalogPresetBranching": "가지치기",
+  "catalogPresetBreathingForm": "숨 쉬는 형상",
+  "catalogPresetBulbilCluster": "주아 군집",
+  "catalogPresetBulletShotRelief": "탄흔 부조",
+  "catalogPresetBurningShipD100": "Burning Ship d=10.0",
+  "@catalogPresetBurningShipD100": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD110": "Burning Ship d=11.0",
+  "@catalogPresetBurningShipD110": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD120": "Burning Ship d=12.0",
+  "@catalogPresetBurningShipD120": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD15": "Burning Ship d=1.5",
+  "@catalogPresetBurningShipD15": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD25": "Burning Ship d=2.5",
+  "@catalogPresetBurningShipD25": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD30": "Burning Ship d=3.0",
+  "@catalogPresetBurningShipD30": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD40": "Burning Ship d=4.0",
+  "@catalogPresetBurningShipD40": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD50": "Burning Ship d=5.0",
+  "@catalogPresetBurningShipD50": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD60": "Burning Ship d=6.0",
+  "@catalogPresetBurningShipD60": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD70": "Burning Ship d=7.0",
+  "@catalogPresetBurningShipD70": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD80": "Burning Ship d=8.0",
+  "@catalogPresetBurningShipD80": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetBurningShipD90": "Burning Ship d=9.0",
+  "@catalogPresetBurningShipD90": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogPresetCactusRelief": "선인장 부조",
+  "catalogPresetCantorCircles": "Cantor 원",
+  "catalogPresetCarRoadRelief": "자동차 도로 부조",
+  "catalogPresetCathedral": "대성당",
+  "catalogPresetChebyshevRelief": "Chebyshev 부조",
+  "catalogPresetClassicBulb": "기본 구근",
+  "catalogPresetClassicM3": "기본형 m=3",
+  "catalogPresetCleanY20": "선명한 Y20",
+  "catalogPresetCloseUp": "근접 보기",
+  "catalogPresetCollatzRelief": "Collatz 부조",
+  "catalogPresetCompactWirebox": "작은 철사 상자",
+  "catalogPresetContusedFieldsRelief": "멍든 들판 부조",
+  "catalogPresetCoralReef": "산호초",
+  "catalogPresetCoshRelief": "쌍곡코사인 부조",
+  "catalogPresetCosineRelief": "코사인 부조",
+  "catalogPresetCosmicRebirth": "우주의 재탄생",
+  "catalogPresetCosmicWeb": "우주 그물",
+  "catalogPresetCowlickRelief": "곱슬머리 부조",
+  "catalogPresetCrazybrotRelief": "Crazybrot 부조",
+  "catalogPresetCrossBasins": "십자형 끌림 영역",
+  "catalogPresetCrystal": "결정",
+  "catalogPresetCrystalCathedral": "수정 대성당",
+  "catalogPresetCrystalPyramid": "수정 피라미드",
+  "catalogPresetCubicBasins": "3차 끌림 영역",
+  "catalogPresetCurvatureBands": "곡률 띠",
+  "catalogPresetCurvatureRelief": "곡률 부조",
+  "catalogPresetCymbalLace": "심벌즈 레이스",
+  "catalogPresetDamagedDoubleBrotRelief": "손상된 DoubleBrot 부조",
+  "catalogPresetDecagonalBoundary": "십각형 경계",
+  "catalogPresetDeepOcean": "깊은 바다",
+  "catalogPresetDeepSeaWreck": "심해의 난파선",
+  "catalogPresetDeepSlice": "깊은 단면",
+  "catalogPresetDeepSpiral": "깊은 나선",
+  "catalogPresetDeepTrap": "깊은 트랩",
+  "catalogPresetDendrite": "수지상 결정",
+  "catalogPresetDendriteGrowth": "수지상 성장",
+  "catalogPresetDenseStripe": "촘촘한 줄무늬",
+  "catalogPresetDouadyRabbit": "Douady 토끼",
+  "catalogPresetDragonGlow": "용의 광채",
+  "catalogPresetDragonRelief": "용 부조",
+  "catalogPresetDragonSBreath": "용의 숨결",
+  "catalogPresetDrillRelief": "드릴 부조",
+  "catalogPresetDruidRelief": "드루이드 부조",
+  "catalogPresetDuckyRelief": "오리 부조",
+  "catalogPresetEatenRelief": "갉아 먹힌 부조",
+  "catalogPresetElectricStorm": "뇌우",
+  "catalogPresetElephantValley": "코끼리 계곡",
+  "catalogPresetEmberGlow": "불씨의 빛",
+  "catalogPresetEmberKnot": "불씨 매듭",
+  "catalogPresetEmberVault": "불씨의 둥근 천장",
+  "catalogPresetEmbossedJulia": "양각 Julia",
+  "catalogPresetEmbossedPhoenix": "양각 Phoenix",
+  "catalogPresetEmission": "방출",
+  "catalogPresetExactOverlap": "정확한 겹침",
+  "@catalogPresetExactOverlap": {
+    "description": "Preset where two different compositions of the self-similar maps coincide exactly."
+  },
+  "catalogPresetExponentialRelief": "지수함수 부조",
+  "catalogPresetFatouRelief": "Fatou 부조",
+  "catalogPresetFeatherRelief": "깃털 부조",
+  "catalogPresetFeatheredWings": "깃털 날개",
+  "catalogPresetFilamentJuliaRelief": "실 모양 Julia 부조",
+  "catalogPresetFilamentRelief": "실 가닥 부조",
+  "catalogPresetFilamentStorm": "실 가닥 폭풍",
+  "catalogPresetFineDetail": "섬세한 무늬",
+  "catalogPresetFirePentagon": "불의 오각형",
+  "catalogPresetFirebird": "불새",
+  "catalogPresetFishRelief": "물고기 부조",
+  "catalogPresetFlameRelief": "불꽃 부조",
+  "catalogPresetFoldRelief": "접힌 부조",
+  "catalogPresetFoldedSpace": "접힌 공간",
+  "catalogPresetFullSet": "전체 집합",
+  "catalogPresetGhostShip": "유령선",
+  "catalogPresetGlynnRelief": "Glynn 부조",
+  "catalogPresetGoldenBubbles": "황금 비눗방울",
+  "catalogPresetGoldenOrnaments": "황금 장식",
+  "catalogPresetHalfPowerRelief": "1/2제곱 부조",
+  "catalogPresetHerdRelief": "무리 부조",
+  "catalogPresetHornRelief": "뿔 부조",
+  "catalogPresetHorseshoeKaleidoscope": "말발굽 만화경",
+  "catalogPresetIceCrystal": "얼음 결정",
+  "catalogPresetIceLantern": "얼음 등불",
+  "catalogPresetInfernoBox": "화염 상자",
+  "catalogPresetInfernoCore": "화염의 핵",
+  "catalogPresetInverseMandelbrotRelief": "역 Mandelbrot 부조",
+  "catalogPresetJuliaFilaments": "Julia 실 가닥",
+  "catalogPresetLaceRosette": "레이스 꽃무늬",
+  "catalogPresetLambdaRelief": "람다 부조",
+  "catalogPresetLambertWRelief": "Lambert W 부조",
+  "catalogPresetLatticeCrown": "격자 왕관",
+  "catalogPresetLichenPattern": "지의류 무늬",
+  "catalogPresetLightningRelief": "번개 부조",
+  "catalogPresetLightningStrike": "벼락",
+  "catalogPresetLightningTree": "번개 나무",
+  "catalogPresetMagnetIIRelief": "Magnet II 부조",
+  "catalogPresetMagnetRelief": "Magnet 부조",
+  "catalogPresetMandalaFence": "만다라 울타리",
+  "catalogPresetManowarRelief": "Manowar 부조",
+  "catalogPresetMastRigging": "돛대와 삭구",
+  "catalogPresetMembraneGlow": "빛나는 막",
+  "catalogPresetMidnightPhoenix": "한밤의 Phoenix",
+  "catalogPresetMiniMandelbrot": "작은 Mandelbrot",
+  "catalogPresetMirrorRelief": "거울 부조",
+  "catalogPresetNecklaceRelief": "목걸이 부조",
+  "catalogPresetNecklaceRing": "목걸이 고리",
+  "catalogPresetNeonVoyage": "네온 항해",
+  "catalogPresetNovaClassic": "기본 Nova",
+  "catalogPresetNovaSpiral": "Nova 나선",
+  "catalogPresetOcticBoundary": "8차 경계",
+  "catalogPresetOcticCrown": "8차 왕관",
+  "catalogPresetOpeningRosette": "피어나는 꽃무늬",
+  "catalogPresetOrganicFlow": "유기적인 흐름",
+  "catalogPresetOverRelaxed": "과완화",
+  "catalogPresetPearlNecklace": "진주 목걸이",
+  "catalogPresetPentagonalBasins": "오각형 끌림 영역",
+  "catalogPresetPlane2070": "평면 20/70",
+  "catalogPresetPlane35115": "평면 35/115",
+  "catalogPresetPlane7020": "평면 70/20",
+  "catalogPresetPlasmaSheet": "플라스마 막",
+  "catalogPresetPlateFigure": "진동판 무늬",
+  "catalogPresetPowerSumRelief": "거듭제곱합 부조",
+  "catalogPresetPrairieThunder": "대초원의 천둥",
+  "catalogPresetPrisonRelief": "감옥 부조",
+  "catalogPresetQuadSymmetry": "4중 대칭",
+  "catalogPresetQuadraticBody": "2차 입체",
+  "catalogPresetQuantumJellyfish": "양자 해파리",
+  "catalogPresetQuarticAttraction": "4차 끌림",
+  "catalogPresetQuarticRings": "4차 고리",
+  "catalogPresetQuaternionRelief": "사원수 부조",
+  "catalogPresetRationalMapRelief": "유리 사상 부조",
+  "catalogPresetRationalRelief": "유리함수 부조",
+  "catalogPresetRauzyWindow": "Rauzy 창",
+  "catalogPresetRelaxed": "완화형",
+  "catalogPresetRelaxedQuartic": "완화된 4차식",
+  "catalogPresetRelief": "℘ 부조",
+  "catalogPresetReliefGlow": "빛나는 부조",
+  "catalogPresetRising": "상승",
+  "catalogPresetRookMod2": "Rook mod 2",
+  "@catalogPresetRookMod2": {
+    "description": "Invariant: Keep the sequence name Rook mod 2 and any modular notation."
+  },
+  "catalogPresetSapphireQuatrefoil": "사파이어 네잎무늬",
+  "catalogPresetSeahorseValley": "해마 계곡",
+  "catalogPresetSharkFinRelief": "상어 지느러미 부조",
+  "catalogPresetSiegelDisk": "Siegel 원판",
+  "catalogPresetSimonbrotRelief": "Simonbrot 부조",
+  "catalogPresetSinZ2Relief": "sin(z²) 부조",
+  "catalogPresetSineMandelbrotRelief": "사인 Mandelbrot 부조",
+  "catalogPresetSineRelief": "사인 부조",
+  "catalogPresetSingularityRelief": "특이점 부조",
+  "catalogPresetSinhRelief": "쌍곡사인 부조",
+  "catalogPresetSolarFlare": "태양 폭발",
+  "catalogPresetSpaceFractalRelief": "공간 프랙탈 부조",
+  "catalogPresetSpiderRelief": "거미 부조",
+  "catalogPresetSpikyVariant": "뾰족한 변형",
+  "catalogPresetSpiralArms": "나선팔",
+  "catalogPresetSpiralGalaxy": "나선 은하",
+  "catalogPresetSpiralWeb": "나선 그물",
+  "catalogPresetSplitComplexRelief": "분할복소수 부조",
+  "catalogPresetSquareLattice": "정사각 격자",
+  "catalogPresetSquaresMod2": "제곱수 mod 2",
+  "catalogPresetStoneFold": "접힌 돌",
+  "catalogPresetStripeRelief": "줄무늬 부조",
+  "catalogPresetSwirlTriad": "세 소용돌이",
+  "catalogPresetSymmetric": "대칭",
+  "catalogPresetSymmetricN3M3": "대칭(n=3,m=3)",
+  "catalogPresetTIARelief": "TIA 부조",
+  "catalogPresetTalisRelief": "Talis 부조",
+  "catalogPresetTangentRelief": "탄젠트 부조",
+  "catalogPresetTanhRelief": "쌍곡탄젠트 부조",
+  "catalogPresetTessarineRelief": "테사린 부조",
+  "catalogPresetTetrationRelief": "거듭제곱탑 부조",
+  "catalogPresetTheVessel": "선박",
+  "catalogPresetThreeBasins": "세 끌림 영역",
+  "catalogPresetThreeRoots": "세 근",
+  "catalogPresetToroidalFold": "원환형 접기",
+  "catalogPresetTrefoilBasins": "세잎매듭 끌림 영역",
+  "catalogPresetTripleHorn": "세 뿔",
+  "catalogPresetTwinHourglass": "쌍둥이 모래시계",
+  "catalogPresetTwoAndHalfRelief": "2.5차 부조",
+  "catalogPresetUndefinedRelief": "미정의 부조",
+  "catalogPresetVaseRelief": "꽃병 부조",
+  "catalogPresetVeil": "베일",
+  "catalogPresetVioletCathedral": "보랏빛 대성당",
+  "catalogPresetVioletShell": "보랏빛 껍질",
+  "catalogPresetVirialRelief": "비리얼 부조",
+  "catalogPresetVolcanicAsh": "화산재",
+  "catalogPresetWeierstrassRelief": "Weierstrass 부조",
+  "catalogPresetWhiteCore": "하얀 핵",
+  "catalogPresetWovenShell": "엮은 껍질",
+  "catalogPresetZetaRelief": "제타 부조",
+  "catalogPresetZirconZityRelief": "Zircon Zity 부조",
+  "catalogTitle34LifeB34S34": "3/4 생명 게임 B34/S34",
+  "@catalogTitle34LifeB34S34": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitle3DApollonianSpherePacking": "3D Apollonius 구 채우기",
+  "catalogTitleAbelianSandpile": "아벨 모래더미",
+  "catalogTitleAirplaneJulia": "비행기 Julia",
+  "catalogTitleAizawaAttractor": "Aizawa 끌개",
+  "catalogTitleAlternatedIteration": "교대 반복",
+  "catalogTitleAmazingBox": "놀라운 상자",
+  "catalogTitleAmmannBeenkerTiling": "Ammann-Beenker 타일링",
+  "catalogTitleAnnealB4678S35678": "풀림 B4678/S35678",
+  "@catalogTitleAnnealB4678S35678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleAntiBuddhabrot": "역 Buddhabrot",
+  "catalogTitleApollonianGasket": "Apollonius 개스킷",
+  "catalogTitleArneodoAttractor": "Arneodo 끌개",
+  "catalogTitleArnoldSCatMap": "Arnold의 고양이 사상",
+  "catalogTitleArnoldTonguesCircleMap": "Arnold의 혀 / 원 사상",
+  "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy 프랙탈",
+  "catalogTitleAstralSigilLoom": "별의 인장을 짜는 베틀",
+  "catalogTitleAstroidFractal": "별모양선 프랙탈",
+  "catalogTitleBakerWanderingDomainMap": "Baker 사상 / 방랑 영역 사상",
+  "catalogTitleBarnsleyFern": "Barnsley 양치식물",
+  "catalogTitleBasilicaJulia": "바실리카 Julia",
+  "catalogTitleBasinEntropyUncertaintyMap": "끌림 영역 엔트로피 / 불확실성 지도",
+  "catalogTitleBedfordMcMullenCarpet": "Bedford-McMullen 카펫",
+  "catalogTitleBenesiFractal": "Benesi 프랙탈",
+  "catalogTitleBesselZeroField": "Bessel 영점장",
+  "catalogTitleBicomplexMandelbrot": "이중복소수 Mandelbrot",
+  "catalogTitleBifurcationDiagramExplorer": "분기 도표 탐색기",
+  "catalogTitleBiomorph": "생물 형상",
+  "catalogTitleBlaschkeProduct": "Blaschke 곱",
+  "catalogTitleBogdanovMap": "Bogdanov 사상",
+  "catalogTitleBoualiAttractor": "Bouali 끌개",
+  "catalogTitleBranchSelectedPowerZ05C": "분기를 선택한 거듭제곱 z^0.5 + c",
+  "catalogTitleBranchSelectedPowerZ125C": "분기를 선택한 거듭제곱 z^1.25 + c",
+  "catalogTitleBranchSelectedPowerZ27C": "분기를 선택한 거듭제곱 z^2.7 + c",
+  "catalogTitleBranchSelectedPowerZ35C": "분기를 선택한 거듭제곱 z^3.5 + c",
+  "catalogTitleBranchSelectedPowerZ45C": "분기를 선택한 거듭제곱 z^4.5 + c",
+  "catalogTitleBranchSelectedPowerZ55C": "분기를 선택한 거듭제곱 z^5.5 + c",
+  "catalogTitleBranchSelectedPowerZ65C": "분기를 선택한 거듭제곱 z^6.5 + c",
+  "catalogTitleBranchSelectedPowerZ75C": "분기를 선택한 거듭제곱 z^7.5 + c",
+  "catalogTitleBranchSelectedPowerZ85C": "분기를 선택한 거듭제곱 z^8.5 + c",
+  "catalogTitleBranchingTree3D": "3D 가지 뻗는 나무",
+  "catalogTitleBrianSBrain": "Brian의 뇌",
+  "catalogTitleBroccoliJulia": "브로콜리 Julia",
+  "catalogTitleBuddhabrotApprox": "Buddhabrot(근사)",
+  "catalogTitleBuddhabrotFull": "전체 Buddhabrot",
+  "catalogTitleBuffaloCubic": "3차 Buffalo",
+  "catalogTitleBuffaloCubicJulia": "3차 Buffalo Julia",
+  "catalogTitleBuffaloPower7": "7제곱 Buffalo",
+  "catalogTitleBugsB3567S15678": "벌레 B3567/S15678",
+  "@catalogTitleBugsB3567S15678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleBulbils": "주아",
+  "catalogTitleBulletShot": "탄흔",
+  "catalogTitleBurkeShawAttractor": "Burke-Shaw 끌개",
+  "catalogTitleBurningShip4": "Burning Ship ⁴",
+  "@catalogTitleBurningShip4": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShip4Julia": "Burning Ship⁴ Julia",
+  "@catalogTitleBurningShip4Julia": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShip5": "Burning Ship ⁵",
+  "@catalogTitleBurningShip5": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShip5Julia": "Burning Ship⁵ Julia",
+  "@catalogTitleBurningShip5Julia": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShip6": "Burning Ship⁶",
+  "@catalogTitleBurningShip6": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShip6Julia": "Burning Ship⁶ Julia",
+  "@catalogTitleBurningShip6Julia": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipCubicJulia": "3차 Burning Ship Julia",
+  "catalogTitleBurningShipD10": "Burning Ship d=10",
+  "@catalogTitleBurningShipD10": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipD11": "Burning Ship d=11",
+  "@catalogTitleBurningShipD11": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipD12": "Burning Ship d=12",
+  "@catalogTitleBurningShipD12": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipD7": "Burning Ship d=7",
+  "@catalogTitleBurningShipD7": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipD8": "Burning Ship d=8",
+  "@catalogTitleBurningShipD8": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipD9": "Burning Ship d=9",
+  "@catalogTitleBurningShipD9": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipJulia": "Burning Ship Julia",
+  "@catalogTitleBurningShipJulia": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipLogPolarTessellation": "Burning Ship 로그 극좌표 타일링",
+  "catalogTitleBurningShipPower7": "7제곱 Burning Ship",
+  "catalogTitleBurningShipPower7Julia": "7제곱 Burning Ship Julia",
+  "catalogTitleBurningShipZ15": "Burning Ship z^1.5",
+  "@catalogTitleBurningShipZ15": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleBurningShipZ25": "Burning Ship z^2.5",
+  "@catalogTitleBurningShipZ25": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "catalogTitleCactusFractal": "선인장 프랙탈",
+  "catalogTitleCactusJulia": "선인장 Julia",
+  "catalogTitleCantorCrossCrystal": "Cantor 십자 결정",
+  "catalogTitleCantorDust": "Cantor 먼지",
+  "catalogTitleCantorDust3D": "3D Cantor 먼지",
+  "catalogTitleCantorSet": "Cantor 집합",
+  "catalogTitleCarRoad": "자동차 도로",
+  "catalogTitleCauliflowerBulbJulia": "콜리플라워 구근 Julia",
+  "catalogTitleCayleyGraphFractal": "Cayley 그래프 프랙탈",
+  "catalogTitleCelticCubic": "3차 Celtic",
+  "catalogTitleCelticCubicJulia": "3차 Celtic Julia",
+  "catalogTitleCelticHeart": "켈트 하트",
+  "catalogTitleCelticPower7": "7제곱 Celtic",
+  "catalogTitleCentrallySymmetricJulia": "중심 대칭 Julia",
+  "catalogTitleCesaroFractal": "Cesàro 프랙탈",
+  "catalogTitleChairTiling": "의자 타일링",
+  "catalogTitleChebyshevFractal": "Chebyshev 프랙탈",
+  "catalogTitleChebyshevHalleyParam": "Chebyshev Halley 매개변수",
+  "catalogTitleChebyshevNodalLantern": "Chebyshev 마디 등불",
+  "catalogTitleChenAttractor": "Chen 끌개",
+  "catalogTitleChenLeeAttractor": "Chen-Lee 끌개",
+  "catalogTitleChladniNodalField": "Chladni 마디장",
+  "catalogTitleChromaticArachnidLattice": "오색 거미 격자",
+  "catalogTitleChuaSCircuit": "Chua 회로",
+  "catalogTitleChuaSCircuitDoubleScroll": "Chua 회로 이중 나선",
+  "catalogTitleCircleInversionGasket": "원 반전 개스킷",
+  "catalogTitleCircleMapLyapunov": "원 사상 Lyapunov 지수",
+  "catalogTitleCirclePackingConformalMap": "원 채우기 등각 사상",
+  "catalogTitleCliffordArms": "Clifford 팔",
+  "catalogTitleCliffordAttractor": "Clifford 끌개",
+  "catalogTitleCliffordButterfly": "Clifford 나비",
+  "catalogTitleCliffordCoral": "Clifford 산호",
+  "catalogTitleCliffordCrystal": "Clifford 결정",
+  "catalogTitleCliffordDisk": "Clifford 원판",
+  "catalogTitleCliffordDunes": "Clifford 모래 언덕",
+  "catalogTitleCliffordFan": "Clifford 부채",
+  "catalogTitleCliffordFlame": "Clifford 불꽃",
+  "catalogTitleCliffordFlower": "Clifford 꽃",
+  "catalogTitleCliffordGalaxy": "Clifford 은하",
+  "catalogTitleCliffordHearts": "Clifford 하트",
+  "catalogTitleCliffordInfinity": "Clifford 무한대",
+  "catalogTitleCliffordKnot": "Clifford 매듭",
+  "catalogTitleCliffordLace": "Clifford 레이스",
+  "catalogTitleCliffordMist": "Clifford 안개",
+  "catalogTitleCliffordMoth": "Clifford 나방",
+  "catalogTitleCliffordNebula": "Clifford 성운",
+  "catalogTitleCliffordOcean": "Clifford 바다",
+  "catalogTitleCliffordRibbon": "Clifford 리본",
+  "catalogTitleCliffordRose": "Clifford 장미",
+  "catalogTitleCliffordScroll": "Clifford 두루마리",
+  "catalogTitleCliffordShell": "Clifford 조개껍데기",
+  "catalogTitleCliffordSpirals": "Clifford 나선",
+  "catalogTitleCliffordStar": "Clifford 별",
+  "catalogTitleCliffordSwirl": "Clifford 소용돌이",
+  "catalogTitleCliffordTendrils": "Clifford 덩굴손",
+  "catalogTitleCliffordTornado": "Clifford 회오리바람",
+  "catalogTitleCliffordTorus": "Clifford 원환면",
+  "catalogTitleCliffordVeil": "Clifford 베일",
+  "catalogTitleCliffordVortex": "Clifford 와류",
+  "catalogTitleCliffordWeb": "Clifford 그물",
+  "catalogTitleCliffordWhirl": "Clifford 회오리",
+  "catalogTitleCoagulationsB378S": "응고 B378/S",
+  "@catalogTitleCoagulationsB378S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleCoiledCoil": "겹나선",
+  "catalogTitleCollatzFractal": "Collatz 프랙탈",
+  "catalogTitleComplexHenonJuliaSlice": "복소 Hénon Julia 단면",
+  "catalogTitleContusedFields": "멍든 들판",
+  "catalogTitleConwaySGameOfLifeB3S23": "Conway의 생명 게임 B3/S23",
+  "@catalogTitleConwaySGameOfLifeB3S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleCoralGrowth2D": "산호 성장(2D)",
+  "catalogTitleCoralGrowth3D": "산호 성장(3D)",
+  "catalogTitleCosecantJulia": "코시컨트 Julia",
+  "catalogTitleCosecantMandelbrot": "코시컨트 Mandelbrot",
+  "catalogTitleCoshJulia": "쌍곡코사인 Julia",
+  "catalogTitleCoshMandelbrot": "쌍곡코사인 Mandelbrot",
+  "catalogTitleCosineJulia": "코사인 Julia",
+  "catalogTitleCosineMandelbrot": "코사인 Mandelbrot",
+  "catalogTitleCotangentJulia": "코탄젠트 Julia",
+  "catalogTitleCotangentMandelbrot": "코탄젠트 Mandelbrot",
+  "catalogTitleCoulletAttractor": "Coullet 끌개",
+  "catalogTitleCoulletSystem": "Coullet 계",
+  "catalogTitleCoupledLogisticMapLattice": "결합 로지스틱 사상 격자",
+  "catalogTitleCubeFlake": "정육면체 눈송이",
+  "catalogTitleCubicBurningShip": "3차 Burning Ship",
+  "catalogTitleCubicConnectednessLocus": "3차 연결성 자취",
+  "catalogTitleCurvatureChaosGame": "곡률 혼돈 게임",
+  "catalogTitleCyclicCA": "순환형 CA",
+  "catalogTitleCyclicCAN16": "순환형 CA(n=16)",
+  "catalogTitleCyclicCAN4": "순환형 CA(n=4)",
+  "catalogTitleCyclicCellularAutomaton": "순환형 세포 오토마톤",
+  "catalogTitleCyclosorusFern": "Cyclosorus 양치식물",
+  "catalogTitleDLAApproximation": "DLA(근사)",
+  "catalogTitleDadrasAttractor": "Dadras 끌개",
+  "catalogTitleDamagedDoubleBrot": "손상된 DoubleBrot",
+  "catalogTitleDampedNewton": "감쇠 Newton 법",
+  "catalogTitleDayAndNightB3678S34678": "낮과 밤 B3678/S34678",
+  "@catalogTitleDayAndNightB3678S34678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDayNight": "낮과 밤",
+  "catalogTitleDeJongButterfly": "de Jong 나비",
+  "catalogTitleDeJongCascade": "de Jong 폭포",
+  "catalogTitleDeJongClassic": "de Jong 기본형",
+  "catalogTitleDeJongCloud": "de Jong 구름",
+  "catalogTitleDeJongCoral": "de Jong 산호",
+  "catalogTitleDeJongCrescent": "de Jong 초승달",
+  "catalogTitleDeJongDouble": "de Jong 이중형",
+  "catalogTitleDeJongEye": "de Jong 눈",
+  "catalogTitleDeJongFiligree": "de Jong 세공 무늬",
+  "catalogTitleDeJongFlame": "de Jong 불꽃",
+  "catalogTitleDeJongFlow": "de Jong 흐름",
+  "catalogTitleDeJongHurricane": "de Jong 허리케인",
+  "catalogTitleDeJongLeaf": "de Jong 잎",
+  "catalogTitleDeJongMaze": "de Jong 미로",
+  "catalogTitleDeJongMesh": "de Jong 그물망",
+  "catalogTitleDeJongPeacock": "de Jong 공작",
+  "catalogTitleDeJongPetals": "de Jong 꽃잎",
+  "catalogTitleDeJongRibbon": "de Jong 리본",
+  "catalogTitleDeJongSpirals": "de Jong 나선",
+  "catalogTitleDeJongStorm": "de Jong 폭풍",
+  "catalogTitleDeJongWeb": "de Jong 그물",
+  "catalogTitleDeJongWhirlpool": "de Jong 소용돌이",
+  "catalogTitleDeRhamSelfAffineCurveFamily": "de Rham 자기 아핀 곡선족",
+  "catalogTitleDedekindEtaFractalField": "Dedekind 에타 프랙탈장",
+  "catalogTitleDeltoidFractal": "삼각첨점선 프랙탈",
+  "catalogTitleDendriteJulia": "수지상 Julia",
+  "catalogTitleDendriticTreeJulia": "나뭇가지 Julia",
+  "catalogTitleDequanLiAttractor": "Dequan Li 끌개",
+  "catalogTitleDielectricBreakdown": "절연 파괴",
+  "catalogTitleDirichletEta": "Dirichlet 에타 함수",
+  "catalogTitleDodecahedralKIFS": "정십이면체 KIFS",
+  "catalogTitleDomainColoring": "정의역 채색",
+  "catalogTitleDomainWarpNebula": "정의역 변형 성운",
+  "catalogTitleDotLifeB3S023": "점 생명 게임 B3/S023",
+  "@catalogTitleDotLifeB3S023": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDoyleSpiralPacking": "Doyle 나선 채우기",
+  "catalogTitleDragonCurve": "용 곡선",
+  "catalogTitleDragonJulia": "용 Julia",
+  "catalogTitleDrighLifeB367S23": "Drigh 생명 게임 B367/S23",
+  "@catalogTitleDrighLifeB367S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDrillFractal": "드릴 프랙탈",
+  "catalogTitleDrosteSpiral": "Droste 나선",
+  "catalogTitleDruidFractal": "드루이드 프랙탈",
+  "catalogTitleDualComplexFractal": "이원복소수 프랙탈",
+  "catalogTitleDualQuaternionJulia": "이원사원수 Julia",
+  "catalogTitleDualSubstitutionTiling": "쌍대 치환 타일링",
+  "catalogTitleDuckyFractal": "오리 프랙탈",
+  "catalogTitleDuffingMap": "Duffing 사상",
+  "catalogTitleDuffingOscillatorForced": "강제 Duffing 진동자",
+  "catalogTitleEaten": "갉아 먹힌 모습",
+  "catalogTitleEdenGrowthModel": "Eden 성장 모형",
+  "catalogTitleEightLifeB3S238": "팔 생명 게임 B3/S238",
+  "@catalogTitleEightLifeB3S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleEisensteinFractal": "Eisenstein 프랙탈",
+  "catalogTitleEisensteinSeriesModularField": "Eisenstein 급수 모듈러 장",
+  "catalogTitleElephantValleyJulia": "코끼리 계곡 Julia",
+  "catalogTitleExpAdditiveMandelbrot": "지수함수 가산형 Mandelbrot",
+  "catalogTitleExponentialFractal": "지수함수 프랙탈",
+  "catalogTitleExponentialJulia": "지수함수 Julia",
+  "catalogTitleExternalRaysEquipotentialOverlay": "외부 광선 / 등전위선 겹쳐 보기",
+  "catalogTitleF0212StandardMapChirikovLabel": "Chirikov 표준 사상",
+  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "궤도 트랩: 십자",
+  "catalogTitleFareyDiagram": "Farey 도표",
+  "catalogTitleFatouDustJulia": "Fatou 먼지 Julia",
+  "catalogTitleFatouExponential": "Fatou 지수함수",
+  "catalogTitleFatouSet": "Fatou 집합",
+  "catalogTitleFeatherFractal": "깃털 프랙탈",
+  "catalogTitleFeatherJulia": "깃털 Julia",
+  "catalogTitleFeigenbaumLogisticMap": "Feigenbaum 로지스틱 사상",
+  "catalogTitleFibonacciConeBloom": "Fibonacci 원뿔꽃",
+  "catalogTitleFibonacciSpiralFractal": "Fibonacci 나선 프랙탈",
+  "catalogTitleFibonacciWordFractal": "Fibonacci 단어 프랙탈",
+  "catalogTitleFiligreeJulia": "세공 무늬 Julia",
+  "catalogTitleFishFractal": "물고기 프랙탈",
+  "catalogTitleFixedPointIterationFractal": "고정점 반복 프랙탈",
+  "catalogTitleFlockB3S12": "무리 B3/S12",
+  "@catalogTitleFlockB3S12": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleFlowerJulia": "꽃 Julia",
+  "catalogTitleFlyingBirdJulia": "나는 새 Julia",
+  "catalogTitleFordCircles": "Ford 원",
+  "catalogTitleFordCirclesCayleyDisc": "Ford 원(Cayley 원판)",
+  "catalogTitleForestFireCA": "산불 CA",
+  "catalogTitleForestFireModel": "산불 모형",
+  "catalogTitleFourWingAttractor": "네 날개 끌개",
+  "catalogTitleFourWingChaotic": "네 날개 혼돈계",
+  "catalogTitleFourfoldMotifMetamorphosis": "4중 무늬 변형",
+  "catalogTitleFractalAntennaMinkowskiHTree": "프랙탈 안테나 / Minkowski / H 트리",
+  "catalogTitleFractalCanopy": "프랙탈 나무갓",
+  "catalogTitleFractalDream": "프랙탈의 꿈",
+  "catalogTitleFractalFlame": "프랙탈 불꽃",
+  "catalogTitleFractalFlameV0Linear": "프랙탈 불꽃 V0 선형",
+  "catalogTitleFractalFlameV10Hyperbolic": "프랙탈 불꽃 V10 쌍곡선",
+  "catalogTitleFractalFlameV11Diamond": "프랙탈 불꽃 V11 다이아몬드",
+  "catalogTitleFractalFlameV12Ex": "프랙탈 불꽃 V12 Ex",
+  "catalogTitleFractalFlameV13Julia": "프랙탈 불꽃 V13 Julia",
+  "catalogTitleFractalFlameV14Bent": "프랙탈 불꽃 V14 굽힘",
+  "catalogTitleFractalFlameV15Waves": "프랙탈 불꽃 V15 물결",
+  "catalogTitleFractalFlameV16Fisheye": "프랙탈 불꽃 V16 어안 렌즈",
+  "catalogTitleFractalFlameV17Popcorn": "프랙탈 불꽃 V17 팝콘",
+  "catalogTitleFractalFlameV18Exponential": "프랙탈 불꽃 V18 지수함수",
+  "catalogTitleFractalFlameV19Power": "프랙탈 불꽃 V19 거듭제곱",
+  "catalogTitleFractalFlameV1Sinusoidal": "프랙탈 불꽃 V1 사인파",
+  "catalogTitleFractalFlameV20Cosine": "프랙탈 불꽃 V20 코사인",
+  "catalogTitleFractalFlameV21Rings": "프랙탈 불꽃 V21 고리",
+  "catalogTitleFractalFlameV22Fan": "프랙탈 불꽃 V22 부채",
+  "catalogTitleFractalFlameV23Blob": "프랙탈 불꽃 V23 방울",
+  "catalogTitleFractalFlameV24PDJ": "프랙탈 불꽃 V24 PDJ",
+  "catalogTitleFractalFlameV25Fan2": "프랙탈 불꽃 V25 부채 2",
+  "catalogTitleFractalFlameV26Rings2": "프랙탈 불꽃 V26 고리 2",
+  "catalogTitleFractalFlameV27Eyefish": "프랙탈 불꽃 V27 역어안 렌즈",
+  "catalogTitleFractalFlameV28Bubble": "프랙탈 불꽃 V28 비눗방울",
+  "catalogTitleFractalFlameV29Cylinder": "프랙탈 불꽃 V29 원기둥",
+  "catalogTitleFractalFlameV2Spherical": "프랙탈 불꽃 V2 구형",
+  "catalogTitleFractalFlameV30Perspective": "프랙탈 불꽃 V30 원근법",
+  "catalogTitleFractalFlameV31Noise": "프랙탈 불꽃 V31 잡음",
+  "catalogTitleFractalFlameV32JuliaN": "프랙탈 불꽃 V32 JuliaN",
+  "catalogTitleFractalFlameV33JuliaScope": "프랙탈 불꽃 V33 JuliaScope",
+  "catalogTitleFractalFlameV34Blur": "프랙탈 불꽃 V34 흐림",
+  "catalogTitleFractalFlameV35GaussianBlur": "프랙탈 불꽃 V35 가우스 흐림",
+  "catalogTitleFractalFlameV36RadialBlur": "프랙탈 불꽃 V36 방사형 흐림",
+  "catalogTitleFractalFlameV37Pie": "프랙탈 불꽃 V37 부채꼴",
+  "catalogTitleFractalFlameV38Ngon": "프랙탈 불꽃 V38 다각형",
+  "catalogTitleFractalFlameV39Curl": "프랙탈 불꽃 V39 말림",
+  "catalogTitleFractalFlameV3Swirl": "프랙탈 불꽃 V3 소용돌이",
+  "catalogTitleFractalFlameV40Rectangles": "프랙탈 불꽃 V40 직사각형",
+  "catalogTitleFractalFlameV4Horseshoe": "프랙탈 불꽃 V4 말발굽",
+  "catalogTitleFractalFlameV5Polar": "프랙탈 불꽃 V5 극좌표",
+  "catalogTitleFractalFlameV6Handkerchief": "프랙탈 불꽃 V6 손수건",
+  "catalogTitleFractalFlameV7Heart": "프랙탈 불꽃 V7 하트",
+  "catalogTitleFractalFlameV8Disc": "프랙탈 불꽃 V8 원판",
+  "catalogTitleFractalFlameV9Spiral": "프랙탈 불꽃 V9 나선",
+  "catalogTitleFractalInterpolationCurves": "프랙탈 보간 곡선",
+  "catalogTitleFractalInterpolationRelief": "프랙탈 보간 부조",
+  "catalogTitleFractalSpirograph": "프랙탈 회전 도형",
+  "catalogTitleFractalTalbotCarpet": "프랙탈 Talbot 카펫",
+  "catalogTitleFractalTerrainNoise": "프랙탈 지형 잡음",
+  "catalogTitleFractionalComplexCosineMap": "분수차 복소 코사인 사상",
+  "catalogTitleFredkinSReplicatorB1357S02468": "Fredkin의 복제자 B1357/S02468",
+  "@catalogTitleFredkinSReplicatorB1357S02468": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleFuchsianQuasiFuchsianLimitSet": "Fuchs 군 / 준 Fuchs 군 극한 집합",
+  "catalogTitleGalaxyJulia": "은하 Julia",
+  "catalogTitleGammaFractal": "감마 프랙탈",
+  "catalogTitleGaussMap": "Gauss 사상",
+  "catalogTitleGaussianPrimeLattice": "가우스 소수 격자",
+  "catalogTitleGeneralizedMcMullen": "일반화된 McMullen",
+  "catalogTitleGenesioTesiAttractor": "Genesio-Tesi 끌개",
+  "catalogTitleGerhardtSchusterTysonCA": "Gerhardt-Schuster-Tyson 세포 오토마톤",
+  "catalogTitleGingerbreadmanMap": "진저브레드맨 사상",
+  "catalogTitleGloboToroidAttractor": "Globo-Toroid 끌개",
+  "catalogTitleGlynnFractal": "Glynn 프랙탈",
+  "catalogTitleGnarlB1S1": "옹이 B1/S1",
+  "@catalogTitleGnarlB1S1": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleGoldenDragon": "황금 용",
+  "catalogTitleGosperCurve": "Gosper 곡선",
+  "catalogTitleGossamerJulia": "거미줄 Julia",
+  "catalogTitleGrainyJulia": "알갱이 Julia",
+  "catalogTitleGrayScottRd": "Gray Scott 반응 확산",
+  "catalogTitleGreekCrossFractal": "그리스 십자 프랙탈",
+  "catalogTitleGreenbergHastingsCA": "Greenberg-Hastings 세포 오토마톤",
+  "catalogTitleGumowskiMiraButterfly": "Gumowski-Mira 나비",
+  "catalogTitleGumowskiMiraCoralReef": "Gumowski-Mira 산호초",
+  "catalogTitleGumowskiMiraCrown": "Gumowski-Mira 왕관",
+  "catalogTitleGumowskiMiraFlowers": "Gumowski-Mira 꽃",
+  "catalogTitleGumowskiMiraGalaxy": "Gumowski-Mira 은하",
+  "catalogTitleGumowskiMiraJellyfish": "Gumowski-Mira 해파리",
+  "catalogTitleGumowskiMiraLace": "Gumowski-Mira 레이스",
+  "catalogTitleGumowskiMiraLamp": "Gumowski-Mira 등불",
+  "catalogTitleGumowskiMiraMap": "Gumowski-Mira 사상",
+  "catalogTitleGumowskiMiraOctopus": "Gumowski-Mira 문어",
+  "catalogTitleGumowskiMiraPeacock": "Gumowski-Mira 공작",
+  "catalogTitleGumowskiMiraPropeller": "Gumowski-Mira 프로펠러",
+  "catalogTitleGumowskiMiraSeaUrchin": "Gumowski-Mira 성게",
+  "catalogTitleGumowskiMiraShell": "Gumowski-Mira 조개껍데기",
+  "catalogTitleGumowskiMiraSkulls": "Gumowski-Mira 해골",
+  "catalogTitleGumowskiMiraSpirals": "Gumowski-Mira 나선",
+  "catalogTitleGumowskiMiraStorm": "Gumowski-Mira 폭풍",
+  "catalogTitleGyroidEchoReliquary": "자이로이드 메아리 성물함",
+  "catalogTitleHTree": "H 트리",
+  "catalogTitleHadleyCirculation": "Hadley 순환",
+  "catalogTitleHalfMix23": "반반 혼합 2+3",
+  "catalogTitleHalleySFractal": "Halley 프랙탈",
+  "catalogTitleHalvorsenAttractor": "Halvorsen 끌개",
+  "catalogTitleHeartFractal": "하트 프랙탈",
+  "catalogTitleHeartJulia": "하트 Julia",
+  "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles 탈출 영역",
+  "catalogTitleHenonMap": "Hénon 사상",
+  "catalogTitleHermanRingToralBandFatou": "Herman 고리 / 원환 띠 Fatou 영역",
+  "catalogTitleHermiteFractal": "Hermite 프랙탈",
+  "catalogTitleHexaflake": "육각 눈송이",
+  "catalogTitleHiddenHyperchaoticAttractor": "숨은 초혼돈 끌개",
+  "catalogTitleHigherOrderRootBasinFamily": "고차 구근법의 끌림 영역 계열",
+  "catalogTitleHilbertCurve": "Hilbert 곡선",
+  "catalogTitleHitomezashiStitching": "Hitomezashi 자수",
+  "catalogTitleHodgepodgeMachine": "뒤섞기 기계",
+  "catalogTitleHodgepodgeMachineSpiral": "뒤섞기 기계(나선)",
+  "catalogTitleHofstadterButterfly": "Hofstadter 나비",
+  "catalogTitleHoneyLifeB38S238": "꿀 생명 게임 B38/S238",
+  "@catalogTitleHoneyLifeB38S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleHopalongAttractor": "Hopalong 끌개",
+  "catalogTitleHouseholderFractal": "Householder 프랙탈",
+  "catalogTitleHydrogenOrbital": "수소 오비탈",
+  "catalogTitleHyperbolicChaosGame": "쌍곡 혼돈 게임",
+  "catalogTitleHyperbolicCosineMandelbrot": "쌍곡코사인 Mandelbrot",
+  "catalogTitleHyperbolicJulia": "쌍곡 Julia",
+  "catalogTitleHyperbolicSineMandelbrot": "쌍곡사인 Mandelbrot",
+  "catalogTitleHyperbolicTangentMandelbrot": "쌍곡탄젠트 Mandelbrot",
+  "catalogTitleHyperbolicTiling": "쌍곡 타일링",
+  "catalogTitleHypercomplexNewtonQuaternionZ31": "초복소수 Newton 법(사원수 z³ - 1)",
+  "catalogTitleIceballsB25678S5678": "얼음 구슬 B25678/S5678",
+  "@catalogTitleIceballsB25678S5678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleIcosahedralKIFS": "정이십면체 KIFS",
+  "catalogTitleIcosidodecahedralKIFS": "십이이십면체 KIFS",
+  "catalogTitleIkedaMap": "Ikeda 사상",
+  "catalogTitleImplicitAffineFractalSurface": "음함수 아핀 프랙탈 곡면",
+  "catalogTitleInfinityJulia": "무한대 Julia",
+  "catalogTitleInverseLifeB0123478S34678": "역생명 게임 B0123478/S34678",
+  "@catalogTitleInverseLifeB0123478S34678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleInverseMandelbrot": "역 Mandelbrot",
+  "catalogTitleInverseQuadratic": "역이차식",
+  "catalogTitleInversionFoldLattice": "반전 접기 격자",
+  "catalogTitleInversiveLimitSet3D": "3D 반전 극한 집합",
+  "catalogTitleInvertedMengerSponge": "반전 Menger 스펀지",
+  "catalogTitleJacobiSn": "Jacobi Sn",
+  "@catalogTitleJacobiSn": {
+    "description": "Invariant: Jacobi Sn is a surname and elliptic function symbol."
+  },
+  "catalogTitleJacobiThetaFunctionField": "Jacobi 세타 함수장",
+  "catalogTitleJerusalemCube2DCrossSection": "예루살렘 정육면체(2D 단면)",
+  "catalogTitleJerusalemCube3D": "3D 예루살렘 정육면체",
+  "catalogTitleJuliaDEGlow": "Julia DE 광채",
+  "catalogTitleJuliaLogPolarTessellation": "Julia 로그 극좌표 타일링",
+  "catalogTitleJumpingJackJulia": "꼭두각시 Julia",
+  "catalogTitleKIFSMengerSponge": "KIFS Menger 스펀지",
+  "catalogTitleKIFSSierpinskiTetrahedron": "KIFS Sierpiński 정사면체",
+  "catalogTitleKIFSSnowflake3D": "3D KIFS 눈송이",
+  "catalogTitleKaleidoscopeBasic": "만화경 기본형",
+  "catalogTitleKaleidoscopeCrystal": "만화경 결정",
+  "catalogTitleKaleidoscopeFlower": "만화경 꽃",
+  "catalogTitleKaleidoscopeFractal": "만화경 프랙탈",
+  "catalogTitleKaleidoscopeGeometric": "만화경 기하 무늬",
+  "catalogTitleKaleidoscopeJewel": "만화경 보석",
+  "catalogTitleKaleidoscopeJulia": "만화경 Julia",
+  "catalogTitleKaleidoscopeMandala": "만화경 만다라",
+  "catalogTitleKaleidoscopeNebula": "만화경 성운",
+  "catalogTitleKaleidoscopeRays": "만화경 광선",
+  "catalogTitleKaleidoscopeRing": "만화경 고리",
+  "catalogTitleKaleidoscopeRosette": "만화경 꽃무늬",
+  "catalogTitleKaleidoscopeSnowflake": "만화경 눈송이",
+  "catalogTitleKaleidoscopeSpiral": "만화경 나선",
+  "catalogTitleKaleidoscopeStar": "만화경 별",
+  "catalogTitleKaleidoscopeWave": "만화경 물결",
+  "catalogTitleKaliMandala": "Kali 만다라",
+  "catalogTitleKickedHarperResonanceWeb": "충격을 받은 Harper 공명 그물",
+  "catalogTitleKickedRotator": "충격 회전자",
+  "catalogTitleKlausmeierVegetation": "Klausmeier 식생",
+  "catalogTitleKleinJInvariantModularField": "Klein j-불변량 모듈러 장",
+  "catalogTitleKleinianLimitSet": "Klein 군 극한 집합",
+  "catalogTitleKleinianSchottkyNecklace": "Klein 군 / Schottky 목걸이",
+  "catalogTitleKochAntiSnowflake": "Koch 역눈송이",
+  "catalogTitleKochSnowflake": "Koch 눈송이",
+  "catalogTitleLSystemPlantsTrees": "L-시스템 식물 / 나무",
+  "catalogTitleLaceworkJulia": "레이스 무늬 Julia",
+  "catalogTitleLacunaryNaturalBoundary": "결항급수의 자연 경계",
+  "catalogTitleLaguerreFractal": "Laguerre 프랙탈",
+  "catalogTitleLambdaFractal": "람다 프랙탈",
+  "catalogTitleLambdaWFractal": "람다 W 프랙탈",
+  "catalogTitleLandRushB35S234578": "땅 차지하기 B35/S234578",
+  "@catalogTitleLandRushB35S234578": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLangtonSAnt": "Langton의 개미",
+  "catalogTitleLattesMapJuliaSet": "Lattès 사상의 Julia 집합",
+  "catalogTitleLegendreFractal": "Legendre 프랙탈",
+  "catalogTitleLevyCCurve": "Lévy C 곡선",
+  "catalogTitleLevyFlightBrownianPaths": "Lévy 비행 / 브라운 운동 경로",
+  "catalogTitleLevyTapestry": "Lévy 태피스트리",
+  "catalogTitleLichtenbergGrowth": "Lichtenberg 성장",
+  "catalogTitleLifeLikeB0123S": "생명 게임 계열 B0123/S",
+  "@catalogTitleLifeLikeB0123S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB012S": "생명 게임 계열 B012/S",
+  "@catalogTitleLifeLikeB012S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB013S": "생명 게임 계열 B013/S",
+  "@catalogTitleLifeLikeB013S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB01S": "생명 게임 계열 B01/S",
+  "@catalogTitleLifeLikeB01S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB023S": "생명 게임 계열 B023/S",
+  "@catalogTitleLifeLikeB023S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB02S": "생명 게임 계열 B02/S",
+  "@catalogTitleLifeLikeB02S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB03S": "생명 게임 계열 B03/S",
+  "@catalogTitleLifeLikeB03S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB04S": "생명 게임 계열 B04/S",
+  "@catalogTitleLifeLikeB04S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB0S": "생명 게임 계열 B0/S",
+  "@catalogTitleLifeLikeB0S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB123S": "생명 게임 계열 B123/S",
+  "@catalogTitleLifeLikeB123S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB12S": "생명 게임 계열 B12/S",
+  "@catalogTitleLifeLikeB12S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB13S": "생명 게임 계열 B13/S",
+  "@catalogTitleLifeLikeB13S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB1S": "생명 게임 계열 B1/S",
+  "@catalogTitleLifeLikeB1S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB23S": "생명 게임 계열 B23/S",
+  "@catalogTitleLifeLikeB23S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB2S": "생명 게임 계열 B2/S",
+  "@catalogTitleLifeLikeB2S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB3S": "생명 게임 계열 B3/S",
+  "@catalogTitleLifeLikeB3S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB4S": "생명 게임 계열 B4/S",
+  "@catalogTitleLifeLikeB4S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeBS": "생명 게임 계열 B/S",
+  "@catalogTitleLifeLikeBS": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeWithoutDeathB3S012345678": "죽음 없는 생명 게임 B3/S012345678",
+  "@catalogTitleLifeWithoutDeathB3S012345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLightningJulia": "번개 Julia",
+  "catalogTitleLiuChaoticSystem": "Liu 혼돈계",
+  "catalogTitleLiuChenAttractor": "Liu-Chen 끌개",
+  "catalogTitleLiveFreeOrDieB2S0": "자유 아니면 죽음 B2/S0",
+  "@catalogTitleLiveFreeOrDieB2S0": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLogSpiralFractal": "로그 나선 프랙탈",
+  "catalogTitleLogisticLyapunov": "로지스틱 사상 Lyapunov 지수",
+  "catalogTitleLongLifeB345S5": "장수 B345/S5",
+  "@catalogTitleLongLifeB345S5": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLorenzAttractor2D": "Lorenz 끌개(2D)",
+  "catalogTitleLorenzSystem": "Lorenz 계",
+  "catalogTitleLoziClassic": "Lozi 기본형",
+  "catalogTitleLoziCompact": "Lozi 소형",
+  "catalogTitleLoziEdge": "Lozi 가장자리",
+  "catalogTitleLoziMap": "Lozi 사상",
+  "catalogTitleLoziSaddle": "Lozi 안장",
+  "catalogTitleLoziStrange": "Lozi 기묘한 형태",
+  "catalogTitleLoziWide": "Lozi 광폭형",
+  "catalogTitleLuChenAttractor": "Lu-Chen 끌개",
+  "catalogTitleLuSystem": "Lü 계",
+  "catalogTitleLuminousFoldLattice": "빛나는 접기 격자",
+  "catalogTitleLyapunovFractal": "Lyapunov 프랙탈",
+  "catalogTitleMagnetFractalTypeI": "Magnet 프랙탈(I형)",
+  "catalogTitleMagnetFractalTypeII": "Magnet 프랙탈(II형)",
+  "catalogTitleMagnetFractalTypeIII": "Magnet 프랙탈(III형)",
+  "catalogTitleMagnetTypeI": "Magnet I형",
+  "catalogTitleMagneticPendulum": "자기 진자",
+  "catalogTitleManAirFire": "사람·공기·불",
+  "catalogTitleMandelJuliaDual": "Mandel Julia 쌍대",
+  "catalogTitleMandelStepEscape": "Mandel 단계별 탈출",
+  "catalogTitleMandelbarCubicTricorn3": "3차 Mandelbar(Tricorn ³)",
+  "catalogTitleMandelboxShapeInversion": "Mandelbox 형상 반전",
+  "catalogTitleMandelbrotCurvatureAvg": "Mandelbrot 평균 곡률",
+  "catalogTitleMandelbrotDEGlow": "Mandelbrot DE 광채",
+  "catalogTitleMandelbrotHardgrad": "Mandelbrot 급경사",
+  "catalogTitleMandelbrotLogPolarTessellation": "Mandelbrot 로그 극좌표 타일링",
+  "catalogTitleMandelbrotMix152": "Mandelbrot 혼합 1.5+2",
+  "catalogTitleMandelbrotMix22": "Mandelbrot 혼합 2-2",
+  "catalogTitleMandelbrotMix225": "Mandelbrot 혼합 2+2.5",
+  "catalogTitleMandelbrotMix23": "Mandelbrot 혼합 2+3",
+  "catalogTitleMandelbrotMix24": "Mandelbrot 혼합 2+4",
+  "catalogTitleMandelbrotMix3234": "Mandelbrot 3중 혼합 2+3+4",
+  "catalogTitleMandelbrotMix3246": "Mandelbrot 3중 혼합 2+4+6",
+  "catalogTitleMandelbrotMix3357": "Mandelbrot 3중 혼합 3+5+7",
+  "catalogTitleMandelbrotMix34": "Mandelbrot 혼합 3+4",
+  "catalogTitleMandelbrotMix3Balanced": "Mandelbrot 균형 3중 혼합",
+  "catalogTitleMandelbrotMix3Fractional": "Mandelbrot 분수 3중 혼합",
+  "catalogTitleMandelbrotMix3InverseTail": "Mandelbrot 역꼬리 3중 혼합",
+  "catalogTitleMandelbrotMixJulia23": "Mandelbrot 혼합 Julia 2+3",
+  "catalogTitleMandelbrotMixJuliaDendrite": "Mandelbrot 혼합 수지상 Julia",
+  "catalogTitleMandelbrotOrbitTrap": "Mandelbrot 궤도 트랩",
+  "catalogTitleMandelbrotPercolationCarpet": "Mandelbrot 침투 카펫",
+  "catalogTitleMandelbrotSimple": "기본 Mandelbrot",
+  "catalogTitleMandelbrotStripeAverage": "Mandelbrot 줄무늬 평균",
+  "catalogTitleMandelbrotTex": "Mandelbrot 질감",
+  "catalogTitleMandelpinskiNecklaces": "Mandelpinski 목걸이",
+  "catalogTitleManowarFractal": "Manowar 프랙탈",
+  "catalogTitleMartinHopalongClassic": "Martin Hopalong(기본형)",
+  "catalogTitleMartinHopalongCloud": "Martin Hopalong 구름",
+  "catalogTitleMartinHopalongCrystal": "Martin Hopalong 결정",
+  "catalogTitleMartinHopalongDiamond": "Martin Hopalong 다이아몬드",
+  "catalogTitleMartinHopalongGalaxy": "Martin Hopalong 은하",
+  "catalogTitleMartinHopalongMosaic": "Martin Hopalong 모자이크",
+  "catalogTitleMartinHopalongRosette": "Martin Hopalong 꽃무늬",
+  "catalogTitleMartinHopalongSpider": "Martin Hopalong 거미",
+  "catalogTitleMartinHopalongSpiral": "Martin Hopalong 나선",
+  "catalogTitleMartinHopalongStorm": "Martin Hopalong 폭풍",
+  "catalogTitleMartinHopalongTight": "Martin Hopalong 밀집형",
+  "catalogTitleMartinHopalongVortex": "Martin Hopalong 와류",
+  "catalogTitleMartinHopalongWide": "Martin Hopalong 광폭형",
+  "catalogTitleMatrixLogisticSpectrum": "행렬 로지스틱 스펙트럼",
+  "catalogTitleMazeB3S12345": "미로 B3/S12345",
+  "@catalogTitleMazeB3S12345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMazeCA": "미로 CA",
+  "catalogTitleMazeJulia": "미로 Julia",
+  "catalogTitleMazeWithMiceB37S12345": "쥐가 있는 미로 B37/S12345",
+  "@catalogTitleMazeWithMiceB37S12345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMcMullenMap": "McMullen 사상",
+  "catalogTitleMcWorterSPentigree": "McWorter의 오각 곡선",
+  "catalogTitleMedusaJulia": "Medusa 형상 Julia",
+  "catalogTitleMengerCross3D": "3D Menger 십자",
+  "catalogTitleMengerGeode": "Menger 정동석",
+  "catalogTitleMengerSponge2DCrossSection": "Menger 스펀지(2D 단면)",
+  "catalogTitleMengerSponge3DSlice": "Menger 스펀지(3D 단면)",
+  "catalogTitleMeromorphicSineJuliaZsinZ": "유리형 사인 Julia(z·sin z)",
+  "catalogTitleMimuraMurrayPredatorPrey": "Mimura-Murray 포식자와 피식자",
+  "catalogTitleMinkowskiQuestionMarkSternBrocot": "Minkowski 물음표 함수 / Stern-Brocot",
+  "catalogTitleMixDegenerateMandelbrot": "퇴화 혼합(Mandelbrot)",
+  "catalogTitleMobiusEchoNest": "Möbius 메아리 둥지",
+  "catalogTitleMobiusRotationAngle07": "Möbius 회전각 0.7",
+  "catalogTitleMobiusTransformationJulia": "Möbius 변환 Julia",
+  "catalogTitleModularTimesTable": "모듈러 곱셈표",
+  "catalogTitleMondrianSubdivision": "Mondrian 세분할",
+  "catalogTitleMooreCurve": "Moore 곡선",
+  "catalogTitleMooreSpiegelAttractor": "Moore-Spiegel 끌개",
+  "catalogTitleMoselySnowflake": "Mosely 눈송이",
+  "catalogTitleMoselySnowflakeHeavier": "Mosely 눈송이(더 묵직하게)",
+  "catalogTitleMoveB368S245": "이동 B368/S245",
+  "@catalogTitleMoveB368S245": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMultifractalPlasmaCascade": "다중 프랙탈 플라스마 연쇄",
+  "catalogTitleMultiminSlice00": "Multimin 단면 0/0",
+  "catalogTitleMultiminSlice3060": "Multimin 단면 30/60",
+  "catalogTitleMultiminSlice4545": "Multimin 단면 45/45",
+  "catalogTitleMultiminSlice9045": "Multimin 단면 90/45",
+  "catalogTitleMultirotCubicCut": "Multirot 정육면체 절단",
+  "catalogTitleMultirotSixPlaneCut": "Multirot 여섯 평면 절단",
+  "catalogTitleNearBoundaryJulia": "경계 부근 Julia",
+  "catalogTitleNearElephantJulia": "코끼리 부근 Julia",
+  "catalogTitleNebulabrotApprox": "Nebulabrot(근사)",
+  "catalogTitleNewtonCosineEscape": "Newton 코사인 탈출",
+  "catalogTitleNewtonFlowStreamlines": "Newton 흐름의 유선",
+  "catalogTitleNewtonFractalZ31": "Newton 프랙탈(z³ - 1)",
+  "catalogTitleNewtonFractalZ41": "Newton 프랙탈(z⁴ - 1)",
+  "catalogTitleNewtonLeipnikAttractor": "Newton-Leipnik 끌개",
+  "catalogTitleNewtonParameterPlane": "Newton 매개변수 평면",
+  "catalogTitleNorthernLightJulia": "북극광 Julia",
+  "catalogTitleNoseHooverAttractor": "Nosé-Hoover 끌개",
+  "catalogTitleNovaCubic": "3차 Nova",
+  "catalogTitleNovaCubicJulia": "3차 Nova Julia",
+  "catalogTitleNovaDegree5": "5차 Nova",
+  "catalogTitleNovaDegree5Julia": "5차 Nova Julia",
+  "catalogTitleOctahedralCrystalBloom": "팔면체 결정꽃",
+  "catalogTitleOctahedronFlake": "팔면체 눈송이",
+  "catalogTitleOrbitTrap3CuspHypocycloid": "궤도 트랩: 첨점 3개인 내사이클로이드",
+  "catalogTitleOrbitTrap5PointStar": "궤도 트랩: 오각별",
+  "catalogTitleOrbitTrapAstroid": "궤도 트랩: 별모양선",
+  "catalogTitleOrbitTrapCardioid": "궤도 트랩: 심장형 곡선",
+  "catalogTitleOrbitTrapCirclePickoverStalks": "궤도 트랩: 원형 Pickover 줄기",
+  "catalogTitleOrbitTrapCompositeMultiShape": "궤도 트랩: 여러 도형의 합성",
+  "catalogTitleOrbitTrapConcentricRings": "궤도 트랩: 동심 고리",
+  "catalogTitleOrbitTrapCross": "궤도 트랩: 십자",
+  "catalogTitleOrbitTrapEpicycloid": "궤도 트랩: 외사이클로이드",
+  "catalogTitleOrbitTrapFieldLines": "궤도 트랩: 장선",
+  "catalogTitleOrbitTrapHeartCurve": "궤도 트랩: 하트 곡선",
+  "catalogTitleOrbitTrapHexagonalLattice": "궤도 트랩: 육각 격자",
+  "catalogTitleOrbitTrapImaginaryAxisLine": "궤도 트랩: 허수축",
+  "catalogTitleOrbitTrapLemniscate": "궤도 트랩: 쌍엽선",
+  "catalogTitleOrbitTrapLimacon": "궤도 트랩: 달팽이꼴 곡선",
+  "catalogTitleOrbitTrapPoint": "궤도 트랩: 점",
+  "catalogTitleOrbitTrapPointCustom": "궤도 트랩: 사용자 지정 점",
+  "catalogTitleOrbitTrapPointOrigin": "궤도 트랩: 원점",
+  "catalogTitleOrbitTrapRealAxisLine": "궤도 트랩: 실수축",
+  "catalogTitleOrbitTrapRing": "궤도 트랩: 고리",
+  "catalogTitleOrbitTrapRoseCurve": "궤도 트랩: 장미 곡선",
+  "catalogTitleOrbitTrapSpiral": "궤도 트랩: 나선",
+  "catalogTitleOrbitTrapSquare": "궤도 트랩: 정사각형",
+  "catalogTitleOrbitTrapSquareLattice": "궤도 트랩: 정사각 격자",
+  "catalogTitleOrbitTrapTextA": "궤도 트랩: 문자 A",
+  "catalogTitleOrbitTrapTextM": "궤도 트랩: 문자 M",
+  "catalogTitleOstrowskiSquaredOrder16": "Ostrowski 제곱(16차)",
+  "catalogTitlePAdicMandelbrotAnnuli": "p진 Mandelbrot 고리 영역",
+  "catalogTitlePaperfoldingCurveAtlas": "종이접기 곡선 모음",
+  "catalogTitlePappusChain": "Pappus 사슬",
+  "catalogTitleParabolicPetalLeauFatouJulia": "포물형 꽃잎(Leau-Fatou) Julia",
+  "catalogTitlePascalUlamNumberFractals": "Pascal / Ulam 수 프랙탈",
+  "catalogTitlePeanoCurve": "Peano 곡선",
+  "catalogTitlePedestrianLifeB38S23": "보행자 생명 게임 B38/S23",
+  "@catalogTitlePedestrianLifeB38S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePenroseTilingP3": "Penrose 타일링(P3)",
+  "catalogTitlePentaflake": "오각 눈송이",
+  "catalogTitlePercolationCluster": "침투 군집",
+  "catalogTitlePeriod3Julia": "주기 3 Julia",
+  "catalogTitlePeriod4Julia": "주기 4 Julia",
+  "catalogTitlePeriod5Julia": "주기 5 Julia",
+  "catalogTitlePeriod6Julia": "주기 6 Julia",
+  "catalogTitlePeriod7Julia": "주기 7 Julia",
+  "catalogTitlePeriod8Julia": "주기 8 Julia",
+  "catalogTitlePeriod9Julia": "주기 9 Julia",
+  "catalogTitlePerpBSCubicJulia": "수직 3차 BS Julia",
+  "catalogTitlePerpendicularBS4": "수직 BS⁴",
+  "catalogTitlePerpendicularBS5": "수직 BS⁵",
+  "catalogTitlePerpendicularBSCubic": "수직 3차 BS",
+  "catalogTitlePerpendicularBSJulia": "수직 BS Julia",
+  "catalogTitlePerpendicularBuffalo": "수직 Buffalo",
+  "catalogTitlePerpendicularBurningShip": "수직 Burning Ship",
+  "catalogTitlePerpendicularCeltic": "수직 Celtic",
+  "catalogTitlePerpendicularCelticCubic": "수직 3차 Celtic",
+  "catalogTitlePerpendicularJulia": "수직 Julia",
+  "catalogTitlePerpendicularMandelbrot": "수직 Mandelbrot",
+  "catalogTitlePerpendicularShipJulia": "수직 Ship Julia",
+  "catalogTitlePeterDeJongAttractor": "Peter de Jong 끌개",
+  "catalogTitlePhasePortrait": "위상 초상화",
+  "catalogTitlePhoenixD2": "Phoenix d=2",
+  "@catalogTitlePhoenixD2": {
+    "description": "Invariant: Phoenix d=2 is a fractal name with no translatable words; preserve any parameter notation."
+  },
+  "catalogTitlePhoenixD3": "Phoenix d=3",
+  "@catalogTitlePhoenixD3": {
+    "description": "Invariant: Phoenix d=3 is a fractal name with no translatable words; preserve any parameter notation."
+  },
+  "catalogTitlePhoenixD4": "Phoenix d=4",
+  "@catalogTitlePhoenixD4": {
+    "description": "Invariant: Phoenix d=4 is a fractal name with no translatable words; preserve any parameter notation."
+  },
+  "catalogTitlePhoenixJulia": "Phoenix Julia",
+  "@catalogTitlePhoenixJulia": {
+    "description": "Invariant: Phoenix Julia is a fractal name with no translatable words; preserve any parameter notation."
+  },
+  "catalogTitlePickoverBiomorph": "Pickover 생물 형상",
+  "catalogTitlePinwheelTiling": "바람개비 타일링",
+  "catalogTitlePlowWorldB378S012345678": "쟁기의 세계 B378/S012345678",
+  "@catalogTitlePlowWorldB378S012345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePoincareDiskTiling": "Poincaré 원판 타일링",
+  "catalogTitlePolaSierpinskiHybrid": "Pola-Sierpiński 혼합형",
+  "catalogTitlePolarCowlick": "극좌표 곱슬머리",
+  "catalogTitlePolygonWhirlPentagon": "다각형 소용돌이(정오각형)",
+  "catalogTitlePolygonWhirlSquare": "다각형 소용돌이(정사각형)",
+  "catalogTitlePolylogarithmJuliaField": "다중로그 Julia 장",
+  "catalogTitlePopcornFractal": "팝콘 프랙탈",
+  "catalogTitlePowerSumFractal": "거듭제곱합 프랙탈",
+  "catalogTitlePrison": "감옥",
+  "catalogTitleProuhetTernaryQuilt": "Prouhet 삼진 조각보",
+  "catalogTitlePseudoKleinian": "유사 Klein 군",
+  "catalogTitlePseudoLifeB357S238": "유사 생명 게임 B357/S238",
+  "@catalogTitlePseudoLifeB357S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePuzzleBall": "퍼즐 공",
+  "catalogTitlePythagorasCubeTree": "Pythagoras 정육면체 나무",
+  "catalogTitlePythagoreanTree": "Pythagoras 나무",
+  "catalogTitleQExponentialJuliaField": "q-지수 Julia 장",
+  "catalogTitleQiChaoticSystem": "Qi 혼돈계",
+  "catalogTitleQiChenAttractor": "Qi-Chen 끌개",
+  "catalogTitleQuadraticKochIsland": "직각 Koch 섬",
+  "catalogTitleQuasicrystalInterference": "준결정 간섭",
+  "catalogTitleQuaternionJulia2DSlice": "사원수 Julia(2D 단면)",
+  "catalogTitleQuaternionJulia3D": "3D 사원수 Julia",
+  "catalogTitleQuaternionMandelbrot3D": "3D 사원수 Mandelbrot",
+  "catalogTitleRabinovichFabrikantAttractor": "Rabinovich-Fabrikant 끌개",
+  "catalogTitleRadialCubicMap": "방사형 3차 사상",
+  "catalogTitleRationalMapFractal": "유리 사상 프랙탈",
+  "catalogTitleRationalMapZ3C": "유리 사상 z^-3 + c",
+  "catalogTitleRationalMapZ4C": "유리 사상 z^-4 + c",
+  "catalogTitleRationalMapZ5C": "유리 사상 z^-5 + c",
+  "catalogTitleRationalPhyllotaxisSpokes": "유리수 잎차례의 방사선",
+  "catalogTitleRauzyFractal": "Rauzy 프랙탈",
+  "catalogTitleRayleighBenardAttractor": "Rayleigh-Bénard 끌개",
+  "catalogTitleRecursiveAqueduct": "재귀 수도교",
+  "catalogTitleRecursiveArcanaFrames": "재귀 신비의 액자",
+  "catalogTitleRecursiveCubeFrame": "재귀 정육면체 골격",
+  "catalogTitleRecursiveOctagramField": "재귀 팔각별 장",
+  "catalogTitleRecursivePagoda": "재귀 목탑",
+  "catalogTitleRecursiveRingCircles": "재귀 고리 모양 원",
+  "catalogTitleRecursiveStarRosette": "재귀 별꽃 무늬",
+  "catalogTitleRelativisticBlackHoleLensing": "상대론적 블랙홀 렌즈 효과",
+  "catalogTitleRepTileExplorer": "자기복제 타일 탐색기",
+  "catalogTitleReplicator4B1357S03567": "복제자 4 B1357/S03567",
+  "@catalogTitleReplicator4B1357S03567": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleReplicatorB1357S1357": "복제자 B1357/S1357",
+  "@catalogTitleReplicatorB1357S1357": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleReplicatorCA": "복제자 CA",
+  "catalogTitleRidgedFractalMountains": "능선이 있는 프랙탈 산맥",
+  "catalogTitleRiemannZetaFractal": "Riemann 제타 프랙탈",
+  "catalogTitleRiemannZetaNewtonBasins": "Riemann 제타 Newton 끌림 영역",
+  "catalogTitleRikitakeDynamo": "Rikitake 발전기",
+  "catalogTitleRingOfRings": "고리로 만든 고리",
+  "catalogTitleRobinsonAttractor": "Robinson 끌개",
+  "catalogTitleRosslerAttractor": "Rössler 끌개",
+  "catalogTitleRosslerAttractor2D": "Rossler 끌개(2D)",
+  "catalogTitleRucklidgeAttractor": "Rucklidge 끌개",
+  "catalogTitleRule150LinearCA": "규칙 150 선형 CA",
+  "catalogTitleRule90LinearCA": "규칙 90 선형 CA",
+  "catalogTitleSakaryaAttractor": "Sakarya 끌개",
+  "catalogTitleSchottkyLimitSet": "Schottky 극한 집합",
+  "catalogTitleSchroderSFractal": "Schröder 프랙탈",
+  "catalogTitleScrollWavesAttractor": "나선파 끌개",
+  "catalogTitleSeahorseValleyJulia": "해마 계곡 Julia",
+  "catalogTitleSeashellHorn": "소라 뿔",
+  "catalogTitleSecantCosecantMap": "시컨트/코시컨트 사상",
+  "catalogTitleSecantFractal": "할선법 프랙탈",
+  "catalogTitleSecantJulia": "시컨트 Julia",
+  "catalogTitleSecantMandelbrot": "시컨트 Mandelbrot",
+  "catalogTitleSeedsCA": "씨앗 CA",
+  "catalogTitleSeedsCAB2S": "씨앗 CA B2/S",
+  "@catalogTitleSeedsCAB2S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSelfAffineFiniteTypeFractal": "유한형 자기 아핀 프랙탈",
+  "catalogTitleServiettesB234S": "냅킨 B234/S",
+  "@catalogTitleServiettesB234S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleShapeModulusJulia": "형상 절댓값 Julia",
+  "catalogTitleSharkFin": "상어 지느러미",
+  "catalogTitleShimizuMoriokaAttractor": "Shimizu-Morioka 끌개",
+  "catalogTitleSiegelDiskJulia": "Siegel 원판 Julia",
+  "catalogTitleSierpinskiArrowhead": "Sierpiński 화살촉",
+  "catalogTitleSierpinskiCarpet": "Sierpiński 카펫",
+  "catalogTitleSierpinskiCurveJulia": "Sierpiński 곡선 Julia",
+  "catalogTitleSierpinskiJuliaRational": "Sierpiński 유리함수 Julia",
+  "catalogTitleSierpinskiOctahedron3D": "3D Sierpiński 팔면체",
+  "catalogTitleSierpinskiPentagon": "Sierpiński 오각형",
+  "catalogTitleSierpinskiTetrahedron2DProjection": "Sierpiński 정사면체(2D 투영)",
+  "catalogTitleSierpinskiTriangle": "Sierpiński 삼각형",
+  "@catalogTitleSierpinskiTriangle": {
+    "description": "Preserve the proper name Sierpiński in the translated title."
+  },
+  "catalogTitleSineJulia": "사인 Julia",
+  "catalogTitleSineMandelbrot": "사인 Mandelbrot",
+  "catalogTitleSineMapLyapunov": "사인 사상 Lyapunov 지수",
+  "catalogTitleSingularity": "특이점",
+  "catalogTitleSinhFractal": "쌍곡사인 프랙탈",
+  "catalogTitleSinhJulia": "쌍곡사인 Julia",
+  "catalogTitleSinhMandelbrot": "쌍곡사인 Mandelbrot",
+  "catalogTitleSlowBlobB367S23478": "느린 방울 B367/S23478",
+  "@catalogTitleSlowBlobB367S23478": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSlowStainsB36S378": "느린 얼룩 B36/S378",
+  "@catalogTitleSlowStainsB36S378": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSnowCrystal": "눈 결정",
+  "catalogTitleSnowflakesB1S12345678": "눈송이 B1/S12345678",
+  "@catalogTitleSnowflakesB1S12345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSpaceFractal": "공간 프랙탈",
+  "catalogTitleSparseDustJulia": "성긴 먼지 Julia",
+  "catalogTitleSphereflake": "구형 눈송이",
+  "catalogTitleSphericalChaosGame": "구면 혼돈 게임",
+  "catalogTitleSphinxTiling": "스핑크스 타일링",
+  "catalogTitleSpiderFractal": "거미 프랙탈",
+  "catalogTitleSpiderJulia": "거미 Julia",
+  "catalogTitleSpiralJulia": "나선 Julia",
+  "catalogTitleSplitComplexFractal": "분할복소수 프랙탈",
+  "catalogTitleSpringJulia": "용수철 Julia",
+  "catalogTitleSprottCaseA": "Sprott 사례 A",
+  "catalogTitleSprottCaseB": "Sprott 사례 B",
+  "catalogTitleSprottCaseC": "Sprott 사례 C",
+  "catalogTitleSprottCaseD": "Sprott 사례 D",
+  "catalogTitleSprottCaseE": "Sprott 사례 E",
+  "catalogTitleSprottCaseF": "Sprott 사례 F",
+  "catalogTitleStableSquareTuringModel": "안정된 정사각형 Turing 모형",
+  "catalogTitleStainsB3678S235678": "얼룩 B3678/S235678",
+  "@catalogTitleStainsB3678S235678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleStandardMapChirikov": "표준 사상(Chirikov)",
+  "catalogTitleStandardMapChirikovK097": "표준 사상(Chirikov K=0.97)",
+  "catalogTitleStandardMapK20": "표준 사상 K=2.0",
+  "catalogTitleStandardMapK60": "표준 사상 K=6.0",
+  "catalogTitleStarJulia": "별 Julia",
+  "catalogTitleSteffensenOrder8": "8차 Steffensen 법",
+  "catalogTitleSteinerChain": "Steiner 사슬",
+  "catalogTitleStrangeNonchaoticAttractor": "기묘한 비혼돈 끌개",
+  "catalogTitleSubstitutionDiffractionField": "치환 회절장",
+  "catalogTitleSuperexponential": "초지수함수",
+  "catalogTitleSuperformulaBloom": "초공식 꽃무늬",
+  "catalogTitleSuperfractalMorphRandomIFS": "슈퍼프랙탈 변형(무작위 IFS)",
+  "catalogTitleSvenssonArc": "Svensson 호",
+  "catalogTitleSvenssonAttractor": "Svensson 끌개",
+  "catalogTitleSvenssonBay": "Svensson 만",
+  "catalogTitleSvenssonBloom": "Svensson 개화",
+  "catalogTitleSvenssonClassic": "Svensson 기본형",
+  "catalogTitleSvenssonCoral": "Svensson 산호",
+  "catalogTitleSvenssonCyclone": "Svensson 저기압",
+  "catalogTitleSvenssonDisk": "Svensson 원판",
+  "catalogTitleSvenssonEye": "Svensson 눈",
+  "catalogTitleSvenssonFan": "Svensson 부채",
+  "catalogTitleSvenssonHalo": "Svensson 빛무리",
+  "catalogTitleSvenssonIris": "Svensson 붓꽃",
+  "catalogTitleSvenssonLace": "Svensson 레이스",
+  "catalogTitleSvenssonMandala": "Svensson 만다라",
+  "catalogTitleSvenssonMist": "Svensson 안개",
+  "catalogTitleSvenssonNet": "Svensson 그물",
+  "catalogTitleSvenssonPetals": "Svensson 꽃잎",
+  "catalogTitleSvenssonStorm": "Svensson 폭풍",
+  "catalogTitleSvenssonTornado": "Svensson 회오리바람",
+  "catalogTitleSvenssonTwist": "Svensson 비틀림",
+  "catalogTitleSvenssonWave": "Svensson 파도",
+  "catalogTitleSwirlJulia": "소용돌이 Julia",
+  "catalogTitleSymmetricIcon": "대칭 문양",
+  "catalogTitleTORTOISEToroidalFractal": "TORTOISE 원환형 프랙탈",
+  "catalogTitleTSUCSAttractor": "TSUCS 끌개",
+  "catalogTitleTSquareFractal": "T자 정사각형 프랙탈",
+  "catalogTitleTakagiBlancmangeDevilStaircase": "Takagi / Blancmange / 악마의 계단",
+  "catalogTitleTalisFractal": "Talis 프랙탈",
+  "catalogTitleTamariAttractor": "Tamari 끌개",
+  "catalogTitleTangentFractal": "탄젠트 프랙탈",
+  "catalogTitleTangentJulia": "탄젠트 Julia",
+  "catalogTitleTangentMandelbrot": "탄젠트 Mandelbrot",
+  "catalogTitleTanhJulia": "쌍곡탄젠트 Julia",
+  "catalogTitleTanhMandelbrot": "쌍곡탄젠트 Mandelbrot",
+  "catalogTitleTaylorSeriesFractal": "Taylor 급수 프랙탈",
+  "catalogTitleTempestAuroraTides": "폭풍 속 오로라의 물결",
+  "catalogTitleTentMap": "텐트 사상",
+  "catalogTitleTerdragon": "세 갈래 용 곡선",
+  "catalogTitleTernaryCayleyLumen": "삼진 Cayley 빛",
+  "catalogTitleTessarineJulia": "테사린 Julia",
+  "catalogTitleTetrahedralOrbitLantern": "정사면체 궤도 등불",
+  "catalogTitleTetrationFractal": "거듭제곱탑 프랙탈",
+  "catalogTitleTgladSFormula": "Tglad 공식",
+  "catalogTitleTheHatMonotile": "모자 모양 단일 타일",
+  "catalogTitleTheSpectreMonotile": "유령 모양 단일 타일",
+  "catalogTitleThistleJulia": "엉겅퀴 Julia",
+  "catalogTitleThomaePopcornFunction": "Thomae 팝콘 함수",
+  "catalogTitleThomasAttractor": "Thomas 끌개",
+  "catalogTitleThueMorseQuilt": "Thue-Morse 조각보",
+  "catalogTitleTimeModulatedMandelbulb": "시간에 따라 변조되는 Mandelbulb",
+  "catalogTitleTinkerbellClassic": "Tinkerbell 기본형",
+  "catalogTitleTinkerbellDistorted": "Tinkerbell 왜곡형",
+  "catalogTitleTinkerbellMap": "Tinkerbell 사상",
+  "catalogTitleTinkerbellRing": "Tinkerbell 고리",
+  "catalogTitleTinkerbellWing": "Tinkerbell 날개",
+  "catalogTitleTranscendentalSin": "초월 사인 함수",
+  "catalogTitleTricornCubic": "3차 Tricorn",
+  "catalogTitleTricornCubicJulia": "3차 Tricorn Julia",
+  "catalogTitleTricornLogPolarTessellation": "Tricorn 로그 극좌표 타일링",
+  "catalogTitleTruchetFractalMosaic": "Truchet 프랙탈 모자이크",
+  "catalogTitleTurmite": "Turmite 오토마톤",
+  "catalogTitleTwinDragon": "쌍둥이 용",
+  "catalogTitleTwinSpiralJulia": "쌍나선 Julia",
+  "catalogTitleTwistedRingCircles": "뒤틀린 고리 모양 원",
+  "catalogTitleUlamWarburtonToothpickAutomata": "Ulam-Warburton / 이쑤시개 오토마톤",
+  "catalogTitleUndefinedFractal": "미정의 프랙탈",
+  "catalogTitleVase": "꽃병",
+  "catalogTitleVicsekFractal": "Vicsek 프랙탈",
+  "catalogTitleVirialFractal": "비리얼 프랙탈",
+  "catalogTitleVogelPhyllotaxis": "Vogel 잎차례",
+  "catalogTitleVoronoiFractalCrackle": "Voronoi 프랙탈 균열",
+  "catalogTitleWadaRiddledBasinVisualizer": "Wada / 구멍 난 끌림 영역 시각화",
+  "catalogTitleWalledCitiesB45678S2345": "성곽 도시 B45678/S2345",
+  "@catalogTitleWalledCitiesB45678S2345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleWangSunAttractor": "Wang-Sun 끌개",
+  "catalogTitleWangSunCangAttractor": "Wang-Sun-Cang 끌개",
+  "catalogTitleWashedAway": "물에 씻긴 흔적",
+  "catalogTitleWeierstrassElliptic": "Weierstrass 타원함수",
+  "catalogTitleWeierstrassFunction": "Weierstrass 함수",
+  "catalogTitleWeierstrassFunctionA03B7": "Weierstrass 함수(a=0.3, b=7)",
+  "catalogTitleWeierstrassRoots": "Weierstrass 근",
+  "catalogTitleWildKnotPearlLimitSet": "야생 매듭 진주 극한 집합",
+  "catalogTitleWolframRule30": "Wolfram 규칙 30",
+  "catalogTitleXORMunchingSquares": "XOR 잠식하는 정사각형",
+  "catalogTitleYuWangAttractor": "Yu-Wang 끌개",
+  "catalogTitleZOrderCurveMorton": "Z 순서 곡선(Morton)",
+  "catalogTitleZaslavskiiMap": "Zaslavskii 사상",
+  "catalogTitleZaslavskyMap": "Zaslavsky 사상",
+  "catalogTitleZhouChenAttractor": "Zhou-Chen 끌개",
+  "catalogTitleZigZagJulia": "지그재그 Julia",
+  "catalogTitleZonePlateMoire": "존 플레이트 무아레",
+  "tabExplore": "탐색",
+  "gaussianWalk": "걷기",
+  "gaussianZoomIn": "확대",
+  "gaussianZoomOut": "축소",
+  "gaussianMapOnly": "한정된 범위에서 정확히 계산한 지도입니다. 걷기와 연결 성분 찾기는 아직 지원하지 않습니다.",
+  "gaussianDomain": "계산 범위 B={bound}: −B ≤ a,b ≤ B, 범위 밖은 미계산",
+  "@gaussianDomain": {
+    "placeholders": {
+      "bound": {
+        "type": "int"
+      }
+    }
+  },
+  "gaussianComputing": "소수를 정확히 계산하는 중…",
+  "gaussianReady": "준비 완료: 정확히 판별한 소수 {count, plural, other{{count}개}}",
+  "@gaussianReady": {
+    "placeholders": {
+      "count": {
+        "description": "Number of exact Gaussian primes in the computed region.",
+        "example": "8",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianError": "계산하지 못했습니다. 다시 시도하거나 범위를 줄이세요.",
+  "gaussianBound": "계산 범위의 절반 너비 B(1~128)",
+  "gaussianInvalidBound": "1부터 128까지의 정수를 입력하세요.",
+  "gaussianCoordinates": "정수 좌표 a와 b를 입력하세요.",
+  "gaussianSelect": "후보 선택",
+  "gaussianSetStart": "시작점 지정",
+  "gaussianStepLimit": "최대 이동 거리의 제곱",
+  "gaussianPlay": "반지름 늘리기 재생",
+  "gaussianPause": "반지름 늘리기 일시정지",
+  "gaussianStep": "후보로 한 걸음 이동",
+  "gaussianUndo": "한 걸음 취소",
+  "gaussianResetPath": "경로 초기화",
+  "gaussianBoundaryUnknown": " · 경계 너머로 이어질 수 있음",
+  "gaussianBoundaryContained": " · 경계와 맞닿은 곳 없음",
+  "gaussianPathState": "경로: {steps, plural, other{{steps}걸음}} · 연결 성분: 소수 {size, plural, other{{size}개}}{truncated}",
+  "@gaussianPathState": {
+    "placeholders": {
+      "steps": {
+        "description": "Moves from the starting point, not points visited.",
+        "example": "0",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of Gaussian primes in the connected component.",
+        "example": "7",
+        "type": "int"
+      },
+      "truncated": {
+        "description": "Localized boundary status including the separator.",
+        "example": " · boundary may continue",
+        "type": "String"
+      }
+    }
+  },
+  "gaussianRoot": "시작점: ({a}, {b}) · {steps, plural, other{{steps}걸음}}",
+  "@gaussianRoot": {
+    "placeholders": {
+      "a": {
+        "description": "Real coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "b": {
+        "description": "Imaginary coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianCandidate": "후보: ({a}, {b}) · 노름 {norm} · {state}",
+  "@gaussianCandidate": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "gaussianPrime": "가우스 소수",
+  "gaussianComposite": "가우스 소수 아님",
+  "gaussianUncomputed": "미계산 — 범위 밖",
+  "gaussianUnavailable": "효과, 비교, 푸리에 분석은 탐색 모드에서만 사용할 수 있습니다.",
+  "gaussianAbout": "수학적 원리",
+  "gaussianMath": "축 위에 있지 않은 a+bi는 a²+b²이 보통 소수일 때 가우스 소수입니다. 축 위에서는 0이 아닌 좌표의 절댓값이 소수이고 4로 나눈 나머지가 3이어야 합니다. 원점과 가역원은 제외합니다. 이 유한한 지도로는 무한 해자에 관한 정리를 증명할 수 없습니다.",
+  "quaternionBack": "가우스 소수 지도로 돌아가기",
+  "quaternionTitle": "노름이 소수인 사원수의 단면",
+  "quaternionDisclosure": "정수점 (a,b,c,d), −6 ≤ a,b,c ≤ 6 · d = {slice} · N(q)=a²+b²+c²+d²이 보통 소수인 점만 표시합니다. d를 고정한 단면입니다.",
+  "@quaternionDisclosure": {
+    "placeholders": {
+      "slice": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionSelected": "선택한 점 ({a}, {b}, {c}, {d}) · 노름 {norm}",
+  "@quaternionSelected": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionWalkState": "이동: {steps, plural, other{{steps}걸음}} · 연결 성분 크기 {size} · d={slice}인 단면만 해당 · {boundary}",
+  "@quaternionWalkState": {
+    "placeholders": {
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "1",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of points in the connected component.",
+        "example": "6",
+        "type": "int"
+      },
+      "slice": {
+        "description": "Fixed integer value of the fourth quaternion coordinate d.",
+        "example": "-1",
+        "type": "int"
+      },
+      "boundary": {
+        "description": "Localized status of the finite slice boundary.",
+        "example": "boundary contained",
+        "type": "String"
+      }
+    }
+  },
+  "quaternionBoundaryMayContinue": "경계 너머로 이어질 수 있음",
+  "quaternionBoundaryContained": "경계 안에 포함됨",
+  "quaternionStepLimit": "이동 거리 제곱의 상한: {limit}",
+  "@quaternionStepLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionStep": "한 걸음 이동",
+  "quaternionUndo": "한 걸음 취소",
+  "quaternionResetPath": "경로 초기화",
+  "quaternionCapture": "PNG로 캡처",
+  "quaternionCaptureRequires3d": "그래프를 PNG로 캡처하려면 3D 보기로 전환하세요.",
+  "quaternionCaptured": "d를 고정한 화면을 PNG로 캡처했습니다.",
+  "quaternionDecreaseSlice": "고정값 d 줄이기",
+  "quaternionIncreaseSlice": "고정값 d 늘리기",
+  "quaternionCoordinateList": "좌표 목록",
+  "quaternionView3d": "3D 보기",
+  "quaternionResetView": "보기 초기화",
+  "quaternionNormLegend": "노름 범례: 노름이 보통 소수인 점을 표시합니다. 카메라를 회전해도 투영만 달라지고 점의 구성은 그대로입니다.",
+  "quaternionPointsSemantic": "노름이 소수인 사원수 점입니다. 방향키로 회전하고 겹친 점은 좌표 목록에서 선택하세요.",
+  "quaternionListSemantic": "노름이 소수인 사원수 좌표입니다. 행을 활성화하면 점을 미리 볼 수 있습니다.",
+  "tabFavorites": "즐겨찾기",
+  "tabSettings": "설정",
+  "settingsLanguage": "언어",
+  "settingsLanguageSystem": "시스템 설정 따르기",
+  "settingsLanguageSaveFailed": "언어를 저장하지 못했습니다. 다시 시도하세요.",
+  "settingsTitle": "설정",
+  "catalogTitle": "프랙탈 목록",
+  "semanticExploreCatalog": "목록 탐색",
+  "viewerBackToCatalog": "목록으로 돌아가기",
+  "viewerAddToFavorites": "즐겨찾기에 추가",
+  "viewerRemoveFromFavorites": "즐겨찾기에서 삭제",
+  "autoExploreSaveView": "현재 화면 저장",
+  "viewerAddedToFavorites": "즐겨찾기에 추가했습니다.",
+  "viewerRemovedFromFavorites": "즐겨찾기에서 삭제했습니다.",
+  "catalogFavoriteSaveFailed": "즐겨찾기 변경 사항을 저장하지 못했습니다. 다시 시도하세요.",
+  "catalogStartHere": "여기서 시작하세요",
+  "catalogRecent": "최근 항목",
+  "catalogAllDimensions": "모든 차원",
+  "catalogDimensionFilterLabel": "차원 필터: {value}",
+  "@catalogDimensionFilterLabel": {
+    "description": "Accessible name and tooltip of the catalog dimension filter.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogDimensionFilterHint": "메뉴를 엽니다.",
+  "catalogSearchByNameFormulaOrFamily": "이름, 수식 또는 계열로 검색",
+  "catalogNameFormulaOrFamily": "이름, 수식 또는 계열",
+  "catalogSearchHint": "프랙탈 검색",
+  "catalogFavoritesEmpty": "아직 즐겨찾기가 없습니다. 프랙탈의 별표를 누르면 여기에 보관할 수 있습니다.",
+  "catalogRecentEmpty": "아직 열어 본 프랙탈이 없습니다. 열어 본 프랙탈이 여기에 표시됩니다.",
+  "catalogGoToExplore": "탐색으로 이동",
+  "catalogSearchEmpty": "검색 조건에 맞는 프랙탈이 없습니다.",
+  "catalogSearchSuggestion": "Julia 또는 Lyapunov 같은 계열 이름으로 검색해 보세요.",
+  "@catalogSearchSuggestion": {
+    "description": "Shown under the empty search result when the user searched for text; both names must stay searchable catalog families."
+  },
+  "catalogApproximatePreview": "근사 미리보기, 품질 낮춤",
+  "catalogApproximatePreviewShort": "근사 미리보기",
+  "@catalogApproximatePreviewShort": {
+    "description": "Short badge on an approximate catalog thumbnail."
+  },
+  "catalogMathDetails": "수식과 한계",
+  "actionClearSearch": "검색어 지우기",
+  "catalogClearFilters": "모두 지우기",
+  "catalogResultsCount": "검색 결과 {count, plural, other{{count}개}}",
+  "@catalogResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerTitle": "프랙탈 뷰어",
+  "semanticFractalCanvas": "직접 조작할 수 있는 프랙탈 캔버스",
+  "controlsTitle": "조작",
+  "presetsTitle": "프리셋",
+  "@presetsTitle": {
+    "description": "Saved parameter configurations, not factory defaults only."
+  },
+  "batchExportTitle": "일괄 내보내기",
+  "batchExportAllPresets": "모든 프리셋 내보내기",
+  "batchExportPreparing": "준비 중…",
+  "batchExportCancelling": "취소 중…",
+  "batchExportCancelled": "취소됨",
+  "batchExportDone": "완료",
+  "batchExportPartial": "총 {total}개 중 {exported}개 내보냄",
+  "@batchExportPartial": {
+    "placeholders": {
+      "exported": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportGalleryCopyFailed": "{count, plural, other{이미지 {count}장을 갤러리에 복사하지 못했습니다. 앱 폴더에만 저장했습니다.}}",
+  "@batchExportGalleryCopyFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportNoPresets": "내보낼 프리셋이 없습니다.",
+  "batchExportSavedTo": "저장 위치:",
+  "batchExportContactSheet": "모아보기 이미지",
+  "batchExportCancel": "취소",
+  "actionClose": "닫기",
+  "actionDismiss": "닫기",
+  "actionCancel": "취소",
+  "actionApply": "적용",
+  "builtInPresets": "기본 제공",
+  "userPresets": "내 프리셋",
+  "loadingPresets": "프리셋 불러오는 중…",
+  "noUserPresets": "아직 저장한 프리셋이 없습니다.",
+  "presetsLoadFailed": "프리셋을 불러오지 못했습니다.",
+  "savePreset": "프리셋 저장",
+  "presetNameHint": "프리셋 이름",
+  "presetSaved": "프리셋을 저장했습니다.",
+  "presetNameRequired": "프리셋 이름을 입력하세요.",
+  "presetSaveFailed": "프리셋을 저장하지 못했습니다. {error}",
+  "@presetSaveFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionActions": "작업",
+  "sectionParameters": "매개변수",
+  "sectionGlow": "광채",
+  "glowEnable": "사용",
+  "glowStrength": "강도",
+  "glowSoftness": "부드러움",
+  "resetView": "보기 초기화",
+  "resetParams": "매개변수 초기화",
+  "randomize": "무작위 설정",
+  "kaleidoscopeEnable": "사용",
+  "kaleidoscopeSectors": "부채꼴 구역 수",
+  "kaleidoscopeRotation": "회전",
+  "kaleidoscopeMirror": "거울 반사",
+  "kaleidoscopeMirrorAlternate": "번갈아 반사",
+  "kaleidoscopeMirrorDouble": "이중 반사",
+  "kaleidoscopeMirrorTriple": "삼중 반사",
+  "@kaleidoscopeMirrorTriple": {
+    "description": "A kaleidoscope mirror mode using three reflections."
+  },
+  "kaleidoscopeMirrorNone": "없음",
+  "exportTitle": "내보내기",
+  "exportQuickPresets": "빠른 프리셋",
+  "exportPresetSocial": "소셜 미디어용",
+  "@exportPresetSocial": {
+    "description": "Image dimensions optimized for social networks."
+  },
+  "exportPresetHighQuality": "고화질",
+  "exportPresetWeb": "웹용",
+  "@exportPresetWeb": {
+    "description": "Small image for use on the web."
+  },
+  "exportPresetTransparent": "투명",
+  "exportFormat": "형식",
+  "exportFormatHintPng": "손실 없이 저장하고 투명도를 지원합니다. 편집에 적합합니다.",
+  "exportFormatHintJpg": "파일이 작아 공유하기 좋습니다. 투명도는 지원하지 않습니다.",
+  "exportFormatHintWebp": "아직 WebP 인코딩을 지원하지 않아 PNG로 내보냅니다.",
+  "exportResolution": "해상도",
+  "exportWidth": "너비",
+  "exportHeight": "높이",
+  "exportQuality": "품질",
+  "exportAdvancedOptions": "고급 옵션",
+  "exportTransparentBg": "투명 배경",
+  "exportTransparentBgHint": "다른 이미지에 겹칠 수 있도록 배경 제거",
+  "exportEmbedMetadata": "메타데이터 삽입",
+  "exportEmbedMetadataHint": "이미지 파일에 프랙탈 매개변수 포함",
+  "exportWatermark": "워터마크",
+  "exportWatermarkHint": "모서리에 작은 @FractalForge 태그 추가",
+  "exportQuoteOverlay": "인용문 겹치기",
+  "exportQuoteOverlayHint": "내보낼 때 글자에 해당하는 각 픽셀의 색을 프랙탈의 반전색으로 바꿉니다.",
+  "exportQuoteOverlayPlaceholder": "가운데에 넣을 인용문 입력",
+  "textOverlayTitle": "글자 겹치기",
+  "textOverlaySubtitle": "렌더링한 이미지 위에 짧은 설명을 추가하세요.",
+  "tooltipTextOverlayOn": "글자 겹치기가 켜져 있습니다. 길게 눌러 편집하세요.",
+  "tooltipTextOverlayOff": "글자 겹치기가 꺼져 있습니다. 눌러서 글자를 추가하세요.",
+  "exportScreenResolution": "화면 크기",
+  "exportSummary": "내보내기 요약",
+  "exportNow": "지금 내보내기",
+  "exportPng": "PNG",
+  "@exportPng": {
+    "description": "Invariant: PNG is a file format identifier. Image file format. Keep the format name unchanged."
+  },
+  "exportTransparentPng": "투명 PNG",
+  "exportFailed": "내보내지 못했습니다. {error}",
+  "@exportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSaved": "내보낸 파일을 저장했습니다.",
+  "exportSavedAppFolderOnly": "앱 폴더에만 저장했습니다.",
+  "exportSavedAppFolderOnlyShareFailed": "앱 폴더에만 저장했습니다. 공유 화면이 열리지 않았습니다.",
+  "exporting": "내보내는 중…",
+  "actionRetry": "다시 시도",
+  "@actionRetry": {
+    "description": "Retry the failed operation, including startup."
+  },
+  "actionOpenSettings": "설정 열기",
+  "share": "공유",
+  "loadingShaders": "셰이더 불러오는 중…",
+  "moduleMandelbrot": "Mandelbrot",
+  "@moduleMandelbrot": {
+    "description": "Invariant: Mandelbrot is a fractal name with no translatable words; preserve any parameter notation. Name of a fractal. Preserve the proper name."
+  },
+  "moduleJulia": "Julia",
+  "@moduleJulia": {
+    "description": "Invariant: Julia is a fractal name with no translatable words; preserve any parameter notation. Name of a fractal. Preserve the proper name."
+  },
+  "moduleFibonacciComplexJulia": "Fibonacci 소수 차수 Julia",
+  "fibonacciComplexLegend": "H_c(z,w) = (zw+c,z), c는 고정, 초깃값은 (z,w) = (p,p)입니다. C²에는 실수 좌표가 네 개 있으며, 이 2D 초기 단면은 불변이 아닙니다. k번 갱신한 뒤 첫 번째 좌표의 차수는 F(k+2)입니다. 금색: 차수가 소수일 때 탈출(k=1: 2; k=2: 3; k=3: 5; k=5: 13). 파란색: 그 밖의 단계에서 탈출. 어두운 색: N번 이내에 탈출하지 않았으나 유계임이 증명된 것은 아닙니다. 자홍색: 수치적으로 판정할 수 없으며 항상 불투명합니다. 두 절댓값 모두 R=max(2+|c|, bailout)을 넘어야 하며 부동소수점 비교는 증명이 아닙니다. 첨자가 소수인 것만으로는 충분하지 않습니다. F19 = 4181 = 37 × 113입니다. 소수 강조는 항상 켜져 있으며 이 고정된 불연속 색 띠에는 2차 평활화를 적용하지 않습니다.",
+  "fibonacciComplexCpuTransparencyUnavailable": "투명한 Fibonacci PNG를 만들려면 정상 작동하는 GPU 렌더러가 필요합니다. CPU는 RGB만 출력합니다. 불투명하게 내보내거나 GPU로 전환하세요.",
+  "moduleBurningShip": "Burning Ship",
+  "@moduleBurningShip": {
+    "description": "Invariant: Burning Ship is the fractal name; preserve its variant notation and any Julia name."
+  },
+  "modulePhoenix": "Phoenix",
+  "@modulePhoenix": {
+    "description": "Invariant: Phoenix is a fractal name with no translatable words; preserve any parameter notation."
+  },
+  "moduleMandelbulb": "Mandelbulb",
+  "@moduleMandelbulb": {
+    "description": "Invariant: Mandelbulb is a fractal name with no translatable words; preserve any parameter notation. Name of a fractal. Preserve the proper name."
+  },
+  "numberWalls": "수의 벽",
+  "numberWallSource": "수열",
+  "numberWallPrime": "소수인 법",
+  "numberWallColumns": "열 수",
+  "numberWallRows": "행 수",
+  "numberWallOrigin": "시작 열",
+  "numberWallColorMode": "셀 색상 지정",
+  "numberWallWindows": "이진 창",
+  "numberWallPrimeHint": "십진 숫자를 입력한 뒤 적용을 눌러 소수인지 확인하세요.",
+  "numberWallApplyPrime": "확인된 소수 적용",
+  "numberWallCheckingPrime": "소수 여부를 정확히 판별하는 중…",
+  "numberWallPrimeApplied": "확인된 소수를 적용했습니다.",
+  "numberWallPrimeUnverified": "확인하지 못해 이전 값을 유지했습니다.",
+  "numberWallPrimeInvalid": "올바른 소수가 아니어서 이전 값을 유지했습니다.",
+  "numberWallVerifying": "법 확인 중…",
+  "numberWallComputing": "유한체 위에서 수의 벽을 정확히 계산하는 중…",
+  "numberWallVerificationFailed": "수의 벽 설정을 확인하지 못했습니다.",
+  "numberWallRetainedUnverified": "법을 확인하지 못해 이전에 정확히 계산한 벽을 유지했습니다.",
+  "numberWallRetainedInvalid": "법이 올바른 소수가 아니어서 이전에 정확히 계산한 벽을 유지했습니다.",
+  "numberWallRetainedOrigin": "시작 열의 값이 너무 작아 이전 벽을 유지했습니다.",
+  "numberWallCancelled": "확인을 취소하여 이전 벽을 유지했습니다.",
+  "numberWallContinue": "계속 확인",
+  "numberWallExactCanvas": "정확한 정수 데이터 · 캔버스 표시",
+  "numberWallExactSampler": "정확한 정수 데이터 · GPU 표시",
+  "numberWallGpuUnavailable": "GPU 표시를 사용할 수 없습니다. 자동 또는 CPU를 선택하세요.",
+  "numberWallCell": "셀 m={row}, n={column}, p={prime}, 나머지={residue}. {divisibility}",
+  "@numberWallCell": {
+    "placeholders": {
+      "row": {},
+      "column": {},
+      "prime": {},
+      "residue": {},
+      "divisibility": {}
+    }
+  },
+  "numberWallDivisible": "p로 나누어떨어짐",
+  "numberWallNonzero": "p로 나누어떨어지지 않음",
+  "numberWallForeground": "0이 아닌 값의 색상",
+  "numberWallZero": "0의 색상",
+  "numberWallBackground": "배경색",
+  "numberWallGrid": "격자선",
+  "numberWallRandomizeModulus": "법 무작위 선택(확인된 추천값만 사용)",
+  "numberWallSeed": "난수 시드",
+  "numberWallUndo": "무작위 설정 취소",
+  "numberWallReplay": "같은 시드로 다시 실행",
+  "numberWallColorHex": "RGB 16진수(RRGGBB)",
+  "numberWallUnsupportedTools": "정확히 계산한 정적인 벽입니다. 애니메이션, 반복 재생기, 시각 효과는 사용할 수 없습니다.",
+  "numberWallResidues": "나머지",
+  "numberWallSignedPagoda": "부호 있는 Pagoda",
+  "numberWallRook": "Rook",
+  "@numberWallRook": {
+    "description": "Invariant: Keep the sequence name Rook and any modular notation."
+  },
+  "numberWallThueMorse": "Thue–Morse",
+  "@numberWallThueMorse": {
+    "description": "Invariant: Keep the sequence name Thue–Morse and any modular notation. Mathematical sequence named after its authors."
+  },
+  "numberWallRudinShapiro": "Rudin–Shapiro",
+  "@numberWallRudinShapiro": {
+    "description": "Invariant: Keep the sequence name Rudin–Shapiro and any modular notation. Mathematical sequence named after its authors."
+  },
+  "numberWallFibonacci": "Fibonacci",
+  "@numberWallFibonacci": {
+    "description": "Invariant: Keep the sequence name Fibonacci and any modular notation. Mathematical sequence named after its authors."
+  },
+  "numberWallSquares": "제곱수",
+  "dimension2d": "2D",
+  "@dimension2d": {
+    "description": "Invariant: 2D is the standard compact dimension label in Korean. Compact abbreviation for spatial dimension."
+  },
+  "dimension3d": "3D",
+  "@dimension3d": {
+    "description": "Invariant: 3D is the standard compact dimension label in Korean. Compact abbreviation for spatial dimension."
+  },
+  "dimensionKaleidoscope": "만화경",
+  "paramIterations": "반복 횟수",
+  "moduleFeedbackLoop": "피드백 루프",
+  "feedbackRotation": "프레임당 회전각(°)",
+  "feedbackScale": "프레임당 배율",
+  "feedbackOffsetX": "가로 이동(너비 대비 비율)",
+  "feedbackOffsetY": "세로 이동(높이 대비 비율)",
+  "feedbackHue": "프레임당 색조 변화(°)",
+  "feedbackDecay": "프레임당 감쇠",
+  "feedbackSeed": "시작 모양",
+  "feedbackDot": "점",
+  "feedbackRing": "고리",
+  "feedbackLine": "선",
+  "feedbackTunnel": "터널",
+  "feedbackBloom": "빛 번짐",
+  "feedbackStep": "한 프레임 진행",
+  "feedbackReset": "피드백 초기화",
+  "feedbackFrame": "프레임 {count}",
+  "@feedbackFrame": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "feedbackSettings": "회전 {rotation}°, 배율 {scale}, 감쇠 {decay}, 가로 이동 {offsetX}, 세로 이동 {offsetY}, 색조 변화 {hue}°, 시작 모양 {seed}",
+  "@feedbackSettings": {
+    "placeholders": {
+      "rotation": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "scale": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "decay": {
+        "type": "double",
+        "format": "percentPattern"
+      },
+      "offsetX": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "offsetY": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "hue": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackReducedMotion": "동작 줄이기가 켜져 있습니다. 한 프레임 진행을 눌러 다음 프레임으로 이동하세요.",
+  "feedbackRenderFailed": "피드백 프레임을 그리지 못했습니다. 피드백을 초기화한 뒤 한 프레임 진행을 누르세요.",
+  "langtonAntRule": "회전 규칙(L/R)",
+  "langtonAntInvalidRule": "L과 R만 사용해 2~20자를 입력하세요.",
+  "langtonAntComputing": "개미 격자 계산 중…",
+  "langtonAntBoundary": "{steps}단계에서 멈췄습니다. 격자 경계에 도달했습니다.",
+  "@langtonAntBoundary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "langtonAntCurrentStep": "현재 단계: {steps}",
+  "@langtonAntCurrentStep": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "paramSteps": "단계 수",
+  "paramBailout": "탈출 기준값",
+  "paramPower": "지수",
+  "paramColorScheme": "색상 구성",
+  "paramFractalType": "프랙탈 유형",
+  "paramJuliaCReal": "Julia C(실수부)",
+  "@paramJuliaCReal": {
+    "description": "Real part of the complex constant C in the Julia formula."
+  },
+  "paramJuliaCImag": "Julia C(허수부)",
+  "@paramJuliaCImag": {
+    "description": "Imaginary part of the complex constant C in the Julia formula."
+  },
+  "paramPhoenixCReal": "Phoenix C(실수부)",
+  "paramPhoenixCImag": "Phoenix C(허수부)",
+  "paramPhoenixP": "Phoenix P(기억값)",
+  "paramOpacity": "불투명도",
+  "paramLockOverlay": "오버레이 잠금",
+  "paramTransparentBg": "투명 배경",
+  "fractalSection2d": "2D",
+  "@fractalSection2d": {
+    "description": "Invariant: 2D is the standard compact dimension label in Korean. Compact abbreviation for spatial dimension."
+  },
+  "fractalSection3d": "3D",
+  "@fractalSection3d": {
+    "description": "Invariant: 3D is the standard compact dimension label in Korean. Compact abbreviation for spatial dimension."
+  },
+  "colorSculptural": "조각풍",
+  "colorFire": "불꽃",
+  "colorOcean": "바다",
+  "colorPsychedelic": "환상적인 색채",
+  "colorGrayscale": "회색조",
+  "colorPhoenix": "Phoenix",
+  "@colorPhoenix": {
+    "description": "Invariant: Phoenix is a fractal name with no translatable words; preserve any parameter notation."
+  },
+  "fractalTypeMandelbulb": "Mandelbulb",
+  "@fractalTypeMandelbulb": {
+    "description": "Invariant: Mandelbulb is a fractal name with no translatable words; preserve any parameter notation. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeMandelbox": "Mandelbox",
+  "@fractalTypeMandelbox": {
+    "description": "Invariant: Mandelbox is a fractal name with no translatable words; preserve any parameter notation. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeJulia": "Julia",
+  "@fractalTypeJulia": {
+    "description": "Invariant: Julia is a fractal name with no translatable words; preserve any parameter notation. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeSierpinski": "Sierpiński",
+  "@fractalTypeSierpinski": {
+    "description": "Name of a fractal. Preserve the proper name."
+  },
+  "tooltipOpenControls": "조작",
+  "tooltipOpenPresets": "프리셋",
+  "tooltipExport": "내보내기",
+  "viewerActionsMenu": "뷰어 작업",
+  "tooltipWallpaper": "배경화면으로 설정",
+  "tooltipResetViewWithParams": "보기 초기화. 길게 누르면 매개변수를 초기화합니다.",
+  "tooltipIncreaseIterationsWithDecrease": "반복 횟수 늘리기. 길게 누르면 줄입니다.",
+  "tooltipColorSchemeWithPalette": "색상 구성. 길게 누르면 팔레트를 엽니다.",
+  "tooltipRandomizeParamsWithControls": "매개변수 무작위 설정. 길게 누르면 조작 패널을 엽니다.",
+  "tooltipRandomizePaletteWithSettings": "팔레트 무작위 설정. 길게 누르면 팔레트 설정을 엽니다.",
+  "tooltipQuickSaveWithOptions": "이미지 저장. 길게 누르면 저장 및 공유 옵션을 엽니다.",
+  "tooltipKaleidoscopeOn": "만화경 켜짐",
+  "tooltipKaleidoscopeOff": "만화경 꺼짐",
+  "tooltipCameraLooper": "카메라 반복 재생기",
+  "tooltipPlayLooper": "카메라 경로 반복 재생",
+  "tooltipPauseLooper": "카메라 반복 재생 일시정지",
+  "tooltipFourierOn": "푸리에 보기 켜짐",
+  "tooltipFourierOff": "푸리에 보기 꺼짐",
+  "fourierOptionsDescription": "현재 프랙탈을 공간 영역과 주파수 영역에서 살펴보세요.",
+  "fourierSettingsTitle": "푸리에 보기",
+  "fourierDisplay": "표시",
+  "fourierSplit": "분할",
+  "fourierSpectrum": "스펙트럼",
+  "fourierResolution": "해상도",
+  "fourierResolutionAuto": "자동",
+  "fourierWindowHann": "렌더링한 이미지에 Hann 창 적용",
+  "fourierRemoveDc": "평균값(DC) 제거",
+  "fourierOpenLab": "프랙탈 불확실성 실험실 열기",
+  "fourierSpatialUnitsNote": "공간 주파수의 단위는 헤르츠가 아니라 화면당 주기 수입니다.",
+  "fourierFiniteDisclaimer": "유한한 수치 실험이며 수학적 증명이 아닙니다.",
+  "fourierRequiresApp": "푸리에 분석은 앱을 설치해야 사용할 수 있습니다.",
+  "fourierUnavailable": "푸리에 분석을 시작하지 못했습니다.",
+  "fourierUpdatingSpectrum": "스펙트럼 갱신 중…",
+  "fourierFrameUnavailable": "이 프레임의 스펙트럼을 볼 수 없습니다.",
+  "fourierFrameUnavailableRetained": "현재 프레임의 스펙트럼을 볼 수 없어 마지막으로 얻은 결과를 표시합니다.",
+  "fourierSpectrumSemantic": "푸리에 스펙트럼",
+  "fourierLowPower": "저주파 전력",
+  "fourierMidPower": "중주파 전력",
+  "fourierHighPower": "고주파 전력",
+  "fourierDominantVariation": "푸리에 에너지가 가장 강한 축",
+  "fourierNoStrongDirectionalAxis": "뚜렷한 방향축이 감지되지 않았습니다.",
+  "fourierOrientationHorizontal": "수평",
+  "fourierOrientationVertical": "수직",
+  "fourierOrientationDiagonal": "대각선",
+  "fourierDegrees": "도",
+  "fourierAt": "각도",
+  "fourierPercent": "퍼센트",
+  "fourierEntropy": "스펙트럼 엔트로피",
+  "fourierFlatness": "스펙트럼 평탄도",
+  "fourierAnisotropy": "이방성",
+  "fourierFlux": "스펙트럼 변화량",
+  "fourierViewportAnalysis": "현재 화면의 기본 장에 대한 유한 수치 분석입니다.",
+  "fourierBaseFieldNote": "화면에 보이는 렌더러가 실제로 사용한 기본 장을 재현해 분석합니다. 유체, 형태 변환, 축하 효과, 인터페이스 오버레이는 제외합니다.",
+  "compareDivider": "비교 구분선",
+  "fourierSpatialPane": "렌더링한 공간 영역의 기본 장",
+  "fourierSpectrumPane": "표본화한 푸리에 변환의 크기",
+  "uncertaintyLabTitle": "프랙탈 불확실성 실험실",
+  "uncertaintyLabIntro": "선택한 공간 마스크와 푸리에 마스크에 유한 신호가 동시에 얼마나 집중될 수 있는지 추정합니다. 스펙트럼 좌표는 유한 격자의 주파수이며 가청 주파수(헤르츠)가 아닙니다.",
+  "uncertaintyExperiment": "실험",
+  "uncertaintyProductDust": "가운데 3분의 1을 제거한 곱집합 먼지",
+  "uncertaintySierpinski": "Sierpiński 카펫",
+  "uncertaintyOrthogonalLines": "직교하는 두 직선",
+  "uncertaintyLineObstruction": "알려진 직교선 장애 요인",
+  "uncertaintyLineObstructionExplanation": "공을 기준으로 한 다공성만으로는 주파수 공간에 곧게 뻗은 통로가 없다고 할 수 없습니다. Cohen의 고차원 정리는 관련된 모든 척도에서 물리 공간의 공 다공성과 주파수 공간의 직선 다공성을 가정합니다.",
+  "uncertaintyRecursionDepth": "재귀 깊이",
+  "uncertaintyBaseGrid": "3진 격자",
+  "uncertaintySpatialMask": "공간 마스크 X",
+  "uncertaintyFourierMask": "푸리에 마스크 Y",
+  "uncertaintyOccupiedCells": "점유된 셀 수",
+  "uncertaintyTotalCells": "전체 셀 수",
+  "uncertaintyEstimating": "추정 중…",
+  "uncertaintyRun": "유한 실험 실행",
+  "uncertaintyUnavailable": "실험을 사용할 수 없습니다.",
+  "uncertaintyEstimatedNorm": "제한된 푸리에 변환의 노름 추정치",
+  "uncertaintyRetainedEnergy": "최대 잔류 에너지 추정치",
+  "uncertaintyWorstLeakage": "최소 누출량 추정치",
+  "uncertaintyHilbertSchmidt": "Hilbert–Schmidt 상계",
+  "uncertaintyConvergenceResidual": "수렴 잔차",
+  "uncertaintyAfterIterations": "반복 후",
+  "uncertaintyConverged": "수렴함",
+  "uncertaintyNotConverged": "수렴하지 않음",
+  "uncertaintyFiniteEstimate": "유한 실험에 따른 추정치입니다.",
+  "shareToSocialTargets": "X / Reddit에 공유",
+  "tooltipShareImage": "이미지 공유",
+  "wallpaperTitle": "배경화면",
+  "wallpaperAndroidNote": "기기의 기본 해상도로 내보낸 뒤 배경화면으로 설정합니다.",
+  "wallpaperIosNote": "iOS에서는 앱이 배경화면을 직접 설정할 수 없습니다. 사진 앱에 이미지를 저장하면 거기서 배경화면으로 설정할 수 있습니다.",
+  "wallpaperTarget": "적용할 화면",
+  "wallpaperTargetHome": "홈 화면",
+  "wallpaperTargetLock": "잠금 화면",
+  "wallpaperTargetBoth": "둘 다",
+  "wallpaperPresets": "프리셋",
+  "wallpaperPresetPlain": "기본형",
+  "wallpaperPresetHome": "홈 화면에 최적화",
+  "wallpaperPresetLock": "잠금 화면에 최적화",
+  "wallpaperSaveCopy": "사본 저장",
+  "wallpaperSaveCopySubtitle": "갤러리에도 사본을 저장합니다.",
+  "wallpaperApply": "적용",
+  "wallpaperApplied": "배경화면이 준비되었습니다.",
+  "wallpaperSavedToPhotos": "사진 앱에 저장했습니다.",
+  "wallpaperFailed": "배경화면을 적용하지 못했습니다.",
+  "wallpaperAppliedCopyFailed": "배경화면은 준비됐지만 사본을 저장하지 못했습니다.",
+  "wallpaperCopySavedAppFolderOnly": "사본은 앱 폴더에만 저장했습니다.",
+  "wallpaperFailedWithError": "배경화면을 적용하지 못했습니다. {error}",
+  "@wallpaperFailedWithError": {
+    "description": "The error is a localized recovery instruction.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "presetDefault": "기본값",
+  "presetClassic": "기본형",
+  "presetSoftGlow": "은은한 광채",
+  "presetPsychedelic": "환상적인 색채",
+  "presetDeepBloom": "짙은 빛 번짐",
+  "tooltipExpand": "펼치기",
+  "tooltipCollapse": "접기",
+  "tooltipPreviousParameter": "이전 매개변수",
+  "tooltipNextParameter": "다음 매개변수",
+  "errorOverlayNotReady": "오버레이가 준비되지 않았습니다.",
+  "errorCameraNotReady": "카메라가 준비되지 않았습니다.",
+  "shaderLoadFailed": "셰이더를 불러오지 못했습니다.",
+  "contextMenuResetView": "보기 초기화",
+  "contextMenuOpenControls": "조작 패널 열기",
+  "contextMenuOpenPresets": "프리셋 열기",
+  "contextMenuRandomize": "무작위 설정",
+  "contextMenuExport": "내보내기",
+  "gestureDoubleTapReset": "보기를 초기화했습니다.",
+  "exportActionSaveImage": "이미지 저장",
+  "exportActionSaveAndShare": "저장 및 공유",
+  "exportSaveLocationHint": "Pictures/FractalForge에 저장합니다. 저장소 권한을 요청하지 않습니다.",
+  "exportSaveFolderHint": "저장 위치: {path}",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportChooseFolderHint": "저장할 때 폴더를 선택하거나 확인하세요.",
+  "exportFormatFallbackPng": "PNG로 대체",
+  "exportSavedShareFailed": "내보낸 파일은 저장했지만 공유 화면이 열리지 않았습니다. 사진 앱에서 저장한 이미지를 공유해 보세요.",
+  "accessibilityTitle": "접근성",
+  "accessibilityHighContrast": "고대비",
+  "accessibilityHighContrastHint": "대비가 가장 높은 밝은 색상 사용",
+  "accessibilityReducedMotion": "동작 줄이기",
+  "accessibilityReducedMotionHint": "애니메이션과 전환 효과 최소화",
+  "accessibilityLargeTargets": "터치 영역 확대",
+  "accessibilityLargeTargetsHint": "조작할 수 있는 요소의 크기 키우기",
+  "accessibilityZoomButtons": "확대·축소 버튼",
+  "accessibilityZoomButtonsHint": "프랙탈 뷰어에 확대 및 축소 버튼 표시",
+  "accessibilityZoomSizeComparison": "확대 배율에 따른 크기 비교",
+  "accessibilityZoomSizeComparisonHint": "처음 화면의 너비를 1미터로 가정하고 2D 화면을 익숙한 물체의 크기와 비교합니다.",
+  "viewerZoomPower": "10{exponent}×",
+  "@viewerZoomPower": {
+    "description": "Invariant: Power-of-ten notation with a superscript exponent and multiplication sign. Compact power-of-ten zoom. The exponent contains superscript digits.",
+    "placeholders": {
+      "exponent": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomPowerSpoken": "확대 배율은 약 10의 {exponent}제곱 배입니다.",
+  "@viewerZoomPowerSpoken": {
+    "description": "Spoken power-of-ten zoom. The exponent is an ordinary number.",
+    "placeholders": {
+      "exponent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerZoomSizeComparison": "처음 화면의 너비가 1미터라면 현재 화면의 너비는 대략 {size, select, metre{1미터} tenCentimetres{자에서 10센티미터의 길이} centimetre{자에서 1센티미터의 길이} millimetre{자의 밀리미터 눈금 사이 간격} hair{머리카락 한 올의 굵기} redBloodCell{적혈구 하나의 너비} bacterium{세균 하나의 너비} influenzaVirus{독감 바이러스 하나의 너비} antibody{항체 하나의 너비} glucoseMolecule{포도당 분자 하나의 너비} hydrogenAtom{수소 원자 하나의 너비} tenthOfAtom{수소 원자 너비의 10분의 1} other{수소 원자 너비의 100분의 1}} 정도입니다.",
+  "@viewerZoomSizeComparison": {
+    "description": "Hypothetical width for a 2D zoom decade, using a one-metre opening view.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accessibilityScreenReaderActive": "화면 읽기 기능이 켜져 있습니다.",
+  "accessibilitySystemReducedMotion": "시스템에서 동작 줄이기가 켜져 있습니다.",
+  "accessibilitySystemHighContrast": "시스템에서 고대비가 켜져 있습니다.",
+  "soundEffectsTitle": "효과음",
+  "soundEffectsEnabled": "조작 소리",
+  "soundEffectsEnabledHint": "버튼을 누르거나 화면이 전환될 때 작은 소리 재생",
+  "soundEffectsVolume": "음량",
+  "semanticFractalViewer": "직접 조작할 수 있는 프랙탈 뷰어입니다. 두 손가락을 벌리거나 오므려 확대·축소하고 드래그하여 이동하세요.",
+  "semanticFractalCard": "{name} 프랙탈, {dimension}",
+  "@semanticFractalCard": {
+    "placeholders": {
+      "name": {},
+      "dimension": {}
+    }
+  },
+  "semanticFractalCardStartHere": "여기서 시작하세요 섹션의 {name} 프랙탈, {dimension}",
+  "@semanticFractalCardStartHere": {
+    "description": "Accessible label for the copy of a catalog card in the Start here section; the same fractal also appears in its family section.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticSlider": "{label} 슬라이더. 현재 값: {value}. 최솟값: {min}, 최댓값: {max}",
+  "@semanticSlider": {
+    "placeholders": {
+      "label": {},
+      "value": {},
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticNavExplore": "탐색 탭. 프랙탈 목록을 둘러보세요.",
+  "semanticBackButton": "이전 화면으로 돌아가기",
+  "semanticCloseButton": "이 대화상자 닫기",
+  "semanticSearchField": "이름으로 프랙탈 검색",
+  "semanticExportButton": "현재 프랙탈을 이미지로 내보내기",
+  "semanticControlsButton": "프랙탈 매개변수 조작 패널 열기",
+  "semanticPresetsButton": "저장한 프리셋 열기",
+  "semanticRandomizeButton": "모든 프랙탈 매개변수 무작위 설정",
+  "semanticResetViewButton": "보기 위치를 기본값으로 초기화",
+  "semanticResetParamsButton": "모든 매개변수를 기본값으로 초기화",
+  "semanticZoomLevel": "확대 배율: {percent}퍼센트",
+  "@semanticZoomLevel": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "semanticLoadingShaders": "프랙탈 셰이더를 불러오는 중입니다. 잠시 기다려 주세요.",
+  "semanticExportProgress": "이미지 내보내는 중, {percent}퍼센트 완료",
+  "@semanticExportProgress": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "announceFractalLoaded": "{name} 프랙탈을 불러왔습니다.",
+  "@announceFractalLoaded": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announcePresetApplied": "프리셋 적용 완료: {name}",
+  "@announcePresetApplied": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announceExportComplete": "내보내기가 완료되었습니다.",
+  "announceViewReset": "보기를 기본값으로 초기화했습니다.",
+  "announceParamsRandomized": "매개변수를 무작위로 설정했습니다.",
+  "semanticSplashScreen": "Fractal Forge 시작 화면",
+  "@semanticSplashScreen": {
+    "description": "Screen reader heading on first launch. Fractal Forge is the app name."
+  },
+  "splashTagline": "끝없이 펼쳐지는 수학 무늬를 탐험하세요",
+  "semanticOnboardingProgress": "시작 안내 진행 상황, 총 {total}단계 중 {step}단계",
+  "@semanticOnboardingProgress": {
+    "placeholders": {
+      "step": {},
+      "total": {}
+    }
+  },
+  "tooltipExitFullscreen": "전체 화면 종료",
+  "announceEnteredFullscreen": "전체 화면으로 전환했습니다.",
+  "announceExitedFullscreen": "전체 화면을 종료했습니다.",
+  "shareViewLinkTitle": "보기 링크 공유",
+  "shareViewLinkDescription": "다른 사람이 열어서 직접 탐색할 수 있는 화면을 보내세요. 이미지를 공유하려면 이미지 내보내기를 사용하세요.",
+  "shareViewLinkCopy": "링크 복사",
+  "shareViewLinkShare": "링크 공유",
+  "shareViewLinkFailed": "{action} 실패: {error}",
+  "@shareViewLinkFailed": {
+    "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shareViewLinkPreviewUnavailable": "미리보기를 사용할 수 없습니다.",
+  "shareFullLinkShow": "전체 링크 표시",
+  "shareFullLinkHide": "전체 링크 숨기기",
+  "shareTitle": "프랙탈 공유",
+  "shareSubtitle": "제가 만든 {fractalName} 프랙탈을 보세요!",
+  "@shareSubtitle": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "tooltipShare": "공유",
+  "shareExportTitle": "공유 및 내보내기",
+  "shareLinkAction": "보기 링크 복사",
+  "actionCopy": "복사",
+  "actionShare": "공유",
+  "linkCopied": "링크를 클립보드에 복사했습니다.",
+  "shareMessage": "이 {fractalName} 프랙탈을 보세요! {link}",
+  "@shareMessage": {
+    "placeholders": {
+      "fractalName": {},
+      "link": {}
+    }
+  },
+  "shareSubject": "{fractalName} 프랙탈 - Flutter Fractals",
+  "@shareSubject": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "videoExportTitle": "동영상 내보내기",
+  "videoPresetQuickGif": "빠른 GIF",
+  "videoPresetSocial": "소셜 미디어용",
+  "videoPresetHighQuality": "고화질",
+  "videoPresetLoop": "반복 GIF",
+  "videoTabAnimation": "애니메이션",
+  "videoTabQuality": "품질",
+  "videoTabAdvanced": "고급",
+  "videoAnimationType": "애니메이션 유형",
+  "videoDuration": "재생 시간",
+  "videoFrames": "프레임",
+  "videoZoomFactor": "확대 배수",
+  "videoEasing": "속도 곡선",
+  "videoParameterSweep": "매개변수 범위 탐색",
+  "videoSelectParameter": "매개변수 선택",
+  "videoSweepStart": "시작 값",
+  "videoSweepEnd": "끝 값",
+  "videoPingPong": "왕복 재생",
+  "@videoPingPong": {
+    "description": "Playback alternates between forward and reverse."
+  },
+  "videoPingPongHint": "시작 값까지 거꾸로 재생",
+  "videoFormat": "형식",
+  "videoResolution": "해상도",
+  "videoFrameRate": "프레임 속도",
+  "videoQualityPreset": "품질",
+  "videoLoop": "반복",
+  "videoLoopHint": "애니메이션 계속 반복",
+  "videoWatermark": "워터마크 추가",
+  "videoWatermarkHint": "‘Flutter Fractals’ 브랜드 표시 추가",
+  "videoEstimatedOutput": "예상 결과",
+  "videoTotalFrames": "전체 프레임 수",
+  "videoEstimatedSize": "예상 파일 크기",
+  "videoExportNow": "동영상 내보내기",
+  "videoExporting": "동영상 내보내는 중…",
+  "videoExportProgress": "총 {total}프레임 중 {current}번째 렌더링 중",
+  "@videoExportProgress": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "videoExportComplete": "동영상을 내보냈습니다.",
+  "videoExportFailed": "동영상을 내보내지 못했습니다. {error}",
+  "@videoExportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipExportVideo": "동영상 내보내기",
+  "tooltipOpenHistory": "기록",
+  "autoPilotAlignmentLabel": "자동 탐색을 잠시 멈췄습니다. 확대할 지점을 중앙 십자선에 맞추세요.",
+  "@autoPilotAlignmentLabel": {
+    "description": "Live semantics announcement while auto-pilot yields to manual zoom alignment"
+  },
+  "autoExploreTitle": "자동 탐색",
+  "autoExploreSubtitle": "흥미로운 영역을 자동으로 찾습니다.",
+  "autoExplorePausedUserCorrection": "화면을 조정하는 동안 자동 탐색을 잠시 멈췄습니다.",
+  "autoExploreZoomOnlyDescription": "2D 프랙탈에서는 자동으로 세밀한 부분을 향해 이동합니다. 3D에서는 확대만 합니다.",
+  "autoExploreMiniCopyTitle": "작은 복제본으로 확대",
+  "autoExploreMiniCopyUnavailable": "작은 복제본으로 확대할 경로를 찾지 못했습니다. 축소한 뒤 다시 시도하거나 작은 복제본으로 확대를 끄세요.",
+  "autoExploreContinueTitle": "다음 프랙탈로 이동",
+  "autoExploreContinueSubtitle": "확대를 마칠 때마다 무작위로 고른 프랙탈을 탐색합니다.",
+  "autoExploreTourLength": "여정 길이",
+  "autoExploreEndlessTour": "무제한",
+  "autoExploreTourFinished": "여정 완료",
+  "autoExploreContinueTour": "계속",
+  "actionResume": "재개",
+  "tooltipStartExplore": "자동 탐색 시작",
+  "tooltipPauseExplore": "자동 탐색 일시정지",
+  "statusIdle": "탐색 준비 완료",
+  "statusPaused": "일시정지됨",
+  "statusExploring": "탐색 중…",
+  "speedLabel": "속도",
+  "speedSlow": "느리게",
+  "speedFast": "빠르게",
+  "actionPlay": "재생",
+  "actionPause": "일시정지",
+  "actionStop": "중지",
+  "historyTitle": "기록",
+  "historyPosition": "총 {total}개 중 {current}번째",
+  "@historyPosition": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "historyGoBack": "뒤로",
+  "historyGoForward": "앞으로",
+  "historyTabHistory": "기록",
+  "historyTabFavorites": "즐겨찾기",
+  "historyEmptyTitle": "아직 기록이 없습니다.",
+  "historyEmptySubtitle": "프랙탈을 탐색하면 기록이 쌓입니다.",
+  "favoritesEmptyTitle": "아직 즐겨찾기가 없습니다.",
+  "favoritesEmptySubtitle": "마음에 드는 화면을 저장하면 빠르게 다시 열 수 있습니다.",
+  "saveFavoriteTitle": "즐겨찾기 저장",
+  "favoritePlaceholder": "현재 화면의 이름을 입력하세요.",
+  "buttonCancel": "취소",
+  "buttonSave": "저장",
+  "renameFavoriteTitle": "즐겨찾기 이름 변경",
+  "deleteFavoriteTitle": "즐겨찾기 삭제",
+  "deleteFavoriteMessage": "‘{name}’ 항목을 삭제할까요? 삭제하면 되돌릴 수 없습니다.",
+  "@deleteFavoriteMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "buttonDelete": "삭제",
+  "alreadyFavorite": "이미 저장됨",
+  "saveAsFavorite": "즐겨찾기에 저장",
+  "disable3dMessage": "이 기기에서는 3D 프랙탈이 비활성화되어 있습니다.\n(Mandelbulb 셰이더를 불러오다가 멈춥니다.)",
+  "deepZoomCpuFallback": "고배율 확대 — 누르면 CPU 정밀 계산 사용",
+  "rendererAuto": "렌더러 설정: 자동",
+  "rendererCpu": "렌더러 설정: CPU만",
+  "rendererGpu": "렌더러 설정: GPU만(디버그)",
+  "tooltipGpuDebug": "GPU 디버그 보고서",
+  "tooltipRandomFractal": "무작위 프랙탈",
+  "deletePresetTitle": "프리셋 삭제",
+  "deletePresetMessage": "‘{name}’ 프리셋을 삭제할까요? 삭제하면 되돌릴 수 없습니다.",
+  "@deletePresetMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "presetDeleted": "프리셋을 삭제했습니다.",
+  "presetDeleteFailed": "프리셋을 삭제하지 못했습니다.",
+  "renamePresetTitle": "프리셋 이름 변경",
+  "renamePresetHint": "새 프리셋 이름",
+  "presetRenamed": "프리셋 이름을 변경했습니다.",
+  "presetRenameFailed": "프리셋 이름을 변경하지 못했습니다.",
+  "tooltipDeletePreset": "프리셋 삭제",
+  "tooltipRenamePreset": "프리셋 이름 변경",
+  "quickActionSaveLocation": "저장 위치",
+  "quickActionOpenPresets": "프리셋 열기",
+  "quickActionRandomFractal": "무작위 프랙탈",
+  "quickActionBackInHistory": "보기 기록에서 뒤로 이동",
+  "quickActionForwardInHistory": "보기 기록에서 앞으로 이동",
+  "quickActionRendererMode": "렌더러 모드",
+  "quickActionViewLogs": "로그 보기",
+  "quickActionGpuDebugReport": "GPU 디버그 보고서",
+  "debugReportOpenShaderLab": "셰이더 실험실 열기",
+  "debugReportCopyJson": "JSON 복사",
+  "rendererBackendTitle": "렌더링 방식",
+  "rendererBackendSubtitle": "프랙탈을 그리는 방식을 선택하세요. 자동을 권장합니다.",
+  "rendererBackendAuto": "자동",
+  "rendererBackendAutoSubtitle": "GPU가 정상일 때 사용하고 필요하면 CPU로 전환합니다.",
+  "rendererBackendCpuOnly": "CPU만(안정적)",
+  "rendererBackendCpuOnlySubtitle": "항상 안정적인 CPU 렌더러를 사용합니다.",
+  "rendererBackendGpuOnly": "GPU만(디버그)",
+  "rendererBackendGpuOnlySubtitle": "항상 GPU 렌더링을 시도합니다. 일부 기기에서는 화면이 검게 나오거나 잘못 표시될 수 있습니다.",
+  "cpuFallbackTryGpu": "GPU 시도",
+  "cpuFallbackReport": "문제 신고",
+  "cpuFallbackBannerMessage": "GPU 출력이 검게 나타나 CPU로 전환했습니다.",
+  "looperTitle": "카메라 반복 재생기",
+  "looperKeyframeLoop": "A/B 반복",
+  "looperSeamlessZoom": "끊김 없는 확대",
+  "looperSuggestMiniCopy": "작은 복제본을 B로 사용",
+  "looperMiniCopyUnavailable": "더 깊은 곳에서 작은 복제본을 찾지 못했습니다. B를 직접 지정하거나 A의 시야를 넓혀 보세요.",
+  "looperSeamlessDeeperB": "더 확대한 뒤 B를 다시 지정하세요.",
+  "looperSeamlessUnsupported": "끊김 없는 확대에는 셰이더 기반 2D 화면이 필요합니다. 이 화면에서는 A/B 반복을 사용하세요.",
+  "looperCrossfade": "연결부 교차 전환",
+  "looperCloseMatch": "거의 일치",
+  "looperPartialMatch": "부분 일치",
+  "looperPoorMatch": "일치도 낮음",
+  "looperSimilaritySemantics": "{match}. 평균 회색조 차이: 255 중 {difference}.",
+  "@looperSimilaritySemantics": {
+    "placeholders": {
+      "match": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "looperSimilarityPending": "일치도 확인 중…",
+  "looperSimilarityUnavailable": "일치도를 추정할 수 없습니다.",
+  "looperGifSummary": "GIF · {duration} · 무한 반복",
+  "@looperGifSummary": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "looperSeamlessCpuPrecision": "이 배율에서는 CPU 렌더러가 필요합니다. 확대 배율이 더 낮은 키프레임을 선택하거나 A/B 반복을 사용하세요.",
+  "looperCrossfadeValue": "{percent}%",
+  "@looperCrossfadeValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    },
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {percent}%."
+  },
+  "looperSubtitle": "카메라와 매개변수의 키프레임을 저장한 뒤 반복 GIF를 미리 보거나 내보내세요. 최대 15초입니다.",
+  "looperSetStartHint": "시작 화면으로 이동한 뒤 A를 지정하세요.",
+  "looperSetEndHint": "다음 화면으로 이동한 뒤 B를 지정하세요.",
+  "looperIdenticalKeyframes": "모든 키프레임이 같습니다. 화면을 이동하거나 매개변수를 바꾼 뒤 B를 다시 지정하세요.",
+  "looperReadyStatus": "키프레임 {count, plural, other{{count}개}}가 준비되었습니다. 반복 재생을 미리 보거나 내보내세요.",
+  "@looperReadyStatus": {
+    "placeholders": {
+      "count": {
+        "description": "Number of keyframes in the loop, not output video frames.",
+        "example": "3",
+        "type": "int"
+      }
+    }
+  },
+  "looperSetA": "A 지정",
+  "looperSetB": "B 지정",
+  "looperRandomizePoint": "{label} 무작위 설정",
+  "@looperRandomizePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointRandomized": "카메라 지점 {label} 무작위 설정 완료. 미리보기가 중지되었습니다.",
+  "@looperPointRandomized": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointUnchanged": "카메라 지점 {label} 변경 안 됨: 사용할 수 없거나, 유효하지 않거나, 한계에 도달했습니다.",
+  "@looperPointUnchanged": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddRandomPoint": "무작위 지점 추가",
+  "looperRandomUnavailableTrajectory": "궤적 설정이 활성화되어 있으면 무작위 카메라 지점을 사용할 수 없습니다.",
+  "looperUpdatePoint": "{label} 갱신",
+  "@looperUpdatePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddPoint": "{label} 추가",
+  "@looperAddPoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperRemovePoint": "키프레임 {label} 삭제",
+  "@looperRemovePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperDuration": "재생 시간",
+  "looperDurationValue": "{seconds}초 / 최대 15초",
+  "@looperDurationValue": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperSeconds": "{seconds}초",
+  "@looperSeconds": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperPreview": "미리보기",
+  "looperStop": "중지",
+  "looperExportGif": "GIF 내보내기",
+  "looperShareLoopTooLarge": "반복 재생 데이터가 너무 커서 링크에 담을 수 없습니다.",
+  "looperExportSuccess": "반복 GIF를 내보냈습니다.",
+  "looperExportFailed": "반복 GIF를 내보내지 못했습니다. {error}",
+  "@looperExportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "looperExportSavedShareFailed": "반복 GIF를 저장했지만 공유 화면이 열리지 않았습니다. 저장한 파일을 직접 공유하세요.",
+  "shaderErrorTryAgain": "다시 시도",
+  "shaderErrorGoBack": "돌아가기",
+  "logViewerTitle": "로그({filtered}/{total})",
+  "@logViewerTitle": {
+    "placeholders": {
+      "filtered": {},
+      "total": {}
+    }
+  },
+  "logExportTitle": "로그 내보내기({count, plural, other{{count}건}})",
+  "@logExportTitle": {
+    "placeholders": {
+      "count": {
+        "description": "Number of diagnostic entries to export.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "logCopyText": "텍스트 복사",
+  "logShareText": "텍스트 공유",
+  "logShareJson": "JSON 공유",
+  "logCopied": "로그를 클립보드에 복사했습니다.",
+  "logShareFailed": "공유하지 못했습니다. {error}",
+  "@logShareFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "logFilterTooltip": "필터 수준",
+  "logFilterAll": "전체",
+  "logFilterDebug": "디버그 이상",
+  "logFilterInfo": "정보 이상",
+  "logFilterWarn": "경고 이상",
+  "logFilterError": "오류",
+  "@logFilterError": {
+    "description": "Minimum diagnostic severity, not an error notification."
+  },
+  "logNoEntries": "로그 항목 없음",
+  "logTooltipExport": "내보내기",
+  "logTooltipClear": "지우기",
+  "exportSimpleModeHint": "간편 모드 — 빠른 프리셋을 선택한 뒤 이미지 저장 또는 저장 및 공유를 누르세요.",
+  "exportCustomizeModeHint": "사용자 지정 모드 — 내보내기 옵션이 모두 표시됩니다.",
+  "exportButtonSimple": "간편",
+  "@exportButtonSimple": {
+    "description": "The basic export mode, in contrast to advanced options."
+  },
+  "exportButtonCustomize": "사용자 지정",
+  "exportFormatPng": "PNG",
+  "@exportFormatPng": {
+    "description": "Invariant: PNG is a file format identifier. Image file format. Keep the format name unchanged."
+  },
+  "exportFormatJpg": "JPG",
+  "@exportFormatJpg": {
+    "description": "Invariant: JPG is a file format identifier. Image file format. Keep the format name unchanged."
+  },
+  "exportFormatWebp": "WebP",
+  "@exportFormatWebp": {
+    "description": "Invariant: WebP is a file format identifier. Image file format. Keep the format name unchanged."
+  },
+  "homeLinkBusy": "현재 작업을 마친 뒤 링크를 다시 여세요.",
+  "homeLinkRenderUnconfirmed": "이전 뷰어에서 렌더링이 끝나지 않아 링크를 열지 않았습니다.",
+  "homeOpenLinkAnyway": "그래도 링크 열기",
+  "homeUnknownFractalType": "알 수 없는 프랙탈 유형: {type}",
+  "@homeUnknownFractalType": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "homeFractalCountBadge": "프랙탈 1,106개",
+  "catalogAllFractals": "모든 프랙탈",
+  "catalogCategoriesScrollForward": "카테고리 더 보기",
+  "catalogCategoriesScrollBack": "이전 카테고리",
+  "catalogFilterAll": "전체",
+  "catalogFilterSortOrder": "정렬 순서",
+  "catalogSortByCategory": "카테고리별",
+  "catalogSortAlphabetical": "알파벳순 A-Z",
+  "catalogSortAlphabeticalShort": "A-Z",
+  "@catalogSortAlphabeticalShort": {
+    "description": "Invariant: A-Z indicates the literal Latin sorting range. Compact indicator for ascending alphabetical order."
+  },
+  "catalogSwitchToList": "목록 보기로 전환",
+  "catalogSwitchToMiniatures": "축소판 보기로 전환",
+  "catalogSwitchToGrid": "격자 보기로 전환",
+  "catalogListView": "목록 보기",
+  "catalogGridView": "격자 보기",
+  "catalogFeatured": "추천",
+  "catalogFilterCategories": "카테고리",
+  "catalogResults": "결과",
+  "catalogCategories": "카테고리",
+  "actionClearFilters": "필터 해제",
+  "historyCurrentLocation": "여기",
+  "historySaveAsFavorite": "즐겨찾기에 저장",
+  "historyUnnamed": "이름 없음",
+  "historyRename": "이름 변경",
+  "historyDelete": "삭제",
+  "navBack": "뒤로",
+  "navDockZoomOutTooltip": "축소",
+  "navDockZoomInTooltip": "확대",
+  "viewerSecondaryActionHint": "길게 누르거나 Shift+Enter를 누르면 보조 작업이 열립니다.",
+  "viewerSecondaryActionTouchHint": "길게 누르면 보조 작업이 열립니다.",
+  "viewerRandomizeShape": "모양 무작위 설정",
+  "viewerRandomizeColors": "색상 무작위 설정",
+  "viewerRandomizeHint": "누르면 무작위로 설정하고 길게 누르면 편집합니다.",
+  "viewerDismissRandomHint": "도움말 닫기",
+  "tooltipFullscreen": "전체 화면",
+  "semanticSliderAdjust": "조절 범위: {min}~{max}",
+  "@semanticSliderAdjust": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticSectionHeader": "{name} 섹션, 프랙탈 {count, plural, =1{1개} other{{count}개}}",
+  "@semanticSectionHeader": {
+    "placeholders": {
+      "name": {},
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticCatalogFilterChip": "{label} 필터, 프랙탈 {count, plural, other{{count}개}}",
+  "@semanticCatalogFilterChip": {
+    "description": "Accessible label for a catalog filter chip; selection is exposed separately.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticControlsSectionHeader": "{title} 조작 섹션",
+  "tooltipReportFractal": "프랙탈 문제 신고",
+  "randomOptionsTitle": "무작위 설정 옵션",
+  "randomOptionsSubtitle": "프랙탈, 매개변수 또는 색상을 무작위로 바꿔 보세요. 카테고리도 선택할 수 있습니다.",
+  "randomCategoriesTitle": "무작위 선택 범위",
+  "randomCategoriesSubtitle": "무작위로 선택할 프랙탈의 카테고리를 지정하세요.",
+  "randomCategoriesAll": "모든 카테고리",
+  "randomCategoriesRequired": "카테고리를 하나 이상 선택해 두세요.",
+  "randomOptionsCatalogDescription": "목록의 다른 항목으로 전환합니다.",
+  "randomOptionsParamsDescription": "이 프랙탈의 설정값만 무작위로 바꿉니다.",
+  "randomOptionsColors": "무작위 색상",
+  "randomOptionsColorsDescription": "이 프랙탈의 팔레트만 바꿉니다.",
+  "exportOptionsSubtitleWithWallpaper": "현재 이미지를 저장하거나 공유하거나 기기에 맞춥니다.",
+  "exportOptionsSubtitle": "현재 이미지를 저장하거나 공유합니다.",
+  "exportOptionsExportDescription": "해상도와 투명 배경 옵션을 선택하세요.",
+  "exportOptionsLinkDescription": "현재 화면을 그대로 재현할 수 있는 링크를 복사합니다.",
+  "exportOptionsImageDescription": "이미지를 렌더링하여 설치된 앱으로 보냅니다.",
+  "exportOptionsWallpaperDescription": "현재 화면을 홈 화면이나 잠금 화면의 배경으로 설정합니다.",
+  "kaleidoscopeOptionsTitle": "만화경 구역",
+  "kaleidoscopeOptionsSubtitle": "현재 화면의 대칭 수와 거울 반사 방식을 선택하세요.",
+  "kaleidoscopeWedgeCount": "부채꼴 수",
+  "kaleidoscopeMirrorWedges": "부채꼴 반사",
+  "kaleidoscopeMirrorWedgesDescription": "각 부채꼴을 반사해 방사 대칭을 더 뚜렷하게 만듭니다.",
+  "hudPalette": "팔레트",
+  "hudKaleidoscope": "만화경",
+  "hudRotation": "회전",
+  "hudResetViewLabel": "보기 초기화",
+  "hudResetParamsLabel": "매개변수 초기화",
+  "hudRandomizeTooltip": "매개변수 무작위 설정",
+  "hudSemanticKaleidoscopeSectors": "만화경 구역 수",
+  "hudSemanticKaleidoscopeRotation": "만화경 회전",
+  "palettePickerSubtitle": "현재 이미지의 팔레트를 선택하세요.",
+  "settingsAccessibilitySubtitle": "고대비, 동작 줄이기, 터치 영역 확대",
+  "settingsControlsSubtitle": "터치 동작과 뷰어 도구 조정",
+  "controlsDragSensitivity": "드래그 감도",
+  "controlsDragSensitivityValue": "{factor}×",
+  "@controlsDragSensitivityValue": {
+    "placeholders": {
+      "factor": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    },
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {factor}×."
+  },
+  "controlsDoubleTapZoom": "두 번 눌러 확대",
+  "controlsViewerToolbar": "뷰어 도구 모음",
+  "controlsMoveToolUp": "{tool} 위로 이동",
+  "@controlsMoveToolUp": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "controlsMoveToolDown": "{tool} 아래로 이동",
+  "@controlsMoveToolDown": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPaletteSubtitle": "색상 팔레트 맞춤 설정",
+  "settingsFormulaLab": "수식 실험실",
+  "settingsFormulaLabSubtitle": "나만의 FRM 수식 작성 및 미리보기",
+  "settingsDebugMode": "디버그 모드",
+  "settingsDebugModeSubtitle": "뷰어에 프랙탈 문제 신고 버튼 표시",
+  "ambientSound": "배경음",
+  "ambientSoundVolume": "배경음 음량",
+  "ambientSoundVolumePercent": "배경음 음량: {percent}%",
+  "@ambientSoundVolumePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ambientSoundUnavailable": "배경음을 사용할 수 없습니다. 다시 켜서 시도하세요.",
+  "settingsExplorationReminder": "탐색 시간 알림",
+  "settingsExplorationReminderInterval": "알림 간격",
+  "settingsExplorationReminderMinutes": "{minutes, plural, other{{minutes}분}}",
+  "@settingsExplorationReminderMinutes": {
+    "placeholders": {
+      "minutes": {
+        "description": "Reminder interval in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "viewerExplorationReminder": "탐색을 시작한 지 {minutes, plural, other{{minutes}분}}이 지났습니다.",
+  "@viewerExplorationReminder": {
+    "placeholders": {
+      "minutes": {
+        "description": "Elapsed exploration time in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "settingsAbout": "앱 정보",
+  "settingsVersion": "버전 {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "settingsThemeDark": "어두운 테마",
+  "settingsThemeDarkDescription": "짙은 회색 배경에 우주를 닮은 보랏빛 테마",
+  "settingsThemeOled": "OLED 검정",
+  "settingsThemeOledDescription": "OLED 화면용 완전한 검정 배경",
+  "settingsThemeHighContrast": "고대비",
+  "settingsThemeHighContrastDescription": "접근성을 위해 대비를 최대로 높입니다.",
+  "exportResolutionScreen": "화면",
+  "exportResolutionHd": "HD (1280×720)",
+  "@exportResolutionHd": {
+    "description": "Invariant: HD is a standard resolution or platform name followed by pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionFullHd": "Full HD (1920×1080)",
+  "@exportResolutionFullHd": {
+    "description": "Invariant: Full HD is a standard resolution or platform name followed by pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionQuadHd": "2K (2560×1440)",
+  "@exportResolutionQuadHd": {
+    "description": "Invariant: 2K is a standard resolution or platform name followed by pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolution4k": "4K (3840×2160)",
+  "@exportResolution4k": {
+    "description": "Invariant: 4K is a standard resolution or platform name followed by pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionInstagram": "Instagram (1080×1080)",
+  "@exportResolutionInstagram": {
+    "description": "Invariant: Instagram is a standard resolution or platform name followed by pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionInstagramStory": "Instagram 스토리 (1080×1920)",
+  "@exportResolutionInstagramStory": {
+    "description": "Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionTwitter": "Twitter (2400×1350)",
+  "@exportResolutionTwitter": {
+    "description": "Invariant: Twitter is a standard resolution or platform name followed by pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionCustom": "사용자 지정",
+  "settingsColorTheme": "색상 테마",
+  "settingsColorThemeSubtitle": "대비와 배경 스타일을 선택하세요.",
+  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,106개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
+  "settingsSourceCode": "소스 코드",
+  "settingsSourceCodeSubtitle": "GitHub에서 Fractal Forge 보기 ↗",
+  "settingsSourceCodeOpenFailed": "소스 코드를 열 수 없습니다.",
+  "settingsLicencesAndCredits": "라이선스 및 제작 참여자",
+  "settingsLicencesLoadFailed": "라이선스 및 제작 참여자 정보를 불러올 수 없습니다. 다시 시도하세요.",
+  "frmFormulaFieldLabel": "FRM 수식",
+  "frmRender": "렌더링",
+  "frmTapRenderToPreview": "렌더링을 눌러 미리 보세요.",
+  "frmSyntaxHelp": "변수 pixel / z / c와 함께 연산자 + - * / ^, 함수(sqr, conj, exp, sin, …), (re, im) 형식의 리터럴을 사용할 수 있습니다. 기본 탈출 조건은 |z|² > 4입니다. 직접 설정하려면 cabs2(z) <= 4 같은 줄을 추가하세요.",
+  "debugReportTitle": "GPU 디버그 보고서",
+  "debugReportSavedReport": "저장한 보고서: {path}",
+  "@debugReportSavedReport": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportSavedScreenshot": "저장한 스크린샷: {path}",
+  "@debugReportSavedScreenshot": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportCopiedJson": "GPU 디버그 JSON을 클립보드에 복사했습니다. Telegram에 붙여넣으세요.",
+  "fractalReportSaved": "저장한 보고서: {path}",
+  "@fractalReportSaved": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "fractalReportFailed": "보고서 작성 실패: {error}",
+  "@fractalReportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDialogTitle": "렌더링 문제 신고",
+  "reportDialogSymptoms": "나타나는 증상을 모두 선택하세요.",
+  "reportDialogSymptomsHint": "현재 화면, 매개변수, 태그를 저장합니다.",
+  "reportDialogNotes": "메모",
+  "reportDialogNotesHint": "수정할 때 참고할 세부 정보(선택 사항)",
+  "reportDialogCopyHint": "라벨을 선택하고 메모를 추가한 뒤 보고서를 복사해 AI 코딩 에이전트에 전달하세요. 자동으로 전송되는 정보는 없습니다.",
+  "reportDialogPreview": "보고서 미리보기",
+  "reportDialogCopiedText": "보고서를 복사했습니다.",
+  "reportDialogAiInstructions": "아래에서 선택한 라벨과 메모를 바탕으로 Flutter Fractal Forge의 이 프랙탈을 조사하고 수정하거나 개선해 주세요. 재현 링크와 기록한 매개변수 및 화면을 사용해 문제를 재현하세요. 렌더러 상태는 선택한 백엔드를 나타내며 성능 측정 결과가 아닙니다. 원인을 파악하고 필요한 부분만 수정한 뒤 관련 테스트와 렌더링 검사로 검증하세요.",
+  "reportDialogSave": "보고서 저장",
+  "reportDialogCopyJsonTitle": "보고서 JSON 복사",
+  "reportDialogCopiedJson": "보고서 JSON을 복사했습니다.",
+  "reportTagLowPerformance": "성능 저하",
+  "reportTagWeakDeepZoom": "고배율 확대 미흡",
+  "reportTagLowDetail": "세부 묘사 부족",
+  "reportTagNoImage": "이미지 없음",
+  "reportTagBadInitialView": "초기 화면 부적절",
+  "reportTagBadDefaultParams": "기본 매개변수 부적절",
+  "reportTagNeedsMoreControlParams": "조절 가능한 매개변수 부족",
+  "reportTagRandomizeBreaks": "무작위 설정 시 오류",
+  "reportTagRemoveCandidate": "제거 후보",
+  "reportTagBadThumbnail": "축소판 부적절",
+  "reportTagWrongFractal": "다른 프랙탈이 표시됨",
+  "reportTagMissingShader": "셰이더 누락",
+  "reportTagOther": "기타",
+  "moduleZetaCriticalStrip": "Riemann 제타 함수의 임계 띠",
+  "zetaContours": "색상 등고선",
+  "zetaPhaseOnly": "위상만",
+  "zetaPhaseAndModulus": "위상 및 절댓값 띠",
+  "zetaGpuOnly": "이 제타 함수 그래프에는 전용 셰이더가 필요합니다. GPU 렌더러로 전환하세요. CPU 대체 렌더링은 지원하지 않습니다.",
+  "zetaGuides": "띠 및 창 안내선",
+  "moduleRecamanArcs": "Recamán 수열",
+  "moduleSacksSpiral": "Sacks 나선",
+  "sacksMarks": "표시할 수",
+  "sacksPrimes": "소수",
+  "sacksPrimesAndSquares": "소수와 제곱수",
+  "moduleUlamSpiral": "Ulam 나선",
+  "ulamStartValue": "중심값",
+  "ulamPattern": "무늬",
+  "ulamPrimes": "소수",
+  "ulamRandom": "소수와 같은 밀도로 무작위 배치",
+  "recamanTerms": "항 수",
+  "recamanLineWidth": "선 너비(px)",
+  "recamanLayout": "원호 배치",
+  "recamanAlternating": "위아래로 번갈아",
+  "recamanAllAbove": "모두 위로",
+  "modulePerronTree": "Besicovitch — Perron 나무(유한)",
+  "perronDepth": "구성 깊이",
+  "perronOverlap": "하트 배율",
+  "perronAngle": "회전각(도)",
+  "perronGlow": "광채 강도",
+  "perronStyle": "렌더링 스타일",
+  "perronGeometric": "기하학적 형태",
+  "perronLuminous": "발광",
+  "perronHue": "색조",
+  "perronGpuOnly": "이 유한 Perron 나무를 표시하려면 셰이더 렌더러가 필요합니다. CPU 렌더링은 지원하지 않으며 대체 이미지도 표시되지 않습니다.",
+  "recursiveSineSphereName": "사인 함수로 재귀 변형한 구",
+  "recursiveSineSphereDepth": "변형 깊이",
+  "recursiveSineSphereStrength": "변형 강도",
+  "recursiveSineSphereRadius": "구 반지름",
+  "recursiveSineSpherePhase": "위상(라디안)",
+  "recursiveSineSphereRaySteps": "광선 진행 단계 한도",
+  "recursiveSineSphereAnimate": "위상 애니메이션",
+  "viewerFormulaDetails": "수식 상세 정보",
+  "viewerShowFormulaAndLimits": "{name}. 수식과 한계 보기.",
+  "@viewerShowFormulaAndLimits": {
+    "description": "Accessible label for the viewer title button that opens the formula and limits sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerUndo": "실행 취소",
+  "viewerRedo": "다시 실행",
+  "viewerPlayCompact": "재생",
+  "viewerEditCompact": "편집",
+  "viewerEditHint": "편집을 누르면 무작위로 바뀝니다. 길게 누르면 조작 패널이 열립니다.",
+  "viewerEditHintValue": "{label}: {value}",
+  "@viewerEditHintValue": {
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {label}: {value}."
+  },
+  "viewerEditHintOn": "켜짐",
+  "viewerEditHintOff": "꺼짐",
+  "viewerColorCompact": "색상",
+  "@viewerColorCompact": {
+    "description": "Short toolbar label for the color tool."
+  },
+  "viewerMixCompact": "혼합",
+  "viewerSaveCompact": "저장",
+  "viewerEditTools": "프랙탈 편집",
+  "viewerChooseColors": "색상 선택. 길게 누르면 무작위로 설정합니다.",
+  "viewerToolsCompact": "도구",
+  "viewerMoreTools": "도구",
+  "viewerToolOptions": "옵션",
+  "viewerCopyLinkAction": "링크 복사",
+  "viewerActionSectionSaveShare": "저장 및 공유",
+  "viewerActionSectionExploreAnimate": "탐색 및 애니메이션",
+  "viewerActionSectionVisualEffects": "시각 효과",
+  "viewerActionSectionViewReport": "보기 및 신고",
+  "viewerActionSettingsPalette": "팔레트 설정",
+  "viewerActionSettingsExplore": "탐색 설정",
+  "viewerActionSettingsKaleidoscope": "만화경 설정",
+  "viewerActionSettingsFourier": "푸리에 설정",
+  "viewerActionSettingsText": "겹친 글자 편집",
+  "viewerActionSettingsCyclePalette": "다음 팔레트",
+  "viewerActionSettingsExploreCompact": "탐색 설정",
+  "viewerActionSettingsPaletteCompact": "팔레트 편집",
+  "viewerActionSettingsCyclePaletteCompact": "다음 팔레트",
+  "viewerActionSettingsFourierCompact": "푸리에 설정",
+  "viewerActionSettingsTextCompact": "글자 편집",
+  "viewerActionSettingsTextCompactTitle": "글자",
+  "viewerActionSettingsReportCompact": "신고",
+  "viewerActionSettingsRandomCompact": "무작위 선택",
+  "viewerActionSettingsFourierCompactTitle": "푸리에",
+  "@viewerActionSettingsFourierCompactTitle": {
+    "description": "Fourier is a surname; compact heading for spectrum options."
+  },
+  "paletteRainbow": "무지개",
+  "paletteReliefName": "{base} 부조 {number}",
+  "@paletteReliefName": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "paletteHueRed": "빨강",
+  "paletteHueOrange": "주황",
+  "paletteHueYellow": "노랑",
+  "paletteHueLime": "연두",
+  "paletteHueGreen": "초록",
+  "paletteHueTeal": "청록",
+  "paletteHueCyan": "하늘색",
+  "paletteHueBlue": "파랑",
+  "paletteHueViolet": "보라",
+  "paletteHueMagenta": "자홍",
+  "@paletteHueMagenta": {
+    "description": "Name of a hue in the color palette."
+  },
+  "paletteHuePink": "분홍",
+  "paletteCyclic": "순환형",
+  "paletteNonCyclic": "비순환형",
+  "palettePreviewUnavailable": "팔레트를 미리 볼 수 없습니다.",
+  "mathMilnorLimits": "이국적 구면에서 착안했지만 그 구면 자체는 아닙니다. N번 이내에 탈출하지 않아도 유계임이 증명되지는 않습니다. 0의 궤도만 다루며 전체 연결성 자취를 나타내지 않습니다.",
+  "@mathMilnorLimits": {
+    "description": "Limits of a finite orbit test. Preserve the distinction between failure to escape and proof of boundedness."
+  },
+  "mathTriangleUnion": "평행이동한 삼각형들의 합집합",
+  "mathPerronLimits": "유한 근사이며 넓이가 0인 집합이나 바늘의 연속적인 움직임을 나타내지 않습니다.",
+  "@mathPerronLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathImplicitSurface": "3D 음함수 곡면",
+  "mathLevelSetIntersection": "보수적으로 계산한 등위 집합과의 교차",
+  "mathSineSphereLimits": "사인 함수로 유한 번 변형한 구이며 부호 있는 거리 함수(SDF)나 무한 프랙탈이 아닙니다.",
+  "@mathSineSphereLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathDomainWarping": "Íñigo Quílez의 정의역 변형에서 착안",
+  "@mathDomainWarping": {
+    "description": "Keep the name and attribution to Íñigo Quílez."
+  },
+  "mathNumberWalls": "수의 벽",
+  "mathFiniteField": "유한체",
+  "mathDiscreteField": "이산장",
+  "mathToeplitzDeterminants": "정확히 계산한 Toeplitz 행렬식",
+  "mathWallSimilarity": "자기 유사성은 수열과 법에 따라 달라집니다.",
+  "mathWallVariants": "하나의 수의 벽에서 수열을 바꾼 변형",
+  "mathComplexDynamics": "복소 동역학",
+  "@mathComplexDynamics": {
+    "description": "Iteration of functions of a complex variable."
+  },
+  "mathRootFinding": "근 찾기",
+  "@mathRootFinding": {
+    "description": "Mathematical methods for finding zeros of functions."
+  },
+  "mathGeometricConstructions": "반복 함수계(IFS)와 기하학적 구성",
+  "@mathGeometricConstructions": {
+    "description": "IFS stands for iterated function systems."
+  },
+  "mathMapsAndFlows": "사상, 흐름과 끌개",
+  "@mathMapsAndFlows": {
+    "description": "Catalog filter and section title for a family of fractals. Maps are mathematical transformations, not geographic maps."
+  },
+  "mathTilings": "타일링, 치환과 L-시스템",
+  "@mathTilings": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathAutomata": "세포 오토마톤과 성장",
+  "@mathAutomata": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathScientificFields": "장, 스펙트럼과 과학 시각화",
+  "@mathScientificFields": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathArtisticSystems": "절차적 시스템과 예술적 시스템",
+  "@mathArtisticSystems": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathUnclassified": "미분류",
+  "@mathUnclassified": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathReviewedRecurrence": "소스 코드에서 검토한 점화식",
+  "mathNamedConfiguration": "이름이 지정된 구성",
+  "mathUnverifiedIdentity": "동일성 미확인",
+  "mathFormulaNotReviewed": "검토하지 않은 수식",
+  "mathInspiredTiling": "타일링에서 착안한 시각화",
+  "mathInspiredPacking": "도형 채우기에서 착안한 구성",
+  "mathParameters": "매개변수 구성",
+  "mathExponentFamily": "지수 계열의 한 유형",
+  "mathColoringVariant": "채색 방식의 변형",
+  "mathMeasurementVariant": "채색 또는 측정 방식의 변형",
+  "mathRelatedMethod": "관련 기법",
+  "mathDifferentRecurrence": "다른 점화식",
+  "mathParameterPlane": "매개변수 평면",
+  "mathDynamicalPlane": "동역학 평면",
+  "mathRootBasins": "근의 끌림 영역",
+  "mathEscapeView": "탈출 여부와 유계성 보기",
+  "mathSlice2d": "2D 단면",
+  "mathVolume3d": "3D 입체",
+  "mathComplex": "복소수",
+  "mathReal": "실수",
+  "@mathReal": {
+    "description": "The field of real numbers."
+  },
+  "mathQuaternion": "사원수",
+  "mathBicomplex": "이중복소수",
+  "mathUnverified": "미검증",
+  "mathDiscrete": "이산형",
+  "mathView2d": "2D 보기",
+  "mathView3d": "3D 보기",
+  "mathReviewedConfiguration": "소스 코드에서 검토한 점화식과 이름이 지정된 초기 구성",
+  "@mathReviewedConfiguration": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumericalRegularization": "소스 코드에서 검토한 점화식이며 수치 정규화를 적용할 수 있습니다.",
+  "@mathNumericalRegularization": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathConvergenceCaution": "소스 코드에서 갱신 규칙을 검토했으나 색상이 수렴을 증명하지는 않습니다.",
+  "@mathConvergenceCaution": {
+    "description": "Source inspection verifies the update rule only. A pixel color cannot establish mathematical convergence."
+  },
+  "mathUnboundUpdate": "완화 계수 유니폼에 값이 연결되지 않아 실제 갱신 규칙은 확인되지 않았습니다.",
+  "@mathUnboundUpdate": {
+    "description": "The shader input for relaxation has no bound value. The effective update cannot be verified."
+  },
+  "mathTilingLimits": "타일링에서 착안했으며 정확한 치환 타일링인지는 확인되지 않았습니다.",
+  "@mathTilingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPackingLimits": "도형 채우기에서 착안했으며 표준 접선 조건의 충족 여부는 확인되지 않았습니다.",
+  "@mathPackingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathInspiredRule": "규칙에서 착안한 절차적 시각화",
+  "@mathInspiredRule": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathRuleView": "절차적 규칙 보기",
+  "mathRuleVisualization": "규칙의 절차적 시각화",
+  "mathNearestRoot": "가장 가까운 근의 끌림 영역에 따라 채색",
+  "mathInitialConditions": "초기 조건별 탈출 여부와 유계성을 나타내며 궤도 밀도는 아닙니다.",
+  "mathTimeSlice": "시간에 따라 변하는 4D 상태의 2D 단면",
+  "mathEscapeTime": "탈출 시간",
+  "mathOrbitTrap": "궤도 트랩 채색",
+  "mathHouseholder": "Householder 보정",
+  "mathNoRelationship": "확인된 관련성 없음",
+  "mathJuliaParameters": "2차 Julia의 매개변수 구성",
+  "mathExponentLimits": "지수 계열의 한 유형이며 반드시 다항식인 것은 아닙니다.",
+  "@mathExponentLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPhoenixMemory": "기억 항이 있는 별개의 점화식이며 Julia 채색이 아닙니다.",
+  "mathMandelbrotColoring": "2차 Mandelbrot의 채색 또는 측정 방식 변형",
+  "mathConjugatePower": "다른 점화식: 거듭제곱 전에 켤레복소수로 변환",
+  "mathAbsolutePower": "다른 점화식: 거듭제곱 전에 성분별 절댓값 적용",
+  "mathProceduralRule": "규칙 설정에 따른 절차적 시각화이며 세포 오토마톤의 전개를 검증한 것은 아닙니다.",
+  "mathRootMethods": "서로 관련된 근 찾기 방법이지 같은 방법의 다른 이름이 아닙니다.",
+  "mathAperiodicTilings": "서로 관련된 비주기 타일링이지 같은 타일링의 다른 이름이 아닙니다.",
+  "mathInversiveConstructions": "서로 관련된 반전 구성이지만 차원이 다르며 단면이나 투영 관계는 확인되지 않았습니다.",
+  "mathAlgebraDimension": "바탕이 되는 대수 구조의 차원과 렌더링 차원이 다릅니다.",
+  "mathDifferentAlgebra": "다른 대수 구조에서 쓰는 관련 기법이며 복소수 기법의 다른 이름이 아닙니다.",
+  "mathUnverifiedFormula": "미검증 수식: 이 렌더러는 수학적 검토를 거치지 않았습니다.",
+  "mathPerformance": "공연용 프랙탈",
+  "@mathPerformance": {
+    "description": "Catalog family for interactive audiovisual performance, not computational speed."
+  },
+  "mathProjectionXZ": "x-z 평면에 투영한 유한 3D 궤도",
+  "mathProjectionOblique": "정규 직교 기저를 갖는 기울어진 평면에 투영한 유한 3D 궤도",
+  "mathFixedStep": "고정 간격 RK4 궤적",
+  "mathTrajectoryLimits": "유한 수치 근사입니다. 시드, 간격, 초기 제외 단계 수와 표본 수를 저장합니다. 이전 버전에서 저장한 화면은 기존 초기 조건 그림을 유지합니다.",
+  "@mathTrajectoryLimits": {
+    "description": "This is a finite numerical approximation. Previously saved portraits represent initial conditions."
+  },
+  "mathNumberTheory": "정수론",
+  "@mathNumberTheory": {
+    "description": "Catalog filter and section title for a family of fractals. The mathematical study of integers."
+  },
+  "mathDomainColoring": "정의역 채색",
+  "mathBorwein": "함수 방정식과 Borwein 가속법을 적용한 에타 급수",
+  "mathZetaLimits": "−10 ≤ Re(s) ≤ 10, |Im(s)| ≤ 50 범위에서 수치 계산한 ζ입니다. 색상이 만나는 곳이 영점입니다. 자명한 영점은 실수축 위의 음의 짝수에 있습니다. Re(s) = ½ 위에 표시된 비자명한 영점은 Riemann 가설을 시각적으로 보여 줄 뿐 증명하지는 않습니다.",
+  "@mathZetaLimits": {
+    "description": "Preserve the domain bounds and distinguish a visual illustration of the Riemann hypothesis from proof."
+  },
+  "mathSquareGrid": "정사각 격자",
+  "mathAntWalk": "정확히 계산한 다색 개미의 이동",
+  "mathAntLimits": "경계가 있는 격자에서의 유한 보행",
+  "@mathAntLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathAntRules": "하나의 개미에 서로 다른 회전 규칙 적용",
+  "mathIntegers": "정수",
+  "mathSquareSpiral": "정수의 정사각 나선",
+  "mathUlam": "Ulam 소수 나선",
+  "mathUlamLimits": "유한한 정사각 나선 위의 소수 분포이며 자기 유사 프랙탈이 아닙니다.",
+  "@mathUlamLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathArchimedeanSpiral": "정수의 아르키메데스 나선",
+  "mathSacks": "Sacks 수 나선",
+  "mathSacksLimits": "유한한 나선 위의 소수 분포이며 자기 유사 프랙탈이 아닙니다.",
+  "@mathSacksLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumberLine": "수직선 위의 반원",
+  "mathRecaman": "OEIS A005132의 원호 도표",
+  "@mathRecaman": {
+    "description": "Sequence identifier OEIS A005132 must remain unchanged."
+  },
+  "mathRecamanLimits": "유한한 정수 수열 도표이며 자기 유사 프랙탈이 아닙니다.",
+  "@mathRecamanLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathStartingName": "초기 구성: {name}",
+  "@mathStartingName": {
+    "description": "The initial preset name may differ from the current edited mathematical rule.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMilnorOrbit": "{equation}; 0의 유한 궤도만 해당",
+  "@mathMilnorOrbit": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathZetaRule": "{equation}, Re(s) < ½에서는 반사합니다. 색조는 arg ζ(s)를 나타내며 선택 사항인 띠는 log|ζ(s)|를 나타냅니다. 밝은 안내선은 Re(s) = ½을, 흐린 안내선은 Re(s) = 0과 1을 표시합니다.",
+  "@mathZetaRule": {
+    "description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathAntRule": "{turn} 규칙에 따라 회전하고 색상을 (k + 1) mod 규칙 길이로 설정한 뒤 한 칸 이동합니다.",
+  "@mathAntRule": {
+    "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUlamRule": "{equation}; 중심에서 k = 1로 시작해 오른쪽, 위, 왼쪽, 아래 순으로 정사각 고리를 넓혀 갑니다. 0–500번 고리에서는 시험 나눗셈으로 소수 여부를 정확히 판별합니다.",
+  "@mathUlamRule": {
+    "description": "The equation includes the chosen first number. Keep the range 0–500 and k = 1 unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSacksRule": "n의 위치는 반지름 √n, 각도 2π√n이며 제곱수는 양의 x축 위에 있습니다.",
+  "@mathSacksRule": {
+    "description": "Preserve n, √n and the angle 2π√n."
+  },
+  "mathRecamanRule": "a(0) = 0; 뺀 값이 양수이고 아직 나오지 않았다면 a(n) = a(n−1) − n, 그 외에는 a(n) = a(n−1) + n",
+  "@mathRecamanRule": {
+    "description": "Keep signs and subscripts. Subtract only when the resulting positive integer has not occurred yet."
+  },
+  "mathTrajectoryRule": "{equations}; 시작점 {seed}에서 유한 RK4 근사, dt={step}, 초기 제외 단계 수={burnIn}, 표본 수={samples}; 투영={projection}; 이전 버전에서 저장한 화면은 초기 조건 그림을 유지합니다.",
+  "@mathTrajectoryRule": {
+    "description": "Numerical RK4 integration. Keep equation, seed coordinates, time step, discarded steps, retained samples and projection ID verbatim.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      },
+      "seed": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      },
+      "burnIn": {
+        "type": "String"
+      },
+      "samples": {
+        "type": "String"
+      },
+      "projection": {
+        "type": "String"
+      }
+    }
+  },
+  "mathFractionalPower": "{equation}; 분기를 선택한 실수 거듭제곱(atan); {initial}; 반지름 하한 1e-8",
+  "@mathFractionalPower": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNegativeDegree": "{equation}; 역반복이 아닌 유리 사상의 변형; {initial}; 반지름 하한 1e-8",
+  "@mathNegativeDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathIntegerDegree": "{equation}; 정수 차수 다항식; {initial}; 반지름 하한 1e-8",
+  "@mathIntegerDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuadraticTricorn": "{equation}; 2차 Tricorn",
+  "@mathQuadraticTricorn": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerMember": "{equation}; 거듭제곱 계열의 한 유형",
+  "@mathPowerMember": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerBranch": "{equation}; 거듭제곱 계열의 한 유형으로 분기를 선택한 실수 거듭제곱 사용",
+  "@mathPowerBranch": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathTrapMode": "{equation}; 궤도 트랩 모드 {mode}에서는 점화식은 그대로 두고 측정 및 채색 방식만 바꿉니다.",
+  "@mathTrapMode": {
+    "description": "A mode number selects a display measurement. It leaves the underlying iteration unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSineClamp": "{equation}; 초월함수 성분을 +/-20으로 제한하고 로그와 나눗셈을 안전하게 계산합니다.",
+  "@mathSineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathCosineClamp": "{equation}; 입력 성분을 +/-12로 제한하고 로그와 나눗셈을 안전하게 계산합니다.",
+  "@mathCosineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathLifeRule": "생명 게임 계열 {rule}; 규칙의 절차적 시각화이며 세포 오토마톤의 전개를 검증한 것은 아닙니다.",
+  "@mathLifeRule": {
+    "description": "The rule is a literal birth/survival mask. The visual effect does not certify cellular evolution.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNewtonRule": "{equation}; 나눗셈에 정규화를 적용하며 색상이 수렴을 증명하지는 않습니다.",
+  "@mathNewtonRule": {
+    "description": "Keep the equation unchanged. Regularization affects division and displayed colors do not establish convergence.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUnboundFormula": "실제 수식 미확인: 셰이더 {equation}; 완화 계수 유니폼에 값이 연결되지 않았습니다.",
+  "@mathUnboundFormula": {
+    "description": "The displayed shader formula is unverified because the relaxation uniform receives no value. Keep all symbols unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathRegularizedRule": "{equation}; 정규화된 나눗셈",
+  "@mathRegularizedRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathHenonRule": "{equations}; 초기 상태 = 4*pixel; 탈출 여부와 유계성 보기",
+  "@mathHenonRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuaternionRule": "{equation}; 사원수; {initial}",
+  "@mathQuaternionRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathStartingConfiguration": "초기 구성",
+  "mathCurrentRule": "현재 규칙 / 수식",
+  "mathFibonacciStatus": "C²의 2D 초기 단면이며 불변이 아닙니다. 어두운 색은 N번 이내에 탈출하지 않았다는 뜻이지 유계임이 증명됐다는 뜻은 아닙니다. 부동소수점 비교는 증명이 아닙니다.",
+  "moduleUniformSpanningTree": "균등 신장 트리",
+  "treeDescription": "유한한 정사각 격자에서 고리를 지우며 걷는 Wilson의 방법입니다. 경계의 꼭짓점은 격자 안의 이웃에만 연결됩니다. 꼭짓점을 누르면 뿌리까지의 경로가 표시됩니다. 초기화하면 한 걸음씩 다시 볼 수 있습니다.",
+  "treeSide": "격자 한 변의 길이",
+  "treeRoot": "뿌리",
+  "treeTopLeft": "왼쪽 위",
+  "treeTopRight": "오른쪽 위",
+  "treeBottomLeft": "왼쪽 아래",
+  "treeBottomRight": "오른쪽 아래",
+  "treeCenter": "중앙",
+  "treeSeed": "시드",
+  "treeBudget": "최대 걸음 수",
+  "treeReset": "보행 초기화",
+  "treeFinish": "보행 마치기",
+  "treeStep": "한 걸음 이동",
+  "treeStatus": "꼭짓점 {vertex} · 뿌리 {root}",
+  "@treeStatus": {
+    "placeholders": {
+      "vertex": {
+        "type": "int"
+      },
+      "root": {
+        "type": "int"
+      }
+    }
+  },
+  "treeWalking": "보행 {step}단계",
+  "@treeWalking": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "treeCapped": "걸음 수 한도에 도달했습니다. 한도를 높이거나 시드를 바꾸세요.",
+  "moduleSleTrace": "Schramm–Loewner 궤적(SLE)",
+  "sleDescription": "상반평면에서 현형 SLE의 유한 근사를 따라가 보세요. 시드로 생성한 분산 κt의 브라운 운동이 틈을 움직입니다. 이론적 차원은 극한 곡선의 차원입니다.",
+  "sleKappa": "확산 계수 κ",
+  "sleSteps": "단계 수",
+  "sleMillis": "시간 간격(× 0.001)",
+  "sleSeed": "시드",
+  "sleReseed": "새 시드 생성",
+  "sleSettings": "시드 {seed} · {steps}단계",
+  "@sleSettings": {
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "sleTheory": "이론적 차원 1 + κ/8 = {dimension}",
+  "@sleTheory": {
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleFkRandomCluster": "FK 무작위 군집",
+  "fkDescription": "연결된 지점은 같은 색으로 표시합니다. 금색 선은 가장 긴 경계 고리를 따라갑니다. 경계를 연결하면 바깥 테두리를 통해 경계 지점들이 이어집니다. q = 1이면 각 결합이 독립적으로 확률 p로 열립니다. q가 더 크면 전체 결합을 12회 갱신해도 표본이 평형에 도달하지 못할 수 있습니다.",
+  "fkSize": "한 변의 지점 수",
+  "fkP": "결합 매개변수 p",
+  "fkQ": "군집 가중치 q",
+  "fkSeed": "시드",
+  "fkWired": "경계 지점 연결",
+  "fkFreeLabel": "자유 경계",
+  "fkWiredLabel": "연결 경계",
+  "fkCount": "군집 {count}{count, plural, =1{개} other{개}}",
+  "@fkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moduleSelfSimilarMeasure": "자기 유사 측도",
+  "measureDescription": "가중치가 있는 사상 fᵢ(x) = rᵢx + tᵢ가 질량을 어떻게 분포시키는지 비교하세요. 막대는 각 범위를 감싸는 구간을, 띠는 유한 히스토그램을 보여 줍니다. 이 공식은 서로 다른 합성 사상의 확률을 사용하며 사상이 겹칠 때도 추정치를 제공합니다.",
+  "measureRate": "비율 {index} (÷12)",
+  "@measureRate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureShift": "평행이동 {index} (÷12)",
+  "@measureShift": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureWeight": "가중치 {index}",
+  "@measureWeight": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureDimension": "근사 차원 · min(1, h/χ) ≈ {value}",
+  "@measureDimension": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measureOverlap": "일치하는 사상 통합됨",
+  "measureRebuild": "다시 구성",
+  "modulePoissonVoronoiCrossing": "Poisson–Voronoi 가로지르기",
+  "vorDescription": "p를 높이면 각 셀의 표식은 그대로 두고 더 많은 셀을 점유합니다. 변을 공유하며 연결된 셀은 같은 색으로 표시하고 가로지르는 경로는 금색으로 표시합니다. 이 유한 Poisson 근사는 정사각형 안에서 최대 180개 지점을 표본으로 뽑고 바깥 지점은 무시합니다.",
+  "vorProbability": "점유 확률 p",
+  "vorSeed": "시드",
+  "vorBudget": "탐색 한도(셀 수)",
+  "vorFound": "가로지르는 경로를 찾았습니다.",
+  "vorAbsent": "이 유한 영역에는 가로지르는 경로가 없습니다.",
+  "vorCapped": "작업 한도에 도달해 탐색을 멈췄습니다.",
+  "moduleDoubleDimer": "이중 이합체 고리",
+  "dimerDescription": "유한한 정사각 격자에서 서로 독립인 두 완전 매칭을 비교하세요. 공통 변은 회색으로 한 번만 표시합니다. 나머지 고리는 중첩 깊이에 따라 색을 입힙니다. 이 유한 모형은 반평면의 스케일링 극한을 나타내지 않습니다.",
+  "dimerLayer": "레이어",
+  "dimerGrid": "격자 크기",
+  "dimerSeed": "시드",
+  "dimerBudget": "계수 한도(상태 수)",
+  "dimerOverlay": "겹쳐 보기",
+  "dimerA": "매칭 A",
+  "dimerB": "매칭 B",
+  "dimerLoops": "고리만",
+  "dimerCapped": "계수 한도에 도달해 표본이 없습니다. 한도를 높이거나 더 작은 격자를 사용하세요.",
+  "moduleEpicycles": "주전원",
+  "epicyclesPath": "경로",
+  "epicyclesStar": "별",
+  "epicyclesSquare": "정사각형",
+  "epicyclesKoch": "Koch 눈송이",
+  "epicyclesHilbert": "Hilbert 고리",
+  "epicyclesCustom": "사용자 지정 경로",
+  "epicyclesTerms": "항 수",
+  "epicyclesSpeed": "속도",
+  "epicyclesShowCircles": "원 표시",
+  "epicyclesShowTrace": "궤적 표시",
+  "epicyclesWave": "원과 파동",
+  "epicyclesDrawing": "원으로 그리기",
+  "epicyclesDraw": "그리기",
+  "epicyclesTime": "시간",
+  "epicyclesReadyToDraw": "그래프 위에 한 획을 그리세요. 손을 떼면 경로가 닫힙니다.",
+  "epicyclesShortStroke": "더 길게 그리세요(최소 8개 점). 이전 경로를 유지했습니다.",
+  "epicyclesEmptyStroke": "그래프를 가로질러 한 획을 그리세요. 이전 경로를 유지했습니다.",
+  "epicyclesUnavailable": "주전원을 불러오지 못했습니다. 모듈을 다시 열어 시도하세요.",
+  "epicyclesPlotValue": "주전원: {path}, 원 {count, plural, other{{count}개}}, 오차는 경로 크기의 {error}%입니다.",
+  "@epicyclesPlotValue": {
+    "description": "Screen reader summary of the closed path, Fourier terms and mean reconstruction error.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
+  "epicyclesWaveValue": "원과 파동: 회전하는 점의 높이가 사인파를 그립니다.",
+  "param4DSlice": "4D 단면",
+  "moduleTesseract": "정팔포체",
+  "tesseractView": "4D 보기",
+  "tesseractWireframe": "정팔포체 골격",
+  "tesseractHypersphere": "초구 단면",
+  "tesseractSlicePosition": "단면 위치(w)",
+  "tesseractAngle": "{plane} 회전",
+  "@tesseractAngle": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractProjectionDistance": "투영 거리(w)",
+  "tesseractAxis": "{axis}축",
+  "@tesseractAxis": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationSummary": "회전: {angles}.",
+  "@tesseractRotationSummary": {
+    "placeholders": {
+      "angles": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractEmpty": "w = {w}에서 단면이 비어 있습니다. 단면을 보려면 w를 −1과 1 사이로 옮기세요.",
+  "@tesseractEmpty": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractPoint": "w = {w}에서 단면은 점입니다.",
+  "@tesseractPoint": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractBall": "w = {w}에서 단면은 반지름이 {radius}인 공입니다.",
+  "@tesseractBall": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "radius": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractLoading": "4D 도형 불러오는 중…",
+  "tesseractUnavailable": "4D 도형을 불러오지 못했습니다. 앱을 다시 시작하거나 페이지를 새로고침하세요.",
+  "coastlineMeasure": "측정",
+  "coastlineTitle": "해안선 자",
+  "coastlineShape": "기준 도형",
+  "coastlineSnowflake": "Koch 눈송이",
+  "coastlineOpenCurve": "열린 Koch 곡선",
+  "coastlineReference": "기준 곡선을 따라 컴퍼스로 거리를 잽니다. 기본 도형의 한 변 길이가 측정 단위입니다.",
+  "coastlineRuler": "자 길이",
+  "coastlineRulerValue": "자 길이: {ruler}",
+  "@coastlineRulerValue": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLength": "측정 길이",
+  "coastlineLengthValue": "측정 길이: {length}",
+  "@coastlineLengthValue": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineEstimate": "차원 추정치: {estimate}. 알려진 값: {known}.",
+  "@coastlineEstimate": {
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      },
+      "known": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineRange": "깊이 {depth} · 자 길이 범위: {small}~{large}",
+  "@coastlineRange": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      },
+      "small": {
+        "type": "String"
+      },
+      "large": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineChart": "양대수 적합 · 차원 = 1 − 기울기",
+  "coastlineLogRuler": "ln(자 길이)",
+  "coastlineLogLength": "ln(측정 길이)",
+  "coastlineTableRow": "자 길이 {ruler}, 측정 길이 {length}.",
+  "@coastlineTableRow": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLoading": "기준 곡선 측정 중…",
+  "coastlineUnavailable": "측정값을 불러오지 못했습니다. 측정을 닫았다가 다시 여세요. 문제가 계속되면 앱을 다시 불러오세요.",
+  "startupLoading": "불러오는 중…",
+  "@startupLoading": {
+    "description": "Shown while preferences and services load before Home."
+  },
+  "startupFailed": "시작 실패",
+  "startupRecovery": "앱을 끝까지 불러오지 못했습니다. 다시 시도하거나 SAFE_MODE=1로 실행하여 문제를 진단하세요.",
+  "@startupRecovery": {
+    "description": "Keep the launch flag SAFE_MODE=1 exactly as written."
+  },
+  "safeModeBanner": "안전 모드: 기기 충돌 원인을 진단하기 위해 셰이더 렌더링을 껐습니다.",
+  "catalogListPreviewApproximate": "근사 미리보기",
+  "@catalogListPreviewApproximate": {
+    "description": "Short label on a lower quality thumbnail in the list."
+  },
+  "gaussianQuaternionSlice": "사원수 단면",
+  "@gaussianQuaternionSlice": {
+    "description": "Open a cross section of quaternion points, not a section of the menu."
+  },
+  "gaussianStepValue": "최대 이동 거리의 제곱: {limit}",
+  "@gaussianStepValue": {
+    "description": "Squared length of one step on the Gaussian prime map.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "numberWallSeedValue": "난수 시드: {seed}",
+  "@numberWallSeedValue": {
+    "description": "Seed integer used to reproduce a random sequence.",
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      }
+    }
+  },
+  "epicyclesTimeValue": "시간: {percent}%",
+  "@epicyclesTimeValue": {
+    "description": "Position in the animation as a whole percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerColorSchemeNumber": "색상 구성 {index}",
+  "@viewerColorSchemeNumber": {
+    "description": "Numeric index of an unnamed color scheme.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "looperCrossfadeLabel": "연결부 교차 전환 · {percent}",
+  "@looperCrossfadeLabel": {
+    "description": "Crossfade value including the percent sign.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetLabel": "{name} 내보내기 프리셋, {details}",
+  "@exportPresetLabel": {
+    "description": "Spoken export setting name followed by file format and pixel dimensions.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetSelected": "{name} 내보내기 프리셋, {details}, 선택됨",
+  "@exportPresetSelected": {
+    "description": "Spoken selected export setting name followed by file format and pixel dimensions.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPlan": "{format} • {resolution}",
+  "@exportPlan": {
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {format} • {resolution}. File format and resolution in pixels, displayed on an export option.",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "resolution": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFormatWithFallback": "{format} ({fallback})",
+  "@exportFormatWithFallback": {
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {format} ({fallback}). File format and localized explanation of PNG fallback.",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "fallback": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFileDetail": "{resolution} • {format} • {size}",
+  "@exportFileDetail": {
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {resolution} • {format} • {size}. Image dimensions in pixels, format name and file size including unit (B, KB or MB).",
+    "placeholders": {
+      "resolution": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportVideoDefaults": "동영상 내보내기 화면은 아직 기본 틀만 갖춰져 있습니다. 내보내기를 누르면 기본 옵션으로 실행됩니다.",
+  "shareFractalCaption": "Fractal Forge의 {name}.",
+  "@shareFractalCaption": {
+    "description": "Name of the selected fractal. Fractal Forge is the product name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDiagnosticLog": "Flutter Fractal Forge 진단 로그",
+  "@shareDiagnosticLog": {
+    "description": "Keep the product name Flutter Fractal Forge."
+  },
+  "failureRetry": "다시 시도하세요.",
+  "@failureRetry": {
+    "description": "Recovery advice used as the reason in a failed operation message when the cause is unknown."
+  },
+  "failureStorage": "여유 공간과 쓰기 권한을 확인한 뒤 다시 시도하세요.",
+  "failureDirectory": "대상 폴더를 열 수 없습니다. 접근 권한을 확인한 뒤 다시 시도하세요.",
+  "failureUnsupported": "이 플랫폼에서는 이 작업을 사용할 수 없습니다.",
+  "failureSize": "더 작은 이미지 크기를 선택한 뒤 다시 시도하세요.",
+  "failureBusy": "현재 내보내기가 끝날 때까지 기다렸다가 다시 시도하세요.",
+  "batchRestoreFailed": "원래 화면을 복원하지 못했습니다. 프랙탈을 다시 여세요.",
+  "batchExportItem": "내보내는 중 {index}/{total}: {name}",
+  "@batchExportItem": {
+    "description": "One-based index and total number of presets; name may be user text.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "batchBuildingSheet": "모아보기 이미지 만드는 중…",
+  "@batchBuildingSheet": {
+    "description": "A sheet of exported image thumbnails."
+  },
+  "batchCancelledAfter": "{count}/{total}개 완료 후 취소됨",
+  "@batchCancelledAfter": {
+    "description": "Completed and planned item counts at cancellation.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportLocation": "저장 위치: {path}",
+  "@batchExportLocation": {
+    "description": "The local folder path is user data.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSheetLocation": "모아보기 이미지: {path}",
+  "@batchSheetLocation": {
+    "description": "Path of the file showing all exported thumbnails.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchGalleryStatus": "{status} · {warning}",
+  "@batchGalleryStatus": {
+    "description": "Batch outcome and a warning about images not copied to the gallery.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperFailedWithCopy": "배경화면을 적용하지 못했습니다. {error} 사본은 앱 폴더에만 저장했습니다.",
+  "@wallpaperFailedWithCopy": {
+    "description": "Applying the wallpaper failed after an app-only save. The localized recovery sentence includes final punctuation.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperCopyStatus": "{status} {warning}",
+  "@wallpaperCopyStatus": {
+    "description": "Wallpaper outcome and a warning that a copy is only in the app folder.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "frmSyntaxError": "{position}번째 문자의 FRM 문법이 올바르지 않습니다. 아래 예시를 확인하세요.",
+  "@frmSyntaxError": {
+    "description": "One-based position of a parser error in the entered formula. Keep FRM.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "frmUnknownVariable": "알 수 없는 변수: {name}",
+  "@frmUnknownVariable": {
+    "description": "Variable name typed into the formula editor; do not translate the name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "frmEvaluationFailed": "수식을 계산하지 못했습니다. 변수와 연산을 확인하세요.",
+  "cpuFallbackTitle": "안정적인 렌더러 사용 중",
+  "@cpuFallbackTitle": {
+    "description": "The CPU fallback renderer is active."
+  },
+  "trajectoryRenderFailed": "궤적을 그리지 못했습니다. 보기를 초기화하거나 다른 프랙탈을 사용해 보세요.",
+  "@trajectoryRenderFailed": {
+    "description": "Shown when an attractor orbit cannot be computed safely."
+  },
+  "cpuCheckPassed": "CPU 검사: 통과, 비율={ratio}",
+  "@cpuCheckPassed": {
+    "description": "Debug overlay: fraction of non-black pixels in a valid CPU frame, from zero to one.",
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuCheckWarning": "CPU 검사: 경고, 비율={ratio}",
+  "@cpuCheckWarning": {
+    "description": "Debug overlay: fraction of non-black pixels in a suspect CPU frame, from zero to one.",
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuRenderFailed": "CPU 렌더링에 실패했습니다. 다른 프랙탈을 사용해 보세요.",
+  "cpuHighResolution": "고해상도 ✦",
+  "rendererHighPrecision": "고정밀(CPU)",
+  "rendererFiniteTrajectory": "유한 RK4 궤적",
+  "@rendererFiniteTrajectory": {
+    "description": "RK4 is the Runge–Kutta method; retain the abbreviation."
+  },
+  "rendererPrecisionPending": "정밀 계산 대기 중",
+  "rendererDeepPreview": "고배율 GPU 미리보기",
+  "rendererCpuPrecision": "CPU 정밀 계산",
+  "fourierSpatialView": "공간 영역 보기",
+  "@fourierSpatialView": {
+    "description": "The image before the Fourier transform."
+  },
+  "fourierMagnitude": "푸리에 변환의 크기",
+  "@fourierMagnitude": {
+    "description": "Magnitude spectrum, not a physical size. Fourier is a surname."
+  },
+  "fourierAxis": "푸리에 에너지가 가장 강한 축: {orientation}, {degrees, plural, other{{degrees}도}}",
+  "@fourierAxis": {
+    "description": "Localized orientation and axis angle in whole degrees.",
+    "placeholders": {
+      "orientation": {
+        "type": "String"
+      },
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "fourierSummary": "푸리에 스펙트럼. 저주파 전력 {low}퍼센트, 중주파 전력 {mid}퍼센트, 고주파 전력 {high}퍼센트. {axis}. 스펙트럼 엔트로피 {entropy}, 스펙트럼 평탄도 {flatness}, 이방성 {anisotropy}, 스펙트럼 변화량 {flux}. 현재 화면의 기본 장에 대한 유한 수치 분석입니다.",
+  "@fourierSummary": {
+    "description": "Spoken spectrum. Low, mid and high are percentages. Axis is a localized statement without final punctuation. Remaining statistics are dimensionless decimal values.",
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "mid": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      },
+      "axis": {
+        "type": "String"
+      },
+      "entropy": {
+        "type": "String"
+      },
+      "flatness": {
+        "type": "String"
+      },
+      "anisotropy": {
+        "type": "String"
+      },
+      "flux": {
+        "type": "String"
+      }
+    }
+  },
+  "fourierRetainedSummary": "현재 프레임의 스펙트럼을 볼 수 없어 마지막으로 얻은 결과를 표시합니다. {summary}",
+  "@fourierRetainedSummary": {
+    "description": "Summary describes the retained spectrum, not a new sample.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyDepthValue": "재귀 깊이: {depth}",
+  "@uncertaintyDepthValue": {
+    "description": "Number of recursive subdivisions.",
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyGridValue": "3진 격자: {side} × {side}",
+  "@uncertaintyGridValue": {
+    "description": "Grid side length measured in cells.",
+    "placeholders": {
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyMaskValue": "{name}, 점유된 셀 {occupied, plural, other{{occupied}개}}, 전체 셀 {total, plural, other{{total}개}}",
+  "@uncertaintyMaskValue": {
+    "description": "Spoken mask name and counts on the finite grid.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "occupied": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyNormValue": "제한된 푸리에 변환의 노름 추정치: {value}",
+  "@uncertaintyNormValue": {
+    "description": "Estimated norm, a dimensionless decimal.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyEnergyValue": "최대 잔류 에너지 추정치: {value}%",
+  "@uncertaintyEnergyValue": {
+    "description": "Percentage with one decimal place.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyLeakageValue": "최소 누출량 추정치: {value}%",
+  "@uncertaintyLeakageValue": {
+    "description": "Percentage with one decimal place.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyBoundValue": "Hilbert–Schmidt 상계: {value}",
+  "@uncertaintyBoundValue": {
+    "description": "Numeric upper bound; preserve both surnames.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyResidualValue": "수렴 잔차: {value}, {iterations, plural, other{{iterations}회}} 반복 후({status})",
+  "@uncertaintyResidualValue": {
+    "description": "Residual in scientific notation, iteration count and convergence status.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "iterations": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderErrorTitle": "셰이더 오류",
+  "@shaderErrorTitle": {
+    "description": "GPU program used to render the fractal."
+  },
+  "shaderAttempt": "시도 {attempt}/{total}",
+  "@shaderAttempt": {
+    "description": "Current shader load attempt and retry limit.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shaderCompilationFailed": "셰이더를 컴파일하지 못했습니다. 이 프랙탈은 기기와 호환되지 않을 수 있습니다.",
+  "shaderMissing": "셰이더 파일을 찾을 수 없습니다. 앱을 다시 설치하세요.",
+  "shaderMemory": "GPU 메모리가 부족합니다. 다른 앱을 닫아 보세요.",
+  "shaderUnsupported": "이 기기의 GPU는 이 프랙탈의 셰이더에 필요한 기능을 지원하지 않습니다.",
+  "shaderCompilationTip": "이 프랙탈의 셰이더가 GPU와 호환되지 않을 수 있습니다. 더 단순한 프랙탈을 사용해 보세요.",
+  "shaderMissingTip": "셰이더 파일이 없는 것 같습니다. 앱을 다시 설치하면 문제가 해결될 수 있습니다.",
+  "shaderMemoryTip": "다른 앱을 닫아 GPU 메모리를 확보한 뒤 다시 시도하세요.",
+  "shaderUnsupportedTip": "기기의 GPU가 이 프랙탈에 필요한 기능을 지원하지 않을 수 있습니다.",
+  "shaderRestartTip": "문제가 계속되면 앱이나 기기를 다시 시작해 보세요.",
+  "errorShowDetails": "세부 정보 표시",
+  "errorHideDetails": "세부 정보 숨기기",
+  "errorStackTrace": "호출 스택 추적",
+  "@errorStackTrace": {
+    "description": "Diagnostic call stack, not a drawing trace."
+  },
+  "errorTruncatedTrace": "{trace}\n… 외 {count, plural, other{{count}줄}}",
+  "@errorTruncatedTrace": {
+    "description": "First lines of a diagnostic stack trace and number of omitted lines.",
+    "placeholders": {
+      "trace": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorShaderRecovery": "셰이더를 컴파일하거나 불러오지 못했습니다. 다른 프랙탈을 사용하거나 앱을 다시 시작하세요.",
+  "errorNetworkTitle": "연결 오류",
+  "errorNetworkRecovery": "연결할 수 없습니다. 인터넷 연결을 확인하세요.",
+  "errorCriticalTitle": "문제가 발생했습니다.",
+  "errorCriticalRecovery": "예기치 않은 오류가 발생했습니다. 앱을 다시 시작하세요.",
+  "errorGenericTitle": "오류가 발생했습니다.",
+  "errorGenericRecovery": "문제가 발생했습니다. 다시 시도하세요.",
+  "errorShaderPermanent": "셰이더 불러오기 실패",
+  "errorShaderIncompatible": "이 프랙탈은 기기와 호환되지 않습니다. 다른 프랙탈을 사용해 보세요.",
+  "errorShaderAttempt": "셰이더를 컴파일하지 못했습니다. 총 {total}번 중 {attempt}번째 시도입니다.",
+  "@errorShaderAttempt": {
+    "description": "Current attempt number and total allowed attempts.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSwitchFractal": "프랙탈 바꾸기",
+  "shaderLabTitle": "셰이더 실험실",
+  "shaderLabFailed": "FragmentProgram 불러오기 오류",
+  "@shaderLabFailed": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabLoading": "FragmentProgram: 불러오는 중…",
+  "@shaderLabLoading": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabLoaded": "FragmentProgram: 불러오기 완료",
+  "@shaderLabLoaded": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabRun": "테스트 실행",
+  "shaderLabRunning": "실행 중…",
+  "shaderLabSolid": "1) 단색(Container)",
+  "@shaderLabSolid": {
+    "description": "Container is a Flutter class."
+  },
+  "shaderLabGradient": "2) 기본 제공 LinearGradient",
+  "@shaderLabGradient": {
+    "description": "LinearGradient is a Flutter class."
+  },
+  "shaderLabRatio": "{title}  (어두운 픽셀 비율: {ratio})",
+  "@shaderLabRatio": {
+    "description": "Shader test title and proportion of dark pixels or a dash.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderLabLoadingShader": "셰이더 불러오는 중…",
+  "viewerFourierHint": "현재 프랙탈을 공간 영역과 주파수 영역에서 살펴보세요. {action}",
+  "@viewerFourierHint": {
+    "description": "Screen reader hint followed by the platform-specific action for opening settings.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomComparisonSpoken": "{zoom} {comparison}",
+  "@viewerZoomComparisonSpoken": {
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {zoom} {comparison}. Spoken zoom power and a localized comparison of physical widths.",
+    "placeholders": {
+      "zoom": {
+        "type": "String"
+      },
+      "comparison": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationAndSlice": "{rotation} {slice}",
+  "@tesseractRotationAndSlice": {
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {rotation} {slice}. Rotation of the 4D object and the status of the current cross section.",
+    "placeholders": {
+      "rotation": {
+        "type": "String"
+      },
+      "slice": {
+        "type": "String"
+      }
+    }
+  },
+  "screenReaderSliderValue": "{value} ({percent}%)",
+  "@screenReaderSliderValue": {
+    "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {value} ({percent}%). Current numeric value and position within the slider range.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "exportTooLarge": "내보낼 이미지가 너무 큽니다. {width}×{height} 크기는 {limit}픽셀을 초과합니다. 더 작은 크기를 선택하세요.",
+  "@exportTooLarge": {
+    "description": "Requested image width and height in pixels and maximum total pixel count.",
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "performanceTitle": "성능",
+  "@performanceTitle": {
+    "description": "Heading on the frame timing overlay."
+  },
+  "performanceShort": "성능",
+  "@performanceShort": {
+    "description": "Abbreviation for rendering performance."
+  },
+  "performanceUnavailable": "측정 불가",
+  "@performanceUnavailable": {
+    "description": "No process memory measurement is available."
+  },
+  "performanceBuild": "빌드",
+  "@performanceBuild": {
+    "description": "Frame build time in milliseconds."
+  },
+  "performanceRaster": "래스터화",
+  "@performanceRaster": {
+    "description": "Rasterization time in milliseconds."
+  },
+  "performanceTotal": "합계",
+  "@performanceTotal": {
+    "description": "Total frame duration in milliseconds."
+  },
+  "performanceLong": "지연",
+  "@performanceLong": {
+    "description": "Number of frames that took too long."
+  },
+  "performanceMemory": "메모리",
+  "@performanceMemory": {
+    "description": "Process memory in MB."
+  },
+  "performanceExcellent": "매우 좋음",
+  "@performanceExcellent": {
+    "description": "Frame rate rating."
+  },
+  "performanceGood": "좋음",
+  "@performanceGood": {
+    "description": "Frame rate rating."
+  },
+  "performanceFair": "보통",
+  "@performanceFair": {
+    "description": "Frame rate rating."
+  },
+  "performancePoor": "나쁨",
+  "@performancePoor": {
+    "description": "Frame rate rating."
+  },
+  "performanceShaders": "셰이더 컴파일 {count, plural, other{{count}회}} 감지됨",
+  "@performanceShaders": {
+    "description": "Number of shader compilations detected during rendering.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
