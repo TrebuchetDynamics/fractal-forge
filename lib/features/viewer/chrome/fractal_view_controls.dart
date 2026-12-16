@@ -29,6 +29,12 @@ class FractalViewControls extends StatelessWidget {
   final bool fourierEnabled;
   final bool textOverlayEnabled;
   final bool showFractalReport;
+
+  /// Debug preference, independent of platform report availability.
+  final bool showDebugReportShortcut;
+
+  /// The header owns the shortcut when three targets cannot fit on the rail.
+  final bool reportInHeader;
   final bool supportsAuxiliaryTools;
   final ViewerCommands commands;
 
@@ -56,6 +62,8 @@ class FractalViewControls extends StatelessWidget {
     required this.fourierEnabled,
     required this.textOverlayEnabled,
     this.showFractalReport = false,
+    this.showDebugReportShortcut = false,
+    this.reportInHeader = false,
     this.compactViewport = false,
     this.supportsAuxiliaryTools = true,
     required this.commands,
@@ -79,6 +87,8 @@ class FractalViewControls extends StatelessWidget {
             pausedByUserCorrection: service.pausedByUserCorrection,
           );
     final sideRail = isShortLandscape(mq.size);
+    final debug = showDebugReportShortcut && showFractalReport;
+    final pinReport = debug && !reportInHeader;
     final horizontalMargin =
         compactViewport ? 0.0 : (mq.size.width < 480 ? 8.0 : 16.0);
     final insets = EdgeInsets.fromLTRB(
@@ -91,7 +101,11 @@ class FractalViewControls extends StatelessWidget {
           horizontalMargin,
       math.max(math.max(mq.padding.bottom, mq.viewPadding.bottom),
               mq.systemGestureInsets.bottom) +
-          (compactViewport ? 0 : 16),
+          (compactViewport
+              ? 0
+              : sideRail && debug
+                  ? 8
+                  : 16),
     );
     final toolbar = Padding(
       padding: insets,
@@ -129,18 +143,45 @@ class FractalViewControls extends StatelessWidget {
                   surface: ViewerToolSurface.rail,
                   autoExploreStatus: autoExploreStatus,
                 );
-                final buttons = [
+                final primary = [
                   for (final (index, tool) in rail.indexed)
                     if (!hidden.contains(tool) &&
                         viewerToolVisible(tool, toolContext))
                       _railTool(tool, toolContext, index, showLabel: !sideRail),
+                ];
+                final availableWidth = constraints.maxWidth - 4;
+                final primaryWidths = [
+                  if (!sideRail)
+                    for (final button in primary)
+                      _captionWidth(context, button.label, target),
+                ];
+                final toolsWidth = sideRail
+                    ? target
+                    : _captionWidth(context, l10n.viewerToolsCompact, target);
+                final reportWidth = pinReport ? target : 0.0;
+                // Drop the Tools caption before squeezing a scrolling action.
+                final widest = primaryWidths.fold<double>(target, math.max);
+                final toolsCaption = !sideRail &&
+                    (!debug || toolsWidth + reportWidth + widest <= availableWidth);
+                final buttons = [
+                  ...primary,
+                  if (pinReport)
+                    _ViewerTool(
+                      toolKey: ViewerToolLayout.debugReportKey,
+                      icon: ViewerToolLayout.debugReportIcon,
+                      label: l10n.tooltipReportFractal,
+                      showLabel: false,
+                      sortOrder: ViewerToolLayout.rail.length.toDouble(),
+                      onPressed:
+                          isExporting ? null : commands.share.reportFractal,
+                    ),
                   _ViewerTool(
                     toolKey: const ValueKey('viewerToolsButton'),
                     icon: Icons.more_horiz_rounded,
                     label: l10n.viewerToolsCompact,
                     semanticLabel: l10n.viewerMoreTools,
-                    showLabel: !sideRail,
-                    sortOrder: ViewerToolLayout.rail.length.toDouble(),
+                    showLabel: toolsCaption,
+                    sortOrder: ViewerToolLayout.rail.length + 1.0,
                     onPressed: isExporting ? null : toolContext.onShowMore,
                   ),
                 ];
@@ -148,35 +189,56 @@ class FractalViewControls extends StatelessWidget {
                     button.toolKey == const ValueKey('viewerSaveShareButton')
                         ? const ValueKey('viewerExportButton')
                         : null;
+                final pinnedCount = pinReport ? 2 : 1;
                 if (sideRail) {
+                  final split = buttons.length - (debug ? pinnedCount : 0);
+                  final strip = SingleChildScrollView(
+                    key: const ValueKey('viewerToolbarScroll'),
+                    primary: false,
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        for (final button in buttons.take(split))
+                          SizedBox(key: exportKey(button), child: button),
+                      ],
+                    ),
+                  );
                   return SizedBox(
                     width: target + 4,
-                    child: SingleChildScrollView(
-                      key: const ValueKey('viewerToolbarScroll'),
-                      primary: false,
+                    // The outer shared scroll has unbounded height.
+                    height: compactViewport && debug ? 2 * target + 8 : null,
+                    child: Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 2, vertical: 4),
                       child: FocusTraversalGroup(
                         policy: OrderedTraversalPolicy(),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            for (final button in buttons)
-                              SizedBox(key: exportKey(button), child: button),
-                          ],
-                        ),
+                        child: debug
+                            ? Column(
+                                mainAxisSize: MainAxisSize.min,
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  Flexible(child: strip),
+                                  ...buttons.skip(split)
+                                ],
+                              )
+                            : strip,
                       ),
                     ),
                   );
                 }
-                // Measure whole captions, not individual words. Never wrap
-                // the toolbar or shrink a touch target to fit a phone.
+                // Reserve both fixed cells before measuring scrolling captions.
+                final toolsCell = toolsCaption
+                    ? math.min(availableWidth, toolsWidth)
+                    : target;
+                final primaryWidth = debug
+                    ? availableWidth - reportWidth - toolsCell
+                    : availableWidth;
                 final widths = [
-                  for (final button in buttons)
-                    math.min(constraints.maxWidth - 4,
-                        _captionWidth(context, button.label, target)),
+                  for (final width in primaryWidths)
+                    math.min(primaryWidth, width),
+                  if (pinReport) target,
+                  toolsCell,
                 ];
-                final availableWidth = constraints.maxWidth - 4;
                 final totalWidth =
                     widths.fold(0.0, (sum, width) => sum + width);
                 final extra =
@@ -189,12 +251,11 @@ class FractalViewControls extends StatelessWidget {
                       child: button,
                     ),
                 ];
-                // Keep Tools fixed only if every other action can still
-                // scroll fully into view next to it.
-                final pinTools = totalWidth > availableWidth &&
-                    widths.take(widths.length - 1).every(
-                        (width) => width + widths.last <= availableWidth);
-                final tools = pinTools ? cells.removeLast() : null;
+                final pinTools = debug ||
+                    (totalWidth > availableWidth &&
+                        widths.take(widths.length - 1).every(
+                            (width) => width + widths.last <= availableWidth));
+                final split = cells.length - (pinTools ? pinnedCount : 0);
                 return SingleChildScrollView(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -211,11 +272,11 @@ class FractalViewControls extends StatelessWidget {
                                 scrollDirection: Axis.horizontal,
                                 child: Row(
                                   crossAxisAlignment: CrossAxisAlignment.stretch,
-                                  children: cells,
+                                  children: cells.take(split).toList(),
                                 ),
                               ),
                             ),
-                            if (tools != null) tools,
+                            ...cells.skip(split),
                           ],
                         ),
                       ),
@@ -237,10 +298,14 @@ class FractalViewControls extends StatelessWidget {
                 parent: fabController, curve: AppAnimations.defaultCurve)),
         child: row == null
             ? toolbar
-            : sideRail && compactViewport
-                ? Column(
-                    mainAxisSize: MainAxisSize.min, children: [toolbar, row])
-                : Column(children: [Expanded(child: toolbar), row]),
+            : sideRail && debug && !compactViewport
+                ? Stack(
+                    alignment: Alignment.bottomRight, children: [toolbar, row])
+                : sideRail && compactViewport
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [toolbar, row])
+                    : Column(children: [Expanded(child: toolbar), row]),
       ),
     );
   }

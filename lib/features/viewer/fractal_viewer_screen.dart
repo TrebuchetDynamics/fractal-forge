@@ -2122,6 +2122,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   Future<void> _reportFractal(BuildContext context) async {
+    if (isNavigationBlocked ||
+        _chromeHidden ||
+        !(ModalRoute.of(context)?.isCurrent ?? true)) return;
     const tags = ViewerEffectsController.defaultReportTags;
     final controller = _activeController(context);
     final l10n = AppLocalizations.of(context)!;
@@ -3095,6 +3098,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     );
               final exploreStatusHeight = explorePillHeight +
                   (statusChip == null ? 0 : hudMetrics.touchTarget);
+              final debugMode =
+                  context.watch<RendererSettingsService?>()?.debugModeEnabled ??
+                      false;
+              final showFractalReport = !kIsWeb &&
+                  (defaultTargetPlatform == TargetPlatform.linux || debugMode);
+              final showDebugReportShortcut = debugMode && showFractalReport;
               final viewerChrome = ViewerChromeLayout.compute(
                 viewportHeight: constraints.maxHeight,
                 topInset: topInset,
@@ -3103,8 +3112,17 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 normalHudHeight: normalHudHeight,
                 minimumUsableHudHeight: hudMetrics.minimumUsableHeight,
                 compactRowHeight: compactRowHeight,
+                debugReportTarget:
+                    showDebugReportShortcut ? hudMetrics.touchTarget : 0,
+                toolbarWidth: constraints.maxWidth -
+                    safeInsets.horizontal -
+                    (media.size.width < 480 ? 16 : 32) -
+                    4,
+                // With Debug on, zoom sits beside the rail. Its 8px top and
+                // bottom margins and 8px inner padding leave room for Tools.
                 railMinimumHeight: sideRail
-                    ? hudMetrics.touchTarget + 32 + zoomButtonsHeight
+                    ? hudMetrics.touchTarget +
+                        (showDebugReportShortcut ? 24 : 32 + zoomButtonsHeight)
                     : null,
                 autoExplorePillHeight: exploreStatusHeight,
                 usesCoreChrome: _usesCoreViewerChrome,
@@ -3219,10 +3237,25 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           zoomButtonsHeight,
                     )
                   : statusBannerBottom;
+              final share = ViewerShareCommands(
+                quickSave: () {
+                  _dismissEditHint();
+                  _saveCurrentImage(context);
+                },
+                openExport: () => _openExport(context),
+                shareLink: () => _openShareLink(context),
+                shareImage: () => _shareCurrentImage(context),
+                reportFractal: () => _reportFractal(context),
+                openWallpaper: () => _openWallpaper(context),
+              );
               final chromeHeader = _viewerBuildChromeHeader(
                 context, controller,
                 showTitle: _showCoreViewerChrome,
-                compact: compactHeader,
+                compact: compactHeader ||
+                    (viewerChrome.reportInHeader && viewerChrome.toolsScrolled),
+                // Allow Back, title, favorite, zoom and Report plus their gaps.
+                stackActions: viewerChrome.reportInHeader &&
+                    headerWidth < 5 * hudMetrics.touchTarget + 36,
                 showBack: !widget.captureMode && Navigator.of(context).canPop(),
                 // Catalog Back leaves the route; system Back still
                 // dismisses the controls before leaving.
@@ -3233,6 +3266,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         .catalogIdFor(activeController.module),
                 canFavorite: !_exporting,
                 trailing: showSizeComparison ? null : zoomReadout?.widget,
+                debugReport: viewerChrome.reportInHeader
+                    ? FloatingActionButtonWidget(
+                        key: ViewerToolLayout.debugReportKey,
+                        icon: ViewerToolLayout.debugReportIcon,
+                        tooltip: l10n.tooltipReportFractal,
+                        onPressed:
+                            _exportFlowActive ? null : share.reportFractal,
+                      )
+                    : null,
                 below: showSizeComparison
                     ? Padding(
                         padding: const EdgeInsets.only(top: readoutGap),
@@ -3343,11 +3385,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             _historyProvider?.canGoForward ?? false,
                         fourierEnabled: _fourierEnabled,
                         textOverlayEnabled: _textOverlay.enabled,
-                        showFractalReport: !kIsWeb &&
-                            (defaultTargetPlatform == TargetPlatform.linux ||
-                                context
-                                    .watch<RendererSettingsService>()
-                                    .debugModeEnabled),
+                        showFractalReport: showFractalReport,
+                        showDebugReportShortcut: showDebugReportShortcut,
+                        reportInHeader: viewerChrome.reportInHeader,
                         commands: ViewerCommands(
                           motion: ViewerMotionCommands(
                             toggleLooper: () => _toggleLooper(context),
@@ -3403,17 +3443,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             openRandomCategories: () =>
                                 _openRandomCategories(context),
                           ),
-                          share: ViewerShareCommands(
-                            quickSave: () {
-                              _dismissEditHint();
-                              _saveCurrentImage(context);
-                            },
-                            openExport: () => _openExport(context),
-                            shareLink: () => _openShareLink(context),
-                            shareImage: () => _shareCurrentImage(context),
-                            reportFractal: () => _reportFractal(context),
-                            openWallpaper: () => _openWallpaper(context),
-                          ),
+                          share: share,
                         ),
                       ),
                     );
