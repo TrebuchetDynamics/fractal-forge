@@ -1,0 +1,1 @@
+Ya puedes exportar por lotes tus presets guardados en la aplicación nativa. Se ha mejorado la restauración de la vista tras exportar, la pausa de la exploración automática y el acceso a los presets con el teclado. También se han corregido la recuperación de sombreadores en caché, la comprobación de la GPU y la navegación por el historial.

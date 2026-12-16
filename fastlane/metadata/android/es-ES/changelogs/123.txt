@@ -1,0 +1,1 @@
+Las herramientas del visor se mantienen en una fila con etiquetas y desplazamiento horizontal. La búsqueda del catálogo se adapta mejor a los botones táctiles grandes. Se ha corregido el cálculo del ángulo en el origen al dibujar Burning Ship.

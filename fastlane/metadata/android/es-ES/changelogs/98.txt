@@ -1,0 +1,1 @@
+Se han renovado el icono de la aplicación y la documentación. También se han mejorado la selección de arquitecturas para cada paquete y las comprobaciones de integridad del catálogo.

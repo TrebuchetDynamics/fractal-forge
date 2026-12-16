@@ -1,0 +1,1 @@
+Los botones Atrás y Más ocupan menos espacio y se manejan mejor con el teclado. Se han mejorado la búsqueda, las explicaciones matemáticas y la precisión de las fórmulas. También se han corregido gestos y vistas de Crecimiento de coral con una semilla definida.

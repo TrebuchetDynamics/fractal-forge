@@ -1,0 +1,1 @@
+Los controles del visor se adaptan al tamaño de la pantalla y el menú Más agrupa las opciones. Antes de copiar un enlace puedes ver una vista previa de la imagen que vas a compartir. Los paneles, diálogos y botones tienen un diseño más uniforme.

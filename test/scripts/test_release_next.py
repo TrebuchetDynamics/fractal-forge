@@ -133,7 +133,46 @@ class ReleaseNextPlanTest(unittest.TestCase):
             self.assertIn("versionName=1.1.130\nversionCode=130", (root / release_next.MARKER).read_text())
             texts = {(root / release_next.CHANGELOGS / f"130{s}.txt").read_text() for s in ("", "1", "2", "3")}
             self.assertEqual(texts, {"What's new: X.\n"})
-            self.assertEqual(len(changed), 5)
+            spanish = root / "fastlane/metadata/android/es-ES/changelogs"
+            for suffix in ("", "1", "2", "3"):
+                path = spanish / f"130{suffix}.txt"
+                self.assertIn(path.relative_to(root).as_posix(), changed)
+                self.assertEqual(path.read_text(), plan.notes_es + "\n")
+            self.assertIn("mantenimiento", plan.notes_es)
+            self.assertEqual(len(changed), 9)
+
+    def test_spanish_summary_uses_the_planned_changes(self):
+        release, _ = self.release(log=merge("Fix catalog search") + merge("Improve PNG export"))
+        plan = release.plan()
+        self.assertIn("catálogo", plan.notes_es)
+        self.assertIn("exportación", plan.notes_es)
+        self.assertIn(plan.notes_es, plan.describe())
+        self.assertLess(len(plan.notes_es + "\n"), 500)
+
+    def test_spanish_summary_only_mentions_affected_features(self):
+        release, _ = self.release()
+        plan = release.plan(notes="Improve zoom in Fractal Forge.")
+        self.assertEqual(plan.notes_es, "Esta versión incluye cambios en el zoom.")
+
+    def test_spanish_override_is_validated_before_prep(self):
+        release, _ = self.release()
+        notes = "Ahora puedes guardar la vista actual."
+        plan = release.plan(notes="Save the current view.", notes_es=notes)
+        self.assertEqual(plan.notes_es, notes)
+        for invalid in ("  ", "á" * 499):
+            with self.assertRaisesRegex(ValueError, "es-ES"):
+                release.plan(notes_es=invalid)
+
+    def test_all_tracked_english_notes_have_spanish_equivalents(self):
+        english = ROOT / release_next.CHANGELOGS
+        spanish = ROOT / "fastlane/metadata/android/es-ES/changelogs"
+        for path in english.glob("[0-9]*.txt"):
+            translated = (spanish / path.name).read_text()
+            self.assertTrue(translated.strip(), path.name)
+            self.assertLess(len(translated), 500, path.name)
+            self.assertNotEqual(translated.strip(), path.read_text().strip(), path.name)
+            if len(path.stem) >= 4 and (english / f"{path.stem[:-1]}.txt").exists():
+                self.assertEqual(translated, (spanish / f"{path.stem[:-1]}.txt").read_text(), path.name)
 
 
 class DotenvTest(unittest.TestCase):
@@ -335,6 +374,16 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
 
     def run_release(self):
         return release_next.main(["--version", "1.1.128"])
+
+    def test_dry_run_previews_spanish_file_without_publishing(self):
+        path = release_next.ROOT / "notes-es.txt"
+        path.write_text("Se ha mejorado la búsqueda.\n", encoding="utf-8")
+        with patch.object(sys, "stdout", new_callable=StringIO) as output:
+            self.assertEqual(release_next.main(["--dry-run", "--version", "1.1.129",
+                                                "--notes-file-es", str(path)]), 0)
+        self.assertIn("Se ha mejorado la búsqueda.", output.getvalue())
+        self.lanes.assert_not_called()
+        self.distribute.assert_not_called()
 
     def assert_restored(self):
         self.assertEqual(self.runner.calls[-2:], [self.detach, self.restore])
