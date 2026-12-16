@@ -431,7 +431,7 @@
   "catalogPresetBranching": "শাখাবিস্তার",
   "catalogPresetBreathingForm": "শ্বাসপ্রশ্বাসের ছন্দে আকৃতি",
   "catalogPresetBulbilCluster": "মুকুলগুচ্ছ",
-  "catalogPresetBulletShotRelief": "গুলির ছাপ",
+  "catalogPresetBulletShotRelief": "গুলির ছাপের অবয়ব",
   "catalogPresetBurningShipD100": "জ্বলন্ত জাহাজ d=10.0",
   "catalogPresetBurningShipD110": "জ্বলন্ত জাহাজ d=11.0",
   "catalogPresetBurningShipD120": "জ্বলন্ত জাহাজ d=12.0",
@@ -1505,7 +1505,7 @@
   "catalogTitleSingularity": "বিশেষ বিন্দু",
   "catalogTitleSinhFractal": "অধিবৃত্তীয় সাইন ফ্র্যাক্টাল",
   "catalogTitleSinhJulia": "অধিবৃত্তীয় সাইন Julia",
-  "catalogTitleSinhMandelbrot": "অধিবৃত্তীয় সাইন Mandelbrot",
+  "catalogTitleSinhMandelbrot": "sinh Mandelbrot সেট",
   "catalogTitleSlowBlobB367S23478": "ধীর পিণ্ড B367/S23478",
   "@catalogTitleSlowBlobB367S23478": {
     "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
@@ -1585,7 +1585,7 @@
   "catalogTitleTangentJulia": "ট্যানজেন্ট Julia",
   "catalogTitleTangentMandelbrot": "ট্যানজেন্ট Mandelbrot",
   "catalogTitleTanhJulia": "অধিবৃত্তীয় ট্যানজেন্ট Julia",
-  "catalogTitleTanhMandelbrot": "অধিবৃত্তীয় ট্যানজেন্ট Mandelbrot",
+  "catalogTitleTanhMandelbrot": "tanh Mandelbrot সেট",
   "catalogTitleTaylorSeriesFractal": "Taylor ধারার ফ্র্যাক্টাল",
   "catalogTitleTempestAuroraTides": "ঝড়ে মেরুজ্যোতির জোয়ার",
   "catalogTitleTentMap": "তাঁবু ম্যাপ",
