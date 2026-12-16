@@ -1003,7 +1003,7 @@
   "catalogTitleExponentialJulia": "Exponential-Julia",
   "catalogTitleExternalRaysEquipotentialOverlay": "Externe Strahlen / Äquipotenziallinien einblenden",
   "catalogTitleF0212StandardMapChirikovLabel": "Chirikov-Standardabbildung",
-  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "Orbitfalle: Kreuz",
+  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "Orbitfalle: Linienkreuz",
   "catalogTitleFareyDiagram": "Farey-Diagramm",
   "catalogTitleFatouDustJulia": "Fatou-Staub-Julia",
   "catalogTitleFatouExponential": "Fatou-Exponentialfunktion",
@@ -1527,7 +1527,7 @@
   "catalogTitlePowerSumFractal": "Potenzsummenfraktal",
   "catalogTitlePrison": "Gefängnis",
   "catalogTitleProuhetTernaryQuilt": "Ternärer Prouhet-Quilt",
-  "catalogTitlePseudoKleinian": "Pseudokleinsche Gruppe",
+  "catalogTitlePseudoKleinian": "Pseudokleinsches Fraktal",
   "catalogTitlePseudoLifeB357S238": "Pseudoleben B357/S238",
   "@catalogTitlePseudoLifeB357S238": {
     "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
@@ -3409,7 +3409,7 @@
     }
   },
   "viewerUndo": "Zurück",
-  "viewerRedo": "Wiederholen",
+  "viewerRedo": "Vorwärts",
   "viewerPlayCompact": "Start",
   "viewerEditCompact": "Form",
   "viewerEditHint": "Tippe auf „Form“ für zufällige Parameter. Halte „Form“ für die Steuerung gedrückt.",
@@ -4346,7 +4346,7 @@
       }
     }
   },
-  "exportVideoDefaults": "Die Oberfläche für den Videoexport ist noch im Aufbau. Tippe auf „Exportieren“, um die Standardoptionen zu verwenden.",
+  "exportVideoDefaults": "Die Oberfläche für den Videoexport ist noch im Aufbau. Tippe auf „Export“, um die Standardoptionen zu verwenden.",
   "shareFractalCaption": "{name} in Fractal Forge.",
   "@shareFractalCaption": {
     "description": "Invariant: German also uses “in” before the unchanged product name. Name of the selected fractal. Fractal Forge is the product name.",
@@ -4367,7 +4367,7 @@
   "failureStorage": "Prüfe den freien Speicherplatz und die Schreibrechte und versuche es erneut.",
   "failureDirectory": "Zielordner konnte nicht geöffnet werden. Prüfe die Zugriffsrechte und versuche es erneut.",
   "failureUnsupported": "Dieser Vorgang ist auf dieser Plattform nicht verfügbar.",
-  "failureSize": "Wähle ein kleineres Bildformat und versuche es erneut.",
+  "failureSize": "Wähle eine geringere Auflösung und versuche es erneut.",
   "failureBusy": "Warte, bis der aktuelle Export abgeschlossen ist, und versuche es erneut.",
   "batchRestoreFailed": "Ursprüngliche Ansicht konnte nicht wiederhergestellt werden. Öffne das Fraktal erneut.",
   "batchExportItem": "Export {index}/{total}: {name}",
@@ -4796,7 +4796,7 @@
       }
     }
   },
-  "exportTooLarge": "Export zu groß: {width}×{height} überschreitet die Grenze von {limit} Pixeln. Wähle ein kleineres Format.",
+  "exportTooLarge": "Export zu groß: {width}×{height} überschreitet die Grenze von {limit} Pixeln. Wähle eine geringere Auflösung.",
   "@exportTooLarge": {
     "description": "Requested image width and height in pixels and maximum total pixel count.",
     "placeholders": {
