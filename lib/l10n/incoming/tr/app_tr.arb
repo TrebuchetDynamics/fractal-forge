@@ -643,7 +643,7 @@
   "@catalogTitle34LifeB34S34": {
     "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
   },
-  "catalogTitle3DApollonianSpherePacking": "3B Apollon küre paketlemesi",
+  "catalogTitle3DApollonianSpherePacking": "3B Apollonius küre paketlemesi",
   "catalogTitleAbelianSandpile": "Abel kum yığını",
   "catalogTitleAirplaneJulia": "Uçak Julia",
   "catalogTitleAizawaAttractor": "Aizawa çekicisi",
@@ -655,7 +655,7 @@
     "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
   },
   "catalogTitleAntiBuddhabrot": "Ters Buddhabrot",
-  "catalogTitleApollonianGasket": "Apollon contası",
+  "catalogTitleApollonianGasket": "Apollonius çember paketlemesi",
   "catalogTitleArneodoAttractor": "Arneodo çekicisi",
   "catalogTitleArnoldSCatMap": "Arnold kedi dönüşümü",
   "catalogTitleArnoldTonguesCircleMap": "Arnold dilleri / Çember dönüşümü",
@@ -796,7 +796,7 @@
   "catalogTitleCosecantJulia": "Kosekant Julia",
   "catalogTitleCosecantMandelbrot": "Kosekant Mandelbrot",
   "catalogTitleCoshJulia": "Hiperbolik kosinüs Julia",
-  "catalogTitleCoshMandelbrot": "Hiperbolik kosinüs Mandelbrot",
+  "catalogTitleCoshMandelbrot": "Mandelbrot (cosh)",
   "catalogTitleCosineJulia": "Kosinüs Julia",
   "catalogTitleCosineMandelbrot": "Kosinüs Mandelbrot",
   "catalogTitleCotangentJulia": "Kotanjant Julia",
@@ -808,7 +808,7 @@
   "catalogTitleCubicBurningShip": "Kübik Yanan Gemi",
   "catalogTitleCubicConnectednessLocus": "Kübik bağlantılılık yeri",
   "catalogTitleCurvatureChaosGame": "Eğrilik kaos oyunu",
-  "catalogTitleCyclicCA": "Döngüsel hücresel otomat",
+  "catalogTitleCyclicCA": "Döngüsel CA",
   "catalogTitleCyclicCAN16": "Döngüsel hücresel otomat (n=16)",
   "catalogTitleCyclicCAN4": "Döngüsel hücresel otomat (n=4)",
   "catalogTitleCyclicCellularAutomaton": "Döngüsel hücresel otomat",
@@ -889,7 +889,7 @@
   "catalogTitleExponentialJulia": "Üstel Julia",
   "catalogTitleExternalRaysEquipotentialOverlay": "Dış ışınlar / Eş potansiyel katmanı",
   "catalogTitleF0212StandardMapChirikovLabel": "Chirikov standart dönüşümü",
-  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "Yörünge tuzağı: Haç",
+  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "Haç biçimli yörünge tuzağı",
   "catalogTitleFareyDiagram": "Farey diyagramı",
   "catalogTitleFatouDustJulia": "Fatou tozu Julia",
   "catalogTitleFatouExponential": "Fatou üstel fonksiyonu",
@@ -1514,7 +1514,7 @@
   "catalogTitleSingularity": "Tekillik",
   "catalogTitleSinhFractal": "Hiperbolik sinüs fraktalı",
   "catalogTitleSinhJulia": "Hiperbolik sinüs Julia",
-  "catalogTitleSinhMandelbrot": "Hiperbolik sinüs Mandelbrot",
+  "catalogTitleSinhMandelbrot": "Mandelbrot (sinh)",
   "catalogTitleSlowBlobB367S23478": "Yavaş damla B367/S23478",
   "@catalogTitleSlowBlobB367S23478": {
     "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
@@ -1594,7 +1594,7 @@
   "catalogTitleTangentJulia": "Tanjant Julia",
   "catalogTitleTangentMandelbrot": "Tanjant Mandelbrot",
   "catalogTitleTanhJulia": "Hiperbolik tanjant Julia",
-  "catalogTitleTanhMandelbrot": "Hiperbolik tanjant Mandelbrot",
+  "catalogTitleTanhMandelbrot": "Mandelbrot (tanh)",
   "catalogTitleTaylorSeriesFractal": "Taylor serisi fraktalı",
   "catalogTitleTempestAuroraTides": "Fırtına ve kutup ışığı gelgitleri",
   "catalogTitleTentMap": "Çadır dönüşümü",
@@ -4044,7 +4044,7 @@
     }
   },
   "coastlineLoading": "Referans eğrisi ölçülüyor…",
-  "coastlineUnavailable": "Ölçüm yüklenemedi. Yeniden denemek için Ölç aracını kapatıp açın. Sorun sürerse uygulamayı yeniden yükleyin.",
+  "coastlineUnavailable": "Ölçüm yüklenemedi. Yeniden denemek için Ölç aracını kapatıp açın. Sorun sürerse uygulamayı yeniden başlatın.",
   "startupLoading": "Yükleniyor…",
   "@startupLoading": {
     "description": "Shown while preferences and services load before Home."
