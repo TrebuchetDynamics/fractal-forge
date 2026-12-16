@@ -185,6 +185,23 @@ void main() {
       expect(prefs.getBool('accessibility_large_targets'), isTrue);
     });
 
+    testWidgets('Restore toolbar keeps desktop targets and dismisses on Escape',
+        (tester) async {
+      await _pumpScreen(tester, initialPreferences: {
+        'viewer_tool_order': reversed,
+      });
+      await _openSettingsPage(tester, 'Controls');
+      expect(tester.getSize(restore).height, greaterThanOrEqualTo(48));
+      await tap(tester, restore);
+      for (final button in [cancel, restore.last]) {
+        expect(tester.getSize(button).height, greaterThanOrEqualTo(48));
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(cancel, findsNothing);
+      expect(tester.widget<TextButton>(restore).enabled, isTrue);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
     testWidgets(
         'Restore viewer toolbar waits for a move and retries only unsaved changes',
         (tester) async {
@@ -980,13 +997,7 @@ void main() {
                 'hydrogen_orbital',
                 'epicycles',
                 'tesseract',
-                'feedback_loop',
-                'sle_trace',
-                'fk_random_cluster',
-                'self_similar_measure',
-                'poisson_voronoi_crossing',
-                'uniform_spanning_tree',
-                'double_dimer',
+                'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer',
               }.contains(m.id))
           .length;
       expect(find.textContaining('$production production fractals'),

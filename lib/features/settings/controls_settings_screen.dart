@@ -53,7 +53,11 @@ class ControlsSettingsScreen extends StatelessWidget {
     final toolbarSize = target < kToolbarHeight ? kToolbarHeight : target;
     final order = settings.viewerToolOrder;
     final restoring = settings.restoringToolbar;
-    final buttonStyle = TextButton.styleFrom(minimumSize: Size.square(target));
+    final buttonStyle = TextButton.styleFrom(
+      minimumSize: Size.square(target),
+      // Desktop's compact density would shrink the configured hit target.
+      visualDensity: VisualDensity.standard,
+    );
     final textTheme = Theme.of(context).textTheme;
 
     Future<bool> moveTool(int from, int to) {
