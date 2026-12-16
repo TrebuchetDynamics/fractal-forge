@@ -214,26 +214,32 @@ void main() {
           final service = await _pumpScreen(tester, theme: theme);
           await service.setThemeMode(mode);
           await tester.pumpAndSettle();
-          final strings = AppLocalizations.of(
-            tester.element(find.byType(SettingsScreen)),
-          )!;
+          final context = tester.element(find.byType(SettingsScreen));
+          final strings = AppLocalizations.of(context)!;
+          final settings = context.read<RendererSettingsService>();
           for (final description in [
             strings.settingsLanguageSystem,
             strings.settingsAccessibilitySubtitle,
             strings.settingsControlsSubtitle,
-            strings.settingsPaletteSubtitle,
+            switch (mode) {
+              AppThemeMode.dark => strings.settingsThemeDark,
+              AppThemeMode.oled => strings.settingsThemeOled,
+              AppThemeMode.highContrast => strings.settingsThemeHighContrast,
+            },
             strings.settingsFormulaLabSubtitle,
             strings.settingsDebugModeSubtitle,
+            strings.settingsExplorationReminderMinutes(
+              settings.explorationReminderMinutes,
+            ),
             strings.settingsVersion(kAppVersion),
           ]) {
             await tester.scrollUntilVisible(find.text(description), 150);
             await tester.pumpAndSettle();
             expectPaintedContrast(tester, description);
           }
-          final picker = find.text(strings.paramColorScheme);
-          await tester.scrollUntilVisible(picker, -150);
+          await tester.scrollUntilVisible(_themeTile, -150);
           await tester.pumpAndSettle();
-          await tester.tap(picker.hitTestable().first);
+          await tester.tap(_themeTile);
           await tester.pumpAndSettle();
           expect(find.byIcon(Icons.check_rounded), findsOneWidget);
           for (final description in [
