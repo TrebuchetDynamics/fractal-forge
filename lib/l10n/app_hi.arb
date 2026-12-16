@@ -3081,7 +3081,7 @@
       "max": {}
     }
   },
-  "semanticSectionHeader": "{name} खंड, {count, plural, =1{1 फ्रैक्टल} other{{count} फ्रैक्टल}}",
+  "semanticSectionHeader": "{name} खंड, {count, plural, =1{{count} फ्रैक्टल} other{{count} फ्रैक्टल}}",
   "@semanticSectionHeader": {
     "placeholders": {
       "name": {},

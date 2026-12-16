@@ -6801,7 +6801,7 @@ class AppLocalizationsHi extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count फ्रैक्टल',
-      one: '1 फ्रैक्टल',
+      one: '$count फ्रैक्टल',
     );
     return '$name खंड, $_temp0';
   }

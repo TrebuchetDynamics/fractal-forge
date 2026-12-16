@@ -2291,7 +2291,7 @@
   "tooltipFullscreen": "Buong screen",
   "semanticSliderAdjust": "Isaayos mula {min} hanggang {max}",
   "@semanticSliderAdjust": {"placeholders": {"min": {}, "max": {}}},
-  "semanticSectionHeader": "Seksyong {name}, {count, plural, =1{1 fractal} other{{count} na fractal}}",
+  "semanticSectionHeader": "Seksyong {name}, {count, plural, =1{{count} fractal} other{{count} na fractal}}",
   "@semanticSectionHeader": {"placeholders": {"name": {}, "count": {"type": "int"}}},
   "semanticCatalogFilterChip": "Filter na {label}, {count, plural, one{{count} fractal} other{{count} fractal}}",
   "@semanticCatalogFilterChip": {"description": "Accessible label for a catalog filter chip; selection is exposed separately.", "placeholders": {"label": {"type": "String"}, "count": {"type": "int"}}},

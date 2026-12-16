@@ -6796,6 +6796,7 @@ class AppLocalizationsFa extends AppLocalizations {
       locale: localeName,
       other: '$count فراکتال',
       one: 'یک فراکتال',
+      zero: '0 فراکتال',
     );
     return 'بخش $name، $_temp0';
   }

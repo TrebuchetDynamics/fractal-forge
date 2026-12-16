@@ -24,11 +24,11 @@
     "before": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210"
   },
   "lib/l10n/app_localizations_fa.dart": {
-    "after": "854e15dbb3a012b3505e32a5448e2780c27d13146d202d8c9a6845e02b9a1d0f",
+    "after": "82594f1efe048f219b714742a5493da08a4675675bc5fa67b6e3c1465dfafa97",
     "before": null
   },
   "lib/l10n/app_localizations_fil.dart": {
-    "after": "03eee96f89d83140d2205d3a7d7ec302a80074bca64bf87ce276e972722ae90e",
+    "after": "fc37181f2e8d11e485b424684c51fa2154c9e7b96ddd9437fae6fa4da34ebfb9",
     "before": null
   },
   "lib/l10n/app_localizations_fr.dart": {
@@ -36,7 +36,7 @@
     "before": null
   },
   "lib/l10n/app_localizations_hi.dart": {
-    "after": "f1793cb7f39d720c6f9e2b856990ab875b4f08f9c5eb62304b98a1fb954d1ae7",
+    "after": "9fdfec463ef05786d4f97dfbf9e36b4a5d405ef16c2d86d8b2c1d73f929a8b18",
     "before": null
   },
   "lib/l10n/app_localizations_id.dart": {

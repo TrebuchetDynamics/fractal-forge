@@ -6937,7 +6937,7 @@ class AppLocalizationsFil extends AppLocalizations {
       count,
       locale: localeName,
       other: '$count na fractal',
-      one: '1 fractal',
+      one: '$count fractal',
     );
     return 'Seksyong $name, $_temp0';
   }
