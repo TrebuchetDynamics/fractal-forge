@@ -3099,7 +3099,7 @@
       }
     }
   },
-  "mathMilnorOrbit": "\u2066{equation}\u2069؛ فقط مدار متناهی صفر",
+  "mathMilnorOrbit": "\u2067\u2066{equation}\u2069؛ فقط مدار متناهی صفر\u2069",
   "@mathMilnorOrbit": {
     "placeholders": {
       "equation": {
@@ -3107,7 +3107,7 @@
       }
     }
   },
-  "mathZetaRule": "\u2066{equation}\u2069، با بازتاب برای \u2066Re(s) < ½\u2069. فام نشان‌دهندهٔ \u2066arg ζ(s)\u2069 و نوارهای اختیاری نشان‌دهندهٔ \u2066log|ζ(s)|\u2069 هستند. خط راهنمای روشن \u2066Re(s) = ½\u2069 و خطوط کم‌نور \u2066Re(s) = 0\u2069 و \u2066Re(s) = 1\u2069 را نشان می‌دهند.",
+  "mathZetaRule": "\u2067\u2066{equation}\u2069، با بازتاب برای \u2066Re(s) < ½\u2069. فام نشان‌دهندهٔ \u2066arg ζ(s)\u2069 و نوارهای اختیاری نشان‌دهندهٔ \u2066log|ζ(s)|\u2069 هستند. خط راهنمای روشن \u2066Re(s) = ½\u2069 و خطوط کم‌نور \u2066Re(s) = 0\u2069 و \u2066Re(s) = 1\u2069 را نشان می‌دهند.\u2069",
   "@mathZetaRule": {
     "placeholders": {
       "equation": {
@@ -3115,7 +3115,7 @@
       }
     }
   },
-  "mathAntRule": "طبق \u2066{turn}\u2069 بچرخید، مقدار رنگ را از \u2066(k + 1) mod\u2069 طول قاعده به دست آورید و یک خانه جلو بروید",
+  "mathAntRule": "\u2067طبق \u2066{turn}\u2069 بچرخید، مقدار رنگ را از \u2066(k + 1) mod طول قاعده\u2069 به دست آورید و یک خانه جلو بروید\u2069",
   "@mathAntRule": {
     "placeholders": {
       "turn": {
@@ -3123,7 +3123,7 @@
       }
     }
   },
-  "mathUlamRule": "\u2066{equation}\u2069؛ در مرکز \u2066k = 1\u2069 است. سپس در حلقه‌های مربعی بزرگ‌شونده به‌ترتیب به راست، بالا، چپ و پایین بروید. در حلقه‌های \u20660–500\u2069 اول بودن عدد با تقسیم آزمایشی به‌طور دقیق تعیین می‌شود.",
+  "mathUlamRule": "\u2067\u2066{equation}\u2069؛ در مرکز \u2066k = 1\u2069 است. سپس در حلقه‌های مربعی بزرگ‌شونده به‌ترتیب به راست، بالا، چپ و پایین بروید. در حلقه‌های \u20660–500\u2069 اول بودن عدد با تقسیم آزمایشی به‌طور دقیق تعیین می‌شود.\u2069",
   "@mathUlamRule": {
     "placeholders": {
       "equation": {
@@ -3131,9 +3131,9 @@
       }
     }
   },
-  "mathSacksRule": "عدد n در شعاع \u2066√n\u2069 و زاویهٔ \u20662π√n\u2069؛ مربع‌ها روی نیم‌محور مثبت x قرار دارند",
-  "mathRecamanRule": "\u2066a(0) = 0\u2069؛ اگر \u2066a(n−1) − n\u2069 مثبت باشد و قبلاً به کار نرفته باشد، \u2066a(n) = a(n−1) − n\u2069 و در غیر این صورت \u2066a(n) = a(n−1) + n\u2069",
-  "mathTrajectoryRule": "\u2066{equations}\u2069؛ تقریب متناهی RK4 از \u2066{seed}\u2069، \u2066dt={step}\u2069، گام‌های دورریخته‌شده: {burnIn}، نمونه‌ها: {samples}؛ تصویر: \u2066{projection}\u2069؛ نماهای قدیمی ذخیره‌شده نگارهٔ شرایط آغازین را حفظ می‌کنند",
+  "mathSacksRule": "\u2067عدد n در شعاع \u2066√n\u2069 و زاویهٔ \u20662π√n\u2069؛ مربع‌ها روی نیم‌محور مثبت x قرار دارند\u2069",
+  "mathRecamanRule": "\u2067\u2066a(0) = 0\u2069؛ اگر \u2066a(n−1) − n\u2069 مثبت باشد و قبلاً به کار نرفته باشد، \u2066a(n) = a(n−1) − n\u2069 و در غیر این صورت \u2066a(n) = a(n−1) + n\u2069\u2069",
+  "mathTrajectoryRule": "\u2067\u2066{equations}\u2069؛ تقریب متناهی RK4 از \u2066{seed}\u2069، \u2066dt={step}\u2069، گام‌های دورریخته‌شده: {burnIn}، نمونه‌ها: {samples}؛ تصویر: \u2066{projection}\u2069؛ نماهای قدیمی ذخیره‌شده نگارهٔ شرایط آغازین را حفظ می‌کنند\u2069",
   "@mathTrajectoryRule": {
     "placeholders": {
       "equations": {
@@ -3156,7 +3156,7 @@
       }
     }
   },
-  "mathFractionalPower": "\u2066{equation}\u2069؛ توان حقیقی با شاخهٔ انتخابی (atan)؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069",
+  "mathFractionalPower": "\u2067\u2066{equation}\u2069؛ توان حقیقی با شاخهٔ انتخابی (atan)؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069\u2069",
   "@mathFractionalPower": {
     "placeholders": {
       "equation": {
@@ -3167,7 +3167,7 @@
       }
     }
   },
-  "mathNegativeDegree": "\u2066{equation}\u2069؛ گونه‌ای از نگاشت گویا، نه تکرار وارون؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069",
+  "mathNegativeDegree": "\u2067\u2066{equation}\u2069؛ گونه‌ای از نگاشت گویا، نه تکرار وارون؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069\u2069",
   "@mathNegativeDegree": {
     "placeholders": {
       "equation": {
@@ -3178,7 +3178,7 @@
       }
     }
   },
-  "mathIntegerDegree": "\u2066{equation}\u2069؛ چندجمله‌ای با درجهٔ صحیح؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069",
+  "mathIntegerDegree": "\u2067\u2066{equation}\u2069؛ چندجمله‌ای با درجهٔ صحیح؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069\u2069",
   "@mathIntegerDegree": {
     "placeholders": {
       "equation": {
@@ -3189,7 +3189,7 @@
       }
     }
   },
-  "mathQuadraticTricorn": "\u2066{equation}\u2069؛ Tricorn درجهٔ دو",
+  "mathQuadraticTricorn": "\u2067\u2066{equation}\u2069؛ Tricorn درجهٔ دو\u2069",
   "@mathQuadraticTricorn": {
     "placeholders": {
       "equation": {
@@ -3197,7 +3197,7 @@
       }
     }
   },
-  "mathPowerMember": "\u2066{equation}\u2069؛ عضو خانوادهٔ توان‌ها",
+  "mathPowerMember": "\u2067\u2066{equation}\u2069؛ عضو خانوادهٔ توان‌ها\u2069",
   "@mathPowerMember": {
     "placeholders": {
       "equation": {
@@ -3205,7 +3205,7 @@
       }
     }
   },
-  "mathPowerBranch": "\u2066{equation}\u2069؛ عضو خانوادهٔ توان‌ها؛ توان حقیقی با شاخهٔ انتخابی",
+  "mathPowerBranch": "\u2067\u2066{equation}\u2069؛ عضو خانوادهٔ توان‌ها؛ توان حقیقی با شاخهٔ انتخابی\u2069",
   "@mathPowerBranch": {
     "placeholders": {
       "equation": {
@@ -3213,7 +3213,7 @@
       }
     }
   },
-  "mathTrapMode": "\u2066{equation}\u2069؛ حالت {mode} تلهٔ مداری، اندازه‌گیری یا رنگ‌آمیزی را تغییر می‌دهد، نه رابطهٔ بازگشتی را",
+  "mathTrapMode": "\u2067\u2066{equation}\u2069؛ حالت {mode} تلهٔ مداری، اندازه‌گیری یا رنگ‌آمیزی را تغییر می‌دهد، نه رابطهٔ بازگشتی را\u2069",
   "@mathTrapMode": {
     "placeholders": {
       "equation": {
@@ -3224,7 +3224,7 @@
       }
     }
   },
-  "mathSineClamp": "\u2066{equation}\u2069؛ مؤلفه‌های متعالی به بازهٔ \u2066+/-20\u2069 محدود می‌شوند؛ لگاریتم و تقسیم ایمن",
+  "mathSineClamp": "\u2067\u2066{equation}\u2069؛ مؤلفه‌های متعالی به بازهٔ \u2066+/-20\u2069 محدود می‌شوند؛ لگاریتم و تقسیم ایمن\u2069",
   "@mathSineClamp": {
     "placeholders": {
       "equation": {
@@ -3232,7 +3232,7 @@
       }
     }
   },
-  "mathCosineClamp": "\u2066{equation}\u2069؛ مؤلفه‌های ورودی به بازهٔ \u2066+/-12\u2069 محدود می‌شوند؛ لگاریتم و تقسیم ایمن",
+  "mathCosineClamp": "\u2067\u2066{equation}\u2069؛ مؤلفه‌های ورودی به بازهٔ \u2066+/-12\u2069 محدود می‌شوند؛ لگاریتم و تقسیم ایمن\u2069",
   "@mathCosineClamp": {
     "placeholders": {
       "equation": {
@@ -3240,7 +3240,7 @@
       }
     }
   },
-  "mathLifeRule": "شبه‌زندگی \u2066{rule}\u2069؛ مصورسازی رویه‌ای قاعده است، نه تحول تأییدشدهٔ خودکارهٔ سلولی",
+  "mathLifeRule": "\u2067شبه‌زندگی \u2066{rule}\u2069؛ مصورسازی رویه‌ای قاعده است، نه تحول تأییدشدهٔ خودکارهٔ سلولی\u2069",
   "@mathLifeRule": {
     "placeholders": {
       "rule": {
@@ -3248,7 +3248,7 @@
       }
     }
   },
-  "mathNewtonRule": "\u2066{equation}\u2069؛ تقسیم منظم‌سازی‌شده؛ رنگ، همگرایی را اثبات نمی‌کند",
+  "mathNewtonRule": "\u2067\u2066{equation}\u2069؛ تقسیم منظم‌سازی‌شده؛ رنگ، همگرایی را اثبات نمی‌کند\u2069",
   "@mathNewtonRule": {
     "placeholders": {
       "equation": {
@@ -3256,7 +3256,7 @@
       }
     }
   },
-  "mathUnboundFormula": "فرمول مؤثر تأیید نشده است: سایه‌زن \u2066{equation}\u2069؛ مقداری به ورودی یکنواخت آرام‌سازی متصل نیست",
+  "mathUnboundFormula": "\u2067فرمول مؤثر تأیید نشده است: سایه‌زن \u2066{equation}\u2069؛ مقداری به ورودی یکنواخت آرام‌سازی متصل نیست\u2069",
   "@mathUnboundFormula": {
     "placeholders": {
       "equation": {
@@ -3264,7 +3264,7 @@
       }
     }
   },
-  "mathRegularizedRule": "\u2066{equation}\u2069؛ تقسیم منظم‌سازی‌شده",
+  "mathRegularizedRule": "\u2067\u2066{equation}\u2069؛ تقسیم منظم‌سازی‌شده\u2069",
   "@mathRegularizedRule": {
     "placeholders": {
       "equation": {
@@ -3272,7 +3272,7 @@
       }
     }
   },
-  "mathHenonRule": "\u2066{equations}\u2069؛ حالت آغازین برابر \u20664*pixel\u2069؛ نمای گریز یا کرانداری",
+  "mathHenonRule": "\u2067\u2066{equations}\u2069؛ حالت آغازین برابر \u20664*pixel\u2069؛ نمای گریز یا کرانداری\u2069",
   "@mathHenonRule": {
     "placeholders": {
       "equations": {
@@ -3280,7 +3280,7 @@
       }
     }
   },
-  "mathQuaternionRule": "\u2066{equation}\u2069؛ چهارتایی؛ \u2066{initial}\u2069",
+  "mathQuaternionRule": "\u2067\u2066{equation}\u2069؛ چهارتایی؛ \u2066{initial}\u2069\u2069",
   "@mathQuaternionRule": {
     "placeholders": {
       "equation": {
@@ -3577,9 +3577,9 @@
       }
     }
   },
-  "coastlineChart": "برازش لگاریتمی دو محور · بُعد برابر یک منهای شیب است",
-  "coastlineLogRuler": "لگاریتم طبیعی طول خط‌کش",
-  "coastlineLogLength": "لگاریتم طبیعی طول اندازه‌گیری‌شده",
+  "coastlineChart": "برازش لگاریتمی دو محور · \u2066\u2067بُعد\u2069 = 1 − \u2067شیب\u2069\u2069",
+  "coastlineLogRuler": "\u2066ln(طول خط‌کش)\u2069",
+  "coastlineLogLength": "\u2066ln(طول اندازه‌گیری‌شده)\u2069",
   "coastlineTableRow": "طول خط‌کش \u2066{ruler}\u2069؛ طول اندازه‌گیری‌شده \u2066{length}\u2069.",
   "@coastlineTableRow": {
     "placeholders": {
