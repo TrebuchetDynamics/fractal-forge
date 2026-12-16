@@ -1,0 +1,4112 @@
+{
+  "@@locale": "fa",
+  "moduleMilnorBrieskorn": "مداری با الهام از \u2066Milnor — Brieskorn\u2069",
+  "milnorGpuOnly": "نمایش این مدار الهام‌گرفته به سایه‌زن نیاز دارد. نمایش با پردازندهٔ مرکزی پشتیبانی نمی‌شود و تصویر جایگزینی هم نشان داده نمی‌شود.",
+  "appTitle": "Fractal Forge",
+  "@appTitle": {
+    "description": "Invariant: Fractal Forge is the product name."
+  },
+  "deepestZoom": "بیشترین بزرگ‌نمایی این فراکتال",
+  "catalogOption3Fold": "سه‌گانه",
+  "catalogOption6Fold": "شش‌گانه",
+  "catalogOptionBilateral": "دوسویه",
+  "catalogOptionBlueYellowOpponent": "تقابل آبی و زرد",
+  "catalogOptionClassicBubbles": "حباب‌های کلاسیک",
+  "catalogOptionCrystalline": "بلورین",
+  "catalogOptionCube": "مکعب",
+  "catalogOptionCubicVoids": "حفره‌های مکعبی",
+  "catalogOptionCubicZZz": "درجهٔ سه \u2066z(zz)\u2069",
+  "catalogOptionCubicZzZ": "درجهٔ سه \u2066(zz)z\u2069",
+  "catalogOptionCustom": "سفارشی",
+  "catalogOptionDensity": "چگالی",
+  "catalogOptionHighContrastMono": "تک‌رنگ با تضاد زیاد",
+  "catalogOptionHorseshoe": "نعل اسب",
+  "catalogOptionHydrogenBlue": "آبی هیدروژن",
+  "catalogOptionLinear": "خطی",
+  "catalogOptionMagmaCore": "هستهٔ گدازه",
+  "catalogOptionNone": "هیچ‌کدام",
+  "catalogOptionOctahedron": "هشت‌وجهی",
+  "catalogOptionOrganic": "زیستی",
+  "catalogOptionPearlDrift": "رانش مروارید",
+  "catalogOptionQuadratic": "درجهٔ دو",
+  "catalogOptionQuadraticJulia": "Julia درجهٔ دو",
+  "catalogOptionSinusoidal": "سینوسی",
+  "catalogOptionSpectral": "طیفی",
+  "catalogOptionSphere": "کره",
+  "catalogOptionSpherical": "کروی",
+  "catalogOptionSpiral": "مارپیچ",
+  "catalogOptionSwirl": "گرداب",
+  "catalogOptionTetrahedral": "چهاروجهی",
+  "catalogOptionTorus": "چنبره",
+  "catalogOptionViridisDepth": "ژرفای Viridis",
+  "catalogOptionWarmCoolRelief": "برجستگی با رنگ‌های گرم و سرد",
+  "catalogParamAImag": "بخش موهومی a",
+  "catalogParamAReal": "بخش حقیقی a",
+  "catalogParamAdvection": "فرارفت",
+  "catalogParamAffineScale": "مقیاس تبدیل آفین",
+  "catalogParamAffineWeight": "وزن تبدیل آفین",
+  "catalogParamAlpha": "آلفا",
+  "catalogParamAlphaWeight": "وزن آلفا",
+  "catalogParamAngularRepeats": "تکرارهای زاویه‌ای",
+  "catalogParamArchesPerSpan": "تعداد قوس در هر دهانه",
+  "catalogParamAutomatonMode": "حالت خودکارهٔ سلولی",
+  "catalogParamBImag": "بخش موهومی b",
+  "catalogParamBReal": "بخش حقیقی b",
+  "catalogParamBarThickness": "ضخامت میله",
+  "catalogParamBaseFrequency": "بسامد پایه",
+  "catalogParamBasinCount": "تعداد حوضه‌های جذب",
+  "catalogParamBetaWeight": "وزن بتا",
+  "catalogParamBirthMask": "نقاب تولد",
+  "catalogParamBranchAngle": "زاویهٔ شاخه‌ها",
+  "catalogParamBranchDensity": "تراکم شاخه‌ها",
+  "catalogParamBranchPoint": "نقطهٔ انشعاب",
+  "catalogParamBranchRatio": "نسبت شاخه‌ها",
+  "catalogParamBranchScale": "مقیاس شاخه‌ها",
+  "catalogParamBranchSpread": "گستردگی شاخه‌ها",
+  "catalogParamBulbPower": "توان پیازواره",
+  "catalogParamC2Imag": "بخش موهومی C2",
+  "catalogParamC2Real": "بخش حقیقی C2",
+  "catalogParamCImag": "بخش موهومی C",
+  "catalogParamCImagLabel": "بخش موهومی C",
+  "catalogParamCReal": "بخش حقیقی C",
+  "catalogParamCRealLabel": "بخش حقیقی C",
+  "catalogParamCanopySpread": "گستردگی تاج درخت",
+  "catalogParamCellJitter": "لرزش سلول",
+  "catalogParamCellScale": "مقیاس سلول",
+  "catalogParamCellsPerUnit": "تعداد سلول در هر واحد",
+  "catalogParamChamberGrowth": "رشد محفظه",
+  "catalogParamChildDivisor": "مقسوم‌علیه فرزند",
+  "catalogParamChildRatio": "نسبت فرزند",
+  "catalogParamChildScale": "مقیاس فرزند",
+  "catalogParamChirpPeriod": "دورهٔ تغییر بسامد",
+  "catalogParamCircleRadius": "شعاع دایره",
+  "catalogParamCircles": "دایره‌ها",
+  "catalogParamCoefficientDecay": "افت ضریب",
+  "catalogParamColorCount": "تعداد رنگ‌ها",
+  "catalogParamColorMode": "حالت رنگ",
+  "catalogParamColorSpeed": "سرعت تغییر رنگ",
+  "catalogParamColourCycle": "چرخهٔ رنگ",
+  "catalogParamComplexity": "پیچیدگی",
+  "catalogParamConformalWarp": "اعوجاج همدیس",
+  "catalogParamConstant": "ثابت",
+  "catalogParamConstantImag": "بخش موهومی ثابت",
+  "catalogParamConstantReal": "بخش حقیقی ثابت",
+  "catalogParamControlSeed": "بذر کنترل",
+  "catalogParamCoupling": "جفت‌شدگی",
+  "catalogParamCriticalOrbitMode": "حالت مدار بحرانی",
+  "catalogParamCriticalPerturbation": "اختلال بحرانی",
+  "catalogParamCriticalPointIm": "بخش موهومی نقطهٔ بحرانی",
+  "catalogParamCriticalPointRe": "بخش حقیقی نقطهٔ بحرانی",
+  "catalogParamCurvature": "انحنا",
+  "catalogParamCurveMode": "حالت منحنی",
+  "catalogParamCutRadius": "شعاع برش",
+  "catalogParamDamping": "میرایی",
+  "catalogParamDeformMode": "حالت تغییر شکل",
+  "catalogParamDegree": "درجه",
+  "catalogParamDensityGain": "تقویت چگالی",
+  "catalogParamDepth": "عمق",
+  "catalogParamDiffractionMode": "حالت پراش",
+  "catalogParamDiffusionU": "پخش U",
+  "catalogParamDiffusionV": "پخش V",
+  "catalogParamDigitBase": "مبنای ارقام",
+  "catalogParamDiscSize": "اندازهٔ قرص",
+  "catalogParamDiscView": "نمای قرص",
+  "catalogParamDiskTilt": "شیب قرص",
+  "catalogParamDispersion": "پاشندگی",
+  "catalogParamDivergenceAngle": "زاویهٔ واگرایی",
+  "catalogParamDomainWarp": "اعوجاج دامنه",
+  "catalogParamDrosteScale": "مقیاس Droste",
+  "catalogParamDualCoupling": "جفت‌شدگی دوگانه",
+  "catalogParamEchoScale": "مقیاس پژواک",
+  "catalogParamEdgeFraction": "سهم لبه",
+  "catalogParamEdgeWeight": "وزن لبه",
+  "catalogParamEpsilon": "اپسیلون",
+  "catalogParamEquipotentialBands": "نوارهای هم‌پتانسیل",
+  "catalogParamExponentBase": "پایهٔ توان",
+  "catalogParamExponentN1": "نمای n1",
+  "catalogParamExponentN2": "نمای n2",
+  "catalogParamFamilyMix": "آمیزش خانواده‌ها",
+  "catalogParamFeedRate": "نرخ تغذیه",
+  "catalogParamFiberWinding": "پیچش رشته",
+  "catalogParamFieldMode": "حالت میدان",
+  "catalogParamFiligree": "ملیله‌کاری",
+  "catalogParamFlowStrength": "شدت جریان",
+  "catalogParamFoldAxis": "محور تاخوردگی",
+  "catalogParamFoldLimit": "مرز تاخوردگی",
+  "catalogParamFoldRotation": "چرخش تاخوردگی",
+  "catalogParamFoldScale": "مقیاس تاخوردگی",
+  "catalogParamFolding": "تاخوردگی",
+  "catalogParamFoldingVariant": "نوع تاخوردگی",
+  "catalogParamFractalFormula": "فرمول فراکتال",
+  "catalogParamFriction": "اصطکاک",
+  "catalogParamGammaWeight": "وزن گاما",
+  "catalogParamGeneratorCount": "تعداد مولدها",
+  "catalogParamGraphThickness": "ضخامت نمودار",
+  "catalogParamGratingAperture": "دهانهٔ توری پراش",
+  "catalogParamGrowthCenter": "مرکز رشد",
+  "catalogParamGrowthSpeed": "سرعت رشد",
+  "catalogParamGrowthWidth": "پهنای رشد",
+  "catalogParamHamiltonianEnergy": "انرژی هامیلتونی",
+  "catalogParamInnerScale": "مقیاس درونی",
+  "catalogParamIntegrationStep": "گام انتگرال‌گیری",
+  "catalogParamIntermittency": "تناوب نامنظم",
+  "catalogParamInversionRadius": "شعاع وارونگی",
+  "catalogParamInvolutionA": "خودوارونی a",
+  "catalogParamIterationScheme": "روش تکرار",
+  "catalogParamJuliaCIm": "بخش موهومی c در Julia",
+  "catalogParamJuliaCImaginary": "بخش موهومی c در Julia",
+  "catalogParamJuliaCRe": "بخش حقیقی c در Julia",
+  "catalogParamJuliaCReal": "بخش حقیقی c در Julia",
+  "catalogParamJuliaImag": "بخش موهومی Julia",
+  "catalogParamJuliaMode": "حالت Julia",
+  "catalogParamJuliaReal": "بخش حقیقی Julia",
+  "catalogParamJumpRatio": "نسبت پرش",
+  "catalogParamJumpiness": "میزان پرش",
+  "catalogParamKeepProbability": "احتمال حفظ سلول",
+  "catalogParamKernelRadius": "شعاع هسته",
+  "catalogParamKeyframePhase": "فاز قاب کلیدی",
+  "catalogParamKillRate": "نرخ حذف",
+  "catalogParamKnotTurns": "دورهای گره",
+  "catalogParamLacunarity": "میزان شکاف‌مندی",
+  "catalogParamLambdaIm": "بخش موهومی لامبدا",
+  "catalogParamLambdaRe": "بخش حقیقی لامبدا",
+  "catalogParamLatticeDensity": "تراکم شبکه",
+  "catalogParamLatticeMode": "حالت شبکه",
+  "catalogParamLatticeScale": "مقیاس شبکه",
+  "catalogParamLensMass": "جرم عدسی",
+  "catalogParamLineThickness": "ضخامت خط",
+  "catalogParamLineWeight": "وزن خط",
+  "catalogParamLoxodromicTwist": "پیچش هم‌زاویه",
+  "catalogParamMapVariant": "نوع نگاشت",
+  "catalogParamMinEscapeIterations": "حداقل تکرار تا گریز",
+  "catalogParamMirrorFolds": "تاخوردگی‌های آینه‌ای",
+  "catalogParamMobiusP": "پارامتر p در Möbius",
+  "catalogParamMobiusQ": "پارامتر q در Möbius",
+  "catalogParamMobiusR": "پارامتر r در Möbius",
+  "catalogParamMobiusS": "پارامتر s در Möbius",
+  "catalogParamMode": "حالت",
+  "catalogParamModulus": "پیمانه",
+  "catalogParamModulusK": "پیمانهٔ k",
+  "catalogParamMomentumKickL": "ضربهٔ تکانهٔ L",
+  "catalogParamMortality": "مرگ‌ومیر",
+  "catalogParamMosaicMode": "حالت موزاییکی",
+  "catalogParamMotifIdentityFixed": "شناسهٔ نقش (ثابت)",
+  "catalogParamMotionRate": "نرخ حرکت",
+  "catalogParamMultiplier": "ضریب",
+  "catalogParamNesting": "تودرتویی",
+  "catalogParamNewtonDamping": "میرایی Newton",
+  "catalogParamNodalSharpness": "تیزی گره‌ها",
+  "catalogParamNomeQ": "پارامتر بیضوی q",
+  "catalogParamOffsetImag": "بخش موهومی جابه‌جایی",
+  "catalogParamOffsetReal": "بخش حقیقی جابه‌جایی",
+  "catalogParamOrbitDwell": "زمان ماند مدار",
+  "catalogParamOrbitSeedIm": "بخش موهومی آغاز مدار",
+  "catalogParamOrbitSeedRe": "بخش حقیقی آغاز مدار",
+  "catalogParamOrbitalScale": "مقیاس مداری",
+  "catalogParamOrder": "مرتبه",
+  "catalogParamOrderNu": "مرتبه (nu)",
+  "catalogParamOuterNoise": "نوفهٔ بیرونی",
+  "catalogParamPackingScale": "مقیاس چیدمان",
+  "catalogParamPaletteShift": "جابه‌جایی پالت",
+  "catalogParamPathMode": "حالت مسیر",
+  "catalogParamPatternScale": "مقیاس الگو",
+  "catalogParamPearlRadius": "شعاع مروارید",
+  "catalogParamPetalCount": "تعداد گلبرگ‌ها",
+  "catalogParamPhase": "فاز",
+  "catalogParamPhoenixCImaginary": "بخش موهومی c در Phoenix",
+  "catalogParamPhoenixCReal": "بخش حقیقی c در Phoenix",
+  "catalogParamPhoenixDegree": "درجهٔ Phoenix",
+  "catalogParamPhoenixFeedback": "بازخورد Phoenix",
+  "catalogParamPlaneAngleA": "زاویهٔ صفحهٔ A",
+  "catalogParamPlaneAngleB": "زاویهٔ صفحهٔ B",
+  "catalogParamPlantDiffusion": "پخش گیاه",
+  "catalogParamPoints": "نقطه‌ها",
+  "catalogParamPolygonSides": "تعداد ضلع‌های چندضلعی",
+  "catalogParamPolygonSidesP": "تعداد ضلع‌ها p",
+  "catalogParamPolygonSpread": "گستردگی چندضلعی‌ها",
+  "catalogParamPolygonsPerVertexQ": "تعداد چندضلعی در هر رأس q",
+  "catalogParamPolylogOrder": "مرتبهٔ چندلگاریتم",
+  "catalogParamPolynomial": "چندجمله‌ای",
+  "catalogParamPolynomialDegree": "درجهٔ چندجمله‌ای",
+  "catalogParamPolynomialOrder": "مرتبهٔ چندجمله‌ای",
+  "catalogParamPositionKickK": "ضربهٔ مکان K",
+  "catalogParamPowerD": "توان (d)",
+  "catalogParamPowerM": "توان m",
+  "catalogParamPowerN": "توان n",
+  "catalogParamPredation": "شکارگری",
+  "catalogParamPredatorDeath": "مرگ شکارچی",
+  "catalogParamPredatorDiffusion": "پخش شکارچی",
+  "catalogParamPresetScale": "مقیاس پیش‌تنظیم",
+  "catalogParamPreyDiffusion": "پخش شکار",
+  "catalogParamPreyGrowth": "رشد شکار",
+  "catalogParamPrimeP": "عدد اول p",
+  "catalogParamQDeformation": "تغییر شکل با q",
+  "catalogParamQuasiFuchsianBend": "خمش شبه‌فوخسی",
+  "catalogParamQuasiperiodicForcing": "تحریک شبه‌دوره‌ای",
+  "catalogParamRadialRepeats": "تکرارهای شعاعی",
+  "catalogParamRadialSymmetry": "تقارن شعاعی",
+  "catalogParamRadiusRatio": "نسبت شعاع‌ها",
+  "catalogParamRainfall": "بارش",
+  "catalogParamRandomSeed": "بذر تصادفی",
+  "catalogParamRayDensity": "تراکم پرتوها",
+  "catalogParamRaySteps": "گام‌های پیمایش پرتو",
+  "catalogParamRecursiveDetail": "جزئیات بازگشتی",
+  "catalogParamRefractoryPeriod": "دورهٔ تحریک‌ناپذیری",
+  "catalogParamRelaxation": "آرام‌سازی",
+  "catalogParamResonanceMode": "حالت تشدید",
+  "catalogParamRiddleScale": "مقیاس غربال",
+  "catalogParamRidgeMix": "آمیزش یال‌ها",
+  "catalogParamRingCount": "تعداد حلقه‌ها",
+  "catalogParamRingRadius": "شعاع حلقه",
+  "catalogParamRingsPerRing": "تعداد حلقه در هر حلقه",
+  "catalogParamRotationPhase": "فاز چرخش",
+  "catalogParamRotationRate": "نرخ چرخش",
+  "catalogParamRotationTurns": "چرخش (دور)",
+  "catalogParamRoughness": "زبری",
+  "catalogParamRule": "قاعده",
+  "catalogParamSampleRadius": "شعاع نمونه‌گیری",
+  "catalogParamSamples": "نمونه‌ها",
+  "catalogParamScale": "مقیاس",
+  "catalogParamSectionRoll": "چرخش مقطع",
+  "catalogParamSeed": "بذر",
+  "catalogParamSeedImaginary": "بخش موهومی بذر",
+  "catalogParamSeedReal": "بخش حقیقی بذر",
+  "catalogParamSeedSize": "اندازهٔ بذر",
+  "catalogParamSeeds": "بذرها",
+  "catalogParamSeriesTerms": "جمله‌های سری",
+  "catalogParamSeriesWeight": "وزن سری",
+  "catalogParamSettleSteps": "گام‌های رسیدن به تعادل",
+  "catalogParamShading": "سایه‌پردازی",
+  "catalogParamShape": "شکل",
+  "catalogParamShapeScale": "مقیاس شکل",
+  "catalogParamSharpness": "تیزی",
+  "catalogParamSides": "ضلع‌ها",
+  "catalogParamSpeedFactor": "ضریب سرعت",
+  "catalogParamSphereRadius": "شعاع کره",
+  "catalogParamSpin": "چرخش محوری",
+  "catalogParamSpiralArmsA": "بازوهای مارپیچ A",
+  "catalogParamSpiralArmsB": "بازوهای مارپیچ B",
+  "catalogParamStarPoints": "تعداد پرهای ستاره",
+  "catalogParamStates": "حالت‌ها",
+  "catalogParamStopChance": "احتمال توقف",
+  "catalogParamSturmianSlope": "شیب اشتورمی",
+  "catalogParamSubstitutionSequence": "دنبالهٔ جانشینی",
+  "catalogParamSurvivalMask": "نقاب بقا",
+  "catalogParamSymmetry": "تقارن",
+  "catalogParamSymmetryM": "تقارن m",
+  "catalogParamSymmetryOrder": "مرتبهٔ تقارن",
+  "catalogParamSystemVariant": "نوع سامانه",
+  "catalogParamTermAAmplitude": "دامنهٔ جملهٔ A",
+  "catalogParamTermAPower": "توان جملهٔ A",
+  "catalogParamTermDAmplitude": "دامنهٔ جملهٔ D",
+  "catalogParamTermDPower": "توان جملهٔ D",
+  "catalogParamTermGAmplitude": "دامنهٔ جملهٔ G",
+  "catalogParamTermGPower": "توان جملهٔ G",
+  "catalogParamThetaFamily": "خانوادهٔ تتا",
+  "catalogParamThreshold": "آستانه",
+  "catalogParamThueMorseRows": "ردیف‌های Thue-Morse",
+  "catalogParamTileMotif": "نقش کاشی",
+  "catalogParamTilePhase": "فاز کاشی",
+  "catalogParamTileScale": "مقیاس کاشی",
+  "catalogParamTileShape": "شکل کاشی",
+  "catalogParamTilesAroundVertex": "کاشی‌ها دور هر رأس",
+  "catalogParamTilt": "شیب",
+  "catalogParamTipScale": "مقیاس نوک",
+  "catalogParamTongueMode": "حالت زبانه",
+  "catalogParamTraceImag": "بخش موهومی رد",
+  "catalogParamTraceReal": "بخش حقیقی رد",
+  "catalogParamTrackedRoot": "ریشهٔ تحت پیگیری",
+  "catalogParamTrapImag": "بخش موهومی تله",
+  "catalogParamTrapMode": "حالت تله",
+  "catalogParamTrapReal": "بخش حقیقی تله",
+  "catalogParamTurnsPerTurn": "تعداد دور در هر دور",
+  "catalogParamTwist": "پیچش",
+  "catalogParamVariant": "گونه",
+  "catalogParamVariant0Pascal1Ulam": "گونه (۰ برای Pascal، ۱ برای Ulam)",
+  "catalogParamVariation": "تغییر",
+  "catalogParamVertices": "رأس‌ها",
+  "catalogParamViewMode": "حالت نمایش",
+  "catalogParamVolumeSteps": "گام‌های پیمایش حجم",
+  "catalogParamWalkerJitter": "لرزش گام‌زن",
+  "catalogParamWarpStrength": "شدت اعوجاج",
+  "catalogParamWaterDiffusion": "پخش آب",
+  "catalogParamWindowAngle": "زاویهٔ پنجره",
+  "catalogParamWireScale": "مقیاس سیم",
+  "catalogParamWireWidth": "پهنای سیم",
+  "catalogParamYScale": "مقیاس y",
+  "catalogPreset3DFractalRelief": "نقش‌برجستهٔ فراکتالی سه‌بعدی",
+  "catalogPresetAngryRelief": "نقش‌برجستهٔ خشمگین",
+  "catalogPresetArmada": "ناوگان",
+  "catalogPresetAshFlame": "خاکستر و شعله",
+  "catalogPresetAsymmetricN5M2": "نامتقارن \u2066(n=5,m=2)\u2069",
+  "catalogPresetAuroraBorealis": "شفق قطبی شمالی",
+  "catalogPresetAxis": "محور",
+  "catalogPresetBarnsleyJ1Relief": "نقش‌برجستهٔ Barnsley J1",
+  "catalogPresetBarnsleyJ2Relief": "نقش‌برجستهٔ Barnsley J2",
+  "catalogPresetBarnsleyJ3Relief": "نقش‌برجستهٔ Barnsley J3",
+  "catalogPresetBasReliefDawn": "نقش کم‌برجسته: سپیده‌دم",
+  "catalogPresetBasReliefDusk": "نقش کم‌برجسته: گرگ‌ومیش",
+  "catalogPresetBasReliefForge": "نقش کم‌برجسته: آهنگری",
+  "catalogPresetBasReliefHull": "نقش کم‌برجسته: بدنهٔ کشتی",
+  "catalogPresetBasReliefIron": "نقش کم‌برجسته: آهن",
+  "catalogPresetBasReliefJade": "نقش کم‌برجسته: یشم",
+  "catalogPresetBasReliefKnot": "نقش کم‌برجسته: گره",
+  "catalogPresetBasReliefMoonlit": "نقش کم‌برجسته: مهتابی",
+  "catalogPresetBasReliefPlains": "نقش کم‌برجسته: دشت‌ها",
+  "catalogPresetBasReliefQuad": "نقش کم‌برجسته: چهارتایی",
+  "catalogPresetBasReliefQuint": "نقش کم‌برجسته: پنج‌تایی",
+  "catalogPresetBasReliefSeahorse": "نقش کم‌برجسته: اسب دریایی",
+  "catalogPresetBasReliefStampede": "نقش کم‌برجسته: رم گله",
+  "catalogPresetBasReliefStorm": "نقش کم‌برجسته: توفان",
+  "catalogPresetBasReliefSunrise": "نقش کم‌برجسته: طلوع",
+  "catalogPresetBasReliefTrine": "نقش کم‌برجسته: سه‌تایی",
+  "catalogPresetBicomplexRelief": "نقش‌برجستهٔ دومختلط",
+  "catalogPresetBiomorphRelief": "نقش‌برجستهٔ زیست‌ریخت",
+  "catalogPresetBlaschkeRelief": "نقش‌برجستهٔ Blaschke",
+  "catalogPresetBoundaryGlow": "درخشش مرز",
+  "catalogPresetBoundedSphere": "کرهٔ کراندار",
+  "catalogPresetBranching": "شاخه‌زایی",
+  "catalogPresetBreathingForm": "شکل نفس‌کش",
+  "catalogPresetBulbilCluster": "خوشهٔ پیازچه‌ها",
+  "catalogPresetBulletShotRelief": "نقش‌برجستهٔ شلیک گلوله",
+  "catalogPresetBurningShipD100": "کشتی سوزان \u2066d=10.0\u2069",
+  "catalogPresetBurningShipD110": "کشتی سوزان \u2066d=11.0\u2069",
+  "catalogPresetBurningShipD120": "کشتی سوزان \u2066d=12.0\u2069",
+  "catalogPresetBurningShipD15": "کشتی سوزان \u2066d=1.5\u2069",
+  "catalogPresetBurningShipD25": "کشتی سوزان \u2066d=2.5\u2069",
+  "catalogPresetBurningShipD30": "کشتی سوزان \u2066d=3.0\u2069",
+  "catalogPresetBurningShipD40": "کشتی سوزان \u2066d=4.0\u2069",
+  "catalogPresetBurningShipD50": "کشتی سوزان \u2066d=5.0\u2069",
+  "catalogPresetBurningShipD60": "کشتی سوزان \u2066d=6.0\u2069",
+  "catalogPresetBurningShipD70": "کشتی سوزان \u2066d=7.0\u2069",
+  "catalogPresetBurningShipD80": "کشتی سوزان \u2066d=8.0\u2069",
+  "catalogPresetBurningShipD90": "کشتی سوزان \u2066d=9.0\u2069",
+  "catalogPresetCactusRelief": "نقش‌برجستهٔ کاکتوس",
+  "catalogPresetCantorCircles": "دایره‌های Cantor",
+  "catalogPresetCarRoadRelief": "نقش‌برجستهٔ جاده",
+  "catalogPresetCathedral": "کلیسای جامع",
+  "catalogPresetChebyshevRelief": "نقش‌برجستهٔ Chebyshev",
+  "catalogPresetClassicBulb": "پیازوارهٔ کلاسیک",
+  "catalogPresetClassicM3": "کلاسیک \u2066m=3\u2069",
+  "catalogPresetCleanY20": "Y20 خالص",
+  "catalogPresetCloseUp": "نمای نزدیک",
+  "catalogPresetCollatzRelief": "نقش‌برجستهٔ Collatz",
+  "catalogPresetCompactWirebox": "جعبهٔ سیمی فشرده",
+  "catalogPresetContusedFieldsRelief": "نقش‌برجستهٔ میدان‌های کبود",
+  "catalogPresetCoralReef": "آب‌سنگ مرجانی",
+  "catalogPresetCoshRelief": "نقش‌برجستهٔ کسینوس هذلولوی",
+  "catalogPresetCosineRelief": "نقش‌برجستهٔ کسینوسی",
+  "catalogPresetCosmicRebirth": "زایش دوبارهٔ کیهان",
+  "catalogPresetCosmicWeb": "تار کیهانی",
+  "catalogPresetCowlickRelief": "نقش‌برجستهٔ کاکل",
+  "catalogPresetCrazybrotRelief": "نقش‌برجستهٔ Crazybrot",
+  "catalogPresetCrossBasins": "حوضه‌های صلیبی",
+  "catalogPresetCrystal": "بلور",
+  "catalogPresetCrystalCathedral": "کلیسای بلورین",
+  "catalogPresetCrystalPyramid": "هرم بلورین",
+  "catalogPresetCubicBasins": "حوضه‌های درجهٔ سه",
+  "catalogPresetCurvatureBands": "نوارهای انحنا",
+  "catalogPresetCurvatureRelief": "نقش‌برجستهٔ انحنا",
+  "catalogPresetCymbalLace": "توری سنج",
+  "catalogPresetDamagedDoubleBrotRelief": "نقش‌برجستهٔ DoubleBrot آسیب‌دیده",
+  "catalogPresetDecagonalBoundary": "مرز ده‌ضلعی",
+  "catalogPresetDeepOcean": "ژرفای اقیانوس",
+  "catalogPresetDeepSeaWreck": "کشتی شکسته در ژرفای دریا",
+  "catalogPresetDeepSlice": "برش عمیق",
+  "catalogPresetDeepSpiral": "مارپیچ عمیق",
+  "catalogPresetDeepTrap": "تلهٔ عمیق",
+  "catalogPresetDendrite": "شاخه‌واره",
+  "catalogPresetDendriteGrowth": "رشد شاخه‌واره",
+  "catalogPresetDenseStripe": "نوار متراکم",
+  "catalogPresetDouadyRabbit": "خرگوش Douady",
+  "catalogPresetDragonGlow": "درخشش اژدها",
+  "catalogPresetDragonRelief": "نقش‌برجستهٔ اژدها",
+  "catalogPresetDragonSBreath": "دم اژدها",
+  "catalogPresetDrillRelief": "نقش‌برجستهٔ مته",
+  "catalogPresetDruidRelief": "نقش‌برجستهٔ کاهن",
+  "catalogPresetDuckyRelief": "نقش‌برجستهٔ جوجه‌اردک",
+  "catalogPresetEatenRelief": "نقش‌برجستهٔ خورده‌شده",
+  "catalogPresetElectricStorm": "توفان الکتریکی",
+  "catalogPresetElephantValley": "درهٔ فیل‌ها",
+  "catalogPresetEmberGlow": "درخشش اخگر",
+  "catalogPresetEmberKnot": "گره اخگر",
+  "catalogPresetEmberVault": "طاق اخگر",
+  "catalogPresetEmbossedJulia": "Julia برجسته",
+  "catalogPresetEmbossedPhoenix": "Phoenix برجسته",
+  "catalogPresetEmission": "گسیل",
+  "catalogPresetExactOverlap": "هم‌پوشانی دقیق",
+  "catalogPresetExponentialRelief": "نقش‌برجستهٔ نمایی",
+  "catalogPresetFatouRelief": "نقش‌برجستهٔ Fatou",
+  "catalogPresetFeatherRelief": "نقش‌برجستهٔ پر",
+  "catalogPresetFeatheredWings": "بال‌های پردار",
+  "catalogPresetFilamentJuliaRelief": "نقش‌برجستهٔ Julia رشته‌ای",
+  "catalogPresetFilamentRelief": "نقش‌برجستهٔ رشته‌ها",
+  "catalogPresetFilamentStorm": "توفان رشته‌ها",
+  "catalogPresetFineDetail": "جزئیات ظریف",
+  "catalogPresetFirePentagon": "پنج‌ضلعی آتشین",
+  "catalogPresetFirebird": "پرندهٔ آتشین",
+  "catalogPresetFishRelief": "نقش‌برجستهٔ ماهی",
+  "catalogPresetFlameRelief": "نقش‌برجستهٔ شعله",
+  "catalogPresetFoldRelief": "نقش‌برجستهٔ تاخوردگی",
+  "catalogPresetFoldedSpace": "فضای تاخورده",
+  "catalogPresetFullSet": "مجموعهٔ کامل",
+  "catalogPresetGhostShip": "کشتی اشباح",
+  "catalogPresetGlynnRelief": "نقش‌برجستهٔ Glynn",
+  "catalogPresetGoldenBubbles": "حباب‌های زرین",
+  "catalogPresetGoldenOrnaments": "زیورهای زرین",
+  "catalogPresetHalfPowerRelief": "نقش‌برجستهٔ توان یک‌دوم",
+  "catalogPresetHerdRelief": "نقش‌برجستهٔ گله",
+  "catalogPresetHornRelief": "نقش‌برجستهٔ شاخ",
+  "catalogPresetHorseshoeKaleidoscope": "زیبابین نعل‌اسبی",
+  "catalogPresetIceCrystal": "بلور یخ",
+  "catalogPresetIceLantern": "فانوس یخی",
+  "catalogPresetInfernoBox": "جعبهٔ دوزخی",
+  "catalogPresetInfernoCore": "هستهٔ دوزخی",
+  "catalogPresetInverseMandelbrotRelief": "نقش‌برجستهٔ وارون Mandelbrot",
+  "catalogPresetJuliaFilaments": "رشته‌های Julia",
+  "catalogPresetLaceRosette": "گل‌نقش توری",
+  "catalogPresetLambdaRelief": "نقش‌برجستهٔ لامبدا",
+  "catalogPresetLambertWRelief": "نقش‌برجستهٔ Lambert W",
+  "catalogPresetLatticeCrown": "تاج شبکه‌ای",
+  "catalogPresetLichenPattern": "نقش گلسنگ",
+  "catalogPresetLightningRelief": "نقش‌برجستهٔ آذرخش",
+  "catalogPresetLightningStrike": "برخورد آذرخش",
+  "catalogPresetLightningTree": "درخت آذرخش",
+  "catalogPresetMagnetIIRelief": "نقش‌برجستهٔ آهنربای دوم",
+  "catalogPresetMagnetRelief": "نقش‌برجستهٔ آهنربا",
+  "catalogPresetMandalaFence": "حصار ماندالا",
+  "catalogPresetManowarRelief": "نقش‌برجستهٔ Manowar",
+  "catalogPresetMastRigging": "دکل و طناب‌ها",
+  "catalogPresetMembraneGlow": "درخشش غشا",
+  "catalogPresetMidnightPhoenix": "Phoenix نیمه‌شب",
+  "catalogPresetMiniMandelbrot": "Mandelbrot کوچک",
+  "catalogPresetMirrorRelief": "نقش‌برجستهٔ آینه",
+  "catalogPresetNecklaceRelief": "نقش‌برجستهٔ گردنبند",
+  "catalogPresetNecklaceRing": "حلقهٔ گردنبند",
+  "catalogPresetNeonVoyage": "سفر نئونی",
+  "catalogPresetNovaClassic": "Nova کلاسیک",
+  "catalogPresetNovaSpiral": "مارپیچ Nova",
+  "catalogPresetOcticBoundary": "مرز درجهٔ هشت",
+  "catalogPresetOcticCrown": "تاج درجهٔ هشت",
+  "catalogPresetOpeningRosette": "گل‌نقش شکوفا",
+  "catalogPresetOrganicFlow": "جریان زیستی",
+  "catalogPresetOverRelaxed": "بیش‌آرام‌سازی",
+  "catalogPresetPearlNecklace": "گردنبند مروارید",
+  "catalogPresetPentagonalBasins": "حوضه‌های پنج‌ضلعی",
+  "catalogPresetPlane2070": "صفحهٔ \u206620/70\u2069",
+  "catalogPresetPlane35115": "صفحهٔ \u206635/115\u2069",
+  "catalogPresetPlane7020": "صفحهٔ \u206670/20\u2069",
+  "catalogPresetPlasmaSheet": "ورقهٔ پلاسما",
+  "catalogPresetPlateFigure": "نقش صفحه",
+  "catalogPresetPowerSumRelief": "نقش‌برجستهٔ مجموع توان‌ها",
+  "catalogPresetPrairieThunder": "تندر دشت",
+  "catalogPresetPrisonRelief": "نقش‌برجستهٔ زندان",
+  "catalogPresetQuadSymmetry": "تقارن چهارگانه",
+  "catalogPresetQuadraticBody": "جسم درجهٔ دو",
+  "catalogPresetQuantumJellyfish": "عروس دریایی کوانتومی",
+  "catalogPresetQuarticAttraction": "جذب درجهٔ چهار",
+  "catalogPresetQuarticRings": "حلقه‌های درجهٔ چهار",
+  "catalogPresetQuaternionRelief": "نقش‌برجستهٔ چهارتایی‌ها",
+  "catalogPresetRationalMapRelief": "نقش‌برجستهٔ نگاشت گویا",
+  "catalogPresetRationalRelief": "نقش‌برجستهٔ گویا",
+  "catalogPresetRauzyWindow": "پنجرهٔ Rauzy",
+  "catalogPresetRelaxed": "آرام‌سازی‌شده",
+  "catalogPresetRelaxedQuartic": "درجهٔ چهار با آرام‌سازی",
+  "catalogPresetRelief": "نقش‌برجستهٔ ℘",
+  "catalogPresetReliefGlow": "درخشش نقش‌برجسته",
+  "catalogPresetRising": "صعود",
+  "catalogPresetRookMod2": "رخ به پیمانهٔ ۲",
+  "catalogPresetSapphireQuatrefoil": "چهاربرگ یاقوتی",
+  "catalogPresetSeahorseValley": "درهٔ اسب دریایی",
+  "catalogPresetSharkFinRelief": "نقش‌برجستهٔ بالهٔ کوسه",
+  "catalogPresetSiegelDisk": "قرص Siegel",
+  "catalogPresetSimonbrotRelief": "نقش‌برجستهٔ Simonbrot",
+  "catalogPresetSinZ2Relief": "نقش‌برجستهٔ \u2066sin(z²)\u2069",
+  "catalogPresetSineMandelbrotRelief": "نقش‌برجستهٔ Mandelbrot سینوسی",
+  "catalogPresetSineRelief": "نقش‌برجستهٔ سینوسی",
+  "catalogPresetSingularityRelief": "نقش‌برجستهٔ تکینگی",
+  "catalogPresetSinhRelief": "نقش‌برجستهٔ سینوس هذلولوی",
+  "catalogPresetSolarFlare": "شرارهٔ خورشیدی",
+  "catalogPresetSpaceFractalRelief": "نقش‌برجستهٔ فراکتال فضایی",
+  "catalogPresetSpiderRelief": "نقش‌برجستهٔ عنکبوت",
+  "catalogPresetSpikyVariant": "گونهٔ خاردار",
+  "catalogPresetSpiralArms": "بازوهای مارپیچ",
+  "catalogPresetSpiralGalaxy": "کهکشان مارپیچ",
+  "catalogPresetSpiralWeb": "تار مارپیچ",
+  "catalogPresetSplitComplexRelief": "نقش‌برجستهٔ مختلط شکافته",
+  "catalogPresetSquareLattice": "شبکهٔ مربعی",
+  "catalogPresetSquaresMod2": "مربع‌ها به پیمانهٔ ۲",
+  "catalogPresetStoneFold": "چین سنگی",
+  "catalogPresetStripeRelief": "نقش‌برجستهٔ راه‌راه",
+  "catalogPresetSwirlTriad": "سه‌گانهٔ گرداب",
+  "catalogPresetSymmetric": "متقارن",
+  "catalogPresetSymmetricN3M3": "متقارن \u2066(n=3,m=3)\u2069",
+  "catalogPresetTIARelief": "نقش‌برجستهٔ TIA",
+  "catalogPresetTalisRelief": "نقش‌برجستهٔ Talis",
+  "catalogPresetTangentRelief": "نقش‌برجستهٔ تانژانت",
+  "catalogPresetTanhRelief": "نقش‌برجستهٔ تانژانت هذلولوی",
+  "catalogPresetTessarineRelief": "نقش‌برجستهٔ تسارین",
+  "catalogPresetTetrationRelief": "نقش‌برجستهٔ برج توان",
+  "catalogPresetTheVessel": "کشتی",
+  "catalogPresetThreeBasins": "سه حوضه",
+  "catalogPresetThreeRoots": "سه ریشه",
+  "catalogPresetToroidalFold": "چین چنبره‌ای",
+  "catalogPresetTrefoilBasins": "حوضه‌های سه‌برگ",
+  "catalogPresetTripleHorn": "شاخ سه‌گانه",
+  "catalogPresetTwinHourglass": "ساعت شنی دوقلو",
+  "catalogPresetTwoAndHalfRelief": "نقش‌برجستهٔ دو و نیم",
+  "catalogPresetUndefinedRelief": "نقش‌برجستهٔ تعریف‌نشده",
+  "catalogPresetVaseRelief": "نقش‌برجستهٔ گلدان",
+  "catalogPresetVeil": "پرده",
+  "catalogPresetVioletCathedral": "کلیسای بنفش",
+  "catalogPresetVioletShell": "صدف بنفش",
+  "catalogPresetVirialRelief": "نقش‌برجستهٔ ویریال",
+  "catalogPresetVolcanicAsh": "خاکستر آتشفشانی",
+  "catalogPresetWeierstrassRelief": "نقش‌برجستهٔ Weierstrass",
+  "catalogPresetWhiteCore": "هستهٔ سفید",
+  "catalogPresetWovenShell": "صدف بافته",
+  "catalogPresetZetaRelief": "نقش‌برجستهٔ زتا",
+  "catalogPresetZirconZityRelief": "نقش‌برجستهٔ Zircon Zity",
+  "catalogTitle34LifeB34S34": "زندگی سه‌چهارم \u2066B34/S34\u2069",
+  "catalogTitle3DApollonianSpherePacking": "چیدمان سه‌بعدی کره‌های آپولونی",
+  "catalogTitleAbelianSandpile": "تودهٔ شن آبلی",
+  "catalogTitleAirplaneJulia": "Julia هواپیما",
+  "catalogTitleAizawaAttractor": "جاذب Aizawa",
+  "catalogTitleAlternatedIteration": "تکرار متناوب",
+  "catalogTitleAmazingBox": "جعبهٔ شگفت‌انگیز",
+  "catalogTitleAmmannBeenkerTiling": "کاشی‌کاری Ammann-Beenker",
+  "catalogTitleAnnealB4678S35678": "بازپخت \u2066B4678/S35678\u2069",
+  "catalogTitleAntiBuddhabrot": "پادِ Buddhabrot",
+  "catalogTitleApollonianGasket": "واشر آپولونی",
+  "catalogTitleArneodoAttractor": "جاذب Arneodo",
+  "catalogTitleArnoldSCatMap": "نگاشت گربهٔ Arnold",
+  "catalogTitleArnoldTonguesCircleMap": "زبانه‌های Arnold / نگاشت دایره",
+  "catalogTitleArnouxRauzyFractal": "فراکتال Arnoux-Rauzy",
+  "catalogTitleAstralSigilLoom": "دار نشان‌های اختری",
+  "catalogTitleAstroidFractal": "فراکتال ستاره‌گون",
+  "catalogTitleBakerWanderingDomainMap": "نگاشت نانوا / دامنهٔ سرگردان",
+  "catalogTitleBarnsleyFern": "سرخس Barnsley",
+  "catalogTitleBasilicaJulia": "Julia کلیسا",
+  "catalogTitleBasinEntropyUncertaintyMap": "آنتروپی حوضه / نقشهٔ عدم قطعیت",
+  "catalogTitleBedfordMcMullenCarpet": "فرش Bedford-McMullen",
+  "catalogTitleBenesiFractal": "فراکتال Benesi",
+  "catalogTitleBesselZeroField": "میدان صفرهای Bessel",
+  "catalogTitleBicomplexMandelbrot": "Mandelbrot دومختلط",
+  "catalogTitleBifurcationDiagramExplorer": "کاوشگر نمودار انشعاب",
+  "catalogTitleBiomorph": "زیست‌ریخت",
+  "catalogTitleBlaschkeProduct": "حاصل‌ضرب Blaschke",
+  "catalogTitleBogdanovMap": "نگاشت Bogdanov",
+  "catalogTitleBoualiAttractor": "جاذب Bouali",
+  "catalogTitleBranchSelectedPowerZ05C": "توان با شاخهٔ انتخابی \u2066z^0.5 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ125C": "توان با شاخهٔ انتخابی \u2066z^1.25 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ27C": "توان با شاخهٔ انتخابی \u2066z^2.7 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ35C": "توان با شاخهٔ انتخابی \u2066z^3.5 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ45C": "توان با شاخهٔ انتخابی \u2066z^4.5 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ55C": "توان با شاخهٔ انتخابی \u2066z^5.5 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ65C": "توان با شاخهٔ انتخابی \u2066z^6.5 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ75C": "توان با شاخهٔ انتخابی \u2066z^7.5 + c\u2069",
+  "catalogTitleBranchSelectedPowerZ85C": "توان با شاخهٔ انتخابی \u2066z^8.5 + c\u2069",
+  "catalogTitleBranchingTree3D": "درخت شاخه‌دار سه‌بعدی",
+  "catalogTitleBrianSBrain": "مغز Brian",
+  "catalogTitleBroccoliJulia": "Julia کلم بروکلی",
+  "catalogTitleBuddhabrotApprox": "Buddhabrot (تقریبی)",
+  "catalogTitleBuddhabrotFull": "Buddhabrot کامل",
+  "catalogTitleBuffaloCubic": "گاومیش درجهٔ سه",
+  "catalogTitleBuffaloCubicJulia": "Julia گاومیش درجهٔ سه",
+  "catalogTitleBuffaloPower7": "گاومیش توان هفت",
+  "catalogTitleBugsB3567S15678": "حشره‌ها \u2066B3567/S15678\u2069",
+  "catalogTitleBulbils": "پیازچه‌ها",
+  "catalogTitleBulletShot": "شلیک گلوله",
+  "catalogTitleBurkeShawAttractor": "جاذب Burke-Shaw",
+  "catalogTitleBurningShip4": "کشتی سوزان ⁴",
+  "catalogTitleBurningShip4Julia": "Julia کشتی سوزان⁴",
+  "catalogTitleBurningShip5": "کشتی سوزان ⁵",
+  "catalogTitleBurningShip5Julia": "Julia کشتی سوزان⁵",
+  "catalogTitleBurningShip6": "کشتی سوزان⁶",
+  "catalogTitleBurningShip6Julia": "Julia کشتی سوزان⁶",
+  "catalogTitleBurningShipCubicJulia": "Julia کشتی سوزان درجهٔ سه",
+  "catalogTitleBurningShipD10": "کشتی سوزان \u2066d=10\u2069",
+  "catalogTitleBurningShipD11": "کشتی سوزان \u2066d=11\u2069",
+  "catalogTitleBurningShipD12": "کشتی سوزان \u2066d=12\u2069",
+  "catalogTitleBurningShipD7": "کشتی سوزان \u2066d=7\u2069",
+  "catalogTitleBurningShipD8": "کشتی سوزان \u2066d=8\u2069",
+  "catalogTitleBurningShipD9": "کشتی سوزان \u2066d=9\u2069",
+  "catalogTitleBurningShipJulia": "Julia کشتی سوزان",
+  "catalogTitleBurningShipLogPolarTessellation": "کاشی‌کاری لگاریتمی‌قطبی کشتی سوزان",
+  "catalogTitleBurningShipPower7": "کشتی سوزان توان هفت",
+  "catalogTitleBurningShipPower7Julia": "Julia کشتی سوزان توان هفت",
+  "catalogTitleBurningShipZ15": "کشتی سوزان \u2066z^1.5\u2069",
+  "catalogTitleBurningShipZ25": "کشتی سوزان \u2066z^2.5\u2069",
+  "catalogTitleCactusFractal": "فراکتال کاکتوس",
+  "catalogTitleCactusJulia": "Julia کاکتوس",
+  "catalogTitleCantorCrossCrystal": "بلور صلیبی Cantor",
+  "catalogTitleCantorDust": "غبار Cantor",
+  "catalogTitleCantorDust3D": "غبار سه‌بعدی Cantor",
+  "catalogTitleCantorSet": "مجموعهٔ Cantor",
+  "catalogTitleCarRoad": "جاده",
+  "catalogTitleCauliflowerBulbJulia": "Julia پیازوارهٔ گل‌کلم",
+  "catalogTitleCayleyGraphFractal": "فراکتال گراف Cayley",
+  "catalogTitleCelticCubic": "سلتی درجهٔ سه",
+  "catalogTitleCelticCubicJulia": "Julia سلتی درجهٔ سه",
+  "catalogTitleCelticHeart": "قلب سلتی",
+  "catalogTitleCelticPower7": "سلتی توان هفت",
+  "catalogTitleCentrallySymmetricJulia": "Julia با تقارن مرکزی",
+  "catalogTitleCesaroFractal": "فراکتال Cesàro",
+  "catalogTitleChairTiling": "کاشی‌کاری صندلی",
+  "catalogTitleChebyshevFractal": "فراکتال Chebyshev",
+  "catalogTitleChebyshevHalleyParam": "پارامتر Chebyshev Halley",
+  "catalogTitleChebyshevNodalLantern": "فانوس گرهی Chebyshev",
+  "catalogTitleChenAttractor": "جاذب Chen",
+  "catalogTitleChenLeeAttractor": "جاذب Chen-Lee",
+  "catalogTitleChladniNodalField": "میدان گرهی Chladni",
+  "catalogTitleChromaticArachnidLattice": "شبکهٔ عنکبوتی رنگین",
+  "catalogTitleChuaSCircuit": "مدار Chua",
+  "catalogTitleChuaSCircuitDoubleScroll": "طومار دوتایی مدار Chua",
+  "catalogTitleCircleInversionGasket": "واشر وارونگی دایره‌ای",
+  "catalogTitleCircleMapLyapunov": "نمای Lyapunov نگاشت دایره",
+  "catalogTitleCirclePackingConformalMap": "نگاشت همدیس چیدمان دایره‌ها",
+  "catalogTitleCliffordArms": "بازوهای Clifford",
+  "catalogTitleCliffordAttractor": "جاذب Clifford",
+  "catalogTitleCliffordButterfly": "پروانهٔ Clifford",
+  "catalogTitleCliffordCoral": "مرجان Clifford",
+  "catalogTitleCliffordCrystal": "بلور Clifford",
+  "catalogTitleCliffordDisk": "قرص Clifford",
+  "catalogTitleCliffordDunes": "تلماسه‌های Clifford",
+  "catalogTitleCliffordFan": "بادبزن Clifford",
+  "catalogTitleCliffordFlame": "شعلهٔ Clifford",
+  "catalogTitleCliffordFlower": "گل Clifford",
+  "catalogTitleCliffordGalaxy": "کهکشان Clifford",
+  "catalogTitleCliffordHearts": "قلب‌های Clifford",
+  "catalogTitleCliffordInfinity": "بی‌نهایت Clifford",
+  "catalogTitleCliffordKnot": "گره Clifford",
+  "catalogTitleCliffordLace": "توری Clifford",
+  "catalogTitleCliffordMist": "مه Clifford",
+  "catalogTitleCliffordMoth": "شب‌پرهٔ Clifford",
+  "catalogTitleCliffordNebula": "سحابی Clifford",
+  "catalogTitleCliffordOcean": "اقیانوس Clifford",
+  "catalogTitleCliffordRibbon": "روبان Clifford",
+  "catalogTitleCliffordRose": "گل سرخ Clifford",
+  "catalogTitleCliffordScroll": "طومار Clifford",
+  "catalogTitleCliffordShell": "صدف Clifford",
+  "catalogTitleCliffordSpirals": "مارپیچ‌های Clifford",
+  "catalogTitleCliffordStar": "ستارهٔ Clifford",
+  "catalogTitleCliffordSwirl": "پیچ‌وتاب Clifford",
+  "catalogTitleCliffordTendrils": "پیچک‌های Clifford",
+  "catalogTitleCliffordTornado": "گردباد Clifford",
+  "catalogTitleCliffordTorus": "چنبرهٔ Clifford",
+  "catalogTitleCliffordVeil": "پردهٔ Clifford",
+  "catalogTitleCliffordVortex": "گردابهٔ Clifford",
+  "catalogTitleCliffordWeb": "تار Clifford",
+  "catalogTitleCliffordWhirl": "چرخش Clifford",
+  "catalogTitleCoagulationsB378S": "لخته‌ها \u2066B378/S\u2069",
+  "catalogTitleCoiledCoil": "پیچهٔ پیچیده",
+  "catalogTitleCollatzFractal": "فراکتال Collatz",
+  "catalogTitleComplexHenonJuliaSlice": "برش Julia نگاشت مختلط Hénon",
+  "catalogTitleContusedFields": "میدان‌های کبود",
+  "catalogTitleConwaySGameOfLifeB3S23": "بازی زندگی Conway \u2066B3/S23\u2069",
+  "catalogTitleCoralGrowth2D": "رشد مرجان (دوبعدی)",
+  "catalogTitleCoralGrowth3D": "رشد مرجان (سه‌بعدی)",
+  "catalogTitleCosecantJulia": "Julia کسکانت",
+  "catalogTitleCosecantMandelbrot": "Mandelbrot کسکانت",
+  "catalogTitleCoshJulia": "Julia کسینوس هذلولوی",
+  "catalogTitleCoshMandelbrot": "Mandelbrot کسینوس هذلولوی",
+  "catalogTitleCosineJulia": "Julia کسینوسی",
+  "catalogTitleCosineMandelbrot": "Mandelbrot کسینوسی",
+  "catalogTitleCotangentJulia": "Julia کتانژانت",
+  "catalogTitleCotangentMandelbrot": "Mandelbrot کتانژانت",
+  "catalogTitleCoulletAttractor": "جاذب Coullet",
+  "catalogTitleCoulletSystem": "سامانهٔ Coullet",
+  "catalogTitleCoupledLogisticMapLattice": "شبکهٔ نگاشت‌های لجستیک جفت‌شده",
+  "catalogTitleCubeFlake": "برف‌دانهٔ مکعبی",
+  "catalogTitleCubicBurningShip": "کشتی سوزان درجهٔ سه",
+  "catalogTitleCubicConnectednessLocus": "مکان هندسی همبندی درجهٔ سه",
+  "catalogTitleCurvatureChaosGame": "بازی آشوب انحنا",
+  "catalogTitleCyclicCA": "خودکارهٔ سلولی چرخه‌ای",
+  "catalogTitleCyclicCAN16": "خودکارهٔ چرخه‌ای \u2066(n=16)\u2069",
+  "catalogTitleCyclicCAN4": "خودکارهٔ چرخه‌ای \u2066(n=4)\u2069",
+  "catalogTitleCyclicCellularAutomaton": "خودکارهٔ سلولی چرخه‌ای",
+  "catalogTitleCyclosorusFern": "سرخس Cyclosorus",
+  "catalogTitleDLAApproximation": "DLA (تقریبی)",
+  "catalogTitleDadrasAttractor": "جاذب Dadras",
+  "catalogTitleDamagedDoubleBrot": "DoubleBrot آسیب‌دیده",
+  "catalogTitleDampedNewton": "Newton میرا",
+  "catalogTitleDayAndNightB3678S34678": "روز و شب \u2066B3678/S34678\u2069",
+  "catalogTitleDayNight": "روز و شب",
+  "catalogTitleDeJongButterfly": "پروانهٔ de Jong",
+  "catalogTitleDeJongCascade": "آبشار de Jong",
+  "catalogTitleDeJongClassic": "de Jong کلاسیک",
+  "catalogTitleDeJongCloud": "ابر de Jong",
+  "catalogTitleDeJongCoral": "مرجان de Jong",
+  "catalogTitleDeJongCrescent": "هلال de Jong",
+  "catalogTitleDeJongDouble": "de Jong دوتایی",
+  "catalogTitleDeJongEye": "چشم de Jong",
+  "catalogTitleDeJongFiligree": "ملیله‌کاری de Jong",
+  "catalogTitleDeJongFlame": "شعلهٔ de Jong",
+  "catalogTitleDeJongFlow": "جریان de Jong",
+  "catalogTitleDeJongHurricane": "توفند de Jong",
+  "catalogTitleDeJongLeaf": "برگ de Jong",
+  "catalogTitleDeJongMaze": "هزارتوی de Jong",
+  "catalogTitleDeJongMesh": "تور de Jong",
+  "catalogTitleDeJongPeacock": "طاووس de Jong",
+  "catalogTitleDeJongPetals": "گلبرگ‌های de Jong",
+  "catalogTitleDeJongRibbon": "روبان de Jong",
+  "catalogTitleDeJongSpirals": "مارپیچ‌های de Jong",
+  "catalogTitleDeJongStorm": "توفان de Jong",
+  "catalogTitleDeJongWeb": "تار de Jong",
+  "catalogTitleDeJongWhirlpool": "گرداب de Jong",
+  "catalogTitleDeRhamSelfAffineCurveFamily": "خانوادهٔ منحنی‌های خودآفین de Rham",
+  "catalogTitleDedekindEtaFractalField": "میدان فراکتالی اتای Dedekind",
+  "catalogTitleDeltoidFractal": "فراکتال دلتاشکل",
+  "catalogTitleDendriteJulia": "Julia شاخه‌واره",
+  "catalogTitleDendriticTreeJulia": "Julia درخت شاخه‌دار",
+  "catalogTitleDequanLiAttractor": "جاذب Dequan Li",
+  "catalogTitleDielectricBreakdown": "شکست دی‌الکتریک",
+  "catalogTitleDirichletEta": "اتای Dirichlet",
+  "catalogTitleDodecahedralKIFS": "KIFS دوازده‌وجهی",
+  "catalogTitleDomainColoring": "رنگ‌آمیزی دامنه",
+  "catalogTitleDomainWarpNebula": "سحابی اعوجاج دامنه",
+  "catalogTitleDotLifeB3S023": "زندگی نقطه‌ای \u2066B3/S023\u2069",
+  "catalogTitleDoyleSpiralPacking": "چیدمان مارپیچی Doyle",
+  "catalogTitleDragonCurve": "منحنی اژدها",
+  "catalogTitleDragonJulia": "Julia اژدها",
+  "catalogTitleDrighLifeB367S23": "زندگی Drigh \u2066B367/S23\u2069",
+  "catalogTitleDrillFractal": "فراکتال مته",
+  "catalogTitleDrosteSpiral": "مارپیچ Droste",
+  "catalogTitleDruidFractal": "فراکتال کاهن",
+  "catalogTitleDualComplexFractal": "فراکتال مختلط دوگان",
+  "catalogTitleDualQuaternionJulia": "Julia چهارتایی دوگان",
+  "catalogTitleDualSubstitutionTiling": "کاشی‌کاری جانشینی دوگان",
+  "catalogTitleDuckyFractal": "فراکتال جوجه‌اردک",
+  "catalogTitleDuffingMap": "نگاشت Duffing",
+  "catalogTitleDuffingOscillatorForced": "نوسانگر واداشتهٔ Duffing",
+  "catalogTitleEaten": "خورده‌شده",
+  "catalogTitleEdenGrowthModel": "مدل رشد Eden",
+  "catalogTitleEightLifeB3S238": "زندگی هشت \u2066B3/S238\u2069",
+  "catalogTitleEisensteinFractal": "فراکتال Eisenstein",
+  "catalogTitleEisensteinSeriesModularField": "میدان مدولار سری Eisenstein",
+  "catalogTitleElephantValleyJulia": "Julia درهٔ فیل‌ها",
+  "catalogTitleExpAdditiveMandelbrot": "Mandelbrot با جملهٔ نمایی افزوده",
+  "catalogTitleExponentialFractal": "فراکتال نمایی",
+  "catalogTitleExponentialJulia": "Julia نمایی",
+  "catalogTitleExternalRaysEquipotentialOverlay": "روکش پرتوهای بیرونی / خطوط هم‌پتانسیل",
+  "catalogTitleF0212StandardMapChirikovLabel": "نگاشت استاندارد Chirikov",
+  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "تلهٔ مداری: صلیب",
+  "catalogTitleFareyDiagram": "نمودار Farey",
+  "catalogTitleFatouDustJulia": "Julia غبار Fatou",
+  "catalogTitleFatouExponential": "تابع نمایی Fatou",
+  "catalogTitleFatouSet": "مجموعهٔ Fatou",
+  "catalogTitleFeatherFractal": "فراکتال پر",
+  "catalogTitleFeatherJulia": "Julia پر",
+  "catalogTitleFeigenbaumLogisticMap": "نگاشت لجستیک Feigenbaum",
+  "catalogTitleFibonacciConeBloom": "شکوفهٔ مخروطی Fibonacci",
+  "catalogTitleFibonacciSpiralFractal": "فراکتال مارپیچ Fibonacci",
+  "catalogTitleFibonacciWordFractal": "فراکتال واژهٔ Fibonacci",
+  "catalogTitleFiligreeJulia": "Julia ملیله‌کاری",
+  "catalogTitleFishFractal": "فراکتال ماهی",
+  "catalogTitleFixedPointIterationFractal": "فراکتال تکرار نقطهٔ ثابت",
+  "catalogTitleFlockB3S12": "دستهٔ پرندگان \u2066B3/S12\u2069",
+  "catalogTitleFlowerJulia": "Julia گل",
+  "catalogTitleFlyingBirdJulia": "Julia پرندهٔ در پرواز",
+  "catalogTitleFordCircles": "دایره‌های Ford",
+  "catalogTitleFordCirclesCayleyDisc": "دایره‌های Ford (قرص Cayley)",
+  "catalogTitleForestFireCA": "خودکارهٔ سلولی آتش‌سوزی جنگل",
+  "catalogTitleForestFireModel": "مدل آتش‌سوزی جنگل",
+  "catalogTitleFourWingAttractor": "جاذب چهارباله",
+  "catalogTitleFourWingChaotic": "آشوب چهارباله",
+  "catalogTitleFourfoldMotifMetamorphosis": "دگردیسی نقش چهارگانه",
+  "catalogTitleFractalAntennaMinkowskiHTree": "آنتن فراکتالی / Minkowski / درخت H",
+  "catalogTitleFractalCanopy": "تاج فراکتالی درخت",
+  "catalogTitleFractalDream": "رؤیای فراکتالی",
+  "catalogTitleFractalFlame": "شعلهٔ فراکتالی",
+  "catalogTitleFractalFlameV0Linear": "شعلهٔ فراکتالی V0، خطی",
+  "catalogTitleFractalFlameV10Hyperbolic": "شعلهٔ فراکتالی V10، هذلولوی",
+  "catalogTitleFractalFlameV11Diamond": "شعلهٔ فراکتالی V11، الماس",
+  "catalogTitleFractalFlameV12Ex": "شعلهٔ فراکتالی V12، Ex",
+  "catalogTitleFractalFlameV13Julia": "شعلهٔ فراکتالی V13، Julia",
+  "catalogTitleFractalFlameV14Bent": "شعلهٔ فراکتالی V14، خمیده",
+  "catalogTitleFractalFlameV15Waves": "شعلهٔ فراکتالی V15، موج‌ها",
+  "catalogTitleFractalFlameV16Fisheye": "شعلهٔ فراکتالی V16، چشم‌ماهی",
+  "catalogTitleFractalFlameV17Popcorn": "شعلهٔ فراکتالی V17، ذرت بوداده",
+  "catalogTitleFractalFlameV18Exponential": "شعلهٔ فراکتالی V18، نمایی",
+  "catalogTitleFractalFlameV19Power": "شعلهٔ فراکتالی V19، توان",
+  "catalogTitleFractalFlameV1Sinusoidal": "شعلهٔ فراکتالی V1، سینوسی",
+  "catalogTitleFractalFlameV20Cosine": "شعلهٔ فراکتالی V20، کسینوس",
+  "catalogTitleFractalFlameV21Rings": "شعلهٔ فراکتالی V21، حلقه‌ها",
+  "catalogTitleFractalFlameV22Fan": "شعلهٔ فراکتالی V22، بادبزن",
+  "catalogTitleFractalFlameV23Blob": "شعلهٔ فراکتالی V23، توده",
+  "catalogTitleFractalFlameV24PDJ": "شعلهٔ فراکتالی V24، PDJ",
+  "catalogTitleFractalFlameV25Fan2": "شعلهٔ فراکتالی V25، بادبزن ۲",
+  "catalogTitleFractalFlameV26Rings2": "شعلهٔ فراکتالی V26، حلقه‌ها ۲",
+  "catalogTitleFractalFlameV27Eyefish": "شعلهٔ فراکتالی V27، ماهی‌چشم",
+  "catalogTitleFractalFlameV28Bubble": "شعلهٔ فراکتالی V28، حباب",
+  "catalogTitleFractalFlameV29Cylinder": "شعلهٔ فراکتالی V29، استوانه",
+  "catalogTitleFractalFlameV2Spherical": "شعلهٔ فراکتالی V2، کروی",
+  "catalogTitleFractalFlameV30Perspective": "شعلهٔ فراکتالی V30، پرسپکتیو",
+  "catalogTitleFractalFlameV31Noise": "شعلهٔ فراکتالی V31، نوفه",
+  "catalogTitleFractalFlameV32JuliaN": "شعلهٔ فراکتالی V32، JuliaN",
+  "catalogTitleFractalFlameV33JuliaScope": "شعلهٔ فراکتالی V33، JuliaScope",
+  "catalogTitleFractalFlameV34Blur": "شعلهٔ فراکتالی V34، محوشدگی",
+  "catalogTitleFractalFlameV35GaussianBlur": "شعلهٔ فراکتالی V35، محوشدگی گاوسی",
+  "catalogTitleFractalFlameV36RadialBlur": "شعلهٔ فراکتالی V36، محوشدگی شعاعی",
+  "catalogTitleFractalFlameV37Pie": "شعلهٔ فراکتالی V37، قطاع دایره",
+  "catalogTitleFractalFlameV38Ngon": "شعلهٔ فراکتالی V38، n‌ضلعی",
+  "catalogTitleFractalFlameV39Curl": "شعلهٔ فراکتالی V39، پیچک",
+  "catalogTitleFractalFlameV3Swirl": "شعلهٔ فراکتالی V3، گرداب",
+  "catalogTitleFractalFlameV40Rectangles": "شعلهٔ فراکتالی V40، مستطیل‌ها",
+  "catalogTitleFractalFlameV4Horseshoe": "شعلهٔ فراکتالی V4، نعل اسب",
+  "catalogTitleFractalFlameV5Polar": "شعلهٔ فراکتالی V5، قطبی",
+  "catalogTitleFractalFlameV6Handkerchief": "شعلهٔ فراکتالی V6، دستمال",
+  "catalogTitleFractalFlameV7Heart": "شعلهٔ فراکتالی V7، قلب",
+  "catalogTitleFractalFlameV8Disc": "شعلهٔ فراکتالی V8، قرص",
+  "catalogTitleFractalFlameV9Spiral": "شعلهٔ فراکتالی V9، مارپیچ",
+  "catalogTitleFractalInterpolationCurves": "منحنی‌های درون‌یابی فراکتالی",
+  "catalogTitleFractalInterpolationRelief": "نقش‌برجستهٔ درون‌یابی فراکتالی",
+  "catalogTitleFractalSpirograph": "گلنمای فراکتالی",
+  "catalogTitleFractalTalbotCarpet": "فرش فراکتالی Talbot",
+  "catalogTitleFractalTerrainNoise": "نوفهٔ ناهمواری‌های فراکتالی",
+  "catalogTitleFractionalComplexCosineMap": "نگاشت کسینوس مختلط کسری",
+  "catalogTitleFredkinSReplicatorB1357S02468": "تکثیرگر Fredkin \u2066B1357/S02468\u2069",
+  "catalogTitleFuchsianQuasiFuchsianLimitSet": "مجموعهٔ حدی فوخسی / شبه‌فوخسی",
+  "catalogTitleGalaxyJulia": "Julia کهکشان",
+  "catalogTitleGammaFractal": "فراکتال گاما",
+  "catalogTitleGaussMap": "نگاشت Gauss",
+  "catalogTitleGaussianPrimeLattice": "شبکهٔ اعداد اول گاوسی",
+  "catalogTitleGeneralizedMcMullen": "McMullen تعمیم‌یافته",
+  "catalogTitleGenesioTesiAttractor": "جاذب Genesio-Tesi",
+  "catalogTitleGerhardtSchusterTysonCA": "خودکارهٔ سلولی Gerhardt-Schuster-Tyson",
+  "catalogTitleGingerbreadmanMap": "نگاشت آدمک زنجبیلی",
+  "catalogTitleGloboToroidAttractor": "جاذب کروی‌چنبره‌ای",
+  "catalogTitleGlynnFractal": "فراکتال Glynn",
+  "catalogTitleGnarlB1S1": "گره چوب \u2066B1/S1\u2069",
+  "catalogTitleGoldenDragon": "اژدهای زرین",
+  "catalogTitleGosperCurve": "منحنی Gosper",
+  "catalogTitleGossamerJulia": "Julia تار نازک",
+  "catalogTitleGrainyJulia": "Julia دانه‌دانه",
+  "catalogTitleGrayScottRd": "واکنش و پخش Gray Scott",
+  "catalogTitleGreekCrossFractal": "فراکتال صلیب یونانی",
+  "catalogTitleGreenbergHastingsCA": "خودکارهٔ سلولی Greenberg-Hastings",
+  "catalogTitleGumowskiMiraButterfly": "پروانهٔ Gumowski-Mira",
+  "catalogTitleGumowskiMiraCoralReef": "آب‌سنگ مرجانی Gumowski-Mira",
+  "catalogTitleGumowskiMiraCrown": "تاج Gumowski-Mira",
+  "catalogTitleGumowskiMiraFlowers": "گل‌های Gumowski-Mira",
+  "catalogTitleGumowskiMiraGalaxy": "کهکشان Gumowski-Mira",
+  "catalogTitleGumowskiMiraJellyfish": "عروس دریایی Gumowski-Mira",
+  "catalogTitleGumowskiMiraLace": "توری Gumowski-Mira",
+  "catalogTitleGumowskiMiraLamp": "چراغ Gumowski-Mira",
+  "catalogTitleGumowskiMiraMap": "نگاشت Gumowski-Mira",
+  "catalogTitleGumowskiMiraOctopus": "هشت‌پای Gumowski-Mira",
+  "catalogTitleGumowskiMiraPeacock": "طاووس Gumowski-Mira",
+  "catalogTitleGumowskiMiraPropeller": "ملخ چرخان Gumowski-Mira",
+  "catalogTitleGumowskiMiraSeaUrchin": "توتیای دریایی Gumowski-Mira",
+  "catalogTitleGumowskiMiraShell": "صدف Gumowski-Mira",
+  "catalogTitleGumowskiMiraSkulls": "جمجمه‌های Gumowski-Mira",
+  "catalogTitleGumowskiMiraSpirals": "مارپیچ‌های Gumowski-Mira",
+  "catalogTitleGumowskiMiraStorm": "توفان Gumowski-Mira",
+  "catalogTitleGyroidEchoReliquary": "یادمان پژواک ژیروئید",
+  "catalogTitleHTree": "درخت H",
+  "catalogTitleHadleyCirculation": "گردش Hadley",
+  "catalogTitleHalfMix23": "آمیزش برابر \u20662+3\u2069",
+  "catalogTitleHalleySFractal": "فراکتال Halley",
+  "catalogTitleHalvorsenAttractor": "جاذب Halvorsen",
+  "catalogTitleHeartFractal": "فراکتال قلب",
+  "catalogTitleHeartJulia": "Julia قلب",
+  "catalogTitleHenonHeilesEscapeBasins": "حوضه‌های گریز Hénon–Heiles",
+  "catalogTitleHenonMap": "نگاشت Hénon",
+  "catalogTitleHermanRingToralBandFatou": "حلقهٔ Herman / نوار چنبره‌ای Fatou",
+  "catalogTitleHermiteFractal": "فراکتال Hermite",
+  "catalogTitleHexaflake": "برف‌دانهٔ شش‌ضلعی",
+  "catalogTitleHiddenHyperchaoticAttractor": "جاذب ابرآشوبی پنهان",
+  "catalogTitleHigherOrderRootBasinFamily": "خانوادهٔ حوضه‌های ریشه با مرتبهٔ بالاتر",
+  "catalogTitleHilbertCurve": "منحنی Hilbert",
+  "catalogTitleHitomezashiStitching": "کوک‌دوزی Hitomezashi",
+  "catalogTitleHodgepodgeMachine": "ماشین درهم‌وبرهم",
+  "catalogTitleHodgepodgeMachineSpiral": "ماشین درهم‌وبرهم (مارپیچ)",
+  "catalogTitleHofstadterButterfly": "پروانهٔ Hofstadter",
+  "catalogTitleHoneyLifeB38S238": "زندگی عسلی \u2066B38/S238\u2069",
+  "catalogTitleHopalongAttractor": "جاذب Hopalong",
+  "catalogTitleHouseholderFractal": "فراکتال Householder",
+  "catalogTitleHydrogenOrbital": "اوربیتال هیدروژن",
+  "catalogTitleHyperbolicChaosGame": "بازی آشوب هذلولوی",
+  "catalogTitleHyperbolicCosineMandelbrot": "Mandelbrot کسینوس هذلولوی",
+  "catalogTitleHyperbolicJulia": "Julia هذلولوی",
+  "catalogTitleHyperbolicSineMandelbrot": "Mandelbrot سینوس هذلولوی",
+  "catalogTitleHyperbolicTangentMandelbrot": "Mandelbrot تانژانت هذلولوی",
+  "catalogTitleHyperbolicTiling": "کاشی‌کاری هذلولوی",
+  "catalogTitleHypercomplexNewtonQuaternionZ31": "Newton ابرمختلط (چهارتایی \u2066z³ - 1\u2069)",
+  "catalogTitleIceballsB25678S5678": "گلوله‌های یخ \u2066B25678/S5678\u2069",
+  "catalogTitleIcosahedralKIFS": "KIFS بیست‌وجهی",
+  "catalogTitleIcosidodecahedralKIFS": "KIFS بیست‌دوازده‌وجهی",
+  "catalogTitleIkedaMap": "نگاشت Ikeda",
+  "catalogTitleImplicitAffineFractalSurface": "سطح فراکتالی آفین ضمنی",
+  "catalogTitleInfinityJulia": "Julia بی‌نهایت",
+  "catalogTitleInverseLifeB0123478S34678": "زندگی وارونه \u2066B0123478/S34678\u2069",
+  "catalogTitleInverseMandelbrot": "وارون Mandelbrot",
+  "catalogTitleInverseQuadratic": "وارون درجهٔ دو",
+  "catalogTitleInversionFoldLattice": "شبکهٔ تاخوردگی وارونگی",
+  "catalogTitleInversiveLimitSet3D": "مجموعهٔ حدی وارونگی سه‌بعدی",
+  "catalogTitleInvertedMengerSponge": "اسفنج وارونهٔ Menger",
+  "catalogTitleJacobiSn": "تابع Sn از Jacobi",
+  "catalogTitleJacobiThetaFunctionField": "میدان تابع تتای Jacobi",
+  "catalogTitleJerusalemCube2DCrossSection": "مکعب Jerusalem (مقطع دوبعدی)",
+  "catalogTitleJerusalemCube3D": "مکعب سه‌بعدی Jerusalem",
+  "catalogTitleJuliaDEGlow": "درخشش برآورد فاصلهٔ Julia",
+  "catalogTitleJuliaLogPolarTessellation": "کاشی‌کاری لگاریتمی‌قطبی Julia",
+  "catalogTitleJumpingJackJulia": "Julia آدمک جهنده",
+  "catalogTitleKIFSMengerSponge": "اسفنج Menger با KIFS",
+  "catalogTitleKIFSSierpinskiTetrahedron": "چهاروجهی Sierpiński با KIFS",
+  "catalogTitleKIFSSnowflake3D": "برف‌دانهٔ سه‌بعدی KIFS",
+  "catalogTitleKaleidoscopeBasic": "زیبابین ساده",
+  "catalogTitleKaleidoscopeCrystal": "بلور زیبابین",
+  "catalogTitleKaleidoscopeFlower": "گل زیبابین",
+  "catalogTitleKaleidoscopeFractal": "فراکتال زیبابین",
+  "catalogTitleKaleidoscopeGeometric": "زیبابین هندسی",
+  "catalogTitleKaleidoscopeJewel": "گوهر زیبابین",
+  "catalogTitleKaleidoscopeJulia": "Julia زیبابین",
+  "catalogTitleKaleidoscopeMandala": "ماندالای زیبابین",
+  "catalogTitleKaleidoscopeNebula": "سحابی زیبابین",
+  "catalogTitleKaleidoscopeRays": "پرتوهای زیبابین",
+  "catalogTitleKaleidoscopeRing": "حلقهٔ زیبابین",
+  "catalogTitleKaleidoscopeRosette": "گل‌نقش زیبابین",
+  "catalogTitleKaleidoscopeSnowflake": "برف‌دانهٔ زیبابین",
+  "catalogTitleKaleidoscopeSpiral": "مارپیچ زیبابین",
+  "catalogTitleKaleidoscopeStar": "ستارهٔ زیبابین",
+  "catalogTitleKaleidoscopeWave": "موج زیبابین",
+  "catalogTitleKaliMandala": "ماندالای Kali",
+  "catalogTitleKickedHarperResonanceWeb": "شبکهٔ تشدید Harper ضربه‌ای",
+  "catalogTitleKickedRotator": "چرخان ضربه‌ای",
+  "catalogTitleKlausmeierVegetation": "پوشش گیاهی Klausmeier",
+  "catalogTitleKleinJInvariantModularField": "میدان مدولار ناوردای j از Klein",
+  "catalogTitleKleinianLimitSet": "مجموعهٔ حدی کلاینی",
+  "catalogTitleKleinianSchottkyNecklace": "گردنبند کلاینی / Schottky",
+  "catalogTitleKochAntiSnowflake": "پادبرف‌دانهٔ Koch",
+  "catalogTitleKochSnowflake": "برف‌دانهٔ Koch",
+  "catalogTitleLSystemPlantsTrees": "گیاهان / درختان سامانهٔ L",
+  "catalogTitleLaceworkJulia": "Julia توری‌بافت",
+  "catalogTitleLacunaryNaturalBoundary": "مرز طبیعی شکاف‌دار",
+  "catalogTitleLaguerreFractal": "فراکتال Laguerre",
+  "catalogTitleLambdaFractal": "فراکتال لامبدا",
+  "catalogTitleLambdaWFractal": "فراکتال لامبدا W",
+  "catalogTitleLandRushB35S234578": "هجوم برای زمین \u2066B35/S234578\u2069",
+  "catalogTitleLangtonSAnt": "مورچهٔ Langton",
+  "catalogTitleLattesMapJuliaSet": "مجموعهٔ Julia نگاشت Lattès",
+  "catalogTitleLegendreFractal": "فراکتال Legendre",
+  "catalogTitleLevyCCurve": "منحنی C از Lévy",
+  "catalogTitleLevyFlightBrownianPaths": "پرواز Lévy / مسیرهای براونی",
+  "catalogTitleLevyTapestry": "پرده‌بافت Lévy",
+  "catalogTitleLichtenbergGrowth": "رشد Lichtenberg",
+  "catalogTitleLifeLikeB0123S": "شبه‌زندگی \u2066B0123/S\u2069",
+  "catalogTitleLifeLikeB012S": "شبه‌زندگی \u2066B012/S\u2069",
+  "catalogTitleLifeLikeB013S": "شبه‌زندگی \u2066B013/S\u2069",
+  "catalogTitleLifeLikeB01S": "شبه‌زندگی \u2066B01/S\u2069",
+  "catalogTitleLifeLikeB023S": "شبه‌زندگی \u2066B023/S\u2069",
+  "catalogTitleLifeLikeB02S": "شبه‌زندگی \u2066B02/S\u2069",
+  "catalogTitleLifeLikeB03S": "شبه‌زندگی \u2066B03/S\u2069",
+  "catalogTitleLifeLikeB04S": "شبه‌زندگی \u2066B04/S\u2069",
+  "catalogTitleLifeLikeB0S": "شبه‌زندگی \u2066B0/S\u2069",
+  "catalogTitleLifeLikeB123S": "شبه‌زندگی \u2066B123/S\u2069",
+  "catalogTitleLifeLikeB12S": "شبه‌زندگی \u2066B12/S\u2069",
+  "catalogTitleLifeLikeB13S": "شبه‌زندگی \u2066B13/S\u2069",
+  "catalogTitleLifeLikeB1S": "شبه‌زندگی \u2066B1/S\u2069",
+  "catalogTitleLifeLikeB23S": "شبه‌زندگی \u2066B23/S\u2069",
+  "catalogTitleLifeLikeB2S": "شبه‌زندگی \u2066B2/S\u2069",
+  "catalogTitleLifeLikeB3S": "شبه‌زندگی \u2066B3/S\u2069",
+  "catalogTitleLifeLikeB4S": "شبه‌زندگی \u2066B4/S\u2069",
+  "catalogTitleLifeLikeBS": "شبه‌زندگی \u2066B/S\u2069",
+  "catalogTitleLifeWithoutDeathB3S012345678": "زندگی بی‌مرگ \u2066B3/S012345678\u2069",
+  "catalogTitleLightningJulia": "Julia آذرخش",
+  "catalogTitleLiuChaoticSystem": "سامانهٔ آشوبی Liu",
+  "catalogTitleLiuChenAttractor": "جاذب Liu-Chen",
+  "catalogTitleLiveFreeOrDieB2S0": "آزاد زندگی کن یا بمیر \u2066B2/S0\u2069",
+  "catalogTitleLogSpiralFractal": "فراکتال مارپیچ لگاریتمی",
+  "catalogTitleLogisticLyapunov": "نمای Lyapunov لجستیک",
+  "catalogTitleLongLifeB345S5": "عمر دراز \u2066B345/S5\u2069",
+  "catalogTitleLorenzAttractor2D": "جاذب Lorenz (دوبعدی)",
+  "catalogTitleLorenzSystem": "سامانهٔ Lorenz",
+  "catalogTitleLoziClassic": "Lozi کلاسیک",
+  "catalogTitleLoziCompact": "Lozi فشرده",
+  "catalogTitleLoziEdge": "لبهٔ Lozi",
+  "catalogTitleLoziMap": "نگاشت Lozi",
+  "catalogTitleLoziSaddle": "زین Lozi",
+  "catalogTitleLoziStrange": "Lozi غریب",
+  "catalogTitleLoziWide": "Lozi پهن",
+  "catalogTitleLuChenAttractor": "جاذب Lu-Chen",
+  "catalogTitleLuSystem": "سامانهٔ Lü",
+  "catalogTitleLuminousFoldLattice": "شبکهٔ چین‌های نورانی",
+  "catalogTitleLyapunovFractal": "فراکتال Lyapunov",
+  "catalogTitleMagnetFractalTypeI": "فراکتال آهنربا (نوع اول)",
+  "catalogTitleMagnetFractalTypeII": "فراکتال آهنربا (نوع دوم)",
+  "catalogTitleMagnetFractalTypeIII": "فراکتال آهنربا (نوع سوم)",
+  "catalogTitleMagnetTypeI": "آهنربای نوع اول",
+  "catalogTitleMagneticPendulum": "آونگ مغناطیسی",
+  "catalogTitleManAirFire": "انسان، هوا، آتش",
+  "catalogTitleMandelJuliaDual": "دوگانهٔ Mandel و Julia",
+  "catalogTitleMandelStepEscape": "گریز پله‌ای Mandel",
+  "catalogTitleMandelbarCubicTricorn3": "Mandelbar درجهٔ سه \u2066(Tricorn ³)\u2069",
+  "catalogTitleMandelboxShapeInversion": "وارونگی شکل Mandelbox",
+  "catalogTitleMandelbrotCurvatureAvg": "میانگین انحنای Mandelbrot",
+  "catalogTitleMandelbrotDEGlow": "درخشش برآورد فاصلهٔ Mandelbrot",
+  "catalogTitleMandelbrotHardgrad": "Mandelbrot با شیب تند",
+  "catalogTitleMandelbrotLogPolarTessellation": "کاشی‌کاری لگاریتمی‌قطبی Mandelbrot",
+  "catalogTitleMandelbrotMix152": "آمیزهٔ Mandelbrot \u20661.5+2\u2069",
+  "catalogTitleMandelbrotMix22": "آمیزهٔ Mandelbrot \u20662-2\u2069",
+  "catalogTitleMandelbrotMix225": "آمیزهٔ Mandelbrot \u20662+2.5\u2069",
+  "catalogTitleMandelbrotMix23": "آمیزهٔ Mandelbrot \u20662+3\u2069",
+  "catalogTitleMandelbrotMix24": "آمیزهٔ Mandelbrot \u20662+4\u2069",
+  "catalogTitleMandelbrotMix3234": "آمیزهٔ سه‌گانهٔ Mandelbrot \u20662+3+4\u2069",
+  "catalogTitleMandelbrotMix3246": "آمیزهٔ سه‌گانهٔ Mandelbrot \u20662+4+6\u2069",
+  "catalogTitleMandelbrotMix3357": "آمیزهٔ سه‌گانهٔ Mandelbrot \u20663+5+7\u2069",
+  "catalogTitleMandelbrotMix34": "آمیزهٔ Mandelbrot \u20663+4\u2069",
+  "catalogTitleMandelbrotMix3Balanced": "آمیزهٔ سه‌گانهٔ متوازن Mandelbrot",
+  "catalogTitleMandelbrotMix3Fractional": "آمیزهٔ سه‌گانهٔ کسری Mandelbrot",
+  "catalogTitleMandelbrotMix3InverseTail": "آمیزهٔ سه‌گانهٔ Mandelbrot با دنبالهٔ وارون",
+  "catalogTitleMandelbrotMixJulia23": "آمیزهٔ Mandelbrot و Julia \u20662+3\u2069",
+  "catalogTitleMandelbrotMixJuliaDendrite": "آمیزهٔ شاخه‌ای Mandelbrot و Julia",
+  "catalogTitleMandelbrotOrbitTrap": "تلهٔ مداری Mandelbrot",
+  "catalogTitleMandelbrotPercolationCarpet": "فرش تراوش Mandelbrot",
+  "catalogTitleMandelbrotSimple": "Mandelbrot ساده",
+  "catalogTitleMandelbrotStripeAverage": "میانگین نواری Mandelbrot",
+  "catalogTitleMandelbrotTex": "بافت Mandelbrot",
+  "catalogTitleMandelpinskiNecklaces": "گردنبندهای Mandelpinski",
+  "catalogTitleManowarFractal": "فراکتال Manowar",
+  "catalogTitleMartinHopalongClassic": "Martin Hopalong کلاسیک",
+  "catalogTitleMartinHopalongCloud": "ابر Martin Hopalong",
+  "catalogTitleMartinHopalongCrystal": "بلور Martin Hopalong",
+  "catalogTitleMartinHopalongDiamond": "الماس Martin Hopalong",
+  "catalogTitleMartinHopalongGalaxy": "کهکشان Martin Hopalong",
+  "catalogTitleMartinHopalongMosaic": "موزاییک Martin Hopalong",
+  "catalogTitleMartinHopalongRosette": "گل‌نقش Martin Hopalong",
+  "catalogTitleMartinHopalongSpider": "عنکبوت Martin Hopalong",
+  "catalogTitleMartinHopalongSpiral": "مارپیچ Martin Hopalong",
+  "catalogTitleMartinHopalongStorm": "توفان Martin Hopalong",
+  "catalogTitleMartinHopalongTight": "پیچش فشردهٔ Martin Hopalong",
+  "catalogTitleMartinHopalongVortex": "گردابهٔ Martin Hopalong",
+  "catalogTitleMartinHopalongWide": "گسترهٔ پهن Martin Hopalong",
+  "catalogTitleMatrixLogisticSpectrum": "طیف لجستیک ماتریسی",
+  "catalogTitleMazeB3S12345": "هزارتو \u2066B3/S12345\u2069",
+  "catalogTitleMazeCA": "خودکارهٔ سلولی هزارتو",
+  "catalogTitleMazeJulia": "Julia هزارتو",
+  "catalogTitleMazeWithMiceB37S12345": "هزارتوی موش‌ها \u2066B37/S12345\u2069",
+  "catalogTitleMcMullenMap": "نگاشت McMullen",
+  "catalogTitleMcWorterSPentigree": "پنج‌نقش McWorter",
+  "catalogTitleMedusaJulia": "Julia از نوع Medusa",
+  "catalogTitleMengerCross3D": "صلیب سه‌بعدی Menger",
+  "catalogTitleMengerGeode": "سنگ بلورین Menger",
+  "catalogTitleMengerSponge2DCrossSection": "اسفنج Menger (مقطع دوبعدی)",
+  "catalogTitleMengerSponge3DSlice": "اسفنج Menger (برش سه‌بعدی)",
+  "catalogTitleMeromorphicSineJuliaZsinZ": "Julia سینوس مرومورف \u2066(z·sin z)\u2069",
+  "catalogTitleMimuraMurrayPredatorPrey": "شکارچی و شکار Mimura-Murray",
+  "catalogTitleMinkowskiQuestionMarkSternBrocot": "علامت سؤال Minkowski / Stern-Brocot",
+  "catalogTitleMixDegenerateMandelbrot": "آمیزهٔ تباهیده (Mandelbrot)",
+  "catalogTitleMobiusEchoNest": "آشیانهٔ پژواک Möbius",
+  "catalogTitleMobiusRotationAngle07": "چرخش Möbius با زاویهٔ ۰٫۷",
+  "catalogTitleMobiusTransformationJulia": "Julia تبدیل Möbius",
+  "catalogTitleModularTimesTable": "جدول ضرب پیمانه‌ای",
+  "catalogTitleMondrianSubdivision": "تقسیم‌بندی Mondrian",
+  "catalogTitleMooreCurve": "منحنی Moore",
+  "catalogTitleMooreSpiegelAttractor": "جاذب Moore-Spiegel",
+  "catalogTitleMoselySnowflake": "برف‌دانهٔ Mosely",
+  "catalogTitleMoselySnowflakeHeavier": "برف‌دانهٔ Mosely (سنگین‌تر)",
+  "catalogTitleMoveB368S245": "حرکت \u2066B368/S245\u2069",
+  "catalogTitleMultifractalPlasmaCascade": "آبشار پلاسمای چندفراکتالی",
+  "catalogTitleMultiminSlice00": "برش Multimin \u20660/0\u2069",
+  "catalogTitleMultiminSlice3060": "برش Multimin \u206630/60\u2069",
+  "catalogTitleMultiminSlice4545": "برش Multimin \u206645/45\u2069",
+  "catalogTitleMultiminSlice9045": "برش Multimin \u206690/45\u2069",
+  "catalogTitleMultirotCubicCut": "برش مکعبی Multirot",
+  "catalogTitleMultirotSixPlaneCut": "برش شش‌صفحه‌ای Multirot",
+  "catalogTitleNearBoundaryJulia": "Julia نزدیک مرز",
+  "catalogTitleNearElephantJulia": "Julia نزدیک فیل",
+  "catalogTitleNebulabrotApprox": "Nebulabrot (تقریبی)",
+  "catalogTitleNewtonCosineEscape": "گریز کسینوسی Newton",
+  "catalogTitleNewtonFlowStreamlines": "خطوط جریان Newton",
+  "catalogTitleNewtonFractalZ31": "فراکتال Newton \u2066(z³ - 1)\u2069",
+  "catalogTitleNewtonFractalZ41": "فراکتال Newton \u2066(z⁴ - 1)\u2069",
+  "catalogTitleNewtonLeipnikAttractor": "جاذب Newton-Leipnik",
+  "catalogTitleNewtonParameterPlane": "صفحهٔ پارامتر Newton",
+  "catalogTitleNorthernLightJulia": "Julia شفق شمالی",
+  "catalogTitleNoseHooverAttractor": "جاذب Nosé-Hoover",
+  "catalogTitleNovaCubic": "Nova درجهٔ سه",
+  "catalogTitleNovaCubicJulia": "Julia از نوع Nova درجهٔ سه",
+  "catalogTitleNovaDegree5": "Nova درجهٔ پنج",
+  "catalogTitleNovaDegree5Julia": "Julia از نوع Nova درجهٔ پنج",
+  "catalogTitleOctahedralCrystalBloom": "شکوفهٔ بلور هشت‌وجهی",
+  "catalogTitleOctahedronFlake": "برف‌دانهٔ هشت‌وجهی",
+  "catalogTitleOrbitTrap3CuspHypocycloid": "تلهٔ مداری: درون‌چرخ‌زاد سه‌نوک",
+  "catalogTitleOrbitTrap5PointStar": "تلهٔ مداری: ستارهٔ پنج‌پر",
+  "catalogTitleOrbitTrapAstroid": "تلهٔ مداری: ستاره‌گون",
+  "catalogTitleOrbitTrapCardioid": "تلهٔ مداری: دل‌گون",
+  "catalogTitleOrbitTrapCirclePickoverStalks": "تلهٔ مداری: ساقه‌های دایره‌ای Pickover",
+  "catalogTitleOrbitTrapCompositeMultiShape": "تلهٔ مداری: ترکیب چند شکل",
+  "catalogTitleOrbitTrapConcentricRings": "تلهٔ مداری: حلقه‌های هم‌مرکز",
+  "catalogTitleOrbitTrapCross": "تلهٔ مداری: صلیب",
+  "catalogTitleOrbitTrapEpicycloid": "تلهٔ مداری: برون‌چرخ‌زاد",
+  "catalogTitleOrbitTrapFieldLines": "تلهٔ مداری: خطوط میدان",
+  "catalogTitleOrbitTrapHeartCurve": "تلهٔ مداری: منحنی قلب",
+  "catalogTitleOrbitTrapHexagonalLattice": "تلهٔ مداری: شبکهٔ شش‌ضلعی",
+  "catalogTitleOrbitTrapImaginaryAxisLine": "تلهٔ مداری: خط محور موهومی",
+  "catalogTitleOrbitTrapLemniscate": "تلهٔ مداری: منحنی هشت‌مانند",
+  "catalogTitleOrbitTrapLimacon": "تلهٔ مداری: حلزونی",
+  "catalogTitleOrbitTrapPoint": "تلهٔ مداری: نقطه",
+  "catalogTitleOrbitTrapPointCustom": "تلهٔ مداری: نقطهٔ دلخواه",
+  "catalogTitleOrbitTrapPointOrigin": "تلهٔ مداری: نقطهٔ مبدأ",
+  "catalogTitleOrbitTrapRealAxisLine": "تلهٔ مداری: خط محور حقیقی",
+  "catalogTitleOrbitTrapRing": "تلهٔ مداری: حلقه",
+  "catalogTitleOrbitTrapRoseCurve": "تلهٔ مداری: منحنی گل سرخ",
+  "catalogTitleOrbitTrapSpiral": "تلهٔ مداری: مارپیچ",
+  "catalogTitleOrbitTrapSquare": "تلهٔ مداری: مربع",
+  "catalogTitleOrbitTrapSquareLattice": "تلهٔ مداری: شبکهٔ مربعی",
+  "catalogTitleOrbitTrapTextA": "تلهٔ مداری: حرف A",
+  "catalogTitleOrbitTrapTextM": "تلهٔ مداری: حرف M",
+  "catalogTitleOstrowskiSquaredOrder16": "مربع روش Ostrowski (مرتبهٔ ۱۶)",
+  "catalogTitlePAdicMandelbrotAnnuli": "حلقه‌های p‌ادیک Mandelbrot",
+  "catalogTitlePaperfoldingCurveAtlas": "اطلس منحنی‌های تاکردن کاغذ",
+  "catalogTitlePappusChain": "زنجیرهٔ Pappus",
+  "catalogTitleParabolicPetalLeauFatouJulia": "Julia گلبرگ سهموی (Leau-Fatou)",
+  "catalogTitlePascalUlamNumberFractals": "فراکتال‌های عددی Pascal / Ulam",
+  "catalogTitlePeanoCurve": "منحنی Peano",
+  "catalogTitlePedestrianLifeB38S23": "زندگی پیاده \u2066B38/S23\u2069",
+  "catalogTitlePenroseTilingP3": "کاشی‌کاری Penrose (P3)",
+  "catalogTitlePentaflake": "برف‌دانهٔ پنج‌ضلعی",
+  "catalogTitlePercolationCluster": "خوشهٔ تراوش",
+  "catalogTitlePeriod3Julia": "Julia با دورهٔ ۳",
+  "catalogTitlePeriod4Julia": "Julia با دورهٔ ۴",
+  "catalogTitlePeriod5Julia": "Julia با دورهٔ ۵",
+  "catalogTitlePeriod6Julia": "Julia با دورهٔ ۶",
+  "catalogTitlePeriod7Julia": "Julia با دورهٔ ۷",
+  "catalogTitlePeriod8Julia": "Julia با دورهٔ ۸",
+  "catalogTitlePeriod9Julia": "Julia با دورهٔ ۹",
+  "catalogTitlePerpBSCubicJulia": "Julia کشتی سوزان عمود درجهٔ سه",
+  "catalogTitlePerpendicularBS4": "کشتی سوزان عمود ⁴",
+  "catalogTitlePerpendicularBS5": "کشتی سوزان عمود ⁵",
+  "catalogTitlePerpendicularBSCubic": "کشتی سوزان عمود درجهٔ سه",
+  "catalogTitlePerpendicularBSJulia": "Julia کشتی سوزان عمود",
+  "catalogTitlePerpendicularBuffalo": "گاومیش عمود",
+  "catalogTitlePerpendicularBurningShip": "کشتی سوزان عمود",
+  "catalogTitlePerpendicularCeltic": "سلتی عمود",
+  "catalogTitlePerpendicularCelticCubic": "سلتی عمود درجهٔ سه",
+  "catalogTitlePerpendicularJulia": "Julia عمود",
+  "catalogTitlePerpendicularMandelbrot": "Mandelbrot عمود",
+  "catalogTitlePerpendicularShipJulia": "Julia کشتی عمود",
+  "catalogTitlePeterDeJongAttractor": "جاذب Peter de Jong",
+  "catalogTitlePhasePortrait": "نگارهٔ فاز",
+  "catalogTitlePhoenixD2": "Phoenix با \u2066d=2\u2069",
+  "catalogTitlePhoenixD3": "Phoenix با \u2066d=3\u2069",
+  "catalogTitlePhoenixD4": "Phoenix با \u2066d=4\u2069",
+  "catalogTitlePhoenixJulia": "Julia از نوع Phoenix",
+  "catalogTitlePickoverBiomorph": "زیست‌ریخت Pickover",
+  "catalogTitlePinwheelTiling": "کاشی‌کاری فرفره‌ای",
+  "catalogTitlePlowWorldB378S012345678": "جهان شخم‌زده \u2066B378/S012345678\u2069",
+  "catalogTitlePoincareDiskTiling": "کاشی‌کاری قرص Poincaré",
+  "catalogTitlePolaSierpinskiHybrid": "ترکیب Pola-Sierpiński",
+  "catalogTitlePolarCowlick": "کاکل قطبی",
+  "catalogTitlePolygonWhirlPentagon": "چرخش چندضلعی (پنج‌ضلعی)",
+  "catalogTitlePolygonWhirlSquare": "چرخش چندضلعی (مربع)",
+  "catalogTitlePolylogarithmJuliaField": "میدان Julia چندلگاریتمی",
+  "catalogTitlePopcornFractal": "فراکتال ذرت بوداده",
+  "catalogTitlePowerSumFractal": "فراکتال مجموع توان‌ها",
+  "catalogTitlePrison": "زندان",
+  "catalogTitleProuhetTernaryQuilt": "چهل‌تکهٔ سه‌تایی Prouhet",
+  "catalogTitlePseudoKleinian": "شبه‌کلاینی",
+  "catalogTitlePseudoLifeB357S238": "شبه‌زندگی \u2066B357/S238\u2069",
+  "catalogTitlePuzzleBall": "توپ معمایی",
+  "catalogTitlePythagorasCubeTree": "درخت مکعب‌های Pythagoras",
+  "catalogTitlePythagoreanTree": "درخت فیثاغورثی",
+  "catalogTitleQExponentialJuliaField": "میدان Julia نمایی با پارامتر q",
+  "catalogTitleQiChaoticSystem": "سامانهٔ آشوبی Qi",
+  "catalogTitleQiChenAttractor": "جاذب Qi-Chen",
+  "catalogTitleQuadraticKochIsland": "جزیرهٔ درجهٔ دو Koch",
+  "catalogTitleQuasicrystalInterference": "تداخل شبه‌بلور",
+  "catalogTitleQuaternionJulia2DSlice": "Julia چهارتایی (برش دوبعدی)",
+  "catalogTitleQuaternionJulia3D": "Julia چهارتایی سه‌بعدی",
+  "catalogTitleQuaternionMandelbrot3D": "Mandelbrot چهارتایی سه‌بعدی",
+  "catalogTitleRabinovichFabrikantAttractor": "جاذب Rabinovich-Fabrikant",
+  "catalogTitleRadialCubicMap": "نگاشت شعاعی درجهٔ سه",
+  "catalogTitleRationalMapFractal": "فراکتال نگاشت گویا",
+  "catalogTitleRationalMapZ3C": "نگاشت گویا \u2066z^-3 + c\u2069",
+  "catalogTitleRationalMapZ4C": "نگاشت گویا \u2066z^-4 + c\u2069",
+  "catalogTitleRationalMapZ5C": "نگاشت گویا \u2066z^-5 + c\u2069",
+  "catalogTitleRationalPhyllotaxisSpokes": "پره‌های برگ‌آرایی گویا",
+  "catalogTitleRauzyFractal": "فراکتال Rauzy",
+  "catalogTitleRayleighBenardAttractor": "جاذب Rayleigh-Bénard",
+  "catalogTitleRecursiveAqueduct": "آب‌گذر بازگشتی",
+  "catalogTitleRecursiveArcanaFrames": "قاب‌های اسرارآمیز بازگشتی",
+  "catalogTitleRecursiveCubeFrame": "چارچوب مکعبی بازگشتی",
+  "catalogTitleRecursiveOctagramField": "میدان بازگشتی ستاره‌های هشت‌پر",
+  "catalogTitleRecursivePagoda": "معبد پلکانی بازگشتی",
+  "catalogTitleRecursiveRingCircles": "دایره‌های حلقوی بازگشتی",
+  "catalogTitleRecursiveStarRosette": "گل‌نقش ستاره‌ای بازگشتی",
+  "catalogTitleRelativisticBlackHoleLensing": "عدسی گرانشی نسبیتی سیاه‌چاله",
+  "catalogTitleRepTileExplorer": "کاوشگر کاشی‌های خودتکرار",
+  "catalogTitleReplicator4B1357S03567": "تکثیرگر ۴ \u2066B1357/S03567\u2069",
+  "catalogTitleReplicatorB1357S1357": "تکثیرگر \u2066B1357/S1357\u2069",
+  "catalogTitleReplicatorCA": "خودکارهٔ سلولی تکثیرگر",
+  "catalogTitleRidgedFractalMountains": "کوه‌های فراکتالی پرشیار",
+  "catalogTitleRiemannZetaFractal": "فراکتال زتای Riemann",
+  "catalogTitleRiemannZetaNewtonBasins": "حوضه‌های Newton برای زتای Riemann",
+  "catalogTitleRikitakeDynamo": "دینام Rikitake",
+  "catalogTitleRingOfRings": "حلقه‌ای از حلقه‌ها",
+  "catalogTitleRobinsonAttractor": "جاذب Robinson",
+  "catalogTitleRosslerAttractor": "جاذب Rössler",
+  "catalogTitleRosslerAttractor2D": "جاذب Rossler (دوبعدی)",
+  "catalogTitleRucklidgeAttractor": "جاذب Rucklidge",
+  "catalogTitleRule150LinearCA": "خودکارهٔ سلولی خطی با قاعدهٔ ۱۵۰",
+  "catalogTitleRule90LinearCA": "خودکارهٔ سلولی خطی با قاعدهٔ ۹۰",
+  "catalogTitleSakaryaAttractor": "جاذب Sakarya",
+  "catalogTitleSchottkyLimitSet": "مجموعهٔ حدی Schottky",
+  "catalogTitleSchroderSFractal": "فراکتال Schröder",
+  "catalogTitleScrollWavesAttractor": "جاذب موج‌های طوماری",
+  "catalogTitleSeahorseValleyJulia": "Julia درهٔ اسب دریایی",
+  "catalogTitleSeashellHorn": "شاخ صدفی",
+  "catalogTitleSecantCosecantMap": "نگاشت سکانت / کسکانت",
+  "catalogTitleSecantFractal": "فراکتال سکانت",
+  "catalogTitleSecantJulia": "Julia سکانت",
+  "catalogTitleSecantMandelbrot": "Mandelbrot سکانت",
+  "catalogTitleSeedsCA": "خودکارهٔ سلولی بذرها",
+  "catalogTitleSeedsCAB2S": "خودکارهٔ سلولی بذرها \u2066B2/S\u2069",
+  "catalogTitleSelfAffineFiniteTypeFractal": "فراکتال خودآفین از نوع متناهی",
+  "catalogTitleServiettesB234S": "دستمال‌سفره‌ها \u2066B234/S\u2069",
+  "catalogTitleShapeModulusJulia": "Julia پیمانهٔ شکل",
+  "catalogTitleSharkFin": "بالهٔ کوسه",
+  "catalogTitleShimizuMoriokaAttractor": "جاذب Shimizu-Morioka",
+  "catalogTitleSiegelDiskJulia": "Julia قرص Siegel",
+  "catalogTitleSierpinskiArrowhead": "پیکان Sierpiński",
+  "catalogTitleSierpinskiCarpet": "فرش Sierpiński",
+  "catalogTitleSierpinskiCurveJulia": "Julia منحنی Sierpiński",
+  "catalogTitleSierpinskiJuliaRational": "Julia گویای Sierpiński",
+  "catalogTitleSierpinskiOctahedron3D": "هشت‌وجهی سه‌بعدی Sierpiński",
+  "catalogTitleSierpinskiPentagon": "پنج‌ضلعی Sierpiński",
+  "catalogTitleSierpinskiTetrahedron2DProjection": "چهاروجهی Sierpiński (تصویر دوبعدی)",
+  "catalogTitleSierpinskiTriangle": "مثلث Sierpiński",
+  "catalogTitleSineJulia": "Julia سینوسی",
+  "catalogTitleSineMandelbrot": "Mandelbrot سینوسی",
+  "catalogTitleSineMapLyapunov": "نمای Lyapunov نگاشت سینوسی",
+  "catalogTitleSingularity": "تکینگی",
+  "catalogTitleSinhFractal": "فراکتال سینوس هذلولوی",
+  "catalogTitleSinhJulia": "Julia سینوس هذلولوی",
+  "catalogTitleSinhMandelbrot": "Mandelbrot سینوس هذلولوی",
+  "catalogTitleSlowBlobB367S23478": "تودهٔ کند \u2066B367/S23478\u2069",
+  "catalogTitleSlowStainsB36S378": "لکه‌های کند \u2066B36/S378\u2069",
+  "catalogTitleSnowCrystal": "بلور برف",
+  "catalogTitleSnowflakesB1S12345678": "برف‌دانه‌ها \u2066B1/S12345678\u2069",
+  "catalogTitleSpaceFractal": "فراکتال فضایی",
+  "catalogTitleSparseDustJulia": "Julia غبار پراکنده",
+  "catalogTitleSphereflake": "برف‌دانهٔ کروی",
+  "catalogTitleSphericalChaosGame": "بازی آشوب کروی",
+  "catalogTitleSphinxTiling": "کاشی‌کاری ابوالهول",
+  "catalogTitleSpiderFractal": "فراکتال عنکبوت",
+  "catalogTitleSpiderJulia": "Julia عنکبوت",
+  "catalogTitleSpiralJulia": "Julia مارپیچ",
+  "catalogTitleSplitComplexFractal": "فراکتال مختلط شکافته",
+  "catalogTitleSpringJulia": "Julia فنر",
+  "catalogTitleSprottCaseA": "حالت A از Sprott",
+  "catalogTitleSprottCaseB": "حالت B از Sprott",
+  "catalogTitleSprottCaseC": "حالت C از Sprott",
+  "catalogTitleSprottCaseD": "حالت D از Sprott",
+  "catalogTitleSprottCaseE": "حالت E از Sprott",
+  "catalogTitleSprottCaseF": "حالت F از Sprott",
+  "catalogTitleStableSquareTuringModel": "مدل مربع پایدار Turing",
+  "catalogTitleStainsB3678S235678": "لکه‌ها \u2066B3678/S235678\u2069",
+  "catalogTitleStandardMapChirikov": "نگاشت استاندارد (Chirikov)",
+  "catalogTitleStandardMapChirikovK097": "نگاشت استاندارد \u2066(Chirikov K=0.97)\u2069",
+  "catalogTitleStandardMapK20": "نگاشت استاندارد \u2066K=2.0\u2069",
+  "catalogTitleStandardMapK60": "نگاشت استاندارد \u2066K=6.0\u2069",
+  "catalogTitleStarJulia": "Julia ستاره",
+  "catalogTitleSteffensenOrder8": "Steffensen مرتبهٔ ۸",
+  "catalogTitleSteinerChain": "زنجیرهٔ Steiner",
+  "catalogTitleStrangeNonchaoticAttractor": "جاذب غریب غیرآشوبی",
+  "catalogTitleSubstitutionDiffractionField": "میدان پراش جانشینی",
+  "catalogTitleSuperexponential": "ابرنمایی",
+  "catalogTitleSuperformulaBloom": "شکوفهٔ ابَرفرمول",
+  "catalogTitleSuperfractalMorphRandomIFS": "دگردیسی ابَرفراکتال (IFS تصادفی)",
+  "catalogTitleSvenssonArc": "کمان Svensson",
+  "catalogTitleSvenssonAttractor": "جاذب Svensson",
+  "catalogTitleSvenssonBay": "خلیج Svensson",
+  "catalogTitleSvenssonBloom": "شکوفهٔ Svensson",
+  "catalogTitleSvenssonClassic": "Svensson کلاسیک",
+  "catalogTitleSvenssonCoral": "مرجان Svensson",
+  "catalogTitleSvenssonCyclone": "چرخند Svensson",
+  "catalogTitleSvenssonDisk": "قرص Svensson",
+  "catalogTitleSvenssonEye": "چشم Svensson",
+  "catalogTitleSvenssonFan": "بادبزن Svensson",
+  "catalogTitleSvenssonHalo": "هالهٔ Svensson",
+  "catalogTitleSvenssonIris": "عنبیهٔ Svensson",
+  "catalogTitleSvenssonLace": "توری Svensson",
+  "catalogTitleSvenssonMandala": "ماندالای Svensson",
+  "catalogTitleSvenssonMist": "مه Svensson",
+  "catalogTitleSvenssonNet": "تور Svensson",
+  "catalogTitleSvenssonPetals": "گلبرگ‌های Svensson",
+  "catalogTitleSvenssonStorm": "توفان Svensson",
+  "catalogTitleSvenssonTornado": "گردباد Svensson",
+  "catalogTitleSvenssonTwist": "پیچش Svensson",
+  "catalogTitleSvenssonWave": "موج Svensson",
+  "catalogTitleSwirlJulia": "Julia گردابی",
+  "catalogTitleSymmetricIcon": "نشان متقارن",
+  "catalogTitleTORTOISEToroidalFractal": "فراکتال چنبره‌ای TORTOISE",
+  "catalogTitleTSUCSAttractor": "جاذب TSUCS",
+  "catalogTitleTSquareFractal": "فراکتال گونیا (T)",
+  "catalogTitleTakagiBlancmangeDevilStaircase": "Takagi / Blancmange / پلکان شیطان",
+  "catalogTitleTalisFractal": "فراکتال Talis",
+  "catalogTitleTamariAttractor": "جاذب Tamari",
+  "catalogTitleTangentFractal": "فراکتال تانژانت",
+  "catalogTitleTangentJulia": "Julia تانژانت",
+  "catalogTitleTangentMandelbrot": "Mandelbrot تانژانت",
+  "catalogTitleTanhJulia": "Julia تانژانت هذلولوی",
+  "catalogTitleTanhMandelbrot": "Mandelbrot تانژانت هذلولوی",
+  "catalogTitleTaylorSeriesFractal": "فراکتال سری Taylor",
+  "catalogTitleTempestAuroraTides": "جزر و مد شفق توفانی",
+  "catalogTitleTentMap": "نگاشت چادری",
+  "catalogTitleTerdragon": "Terdragon",
+  "@catalogTitleTerdragon": {
+    "description": "Invariant: Terdragon is the curve’s proper name."
+  },
+  "catalogTitleTernaryCayleyLumen": "روشنای سه‌تایی Cayley",
+  "catalogTitleTessarineJulia": "Julia تسارین",
+  "catalogTitleTetrahedralOrbitLantern": "فانوس مدار چهاروجهی",
+  "catalogTitleTetrationFractal": "فراکتال برج توان",
+  "catalogTitleTgladSFormula": "فرمول Tglad",
+  "catalogTitleTheHatMonotile": "تک‌کاشی کلاه",
+  "catalogTitleTheSpectreMonotile": "تک‌کاشی شبح",
+  "catalogTitleThistleJulia": "Julia خار",
+  "catalogTitleThomaePopcornFunction": "تابع ذرت بودادهٔ Thomae",
+  "catalogTitleThomasAttractor": "جاذب Thomas",
+  "catalogTitleThueMorseQuilt": "چهل‌تکهٔ Thue-Morse",
+  "catalogTitleTimeModulatedMandelbulb": "Mandelbulb با تغییرات زمانی",
+  "catalogTitleTinkerbellClassic": "Tinkerbell کلاسیک",
+  "catalogTitleTinkerbellDistorted": "Tinkerbell اعوجاج‌یافته",
+  "catalogTitleTinkerbellMap": "نگاشت Tinkerbell",
+  "catalogTitleTinkerbellRing": "حلقهٔ Tinkerbell",
+  "catalogTitleTinkerbellWing": "بال Tinkerbell",
+  "catalogTitleTranscendentalSin": "سینوس متعالی",
+  "catalogTitleTricornCubic": "Tricorn درجهٔ سه",
+  "catalogTitleTricornCubicJulia": "Julia از نوع Tricorn درجهٔ سه",
+  "catalogTitleTricornLogPolarTessellation": "کاشی‌کاری لگاریتمی‌قطبی Tricorn",
+  "catalogTitleTruchetFractalMosaic": "موزاییک فراکتالی Truchet",
+  "catalogTitleTurmite": "خودکارهٔ Turmite",
+  "catalogTitleTwinDragon": "اژدهای دوقلو",
+  "catalogTitleTwinSpiralJulia": "Julia مارپیچ دوقلو",
+  "catalogTitleTwistedRingCircles": "دایره‌های حلقوی پیچ‌خورده",
+  "catalogTitleUlamWarburtonToothpickAutomata": "خودکاره‌های Ulam-Warburton / خلال‌دندان",
+  "catalogTitleUndefinedFractal": "فراکتال تعریف‌نشده",
+  "catalogTitleVase": "گلدان",
+  "catalogTitleVicsekFractal": "فراکتال Vicsek",
+  "catalogTitleVirialFractal": "فراکتال ویریال",
+  "catalogTitleVogelPhyllotaxis": "برگ‌آرایی Vogel",
+  "catalogTitleVoronoiFractalCrackle": "ترک‌های فراکتالی Voronoi",
+  "catalogTitleWadaRiddledBasinVisualizer": "نمایشگر حوضه‌های Wada / حوضه‌های سوراخ‌دار",
+  "catalogTitleWalledCitiesB45678S2345": "شهرهای محصور \u2066B45678/S2345\u2069",
+  "catalogTitleWangSunAttractor": "جاذب Wang-Sun",
+  "catalogTitleWangSunCangAttractor": "جاذب Wang-Sun-Cang",
+  "catalogTitleWashedAway": "شسته‌شده",
+  "catalogTitleWeierstrassElliptic": "تابع بیضوی Weierstrass",
+  "catalogTitleWeierstrassFunction": "تابع Weierstrass",
+  "catalogTitleWeierstrassFunctionA03B7": "تابع Weierstrass \u2066(a=0.3, b=7)\u2069",
+  "catalogTitleWeierstrassRoots": "ریشه‌های Weierstrass",
+  "catalogTitleWildKnotPearlLimitSet": "مجموعهٔ حدی مرواریدهای گره وحشی",
+  "catalogTitleWolframRule30": "قاعدهٔ ۳۰ از Wolfram",
+  "catalogTitleXORMunchingSquares": "مربع‌های خورنده با XOR",
+  "catalogTitleYuWangAttractor": "جاذب Yu-Wang",
+  "catalogTitleZOrderCurveMorton": "منحنی ترتیب Z از Morton",
+  "catalogTitleZaslavskiiMap": "نگاشت Zaslavskii",
+  "catalogTitleZaslavskyMap": "نگاشت Zaslavsky",
+  "catalogTitleZhouChenAttractor": "جاذب Zhou-Chen",
+  "catalogTitleZigZagJulia": "Julia زیگزاگ",
+  "catalogTitleZonePlateMoire": "نقش تداخلی صفحهٔ ناحیه‌ای",
+  "tabExplore": "کاوش",
+  "gaussianWalk": "پیمایش",
+  "gaussianZoomIn": "بزرگ‌نمایی",
+  "gaussianZoomOut": "کوچک‌نمایی",
+  "gaussianMapOnly": "نقشهٔ دقیق در محدوده‌ای متناهی؛ پیمایش و جست‌وجوی مؤلفه هنوز در دسترس نیست.",
+  "gaussianDomain": "دامنهٔ محاسبه‌شده برای \u2066B={bound}\u2069: \u2066−B ≤ a,b ≤ B\u2069؛ بیرون از آن محاسبه نشده است",
+  "@gaussianDomain": {
+    "placeholders": {
+      "bound": {
+        "type": "int"
+      }
+    }
+  },
+  "gaussianComputing": "در حال محاسبهٔ دقیق اعداد اول…",
+  "gaussianReady": "آماده: {count, plural, one{{count} عدد اول قطعی} other{{count} عدد اول قطعی}}",
+  "@gaussianReady": {
+    "placeholders": {
+      "count": {
+        "description": "Number of exact Gaussian primes in the computed region.",
+        "example": "8",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianError": "محاسبه انجام نشد. دوباره تلاش کنید یا دامنه را کوچک‌تر کنید.",
+  "gaussianBound": "نیم‌پهنای دامنه B (۱ تا ۱۲۸)",
+  "gaussianInvalidBound": "عدد صحیحی از ۱ تا ۱۲۸ وارد کنید.",
+  "gaussianCoordinates": "برای مختصات a و b عدد صحیح وارد کنید.",
+  "gaussianSelect": "انتخاب نامزد",
+  "gaussianSetStart": "تعیین نقطهٔ شروع",
+  "gaussianStepLimit": "بیشینهٔ مجذور طول گام",
+  "gaussianPlay": "نمایش رشد شعاع",
+  "gaussianPause": "مکث در رشد شعاع",
+  "gaussianStep": "گام به‌سوی نامزد",
+  "gaussianUndo": "لغو گام",
+  "gaussianResetPath": "بازنشانی مسیر",
+  "gaussianBoundaryUnknown": " · ممکن است از مرز فراتر برود",
+  "gaussianBoundaryContained": " · تماسی با مرز پیدا نشد",
+  "gaussianPathState": "مسیر: {steps, plural, one{{steps} گام} other{{steps} گام}} · مؤلفه: {size, plural, one{{size} عدد اول} other{{size} عدد اول}}{truncated}",
+  "@gaussianPathState": {
+    "placeholders": {
+      "steps": {
+        "description": "Moves from the starting point, not points visited.",
+        "example": "0",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of Gaussian primes in the connected component.",
+        "example": "7",
+        "type": "int"
+      },
+      "truncated": {
+        "description": "Localized boundary status including the separator.",
+        "example": " · boundary may continue",
+        "type": "String"
+      }
+    }
+  },
+  "gaussianRoot": "شروع: \u2066({a}, {b})\u2069 · {steps, plural, one{{steps} گام} other{{steps} گام}}",
+  "@gaussianRoot": {
+    "placeholders": {
+      "a": {
+        "description": "Real coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "b": {
+        "description": "Imaginary coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianCandidate": "نامزد: \u2066({a}, {b})\u2069 · نُرم \u2066{norm}\u2069 · {state}",
+  "@gaussianCandidate": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "gaussianPrime": "عدد اول گاوسی",
+  "gaussianComposite": "عدد اول گاوسی نیست",
+  "gaussianUncomputed": "محاسبه نشده؛ بیرون از دامنه",
+  "gaussianUnavailable": "جلوه‌ها، مقایسه و تبدیل Fourier فقط در حالت کاوش در دسترس‌اند.",
+  "gaussianAbout": "دربارهٔ ریاضیات این نما",
+  "gaussianMath": "بیرون از محورها، \u2066a+bi\u2069 زمانی اول است که \u2066a²+b²\u2069 عدد اول معمولی باشد. روی محور، قدر مطلق مختصهٔ ناصفر باید اول باشد و باقی‌ماندهٔ تقسیمش بر ۴ برابر ۳ باشد. مبدأ و یکه‌ها کنار گذاشته می‌شوند. این نقشهٔ متناهی نمی‌تواند قضیهٔ خندق نامتناهی را اثبات کند.",
+  "quaternionBack": "بازگشت به نقشهٔ گاوسی",
+  "quaternionTitle": "برش چهارتایی‌ها با نُرم اول",
+  "quaternionDisclosure": "نقطه‌های صحیح \u2066(a,b,c,d)\u2069، \u2066−6 ≤ a,b,c ≤ 6\u2069 · \u2066d = {slice}\u2069 · \u2066N(q)=a²+b²+c²+d²\u2069 عدد اول معمولی است؛ فقط برشی با d ثابت.",
+  "@quaternionDisclosure": {
+    "placeholders": {
+      "slice": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionSelected": "انتخاب: \u2066({a}, {b}, {c}, {d})\u2069 · نُرم \u2066{norm}\u2069",
+  "@quaternionSelected": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionWalkState": "پیمایش: {steps, plural, one{{steps} گام} other{{steps} گام}} · اندازهٔ مؤلفه: {size} · فقط برای مقدار ثابت \u2066d={slice}\u2069 · {boundary}",
+  "@quaternionWalkState": {
+    "placeholders": {
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "1",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of points in the connected component.",
+        "example": "6",
+        "type": "int"
+      },
+      "slice": {
+        "description": "Fixed integer value of the fourth quaternion coordinate d.",
+        "example": "-1",
+        "type": "int"
+      },
+      "boundary": {
+        "description": "Localized status of the finite slice boundary.",
+        "example": "boundary contained",
+        "type": "String"
+      }
+    }
+  },
+  "quaternionBoundaryMayContinue": "ممکن است از مرز فراتر برود",
+  "quaternionBoundaryContained": "درون مرز است",
+  "quaternionStepLimit": "حد مجذور طول گام: {limit}",
+  "@quaternionStepLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionStep": "یک گام",
+  "quaternionUndo": "لغو گام",
+  "quaternionResetPath": "بازنشانی مسیر",
+  "quaternionCapture": "ثبت تصویر PNG",
+  "quaternionCaptureRequires3d": "برای ثبت نمودار به‌صورت PNG به نمای سه‌بعدی بروید.",
+  "quaternionCaptured": "نمای با d ثابت به‌صورت PNG ثبت شد",
+  "quaternionDecreaseSlice": "کاهش مقدار ثابت d",
+  "quaternionIncreaseSlice": "افزایش مقدار ثابت d",
+  "quaternionCoordinateList": "فهرست مختصات",
+  "quaternionView3d": "نمای سه‌بعدی",
+  "quaternionResetView": "بازنشانی نما",
+  "quaternionNormLegend": "راهنمای نُرم: فقط نُرم‌هایی نمایش داده می‌شوند که عدد اول معمولی‌اند. چرخش دوربین تصویر نقاط را تغییر می‌دهد، نه عضویتشان را.",
+  "quaternionPointsSemantic": "نقطه‌های چهارتایی با نُرم اول؛ برای چرخش از کلیدهای جهت‌نما و برای انتخاب نقطه‌های روی هم از فهرست مختصات استفاده کنید",
+  "quaternionListSemantic": "مختصات چهارتایی‌ها با نُرم اول؛ برای پیش‌نمایش نقطه، ردیف آن را فعال کنید",
+  "tabFavorites": "علاقه‌مندی‌ها",
+  "tabSettings": "تنظیمات",
+  "settingsLanguage": "زبان",
+  "settingsLanguageSystem": "سیستم",
+  "settingsLanguageSaveFailed": "زبان ذخیره نشد. دوباره تلاش کنید.",
+  "settingsTitle": "تنظیمات",
+  "catalogTitle": "فهرست فراکتال‌ها",
+  "semanticExploreCatalog": "کاوش در فهرست",
+  "viewerBackToCatalog": "بازگشت به فهرست",
+  "viewerAddToFavorites": "افزودن به علاقه‌مندی‌ها",
+  "viewerRemoveFromFavorites": "حذف از علاقه‌مندی‌ها",
+  "autoExploreSaveView": "ذخیرهٔ این نما",
+  "viewerAddedToFavorites": "به علاقه‌مندی‌ها اضافه شد",
+  "viewerRemovedFromFavorites": "از علاقه‌مندی‌ها حذف شد",
+  "catalogFavoriteSaveFailed": "تغییر علاقه‌مندی‌ها ذخیره نشد. دوباره تلاش کنید.",
+  "catalogStartHere": "از اینجا شروع کنید",
+  "catalogRecent": "اخیر",
+  "catalogAllDimensions": "همهٔ ابعاد",
+  "catalogDimensionFilterLabel": "فیلتر بُعد: {value}",
+  "@catalogDimensionFilterLabel": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogDimensionFilterHint": "منویی باز می‌کند",
+  "catalogSearchByNameFormulaOrFamily": "جست‌وجو با نام، فرمول یا خانواده",
+  "catalogNameFormulaOrFamily": "نام، فرمول یا خانواده",
+  "catalogSearchHint": "جست‌وجوی فراکتال‌ها",
+  "catalogFavoritesEmpty": "هنوز مورد دلخواهی ندارید. برای نگه‌داشتن فراکتال در اینجا، روی ستارهٔ آن بزنید.",
+  "catalogRecentEmpty": "هنوز فراکتالی باز نکرده‌اید. فراکتال‌هایی که باز می‌کنید اینجا نمایش داده می‌شوند.",
+  "catalogGoToExplore": "رفتن به کاوش",
+  "catalogSearchEmpty": "فراکتالی مطابق جست‌وجوی شما پیدا نشد.",
+  "catalogSearchSuggestion": "نام خانواده‌ای مانند Julia یا Lyapunov را امتحان کنید.",
+  "catalogApproximatePreview": "پیش‌نمایش تقریبی با کیفیت کمتر",
+  "catalogApproximatePreviewShort": "پیش‌نمایش تقریبی",
+  "catalogMathDetails": "فرمول و محدودیت‌ها",
+  "actionClearSearch": "پاک کردن جست‌وجو",
+  "catalogClearFilters": "پاک کردن همه",
+  "catalogResultsCount": "{count, plural, one{{count} نتیجه} other{{count} نتیجه}}",
+  "@catalogResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerTitle": "نمایشگر فراکتال",
+  "semanticFractalCanvas": "بوم تعاملی فراکتال",
+  "controlsTitle": "ابزارهای کنترل",
+  "presetsTitle": "پیش‌تنظیم‌ها",
+  "batchExportTitle": "خروجی گروهی",
+  "batchExportAllPresets": "خروجی از همهٔ پیش‌تنظیم‌ها",
+  "batchExportPreparing": "در حال آماده‌سازی…",
+  "batchExportCancelling": "در حال لغو…",
+  "batchExportCancelled": "لغو شد",
+  "batchExportDone": "انجام شد",
+  "batchExportPartial": "از {total} مورد، {exported} مورد خروجی گرفته شد",
+  "@batchExportPartial": {
+    "placeholders": {
+      "exported": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportGalleryCopyFailed": "{count, plural, one{{count} تصویر در گالری کپی نشد و فقط در پوشهٔ برنامه ذخیره شد.} other{{count} تصویر در گالری کپی نشد و فقط در پوشهٔ برنامه ذخیره شد.}}",
+  "@batchExportGalleryCopyFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportNoPresets": "پیش‌تنظیمی برای خروجی گرفتن وجود ندارد.",
+  "batchExportSavedTo": "محل ذخیره:",
+  "batchExportContactSheet": "برگهٔ تصاویر بندانگشتی",
+  "batchExportCancel": "لغو",
+  "actionClose": "بستن",
+  "actionDismiss": "رد کردن",
+  "actionCancel": "لغو",
+  "actionApply": "اعمال",
+  "builtInPresets": "پیش‌فرض‌های برنامه",
+  "userPresets": "پیش‌تنظیم‌های شما",
+  "loadingPresets": "در حال بارگیری پیش‌تنظیم‌ها…",
+  "noUserPresets": "هنوز پیش‌تنظیمی ذخیره نشده است.",
+  "presetsLoadFailed": "پیش‌تنظیم‌ها بارگیری نشدند.",
+  "savePreset": "ذخیرهٔ پیش‌تنظیم",
+  "presetNameHint": "نام پیش‌تنظیم",
+  "presetSaved": "پیش‌تنظیم ذخیره شد",
+  "presetNameRequired": "نامی برای پیش‌تنظیم وارد کنید.",
+  "presetSaveFailed": "پیش‌تنظیم ذخیره نشد: {error}",
+  "@presetSaveFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionActions": "عملیات",
+  "sectionParameters": "پارامترها",
+  "sectionGlow": "درخشش",
+  "glowEnable": "فعال‌سازی",
+  "glowStrength": "شدت",
+  "glowSoftness": "نرمی",
+  "resetView": "بازنشانی نما",
+  "resetParams": "بازنشانی پارامترها",
+  "randomize": "تصادفی‌سازی",
+  "kaleidoscopeEnable": "فعال‌سازی",
+  "kaleidoscopeSectors": "قطاع‌ها",
+  "kaleidoscopeRotation": "چرخش",
+  "kaleidoscopeMirror": "بازتاب آینه‌ای",
+  "kaleidoscopeMirrorAlternate": "یکی در میان",
+  "kaleidoscopeMirrorDouble": "دوگانه",
+  "kaleidoscopeMirrorTriple": "سه‌گانه",
+  "kaleidoscopeMirrorNone": "بدون بازتاب",
+  "exportTitle": "خروجی",
+  "exportQuickPresets": "پیش‌تنظیم‌های سریع",
+  "exportPresetSocial": "شبکه‌های اجتماعی",
+  "exportPresetHighQuality": "کیفیت بالا",
+  "exportPresetWeb": "وب",
+  "exportPresetTransparent": "شفاف",
+  "exportFormat": "قالب",
+  "exportFormatHintPng": "بدون افت کیفیت، با پشتیبانی از شفافیت. مناسب برای ویرایش.",
+  "exportFormatHintJpg": "پروندهٔ کوچک‌تر، مناسب برای اشتراک‌گذاری. بدون شفافیت.",
+  "exportFormatHintWebp": "رمزگذاری WebP هنوز ممکن نیست؛ خروجی با قالب PNG ذخیره می‌شود.",
+  "exportResolution": "وضوح",
+  "exportWidth": "عرض",
+  "exportHeight": "ارتفاع",
+  "exportQuality": "کیفیت",
+  "exportAdvancedOptions": "گزینه‌های پیشرفته",
+  "exportTransparentBg": "پس‌زمینهٔ شفاف",
+  "exportTransparentBgHint": "حذف پس‌زمینه برای قرار دادن تصویر روی لایه‌های دیگر",
+  "exportEmbedMetadata": "گنجاندن فراداده",
+  "exportEmbedMetadataHint": "ذخیرهٔ پارامترهای فراکتال در پروندهٔ تصویر",
+  "exportWatermark": "نشان روی تصویر",
+  "exportWatermarkHint": "افزودن برچسب کوچک \u2066@FractalForge\u2069 در گوشهٔ تصویر",
+  "exportQuoteOverlay": "نقل‌قول روی تصویر",
+  "exportQuoteOverlayHint": "در خروجی، رنگ هر پیکسل نوشته معکوس رنگ همان پیکسل در فراکتال است.",
+  "exportQuoteOverlayPlaceholder": "نقل‌قولی برای مرکز تصویر بنویسید",
+  "textOverlayTitle": "نوشته روی تصویر",
+  "textOverlaySubtitle": "متن کوتاهی روی تصویر پردازش‌شده بگذارید.",
+  "tooltipTextOverlayOn": "نوشته روی تصویر فعال است. برای ویرایش، لمس کنید و نگه دارید.",
+  "tooltipTextOverlayOff": "نوشته روی تصویر غیرفعال است. برای افزودن متن ضربه بزنید.",
+  "exportScreenResolution": "\u2067اندازهٔ صفحه\u2069",
+  "exportSummary": "خلاصهٔ خروجی",
+  "exportNow": "اکنون خروجی بگیرید",
+  "exportPng": "PNG",
+  "@exportPng": {
+    "description": "Invariant: PNG is the image format name."
+  },
+  "exportTransparentPng": "PNG شفاف",
+  "exportFailed": "خروجی گرفته نشد: {error}",
+  "@exportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSaved": "خروجی ذخیره شد",
+  "exportSavedAppFolderOnly": "فقط در پوشهٔ برنامه ذخیره شد.",
+  "exportSavedAppFolderOnlyShareFailed": "فقط در پوشهٔ برنامه ذخیره شد. پنجرهٔ اشتراک‌گذاری باز نشد.",
+  "exporting": "در حال گرفتن خروجی…",
+  "actionRetry": "تلاش دوباره",
+  "actionOpenSettings": "باز کردن تنظیمات",
+  "share": "اشتراک‌گذاری",
+  "loadingShaders": "در حال بارگیری سایه‌زن‌ها…",
+  "moduleMandelbrot": "Mandelbrot",
+  "@moduleMandelbrot": {
+    "description": "Invariant: Mandelbrot is a proper name."
+  },
+  "moduleJulia": "Julia",
+  "@moduleJulia": {
+    "description": "Invariant: Julia is a proper name."
+  },
+  "moduleFibonacciComplexJulia": "Julia با درجه‌های اول Fibonacci",
+  "fibonacciComplexLegend": "\u2066H_c(z,w) = (zw+c,z)\u2069 با c ثابت؛ مقدار آغازین \u2066(z,w) = (p,p)\u2069 است. فضای \u2066C²\u2069 چهار مختصهٔ حقیقی دارد؛ این برش آغازین دوبعدی ناوردا نیست. پس از k بار به‌روزرسانی، درجهٔ مختصهٔ اول \u2066F(k+2)\u2069 است. طلایی: گریز در درجه‌ای که عدد اول است \u2066(k=1: 2; k=2: 3; k=3: 5; k=5: 13)\u2069. آبی: سایر گام‌های گریز. تیره: تا N گام گریزی رخ نداده، اما کرانداری اثبات نشده است. سرخابی: از نظر عددی تعیین‌نشده و همیشه مات. هر دو قدر مطلق باید از \u2066R=max(2+|c|, bailout)\u2069 بیشتر باشند؛ مقایسهٔ اعداد ممیز شناور اثبات نیست. اول بودن اندیس کافی نیست: \u2066F19 = 4181 = 37 × 113\u2069. درجه‌های اول همیشه برجسته‌اند؛ این نوارهای ثابت و گسسته از هموارسازی درجهٔ دو استفاده نمی‌کنند.",
+  "fibonacciComplexCpuTransparencyUnavailable": "خروجی PNG شفاف Fibonacci به پردازندهٔ گرافیکی فعال نیاز دارد. خروجی پردازندهٔ مرکزی فقط RGB است. خروجی مات یا پردازندهٔ گرافیکی را انتخاب کنید.",
+  "moduleBurningShip": "کشتی سوزان",
+  "modulePhoenix": "Phoenix",
+  "@modulePhoenix": {
+    "description": "Invariant: Phoenix is a proper name."
+  },
+  "moduleMandelbulb": "Mandelbulb",
+  "@moduleMandelbulb": {
+    "description": "Invariant: Mandelbulb is a proper name."
+  },
+  "numberWalls": "دیوارهای اعداد",
+  "numberWallSource": "دنباله",
+  "numberWallPrime": "پیمانهٔ اول",
+  "numberWallColumns": "ستون‌ها",
+  "numberWallRows": "ردیف‌ها",
+  "numberWallOrigin": "مبدأ ستون",
+  "numberWallColorMode": "رنگ‌آمیزی خانه‌ها",
+  "numberWallWindows": "پنجره‌های دودویی",
+  "numberWallPrimeHint": "عدد را با ارقام ده‌دهی وارد کنید و برای بررسی اول بودن آن، «اعمال» را بزنید.",
+  "numberWallApplyPrime": "اعمال عدد اول تأییدشده",
+  "numberWallCheckingPrime": "در حال بررسی دقیق اول بودن عدد…",
+  "numberWallPrimeApplied": "عدد اول تأییدشده اعمال شد.",
+  "numberWallPrimeUnverified": "تأیید نشد؛ مقدار قبلی حفظ شد.",
+  "numberWallPrimeInvalid": "عدد اول معتبر نیست؛ مقدار قبلی حفظ شد.",
+  "numberWallVerifying": "در حال بررسی پیمانه…",
+  "numberWallComputing": "در حال محاسبهٔ دقیق دیوار روی میدان متناهی…",
+  "numberWallVerificationFailed": "تنظیمات دیوار اعداد تأیید نشد.",
+  "numberWallRetainedUnverified": "پیمانه تأیید نشد؛ دیوار دقیق قبلی حفظ شد.",
+  "numberWallRetainedInvalid": "پیمانهٔ اول معتبر نیست؛ دیوار دقیق قبلی حفظ شد.",
+  "numberWallRetainedOrigin": "مبدأ ستون خیلی کوچک است؛ دیوار قبلی حفظ شد.",
+  "numberWallCancelled": "بررسی لغو شد؛ دیوار قبلی حفظ شد.",
+  "numberWallContinue": "ادامهٔ بررسی",
+  "numberWallExactCanvas": "میدان دقیق اعداد صحیح · نمایش روی بوم",
+  "numberWallExactSampler": "میدان دقیق اعداد صحیح · نمایش با پردازندهٔ گرافیکی",
+  "numberWallGpuUnavailable": "نمایش با پردازندهٔ گرافیکی ممکن نیست؛ حالت خودکار یا پردازندهٔ مرکزی را انتخاب کنید.",
+  "numberWallCell": "خانهٔ \u2066m={row}, n={column}, p={prime}\u2069، باقی‌مانده: \u2066{residue}\u2069. {divisibility}",
+  "@numberWallCell": {
+    "placeholders": {
+      "row": {},
+      "column": {},
+      "prime": {},
+      "residue": {},
+      "divisibility": {}
+    }
+  },
+  "numberWallDivisible": "بر p بخش‌پذیر است",
+  "numberWallNonzero": "بر p بخش‌پذیر نیست",
+  "numberWallForeground": "رنگ مقادیر ناصفر",
+  "numberWallZero": "رنگ صفر",
+  "numberWallBackground": "رنگ پس‌زمینه",
+  "numberWallGrid": "خطوط شبکه",
+  "numberWallRandomizeModulus": "پیمانهٔ تصادفی (فقط از گزینه‌های سریع تأییدشده)",
+  "numberWallSeed": "بذر تصادفی",
+  "numberWallUndo": "لغو تصادفی‌سازی",
+  "numberWallReplay": "اجرای دوباره با همین بذر",
+  "numberWallColorHex": "کد شانزدهی \u2066RGB (RRGGBB)\u2069",
+  "numberWallUnsupportedTools": "دیوار دقیق و ایستا: پویانمایی، حلقه‌ساز و جلوه‌های بصری در دسترس نیستند.",
+  "numberWallResidues": "باقی‌مانده‌ها",
+  "numberWallSignedPagoda": "دنبالهٔ علامت‌دار Pagoda",
+  "numberWallRook": "رخ",
+  "numberWallThueMorse": "Thue–Morse",
+  "@numberWallThueMorse": {
+    "description": "Invariant: Thue–Morse names the sequence’s authors."
+  },
+  "numberWallRudinShapiro": "Rudin–Shapiro",
+  "@numberWallRudinShapiro": {
+    "description": "Invariant: Rudin–Shapiro names the sequence’s authors."
+  },
+  "numberWallFibonacci": "Fibonacci",
+  "@numberWallFibonacci": {
+    "description": "Invariant: Fibonacci names the sequence’s author."
+  },
+  "numberWallSquares": "مربع‌ها",
+  "dimension2d": "دوبعدی",
+  "dimension3d": "سه‌بعدی",
+  "dimensionKaleidoscope": "زیبابین",
+  "paramIterations": "تکرارها",
+  "moduleFeedbackLoop": "حلقهٔ بازخورد",
+  "feedbackRotation": "چرخش در هر قاب (درجه)",
+  "feedbackScale": "مقیاس در هر قاب",
+  "feedbackOffsetX": "جابه‌جایی افقی (کسری از عرض)",
+  "feedbackOffsetY": "جابه‌جایی عمودی (کسری از ارتفاع)",
+  "feedbackHue": "تغییر فام در هر قاب (درجه)",
+  "feedbackDecay": "افت در هر قاب",
+  "feedbackSeed": "شکل آغازین",
+  "feedbackDot": "نقطه",
+  "feedbackRing": "حلقه",
+  "feedbackLine": "خط",
+  "feedbackTunnel": "تونل",
+  "feedbackBloom": "شکوفه",
+  "feedbackStep": "یک گام",
+  "feedbackReset": "بازنشانی بازخورد",
+  "feedbackFrame": "قاب {count}",
+  "@feedbackFrame": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "feedbackSettings": "چرخش \u2066{rotation}°\u2069، مقیاس \u2066{scale}\u2069، افت \u2066{decay}\u2069، جابه‌جایی افقی \u2066{offsetX}\u2069 و عمودی \u2066{offsetY}\u2069، تغییر فام \u2066{hue}°\u2069، شکل آغازین {seed}",
+  "@feedbackSettings": {
+    "placeholders": {
+      "rotation": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "scale": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "decay": {
+        "type": "double",
+        "format": "percentPattern"
+      },
+      "offsetX": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "offsetY": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "hue": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackReducedMotion": "کاهش حرکت فعال است. برای پیشروی به اندازهٔ یک قاب، «یک گام» را بزنید.",
+  "feedbackRenderFailed": "قاب بازخورد رسم نشد. بازخورد را بازنشانی کنید و «یک گام» را بزنید.",
+  "langtonAntRule": "قاعدهٔ چرخش \u2066(L/R)\u2069",
+  "langtonAntInvalidRule": "۲ تا ۲۰ حرف وارد کنید؛ فقط L یا R مجاز است.",
+  "langtonAntComputing": "در حال محاسبهٔ شبکهٔ مورچه…",
+  "langtonAntBoundary": "در گام {steps} متوقف شد: به مرز شبکه رسید.",
+  "@langtonAntBoundary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "langtonAntCurrentStep": "گام کنونی: {steps}",
+  "@langtonAntCurrentStep": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "paramSteps": "گام‌ها",
+  "paramBailout": "آستانهٔ گریز",
+  "paramPower": "توان",
+  "paramColorScheme": "طرح رنگ",
+  "paramFractalType": "نوع فراکتال",
+  "paramJuliaCReal": "بخش حقیقی C در Julia",
+  "paramJuliaCImag": "بخش موهومی C در Julia",
+  "paramPhoenixCReal": "بخش حقیقی C در Phoenix",
+  "paramPhoenixCImag": "بخش موهومی C در Phoenix",
+  "paramPhoenixP": "پارامتر P در Phoenix (حافظه)",
+  "paramOpacity": "کدری",
+  "paramLockOverlay": "قفل لایهٔ رویی",
+  "paramTransparentBg": "پس‌زمینهٔ شفاف",
+  "fractalSection2d": "دوبعدی",
+  "fractalSection3d": "سه‌بعدی",
+  "colorSculptural": "پیکره‌وار",
+  "colorFire": "آتش",
+  "colorOcean": "اقیانوس",
+  "colorPsychedelic": "خیال‌انگیز",
+  "colorGrayscale": "طیف خاکستری",
+  "colorPhoenix": "Phoenix",
+  "@colorPhoenix": {
+    "description": "Invariant: Phoenix is the palette’s namesake."
+  },
+  "fractalTypeMandelbulb": "Mandelbulb",
+  "@fractalTypeMandelbulb": {
+    "description": "Invariant: Mandelbulb is a proper name."
+  },
+  "fractalTypeMandelbox": "Mandelbox",
+  "@fractalTypeMandelbox": {
+    "description": "Invariant: Mandelbox is a proper name."
+  },
+  "fractalTypeJulia": "Julia",
+  "@fractalTypeJulia": {
+    "description": "Invariant: Julia is a proper name."
+  },
+  "fractalTypeSierpinski": "Sierpiński",
+  "tooltipOpenControls": "ابزارهای کنترل",
+  "tooltipOpenPresets": "پیش‌تنظیم‌ها",
+  "tooltipExport": "خروجی",
+  "viewerActionsMenu": "عملیات نمایشگر",
+  "tooltipWallpaper": "تنظیم به‌عنوان تصویر زمینه",
+  "tooltipResetViewWithParams": "بازنشانی نما. برای بازنشانی پارامترها لمس کنید و نگه دارید",
+  "tooltipIncreaseIterationsWithDecrease": "افزایش تکرارها. برای کاهش، لمس کنید و نگه دارید",
+  "tooltipColorSchemeWithPalette": "طرح رنگ. برای دیدن پالت لمس کنید و نگه دارید",
+  "tooltipRandomizeParamsWithControls": "پارامترهای تصادفی. برای دیدن ابزارهای کنترل لمس کنید و نگه دارید",
+  "tooltipRandomizePaletteWithSettings": "پالت تصادفی. برای تنظیمات پالت لمس کنید و نگه دارید",
+  "tooltipQuickSaveWithOptions": "ذخیرهٔ تصویر. برای گزینه‌های ذخیره و اشتراک‌گذاری لمس کنید و نگه دارید",
+  "tooltipKaleidoscopeOn": "زیبابین روشن است",
+  "tooltipKaleidoscopeOff": "زیبابین خاموش است",
+  "tooltipCameraLooper": "حلقه‌ساز دوربین",
+  "tooltipPlayLooper": "پخش حلقهٔ دوربین",
+  "tooltipPauseLooper": "مکث در حلقهٔ دوربین",
+  "tooltipFourierOn": "نمای Fourier روشن است",
+  "tooltipFourierOff": "نمای Fourier خاموش است",
+  "fourierOptionsDescription": "فراکتال کنونی را در حوزه‌های مکان و بسامد ببینید.",
+  "fourierSettingsTitle": "نمای Fourier",
+  "fourierDisplay": "نمایش",
+  "fourierSplit": "کنار هم",
+  "fourierSpectrum": "طیف",
+  "fourierResolution": "وضوح",
+  "fourierResolutionAuto": "خودکار",
+  "fourierWindowHann": "اعمال پنجرهٔ Hann به تصویر پردازش‌شده",
+  "fourierRemoveDc": "حذف سطح میانگین (DC)",
+  "fourierOpenLab": "باز کردن آزمایشگاه عدم قطعیت فراکتال",
+  "fourierSpatialUnitsNote": "واحد بسامد مکانی، چرخه در هر ناحیهٔ دید است، نه هرتز.",
+  "fourierFiniteDisclaimer": "این آزمایش عددی متناهی است، نه اثبات ریاضی.",
+  "fourierRequiresApp": "برای تحلیل Fourier باید برنامه را نصب کنید.",
+  "fourierUnavailable": "تحلیل Fourier آغاز نشد.",
+  "fourierUpdatingSpectrum": "در حال به‌روزرسانی طیف…",
+  "fourierFrameUnavailable": "طیف این قاب در دسترس نیست",
+  "fourierFrameUnavailableRetained": "طیف قاب کنونی در دسترس نیست. آخرین نتیجهٔ موجود نمایش داده می‌شود.",
+  "fourierSpectrumSemantic": "طیف Fourier",
+  "fourierLowPower": "توان بسامدهای پایین",
+  "fourierMidPower": "توان بسامدهای میانی",
+  "fourierHighPower": "توان بسامدهای بالا",
+  "fourierDominantVariation": "محور غالب انرژی Fourier",
+  "fourierNoStrongDirectionalAxis": "محور جهت‌دار قوی‌ای پیدا نشد",
+  "fourierOrientationHorizontal": "افقی",
+  "fourierOrientationVertical": "عمودی",
+  "fourierOrientationDiagonal": "مورب",
+  "fourierDegrees": "درجه",
+  "fourierAt": "در زاویهٔ",
+  "fourierPercent": "درصد",
+  "fourierEntropy": "آنتروپی طیفی",
+  "fourierFlatness": "تختی طیف",
+  "fourierAnisotropy": "ناهمسانگردی",
+  "fourierFlux": "شار طیفی",
+  "fourierViewportAnalysis": "تحلیل عددی متناهی میدان پایه در ناحیهٔ دید کنونی.",
+  "fourierBaseFieldNote": "تحلیل، میدان پایهٔ مؤثر در نمای فعلی را بازسازی می‌کند. لایه‌های سیال، دگردیسی، جشن و رابط کاربری در آن لحاظ نمی‌شوند.",
+  "compareDivider": "جداکنندهٔ نماهای مقایسه",
+  "fourierSpatialPane": "میدان پایهٔ مکانی پردازش‌شده",
+  "fourierSpectrumPane": "دامنهٔ نمونه‌برداری‌شدهٔ تبدیل Fourier",
+  "uncertaintyLabTitle": "آزمایشگاه عدم قطعیت فراکتال",
+  "uncertaintyLabIntro": "برآورد کنید یک سیگنال متناهی تا چه حد می‌تواند هم‌زمان در هر دو نقاب انتخابی مکان و Fourier متمرکز بماند. مختصات طیف، بسامدهای شبکه‌ای متناهی‌اند، نه بسامد شنیداری برحسب هرتز.",
+  "uncertaintyExperiment": "آزمایش",
+  "uncertaintyProductDust": "غبار حاصل‌ضرب مجموعه‌های حذف یک‌سوم میانی",
+  "uncertaintySierpinski": "فرش Sierpiński",
+  "uncertaintyOrthogonalLines": "دو خط عمود بر هم",
+  "uncertaintyLineObstruction": "مانع شناخته‌شدهٔ خط‌های عمود بر هم",
+  "uncertaintyLineObstructionExplanation": "تخلخل نسبت به گوی‌ها به‌تنهایی وجود گذرگاه‌های مستقیم بسامدی را رد نمی‌کند. قضیهٔ Cohen در ابعاد بالاتر فرض می‌کند که در مقیاس‌های مورد نظر، فضای فیزیکی نسبت به گوی‌ها و فضای بسامد نسبت به خط‌ها متخلخل است.",
+  "uncertaintyRecursionDepth": "عمق بازگشت",
+  "uncertaintyBaseGrid": "شبکه در مبنای ۳",
+  "uncertaintySpatialMask": "نقاب مکانی X",
+  "uncertaintyFourierMask": "نقاب Fourier با نماد Y",
+  "uncertaintyOccupiedCells": "خانه‌های پر",
+  "uncertaintyTotalCells": "کل خانه‌ها",
+  "uncertaintyEstimating": "در حال برآورد…",
+  "uncertaintyRun": "اجرای آزمایش متناهی",
+  "uncertaintyUnavailable": "آزمایش در دسترس نیست",
+  "uncertaintyEstimatedNorm": "برآورد نُرم تبدیل محدودشدهٔ Fourier",
+  "uncertaintyRetainedEnergy": "برآورد بیشینهٔ انرژی حفظ‌شده",
+  "uncertaintyWorstLeakage": "برآورد کمینهٔ نشت",
+  "uncertaintyHilbertSchmidt": "کران Hilbert–Schmidt",
+  "uncertaintyConvergenceResidual": "باقی‌ماندهٔ همگرایی",
+  "uncertaintyAfterIterations": "پس از تکرارها",
+  "uncertaintyConverged": "همگرا شد",
+  "uncertaintyNotConverged": "همگرا نشد",
+  "uncertaintyFiniteEstimate": "برآورد تجربی متناهی.",
+  "shareToSocialTargets": "اشتراک‌گذاری در X یا Reddit",
+  "tooltipShareImage": "اشتراک‌گذاری تصویر",
+  "wallpaperTitle": "تصویر زمینه",
+  "wallpaperAndroidNote": "تصویر با وضوح اصلی دستگاه شما ذخیره و به‌عنوان تصویر زمینه تنظیم می‌شود.",
+  "wallpaperIosNote": "در iOS برنامه‌ها نمی‌توانند تصویر زمینه را مستقیم تغییر دهند. تصویر را در Photos ذخیره می‌کنیم تا از آنجا تنظیمش کنید.",
+  "wallpaperTarget": "محل نمایش",
+  "wallpaperTargetHome": "صفحهٔ اصلی",
+  "wallpaperTargetLock": "صفحهٔ قفل",
+  "wallpaperTargetBoth": "هر دو",
+  "wallpaperPresets": "پیش‌تنظیم‌ها",
+  "wallpaperPresetPlain": "ساده",
+  "wallpaperPresetHome": "بهینه برای صفحهٔ اصلی",
+  "wallpaperPresetLock": "بهینه برای صفحهٔ قفل",
+  "wallpaperSaveCopy": "ذخیرهٔ یک نسخه",
+  "wallpaperSaveCopySubtitle": "یک نسخه هم در گالری شما ذخیره می‌شود.",
+  "wallpaperApply": "اعمال",
+  "wallpaperApplied": "تصویر زمینه آماده است",
+  "wallpaperSavedToPhotos": "در Photos ذخیره شد",
+  "wallpaperFailed": "تصویر زمینه تنظیم نشد",
+  "wallpaperAppliedCopyFailed": "تصویر زمینه آماده است، اما نسخهٔ اضافی ذخیره نشد",
+  "wallpaperCopySavedAppFolderOnly": "نسخهٔ اضافی فقط در پوشهٔ برنامه ذخیره شد.",
+  "wallpaperFailedWithError": "تصویر زمینه تنظیم نشد: {error}",
+  "@wallpaperFailedWithError": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "presetDefault": "پیش‌فرض",
+  "presetClassic": "کلاسیک",
+  "presetSoftGlow": "درخشش ملایم",
+  "presetPsychedelic": "خیال‌انگیز",
+  "presetDeepBloom": "شکوفهٔ ژرف",
+  "tooltipExpand": "باز کردن",
+  "tooltipCollapse": "جمع کردن",
+  "tooltipPreviousParameter": "پارامتر قبلی",
+  "tooltipNextParameter": "پارامتر بعدی",
+  "errorOverlayNotReady": "لایهٔ رویی آماده نیست",
+  "errorCameraNotReady": "دوربین آماده نیست",
+  "shaderLoadFailed": "سایه‌زن بارگیری نشد",
+  "contextMenuResetView": "بازنشانی نما",
+  "contextMenuOpenControls": "باز کردن ابزارهای کنترل",
+  "contextMenuOpenPresets": "باز کردن پیش‌تنظیم‌ها",
+  "contextMenuRandomize": "تصادفی‌سازی",
+  "contextMenuExport": "خروجی",
+  "gestureDoubleTapReset": "نما بازنشانی شد",
+  "exportActionSaveImage": "ذخیرهٔ تصویر",
+  "exportActionSaveAndShare": "ذخیره و اشتراک‌گذاری",
+  "exportSaveLocationHint": "در \u2066Pictures/FractalForge\u2069 ذخیره می‌شود. اجازهٔ دسترسی به حافظه درخواست نمی‌شود.",
+  "exportSaveFolderHint": "محل ذخیره: \u2066{path}\u2069",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportChooseFolderHint": "هنگام ذخیره، پوشه‌ای را انتخاب یا تأیید کنید.",
+  "exportFormatFallbackPng": "جایگزین: PNG",
+  "exportSavedShareFailed": "خروجی ذخیره شد. پنجرهٔ اشتراک‌گذاری باز نشد؛ تصویر ذخیره‌شده را از Photos به اشتراک بگذارید.",
+  "accessibilityTitle": "دسترس‌پذیری",
+  "accessibilityHighContrast": "تضاد رنگی زیاد",
+  "accessibilityHighContrastHint": "استفاده از رنگ‌های روشن با بیشترین تضاد",
+  "accessibilityReducedMotion": "کاهش حرکت",
+  "accessibilityReducedMotionHint": "به حداقل رساندن پویانمایی‌ها و جلوه‌های گذار",
+  "accessibilityLargeTargets": "ناحیه‌های لمسی بزرگ",
+  "accessibilityLargeTargetsHint": "بزرگ‌تر کردن اجزای تعاملی",
+  "accessibilityZoomButtons": "دکمه‌های بزرگ‌نمایی",
+  "accessibilityZoomButtonsHint": "نمایش دکمه‌های بزرگ‌نمایی و کوچک‌نمایی در نمایشگر فراکتال",
+  "accessibilityZoomSizeComparison": "مقایسهٔ اندازه در بزرگ‌نمایی",
+  "accessibilityZoomSizeComparisonHint": "مقایسهٔ نمای دوبعدی با اندازه‌های آشنا، با فرض عرض یک متر برای نمای آغازین.",
+  "viewerZoomPower": "\u206610{exponent}×\u2069",
+  "@viewerZoomPower": {
+    "placeholders": {
+      "exponent": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomPowerSpoken": "بزرگ‌نمایی حدود ۱۰ به توان \u2066{exponent}\u2069.",
+  "@viewerZoomPowerSpoken": {
+    "placeholders": {
+      "exponent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerZoomSizeComparison": "اگر عرض نمای آغازین یک متر بود، عرض این نما تقریباً برابر بود با {size, select, metre{یک متر} tenCentimetres{ده سانتی‌متر روی خط‌کش} centimetre{یک سانتی‌متر روی خط‌کش} millimetre{فاصلهٔ دو خط میلی‌متری پیاپی روی خط‌کش} hair{قطر یک تار موی انسان} redBloodCell{قطر یک گلبول قرمز} bacterium{پهنای یک باکتری} influenzaVirus{پهنای یک ویروس آنفلوانزا} antibody{پهنای یک پادتن} glucoseMolecule{پهنای یک مولکول گلوکز} hydrogenAtom{قطر یک اتم هیدروژن} tenthOfAtom{یک‌دهم قطر یک اتم هیدروژن} other{یک‌صدم قطر یک اتم هیدروژن}}.",
+  "@viewerZoomSizeComparison": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accessibilityScreenReaderActive": "صفحه‌خوان فعال است",
+  "accessibilitySystemReducedMotion": "کاهش حرکت در سیستم فعال است",
+  "accessibilitySystemHighContrast": "تضاد رنگی زیاد در سیستم فعال است",
+  "soundEffectsTitle": "جلوه‌های صوتی",
+  "soundEffectsEnabled": "صداهای رابط کاربری",
+  "soundEffectsEnabledHint": "پخش صدای ملایم هنگام لمس دکمه‌ها و تغییر نما",
+  "soundEffectsVolume": "بلندی صدا",
+  "semanticFractalViewer": "نمایشگر تعاملی فراکتال. برای تغییر بزرگ‌نمایی دو انگشت را از هم دور یا به هم نزدیک کنید. برای جابه‌جایی انگشتتان را بکشید.",
+  "semanticFractalCard": "فراکتال {name}، {dimension}",
+  "@semanticFractalCard": {
+    "placeholders": {
+      "name": {},
+      "dimension": {}
+    }
+  },
+  "semanticFractalCardStartHere": "فراکتال {name}، {dimension}، در بخش «از اینجا شروع کنید»",
+  "@semanticFractalCardStartHere": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticSlider": "لغزندهٔ {label}. مقدار کنونی: \u2066{value}\u2069. کمینه: \u2066{min}\u2069، بیشینه: \u2066{max}\u2069",
+  "@semanticSlider": {
+    "placeholders": {
+      "label": {},
+      "value": {},
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticNavExplore": "زبانهٔ کاوش. مرور فهرست فراکتال‌ها.",
+  "semanticBackButton": "بازگشت به صفحهٔ قبلی",
+  "semanticCloseButton": "بستن این پنجره",
+  "semanticSearchField": "جست‌وجوی فراکتال‌ها با نام",
+  "semanticExportButton": "گرفتن خروجی تصویری از فراکتال کنونی",
+  "semanticControlsButton": "باز کردن ابزارهای تنظیم پارامترهای فراکتال",
+  "semanticPresetsButton": "باز کردن پیش‌تنظیم‌های ذخیره‌شده",
+  "semanticRandomizeButton": "تصادفی‌سازی همهٔ پارامترهای فراکتال",
+  "semanticResetViewButton": "بازگرداندن نما به موقعیت پیش‌فرض",
+  "semanticResetParamsButton": "بازگرداندن همهٔ پارامترها به مقادیر پیش‌فرض",
+  "semanticZoomLevel": "میزان بزرگ‌نمایی: {percent} درصد",
+  "@semanticZoomLevel": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "semanticLoadingShaders": "در حال بارگیری سایه‌زن‌های فراکتال، لطفاً صبر کنید",
+  "semanticExportProgress": "در حال گرفتن خروجی تصویر، {percent} درصد انجام شد",
+  "@semanticExportProgress": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "announceFractalLoaded": "فراکتال {name} بارگیری شد",
+  "@announceFractalLoaded": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announcePresetApplied": "پیش‌تنظیم {name} اعمال شد",
+  "@announcePresetApplied": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announceExportComplete": "خروجی آماده شد",
+  "announceViewReset": "نما به حالت پیش‌فرض بازگشت",
+  "announceParamsRandomized": "پارامترها تصادفی شدند",
+  "semanticSplashScreen": "صفحهٔ آغازین Fractal Forge",
+  "splashTagline": "در الگوهای بی‌پایان ریاضی کاوش کنید",
+  "semanticOnboardingProgress": "پیشرفت راهنمای آغاز کار، گام {step} از {total}",
+  "@semanticOnboardingProgress": {
+    "placeholders": {
+      "step": {},
+      "total": {}
+    }
+  },
+  "tooltipExitFullscreen": "خروج از نمای تمام‌صفحه",
+  "announceEnteredFullscreen": "وارد نمای تمام‌صفحه شدید",
+  "announceExitedFullscreen": "از نمای تمام‌صفحه خارج شدید",
+  "shareViewLinkTitle": "اشتراک‌گذاری پیوند نما",
+  "shareViewLinkDescription": "نمایی تعاملی بفرستید تا دیگران آن را باز کنند و در آن بکاوند. برای اشتراک‌گذاری تصویر از «خروجی تصویر» استفاده کنید.",
+  "shareViewLinkCopy": "کپی پیوند",
+  "shareViewLinkShare": "اشتراک‌گذاری پیوند",
+  "shareViewLinkFailed": "{action} انجام نشد: {error}",
+  "@shareViewLinkFailed": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shareViewLinkPreviewUnavailable": "پیش‌نمایش در دسترس نیست",
+  "shareFullLinkShow": "نمایش پیوند کامل",
+  "shareFullLinkHide": "پنهان کردن پیوند کامل",
+  "shareTitle": "اشتراک‌گذاری فراکتال",
+  "shareSubtitle": "این فراکتال {fractalName} را که ساخته‌ام ببینید!",
+  "@shareSubtitle": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "tooltipShare": "اشتراک‌گذاری",
+  "shareExportTitle": "اشتراک‌گذاری و خروجی",
+  "shareLinkAction": "کپی پیوند نما",
+  "actionCopy": "کپی",
+  "actionShare": "اشتراک‌گذاری",
+  "linkCopied": "پیوند در حافظهٔ موقت کپی شد",
+  "shareMessage": "این فراکتال {fractalName} را ببینید! \u2066{link}\u2069",
+  "@shareMessage": {
+    "placeholders": {
+      "fractalName": {},
+      "link": {}
+    }
+  },
+  "shareSubject": "فراکتال {fractalName} ــ Flutter Fractals",
+  "@shareSubject": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "videoExportTitle": "خروجی ویدیو",
+  "videoPresetQuickGif": "GIF سریع",
+  "videoPresetSocial": "شبکه‌های اجتماعی",
+  "videoPresetHighQuality": "کیفیت بالا",
+  "videoPresetLoop": "GIF تکرارشونده",
+  "videoTabAnimation": "پویانمایی",
+  "videoTabQuality": "کیفیت",
+  "videoTabAdvanced": "پیشرفته",
+  "videoAnimationType": "نوع پویانمایی",
+  "videoDuration": "مدت",
+  "videoFrames": "قاب",
+  "videoZoomFactor": "ضریب بزرگ‌نمایی",
+  "videoEasing": "نحوهٔ تغییر سرعت",
+  "videoParameterSweep": "پیمایش مقادیر پارامتر",
+  "videoSelectParameter": "انتخاب پارامتر",
+  "videoSweepStart": "مقدار آغازین",
+  "videoSweepEnd": "مقدار پایانی",
+  "videoPingPong": "رفت و برگشت",
+  "videoPingPongHint": "بازگشت تدریجی به مقدار آغازین",
+  "videoFormat": "قالب",
+  "videoResolution": "وضوح",
+  "videoFrameRate": "نرخ قاب",
+  "videoQualityPreset": "کیفیت",
+  "videoLoop": "تکرار",
+  "videoLoopHint": "تکرار پیوستهٔ پویانمایی",
+  "videoWatermark": "افزودن نشان",
+  "videoWatermarkHint": "افزودن نشان «Flutter Fractals»",
+  "videoEstimatedOutput": "برآورد خروجی",
+  "videoTotalFrames": "کل قاب‌ها",
+  "videoEstimatedSize": "حجم تقریبی پرونده",
+  "videoExportNow": "خروجی ویدیو",
+  "videoExporting": "در حال گرفتن خروجی ویدیو…",
+  "videoExportProgress": "در حال پردازش قاب {current} از {total}",
+  "@videoExportProgress": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "videoExportComplete": "خروجی ویدیو آماده شد",
+  "videoExportFailed": "خروجی ویدیو آماده نشد: {error}",
+  "@videoExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipExportVideo": "خروجی ویدیو",
+  "tooltipOpenHistory": "تاریخچه",
+  "autoPilotAlignmentLabel": "هدایت خودکار موقتاً متوقف شد. مرکز بزرگ‌نمایی را با نشانهٔ وسط صفحه هم‌راستا کنید.",
+  "autoExploreTitle": "کاوش خودکار",
+  "autoExploreSubtitle": "کشف خودکار ناحیه‌های جالب",
+  "autoExplorePausedUserCorrection": "هنگام تنظیم نما، هدایت خودکار موقتاً متوقف می‌شود.",
+  "autoExploreZoomOnlyDescription": "کاوش خودکار در فراکتال‌های دوبعدی به‌سوی جزئیات حرکت می‌کند. در نمای سه‌بعدی فقط بزرگ‌نمایی می‌کند.",
+  "autoExploreMiniCopyTitle": "پیشروی تا یک نسخهٔ کوچک",
+  "autoExploreMiniCopyUnavailable": "مسیر رسیدن به نسخهٔ کوچک پیدا نشد. بزرگ‌نمایی را کم کنید و دوباره تلاش کنید یا پیشروی تا نسخهٔ کوچک را خاموش کنید.",
+  "autoExploreContinueTitle": "ادامه با فراکتال بعدی",
+  "autoExploreContinueSubtitle": "پس از هر پیشروی، فراکتالی تصادفی را کاوش کنید.",
+  "autoExploreTourLength": "طول گردش",
+  "autoExploreEndlessTour": "بی‌پایان",
+  "autoExploreTourFinished": "گردش پایان یافت",
+  "autoExploreContinueTour": "ادامه",
+  "actionResume": "ازسرگیری",
+  "tooltipStartExplore": "آغاز کاوش خودکار",
+  "tooltipPauseExplore": "مکث در کاوش خودکار",
+  "statusIdle": "آمادهٔ کاوش",
+  "statusPaused": "مکث",
+  "statusExploring": "در حال کاوش…",
+  "speedLabel": "سرعت",
+  "speedSlow": "کند",
+  "speedFast": "تند",
+  "actionPlay": "پخش",
+  "actionPause": "مکث",
+  "actionStop": "توقف",
+  "historyTitle": "تاریخچه",
+  "historyPosition": "{current} از {total}",
+  "@historyPosition": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "historyGoBack": "عقب",
+  "historyGoForward": "جلو",
+  "historyTabHistory": "تاریخچه",
+  "historyTabFavorites": "علاقه‌مندی‌ها",
+  "historyEmptyTitle": "تاریخچه هنوز خالی است",
+  "historyEmptySubtitle": "با کاوش در فراکتال‌ها تاریخچهٔ خود را بسازید",
+  "favoritesEmptyTitle": "هنوز مورد دلخواهی ندارید",
+  "favoritesEmptySubtitle": "نماهای دلخواهتان را برای دسترسی سریع ذخیره کنید",
+  "saveFavoriteTitle": "ذخیره در علاقه‌مندی‌ها",
+  "favoritePlaceholder": "نامی برای این نما وارد کنید",
+  "buttonCancel": "لغو",
+  "buttonSave": "ذخیره",
+  "renameFavoriteTitle": "تغییر نام مورد دلخواه",
+  "deleteFavoriteTitle": "حذف از علاقه‌مندی‌ها",
+  "deleteFavoriteMessage": "«{name}» حذف شود؟ این کار برگشت‌پذیر نیست.",
+  "@deleteFavoriteMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "buttonDelete": "حذف",
+  "alreadyFavorite": "قبلاً ذخیره شده است",
+  "saveAsFavorite": "ذخیره در علاقه‌مندی‌ها",
+  "disable3dMessage": "فراکتال‌های سه‌بعدی در این دستگاه غیرفعال‌اند.\n(بارگیری سایه‌زن Mandelbulb متوقف می‌شود.)",
+  "deepZoomCpuFallback": "بزرگ‌نمایی عمیق؛ برای دقت پردازندهٔ مرکزی ضربه بزنید",
+  "rendererAuto": "پردازشگر ترجیحی: خودکار",
+  "rendererCpu": "پردازشگر ترجیحی: فقط پردازندهٔ مرکزی",
+  "rendererGpu": "پردازشگر ترجیحی: فقط پردازندهٔ گرافیکی (اشکال‌زدایی)",
+  "tooltipGpuDebug": "گزارش اشکال‌زدایی پردازندهٔ گرافیکی",
+  "tooltipRandomFractal": "فراکتال تصادفی",
+  "deletePresetTitle": "حذف پیش‌تنظیم",
+  "deletePresetMessage": "«{name}» حذف شود؟ این کار برگشت‌پذیر نیست.",
+  "@deletePresetMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "presetDeleted": "پیش‌تنظیم حذف شد",
+  "presetDeleteFailed": "پیش‌تنظیم حذف نشد",
+  "renamePresetTitle": "تغییر نام پیش‌تنظیم",
+  "renamePresetHint": "نام جدید پیش‌تنظیم",
+  "presetRenamed": "نام پیش‌تنظیم تغییر کرد",
+  "presetRenameFailed": "نام پیش‌تنظیم تغییر نکرد",
+  "tooltipDeletePreset": "حذف پیش‌تنظیم",
+  "tooltipRenamePreset": "تغییر نام پیش‌تنظیم",
+  "quickActionSaveLocation": "ذخیرهٔ موقعیت",
+  "quickActionOpenPresets": "باز کردن پیش‌تنظیم‌ها",
+  "quickActionRandomFractal": "فراکتال تصادفی",
+  "quickActionBackInHistory": "نمای قبلی در تاریخچه",
+  "quickActionForwardInHistory": "نمای بعدی در تاریخچه",
+  "quickActionRendererMode": "حالت پردازش تصویر",
+  "quickActionViewLogs": "مشاهدهٔ گزارش‌ها",
+  "quickActionGpuDebugReport": "گزارش اشکال‌زدایی پردازندهٔ گرافیکی",
+  "debugReportOpenShaderLab": "باز کردن آزمایشگاه سایه‌زن",
+  "debugReportCopyJson": "کپی JSON",
+  "rendererBackendTitle": "موتور پردازش تصویر",
+  "rendererBackendSubtitle": "روش پردازش فراکتال‌ها را انتخاب کنید. حالت خودکار پیشنهاد می‌شود.",
+  "rendererBackendAuto": "خودکار",
+  "rendererBackendAutoSubtitle": "در صورت عملکرد درست از پردازندهٔ گرافیکی و در صورت نیاز از پردازندهٔ مرکزی استفاده می‌شود.",
+  "rendererBackendCpuOnly": "فقط پردازندهٔ مرکزی (پایدار)",
+  "rendererBackendCpuOnlySubtitle": "همیشه از روش پایدار پردازش با پردازندهٔ مرکزی استفاده می‌شود.",
+  "rendererBackendGpuOnly": "فقط پردازندهٔ گرافیکی (اشکال‌زدایی)",
+  "rendererBackendGpuOnlySubtitle": "همیشه پردازش گرافیکی امتحان می‌شود. در برخی دستگاه‌ها ممکن است خروجی سیاه یا نامعتبر باشد.",
+  "cpuFallbackTryGpu": "امتحان پردازندهٔ گرافیکی",
+  "cpuFallbackReport": "گزارش",
+  "cpuFallbackBannerMessage": "پردازندهٔ مرکزی جایگزین شد (خروجی پردازندهٔ گرافیکی سیاه به نظر می‌رسید).",
+  "looperTitle": "حلقه‌ساز دوربین",
+  "looperKeyframeLoop": "حلقهٔ \u2066A/B\u2069",
+  "looperSeamlessZoom": "بزرگ‌نمایی یکپارچه",
+  "looperSuggestMiniCopy": "استفاده از نسخهٔ کوچک برای B",
+  "looperMiniCopyUnavailable": "در عمق بیشتر نسخهٔ کوچکی پیدا نشد. B را دستی تعیین کنید یا برای A نمای بازتری انتخاب کنید.",
+  "looperSeamlessDeeperB": "بیشتر بزرگ‌نمایی کنید و دوباره B را تعیین کنید.",
+  "looperSeamlessUnsupported": "بزرگ‌نمایی یکپارچه به نمای دوبعدی با سایه‌زن نیاز دارد. برای این نما از حلقهٔ \u2066A/B\u2069 استفاده کنید.",
+  "looperCrossfade": "محو تدریجی در محل اتصال",
+  "looperCloseMatch": "تطابق نزدیک",
+  "looperPartialMatch": "تطابق نسبی",
+  "looperPoorMatch": "تطابق ضعیف",
+  "looperSimilaritySemantics": "{match}. میانگین اختلاف درجات خاکستری: {difference} از ۲۵۵.",
+  "@looperSimilaritySemantics": {
+    "placeholders": {
+      "match": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "looperSimilarityPending": "در حال بررسی تطابق…",
+  "looperSimilarityUnavailable": "برآورد تطابق در دسترس نیست.",
+  "looperGifSummary": "GIF · {duration} · تکرار بی‌پایان",
+  "@looperGifSummary": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "looperSeamlessCpuPrecision": "این بزرگ‌نمایی به پردازندهٔ مرکزی نیاز دارد. قاب‌های کلیدی با بزرگ‌نمایی کمتر یا حلقهٔ \u2066A/B\u2069 را انتخاب کنید.",
+  "looperCrossfadeValue": "{percent}٪",
+  "@looperCrossfadeValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "looperSubtitle": "قاب‌های کلیدی دوربین و پارامترها را ذخیره کنید، سپس پیش‌نمایش حلقه را ببینید یا خروجی GIF بگیرید. حداکثر ۱۵ ثانیه.",
+  "looperSetStartHint": "به نمای آغازین بروید و A را تعیین کنید.",
+  "looperSetEndHint": "به نمای بعدی بروید و B را تعیین کنید.",
+  "looperIdenticalKeyframes": "همهٔ قاب‌های کلیدی یکسان‌اند. نما را جابه‌جا کنید یا پارامتری را تغییر دهید و دوباره B را تعیین کنید.",
+  "looperReadyStatus": "{count, plural, one{{count} قاب کلیدی آماده است} other{{count} قاب کلیدی آماده است}}. پیش‌نمایش حلقه را ببینید یا خروجی بگیرید.",
+  "@looperReadyStatus": {
+    "placeholders": {
+      "count": {
+        "description": "Number of keyframes in the loop, not output video frames.",
+        "example": "3",
+        "type": "int"
+      }
+    }
+  },
+  "looperSetA": "تعیین A",
+  "looperSetB": "تعیین B",
+  "looperRandomizePoint": "تصادفی‌سازی {label}",
+  "@looperRandomizePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointRandomized": "نقطهٔ {label} دوربین تصادفی شد. پیش‌نمایش متوقف است.",
+  "@looperPointRandomized": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointUnchanged": "نقطهٔ {label} دوربین تغییر نکرد: در دسترس نیست، نامعتبر است یا به حد خود رسیده است.",
+  "@looperPointUnchanged": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddRandomPoint": "افزودن نقطهٔ تصادفی",
+  "looperRandomUnavailableTrajectory": "تا وقتی تنظیمات مسیر فعال است، انتخاب تصادفی نقاط دوربین ممکن نیست.",
+  "looperUpdatePoint": "به‌روزرسانی {label}",
+  "@looperUpdatePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddPoint": "افزودن {label}",
+  "@looperAddPoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperRemovePoint": "حذف قاب کلیدی {label}",
+  "@looperRemovePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperDuration": "مدت",
+  "looperDurationValue": "{seconds} ثانیه از حداکثر ۱۵ ثانیه",
+  "@looperDurationValue": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperSeconds": "{seconds} ثانیه",
+  "@looperSeconds": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperPreview": "پیش‌نمایش",
+  "looperStop": "توقف",
+  "looperExportGif": "خروجی GIF",
+  "looperShareLoopTooLarge": "حجم حلقه برای گنجاندن در پیوند بیش از حد بود.",
+  "looperExportSuccess": "خروجی GIF حلقه آماده شد",
+  "looperExportFailed": "خروجی GIF حلقه آماده نشد: {error}",
+  "@looperExportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "looperExportSavedShareFailed": "تصویر GIF حلقه ذخیره شد. پنجرهٔ اشتراک‌گذاری باز نشد؛ پروندهٔ ذخیره‌شده را دستی به اشتراک بگذارید.",
+  "shaderErrorTryAgain": "تلاش دوباره",
+  "shaderErrorGoBack": "بازگشت",
+  "logViewerTitle": "گزارش ({filtered} از {total})",
+  "@logViewerTitle": {
+    "placeholders": {
+      "filtered": {},
+      "total": {}
+    }
+  },
+  "logExportTitle": "خروجی گزارش ({count, plural, one{{count} مورد} other{{count} مورد}})",
+  "@logExportTitle": {
+    "placeholders": {
+      "count": {
+        "description": "Number of diagnostic entries to export.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "logCopyText": "کپی متن",
+  "logShareText": "اشتراک‌گذاری متن",
+  "logShareJson": "اشتراک‌گذاری JSON",
+  "logCopied": "گزارش در حافظهٔ موقت کپی شد",
+  "logShareFailed": "اشتراک‌گذاری انجام نشد: {error}",
+  "@logShareFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "logFilterTooltip": "فیلتر سطح گزارش",
+  "logFilterAll": "همه",
+  "logFilterDebug": "اشکال‌زدایی و بالاتر",
+  "logFilterInfo": "اطلاعات و بالاتر",
+  "logFilterWarn": "هشدار و بالاتر",
+  "logFilterError": "خطا",
+  "logNoEntries": "گزارشی ثبت نشده است",
+  "logTooltipExport": "خروجی",
+  "logTooltipClear": "پاک کردن",
+  "exportSimpleModeHint": "حالت ساده: یک پیش‌تنظیم سریع انتخاب کنید، سپس «ذخیرهٔ تصویر» یا «ذخیره و اشتراک‌گذاری» را بزنید.",
+  "exportCustomizeModeHint": "سفارشی‌سازی فعال است؛ همهٔ ابزارهای خروجی نمایش داده می‌شوند.",
+  "exportButtonSimple": "ساده",
+  "exportButtonCustomize": "سفارشی‌سازی",
+  "exportFormatPng": "PNG",
+  "@exportFormatPng": {
+    "description": "Invariant: PNG is the image format name."
+  },
+  "exportFormatJpg": "JPG",
+  "@exportFormatJpg": {
+    "description": "Invariant: JPG is the image format name."
+  },
+  "exportFormatWebp": "WebP",
+  "@exportFormatWebp": {
+    "description": "Invariant: WebP is the image format name."
+  },
+  "homeLinkBusy": "ابتدا کار کنونی را به پایان برسانید و سپس پیوند را دوباره باز کنید.",
+  "homeLinkRenderUnconfirmed": "چون پردازش تصویر در نمایشگر قبلی تمام نشد، پیوند باز نشد.",
+  "homeOpenLinkAnyway": "با این حال پیوند را باز کن",
+  "homeUnknownFractalType": "نوع ناشناختهٔ فراکتال: {type}",
+  "@homeUnknownFractalType": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "homeFractalCountBadge": "۱۱۰۶ فراکتال",
+  "catalogAllFractals": "همهٔ فراکتال‌ها",
+  "catalogCategoriesScrollForward": "دسته‌های بیشتر",
+  "catalogCategoriesScrollBack": "دسته‌های قبلی",
+  "catalogFilterAll": "همه",
+  "catalogFilterSortOrder": "ترتیب نمایش",
+  "catalogSortByCategory": "بر پایهٔ دسته",
+  "catalogSortAlphabetical": "به ترتیب الفبا",
+  "catalogSortAlphabeticalShort": "الفبا",
+  "catalogSwitchToList": "تغییر به نمای فهرستی",
+  "catalogSwitchToMiniatures": "نمایش تصاویر بندانگشتی",
+  "catalogSwitchToGrid": "تغییر به نمای شبکه‌ای",
+  "catalogListView": "نمای فهرستی",
+  "catalogGridView": "نمای شبکه‌ای",
+  "catalogFeatured": "برگزیده",
+  "catalogFilterCategories": "دسته‌ها",
+  "catalogResults": "نتیجه‌ها",
+  "catalogCategories": "دسته‌ها",
+  "actionClearFilters": "پاک کردن فیلترها",
+  "historyCurrentLocation": "اینجا",
+  "historySaveAsFavorite": "ذخیره در علاقه‌مندی‌ها",
+  "historyUnnamed": "بی‌نام",
+  "historyRename": "تغییر نام",
+  "historyDelete": "حذف",
+  "navBack": "بازگشت",
+  "navDockZoomOutTooltip": "کوچک‌نمایی",
+  "navDockZoomInTooltip": "بزرگ‌نمایی",
+  "viewerSecondaryActionHint": "برای دسترسی به عملکرد دوم لمس کنید و نگه دارید یا \u2066Shift+Enter\u2069 را بزنید.",
+  "viewerSecondaryActionTouchHint": "برای دسترسی به عملکرد دوم لمس کنید و نگه دارید.",
+  "viewerRandomizeShape": "شکل تصادفی",
+  "viewerRandomizeColors": "رنگ‌های تصادفی",
+  "viewerRandomizeHint": "برای تصادفی‌سازی ضربه بزنید. برای ویرایش نگه دارید.",
+  "viewerDismissRandomHint": "بستن راهنما",
+  "tooltipFullscreen": "نمای تمام‌صفحه",
+  "semanticSliderAdjust": "تنظیم از \u2066{min}\u2069 تا \u2066{max}\u2069",
+  "@semanticSliderAdjust": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticSectionHeader": "بخش {name}، {count, plural, =1{یک فراکتال} other{{count} فراکتال}}",
+  "@semanticSectionHeader": {
+    "placeholders": {
+      "name": {},
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticCatalogFilterChip": "فیلتر {label}، {count, plural, one{{count} فراکتال} other{{count} فراکتال}}",
+  "@semanticCatalogFilterChip": {
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticControlsSectionHeader": "بخش ابزارهای کنترل {title}",
+  "tooltipReportFractal": "گزارش فراکتال",
+  "randomOptionsTitle": "گزینه‌های تصادفی‌سازی",
+  "randomOptionsSubtitle": "فراکتال، پارامترها یا رنگ‌ها را تصادفی کنید. دسته‌ها را انتخاب کنید.",
+  "randomCategoriesTitle": "دسته‌های انتخاب تصادفی",
+  "randomCategoriesSubtitle": "دسته‌هایی را مشخص کنید که فراکتال تصادفی از میان آن‌ها انتخاب شود.",
+  "randomCategoriesAll": "همهٔ دسته‌ها",
+  "randomCategoriesRequired": "دست‌کم یک دسته باید انتخاب شده باشد.",
+  "randomOptionsCatalogDescription": "به فراکتال دیگری در فهرست بروید.",
+  "randomOptionsParamsDescription": "روی همین فراکتال بمانید و تنظیماتش را تصادفی کنید.",
+  "randomOptionsColors": "رنگ‌های تصادفی",
+  "randomOptionsColorsDescription": "روی همین فراکتال بمانید و پالت دیگری انتخاب کنید.",
+  "exportOptionsSubtitleWithWallpaper": "تصویر کنونی را ذخیره کنید، به اشتراک بگذارید یا با اندازهٔ دستگاهتان تطبیق دهید.",
+  "exportOptionsSubtitle": "تصویر کنونی را ذخیره کنید یا به اشتراک بگذارید.",
+  "exportOptionsExportDescription": "وضوح و گزینه‌های پس‌زمینهٔ شفاف را انتخاب کنید.",
+  "exportOptionsLinkDescription": "پیوندی برای بازسازی دقیق این نما کپی کنید.",
+  "exportOptionsImageDescription": "تصویری بسازید و به برنامه‌های نصب‌شده بفرستید.",
+  "exportOptionsWallpaperDescription": "این نما را تصویر زمینهٔ صفحهٔ اصلی یا قفل کنید.",
+  "kaleidoscopeOptionsTitle": "بخش‌های زیبابین",
+  "kaleidoscopeOptionsSubtitle": "تعداد تقارن‌ها و نوع بازتاب این نما را انتخاب کنید.",
+  "kaleidoscopeWedgeCount": "تعداد قطاع‌ها",
+  "kaleidoscopeMirrorWedges": "بازتاب آینه‌ای قطاع‌ها",
+  "kaleidoscopeMirrorWedgesDescription": "برای تقارن شعاعی واضح‌تر، هر قطاع را بازتاب دهید.",
+  "hudPalette": "پالت",
+  "hudKaleidoscope": "زیبابین",
+  "hudRotation": "چرخش",
+  "hudResetViewLabel": "بازنشانی نما",
+  "hudResetParamsLabel": "بازنشانی پارامترها",
+  "hudRandomizeTooltip": "تصادفی‌سازی پارامترها",
+  "hudSemanticKaleidoscopeSectors": "قطاع‌های زیبابین",
+  "hudSemanticKaleidoscopeRotation": "چرخش زیبابین",
+  "palettePickerSubtitle": "برای این تصویر پالتی انتخاب کنید.",
+  "settingsAccessibilitySubtitle": "تضاد رنگی زیاد، کاهش حرکت، ناحیه‌های لمسی بزرگ",
+  "settingsControlsSubtitle": "تنظیم حرکات لمسی و ابزارهای نمایشگر",
+  "controlsDragSensitivity": "حساسیت به کشیدن",
+  "controlsDragSensitivityValue": "\u2066{factor}×\u2069",
+  "@controlsDragSensitivityValue": {
+    "placeholders": {
+      "factor": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "controlsDoubleTapZoom": "بزرگ‌نمایی با دو ضربه",
+  "controlsViewerToolbar": "نوار ابزار نمایشگر",
+  "controlsMoveToolUp": "بردن {tool} به بالا",
+  "@controlsMoveToolUp": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "controlsMoveToolDown": "بردن {tool} به پایین",
+  "@controlsMoveToolDown": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPaletteSubtitle": "سفارشی‌سازی پالت‌های رنگ",
+  "settingsFormulaLab": "آزمایشگاه فرمول",
+  "settingsFormulaLabSubtitle": "نوشتن و پیش‌نمایش فرمول‌های سفارشی FRM",
+  "settingsDebugMode": "حالت اشکال‌زدایی",
+  "settingsDebugModeSubtitle": "نمایش دکمهٔ «گزارش فراکتال» در نمایشگر",
+  "ambientSound": "صدای محیط",
+  "ambientSoundVolume": "بلندی صدای محیط",
+  "ambientSoundVolumePercent": "بلندی صدای محیط: {percent}٪",
+  "@ambientSoundVolumePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ambientSoundUnavailable": "صدای محیط در دسترس نیست. برای تلاش دوباره آن را روشن کنید.",
+  "settingsExplorationReminder": "یادآور زمان کاوش",
+  "settingsExplorationReminderInterval": "فاصلهٔ یادآوری‌ها",
+  "settingsExplorationReminderMinutes": "{minutes, plural, one{{minutes} دقیقه} other{{minutes} دقیقه}}",
+  "@settingsExplorationReminderMinutes": {
+    "placeholders": {
+      "minutes": {
+        "description": "Reminder interval in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "viewerExplorationReminder": "{minutes, plural, one{{minutes} دقیقه} other{{minutes} دقیقه}} است که مشغول کاوشید.",
+  "@viewerExplorationReminder": {
+    "placeholders": {
+      "minutes": {
+        "description": "Elapsed exploration time in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "settingsAbout": "دربارهٔ برنامه",
+  "settingsVersion": "نسخهٔ \u2066{version}\u2069",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "settingsThemeDark": "تیره",
+  "settingsThemeDarkDescription": "پوستهٔ بنفش کیهانی با پس‌زمینهٔ خاکستری تیره",
+  "settingsThemeOled": "سیاه OLED",
+  "settingsThemeOledDescription": "پس‌زمینهٔ سیاه خالص برای نمایشگرهای OLED",
+  "settingsThemeHighContrast": "تضاد رنگی زیاد",
+  "settingsThemeHighContrastDescription": "بیشترین تضاد رنگی برای دسترس‌پذیری",
+  "exportResolutionScreen": "صفحه",
+  "exportResolutionHd": "HD (1280×720)",
+  "@exportResolutionHd": {
+    "description": "Invariant: HD and its pixel dimensions are standard resolution notation."
+  },
+  "exportResolutionFullHd": "Full HD (1920×1080)",
+  "@exportResolutionFullHd": {
+    "description": "Invariant: Full HD and its pixel dimensions are standard resolution notation."
+  },
+  "exportResolutionQuadHd": "2K (2560×1440)",
+  "@exportResolutionQuadHd": {
+    "description": "Invariant: 2K and its pixel dimensions are standard resolution notation."
+  },
+  "exportResolution4k": "4K (3840×2160)",
+  "@exportResolution4k": {
+    "description": "Invariant: 4K and its pixel dimensions are standard resolution notation."
+  },
+  "exportResolutionInstagram": "Instagram (1080×1080)",
+  "@exportResolutionInstagram": {
+    "description": "Invariant: Instagram and its pixel dimensions identify the export preset."
+  },
+  "exportResolutionInstagramStory": "Instagram Story (1080×1920)",
+  "@exportResolutionInstagramStory": {
+    "description": "Invariant: Instagram Story and its pixel dimensions identify the export preset."
+  },
+  "exportResolutionTwitter": "Twitter (2400×1350)",
+  "@exportResolutionTwitter": {
+    "description": "Invariant: Twitter and its pixel dimensions identify the export preset."
+  },
+  "exportResolutionCustom": "سفارشی",
+  "settingsColorTheme": "پوستهٔ رنگی",
+  "settingsColorThemeSubtitle": "تضاد رنگی و سبک سطوح را انتخاب کنید.",
+  "settingsAboutBlurb": "کاوش در ۱۱۰۶ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
+  "settingsSourceCode": "کد منبع",
+  "settingsSourceCodeSubtitle": "مشاهدهٔ Fractal Forge در GitHub ↗",
+  "settingsSourceCodeOpenFailed": "کد منبع باز نشد.",
+  "settingsLicencesAndCredits": "مجوزها و قدردانی‌ها",
+  "settingsLicencesLoadFailed": "مجوزها و قدردانی‌ها بارگیری نشدند. دوباره تلاش کنید.",
+  "frmFormulaFieldLabel": "فرمول FRM",
+  "frmRender": "رسم",
+  "frmTapRenderToPreview": "برای پیش‌نمایش، «رسم» را بزنید",
+  "frmSyntaxHelp": "عملگرها: \u2066+ - * / ^\u2069\nتابع‌ها: \u2066sqr, conj, exp, sin, …\u2069\nثابت‌های مختلط: \u2066(re, im)\u2069\nمتغیرها: \u2066pixel / z / c\u2069\nشرط پیش‌فرض گریز: \u2066|z|² > 4\u2069\nبرای تغییر شرط، سطری مانند \u2066cabs2(z) <= 4\u2069 اضافه کنید.",
+  "debugReportTitle": "گزارش اشکال‌زدایی پردازندهٔ گرافیکی",
+  "debugReportSavedReport": "گزارش ذخیره شد: \u2066{path}\u2069",
+  "@debugReportSavedReport": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportSavedScreenshot": "تصویر صفحه ذخیره شد: \u2066{path}\u2069",
+  "@debugReportSavedScreenshot": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportCopiedJson": "گزارش اشکال‌زدایی پردازندهٔ گرافیکی با قالب JSON در حافظهٔ موقت کپی شد. آن را در Telegram جای‌گذاری کنید.",
+  "fractalReportSaved": "گزارش ذخیره شد: \u2066{path}\u2069",
+  "@fractalReportSaved": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "fractalReportFailed": "گزارش ثبت نشد: {error}",
+  "@fractalReportFailed": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDialogTitle": "گزارش مشکل پردازش تصویر",
+  "reportDialogSymptoms": "همهٔ نشانه‌هایی را که می‌بینید انتخاب کنید",
+  "reportDialogSymptomsHint": "نما، پارامترها و برچسب‌های کنونی ذخیره می‌شوند.",
+  "reportDialogNotes": "یادداشت‌ها",
+  "reportDialogNotesHint": "جزئیات اختیاری برای رفع مشکل",
+  "reportDialogCopyHint": "برچسب‌ها را انتخاب کنید، یادداشت بنویسید و گزارش را برای دستیار برنامه‌نویسی هوش مصنوعی کپی کنید. چیزی خودکار فرستاده نمی‌شود.",
+  "reportDialogPreview": "پیش‌نمایش گزارش",
+  "reportDialogCopiedText": "گزارش کپی شد",
+  "reportDialogAiInstructions": "لطفاً با توجه به برچسب‌های انتخابی و یادداشت‌های زیر، این فراکتال را در Flutter Fractal Forge بررسی و اصلاح کنید یا بهبود دهید. با پیوند بازسازی و پارامترها و نمای ثبت‌شده، وضعیت را بازسازی کنید. وضعیت پردازشگر نشان‌دهندهٔ موتور انتخابی است، نه نتیجهٔ اندازه‌گیری عملکرد. علت را پیدا کنید، تغییر مشخصی برای رفع آن بدهید و با آزمون‌های مرتبط و بررسی تصویر، نتیجه را تأیید کنید.",
+  "reportDialogSave": "ذخیرهٔ گزارش",
+  "reportDialogCopyJsonTitle": "کپی گزارش JSON",
+  "reportDialogCopiedJson": "گزارش JSON کپی شد",
+  "reportTagLowPerformance": "عملکرد ضعیف",
+  "reportTagWeakDeepZoom": "ضعف در بزرگ‌نمایی عمیق",
+  "reportTagLowDetail": "جزئیات کم",
+  "reportTagNoImage": "بدون تصویر",
+  "reportTagBadInitialView": "نمای آغازین نامناسب",
+  "reportTagBadDefaultParams": "پارامترهای پیش‌فرض نامناسب",
+  "reportTagNeedsMoreControlParams": "نیاز به پارامترهای کنترلی بیشتر",
+  "reportTagRandomizeBreaks": "خرابی هنگام تصادفی‌سازی",
+  "reportTagRemoveCandidate": "پیشنهاد حذف",
+  "reportTagBadThumbnail": "تصویر بندانگشتی نامناسب",
+  "reportTagWrongFractal": "فراکتال اشتباه",
+  "reportTagMissingShader": "نبود سایه‌زن",
+  "reportTagOther": "سایر موارد",
+  "moduleZetaCriticalStrip": "نوار بحرانی زتای Riemann",
+  "zetaContours": "خطوط تراز رنگی",
+  "zetaPhaseOnly": "فقط فاز",
+  "zetaPhaseAndModulus": "فاز و نوارهای قدر مطلق",
+  "zetaGpuOnly": "این نمودار زتا به سایه‌زن خودش نیاز دارد. برای دیدنش پردازندهٔ گرافیکی را انتخاب کنید؛ جایگزینی روی پردازندهٔ مرکزی ندارد.",
+  "zetaGuides": "خطوط راهنمای نوار و پنجره",
+  "moduleRecamanArcs": "دنبالهٔ Recamán",
+  "moduleSacksSpiral": "مارپیچ Sacks",
+  "sacksMarks": "نشانه‌ها",
+  "sacksPrimes": "اعداد اول",
+  "sacksPrimesAndSquares": "اعداد اول و مربع‌ها",
+  "moduleUlamSpiral": "مارپیچ Ulam",
+  "ulamStartValue": "مقدار مرکز",
+  "ulamPattern": "الگو",
+  "ulamPrimes": "اعداد اول",
+  "ulamRandom": "تصادفی با چگالی اعداد اول",
+  "recamanTerms": "جمله‌ها",
+  "recamanLineWidth": "پهنای خط (پیکسل)",
+  "recamanLayout": "چیدمان کمان‌ها",
+  "recamanAlternating": "یکی در میان",
+  "recamanAllAbove": "همه در بالا",
+  "modulePerronTree": "درخت \u2066Besicovitch — Perron\u2069 (متناهی)",
+  "perronDepth": "عمق ساخت",
+  "perronOverlap": "مقیاس قلب",
+  "perronAngle": "چرخش (درجه)",
+  "perronGlow": "شدت درخشش",
+  "perronStyle": "سبک نمایش",
+  "perronGeometric": "هندسی",
+  "perronLuminous": "نورانی",
+  "perronHue": "فام",
+  "perronGpuOnly": "نمایش این درخت متناهی Perron به سایه‌زن نیاز دارد. پردازش با پردازندهٔ مرکزی ممکن نیست و تصویر جایگزینی نشان داده نمی‌شود.",
+  "recursiveSineSphereName": "کره با اعوجاج سینوسی بازگشتی",
+  "recursiveSineSphereDepth": "عمق اعوجاج",
+  "recursiveSineSphereStrength": "شدت اعوجاج",
+  "recursiveSineSphereRadius": "شعاع کره",
+  "recursiveSineSpherePhase": "فاز (رادیان)",
+  "recursiveSineSphereRaySteps": "سقف گام‌های پیمایش پرتو",
+  "recursiveSineSphereAnimate": "پویانمایی فاز",
+  "viewerFormulaDetails": "جزئیات فرمول",
+  "viewerShowFormulaAndLimits": "{name}، نمایش فرمول و محدودیت‌ها.",
+  "@viewerShowFormulaAndLimits": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerUndo": "واگرد",
+  "viewerRedo": "بازانجام",
+  "viewerPlayCompact": "پخش",
+  "viewerEditCompact": "ویرایش",
+  "viewerEditHint": "برای تغییر تصادفی روی «ویرایش» بزنید. برای دسترسی به ابزارهای کنترل آن را نگه دارید.",
+  "viewerEditHintValue": "{label}: \u2066{value}\u2069",
+  "viewerEditHintOn": "روشن",
+  "viewerEditHintOff": "خاموش",
+  "viewerColorCompact": "رنگ",
+  "viewerMixCompact": "ترکیب",
+  "viewerSaveCompact": "ذخیره",
+  "viewerEditTools": "ویرایش فراکتال",
+  "viewerChooseColors": "انتخاب رنگ‌ها. برای انتخاب تصادفی لمس کنید و نگه دارید",
+  "viewerToolsCompact": "ابزارها",
+  "viewerMoreTools": "ابزارها",
+  "viewerToolOptions": "گزینه‌ها",
+  "viewerCopyLinkAction": "کپی پیوند",
+  "viewerActionSectionSaveShare": "ذخیره و اشتراک‌گذاری",
+  "viewerActionSectionExploreAnimate": "کاوش و پویانمایی",
+  "viewerActionSectionVisualEffects": "جلوه‌های بصری",
+  "viewerActionSectionViewReport": "نما و گزارش",
+  "viewerActionSettingsPalette": "تنظیمات پالت",
+  "viewerActionSettingsExplore": "تنظیمات کاوش",
+  "viewerActionSettingsKaleidoscope": "تنظیمات زیبابین",
+  "viewerActionSettingsFourier": "تنظیمات Fourier",
+  "viewerActionSettingsText": "ویرایش نوشتهٔ روی تصویر",
+  "viewerActionSettingsCyclePalette": "پالت بعدی",
+  "viewerActionSettingsExploreCompact": "تنظیم کاوش",
+  "viewerActionSettingsPaletteCompact": "ویرایش پالت",
+  "viewerActionSettingsCyclePaletteCompact": "پالت بعدی",
+  "viewerActionSettingsFourierCompact": "تنظیم Fourier",
+  "viewerActionSettingsTextCompact": "ویرایش متن",
+  "viewerActionSettingsTextCompactTitle": "متن",
+  "viewerActionSettingsReportCompact": "گزارش",
+  "viewerActionSettingsRandomCompact": "انتخاب‌های تصادفی",
+  "viewerActionSettingsFourierCompactTitle": "Fourier",
+  "@viewerActionSettingsFourierCompactTitle": {
+    "description": "Invariant: Fourier is the surname used for the spectrum heading."
+  },
+  "paletteRainbow": "رنگین‌کمان",
+  "paletteReliefName": "نقش‌برجستهٔ {base}، شمارهٔ {number}",
+  "@paletteReliefName": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "paletteHueRed": "قرمز",
+  "paletteHueOrange": "نارنجی",
+  "paletteHueYellow": "زرد",
+  "paletteHueLime": "سبز لیمویی",
+  "paletteHueGreen": "سبز",
+  "paletteHueTeal": "سبزآبی",
+  "paletteHueCyan": "فیروزه‌ای",
+  "paletteHueBlue": "آبی",
+  "paletteHueViolet": "بنفش",
+  "paletteHueMagenta": "سرخابی",
+  "paletteHuePink": "صورتی",
+  "paletteCyclic": "چرخه‌ای",
+  "paletteNonCyclic": "غیرچرخه‌ای",
+  "palettePreviewUnavailable": "پیش‌نمایش پالت در دسترس نیست",
+  "mathMilnorLimits": "الهام‌گرفته است، نه یک کرهٔ نامتعارف. عدم گریز تا N تکرار، کرانداری را اثبات نمی‌کند؛ فقط مدار صفر بررسی می‌شود، نه کل مکان هندسی همبندی",
+  "mathTriangleUnion": "اجتماع مثلث‌های انتقال‌یافته",
+  "mathPerronLimits": "تقریب متناهی است، نه مجموعه‌ای با مساحت صفر یا حرکت پیوستهٔ سوزن",
+  "mathImplicitSurface": "سطح ضمنی سه‌بعدی",
+  "mathLevelSetIntersection": "تقاطع محافظه‌کارانه با مجموعهٔ تراز",
+  "mathSineSphereLimits": "کره‌ای متناهی با اعوجاج سینوسی است، نه تابع فاصلهٔ علامت‌دار (SDF) یا فراکتالی نامتناهی",
+  "mathDomainWarping": "با الهام از اعوجاج دامنهٔ Íñigo Quílez",
+  "mathNumberWalls": "دیوارهای اعداد",
+  "mathFiniteField": "میدان متناهی",
+  "mathDiscreteField": "میدان گسسته",
+  "mathToeplitzDeterminants": "دترمینان‌های دقیق Toeplitz",
+  "mathWallSimilarity": "خودهمانندی به دنباله و پیمانه بستگی دارد",
+  "mathWallVariants": "گونه‌های یک دیوار اعداد با دنباله‌های مختلف",
+  "mathComplexDynamics": "دینامیک مختلط",
+  "mathRootFinding": "ریشه‌یابی",
+  "mathGeometricConstructions": "سامانه‌های توابع تکراری (IFS) و ساخت‌های هندسی",
+  "mathMapsAndFlows": "نگاشت‌ها، جریان‌ها و جاذب‌ها",
+  "mathTilings": "کاشی‌کاری، جانشینی و سامانه‌های L",
+  "mathAutomata": "خودکاره‌های سلولی و رشد",
+  "mathScientificFields": "میدان‌ها، طیف‌ها و مصورسازی علمی",
+  "mathArtisticSystems": "سامانه‌های رویه‌ای و هنری",
+  "mathUnclassified": "دسته‌بندی‌نشده",
+  "mathReviewedRecurrence": "رابطهٔ بازگشتی بررسی‌شده در کد منبع",
+  "mathNamedConfiguration": "پیکربندی نام‌دار",
+  "mathUnverifiedIdentity": "هویت تأییدنشده",
+  "mathFormulaNotReviewed": "فرمول بررسی نشده است",
+  "mathInspiredTiling": "نمایش با الهام از کاشی‌کاری",
+  "mathInspiredPacking": "ساخت با الهام از چیدمان فشرده",
+  "mathParameters": "پیکربندی پارامترها",
+  "mathExponentFamily": "عضو خانوادهٔ توان‌ها",
+  "mathColoringVariant": "گونه‌ای با رنگ‌آمیزی متفاوت",
+  "mathMeasurementVariant": "گونه‌ای با رنگ‌آمیزی یا اندازه‌گیری متفاوت",
+  "mathRelatedMethod": "روش مرتبط",
+  "mathDifferentRecurrence": "رابطهٔ بازگشتی متفاوت",
+  "mathParameterPlane": "صفحهٔ پارامتر",
+  "mathDynamicalPlane": "صفحهٔ دینامیکی",
+  "mathRootBasins": "حوضه‌های جذب ریشه‌ها",
+  "mathEscapeView": "نمای گریز یا کرانداری",
+  "mathSlice2d": "برش دوبعدی",
+  "mathVolume3d": "حجم سه‌بعدی",
+  "mathComplex": "مختلط",
+  "mathReal": "حقیقی",
+  "mathQuaternion": "چهارتایی",
+  "mathBicomplex": "دومختلط",
+  "mathUnverified": "تأییدنشده",
+  "mathDiscrete": "گسسته",
+  "mathView2d": "نمای دوبعدی",
+  "mathView3d": "نمای سه‌بعدی",
+  "mathReviewedConfiguration": "رابطهٔ بازگشتی در کد منبع بررسی شده است؛ پیکربندی آغازین نام مشخصی دارد",
+  "mathNumericalRegularization": "رابطهٔ بازگشتی در کد منبع بررسی شده است؛ ممکن است منظم‌سازی عددی اعمال شود",
+  "mathConvergenceCaution": "قاعدهٔ به‌روزرسانی در کد منبع بررسی شده است؛ رنگ، همگرایی را اثبات نمی‌کند",
+  "mathUnboundUpdate": "به‌روزرسانی مؤثر تأیید نشده است؛ مقداری به ورودی یکنواخت آرام‌سازی متصل نیست",
+  "mathTilingLimits": "با الهام از کاشی‌کاری؛ کاشی‌کاری جانشینی دقیق تأیید نشده است",
+  "mathPackingLimits": "با الهام از چیدمان فشرده؛ مماس بودن به‌شکل معیار تأیید نشده است",
+  "mathInspiredRule": "مصورسازی رویه‌ای با الهام از قاعده",
+  "mathRuleView": "نمای قاعدهٔ رویه‌ای",
+  "mathRuleVisualization": "مصورسازی قاعدهٔ رویه‌ای",
+  "mathNearestRoot": "رنگ‌آمیزی حوضه‌ها بر پایهٔ نزدیک‌ترین ریشه",
+  "mathInitialConditions": "گریز یا کرانداری شرایط آغازین، نه چگالی مدار",
+  "mathTimeSlice": "برش دوبعدی متغیر با زمان از حالت چهاربعدی",
+  "mathEscapeTime": "زمان گریز",
+  "mathOrbitTrap": "رنگ‌آمیزی با تلهٔ مداری",
+  "mathHouseholder": "تصحیح Householder",
+  "mathNoRelationship": "ارتباط تأییدشده‌ای وجود ندارد",
+  "mathJuliaParameters": "پیکربندی پارامترهای Julia درجهٔ دو",
+  "mathExponentLimits": "عضو خانوادهٔ توان‌هاست؛ لزوماً چندجمله‌ای نیست",
+  "mathPhoenixMemory": "رابطهٔ بازگشتی متفاوت است: جملهٔ حافظه دارد، نه رنگ‌آمیزی Julia",
+  "mathMandelbrotColoring": "گونه‌ای از Mandelbrot درجهٔ دو با رنگ‌آمیزی یا اندازه‌گیری متفاوت",
+  "mathConjugatePower": "رابطهٔ بازگشتی متفاوت: مزدوج‌گیری پیش از توان‌رسانی",
+  "mathAbsolutePower": "رابطهٔ بازگشتی متفاوت: گرفتن قدر مطلق هر مؤلفه پیش از توان‌رسانی",
+  "mathProceduralRule": "پیکربندی قاعده؛ مصورسازی رویه‌ای است، نه تحول تأییدشدهٔ خودکارهٔ سلولی",
+  "mathRootMethods": "روش‌های ریشه‌یابی مرتبط‌اند، نه نام‌های متفاوت یک روش",
+  "mathAperiodicTilings": "کاشی‌کاری‌های غیردوره‌ای مرتبط‌اند، نه نام‌های متفاوت یک کاشی‌کاری",
+  "mathInversiveConstructions": "ساخت‌های مبتنی بر وارونگی با هم مرتبط‌اند اما بُعد متفاوتی دارند؛ برش یا تصویر تأیید نشده است",
+  "mathAlgebraDimension": "بُعد جبر زیربنایی با بُعد نمایش متفاوت است",
+  "mathDifferentAlgebra": "روشی مرتبط در جبری دیگر است، نه نامی دیگر برای حالت مختلط",
+  "mathUnverifiedFormula": "فرمول تأیید نشده است؛ این پردازشگر از نظر ریاضی بررسی نشده است",
+  "mathPerformance": "فراکتال‌های اجرای زنده",
+  "mathProjectionXZ": "تصویر مدار متناهی سه‌بعدی روی صفحهٔ \u2066x-z\u2069",
+  "mathProjectionOblique": "تصویر مدار متناهی سه‌بعدی روی صفحه‌ای مایل با پایهٔ یکهٔ متعامد",
+  "mathFixedStep": "مسیر RK4 با گام ثابت",
+  "mathTrajectoryLimits": "تقریب عددی متناهی است (بذر، اندازهٔ گام، تعداد گام‌های دورریخته‌شده و تعداد نمونه‌ها ذخیره می‌شوند)؛ نماهای قدیمی نگارهٔ قبلی شرایط آغازین را حفظ می‌کنند",
+  "mathNumberTheory": "نظریهٔ اعداد",
+  "mathDomainColoring": "رنگ‌آمیزی دامنه",
+  "mathBorwein": "سری اتا با شتاب‌دهی Borwein و معادلهٔ تابعی",
+  "mathZetaLimits": "محاسبهٔ عددی ζ برای \u2066−10 ≤ Re(s) ≤ 10\u2069 و \u2066|Im(s)| ≤ 50\u2069. رنگ‌ها در صفرها به هم می‌رسند؛ صفرهای بدیهی روی محور حقیقی در اعداد صحیح زوج منفی قرار دارند. صفرهای غیربدیهی نمایش‌داده‌شده روی \u2066Re(s) = ½\u2069 فرضیهٔ Riemann را به تصویر می‌کشند، نه اینکه آن را اثبات کنند.",
+  "mathSquareGrid": "شبکهٔ مربعی",
+  "mathAntWalk": "پیمایش دقیق مورچهٔ چندرنگ",
+  "mathAntLimits": "پیمایش متناهی روی شبکه‌ای کراندار",
+  "mathAntRules": "گونه‌های یک مورچه با قواعد چرخش متفاوت",
+  "mathIntegers": "اعداد صحیح",
+  "mathSquareSpiral": "مارپیچ مربعی اعداد صحیح",
+  "mathUlam": "مارپیچ اعداد اول Ulam",
+  "mathUlamLimits": "توزیع اعداد اول روی مارپیچ مربعی متناهی است، نه فراکتالی خودهمانند",
+  "mathArchimedeanSpiral": "مارپیچ ارشمیدسی اعداد صحیح",
+  "mathSacks": "مارپیچ اعداد Sacks",
+  "mathSacksLimits": "توزیع اعداد اول روی مارپیچی متناهی است، نه فراکتالی خودهمانند",
+  "mathNumberLine": "نیم‌دایره‌ها روی محور اعداد",
+  "mathRecaman": "نمودار کمانی \u2066OEIS A005132\u2069",
+  "mathRecamanLimits": "نمودار متناهی دنباله‌ای از اعداد صحیح است، نه فراکتالی خودهمانند",
+  "mathStartingName": "پیکربندی آغازین: {name}",
+  "@mathStartingName": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMilnorOrbit": "\u2066{equation}\u2069؛ فقط مدار متناهی صفر",
+  "@mathMilnorOrbit": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathZetaRule": "\u2066{equation}\u2069، با بازتاب برای \u2066Re(s) < ½\u2069. فام نشان‌دهندهٔ \u2066arg ζ(s)\u2069 و نوارهای اختیاری نشان‌دهندهٔ \u2066log|ζ(s)|\u2069 هستند. خط راهنمای روشن \u2066Re(s) = ½\u2069 و خطوط کم‌نور \u2066Re(s) = 0\u2069 و \u2066Re(s) = 1\u2069 را نشان می‌دهند.",
+  "@mathZetaRule": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathAntRule": "طبق \u2066{turn}\u2069 بچرخید، مقدار رنگ را از \u2066(k + 1) mod\u2069 طول قاعده به دست آورید و یک خانه جلو بروید",
+  "@mathAntRule": {
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUlamRule": "\u2066{equation}\u2069؛ در مرکز \u2066k = 1\u2069 است. سپس در حلقه‌های مربعی بزرگ‌شونده به‌ترتیب به راست، بالا، چپ و پایین بروید. در حلقه‌های \u20660–500\u2069 اول بودن عدد با تقسیم آزمایشی به‌طور دقیق تعیین می‌شود.",
+  "@mathUlamRule": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSacksRule": "عدد n در شعاع \u2066√n\u2069 و زاویهٔ \u20662π√n\u2069؛ مربع‌ها روی نیم‌محور مثبت x قرار دارند",
+  "mathRecamanRule": "\u2066a(0) = 0\u2069؛ اگر \u2066a(n−1) − n\u2069 مثبت باشد و قبلاً به کار نرفته باشد، \u2066a(n) = a(n−1) − n\u2069 و در غیر این صورت \u2066a(n) = a(n−1) + n\u2069",
+  "mathTrajectoryRule": "\u2066{equations}\u2069؛ تقریب متناهی RK4 از \u2066{seed}\u2069، \u2066dt={step}\u2069، گام‌های دورریخته‌شده: {burnIn}، نمونه‌ها: {samples}؛ تصویر: \u2066{projection}\u2069؛ نماهای قدیمی ذخیره‌شده نگارهٔ شرایط آغازین را حفظ می‌کنند",
+  "@mathTrajectoryRule": {
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      },
+      "seed": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      },
+      "burnIn": {
+        "type": "String"
+      },
+      "samples": {
+        "type": "String"
+      },
+      "projection": {
+        "type": "String"
+      }
+    }
+  },
+  "mathFractionalPower": "\u2066{equation}\u2069؛ توان حقیقی با شاخهٔ انتخابی (atan)؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069",
+  "@mathFractionalPower": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNegativeDegree": "\u2066{equation}\u2069؛ گونه‌ای از نگاشت گویا، نه تکرار وارون؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069",
+  "@mathNegativeDegree": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathIntegerDegree": "\u2066{equation}\u2069؛ چندجمله‌ای با درجهٔ صحیح؛ \u2066{initial}\u2069؛ حد پایین شعاع \u20661e-8\u2069",
+  "@mathIntegerDegree": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuadraticTricorn": "\u2066{equation}\u2069؛ Tricorn درجهٔ دو",
+  "@mathQuadraticTricorn": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerMember": "\u2066{equation}\u2069؛ عضو خانوادهٔ توان‌ها",
+  "@mathPowerMember": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerBranch": "\u2066{equation}\u2069؛ عضو خانوادهٔ توان‌ها؛ توان حقیقی با شاخهٔ انتخابی",
+  "@mathPowerBranch": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathTrapMode": "\u2066{equation}\u2069؛ حالت {mode} تلهٔ مداری، اندازه‌گیری یا رنگ‌آمیزی را تغییر می‌دهد، نه رابطهٔ بازگشتی را",
+  "@mathTrapMode": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSineClamp": "\u2066{equation}\u2069؛ مؤلفه‌های متعالی به بازهٔ \u2066+/-20\u2069 محدود می‌شوند؛ لگاریتم و تقسیم ایمن",
+  "@mathSineClamp": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathCosineClamp": "\u2066{equation}\u2069؛ مؤلفه‌های ورودی به بازهٔ \u2066+/-12\u2069 محدود می‌شوند؛ لگاریتم و تقسیم ایمن",
+  "@mathCosineClamp": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathLifeRule": "شبه‌زندگی \u2066{rule}\u2069؛ مصورسازی رویه‌ای قاعده است، نه تحول تأییدشدهٔ خودکارهٔ سلولی",
+  "@mathLifeRule": {
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNewtonRule": "\u2066{equation}\u2069؛ تقسیم منظم‌سازی‌شده؛ رنگ، همگرایی را اثبات نمی‌کند",
+  "@mathNewtonRule": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUnboundFormula": "فرمول مؤثر تأیید نشده است: سایه‌زن \u2066{equation}\u2069؛ مقداری به ورودی یکنواخت آرام‌سازی متصل نیست",
+  "@mathUnboundFormula": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathRegularizedRule": "\u2066{equation}\u2069؛ تقسیم منظم‌سازی‌شده",
+  "@mathRegularizedRule": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathHenonRule": "\u2066{equations}\u2069؛ حالت آغازین برابر \u20664*pixel\u2069؛ نمای گریز یا کرانداری",
+  "@mathHenonRule": {
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuaternionRule": "\u2066{equation}\u2069؛ چهارتایی؛ \u2066{initial}\u2069",
+  "@mathQuaternionRule": {
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathStartingConfiguration": "پیکربندی آغازین",
+  "mathCurrentRule": "قاعده یا فرمول کنونی",
+  "mathFibonacciStatus": "برش آغازین دوبعدی از \u2066C²\u2069 است و ناوردا نیست. تیره: تا N تکرار گریزی رخ نداده، اما کرانداری اثبات نشده است. مقایسهٔ اعداد ممیز شناور اثبات نیست.",
+  "moduleUniformSpanningTree": "درخت پوشای یکنواخت",
+  "treeDescription": "پیمایش‌های Wilson با حذف حلقه‌ها روی شبکهٔ مربعی متناهی. رأس‌های مرزی فقط به همسایه‌های داخل شبکه وصل‌اند. برای دیدن مسیر تا ریشه روی یک رأس بزنید. برای بازپخش گام‌به‌گام، پیمایش را بازنشانی کنید.",
+  "treeSide": "ضلع شبکه",
+  "treeRoot": "ریشه",
+  "treeTopLeft": "بالا چپ",
+  "treeTopRight": "بالا راست",
+  "treeBottomLeft": "پایین چپ",
+  "treeBottomRight": "پایین راست",
+  "treeCenter": "مرکز",
+  "treeSeed": "بذر",
+  "treeBudget": "حد پیمایش (گام)",
+  "treeReset": "بازنشانی پیمایش",
+  "treeFinish": "پایان پیمایش",
+  "treeStep": "یک گام",
+  "treeStatus": "رأس {vertex} · ریشه {root}",
+  "@treeStatus": {
+    "placeholders": {
+      "vertex": {
+        "type": "int"
+      },
+      "root": {
+        "type": "int"
+      }
+    }
+  },
+  "treeWalking": "گام {step} پیمایش",
+  "@treeWalking": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "treeCapped": "به سقف گام‌ها رسیدید. حد پیمایش را افزایش دهید یا بذر را تغییر دهید.",
+  "moduleSleTrace": "رد \u2066Schramm–Loewner (SLE)\u2069",
+  "sleDescription": "تقریبی متناهی از SLE وتری را در نیم‌صفحهٔ بالایی دنبال کنید. محرک براونی با بذر مشخص و واریانس \u2066κt\u2069 شکاف را جابه‌جا می‌کند. بُعد نظری مربوط به منحنی حدی است.",
+  "sleKappa": "ضریب پخش κ",
+  "sleSteps": "گام‌ها",
+  "sleMillis": "گام زمانی \u2066(× 0.001)\u2069",
+  "sleSeed": "بذر",
+  "sleReseed": "بذر تازه",
+  "sleSettings": "بذر {seed} · {steps} گام",
+  "@sleSettings": {
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "sleTheory": "بُعد نظری \u20661 + κ/8 = {dimension}\u2069",
+  "@sleTheory": {
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleFkRandomCluster": "خوشه‌های تصادفی FK",
+  "fkDescription": "رنگ‌ها جایگاه‌های متصل را گروه‌بندی می‌کنند. بلندترین حلقهٔ مرزی طلایی است. اتصال مرزی جایگاه‌های مرز را از طریق قاب بیرونی به هم وصل می‌کند. در \u2066q = 1\u2069 پیوندها مستقل از هم با احتمال p باز می‌شوند. برای q بزرگ‌تر، ممکن است ۱۲ دور به‌روزرسانی پیوندها پیش از رسیدن نمونه به تعادل تمام شود.",
+  "fkSize": "تعداد جایگاه در هر ضلع",
+  "fkP": "پارامتر پیوند p",
+  "fkQ": "وزن خوشه q",
+  "fkSeed": "بذر",
+  "fkWired": "اتصال جایگاه‌های مرزی",
+  "fkFreeLabel": "آزاد",
+  "fkWiredLabel": "متصل",
+  "fkCount": "{count} {count, plural, =1{خوشه} other{خوشه}}",
+  "@fkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moduleSelfSimilarMeasure": "اندازهٔ خودهمانند",
+  "measureDescription": "توزیع جرم را در نگاشت‌های وزن‌دار \u2066fᵢ(x) = rᵢx + tᵢ\u2069 مقایسه کنید. میله‌ها بازه‌های دربرگیرنده و نوار، بافت‌نگاری متناهی را نشان می‌دهند. فرمول بر پایهٔ احتمال نگاشت‌های ترکیبی متمایز است و حتی در صورت هم‌پوشانی نگاشت‌ها، برآوردی به دست می‌دهد.",
+  "measureRate": "نرخ {index} \u2066(÷12)\u2069",
+  "@measureRate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureShift": "انتقال {index} \u2066(÷12)\u2069",
+  "@measureShift": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureWeight": "وزن {index}",
+  "@measureWeight": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureDimension": "بُعد تقریبی · \u2066min(1, h/χ) ≈ {value}\u2069",
+  "@measureDimension": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measureOverlap": "نگاشت‌های منطبق ادغام شدند",
+  "measureRebuild": "بازسازی",
+  "modulePoissonVoronoiCrossing": "گذر Poisson–Voronoi",
+  "vorDescription": "برای اشغال خانه‌های بیشتر بدون تغییر نشانه‌هایشان، p را افزایش دهید. رنگ‌ها خانه‌های دارای ضلع مشترک را گروه‌بندی می‌کنند. رنگ طلایی گذر را نشان می‌دهد. این تقریب متناهی Poisson حداکثر از ۱۸۰ جایگاه داخل مربع نمونه می‌گیرد و جایگاه‌های بیرون را نادیده می‌گیرد.",
+  "vorProbability": "احتمال اشغال p",
+  "vorSeed": "بذر",
+  "vorBudget": "حد جست‌وجو (خانه)",
+  "vorFound": "گذر پیدا شد",
+  "vorAbsent": "در این پنجرهٔ متناهی گذری نیست",
+  "vorCapped": "جست‌وجو با رسیدن به سقف محاسبات متوقف شد",
+  "moduleDoubleDimer": "حلقه‌های دایمر دوگانه",
+  "dimerDescription": "دو تطابق کامل و مستقل روی یک شبکهٔ مربعی متناهی را مقایسه کنید. یال‌های مشترک یک بار به رنگ خاکستری نمایش داده می‌شوند. حلقه‌های دیگر بر اساس عمق تودرتویی رنگ می‌گیرند. این مدل متناهی نشان‌دهندهٔ حد مقیاس در نیم‌صفحه نیست.",
+  "dimerLayer": "لایه",
+  "dimerGrid": "اندازهٔ شبکه",
+  "dimerSeed": "بذر",
+  "dimerBudget": "حد شمارش (حالت)",
+  "dimerOverlay": "برهم‌نهی",
+  "dimerA": "تطابق A",
+  "dimerB": "تطابق B",
+  "dimerLoops": "فقط حلقه‌ها",
+  "dimerCapped": "نمونه‌ای به دست نیامد؛ حد شمارش فرا رسید. حد را افزایش دهید یا شبکهٔ کوچک‌تری انتخاب کنید.",
+  "moduleEpicycles": "دایره‌های تدویر",
+  "epicyclesPath": "مسیر",
+  "epicyclesStar": "ستاره",
+  "epicyclesSquare": "مربع",
+  "epicyclesKoch": "برف‌دانهٔ Koch",
+  "epicyclesHilbert": "حلقهٔ Hilbert",
+  "epicyclesCustom": "مسیر دلخواه",
+  "epicyclesTerms": "جمله‌ها",
+  "epicyclesSpeed": "سرعت",
+  "epicyclesShowCircles": "نمایش دایره‌ها",
+  "epicyclesShowTrace": "نمایش رد",
+  "epicyclesWave": "دایره و موج",
+  "epicyclesDrawing": "طراحی با دایره‌ها",
+  "epicyclesDraw": "رسم",
+  "epicyclesTime": "زمان",
+  "epicyclesReadyToDraw": "روی نمودار یک خط پیوسته بکشید. وقتی رها کنید مسیر بسته می‌شود.",
+  "epicyclesShortStroke": "خط بلندتری بکشید (دست‌کم ۸ نقطه). مسیر قبلی حفظ شد.",
+  "epicyclesEmptyStroke": "خطی بکشید که روی نمودار امتداد داشته باشد. مسیر قبلی حفظ شد.",
+  "epicyclesUnavailable": "دایره‌های تدویر بارگیری نشدند. برای تلاش دوباره این بخش را از نو باز کنید.",
+  "epicyclesPlotValue": "دایره‌های تدویر: {path}، {count, plural, one{{count} دایره} other{{count} دایره}}، خطا برابر با {error} درصد اندازهٔ مسیر است.",
+  "@epicyclesPlotValue": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
+  "epicyclesWaveValue": "دایره و موج: تغییر ارتفاع نقطهٔ چرخان یک موج سینوسی رسم می‌کند.",
+  "param4DSlice": "برش چهاربعدی",
+  "moduleTesseract": "ابرمکعب چهاربعدی",
+  "tesseractView": "نمای چهاربعدی",
+  "tesseractWireframe": "نمای سیمی ابرمکعب چهاربعدی",
+  "tesseractHypersphere": "برش ابرکره",
+  "tesseractSlicePosition": "موقعیت برش (w)",
+  "tesseractAngle": "چرخش در صفحهٔ \u2066{plane}\u2069",
+  "@tesseractAngle": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractProjectionDistance": "فاصلهٔ تصویر (w)",
+  "tesseractAxis": "محور \u2066{axis}\u2069",
+  "@tesseractAxis": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationSummary": "چرخش: \u2066{angles}\u2069.",
+  "@tesseractRotationSummary": {
+    "placeholders": {
+      "angles": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractEmpty": "برش در \u2066w = {w}\u2069 خالی است. برای دیدن برش، w را بین \u2066−1\u2069 و \u20661\u2069 قرار دهید.",
+  "@tesseractEmpty": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractPoint": "برش در \u2066w = {w}\u2069 یک نقطه است.",
+  "@tesseractPoint": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractBall": "برش در \u2066w = {w}\u2069 یک گوی به شعاع \u2066{radius}\u2069 است.",
+  "@tesseractBall": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "radius": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractLoading": "در حال بارگیری هندسهٔ چهاربعدی…",
+  "tesseractUnavailable": "هندسهٔ چهاربعدی بارگیری نشد. برای تلاش دوباره برنامه را از نو اجرا یا صفحه را بازخوانی کنید.",
+  "coastlineMeasure": "اندازه‌گیری",
+  "coastlineTitle": "خط‌کش خط ساحلی",
+  "coastlineShape": "شکل مرجع",
+  "coastlineSnowflake": "برف‌دانهٔ Koch",
+  "coastlineOpenCurve": "منحنی باز Koch",
+  "coastlineReference": "گام‌های پرگار روی منحنی مرجع. واحد طول، طول یک ضلع پایه است.",
+  "coastlineRuler": "طول خط‌کش",
+  "coastlineRulerValue": "طول خط‌کش: \u2066{ruler}\u2069",
+  "@coastlineRulerValue": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLength": "طول اندازه‌گیری‌شده",
+  "coastlineLengthValue": "طول اندازه‌گیری‌شده: \u2066{length}\u2069",
+  "@coastlineLengthValue": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineEstimate": "برآورد بُعد: \u2066{estimate}\u2069. مقدار معلوم: \u2066{known}\u2069.",
+  "@coastlineEstimate": {
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      },
+      "known": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineRange": "عمق {depth} · بازهٔ خط‌کش: از \u2066{small}\u2069 تا \u2066{large}\u2069",
+  "@coastlineRange": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      },
+      "small": {
+        "type": "String"
+      },
+      "large": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineChart": "برازش لگاریتمی دو محور · بُعد برابر یک منهای شیب است",
+  "coastlineLogRuler": "لگاریتم طبیعی طول خط‌کش",
+  "coastlineLogLength": "لگاریتم طبیعی طول اندازه‌گیری‌شده",
+  "coastlineTableRow": "طول خط‌کش \u2066{ruler}\u2069؛ طول اندازه‌گیری‌شده \u2066{length}\u2069.",
+  "@coastlineTableRow": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLoading": "در حال اندازه‌گیری منحنی مرجع…",
+  "coastlineUnavailable": "نتیجهٔ اندازه‌گیری بارگیری نشد. «اندازه‌گیری» را ببندید و دوباره باز کنید. اگر مشکل ادامه داشت، برنامه را از نو بارگیری کنید.",
+  "startupLoading": "در حال بارگیری…",
+  "startupFailed": "راه‌اندازی ناموفق بود",
+  "startupRecovery": "بارگیری برنامه کامل نشد. دوباره تلاش کنید یا برای عیب‌یابی برنامه را با \u2066SAFE_MODE=1\u2069 اجرا کنید.",
+  "safeModeBanner": "حالت ایمن: پردازش با سایه‌زن برای بررسی علت توقف ناگهانی دستگاه غیرفعال است.",
+  "catalogListPreviewApproximate": "نمای تقریبی",
+  "gaussianQuaternionSlice": "برش چهارتایی‌ها",
+  "gaussianStepValue": "بیشینهٔ مجذور طول گام: {limit}",
+  "@gaussianStepValue": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "numberWallSeedValue": "بذر تصادفی: \u2066{seed}\u2069",
+  "@numberWallSeedValue": {
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      }
+    }
+  },
+  "epicyclesTimeValue": "زمان: {percent}٪",
+  "@epicyclesTimeValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerColorSchemeNumber": "طرح رنگ {index}",
+  "@viewerColorSchemeNumber": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "looperCrossfadeLabel": "محو تدریجی در محل اتصال · \u2066{percent}\u2069",
+  "@looperCrossfadeLabel": {
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetLabel": "پیش‌تنظیم خروجی {name}، \u2066{details}\u2069",
+  "@exportPresetLabel": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetSelected": "پیش‌تنظیم خروجی {name}، \u2066{details}\u2069، انتخاب‌شده",
+  "@exportPresetSelected": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPlan": "\u2066{format} • {resolution}\u2069",
+  "@exportPlan": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "resolution": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFormatWithFallback": "\u2066{format}\u2069 ({fallback})",
+  "@exportFormatWithFallback": {
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "fallback": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFileDetail": "\u2066{resolution} • {format} • {size}\u2069",
+  "@exportFileDetail": {
+    "placeholders": {
+      "resolution": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportVideoDefaults": "رابط خروجی ویدیو هنوز مقدماتی است. برای اجرا با گزینه‌های پیش‌فرض، «خروجی» را بزنید.",
+  "shareFractalCaption": "{name} در Fractal Forge.",
+  "@shareFractalCaption": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDiagnosticLog": "گزارش عیب‌یابی Flutter Fractal Forge",
+  "failureRetry": "لطفاً دوباره تلاش کنید.",
+  "failureStorage": "فضای خالی و مجوزهای نوشتن را بررسی کنید و دوباره تلاش کنید.",
+  "failureDirectory": "پوشهٔ مقصد باز نشد. دسترسی را بررسی کنید و دوباره تلاش کنید.",
+  "failureUnsupported": "این کار در این بستر در دسترس نیست.",
+  "failureSize": "اندازهٔ کوچک‌تری برای تصویر انتخاب کنید و دوباره تلاش کنید.",
+  "failureBusy": "صبر کنید تا خروجی کنونی آماده شود و دوباره تلاش کنید.",
+  "batchRestoreFailed": "نمای اصلی بازیابی نشد. فراکتال را دوباره باز کنید.",
+  "batchExportItem": "در حال گرفتن خروجی {index} از {total}: {name}",
+  "@batchExportItem": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "batchBuildingSheet": "در حال ساخت برگهٔ تصاویر بندانگشتی…",
+  "batchCancelledAfter": "پس از {count} مورد از {total} مورد لغو شد",
+  "@batchCancelledAfter": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportLocation": "محل ذخیره: \u2066{path}\u2069",
+  "@batchExportLocation": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSheetLocation": "برگهٔ تصاویر بندانگشتی: \u2066{path}\u2069",
+  "@batchSheetLocation": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchGalleryStatus": "{status}. {warning}",
+  "@batchGalleryStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    },
+    "description": "Invariant: Both the batch result and gallery warning are already localized sentences."
+  },
+  "wallpaperFailedWithCopy": "تصویر زمینه تنظیم نشد: {error} نسخهٔ اضافی فقط در پوشهٔ برنامه ذخیره شد.",
+  "@wallpaperFailedWithCopy": {
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperCopyStatus": "{status}. {warning}",
+  "@wallpaperCopyStatus": {
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    },
+    "description": "Invariant: Both the wallpaper result and copy warning are already localized sentences."
+  },
+  "frmSyntaxError": "ساختار فرمول FRM در نویسهٔ {position} نادرست است. نمونهٔ زیر را بررسی کنید.",
+  "@frmSyntaxError": {
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "frmUnknownVariable": "متغیر ناشناخته: \u2066{name}\u2069",
+  "@frmUnknownVariable": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "frmEvaluationFailed": "فرمول محاسبه نشد. متغیرها و عملگرها را بررسی کنید.",
+  "cpuFallbackTitle": "پردازشگر پایدار فعال است",
+  "trajectoryRenderFailed": "مسیر رسم نشد. نما را بازنشانی کنید یا فراکتال دیگری را امتحان کنید.",
+  "cpuCheckPassed": "بررسی پردازندهٔ مرکزی: موفق، نسبت \u2066{ratio}\u2069",
+  "@cpuCheckPassed": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuCheckWarning": "بررسی پردازندهٔ مرکزی: هشدار، نسبت \u2066{ratio}\u2069",
+  "@cpuCheckWarning": {
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuRenderFailed": "پردازش با پردازندهٔ مرکزی انجام نشد. فراکتال دیگری را امتحان کنید.",
+  "cpuHighResolution": "وضوح بالا ✦",
+  "rendererHighPrecision": "دقت زیاد (پردازندهٔ مرکزی)",
+  "rendererFiniteTrajectory": "مسیر متناهی RK4",
+  "rendererPrecisionPending": "در انتظار تعیین دقت",
+  "rendererDeepPreview": "پیش‌نمایش عمیق با پردازندهٔ گرافیکی",
+  "rendererCpuPrecision": "دقت پردازندهٔ مرکزی",
+  "fourierSpatialView": "نمای مکانی",
+  "fourierMagnitude": "دامنهٔ تبدیل Fourier",
+  "fourierAxis": "محور غالب انرژی Fourier: {orientation} با زاویهٔ {degrees, plural, one{{degrees} درجه} other{{degrees} درجه}}",
+  "@fourierAxis": {
+    "placeholders": {
+      "orientation": {
+        "type": "String"
+      },
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "fourierSummary": "طیف Fourier. توان بسامدهای پایین {low} درصد، بسامدهای میانی {mid} درصد و بسامدهای بالا {high} درصد. {axis}. آنتروپی طیفی {entropy}، تختی طیف {flatness}، ناهمسانگردی {anisotropy}، شار طیفی {flux}. تحلیل عددی متناهی میدان پایه در ناحیهٔ دید کنونی.",
+  "@fourierSummary": {
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "mid": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      },
+      "axis": {
+        "type": "String"
+      },
+      "entropy": {
+        "type": "String"
+      },
+      "flatness": {
+        "type": "String"
+      },
+      "anisotropy": {
+        "type": "String"
+      },
+      "flux": {
+        "type": "String"
+      }
+    }
+  },
+  "fourierRetainedSummary": "طیف قاب کنونی در دسترس نیست. آخرین نتیجهٔ موجود نمایش داده می‌شود. {summary}",
+  "@fourierRetainedSummary": {
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyDepthValue": "عمق بازگشت: {depth}",
+  "@uncertaintyDepthValue": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyGridValue": "شبکه در مبنای ۳: \u2066{side} × {side}\u2069",
+  "@uncertaintyGridValue": {
+    "placeholders": {
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyMaskValue": "{name}، {occupied, plural, one{{occupied} خانهٔ پر} other{{occupied} خانهٔ پر}} از مجموع {total, plural, one{{total} خانه} other{{total} خانه}}",
+  "@uncertaintyMaskValue": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "occupied": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyNormValue": "برآورد نُرم تبدیل محدودشدهٔ Fourier: \u2066{value}\u2069",
+  "@uncertaintyNormValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyEnergyValue": "برآورد بیشینهٔ انرژی حفظ‌شده: {value}٪",
+  "@uncertaintyEnergyValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyLeakageValue": "برآورد کمینهٔ نشت: {value}٪",
+  "@uncertaintyLeakageValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyBoundValue": "کران Hilbert–Schmidt: \u2066{value}\u2069",
+  "@uncertaintyBoundValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyResidualValue": "باقی‌ماندهٔ همگرایی: \u2066{value}\u2069، پس از {iterations, plural, one{{iterations} تکرار} other{{iterations} تکرار}} ({status})",
+  "@uncertaintyResidualValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "iterations": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderErrorTitle": "خطای سایه‌زن",
+  "shaderAttempt": "تلاش {attempt} از {total}",
+  "@shaderAttempt": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shaderCompilationFailed": "کامپایل سایه‌زن انجام نشد. شاید این فراکتال با دستگاه شما سازگار نباشد.",
+  "shaderMissing": "پروندهٔ سایه‌زن پیدا نشد. لطفاً برنامه را دوباره نصب کنید.",
+  "shaderMemory": "حافظهٔ پردازندهٔ گرافیکی کافی نیست. برنامه‌های دیگر را ببندید.",
+  "shaderUnsupported": "پردازندهٔ گرافیکی شما از قابلیت‌های لازم برای سایه‌زن این فراکتال پشتیبانی نمی‌کند.",
+  "shaderCompilationTip": "شاید سایه‌زن این فراکتال با پردازندهٔ گرافیکی شما سازگار نباشد. نوع ساده‌تری از فراکتال را امتحان کنید.",
+  "shaderMissingTip": "به نظر می‌رسد پروندهٔ سایه‌زن موجود نیست. نصب دوبارهٔ برنامه شاید مشکل را برطرف کند.",
+  "shaderMemoryTip": "برای آزاد کردن حافظهٔ پردازندهٔ گرافیکی، برنامه‌های دیگر را ببندید و دوباره تلاش کنید.",
+  "shaderUnsupportedTip": "شاید پردازندهٔ گرافیکی دستگاهتان از قابلیت‌های لازم برای این فراکتال پشتیبانی نکند.",
+  "shaderRestartTip": "اگر مشکل ادامه داشت، برنامه یا دستگاه را دوباره راه‌اندازی کنید.",
+  "errorShowDetails": "نمایش جزئیات",
+  "errorHideDetails": "پنهان کردن جزئیات",
+  "errorStackTrace": "رد پشتهٔ فراخوانی",
+  "errorTruncatedTrace": "\u2066{trace}\u2069\n… و {count, plural, one{{count} سطر دیگر} other{{count} سطر دیگر}}",
+  "@errorTruncatedTrace": {
+    "placeholders": {
+      "trace": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorShaderRecovery": "کامپایل یا بارگیری سایه‌زن انجام نشد. فراکتال دیگری را امتحان کنید یا برنامه را دوباره راه‌اندازی کنید.",
+  "errorNetworkTitle": "خطای اتصال",
+  "errorNetworkRecovery": "اتصال برقرار نشد. اتصال اینترنت را بررسی کنید.",
+  "errorCriticalTitle": "مشکلی پیش آمد",
+  "errorCriticalRecovery": "خطای پیش‌بینی‌نشده‌ای رخ داد. برنامه را دوباره راه‌اندازی کنید.",
+  "errorGenericTitle": "خطایی رخ داد",
+  "errorGenericRecovery": "مشکلی پیش آمد. لطفاً دوباره تلاش کنید.",
+  "errorShaderPermanent": "سایه‌زن بارگیری نشد",
+  "errorShaderIncompatible": "این فراکتال با دستگاه شما سازگار نیست. فراکتال دیگری را امتحان کنید.",
+  "errorShaderAttempt": "کامپایل سایه‌زن انجام نشد. تلاش {attempt} از {total}.",
+  "@errorShaderAttempt": {
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSwitchFractal": "تغییر فراکتال",
+  "shaderLabTitle": "آزمایشگاه سایه‌زن",
+  "shaderLabFailed": "خطا در بارگیری FragmentProgram",
+  "shaderLabLoading": "در حال بارگیری FragmentProgram…",
+  "shaderLabLoaded": "بارگیری FragmentProgram انجام شد",
+  "shaderLabRun": "اجرای آزمون",
+  "shaderLabRunning": "در حال اجرا…",
+  "shaderLabSolid": "۱) رنگ یکدست (Container)",
+  "shaderLabGradient": "۲) طیف خطی داخلی (LinearGradient)",
+  "shaderLabRatio": "{title} (نسبت پیکسل‌های تیره: \u2066{ratio}\u2069)",
+  "@shaderLabRatio": {
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderLabLoadingShader": "در حال بارگیری سایه‌زن…",
+  "viewerFourierHint": "فراکتال کنونی را در حوزه‌های مکان و بسامد ببینید. {action}",
+  "@viewerFourierHint": {
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomComparisonSpoken": "{zoom} {comparison}",
+  "@viewerZoomComparisonSpoken": {
+    "placeholders": {
+      "zoom": {
+        "type": "String"
+      },
+      "comparison": {
+        "type": "String"
+      }
+    },
+    "description": "Invariant: The zoom announcement and width comparison are complete localized sentences in spoken order."
+  },
+  "tesseractRotationAndSlice": "{rotation} {slice}",
+  "@tesseractRotationAndSlice": {
+    "placeholders": {
+      "rotation": {
+        "type": "String"
+      },
+      "slice": {
+        "type": "String"
+      }
+    },
+    "description": "Invariant: The rotation and slice summaries are complete localized sentences in spoken order."
+  },
+  "screenReaderSliderValue": "\u2066{value}\u2069 ({percent}٪)",
+  "@screenReaderSliderValue": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "exportTooLarge": "خروجی بیش از حد بزرگ است: تعداد پیکسل‌های تصویر \u2066{width}×{height}\u2069 از حد {limit} پیکسل بیشتر است. اندازهٔ کوچک‌تری انتخاب کنید.",
+  "@exportTooLarge": {
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "performanceTitle": "عملکرد",
+  "performanceShort": "کارایی",
+  "performanceUnavailable": "ناموجود",
+  "performanceBuild": "ساخت",
+  "performanceRaster": "پیکسلی‌سازی",
+  "performanceTotal": "کل",
+  "performanceLong": "طولانی",
+  "performanceMemory": "حافظه",
+  "performanceExcellent": "عالی",
+  "performanceGood": "خوب",
+  "performanceFair": "متوسط",
+  "performancePoor": "ضعیف",
+  "performanceShaders": "{count, plural, one{{count} بار کامپایل سایه‌زن شناسایی شد} other{{count} بار کامپایل سایه‌زن شناسایی شد}}",
+  "@performanceShaders": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
