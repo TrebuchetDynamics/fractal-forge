@@ -1,0 +1,4754 @@
+{
+  "@@locale": "ja",
+  "moduleMilnorBrieskorn": "Milnor — Brieskorn に着想を得た軌道",
+  "milnorGpuOnly": "この軌道の描画にはシェーダーが必要です。CPU での表示には対応しておらず、代替画像も表示されません。",
+  "appTitle": "Fractal Forge",
+  "@appTitle": {
+    "description": "Invariant: Fractal Forge is the product name. Product name. Keep Fractal Forge unchanged."
+  },
+  "deepestZoom": "このフラクタルの最大拡大率",
+  "catalogOption3Fold": "3回対称",
+  "catalogOption6Fold": "6回対称",
+  "catalogOptionBilateral": "左右対称",
+  "catalogOptionBlueYellowOpponent": "青と黄の反対色",
+  "catalogOptionClassicBubbles": "定番の泡",
+  "catalogOptionCrystalline": "結晶状",
+  "catalogOptionCube": "立方体",
+  "catalogOptionCubicVoids": "立方体の空洞",
+  "catalogOptionCubicZZz": "3次 z(zz)",
+  "catalogOptionCubicZzZ": "3次 (zz)z",
+  "catalogOptionCustom": "カスタム",
+  "catalogOptionDensity": "密度",
+  "catalogOptionHighContrastMono": "高コントラストの白黒",
+  "catalogOptionHorseshoe": "馬蹄形",
+  "catalogOptionHydrogenBlue": "水素の青",
+  "catalogOptionLinear": "線形",
+  "catalogOptionMagmaCore": "マグマの核",
+  "catalogOptionNone": "なし",
+  "catalogOptionOctahedron": "八面体",
+  "catalogOptionOrganic": "有機的",
+  "catalogOptionPearlDrift": "漂う真珠",
+  "catalogOptionQuadratic": "2次",
+  "catalogOptionQuadraticJulia": "2次 Julia",
+  "catalogOptionSinusoidal": "正弦波",
+  "catalogOptionSpectral": "スペクトル",
+  "catalogOptionSphere": "球",
+  "catalogOptionSpherical": "球状",
+  "catalogOptionSpiral": "らせん",
+  "catalogOptionSwirl": "渦巻き",
+  "catalogOptionTetrahedral": "四面体型",
+  "catalogOptionTorus": "トーラス",
+  "catalogOptionViridisDepth": "Viridis の奥行き",
+  "catalogOptionWarmCoolRelief": "暖色と寒色の浮き彫り",
+  "catalogParamAImag": "a の虚部",
+  "catalogParamAReal": "a の実部",
+  "catalogParamAdvection": "移流",
+  "catalogParamAffineScale": "アフィン変換の倍率",
+  "catalogParamAffineWeight": "アフィン変換の重み",
+  "catalogParamAlpha": "アルファ",
+  "catalogParamAlphaWeight": "アルファの重み",
+  "catalogParamAngularRepeats": "角度方向の反復数",
+  "catalogParamArchesPerSpan": "1径間のアーチ数",
+  "catalogParamAutomatonMode": "オートマトンのモード",
+  "catalogParamBImag": "b の虚部",
+  "catalogParamBReal": "b の実部",
+  "catalogParamBarThickness": "棒の太さ",
+  "catalogParamBaseFrequency": "基本周波数",
+  "catalogParamBasinCount": "吸引域の数",
+  "@catalogParamBasinCount": {
+    "description": "Number of basins of attraction."
+  },
+  "catalogParamBetaWeight": "ベータの重み",
+  "catalogParamBirthMask": "誕生マスク",
+  "@catalogParamBirthMask": {
+    "description": "Cellular automata bit mask for the neighbour counts that create a cell."
+  },
+  "catalogParamBranchAngle": "分岐角",
+  "@catalogParamBranchAngle": {
+    "description": "Angle between recursive branches."
+  },
+  "catalogParamBranchDensity": "枝の密度",
+  "catalogParamBranchPoint": "分岐点",
+  "catalogParamBranchRatio": "分岐比",
+  "catalogParamBranchScale": "枝の倍率",
+  "catalogParamBranchSpread": "枝の広がり",
+  "catalogParamBulbPower": "バルブの指数",
+  "catalogParamC2Imag": "C2 の虚部",
+  "catalogParamC2Real": "C2 の実部",
+  "catalogParamCImag": "C の虚部",
+  "catalogParamCImagLabel": "C の虚部",
+  "catalogParamCReal": "C の実部",
+  "catalogParamCRealLabel": "C の実部",
+  "catalogParamCanopySpread": "樹冠の広がり",
+  "catalogParamCellJitter": "セルの揺らぎ",
+  "catalogParamCellScale": "セルの倍率",
+  "catalogParamCellsPerUnit": "単位長あたりのセル数",
+  "catalogParamChamberGrowth": "小室の成長",
+  "catalogParamChildDivisor": "子要素の除数",
+  "catalogParamChildRatio": "子要素の比率",
+  "catalogParamChildScale": "子要素の倍率",
+  "catalogParamChirpPeriod": "チャープ周期",
+  "catalogParamCircleRadius": "円の半径",
+  "catalogParamCircles": "円の数",
+  "catalogParamCoefficientDecay": "係数の減衰",
+  "catalogParamColorCount": "色数",
+  "catalogParamColorMode": "カラーモード",
+  "catalogParamColorSpeed": "色の変化速度",
+  "catalogParamColourCycle": "色の周期",
+  "catalogParamComplexity": "複雑さ",
+  "catalogParamConformalWarp": "等角変形",
+  "catalogParamConstant": "定数",
+  "catalogParamConstantImag": "定数の虚部",
+  "catalogParamConstantReal": "定数の実部",
+  "catalogParamControlSeed": "制御用シード",
+  "catalogParamCoupling": "結合",
+  "catalogParamCriticalOrbitMode": "臨界軌道モード",
+  "catalogParamCriticalPerturbation": "臨界点の摂動",
+  "catalogParamCriticalPointIm": "臨界点の虚部",
+  "catalogParamCriticalPointRe": "臨界点の実部",
+  "catalogParamCurvature": "曲率",
+  "catalogParamCurveMode": "曲線モード",
+  "catalogParamCutRadius": "切断半径",
+  "catalogParamDamping": "減衰",
+  "catalogParamDeformMode": "変形モード",
+  "catalogParamDegree": "次数",
+  "catalogParamDensityGain": "密度の増幅率",
+  "catalogParamDepth": "深さ",
+  "catalogParamDiffractionMode": "回折モード",
+  "catalogParamDiffusionU": "U の拡散",
+  "catalogParamDiffusionV": "V の拡散",
+  "catalogParamDigitBase": "記数法の基数",
+  "catalogParamDiscSize": "円盤の大きさ",
+  "catalogParamDiscView": "円盤表示",
+  "catalogParamDiskTilt": "円盤の傾き",
+  "catalogParamDispersion": "分散",
+  "catalogParamDivergenceAngle": "発散角",
+  "catalogParamDomainWarp": "定義域の変形",
+  "catalogParamDrosteScale": "Droste 効果の倍率",
+  "catalogParamDualCoupling": "二重結合",
+  "catalogParamEchoScale": "残響の倍率",
+  "catalogParamEdgeFraction": "辺の比率",
+  "catalogParamEdgeWeight": "辺の重み",
+  "catalogParamEpsilon": "イプシロン",
+  "catalogParamEquipotentialBands": "等ポテンシャル帯",
+  "catalogParamExponentBase": "指数関数の底",
+  "catalogParamExponentN1": "指数 n1",
+  "catalogParamExponentN2": "指数 n2",
+  "catalogParamFamilyMix": "系統の混合比",
+  "catalogParamFeedRate": "供給率",
+  "@catalogParamFeedRate": {
+    "description": "Rate at which the reaction-diffusion system receives fresh reactant."
+  },
+  "catalogParamFiberWinding": "繊維の巻き数",
+  "catalogParamFieldMode": "場のモード",
+  "catalogParamFiligree": "透かし模様",
+  "catalogParamFlowStrength": "流れの強さ",
+  "catalogParamFoldAxis": "折り返し軸",
+  "catalogParamFoldLimit": "折り返しの境界",
+  "@catalogParamFoldLimit": {
+    "description": "Boundary at which the Mandelbox reflection applies."
+  },
+  "catalogParamFoldRotation": "折り返しの回転",
+  "catalogParamFoldScale": "折り返しの倍率",
+  "catalogParamFolding": "折り返し",
+  "catalogParamFoldingVariant": "折り返しの種類",
+  "catalogParamFractalFormula": "フラクタルの式",
+  "catalogParamFriction": "摩擦",
+  "catalogParamGammaWeight": "ガンマの重み",
+  "catalogParamGeneratorCount": "生成元の数",
+  "catalogParamGraphThickness": "グラフの太さ",
+  "catalogParamGratingAperture": "回折格子の開口",
+  "catalogParamGrowthCenter": "成長の中心",
+  "catalogParamGrowthSpeed": "成長速度",
+  "catalogParamGrowthWidth": "成長幅",
+  "catalogParamHamiltonianEnergy": "ハミルトニアンのエネルギー",
+  "catalogParamInnerScale": "内側の倍率",
+  "catalogParamIntegrationStep": "積分の刻み幅",
+  "catalogParamIntermittency": "間欠性",
+  "catalogParamInversionRadius": "反転半径",
+  "catalogParamInvolutionA": "対合 a",
+  "catalogParamIterationScheme": "反復法",
+  "catalogParamJuliaCIm": "Julia の c の虚部",
+  "catalogParamJuliaCImaginary": "Julia の c の虚部",
+  "catalogParamJuliaCRe": "Julia の c の実部",
+  "catalogParamJuliaCReal": "Julia の c の実部",
+  "catalogParamJuliaImag": "Julia の虚部",
+  "catalogParamJuliaMode": "Julia モード",
+  "catalogParamJuliaReal": "Julia の実部",
+  "catalogParamJumpRatio": "跳躍比",
+  "catalogParamJumpiness": "跳ねやすさ",
+  "catalogParamKeepProbability": "保持確率",
+  "@catalogParamKeepProbability": {
+    "description": "Probability of retaining a subcell, from 0 to 1."
+  },
+  "catalogParamKernelRadius": "カーネル半径",
+  "catalogParamKeyframePhase": "キーフレームの位相",
+  "catalogParamKillRate": "除去率",
+  "@catalogParamKillRate": {
+    "description": "Removal rate in the reaction-diffusion system."
+  },
+  "catalogParamKnotTurns": "結び目の巻き数",
+  "catalogParamLacunarity": "空隙の偏り",
+  "@catalogParamLacunarity": {
+    "description": "A measure of the distribution of gaps in a fractal."
+  },
+  "catalogParamLambdaIm": "ラムダの虚部",
+  "catalogParamLambdaRe": "ラムダの実部",
+  "catalogParamLatticeDensity": "格子の密度",
+  "catalogParamLatticeMode": "格子モード",
+  "catalogParamLatticeScale": "格子の倍率",
+  "@catalogParamLatticeScale": {
+    "description": "Scale of a regular mathematical lattice."
+  },
+  "catalogParamLensMass": "レンズの質量",
+  "catalogParamLineThickness": "線の太さ",
+  "catalogParamLineWeight": "線の重み",
+  "catalogParamLoxodromicTwist": "螺旋型変換のねじれ",
+  "catalogParamMapVariant": "写像の種類",
+  "catalogParamMinEscapeIterations": "発散判定までの最小反復回数",
+  "@catalogParamMinEscapeIterations": {
+    "description": "Minimum iteration count before escape can be reported."
+  },
+  "catalogParamMirrorFolds": "鏡映の回数",
+  "catalogParamMobiusP": "Möbius 変換の p",
+  "catalogParamMobiusQ": "Möbius 変換の q",
+  "catalogParamMobiusR": "Möbius 変換の r",
+  "catalogParamMobiusS": "Möbius 変換の s",
+  "catalogParamMode": "モード",
+  "catalogParamModulus": "法",
+  "catalogParamModulusK": "母数 k",
+  "catalogParamMomentumKickL": "運動量への衝撃 L",
+  "catalogParamMortality": "死亡率",
+  "catalogParamMosaicMode": "モザイクモード",
+  "catalogParamMotifIdentityFixed": "モチーフの識別子（固定）",
+  "catalogParamMotionRate": "動きの速さ",
+  "catalogParamMultiplier": "乗数",
+  "catalogParamNesting": "入れ子の深さ",
+  "catalogParamNewtonDamping": "Newton 法の減衰",
+  "catalogParamNodalSharpness": "節の鮮明さ",
+  "catalogParamNomeQ": "楕円ノーム q",
+  "@catalogParamNomeQ": {
+    "description": "Elliptic nome. Leave the mathematical symbol q unchanged."
+  },
+  "catalogParamOffsetImag": "オフセットの虚部",
+  "catalogParamOffsetReal": "オフセットの実部",
+  "catalogParamOrbitDwell": "軌道の滞在時間",
+  "catalogParamOrbitSeedIm": "軌道初期値の虚部",
+  "@catalogParamOrbitSeedIm": {
+    "description": "Imaginary component of the initial orbit value."
+  },
+  "catalogParamOrbitSeedRe": "軌道初期値の実部",
+  "@catalogParamOrbitSeedRe": {
+    "description": "Real component of the initial orbit value."
+  },
+  "catalogParamOrbitalScale": "軌道の倍率",
+  "catalogParamOrder": "次数",
+  "catalogParamOrderNu": "次数（nu）",
+  "catalogParamOuterNoise": "外側のノイズ",
+  "catalogParamPackingScale": "充填の倍率",
+  "catalogParamPaletteShift": "パレットのずれ",
+  "catalogParamPathMode": "経路モード",
+  "catalogParamPatternScale": "模様の倍率",
+  "catalogParamPearlRadius": "真珠の半径",
+  "catalogParamPetalCount": "花びらの数",
+  "catalogParamPhase": "位相",
+  "catalogParamPhoenixCImaginary": "Phoenix の c の虚部",
+  "catalogParamPhoenixCReal": "Phoenix の c の実部",
+  "catalogParamPhoenixDegree": "Phoenix の次数",
+  "catalogParamPhoenixFeedback": "Phoenix のフィードバック",
+  "catalogParamPlaneAngleA": "平面角 A",
+  "catalogParamPlaneAngleB": "平面角 B",
+  "catalogParamPlantDiffusion": "植物の拡散",
+  "catalogParamPoints": "点の数",
+  "catalogParamPolygonSides": "多角形の辺数",
+  "catalogParamPolygonSidesP": "多角形の辺数 p",
+  "catalogParamPolygonSpread": "多角形の広がり",
+  "catalogParamPolygonsPerVertexQ": "頂点ごとの多角形の数 q",
+  "catalogParamPolylogOrder": "多重対数関数の次数",
+  "catalogParamPolynomial": "多項式",
+  "catalogParamPolynomialDegree": "多項式の次数",
+  "catalogParamPolynomialOrder": "多項式の次数",
+  "catalogParamPositionKickK": "位置への衝撃 K",
+  "catalogParamPowerD": "指数（d）",
+  "catalogParamPowerM": "指数 m",
+  "catalogParamPowerN": "指数 n",
+  "catalogParamPredation": "捕食",
+  "catalogParamPredatorDeath": "捕食者の死亡",
+  "catalogParamPredatorDiffusion": "捕食者の拡散",
+  "catalogParamPresetScale": "プリセットの倍率",
+  "catalogParamPreyDiffusion": "被食者の拡散",
+  "catalogParamPreyGrowth": "被食者の成長",
+  "catalogParamPrimeP": "素数 p",
+  "catalogParamQDeformation": "q 変形",
+  "catalogParamQuasiFuchsianBend": "擬 Fuchs 群の曲げ",
+  "catalogParamQuasiperiodicForcing": "準周期的な外力",
+  "catalogParamRadialRepeats": "放射状の反復数",
+  "catalogParamRadialSymmetry": "放射対称性",
+  "catalogParamRadiusRatio": "半径比",
+  "catalogParamRainfall": "降雨量",
+  "catalogParamRandomSeed": "乱数シード",
+  "catalogParamRayDensity": "光線の密度",
+  "catalogParamRaySteps": "光線の最大ステップ数",
+  "@catalogParamRaySteps": {
+    "description": "Maximum number of ray marching steps."
+  },
+  "catalogParamRecursiveDetail": "再帰の細かさ",
+  "catalogParamRefractoryPeriod": "不応期",
+  "@catalogParamRefractoryPeriod": {
+    "description": "Duration of the inactive phase of a cell after excitation."
+  },
+  "catalogParamRelaxation": "緩和係数",
+  "catalogParamResonanceMode": "共鳴モード",
+  "catalogParamRiddleScale": "穴の分布の倍率",
+  "catalogParamRidgeMix": "尾根の混合比",
+  "catalogParamRingCount": "輪の数",
+  "catalogParamRingRadius": "輪の半径",
+  "catalogParamRingsPerRing": "輪ごとの小さな輪の数",
+  "catalogParamRotationPhase": "回転の位相",
+  "catalogParamRotationRate": "回転速度",
+  "catalogParamRotationTurns": "回転（周）",
+  "@catalogParamRotationTurns": {
+    "description": "Rotation measured in complete revolutions, not degrees."
+  },
+  "catalogParamRoughness": "粗さ",
+  "catalogParamRule": "規則",
+  "catalogParamSampleRadius": "サンプリング半径",
+  "catalogParamSamples": "サンプル数",
+  "catalogParamScale": "倍率",
+  "catalogParamSectionRoll": "断面の回転",
+  "catalogParamSeed": "シード",
+  "catalogParamSeedImaginary": "初期値の虚部",
+  "catalogParamSeedReal": "初期値の実部",
+  "catalogParamSeedSize": "種の大きさ",
+  "catalogParamSeeds": "種の数",
+  "catalogParamSeriesTerms": "級数の項数",
+  "catalogParamSeriesWeight": "級数の重み",
+  "catalogParamSettleSteps": "安定化のステップ数",
+  "catalogParamShading": "陰影",
+  "catalogParamShape": "形状",
+  "catalogParamShapeScale": "形状の倍率",
+  "catalogParamSharpness": "鮮明さ",
+  "catalogParamSides": "辺数",
+  "catalogParamSpeedFactor": "速度倍率",
+  "catalogParamSphereRadius": "球の半径",
+  "catalogParamSpin": "自転",
+  "catalogParamSpiralArmsA": "らせんの腕 A",
+  "catalogParamSpiralArmsB": "らせんの腕 B",
+  "catalogParamStarPoints": "星の頂点数",
+  "catalogParamStates": "状態数",
+  "catalogParamStopChance": "停止確率",
+  "catalogParamSturmianSlope": "Sturm 語の傾き",
+  "catalogParamSubstitutionSequence": "置換列",
+  "catalogParamSurvivalMask": "生存マスク",
+  "@catalogParamSurvivalMask": {
+    "description": "Cellular automata bit mask for the neighbour counts that keep a cell alive."
+  },
+  "catalogParamSymmetry": "対称性",
+  "catalogParamSymmetryM": "対称性 m",
+  "catalogParamSymmetryOrder": "対称性の次数",
+  "catalogParamSystemVariant": "系の種類",
+  "catalogParamTermAAmplitude": "項 A の振幅",
+  "catalogParamTermAPower": "項 A の指数",
+  "catalogParamTermDAmplitude": "項 D の振幅",
+  "catalogParamTermDPower": "項 D の指数",
+  "catalogParamTermGAmplitude": "項 G の振幅",
+  "catalogParamTermGPower": "項 G の指数",
+  "catalogParamThetaFamily": "テータ関数の種類",
+  "catalogParamThreshold": "しきい値",
+  "catalogParamThueMorseRows": "Thue-Morse 列の行数",
+  "catalogParamTileMotif": "タイルの模様",
+  "catalogParamTilePhase": "タイルの位相",
+  "catalogParamTileScale": "タイルの倍率",
+  "catalogParamTileShape": "タイルの形",
+  "catalogParamTilesAroundVertex": "頂点を囲むタイル数",
+  "catalogParamTilt": "傾き",
+  "catalogParamTipScale": "先端の倍率",
+  "catalogParamTongueMode": "舌状領域のモード",
+  "catalogParamTraceImag": "トレースの虚部",
+  "catalogParamTraceReal": "トレースの実部",
+  "catalogParamTrackedRoot": "追跡する根",
+  "catalogParamTrapImag": "トラップの虚部",
+  "catalogParamTrapMode": "トラップモード",
+  "catalogParamTrapReal": "トラップの実部",
+  "catalogParamTurnsPerTurn": "1周あたりの巻き数",
+  "catalogParamTwist": "ねじれ",
+  "catalogParamVariant": "種類",
+  "catalogParamVariant0Pascal1Ulam": "種類（0：Pascal、1：Ulam）",
+  "catalogParamVariation": "変形",
+  "catalogParamVertices": "頂点数",
+  "catalogParamViewMode": "表示モード",
+  "catalogParamVolumeSteps": "体積描画のステップ数",
+  "catalogParamWalkerJitter": "歩行粒子の揺らぎ",
+  "catalogParamWarpStrength": "ゆがみの強さ",
+  "catalogParamWaterDiffusion": "水の拡散",
+  "catalogParamWindowAngle": "窓の角度",
+  "catalogParamWireScale": "ワイヤーの倍率",
+  "catalogParamWireWidth": "ワイヤーの幅",
+  "catalogParamYScale": "y 方向の倍率",
+  "catalogPreset3DFractalRelief": "3D フラクタルの浮き彫り",
+  "catalogPresetAngryRelief": "怒りの浮き彫り",
+  "catalogPresetArmada": "大艦隊",
+  "catalogPresetAshFlame": "灰と炎",
+  "catalogPresetAsymmetricN5M2": "非対称（n=5,m=2）",
+  "catalogPresetAuroraBorealis": "北のオーロラ",
+  "catalogPresetAxis": "軸",
+  "catalogPresetBarnsleyJ1Relief": "Barnsley J1 の浮き彫り",
+  "catalogPresetBarnsleyJ2Relief": "Barnsley J2 の浮き彫り",
+  "catalogPresetBarnsleyJ3Relief": "Barnsley J3 の浮き彫り",
+  "catalogPresetBasReliefDawn": "薄浮き彫り：夜明け",
+  "catalogPresetBasReliefDusk": "薄浮き彫り：夕暮れ",
+  "catalogPresetBasReliefForge": "薄浮き彫り：鍛冶場",
+  "catalogPresetBasReliefHull": "薄浮き彫り：船体",
+  "catalogPresetBasReliefIron": "薄浮き彫り：鉄",
+  "catalogPresetBasReliefJade": "薄浮き彫り：翡翠",
+  "catalogPresetBasReliefKnot": "薄浮き彫り：結び目",
+  "catalogPresetBasReliefMoonlit": "薄浮き彫り：月明かり",
+  "catalogPresetBasReliefPlains": "薄浮き彫り：平原",
+  "catalogPresetBasReliefQuad": "薄浮き彫り：四重奏",
+  "catalogPresetBasReliefQuint": "薄浮き彫り：五重奏",
+  "catalogPresetBasReliefSeahorse": "薄浮き彫り：タツノオトシゴ",
+  "catalogPresetBasReliefStampede": "薄浮き彫り：群れの疾走",
+  "catalogPresetBasReliefStorm": "薄浮き彫り：嵐",
+  "catalogPresetBasReliefSunrise": "薄浮き彫り：日の出",
+  "catalogPresetBasReliefTrine": "薄浮き彫り：三重奏",
+  "catalogPresetBicomplexRelief": "双複素数の浮き彫り",
+  "catalogPresetBiomorphRelief": "生物形態の浮き彫り",
+  "catalogPresetBlaschkeRelief": "Blaschke の浮き彫り",
+  "catalogPresetBoundaryGlow": "光る境界",
+  "catalogPresetBoundedSphere": "有界な球",
+  "catalogPresetBranching": "枝分かれ",
+  "catalogPresetBreathingForm": "呼吸する形",
+  "catalogPresetBulbilCluster": "むかごの房",
+  "catalogPresetBulletShotRelief": "弾痕の浮き彫り",
+  "catalogPresetBurningShipD100": "Burning Ship d=10.0",
+  "@catalogPresetBurningShipD100": {
+    "description": "Invariant: Burning Ship d=10.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD110": "Burning Ship d=11.0",
+  "@catalogPresetBurningShipD110": {
+    "description": "Invariant: Burning Ship d=11.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD120": "Burning Ship d=12.0",
+  "@catalogPresetBurningShipD120": {
+    "description": "Invariant: Burning Ship d=12.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD15": "Burning Ship d=1.5",
+  "@catalogPresetBurningShipD15": {
+    "description": "Invariant: Burning Ship d=1.5 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD25": "Burning Ship d=2.5",
+  "@catalogPresetBurningShipD25": {
+    "description": "Invariant: Burning Ship d=2.5 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD30": "Burning Ship d=3.0",
+  "@catalogPresetBurningShipD30": {
+    "description": "Invariant: Burning Ship d=3.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD40": "Burning Ship d=4.0",
+  "@catalogPresetBurningShipD40": {
+    "description": "Invariant: Burning Ship d=4.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD50": "Burning Ship d=5.0",
+  "@catalogPresetBurningShipD50": {
+    "description": "Invariant: Burning Ship d=5.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD60": "Burning Ship d=6.0",
+  "@catalogPresetBurningShipD60": {
+    "description": "Invariant: Burning Ship d=6.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD70": "Burning Ship d=7.0",
+  "@catalogPresetBurningShipD70": {
+    "description": "Invariant: Burning Ship d=7.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD80": "Burning Ship d=8.0",
+  "@catalogPresetBurningShipD80": {
+    "description": "Invariant: Burning Ship d=8.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetBurningShipD90": "Burning Ship d=9.0",
+  "@catalogPresetBurningShipD90": {
+    "description": "Invariant: Burning Ship d=9.0 is the named fractal and the exact preset parameter."
+  },
+  "catalogPresetCactusRelief": "サボテンの浮き彫り",
+  "catalogPresetCantorCircles": "Cantor の円群",
+  "catalogPresetCarRoadRelief": "車道の浮き彫り",
+  "catalogPresetCathedral": "大聖堂",
+  "catalogPresetChebyshevRelief": "Chebyshev の浮き彫り",
+  "catalogPresetClassicBulb": "定番のバルブ",
+  "catalogPresetClassicM3": "標準 m=3",
+  "catalogPresetCleanY20": "澄んだ Y20",
+  "catalogPresetCloseUp": "拡大図",
+  "catalogPresetCollatzRelief": "Collatz の浮き彫り",
+  "catalogPresetCompactWirebox": "小さなワイヤーの箱",
+  "catalogPresetContusedFieldsRelief": "傷ついた野原の浮き彫り",
+  "catalogPresetCoralReef": "サンゴ礁",
+  "catalogPresetCoshRelief": "双曲線余弦の浮き彫り",
+  "catalogPresetCosineRelief": "余弦の浮き彫り",
+  "catalogPresetCosmicRebirth": "宇宙の再生",
+  "catalogPresetCosmicWeb": "宇宙の網",
+  "catalogPresetCowlickRelief": "つむじの浮き彫り",
+  "catalogPresetCrazybrotRelief": "Crazybrot の浮き彫り",
+  "catalogPresetCrossBasins": "十字の吸引域",
+  "catalogPresetCrystal": "結晶",
+  "catalogPresetCrystalCathedral": "水晶の大聖堂",
+  "catalogPresetCrystalPyramid": "水晶のピラミッド",
+  "catalogPresetCubicBasins": "3次の吸引域",
+  "catalogPresetCurvatureBands": "曲率の帯",
+  "catalogPresetCurvatureRelief": "曲率の浮き彫り",
+  "catalogPresetCymbalLace": "シンバルのレース",
+  "catalogPresetDamagedDoubleBrotRelief": "壊れた DoubleBrot の浮き彫り",
+  "catalogPresetDecagonalBoundary": "十角形の境界",
+  "catalogPresetDeepOcean": "深い海",
+  "catalogPresetDeepSeaWreck": "深海の沈没船",
+  "catalogPresetDeepSlice": "深部の断面",
+  "catalogPresetDeepSpiral": "深いらせん",
+  "catalogPresetDeepTrap": "深いトラップ",
+  "catalogPresetDendrite": "樹枝状結晶",
+  "catalogPresetDendriteGrowth": "樹枝状結晶の成長",
+  "catalogPresetDenseStripe": "密な縞模様",
+  "catalogPresetDouadyRabbit": "Douady のウサギ",
+  "catalogPresetDragonGlow": "竜の輝き",
+  "catalogPresetDragonRelief": "竜の浮き彫り",
+  "catalogPresetDragonSBreath": "竜の息吹",
+  "catalogPresetDrillRelief": "ドリルの浮き彫り",
+  "catalogPresetDruidRelief": "ドルイドの浮き彫り",
+  "catalogPresetDuckyRelief": "アヒルの浮き彫り",
+  "catalogPresetEatenRelief": "食い跡の浮き彫り",
+  "catalogPresetElectricStorm": "雷嵐",
+  "catalogPresetElephantValley": "ゾウの谷",
+  "catalogPresetEmberGlow": "残り火の輝き",
+  "catalogPresetEmberKnot": "残り火の結び目",
+  "catalogPresetEmberVault": "残り火の天蓋",
+  "catalogPresetEmbossedJulia": "Julia の浮き彫り",
+  "catalogPresetEmbossedPhoenix": "Phoenix の浮き彫り",
+  "catalogPresetEmission": "放射",
+  "catalogPresetExactOverlap": "完全な重なり",
+  "@catalogPresetExactOverlap": {
+    "description": "Preset where two different compositions of the self-similar maps coincide exactly."
+  },
+  "catalogPresetExponentialRelief": "指数関数の浮き彫り",
+  "catalogPresetFatouRelief": "Fatou の浮き彫り",
+  "catalogPresetFeatherRelief": "羽根の浮き彫り",
+  "catalogPresetFeatheredWings": "羽毛に覆われた翼",
+  "catalogPresetFilamentJuliaRelief": "糸状 Julia の浮き彫り",
+  "catalogPresetFilamentRelief": "繊維の浮き彫り",
+  "catalogPresetFilamentStorm": "糸の嵐",
+  "catalogPresetFineDetail": "微細な模様",
+  "catalogPresetFirePentagon": "炎の五角形",
+  "catalogPresetFirebird": "火の鳥",
+  "catalogPresetFishRelief": "魚の浮き彫り",
+  "catalogPresetFlameRelief": "炎の浮き彫り",
+  "catalogPresetFoldRelief": "折り目の浮き彫り",
+  "catalogPresetFoldedSpace": "折り畳んだ空間",
+  "catalogPresetFullSet": "集合全体",
+  "catalogPresetGhostShip": "幽霊船",
+  "catalogPresetGlynnRelief": "Glynn の浮き彫り",
+  "catalogPresetGoldenBubbles": "黄金の泡",
+  "catalogPresetGoldenOrnaments": "黄金の装飾",
+  "catalogPresetHalfPowerRelief": "半乗の浮き彫り",
+  "catalogPresetHerdRelief": "群れの浮き彫り",
+  "catalogPresetHornRelief": "角の浮き彫り",
+  "catalogPresetHorseshoeKaleidoscope": "馬蹄形の万華鏡",
+  "catalogPresetIceCrystal": "氷の結晶",
+  "catalogPresetIceLantern": "氷の灯籠",
+  "catalogPresetInfernoBox": "業火の箱",
+  "catalogPresetInfernoCore": "業火の核",
+  "catalogPresetInverseMandelbrotRelief": "逆 Mandelbrot の浮き彫り",
+  "catalogPresetJuliaFilaments": "Julia の糸",
+  "catalogPresetLaceRosette": "レースの花飾り",
+  "catalogPresetLambdaRelief": "ラムダの浮き彫り",
+  "catalogPresetLambertWRelief": "Lambert W の浮き彫り",
+  "catalogPresetLatticeCrown": "格子の冠",
+  "catalogPresetLichenPattern": "地衣類の模様",
+  "catalogPresetLightningRelief": "稲妻の浮き彫り",
+  "catalogPresetLightningStrike": "落雷",
+  "catalogPresetLightningTree": "稲妻の木",
+  "catalogPresetMagnetIIRelief": "Magnet II の浮き彫り",
+  "catalogPresetMagnetRelief": "Magnet の浮き彫り",
+  "catalogPresetMandalaFence": "曼荼羅の垣根",
+  "catalogPresetManowarRelief": "Manowar の浮き彫り",
+  "catalogPresetMastRigging": "帆柱と索具",
+  "catalogPresetMembraneGlow": "光る膜",
+  "catalogPresetMidnightPhoenix": "真夜中の Phoenix",
+  "catalogPresetMiniMandelbrot": "小さな Mandelbrot",
+  "catalogPresetMirrorRelief": "鏡の浮き彫り",
+  "catalogPresetNecklaceRelief": "首飾りの浮き彫り",
+  "catalogPresetNecklaceRing": "首飾りの輪",
+  "catalogPresetNeonVoyage": "ネオンの航海",
+  "catalogPresetNovaClassic": "標準の Nova",
+  "catalogPresetNovaSpiral": "Nova のらせん",
+  "catalogPresetOcticBoundary": "8次の境界",
+  "catalogPresetOcticCrown": "8次の冠",
+  "catalogPresetOpeningRosette": "開く花飾り",
+  "catalogPresetOrganicFlow": "有機的な流れ",
+  "catalogPresetOverRelaxed": "過緩和",
+  "catalogPresetPearlNecklace": "真珠の首飾り",
+  "catalogPresetPentagonalBasins": "五角形の吸引域",
+  "catalogPresetPlane2070": "平面 20/70",
+  "catalogPresetPlane35115": "平面 35/115",
+  "catalogPresetPlane7020": "平面 70/20",
+  "catalogPresetPlasmaSheet": "プラズマのシート",
+  "catalogPresetPlateFigure": "板の模様",
+  "catalogPresetPowerSumRelief": "べき和の浮き彫り",
+  "catalogPresetPrairieThunder": "草原の雷鳴",
+  "catalogPresetPrisonRelief": "牢獄の浮き彫り",
+  "catalogPresetQuadSymmetry": "4回対称",
+  "catalogPresetQuadraticBody": "2次の立体",
+  "catalogPresetQuantumJellyfish": "量子クラゲ",
+  "catalogPresetQuarticAttraction": "4次の引力",
+  "catalogPresetQuarticRings": "4次の輪",
+  "catalogPresetQuaternionRelief": "四元数の浮き彫り",
+  "catalogPresetRationalMapRelief": "有理写像の浮き彫り",
+  "catalogPresetRationalRelief": "有理関数の浮き彫り",
+  "catalogPresetRauzyWindow": "Rauzy の窓",
+  "catalogPresetRelaxed": "緩和あり",
+  "catalogPresetRelaxedQuartic": "緩和した4次式",
+  "catalogPresetRelief": "℘ の浮き彫り",
+  "catalogPresetReliefGlow": "浮き彫りの輝き",
+  "catalogPresetRising": "上昇",
+  "catalogPresetRookMod2": "ルーク mod 2",
+  "catalogPresetSapphireQuatrefoil": "サファイアの四つ葉",
+  "catalogPresetSeahorseValley": "タツノオトシゴの谷",
+  "catalogPresetSharkFinRelief": "サメの背びれの浮き彫り",
+  "catalogPresetSiegelDisk": "Siegel 円板",
+  "catalogPresetSimonbrotRelief": "Simonbrot の浮き彫り",
+  "catalogPresetSinZ2Relief": "sin(z²) の浮き彫り",
+  "catalogPresetSineMandelbrotRelief": "正弦 Mandelbrot の浮き彫り",
+  "catalogPresetSineRelief": "正弦の浮き彫り",
+  "catalogPresetSingularityRelief": "特異点の浮き彫り",
+  "catalogPresetSinhRelief": "双曲線正弦の浮き彫り",
+  "catalogPresetSolarFlare": "太陽フレア",
+  "catalogPresetSpaceFractalRelief": "宇宙フラクタルの浮き彫り",
+  "catalogPresetSpiderRelief": "クモの浮き彫り",
+  "catalogPresetSpikyVariant": "とげのある変種",
+  "catalogPresetSpiralArms": "らせんの腕",
+  "catalogPresetSpiralGalaxy": "渦巻銀河",
+  "catalogPresetSpiralWeb": "らせんの網",
+  "catalogPresetSplitComplexRelief": "分解型複素数の浮き彫り",
+  "catalogPresetSquareLattice": "正方格子",
+  "catalogPresetSquaresMod2": "平方数 mod 2",
+  "catalogPresetStoneFold": "石のひだ",
+  "catalogPresetStripeRelief": "縞の浮き彫り",
+  "catalogPresetSwirlTriad": "三つの渦",
+  "catalogPresetSymmetric": "対称",
+  "catalogPresetSymmetricN3M3": "対称（n=3,m=3）",
+  "catalogPresetTIARelief": "TIA の浮き彫り",
+  "catalogPresetTalisRelief": "Talis の浮き彫り",
+  "catalogPresetTangentRelief": "正接の浮き彫り",
+  "catalogPresetTanhRelief": "双曲線正接の浮き彫り",
+  "catalogPresetTessarineRelief": "テサリン数の浮き彫り",
+  "catalogPresetTetrationRelief": "反復累乗の浮き彫り",
+  "catalogPresetTheVessel": "船",
+  "catalogPresetThreeBasins": "三つの吸引域",
+  "catalogPresetThreeRoots": "三つの根",
+  "catalogPresetToroidalFold": "トーラス状の折り返し",
+  "catalogPresetTrefoilBasins": "三つ葉の吸引域",
+  "catalogPresetTripleHorn": "三本の角",
+  "catalogPresetTwinHourglass": "双子の砂時計",
+  "catalogPresetTwoAndHalfRelief": "2.5乗の浮き彫り",
+  "catalogPresetUndefinedRelief": "未定義の浮き彫り",
+  "catalogPresetVaseRelief": "花瓶の浮き彫り",
+  "catalogPresetVeil": "薄絹",
+  "catalogPresetVioletCathedral": "紫の大聖堂",
+  "catalogPresetVioletShell": "紫の貝殻",
+  "catalogPresetVirialRelief": "ビリアルの浮き彫り",
+  "catalogPresetVolcanicAsh": "火山灰",
+  "catalogPresetWeierstrassRelief": "Weierstrass の浮き彫り",
+  "catalogPresetWhiteCore": "白い核",
+  "catalogPresetWovenShell": "編み上げた殻",
+  "catalogPresetZetaRelief": "ゼータ関数の浮き彫り",
+  "catalogPresetZirconZityRelief": "Zircon Zity の浮き彫り",
+  "catalogTitle34LifeB34S34": "3/4 ライフ B34/S34",
+  "@catalogTitle34LifeB34S34": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitle3DApollonianSpherePacking": "Apollonius の球充填（3D）",
+  "catalogTitleAbelianSandpile": "可換砂山モデル",
+  "catalogTitleAirplaneJulia": "飛行機型 Julia",
+  "catalogTitleAizawaAttractor": "Aizawa アトラクター",
+  "catalogTitleAlternatedIteration": "交互反復",
+  "catalogTitleAmazingBox": "驚異の箱",
+  "catalogTitleAmmannBeenkerTiling": "Ammann-Beenker の平面充填",
+  "catalogTitleAnnealB4678S35678": "焼きなまし B4678/S35678",
+  "@catalogTitleAnnealB4678S35678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleAntiBuddhabrot": "反 Buddhabrot",
+  "catalogTitleApollonianGasket": "Apollonius の円充填",
+  "catalogTitleArneodoAttractor": "Arneodo アトラクター",
+  "catalogTitleArnoldSCatMap": "Arnold の猫写像",
+  "catalogTitleArnoldTonguesCircleMap": "Arnold の舌／円写像",
+  "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy フラクタル",
+  "catalogTitleAstralSigilLoom": "星の紋章を織る機",
+  "catalogTitleAstroidFractal": "アステロイド曲線のフラクタル",
+  "catalogTitleBakerWanderingDomainMap": "Baker 写像／遊走領域をもつ写像",
+  "catalogTitleBarnsleyFern": "Barnsley のシダ",
+  "catalogTitleBasilicaJulia": "聖堂型 Julia",
+  "catalogTitleBasinEntropyUncertaintyMap": "吸引域のエントロピー／不確かさの分布",
+  "catalogTitleBedfordMcMullenCarpet": "Bedford-McMullen の絨毯",
+  "catalogTitleBenesiFractal": "Benesi フラクタル",
+  "catalogTitleBesselZeroField": "Bessel 関数の零点分布",
+  "catalogTitleBicomplexMandelbrot": "双複素数 Mandelbrot",
+  "catalogTitleBifurcationDiagramExplorer": "分岐図の探索",
+  "catalogTitleBiomorph": "生物形態",
+  "catalogTitleBlaschkeProduct": "Blaschke 積",
+  "catalogTitleBogdanovMap": "Bogdanov 写像",
+  "catalogTitleBoualiAttractor": "Bouali アトラクター",
+  "catalogTitleBranchSelectedPowerZ05C": "分枝指定のべき関数 z^0.5 + c",
+  "catalogTitleBranchSelectedPowerZ125C": "分枝指定のべき関数 z^1.25 + c",
+  "catalogTitleBranchSelectedPowerZ27C": "分枝指定のべき関数 z^2.7 + c",
+  "catalogTitleBranchSelectedPowerZ35C": "分枝指定のべき関数 z^3.5 + c",
+  "catalogTitleBranchSelectedPowerZ45C": "分枝指定のべき関数 z^4.5 + c",
+  "catalogTitleBranchSelectedPowerZ55C": "分枝指定のべき関数 z^5.5 + c",
+  "catalogTitleBranchSelectedPowerZ65C": "分枝指定のべき関数 z^6.5 + c",
+  "catalogTitleBranchSelectedPowerZ75C": "分枝指定のべき関数 z^7.5 + c",
+  "catalogTitleBranchSelectedPowerZ85C": "分枝指定のべき関数 z^8.5 + c",
+  "catalogTitleBranchingTree3D": "枝分かれする木（3D）",
+  "catalogTitleBrianSBrain": "Brian の脳",
+  "catalogTitleBroccoliJulia": "ブロッコリー型 Julia",
+  "catalogTitleBuddhabrotApprox": "Buddhabrot（近似）",
+  "catalogTitleBuddhabrotFull": "完全版 Buddhabrot",
+  "catalogTitleBuffaloCubic": "3次 Buffalo",
+  "catalogTitleBuffaloCubicJulia": "3次 Buffalo Julia",
+  "catalogTitleBuffaloPower7": "7乗 Buffalo",
+  "catalogTitleBugsB3567S15678": "虫 B3567/S15678",
+  "@catalogTitleBugsB3567S15678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleBulbils": "むかご",
+  "catalogTitleBulletShot": "弾痕",
+  "catalogTitleBurkeShawAttractor": "Burke-Shaw アトラクター",
+  "catalogTitleBurningShip4": "Burning Ship ⁴",
+  "@catalogTitleBurningShip4": {
+    "description": "Invariant: Burning Ship ⁴ contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShip4Julia": "Burning Ship⁴ Julia",
+  "@catalogTitleBurningShip4Julia": {
+    "description": "Invariant: Burning Ship⁴ Julia contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShip5": "Burning Ship ⁵",
+  "@catalogTitleBurningShip5": {
+    "description": "Invariant: Burning Ship ⁵ contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShip5Julia": "Burning Ship⁵ Julia",
+  "@catalogTitleBurningShip5Julia": {
+    "description": "Invariant: Burning Ship⁵ Julia contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShip6": "Burning Ship⁶",
+  "@catalogTitleBurningShip6": {
+    "description": "Invariant: Burning Ship⁶ contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShip6Julia": "Burning Ship⁶ Julia",
+  "@catalogTitleBurningShip6Julia": {
+    "description": "Invariant: Burning Ship⁶ Julia contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipCubicJulia": "3次 Burning Ship Julia",
+  "catalogTitleBurningShipD10": "Burning Ship d=10",
+  "@catalogTitleBurningShipD10": {
+    "description": "Invariant: Burning Ship d=10 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipD11": "Burning Ship d=11",
+  "@catalogTitleBurningShipD11": {
+    "description": "Invariant: Burning Ship d=11 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipD12": "Burning Ship d=12",
+  "@catalogTitleBurningShipD12": {
+    "description": "Invariant: Burning Ship d=12 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipD7": "Burning Ship d=7",
+  "@catalogTitleBurningShipD7": {
+    "description": "Invariant: Burning Ship d=7 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipD8": "Burning Ship d=8",
+  "@catalogTitleBurningShipD8": {
+    "description": "Invariant: Burning Ship d=8 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipD9": "Burning Ship d=9",
+  "@catalogTitleBurningShipD9": {
+    "description": "Invariant: Burning Ship d=9 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipJulia": "Burning Ship Julia",
+  "@catalogTitleBurningShipJulia": {
+    "description": "Invariant: Burning Ship Julia contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipLogPolarTessellation": "Burning Ship の対数極座標による平面充填",
+  "catalogTitleBurningShipPower7": "7乗 Burning Ship",
+  "catalogTitleBurningShipPower7Julia": "7乗 Burning Ship Julia",
+  "catalogTitleBurningShipZ15": "Burning Ship z^1.5",
+  "@catalogTitleBurningShipZ15": {
+    "description": "Invariant: Burning Ship z^1.5 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleBurningShipZ25": "Burning Ship z^2.5",
+  "@catalogTitleBurningShipZ25": {
+    "description": "Invariant: Burning Ship z^2.5 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitleCactusFractal": "サボテンのフラクタル",
+  "catalogTitleCactusJulia": "サボテン型 Julia",
+  "catalogTitleCantorCrossCrystal": "Cantor の十字結晶",
+  "catalogTitleCantorDust": "Cantor の塵",
+  "catalogTitleCantorDust3D": "Cantor の塵（3D）",
+  "catalogTitleCantorSet": "Cantor 集合",
+  "catalogTitleCarRoad": "車道",
+  "catalogTitleCauliflowerBulbJulia": "カリフラワー状のバルブをもつ Julia",
+  "catalogTitleCayleyGraphFractal": "Cayley グラフのフラクタル",
+  "catalogTitleCelticCubic": "3次 Celtic",
+  "catalogTitleCelticCubicJulia": "3次 Celtic Julia",
+  "catalogTitleCelticHeart": "Celtic のハート",
+  "catalogTitleCelticPower7": "7乗 Celtic",
+  "catalogTitleCentrallySymmetricJulia": "中心対称の Julia",
+  "catalogTitleCesaroFractal": "Cesàro フラクタル",
+  "catalogTitleChairTiling": "椅子形の平面充填",
+  "catalogTitleChebyshevFractal": "Chebyshev フラクタル",
+  "catalogTitleChebyshevHalleyParam": "Chebyshev-Halley 法のパラメータ",
+  "catalogTitleChebyshevNodalLantern": "Chebyshev の節線の灯籠",
+  "catalogTitleChenAttractor": "Chen アトラクター",
+  "catalogTitleChenLeeAttractor": "Chen-Lee アトラクター",
+  "catalogTitleChladniNodalField": "Chladni の節線分布",
+  "catalogTitleChromaticArachnidLattice": "色鮮やかなクモの巣格子",
+  "catalogTitleChuaSCircuit": "Chua 回路",
+  "catalogTitleChuaSCircuitDoubleScroll": "Chua 回路の二重らせん",
+  "catalogTitleCircleInversionGasket": "円反転による円充填",
+  "catalogTitleCircleMapLyapunov": "円写像の Lyapunov 指数",
+  "catalogTitleCirclePackingConformalMap": "円充填による等角写像",
+  "catalogTitleCliffordArms": "Clifford の腕",
+  "catalogTitleCliffordAttractor": "Clifford アトラクター",
+  "catalogTitleCliffordButterfly": "Clifford の蝶",
+  "catalogTitleCliffordCoral": "Clifford のサンゴ",
+  "catalogTitleCliffordCrystal": "Clifford の結晶",
+  "catalogTitleCliffordDisk": "Clifford の円板",
+  "catalogTitleCliffordDunes": "Clifford の砂丘",
+  "catalogTitleCliffordFan": "Clifford の扇",
+  "catalogTitleCliffordFlame": "Clifford の炎",
+  "catalogTitleCliffordFlower": "Clifford の花",
+  "catalogTitleCliffordGalaxy": "Clifford の銀河",
+  "catalogTitleCliffordHearts": "Clifford のハート",
+  "catalogTitleCliffordInfinity": "Clifford の無限大",
+  "catalogTitleCliffordKnot": "Clifford の結び目",
+  "catalogTitleCliffordLace": "Clifford のレース",
+  "catalogTitleCliffordMist": "Clifford の霧",
+  "catalogTitleCliffordMoth": "Clifford の蛾",
+  "catalogTitleCliffordNebula": "Clifford の星雲",
+  "catalogTitleCliffordOcean": "Clifford の海",
+  "catalogTitleCliffordRibbon": "Clifford のリボン",
+  "catalogTitleCliffordRose": "Clifford のバラ",
+  "catalogTitleCliffordScroll": "Clifford の巻物",
+  "catalogTitleCliffordShell": "Clifford の貝殻",
+  "catalogTitleCliffordSpirals": "Clifford のらせん",
+  "catalogTitleCliffordStar": "Clifford の星",
+  "catalogTitleCliffordSwirl": "Clifford の渦巻き",
+  "catalogTitleCliffordTendrils": "Clifford の巻きひげ",
+  "catalogTitleCliffordTornado": "Clifford の竜巻",
+  "catalogTitleCliffordTorus": "Clifford トーラス",
+  "catalogTitleCliffordVeil": "Clifford の薄絹",
+  "catalogTitleCliffordVortex": "Clifford の渦",
+  "catalogTitleCliffordWeb": "Clifford の網",
+  "catalogTitleCliffordWhirl": "Clifford の旋回",
+  "catalogTitleCoagulationsB378S": "凝集 B378/S",
+  "@catalogTitleCoagulationsB378S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleCoiledCoil": "二重らせん",
+  "catalogTitleCollatzFractal": "Collatz フラクタル",
+  "catalogTitleComplexHenonJuliaSlice": "複素 Hénon Julia の断面",
+  "catalogTitleContusedFields": "傷ついた野原",
+  "catalogTitleConwaySGameOfLifeB3S23": "Conway のライフゲーム B3/S23",
+  "@catalogTitleConwaySGameOfLifeB3S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleCoralGrowth2D": "サンゴの成長（2D）",
+  "catalogTitleCoralGrowth3D": "サンゴの成長（3D）",
+  "catalogTitleCosecantJulia": "余割 Julia",
+  "catalogTitleCosecantMandelbrot": "余割 Mandelbrot",
+  "catalogTitleCoshJulia": "双曲線余弦 Julia",
+  "catalogTitleCoshMandelbrot": "双曲線余弦 Mandelbrot",
+  "catalogTitleCosineJulia": "余弦 Julia",
+  "catalogTitleCosineMandelbrot": "余弦 Mandelbrot",
+  "catalogTitleCotangentJulia": "余接 Julia",
+  "catalogTitleCotangentMandelbrot": "余接 Mandelbrot",
+  "catalogTitleCoulletAttractor": "Coullet アトラクター",
+  "catalogTitleCoulletSystem": "Coullet 系",
+  "catalogTitleCoupledLogisticMapLattice": "結合ロジスティック写像格子",
+  "catalogTitleCubeFlake": "立方体の雪片",
+  "catalogTitleCubicBurningShip": "3次 Burning Ship",
+  "catalogTitleCubicConnectednessLocus": "3次式の連結性軌跡",
+  "catalogTitleCurvatureChaosGame": "曲率のカオスゲーム",
+  "catalogTitleCyclicCA": "巡回型 CA",
+  "catalogTitleCyclicCAN16": "巡回型 CA（n=16）",
+  "catalogTitleCyclicCAN4": "巡回型 CA（n=4）",
+  "catalogTitleCyclicCellularAutomaton": "巡回型セルオートマトン",
+  "catalogTitleCyclosorusFern": "Cyclosorus 属のシダ",
+  "catalogTitleDLAApproximation": "DLA（近似）",
+  "catalogTitleDadrasAttractor": "Dadras アトラクター",
+  "catalogTitleDamagedDoubleBrot": "壊れた DoubleBrot",
+  "catalogTitleDampedNewton": "減衰 Newton 法",
+  "catalogTitleDayAndNightB3678S34678": "昼と夜 B3678/S34678",
+  "@catalogTitleDayAndNightB3678S34678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDayNight": "昼と夜",
+  "catalogTitleDeJongButterfly": "de Jong の蝶",
+  "catalogTitleDeJongCascade": "de Jong の滝",
+  "catalogTitleDeJongClassic": "標準の de Jong",
+  "catalogTitleDeJongCloud": "de Jong の雲",
+  "catalogTitleDeJongCoral": "de Jong のサンゴ",
+  "catalogTitleDeJongCrescent": "de Jong の三日月",
+  "catalogTitleDeJongDouble": "二重の de Jong",
+  "catalogTitleDeJongEye": "de Jong の目",
+  "catalogTitleDeJongFiligree": "de Jong の透かし模様",
+  "catalogTitleDeJongFlame": "de Jong の炎",
+  "catalogTitleDeJongFlow": "de Jong の流れ",
+  "catalogTitleDeJongHurricane": "de Jong の暴風",
+  "catalogTitleDeJongLeaf": "de Jong の葉",
+  "catalogTitleDeJongMaze": "de Jong の迷路",
+  "catalogTitleDeJongMesh": "de Jong の網目",
+  "catalogTitleDeJongPeacock": "de Jong のクジャク",
+  "catalogTitleDeJongPetals": "de Jong の花びら",
+  "catalogTitleDeJongRibbon": "de Jong のリボン",
+  "catalogTitleDeJongSpirals": "de Jong のらせん",
+  "catalogTitleDeJongStorm": "de Jong の嵐",
+  "catalogTitleDeJongWeb": "de Jong のクモの巣",
+  "catalogTitleDeJongWhirlpool": "de Jong の渦潮",
+  "catalogTitleDeRhamSelfAffineCurveFamily": "de Rham の自己アフィン曲線族",
+  "catalogTitleDedekindEtaFractalField": "Dedekind イータ関数のフラクタル場",
+  "catalogTitleDeltoidFractal": "三尖点曲線のフラクタル",
+  "catalogTitleDendriteJulia": "樹枝状の Julia",
+  "catalogTitleDendriticTreeJulia": "樹形の Julia",
+  "catalogTitleDequanLiAttractor": "Dequan Li アトラクター",
+  "catalogTitleDielectricBreakdown": "絶縁破壊",
+  "catalogTitleDirichletEta": "Dirichlet イータ関数",
+  "catalogTitleDodecahedralKIFS": "十二面体 KIFS",
+  "catalogTitleDomainColoring": "定義域の彩色",
+  "catalogTitleDomainWarpNebula": "空間をゆがめた星雲",
+  "catalogTitleDotLifeB3S023": "点のライフ B3/S023",
+  "@catalogTitleDotLifeB3S023": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDoyleSpiralPacking": "Doyle らせんの円充填",
+  "catalogTitleDragonCurve": "ドラゴン曲線",
+  "catalogTitleDragonJulia": "竜の Julia",
+  "catalogTitleDrighLifeB367S23": "Drigh ライフ B367/S23",
+  "@catalogTitleDrighLifeB367S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDrillFractal": "ドリルのフラクタル",
+  "catalogTitleDrosteSpiral": "Droste のらせん",
+  "catalogTitleDruidFractal": "ドルイドのフラクタル",
+  "catalogTitleDualComplexFractal": "双対複素数のフラクタル",
+  "catalogTitleDualQuaternionJulia": "双対四元数 Julia",
+  "catalogTitleDualSubstitutionTiling": "双対置換による平面充填",
+  "catalogTitleDuckyFractal": "アヒルのフラクタル",
+  "catalogTitleDuffingMap": "Duffing 写像",
+  "catalogTitleDuffingOscillatorForced": "強制 Duffing 振動子",
+  "catalogTitleEaten": "食い跡",
+  "catalogTitleEdenGrowthModel": "Eden 成長モデル",
+  "catalogTitleEightLifeB3S238": "8のライフ B3/S238",
+  "@catalogTitleEightLifeB3S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleEisensteinFractal": "Eisenstein フラクタル",
+  "catalogTitleEisensteinSeriesModularField": "Eisenstein 級数のモジュラー場",
+  "catalogTitleElephantValleyJulia": "ゾウの谷の Julia",
+  "catalogTitleExpAdditiveMandelbrot": "指数関数を加えた Mandelbrot",
+  "catalogTitleExponentialFractal": "指数関数のフラクタル",
+  "catalogTitleExponentialJulia": "指数関数の Julia",
+  "catalogTitleExternalRaysEquipotentialOverlay": "外射線と等ポテンシャル線の重ね合わせ",
+  "catalogTitleF0212StandardMapChirikovLabel": "Chirikov の標準写像",
+  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "軌道トラップ：十字",
+  "catalogTitleFareyDiagram": "Farey 図",
+  "catalogTitleFatouDustJulia": "Fatou の塵の Julia",
+  "catalogTitleFatouExponential": "Fatou の指数関数",
+  "catalogTitleFatouSet": "Fatou 集合",
+  "catalogTitleFeatherFractal": "羽根のフラクタル",
+  "catalogTitleFeatherJulia": "羽根の Julia",
+  "catalogTitleFeigenbaumLogisticMap": "Feigenbaum のロジスティック写像",
+  "catalogTitleFibonacciConeBloom": "Fibonacci の円錐花",
+  "catalogTitleFibonacciSpiralFractal": "Fibonacci らせんのフラクタル",
+  "catalogTitleFibonacciWordFractal": "Fibonacci 語のフラクタル",
+  "catalogTitleFiligreeJulia": "透かし模様の Julia",
+  "catalogTitleFishFractal": "魚のフラクタル",
+  "catalogTitleFixedPointIterationFractal": "不動点反復のフラクタル",
+  "catalogTitleFlockB3S12": "群れ B3/S12",
+  "@catalogTitleFlockB3S12": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleFlowerJulia": "花の Julia",
+  "catalogTitleFlyingBirdJulia": "飛ぶ鳥の Julia",
+  "catalogTitleFordCircles": "Ford の円",
+  "catalogTitleFordCirclesCayleyDisc": "Ford の円（Cayley 円板）",
+  "catalogTitleForestFireCA": "森林火災 CA",
+  "catalogTitleForestFireModel": "森林火災モデル",
+  "catalogTitleFourWingAttractor": "四翼アトラクター",
+  "catalogTitleFourWingChaotic": "四翼のカオス系",
+  "catalogTitleFourfoldMotifMetamorphosis": "四重模様の変容",
+  "catalogTitleFractalAntennaMinkowskiHTree": "フラクタルアンテナ／Minkowski／H 字樹",
+  "catalogTitleFractalCanopy": "フラクタルの樹冠",
+  "catalogTitleFractalDream": "フラクタルの夢",
+  "catalogTitleFractalFlame": "フラクタルの炎",
+  "catalogTitleFractalFlameV0Linear": "フラクタルの炎 V0：線形",
+  "catalogTitleFractalFlameV10Hyperbolic": "フラクタルの炎 V10：双曲型",
+  "catalogTitleFractalFlameV11Diamond": "フラクタルの炎 V11：ひし形",
+  "catalogTitleFractalFlameV12Ex": "フラクタルの炎 V12：Ex",
+  "catalogTitleFractalFlameV13Julia": "フラクタルの炎 V13：Julia",
+  "catalogTitleFractalFlameV14Bent": "フラクタルの炎 V14：折れ曲がり",
+  "catalogTitleFractalFlameV15Waves": "フラクタルの炎 V15：波",
+  "catalogTitleFractalFlameV16Fisheye": "フラクタルの炎 V16：魚眼",
+  "catalogTitleFractalFlameV17Popcorn": "フラクタルの炎 V17：ポップコーン",
+  "catalogTitleFractalFlameV18Exponential": "フラクタルの炎 V18：指数関数",
+  "catalogTitleFractalFlameV19Power": "フラクタルの炎 V19：べき乗",
+  "catalogTitleFractalFlameV1Sinusoidal": "フラクタルの炎 V1：正弦波",
+  "catalogTitleFractalFlameV20Cosine": "フラクタルの炎 V20：余弦",
+  "catalogTitleFractalFlameV21Rings": "フラクタルの炎 V21：輪",
+  "catalogTitleFractalFlameV22Fan": "フラクタルの炎 V22：扇",
+  "catalogTitleFractalFlameV23Blob": "フラクタルの炎 V23：塊",
+  "catalogTitleFractalFlameV24PDJ": "フラクタルの炎 V24：PDJ",
+  "catalogTitleFractalFlameV25Fan2": "フラクタルの炎 V25：扇 2",
+  "catalogTitleFractalFlameV26Rings2": "フラクタルの炎 V26：輪 2",
+  "catalogTitleFractalFlameV27Eyefish": "フラクタルの炎 V27：逆魚眼",
+  "catalogTitleFractalFlameV28Bubble": "フラクタルの炎 V28：泡",
+  "catalogTitleFractalFlameV29Cylinder": "フラクタルの炎 V29：円柱",
+  "catalogTitleFractalFlameV2Spherical": "フラクタルの炎 V2：球状",
+  "catalogTitleFractalFlameV30Perspective": "フラクタルの炎 V30：遠近法",
+  "catalogTitleFractalFlameV31Noise": "フラクタルの炎 V31：ノイズ",
+  "catalogTitleFractalFlameV32JuliaN": "フラクタルの炎 V32：JuliaN",
+  "catalogTitleFractalFlameV33JuliaScope": "フラクタルの炎 V33：JuliaScope",
+  "catalogTitleFractalFlameV34Blur": "フラクタルの炎 V34：ぼかし",
+  "catalogTitleFractalFlameV35GaussianBlur": "フラクタルの炎 V35：ガウスぼかし",
+  "catalogTitleFractalFlameV36RadialBlur": "フラクタルの炎 V36：放射状ぼかし",
+  "catalogTitleFractalFlameV37Pie": "フラクタルの炎 V37：扇形",
+  "catalogTitleFractalFlameV38Ngon": "フラクタルの炎 V38：多角形",
+  "catalogTitleFractalFlameV39Curl": "フラクタルの炎 V39：巻き込み",
+  "catalogTitleFractalFlameV3Swirl": "フラクタルの炎 V3：渦巻き",
+  "catalogTitleFractalFlameV40Rectangles": "フラクタルの炎 V40：長方形",
+  "catalogTitleFractalFlameV4Horseshoe": "フラクタルの炎 V4：馬蹄形",
+  "catalogTitleFractalFlameV5Polar": "フラクタルの炎 V5：極座標",
+  "catalogTitleFractalFlameV6Handkerchief": "フラクタルの炎 V6：ハンカチ",
+  "catalogTitleFractalFlameV7Heart": "フラクタルの炎 V7：ハート",
+  "catalogTitleFractalFlameV8Disc": "フラクタルの炎 V8：円板",
+  "catalogTitleFractalFlameV9Spiral": "フラクタルの炎 V9：らせん",
+  "catalogTitleFractalInterpolationCurves": "フラクタル補間曲線",
+  "catalogTitleFractalInterpolationRelief": "フラクタル補間の浮き彫り",
+  "catalogTitleFractalSpirograph": "フラクタルの描く幾何模様",
+  "catalogTitleFractalTalbotCarpet": "フラクタルの Talbot 絨毯",
+  "catalogTitleFractalTerrainNoise": "フラクタル地形ノイズ",
+  "catalogTitleFractionalComplexCosineMap": "分数次の複素余弦写像",
+  "catalogTitleFredkinSReplicatorB1357S02468": "Fredkin の複製子 B1357/S02468",
+  "@catalogTitleFredkinSReplicatorB1357S02468": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleFuchsianQuasiFuchsianLimitSet": "Fuchs 群／擬 Fuchs 群の極限集合",
+  "catalogTitleGalaxyJulia": "銀河の Julia",
+  "catalogTitleGammaFractal": "ガンマ関数のフラクタル",
+  "catalogTitleGaussMap": "Gauss 写像",
+  "catalogTitleGaussianPrimeLattice": "Gauss 素数格子",
+  "catalogTitleGeneralizedMcMullen": "一般化 McMullen 写像",
+  "catalogTitleGenesioTesiAttractor": "Genesio-Tesi アトラクター",
+  "catalogTitleGerhardtSchusterTysonCA": "Gerhardt-Schuster-Tyson の CA",
+  "catalogTitleGingerbreadmanMap": "ジンジャーブレッドマン写像",
+  "catalogTitleGloboToroidAttractor": "Globo-Toroid アトラクター",
+  "catalogTitleGlynnFractal": "Glynn フラクタル",
+  "catalogTitleGnarlB1S1": "こぶ B1/S1",
+  "@catalogTitleGnarlB1S1": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleGoldenDragon": "黄金の竜",
+  "catalogTitleGosperCurve": "Gosper 曲線",
+  "catalogTitleGossamerJulia": "薄絹の Julia",
+  "catalogTitleGrainyJulia": "粒状の Julia",
+  "catalogTitleGrayScottRd": "Gray Scott 反応拡散系",
+  "catalogTitleGreekCrossFractal": "ギリシャ十字のフラクタル",
+  "catalogTitleGreenbergHastingsCA": "Greenberg-Hastings の CA",
+  "catalogTitleGumowskiMiraButterfly": "Gumowski-Mira の蝶",
+  "catalogTitleGumowskiMiraCoralReef": "Gumowski-Mira のサンゴ礁",
+  "catalogTitleGumowskiMiraCrown": "Gumowski-Mira の冠",
+  "catalogTitleGumowskiMiraFlowers": "Gumowski-Mira の花",
+  "catalogTitleGumowskiMiraGalaxy": "Gumowski-Mira の銀河",
+  "catalogTitleGumowskiMiraJellyfish": "Gumowski-Mira のクラゲ",
+  "catalogTitleGumowskiMiraLace": "Gumowski-Mira のレース",
+  "catalogTitleGumowskiMiraLamp": "Gumowski-Mira のランプ",
+  "catalogTitleGumowskiMiraMap": "Gumowski-Mira 写像",
+  "catalogTitleGumowskiMiraOctopus": "Gumowski-Mira のタコ",
+  "catalogTitleGumowskiMiraPeacock": "Gumowski-Mira のクジャク",
+  "catalogTitleGumowskiMiraPropeller": "Gumowski-Mira のプロペラ",
+  "catalogTitleGumowskiMiraSeaUrchin": "Gumowski-Mira のウニ",
+  "catalogTitleGumowskiMiraShell": "Gumowski-Mira の貝殻",
+  "catalogTitleGumowskiMiraSkulls": "Gumowski-Mira の頭蓋骨",
+  "catalogTitleGumowskiMiraSpirals": "Gumowski-Mira のらせん",
+  "catalogTitleGumowskiMiraStorm": "Gumowski-Mira の嵐",
+  "catalogTitleGyroidEchoReliquary": "ジャイロイドの残響を納めた聖箱",
+  "catalogTitleHTree": "H 字樹",
+  "catalogTitleHadleyCirculation": "Hadley 循環",
+  "catalogTitleHalfMix23": "等量混合 2+3",
+  "catalogTitleHalleySFractal": "Halley のフラクタル",
+  "catalogTitleHalvorsenAttractor": "Halvorsen アトラクター",
+  "catalogTitleHeartFractal": "ハートのフラクタル",
+  "catalogTitleHeartJulia": "ハートの Julia",
+  "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles 系の脱出域",
+  "catalogTitleHenonMap": "Hénon 写像",
+  "catalogTitleHermanRingToralBandFatou": "Herman 環／トーラス帯状の Fatou 領域",
+  "catalogTitleHermiteFractal": "Hermite フラクタル",
+  "catalogTitleHexaflake": "六角形の雪片",
+  "catalogTitleHiddenHyperchaoticAttractor": "隠れた超カオスアトラクター",
+  "catalogTitleHigherOrderRootBasinFamily": "高次求根法の吸引域族",
+  "catalogTitleHilbertCurve": "Hilbert 曲線",
+  "catalogTitleHitomezashiStitching": "一目刺し",
+  "catalogTitleHodgepodgeMachine": "ごちゃ混ぜマシン",
+  "catalogTitleHodgepodgeMachineSpiral": "ごちゃ混ぜマシン（らせん）",
+  "catalogTitleHofstadterButterfly": "Hofstadter の蝶",
+  "catalogTitleHoneyLifeB38S238": "蜂蜜ライフ B38/S238",
+  "@catalogTitleHoneyLifeB38S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleHopalongAttractor": "Hopalong アトラクター",
+  "catalogTitleHouseholderFractal": "Householder フラクタル",
+  "catalogTitleHydrogenOrbital": "水素原子の軌道",
+  "catalogTitleHyperbolicChaosGame": "双曲カオスゲーム",
+  "catalogTitleHyperbolicCosineMandelbrot": "双曲線余弦の Mandelbrot",
+  "catalogTitleHyperbolicJulia": "双曲型 Julia",
+  "catalogTitleHyperbolicSineMandelbrot": "双曲線正弦の Mandelbrot",
+  "catalogTitleHyperbolicTangentMandelbrot": "双曲線正接の Mandelbrot",
+  "catalogTitleHyperbolicTiling": "双曲平面の充填",
+  "catalogTitleHypercomplexNewtonQuaternionZ31": "超複素数 Newton 法（四元数 z³ - 1）",
+  "catalogTitleIceballsB25678S5678": "氷の玉 B25678/S5678",
+  "@catalogTitleIceballsB25678S5678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleIcosahedralKIFS": "二十面体 KIFS",
+  "catalogTitleIcosidodecahedralKIFS": "二十・十二面体 KIFS",
+  "catalogTitleIkedaMap": "Ikeda 写像",
+  "catalogTitleImplicitAffineFractalSurface": "陰関数で表したアフィンフラクタル曲面",
+  "catalogTitleInfinityJulia": "無限大の Julia",
+  "catalogTitleInverseLifeB0123478S34678": "逆ライフ B0123478/S34678",
+  "@catalogTitleInverseLifeB0123478S34678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleInverseMandelbrot": "逆 Mandelbrot",
+  "catalogTitleInverseQuadratic": "逆2次写像",
+  "catalogTitleInversionFoldLattice": "反転折り返し格子",
+  "catalogTitleInversiveLimitSet3D": "反転による極限集合（3D）",
+  "catalogTitleInvertedMengerSponge": "反転した Menger スポンジ",
+  "catalogTitleJacobiSn": "Jacobi の Sn 関数",
+  "catalogTitleJacobiThetaFunctionField": "Jacobi テータ関数の場",
+  "catalogTitleJerusalemCube2DCrossSection": "エルサレム立方体（2D 断面）",
+  "catalogTitleJerusalemCube3D": "エルサレム立方体（3D）",
+  "catalogTitleJuliaDEGlow": "Julia の DE 発光",
+  "catalogTitleJuliaLogPolarTessellation": "Julia の対数極座標による平面充填",
+  "catalogTitleJumpingJackJulia": "跳ねる人形の Julia",
+  "catalogTitleKIFSMengerSponge": "KIFS の Menger スポンジ",
+  "catalogTitleKIFSSierpinskiTetrahedron": "KIFS の Sierpiński 四面体",
+  "catalogTitleKIFSSnowflake3D": "KIFS の雪片（3D）",
+  "catalogTitleKaleidoscopeBasic": "万華鏡：基本",
+  "catalogTitleKaleidoscopeCrystal": "万華鏡：結晶",
+  "catalogTitleKaleidoscopeFlower": "万華鏡：花",
+  "catalogTitleKaleidoscopeFractal": "万華鏡のフラクタル",
+  "catalogTitleKaleidoscopeGeometric": "万華鏡：幾何模様",
+  "catalogTitleKaleidoscopeJewel": "万華鏡：宝石",
+  "catalogTitleKaleidoscopeJulia": "万華鏡：Julia",
+  "catalogTitleKaleidoscopeMandala": "万華鏡：曼荼羅",
+  "catalogTitleKaleidoscopeNebula": "万華鏡：星雲",
+  "catalogTitleKaleidoscopeRays": "万華鏡：光線",
+  "catalogTitleKaleidoscopeRing": "万華鏡：輪",
+  "catalogTitleKaleidoscopeRosette": "万華鏡：花飾り",
+  "catalogTitleKaleidoscopeSnowflake": "万華鏡：雪の結晶",
+  "catalogTitleKaleidoscopeSpiral": "万華鏡：らせん",
+  "catalogTitleKaleidoscopeStar": "万華鏡：星",
+  "catalogTitleKaleidoscopeWave": "万華鏡：波",
+  "catalogTitleKaliMandala": "Kali の曼荼羅",
+  "catalogTitleKickedHarperResonanceWeb": "キックを受ける Harper 系の共鳴網",
+  "catalogTitleKickedRotator": "蹴られた回転子",
+  "catalogTitleKlausmeierVegetation": "Klausmeier の植生モデル",
+  "catalogTitleKleinJInvariantModularField": "Klein の j 不変量のモジュラー場",
+  "catalogTitleKleinianLimitSet": "Klein 群の極限集合",
+  "catalogTitleKleinianSchottkyNecklace": "Klein 群／Schottky 群の首飾り",
+  "catalogTitleKochAntiSnowflake": "Koch の逆雪片",
+  "catalogTitleKochSnowflake": "Koch 雪片",
+  "catalogTitleLSystemPlantsTrees": "L 系の植物と樹木",
+  "catalogTitleLaceworkJulia": "レース編みの Julia",
+  "catalogTitleLacunaryNaturalBoundary": "間隙級数の自然境界",
+  "catalogTitleLaguerreFractal": "Laguerre フラクタル",
+  "catalogTitleLambdaFractal": "ラムダのフラクタル",
+  "catalogTitleLambdaWFractal": "ラムダ W のフラクタル",
+  "catalogTitleLandRushB35S234578": "土地争奪 B35/S234578",
+  "@catalogTitleLandRushB35S234578": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLangtonSAnt": "Langton のアリ",
+  "catalogTitleLattesMapJuliaSet": "Lattès 写像の Julia 集合",
+  "catalogTitleLegendreFractal": "Legendre フラクタル",
+  "catalogTitleLevyCCurve": "Lévy の C 曲線",
+  "catalogTitleLevyFlightBrownianPaths": "Lévy 飛行／ブラウン運動の軌跡",
+  "catalogTitleLevyTapestry": "Lévy のつづれ織り",
+  "catalogTitleLichtenbergGrowth": "Lichtenberg 図形の成長",
+  "catalogTitleLifeLikeB0123S": "ライフゲーム型 B0123/S",
+  "@catalogTitleLifeLikeB0123S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB012S": "ライフゲーム型 B012/S",
+  "@catalogTitleLifeLikeB012S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB013S": "ライフゲーム型 B013/S",
+  "@catalogTitleLifeLikeB013S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB01S": "ライフゲーム型 B01/S",
+  "@catalogTitleLifeLikeB01S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB023S": "ライフゲーム型 B023/S",
+  "@catalogTitleLifeLikeB023S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB02S": "ライフゲーム型 B02/S",
+  "@catalogTitleLifeLikeB02S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB03S": "ライフゲーム型 B03/S",
+  "@catalogTitleLifeLikeB03S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB04S": "ライフゲーム型 B04/S",
+  "@catalogTitleLifeLikeB04S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB0S": "ライフゲーム型 B0/S",
+  "@catalogTitleLifeLikeB0S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB123S": "ライフゲーム型 B123/S",
+  "@catalogTitleLifeLikeB123S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB12S": "ライフゲーム型 B12/S",
+  "@catalogTitleLifeLikeB12S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB13S": "ライフゲーム型 B13/S",
+  "@catalogTitleLifeLikeB13S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB1S": "ライフゲーム型 B1/S",
+  "@catalogTitleLifeLikeB1S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB23S": "ライフゲーム型 B23/S",
+  "@catalogTitleLifeLikeB23S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB2S": "ライフゲーム型 B2/S",
+  "@catalogTitleLifeLikeB2S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB3S": "ライフゲーム型 B3/S",
+  "@catalogTitleLifeLikeB3S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB4S": "ライフゲーム型 B4/S",
+  "@catalogTitleLifeLikeB4S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeBS": "ライフゲーム型 B/S",
+  "@catalogTitleLifeLikeBS": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeWithoutDeathB3S012345678": "死のないライフ B3/S012345678",
+  "@catalogTitleLifeWithoutDeathB3S012345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLightningJulia": "稲妻の Julia",
+  "catalogTitleLiuChaoticSystem": "Liu のカオス系",
+  "catalogTitleLiuChenAttractor": "Liu-Chen アトラクター",
+  "catalogTitleLiveFreeOrDieB2S0": "自由か死か B2/S0",
+  "@catalogTitleLiveFreeOrDieB2S0": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLogSpiralFractal": "対数らせんのフラクタル",
+  "catalogTitleLogisticLyapunov": "ロジスティック写像の Lyapunov 指数",
+  "catalogTitleLongLifeB345S5": "長寿 B345/S5",
+  "@catalogTitleLongLifeB345S5": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLorenzAttractor2D": "Lorenz アトラクター（2D）",
+  "catalogTitleLorenzSystem": "Lorenz 系",
+  "catalogTitleLoziClassic": "標準の Lozi",
+  "catalogTitleLoziCompact": "小さな Lozi",
+  "catalogTitleLoziEdge": "Lozi の縁",
+  "catalogTitleLoziMap": "Lozi 写像",
+  "catalogTitleLoziSaddle": "Lozi の鞍点",
+  "catalogTitleLoziStrange": "奇妙な Lozi",
+  "catalogTitleLoziWide": "幅広の Lozi",
+  "catalogTitleLuChenAttractor": "Lu-Chen アトラクター",
+  "catalogTitleLuSystem": "Lü 系",
+  "catalogTitleLuminousFoldLattice": "光る折り返し格子",
+  "catalogTitleLyapunovFractal": "Lyapunov フラクタル",
+  "catalogTitleMagnetFractalTypeI": "Magnet フラクタル（I 型）",
+  "catalogTitleMagnetFractalTypeII": "Magnet フラクタル（II 型）",
+  "catalogTitleMagnetFractalTypeIII": "Magnet フラクタル（III 型）",
+  "catalogTitleMagnetTypeI": "Magnet I 型",
+  "catalogTitleMagneticPendulum": "磁気振り子",
+  "catalogTitleManAirFire": "人・空気・火",
+  "catalogTitleMandelJuliaDual": "Mandel と Julia の双対",
+  "catalogTitleMandelStepEscape": "Mandel の段階的な発散",
+  "catalogTitleMandelbarCubicTricorn3": "3次 Mandelbar（Tricorn ³）",
+  "catalogTitleMandelboxShapeInversion": "Mandelbox の形状反転",
+  "catalogTitleMandelbrotCurvatureAvg": "Mandelbrot の平均曲率",
+  "catalogTitleMandelbrotDEGlow": "Mandelbrot の DE 発光",
+  "catalogTitleMandelbrotHardgrad": "Mandelbrot の急勾配",
+  "catalogTitleMandelbrotLogPolarTessellation": "Mandelbrot の対数極座標による平面充填",
+  "catalogTitleMandelbrotMix152": "Mandelbrot 混合 1.5+2",
+  "catalogTitleMandelbrotMix22": "Mandelbrot 混合 2-2",
+  "catalogTitleMandelbrotMix225": "Mandelbrot 混合 2+2.5",
+  "catalogTitleMandelbrotMix23": "Mandelbrot 混合 2+3",
+  "catalogTitleMandelbrotMix24": "Mandelbrot 混合 2+4",
+  "catalogTitleMandelbrotMix3234": "Mandelbrot 3種混合 2+3+4",
+  "catalogTitleMandelbrotMix3246": "Mandelbrot 3種混合 2+4+6",
+  "catalogTitleMandelbrotMix3357": "Mandelbrot 3種混合 3+5+7",
+  "catalogTitleMandelbrotMix34": "Mandelbrot 混合 3+4",
+  "catalogTitleMandelbrotMix3Balanced": "Mandelbrot 3種混合：均等",
+  "catalogTitleMandelbrotMix3Fractional": "Mandelbrot 3種混合：分数乗",
+  "catalogTitleMandelbrotMix3InverseTail": "Mandelbrot 3種混合：末項が逆数",
+  "catalogTitleMandelbrotMixJulia23": "Mandelbrot 混合 Julia 2+3",
+  "catalogTitleMandelbrotMixJuliaDendrite": "Mandelbrot 混合の樹枝状 Julia",
+  "catalogTitleMandelbrotOrbitTrap": "Mandelbrot の軌道トラップ",
+  "catalogTitleMandelbrotPercolationCarpet": "Mandelbrot の浸透モデルの絨毯",
+  "catalogTitleMandelbrotSimple": "基本の Mandelbrot",
+  "catalogTitleMandelbrotStripeAverage": "Mandelbrot の縞の平均",
+  "catalogTitleMandelbrotTex": "Mandelbrot の質感",
+  "catalogTitleMandelpinskiNecklaces": "Mandelpinski の首飾り",
+  "catalogTitleManowarFractal": "Manowar フラクタル",
+  "catalogTitleMartinHopalongClassic": "Martin Hopalong（標準）",
+  "catalogTitleMartinHopalongCloud": "Martin Hopalong の雲",
+  "catalogTitleMartinHopalongCrystal": "Martin Hopalong の結晶",
+  "catalogTitleMartinHopalongDiamond": "Martin Hopalong のひし形",
+  "catalogTitleMartinHopalongGalaxy": "Martin Hopalong の銀河",
+  "catalogTitleMartinHopalongMosaic": "Martin Hopalong のモザイク",
+  "catalogTitleMartinHopalongRosette": "Martin Hopalong の花飾り",
+  "catalogTitleMartinHopalongSpider": "Martin Hopalong のクモ",
+  "catalogTitleMartinHopalongSpiral": "Martin Hopalong のらせん",
+  "catalogTitleMartinHopalongStorm": "Martin Hopalong の嵐",
+  "catalogTitleMartinHopalongTight": "密な Martin Hopalong",
+  "catalogTitleMartinHopalongVortex": "Martin Hopalong の渦",
+  "catalogTitleMartinHopalongWide": "幅広の Martin Hopalong",
+  "catalogTitleMatrixLogisticSpectrum": "行列ロジスティック写像のスペクトル",
+  "catalogTitleMazeB3S12345": "迷路 B3/S12345",
+  "@catalogTitleMazeB3S12345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMazeCA": "迷路 CA",
+  "catalogTitleMazeJulia": "迷路の Julia",
+  "catalogTitleMazeWithMiceB37S12345": "ネズミのいる迷路 B37/S12345",
+  "@catalogTitleMazeWithMiceB37S12345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMcMullenMap": "McMullen 写像",
+  "catalogTitleMcWorterSPentigree": "McWorter の五角模様",
+  "catalogTitleMedusaJulia": "クラゲの Julia",
+  "catalogTitleMengerCross3D": "Menger の十字（3D）",
+  "catalogTitleMengerGeode": "Menger の晶洞",
+  "catalogTitleMengerSponge2DCrossSection": "Menger スポンジ（2D 断面）",
+  "catalogTitleMengerSponge3DSlice": "Menger スポンジ（3D スライス）",
+  "catalogTitleMeromorphicSineJuliaZsinZ": "有理型正弦 Julia（z·sin z）",
+  "catalogTitleMimuraMurrayPredatorPrey": "Mimura-Murray 捕食者・被食者系",
+  "catalogTitleMinkowskiQuestionMarkSternBrocot": "Minkowski の疑問符関数／Stern-Brocot 木",
+  "catalogTitleMixDegenerateMandelbrot": "退化した混合（Mandelbrot）",
+  "catalogTitleMobiusEchoNest": "Möbius の残響の入れ子",
+  "catalogTitleMobiusRotationAngle07": "Möbius 回転角 0.7",
+  "catalogTitleMobiusTransformationJulia": "Möbius 変換の Julia",
+  "catalogTitleModularTimesTable": "剰余の掛け算表",
+  "catalogTitleMondrianSubdivision": "Mondrian 分割",
+  "catalogTitleMooreCurve": "Moore 曲線",
+  "catalogTitleMooreSpiegelAttractor": "Moore-Spiegel アトラクター",
+  "catalogTitleMoselySnowflake": "Mosely 雪片",
+  "catalogTitleMoselySnowflakeHeavier": "Mosely 雪片（高負荷）",
+  "catalogTitleMoveB368S245": "移動 B368/S245",
+  "@catalogTitleMoveB368S245": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMultifractalPlasmaCascade": "マルチフラクタルのプラズマ連鎖",
+  "catalogTitleMultiminSlice00": "Multimin 断面 0/0",
+  "catalogTitleMultiminSlice3060": "Multimin 断面 30/60",
+  "catalogTitleMultiminSlice4545": "Multimin 断面 45/45",
+  "catalogTitleMultiminSlice9045": "Multimin 断面 90/45",
+  "catalogTitleMultirotCubicCut": "Multirot の立方体切断",
+  "catalogTitleMultirotSixPlaneCut": "Multirot の6平面切断",
+  "catalogTitleNearBoundaryJulia": "境界付近の Julia",
+  "catalogTitleNearElephantJulia": "ゾウ付近の Julia",
+  "catalogTitleNebulabrotApprox": "Nebulabrot（近似）",
+  "catalogTitleNewtonCosineEscape": "Newton 法の余弦による発散",
+  "catalogTitleNewtonFlowStreamlines": "Newton 流の流線",
+  "catalogTitleNewtonFractalZ31": "Newton フラクタル（z³ - 1）",
+  "catalogTitleNewtonFractalZ41": "Newton フラクタル（z⁴ - 1）",
+  "catalogTitleNewtonLeipnikAttractor": "Newton-Leipnik アトラクター",
+  "catalogTitleNewtonParameterPlane": "Newton 法のパラメータ平面",
+  "catalogTitleNorthernLightJulia": "オーロラの Julia",
+  "catalogTitleNoseHooverAttractor": "Nosé-Hoover アトラクター",
+  "catalogTitleNovaCubic": "3次 Nova",
+  "catalogTitleNovaCubicJulia": "3次 Nova Julia",
+  "catalogTitleNovaDegree5": "5次 Nova",
+  "catalogTitleNovaDegree5Julia": "5次 Nova Julia",
+  "catalogTitleOctahedralCrystalBloom": "八面体結晶の花",
+  "catalogTitleOctahedronFlake": "八面体の雪片",
+  "catalogTitleOrbitTrap3CuspHypocycloid": "軌道トラップ：3尖点の内サイクロイド",
+  "catalogTitleOrbitTrap5PointStar": "軌道トラップ：5つの頂点をもつ星",
+  "catalogTitleOrbitTrapAstroid": "軌道トラップ：アステロイド曲線",
+  "catalogTitleOrbitTrapCardioid": "軌道トラップ：心臓形",
+  "catalogTitleOrbitTrapCirclePickoverStalks": "軌道トラップ：Pickover の茎と円",
+  "catalogTitleOrbitTrapCompositeMultiShape": "軌道トラップ：複数図形の合成",
+  "catalogTitleOrbitTrapConcentricRings": "軌道トラップ：同心円",
+  "catalogTitleOrbitTrapCross": "軌道トラップ：十字型",
+  "catalogTitleOrbitTrapEpicycloid": "軌道トラップ：外サイクロイド",
+  "catalogTitleOrbitTrapFieldLines": "軌道トラップ：力線",
+  "catalogTitleOrbitTrapHeartCurve": "軌道トラップ：ハート曲線",
+  "catalogTitleOrbitTrapHexagonalLattice": "軌道トラップ：六角格子",
+  "catalogTitleOrbitTrapImaginaryAxisLine": "軌道トラップ：虚軸",
+  "catalogTitleOrbitTrapLemniscate": "軌道トラップ：レムニスケート",
+  "catalogTitleOrbitTrapLimacon": "軌道トラップ：パスカルの蝸牛線",
+  "catalogTitleOrbitTrapPoint": "軌道トラップ：点",
+  "catalogTitleOrbitTrapPointCustom": "軌道トラップ：指定した点",
+  "catalogTitleOrbitTrapPointOrigin": "軌道トラップ：原点",
+  "catalogTitleOrbitTrapRealAxisLine": "軌道トラップ：実軸",
+  "catalogTitleOrbitTrapRing": "軌道トラップ：輪",
+  "catalogTitleOrbitTrapRoseCurve": "軌道トラップ：バラ曲線",
+  "catalogTitleOrbitTrapSpiral": "軌道トラップ：らせん",
+  "catalogTitleOrbitTrapSquare": "軌道トラップ：正方形",
+  "catalogTitleOrbitTrapSquareLattice": "軌道トラップ：正方格子",
+  "catalogTitleOrbitTrapTextA": "軌道トラップ：文字 A",
+  "catalogTitleOrbitTrapTextM": "軌道トラップ：文字 M",
+  "catalogTitleOstrowskiSquaredOrder16": "Ostrowski 法の二乗（16次）",
+  "catalogTitlePAdicMandelbrotAnnuli": "p 進 Mandelbrot の円環",
+  "catalogTitlePaperfoldingCurveAtlas": "紙折り曲線図集",
+  "catalogTitlePappusChain": "Pappus の円鎖",
+  "catalogTitleParabolicPetalLeauFatouJulia": "放物型の花弁（Leau-Fatou）の Julia",
+  "catalogTitlePascalUlamNumberFractals": "Pascal／Ulam の数のフラクタル",
+  "catalogTitlePeanoCurve": "Peano 曲線",
+  "catalogTitlePedestrianLifeB38S23": "歩行者ライフ B38/S23",
+  "@catalogTitlePedestrianLifeB38S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePenroseTilingP3": "Penrose の平面充填（P3）",
+  "catalogTitlePentaflake": "五角形の雪片",
+  "catalogTitlePercolationCluster": "浸透クラスター",
+  "catalogTitlePeriod3Julia": "周期3の Julia",
+  "catalogTitlePeriod4Julia": "周期4の Julia",
+  "catalogTitlePeriod5Julia": "周期5の Julia",
+  "catalogTitlePeriod6Julia": "周期6の Julia",
+  "catalogTitlePeriod7Julia": "周期7の Julia",
+  "catalogTitlePeriod8Julia": "周期8の Julia",
+  "catalogTitlePeriod9Julia": "周期9の Julia",
+  "catalogTitlePerpBSCubicJulia": "垂直型3次 BS Julia",
+  "catalogTitlePerpendicularBS4": "垂直型 BS⁴",
+  "catalogTitlePerpendicularBS5": "垂直型 BS⁵",
+  "catalogTitlePerpendicularBSCubic": "垂直型3次 BS",
+  "catalogTitlePerpendicularBSJulia": "垂直型 BS Julia",
+  "catalogTitlePerpendicularBuffalo": "垂直型 Buffalo",
+  "catalogTitlePerpendicularBurningShip": "垂直型 Burning Ship",
+  "catalogTitlePerpendicularCeltic": "垂直型 Celtic",
+  "catalogTitlePerpendicularCelticCubic": "垂直型3次 Celtic",
+  "catalogTitlePerpendicularJulia": "垂直型 Julia",
+  "catalogTitlePerpendicularMandelbrot": "垂直型 Mandelbrot",
+  "catalogTitlePerpendicularShipJulia": "垂直型 Ship Julia",
+  "catalogTitlePeterDeJongAttractor": "Peter de Jong アトラクター",
+  "catalogTitlePhasePortrait": "相図",
+  "catalogTitlePhoenixD2": "Phoenix d=2",
+  "@catalogTitlePhoenixD2": {
+    "description": "Invariant: Phoenix d=2 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitlePhoenixD3": "Phoenix d=3",
+  "@catalogTitlePhoenixD3": {
+    "description": "Invariant: Phoenix d=3 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitlePhoenixD4": "Phoenix d=4",
+  "@catalogTitlePhoenixD4": {
+    "description": "Invariant: Phoenix d=4 contains only fractal names and their mathematical designation."
+  },
+  "catalogTitlePhoenixJulia": "Phoenix Julia",
+  "@catalogTitlePhoenixJulia": {
+    "description": "Invariant: Phoenix Julia contains only fractal names and their mathematical designation."
+  },
+  "catalogTitlePickoverBiomorph": "Pickover の生物形態",
+  "catalogTitlePinwheelTiling": "風車形の平面充填",
+  "catalogTitlePlowWorldB378S012345678": "耕される世界 B378/S012345678",
+  "@catalogTitlePlowWorldB378S012345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePoincareDiskTiling": "Poincaré 円板の充填",
+  "catalogTitlePolaSierpinskiHybrid": "Pola-Sierpinski の混合型",
+  "catalogTitlePolarCowlick": "極座標のつむじ",
+  "catalogTitlePolygonWhirlPentagon": "多角形の渦（五角形）",
+  "catalogTitlePolygonWhirlSquare": "多角形の渦（正方形）",
+  "catalogTitlePolylogarithmJuliaField": "多重対数関数の Julia 場",
+  "catalogTitlePopcornFractal": "ポップコーンのフラクタル",
+  "catalogTitlePowerSumFractal": "べき和のフラクタル",
+  "catalogTitlePrison": "牢獄",
+  "catalogTitleProuhetTernaryQuilt": "Prouhet の3進キルト",
+  "catalogTitlePseudoKleinian": "擬 Klein 群",
+  "catalogTitlePseudoLifeB357S238": "擬似ライフ B357/S238",
+  "@catalogTitlePseudoLifeB357S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePuzzleBall": "球のパズル",
+  "catalogTitlePythagorasCubeTree": "Pythagoras の立方体の木",
+  "catalogTitlePythagoreanTree": "Pythagoras の木",
+  "catalogTitleQExponentialJuliaField": "q 指数関数の Julia 場",
+  "catalogTitleQiChaoticSystem": "Qi のカオス系",
+  "catalogTitleQiChenAttractor": "Qi-Chen アトラクター",
+  "catalogTitleQuadraticKochIsland": "直角型 Koch 島",
+  "catalogTitleQuasicrystalInterference": "準結晶の干渉",
+  "catalogTitleQuaternionJulia2DSlice": "四元数 Julia（2D 断面）",
+  "catalogTitleQuaternionJulia3D": "四元数 Julia（3D）",
+  "catalogTitleQuaternionMandelbrot3D": "四元数 Mandelbrot（3D）",
+  "catalogTitleRabinovichFabrikantAttractor": "Rabinovich-Fabrikant アトラクター",
+  "catalogTitleRadialCubicMap": "放射状の3次写像",
+  "catalogTitleRationalMapFractal": "有理写像のフラクタル",
+  "catalogTitleRationalMapZ3C": "有理写像 z^-3 + c",
+  "catalogTitleRationalMapZ4C": "有理写像 z^-4 + c",
+  "catalogTitleRationalMapZ5C": "有理写像 z^-5 + c",
+  "catalogTitleRationalPhyllotaxisSpokes": "有理数の葉序の放射線",
+  "catalogTitleRauzyFractal": "Rauzy フラクタル",
+  "catalogTitleRayleighBenardAttractor": "Rayleigh-Bénard アトラクター",
+  "catalogTitleRecursiveAqueduct": "再帰的な水道橋",
+  "catalogTitleRecursiveArcanaFrames": "再帰的な神秘の額縁",
+  "catalogTitleRecursiveCubeFrame": "再帰的な立方体の枠",
+  "catalogTitleRecursiveOctagramField": "再帰的な八芒星の場",
+  "catalogTitleRecursivePagoda": "再帰的な仏塔",
+  "catalogTitleRecursiveRingCircles": "再帰的に輪をなす円",
+  "catalogTitleRecursiveStarRosette": "再帰的な星の花飾り",
+  "catalogTitleRelativisticBlackHoleLensing": "相対論に基づくブラックホールの重力レンズ",
+  "catalogTitleRepTileExplorer": "自己複製タイルの探索",
+  "catalogTitleReplicator4B1357S03567": "複製子 4 B1357/S03567",
+  "@catalogTitleReplicator4B1357S03567": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleReplicatorB1357S1357": "複製子 B1357/S1357",
+  "@catalogTitleReplicatorB1357S1357": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleReplicatorCA": "複製子 CA",
+  "catalogTitleRidgedFractalMountains": "尾根の連なるフラクタル山脈",
+  "catalogTitleRiemannZetaFractal": "Riemann ゼータ関数のフラクタル",
+  "catalogTitleRiemannZetaNewtonBasins": "Riemann ゼータ関数の Newton 法の吸引域",
+  "catalogTitleRikitakeDynamo": "Rikitake ダイナモ",
+  "catalogTitleRingOfRings": "輪の連なり",
+  "catalogTitleRobinsonAttractor": "Robinson アトラクター",
+  "catalogTitleRosslerAttractor": "Rössler アトラクター",
+  "catalogTitleRosslerAttractor2D": "Rossler アトラクター（2D）",
+  "catalogTitleRucklidgeAttractor": "Rucklidge アトラクター",
+  "catalogTitleRule150LinearCA": "規則 150 の線形 CA",
+  "catalogTitleRule90LinearCA": "規則 90 の線形 CA",
+  "catalogTitleSakaryaAttractor": "Sakarya アトラクター",
+  "catalogTitleSchottkyLimitSet": "Schottky 群の極限集合",
+  "catalogTitleSchroderSFractal": "Schröder のフラクタル",
+  "catalogTitleScrollWavesAttractor": "らせん波のアトラクター",
+  "catalogTitleSeahorseValleyJulia": "タツノオトシゴの谷の Julia",
+  "catalogTitleSeashellHorn": "角形の巻き貝",
+  "catalogTitleSecantCosecantMap": "正割・余割写像",
+  "catalogTitleSecantFractal": "正割のフラクタル",
+  "catalogTitleSecantJulia": "正割 Julia",
+  "catalogTitleSecantMandelbrot": "正割 Mandelbrot",
+  "catalogTitleSeedsCA": "種の CA",
+  "catalogTitleSeedsCAB2S": "種の CA B2/S",
+  "@catalogTitleSeedsCAB2S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSelfAffineFiniteTypeFractal": "有限型の自己アフィンフラクタル",
+  "catalogTitleServiettesB234S": "ナプキン B234/S",
+  "@catalogTitleServiettesB234S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleShapeModulusJulia": "形状の絶対値を使う Julia",
+  "catalogTitleSharkFin": "サメの背びれ",
+  "catalogTitleShimizuMoriokaAttractor": "Shimizu-Morioka アトラクター",
+  "catalogTitleSiegelDiskJulia": "Siegel 円板の Julia",
+  "catalogTitleSierpinskiArrowhead": "Sierpiński の矢じり",
+  "catalogTitleSierpinskiCarpet": "Sierpiński の絨毯",
+  "catalogTitleSierpinskiCurveJulia": "Sierpiński 曲線の Julia",
+  "catalogTitleSierpinskiJuliaRational": "Sierpiński の有理型 Julia",
+  "catalogTitleSierpinskiOctahedron3D": "Sierpiński 八面体（3D）",
+  "catalogTitleSierpinskiPentagon": "Sierpiński 五角形",
+  "catalogTitleSierpinskiTetrahedron2DProjection": "Sierpiński 四面体（2D 投影）",
+  "catalogTitleSierpinskiTriangle": "Sierpiński の三角形",
+  "@catalogTitleSierpinskiTriangle": {
+    "description": "Preserve the proper name Sierpiński in the translated title."
+  },
+  "catalogTitleSineJulia": "正弦 Julia",
+  "catalogTitleSineMandelbrot": "正弦 Mandelbrot",
+  "catalogTitleSineMapLyapunov": "正弦写像の Lyapunov 指数",
+  "catalogTitleSingularity": "特異点",
+  "catalogTitleSinhFractal": "双曲線正弦のフラクタル",
+  "catalogTitleSinhJulia": "双曲線正弦 Julia",
+  "catalogTitleSinhMandelbrot": "双曲線正弦 Mandelbrot",
+  "catalogTitleSlowBlobB367S23478": "ゆっくり動く塊 B367/S23478",
+  "@catalogTitleSlowBlobB367S23478": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSlowStainsB36S378": "ゆっくり広がる染み B36/S378",
+  "@catalogTitleSlowStainsB36S378": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSnowCrystal": "雪の結晶",
+  "catalogTitleSnowflakesB1S12345678": "雪片 B1/S12345678",
+  "@catalogTitleSnowflakesB1S12345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSpaceFractal": "宇宙フラクタル",
+  "catalogTitleSparseDustJulia": "まばらな塵の Julia",
+  "catalogTitleSphereflake": "球状の雪片",
+  "catalogTitleSphericalChaosGame": "球面カオスゲーム",
+  "catalogTitleSphinxTiling": "スフィンクス形の平面充填",
+  "catalogTitleSpiderFractal": "クモのフラクタル",
+  "catalogTitleSpiderJulia": "クモの Julia",
+  "catalogTitleSpiralJulia": "らせんの Julia",
+  "catalogTitleSplitComplexFractal": "分解型複素数のフラクタル",
+  "catalogTitleSpringJulia": "ばねの Julia",
+  "catalogTitleSprottCaseA": "Sprott の例 A",
+  "catalogTitleSprottCaseB": "Sprott の例 B",
+  "catalogTitleSprottCaseC": "Sprott の例 C",
+  "catalogTitleSprottCaseD": "Sprott の例 D",
+  "catalogTitleSprottCaseE": "Sprott の例 E",
+  "catalogTitleSprottCaseF": "Sprott の例 F",
+  "catalogTitleStableSquareTuringModel": "安定した正方形の Turing モデル",
+  "catalogTitleStainsB3678S235678": "染み B3678/S235678",
+  "@catalogTitleStainsB3678S235678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleStandardMapChirikov": "標準写像（Chirikov）",
+  "catalogTitleStandardMapChirikovK097": "標準写像（Chirikov K=0.97）",
+  "catalogTitleStandardMapK20": "標準写像 K=2.0",
+  "catalogTitleStandardMapK60": "標準写像 K=6.0",
+  "catalogTitleStarJulia": "星の Julia",
+  "catalogTitleSteffensenOrder8": "8次の Steffensen 法",
+  "catalogTitleSteinerChain": "Steiner の円鎖",
+  "catalogTitleStrangeNonchaoticAttractor": "非カオス的な奇妙なアトラクター",
+  "catalogTitleSubstitutionDiffractionField": "置換による回折場",
+  "catalogTitleSuperexponential": "超指数関数",
+  "catalogTitleSuperformulaBloom": "スーパー公式の花",
+  "catalogTitleSuperfractalMorphRandomIFS": "超フラクタルの変形（ランダム IFS）",
+  "catalogTitleSvenssonArc": "Svensson の弧",
+  "catalogTitleSvenssonAttractor": "Svensson アトラクター",
+  "catalogTitleSvenssonBay": "Svensson の入り江",
+  "catalogTitleSvenssonBloom": "Svensson の花",
+  "catalogTitleSvenssonClassic": "標準の Svensson",
+  "catalogTitleSvenssonCoral": "Svensson のサンゴ",
+  "catalogTitleSvenssonCyclone": "Svensson の低気圧",
+  "catalogTitleSvenssonDisk": "Svensson の円板",
+  "catalogTitleSvenssonEye": "Svensson の目",
+  "catalogTitleSvenssonFan": "Svensson の扇",
+  "catalogTitleSvenssonHalo": "Svensson の光輪",
+  "catalogTitleSvenssonIris": "Svensson の虹彩",
+  "catalogTitleSvenssonLace": "Svensson のレース",
+  "catalogTitleSvenssonMandala": "Svensson の曼荼羅",
+  "catalogTitleSvenssonMist": "Svensson の霧",
+  "catalogTitleSvenssonNet": "Svensson の網",
+  "catalogTitleSvenssonPetals": "Svensson の花びら",
+  "catalogTitleSvenssonStorm": "Svensson の嵐",
+  "catalogTitleSvenssonTornado": "Svensson の竜巻",
+  "catalogTitleSvenssonTwist": "Svensson のねじれ",
+  "catalogTitleSvenssonWave": "Svensson の波",
+  "catalogTitleSwirlJulia": "渦巻きの Julia",
+  "catalogTitleSymmetricIcon": "対称図形",
+  "catalogTitleTORTOISEToroidalFractal": "TORTOISE のトーラス状フラクタル",
+  "catalogTitleTSUCSAttractor": "TSUCS アトラクター",
+  "catalogTitleTSquareFractal": "T 字正方形のフラクタル",
+  "catalogTitleTakagiBlancmangeDevilStaircase": "Takagi 関数／ブラマンジェ曲線／悪魔の階段",
+  "catalogTitleTalisFractal": "Talis フラクタル",
+  "catalogTitleTamariAttractor": "Tamari アトラクター",
+  "catalogTitleTangentFractal": "正接のフラクタル",
+  "catalogTitleTangentJulia": "正接 Julia",
+  "catalogTitleTangentMandelbrot": "正接 Mandelbrot",
+  "catalogTitleTanhJulia": "双曲線正接 Julia",
+  "catalogTitleTanhMandelbrot": "双曲線正接 Mandelbrot",
+  "catalogTitleTaylorSeriesFractal": "Taylor 級数のフラクタル",
+  "catalogTitleTempestAuroraTides": "嵐とオーロラの潮流",
+  "catalogTitleTentMap": "テント写像",
+  "catalogTitleTerdragon": "三つ折りのドラゴン曲線",
+  "catalogTitleTernaryCayleyLumen": "3進 Cayley の光",
+  "catalogTitleTessarineJulia": "テサリン数 Julia",
+  "catalogTitleTetrahedralOrbitLantern": "四面体軌道の灯籠",
+  "catalogTitleTetrationFractal": "反復累乗のフラクタル",
+  "catalogTitleTgladSFormula": "Tglad の式",
+  "catalogTitleTheHatMonotile": "帽子形の単一タイル",
+  "catalogTitleTheSpectreMonotile": "幽霊形の単一タイル",
+  "catalogTitleThistleJulia": "アザミの Julia",
+  "catalogTitleThomaePopcornFunction": "Thomae のポップコーン関数",
+  "catalogTitleThomasAttractor": "Thomas アトラクター",
+  "catalogTitleThueMorseQuilt": "Thue-Morse のキルト",
+  "catalogTitleTimeModulatedMandelbulb": "時間変調した Mandelbulb",
+  "catalogTitleTinkerbellClassic": "標準の Tinkerbell",
+  "catalogTitleTinkerbellDistorted": "ゆがんだ Tinkerbell",
+  "catalogTitleTinkerbellMap": "Tinkerbell 写像",
+  "catalogTitleTinkerbellRing": "Tinkerbell の輪",
+  "catalogTitleTinkerbellWing": "Tinkerbell の翼",
+  "catalogTitleTranscendentalSin": "超越関数の正弦",
+  "catalogTitleTricornCubic": "3次 Tricorn",
+  "catalogTitleTricornCubicJulia": "3次 Tricorn Julia",
+  "catalogTitleTricornLogPolarTessellation": "Tricorn の対数極座標による平面充填",
+  "catalogTitleTruchetFractalMosaic": "Truchet のフラクタルモザイク",
+  "catalogTitleTurmite": "チューリング機械のアリ",
+  "catalogTitleTwinDragon": "双竜",
+  "catalogTitleTwinSpiralJulia": "二重らせんの Julia",
+  "catalogTitleTwistedRingCircles": "ねじれた輪をなす円",
+  "catalogTitleUlamWarburtonToothpickAutomata": "Ulam-Warburton／爪楊枝オートマトン",
+  "catalogTitleUndefinedFractal": "未定義のフラクタル",
+  "catalogTitleVase": "花瓶",
+  "catalogTitleVicsekFractal": "Vicsek フラクタル",
+  "catalogTitleVirialFractal": "ビリアルのフラクタル",
+  "catalogTitleVogelPhyllotaxis": "Vogel の葉序",
+  "catalogTitleVoronoiFractalCrackle": "Voronoi フラクタルのひび割れ",
+  "catalogTitleWadaRiddledBasinVisualizer": "Wada 型／穴だらけの吸引域の可視化",
+  "catalogTitleWalledCitiesB45678S2345": "城壁都市 B45678/S2345",
+  "@catalogTitleWalledCitiesB45678S2345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleWangSunAttractor": "Wang-Sun アトラクター",
+  "catalogTitleWangSunCangAttractor": "Wang-Sun-Cang アトラクター",
+  "catalogTitleWashedAway": "洗い流された跡",
+  "catalogTitleWeierstrassElliptic": "Weierstrass 楕円関数",
+  "catalogTitleWeierstrassFunction": "Weierstrass 関数",
+  "catalogTitleWeierstrassFunctionA03B7": "Weierstrass 関数（a=0.3, b=7）",
+  "catalogTitleWeierstrassRoots": "Weierstrass 関数の根",
+  "catalogTitleWildKnotPearlLimitSet": "野生結び目の真珠の極限集合",
+  "catalogTitleWolframRule30": "Wolfram の規則 30",
+  "catalogTitleXORMunchingSquares": "XOR で食い進む正方形",
+  "catalogTitleYuWangAttractor": "Yu-Wang アトラクター",
+  "catalogTitleZOrderCurveMorton": "Z 順序曲線（Morton）",
+  "catalogTitleZaslavskiiMap": "Zaslavskii 写像",
+  "catalogTitleZaslavskyMap": "Zaslavsky 写像",
+  "catalogTitleZhouChenAttractor": "Zhou-Chen アトラクター",
+  "catalogTitleZigZagJulia": "ジグザグの Julia",
+  "catalogTitleZonePlateMoire": "ゾーンプレートのモアレ",
+  "tabExplore": "探索",
+  "gaussianWalk": "歩く",
+  "gaussianZoomIn": "拡大",
+  "gaussianZoomOut": "縮小",
+  "gaussianMapOnly": "範囲内を厳密に計算した図です。歩行と連結成分の検索にはまだ対応していません。",
+  "gaussianDomain": "計算範囲 B={bound}：−B ≤ a,b ≤ B。範囲外は未計算",
+  "@gaussianDomain": {
+    "placeholders": {
+      "bound": {
+        "type": "int"
+      }
+    }
+  },
+  "gaussianComputing": "素数を厳密に計算中…",
+  "gaussianReady": "計算完了：{count, plural, other{素数 {count} 個を厳密に判定}}",
+  "@gaussianReady": {
+    "placeholders": {
+      "count": {
+        "description": "Number of exact Gaussian primes in the computed region.",
+        "example": "8",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianError": "計算できませんでした。再試行するか、範囲を狭めてください。",
+  "gaussianBound": "計算範囲の半幅 B（1～128）",
+  "gaussianInvalidBound": "1～128 の整数を入力してください。",
+  "gaussianCoordinates": "座標 a と b に整数を入力してください。",
+  "gaussianSelect": "候補を選択",
+  "gaussianSetStart": "始点を設定",
+  "gaussianStepLimit": "歩幅の二乗の上限",
+  "gaussianPlay": "半径の拡大を開始",
+  "gaussianPause": "半径の拡大を一時停止",
+  "gaussianStep": "候補へ進む",
+  "gaussianUndo": "1歩戻る",
+  "gaussianResetPath": "経路をリセット",
+  "gaussianBoundaryUnknown": "・境界の先にも続く可能性あり",
+  "gaussianBoundaryContained": "・境界との接触なし",
+  "gaussianPathState": "経路：{steps, plural, other{{steps} 歩}}・連結成分：{size, plural, other{素数 {size} 個}}{truncated}",
+  "@gaussianPathState": {
+    "placeholders": {
+      "steps": {
+        "description": "Moves from the starting point, not points visited.",
+        "example": "0",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of Gaussian primes in the connected component.",
+        "example": "7",
+        "type": "int"
+      },
+      "truncated": {
+        "description": "Localized boundary status including the separator.",
+        "example": " · boundary may continue",
+        "type": "String"
+      }
+    }
+  },
+  "gaussianRoot": "始点：({a}, {b})・{steps, plural, other{{steps} 歩}}",
+  "@gaussianRoot": {
+    "placeholders": {
+      "a": {
+        "description": "Real coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "b": {
+        "description": "Imaginary coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianCandidate": "候補：({a}, {b})・ノルム {norm}・{state}",
+  "@gaussianCandidate": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "gaussianPrime": "ガウス素数",
+  "gaussianComposite": "ガウス素数ではない",
+  "gaussianUncomputed": "範囲外のため未計算",
+  "gaussianUnavailable": "エフェクト、比較、Fourier 解析は探索モードでのみ使えます。",
+  "gaussianAbout": "数学的な背景",
+  "gaussianMath": "軸上にない a+bi は、a²+b² が通常の素数ならガウス素数です。軸上では、0 でない座標の絶対値が素数で、4 で割った余りが 3 でなければなりません。原点と単元は除きます。この有限の図から、無限領域での堀に関する定理を証明することはできません。",
+  "quaternionBack": "ガウス素数の図に戻る",
+  "quaternionTitle": "ノルムが素数の四元数の断面",
+  "quaternionDisclosure": "整数点 (a,b,c,d)、−6 ≤ a,b,c ≤ 6、d = {slice}。N(q)=a²+b²+c²+d² が通常の素数となる点を、d を固定した断面のみで表示します。",
+  "@quaternionDisclosure": {
+    "placeholders": {
+      "slice": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionSelected": "選択中：({a}, {b}, {c}, {d})・ノルム {norm}",
+  "@quaternionSelected": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionWalkState": "歩行：{steps, plural, other{{steps} 歩}}・連結成分の大きさ {size}・d={slice} の断面のみ・{boundary}",
+  "@quaternionWalkState": {
+    "placeholders": {
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "1",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of points in the connected component.",
+        "example": "6",
+        "type": "int"
+      },
+      "slice": {
+        "description": "Fixed integer value of the fourth quaternion coordinate d.",
+        "example": "-1",
+        "type": "int"
+      },
+      "boundary": {
+        "description": "Localized status of the finite slice boundary.",
+        "example": "boundary contained",
+        "type": "String"
+      }
+    }
+  },
+  "quaternionBoundaryMayContinue": "境界の先にも続く可能性あり",
+  "quaternionBoundaryContained": "境界内に収まる",
+  "quaternionStepLimit": "歩幅の二乗の上限：{limit}",
+  "@quaternionStepLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionStep": "1歩進む",
+  "quaternionUndo": "1歩戻る",
+  "quaternionResetPath": "経路をリセット",
+  "quaternionCapture": "PNG で撮影",
+  "quaternionCaptureRequires3d": "グラフを PNG で撮影するには 3D 表示に切り替えてください。",
+  "quaternionCaptured": "d を固定した表示を PNG で撮影しました",
+  "quaternionDecreaseSlice": "固定値 d を減らす",
+  "quaternionIncreaseSlice": "固定値 d を増やす",
+  "quaternionCoordinateList": "座標一覧",
+  "quaternionView3d": "3D 表示",
+  "quaternionResetView": "表示をリセット",
+  "quaternionNormLegend": "ノルムの凡例：通常の素数をノルムにもつ点を表示。カメラを回転しても投影が変わるだけで、点の集合は変わりません。",
+  "quaternionPointsSemantic": "ノルムが素数の四元数の点群です。矢印キーで回転し、重なった点は座標一覧から選べます。",
+  "quaternionListSemantic": "ノルムが素数の四元数の座標です。行を選ぶと点をプレビューできます。",
+  "tabFavorites": "お気に入り",
+  "tabSettings": "設定",
+  "settingsLanguage": "言語",
+  "settingsLanguageSystem": "システム設定に従う",
+  "settingsLanguageSaveFailed": "言語を保存できませんでした。もう一度お試しください。",
+  "settingsTitle": "設定",
+  "catalogTitle": "フラクタル図鑑",
+  "semanticExploreCatalog": "図鑑を探索",
+  "viewerBackToCatalog": "図鑑に戻る",
+  "viewerAddToFavorites": "お気に入りに追加",
+  "viewerRemoveFromFavorites": "お気に入りから削除",
+  "autoExploreSaveView": "この表示を保存",
+  "viewerAddedToFavorites": "お気に入りに追加しました",
+  "viewerRemovedFromFavorites": "お気に入りから削除しました",
+  "catalogFavoriteSaveFailed": "お気に入りの変更を保存できませんでした。もう一度お試しください。",
+  "catalogStartHere": "まずはこちら",
+  "catalogRecent": "最近開いた項目",
+  "catalogAllDimensions": "すべての次元",
+  "catalogDimensionFilterLabel": "次元で絞り込み：{value}",
+  "@catalogDimensionFilterLabel": {
+    "description": "Accessible name and tooltip of the catalog dimension filter.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogDimensionFilterHint": "メニューを開きます",
+  "catalogSearchByNameFormulaOrFamily": "名前、数式、系統で検索",
+  "catalogNameFormulaOrFamily": "名前、数式、系統",
+  "catalogSearchHint": "フラクタルを検索",
+  "catalogFavoritesEmpty": "お気に入りはまだありません。フラクタルの星印をタップすると、ここに追加されます。",
+  "catalogRecentEmpty": "まだ何も開いていません。開いたフラクタルがここに表示されます。",
+  "catalogGoToExplore": "探索に移動",
+  "catalogSearchEmpty": "検索に一致するフラクタルはありません。",
+  "catalogSearchSuggestion": "Julia や Lyapunov などの系統名で検索してみてください。",
+  "@catalogSearchSuggestion": {
+    "description": "Shown under the empty search result when the user searched for text; both names must stay searchable catalog families."
+  },
+  "catalogApproximatePreview": "近似プレビュー（低画質）",
+  "catalogApproximatePreviewShort": "近似表示",
+  "@catalogApproximatePreviewShort": {
+    "description": "Short badge on an approximate catalog thumbnail."
+  },
+  "catalogMathDetails": "数式と制限",
+  "actionClearSearch": "検索をクリア",
+  "catalogClearFilters": "すべてクリア",
+  "catalogResultsCount": "{count, plural, other{{count} 件}}",
+  "@catalogResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerTitle": "フラクタルビューア",
+  "semanticFractalCanvas": "操作できるフラクタルの描画領域",
+  "controlsTitle": "調整",
+  "presetsTitle": "プリセット",
+  "@presetsTitle": {
+    "description": "Saved parameter configurations, not factory defaults only."
+  },
+  "batchExportTitle": "一括書き出し",
+  "batchExportAllPresets": "全プリセットを書き出す",
+  "batchExportPreparing": "準備中…",
+  "batchExportCancelling": "キャンセル中…",
+  "batchExportCancelled": "キャンセルしました",
+  "batchExportDone": "完了",
+  "batchExportPartial": "{total} 件中 {exported} 件を書き出しました",
+  "@batchExportPartial": {
+    "placeholders": {
+      "exported": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportGalleryCopyFailed": "{count, plural, other{画像 {count} 枚をギャラリーにコピーできませんでした。アプリのフォルダにのみ保存しました。}}",
+  "@batchExportGalleryCopyFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportNoPresets": "書き出すプリセットがありません。",
+  "batchExportSavedTo": "保存先：",
+  "batchExportContactSheet": "一覧画像",
+  "batchExportCancel": "キャンセル",
+  "actionClose": "閉じる",
+  "actionDismiss": "閉じる",
+  "actionCancel": "キャンセル",
+  "actionApply": "適用",
+  "builtInPresets": "組み込み",
+  "userPresets": "自分のプリセット",
+  "loadingPresets": "プリセットを読み込み中…",
+  "noUserPresets": "保存したプリセットはまだありません。",
+  "presetsLoadFailed": "プリセットを読み込めませんでした。",
+  "savePreset": "プリセットを保存",
+  "presetNameHint": "プリセット名",
+  "presetSaved": "プリセットを保存しました",
+  "presetNameRequired": "プリセット名を入力してください。",
+  "presetSaveFailed": "プリセットを保存できませんでした：{error}",
+  "@presetSaveFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionActions": "操作",
+  "sectionParameters": "パラメータ",
+  "sectionGlow": "光彩",
+  "glowEnable": "有効にする",
+  "glowStrength": "強さ",
+  "glowSoftness": "柔らかさ",
+  "resetView": "表示をリセット",
+  "resetParams": "値をリセット",
+  "randomize": "ランダムに変更",
+  "kaleidoscopeEnable": "有効にする",
+  "kaleidoscopeSectors": "分割数",
+  "kaleidoscopeRotation": "回転",
+  "kaleidoscopeMirror": "鏡映",
+  "kaleidoscopeMirrorAlternate": "交互",
+  "kaleidoscopeMirrorDouble": "二重",
+  "kaleidoscopeMirrorTriple": "三重",
+  "@kaleidoscopeMirrorTriple": {
+    "description": "A kaleidoscope mirror mode using three reflections."
+  },
+  "kaleidoscopeMirrorNone": "なし",
+  "exportTitle": "書き出し",
+  "exportQuickPresets": "おすすめ設定",
+  "exportPresetSocial": "SNS 向け",
+  "@exportPresetSocial": {
+    "description": "Image dimensions optimized for social networks."
+  },
+  "exportPresetHighQuality": "高画質",
+  "exportPresetWeb": "ウェブ用",
+  "@exportPresetWeb": {
+    "description": "Small image for use on the web."
+  },
+  "exportPresetTransparent": "透過",
+  "exportFormat": "形式",
+  "exportFormatHintPng": "画質が劣化せず、透過にも対応。編集に最適です。",
+  "exportFormatHintJpg": "ファイルが小さく、共有に最適です。透過はできません。",
+  "exportFormatHintWebp": "WebP への変換にはまだ対応していないため、PNG で書き出します。",
+  "exportResolution": "解像度",
+  "exportWidth": "幅",
+  "exportHeight": "高さ",
+  "exportQuality": "画質",
+  "exportAdvancedOptions": "詳細設定",
+  "exportTransparentBg": "背景を透過",
+  "exportTransparentBgHint": "他の画像に重ねられるよう背景を除きます",
+  "exportEmbedMetadata": "メタデータを埋め込む",
+  "exportEmbedMetadataHint": "画像ファイルにフラクタルのパラメータを含めます",
+  "exportWatermark": "透かし",
+  "exportWatermarkHint": "隅に小さく @FractalForge と入れます",
+  "exportQuoteOverlay": "引用文を重ねる",
+  "exportQuoteOverlayHint": "書き出し時に文字の各画素を、背後のフラクタルの反転色にします。",
+  "exportQuoteOverlayPlaceholder": "中央に表示する引用文を入力",
+  "textOverlayTitle": "文字を重ねる",
+  "textOverlaySubtitle": "描画した画像に短い説明を重ねます。",
+  "tooltipTextOverlayOn": "文字を表示中です。長押しで編集できます。",
+  "tooltipTextOverlayOff": "文字は非表示です。タップで追加できます。",
+  "exportScreenResolution": "画面サイズ",
+  "exportSummary": "書き出し内容",
+  "exportNow": "今すぐ書き出す",
+  "exportPng": "PNG",
+  "@exportPng": {
+    "description": "Invariant: PNG is the standard image format abbreviation. Image file format. Keep the format name unchanged."
+  },
+  "exportTransparentPng": "透過 PNG",
+  "exportFailed": "書き出しに失敗しました：{error}",
+  "@exportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSaved": "書き出して保存しました",
+  "exportSavedAppFolderOnly": "アプリのフォルダにのみ保存しました。",
+  "exportSavedAppFolderOnlyShareFailed": "アプリのフォルダにのみ保存しました。共有画面は開きませんでした。",
+  "exporting": "書き出し中…",
+  "actionRetry": "再試行",
+  "@actionRetry": {
+    "description": "Retry the failed operation, including startup."
+  },
+  "actionOpenSettings": "設定を開く",
+  "share": "共有",
+  "loadingShaders": "シェーダーを読み込み中…",
+  "moduleMandelbrot": "Mandelbrot",
+  "@moduleMandelbrot": {
+    "description": "Invariant: Mandelbrot is the proper name of the fractal. Name of a fractal. Preserve the proper name."
+  },
+  "moduleJulia": "Julia",
+  "@moduleJulia": {
+    "description": "Invariant: Julia is the proper name of the fractal. Name of a fractal. Preserve the proper name."
+  },
+  "moduleFibonacciComplexJulia": "次数が素数となる Fibonacci 型 Julia",
+  "fibonacciComplexLegend": "H_c(z,w) = (zw+c,z) で c を固定し、初期値を (z,w) = (p,p) とします。C² は実座標が4つあり、この2次元の初期断面は不変ではありません。k 回更新した後の第1座標の次数は F(k+2) です。金色は次数が素数のときの発散（k=1: 2; k=2: 3; k=3: 5; k=5: 13）、青はそれ以外の回での発散を表します。暗い部分は N 回以内に発散しなかっただけで、有界性が証明されたわけではありません。数値的に判定できない部分は常に不透明なマゼンタで示します。両方の絶対値が R=max(2+|c|, bailout) を超える必要があり、浮動小数点数の比較は証明にはなりません。添字が素数でも十分ではありません。例えば F19 = 4181 = 37 × 113 です。素数の強調表示は常に有効です。色帯は離散的に固定され、2次式用の平滑化は使いません。",
+  "fibonacciComplexCpuTransparencyUnavailable": "Fibonacci の透過 PNG には正常に動作する GPU 描画が必要です。CPU 出力は RGB のみです。背景を透過せずに書き出すか、GPU に切り替えてください。",
+  "moduleBurningShip": "Burning Ship",
+  "@moduleBurningShip": {
+    "description": "Invariant: Burning Ship is the proper name of the fractal."
+  },
+  "modulePhoenix": "Phoenix",
+  "@modulePhoenix": {
+    "description": "Invariant: Phoenix is the proper name of the fractal."
+  },
+  "moduleMandelbulb": "Mandelbulb",
+  "@moduleMandelbulb": {
+    "description": "Invariant: Mandelbulb is the proper name of the fractal. Name of a fractal. Preserve the proper name."
+  },
+  "numberWalls": "数の壁",
+  "numberWallSource": "数列",
+  "numberWallPrime": "法となる素数",
+  "numberWallColumns": "列数",
+  "numberWallRows": "行数",
+  "numberWallOrigin": "列の原点",
+  "numberWallColorMode": "セルの配色",
+  "numberWallWindows": "二値の窓",
+  "numberWallPrimeHint": "10進数で入力し、適用して素数かどうかを確認してください。",
+  "numberWallApplyPrime": "検証済みの素数を適用",
+  "numberWallCheckingPrime": "素数かどうかを厳密に判定中…",
+  "numberWallPrimeApplied": "検証済みの素数を適用しました。",
+  "numberWallPrimeUnverified": "検証できなかったため、前の値を維持しました。",
+  "numberWallPrimeInvalid": "有効な素数ではないため、前の値を維持しました。",
+  "numberWallVerifying": "法を検証中…",
+  "numberWallComputing": "有限体上で数の壁を厳密に計算中…",
+  "numberWallVerificationFailed": "数の壁の設定を検証できませんでした。",
+  "numberWallRetainedUnverified": "法を検証できなかったため、前の厳密な計算結果を維持しました。",
+  "numberWallRetainedInvalid": "法が有効な素数ではないため、前の厳密な計算結果を維持しました。",
+  "numberWallRetainedOrigin": "列の原点が小さすぎるため、前の壁を維持しました。",
+  "numberWallCancelled": "検証をキャンセルしたため、前の壁を維持しました。",
+  "numberWallContinue": "検証を続ける",
+  "numberWallExactCanvas": "整数による厳密計算・キャンバス表示",
+  "numberWallExactSampler": "整数による厳密計算・GPU 表示",
+  "numberWallGpuUnavailable": "GPU 表示は使えません。自動または CPU を選んでください。",
+  "numberWallCell": "セル m={row}、n={column}、p={prime}、剰余は {residue}。{divisibility}",
+  "@numberWallCell": {
+    "placeholders": {
+      "row": {},
+      "column": {},
+      "prime": {},
+      "residue": {},
+      "divisibility": {}
+    }
+  },
+  "numberWallDivisible": "p で割り切れます",
+  "numberWallNonzero": "p で割り切れません",
+  "numberWallForeground": "0 以外の色",
+  "numberWallZero": "0 の色",
+  "numberWallBackground": "背景色",
+  "numberWallGrid": "格子線",
+  "numberWallRandomizeModulus": "法をランダムに選ぶ（検証済みの候補のみ）",
+  "numberWallSeed": "乱数シード",
+  "numberWallUndo": "ランダム変更を取り消す",
+  "numberWallReplay": "シードから再現",
+  "numberWallColorHex": "RGB の16進表記（RRGGBB）",
+  "numberWallUnsupportedTools": "厳密に計算した静止状態の壁です。アニメーション、ループ、視覚効果は使えません。",
+  "numberWallResidues": "剰余",
+  "numberWallSignedPagoda": "符号付き Pagoda 数列",
+  "numberWallRook": "ルーク数列",
+  "numberWallThueMorse": "Thue–Morse 数列",
+  "@numberWallThueMorse": {
+    "description": "Mathematical sequence named after its authors."
+  },
+  "numberWallRudinShapiro": "Rudin–Shapiro 数列",
+  "@numberWallRudinShapiro": {
+    "description": "Mathematical sequence named after its authors."
+  },
+  "numberWallFibonacci": "Fibonacci 数列",
+  "@numberWallFibonacci": {
+    "description": "Mathematical sequence named after its authors."
+  },
+  "numberWallSquares": "平方数",
+  "dimension2d": "2D",
+  "@dimension2d": {
+    "description": "Invariant: 2D is the compact dimension label used in Japanese. Compact abbreviation for spatial dimension."
+  },
+  "dimension3d": "3D",
+  "@dimension3d": {
+    "description": "Invariant: 3D is the compact dimension label used in Japanese. Compact abbreviation for spatial dimension."
+  },
+  "dimensionKaleidoscope": "万華鏡",
+  "paramIterations": "反復回数",
+  "moduleFeedbackLoop": "フィードバックループ",
+  "feedbackRotation": "フレームごとの回転角（°）",
+  "feedbackScale": "フレームごとの倍率",
+  "feedbackOffsetX": "横方向のずれ（幅に対する割合）",
+  "feedbackOffsetY": "縦方向のずれ（高さに対する割合）",
+  "feedbackHue": "フレームごとの色相の変化（°）",
+  "feedbackDecay": "フレームごとの減衰",
+  "feedbackSeed": "初期形状",
+  "feedbackDot": "点",
+  "feedbackRing": "輪",
+  "feedbackLine": "線",
+  "feedbackTunnel": "トンネル",
+  "feedbackBloom": "開花",
+  "feedbackStep": "1コマ進む",
+  "feedbackReset": "フィードバックをリセット",
+  "feedbackFrame": "フレーム {count}",
+  "@feedbackFrame": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "feedbackSettings": "回転 {rotation} 度、倍率 {scale}、減衰 {decay}、横のずれ {offsetX}、縦のずれ {offsetY}、色相の変化 {hue} 度、初期形状は{seed}",
+  "@feedbackSettings": {
+    "placeholders": {
+      "rotation": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "scale": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "decay": {
+        "type": "double",
+        "format": "percentPattern"
+      },
+      "offsetX": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "offsetY": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "hue": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackReducedMotion": "動きを減らす設定が有効です。「1コマ進む」で次のフレームに進めます。",
+  "feedbackRenderFailed": "フィードバックのフレームを描画できませんでした。フィードバックをリセットして「1コマ進む」をお試しください。",
+  "langtonAntRule": "曲がる規則（L/R）",
+  "langtonAntInvalidRule": "L と R だけで 2～20 文字入力してください。",
+  "langtonAntComputing": "アリの格子を計算中…",
+  "langtonAntBoundary": "{steps} ステップで格子の境界に達したため停止しました。",
+  "@langtonAntBoundary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "langtonAntCurrentStep": "現在のステップ：{steps}",
+  "@langtonAntCurrentStep": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "paramSteps": "ステップ数",
+  "paramBailout": "発散判定値",
+  "paramPower": "指数",
+  "paramColorScheme": "配色",
+  "paramFractalType": "フラクタルの種類",
+  "paramJuliaCReal": "Julia の C の実部",
+  "@paramJuliaCReal": {
+    "description": "Real part of the complex constant C in the Julia formula."
+  },
+  "paramJuliaCImag": "Julia の C の虚部",
+  "@paramJuliaCImag": {
+    "description": "Imaginary part of the complex constant C in the Julia formula."
+  },
+  "paramPhoenixCReal": "Phoenix の C の実部",
+  "paramPhoenixCImag": "Phoenix の C の虚部",
+  "paramPhoenixP": "Phoenix の P（記憶）",
+  "paramOpacity": "不透明度",
+  "paramLockOverlay": "重ね表示を固定",
+  "paramTransparentBg": "背景を透過",
+  "fractalSection2d": "2D",
+  "@fractalSection2d": {
+    "description": "Invariant: 2D is the compact dimension label used in Japanese. Compact abbreviation for spatial dimension."
+  },
+  "fractalSection3d": "3D",
+  "@fractalSection3d": {
+    "description": "Invariant: 3D is the compact dimension label used in Japanese. Compact abbreviation for spatial dimension."
+  },
+  "colorSculptural": "彫刻風",
+  "colorFire": "炎",
+  "colorOcean": "海",
+  "colorPsychedelic": "幻想色",
+  "colorGrayscale": "グレースケール",
+  "colorPhoenix": "Phoenix",
+  "@colorPhoenix": {
+    "description": "Invariant: Phoenix is the name of this palette."
+  },
+  "fractalTypeMandelbulb": "Mandelbulb",
+  "@fractalTypeMandelbulb": {
+    "description": "Invariant: Mandelbulb is the proper name of the fractal. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeMandelbox": "Mandelbox",
+  "@fractalTypeMandelbox": {
+    "description": "Invariant: Mandelbox is the proper name of the fractal. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeJulia": "Julia",
+  "@fractalTypeJulia": {
+    "description": "Invariant: Julia is the proper name of the fractal. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeSierpinski": "Sierpiński",
+  "@fractalTypeSierpinski": {
+    "description": "Name of a fractal. Preserve the proper name."
+  },
+  "tooltipOpenControls": "調整",
+  "tooltipOpenPresets": "プリセット",
+  "tooltipExport": "書き出し",
+  "viewerActionsMenu": "ビューアの操作",
+  "tooltipWallpaper": "壁紙に設定",
+  "tooltipResetViewWithParams": "表示をリセット。長押しでパラメータをリセット",
+  "tooltipIncreaseIterationsWithDecrease": "反復回数を増やす。長押しで減らす",
+  "tooltipColorSchemeWithPalette": "配色。長押しでパレットを開く",
+  "tooltipRandomizeParamsWithControls": "パラメータをランダムに変更。長押しで調整",
+  "tooltipRandomizePaletteWithSettings": "パレットをランダムに変更。長押しでパレット設定を開く",
+  "tooltipQuickSaveWithOptions": "画像を保存。長押しで保存と共有のオプションを開く",
+  "tooltipKaleidoscopeOn": "万華鏡がオン",
+  "tooltipKaleidoscopeOff": "万華鏡がオフ",
+  "tooltipCameraLooper": "カメラループ",
+  "tooltipPlayLooper": "カメラループを再生",
+  "tooltipPauseLooper": "カメラループを一時停止",
+  "tooltipFourierOn": "Fourier 表示がオン",
+  "tooltipFourierOff": "Fourier 表示がオフ",
+  "fourierOptionsDescription": "現在のフラクタルを空間領域と周波数領域で表示します。",
+  "fourierSettingsTitle": "Fourier 表示",
+  "fourierDisplay": "表示",
+  "fourierSplit": "分割",
+  "fourierSpectrum": "スペクトル",
+  "fourierResolution": "解像度",
+  "fourierResolutionAuto": "自動",
+  "fourierWindowHann": "描画画像に窓関数を適用（Hann）",
+  "fourierRemoveDc": "平均値（直流成分）を除去",
+  "fourierOpenLab": "フラクタル不確定性ラボを開く",
+  "fourierSpatialUnitsNote": "空間周波数は表示範囲あたりの周期数で、ヘルツではありません。",
+  "fourierFiniteDisclaimer": "有限の数値実験であり、数学的な証明ではありません。",
+  "fourierRequiresApp": "Fourier 解析にはアプリのインストールが必要です。",
+  "fourierUnavailable": "Fourier 解析を開始できませんでした。",
+  "fourierUpdatingSpectrum": "スペクトルを更新中…",
+  "fourierFrameUnavailable": "このフレームのスペクトルは取得できません",
+  "fourierFrameUnavailableRetained": "現在のフレームのスペクトルを取得できないため、直近の結果を表示しています。",
+  "fourierSpectrumSemantic": "Fourier スペクトル",
+  "fourierLowPower": "低周波のパワー",
+  "fourierMidPower": "中周波のパワー",
+  "fourierHighPower": "高周波のパワー",
+  "fourierDominantVariation": "Fourier エネルギーの主軸",
+  "fourierNoStrongDirectionalAxis": "顕著な方向性は検出されませんでした",
+  "fourierOrientationHorizontal": "水平",
+  "fourierOrientationVertical": "垂直",
+  "fourierOrientationDiagonal": "斜め",
+  "fourierDegrees": "度",
+  "fourierAt": "角度",
+  "fourierPercent": "パーセント",
+  "fourierEntropy": "スペクトルエントロピー",
+  "fourierFlatness": "スペクトル平坦度",
+  "fourierAnisotropy": "異方性",
+  "fourierFlux": "スペクトル変化量",
+  "fourierViewportAnalysis": "現在の表示範囲の基礎場を、有限の数値計算で解析します。",
+  "fourierBaseFieldNote": "画面の描画に実際に使われた基礎場を再現して解析します。流体、変形、祝福演出、操作画面の重ね表示は含みません。",
+  "compareDivider": "比較の境界線",
+  "fourierSpatialPane": "描画した空間領域の基礎場",
+  "fourierSpectrumPane": "標本化した Fourier 振幅",
+  "uncertaintyLabTitle": "フラクタル不確定性ラボ",
+  "uncertaintyLabIntro": "有限の信号を、選んだ空間マスクと Fourier マスクの両方にどの程度集中させられるか推定します。スペクトルの座標は有限格子上の周波数で、音の周波数を示すヘルツではありません。",
+  "uncertaintyExperiment": "実験",
+  "uncertaintyProductDust": "中央3分の1を除く Cantor 集合の直積",
+  "uncertaintySierpinski": "Sierpiński の絨毯",
+  "uncertaintyOrthogonalLines": "直交する2直線",
+  "uncertaintyLineObstruction": "直交する直線による既知の障害",
+  "uncertaintyLineObstructionExplanation": "球状の穴があるという条件だけでは、周波数空間に一直線に通り抜けられる経路が残り得ます。Cohen の高次元の定理では、対象となる各スケールで、物理空間では球に関する多孔性、周波数空間では直線に沿った多孔性を仮定します。",
+  "uncertaintyRecursionDepth": "再帰の深さ",
+  "uncertaintyBaseGrid": "3進格子",
+  "uncertaintySpatialMask": "空間マスク X",
+  "uncertaintyFourierMask": "Fourier マスク Y",
+  "uncertaintyOccupiedCells": "占有セル数",
+  "uncertaintyTotalCells": "総セル数",
+  "uncertaintyEstimating": "推定中…",
+  "uncertaintyRun": "有限の実験を実行",
+  "uncertaintyUnavailable": "実験を実行できません",
+  "uncertaintyEstimatedNorm": "制限付き Fourier 変換の推定ノルム",
+  "uncertaintyRetainedEnergy": "保持できるエネルギーの推定最大値",
+  "uncertaintyWorstLeakage": "漏れの推定最小値",
+  "uncertaintyHilbertSchmidt": "Hilbert–Schmidt 上界",
+  "uncertaintyConvergenceResidual": "収束残差",
+  "uncertaintyAfterIterations": "反復回数",
+  "uncertaintyConverged": "収束",
+  "uncertaintyNotConverged": "未収束",
+  "uncertaintyFiniteEstimate": "有限の実験に基づく推定値です。",
+  "shareToSocialTargets": "X／Reddit に共有",
+  "tooltipShareImage": "画像を共有",
+  "wallpaperTitle": "壁紙",
+  "wallpaperAndroidNote": "端末本来の解像度で書き出し、壁紙に設定します。",
+  "wallpaperIosNote": "iOS ではアプリから直接壁紙を設定できません。「写真」に画像を保存するので、そこから壁紙に設定してください。",
+  "wallpaperTarget": "設定先",
+  "wallpaperTargetHome": "ホーム画面",
+  "wallpaperTargetLock": "ロック画面",
+  "wallpaperTargetBoth": "両方",
+  "wallpaperPresets": "プリセット",
+  "wallpaperPresetPlain": "加工なし",
+  "wallpaperPresetHome": "ホーム画面向け",
+  "wallpaperPresetLock": "ロック画面向け",
+  "wallpaperSaveCopy": "コピーを保存",
+  "wallpaperSaveCopySubtitle": "ギャラリーにもコピーを保存します。",
+  "wallpaperApply": "適用",
+  "wallpaperApplied": "壁紙を設定しました",
+  "wallpaperSavedToPhotos": "「写真」に保存しました",
+  "wallpaperFailed": "壁紙を設定できませんでした",
+  "wallpaperAppliedCopyFailed": "壁紙は設定できましたが、コピーを保存できませんでした",
+  "wallpaperCopySavedAppFolderOnly": "コピーはアプリのフォルダにのみ保存しました。",
+  "wallpaperFailedWithError": "壁紙を設定できませんでした：{error}",
+  "@wallpaperFailedWithError": {
+    "description": "The error is a localized recovery instruction.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "presetDefault": "既定",
+  "presetClassic": "標準",
+  "presetSoftGlow": "柔らかな光",
+  "presetPsychedelic": "幻想色",
+  "presetDeepBloom": "深い光彩",
+  "tooltipExpand": "展開",
+  "tooltipCollapse": "折りたたむ",
+  "tooltipPreviousParameter": "前のパラメータ",
+  "tooltipNextParameter": "次のパラメータ",
+  "errorOverlayNotReady": "重ね表示の準備ができていません",
+  "errorCameraNotReady": "カメラの準備ができていません",
+  "shaderLoadFailed": "シェーダーを読み込めませんでした",
+  "contextMenuResetView": "表示をリセット",
+  "contextMenuOpenControls": "調整画面を開く",
+  "contextMenuOpenPresets": "プリセットを開く",
+  "contextMenuRandomize": "ランダムに変更",
+  "contextMenuExport": "書き出し",
+  "gestureDoubleTapReset": "表示をリセットしました",
+  "exportActionSaveImage": "画像を保存",
+  "exportActionSaveAndShare": "保存して共有",
+  "exportSaveLocationHint": "Pictures/FractalForge に保存します。ストレージへのアクセス許可は求められません。",
+  "exportSaveFolderHint": "{path} に保存します",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportChooseFolderHint": "保存時にフォルダを選択または確認してください。",
+  "exportFormatFallbackPng": "代わりに PNG を使用",
+  "exportSavedShareFailed": "書き出して保存しました。共有画面が開かなかったため、「写真」から保存した画像を共有してみてください。",
+  "accessibilityTitle": "アクセシビリティ",
+  "accessibilityHighContrast": "高コントラスト",
+  "accessibilityHighContrastHint": "明るい色を使い、コントラストを最大にします",
+  "accessibilityReducedMotion": "動きを減らす",
+  "accessibilityReducedMotionHint": "アニメーションや画面切り替えの動きを抑えます",
+  "accessibilityLargeTargets": "タップ領域を広げる",
+  "accessibilityLargeTargetsHint": "操作できる部分を大きくします",
+  "accessibilityZoomButtons": "拡大・縮小ボタン",
+  "accessibilityZoomButtonsHint": "ビューアに拡大・縮小ボタンを表示します",
+  "accessibilityZoomSizeComparison": "拡大時の大きさ比較",
+  "accessibilityZoomSizeComparisonHint": "最初の表示幅を1メートルと仮定し、2D の表示範囲を身近なものの大きさと比べます。",
+  "viewerZoomPower": "10{exponent}×",
+  "@viewerZoomPower": {
+    "description": "Invariant: The zoom multiplier uses superscript digits and the multiplication sign. Compact power-of-ten zoom. The exponent contains superscript digits.",
+    "placeholders": {
+      "exponent": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomPowerSpoken": "拡大率は約10の {exponent} 乗倍です。",
+  "@viewerZoomPowerSpoken": {
+    "description": "Spoken power-of-ten zoom. The exponent is an ordinary number.",
+    "placeholders": {
+      "exponent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerZoomSizeComparison": "最初の表示幅を1メートルとすると、今の表示幅はおよそ{size, select, metre{1メートル} tenCentimetres{定規の10センチメートル分} centimetre{定規の1センチメートル分} millimetre{定規の1ミリ目盛りの間隔} hair{髪の毛1本の太さ} redBloodCell{赤血球1個の幅} bacterium{細菌1個の幅} influenzaVirus{インフルエンザウイルス1個の幅} antibody{抗体1個の幅} glucoseMolecule{ブドウ糖分子1個の幅} hydrogenAtom{水素原子1個の幅} tenthOfAtom{水素原子1個の幅の10分の1} other{水素原子1個の幅の100分の1}}です。",
+  "@viewerZoomSizeComparison": {
+    "description": "Hypothetical width for a 2D zoom decade, using a one-metre opening view.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accessibilityScreenReaderActive": "スクリーンリーダーが有効です",
+  "accessibilitySystemReducedMotion": "システム設定で動きを減らす機能が有効です",
+  "accessibilitySystemHighContrast": "システム設定で高コントラストが有効です",
+  "soundEffectsTitle": "効果音",
+  "soundEffectsEnabled": "操作音",
+  "soundEffectsEnabledHint": "ボタンのタップや画面切り替えの際に小さな音を鳴らします",
+  "soundEffectsVolume": "音量",
+  "semanticFractalViewer": "操作できるフラクタルビューアです。2本の指を開閉して拡大・縮小、ドラッグして移動します。",
+  "semanticFractalCard": "フラクタル {name}、{dimension}",
+  "@semanticFractalCard": {
+    "placeholders": {
+      "name": {},
+      "dimension": {}
+    }
+  },
+  "semanticFractalCardStartHere": "「まずはこちら」のフラクタル {name}、{dimension}",
+  "@semanticFractalCardStartHere": {
+    "description": "Accessible label for the copy of a catalog card in the Start here section; the same fractal also appears in its family section.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticSlider": "{label} のスライダー。現在値は {value}、最小値は {min}、最大値は {max} です。",
+  "@semanticSlider": {
+    "placeholders": {
+      "label": {},
+      "value": {},
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticNavExplore": "探索タブ。フラクタル図鑑を閲覧します。",
+  "semanticBackButton": "前の画面に戻る",
+  "semanticCloseButton": "このダイアログを閉じる",
+  "semanticSearchField": "名前でフラクタルを検索",
+  "semanticExportButton": "現在のフラクタルを画像として書き出す",
+  "semanticControlsButton": "フラクタルのパラメータ調整画面を開く",
+  "semanticPresetsButton": "保存したプリセットを開く",
+  "semanticRandomizeButton": "フラクタルの全パラメータをランダムに変更",
+  "semanticResetViewButton": "表示を初期位置に戻す",
+  "semanticResetParamsButton": "すべてのパラメータを初期値に戻す",
+  "semanticZoomLevel": "拡大率は {percent} パーセント",
+  "@semanticZoomLevel": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "semanticLoadingShaders": "フラクタルのシェーダーを読み込んでいます。お待ちください。",
+  "semanticExportProgress": "画像を書き出しています。{percent} パーセント完了しました。",
+  "@semanticExportProgress": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "announceFractalLoaded": "フラクタル {name} を読み込みました",
+  "@announceFractalLoaded": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announcePresetApplied": "プリセット「{name}」を適用しました",
+  "@announcePresetApplied": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announceExportComplete": "書き出しが完了しました",
+  "announceViewReset": "表示を初期状態に戻しました",
+  "announceParamsRandomized": "パラメータをランダムに変更しました",
+  "semanticSplashScreen": "Fractal Forge の起動画面",
+  "@semanticSplashScreen": {
+    "description": "Screen reader heading on first launch. Fractal Forge is the app name."
+  },
+  "splashTagline": "無限に広がる数学の模様を探索しよう",
+  "semanticOnboardingProgress": "初めての方向けの案内、全 {total} ステップのうち {step} 番目",
+  "@semanticOnboardingProgress": {
+    "placeholders": {
+      "step": {},
+      "total": {}
+    }
+  },
+  "tooltipExitFullscreen": "全画面表示を終了",
+  "announceEnteredFullscreen": "全画面表示に切り替えました",
+  "announceExitedFullscreen": "全画面表示を終了しました",
+  "shareViewLinkTitle": "表示のリンクを共有",
+  "shareViewLinkDescription": "相手が開いて自由に探索できる表示を送ります。画像を共有するには「画像を書き出す」を使ってください。",
+  "shareViewLinkCopy": "リンクをコピー",
+  "shareViewLinkShare": "リンクを共有",
+  "shareViewLinkFailed": "「{action}」に失敗しました：{error}",
+  "@shareViewLinkFailed": {
+    "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shareViewLinkPreviewUnavailable": "プレビューできません",
+  "shareFullLinkShow": "リンク全体を表示",
+  "shareFullLinkHide": "リンク全体を隠す",
+  "shareTitle": "フラクタルを共有",
+  "shareSubtitle": "私が作った {fractalName} のフラクタルを見てください！",
+  "@shareSubtitle": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "tooltipShare": "共有",
+  "shareExportTitle": "共有と書き出し",
+  "shareLinkAction": "表示のリンクをコピー",
+  "actionCopy": "コピー",
+  "actionShare": "共有",
+  "linkCopied": "リンクをクリップボードにコピーしました",
+  "shareMessage": "この {fractalName} のフラクタルを見てください！ {link}",
+  "@shareMessage": {
+    "placeholders": {
+      "fractalName": {},
+      "link": {}
+    }
+  },
+  "shareSubject": "{fractalName} のフラクタル - Flutter Fractals",
+  "@shareSubject": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "videoExportTitle": "動画を書き出す",
+  "videoPresetQuickGif": "お手軽 GIF",
+  "videoPresetSocial": "SNS 向け",
+  "videoPresetHighQuality": "高画質",
+  "videoPresetLoop": "ループ GIF",
+  "videoTabAnimation": "アニメーション",
+  "videoTabQuality": "画質",
+  "videoTabAdvanced": "詳細",
+  "videoAnimationType": "アニメーションの種類",
+  "videoDuration": "長さ",
+  "videoFrames": "フレーム",
+  "videoZoomFactor": "拡大倍率",
+  "videoEasing": "速度変化",
+  "videoParameterSweep": "パラメータの連続変化",
+  "videoSelectParameter": "パラメータを選択",
+  "videoSweepStart": "開始値",
+  "videoSweepEnd": "終了値",
+  "videoPingPong": "往復再生",
+  "@videoPingPong": {
+    "description": "Playback alternates between forward and reverse."
+  },
+  "videoPingPongHint": "逆再生して開始値に戻ります",
+  "videoFormat": "形式",
+  "videoResolution": "解像度",
+  "videoFrameRate": "フレームレート",
+  "videoQualityPreset": "画質",
+  "videoLoop": "ループ",
+  "videoLoopHint": "アニメーションを繰り返し再生します",
+  "videoWatermark": "透かしを追加",
+  "videoWatermarkHint": "「Flutter Fractals」のロゴを入れます",
+  "videoEstimatedOutput": "出力の見積もり",
+  "videoTotalFrames": "総フレーム数",
+  "videoEstimatedSize": "推定ファイルサイズ",
+  "videoExportNow": "動画を書き出す",
+  "videoExporting": "動画を書き出し中…",
+  "videoExportProgress": "全 {total} フレーム中 {current} フレーム目を描画中",
+  "@videoExportProgress": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "videoExportComplete": "動画を書き出しました",
+  "videoExportFailed": "動画の書き出しに失敗しました：{error}",
+  "@videoExportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipExportVideo": "動画を書き出す",
+  "tooltipOpenHistory": "履歴",
+  "autoPilotAlignmentLabel": "自動操作を一時停止しました。拡大する位置を中央の十字に合わせてください。",
+  "@autoPilotAlignmentLabel": {
+    "description": "Live semantics announcement while auto-pilot yields to manual zoom alignment"
+  },
+  "autoExploreTitle": "自動探索",
+  "autoExploreSubtitle": "見どころを自動で探します",
+  "autoExplorePausedUserCorrection": "表示の調整中は自動操作を一時停止します。",
+  "autoExploreZoomOnlyDescription": "自動探索では、2D なら細部に向かって移動し、3D ならズームのみを行います。",
+  "autoExploreMiniCopyTitle": "小さな相似形にズーム",
+  "autoExploreMiniCopyUnavailable": "小さな相似形への経路を作れませんでした。縮小して再試行するか、相似形へのズームをオフにしてください。",
+  "autoExploreContinueTitle": "次のフラクタルに進む",
+  "autoExploreContinueSubtitle": "ズームするたびに別のフラクタルをランダムに探索します。",
+  "autoExploreTourLength": "ツアーの長さ",
+  "autoExploreEndlessTour": "無制限",
+  "autoExploreTourFinished": "ツアーが終了しました",
+  "autoExploreContinueTour": "続ける",
+  "actionResume": "再開",
+  "tooltipStartExplore": "自動探索を開始",
+  "tooltipPauseExplore": "自動探索を一時停止",
+  "statusIdle": "探索の準備完了",
+  "statusPaused": "一時停止中",
+  "statusExploring": "探索中…",
+  "speedLabel": "速度",
+  "speedSlow": "遅い",
+  "speedFast": "速い",
+  "actionPlay": "再生",
+  "actionPause": "一時停止",
+  "actionStop": "停止",
+  "historyTitle": "履歴",
+  "historyPosition": "全 {total} 件中 {current} 件目",
+  "@historyPosition": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "historyGoBack": "戻る",
+  "historyGoForward": "進む",
+  "historyTabHistory": "履歴",
+  "historyTabFavorites": "お気に入り",
+  "historyEmptyTitle": "履歴はまだありません",
+  "historyEmptySubtitle": "フラクタルの探索を始めると履歴が残ります",
+  "favoritesEmptyTitle": "お気に入りはまだありません",
+  "favoritesEmptySubtitle": "気に入った表示を保存すると、すぐに開けます",
+  "saveFavoriteTitle": "お気に入りに保存",
+  "favoritePlaceholder": "この表示の名前を入力",
+  "buttonCancel": "キャンセル",
+  "buttonSave": "保存",
+  "renameFavoriteTitle": "お気に入りの名前を変更",
+  "deleteFavoriteTitle": "お気に入りを削除",
+  "deleteFavoriteMessage": "「{name}」を削除しますか？この操作は取り消せません。",
+  "@deleteFavoriteMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "buttonDelete": "削除",
+  "alreadyFavorite": "保存済み",
+  "saveAsFavorite": "お気に入りとして保存",
+  "disable3dMessage": "この端末では 3D フラクタルは無効です。\n（Mandelbulb のシェーダー読み込みが途中で止まるためです。）",
+  "deepZoomCpuFallback": "高倍率ズーム。タップで CPU の高精度描画に切り替え",
+  "rendererAuto": "描画方式：自動",
+  "rendererCpu": "描画方式：CPU のみ",
+  "rendererGpu": "描画方式：GPU のみ（デバッグ）",
+  "tooltipGpuDebug": "GPU デバッグレポート",
+  "tooltipRandomFractal": "ランダムなフラクタル",
+  "deletePresetTitle": "プリセットを削除",
+  "deletePresetMessage": "「{name}」を削除しますか？この操作は取り消せません。",
+  "@deletePresetMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "presetDeleted": "プリセットを削除しました",
+  "presetDeleteFailed": "プリセットを削除できませんでした",
+  "renamePresetTitle": "プリセット名を変更",
+  "renamePresetHint": "新しいプリセット名",
+  "presetRenamed": "プリセット名を変更しました",
+  "presetRenameFailed": "プリセット名を変更できませんでした",
+  "tooltipDeletePreset": "プリセットを削除",
+  "tooltipRenamePreset": "プリセット名を変更",
+  "quickActionSaveLocation": "現在の位置を保存",
+  "quickActionOpenPresets": "プリセットを開く",
+  "quickActionRandomFractal": "ランダムなフラクタル",
+  "quickActionBackInHistory": "表示履歴を戻る",
+  "quickActionForwardInHistory": "表示履歴を進む",
+  "quickActionRendererMode": "描画モード",
+  "quickActionViewLogs": "ログを表示",
+  "quickActionGpuDebugReport": "GPU デバッグレポート",
+  "debugReportOpenShaderLab": "シェーダーラボを開く",
+  "debugReportCopyJson": "JSON をコピー",
+  "rendererBackendTitle": "描画方式",
+  "rendererBackendSubtitle": "フラクタルの描画方式を選んでください。自動をおすすめします。",
+  "rendererBackendAuto": "自動",
+  "rendererBackendAutoSubtitle": "正常に動作するときは GPU を使い、必要に応じて CPU に切り替えます。",
+  "rendererBackendCpuOnly": "CPU のみ（安定）",
+  "rendererBackendCpuOnlySubtitle": "常に安定した CPU 描画を使います。",
+  "rendererBackendGpuOnly": "GPU のみ（デバッグ）",
+  "rendererBackendGpuOnlySubtitle": "常に GPU 描画を試みます。端末によっては画面が黒くなったり、正しく表示されなかったりします。",
+  "cpuFallbackTryGpu": "GPU を試す",
+  "cpuFallbackReport": "報告",
+  "cpuFallbackBannerMessage": "GPU の出力が黒く見えたため、CPU 描画に切り替えました。",
+  "looperTitle": "カメラループ",
+  "looperKeyframeLoop": "A/B ループ",
+  "looperSeamlessZoom": "継ぎ目のないズーム",
+  "looperSuggestMiniCopy": "B に小さな相似形を使う",
+  "looperMiniCopyUnavailable": "さらに奥に小さな相似形が見つかりません。B を手動で設定するか、A の表示範囲を広げてください。",
+  "looperSeamlessDeeperB": "さらに拡大してから、もう一度 B を設定してください。",
+  "looperSeamlessUnsupported": "継ぎ目のないズームにはシェーダーを使った 2D 表示が必要です。この表示では A/B ループを使ってください。",
+  "looperCrossfade": "継ぎ目のクロスフェード",
+  "looperCloseMatch": "ほぼ一致",
+  "looperPartialMatch": "一部一致",
+  "looperPoorMatch": "一致度が低い",
+  "looperSimilaritySemantics": "{match}。グレースケールの平均差は最大 255 のうち {difference} です。",
+  "@looperSimilaritySemantics": {
+    "placeholders": {
+      "match": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "looperSimilarityPending": "一致度を確認中…",
+  "looperSimilarityUnavailable": "一致度を推定できません。",
+  "looperGifSummary": "GIF・{duration}・無限ループ",
+  "@looperGifSummary": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "looperSeamlessCpuPrecision": "この倍率では CPU 描画が必要です。キーフレームの拡大率を下げるか、A/B ループを使ってください。",
+  "looperCrossfadeValue": "{percent}%",
+  "@looperCrossfadeValue": {
+    "description": "Invariant: The crossfade value is a number with a percent sign.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "looperSubtitle": "カメラとパラメータをキーフレームに保存して、ループをプレビューしたり GIF に書き出したりできます。最長15秒です。",
+  "looperSetStartHint": "開始位置に移動し、A を設定してください。",
+  "looperSetEndHint": "次の位置に移動し、B を設定してください。",
+  "looperIdenticalKeyframes": "キーフレームがすべて同じです。表示位置かパラメータを変更し、もう一度 B を設定してください。",
+  "looperReadyStatus": "{count, plural, other{キーフレーム {count} 個の準備ができました}}。ループをプレビューするか、書き出してください。",
+  "@looperReadyStatus": {
+    "placeholders": {
+      "count": {
+        "description": "Number of keyframes in the loop, not output video frames.",
+        "example": "3",
+        "type": "int"
+      }
+    }
+  },
+  "looperSetA": "A を設定",
+  "looperSetB": "B を設定",
+  "looperRandomizePoint": "{label} をランダムに変更",
+  "@looperRandomizePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointRandomized": "カメラ位置 {label} をランダムに変更し、プレビューを停止しました。",
+  "@looperPointRandomized": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointUnchanged": "カメラ位置 {label} は変更していません。利用できないか、値が無効か、限界に達しています。",
+  "@looperPointUnchanged": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddRandomPoint": "ランダムな位置を追加",
+  "looperRandomUnavailableTrajectory": "軌道設定が有効な間はカメラ位置をランダムに選べません。",
+  "looperUpdatePoint": "{label} を更新",
+  "@looperUpdatePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddPoint": "{label} を追加",
+  "@looperAddPoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperRemovePoint": "キーフレーム {label} を削除",
+  "@looperRemovePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperDuration": "長さ",
+  "looperDurationValue": "{seconds} 秒／最長15秒",
+  "@looperDurationValue": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperSeconds": "{seconds} 秒",
+  "@looperSeconds": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperPreview": "プレビュー",
+  "looperStop": "停止",
+  "looperExportGif": "GIF を書き出す",
+  "looperShareLoopTooLarge": "ループが大きすぎてリンクに含められませんでした。",
+  "looperExportSuccess": "ループ GIF を書き出しました",
+  "looperExportFailed": "ループ GIF の書き出しに失敗しました：{error}",
+  "@looperExportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "looperExportSavedShareFailed": "ループ GIF を保存しました。共有画面が開かなかったため、保存したファイルを手動で共有してください。",
+  "shaderErrorTryAgain": "もう一度試す",
+  "shaderErrorGoBack": "戻る",
+  "logViewerTitle": "ログ（{filtered}/{total}）",
+  "@logViewerTitle": {
+    "placeholders": {
+      "filtered": {},
+      "total": {}
+    }
+  },
+  "logExportTitle": "ログを書き出す（{count, plural, other{{count} 件}}）",
+  "@logExportTitle": {
+    "placeholders": {
+      "count": {
+        "description": "Number of diagnostic entries to export.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "logCopyText": "テキストをコピー",
+  "logShareText": "テキストを共有",
+  "logShareJson": "JSON を共有",
+  "logCopied": "ログをクリップボードにコピーしました",
+  "logShareFailed": "共有に失敗しました：{error}",
+  "@logShareFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "logFilterTooltip": "絞り込むレベル",
+  "logFilterAll": "すべて",
+  "logFilterDebug": "デバッグ以上",
+  "logFilterInfo": "情報以上",
+  "logFilterWarn": "警告以上",
+  "logFilterError": "エラーのみ",
+  "@logFilterError": {
+    "description": "Minimum diagnostic severity, not an error notification."
+  },
+  "logNoEntries": "ログはありません",
+  "logTooltipExport": "書き出す",
+  "logTooltipClear": "クリア",
+  "exportSimpleModeHint": "簡易モードです。おすすめ設定を選び、「画像を保存」または「保存して共有」をタップしてください。",
+  "exportCustomizeModeHint": "カスタマイズが有効です。書き出し設定をすべて表示しています。",
+  "exportButtonSimple": "簡易",
+  "@exportButtonSimple": {
+    "description": "The basic export mode, in contrast to advanced options."
+  },
+  "exportButtonCustomize": "カスタマイズ",
+  "exportFormatPng": "PNG",
+  "@exportFormatPng": {
+    "description": "Invariant: PNG is the standard image format abbreviation. Image file format. Keep the format name unchanged."
+  },
+  "exportFormatJpg": "JPG",
+  "@exportFormatJpg": {
+    "description": "Invariant: JPG is the standard image format abbreviation. Image file format. Keep the format name unchanged."
+  },
+  "exportFormatWebp": "WebP",
+  "@exportFormatWebp": {
+    "description": "Invariant: WebP is the standard image format abbreviation. Image file format. Keep the format name unchanged."
+  },
+  "homeLinkBusy": "今の操作を終えてから、もう一度リンクを開いてください。",
+  "homeLinkRenderUnconfirmed": "前のビューアの描画が完了しなかったため、リンクを開きませんでした。",
+  "homeOpenLinkAnyway": "それでもリンクを開く",
+  "homeUnknownFractalType": "不明なフラクタルの種類：{type}",
+  "@homeUnknownFractalType": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "homeFractalCountBadge": "1106 種類のフラクタル",
+  "catalogAllFractals": "すべてのフラクタル",
+  "catalogCategoriesScrollForward": "他のカテゴリ",
+  "catalogCategoriesScrollBack": "前のカテゴリ",
+  "catalogFilterAll": "すべて",
+  "catalogFilterSortOrder": "並べ替え",
+  "catalogSortByCategory": "カテゴリ順",
+  "catalogSortAlphabetical": "アルファベット順（A-Z）",
+  "catalogSortAlphabeticalShort": "A-Z",
+  "@catalogSortAlphabeticalShort": {
+    "description": "Invariant: A-Z denotes ascending Latin alphabet order on the compact sort control. Compact indicator for ascending alphabetical order."
+  },
+  "catalogSwitchToList": "リスト表示に切り替え",
+  "catalogSwitchToMiniatures": "サムネイル表示に切り替え",
+  "catalogSwitchToGrid": "グリッド表示に切り替え",
+  "catalogListView": "リスト表示",
+  "catalogGridView": "グリッド表示",
+  "catalogFeatured": "注目",
+  "catalogFilterCategories": "カテゴリ",
+  "catalogResults": "検索結果",
+  "catalogCategories": "カテゴリ",
+  "actionClearFilters": "絞り込みを解除",
+  "historyCurrentLocation": "現在地",
+  "historySaveAsFavorite": "お気に入りとして保存",
+  "historyUnnamed": "名前なし",
+  "historyRename": "名前を変更",
+  "historyDelete": "削除",
+  "navBack": "戻る",
+  "navDockZoomOutTooltip": "縮小",
+  "navDockZoomInTooltip": "拡大",
+  "viewerSecondaryActionHint": "長押しまたは Shift+Enter で別の操作を開きます。",
+  "viewerSecondaryActionTouchHint": "長押しで別の操作を開きます。",
+  "viewerRandomizeShape": "形をランダムに変更",
+  "viewerRandomizeColors": "色をランダムに変更",
+  "viewerRandomizeHint": "タップでランダムに変更、長押しで編集します。",
+  "viewerDismissRandomHint": "ヒントを閉じる",
+  "tooltipFullscreen": "全画面表示",
+  "semanticSliderAdjust": "{min} から {max} まで調整できます",
+  "@semanticSliderAdjust": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticSectionHeader": "{name} セクション、{count, plural, =1{フラクタル1件} other{フラクタル {count} 件}}",
+  "@semanticSectionHeader": {
+    "placeholders": {
+      "name": {},
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticCatalogFilterChip": "{label} の絞り込み、{count, plural, other{フラクタル {count} 件}}",
+  "@semanticCatalogFilterChip": {
+    "description": "Accessible label for a catalog filter chip; selection is exposed separately.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticControlsSectionHeader": "{title} の調整項目",
+  "tooltipReportFractal": "フラクタルを報告",
+  "randomOptionsTitle": "ランダム選択の設定",
+  "randomOptionsSubtitle": "カテゴリを選び、フラクタル、パラメータ、色をランダムに変更します。",
+  "randomCategoriesTitle": "ランダム選択の対象カテゴリ",
+  "randomCategoriesSubtitle": "ランダムに選ぶフラクタルのカテゴリを指定します。",
+  "randomCategoriesAll": "すべてのカテゴリ",
+  "randomCategoriesRequired": "少なくとも1つのカテゴリを選んでください。",
+  "randomOptionsCatalogDescription": "図鑑の別の項目に切り替えます。",
+  "randomOptionsParamsDescription": "このフラクタルのまま、調整値をランダムに変えます。",
+  "randomOptionsColors": "ランダムな色",
+  "randomOptionsColorsDescription": "このフラクタルのまま、別のパレットを選びます。",
+  "exportOptionsSubtitleWithWallpaper": "現在の画像を保存、共有、または端末に合わせて調整します。",
+  "exportOptionsSubtitle": "現在の画像を保存または共有します。",
+  "exportOptionsExportDescription": "解像度と背景の透過を設定します。",
+  "exportOptionsLinkDescription": "今と同じ表示を再現できるリンクをコピーします。",
+  "exportOptionsImageDescription": "画像を描画し、インストール済みのアプリに送ります。",
+  "exportOptionsWallpaperDescription": "この表示をホーム画面やロック画面の壁紙に設定します。",
+  "kaleidoscopeOptionsTitle": "万華鏡の分割",
+  "kaleidoscopeOptionsSubtitle": "この表示の対称数と鏡映方法を選びます。",
+  "kaleidoscopeWedgeCount": "扇形の数",
+  "kaleidoscopeMirrorWedges": "扇形を鏡映",
+  "kaleidoscopeMirrorWedgesDescription": "各扇形を反転し、放射状の対称性を際立たせます。",
+  "hudPalette": "パレット",
+  "hudKaleidoscope": "万華鏡",
+  "hudRotation": "回転",
+  "hudResetViewLabel": "表示をリセット",
+  "hudResetParamsLabel": "パラメータをリセット",
+  "hudRandomizeTooltip": "パラメータをランダムに変更",
+  "hudSemanticKaleidoscopeSectors": "万華鏡の分割数",
+  "hudSemanticKaleidoscopeRotation": "万華鏡の回転",
+  "palettePickerSubtitle": "描画に使うパレットを選びます。",
+  "settingsAccessibilitySubtitle": "高コントラスト、動きの軽減、タップ領域の拡大",
+  "settingsControlsSubtitle": "タッチ操作とビューアのツールを調整",
+  "controlsDragSensitivity": "ドラッグ感度",
+  "controlsDragSensitivityValue": "{factor}×",
+  "@controlsDragSensitivityValue": {
+    "description": "Invariant: The drag sensitivity is a numeric multiplier.",
+    "placeholders": {
+      "factor": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    }
+  },
+  "controlsDoubleTapZoom": "ダブルタップでズーム",
+  "controlsViewerToolbar": "ビューアのツールバー",
+  "controlsMoveToolUp": "{tool} を上に移動",
+  "@controlsMoveToolUp": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "controlsMoveToolDown": "{tool} を下に移動",
+  "@controlsMoveToolDown": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPaletteSubtitle": "カラーパレットをカスタマイズ",
+  "settingsFormulaLab": "数式ラボ",
+  "settingsFormulaLabSubtitle": "独自の FRM 数式を入力してプレビュー",
+  "settingsDebugMode": "デバッグモード",
+  "settingsDebugModeSubtitle": "ビューアに「フラクタルを報告」ボタンを表示",
+  "ambientSound": "環境音",
+  "ambientSoundVolume": "環境音の音量",
+  "ambientSoundVolumePercent": "環境音の音量：{percent}%",
+  "@ambientSoundVolumePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ambientSoundUnavailable": "環境音を再生できません。もう一度オンにしてみてください。",
+  "settingsExplorationReminder": "探索時間のお知らせ",
+  "settingsExplorationReminderInterval": "お知らせの間隔",
+  "settingsExplorationReminderMinutes": "{minutes, plural, other{{minutes} 分}}",
+  "@settingsExplorationReminderMinutes": {
+    "placeholders": {
+      "minutes": {
+        "description": "Reminder interval in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "viewerExplorationReminder": "探索を始めてから {minutes, plural, other{{minutes} 分}}が経ちました。",
+  "@viewerExplorationReminder": {
+    "placeholders": {
+      "minutes": {
+        "description": "Elapsed exploration time in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "settingsAbout": "このアプリについて",
+  "settingsVersion": "バージョン {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "settingsThemeDark": "ダーク",
+  "settingsThemeDarkDescription": "濃い灰色の背景に宇宙を思わせる紫のテーマ",
+  "settingsThemeOled": "有機 EL ブラック",
+  "settingsThemeOledDescription": "有機 EL 画面向けの真っ黒な背景",
+  "settingsThemeHighContrast": "高コントラスト",
+  "settingsThemeHighContrastDescription": "見やすいようにコントラストを最大にします",
+  "exportResolutionScreen": "画面",
+  "exportResolutionHd": "HD (1280×720)",
+  "@exportResolutionHd": {
+    "description": "Invariant: HD (1280×720) combines the preset’s standard name with its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionFullHd": "Full HD (1920×1080)",
+  "@exportResolutionFullHd": {
+    "description": "Invariant: Full HD (1920×1080) combines the preset’s standard name with its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionQuadHd": "2K (2560×1440)",
+  "@exportResolutionQuadHd": {
+    "description": "Invariant: 2K (2560×1440) combines the preset’s standard name with its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolution4k": "4K (3840×2160)",
+  "@exportResolution4k": {
+    "description": "Invariant: 4K (3840×2160) combines the preset’s standard name with its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionInstagram": "Instagram (1080×1080)",
+  "@exportResolutionInstagram": {
+    "description": "Invariant: Instagram (1080×1080) combines the preset’s standard name with its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionInstagramStory": "Instagram ストーリーズ（1080×1920）",
+  "@exportResolutionInstagramStory": {
+    "description": "Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionTwitter": "Twitter (2400×1350)",
+  "@exportResolutionTwitter": {
+    "description": "Invariant: Twitter (2400×1350) combines the preset’s standard name with its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionCustom": "カスタム",
+  "settingsColorTheme": "配色テーマ",
+  "settingsColorThemeSubtitle": "コントラストと背景のスタイルを選びます。",
+  "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1106 種類のフラクタルを探索できます。",
+  "settingsSourceCode": "ソースコード",
+  "settingsSourceCodeSubtitle": "GitHub で Fractal Forge を見る ↗",
+  "settingsSourceCodeOpenFailed": "ソースコードを開けません。",
+  "settingsLicencesAndCredits": "ライセンスとクレジット",
+  "settingsLicencesLoadFailed": "ライセンスとクレジットを読み込めません。もう一度お試しください。",
+  "frmFormulaFieldLabel": "FRM 数式",
+  "frmRender": "描画",
+  "frmTapRenderToPreview": "「描画」をタップしてプレビュー",
+  "frmSyntaxHelp": "演算子 + - * / ^、関数（sqr、conj、exp、sin など）、(re, im) 形式の定数、変数 pixel / z / c が使えます。標準の発散条件は |z|² > 4 です。条件を変えるには cabs2(z) <= 4 のような行を追加してください。",
+  "debugReportTitle": "GPU デバッグレポート",
+  "debugReportSavedReport": "レポートを保存しました：{path}",
+  "@debugReportSavedReport": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportSavedScreenshot": "スクリーンショットを保存しました：{path}",
+  "@debugReportSavedScreenshot": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportCopiedJson": "GPU デバッグ用 JSON をクリップボードにコピーしました。Telegram に貼り付けてください。",
+  "fractalReportSaved": "レポートを保存しました：{path}",
+  "@fractalReportSaved": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "fractalReportFailed": "報告に失敗しました：{error}",
+  "@fractalReportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDialogTitle": "描画の問題を報告",
+  "reportDialogSymptoms": "該当する症状をすべて選んでください",
+  "reportDialogSymptomsHint": "現在の表示、パラメータ、タグを保存します。",
+  "reportDialogNotes": "メモ",
+  "reportDialogNotesHint": "修正に役立つ詳細（任意）",
+  "reportDialogCopyHint": "ラベルを選んでメモを追加し、レポートをコピーして AI コーディングエージェントに渡してください。自動送信はされません。",
+  "reportDialogPreview": "レポートのプレビュー",
+  "reportDialogCopiedText": "レポートをコピーしました",
+  "reportDialogAiInstructions": "以下で選択したラベルとメモをもとに、Flutter Fractal Forge のこのフラクタルを調査し、修正または改善してください。再現用リンクと記録されたパラメータや表示を使って現象を再現してください。描画状態が示すのは選択した描画方式であり、性能の実測結果ではありません。原因を特定し、必要な箇所だけを変更して、関連テストと描画確認で検証してください。",
+  "reportDialogSave": "レポートを保存",
+  "reportDialogCopyJsonTitle": "レポートの JSON をコピー",
+  "reportDialogCopiedJson": "レポートの JSON をコピーしました",
+  "reportTagLowPerformance": "動作が遅い",
+  "reportTagWeakDeepZoom": "高倍率ズームに弱い",
+  "reportTagLowDetail": "細部が粗い",
+  "reportTagNoImage": "画像が出ない",
+  "reportTagBadInitialView": "初期表示が不適切",
+  "reportTagBadDefaultParams": "初期値が不適切",
+  "reportTagNeedsMoreControlParams": "調整項目が足りない",
+  "reportTagRandomizeBreaks": "ランダム変更で不具合が起きる",
+  "reportTagRemoveCandidate": "削除候補",
+  "reportTagBadThumbnail": "サムネイルが不適切",
+  "reportTagWrongFractal": "別のフラクタルが表示される",
+  "reportTagMissingShader": "シェーダーがない",
+  "reportTagOther": "その他",
+  "moduleZetaCriticalStrip": "Riemann ゼータ関数の臨界帯",
+  "zetaContours": "色の等高線",
+  "zetaPhaseOnly": "位相のみ",
+  "zetaPhaseAndModulus": "位相と絶対値の帯",
+  "zetaGpuOnly": "このゼータ関数の図には専用シェーダーが必要です。GPU 描画に切り替えてください。CPU による代替描画はありません。",
+  "zetaGuides": "帯と表示範囲の補助線",
+  "moduleRecamanArcs": "Recamán 数列",
+  "moduleSacksSpiral": "Sacks らせん",
+  "sacksMarks": "印",
+  "sacksPrimes": "素数",
+  "sacksPrimesAndSquares": "素数と平方数",
+  "moduleUlamSpiral": "Ulam らせん",
+  "ulamStartValue": "中心の値",
+  "ulamPattern": "模様",
+  "ulamPrimes": "素数",
+  "ulamRandom": "素数と同じ密度でランダムに配置",
+  "recamanTerms": "項数",
+  "recamanLineWidth": "線幅（px）",
+  "recamanLayout": "円弧の配置",
+  "recamanAlternating": "交互",
+  "recamanAllAbove": "すべて上側",
+  "modulePerronTree": "Besicovitch — Perron の木（有限）",
+  "perronDepth": "構成の深さ",
+  "perronOverlap": "ハートの倍率",
+  "perronAngle": "回転角（度）",
+  "perronGlow": "光彩の強さ",
+  "perronStyle": "描画スタイル",
+  "perronGeometric": "幾何学的",
+  "perronLuminous": "発光",
+  "perronHue": "色相",
+  "perronGpuOnly": "この有限の Perron の木の表示にはシェーダーが必要です。CPU 描画は使えず、代替画像も表示されません。",
+  "recursiveSineSphereName": "正弦関数で再帰的に変形した球",
+  "recursiveSineSphereDepth": "変形の深さ",
+  "recursiveSineSphereStrength": "変形の強さ",
+  "recursiveSineSphereRadius": "球の半径",
+  "recursiveSineSpherePhase": "位相（ラジアン）",
+  "recursiveSineSphereRaySteps": "光線のステップ数上限",
+  "recursiveSineSphereAnimate": "位相をアニメーションで変化",
+  "viewerFormulaDetails": "数式の詳細",
+  "viewerShowFormulaAndLimits": "{name}。数式と制限を表示します。",
+  "@viewerShowFormulaAndLimits": {
+    "description": "Accessible label for the viewer title button that opens the formula and limits sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerUndo": "元に戻す",
+  "viewerRedo": "やり直す",
+  "viewerPlayCompact": "再生",
+  "viewerEditCompact": "編集",
+  "viewerEditHint": "「編集」をタップでシャッフル、長押しで調整できます。",
+  "viewerEditHintValue": "{label}：{value}",
+  "viewerEditHintOn": "オン",
+  "viewerEditHintOff": "オフ",
+  "viewerColorCompact": "色",
+  "@viewerColorCompact": {
+    "description": "Short toolbar label for the color tool."
+  },
+  "viewerMixCompact": "混合",
+  "viewerSaveCompact": "保存",
+  "viewerEditTools": "フラクタルを編集",
+  "viewerChooseColors": "色を選択。長押しでランダムに変更",
+  "viewerToolsCompact": "ツール",
+  "viewerMoreTools": "ツール",
+  "viewerToolOptions": "オプション",
+  "viewerCopyLinkAction": "リンクをコピー",
+  "viewerActionSectionSaveShare": "保存と共有",
+  "viewerActionSectionExploreAnimate": "探索とアニメーション",
+  "viewerActionSectionVisualEffects": "視覚効果",
+  "viewerActionSectionViewReport": "表示と報告",
+  "viewerActionSettingsPalette": "パレット設定",
+  "viewerActionSettingsExplore": "探索設定",
+  "viewerActionSettingsKaleidoscope": "万華鏡の設定",
+  "viewerActionSettingsFourier": "Fourier 解析の設定",
+  "viewerActionSettingsText": "重ねる文字を編集",
+  "viewerActionSettingsCyclePalette": "次のパレット",
+  "viewerActionSettingsExploreCompact": "探索の設定",
+  "viewerActionSettingsPaletteCompact": "パレットを編集",
+  "viewerActionSettingsCyclePaletteCompact": "次のパレット",
+  "viewerActionSettingsFourierCompact": "Fourier 解析の設定",
+  "viewerActionSettingsTextCompact": "文字を編集",
+  "viewerActionSettingsTextCompactTitle": "文字",
+  "viewerActionSettingsReportCompact": "報告",
+  "viewerActionSettingsRandomCompact": "ランダム選択",
+  "viewerActionSettingsFourierCompactTitle": "Fourier 解析",
+  "@viewerActionSettingsFourierCompactTitle": {
+    "description": "Fourier is a surname; compact heading for spectrum options."
+  },
+  "paletteRainbow": "虹",
+  "paletteReliefName": "{base} の浮き彫り {number}",
+  "@paletteReliefName": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "paletteHueRed": "赤",
+  "paletteHueOrange": "オレンジ",
+  "paletteHueYellow": "黄",
+  "paletteHueLime": "黄緑",
+  "paletteHueGreen": "緑",
+  "paletteHueTeal": "青緑",
+  "paletteHueCyan": "シアン",
+  "paletteHueBlue": "青",
+  "paletteHueViolet": "すみれ色",
+  "paletteHueMagenta": "マゼンタ",
+  "@paletteHueMagenta": {
+    "description": "Name of a hue in the color palette."
+  },
+  "paletteHuePink": "ピンク",
+  "paletteCyclic": "循環",
+  "paletteNonCyclic": "非循環",
+  "palettePreviewUnavailable": "パレットをプレビューできません",
+  "mathMilnorLimits": "着想を得た図であり、エキゾチック球面ではありません。N 回以内に発散しなくても有界とは限りません。調べるのは 0 の軌道のみで、連結性軌跡の全体ではありません。",
+  "@mathMilnorLimits": {
+    "description": "Limits of a finite orbit test. Preserve the distinction between failure to escape and proof of boundedness."
+  },
+  "mathTriangleUnion": "平行移動した三角形の和集合",
+  "mathPerronLimits": "有限の近似であり、面積ゼロの集合や針の連続運動を示すものではありません。",
+  "@mathPerronLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathImplicitSurface": "3次元の陰関数曲面",
+  "mathLevelSetIntersection": "安全側に見積もった等位集合との交差",
+  "mathSineSphereLimits": "正弦関数で有限回変形した球であり、符号付き距離関数（SDF）でも無限のフラクタルでもありません。",
+  "@mathSineSphereLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathDomainWarping": "Íñigo Quílez の定義域の変形に着想を得ています",
+  "@mathDomainWarping": {
+    "description": "Keep the name and attribution to Íñigo Quílez."
+  },
+  "mathNumberWalls": "数の壁",
+  "mathFiniteField": "有限体",
+  "mathDiscreteField": "離散場",
+  "mathToeplitzDeterminants": "厳密な Toeplitz 行列式",
+  "mathWallSimilarity": "自己相似性は数列と法によって変わります",
+  "mathWallVariants": "同じ数の壁で数列を変えたもの",
+  "mathComplexDynamics": "複素力学系",
+  "@mathComplexDynamics": {
+    "description": "Iteration of functions of a complex variable."
+  },
+  "mathRootFinding": "求根法",
+  "@mathRootFinding": {
+    "description": "Mathematical methods for finding zeros of functions."
+  },
+  "mathGeometricConstructions": "反復関数系（IFS）と幾何学的構成",
+  "@mathGeometricConstructions": {
+    "description": "IFS stands for iterated function systems."
+  },
+  "mathMapsAndFlows": "写像・流れ・アトラクター",
+  "@mathMapsAndFlows": {
+    "description": "Catalog filter and section title for a family of fractals. Maps are mathematical transformations, not geographic maps."
+  },
+  "mathTilings": "平面充填・置換・L 系",
+  "@mathTilings": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathAutomata": "セルオートマトンと成長",
+  "@mathAutomata": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathScientificFields": "場・スペクトル・科学的可視化",
+  "@mathScientificFields": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathArtisticSystems": "手続きによる生成と芸術表現",
+  "@mathArtisticSystems": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathUnclassified": "未分類",
+  "@mathUnclassified": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathReviewedRecurrence": "ソースで確認済みの漸化式",
+  "mathNamedConfiguration": "名前付き設定",
+  "mathUnverifiedIdentity": "同一性は未検証",
+  "mathFormulaNotReviewed": "数式は未確認",
+  "mathInspiredTiling": "平面充填に着想を得た可視化",
+  "mathInspiredPacking": "充填に着想を得た構成",
+  "mathParameters": "パラメータ設定",
+  "mathExponentFamily": "指数を変えた関数族の一例",
+  "mathColoringVariant": "配色の違い",
+  "mathMeasurementVariant": "配色・測定方法の違い",
+  "mathRelatedMethod": "関連する手法",
+  "mathDifferentRecurrence": "異なる漸化式",
+  "mathParameterPlane": "パラメータ平面",
+  "mathDynamicalPlane": "力学平面",
+  "mathRootBasins": "根の吸引域",
+  "mathEscapeView": "発散・有界性の表示",
+  "mathSlice2d": "2次元断面",
+  "mathVolume3d": "3次元立体",
+  "mathComplex": "複素数",
+  "mathReal": "実数",
+  "@mathReal": {
+    "description": "The field of real numbers."
+  },
+  "mathQuaternion": "四元数",
+  "mathBicomplex": "双複素数",
+  "mathUnverified": "未検証",
+  "mathDiscrete": "離散",
+  "mathView2d": "2D 表示",
+  "mathView3d": "3D 表示",
+  "mathReviewedConfiguration": "漸化式はソースで確認済み。名前付きの初期設定です。",
+  "@mathReviewedConfiguration": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumericalRegularization": "漸化式はソースで確認済み。数値計算で正則化を行う場合があります。",
+  "@mathNumericalRegularization": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathConvergenceCaution": "更新則はソースで確認済み。色は収束の証明にはなりません。",
+  "@mathConvergenceCaution": {
+    "description": "Source inspection verifies the update rule only. A pixel color cannot establish mathematical convergence."
+  },
+  "mathUnboundUpdate": "緩和係数の uniform 変数に値が設定されていないため、実際の更新則は未検証です。",
+  "@mathUnboundUpdate": {
+    "description": "The shader input for relaxation has no bound value. The effective update cannot be verified."
+  },
+  "mathTilingLimits": "平面充填に着想を得ています。厳密な置換による充填かどうかは未検証です。",
+  "@mathTilingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPackingLimits": "充填に着想を得ています。標準の接触条件を満たすかは未検証です。",
+  "@mathPackingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathInspiredRule": "規則に着想を得た手続き的な可視化",
+  "@mathInspiredRule": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathRuleView": "手続き的な規則の表示",
+  "mathRuleVisualization": "手続き的な規則の可視化",
+  "mathNearestRoot": "最も近い根に応じた吸引域の彩色",
+  "mathInitialConditions": "初期条件ごとの発散・有界性を示し、軌道密度は示しません",
+  "mathTimeSlice": "4次元状態の時間とともに変化する2次元断面",
+  "mathEscapeTime": "発散までの時間",
+  "mathOrbitTrap": "軌道トラップによる彩色",
+  "mathHouseholder": "Householder 補正",
+  "mathNoRelationship": "関係は確認されていません",
+  "mathJuliaParameters": "2次 Julia のパラメータ設定",
+  "mathExponentLimits": "指数を変えた関数族の一例。多項式とは限りません。",
+  "@mathExponentLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPhoenixMemory": "漸化式が異なります。記憶項があり、Julia の配色を変えただけではありません。",
+  "mathMandelbrotColoring": "2次 Mandelbrot の配色・測定方法を変えたもの",
+  "mathConjugatePower": "漸化式が異なり、べき乗の前に複素共役を取ります。",
+  "mathAbsolutePower": "漸化式が異なり、べき乗の前に成分ごとの絶対値を取ります。",
+  "mathProceduralRule": "規則の設定に基づく手続き的な可視化で、CA の時間発展を検証したものではありません。",
+  "mathRootMethods": "関連する求根法ですが、同じ手法の別名ではありません。",
+  "mathAperiodicTilings": "関連する非周期的な平面充填ですが、同じものの別名ではありません。",
+  "mathInversiveConstructions": "関連する反転による構成ですが、次元が異なります。断面・射影の関係は未検証です。",
+  "mathAlgebraDimension": "基礎となる代数の次元と描画の次元が異なります",
+  "mathDifferentAlgebra": "異なる代数上の関連手法であり、複素数版の別名ではありません。",
+  "mathUnverifiedFormula": "未検証の数式です。この描画方式は数学的な確認を受けていません。",
+  "mathPerformance": "ライブ演出用フラクタル",
+  "@mathPerformance": {
+    "description": "Catalog family for interactive audiovisual performance, not computational speed."
+  },
+  "mathProjectionXZ": "有限の3次元軌道を x-z 平面に射影",
+  "mathProjectionOblique": "有限の3次元軌道を正規直交基底をもつ斜めの平面に射影",
+  "mathFixedStep": "固定刻みの RK4 軌道",
+  "mathTrajectoryLimits": "有限の数値近似です。シード、刻み幅、初期に除くステップ数、サンプル数を保存します。旧形式の表示では従来の図を維持します。",
+  "@mathTrajectoryLimits": {
+    "description": "This is a finite numerical approximation. Previously saved portraits represent initial conditions."
+  },
+  "mathNumberTheory": "数論",
+  "@mathNumberTheory": {
+    "description": "Catalog filter and section title for a family of fractals. The mathematical study of integers."
+  },
+  "mathDomainColoring": "定義域の彩色",
+  "mathBorwein": "関数等式と Borwein の加速法を用いたイータ級数",
+  "mathZetaLimits": "−10 ≤ Re(s) ≤ 10、|Im(s)| ≤ 50 での ζ の数値計算です。色が集まる点が零点です。自明な零点は実軸上の負の偶数にあります。Re(s) = ½ 上に表示した非自明な零点は Riemann 予想を図示したもので、証明ではありません。",
+  "@mathZetaLimits": {
+    "description": "Preserve the domain bounds and distinguish a visual illustration of the Riemann hypothesis from proof."
+  },
+  "mathSquareGrid": "正方格子",
+  "mathAntWalk": "多色のアリの厳密な歩行",
+  "mathAntLimits": "有界な格子上の有限回の歩行",
+  "@mathAntLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathAntRules": "同じアリで曲がる規則を変えたもの",
+  "mathIntegers": "整数",
+  "mathSquareSpiral": "整数の正方形らせん",
+  "mathUlam": "Ulam の素数らせん",
+  "mathUlamLimits": "有限の正方形らせん上の素数分布であり、自己相似フラクタルではありません。",
+  "@mathUlamLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathArchimedeanSpiral": "整数を並べたアルキメデスのらせん",
+  "mathSacks": "Sacks の数のらせん",
+  "mathSacksLimits": "有限のらせん上の素数分布であり、自己相似フラクタルではありません。",
+  "@mathSacksLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumberLine": "数直線上の半円",
+  "mathRecaman": "OEIS A005132 の円弧図",
+  "@mathRecaman": {
+    "description": "Sequence identifier OEIS A005132 must remain unchanged."
+  },
+  "mathRecamanLimits": "有限の整数列の図であり、自己相似フラクタルではありません。",
+  "@mathRecamanLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathStartingName": "初期設定：{name}",
+  "@mathStartingName": {
+    "description": "The initial preset name may differ from the current edited mathematical rule.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMilnorOrbit": "{equation}。0 の有限軌道のみを表示します。",
+  "@mathMilnorOrbit": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathZetaRule": "{equation}。Re(s) < ½ では反射公式を使います。色相は arg ζ(s)、任意で表示できる帯は log|ζ(s)| を示します。明るい補助線は Re(s) = ½、暗い補助線は Re(s) = 0 と 1 を示します。",
+  "@mathZetaRule": {
+    "description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathAntRule": "{turn} に従って曲がり、色を (k + 1) mod（規則の長さ）に変更してから、1マス進みます",
+  "@mathAntRule": {
+    "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUlamRule": "{equation}。中心を k = 1 とし、右、上、左、下の順に正方形の輪を広げます。0–500 番目の輪では試し割りで素数を厳密に判定します。",
+  "@mathUlamRule": {
+    "description": "The equation includes the chosen first number. Keep the range 0–500 and k = 1 unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSacksRule": "整数 n を半径 √n、角度 2π√n に配置します。平方数は x 軸の正の部分に並びます。",
+  "@mathSacksRule": {
+    "description": "Preserve n, √n and the angle 2π√n."
+  },
+  "mathRecamanRule": "a(0) = 0。差が正で未使用なら a(n) = a(n−1) − n、それ以外は a(n) = a(n−1) + n",
+  "@mathRecamanRule": {
+    "description": "Keep signs and subscripts. Subtract only when the resulting positive integer has not occurred yet."
+  },
+  "mathTrajectoryRule": "{equations}。初期値 {seed} からの有限の RK4 近似。dt={step}、初期に除くステップ数={burnIn}、サンプル数={samples}、射影={projection}。旧形式の保存済み表示では初期条件の図を維持します。",
+  "@mathTrajectoryRule": {
+    "description": "Numerical RK4 integration. Keep equation, seed coordinates, time step, discarded steps, retained samples and projection ID verbatim.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      },
+      "seed": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      },
+      "burnIn": {
+        "type": "String"
+      },
+      "samples": {
+        "type": "String"
+      },
+      "projection": {
+        "type": "String"
+      }
+    }
+  },
+  "mathFractionalPower": "{equation}。分枝を選んだ実数乗（atan）。{initial}。半径の下限は 1e-8",
+  "@mathFractionalPower": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNegativeDegree": "{equation}。有理写像の変種であり、逆反復ではありません。{initial}。半径の下限は 1e-8",
+  "@mathNegativeDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathIntegerDegree": "{equation}。次数が整数の多項式。{initial}。半径の下限は 1e-8",
+  "@mathIntegerDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuadraticTricorn": "{equation}。2次の Tricorn",
+  "@mathQuadraticTricorn": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerMember": "{equation}。べき関数族の一例",
+  "@mathPowerMember": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerBranch": "{equation}。べき関数族の一例で、分枝を選んだ実数乗を使います",
+  "@mathPowerBranch": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathTrapMode": "{equation}。軌道トラップのモード {mode} は測定方法や配色を変えますが、漸化式は変えません。",
+  "@mathTrapMode": {
+    "description": "A mode number selects a display measurement. It leaves the underlying iteration unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSineClamp": "{equation}。超越関数の成分を +/-20 に制限し、対数と除算を安全に計算します。",
+  "@mathSineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathCosineClamp": "{equation}。入力成分を +/-12 に制限し、対数と除算を安全に計算します。",
+  "@mathCosineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathLifeRule": "ライフゲーム型 {rule}。規則を手続き的に可視化したもので、CA の時間発展を検証したものではありません。",
+  "@mathLifeRule": {
+    "description": "The rule is a literal birth/survival mask. The visual effect does not certify cellular evolution.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNewtonRule": "{equation}。除算を正則化しています。色は収束の証明にはなりません。",
+  "@mathNewtonRule": {
+    "description": "Keep the equation unchanged. Regularization affects division and displayed colors do not establish convergence.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUnboundFormula": "実際の数式は未検証です。シェーダーの式は {equation} ですが、緩和係数の uniform 変数に値が設定されていません。",
+  "@mathUnboundFormula": {
+    "description": "The displayed shader formula is unverified because the relaxation uniform receives no value. Keep all symbols unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathRegularizedRule": "{equation}。除算を正則化しています。",
+  "@mathRegularizedRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathHenonRule": "{equations}。初期状態 = 4*pixel。発散・有界性を表示します。",
+  "@mathHenonRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuaternionRule": "{equation}。四元数。{initial}",
+  "@mathQuaternionRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathStartingConfiguration": "初期設定",
+  "mathCurrentRule": "現在の規則・数式",
+  "mathFibonacciStatus": "C² の2次元の初期断面であり、不変ではありません。暗い部分は N 回以内に発散しなかっただけで、有界性が証明されたわけではありません。浮動小数点数の比較は証明にはなりません。",
+  "moduleUniformSpanningTree": "一様全域木",
+  "treeDescription": "有限の正方格子上で Wilson 法によりループを消去しながらランダムに歩きます。境界の頂点は格子内の隣接点にのみつながります。頂点をタップすると根までの経路が表示されます。リセットすると1手ずつ再生できます。",
+  "treeSide": "格子の一辺",
+  "treeRoot": "根",
+  "treeTopLeft": "左上",
+  "treeTopRight": "右上",
+  "treeBottomLeft": "左下",
+  "treeBottomRight": "右下",
+  "treeCenter": "中央",
+  "treeSeed": "シード",
+  "treeBudget": "歩数の上限",
+  "treeReset": "歩行をリセット",
+  "treeFinish": "最後まで歩く",
+  "treeStep": "1歩進む",
+  "treeStatus": "頂点 {vertex}・根 {root}",
+  "@treeStatus": {
+    "placeholders": {
+      "vertex": {
+        "type": "int"
+      },
+      "root": {
+        "type": "int"
+      }
+    }
+  },
+  "treeWalking": "歩行の第 {step} 歩",
+  "@treeWalking": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "treeCapped": "歩数の上限に達しました。上限を増やすかシードを変えてください。",
+  "moduleSleTrace": "Schramm–Loewner の軌跡（SLE）",
+  "sleDescription": "上半平面で弦状 SLE の有限近似をたどります。シードから生成した分散 κt のブラウン運動を駆動関数として、切れ込みが動きます。理論上の次元は極限曲線のものです。",
+  "sleKappa": "拡散係数 κ",
+  "sleSteps": "ステップ数",
+  "sleMillis": "時間刻み（× 0.001）",
+  "sleSeed": "シード",
+  "sleReseed": "シードを更新",
+  "sleSettings": "シード {seed}・{steps} ステップ",
+  "@sleSettings": {
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "sleTheory": "理論上の次元 1 + κ/8 = {dimension}",
+  "@sleTheory": {
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleFkRandomCluster": "FK ランダムクラスター",
+  "fkDescription": "つながった格子点を同じ色で示します。金色の線は最長の境界ループです。境界を接続すると外枠を通して境界上の格子点がつながります。q = 1 では各辺が独立に確率 p で開きます。q が大きいと、すべての辺の更新を12回繰り返しても標本が平衡に達しないことがあります。",
+  "fkSize": "一辺の格子点数",
+  "fkP": "辺のパラメータ p",
+  "fkQ": "クラスターの重み q",
+  "fkSeed": "シード",
+  "fkWired": "境界の格子点を接続",
+  "fkFreeLabel": "自由境界",
+  "fkWiredLabel": "接続境界",
+  "fkCount": "{count} {count, plural, =1{クラスター} other{クラスター}}",
+  "@fkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moduleSelfSimilarMeasure": "自己相似測度",
+  "measureDescription": "重み付き写像 fᵢ(x) = rᵢx + tᵢ が質量をどう分配するか比べます。棒は各範囲を囲む区間、帯は有限のヒストグラムです。式には異なる合成写像ごとの確率を使い、写像が重なる場合も推定値を求めます。",
+  "measureRate": "比率 {index}（÷12）",
+  "@measureRate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureShift": "平行移動量 {index}（÷12）",
+  "@measureShift": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureWeight": "重み {index}",
+  "@measureWeight": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureDimension": "推定次元・min(1, h/χ) ≈ {value}",
+  "@measureDimension": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measureOverlap": "一致する写像を統合しました",
+  "measureRebuild": "再構成",
+  "modulePoissonVoronoiCrossing": "Poisson–Voronoi の横断",
+  "vorDescription": "p を上げると、各セルの印を変えずに占有セルを増やせます。辺を共有してつながるセルを同じ色で、横断経路を金色で示します。この有限の Poisson 近似では正方形内の最大180点を抽出し、外側の点は無視します。",
+  "vorProbability": "占有確率 p",
+  "vorSeed": "シード",
+  "vorBudget": "探索上限（セル数）",
+  "vorFound": "横断経路が見つかりました",
+  "vorAbsent": "この有限の範囲には横断経路がありません",
+  "vorCapped": "計算量の上限に達したため探索を停止しました",
+  "moduleDoubleDimer": "二重ダイマーのループ",
+  "dimerDescription": "有限の正方格子で独立な2つの完全マッチングを比べます。共通の辺は灰色で1回だけ表示し、残りのループは入れ子の深さで色分けします。この有限モデルは半平面でのスケーリング極限を表すものではありません。",
+  "dimerLayer": "レイヤー",
+  "dimerGrid": "格子の大きさ",
+  "dimerSeed": "シード",
+  "dimerBudget": "数え上げの上限（状態数）",
+  "dimerOverlay": "重ね合わせ",
+  "dimerA": "マッチング A",
+  "dimerB": "マッチング B",
+  "dimerLoops": "ループのみ",
+  "dimerCapped": "数え上げの上限に達し、標本を得られませんでした。上限を増やすか、格子を小さくしてください。",
+  "moduleEpicycles": "周転円",
+  "epicyclesPath": "経路",
+  "epicyclesStar": "星",
+  "epicyclesSquare": "正方形",
+  "epicyclesKoch": "Koch 雪片",
+  "epicyclesHilbert": "Hilbert のループ",
+  "epicyclesCustom": "独自の経路",
+  "epicyclesTerms": "項数",
+  "epicyclesSpeed": "速度",
+  "epicyclesShowCircles": "円を表示",
+  "epicyclesShowTrace": "軌跡を表示",
+  "epicyclesWave": "円と波",
+  "epicyclesDrawing": "円で描く",
+  "epicyclesDraw": "描く",
+  "epicyclesTime": "時間",
+  "epicyclesReadyToDraw": "グラフ上に一筆で描いてください。指を離すと線が閉じます。",
+  "epicyclesShortStroke": "もう少し長く、8点以上を通る線を描いてください。前の経路は維持しました。",
+  "epicyclesEmptyStroke": "グラフ上を移動しながら線を描いてください。前の経路は維持しました。",
+  "epicyclesUnavailable": "周転円を読み込めませんでした。モジュールを開き直してください。",
+  "epicyclesPlotValue": "周転円。経路は {path}、{count, plural, other{円は {count} 個}}、誤差は経路の大きさの {error} パーセントです。",
+  "@epicyclesPlotValue": {
+    "description": "Screen reader summary of the closed path, Fourier terms and mean reconstruction error.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
+  "epicyclesWaveValue": "円と波。回転する点の高さが正弦波を描きます。",
+  "param4DSlice": "4次元断面",
+  "moduleTesseract": "正八胞体",
+  "tesseractView": "4次元表示",
+  "tesseractWireframe": "正八胞体の骨組み",
+  "tesseractHypersphere": "超球面の断面",
+  "tesseractSlicePosition": "断面の位置（w）",
+  "tesseractAngle": "{plane} 平面での回転",
+  "@tesseractAngle": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractProjectionDistance": "投影距離（w）",
+  "tesseractAxis": "{axis} 軸",
+  "@tesseractAxis": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationSummary": "回転角は {angles} です。",
+  "@tesseractRotationSummary": {
+    "placeholders": {
+      "angles": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractEmpty": "w = {w} の断面は空です。断面を見るには w を −1 から 1 の間に動かしてください。",
+  "@tesseractEmpty": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractPoint": "w = {w} の断面は点です。",
+  "@tesseractPoint": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractBall": "w = {w} の断面は半径 {radius} の球です。",
+  "@tesseractBall": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "radius": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractLoading": "4次元図形を読み込み中…",
+  "tesseractUnavailable": "4次元図形を読み込めませんでした。アプリを再起動するか、ページを再読み込みしてください。",
+  "coastlineMeasure": "測定",
+  "coastlineTitle": "海岸線を測る定規",
+  "coastlineShape": "基準図形",
+  "coastlineSnowflake": "Koch 雪片",
+  "coastlineOpenCurve": "閉じていない Koch 曲線",
+  "coastlineReference": "基準曲線に沿ってコンパスで長さを測ります。元の一辺の長さを1とします。",
+  "coastlineRuler": "定規の長さ",
+  "coastlineRulerValue": "定規の長さ：{ruler}",
+  "@coastlineRulerValue": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLength": "測定した長さ",
+  "coastlineLengthValue": "測定した長さ：{length}",
+  "@coastlineLengthValue": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineEstimate": "次元の推定値：{estimate}。既知の値：{known}。",
+  "@coastlineEstimate": {
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      },
+      "known": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineRange": "深さ {depth}・定規の範囲：{small}～{large}",
+  "@coastlineRange": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      },
+      "small": {
+        "type": "String"
+      },
+      "large": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineChart": "両対数近似・次元 = 1 − 傾き",
+  "coastlineLogRuler": "ln(定規の長さ)",
+  "coastlineLogLength": "ln(測定した長さ)",
+  "coastlineTableRow": "定規の長さは {ruler}、測定した長さは {length} です。",
+  "@coastlineTableRow": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLoading": "基準曲線を測定中…",
+  "coastlineUnavailable": "測定結果を読み込めませんでした。「測定」を閉じて開き直してください。直らない場合はアプリを再読み込みしてください。",
+  "startupLoading": "読み込み中…",
+  "@startupLoading": {
+    "description": "Shown while preferences and services load before Home."
+  },
+  "startupFailed": "起動できませんでした",
+  "startupRecovery": "アプリの読み込みが完了しませんでした。再試行するか、診断のため SAFE_MODE=1 を指定して起動してください。",
+  "@startupRecovery": {
+    "description": "Keep the launch flag SAFE_MODE=1 exactly as written."
+  },
+  "safeModeBanner": "セーフモード：端末のクラッシュの原因を調べるため、シェーダー描画を無効にしています。",
+  "catalogListPreviewApproximate": "近似表示",
+  "@catalogListPreviewApproximate": {
+    "description": "Short label on a lower quality thumbnail in the list."
+  },
+  "gaussianQuaternionSlice": "四元数の断面",
+  "@gaussianQuaternionSlice": {
+    "description": "Open a cross section of quaternion points, not a section of the menu."
+  },
+  "gaussianStepValue": "歩幅の二乗の上限：{limit}",
+  "@gaussianStepValue": {
+    "description": "Squared length of one step on the Gaussian prime map.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "numberWallSeedValue": "乱数シード：{seed}",
+  "@numberWallSeedValue": {
+    "description": "Seed integer used to reproduce a random sequence.",
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      }
+    }
+  },
+  "epicyclesTimeValue": "時間：{percent}%",
+  "@epicyclesTimeValue": {
+    "description": "Position in the animation as a whole percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerColorSchemeNumber": "配色 {index}",
+  "@viewerColorSchemeNumber": {
+    "description": "Numeric index of an unnamed color scheme.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "looperCrossfadeLabel": "継ぎ目のクロスフェード・{percent}",
+  "@looperCrossfadeLabel": {
+    "description": "Crossfade value including the percent sign.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetLabel": "書き出し設定「{name}」、{details}",
+  "@exportPresetLabel": {
+    "description": "Spoken export setting name followed by file format and pixel dimensions.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetSelected": "書き出し設定「{name}」、{details}、選択中",
+  "@exportPresetSelected": {
+    "description": "Spoken selected export setting name followed by file format and pixel dimensions.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPlan": "{format}・{resolution}",
+  "@exportPlan": {
+    "description": "File format and resolution in pixels, displayed on an export option.",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "resolution": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFormatWithFallback": "{format}（{fallback}）",
+  "@exportFormatWithFallback": {
+    "description": "File format and localized explanation of PNG fallback.",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "fallback": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFileDetail": "{resolution}・{format}・{size}",
+  "@exportFileDetail": {
+    "description": "Image dimensions in pixels, format name and file size including unit (B, KB or MB).",
+    "placeholders": {
+      "resolution": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportVideoDefaults": "動画の書き出し画面は開発中です。「書き出し」をタップすると既定の設定で実行します。",
+  "shareFractalCaption": "Fractal Forge の {name}。",
+  "@shareFractalCaption": {
+    "description": "Name of the selected fractal. Fractal Forge is the product name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDiagnosticLog": "Flutter Fractal Forge の診断ログ",
+  "@shareDiagnosticLog": {
+    "description": "Keep the product name Flutter Fractal Forge."
+  },
+  "failureRetry": "もう一度お試しください。",
+  "@failureRetry": {
+    "description": "Recovery advice used as the reason in a failed operation message when the cause is unknown."
+  },
+  "failureStorage": "空き容量と書き込み権限を確認してから、もう一度お試しください。",
+  "failureDirectory": "保存先のフォルダを開けませんでした。アクセス権を確認して、もう一度お試しください。",
+  "failureUnsupported": "この環境ではこの操作は使えません。",
+  "failureSize": "画像サイズを小さくして、もう一度お試しください。",
+  "failureBusy": "今の書き出しが終わってから、もう一度お試しください。",
+  "batchRestoreFailed": "元の表示に戻せませんでした。フラクタルを開き直してください。",
+  "batchExportItem": "書き出し中（{index}/{total}）：{name}",
+  "@batchExportItem": {
+    "description": "One-based index and total number of presets; name may be user text.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "batchBuildingSheet": "一覧画像を作成中…",
+  "@batchBuildingSheet": {
+    "description": "A sheet of exported image thumbnails."
+  },
+  "batchCancelledAfter": "{total} 件中 {count} 件でキャンセルしました",
+  "@batchCancelledAfter": {
+    "description": "Completed and planned item counts at cancellation.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportLocation": "保存先：{path}",
+  "@batchExportLocation": {
+    "description": "The local folder path is user data.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSheetLocation": "一覧画像：{path}",
+  "@batchSheetLocation": {
+    "description": "Path of the file showing all exported thumbnails.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchGalleryStatus": "{status}。{warning}",
+  "@batchGalleryStatus": {
+    "description": "Batch outcome and a warning about images not copied to the gallery.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperFailedWithCopy": "壁紙を設定できませんでした：{error} コピーはアプリのフォルダにのみ保存しました。",
+  "@wallpaperFailedWithCopy": {
+    "description": "Applying the wallpaper failed after an app-only save. The localized recovery sentence includes final punctuation.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperCopyStatus": "{status}。{warning}",
+  "@wallpaperCopyStatus": {
+    "description": "Wallpaper outcome and a warning that a copy is only in the app folder.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "frmSyntaxError": "{position} 文字目の FRM 構文に誤りがあります。下の例を確認してください。",
+  "@frmSyntaxError": {
+    "description": "One-based position of a parser error in the entered formula. Keep FRM.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "frmUnknownVariable": "不明な変数：{name}",
+  "@frmUnknownVariable": {
+    "description": "Variable name typed into the formula editor; do not translate the name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "frmEvaluationFailed": "数式を評価できませんでした。変数と演算を確認してください。",
+  "cpuFallbackTitle": "安定した CPU 描画を使用中",
+  "@cpuFallbackTitle": {
+    "description": "The CPU fallback renderer is active."
+  },
+  "trajectoryRenderFailed": "軌道を描画できませんでした。表示をリセットするか、別のフラクタルをお試しください。",
+  "@trajectoryRenderFailed": {
+    "description": "Shown when an attractor orbit cannot be computed safely."
+  },
+  "cpuCheckPassed": "CPU 検査：合格 比率={ratio}",
+  "@cpuCheckPassed": {
+    "description": "Debug overlay: fraction of non-black pixels in a valid CPU frame, from zero to one.",
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuCheckWarning": "CPU 検査：警告 比率={ratio}",
+  "@cpuCheckWarning": {
+    "description": "Debug overlay: fraction of non-black pixels in a suspect CPU frame, from zero to one.",
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuRenderFailed": "CPU 描画に失敗しました。別のフラクタルをお試しください。",
+  "cpuHighResolution": "高解像度 ✦",
+  "rendererHighPrecision": "高精度（CPU）",
+  "rendererFiniteTrajectory": "有限の RK4 軌道",
+  "@rendererFiniteTrajectory": {
+    "description": "RK4 is the Runge–Kutta method; retain the abbreviation."
+  },
+  "rendererPrecisionPending": "高精度描画の待機中",
+  "rendererDeepPreview": "GPU 高倍率プレビュー",
+  "rendererCpuPrecision": "CPU 高精度描画",
+  "fourierSpatialView": "空間領域の表示",
+  "@fourierSpatialView": {
+    "description": "The image before the Fourier transform."
+  },
+  "fourierMagnitude": "Fourier 振幅",
+  "@fourierMagnitude": {
+    "description": "Magnitude spectrum, not a physical size. Fourier is a surname."
+  },
+  "fourierAxis": "Fourier エネルギーの主軸は{orientation}方向、角度は {degrees, plural, other{{degrees} 度}}",
+  "@fourierAxis": {
+    "description": "Localized orientation and axis angle in whole degrees.",
+    "placeholders": {
+      "orientation": {
+        "type": "String"
+      },
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "fourierSummary": "Fourier スペクトル。低周波のパワーは {low} パーセント、中周波は {mid} パーセント、高周波は {high} パーセントです。{axis}。スペクトルエントロピーは {entropy}、スペクトル平坦度は {flatness}、異方性は {anisotropy}、スペクトル変化量は {flux} です。現在の表示範囲の基礎場を有限の数値計算で解析した結果です。",
+  "@fourierSummary": {
+    "description": "Spoken spectrum. Low, mid and high are percentages. Axis is a localized statement without final punctuation. Remaining statistics are dimensionless decimal values.",
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "mid": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      },
+      "axis": {
+        "type": "String"
+      },
+      "entropy": {
+        "type": "String"
+      },
+      "flatness": {
+        "type": "String"
+      },
+      "anisotropy": {
+        "type": "String"
+      },
+      "flux": {
+        "type": "String"
+      }
+    }
+  },
+  "fourierRetainedSummary": "現在のフレームのスペクトルを取得できないため、直近の結果を表示しています。{summary}",
+  "@fourierRetainedSummary": {
+    "description": "Summary describes the retained spectrum, not a new sample.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyDepthValue": "再帰の深さ：{depth}",
+  "@uncertaintyDepthValue": {
+    "description": "Number of recursive subdivisions.",
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyGridValue": "3進格子：{side} × {side}",
+  "@uncertaintyGridValue": {
+    "description": "Grid side length measured in cells.",
+    "placeholders": {
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyMaskValue": "{name}、{total, plural, other{全 {total} セル}}のうち{occupied, plural, other{ {occupied} セルを占有}}",
+  "@uncertaintyMaskValue": {
+    "description": "Spoken mask name and counts on the finite grid.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "occupied": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyNormValue": "制限付き Fourier 変換の推定ノルム：{value}",
+  "@uncertaintyNormValue": {
+    "description": "Estimated norm, a dimensionless decimal.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyEnergyValue": "保持できるエネルギーの推定最大値：{value}%",
+  "@uncertaintyEnergyValue": {
+    "description": "Percentage with one decimal place.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyLeakageValue": "漏れの推定最小値：{value}%",
+  "@uncertaintyLeakageValue": {
+    "description": "Percentage with one decimal place.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyBoundValue": "Hilbert–Schmidt 上界：{value}",
+  "@uncertaintyBoundValue": {
+    "description": "Numeric upper bound; preserve both surnames.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyResidualValue": "{iterations, plural, other{{iterations} 回}}反復後の収束残差：{value}（{status}）",
+  "@uncertaintyResidualValue": {
+    "description": "Residual in scientific notation, iteration count and convergence status.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "iterations": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderErrorTitle": "シェーダーエラー",
+  "@shaderErrorTitle": {
+    "description": "GPU program used to render the fractal."
+  },
+  "shaderAttempt": "試行 {attempt}/{total}",
+  "@shaderAttempt": {
+    "description": "Current shader load attempt and retry limit.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shaderCompilationFailed": "シェーダーをコンパイルできませんでした。この端末はこのフラクタルに対応していない可能性があります。",
+  "shaderMissing": "シェーダーファイルが見つかりません。アプリを再インストールしてください。",
+  "shaderMemory": "GPU メモリが不足しています。他のアプリを閉じてみてください。",
+  "shaderUnsupported": "この GPU は、このフラクタルのシェーダーが必要とする機能に対応していません。",
+  "shaderCompilationTip": "このフラクタルのシェーダーは、お使いの GPU に対応していない可能性があります。より単純なフラクタルをお試しください。",
+  "shaderMissingTip": "シェーダーファイルがないようです。アプリを再インストールすると直る場合があります。",
+  "shaderMemoryTip": "他のアプリを閉じて GPU メモリを空けてから、もう一度お試しください。",
+  "shaderUnsupportedTip": "お使いの端末の GPU は、このフラクタルに必要な機能に対応していない可能性があります。",
+  "shaderRestartTip": "問題が続く場合は、アプリまたは端末を再起動してみてください。",
+  "errorShowDetails": "詳細を表示",
+  "errorHideDetails": "詳細を隠す",
+  "errorStackTrace": "スタックトレース",
+  "@errorStackTrace": {
+    "description": "Diagnostic call stack, not a drawing trace."
+  },
+  "errorTruncatedTrace": "{trace}\n…ほか {count, plural, other{{count} 行}}",
+  "@errorTruncatedTrace": {
+    "description": "First lines of a diagnostic stack trace and number of omitted lines.",
+    "placeholders": {
+      "trace": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorShaderRecovery": "シェーダーのコンパイルまたは読み込みに失敗しました。別のフラクタルを試すか、アプリを再起動してください。",
+  "errorNetworkTitle": "接続エラー",
+  "errorNetworkRecovery": "接続できません。インターネット接続を確認してください。",
+  "errorCriticalTitle": "問題が発生しました",
+  "errorCriticalRecovery": "予期しないエラーが発生しました。アプリを再起動してください。",
+  "errorGenericTitle": "エラーが発生しました",
+  "errorGenericRecovery": "問題が発生しました。もう一度お試しください。",
+  "errorShaderPermanent": "シェーダーを読み込めませんでした",
+  "errorShaderIncompatible": "この端末はこのフラクタルに対応していません。別のフラクタルをお試しください。",
+  "errorShaderAttempt": "シェーダーをコンパイルできませんでした。最大 {total} 回のうち {attempt} 回目の試行です。",
+  "@errorShaderAttempt": {
+    "description": "Current attempt number and total allowed attempts.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSwitchFractal": "フラクタルを切り替え",
+  "shaderLabTitle": "シェーダーラボ",
+  "shaderLabFailed": "FragmentProgram の読み込みエラー",
+  "@shaderLabFailed": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabLoading": "FragmentProgram：読み込み中…",
+  "@shaderLabLoading": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabLoaded": "FragmentProgram：読み込み完了",
+  "@shaderLabLoaded": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabRun": "テストを実行",
+  "shaderLabRunning": "実行中…",
+  "shaderLabSolid": "1）単色（Container）",
+  "@shaderLabSolid": {
+    "description": "Container is a Flutter class."
+  },
+  "shaderLabGradient": "2）組み込みの LinearGradient",
+  "@shaderLabGradient": {
+    "description": "LinearGradient is a Flutter class."
+  },
+  "shaderLabRatio": "{title}（暗い画素の割合：{ratio}）",
+  "@shaderLabRatio": {
+    "description": "Shader test title and proportion of dark pixels or a dash.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderLabLoadingShader": "シェーダーを読み込み中…",
+  "viewerFourierHint": "現在のフラクタルを空間領域と周波数領域で表示します。{action}",
+  "@viewerFourierHint": {
+    "description": "Screen reader hint followed by the platform-specific action for opening settings.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomComparisonSpoken": "{zoom}{comparison}",
+  "@viewerZoomComparisonSpoken": {
+    "description": "Spoken zoom power and a localized comparison of physical widths.",
+    "placeholders": {
+      "zoom": {
+        "type": "String"
+      },
+      "comparison": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationAndSlice": "{rotation}{slice}",
+  "@tesseractRotationAndSlice": {
+    "description": "Rotation of the 4D object and the status of the current cross section.",
+    "placeholders": {
+      "rotation": {
+        "type": "String"
+      },
+      "slice": {
+        "type": "String"
+      }
+    }
+  },
+  "screenReaderSliderValue": "{value}（{percent}%）",
+  "@screenReaderSliderValue": {
+    "description": "Current numeric value and position within the slider range.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "exportTooLarge": "書き出しサイズが大きすぎます。{width}×{height} は上限の {limit} 画素を超えています。小さいサイズを選んでください。",
+  "@exportTooLarge": {
+    "description": "Requested image width and height in pixels and maximum total pixel count.",
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "performanceTitle": "描画性能",
+  "@performanceTitle": {
+    "description": "Heading on the frame timing overlay."
+  },
+  "performanceShort": "性能",
+  "@performanceShort": {
+    "description": "Abbreviation for rendering performance."
+  },
+  "performanceUnavailable": "取得不可",
+  "@performanceUnavailable": {
+    "description": "No process memory measurement is available."
+  },
+  "performanceBuild": "構築",
+  "@performanceBuild": {
+    "description": "Frame build time in milliseconds."
+  },
+  "performanceRaster": "ラスタライズ",
+  "@performanceRaster": {
+    "description": "Rasterization time in milliseconds."
+  },
+  "performanceTotal": "合計",
+  "@performanceTotal": {
+    "description": "Total frame duration in milliseconds."
+  },
+  "performanceLong": "遅延",
+  "@performanceLong": {
+    "description": "Number of frames that took too long."
+  },
+  "performanceMemory": "メモリ",
+  "@performanceMemory": {
+    "description": "Process memory in MB."
+  },
+  "performanceExcellent": "非常に良好",
+  "@performanceExcellent": {
+    "description": "Frame rate rating."
+  },
+  "performanceGood": "良好",
+  "@performanceGood": {
+    "description": "Frame rate rating."
+  },
+  "performanceFair": "普通",
+  "@performanceFair": {
+    "description": "Frame rate rating."
+  },
+  "performancePoor": "低調",
+  "@performancePoor": {
+    "description": "Frame rate rating."
+  },
+  "performanceShaders": "{count, plural, other{シェーダーのコンパイルを {count} 回検出しました}}",
+  "@performanceShaders": {
+    "description": "Number of shader compilations detected during rendering.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
