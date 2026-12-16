@@ -11,6 +11,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../shared/a11y_test_helpers.dart';
+import '../shared/painted_contrast.dart';
 import '../semantics/interactive_name_audit.dart' show semanticsRoot;
 
 void main() {
@@ -23,14 +24,18 @@ void main() {
       accessibilityService = await AccessibilityService.create();
     });
 
-    Widget buildApp({String language = 'en', bool systemStatus = false}) {
+    Widget buildApp({
+      String language = 'en',
+      bool systemStatus = false,
+      ThemeData? theme,
+    }) {
       return ChangeNotifierProvider<AccessibilityService>.value(
         value: accessibilityService,
         child: MaterialApp(
           locale: Locale(language),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
-          theme: AppTheme.dark,
+          theme: theme ?? AppTheme.dark,
           builder: (context, child) => MediaQuery(
             data: MediaQuery.of(context).copyWith(
               disableAnimations: systemStatus,
@@ -41,6 +46,75 @@ void main() {
           ),
           home: const AccessibilitySettingsScreen(),
         ),
+      );
+    }
+
+    for (final (name, theme) in [
+      ('Dark', AppTheme.dark),
+      ('OLED', AppTheme.oled),
+      ('High Contrast', AppTheme.highContrast),
+    ]) {
+      testWidgets(
+        'each accessibility row stays readable and operable when toggled on $name',
+        (tester) async {
+          await tester.pumpWidget(buildApp(theme: theme));
+          await tester.pumpAndSettle();
+          final strings = lookupAppLocalizations(const Locale('en'));
+          for (final (title, hint) in [
+            (
+              strings.accessibilityHighContrast,
+              strings.accessibilityHighContrastHint,
+            ),
+            (
+              strings.accessibilityReducedMotion,
+              strings.accessibilityReducedMotionHint,
+            ),
+            (
+              strings.accessibilityLargeTargets,
+              strings.accessibilityLargeTargetsHint,
+            ),
+            (
+              strings.accessibilityZoomButtons,
+              strings.accessibilityZoomButtonsHint,
+            ),
+            (
+              strings.accessibilityZoomSizeComparison,
+              strings.accessibilityZoomSizeComparisonHint,
+            ),
+          ]) {
+            final label = find.text(title);
+            await tester.scrollUntilVisible(label, 150);
+            await tester.pumpAndSettle();
+            for (final enabled in [false, true]) {
+              if (enabled) {
+                await tester.tap(label);
+                await tester.pumpAndSettle();
+              }
+              final control = find.bySemanticsLabel(title);
+              expect(control, findsOneWidget);
+              final data = tester.getSemantics(control).getSemanticsData();
+              expect(data.hasAction(SemanticsAction.tap), isTrue);
+              expect(data.hint, hint);
+              expect(
+                data.flagsCollection.isToggled,
+                enabled ? Tristate.isTrue : Tristate.isFalse,
+              );
+              final row = find
+                  .ancestor(of: label, matching: find.byType(Row))
+                  .first;
+              expect(
+                tester
+                    .widget<Switch>(
+                      find.descendant(of: row, matching: find.byType(Switch)),
+                    )
+                    .value,
+                enabled,
+              );
+              expectPaintedContrast(tester, title);
+              expectPaintedContrast(tester, hint);
+            }
+          }
+        },
       );
     }
 
