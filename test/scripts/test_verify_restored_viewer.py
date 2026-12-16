@@ -27,3 +27,26 @@ SPEC.loader.exec_module(MODULE)
 )
 def test_restored_julia_canvas(capture, expected):
     assert MODULE.has_julia_canvas(capture) is expected
+
+
+@pytest.mark.parametrize("title, expected", [
+    ("Julia. Show formula and limits.", True),
+    ("Julia Triplex. Show formula and limits.", False),
+    ("Mandelbrot. Show formula and limits.", False),
+    ("Julia", False),
+])
+def test_current_title_button_inside_canvas(title, expected):
+    capture = (
+        '<hierarchy><node content-desc="Interactive fractal canvas">'
+        f'<node class="android.widget.Button" content-desc="{title}"/>'
+        '</node></hierarchy>'
+    )
+    assert MODULE.has_julia_canvas(capture) is expected
+
+
+def test_title_outside_canvas_is_not_restoration():
+    assert not MODULE.has_julia_canvas(
+        '<hierarchy><node content-desc="Interactive fractal canvas"/>'
+        '<node class="android.widget.Button" content-desc="Julia. Show formula and limits."/>'
+        '</hierarchy>'
+    )
