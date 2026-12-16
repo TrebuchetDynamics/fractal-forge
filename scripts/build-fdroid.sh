@@ -78,8 +78,9 @@ marker_build="$(awk -F= '$1 == "versionCode" { print $2; exit }' "$VERSION_MARKE
   exit 1
 }
 
-FASTLANE_SOURCE="$PROJECT_ROOT/fastlane/metadata/android/en-US"
-for required in title.txt short_description.txt full_description.txt "changelogs/$BUILD_NUMBER.txt"; do
+FASTLANE_ROOT="$PROJECT_ROOT/fastlane/metadata/android"
+FASTLANE_SOURCE="$FASTLANE_ROOT/en-US"
+for required in title.txt short_description.txt full_description.txt; do
   [[ -s "$FASTLANE_SOURCE/$required" ]] || {
     echo "[fdroid] ERROR: missing F-Droid Fastlane metadata: $required" >&2; exit 1;
   }
@@ -91,16 +92,29 @@ short_description="$(tr -d '\r\n' < "$FASTLANE_SOURCE/short_description.txt")"
 [[ "$short_description" != *. ]] || {
   echo "[fdroid] ERROR: F-Droid short description must not end in a period" >&2; exit 1;
 }
-changelog="$(cat "$FASTLANE_SOURCE/changelogs/$BUILD_NUMBER.txt")"
-(( ${#changelog} <= 500 )) || {
-  echo "[fdroid] ERROR: F-Droid changelog exceeds 500 characters" >&2; exit 1;
-}
 # F-Droid looks changelogs up by its per-ABI version codes (base * 10 + 1..3).
-for abi_code in 1 2 3; do
-  abi_changelog="changelogs/$((BUILD_NUMBER * 10 + abi_code)).txt"
-  cmp -s "$FASTLANE_SOURCE/changelogs/$BUILD_NUMBER.txt" "$FASTLANE_SOURCE/$abi_changelog" || {
-    echo "[fdroid] ERROR: $abi_changelog must exist and match changelogs/$BUILD_NUMBER.txt" >&2; exit 1;
+for locale in en-US es-ES; do
+  changelog="$locale/changelogs/$BUILD_NUMBER.txt"
+  grep -q '[^[:space:]]' "$FASTLANE_ROOT/$changelog" || {
+    echo "[fdroid] ERROR: missing or empty $changelog" >&2; exit 1;
   }
+  if [[ "$locale" == es-ES ]]; then
+    characters="$(LC_ALL=C.UTF-8 wc -m < "$FASTLANE_ROOT/$changelog")"
+    (( characters < 500 )) || {
+      echo "[fdroid] ERROR: $changelog must be under 500 characters" >&2; exit 1;
+    }
+  else
+    notes="$(cat "$FASTLANE_ROOT/$changelog")"
+    (( ${#notes} <= 500 )) || {
+      echo "[fdroid] ERROR: $changelog exceeds 500 characters" >&2; exit 1;
+    }
+  fi
+  for abi_code in 1 2 3; do
+    abi_changelog="$locale/changelogs/$((BUILD_NUMBER * 10 + abi_code)).txt"
+    cmp -s "$FASTLANE_ROOT/$changelog" "$FASTLANE_ROOT/$abi_changelog" || {
+      echo "[fdroid] ERROR: $abi_changelog must exist and match $changelog" >&2; exit 1;
+    }
+  done
 done
 
 OUTPUT_DIR="$(mkdir -p "$OUTPUT_DIR" && cd "$OUTPUT_DIR" && pwd -P)"

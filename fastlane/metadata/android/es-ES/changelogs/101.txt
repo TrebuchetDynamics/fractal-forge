@@ -1,0 +1,1 @@
+Se han corregido fallos en las miniaturas de Android, la navegación por el catálogo y la recuperación de vistas guardadas. También se han ajustado la inercia de los gestos, el orden de guardado del historial y el interruptor de GPU de Espejo de caleidoscopio.

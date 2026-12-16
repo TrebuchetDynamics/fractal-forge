@@ -1,0 +1,1 @@
+Reproducir y Pausar ahora animan los parámetros sin música. Se han mejorado las pruebas de vista previa y exportación de fractales 2D, 3D y diseños inspirados en ellos, además de las comprobaciones de cada versión.

@@ -36,6 +36,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 REPO = os.environ.get("GITHUB_RELEASE_REPO", "TrebuchetDynamics/fractal-forge")
 CHANGELOGS = "fastlane/metadata/android/en-US/changelogs"
+SPANISH_CHANGELOGS = "fastlane/metadata/android/es-ES/changelogs"
 MARKER = "fdroid/version.properties"
 PLAY_NOTES_LIMIT = 500
 ABI_SUFFIXES = ("1", "2", "3")
@@ -47,6 +48,35 @@ def _run(args: list[str], *, input: str | None = None, check: bool = True) -> su
     return subprocess.run(args, cwd=ROOT, input=input, text=True, capture_output=True, check=check)
 
 
+def spanish_summary(notes: str) -> str:
+    """Summarize recognized release topics offline without copying English PR titles."""
+    topics = (
+        (r"catalog|search|thumbnails?", "el catálogo"),
+        (r"export\w*|png|gif", "la exportación de imágenes"),
+        (r"wallpapers?", "los fondos de pantalla"),
+        (r"zoom", "el zoom"),
+        (r"panning|gestures?", "la navegación táctil"),
+        (r"palettes?|colou?rs?", "las paletas de colores"),
+        (r"presets?", "los presets"),
+        (r"favorites?", "los favoritos"),
+        (r"history", "el historial"),
+        (r"viewer|toolbar|controls?", "el visor"),
+        (r"render\w*|shaders?|gpu", "el renderizado"),
+        (r"accessibility|talkback|screen readers?", "la accesibilidad"),
+        (r"mandelbrot", "Mandelbrot"),
+        (r"julia", "Julia"),
+        (r"burning ship", "Burning Ship"),
+        (r"mandelbulb", "Mandelbulb"),
+        (r"fractals?", "los fractales"),
+    )
+    notes = re.sub(r"\bFractal Forge\b", "", notes, flags=re.I)
+    matches = [label for pattern, label in topics if re.search(rf"\b(?:{pattern})\b", notes, re.I)]
+    if not matches:
+        return "Actualización de mantenimiento de Fractal Forge."
+    areas = " y ".join(filter(None, (", ".join(matches[:-1]), matches[-1])))
+    return f"Esta versión incluye cambios en {areas}."
+
+
 @dataclass
 class Plan:
     version: str
@@ -56,6 +86,12 @@ class Plan:
     notes: str
     sources: dict = field(default_factory=dict)
     finishes_prepared: bool = False
+    notes_es: str | None = None
+
+    def __post_init__(self) -> None:
+        self.notes_es = spanish_summary(self.notes) if self.notes_es is None else self.notes_es.strip()
+        if not self.notes_es or len(self.notes_es + "\n") >= PLAY_NOTES_LIMIT:
+            raise ValueError("es-ES notes must contain 1–498 characters before the final newline")
 
     def describe(self) -> str:
         action = "finishing a prepared version" if self.finishes_prepared else "next release"
@@ -64,6 +100,8 @@ class Plan:
                  "  version sources: " + ", ".join(f"{k}={v}" for k, v in self.sources.items()),
                  f"  prep PR: {'needed' if self.needs_prep else 'not needed (origin/main already carries it)'}",
                  f"  store notes ({len(self.notes)} chars): {self.notes}"]
+        if self.needs_prep:
+            lines.append(f"  es-ES ({len(self.notes_es)} chars): {self.notes_es}")
         return "\n".join(lines)
 
 
@@ -117,7 +155,7 @@ class Release:
             text = text[: PLAY_NOTES_LIMIT - 1].rsplit(";", 1)[0].rstrip() + "."
         return text
 
-    def plan(self, version: str | None = None, notes: str | None = None) -> Plan:
+    def plan(self, version: str | None = None, notes: str | None = None, notes_es: str | None = None) -> Plan:
         self.git("fetch", "--quiet", "origin", "main", "--tags")
         base = self.git("rev-parse", "origin/main")
         marker_name, marker_code = self.marker_on_main()
@@ -136,7 +174,7 @@ class Release:
             version = f"{marker_name.rsplit('.', 1)[0]}.{build}"
         needs_prep = marker_name != version
         return Plan(version, build, base, needs_prep, notes or self.release_notes(), sources,
-                    finishes_prepared=finishes_prepared)
+                    finishes_prepared=finishes_prepared, notes_es=notes_es)
 
     # ---- writes ------------------------------------------------------------
     def write_prep_files(self, plan: Plan, root: Path) -> list[str]:
@@ -146,10 +184,12 @@ class Release:
         text = re.sub(r"^versionCode=.*$", f"versionCode={plan.build}", text, flags=re.M)
         marker.write_text(text)
         changed = [MARKER]
-        for suffix in ("", *ABI_SUFFIXES):
-            path = root / CHANGELOGS / f"{plan.build}{suffix}.txt"
-            path.write_text(plan.notes.rstrip() + "\n")
-            changed.append(path.relative_to(root).as_posix())
+        for directory, notes in ((CHANGELOGS, plan.notes), (SPANISH_CHANGELOGS, plan.notes_es)):
+            (root / directory).mkdir(parents=True, exist_ok=True)
+            for suffix in ("", *ABI_SUFFIXES):
+                path = root / directory / f"{plan.build}{suffix}.txt"
+                path.write_text(notes.rstrip() + "\n", encoding="utf-8")
+                changed.append(path.relative_to(root).as_posix())
         return changed
 
     def open_prep_pr(self, plan: Plan) -> dict | None:
@@ -188,7 +228,7 @@ class Release:
         finally:
             self.git("switch", "--quiet", head)
         body = (f"Release identity for **{plan.version} ({plan.build})**, opened by `./release.sh`.\n\n"
-                f"Store notes:\n\n> {plan.notes}\n")
+                f"Store notes (en-US):\n\n> {plan.notes}\n\nStore notes (es-ES):\n\n> {plan.notes_es}\n")
         pr = json.loads(self.run(["gh", "api", "-X", "POST", f"repos/{REPO}/pulls",
                                   "-f", f"title=chore(release): prepare {plan.version}",
                                   "-f", f"head={branch}", "-f", "base=main", "-f", f"body={body}"]).stdout)
@@ -368,6 +408,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
     parser.add_argument("--version", help="release this X.Y.Z instead of the next patch (to finish a partial release)")
     parser.add_argument("--notes-file", type=Path, help="store notes to use instead of merged PR titles")
+    parser.add_argument("--notes-file-es", type=Path, help="Spanish store notes instead of the offline summary")
     parser.add_argument("--allow-skipped-lanes", action="store_true",
                         help="release although a lane this machine could build will be skipped")
     args = parser.parse_args(argv)
@@ -394,7 +435,8 @@ def main(argv: list[str] | None = None) -> int:
     notes = args.notes_file.read_text().strip() if args.notes_file else None
     if notes and len(notes) > PLAY_NOTES_LIMIT:
         parser.error(f"notes are {len(notes)} characters; the store limit is {PLAY_NOTES_LIMIT}")
-    plan = release.plan(args.version, notes)
+    notes_es = args.notes_file_es.read_text(encoding="utf-8") if args.notes_file_es else None
+    plan = release.plan(args.version, notes, notes_es=notes_es)
     print(plan.describe(), flush=True)
     if args.dry_run:
         print("dry run: nothing was written", flush=True)

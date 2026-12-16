@@ -1,77 +1,72 @@
 {
-  "androidBackgroundHex": "#f300d3",
+  "androidBackgroundHex": "#df359c",
   "androidBackgroundSample": [
     0,
     0
   ],
   "approval": {
-    "applicationAndStoreIcon": "Owner explicitly requested application and Play Store replacement",
-    "composition": "B — open spiral, selected by owner",
-    "installedDeviceCheck": "not performed; no attached device",
+    "composition": "Owner selected A (Aurora) from the 2026-12-15 app renders",
+    "installedDeviceCheck": "Waydroid Launcher3 displayed both spirals in its round mask using a disposable preview package with the generated Android resources.",
     "publication": {
-      "committed": true,
-      "freshEditReadbackVerified": true,
-      "locales": 15,
-      "publicPropagation": "not checked",
-      "scope": "Play icon only",
-      "sha256": "c22c4fde194800588d21ad3ef2047749bb6335ce4b3fff605c00b1a054396c41",
-      "textVideoAndOtherImageGroups": "preserved"
+      "committed": false,
+      "scope": "Local icon assets only"
     }
   },
   "captureEnvironment": {
-    "approval": "Owner selected B composition; installed-device sign-off pending",
-    "baseCommit": "4261d087f479fd53a212fb3e241e1ef92d708366",
+    "baseCommit": "76c9fc51deda80d1d7d58022b0e65103620bdbee",
     "commands": [
       "flutter test --no-pub integration_test/catalog/zigzag_icon_capture_test.dart -d linux --dart-define=FORCE_GPU_RENDER=true --reporter expanded",
-      "ICON_VIEW_STATE=build/test_output/zigzag-icon/raw/zigzag-revised-classic.json flutter test --no-pub integration_test/flows/zigzag_icon_viewer_test.dart -d linux --dart-define=FORCE_GPU_RENDER=true --reporter expanded",
-      "python3 scripts/prepare_app_icon.py --source build/test_output/zigzag-icon/raw/zigzag-revised-classic.png --state build/test_output/zigzag-icon/raw/zigzag-revised-classic.json --rotate-clockwise-45 --output build/test_output/zigzag-icon/candidate-b"
+      "flutter test --no-pub integration_test/flows/zigzag_icon_viewer_test.dart -d linux --dart-define=FORCE_GPU_RENDER=true --reporter expanded",
+      "/usr/bin/python3 scripts/prepare_app_icon.py --source build/test_output/zigzag-icon/raw/zigzag-revised-aurora.png --state build/test_output/zigzag-icon/raw/zigzag-revised-aurora.json --rotate-clockwise-45 --output build/test_output/zigzag-icon/aurora"
     ],
-    "dart": "3.12.2",
-    "device": "Linux desktop; DISPLAY=:0; AMD Radeon RX 6800 XT; accelerated Mesa GL",
+    "dart": "3.13.7",
+    "device": "Linux desktop on Xwayland, AMD Radeon RX 6800 XT, accelerated Mesa 25.2.8",
     "fixedTime": 0,
-    "flutter": "3.44.6",
+    "flutter": "3.47.9",
     "ownedSourceSha256": {
-      "integration_test/catalog/zigzag_icon_capture_test.dart": "a0b851f4bf6a881d2a9d2d45dc75e8e409c108eb0e1f9ac774a838c2152c9c25",
-      "integration_test/flows/zigzag_icon_viewer_test.dart": "ab41ac5a1fa3f0056d45ef833c8e65ac1cbb29fea81e0fb159d8d8e29aa13a49",
-      "scripts/prepare_app_icon.py": "3fd7fa899656ec3d28e82f7463fdac73469cfe1521d68e333d2f62cf59342164",
-      "test/scripts/test_app_icon_assets.py": "f64d7b84f75ead8ebd63dec864025ac4b4ede6a31c7f3145a6d5900a9209116d"
+      "integration_test/catalog/zigzag_icon_capture_test.dart": "70ea9f87ae541ab2ddc3e32c17a9b8fc434387ee82492b93c8652b2c4c94b074",
+      "integration_test/flows/zigzag_icon_viewer_test.dart": "6416ee76acb333710489bb127909cdc250a9bae6e5f9f338be13f7b45de1c664",
+      "lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart": "b222cb8e1d078f17814894ccdfcb1a63e3c58dd304994100cc1372f28b57e4a9",
+      "scripts/prepare_app_icon.py": "1ed2ce94d15ac30aeadccbe349d2e94fc34d9938892908d7e281c6c19beb509b",
+      "shaders/escape_time_family/core/julia_gpu.frag": "9e2fc2e0efd0e775906805af46fda9a901e48406ba8e780a1b87a2271391bd58",
+      "test/scripts/test_app_icon_assets.py": "58a6f529a2ce6a09bb35d60d9da10adcc66f5705981b69681c090d876cd9ba5c"
     },
-    "pubspecLockSha256": "22b29dbd8f71276012a54b9bdc62ba88408f967a86b34075986c17e1c4506ec3"
+    "pubspecLockSha256": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff"
   },
-  "name": "Zig-Zag Julia — Open Spiral",
+  "name": "Zig-Zag Julia — Aurora",
   "outputs": {
     "assets/icon/fractal-forge-icon.png": {
       "height": 1024,
       "mode": "RGB",
-      "sha256": "76a1b68e7de18752ffbb66643e4c70dea019a41928362e0cea6a6a547c41fee8",
+      "sha256": "bbe8c73746b013bc9ec3c445d3ee3ac32831b47ff46cf379012eddaaaae1cc5b",
       "width": 1024
     },
     "assets/icon/ic_launcher.png": {
       "height": 1024,
       "mode": "RGB",
-      "sha256": "76a1b68e7de18752ffbb66643e4c70dea019a41928362e0cea6a6a547c41fee8",
+      "sha256": "bbe8c73746b013bc9ec3c445d3ee3ac32831b47ff46cf379012eddaaaae1cc5b",
       "width": 1024
     },
     "assets/icon/ic_launcher_512.png": {
       "height": 512,
       "mode": "RGBA",
-      "sha256": "c22c4fde194800588d21ad3ef2047749bb6335ce4b3fff605c00b1a054396c41",
+      "sha256": "8f1850e8c8fb1bda22dd573d210e86c1d52f31d7351dba5c5e3b795ca61bacf5",
       "width": 512
     },
     "assets/icon/ic_launcher_foreground.png": {
       "height": 1024,
       "mode": "RGBA",
-      "sha256": "c6a0b2e47ed9a174fb548b0562570efb47316991a812b307a7a472b98238e191",
+      "sha256": "823a0437686d0145fffec49b80afdddc81bbdc297066406281ed223025870399",
       "width": 1024
     },
     "assets/icon/logo_64.png": {
       "height": 64,
       "mode": "RGB",
-      "sha256": "e458c1c940c27a0e1aa0ed18d1008927f82b99cfacb7a1f49eadfdddd7055e6f",
+      "sha256": "a21c46a9dd3e666ea8a996578022fbcf4b97f64b01eb5c59c896ee1599fcd68f",
       "width": 64
     },
     "assets/icon/zig_zag_julia/proof.png": {
-      "sha256": "e1b9e6f7f14222c80f907de5264f0d25b261137e2c347d42255c484941b664f4"
+      "sha256": "dd08ade3f1580f78a55cb33a34e2f8334480038c5462ffa464cc3ae4b563a302"
     }
   },
   "presetPath": "assets/icon/zig_zag_julia/preset.json",
@@ -96,7 +91,7 @@
   },
   "source": {
     "path": "assets/icon/zig_zag_julia/source.png",
-    "sha256": "f3a09c882b732b9ea4d166db068373643aa0f2453057a3fa395db8d904c53f60",
+    "sha256": "10a5d237d787325e728f1994a9c3f2faedbe4217b9c2d21b229d3ee3d1c614ed",
     "type": "Untouched production app renderer PNG"
   },
   "sourceState": {
@@ -115,10 +110,10 @@
     "moduleId": "f0186_zig_zag_julia",
     "params": {
       "bailout": 4.0,
-      "colorScheme": 0.0,
-      "iterations": 280,
-      "juliaCImag": 0.156,
-      "juliaCReal": -0.8
+      "colorScheme": 58.0,
+      "iterations": 48,
+      "juliaCImag": -0.2321,
+      "juliaCReal": -0.835
     },
     "shaderAsset": "shaders/escape_time_family/core/julia_gpu.frag",
     "time": 0.0,
@@ -129,10 +124,10 @@
       "rotX": 0.0,
       "rotY": 0.0,
       "rotZ": 0.0,
-      "zoom": 0.35
+      "zoom": 0.225
     },
     "width": 2048
   },
   "sourceStatePath": "assets/icon/zig_zag_julia/source-state.json",
-  "sourceStateSha256": "1ca0aeb3411b48ff6297087e6610c3fc92d390851c9cea6e67b872088e28222c"
+  "sourceStateSha256": "44c6564561c8b7a56fd5e35fc104689d518b4249baaf69838474b8ee2310864a"
 }

@@ -1,0 +1,1 @@
+Ya se puede verificar la compilación desde el código fuente para el catálogo oficial de F-Droid. Se comprueban los APK sin firmar y la reproducibilidad. La aplicación deja de incluir FFmpeg y de exportar MP4 desde el Looper. Puedes seguir exportando GIF.

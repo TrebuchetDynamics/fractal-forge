@@ -1,0 +1,1 @@
+Reproducir y Pausar ahora animan los parámetros en silencio, en lugar de reproducir música. En los fractales compatibles verás un movimiento suave en bucle. La animación se pausa al editar, salir del visor o cambiar de aplicación. El análisis visual de Fourier sigue disponible. La barra de herramientas y el menú Más se adaptan mejor a pantallas pequeñas.

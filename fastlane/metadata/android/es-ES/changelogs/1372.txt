@@ -1,0 +1,1 @@
+Amplía hasta 10³⁰× los fractales Mandelbrot, Julia y Burning Ship en las GPU compatibles. Los consejos de inicio, los mensajes de error y las indicaciones del lector de pantalla se muestran en tu idioma con mayor frecuencia.

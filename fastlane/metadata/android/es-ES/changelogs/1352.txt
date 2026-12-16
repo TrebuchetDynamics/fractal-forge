@@ -1,0 +1,1 @@
+Favoritos y Recientes tienen mensajes propios cuando están vacíos. El estado de los muros de números ya no se superpone al título del visor. Puedes deshacer el cambio si Mezclar abre otro fractal. También se han corregido las pruebas de la vista inicial de Mandelbrot en Linux y de la búsqueda del catálogo en el navegador.

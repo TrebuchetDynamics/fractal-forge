@@ -1,0 +1,1 @@
+En Teoría de números aparecen las espirales de primos de Ulam y Sacks. La hormiga de Langton ahora admite varios colores. Define la regla de giro con L y R y observa cómo crece el patrón paso a paso. La espiral de Pascal y Ulam ya solo muestra números primos.

@@ -1,5 +1,5 @@
 {
-  "base_revision": "20a534b36f60c580333245129240a60d2ea77fdd",
+  "base_revision": "26439c39c09ea681a413019457737d2ec6e777ff",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -155,7 +155,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -865,7 +865,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -1577,7 +1577,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -2287,7 +2287,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -3020,7 +3020,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "34e3e688bf1b977caab22afbae46633e1232804df6a76d4f8768b63ff1db3912"
+        "test/migration/support/visual_presentation_evolution.dart": "d7a88e7d6947ab37cb443cc5f9f3278d0a05323e15f63dc7d2b079f3c7f7898f"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3196,7 +3196,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "bff79411274b4b9ce7297aa1b4d362c829206b4ca5bd910858d402688cfa467f"
+        "test/migration/support/visual_presentation_evolution.dart": "29559e1ae4b798eaf9580bfbd944d8ae78d163ce9d927b0ff98ab25a4a99ec66"
       }
     },
     "parameters": {
@@ -3353,7 +3353,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -4063,7 +4063,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -4978,7 +4978,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
-        "test/migration/support/visual_presentation_evolution.dart": "34e3e688bf1b977caab22afbae46633e1232804df6a76d4f8768b63ff1db3912"
+        "test/migration/support/visual_presentation_evolution.dart": "d7a88e7d6947ab37cb443cc5f9f3278d0a05323e15f63dc7d2b079f3c7f7898f"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5336,7 +5336,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
-        "test/migration/support/visual_presentation_evolution.dart": "bff79411274b4b9ce7297aa1b4d362c829206b4ca5bd910858d402688cfa467f"
+        "test/migration/support/visual_presentation_evolution.dart": "29559e1ae4b798eaf9580bfbd944d8ae78d163ce9d927b0ff98ab25a4a99ec66"
       }
     },
     "precision-replay": {
@@ -5511,7 +5511,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "34e3e688bf1b977caab22afbae46633e1232804df6a76d4f8768b63ff1db3912"
+        "test/migration/support/visual_presentation_evolution.dart": "d7a88e7d6947ab37cb443cc5f9f3278d0a05323e15f63dc7d2b079f3c7f7898f"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5684,7 +5684,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "bff79411274b4b9ce7297aa1b4d362c829206b4ca5bd910858d402688cfa467f"
+        "test/migration/support/visual_presentation_evolution.dart": "29559e1ae4b798eaf9580bfbd944d8ae78d163ce9d927b0ff98ab25a4a99ec66"
       }
     },
     "presets": {
@@ -5841,7 +5841,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -6551,7 +6551,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -7285,7 +7285,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "34e3e688bf1b977caab22afbae46633e1232804df6a76d4f8768b63ff1db3912"
+        "test/migration/support/visual_presentation_evolution.dart": "d7a88e7d6947ab37cb443cc5f9f3278d0a05323e15f63dc7d2b079f3c7f7898f"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7462,7 +7462,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "bff79411274b4b9ce7297aa1b4d362c829206b4ca5bd910858d402688cfa467f"
+        "test/migration/support/visual_presentation_evolution.dart": "29559e1ae4b798eaf9580bfbd944d8ae78d163ce9d927b0ff98ab25a4a99ec66"
       }
     },
     "reference": {
@@ -7684,7 +7684,7 @@
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "lib/l10n/messages.dart": "92cfc3c891bec2bd0cb3184fd4375078fe11874f0732387829fb7e0eb7844d91",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -8242,7 +8242,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "34e3e688bf1b977caab22afbae46633e1232804df6a76d4f8768b63ff1db3912",
+        "test/migration/support/visual_presentation_evolution.dart": "d7a88e7d6947ab37cb443cc5f9f3278d0a05323e15f63dc7d2b079f3c7f7898f",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -8464,7 +8464,7 @@
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "lib/l10n/messages.dart": "92cfc3c891bec2bd0cb3184fd4375078fe11874f0732387829fb7e0eb7844d91",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -9022,7 +9022,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "bff79411274b4b9ce7297aa1b4d362c829206b4ca5bd910858d402688cfa467f",
+        "test/migration/support/visual_presentation_evolution.dart": "29559e1ae4b798eaf9580bfbd944d8ae78d163ce9d927b0ff98ab25a4a99ec66",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -9181,7 +9181,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -9891,7 +9891,7 @@
         "lib/l10n/app_localizations_es.dart": "ae0160481e730129cc4c64565a22c29e34e83b3d04155b586b73f572d488e210",
         "lib/l10n/catalog_labels.dart": "04e29688bc7bf30fda9db38caba402fc2c7992c3247c2196d39c43c9cd1a0ca3",
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
-        "pubspec.yaml": "9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f",
+        "pubspec.yaml": "54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/bicomplex_gpu.frag": "7e8e3652bccbd6aaf5b562e7bdc277df719d81dd1b36fa0341fc00ce98d7cd85",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/dual_complex_gpu.frag": "d4381f751f57537e0b8addc9734bcfd42c25f8e71f7e15f49ebb666c1356152b",
         "shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag": "27d6ebf4c8c445f2a45ae96162552a61c54c921e701f25ab63d57eb63c9234db",
@@ -10621,7 +10621,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "34e3e688bf1b977caab22afbae46633e1232804df6a76d4f8768b63ff1db3912"
+        "test/migration/support/visual_presentation_evolution.dart": "d7a88e7d6947ab37cb443cc5f9f3278d0a05323e15f63dc7d2b079f3c7f7898f"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -10794,11 +10794,11 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "bff79411274b4b9ce7297aa1b4d362c829206b4ca5bd910858d402688cfa467f"
+        "test/migration/support/visual_presentation_evolution.dart": "29559e1ae4b798eaf9580bfbd944d8ae78d163ce9d927b0ff98ab25a4a99ec66"
       }
     }
   },
-  "candidate_identity": "bca00a6f74d1d7e1e5bbd4fe517c11a391ae7b7656b12b811a5801c2c6f0388c",
+  "candidate_identity": "ae08054464ee52582922ff8ca4b3b55aa5c67b592d5228a11db3533a58eb3ee9",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},

@@ -1,0 +1,1 @@
+Los paquetes de Android ocupan menos al prepararse por separado para cada arquitectura. Se ha fijado la versión de Flutter y se publican APK firmados de referencia para que F-Droid pueda reproducir y verificar las compilaciones.
