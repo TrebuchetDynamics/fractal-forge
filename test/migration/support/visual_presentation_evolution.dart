@@ -1303,6 +1303,14 @@ const maintenanceStages = <MaintenanceStage>[
     'pubspec.yaml',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DEBUG-REPORT-743', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/chrome/viewer_chrome_layout.dart',
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/overlays/viewer_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _catalogLabelPaths = {'lib/l10n/catalog_labels.dart'};

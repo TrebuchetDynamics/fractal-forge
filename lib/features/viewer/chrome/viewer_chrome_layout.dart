@@ -34,6 +34,7 @@ final class ViewerChromeLayout {
     required this.header,
     required this.tools,
     required this.hudVisible,
+    this.reportInHeader = false,
     required this.hudHeight,
     required this.hudFullHeight,
   });
@@ -52,6 +53,8 @@ final class ViewerChromeLayout {
     required double minimumUsableHudHeight,
     required double compactRowHeight,
     double? railMinimumHeight,
+    double toolbarWidth = double.infinity,
+    double debugReportTarget = 0,
     double autoExplorePillHeight = 0,
     required bool usesCoreChrome,
     required bool showsCoreChrome,
@@ -66,16 +69,17 @@ final class ViewerChromeLayout {
         ? math.max(0.0, viewportHeight - topInset)
         : normalHudHeight;
 
-    // The rail only needs to fit one target and the controls below it;
-    // additional tools scroll. Keep the bottom row's existing clearance.
+    // The rail minimum includes one primary target and its padding. Debug
+    // pins Tools too; only keep Report here if a third target fits.
     final minimumToolsHeight = railMinimumHeight == null
         ? compactRowHeight + 40 + autoExplorePillHeight
         : railMinimumHeight +
+            debugReportTarget +
             (autoExplorePillHeight == 0
                 ? 0
                 : autoExplorePillHeight + 2 * ViewerOverlaySlots.statusPadding);
-    final toolsScrolled =
-        viewportHeight - overlayTop - bottomInset < minimumToolsHeight;
+    final availableHeight = viewportHeight - overlayTop - bottomInset;
+    final toolsScrolled = availableHeight < minimumToolsHeight;
 
     // A full-height HUD owns the viewport, and a scrolled tools column draws the
     // header itself, so neither may also place a fixed header.
@@ -94,6 +98,11 @@ final class ViewerChromeLayout {
           : (toolsScrolled
               ? ViewerChromeSlot.scrolled
               : ViewerChromeSlot.fixed),
+      reportInHeader: toolsShown &&
+          debugReportTarget > 0 &&
+          (railMinimumHeight == null
+              ? toolbarWidth < 3 * debugReportTarget
+              : availableHeight < minimumToolsHeight + debugReportTarget),
       hudVisible: usesCoreChrome && controlsVisible,
       hudHeight: hudHeight,
       hudFullHeight: hudFullHeight,
@@ -105,6 +114,9 @@ final class ViewerChromeLayout {
 
   /// Placement of the tools region.
   final ViewerChromeSlot tools;
+
+  /// Whether Report needs its own header slot instead of a pinned rail cell.
+  final bool reportInHeader;
 
   /// Whether the controls HUD is drawn.
   final bool hudVisible;

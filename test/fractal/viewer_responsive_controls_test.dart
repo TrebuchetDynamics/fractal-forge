@@ -64,6 +64,7 @@ void main() {
     Size size = const Size(320, 200),
     double scale = 1,
     bool more = false,
+    bool toolbarOnly = false,
     bool large = false,
     Locale locale = const Locale('en'),
     EdgeInsets gestures = EdgeInsets.zero,
@@ -109,6 +110,10 @@ void main() {
                   )),
         );
     await tester.pumpAndSettle();
+    if (toolbarOnly) {
+      return tester
+          .widget<FractalViewControls>(find.byType(FractalViewControls));
+    }
     final controls = find.byKey(const ValueKey('viewerControlsButton'));
     if (!more && controls.evaluate().isEmpty) {
       final overflow = find.byKey(const ValueKey('viewerControlsButton'));
@@ -136,6 +141,123 @@ void main() {
     await tester.pumpAndSettle();
     return toolbar;
   }
+
+  for (final size in const [Size(375, 667), Size(320, 568), Size(667, 320)]) {
+    for (final zoom in [false, true]) {
+      for (final large in [false, true]) {
+        testWidgets('Debug first paint $size zoom=$zoom large=$large',
+            (tester) async {
+          await settings.setDebugModeEnabled(true);
+          await settings
+              .setViewerToolOrder(settings.viewerToolOrder.reversed.toList());
+          await settings.setViewerToolVisible(ViewerTool.palette, false);
+          await accessibility.setZoomButtons(zoom);
+          await open(tester,
+              size: size,
+              large: large,
+              scale: large ? 2 : 1,
+              gestures: const EdgeInsets.only(left: 16, right: 20),
+              toolbarOnly: true);
+          final report = find.byKey(const ValueKey('viewerDebugReportButton'));
+          final tools = find.byKey(const ValueKey('viewerToolsButton'));
+          final safe = Rect.fromLTRB(16, 24, size.width - 20, size.height - 48);
+          final target = large ? 56.0 : 48.0;
+          for (final action in [report, tools]) {
+            expect(action, findsOneWidget);
+            expect(action.hitTestable(), findsOneWidget);
+            final rect = tester.getRect(action);
+            expect(safe.intersect(rect), rect);
+            expect(rect.shortestSide, greaterThanOrEqualTo(target));
+          }
+          final shortcut = tester.getRect(report);
+          expect(shortcut.overlaps(tester.getRect(tools)), isFalse);
+          expect(find.bySemanticsLabel('Report fractal'), findsOneWidget);
+          expect(find.bySemanticsLabel('Tools'), findsOneWidget);
+          final strip =
+              tester.getRect(find.byKey(const ValueKey('viewerToolbarScroll')));
+          expect(strip.shortestSide, greaterThanOrEqualTo(target));
+          expect(strip.overlaps(shortcut), isFalse);
+          expect(strip.overlaps(tester.getRect(tools)), isFalse);
+          if (size.width > size.height && large) {
+            expect(shortcut.bottom, lessThanOrEqualTo(strip.top));
+            for (final key in [
+              'viewerZoomScale',
+              'viewerTitleChip',
+              'viewerBackToCatalogButton'
+            ]) {
+              expect(shortcut.overlaps(tester.getRect(find.byKey(Key(key)))),
+                  isFalse);
+            }
+          }
+          expect(tester.takeException(), isNull);
+        });
+      }
+    }
+  }
+
+  testWidgets('zoom comparison leaves Report and Tools visible before scrolling',
+      (tester) async {
+    await settings.setDebugModeEnabled(true);
+    await accessibility.setZoomButtons(true);
+    await accessibility.setZoomSizeComparison(true);
+    controller.updateZoom(10);
+    await open(tester,
+        size: const Size(320, 568), large: true, scale: 2, toolbarOnly: true);
+    final readout = tester.getRect(find.byKey(const Key('viewerZoomScale')));
+    for (final key in ['viewerDebugReportButton', 'viewerToolsButton']) {
+      final action = find.byKey(Key(key));
+      final rect = tester.getRect(action);
+      expect(rect.top, greaterThanOrEqualTo(readout.bottom));
+      expect(rect.bottom, lessThanOrEqualTo(568 - 48), reason: key);
+      expect(action.hitTestable(), findsOneWidget);
+    }
+  });
+
+  testWidgets('header fallback keeps Measure and zoom beside Report',
+      (tester) async {
+    await settings.setDebugModeEnabled(true);
+    controller.selectModule(registry.byId('koch_snowflake'), animate: false);
+    controller.updateZoom(10);
+    await open(tester,
+        size: const Size(667, 320), large: true, scale: 2, toolbarOnly: true);
+    final report = find.byKey(const ValueKey('viewerDebugReportButton'));
+    final measure = find.byKey(const Key('viewerMeasureButton'));
+    expect(report.hitTestable(), findsOneWidget);
+    expect(measure.hitTestable(), findsOneWidget);
+    expect(tester.getRect(measure).overlaps(tester.getRect(report)), isFalse);
+    expect(find.byKey(const Key('viewerZoomScale')), findsOneWidget);
+    expect(find.byKey(const ValueKey('viewerToolsButton')).hitTestable(),
+        findsOneWidget);
+    await tester.tap(report);
+    tester.view.physicalSize = const Size(1024, 1200);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextFormField), findsOneWidget);
+  });
+
+  testWidgets('narrow safe width keeps Report clear of Back, title and zoom',
+      (tester) async {
+    await settings.setDebugModeEnabled(true);
+    await open(tester,
+        size: const Size(320, 568),
+        large: true,
+        scale: 2,
+        gestures: const EdgeInsets.symmetric(horizontal: 72),
+        toolbarOnly: true);
+    final report = find.byKey(const ValueKey('viewerDebugReportButton'));
+    expect(report.hitTestable(), findsOneWidget);
+    final bounds = tester.getRect(report);
+    expect(bounds.left, greaterThanOrEqualTo(72));
+    expect(bounds.right, lessThanOrEqualTo(248));
+    for (final key in [
+      'viewerZoomScale',
+      'viewerTitleChip',
+      'viewerBackToCatalogButton',
+      'viewerToolsButton'
+    ]) {
+      expect(bounds.overlaps(tester.getRect(find.byKey(Key(key)))), isFalse);
+    }
+    expect(tester.takeException(), isNull);
+  });
 
   for (final size in [const Size(360, 780), const Size(1200, 800)]) {
     for (final locale in const [Locale('en'), Locale('es')]) {
