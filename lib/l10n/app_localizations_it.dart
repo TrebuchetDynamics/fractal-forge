@@ -4677,6 +4677,10 @@ class AppLocalizationsIt extends AppLocalizations {
       'Impossibile salvare la lingua. Riprova.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Impossibile salvare questa modifica. Riprova.';
+
+  @override
   String get settingsTitle => 'Impostazioni';
 
   @override

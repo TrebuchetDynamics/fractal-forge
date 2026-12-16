@@ -1,21 +1,23 @@
+import 'dart:async';
+
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
-class _ReadOnlyPreferences implements SharedPreferences {
-  @override
-  Object? get(String key) => null;
+class _PreferencesStore extends InMemorySharedPreferencesStore {
+  _PreferencesStore([Map<String, Object> data = const {}])
+      : super.withData(data);
 
-  @override
-  bool? getBool(String key) => null;
-
-  @override
-  Future<bool> setBool(String key, bool value) async =>
-      throw StateError('Storage unavailable');
+  Future<bool> Function(String key) accept = (_) async => true;
 
   @override
-  dynamic noSuchMethod(Invocation invocation) => super.noSuchMethod(invocation);
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    if (!await accept(key)) return false;
+    return super.setValue(valueType, key, value);
+  }
 }
 
 void main() {
@@ -31,6 +33,147 @@ void main() {
       expect(service.hiddenViewerTools, isEmpty);
     }
 
+    test('Debug and Controls reject failed writes and retain the latest choice',
+        () async {
+      final store = _PreferencesStore({'flutter.debug_mode_enabled': 'true'});
+      SharedPreferencesStorePlatform.instance = store;
+      final prefs = await SharedPreferences.getInstance();
+      final service = RendererSettingsService(prefs);
+      addTearDown(service.dispose);
+      final reversed = ViewerToolLayout.rail.reversed.toList();
+
+      void check(RendererSettingsService settings, bool changed) {
+        expect(settings.debugModeEnabled, changed);
+        if (!changed) return expectControlDefaults(settings);
+        expect(settings.dragSensitivity, 1.5);
+        expect(settings.doubleTapZoomEnabled, isFalse);
+        expect(settings.viewerToolOrder, reversed);
+        expect(settings.hiddenViewerTools, {ViewerTool.palette});
+      }
+
+      check(service, false);
+      for (final failure in ['reject', 'throw', 'retry']) {
+        store.accept = (_) async {
+          if (failure == 'throw') throw StateError('Storage unavailable');
+          return failure == 'retry';
+        };
+        final saved = failure == 'retry';
+        expect(await service.setDebugModeEnabled(true), saved);
+        expect(await service.setDragSensitivity(1.5), saved);
+        expect(await service.setDoubleTapZoomEnabled(false), saved);
+        expect(await service.setViewerToolOrder(reversed), saved);
+        expect(await service.setViewerToolVisible(ViewerTool.palette, false),
+            saved);
+        check(service, saved);
+        final cached = RendererSettingsService(prefs);
+        addTearDown(cached.dispose);
+        check(cached, saved);
+        await prefs.reload();
+        final restored = await RendererSettingsService.create();
+        addTearDown(restored.dispose);
+        check(restored, saved);
+      }
+    });
+
+    test('rapid edits serialize per key and silence superseded failures',
+        () async {
+      final store = _PreferencesStore();
+      SharedPreferencesStorePlatform.instance = store;
+      final prefs = await SharedPreferences.getInstance();
+      final service = RendererSettingsService(prefs);
+      addTearDown(service.dispose);
+      final first = <String, Completer<bool>>{};
+      final writes = <String>[];
+      store.accept = (key) async {
+        writes.add(key);
+        if (first.containsKey(key)) return true;
+        return (first[key] = Completer<bool>()).future;
+      };
+      final order = ViewerToolLayout.rail.toList();
+      order.insert(1, order.removeAt(0));
+      final older = [
+        service.setDragSensitivity(1.2),
+        service.setViewerToolOrder(order),
+        service.setDebugModeEnabled(true),
+      ];
+      order.insert(2, order.removeAt(1));
+      expect(service.viewerToolOrder, isNot(order));
+      final newer = [
+        service.setDragSensitivity(1.8),
+        service.setViewerToolOrder(order),
+        service.setDebugModeEnabled(false),
+        service.setViewerToolVisible(ViewerTool.play, false),
+      ];
+      var settled = false;
+      final toolbar =
+          service.waitForToolbarWrites().then((_) => settled = true);
+      await Future<void>.delayed(Duration.zero);
+      expect(
+          writes,
+          unorderedEquals([
+            'flutter.drag_sensitivity',
+            'flutter.viewer_tool_order',
+            'flutter.debug_mode_enabled',
+            'flutter.viewer_hidden_tools',
+          ]));
+      expect(service.dragSensitivity, 1.8);
+      expect(service.debugModeEnabled, isFalse);
+      expect(service.viewerToolOrder, order);
+      expect(service.viewerToolOrder.clear, throwsUnsupportedError);
+      expect(service.hiddenViewerTools.clear, throwsUnsupportedError);
+      first['flutter.drag_sensitivity']!.complete(false);
+      first['flutter.viewer_tool_order']!
+          .completeError(StateError('unavailable'));
+      first['flutter.debug_mode_enabled']!.complete(false);
+      expect(await Future.wait(older), everyElement(isTrue));
+      expect(service.hiddenViewerTools, {ViewerTool.play});
+      expect(prefs.getStringList('viewer_hidden_tools'), ['play']);
+      expect(settled, isFalse);
+      first['flutter.viewer_hidden_tools']!.complete(true);
+      await toolbar;
+      expect(await Future.wait(newer), everyElement(isTrue));
+      await prefs.reload();
+      final restored = RendererSettingsService(prefs);
+      addTearDown(restored.dispose);
+      for (final settings in [service, restored]) {
+        expect(settings.dragSensitivity, 1.8);
+        expect(settings.debugModeEnabled, isFalse);
+        expect(settings.viewerToolOrder, order);
+        expect(settings.hiddenViewerTools, {ViewerTool.play});
+      }
+    });
+
+    test(
+        'current failure restores an earlier success; disposal silences rollback',
+        () async {
+      final store = _PreferencesStore();
+      SharedPreferencesStorePlatform.instance = store;
+      final settings = await RendererSettingsService.create();
+      final changes = <double>[];
+      settings.addListener(() => changes.add(settings.dragSensitivity));
+      final first = Completer<bool>();
+      store.accept = (_) => first.future;
+      final saved = settings.setDragSensitivity(1.3);
+      final failed = settings.setDragSensitivity(1.6);
+      await Future<void>.delayed(Duration.zero);
+      store.accept = (_) async => false;
+      first.complete(true);
+      expect(await saved, isTrue);
+      expect(await failed, isFalse);
+      expect(changes, [1.3, 1.6, 1.3]);
+      expect(await settings.setDragSensitivity(1.3), isTrue);
+      expect(await settings.setViewerToolOrder([]), isFalse);
+      expect(await settings.setViewerToolVisible(ViewerTool.export, false),
+          isFalse);
+      final last = Completer<bool>();
+      store.accept = (_) => last.future;
+      final pending = settings.setDragSensitivity(2);
+      settings.dispose();
+      last.complete(false);
+      expect(await pending, isTrue);
+      expect(changes, [1.3, 1.6, 1.3, 2]);
+    });
+
     test('fresh controls keep default gestures and rail', () async {
       final service = await RendererSettingsService.create();
       addTearDown(service.dispose);
@@ -40,7 +183,9 @@ void main() {
     test(
       'Edit hint stays seen in memory when preferences cannot be written',
       () async {
-        final service = RendererSettingsService(_ReadOnlyPreferences());
+        SharedPreferencesStorePlatform.instance = _PreferencesStore()
+          ..accept = (_) async => throw StateError('Storage unavailable');
+        final service = await RendererSettingsService.create();
         addTearDown(service.dispose);
         expect(service.editHintSeen, isFalse);
         await service.markEditHintSeen();

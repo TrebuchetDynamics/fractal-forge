@@ -4583,6 +4583,10 @@ class AppLocalizationsVi extends AppLocalizations {
       'Không lưu được ngôn ngữ. Hãy thử lại.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Không lưu được thay đổi này. Hãy thử lại.';
+
+  @override
   String get settingsTitle => 'Cài đặt';
 
   @override

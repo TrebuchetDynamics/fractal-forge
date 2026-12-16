@@ -4674,6 +4674,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Не удалось сохранить язык. Повторите попытку.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Не удалось сохранить это изменение. Повторите попытку.';
+
+  @override
   String get settingsTitle => 'Настройки';
 
   @override

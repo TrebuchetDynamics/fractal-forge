@@ -8919,6 +8919,12 @@ abstract class AppLocalizations {
   /// **'Could not save the language. Try again.'**
   String get settingsLanguageSaveFailed;
 
+  /// Brief Settings snack bar after a Debug mode or Controls edit is reverted. Invite the user to try the same control again.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not save this change. Try again.'**
+  String get settingsPreferenceSaveFailed;
+
   /// No description provided for @settingsTitle.
   ///
   /// In en, this message translates to:

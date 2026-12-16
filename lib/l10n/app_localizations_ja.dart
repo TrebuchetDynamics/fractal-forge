@@ -4467,6 +4467,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLanguageSaveFailed => '言語を保存できませんでした。もう一度お試しください。';
 
   @override
+  String get settingsPreferenceSaveFailed => 'この変更を保存できませんでした。もう一度お試しください。';
+
+  @override
   String get settingsTitle => '設定';
 
   @override

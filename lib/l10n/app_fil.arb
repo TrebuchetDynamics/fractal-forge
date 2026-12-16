@@ -1559,6 +1559,7 @@
   "settingsLanguage": "Wika",
   "settingsLanguageSystem": "Sistema",
   "settingsLanguageSaveFailed": "Hindi na-save ang wika. Subukan ulit.",
+  "settingsPreferenceSaveFailed": "Hindi na-save ang pagbabagong ito. Subukan ulit.",
   "settingsTitle": "Mga setting",
   "catalogTitle": "Katalogo ng mga fractal",
   "semanticExploreCatalog": "Tuklasin ang katalogo",

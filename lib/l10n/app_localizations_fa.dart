@@ -4573,6 +4573,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsLanguageSaveFailed => 'زبان ذخیره نشد. دوباره تلاش کنید.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'این تغییر ذخیره نشد. دوباره تلاش کنید.';
+
+  @override
   String get settingsTitle => 'تنظیمات';
 
   @override

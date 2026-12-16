@@ -4570,6 +4570,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'Could not save the language. Try again.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Could not save this change. Try again.';
+
+  @override
   String get settingsTitle => 'Settings';
 
   @override

@@ -4676,6 +4676,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Impossible d’enregistrer la langue. Réessayez.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Impossible d’enregistrer cette modification. Réessayez.';
+
+  @override
   String get settingsTitle => 'Réglages';
 
   @override

@@ -48,7 +48,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabSettings)),
-      body: Center(
+      body: preferenceSaveBody((save) => Center(
         child: ConstrainedBox(
           constraints: const BoxConstraints(maxWidth: 720),
           child: CustomScrollView(
@@ -126,7 +126,8 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         title: Text(l10n.settingsDebugMode),
                         subtitle: Text(l10n.settingsDebugModeSubtitle),
                         value: settings.debugModeEnabled,
-                        onChanged: settings.setDebugModeEnabled,
+                        onChanged: (enabled) =>
+                            save(settings.setDebugModeEnabled(enabled)),
                       ),
                     ),
                     Consumer<RendererSettingsService>(
@@ -209,7 +210,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ],
           ),
         ),
-      ),
+      )),
     );
   }
 

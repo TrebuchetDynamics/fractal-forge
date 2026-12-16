@@ -4579,6 +4579,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'भाषा सहेजी नहीं जा सकी। फिर कोशिश करें।';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'यह बदलाव सेव नहीं हो सका। फिर कोशिश करें।';
+
+  @override
   String get settingsTitle => 'सेटिंग';
 
   @override

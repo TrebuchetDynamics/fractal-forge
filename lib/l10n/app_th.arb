@@ -1815,6 +1815,7 @@
   "settingsLanguage": "ภาษา",
   "settingsLanguageSystem": "ตามระบบ",
   "settingsLanguageSaveFailed": "บันทึกภาษาไม่ได้ ลองอีกครั้ง",
+  "settingsPreferenceSaveFailed": "บันทึกการเปลี่ยนแปลงนี้ไม่ได้ ลองอีกครั้ง",
   "settingsTitle": "การตั้งค่า",
   "catalogTitle": "คลังแฟร็กทัล",
   "semanticExploreCatalog": "สำรวจคลังแฟร็กทัล",

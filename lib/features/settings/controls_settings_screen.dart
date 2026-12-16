@@ -3,7 +3,40 @@ import 'package:flutter_fractals/core/services/platform/accessibility_service.da
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/widgets/app_feedback_snack_bar.dart';
 import 'package:provider/provider.dart';
+
+/// Scope save failures to this page. Keep the outer Scaffold available for
+/// app-wide messages (such as language changes) that follow navigation.
+Widget preferenceSaveBody(Widget Function(ValueChanged<Future<bool>> save) body) {
+  return ScaffoldMessenger(
+    child: Builder(builder: (context) {
+      Future<void> save(Future<bool> result) async {
+        final messenger = ScaffoldMessenger.of(context);
+        messenger.removeCurrentSnackBar();
+        if (await result ||
+            !context.mounted ||
+            ModalRoute.of(context)?.isCurrent != true) {
+          return;
+        }
+        // Concurrent keys or successive slider ticks must not queue errors.
+        messenger
+          ..removeCurrentSnackBar()
+          ..showSnackBar(appFeedbackSnackBar(
+            message: AppLocalizations.of(context)!.settingsPreferenceSaveFailed,
+            success: false,
+          ));
+      }
+
+      return Scaffold(
+        primary: false,
+        resizeToAvoidBottomInset: false,
+        backgroundColor: Colors.transparent,
+        body: body(save),
+      );
+    }),
+  );
+}
 
 class ControlsSettingsScreen extends StatelessWidget {
   const ControlsSettingsScreen({super.key});
@@ -21,10 +54,10 @@ class ControlsSettingsScreen extends StatelessWidget {
     final order = settings.viewerToolOrder;
     final textTheme = Theme.of(context).textTheme;
 
-    void moveTool(int from, int to) {
+    Future<bool> moveTool(int from, int to) {
       final reordered = order.toList();
       reordered.insert(to, reordered.removeAt(from));
-      settings.setViewerToolOrder(reordered);
+      return settings.setViewerToolOrder(reordered);
     }
 
     return Scaffold(
@@ -42,7 +75,7 @@ class ControlsSettingsScreen extends StatelessWidget {
           ),
         ),
       ),
-      body: SafeArea(
+      body: preferenceSaveBody((save) => SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 720),
@@ -75,7 +108,8 @@ class ControlsSettingsScreen extends StatelessWidget {
                         showValueIndicator: ShowValueIndicator.never,
                         semanticFormatterCallback:
                             l10n.controlsDragSensitivityValue,
-                        onChanged: settings.setDragSensitivity,
+                        onChanged: (value) =>
+                            save(settings.setDragSensitivity(value)),
                       ),
                     ),
                   ),
@@ -84,7 +118,8 @@ class ControlsSettingsScreen extends StatelessWidget {
                     minTileHeight: target,
                     title: Text(l10n.controlsDoubleTapZoom),
                     value: settings.doubleTapZoomEnabled,
-                    onChanged: settings.setDoubleTapZoomEnabled,
+                    onChanged: (value) =>
+                        save(settings.setDoubleTapZoomEnabled(value)),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Semantics(
@@ -99,19 +134,20 @@ class ControlsSettingsScreen extends StatelessWidget {
                       target: target,
                       visible: !settings.hiddenViewerTools.contains(tool),
                       onVisibilityChanged: (visible) =>
-                          settings.setViewerToolVisible(tool, visible),
-                      moveUp:
-                          index == 0 ? null : () => moveTool(index, index - 1),
+                          save(settings.setViewerToolVisible(tool, visible)),
+                      moveUp: index == 0
+                          ? null
+                          : () => save(moveTool(index, index - 1)),
                       moveDown: index == order.length - 1
                           ? null
-                          : () => moveTool(index, index + 1),
+                          : () => save(moveTool(index, index + 1)),
                     ),
                 ],
               ),
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }

@@ -4581,6 +4581,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'زبان محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'یہ تبدیلی محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔';
+
+  @override
   String get settingsTitle => 'ترتیبات';
 
   @override

@@ -4584,6 +4584,10 @@ class AppLocalizationsId extends AppLocalizations {
       'Bahasa tidak dapat disimpan. Coba lagi.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Perubahan ini tidak dapat disimpan. Coba lagi.';
+
+  @override
   String get settingsTitle => 'Setelan';
 
   @override

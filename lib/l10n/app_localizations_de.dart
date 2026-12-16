@@ -4626,6 +4626,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Sprache nicht gespeichert. Versuche es erneut.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Diese Änderung konnte nicht gespeichert werden. Versuche es erneut.';
+
+  @override
   String get settingsTitle => 'Einstellungen';
 
   @override

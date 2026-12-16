@@ -1543,6 +1543,10 @@
   "settingsLanguage": "Language",
   "settingsLanguageSystem": "System",
   "settingsLanguageSaveFailed": "Could not save the language. Try again.",
+  "settingsPreferenceSaveFailed": "Could not save this change. Try again.",
+  "@settingsPreferenceSaveFailed": {
+    "description": "Brief Settings snack bar after a Debug mode or Controls edit is reverted. Invite the user to try the same control again."
+  },
   "settingsTitle": "Settings",
   "catalogTitle": "Fractal Catalog",
   "semanticExploreCatalog": "Explore catalog",

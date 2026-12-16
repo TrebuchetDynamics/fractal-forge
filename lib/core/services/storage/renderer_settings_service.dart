@@ -36,6 +36,14 @@ enum ViewerTool {
   wallpaper,
 }
 
+class _Preference<T> {
+  _Preference(this.value) : saved = value;
+
+  T value;
+  T saved;
+  late Future<bool> pending = Future.value(true);
+}
+
 class RendererSettingsService extends ChangeNotifier {
   static const String _keyBackendMode = 'renderer_backend_mode';
   static const String _keyDebugMode = 'debug_mode_enabled';
@@ -78,19 +86,19 @@ class RendererSettingsService extends ChangeNotifier {
   final SharedPreferences _prefs;
 
   RendererBackendMode _backendMode;
-  bool _debugModeEnabled;
+  final _Preference<bool> _debugModeEnabled;
   bool _explorationReminderEnabled;
   int _explorationReminderMinutes;
   bool _ambientSoundEnabled;
   double _ambientSoundVolume;
-  double _dragSensitivity;
-  bool _doubleTapZoomEnabled;
+  final _Preference<double> _dragSensitivity;
+  final _Preference<bool> _doubleTapZoomEnabled;
   bool _editHintSeen;
   bool _autoExploreMiniCopy;
   bool _autoExploreContinueToNext;
   int _autoExploreTourLength;
-  List<ViewerTool> _viewerToolOrder;
-  Set<ViewerTool> _hiddenViewerTools;
+  final _Preference<List<ViewerTool>> _viewerToolOrder;
+  final _Preference<Set<ViewerTool>> _hiddenViewerTools;
   bool _disposed = false;
 
   void _notifyIfAlive() {
@@ -99,26 +107,29 @@ class RendererSettingsService extends ChangeNotifier {
 
   RendererSettingsService(this._prefs)
       : _backendMode = _decode(_prefs.get(_keyBackendMode)),
-        _debugModeEnabled = _prefs.getBool(_keyDebugMode) ?? false,
+        _debugModeEnabled = _Preference(_prefs.get(_keyDebugMode) == true),
         _explorationReminderEnabled =
             _prefs.get(_keyExplorationReminder) == true,
         _explorationReminderMinutes = _decodeExplorationReminderMinutes(
             _prefs.get(_keyExplorationReminderMinutes)),
         _ambientSoundEnabled = _prefs.get(_keyAmbientSound) == true,
         _ambientSoundVolume = _decodeAmbientVolume(_prefs.get(_keyAmbientVolume)),
-        _dragSensitivity = _validSensitivity(_prefs.get(_keyDragSensitivity))
-            ? _prefs.get(_keyDragSensitivity) as double
-            : defaultDragSensitivity,
-        _doubleTapZoomEnabled = _prefs.get(_keyDoubleTapZoom) != false,
+        _dragSensitivity = _Preference(
+            _validSensitivity(_prefs.get(_keyDragSensitivity))
+                ? _prefs.get(_keyDragSensitivity) as double
+                : defaultDragSensitivity),
+        _doubleTapZoomEnabled =
+            _Preference(_prefs.get(_keyDoubleTapZoom) != false),
         _autoExploreMiniCopy = _prefs.get(_keyAutoExploreMiniCopy) == true,
         _autoExploreContinueToNext =
             _prefs.get(_keyAutoExploreContinue) == true,
         _autoExploreTourLength =
             _decodeAutoExploreTourLength(_prefs.get(_keyAutoExploreTourLength)),
         _editHintSeen = _prefs.get(_keyEditHintSeen) == true,
-        _viewerToolOrder = _decodeOrder(_prefs.get(_keyViewerToolOrder)),
-        _hiddenViewerTools = Set.unmodifiable(
-            _decodeRailTools(_prefs.get(_keyHiddenViewerTools)) ?? const []);
+        _viewerToolOrder =
+            _Preference(_decodeOrder(_prefs.get(_keyViewerToolOrder))),
+        _hiddenViewerTools = _Preference(Set<ViewerTool>.unmodifiable(
+            _decodeRailTools(_prefs.get(_keyHiddenViewerTools)) ?? const []));
 
   /// Whether the viewer has already shown the first-tap Edit instruction.
   bool get editHintSeen => _editHintSeen;
@@ -140,14 +151,50 @@ class RendererSettingsService extends ChangeNotifier {
 
   RendererBackendMode get backendMode => _backendMode;
 
-  bool get debugModeEnabled => _debugModeEnabled;
+  bool get debugModeEnabled => _debugModeEnabled.value;
 
-  Future<void> setDebugModeEnabled(bool enabled) async {
-    if (_debugModeEnabled == enabled) return;
-    _debugModeEnabled = enabled;
-    await _prefs.setBool(_keyDebugMode, enabled);
+  // Each key has its own queue. Only the newest operation can roll back
+  // the optimistic value and ask its caller to show a failure.
+  Future<bool> _save<T>(
+    _Preference<T> preference,
+    T value,
+    Future<bool> Function(T) write, {
+    bool Function(T, T)? equals,
+  }) {
+    bool matches(T other) => equals?.call(value, other) ?? value == other;
+    if (_disposed || matches(preference.value)) return Future.value(true);
+
+    Future<bool> tryWrite(T next) async {
+      try {
+        return await write(next);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    preference.value = value;
+    late final Future<bool> operation;
+    preference.pending = operation = preference.pending.then((_) async {
+      if (matches(preference.saved)) return true;
+      if (await tryWrite(value)) {
+        preference.saved = value;
+        return true;
+      }
+      // SharedPreferences changes its cache before storage accepts the write.
+      // Repair only this key, even if storage is still unavailable.
+      await tryWrite(preference.saved);
+      if (_disposed || !identical(preference.pending, operation)) return true;
+      preference.value = preference.saved;
+      _notifyIfAlive();
+      return false;
+    });
     _notifyIfAlive();
+    return operation;
   }
+
+  /// Applies Debug mode immediately; false means the change was rolled back.
+  Future<bool> setDebugModeEnabled(bool enabled) => _save(_debugModeEnabled,
+      enabled, (value) => _prefs.setBool(_keyDebugMode, value));
 
   /// Whether to show periodic notes during an exploration session.
   bool get explorationReminderEnabled => _explorationReminderEnabled;
@@ -210,26 +257,23 @@ class RendererSettingsService extends ChangeNotifier {
     _notifyIfAlive();
   }
 
-  double get dragSensitivity => _dragSensitivity;
-  bool get doubleTapZoomEnabled => _doubleTapZoomEnabled;
-  List<ViewerTool> get viewerToolOrder => _viewerToolOrder;
-  Set<ViewerTool> get hiddenViewerTools => _hiddenViewerTools;
+  double get dragSensitivity => _dragSensitivity.value;
+  bool get doubleTapZoomEnabled => _doubleTapZoomEnabled.value;
+  List<ViewerTool> get viewerToolOrder => _viewerToolOrder.value;
+  Set<ViewerTool> get hiddenViewerTools => _hiddenViewerTools.value;
 
-  Future<void> setDragSensitivity(double sensitivity) async {
-    if (!_validSensitivity(sensitivity) || _dragSensitivity == sensitivity) {
-      return;
-    }
-    _dragSensitivity = sensitivity;
-    await _prefs.setDouble(_keyDragSensitivity, sensitivity);
-    _notifyIfAlive();
+  /// Returns false for invalid sensitivity or a current save failure.
+  Future<bool> setDragSensitivity(double sensitivity) {
+    if (!_validSensitivity(sensitivity)) return Future.value(false);
+    return _save(_dragSensitivity, sensitivity,
+        (value) => _prefs.setDouble(_keyDragSensitivity, value));
   }
 
-  Future<void> setDoubleTapZoomEnabled(bool enabled) async {
-    if (_doubleTapZoomEnabled == enabled) return;
-    _doubleTapZoomEnabled = enabled;
-    await _prefs.setBool(_keyDoubleTapZoom, enabled);
-    _notifyIfAlive();
-  }
+  /// Applies double-tap zoom immediately; false signals a rollback.
+  Future<bool> setDoubleTapZoomEnabled(bool enabled) => _save(
+      _doubleTapZoomEnabled,
+      enabled,
+      (value) => _prefs.setBool(_keyDoubleTapZoom, value));
 
   /// Whether supported Mandelbrot dives should target a mini copy.
   bool get autoExploreMiniCopy => _autoExploreMiniCopy;
@@ -268,23 +312,39 @@ class RendererSettingsService extends ChangeNotifier {
   static int _decodeAutoExploreTourLength(Object? raw) =>
       raw is int && autoExploreTourLengths.contains(raw) ? raw : 10;
 
-  Future<void> setViewerToolOrder(List<ViewerTool> order) async {
-    if (!_validOrder(order) || listEquals(_viewerToolOrder, order)) return;
-    _viewerToolOrder = List.unmodifiable(order);
-    await _prefs.setStringList(
-        _keyViewerToolOrder, order.map((tool) => tool.name).toList());
-    _notifyIfAlive();
+  /// Returns false only for a rejected order or a current save failure.
+  Future<bool> setViewerToolOrder(List<ViewerTool> order) {
+    if (!_validOrder(order)) return Future.value(false);
+    return _save<List<ViewerTool>>(
+      _viewerToolOrder,
+      List.unmodifiable(order),
+      (tools) => _prefs.setStringList(
+          _keyViewerToolOrder, tools.map((tool) => tool.name).toList()),
+      equals: listEquals,
+    );
   }
 
-  Future<void> setViewerToolVisible(ViewerTool tool, bool visible) async {
-    if (!defaultViewerToolOrder.contains(tool)) return;
-    final hidden = {..._hiddenViewerTools};
-    final changed = visible ? hidden.remove(tool) : hidden.add(tool);
-    if (!changed) return;
-    _hiddenViewerTools = Set.unmodifiable(hidden);
-    await _prefs.setStringList(
-        _keyHiddenViewerTools, hidden.map((tool) => tool.name).toList());
-    _notifyIfAlive();
+  /// Returns false only for an unsupported tool or a current save failure.
+  Future<bool> setViewerToolVisible(ViewerTool tool, bool visible) {
+    if (!defaultViewerToolOrder.contains(tool)) return Future.value(false);
+    final hidden = {...hiddenViewerTools};
+    if (visible) {
+      hidden.remove(tool);
+    } else {
+      hidden.add(tool);
+    }
+    return _save<Set<ViewerTool>>(
+      _hiddenViewerTools,
+      Set.unmodifiable(hidden),
+      (tools) => _prefs.setStringList(
+          _keyHiddenViewerTools, tools.map((tool) => tool.name).toList()),
+      equals: setEquals,
+    );
+  }
+
+  /// Waits for pending toolbar order and visibility saves before restoration.
+  Future<void> waitForToolbarWrites() async {
+    await Future.wait([_viewerToolOrder.pending, _hiddenViewerTools.pending]);
   }
 
   static bool _validSensitivity(Object? raw) =>
