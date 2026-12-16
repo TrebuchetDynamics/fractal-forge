@@ -76,6 +76,38 @@ void main() {
     );
   });
 
+  test('variants inherit only absent messages from a complete parent', () {
+    final dir = _temporary().path;
+    void write(String tag, Map<String, Object> entries) {
+      File(
+        '$dir/app_$tag.arb',
+      ).writeAsStringSync(jsonEncode({'@@locale': tag, ...entries}));
+    }
+
+    write('en', {'label': 'Language'});
+    write('es', {'label': 'Idioma'});
+    write('es_MX', {});
+    expect(_validate(dir).exitCode, 0);
+
+    write('es_MX', {'label': 'Lengua'});
+    expect(_validate(dir).exitCode, 0);
+    for (final invalid in [' ', 'Language', 'Idioma {extra}']) {
+      write('es_MX', {'label': invalid});
+      final bad = _validate(dir);
+      expect(bad.exitCode, isNonZero, reason: invalid);
+      expect(bad.stderr, contains('app_es_MX.arb: label:'));
+    }
+
+    write('es_MX', {});
+    write('es', {});
+    final missing = _validate(dir);
+    expect(missing.exitCode, isNonZero);
+    expect(
+      missing.stderr,
+      contains('app_es_MX.arb: label: missing translation'),
+    );
+  });
+
   test('require the singular only where the locale uses it', () {
     final dir = _temporary().path;
     void write(String locale, String cases) {
@@ -117,13 +149,20 @@ void main() {
         reason: '$tag not activated in the picker',
       );
     }
+
+    Map<String, dynamic> readArb(String tag) =>
+        jsonDecode(File('lib/l10n/app_$tag.arb').readAsStringSync())
+            as Map<String, dynamic>;
+
     for (final locale in supportedAppLocales) {
       final messages = lookupAppLocalizations(locale);
       expect(messages.localeName, locale.toString());
       expect(resolveAppLocale([locale], supportedAppLocales), locale);
-      final arb =
-          jsonDecode(File('lib/l10n/app_$locale.arb').readAsStringSync())
-              as Map;
+      final arb = {
+        if (locale.toString() != locale.languageCode)
+          ...readArb(locale.languageCode),
+        ...readArb(locale.toString()),
+      };
       expect(
         messages.settingsLanguage,
         arb['settingsLanguage'],
