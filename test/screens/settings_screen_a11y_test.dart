@@ -18,6 +18,7 @@ import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../a11y/shared/painted_contrast.dart';
 import '../helpers/overflow_guard.dart';
 
 Future<AccessibilityService> _pumpScreen(
@@ -333,6 +334,59 @@ void main() {
   });
 
   group('SettingsScreen accessibility', () {
+    for (final (mode, theme) in [
+      (AppThemeMode.dark, AppTheme.dark),
+      (AppThemeMode.oled, AppTheme.oled),
+      (AppThemeMode.highContrast, AppTheme.highContrast),
+    ]) {
+      testWidgets(
+        'Settings descriptions meet contrast on their own painted surfaces (${mode.name})',
+        (tester) async {
+          final service = await _pumpScreen(tester, theme: theme);
+          await service.setThemeMode(mode);
+          await tester.pumpAndSettle();
+          final context = tester.element(find.byType(SettingsScreen));
+          final strings = AppLocalizations.of(context)!;
+          final settings = context.read<RendererSettingsService>();
+          for (final description in [
+            strings.settingsLanguageSystem,
+            strings.settingsAccessibilitySubtitle,
+            strings.settingsControlsSubtitle,
+            switch (mode) {
+              AppThemeMode.dark => strings.settingsThemeDark,
+              AppThemeMode.oled => strings.settingsThemeOled,
+              AppThemeMode.highContrast => strings.settingsThemeHighContrast,
+            },
+            strings.settingsFormulaLabSubtitle,
+            strings.settingsDebugModeSubtitle,
+            strings.settingsExplorationReminderMinutes(
+              settings.explorationReminderMinutes,
+            ),
+            strings.settingsVersion(kAppVersion),
+          ]) {
+            await tester.scrollUntilVisible(find.text(description), 150);
+            await tester.pumpAndSettle();
+            expectPaintedContrast(tester, description);
+          }
+          await tester.scrollUntilVisible(_themeTile, -150);
+          await tester.pumpAndSettle();
+          await tester.tap(_themeTile);
+          await tester.pumpAndSettle();
+          expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+          for (final description in [
+            strings.settingsColorThemeSubtitle,
+            strings.settingsThemeDarkDescription,
+            strings.settingsThemeOledDescription,
+            strings.settingsThemeHighContrastDescription,
+          ]) {
+            await tester.ensureVisible(find.text(description));
+            await tester.pumpAndSettle();
+            expectPaintedContrast(tester, description);
+          }
+        },
+      );
+    }
+
     testWidgets('text meets the AA contrast ratio', (tester) async {
       final handle = tester.ensureSemantics();
       await _pumpScreen(tester);
