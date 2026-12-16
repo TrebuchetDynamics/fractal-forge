@@ -151,15 +151,20 @@ class _FrmFormulaScreenState extends State<FrmFormulaScreen> {
                 ],
               ),
               const SizedBox(height: 12),
-              TextField(
+              // Keep the editable source LTR for assistive technology too,
+              // without changing the direction of the localized field label.
+              Semantics(
                 textDirection: TextDirection.ltr,
-                controller: _controller,
-                maxLines: 8,
-                minLines: 4,
-                style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
-                decoration: InputDecoration(
-                  border: const OutlineInputBorder(),
-                  labelText: l10n.frmFormulaFieldLabel,
+                child: TextField(
+                  textDirection: TextDirection.ltr,
+                  controller: _controller,
+                  maxLines: 8,
+                  minLines: 4,
+                  style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
+                  decoration: InputDecoration(
+                    border: const OutlineInputBorder(),
+                    labelText: l10n.frmFormulaFieldLabel,
+                  ),
                 ),
               ),
               const SizedBox(height: 12),
