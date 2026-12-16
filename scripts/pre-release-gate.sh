@@ -630,12 +630,13 @@ adb_gate "close system dialogs after restoration" shell am broadcast \
   -a android.intent.action.CLOSE_SYSTEM_DIALOGS
 run_gate "wait for restored viewer" sleep 3
 if [[ "$DRY_RUN" -eq 1 ]]; then
-  print_command adb -s "$DEVICE" exec-out screencap -p
+  print_command adb -s "$DEVICE" shell -T screencap -p
   print_command adb -s "$DEVICE" exec-out uiautomator dump /dev/tty
   printf '+ assert foreground package is Fractal Forge\n'
   printf '+ assert restored UI contains the Julia canvas when semantics capture is available\n'
 else
-  adb -s "$DEVICE" exec-out screencap -p \
+  # Keep GPU driver diagnostics on stderr, separate from the PNG bytes.
+  adb -s "$DEVICE" shell -T screencap -p \
     >"$LOG_DIR/process-restoration.png"
   resumed_activity="$(adb -s "$DEVICE" shell dumpsys activity activities | \
     grep -m1 'ResumedActivity:' || true)"

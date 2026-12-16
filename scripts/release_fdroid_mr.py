@@ -50,6 +50,10 @@ def comment_body(version: str, build: int, commit: str, references: dict[str, st
     return "\n".join(lines)
 
 
+class AlreadyMerged(RuntimeError):
+    """The initial submission is merged and no longer needs recipe pushes."""
+
+
 class FdroidMr:
     def __init__(self, run: Run = _run, upstream: str = UPSTREAM, iid: int = MR_IID):
         self.run, self.iid = run, iid
@@ -64,6 +68,8 @@ class FdroidMr:
     def source(self) -> tuple[str, str]:
         """(fork clone URL, branch) of the MR; refuses a closed or merged MR."""
         mr = self.api(f"projects/{self.upstream}/merge_requests/{self.iid}")
+        if mr.get("state") == "merged":
+            raise AlreadyMerged(f"fdroiddata !{self.iid} already merged. F-Droid checks release tags.")
         if mr.get("state") != "opened":
             raise RuntimeError(f"fdroiddata !{self.iid} is {mr.get('state')}; not updating it")
         fork = self.api(f"projects/{mr['source_project_id']}")
