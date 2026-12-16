@@ -26,8 +26,11 @@ Future<AccessibilityService> _pumpScreen(
   double textScale = 1.0,
   Locale locale = const Locale('en'),
   ThemeData? theme,
+  Map<String, Object>? initialPreferences = const {},
 }) async {
-  SharedPreferences.setMockInitialValues({});
+  if (initialPreferences != null) {
+    SharedPreferences.setMockInitialValues(initialPreferences);
+  }
   final accessibility = await AccessibilityService.create();
   addTearDown(accessibility.dispose);
   final language = LocalePreference(await SharedPreferences.getInstance());
@@ -60,6 +63,11 @@ Future<AccessibilityService> _pumpScreen(
   await tester.pumpAndSettle();
   return accessibility;
 }
+
+final _themeTile = find.byKey(const Key('settingsThemeTile'));
+
+Finder _sheetText(String text) =>
+    find.descendant(of: find.byType(BottomSheet), matching: find.text(text));
 
 Future<void> _openControls(WidgetTester tester, String title) async {
   final tile = find.text(title);
@@ -289,12 +297,83 @@ void main() {
       }
     }
 
+    testWidgets('Settings theme row follows both theme entry points', (
+      tester,
+    ) async {
+      void expectRow(String title, String choice) {
+        for (final label in [title, choice]) {
+          expect(
+            find.descendant(of: _themeTile, matching: find.text(label)),
+            findsOneWidget,
+          );
+        }
+      }
+
+      Future<void> tap(Finder target) async {
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      for (final locale in const [Locale('en'), Locale('es')]) {
+        for (final mode in AppThemeMode.values) {
+          await _pumpScreen(
+            tester,
+            locale: locale,
+            initialPreferences: {'app_theme_mode': mode.index},
+          );
+          final l10n = AppLocalizations.of(
+            tester.element(find.byType(SettingsScreen)),
+          )!;
+          final choices = {
+            AppThemeMode.dark: l10n.settingsThemeDark,
+            AppThemeMode.oled: l10n.settingsThemeOled,
+            AppThemeMode.highContrast: l10n.settingsThemeHighContrast,
+          };
+          expectRow(l10n.settingsColorTheme, choices[mode]!);
+          expect(find.text(l10n.paramColorScheme), findsNothing);
+          expect(find.text(l10n.settingsPaletteSubtitle), findsNothing);
+          await tap(_themeTile);
+          expect(_sheetText(l10n.settingsColorTheme), findsOneWidget);
+          for (final entry in choices.entries) {
+            final option = _sheetText(entry.value);
+            await tester.ensureVisible(option);
+            await tester.pumpAndSettle();
+            expect(
+              tester.getSemantics(option).flagsCollection.isSelected,
+              entry.key == mode ? Tristate.isTrue : Tristate.isFalse,
+            );
+          }
+          await tester.ensureVisible(_sheetText(l10n.actionCancel));
+          await tester.pumpAndSettle();
+          await tap(_sheetText(l10n.actionCancel));
+          expect(find.byType(BottomSheet), findsNothing);
+          expectRow(l10n.settingsColorTheme, choices[mode]!);
+        }
+      }
+
+      await _pumpScreen(tester);
+      await tap(_themeTile);
+      await tester.ensureVisible(_sheetText('OLED Black'));
+      await tester.pumpAndSettle();
+      await tap(_sheetText('OLED Black'));
+      expectRow('Color Theme', 'OLED Black');
+      for (final choice in ['High Contrast', 'OLED Black']) {
+        await tap(find.text('Accessibility'));
+        await tap(find.text('High Contrast'));
+        await tap(find.byTooltip('Go back to previous screen'));
+        expectRow('Color Theme', choice);
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _pumpScreen(tester, initialPreferences: null);
+      expectRow('Color Theme', 'OLED Black');
+    });
+
     testWidgets('the theme selector sheet is readable', (tester) async {
       final handle = tester.ensureSemantics();
       await _pumpScreen(tester);
-      await tester.tap(find.text('Color Scheme').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
-      expect(find.text('Color Theme'), findsOneWidget);
+      expect(_sheetText('Color Theme'), findsOneWidget);
       for (final label in const [
         'Dark',
         'Cosmic purple theme with dark gray background',
@@ -303,7 +382,7 @@ void main() {
         'High Contrast',
         'Maximum contrast for accessibility',
       ]) {
-        expect(find.text(label), findsOneWidget);
+        expect(_sheetText(label), findsOneWidget);
       }
       await expectLater(tester, meetsGuideline(textContrastGuideline));
       handle.dispose();
@@ -316,7 +395,8 @@ void main() {
         if (about) await _revealAbout(tester);
         for (var edge = 0; edge < 4; edge++) {
           await tester.tap(
-              find.text(about ? 'About' : 'Color Scheme').hitTestable().first);
+            about ? find.text('About').hitTestable().first : _themeTile,
+          );
           await tester.pumpAndSettle();
           final button =
               find.widgetWithText(TextButton, about ? 'Close' : 'Cancel');
@@ -332,7 +412,7 @@ void main() {
           await tester.tapAt(point);
           await tester.pumpAndSettle();
           expect(find.byType(AlertDialog), findsNothing);
-          expect(find.text('Color Theme'), findsNothing);
+          expect(_sheetText('Color Theme'), findsNothing);
           expect(find.byType(SettingsScreen), findsOneWidget);
         }
       });
@@ -462,9 +542,9 @@ void main() {
       (title: 'High Contrast', mode: AppThemeMode.highContrast, next: 'Cancel'),
       (title: 'Dark', mode: AppThemeMode.dark, next: 'OLED Black'),
     ].indexed) {
-      await tester.tap(find.text('Color Scheme').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
-      final option = find.text(choice.title);
+      final option = _sheetText(choice.title);
       await tester.ensureVisible(option);
       await tester.pumpAndSettle();
       final node = tester.getSemantics(option);
@@ -489,8 +569,10 @@ void main() {
           Tristate.isTrue);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pumpAndSettle();
-      expect(FocusManager.instance.primaryFocus,
-          Focus.of(tester.element(find.text(choice.next))));
+      expect(
+        FocusManager.instance.primaryFocus,
+        Focus.of(tester.element(_sheetText(choice.next))),
+      );
       await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
@@ -498,14 +580,14 @@ void main() {
       expect(FocusManager.instance.primaryFocus, optionFocus);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
-      expect(find.text('Color Theme'), findsNothing);
+      expect(_sheetText('Color Theme'), findsNothing);
       expect(accessibility.themeMode, choice.mode);
       expect(changes, index + 1);
       final restored = await AccessibilityService.create();
       expect(restored.themeMode, choice.mode);
       restored.dispose();
 
-      await tester.tap(find.text('Color Scheme').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
       await tester.ensureVisible(option);
       await tester.pumpAndSettle();
@@ -625,7 +707,8 @@ void main() {
         'Sistema',
         'Accesibilidad',
         'Alto contraste, movimiento reducido, objetivos grandes',
-        'Personaliza las paletas de color',
+        'Tema de color',
+        'Oscuro',
         'Laboratorio de fórmulas',
       ]) {
         expect(find.text(label), findsWidgets, reason: label);
@@ -636,14 +719,17 @@ void main() {
         'Formula Lab',
         'Language',
         'About',
+        'Color Theme',
+        'Dark',
         'Customize color palettes',
+        'Personaliza las paletas de color',
       ]) {
         expect(find.text(label), findsNothing, reason: label);
       }
 
-      await tester.tap(find.text('Esquema de color').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
-      expect(find.text('Tema de color'), findsOneWidget);
+      expect(_sheetText('Tema de color'), findsOneWidget);
       for (final label in const [
         'Oscuro',
         'Tema púrpura cósmico con fondo gris oscuro',
@@ -652,7 +738,7 @@ void main() {
         'Alto contraste',
         'Contraste máximo para accesibilidad',
       ]) {
-        expect(find.text(label), findsOneWidget);
+        expect(_sheetText(label), findsOneWidget);
       }
       expect(find.text('OLED Black'), findsNothing);
       await tester.tap(find.byTooltip('Cerrar'));

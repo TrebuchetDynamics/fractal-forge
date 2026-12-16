@@ -15,6 +15,10 @@ enum ViewerToolSection { exploreAnimate, visualEffects, viewReport }
 
 /// Placement: the single declaration of which tool appears where, in what order.
 abstract final class ViewerToolLayout {
+  /// Fixed shortcut, separate from both the saved order and the Tools row.
+  static const debugReportKey = ValueKey('viewerDebugReportButton');
+  static const debugReportIcon = Icons.bug_report_outlined;
+
   static const rail = RendererSettingsService.defaultViewerToolOrder;
 
   static const saveShare = <ViewerTool>[

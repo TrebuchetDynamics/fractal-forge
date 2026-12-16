@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/services/export/export_coordinator.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/features/settings/settings_screen.dart';
@@ -33,6 +36,50 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  final shortcut = find.byKey(const ValueKey('viewerDebugReportButton'));
+
+  testWidgets('Debug on exposes Report before opening Tools', (tester) async {
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    const viewer = FractalViewerScreen(restoreViewerSession: false);
+    await pumpScreen(tester, viewer, settings);
+    expect(shortcut, findsNothing);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    Future<void> toggleDebug() async {
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+      );
+      await tester.pumpAndSettle();
+      final toggle = find.byKey(const Key('settingsDebugModeSwitch'));
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+      navigator.pop();
+      await tester.pumpAndSettle();
+    }
+
+    await toggleDebug();
+    expect(shortcut.hitTestable(), findsOneWidget);
+    expect(find.byTooltip('Report fractal'), findsOneWidget);
+    expect(find.byKey(const ValueKey('viewerReportFractalFab')), findsNothing);
+    final controller = tester.element(shortcut).read<FractalController>();
+    final view = controller.view;
+    await tester.tap(shortcut);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextFormField), findsOneWidget);
+    navigator.pop();
+    await tester.pumpAndSettle();
+    expect(controller.view.zoom, view.zoom);
+    expect(controller.view.pan, view.pan);
+    expect(controller.view.rotation, view.rotation);
+    final restored = await RendererSettingsService.create();
+    addTearDown(restored.dispose);
+    await pumpScreen(tester, viewer, restored);
+    expect(shortcut.hitTestable(), findsOneWidget);
+    await toggleDebug();
+    expect(shortcut, findsNothing);
+  });
+
   testWidgets('Settings debug switch is off by default and persists changes',
       (tester) async {
     final settings = await RendererSettingsService.create();
@@ -52,6 +99,110 @@ void main() {
     final disabled = await RendererSettingsService.create();
     addTearDown(disabled.dispose);
     expect(disabled.debugModeEnabled, isFalse);
+  });
+
+  for (final platform in [
+    TargetPlatform.android,
+    TargetPlatform.iOS,
+    TargetPlatform.linux
+  ]) {
+    testWidgets('$platform direct report cancels without changing the view',
+        (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
+      addTearDown(() => debugDefaultTargetPlatformOverride = null);
+      final settings = await RendererSettingsService.create();
+      addTearDown(settings.dispose);
+      await settings.setDebugModeEnabled(true);
+      await pumpScreen(tester,
+          const FractalViewerScreen(restoreViewerSession: false), settings);
+      final controller = tester.element(shortcut).read<FractalController>();
+      final view = controller.view;
+      await tester.tap(shortcut);
+      await tester.pumpAndSettle();
+      expect(find.byType(TextFormField), findsOneWidget);
+      expect(shortcut.hitTestable(), findsNothing);
+      expect(find.byKey(const Key('fractalReportPreview')),
+          platform == TargetPlatform.android ? findsOneWidget : findsNothing);
+      if (platform == TargetPlatform.linux) {
+        expect(
+            find.widgetWithText(FilledButton, 'Save report'), findsOneWidget);
+      }
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(controller.view.zoom, view.zoom);
+      expect(controller.view.pan, view.pan);
+      expect(controller.view.rotation, view.rotation);
+      expect(shortcut.hitTestable(), findsOneWidget);
+      debugDefaultTargetPlatformOverride = null;
+    });
+  }
+
+  testWidgets('Report respects export lock, HUD and fullscreen',
+      (tester) async {
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    await settings.setDebugModeEnabled(true);
+    await pumpScreen(tester,
+        const FractalViewerScreen(restoreViewerSession: false), settings);
+    final release = Completer<void>();
+    final export =
+        ExportCoordinator.shared.run(ExportKind.image, (_) => release.future);
+    try {
+      await tester.tap(shortcut);
+      await tester.pumpAndSettle();
+      expect(find.byType(TextFormField), findsNothing);
+    } finally {
+      release.complete();
+      await export;
+    }
+    await tester.longPress(find.byKey(const ValueKey('viewerControlsButton')));
+    await tester.pumpAndSettle();
+    expect(shortcut.hitTestable(), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    await openTools(tester);
+    final fullscreen = find.byKey(const ValueKey('viewerFullscreenButton'));
+    await tester.ensureVisible(fullscreen);
+    await tester.tap(fullscreen);
+    await tester.pumpAndSettle();
+    expect(shortcut.hitTestable(), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    final gesture =
+        find.descendant(of: shortcut, matching: find.byType(GestureDetector));
+    Focus.of(tester.element(gesture)).requestFocus();
+    await tester.pump();
+    await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextFormField), findsOneWidget);
+  });
+
+  testWidgets(
+      'first tap on a faded Report only reveals continuous exploration chrome',
+      (tester) async {
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    await settings.setDebugModeEnabled(true);
+    await settings.setAutoExploreContinueToNext(true);
+    await pumpScreen(tester,
+        const FractalViewerScreen(restoreViewerSession: false), settings);
+    await openTools(tester);
+    final play = find.byKey(const ValueKey('viewerAutoExploreButton'));
+    await tester.ensureVisible(play);
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+    final position = tester.getCenter(shortcut);
+    await tester.pump(const Duration(seconds: 4));
+    await tester.pump(const Duration(milliseconds: 200));
+    expect(shortcut.hitTestable(), findsNothing);
+    await tester.tapAt(position);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextFormField), findsNothing);
+    await tester.tap(shortcut);
+    await tester.pumpAndSettle();
+    expect(find.byType(TextFormField), findsOneWidget);
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
@@ -114,10 +265,7 @@ void main() {
     await settings.setDebugModeEnabled(true);
     await pumpScreen(tester,
         const FractalViewerScreen(restoreViewerSession: false), settings);
-    await openTools(tester);
-    final report = find.byKey(const ValueKey('viewerReportFractalFab'));
-    await tester.ensureVisible(report);
-    await tester.pumpAndSettle();
+    final report = shortcut;
     final controller = tester.element(report).read<FractalController>();
     final originalZoom = controller.view.zoom;
     await tester.tap(report);
@@ -162,6 +310,7 @@ void main() {
     addTearDown(settings.dispose);
     await pumpScreen(tester,
         const FractalViewerScreen(restoreViewerSession: false), settings);
+    expect(shortcut, findsNothing);
     await openTools(tester);
     final report = find.byKey(const ValueKey('viewerReportFractalFab'));
     expect(report, findsOneWidget);
