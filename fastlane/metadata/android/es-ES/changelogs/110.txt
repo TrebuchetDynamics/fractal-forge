@@ -1,0 +1,1 @@
+Explora árboles finitos de Perron y órbitas polinómicas inspiradas en Milnor, con explicaciones sobre sus límites matemáticos. Se han mejorado los cuadros de diálogo, el manejo del visor con teclado, la opción de compartir y el desplazamiento por las paletas. Las variantes con el mismo nombre conservan su orden.

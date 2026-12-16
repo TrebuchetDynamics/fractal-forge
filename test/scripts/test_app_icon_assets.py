@@ -133,8 +133,16 @@ class IconAssetsTests(unittest.TestCase):
                 self.assertEqual(actual.convert('RGBA').getchannel('A').getextrema(), (255, 255))
                 self.assertEqual(actual.tobytes(), source.resize((size, size), Image.Resampling.LANCZOS).convert(mode).tobytes())
                 self.assertEqual(digest(path), manifest['outputs']['assets/icon/' + name]['sha256'])
-        self.assertEqual(manifest['sourceState']['params']['juliaCReal'], -0.8)
-        self.assertEqual(manifest['sourceState']['params']['juliaCImag'], 0.156)
+        state = manifest['sourceState']
+        self.assertEqual(state['params'], {
+            'juliaCReal': -0.835, 'juliaCImag': -0.2321,
+            'iterations': 48, 'colorScheme': 58, 'bailout': 4,
+        })
+        self.assertEqual(state['view']['zoom'], 0.225)
+        self.assertEqual(digest(ROOT / manifest['sourceStatePath']), manifest['sourceStateSha256'])
+        preset = json.loads((ROOT / manifest['presetPath']).read_text())
+        for key in ('moduleId', 'params', 'view'):
+            self.assertEqual(preset[key], state[key])
         for density, size in [('mdpi', 48), ('hdpi', 72), ('xhdpi', 96), ('xxhdpi', 144), ('xxxhdpi', 192)]:
             with Image.open(ROOT / f'android/app/src/main/res/mipmap-{density}/ic_launcher.png') as icon:
                 self.assertEqual(icon.size, (size, size))
@@ -146,10 +154,12 @@ class IconAssetsTests(unittest.TestCase):
         for name in ['web/favicon.png', 'web/icons/Icon-192.png', 'web/icons/Icon-512.png', 'web/icons/Icon-maskable-192.png', 'web/icons/Icon-maskable-512.png', 'windows/runner/resources/app_icon.ico']:
             self.assertTrue((ROOT / name).is_file(), name)
         config = (ROOT / 'pubspec.yaml').read_text()
-        self.assertIn('adaptive_icon_background: "#f300d3"', config)
+        background = '#%02x%02x%02x' % source.getpixel((0, 0))
+        self.assertEqual(manifest['androidBackgroundHex'], background)
+        self.assertIn(f'adaptive_icon_background: "{background}"', config)
         import xml.etree.ElementTree as ET
         colors = ET.parse(ROOT / 'android/app/src/main/res/values/colors.xml')
-        self.assertEqual(colors.find("color[@name='ic_launcher_background']").text.lower(), '#f300d3')
+        self.assertEqual(colors.find("color[@name='ic_launcher_background']").text.lower(), background)
 
     def test_cli_derives_full_image_and_preserves_hash_lineage(self):
         result = self.run_cli()

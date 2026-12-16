@@ -131,10 +131,26 @@ PY
 }
 
 @test "release changelog has identical copies for each F-Droid ABI version code" {
-  changelogs="$REPO_ROOT/fastlane/metadata/android/en-US/changelogs"
-  for abi_code in 1 2 3; do
-    cmp "$changelogs/$RELEASE_BUILD_NUMBER.txt" "$changelogs/$RELEASE_BUILD_NUMBER$abi_code.txt"
+  for locale in en-US es-ES; do
+    changelogs="$REPO_ROOT/fastlane/metadata/android/$locale/changelogs"
+    for abi_code in 1 2 3; do
+      cmp "$changelogs/$RELEASE_BUILD_NUMBER.txt" "$changelogs/$RELEASE_BUILD_NUMBER$abi_code.txt"
+    done
   done
+}
+
+@test "metadata-only mode rejects a stale Spanish ABI changelog" {
+  fixture="$BATS_TEST_TMPDIR/release"
+  mkdir -p "$fixture/scripts" "$fixture/rust"
+  cp "$REPO_ROOT/scripts/build-fdroid.sh" "$fixture/scripts/"
+  cp "$REPO_ROOT/rust/rust-toolchain.toml" "$fixture/rust/"
+  cp -R "$REPO_ROOT/fdroid" "$REPO_ROOT/fastlane" "$fixture/"
+  echo "Otra versión" > "$fixture/fastlane/metadata/android/es-ES/changelogs/${RELEASE_BUILD_NUMBER}2.txt"
+  run env GIT_DIR="$(git -C "$REPO_ROOT" rev-parse --absolute-git-dir)" \
+    "$fixture/scripts/build-fdroid.sh" --metadata-only --version="$RELEASE_VERSION" \
+    --build-number="$RELEASE_BUILD_NUMBER" --commit="$COMMIT" --output-dir="$OUTPUT_DIR"
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"es-ES/changelogs/${RELEASE_BUILD_NUMBER}2.txt"* ]]
 }
 
 @test "pipeline rejects a release identity absent from the tracked F-Droid marker" {

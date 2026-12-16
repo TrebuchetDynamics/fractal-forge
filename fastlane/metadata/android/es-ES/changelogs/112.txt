@@ -1,0 +1,1 @@
+Se ha corregido la exportación de imágenes PNG de Fibonacci fuera de pantalla. Hay nuevas pruebas para guardar, volver a abrir y exportar en Linux y Chromium. También se han revisado siete presets alternativos y las comprobaciones al repetir un análisis.

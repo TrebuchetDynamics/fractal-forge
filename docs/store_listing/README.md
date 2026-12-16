@@ -50,7 +50,7 @@ outside Play's 2:1 limit, or a caption that does not fit its band. Raw captures 
 kept out of Git (ignored `release-artifacts/`); the manifest keeps their digests so a
 delivered image can be traced back to the exact device capture used.
 
-The owner-approved B/open-spiral app-derived Julia icon now supplies the app logo and generated launcher resources. Its [provenance](../../assets/fractal-forge-icon-source.json) retains the untouched app capture and exact transformation. An icon-only Play update was committed and verified across all 15 locales live at the time, preserving their live text/video and non-icon images. This does not publish an app binary or qualify installed-device appearance; existing installed apps receive the launcher change with a future app update. Screenshots remain English actual captures; localized copy, feature graphic and screenshots are unchanged by this icon-only operation.
+**A · Aurora** supplies the app logo, launcher resources and local Play icon. Fractal Forge rendered it with the Zig-Zag Julia module. The [provenance record](../../assets/fractal-forge-icon-source.json) identifies the source image, saved settings and exact transformation. The [previous Play update](ASSET_SPECS.md#app-derived-icon-replacement) published B · Open Spiral. Aurora has not been uploaded.
 
 ## Publish
 

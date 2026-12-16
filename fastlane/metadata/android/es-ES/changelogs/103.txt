@@ -1,0 +1,1 @@
+Al desplazarte rápidamente por el catálogo, se cargan primero las miniaturas que tienes en pantalla. Así aparecen antes y se evitan huecos al pasar de una fila a otra.

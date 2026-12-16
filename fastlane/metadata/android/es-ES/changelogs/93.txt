@@ -1,0 +1,1 @@
+Descubre diez fractales animados, entre ellos redes de color, arcanos recursivos, ramas de Cayley, membranas giroides, ecos de Möbius y conos de Fibonacci. Al explorar con mucho zoom, la vista empieza a moverse de inmediato y se mantiene estable al pasar del gesto de pellizcar al de arrastrar.

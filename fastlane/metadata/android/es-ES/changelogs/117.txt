@@ -1,0 +1,1 @@
+El panel de controles ocupa menos filas. Ahora puedes abrir la paleta desde las herramientas del visor y activar el fondo transparente.

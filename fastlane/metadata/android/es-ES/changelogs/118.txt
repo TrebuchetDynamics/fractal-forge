@@ -1,0 +1,1 @@
+El visor reúne siete acciones en una barra compacta para móviles. Es más rápido abrir la paleta y los controles, elegir un fractal al azar o volver al anterior. Puedes limitar la selección aleatoria a una categoría. El catálogo, los ajustes y el visor se adaptan al espacio disponible.

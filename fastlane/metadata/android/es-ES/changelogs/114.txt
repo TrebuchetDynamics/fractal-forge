@@ -1,0 +1,1 @@
+Reproducir y Pausar ahora animan los parámetros sin música. La web muestra antes las actualizaciones. Se han reforzado las comprobaciones de las versiones y del código fuente para F-Droid, con pruebas de vista previa y exportación en español e inglés para fractales 2D, 3D y diseños inspirados en ellos.
