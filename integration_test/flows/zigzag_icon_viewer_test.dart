@@ -22,9 +22,11 @@ import '../helpers/ui_test_helpers.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('Zig-Zag icon saved state reopens in the actual app viewer',
-      (tester) async {
-    final path = Platform.environment['ICON_VIEW_STATE'] ??
+  testWidgets('Zig-Zag icon saved state reopens in the actual app viewer', (
+    tester,
+  ) async {
+    final path =
+        Platform.environment['ICON_VIEW_STATE'] ??
         'assets/icon/zig_zag_julia/source-state.json';
     final saved =
         jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
@@ -34,15 +36,17 @@ void main() {
     final accessibility = await AccessibilityService.create();
     final rendererSettings = await RendererSettingsService.create();
     final key = GlobalKey();
-    await tester.pumpWidget(RepaintBoundary(
-      key: key,
-      child: FlutterFractalsApp(
-        presetStore: presetStore,
-        accessibilityService: accessibility,
-        rendererSettingsService: rendererSettings,
-        locale: const Locale('en'),
+    await tester.pumpWidget(
+      RepaintBoundary(
+        key: key,
+        child: FlutterFractalsApp(
+          presetStore: presetStore,
+          accessibilityService: accessibility,
+          rendererSettingsService: rendererSettings,
+          locale: const Locale('en'),
+        ),
       ),
-    ));
+    );
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
     await enterCatalogSearch(tester, 'Zig-Zag Julia');
@@ -51,15 +55,19 @@ void main() {
     await tester.ensureVisible(card);
     await tester.pumpAndSettle(const Duration(milliseconds: 80));
     await tester.tap(card);
-    for (var frame = 0;
-        frame < 100 && find.byType(FractalRenderer).evaluate().isEmpty;
-        frame++) {
+    for (
+      var frame = 0;
+      frame < 100 && find.byType(FractalRenderer).evaluate().isEmpty;
+      frame++
+    ) {
       await tester.pump(const Duration(milliseconds: 100));
     }
     final renderer = find.byType(FractalRenderer);
     expect(renderer, findsOneWidget);
-    final controller =
-        Provider.of<FractalController>(tester.element(renderer), listen: false);
+    final controller = Provider.of<FractalController>(
+      tester.element(renderer),
+      listen: false,
+    );
     final v = saved['view'] as Map<String, dynamic>;
     final preset = FractalPreset(
       id: 'zigzag-app-icon-candidate',
@@ -69,18 +77,26 @@ void main() {
       params: Map<String, Object>.from(saved['params'] as Map),
       view: FractalViewState(
         pan: Vector2(
-            (v['panX'] as num).toDouble(), (v['panY'] as num).toDouble()),
+          (v['panX'] as num).toDouble(),
+          (v['panY'] as num).toDouble(),
+        ),
         zoom: (v['zoom'] as num).toDouble(),
-        rotation: Vector3((v['rotX'] as num).toDouble(),
-            (v['rotY'] as num).toDouble(), (v['rotZ'] as num).toDouble()),
+        rotation: Vector3(
+          (v['rotX'] as num).toDouble(),
+          (v['rotY'] as num).toDouble(),
+          (v['rotZ'] as num).toDouble(),
+        ),
       ),
     );
     controller.applyPreset(preset);
     await tester.pump(const Duration(seconds: 2));
     final widget = tester.widget<FractalRenderer>(renderer);
     final snapshot = widget.renderSnapshotSink?.snapshot;
-    expect(snapshot, isNotNull,
-        reason: 'Actual viewer must paint a renderer frame.');
+    expect(
+      snapshot,
+      isNotNull,
+      reason: 'Actual viewer must paint a renderer frame.',
+    );
     expect(snapshot!.module.id, saved['moduleId']);
     expect(snapshot.state.params, saved['params']);
     expect(snapshot.state.view.zoom, saved['view']['zoom']);
@@ -89,8 +105,9 @@ void main() {
     expect(find.text('Shader Error'), findsNothing);
     final out = Directory('build/test_output/zigzag-icon')
       ..createSync(recursive: true);
-    final presetJson =
-        const JsonEncoder.withIndent('  ').convert(preset.toJson());
+    final presetJson = const JsonEncoder.withIndent(
+      '  ',
+    ).convert(preset.toJson());
     File('${out.path}/preset.json').writeAsStringSync('$presetJson\n');
     final boundary =
         key.currentContext!.findRenderObject()! as RenderRepaintBoundary;

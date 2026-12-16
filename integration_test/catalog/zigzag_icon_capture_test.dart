@@ -18,8 +18,9 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('Capture genuine full-resolution Zig-Zag Julia icon candidates',
-      (tester) async {
+  testWidgets('Capture genuine full-resolution Zig-Zag Julia icon candidates', (
+    tester,
+  ) async {
     expect(RuntimeModeService.useRendererPlaceholderSurface, isFalse);
     SharedPreferences.setMockInitialValues({});
     await PaletteService.create();
@@ -74,41 +75,47 @@ void main() {
       controller.updateView(controller.view.copyWith(zoom: candidate.zoom));
       final key = GlobalKey();
       final sink = FractalRenderSnapshotSink();
-      await tester.pumpWidget(MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: ChangeNotifierProvider.value(
-          value: controller,
-          // Capture the real 2048px layer, never upscale a window-sized render.
-          child: Center(
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ChangeNotifierProvider.value(
+            value: controller,
+            // Capture the real 2048px layer, never upscale a window-sized render.
+            child: Center(
               child: OverflowBox(
-            minWidth: size,
-            maxWidth: size,
-            minHeight: size,
-            maxHeight: size,
-            child: RepaintBoundary(
-              key: key,
-              child: SizedBox.square(
-                dimension: size,
-                child: FractalRenderer(
-                  gesturesEnabled: false,
-                  animationEnabled: false,
-                  showRendererIndicator: false,
-                  renderSnapshotSink: sink,
+                minWidth: size,
+                maxWidth: size,
+                minHeight: size,
+                maxHeight: size,
+                child: RepaintBoundary(
+                  key: key,
+                  child: SizedBox.square(
+                    dimension: size,
+                    child: FractalRenderer(
+                      gesturesEnabled: false,
+                      animationEnabled: false,
+                      showRendererIndicator: false,
+                      renderSnapshotSink: sink,
+                    ),
+                  ),
                 ),
               ),
             ),
-          )),
+          ),
         ),
-      ));
+      );
       for (var frame = 0; frame < 30 && sink.snapshot == null; frame++) {
         await tester.pump(const Duration(milliseconds: 200));
       }
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('Shader Error'), findsNothing);
-      expect(sink.snapshot, isNotNull,
-          reason: 'Require a real renderer frame.');
+      expect(
+        sink.snapshot,
+        isNotNull,
+        reason: 'Require a real renderer frame.',
+      );
       final snapshot = sink.snapshot!;
       expect(snapshot.module.id, 'f0186_zig_zag_julia');
       expect(snapshot.time, 0);
@@ -138,7 +145,7 @@ void main() {
           'zoom': v.zoom,
           'rotX': v.rotation.x,
           'rotY': v.rotation.y,
-          'rotZ': v.rotation.z
+          'rotZ': v.rotation.z,
         },
         'time': snapshot.time,
         'animationEnabled': false,
