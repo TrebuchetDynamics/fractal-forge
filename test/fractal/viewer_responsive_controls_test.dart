@@ -195,6 +195,24 @@ void main() {
     }
   }
 
+  testWidgets('zoom comparison leaves Report and Tools visible before scrolling',
+      (tester) async {
+    await settings.setDebugModeEnabled(true);
+    await accessibility.setZoomButtons(true);
+    await accessibility.setZoomSizeComparison(true);
+    controller.updateZoom(10);
+    await open(tester,
+        size: const Size(320, 568), large: true, scale: 2, toolbarOnly: true);
+    final readout = tester.getRect(find.byKey(const Key('viewerZoomScale')));
+    for (final key in ['viewerDebugReportButton', 'viewerToolsButton']) {
+      final action = find.byKey(Key(key));
+      final rect = tester.getRect(action);
+      expect(rect.top, greaterThanOrEqualTo(readout.bottom));
+      expect(rect.bottom, lessThanOrEqualTo(568 - 48), reason: key);
+      expect(action.hitTestable(), findsOneWidget);
+    }
+  });
+
   testWidgets('header fallback keeps Measure and zoom beside Report',
       (tester) async {
     await settings.setDebugModeEnabled(true);

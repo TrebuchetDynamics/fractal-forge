@@ -301,7 +301,7 @@ class FractalViewControls extends StatelessWidget {
             : sideRail && debug && !compactViewport
                 ? Stack(
                     alignment: Alignment.bottomRight, children: [toolbar, row])
-                : sideRail && compactViewport
+                : compactViewport && (sideRail || debug)
                     ? Column(
                         mainAxisSize: MainAxisSize.min,
                         children: [toolbar, row])

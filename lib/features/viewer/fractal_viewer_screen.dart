@@ -3869,9 +3869,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                       right: safeInsets.right + 12),
                                   child: chromeHeader,
                                 ),
-                                // Let the rail, zoom buttons and header share
-                                // the scroll view when a fixed rail won't fit.
-                                if (sideRail)
+                                // Size pinned tools to their contents. A full
+                                // viewport below a tall zoom comparison would
+                                // push Report and Tools off the first screen.
+                                if (sideRail || showDebugReportShortcut)
                                   viewerControls!
                                 else
                                   SizedBox(
