@@ -1,0 +1,4667 @@
+{
+  "@@locale": "zh",
+  "moduleMilnorBrieskorn": "Milnor — Brieskorn 軌道（靈感創作）",
+  "milnorGpuOnly": "這個軌道以 Milnor — Brieskorn 為靈感，必須使用著色器繪製。不支援 CPU 顯示，也不會顯示替代影像。",
+  "appTitle": "Fractal Forge",
+  "@appTitle": {
+    "description": "Invariant: Fractal Forge is the product name. Product name. Keep Fractal Forge unchanged."
+  },
+  "deepestZoom": "此碎形的最大放大倍率",
+  "catalogOption3Fold": "三重對稱",
+  "catalogOption6Fold": "六重對稱",
+  "catalogOptionBilateral": "左右對稱",
+  "catalogOptionBlueYellowOpponent": "藍黃對立色",
+  "catalogOptionClassicBubbles": "經典氣泡",
+  "catalogOptionCrystalline": "晶體狀",
+  "catalogOptionCube": "立方體",
+  "catalogOptionCubicVoids": "立方體空洞",
+  "catalogOptionCubicZZz": "三次式 z(zz)",
+  "catalogOptionCubicZzZ": "三次式 (zz)z",
+  "catalogOptionCustom": "自訂",
+  "catalogOptionDensity": "密度",
+  "catalogOptionHighContrastMono": "高對比單色",
+  "catalogOptionHorseshoe": "馬蹄形",
+  "catalogOptionHydrogenBlue": "氫藍",
+  "catalogOptionLinear": "線性",
+  "catalogOptionMagmaCore": "岩漿核心",
+  "catalogOptionNone": "無",
+  "catalogOptionOctahedron": "正八面體",
+  "catalogOptionOrganic": "有機形態",
+  "catalogOptionPearlDrift": "珍珠漂流",
+  "catalogOptionQuadratic": "二次式",
+  "catalogOptionQuadraticJulia": "二次 Julia",
+  "catalogOptionSinusoidal": "正弦形",
+  "catalogOptionSpectral": "光譜",
+  "catalogOptionSphere": "球體",
+  "catalogOptionSpherical": "球形",
+  "catalogOptionSpiral": "螺旋",
+  "catalogOptionSwirl": "漩渦",
+  "catalogOptionTetrahedral": "四面體形",
+  "catalogOptionTorus": "環面",
+  "catalogOptionViridisDepth": "Viridis 景深",
+  "catalogOptionWarmCoolRelief": "冷暖浮雕",
+  "catalogParamAImag": "a（虛部）",
+  "catalogParamAReal": "a（實部）",
+  "catalogParamAdvection": "平流",
+  "catalogParamAffineScale": "仿射縮放",
+  "catalogParamAffineWeight": "仿射權重",
+  "catalogParamAlpha": "α 值",
+  "catalogParamAlphaWeight": "α 權重",
+  "catalogParamAngularRepeats": "角向重複次數",
+  "catalogParamArchesPerSpan": "每跨拱數",
+  "catalogParamAutomatonMode": "自動機模式",
+  "catalogParamBImag": "b（虛部）",
+  "catalogParamBReal": "b（實部）",
+  "catalogParamBarThickness": "桿粗",
+  "catalogParamBaseFrequency": "基頻",
+  "catalogParamBasinCount": "吸引域數",
+  "@catalogParamBasinCount": {
+    "description": "Number of basins of attraction."
+  },
+  "catalogParamBetaWeight": "β 權重",
+  "catalogParamBirthMask": "誕生遮罩",
+  "@catalogParamBirthMask": {
+    "description": "Cellular automata bit mask for the neighbour counts that create a cell."
+  },
+  "catalogParamBranchAngle": "分枝角度",
+  "@catalogParamBranchAngle": {
+    "description": "Angle between recursive branches."
+  },
+  "catalogParamBranchDensity": "分枝密度",
+  "catalogParamBranchPoint": "分枝點",
+  "catalogParamBranchRatio": "分枝比例",
+  "catalogParamBranchScale": "分枝縮放",
+  "catalogParamBranchSpread": "分枝展幅",
+  "catalogParamBulbPower": "球莖次方",
+  "catalogParamC2Imag": "C2 虛部",
+  "catalogParamC2Real": "C2 實部",
+  "catalogParamCImag": "C 虛部",
+  "catalogParamCImagLabel": "C 虛部",
+  "catalogParamCReal": "C 實部",
+  "catalogParamCRealLabel": "C 實部",
+  "catalogParamCanopySpread": "樹冠展幅",
+  "catalogParamCellJitter": "細胞抖動",
+  "catalogParamCellScale": "細胞尺度",
+  "catalogParamCellsPerUnit": "每單位細胞數",
+  "catalogParamChamberGrowth": "腔室生長",
+  "catalogParamChildDivisor": "子層除數",
+  "catalogParamChildRatio": "子層比例",
+  "catalogParamChildScale": "子層縮放",
+  "catalogParamChirpPeriod": "掃頻週期",
+  "catalogParamCircleRadius": "圓半徑",
+  "catalogParamCircles": "圓數",
+  "catalogParamCoefficientDecay": "係數衰減",
+  "catalogParamColorCount": "顏色數",
+  "catalogParamColorMode": "色彩模式",
+  "catalogParamColorSpeed": "變色速度",
+  "catalogParamColourCycle": "色彩循環",
+  "catalogParamComplexity": "複雜度",
+  "catalogParamConformalWarp": "保角扭曲",
+  "catalogParamConstant": "常數",
+  "catalogParamConstantImag": "常數虛部",
+  "catalogParamConstantReal": "常數實部",
+  "catalogParamControlSeed": "控制種子",
+  "catalogParamCoupling": "耦合",
+  "catalogParamCriticalOrbitMode": "臨界軌道模式",
+  "catalogParamCriticalPerturbation": "臨界擾動",
+  "catalogParamCriticalPointIm": "臨界點虛部",
+  "catalogParamCriticalPointRe": "臨界點實部",
+  "catalogParamCurvature": "曲率",
+  "catalogParamCurveMode": "曲線模式",
+  "catalogParamCutRadius": "切割半徑",
+  "catalogParamDamping": "阻尼",
+  "catalogParamDeformMode": "變形模式",
+  "catalogParamDegree": "次數",
+  "catalogParamDensityGain": "密度增益",
+  "catalogParamDepth": "深度",
+  "catalogParamDiffractionMode": "繞射模式",
+  "catalogParamDiffusionU": "U 擴散率",
+  "catalogParamDiffusionV": "V 擴散率",
+  "catalogParamDigitBase": "進位基數",
+  "catalogParamDiscSize": "圓盤大小",
+  "catalogParamDiscView": "圓盤視圖",
+  "catalogParamDiskTilt": "圓盤傾角",
+  "catalogParamDispersion": "色散",
+  "catalogParamDivergenceAngle": "發散角",
+  "catalogParamDomainWarp": "定義域扭曲",
+  "catalogParamDrosteScale": "Droste 縮放",
+  "catalogParamDualCoupling": "雙重耦合",
+  "catalogParamEchoScale": "回聲縮放",
+  "catalogParamEdgeFraction": "邊長比例",
+  "catalogParamEdgeWeight": "邊權重",
+  "catalogParamEpsilon": "ε 值",
+  "catalogParamEquipotentialBands": "等位帶",
+  "catalogParamExponentBase": "指數底數",
+  "catalogParamExponentN1": "指數 n1",
+  "catalogParamExponentN2": "指數 n2",
+  "catalogParamFamilyMix": "族系混合",
+  "catalogParamFeedRate": "供料速率",
+  "@catalogParamFeedRate": {
+    "description": "Rate at which the reaction-diffusion system receives fresh reactant."
+  },
+  "catalogParamFiberWinding": "纖維纏繞",
+  "catalogParamFieldMode": "場模式",
+  "catalogParamFiligree": "細絲花紋",
+  "catalogParamFlowStrength": "流動強度",
+  "catalogParamFoldAxis": "摺疊軸",
+  "catalogParamFoldLimit": "摺疊界限",
+  "@catalogParamFoldLimit": {
+    "description": "Boundary at which the Mandelbox reflection applies."
+  },
+  "catalogParamFoldRotation": "摺疊旋轉",
+  "catalogParamFoldScale": "摺疊縮放",
+  "catalogParamFolding": "摺疊",
+  "catalogParamFoldingVariant": "摺疊變體",
+  "catalogParamFractalFormula": "碎形公式",
+  "catalogParamFriction": "摩擦力",
+  "catalogParamGammaWeight": "γ 權重",
+  "catalogParamGeneratorCount": "生成元數",
+  "catalogParamGraphThickness": "圖線粗細",
+  "catalogParamGratingAperture": "光柵孔徑",
+  "catalogParamGrowthCenter": "生長中心",
+  "catalogParamGrowthSpeed": "生長速度",
+  "catalogParamGrowthWidth": "生長寬度",
+  "catalogParamHamiltonianEnergy": "Hamilton 能量",
+  "catalogParamInnerScale": "內部尺度",
+  "catalogParamIntegrationStep": "積分步長",
+  "catalogParamIntermittency": "間歇性",
+  "catalogParamInversionRadius": "反演半徑",
+  "catalogParamInvolutionA": "對合參數 a",
+  "catalogParamIterationScheme": "迭代方式",
+  "catalogParamJuliaCIm": "Julia c 虛部",
+  "catalogParamJuliaCImaginary": "Julia c 虛部",
+  "catalogParamJuliaCRe": "Julia c 實部",
+  "catalogParamJuliaCReal": "Julia c 實部",
+  "catalogParamJuliaImag": "Julia 虛部",
+  "catalogParamJuliaMode": "Julia 模式",
+  "catalogParamJuliaReal": "Julia 實部",
+  "catalogParamJumpRatio": "跳躍比例",
+  "catalogParamJumpiness": "跳動程度",
+  "catalogParamKeepProbability": "保留機率",
+  "@catalogParamKeepProbability": {
+    "description": "Probability of retaining a subcell, from 0 to 1."
+  },
+  "catalogParamKernelRadius": "核半徑",
+  "catalogParamKeyframePhase": "關鍵影格相位",
+  "catalogParamKillRate": "移除速率",
+  "@catalogParamKillRate": {
+    "description": "Removal rate in the reaction-diffusion system."
+  },
+  "catalogParamKnotTurns": "結的圈數",
+  "catalogParamLacunarity": "孔隙度",
+  "@catalogParamLacunarity": {
+    "description": "A measure of the distribution of gaps in a fractal."
+  },
+  "catalogParamLambdaIm": "λ 虛部",
+  "catalogParamLambdaRe": "λ 實部",
+  "catalogParamLatticeDensity": "晶格密度",
+  "catalogParamLatticeMode": "晶格模式",
+  "catalogParamLatticeScale": "晶格尺度",
+  "@catalogParamLatticeScale": {
+    "description": "Scale of a regular mathematical lattice."
+  },
+  "catalogParamLensMass": "透鏡質量",
+  "catalogParamLineThickness": "線條粗細",
+  "catalogParamLineWeight": "線條權重",
+  "catalogParamLoxodromicTwist": "斜航扭轉",
+  "catalogParamMapVariant": "映射變體",
+  "catalogParamMinEscapeIterations": "逃逸前最少迭代次數",
+  "@catalogParamMinEscapeIterations": {
+    "description": "Minimum iteration count before escape can be reported."
+  },
+  "catalogParamMirrorFolds": "鏡射摺疊次數",
+  "catalogParamMobiusP": "Möbius 參數 p",
+  "catalogParamMobiusQ": "Möbius 參數 q",
+  "catalogParamMobiusR": "Möbius 參數 r",
+  "catalogParamMobiusS": "Möbius 參數 s",
+  "catalogParamMode": "模式",
+  "catalogParamModulus": "模數",
+  "catalogParamModulusK": "模數 k",
+  "catalogParamMomentumKickL": "動量脈衝 L",
+  "catalogParamMortality": "死亡率",
+  "catalogParamMosaicMode": "鑲嵌模式",
+  "catalogParamMotifIdentityFixed": "圖案識別碼（固定）",
+  "catalogParamMotionRate": "移動速率",
+  "catalogParamMultiplier": "乘數",
+  "catalogParamNesting": "巢狀層次",
+  "catalogParamNewtonDamping": "Newton 阻尼",
+  "catalogParamNodalSharpness": "節點銳利度",
+  "catalogParamNomeQ": "橢圓模參數 q",
+  "@catalogParamNomeQ": {
+    "description": "Elliptic nome. Leave the mathematical symbol q unchanged."
+  },
+  "catalogParamOffsetImag": "偏移量虛部",
+  "catalogParamOffsetReal": "偏移量實部",
+  "catalogParamOrbitDwell": "軌道停留時間",
+  "catalogParamOrbitSeedIm": "軌道初值虛部",
+  "@catalogParamOrbitSeedIm": {
+    "description": "Imaginary component of the initial orbit value."
+  },
+  "catalogParamOrbitSeedRe": "軌道初值實部",
+  "@catalogParamOrbitSeedRe": {
+    "description": "Real component of the initial orbit value."
+  },
+  "catalogParamOrbitalScale": "軌域尺度",
+  "catalogParamOrder": "階數",
+  "catalogParamOrderNu": "階數（nu）",
+  "catalogParamOuterNoise": "外部雜訊",
+  "catalogParamPackingScale": "堆積尺度",
+  "catalogParamPaletteShift": "色盤偏移",
+  "catalogParamPathMode": "路徑模式",
+  "catalogParamPatternScale": "圖樣尺度",
+  "catalogParamPearlRadius": "珍珠半徑",
+  "catalogParamPetalCount": "花瓣數",
+  "catalogParamPhase": "相位",
+  "catalogParamPhoenixCImaginary": "Phoenix c 虛部",
+  "catalogParamPhoenixCReal": "Phoenix c 實部",
+  "catalogParamPhoenixDegree": "Phoenix 次數",
+  "catalogParamPhoenixFeedback": "Phoenix 回饋",
+  "catalogParamPlaneAngleA": "平面角 A",
+  "catalogParamPlaneAngleB": "平面角 B",
+  "catalogParamPlantDiffusion": "植物擴散率",
+  "catalogParamPoints": "點數",
+  "catalogParamPolygonSides": "多邊形邊數",
+  "catalogParamPolygonSidesP": "多邊形邊數 p",
+  "catalogParamPolygonSpread": "多邊形展幅",
+  "catalogParamPolygonsPerVertexQ": "每個頂點的多邊形數 q",
+  "catalogParamPolylogOrder": "多重對數階數",
+  "catalogParamPolynomial": "多項式",
+  "catalogParamPolynomialDegree": "多項式次數",
+  "catalogParamPolynomialOrder": "多項式階數",
+  "catalogParamPositionKickK": "位置脈衝 K",
+  "catalogParamPowerD": "次方（d）",
+  "catalogParamPowerM": "次方 m",
+  "catalogParamPowerN": "次方 n",
+  "catalogParamPredation": "捕食率",
+  "catalogParamPredatorDeath": "掠食者死亡率",
+  "catalogParamPredatorDiffusion": "掠食者擴散率",
+  "catalogParamPresetScale": "預設組合縮放",
+  "catalogParamPreyDiffusion": "獵物擴散率",
+  "catalogParamPreyGrowth": "獵物生長率",
+  "catalogParamPrimeP": "質數 p",
+  "catalogParamQDeformation": "q 變形",
+  "catalogParamQuasiFuchsianBend": "擬 Fuchs 彎曲",
+  "catalogParamQuasiperiodicForcing": "準週期驅動",
+  "catalogParamRadialRepeats": "徑向重複次數",
+  "catalogParamRadialSymmetry": "徑向對稱",
+  "catalogParamRadiusRatio": "半徑比",
+  "catalogParamRainfall": "降雨量",
+  "catalogParamRandomSeed": "隨機種子",
+  "catalogParamRayDensity": "射線密度",
+  "catalogParamRaySteps": "射線步數",
+  "@catalogParamRaySteps": {
+    "description": "Maximum number of ray marching steps."
+  },
+  "catalogParamRecursiveDetail": "遞迴細節",
+  "catalogParamRefractoryPeriod": "不應期",
+  "@catalogParamRefractoryPeriod": {
+    "description": "Duration of the inactive phase of a cell after excitation."
+  },
+  "catalogParamRelaxation": "鬆弛度",
+  "catalogParamResonanceMode": "共振模式",
+  "catalogParamRiddleScale": "謎紋尺度",
+  "catalogParamRidgeMix": "稜脊混合",
+  "catalogParamRingCount": "環數",
+  "catalogParamRingRadius": "環半徑",
+  "catalogParamRingsPerRing": "每環子環數",
+  "catalogParamRotationPhase": "旋轉相位",
+  "catalogParamRotationRate": "旋轉速率",
+  "catalogParamRotationTurns": "旋轉（圈）",
+  "@catalogParamRotationTurns": {
+    "description": "Rotation measured in complete revolutions, not degrees."
+  },
+  "catalogParamRoughness": "粗糙度",
+  "catalogParamRule": "規則",
+  "catalogParamSampleRadius": "取樣半徑",
+  "catalogParamSamples": "樣本數",
+  "catalogParamScale": "縮放比例",
+  "catalogParamSectionRoll": "截面滾轉角",
+  "catalogParamSeed": "種子",
+  "catalogParamSeedImaginary": "種子虛部",
+  "catalogParamSeedReal": "種子實部",
+  "catalogParamSeedSize": "種子大小",
+  "catalogParamSeeds": "種子數",
+  "catalogParamSeriesTerms": "級數項數",
+  "catalogParamSeriesWeight": "級數權重",
+  "catalogParamSettleSteps": "穩定步數",
+  "catalogParamShading": "明暗處理",
+  "catalogParamShape": "形狀",
+  "catalogParamShapeScale": "形狀尺度",
+  "catalogParamSharpness": "銳利度",
+  "catalogParamSides": "邊數",
+  "catalogParamSpeedFactor": "速度倍率",
+  "catalogParamSphereRadius": "球半徑",
+  "catalogParamSpin": "自旋",
+  "catalogParamSpiralArmsA": "旋臂 A",
+  "catalogParamSpiralArmsB": "旋臂 B",
+  "catalogParamStarPoints": "星芒數",
+  "catalogParamStates": "狀態數",
+  "catalogParamStopChance": "停止機率",
+  "catalogParamSturmianSlope": "Sturm 斜率",
+  "catalogParamSubstitutionSequence": "替換序列",
+  "catalogParamSurvivalMask": "存活遮罩",
+  "@catalogParamSurvivalMask": {
+    "description": "Cellular automata bit mask for the neighbour counts that keep a cell alive."
+  },
+  "catalogParamSymmetry": "對稱性",
+  "catalogParamSymmetryM": "對稱性 m",
+  "catalogParamSymmetryOrder": "對稱階數",
+  "catalogParamSystemVariant": "系統變體",
+  "catalogParamTermAAmplitude": "A 項振幅",
+  "catalogParamTermAPower": "A 項次方",
+  "catalogParamTermDAmplitude": "D 項振幅",
+  "catalogParamTermDPower": "D 項次方",
+  "catalogParamTermGAmplitude": "G 項振幅",
+  "catalogParamTermGPower": "G 項次方",
+  "catalogParamThetaFamily": "θ 函數族",
+  "catalogParamThreshold": "臨界值",
+  "catalogParamThueMorseRows": "Thue-Morse 列數",
+  "catalogParamTileMotif": "磚面圖案",
+  "catalogParamTilePhase": "鋪磚相位",
+  "catalogParamTileScale": "磚塊尺度",
+  "catalogParamTileShape": "磚塊形狀",
+  "catalogParamTilesAroundVertex": "頂點周圍磚塊數",
+  "catalogParamTilt": "傾角",
+  "catalogParamTipScale": "尖端尺度",
+  "catalogParamTongueMode": "舌形模式",
+  "catalogParamTraceImag": "跡的虛部",
+  "catalogParamTraceReal": "跡的實部",
+  "catalogParamTrackedRoot": "追蹤的根",
+  "catalogParamTrapImag": "陷阱（虛部）",
+  "catalogParamTrapMode": "陷阱模式",
+  "catalogParamTrapReal": "陷阱（實部）",
+  "catalogParamTurnsPerTurn": "每圈子圈數",
+  "catalogParamTwist": "扭轉",
+  "catalogParamVariant": "變體",
+  "catalogParamVariant0Pascal1Ulam": "變體（0 Pascal，1 Ulam）",
+  "catalogParamVariation": "變化",
+  "catalogParamVertices": "頂點數",
+  "catalogParamViewMode": "檢視模式",
+  "catalogParamVolumeSteps": "體積取樣步數",
+  "catalogParamWalkerJitter": "行走者抖動",
+  "catalogParamWarpStrength": "扭曲強度",
+  "catalogParamWaterDiffusion": "水分擴散率",
+  "catalogParamWindowAngle": "視窗角度",
+  "catalogParamWireScale": "線框尺度",
+  "catalogParamWireWidth": "線框寬度",
+  "catalogParamYScale": "y 軸縮放",
+  "catalogPreset3DFractalRelief": "3D 碎形浮雕",
+  "catalogPresetAngryRelief": "怒意浮雕",
+  "catalogPresetArmada": "艦隊",
+  "catalogPresetAshFlame": "灰燼與火焰",
+  "catalogPresetAsymmetricN5M2": "非對稱（n=5,m=2）",
+  "catalogPresetAuroraBorealis": "北極光",
+  "catalogPresetAxis": "軸線",
+  "catalogPresetBarnsleyJ1Relief": "Barnsley J1 浮雕",
+  "catalogPresetBarnsleyJ2Relief": "Barnsley J2 浮雕",
+  "catalogPresetBarnsleyJ3Relief": "Barnsley J3 浮雕",
+  "catalogPresetBasReliefDawn": "淺浮雕：晨曦",
+  "catalogPresetBasReliefDusk": "淺浮雕：暮色",
+  "catalogPresetBasReliefForge": "淺浮雕：熔爐",
+  "catalogPresetBasReliefHull": "淺浮雕：船身",
+  "catalogPresetBasReliefIron": "淺浮雕：鐵",
+  "catalogPresetBasReliefJade": "淺浮雕：翠玉",
+  "catalogPresetBasReliefKnot": "淺浮雕：繩結",
+  "catalogPresetBasReliefMoonlit": "淺浮雕：月色",
+  "catalogPresetBasReliefPlains": "淺浮雕：平原",
+  "catalogPresetBasReliefQuad": "淺浮雕：四重奏",
+  "catalogPresetBasReliefQuint": "淺浮雕：五重奏",
+  "catalogPresetBasReliefSeahorse": "淺浮雕：海馬",
+  "catalogPresetBasReliefStampede": "淺浮雕：奔騰",
+  "catalogPresetBasReliefStorm": "淺浮雕：風暴",
+  "catalogPresetBasReliefSunrise": "淺浮雕：日出",
+  "catalogPresetBasReliefTrine": "淺浮雕：三重奏",
+  "catalogPresetBicomplexRelief": "雙複數浮雕",
+  "catalogPresetBiomorphRelief": "生物形態浮雕",
+  "catalogPresetBlaschkeRelief": "Blaschke 浮雕",
+  "catalogPresetBoundaryGlow": "邊界輝光",
+  "catalogPresetBoundedSphere": "有界球體",
+  "catalogPresetBranching": "分枝",
+  "catalogPresetBreathingForm": "呼吸之形",
+  "catalogPresetBulbilCluster": "珠芽簇",
+  "catalogPresetBulletShotRelief": "彈痕浮雕",
+  "catalogPresetBurningShipD100": "燃燒之船 d=10.0",
+  "catalogPresetBurningShipD110": "燃燒之船 d=11.0",
+  "catalogPresetBurningShipD120": "燃燒之船 d=12.0",
+  "catalogPresetBurningShipD15": "燃燒之船 d=1.5",
+  "catalogPresetBurningShipD25": "燃燒之船 d=2.5",
+  "catalogPresetBurningShipD30": "燃燒之船 d=3.0",
+  "catalogPresetBurningShipD40": "燃燒之船 d=4.0",
+  "catalogPresetBurningShipD50": "燃燒之船 d=5.0",
+  "catalogPresetBurningShipD60": "燃燒之船 d=6.0",
+  "catalogPresetBurningShipD70": "燃燒之船 d=7.0",
+  "catalogPresetBurningShipD80": "燃燒之船 d=8.0",
+  "catalogPresetBurningShipD90": "燃燒之船 d=9.0",
+  "catalogPresetCactusRelief": "仙人掌浮雕",
+  "catalogPresetCantorCircles": "Cantor 圓環",
+  "catalogPresetCarRoadRelief": "公路浮雕",
+  "catalogPresetCathedral": "大教堂",
+  "catalogPresetChebyshevRelief": "Chebyshev 浮雕",
+  "catalogPresetClassicBulb": "經典球莖",
+  "catalogPresetClassicM3": "經典 m=3",
+  "catalogPresetCleanY20": "純淨 Y20",
+  "catalogPresetCloseUp": "特寫",
+  "catalogPresetCollatzRelief": "Collatz 浮雕",
+  "catalogPresetCompactWirebox": "緊密線框盒",
+  "catalogPresetContusedFieldsRelief": "瘀痕原野浮雕",
+  "catalogPresetCoralReef": "珊瑚礁",
+  "catalogPresetCoshRelief": "雙曲餘弦浮雕",
+  "catalogPresetCosineRelief": "餘弦浮雕",
+  "catalogPresetCosmicRebirth": "宇宙重生",
+  "catalogPresetCosmicWeb": "宇宙網",
+  "catalogPresetCowlickRelief": "髮旋浮雕",
+  "catalogPresetCrazybrotRelief": "Crazybrot 浮雕",
+  "catalogPresetCrossBasins": "十字吸引域",
+  "catalogPresetCrystal": "水晶",
+  "catalogPresetCrystalCathedral": "水晶大教堂",
+  "catalogPresetCrystalPyramid": "水晶金字塔",
+  "catalogPresetCubicBasins": "三次吸引域",
+  "catalogPresetCurvatureBands": "曲率帶",
+  "catalogPresetCurvatureRelief": "曲率浮雕",
+  "catalogPresetCymbalLace": "銅鈸蕾絲",
+  "catalogPresetDamagedDoubleBrotRelief": "殘破 DoubleBrot 浮雕",
+  "catalogPresetDecagonalBoundary": "十邊形邊界",
+  "catalogPresetDeepOcean": "深海",
+  "catalogPresetDeepSeaWreck": "深海沉船",
+  "catalogPresetDeepSlice": "深層切片",
+  "catalogPresetDeepSpiral": "深邃螺旋",
+  "catalogPresetDeepTrap": "深層陷阱",
+  "catalogPresetDendrite": "樹枝晶",
+  "catalogPresetDendriteGrowth": "樹枝晶生長",
+  "catalogPresetDenseStripe": "密集條紋",
+  "catalogPresetDouadyRabbit": "Douady 兔",
+  "catalogPresetDragonGlow": "龍之光",
+  "catalogPresetDragonRelief": "龍形浮雕",
+  "catalogPresetDragonSBreath": "龍息",
+  "catalogPresetDrillRelief": "鑽頭浮雕",
+  "catalogPresetDruidRelief": "德魯伊浮雕",
+  "catalogPresetDuckyRelief": "小鴨浮雕",
+  "catalogPresetEatenRelief": "侵蝕浮雕",
+  "catalogPresetElectricStorm": "雷暴",
+  "catalogPresetElephantValley": "大象谷",
+  "catalogPresetEmberGlow": "餘燼微光",
+  "catalogPresetEmberKnot": "餘燼之結",
+  "catalogPresetEmberVault": "餘燼穹頂",
+  "catalogPresetEmbossedJulia": "壓紋 Julia",
+  "catalogPresetEmbossedPhoenix": "壓紋 Phoenix",
+  "catalogPresetEmission": "發射",
+  "catalogPresetExactOverlap": "完全重合",
+  "@catalogPresetExactOverlap": {
+    "description": "Preset where two different compositions of the self-similar maps coincide exactly."
+  },
+  "catalogPresetExponentialRelief": "指數浮雕",
+  "catalogPresetFatouRelief": "Fatou 浮雕",
+  "catalogPresetFeatherRelief": "羽毛浮雕",
+  "catalogPresetFeatheredWings": "羽翼",
+  "catalogPresetFilamentJuliaRelief": "絲狀 Julia 浮雕",
+  "catalogPresetFilamentRelief": "細絲浮雕",
+  "catalogPresetFilamentStorm": "細絲風暴",
+  "catalogPresetFineDetail": "精細紋理",
+  "catalogPresetFirePentagon": "火焰五邊形",
+  "catalogPresetFirebird": "火鳥",
+  "catalogPresetFishRelief": "魚形浮雕",
+  "catalogPresetFlameRelief": "火焰浮雕",
+  "catalogPresetFoldRelief": "摺疊浮雕",
+  "catalogPresetFoldedSpace": "摺疊空間",
+  "catalogPresetFullSet": "完整集合",
+  "catalogPresetGhostShip": "幽靈船",
+  "catalogPresetGlynnRelief": "Glynn 浮雕",
+  "catalogPresetGoldenBubbles": "金色氣泡",
+  "catalogPresetGoldenOrnaments": "金色飾品",
+  "catalogPresetHalfPowerRelief": "二分之一次方浮雕",
+  "catalogPresetHerdRelief": "獸群浮雕",
+  "catalogPresetHornRelief": "角狀浮雕",
+  "catalogPresetHorseshoeKaleidoscope": "馬蹄形萬花筒",
+  "catalogPresetIceCrystal": "冰晶",
+  "catalogPresetIceLantern": "冰燈",
+  "catalogPresetInfernoBox": "煉獄之盒",
+  "catalogPresetInfernoCore": "煉獄核心",
+  "catalogPresetInverseMandelbrotRelief": "反 Mandelbrot 浮雕",
+  "catalogPresetJuliaFilaments": "Julia 細絲",
+  "catalogPresetLaceRosette": "蕾絲花飾",
+  "catalogPresetLambdaRelief": "Lambda 浮雕",
+  "catalogPresetLambertWRelief": "Lambert W 浮雕",
+  "catalogPresetLatticeCrown": "晶格王冠",
+  "catalogPresetLichenPattern": "地衣紋樣",
+  "catalogPresetLightningRelief": "閃電浮雕",
+  "catalogPresetLightningStrike": "雷擊",
+  "catalogPresetLightningTree": "閃電樹",
+  "catalogPresetMagnetIIRelief": "磁鐵 II 浮雕",
+  "catalogPresetMagnetRelief": "磁鐵浮雕",
+  "catalogPresetMandalaFence": "曼陀羅圍欄",
+  "catalogPresetManowarRelief": "Manowar 浮雕",
+  "catalogPresetMastRigging": "桅杆與索具",
+  "catalogPresetMembraneGlow": "薄膜輝光",
+  "catalogPresetMidnightPhoenix": "午夜 Phoenix",
+  "catalogPresetMiniMandelbrot": "迷你 Mandelbrot",
+  "catalogPresetMirrorRelief": "鏡面浮雕",
+  "catalogPresetNecklaceRelief": "項鍊浮雕",
+  "catalogPresetNecklaceRing": "珠鍊環",
+  "catalogPresetNeonVoyage": "霓虹航程",
+  "catalogPresetNovaClassic": "經典 Nova",
+  "catalogPresetNovaSpiral": "Nova 螺旋",
+  "catalogPresetOcticBoundary": "八次邊界",
+  "catalogPresetOcticCrown": "八次王冠",
+  "catalogPresetOpeningRosette": "綻放花飾",
+  "catalogPresetOrganicFlow": "有機流動",
+  "catalogPresetOverRelaxed": "超鬆弛",
+  "catalogPresetPearlNecklace": "珍珠項鍊",
+  "catalogPresetPentagonalBasins": "五邊形吸引域",
+  "catalogPresetPlane2070": "平面 20/70",
+  "catalogPresetPlane35115": "平面 35/115",
+  "catalogPresetPlane7020": "平面 70/20",
+  "catalogPresetPlasmaSheet": "電漿薄層",
+  "catalogPresetPlateFigure": "板上圖形",
+  "catalogPresetPowerSumRelief": "冪和浮雕",
+  "catalogPresetPrairieThunder": "草原雷鳴",
+  "catalogPresetPrisonRelief": "牢籠浮雕",
+  "catalogPresetQuadSymmetry": "四重對稱",
+  "catalogPresetQuadraticBody": "二次體",
+  "catalogPresetQuantumJellyfish": "量子水母",
+  "catalogPresetQuarticAttraction": "四次吸引",
+  "catalogPresetQuarticRings": "四次環",
+  "catalogPresetQuaternionRelief": "四元數浮雕",
+  "catalogPresetRationalMapRelief": "有理映射浮雕",
+  "catalogPresetRationalRelief": "有理式浮雕",
+  "catalogPresetRauzyWindow": "Rauzy 視窗",
+  "catalogPresetRelaxed": "鬆弛",
+  "catalogPresetRelaxedQuartic": "鬆弛四次式",
+  "catalogPresetRelief": "℘ 浮雕",
+  "catalogPresetReliefGlow": "浮雕輝光",
+  "catalogPresetRising": "上升",
+  "catalogPresetRookMod2": "Rook 序列 mod 2",
+  "catalogPresetSapphireQuatrefoil": "藍寶石四葉飾",
+  "catalogPresetSeahorseValley": "海馬谷",
+  "catalogPresetSharkFinRelief": "鯊魚鰭浮雕",
+  "catalogPresetSiegelDisk": "Siegel 圓盤",
+  "catalogPresetSimonbrotRelief": "Simonbrot 浮雕",
+  "catalogPresetSinZ2Relief": "sin(z²) 浮雕",
+  "catalogPresetSineMandelbrotRelief": "正弦 Mandelbrot 浮雕",
+  "catalogPresetSineRelief": "正弦浮雕",
+  "catalogPresetSingularityRelief": "奇點浮雕",
+  "catalogPresetSinhRelief": "雙曲正弦浮雕",
+  "catalogPresetSolarFlare": "太陽閃焰",
+  "catalogPresetSpaceFractalRelief": "空間碎形浮雕",
+  "catalogPresetSpiderRelief": "蜘蛛浮雕",
+  "catalogPresetSpikyVariant": "尖刺變體",
+  "catalogPresetSpiralArms": "旋臂",
+  "catalogPresetSpiralGalaxy": "螺旋星系",
+  "catalogPresetSpiralWeb": "螺旋網",
+  "catalogPresetSplitComplexRelief": "分裂複數浮雕",
+  "catalogPresetSquareLattice": "正方晶格",
+  "catalogPresetSquaresMod2": "平方數 mod 2",
+  "catalogPresetStoneFold": "岩石褶皺",
+  "catalogPresetStripeRelief": "條紋浮雕",
+  "catalogPresetSwirlTriad": "三重漩渦",
+  "catalogPresetSymmetric": "對稱",
+  "catalogPresetSymmetricN3M3": "對稱（n=3,m=3）",
+  "catalogPresetTIARelief": "TIA 浮雕",
+  "catalogPresetTalisRelief": "Talis 浮雕",
+  "catalogPresetTangentRelief": "正切浮雕",
+  "catalogPresetTanhRelief": "雙曲正切浮雕",
+  "catalogPresetTessarineRelief": "Tessarine 浮雕",
+  "catalogPresetTetrationRelief": "冪塔浮雕",
+  "catalogPresetTheVessel": "航船",
+  "catalogPresetThreeBasins": "三個吸引域",
+  "catalogPresetThreeRoots": "三個根",
+  "catalogPresetToroidalFold": "環面摺疊",
+  "catalogPresetTrefoilBasins": "三葉形吸引域",
+  "catalogPresetTripleHorn": "三重尖角",
+  "catalogPresetTwinHourglass": "雙沙漏",
+  "catalogPresetTwoAndHalfRelief": "二又二分之一浮雕",
+  "catalogPresetUndefinedRelief": "未定義浮雕",
+  "catalogPresetVaseRelief": "花瓶浮雕",
+  "catalogPresetVeil": "面紗",
+  "catalogPresetVioletCathedral": "紫羅蘭大教堂",
+  "catalogPresetVioletShell": "紫羅蘭貝殼",
+  "catalogPresetVirialRelief": "位力浮雕",
+  "catalogPresetVolcanicAsh": "火山灰",
+  "catalogPresetWeierstrassRelief": "Weierstrass 浮雕",
+  "catalogPresetWhiteCore": "白色核心",
+  "catalogPresetWovenShell": "編織貝殼",
+  "catalogPresetZetaRelief": "Zeta 浮雕",
+  "catalogPresetZirconZityRelief": "Zircon Zity 浮雕",
+  "catalogTitle34LifeB34S34": "3/4 生命 B34/S34",
+  "@catalogTitle34LifeB34S34": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitle3DApollonianSpherePacking": "3D Apollonius 球堆積",
+  "catalogTitleAbelianSandpile": "Abel 沙堆",
+  "catalogTitleAirplaneJulia": "飛機 Julia",
+  "catalogTitleAizawaAttractor": "Aizawa 吸引子",
+  "catalogTitleAlternatedIteration": "交替迭代",
+  "catalogTitleAmazingBox": "奇妙盒子",
+  "catalogTitleAmmannBeenkerTiling": "Ammann-Beenker 鋪磚",
+  "catalogTitleAnnealB4678S35678": "退火 B4678/S35678",
+  "@catalogTitleAnnealB4678S35678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleAntiBuddhabrot": "反 Buddhabrot",
+  "catalogTitleApollonianGasket": "Apollonius 圓墊",
+  "catalogTitleArneodoAttractor": "Arneodo 吸引子",
+  "catalogTitleArnoldSCatMap": "Arnold 貓映射",
+  "catalogTitleArnoldTonguesCircleMap": "Arnold 舌形區／圓映射",
+  "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy 碎形",
+  "catalogTitleAstralSigilLoom": "星符織機",
+  "catalogTitleAstroidFractal": "星形線碎形",
+  "catalogTitleBakerWanderingDomainMap": "Baker／遊蕩域映射",
+  "catalogTitleBarnsleyFern": "Barnsley 蕨",
+  "catalogTitleBasilicaJulia": "教堂 Julia",
+  "catalogTitleBasinEntropyUncertaintyMap": "吸引域熵／不確定性圖",
+  "catalogTitleBedfordMcMullenCarpet": "Bedford-McMullen 地毯",
+  "catalogTitleBenesiFractal": "Benesi 碎形",
+  "catalogTitleBesselZeroField": "Bessel 零點場",
+  "catalogTitleBicomplexMandelbrot": "雙複數 Mandelbrot",
+  "catalogTitleBifurcationDiagramExplorer": "分岔圖探索器",
+  "catalogTitleBiomorph": "生物形態",
+  "catalogTitleBlaschkeProduct": "Blaschke 乘積",
+  "catalogTitleBogdanovMap": "Bogdanov 映射",
+  "catalogTitleBoualiAttractor": "Bouali 吸引子",
+  "catalogTitleBranchSelectedPowerZ05C": "選定分支的冪次 z^0.5 + c",
+  "catalogTitleBranchSelectedPowerZ125C": "選定分支的冪次 z^1.25 + c",
+  "catalogTitleBranchSelectedPowerZ27C": "選定分支的冪次 z^2.7 + c",
+  "catalogTitleBranchSelectedPowerZ35C": "選定分支的冪次 z^3.5 + c",
+  "catalogTitleBranchSelectedPowerZ45C": "選定分支的冪次 z^4.5 + c",
+  "catalogTitleBranchSelectedPowerZ55C": "選定分支的冪次 z^5.5 + c",
+  "catalogTitleBranchSelectedPowerZ65C": "選定分支的冪次 z^6.5 + c",
+  "catalogTitleBranchSelectedPowerZ75C": "選定分支的冪次 z^7.5 + c",
+  "catalogTitleBranchSelectedPowerZ85C": "選定分支的冪次 z^8.5 + c",
+  "catalogTitleBranchingTree3D": "3D 分枝樹",
+  "catalogTitleBrianSBrain": "Brian 的大腦",
+  "catalogTitleBroccoliJulia": "青花菜 Julia",
+  "catalogTitleBuddhabrotApprox": "Buddhabrot（近似）",
+  "catalogTitleBuddhabrotFull": "完整 Buddhabrot",
+  "catalogTitleBuffaloCubic": "三次水牛",
+  "catalogTitleBuffaloCubicJulia": "三次水牛 Julia",
+  "catalogTitleBuffaloPower7": "七次水牛",
+  "catalogTitleBugsB3567S15678": "蟲群 B3567/S15678",
+  "@catalogTitleBugsB3567S15678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleBulbils": "珠芽",
+  "catalogTitleBulletShot": "彈痕",
+  "catalogTitleBurkeShawAttractor": "Burke-Shaw 吸引子",
+  "catalogTitleBurningShip4": "燃燒之船 ⁴",
+  "catalogTitleBurningShip4Julia": "燃燒之船⁴ Julia",
+  "catalogTitleBurningShip5": "燃燒之船 ⁵",
+  "catalogTitleBurningShip5Julia": "燃燒之船⁵ Julia",
+  "catalogTitleBurningShip6": "燃燒之船⁶",
+  "catalogTitleBurningShip6Julia": "燃燒之船⁶ Julia",
+  "catalogTitleBurningShipCubicJulia": "燃燒之船 三次 Julia",
+  "catalogTitleBurningShipD10": "燃燒之船 d=10",
+  "catalogTitleBurningShipD11": "燃燒之船 d=11",
+  "catalogTitleBurningShipD12": "燃燒之船 d=12",
+  "catalogTitleBurningShipD7": "燃燒之船 d=7",
+  "catalogTitleBurningShipD8": "燃燒之船 d=8",
+  "catalogTitleBurningShipD9": "燃燒之船 d=9",
+  "catalogTitleBurningShipJulia": "燃燒之船 Julia",
+  "catalogTitleBurningShipLogPolarTessellation": "燃燒之船 對數極座標鑲嵌",
+  "catalogTitleBurningShipPower7": "燃燒之船 七次",
+  "catalogTitleBurningShipPower7Julia": "燃燒之船 七次 Julia",
+  "catalogTitleBurningShipZ15": "燃燒之船 z^1.5",
+  "catalogTitleBurningShipZ25": "燃燒之船 z^2.5",
+  "catalogTitleCactusFractal": "仙人掌碎形",
+  "catalogTitleCactusJulia": "仙人掌 Julia",
+  "catalogTitleCantorCrossCrystal": "Cantor 十字晶體",
+  "catalogTitleCantorDust": "Cantor 塵",
+  "catalogTitleCantorDust3D": "3D Cantor 塵",
+  "catalogTitleCantorSet": "Cantor 集合",
+  "catalogTitleCarRoad": "公路",
+  "catalogTitleCauliflowerBulbJulia": "花椰菜球莖 Julia",
+  "catalogTitleCayleyGraphFractal": "Cayley 圖碎形",
+  "catalogTitleCelticCubic": "三次塞爾特紋",
+  "catalogTitleCelticCubicJulia": "三次塞爾特紋 Julia",
+  "catalogTitleCelticHeart": "塞爾特心形",
+  "catalogTitleCelticPower7": "七次塞爾特紋",
+  "catalogTitleCentrallySymmetricJulia": "中心對稱 Julia",
+  "catalogTitleCesaroFractal": "Cesàro 碎形",
+  "catalogTitleChairTiling": "椅形鋪磚",
+  "catalogTitleChebyshevFractal": "Chebyshev 碎形",
+  "catalogTitleChebyshevHalleyParam": "Chebyshev Halley 參數",
+  "catalogTitleChebyshevNodalLantern": "Chebyshev 節點燈籠",
+  "catalogTitleChenAttractor": "Chen 吸引子",
+  "catalogTitleChenLeeAttractor": "Chen-Lee 吸引子",
+  "catalogTitleChladniNodalField": "Chladni 節線場",
+  "catalogTitleChromaticArachnidLattice": "彩色蛛網晶格",
+  "catalogTitleChuaSCircuit": "Chua 電路",
+  "catalogTitleChuaSCircuitDoubleScroll": "Chua 電路雙渦卷",
+  "catalogTitleCircleInversionGasket": "圓反演墊片",
+  "catalogTitleCircleMapLyapunov": "圓映射 Lyapunov 指數",
+  "catalogTitleCirclePackingConformalMap": "圓堆積保角映射",
+  "catalogTitleCliffordArms": "Clifford 旋臂",
+  "catalogTitleCliffordAttractor": "Clifford 吸引子",
+  "catalogTitleCliffordButterfly": "Clifford 蝴蝶",
+  "catalogTitleCliffordCoral": "Clifford 珊瑚",
+  "catalogTitleCliffordCrystal": "Clifford 水晶",
+  "catalogTitleCliffordDisk": "Clifford 圓盤",
+  "catalogTitleCliffordDunes": "Clifford 沙丘",
+  "catalogTitleCliffordFan": "Clifford 摺扇",
+  "catalogTitleCliffordFlame": "Clifford 火焰",
+  "catalogTitleCliffordFlower": "Clifford 花朵",
+  "catalogTitleCliffordGalaxy": "Clifford 星系",
+  "catalogTitleCliffordHearts": "Clifford 心形",
+  "catalogTitleCliffordInfinity": "Clifford 無限",
+  "catalogTitleCliffordKnot": "Clifford 繩結",
+  "catalogTitleCliffordLace": "Clifford 蕾絲",
+  "catalogTitleCliffordMist": "Clifford 薄霧",
+  "catalogTitleCliffordMoth": "Clifford 飛蛾",
+  "catalogTitleCliffordNebula": "Clifford 星雲",
+  "catalogTitleCliffordOcean": "Clifford 海洋",
+  "catalogTitleCliffordRibbon": "Clifford 緞帶",
+  "catalogTitleCliffordRose": "Clifford 玫瑰",
+  "catalogTitleCliffordScroll": "Clifford 渦卷",
+  "catalogTitleCliffordShell": "Clifford 貝殼",
+  "catalogTitleCliffordSpirals": "Clifford 螺旋",
+  "catalogTitleCliffordStar": "Clifford 星辰",
+  "catalogTitleCliffordSwirl": "Clifford 漩渦",
+  "catalogTitleCliffordTendrils": "Clifford 卷鬚",
+  "catalogTitleCliffordTornado": "Clifford 龍捲風",
+  "catalogTitleCliffordTorus": "Clifford 環面",
+  "catalogTitleCliffordVeil": "Clifford 面紗",
+  "catalogTitleCliffordVortex": "Clifford 渦流",
+  "catalogTitleCliffordWeb": "Clifford 蛛網",
+  "catalogTitleCliffordWhirl": "Clifford 旋風",
+  "catalogTitleCoagulationsB378S": "凝結 B378/S",
+  "@catalogTitleCoagulationsB378S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleCoiledCoil": "螺旋纏繞",
+  "catalogTitleCollatzFractal": "Collatz 碎形",
+  "catalogTitleComplexHenonJuliaSlice": "複數 Hénon Julia 切片",
+  "catalogTitleContusedFields": "瘀痕原野",
+  "catalogTitleConwaySGameOfLifeB3S23": "Conway 生命遊戲 B3/S23",
+  "@catalogTitleConwaySGameOfLifeB3S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleCoralGrowth2D": "珊瑚生長（2D）",
+  "catalogTitleCoralGrowth3D": "珊瑚生長（3D）",
+  "catalogTitleCosecantJulia": "餘割 Julia",
+  "catalogTitleCosecantMandelbrot": "餘割 Mandelbrot",
+  "catalogTitleCoshJulia": "雙曲餘弦 Julia",
+  "catalogTitleCoshMandelbrot": "cosh 型 Mandelbrot",
+  "catalogTitleCosineJulia": "餘弦 Julia",
+  "catalogTitleCosineMandelbrot": "餘弦 Mandelbrot",
+  "catalogTitleCotangentJulia": "餘切 Julia",
+  "catalogTitleCotangentMandelbrot": "餘切 Mandelbrot",
+  "catalogTitleCoulletAttractor": "Coullet 吸引子",
+  "catalogTitleCoulletSystem": "Coullet 系統",
+  "catalogTitleCoupledLogisticMapLattice": "耦合邏輯斯映射晶格",
+  "catalogTitleCubeFlake": "立方體雪花",
+  "catalogTitleCubicBurningShip": "三次燃燒之船",
+  "catalogTitleCubicConnectednessLocus": "三次連通軌跡",
+  "catalogTitleCurvatureChaosGame": "曲率混沌遊戲",
+  "catalogTitleCyclicCA": "循環細胞自動機（CA）",
+  "catalogTitleCyclicCAN16": "循環細胞自動機（n=16）",
+  "catalogTitleCyclicCAN4": "循環細胞自動機（n=4）",
+  "catalogTitleCyclicCellularAutomaton": "循環細胞自動機",
+  "catalogTitleCyclosorusFern": "毛蕨",
+  "catalogTitleDLAApproximation": "DLA（近似）",
+  "catalogTitleDadrasAttractor": "Dadras 吸引子",
+  "catalogTitleDamagedDoubleBrot": "殘破 DoubleBrot",
+  "catalogTitleDampedNewton": "阻尼 Newton 法",
+  "catalogTitleDayAndNightB3678S34678": "晝夜 B3678/S34678",
+  "@catalogTitleDayAndNightB3678S34678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDayNight": "晝與夜",
+  "catalogTitleDeJongButterfly": "de Jong 蝴蝶",
+  "catalogTitleDeJongCascade": "de Jong 瀑布",
+  "catalogTitleDeJongClassic": "de Jong 經典",
+  "catalogTitleDeJongCloud": "de Jong 雲朵",
+  "catalogTitleDeJongCoral": "de Jong 珊瑚",
+  "catalogTitleDeJongCrescent": "de Jong 新月",
+  "catalogTitleDeJongDouble": "de Jong 雙影",
+  "catalogTitleDeJongEye": "de Jong 眼睛",
+  "catalogTitleDeJongFiligree": "de Jong 細絲花紋",
+  "catalogTitleDeJongFlame": "de Jong 火焰",
+  "catalogTitleDeJongFlow": "de Jong 流動",
+  "catalogTitleDeJongHurricane": "de Jong 颶風",
+  "catalogTitleDeJongLeaf": "de Jong 葉片",
+  "catalogTitleDeJongMaze": "de Jong 迷宮",
+  "catalogTitleDeJongMesh": "de Jong 網格",
+  "catalogTitleDeJongPeacock": "de Jong 孔雀",
+  "catalogTitleDeJongPetals": "de Jong 花瓣",
+  "catalogTitleDeJongRibbon": "de Jong 緞帶",
+  "catalogTitleDeJongSpirals": "de Jong 螺旋",
+  "catalogTitleDeJongStorm": "de Jong 風暴",
+  "catalogTitleDeJongWeb": "de Jong 蛛網",
+  "catalogTitleDeJongWhirlpool": "de Jong 漩渦",
+  "catalogTitleDeRhamSelfAffineCurveFamily": "de Rham 自仿射曲線族",
+  "catalogTitleDedekindEtaFractalField": "Dedekind η 碎形場",
+  "catalogTitleDeltoidFractal": "三尖瓣線碎形",
+  "catalogTitleDendriteJulia": "樹枝晶 Julia",
+  "catalogTitleDendriticTreeJulia": "樹枝狀 Julia",
+  "catalogTitleDequanLiAttractor": "Dequan Li 吸引子",
+  "catalogTitleDielectricBreakdown": "介電崩潰",
+  "catalogTitleDirichletEta": "Dirichlet η 函數",
+  "catalogTitleDodecahedralKIFS": "十二面體 KIFS",
+  "catalogTitleDomainColoring": "定義域著色",
+  "catalogTitleDomainWarpNebula": "定義域扭曲星雲",
+  "catalogTitleDotLifeB3S023": "點狀生命 B3/S023",
+  "@catalogTitleDotLifeB3S023": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDoyleSpiralPacking": "Doyle 螺旋堆積",
+  "catalogTitleDragonCurve": "龍形曲線",
+  "catalogTitleDragonJulia": "龍形 Julia",
+  "catalogTitleDrighLifeB367S23": "Drigh 生命 B367/S23",
+  "@catalogTitleDrighLifeB367S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleDrillFractal": "鑽頭碎形",
+  "catalogTitleDrosteSpiral": "Droste 螺旋",
+  "catalogTitleDruidFractal": "德魯伊碎形",
+  "catalogTitleDualComplexFractal": "對偶複數碎形",
+  "catalogTitleDualQuaternionJulia": "對偶四元數 Julia",
+  "catalogTitleDualSubstitutionTiling": "對偶替換鋪磚",
+  "catalogTitleDuckyFractal": "小鴨碎形",
+  "catalogTitleDuffingMap": "Duffing 映射",
+  "catalogTitleDuffingOscillatorForced": "受迫 Duffing 振盪器",
+  "catalogTitleEaten": "侵蝕",
+  "catalogTitleEdenGrowthModel": "Eden 生長模型",
+  "catalogTitleEightLifeB3S238": "八號生命 B3/S238",
+  "@catalogTitleEightLifeB3S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleEisensteinFractal": "Eisenstein 碎形",
+  "catalogTitleEisensteinSeriesModularField": "Eisenstein 級數模形式場",
+  "catalogTitleElephantValleyJulia": "大象谷 Julia",
+  "catalogTitleExpAdditiveMandelbrot": "指數相加 Mandelbrot",
+  "catalogTitleExponentialFractal": "指數碎形",
+  "catalogTitleExponentialJulia": "指數 Julia",
+  "catalogTitleExternalRaysEquipotentialOverlay": "外射線／等位線疊圖",
+  "catalogTitleF0212StandardMapChirikovLabel": "Chirikov 標準映射",
+  "catalogTitleF1162OrbitTrapMultiLinesCrossLabel": "軌道陷阱：十字",
+  "catalogTitleFareyDiagram": "Farey 圖",
+  "catalogTitleFatouDustJulia": "Fatou 塵 Julia",
+  "catalogTitleFatouExponential": "Fatou 指數映射",
+  "catalogTitleFatouSet": "Fatou 集合",
+  "catalogTitleFeatherFractal": "羽毛碎形",
+  "catalogTitleFeatherJulia": "羽毛 Julia",
+  "catalogTitleFeigenbaumLogisticMap": "Feigenbaum 邏輯斯映射",
+  "catalogTitleFibonacciConeBloom": "Fibonacci 錐花",
+  "catalogTitleFibonacciSpiralFractal": "Fibonacci 螺旋碎形",
+  "catalogTitleFibonacciWordFractal": "Fibonacci 字串碎形",
+  "catalogTitleFiligreeJulia": "細絲花紋 Julia",
+  "catalogTitleFishFractal": "魚形碎形",
+  "catalogTitleFixedPointIterationFractal": "不動點迭代碎形",
+  "catalogTitleFlockB3S12": "鳥群 B3/S12",
+  "@catalogTitleFlockB3S12": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleFlowerJulia": "花朵 Julia",
+  "catalogTitleFlyingBirdJulia": "飛鳥 Julia",
+  "catalogTitleFordCircles": "Ford 圓",
+  "catalogTitleFordCirclesCayleyDisc": "Ford 圓（Cayley 圓盤）",
+  "catalogTitleForestFireCA": "森林火災細胞自動機",
+  "catalogTitleForestFireModel": "森林火災模型",
+  "catalogTitleFourWingAttractor": "四翼吸引子",
+  "catalogTitleFourWingChaotic": "四翼混沌系統",
+  "catalogTitleFourfoldMotifMetamorphosis": "四重圖案變形",
+  "catalogTitleFractalAntennaMinkowskiHTree": "碎形天線／Minkowski／H 樹",
+  "catalogTitleFractalCanopy": "碎形樹冠",
+  "catalogTitleFractalDream": "碎形夢境",
+  "catalogTitleFractalFlame": "碎形火焰",
+  "catalogTitleFractalFlameV0Linear": "碎形火焰 V0 線性",
+  "catalogTitleFractalFlameV10Hyperbolic": "碎形火焰 V10 雙曲",
+  "catalogTitleFractalFlameV11Diamond": "碎形火焰 V11 鑽石",
+  "catalogTitleFractalFlameV12Ex": "碎形火焰 V12 Ex",
+  "catalogTitleFractalFlameV13Julia": "碎形火焰 V13 Julia",
+  "catalogTitleFractalFlameV14Bent": "碎形火焰 V14 彎折",
+  "catalogTitleFractalFlameV15Waves": "碎形火焰 V15 波浪",
+  "catalogTitleFractalFlameV16Fisheye": "碎形火焰 V16 魚眼",
+  "catalogTitleFractalFlameV17Popcorn": "碎形火焰 V17 爆米花",
+  "catalogTitleFractalFlameV18Exponential": "碎形火焰 V18 指數",
+  "catalogTitleFractalFlameV19Power": "碎形火焰 V19 冪次",
+  "catalogTitleFractalFlameV1Sinusoidal": "碎形火焰 V1 正弦",
+  "catalogTitleFractalFlameV20Cosine": "碎形火焰 V20 餘弦",
+  "catalogTitleFractalFlameV21Rings": "碎形火焰 V21 圓環",
+  "catalogTitleFractalFlameV22Fan": "碎形火焰 V22 摺扇",
+  "catalogTitleFractalFlameV23Blob": "碎形火焰 V23 團塊",
+  "catalogTitleFractalFlameV24PDJ": "碎形火焰 V24 PDJ",
+  "catalogTitleFractalFlameV25Fan2": "碎形火焰 V25 摺扇 2",
+  "catalogTitleFractalFlameV26Rings2": "碎形火焰 V26 圓環 2",
+  "catalogTitleFractalFlameV27Eyefish": "碎形火焰 V27 反向魚眼",
+  "catalogTitleFractalFlameV28Bubble": "碎形火焰 V28 氣泡",
+  "catalogTitleFractalFlameV29Cylinder": "碎形火焰 V29 圓柱",
+  "catalogTitleFractalFlameV2Spherical": "碎形火焰 V2 球形",
+  "catalogTitleFractalFlameV30Perspective": "碎形火焰 V30 透視",
+  "catalogTitleFractalFlameV31Noise": "碎形火焰 V31 雜訊",
+  "catalogTitleFractalFlameV32JuliaN": "碎形火焰 V32 JuliaN",
+  "catalogTitleFractalFlameV33JuliaScope": "碎形火焰 V33 JuliaScope",
+  "catalogTitleFractalFlameV34Blur": "碎形火焰 V34 模糊",
+  "catalogTitleFractalFlameV35GaussianBlur": "碎形火焰 V35 Gauss 模糊",
+  "catalogTitleFractalFlameV36RadialBlur": "碎形火焰 V36 徑向模糊",
+  "catalogTitleFractalFlameV37Pie": "碎形火焰 V37 圓餅",
+  "catalogTitleFractalFlameV38Ngon": "碎形火焰 V38 多邊形",
+  "catalogTitleFractalFlameV39Curl": "碎形火焰 V39 捲曲",
+  "catalogTitleFractalFlameV3Swirl": "碎形火焰 V3 漩渦",
+  "catalogTitleFractalFlameV40Rectangles": "碎形火焰 V40 矩形",
+  "catalogTitleFractalFlameV4Horseshoe": "碎形火焰 V4 馬蹄形",
+  "catalogTitleFractalFlameV5Polar": "碎形火焰 V5 極座標",
+  "catalogTitleFractalFlameV6Handkerchief": "碎形火焰 V6 手帕",
+  "catalogTitleFractalFlameV7Heart": "碎形火焰 V7 心形",
+  "catalogTitleFractalFlameV8Disc": "碎形火焰 V8 圓盤",
+  "catalogTitleFractalFlameV9Spiral": "碎形火焰 V9 螺旋",
+  "catalogTitleFractalInterpolationCurves": "碎形內插曲線",
+  "catalogTitleFractalInterpolationRelief": "碎形內插浮雕",
+  "catalogTitleFractalSpirograph": "碎形萬花尺",
+  "catalogTitleFractalTalbotCarpet": "碎形 Talbot 地毯",
+  "catalogTitleFractalTerrainNoise": "碎形地形雜訊",
+  "catalogTitleFractionalComplexCosineMap": "分數階複餘弦映射",
+  "catalogTitleFredkinSReplicatorB1357S02468": "Fredkin 複製器 B1357/S02468",
+  "@catalogTitleFredkinSReplicatorB1357S02468": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleFuchsianQuasiFuchsianLimitSet": "Fuchs／擬 Fuchs 極限集",
+  "catalogTitleGalaxyJulia": "星系 Julia",
+  "catalogTitleGammaFractal": "Gamma 碎形",
+  "catalogTitleGaussMap": "Gauss 映射",
+  "catalogTitleGaussianPrimeLattice": "高斯質數晶格",
+  "catalogTitleGeneralizedMcMullen": "廣義 McMullen",
+  "catalogTitleGenesioTesiAttractor": "Genesio-Tesi 吸引子",
+  "catalogTitleGerhardtSchusterTysonCA": "Gerhardt-Schuster-Tyson 細胞自動機",
+  "catalogTitleGingerbreadmanMap": "薑餅人映射",
+  "catalogTitleGloboToroidAttractor": "球環吸引子",
+  "catalogTitleGlynnFractal": "Glynn 碎形",
+  "catalogTitleGnarlB1S1": "樹瘤 B1/S1",
+  "@catalogTitleGnarlB1S1": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleGoldenDragon": "金龍",
+  "catalogTitleGosperCurve": "Gosper 曲線",
+  "catalogTitleGossamerJulia": "遊絲 Julia",
+  "catalogTitleGrainyJulia": "顆粒 Julia",
+  "catalogTitleGrayScottRd": "Gray Scott 反應擴散",
+  "catalogTitleGreekCrossFractal": "希臘十字碎形",
+  "catalogTitleGreenbergHastingsCA": "Greenberg-Hastings 細胞自動機",
+  "catalogTitleGumowskiMiraButterfly": "Gumowski-Mira 蝴蝶",
+  "catalogTitleGumowskiMiraCoralReef": "Gumowski-Mira 珊瑚礁",
+  "catalogTitleGumowskiMiraCrown": "Gumowski-Mira 王冠",
+  "catalogTitleGumowskiMiraFlowers": "Gumowski-Mira 花朵",
+  "catalogTitleGumowskiMiraGalaxy": "Gumowski-Mira 星系",
+  "catalogTitleGumowskiMiraJellyfish": "Gumowski-Mira 水母",
+  "catalogTitleGumowskiMiraLace": "Gumowski-Mira 蕾絲",
+  "catalogTitleGumowskiMiraLamp": "Gumowski-Mira 燈盞",
+  "catalogTitleGumowskiMiraMap": "Gumowski-Mira 映射",
+  "catalogTitleGumowskiMiraOctopus": "Gumowski-Mira 章魚",
+  "catalogTitleGumowskiMiraPeacock": "Gumowski-Mira 孔雀",
+  "catalogTitleGumowskiMiraPropeller": "Gumowski-Mira 螺旋槳",
+  "catalogTitleGumowskiMiraSeaUrchin": "Gumowski-Mira 海膽",
+  "catalogTitleGumowskiMiraShell": "Gumowski-Mira 貝殼",
+  "catalogTitleGumowskiMiraSkulls": "Gumowski-Mira 骷髏",
+  "catalogTitleGumowskiMiraSpirals": "Gumowski-Mira 螺旋",
+  "catalogTitleGumowskiMiraStorm": "Gumowski-Mira 風暴",
+  "catalogTitleGyroidEchoReliquary": "螺旋極小曲面迴音聖龕",
+  "catalogTitleHTree": "H 樹",
+  "catalogTitleHadleyCirculation": "Hadley 環流",
+  "catalogTitleHalfMix23": "各半混合 2+3",
+  "catalogTitleHalleySFractal": "Halley 碎形",
+  "catalogTitleHalvorsenAttractor": "Halvorsen 吸引子",
+  "catalogTitleHeartFractal": "心形碎形",
+  "catalogTitleHeartJulia": "心形 Julia",
+  "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles 逃逸域",
+  "catalogTitleHenonMap": "Hénon 映射",
+  "catalogTitleHermanRingToralBandFatou": "Herman 環／環帶形 Fatou 域",
+  "catalogTitleHermiteFractal": "Hermite 碎形",
+  "catalogTitleHexaflake": "六角雪花",
+  "catalogTitleHiddenHyperchaoticAttractor": "隱藏超混沌吸引子",
+  "catalogTitleHigherOrderRootBasinFamily": "高階求根吸引域族",
+  "catalogTitleHilbertCurve": "Hilbert 曲線",
+  "catalogTitleHitomezashiStitching": "一目刺繡",
+  "catalogTitleHodgepodgeMachine": "大雜燴機",
+  "catalogTitleHodgepodgeMachineSpiral": "大雜燴機（螺旋）",
+  "catalogTitleHofstadterButterfly": "Hofstadter 蝴蝶",
+  "catalogTitleHoneyLifeB38S238": "蜂蜜生命 B38/S238",
+  "@catalogTitleHoneyLifeB38S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleHopalongAttractor": "Hopalong 吸引子",
+  "catalogTitleHouseholderFractal": "Householder 碎形",
+  "catalogTitleHydrogenOrbital": "氫原子軌域",
+  "catalogTitleHyperbolicChaosGame": "雙曲混沌遊戲",
+  "catalogTitleHyperbolicCosineMandelbrot": "雙曲餘弦 Mandelbrot",
+  "catalogTitleHyperbolicJulia": "雙曲 Julia",
+  "catalogTitleHyperbolicSineMandelbrot": "雙曲正弦 Mandelbrot",
+  "catalogTitleHyperbolicTangentMandelbrot": "雙曲正切 Mandelbrot",
+  "catalogTitleHyperbolicTiling": "雙曲鋪磚",
+  "catalogTitleHypercomplexNewtonQuaternionZ31": "超複數 Newton 法（四元數 z³ - 1）",
+  "catalogTitleIceballsB25678S5678": "冰球 B25678/S5678",
+  "@catalogTitleIceballsB25678S5678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleIcosahedralKIFS": "二十面體 KIFS",
+  "catalogTitleIcosidodecahedralKIFS": "截半二十面體 KIFS",
+  "catalogTitleIkedaMap": "Ikeda 映射",
+  "catalogTitleImplicitAffineFractalSurface": "隱式仿射碎形曲面",
+  "catalogTitleInfinityJulia": "無限 Julia",
+  "catalogTitleInverseLifeB0123478S34678": "反向生命 B0123478/S34678",
+  "@catalogTitleInverseLifeB0123478S34678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleInverseMandelbrot": "反 Mandelbrot",
+  "catalogTitleInverseQuadratic": "反二次式",
+  "catalogTitleInversionFoldLattice": "反演摺疊晶格",
+  "catalogTitleInversiveLimitSet3D": "3D 反演極限集",
+  "catalogTitleInvertedMengerSponge": "反轉 Menger 海綿",
+  "catalogTitleJacobiSn": "Jacobi Sn 函數",
+  "catalogTitleJacobiThetaFunctionField": "Jacobi θ 函數場",
+  "catalogTitleJerusalemCube2DCrossSection": "耶路撒冷立方體（2D 截面）",
+  "catalogTitleJerusalemCube3D": "3D 耶路撒冷立方體",
+  "catalogTitleJuliaDEGlow": "Julia DE 輝光",
+  "catalogTitleJuliaLogPolarTessellation": "Julia 對數極座標鑲嵌",
+  "catalogTitleJumpingJackJulia": "開合跳 Julia",
+  "catalogTitleKIFSMengerSponge": "KIFS Menger 海綿",
+  "catalogTitleKIFSSierpinskiTetrahedron": "KIFS Sierpinski 四面體",
+  "catalogTitleKIFSSnowflake3D": "KIFS 3D 雪花",
+  "catalogTitleKaleidoscopeBasic": "萬花筒：基礎",
+  "catalogTitleKaleidoscopeCrystal": "萬花筒：水晶",
+  "catalogTitleKaleidoscopeFlower": "萬花筒：花朵",
+  "catalogTitleKaleidoscopeFractal": "萬花筒：碎形",
+  "catalogTitleKaleidoscopeGeometric": "萬花筒：幾何",
+  "catalogTitleKaleidoscopeJewel": "萬花筒：寶石",
+  "catalogTitleKaleidoscopeJulia": "萬花筒：Julia",
+  "catalogTitleKaleidoscopeMandala": "萬花筒：曼陀羅",
+  "catalogTitleKaleidoscopeNebula": "萬花筒：星雲",
+  "catalogTitleKaleidoscopeRays": "萬花筒：光芒",
+  "catalogTitleKaleidoscopeRing": "萬花筒：圓環",
+  "catalogTitleKaleidoscopeRosette": "萬花筒：花飾",
+  "catalogTitleKaleidoscopeSnowflake": "萬花筒：雪花",
+  "catalogTitleKaleidoscopeSpiral": "萬花筒：螺旋",
+  "catalogTitleKaleidoscopeStar": "萬花筒：星辰",
+  "catalogTitleKaleidoscopeWave": "萬花筒：波浪",
+  "catalogTitleKaliMandala": "Kali 曼陀羅",
+  "catalogTitleKickedHarperResonanceWeb": "脈衝 Harper 共振網",
+  "catalogTitleKickedRotator": "脈衝轉子",
+  "catalogTitleKlausmeierVegetation": "Klausmeier 植被",
+  "catalogTitleKleinJInvariantModularField": "Klein j 不變量模函數場",
+  "catalogTitleKleinianLimitSet": "Klein 群極限集",
+  "catalogTitleKleinianSchottkyNecklace": "Klein 群／Schottky 項鍊",
+  "catalogTitleKochAntiSnowflake": "Koch 反雪花",
+  "catalogTitleKochSnowflake": "Koch 雪花",
+  "catalogTitleLSystemPlantsTrees": "L 系統植物／樹木",
+  "catalogTitleLaceworkJulia": "蕾絲 Julia",
+  "catalogTitleLacunaryNaturalBoundary": "缺項級數自然邊界",
+  "catalogTitleLaguerreFractal": "Laguerre 碎形",
+  "catalogTitleLambdaFractal": "Lambda 碎形",
+  "catalogTitleLambdaWFractal": "Lambda W 碎形",
+  "catalogTitleLandRushB35S234578": "搶地潮 B35/S234578",
+  "@catalogTitleLandRushB35S234578": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLangtonSAnt": "Langton 螞蟻",
+  "catalogTitleLattesMapJuliaSet": "Lattès 映射 Julia 集合",
+  "catalogTitleLegendreFractal": "Legendre 碎形",
+  "catalogTitleLevyCCurve": "Lévy C 曲線",
+  "catalogTitleLevyFlightBrownianPaths": "Lévy 飛行／布朗運動路徑",
+  "catalogTitleLevyTapestry": "Lévy 掛毯",
+  "catalogTitleLichtenbergGrowth": "Lichtenberg 生長",
+  "catalogTitleLifeLikeB0123S": "類生命遊戲 B0123/S",
+  "@catalogTitleLifeLikeB0123S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB012S": "類生命遊戲 B012/S",
+  "@catalogTitleLifeLikeB012S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB013S": "類生命遊戲 B013/S",
+  "@catalogTitleLifeLikeB013S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB01S": "類生命遊戲 B01/S",
+  "@catalogTitleLifeLikeB01S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB023S": "類生命遊戲 B023/S",
+  "@catalogTitleLifeLikeB023S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB02S": "類生命遊戲 B02/S",
+  "@catalogTitleLifeLikeB02S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB03S": "類生命遊戲 B03/S",
+  "@catalogTitleLifeLikeB03S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB04S": "類生命遊戲 B04/S",
+  "@catalogTitleLifeLikeB04S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB0S": "類生命遊戲 B0/S",
+  "@catalogTitleLifeLikeB0S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB123S": "類生命遊戲 B123/S",
+  "@catalogTitleLifeLikeB123S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB12S": "類生命遊戲 B12/S",
+  "@catalogTitleLifeLikeB12S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB13S": "類生命遊戲 B13/S",
+  "@catalogTitleLifeLikeB13S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB1S": "類生命遊戲 B1/S",
+  "@catalogTitleLifeLikeB1S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB23S": "類生命遊戲 B23/S",
+  "@catalogTitleLifeLikeB23S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB2S": "類生命遊戲 B2/S",
+  "@catalogTitleLifeLikeB2S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB3S": "類生命遊戲 B3/S",
+  "@catalogTitleLifeLikeB3S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeB4S": "類生命遊戲 B4/S",
+  "@catalogTitleLifeLikeB4S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeLikeBS": "類生命遊戲 B/S",
+  "@catalogTitleLifeLikeBS": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLifeWithoutDeathB3S012345678": "永生 B3/S012345678",
+  "@catalogTitleLifeWithoutDeathB3S012345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLightningJulia": "閃電 Julia",
+  "catalogTitleLiuChaoticSystem": "Liu 混沌系統",
+  "catalogTitleLiuChenAttractor": "Liu-Chen 吸引子",
+  "catalogTitleLiveFreeOrDieB2S0": "不自由毋寧死 B2/S0",
+  "@catalogTitleLiveFreeOrDieB2S0": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLogSpiralFractal": "對數螺旋碎形",
+  "catalogTitleLogisticLyapunov": "邏輯斯映射 Lyapunov 指數",
+  "catalogTitleLongLifeB345S5": "長壽 B345/S5",
+  "@catalogTitleLongLifeB345S5": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleLorenzAttractor2D": "Lorenz 吸引子（2D）",
+  "catalogTitleLorenzSystem": "Lorenz 系統",
+  "catalogTitleLoziClassic": "經典 Lozi",
+  "catalogTitleLoziCompact": "緊密 Lozi",
+  "catalogTitleLoziEdge": "Lozi 邊緣",
+  "catalogTitleLoziMap": "Lozi 映射",
+  "catalogTitleLoziSaddle": "Lozi 鞍點",
+  "catalogTitleLoziStrange": "奇異 Lozi",
+  "catalogTitleLoziWide": "寬幅 Lozi",
+  "catalogTitleLuChenAttractor": "Lu-Chen 吸引子",
+  "catalogTitleLuSystem": "Lü 系統",
+  "catalogTitleLuminousFoldLattice": "發光摺疊晶格",
+  "catalogTitleLyapunovFractal": "Lyapunov 碎形",
+  "catalogTitleMagnetFractalTypeI": "磁鐵碎形（I 型）",
+  "catalogTitleMagnetFractalTypeII": "磁鐵碎形（II 型）",
+  "catalogTitleMagnetFractalTypeIII": "磁鐵碎形（III 型）",
+  "catalogTitleMagnetTypeI": "I 型磁鐵",
+  "catalogTitleMagneticPendulum": "磁擺",
+  "catalogTitleManAirFire": "人・風・火",
+  "catalogTitleMandelJuliaDual": "Mandel Julia 雙重映射",
+  "catalogTitleMandelStepEscape": "Mandel 階梯逃逸",
+  "catalogTitleMandelbarCubicTricorn3": "三次 Mandelbar（Tricorn ³）",
+  "catalogTitleMandelboxShapeInversion": "Mandelbox 形狀反演",
+  "catalogTitleMandelbrotCurvatureAvg": "Mandelbrot 平均曲率",
+  "catalogTitleMandelbrotDEGlow": "Mandelbrot DE 輝光",
+  "catalogTitleMandelbrotHardgrad": "Mandelbrot 硬邊漸層",
+  "catalogTitleMandelbrotLogPolarTessellation": "Mandelbrot 對數極座標鑲嵌",
+  "catalogTitleMandelbrotMix152": "Mandelbrot 混合 1.5+2",
+  "catalogTitleMandelbrotMix22": "Mandelbrot 混合 2-2",
+  "catalogTitleMandelbrotMix225": "Mandelbrot 混合 2+2.5",
+  "catalogTitleMandelbrotMix23": "Mandelbrot 混合 2+3",
+  "catalogTitleMandelbrotMix24": "Mandelbrot 混合 2+4",
+  "catalogTitleMandelbrotMix3234": "Mandelbrot 三重混合 2+3+4",
+  "catalogTitleMandelbrotMix3246": "Mandelbrot 三重混合 2+4+6",
+  "catalogTitleMandelbrotMix3357": "Mandelbrot 三重混合 3+5+7",
+  "catalogTitleMandelbrotMix34": "Mandelbrot 混合 3+4",
+  "catalogTitleMandelbrotMix3Balanced": "Mandelbrot 三重混合：均衡",
+  "catalogTitleMandelbrotMix3Fractional": "Mandelbrot 三重混合：分數次方",
+  "catalogTitleMandelbrotMix3InverseTail": "Mandelbrot 三重混合：反向尾項",
+  "catalogTitleMandelbrotMixJulia23": "Mandelbrot 混合 Julia 2+3",
+  "catalogTitleMandelbrotMixJuliaDendrite": "Mandelbrot 混合 Julia 樹枝晶",
+  "catalogTitleMandelbrotOrbitTrap": "Mandelbrot 軌道陷阱",
+  "catalogTitleMandelbrotPercolationCarpet": "Mandelbrot 滲流地毯",
+  "catalogTitleMandelbrotSimple": "簡易 Mandelbrot",
+  "catalogTitleMandelbrotStripeAverage": "Mandelbrot 條紋平均",
+  "catalogTitleMandelbrotTex": "Mandelbrot 紋理",
+  "catalogTitleMandelpinskiNecklaces": "Mandelpinski 項鍊",
+  "catalogTitleManowarFractal": "Manowar 碎形",
+  "catalogTitleMartinHopalongClassic": "Martin Hopalong 經典",
+  "catalogTitleMartinHopalongCloud": "Martin Hopalong 雲朵",
+  "catalogTitleMartinHopalongCrystal": "Martin Hopalong 水晶",
+  "catalogTitleMartinHopalongDiamond": "Martin Hopalong 鑽石",
+  "catalogTitleMartinHopalongGalaxy": "Martin Hopalong 星系",
+  "catalogTitleMartinHopalongMosaic": "Martin Hopalong 鑲嵌",
+  "catalogTitleMartinHopalongRosette": "Martin Hopalong 花飾",
+  "catalogTitleMartinHopalongSpider": "Martin Hopalong 蜘蛛",
+  "catalogTitleMartinHopalongSpiral": "Martin Hopalong 螺旋",
+  "catalogTitleMartinHopalongStorm": "Martin Hopalong 風暴",
+  "catalogTitleMartinHopalongTight": "Martin Hopalong 緊密",
+  "catalogTitleMartinHopalongVortex": "Martin Hopalong 渦流",
+  "catalogTitleMartinHopalongWide": "Martin Hopalong 寬幅",
+  "catalogTitleMatrixLogisticSpectrum": "矩陣邏輯斯譜",
+  "catalogTitleMazeB3S12345": "迷宮 B3/S12345",
+  "@catalogTitleMazeB3S12345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMazeCA": "迷宮細胞自動機",
+  "catalogTitleMazeJulia": "迷宮 Julia",
+  "catalogTitleMazeWithMiceB37S12345": "迷宮與老鼠 B37/S12345",
+  "@catalogTitleMazeWithMiceB37S12345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMcMullenMap": "McMullen 映射",
+  "catalogTitleMcWorterSPentigree": "McWorter 五邊形曲線",
+  "catalogTitleMedusaJulia": "Medusa Julia 集合",
+  "catalogTitleMengerCross3D": "3D Menger 十字",
+  "catalogTitleMengerGeode": "Menger 晶洞",
+  "catalogTitleMengerSponge2DCrossSection": "Menger 海綿（2D 截面）",
+  "catalogTitleMengerSponge3DSlice": "Menger 海綿（3D 切片）",
+  "catalogTitleMeromorphicSineJuliaZsinZ": "亞純正弦 Julia（z·sin z）",
+  "catalogTitleMimuraMurrayPredatorPrey": "Mimura-Murray 掠食者與獵物",
+  "catalogTitleMinkowskiQuestionMarkSternBrocot": "Minkowski 問號函數／Stern-Brocot",
+  "catalogTitleMixDegenerateMandelbrot": "退化混合（Mandelbrot）",
+  "catalogTitleMobiusEchoNest": "Möbius 迴音巢",
+  "catalogTitleMobiusRotationAngle07": "Möbius 旋轉角 0.7",
+  "catalogTitleMobiusTransformationJulia": "Möbius 變換 Julia",
+  "catalogTitleModularTimesTable": "模乘法表",
+  "catalogTitleMondrianSubdivision": "Mondrian 細分",
+  "catalogTitleMooreCurve": "Moore 曲線",
+  "catalogTitleMooreSpiegelAttractor": "Moore-Spiegel 吸引子",
+  "catalogTitleMoselySnowflake": "Mosely 雪花",
+  "catalogTitleMoselySnowflakeHeavier": "Mosely 雪花（加厚）",
+  "catalogTitleMoveB368S245": "移動 B368/S245",
+  "@catalogTitleMoveB368S245": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleMultifractalPlasmaCascade": "多重碎形電漿級聯",
+  "catalogTitleMultiminSlice00": "Multimin 切片 0/0",
+  "catalogTitleMultiminSlice3060": "Multimin 切片 30/60",
+  "catalogTitleMultiminSlice4545": "Multimin 切片 45/45",
+  "catalogTitleMultiminSlice9045": "Multimin 切片 90/45",
+  "catalogTitleMultirotCubicCut": "Multirot 立方體切割",
+  "catalogTitleMultirotSixPlaneCut": "Multirot 六平面切割",
+  "catalogTitleNearBoundaryJulia": "近邊界 Julia",
+  "catalogTitleNearElephantJulia": "近大象谷 Julia",
+  "catalogTitleNebulabrotApprox": "Nebulabrot（近似）",
+  "catalogTitleNewtonCosineEscape": "Newton 餘弦逃逸",
+  "catalogTitleNewtonFlowStreamlines": "Newton 流線",
+  "catalogTitleNewtonFractalZ31": "Newton 碎形（z³ - 1）",
+  "catalogTitleNewtonFractalZ41": "Newton 碎形（z⁴ - 1）",
+  "catalogTitleNewtonLeipnikAttractor": "Newton-Leipnik 吸引子",
+  "catalogTitleNewtonParameterPlane": "Newton 參數平面",
+  "catalogTitleNorthernLightJulia": "北極光 Julia",
+  "catalogTitleNoseHooverAttractor": "Nosé-Hoover 吸引子",
+  "catalogTitleNovaCubic": "三次 Nova",
+  "catalogTitleNovaCubicJulia": "三次 Nova Julia",
+  "catalogTitleNovaDegree5": "五次 Nova",
+  "catalogTitleNovaDegree5Julia": "五次 Nova Julia",
+  "catalogTitleOctahedralCrystalBloom": "八面體晶花",
+  "catalogTitleOctahedronFlake": "八面體雪花",
+  "catalogTitleOrbitTrap3CuspHypocycloid": "軌道陷阱：三尖點內擺線",
+  "catalogTitleOrbitTrap5PointStar": "軌道陷阱：五角星",
+  "catalogTitleOrbitTrapAstroid": "軌道陷阱：星形線",
+  "catalogTitleOrbitTrapCardioid": "軌道陷阱：心臟線",
+  "catalogTitleOrbitTrapCirclePickoverStalks": "軌道陷阱：圓形 Pickover 莖",
+  "catalogTitleOrbitTrapCompositeMultiShape": "軌道陷阱：多形狀組合",
+  "catalogTitleOrbitTrapConcentricRings": "軌道陷阱：同心環",
+  "catalogTitleOrbitTrapCross": "十字形軌道陷阱",
+  "catalogTitleOrbitTrapEpicycloid": "軌道陷阱：外擺線",
+  "catalogTitleOrbitTrapFieldLines": "軌道陷阱：場線",
+  "catalogTitleOrbitTrapHeartCurve": "軌道陷阱：心形曲線",
+  "catalogTitleOrbitTrapHexagonalLattice": "軌道陷阱：六角晶格",
+  "catalogTitleOrbitTrapImaginaryAxisLine": "軌道陷阱：虛軸",
+  "catalogTitleOrbitTrapLemniscate": "軌道陷阱：雙紐線",
+  "catalogTitleOrbitTrapLimacon": "軌道陷阱：蝸牛線",
+  "catalogTitleOrbitTrapPoint": "軌道陷阱：點",
+  "catalogTitleOrbitTrapPointCustom": "軌道陷阱：自訂點",
+  "catalogTitleOrbitTrapPointOrigin": "軌道陷阱：原點",
+  "catalogTitleOrbitTrapRealAxisLine": "軌道陷阱：實軸",
+  "catalogTitleOrbitTrapRing": "軌道陷阱：圓環",
+  "catalogTitleOrbitTrapRoseCurve": "軌道陷阱：玫瑰線",
+  "catalogTitleOrbitTrapSpiral": "軌道陷阱：螺旋",
+  "catalogTitleOrbitTrapSquare": "軌道陷阱：正方形",
+  "catalogTitleOrbitTrapSquareLattice": "軌道陷阱：正方晶格",
+  "catalogTitleOrbitTrapTextA": "軌道陷阱：文字 A",
+  "catalogTitleOrbitTrapTextM": "軌道陷阱：文字 M",
+  "catalogTitleOstrowskiSquaredOrder16": "Ostrowski 平方（16 階）",
+  "catalogTitlePAdicMandelbrotAnnuli": "p 進 Mandelbrot 圓環",
+  "catalogTitlePaperfoldingCurveAtlas": "摺紙曲線圖集",
+  "catalogTitlePappusChain": "Pappus 圓鏈",
+  "catalogTitleParabolicPetalLeauFatouJulia": "拋物花瓣（Leau-Fatou）Julia",
+  "catalogTitlePascalUlamNumberFractals": "Pascal／Ulam 數字碎形",
+  "catalogTitlePeanoCurve": "Peano 曲線",
+  "catalogTitlePedestrianLifeB38S23": "行人生命 B38/S23",
+  "@catalogTitlePedestrianLifeB38S23": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePenroseTilingP3": "Penrose 鋪磚（P3）",
+  "catalogTitlePentaflake": "五角雪花",
+  "catalogTitlePercolationCluster": "滲流叢集",
+  "catalogTitlePeriod3Julia": "週期 3 Julia",
+  "catalogTitlePeriod4Julia": "週期 4 Julia",
+  "catalogTitlePeriod5Julia": "週期 5 Julia",
+  "catalogTitlePeriod6Julia": "週期 6 Julia",
+  "catalogTitlePeriod7Julia": "週期 7 Julia",
+  "catalogTitlePeriod8Julia": "週期 8 Julia",
+  "catalogTitlePeriod9Julia": "週期 9 Julia",
+  "catalogTitlePerpBSCubicJulia": "垂直三次 BS Julia",
+  "catalogTitlePerpendicularBS4": "垂直 BS⁴",
+  "catalogTitlePerpendicularBS5": "垂直 BS⁵",
+  "catalogTitlePerpendicularBSCubic": "垂直三次 BS",
+  "catalogTitlePerpendicularBSJulia": "垂直 BS Julia",
+  "catalogTitlePerpendicularBuffalo": "垂直水牛",
+  "catalogTitlePerpendicularBurningShip": "垂直燃燒之船",
+  "catalogTitlePerpendicularCeltic": "垂直塞爾特紋",
+  "catalogTitlePerpendicularCelticCubic": "垂直三次塞爾特紋",
+  "catalogTitlePerpendicularJulia": "垂直 Julia",
+  "catalogTitlePerpendicularMandelbrot": "垂直 Mandelbrot",
+  "catalogTitlePerpendicularShipJulia": "垂直船形 Julia",
+  "catalogTitlePeterDeJongAttractor": "Peter de Jong 吸引子",
+  "catalogTitlePhasePortrait": "相圖",
+  "catalogTitlePhoenixD2": "Phoenix d=2",
+  "@catalogTitlePhoenixD2": {
+    "description": "Invariant: Phoenix d=2 combines the Phoenix name with the exact degree parameter."
+  },
+  "catalogTitlePhoenixD3": "Phoenix d=3",
+  "@catalogTitlePhoenixD3": {
+    "description": "Invariant: Phoenix d=3 combines the Phoenix name with the exact degree parameter."
+  },
+  "catalogTitlePhoenixD4": "Phoenix d=4",
+  "@catalogTitlePhoenixD4": {
+    "description": "Invariant: Phoenix d=4 combines the Phoenix name with the exact degree parameter."
+  },
+  "catalogTitlePhoenixJulia": "Phoenix Julia",
+  "@catalogTitlePhoenixJulia": {
+    "description": "Invariant: Phoenix and Julia are both fractal names."
+  },
+  "catalogTitlePickoverBiomorph": "Pickover 生物形態",
+  "catalogTitlePinwheelTiling": "風車鋪磚",
+  "catalogTitlePlowWorldB378S012345678": "耕作世界 B378/S012345678",
+  "@catalogTitlePlowWorldB378S012345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePoincareDiskTiling": "Poincaré 圓盤鋪磚",
+  "catalogTitlePolaSierpinskiHybrid": "Pola-Sierpinski 混合型",
+  "catalogTitlePolarCowlick": "極座標髮旋",
+  "catalogTitlePolygonWhirlPentagon": "多邊形旋渦（五邊形）",
+  "catalogTitlePolygonWhirlSquare": "多邊形旋渦（正方形）",
+  "catalogTitlePolylogarithmJuliaField": "多重對數 Julia 場",
+  "catalogTitlePopcornFractal": "爆米花碎形",
+  "catalogTitlePowerSumFractal": "冪和碎形",
+  "catalogTitlePrison": "牢籠",
+  "catalogTitleProuhetTernaryQuilt": "Prouhet 三進位拼布",
+  "catalogTitlePseudoKleinian": "擬 Klein 群",
+  "catalogTitlePseudoLifeB357S238": "擬生命 B357/S238",
+  "@catalogTitlePseudoLifeB357S238": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitlePuzzleBall": "拼圖球",
+  "catalogTitlePythagorasCubeTree": "Pythagoras 立方體樹",
+  "catalogTitlePythagoreanTree": "Pythagoras 樹",
+  "catalogTitleQExponentialJuliaField": "q 指數 Julia 場",
+  "catalogTitleQiChaoticSystem": "Qi 混沌系統",
+  "catalogTitleQiChenAttractor": "Qi-Chen 吸引子",
+  "catalogTitleQuadraticKochIsland": "二次 Koch 島",
+  "catalogTitleQuasicrystalInterference": "準晶體干涉",
+  "catalogTitleQuaternionJulia2DSlice": "四元數 Julia（2D 切片）",
+  "catalogTitleQuaternionJulia3D": "3D 四元數 Julia",
+  "catalogTitleQuaternionMandelbrot3D": "3D 四元數 Mandelbrot",
+  "catalogTitleRabinovichFabrikantAttractor": "Rabinovich-Fabrikant 吸引子",
+  "catalogTitleRadialCubicMap": "徑向三次映射",
+  "catalogTitleRationalMapFractal": "有理映射碎形",
+  "catalogTitleRationalMapZ3C": "有理映射 z^-3 + c",
+  "catalogTitleRationalMapZ4C": "有理映射 z^-4 + c",
+  "catalogTitleRationalMapZ5C": "有理映射 z^-5 + c",
+  "catalogTitleRationalPhyllotaxisSpokes": "有理數葉序輻條",
+  "catalogTitleRauzyFractal": "Rauzy 碎形",
+  "catalogTitleRayleighBenardAttractor": "Rayleigh-Bénard 吸引子",
+  "catalogTitleRecursiveAqueduct": "遞迴引水道",
+  "catalogTitleRecursiveArcanaFrames": "遞迴神祕畫框",
+  "catalogTitleRecursiveCubeFrame": "遞迴立方體框架",
+  "catalogTitleRecursiveOctagramField": "遞迴八芒星場",
+  "catalogTitleRecursivePagoda": "遞迴寶塔",
+  "catalogTitleRecursiveRingCircles": "遞迴圓環",
+  "catalogTitleRecursiveStarRosette": "遞迴星形花飾",
+  "catalogTitleRelativisticBlackHoleLensing": "相對論黑洞透鏡效應",
+  "catalogTitleRepTileExplorer": "自複製鋪磚探索器",
+  "catalogTitleReplicator4B1357S03567": "複製器 4 B1357/S03567",
+  "@catalogTitleReplicator4B1357S03567": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleReplicatorB1357S1357": "複製器 B1357/S1357",
+  "@catalogTitleReplicatorB1357S1357": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleReplicatorCA": "複製細胞自動機",
+  "catalogTitleRidgedFractalMountains": "稜脊碎形山脈",
+  "catalogTitleRiemannZetaFractal": "Riemann Zeta 碎形",
+  "catalogTitleRiemannZetaNewtonBasins": "Riemann Zeta 的 Newton 吸引域",
+  "catalogTitleRikitakeDynamo": "Rikitake 發電機",
+  "catalogTitleRingOfRings": "環中環",
+  "catalogTitleRobinsonAttractor": "Robinson 吸引子",
+  "catalogTitleRosslerAttractor": "Rössler 吸引子",
+  "catalogTitleRosslerAttractor2D": "Rossler 吸引子（2D）",
+  "catalogTitleRucklidgeAttractor": "Rucklidge 吸引子",
+  "catalogTitleRule150LinearCA": "規則 150 線性細胞自動機",
+  "catalogTitleRule90LinearCA": "規則 90 線性細胞自動機",
+  "catalogTitleSakaryaAttractor": "Sakarya 吸引子",
+  "catalogTitleSchottkyLimitSet": "Schottky 極限集",
+  "catalogTitleSchroderSFractal": "Schröder 碎形",
+  "catalogTitleScrollWavesAttractor": "渦卷波吸引子",
+  "catalogTitleSeahorseValleyJulia": "海馬谷 Julia",
+  "catalogTitleSeashellHorn": "海螺角",
+  "catalogTitleSecantCosecantMap": "正割／餘割映射",
+  "catalogTitleSecantFractal": "割線法碎形",
+  "catalogTitleSecantJulia": "正割 Julia",
+  "catalogTitleSecantMandelbrot": "正割 Mandelbrot",
+  "catalogTitleSeedsCA": "種子細胞自動機",
+  "catalogTitleSeedsCAB2S": "種子細胞自動機 B2/S",
+  "@catalogTitleSeedsCAB2S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSelfAffineFiniteTypeFractal": "自仿射有限型碎形",
+  "catalogTitleServiettesB234S": "餐巾 B234/S",
+  "@catalogTitleServiettesB234S": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleShapeModulusJulia": "形狀模數 Julia",
+  "catalogTitleSharkFin": "鯊魚鰭",
+  "catalogTitleShimizuMoriokaAttractor": "Shimizu-Morioka 吸引子",
+  "catalogTitleSiegelDiskJulia": "Siegel 圓盤 Julia",
+  "catalogTitleSierpinskiArrowhead": "Sierpiński 箭頭",
+  "catalogTitleSierpinskiCarpet": "Sierpiński 地毯",
+  "catalogTitleSierpinskiCurveJulia": "Sierpiński 曲線 Julia",
+  "catalogTitleSierpinskiJuliaRational": "Sierpiński 有理式 Julia",
+  "catalogTitleSierpinskiOctahedron3D": "3D Sierpiński 八面體",
+  "catalogTitleSierpinskiPentagon": "Sierpiński 五邊形",
+  "catalogTitleSierpinskiTetrahedron2DProjection": "Sierpiński 四面體（2D 投影）",
+  "catalogTitleSierpinskiTriangle": "Sierpiński 三角形",
+  "@catalogTitleSierpinskiTriangle": {
+    "description": "Preserve the proper name Sierpiński in the translated title."
+  },
+  "catalogTitleSineJulia": "正弦 Julia",
+  "catalogTitleSineMandelbrot": "正弦 Mandelbrot",
+  "catalogTitleSineMapLyapunov": "正弦映射 Lyapunov 指數",
+  "catalogTitleSingularity": "奇點",
+  "catalogTitleSinhFractal": "雙曲正弦碎形",
+  "catalogTitleSinhJulia": "雙曲正弦 Julia",
+  "catalogTitleSinhMandelbrot": "sinh 型 Mandelbrot",
+  "catalogTitleSlowBlobB367S23478": "緩慢團塊 B367/S23478",
+  "@catalogTitleSlowBlobB367S23478": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSlowStainsB36S378": "慢速斑痕 B36/S378",
+  "@catalogTitleSlowStainsB36S378": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSnowCrystal": "雪晶",
+  "catalogTitleSnowflakesB1S12345678": "雪花 B1/S12345678",
+  "@catalogTitleSnowflakesB1S12345678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleSpaceFractal": "空間碎形",
+  "catalogTitleSparseDustJulia": "稀疏塵埃 Julia",
+  "catalogTitleSphereflake": "球形雪花",
+  "catalogTitleSphericalChaosGame": "球面混沌遊戲",
+  "catalogTitleSphinxTiling": "獅身人面像鋪磚",
+  "catalogTitleSpiderFractal": "蜘蛛碎形",
+  "catalogTitleSpiderJulia": "蜘蛛 Julia",
+  "catalogTitleSpiralJulia": "螺旋 Julia",
+  "catalogTitleSplitComplexFractal": "分裂複數碎形",
+  "catalogTitleSpringJulia": "彈簧 Julia",
+  "catalogTitleSprottCaseA": "Sprott 案例 A",
+  "catalogTitleSprottCaseB": "Sprott 案例 B",
+  "catalogTitleSprottCaseC": "Sprott 案例 C",
+  "catalogTitleSprottCaseD": "Sprott 案例 D",
+  "catalogTitleSprottCaseE": "Sprott 案例 E",
+  "catalogTitleSprottCaseF": "Sprott 案例 F",
+  "catalogTitleStableSquareTuringModel": "穩定方格 Turing 模型",
+  "catalogTitleStainsB3678S235678": "斑痕 B3678/S235678",
+  "@catalogTitleStainsB3678S235678": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleStandardMapChirikov": "標準映射（Chirikov）",
+  "catalogTitleStandardMapChirikovK097": "標準映射（Chirikov K=0.97）",
+  "catalogTitleStandardMapK20": "標準映射 K=2.0",
+  "catalogTitleStandardMapK60": "標準映射 K=6.0",
+  "catalogTitleStarJulia": "星形 Julia",
+  "catalogTitleSteffensenOrder8": "八階 Steffensen 法",
+  "catalogTitleSteinerChain": "Steiner 圓鏈",
+  "catalogTitleStrangeNonchaoticAttractor": "奇異非混沌吸引子",
+  "catalogTitleSubstitutionDiffractionField": "替換繞射場",
+  "catalogTitleSuperexponential": "超指數",
+  "catalogTitleSuperformulaBloom": "超公式之花",
+  "catalogTitleSuperfractalMorphRandomIFS": "超碎形變形（隨機 IFS）",
+  "catalogTitleSvenssonArc": "Svensson 圓弧",
+  "catalogTitleSvenssonAttractor": "Svensson 吸引子",
+  "catalogTitleSvenssonBay": "Svensson 海灣",
+  "catalogTitleSvenssonBloom": "Svensson 花開",
+  "catalogTitleSvenssonClassic": "Svensson 經典",
+  "catalogTitleSvenssonCoral": "Svensson 珊瑚",
+  "catalogTitleSvenssonCyclone": "Svensson 氣旋",
+  "catalogTitleSvenssonDisk": "Svensson 圓盤",
+  "catalogTitleSvenssonEye": "Svensson 眼睛",
+  "catalogTitleSvenssonFan": "Svensson 摺扇",
+  "catalogTitleSvenssonHalo": "Svensson 光環",
+  "catalogTitleSvenssonIris": "Svensson 虹膜",
+  "catalogTitleSvenssonLace": "Svensson 蕾絲",
+  "catalogTitleSvenssonMandala": "Svensson 曼陀羅",
+  "catalogTitleSvenssonMist": "Svensson 薄霧",
+  "catalogTitleSvenssonNet": "Svensson 網格",
+  "catalogTitleSvenssonPetals": "Svensson 花瓣",
+  "catalogTitleSvenssonStorm": "Svensson 風暴",
+  "catalogTitleSvenssonTornado": "Svensson 龍捲風",
+  "catalogTitleSvenssonTwist": "Svensson 扭轉",
+  "catalogTitleSvenssonWave": "Svensson 波浪",
+  "catalogTitleSwirlJulia": "漩渦 Julia",
+  "catalogTitleSymmetricIcon": "對稱圖案",
+  "catalogTitleTORTOISEToroidalFractal": "TORTOISE 環面碎形",
+  "catalogTitleTSUCSAttractor": "TSUCS 吸引子",
+  "catalogTitleTSquareFractal": "T 形方塊碎形",
+  "catalogTitleTakagiBlancmangeDevilStaircase": "Takagi 函數／奶凍曲線／魔鬼階梯",
+  "catalogTitleTalisFractal": "Talis 碎形",
+  "catalogTitleTamariAttractor": "Tamari 吸引子",
+  "catalogTitleTangentFractal": "正切碎形",
+  "catalogTitleTangentJulia": "正切 Julia",
+  "catalogTitleTangentMandelbrot": "正切 Mandelbrot",
+  "catalogTitleTanhJulia": "雙曲正切 Julia",
+  "catalogTitleTanhMandelbrot": "tanh 型 Mandelbrot",
+  "catalogTitleTaylorSeriesFractal": "Taylor 級數碎形",
+  "catalogTitleTempestAuroraTides": "風暴極光潮",
+  "catalogTitleTentMap": "帳篷映射",
+  "catalogTitleTerdragon": "三分龍曲線",
+  "catalogTitleTernaryCayleyLumen": "三元 Cayley 之光",
+  "catalogTitleTessarineJulia": "Tessarine Julia 集合",
+  "catalogTitleTetrahedralOrbitLantern": "四面體軌道燈籠",
+  "catalogTitleTetrationFractal": "冪塔碎形",
+  "catalogTitleTgladSFormula": "Tglad 公式",
+  "catalogTitleTheHatMonotile": "帽形單磚",
+  "catalogTitleTheSpectreMonotile": "幽靈單磚",
+  "catalogTitleThistleJulia": "薊花 Julia",
+  "catalogTitleThomaePopcornFunction": "Thomae 爆米花函數",
+  "catalogTitleThomasAttractor": "Thomas 吸引子",
+  "catalogTitleThueMorseQuilt": "Thue-Morse 拼布",
+  "catalogTitleTimeModulatedMandelbulb": "時間調變 Mandelbulb",
+  "catalogTitleTinkerbellClassic": "經典 Tinkerbell",
+  "catalogTitleTinkerbellDistorted": "扭曲 Tinkerbell",
+  "catalogTitleTinkerbellMap": "Tinkerbell 映射",
+  "catalogTitleTinkerbellRing": "Tinkerbell 環",
+  "catalogTitleTinkerbellWing": "Tinkerbell 翅膀",
+  "catalogTitleTranscendentalSin": "超越正弦函數",
+  "catalogTitleTricornCubic": "三次 Tricorn",
+  "catalogTitleTricornCubicJulia": "三次 Tricorn Julia",
+  "catalogTitleTricornLogPolarTessellation": "Tricorn 對數極座標鑲嵌",
+  "catalogTitleTruchetFractalMosaic": "Truchet 碎形鑲嵌",
+  "catalogTitleTurmite": "圖靈蟻",
+  "catalogTitleTwinDragon": "雙龍",
+  "catalogTitleTwinSpiralJulia": "雙螺旋 Julia",
+  "catalogTitleTwistedRingCircles": "扭轉圓環",
+  "catalogTitleUlamWarburtonToothpickAutomata": "Ulam-Warburton／牙籤自動機",
+  "catalogTitleUndefinedFractal": "未定義碎形",
+  "catalogTitleVase": "花瓶",
+  "catalogTitleVicsekFractal": "Vicsek 碎形",
+  "catalogTitleVirialFractal": "位力碎形",
+  "catalogTitleVogelPhyllotaxis": "Vogel 葉序",
+  "catalogTitleVoronoiFractalCrackle": "Voronoi 碎形裂紋",
+  "catalogTitleWadaRiddledBasinVisualizer": "Wada／穿孔吸引域視覺化",
+  "catalogTitleWalledCitiesB45678S2345": "圍城 B45678/S2345",
+  "@catalogTitleWalledCitiesB45678S2345": {
+    "description": "Automaton name. Preserve the B/S birth and survival rule verbatim."
+  },
+  "catalogTitleWangSunAttractor": "Wang-Sun 吸引子",
+  "catalogTitleWangSunCangAttractor": "Wang-Sun-Cang 吸引子",
+  "catalogTitleWashedAway": "沖刷",
+  "catalogTitleWeierstrassElliptic": "Weierstrass 橢圓函數",
+  "catalogTitleWeierstrassFunction": "Weierstrass 函數",
+  "catalogTitleWeierstrassFunctionA03B7": "Weierstrass 函數（a=0.3, b=7）",
+  "catalogTitleWeierstrassRoots": "Weierstrass 函數的根",
+  "catalogTitleWildKnotPearlLimitSet": "野結珍珠極限集",
+  "catalogTitleWolframRule30": "Wolfram 規則 30",
+  "catalogTitleXORMunchingSquares": "XOR 蠶食方塊",
+  "catalogTitleYuWangAttractor": "Yu-Wang 吸引子",
+  "catalogTitleZOrderCurveMorton": "Z 序曲線（Morton）",
+  "catalogTitleZaslavskiiMap": "Zaslavskii 映射",
+  "catalogTitleZaslavskyMap": "Zaslavsky 映射",
+  "catalogTitleZhouChenAttractor": "Zhou-Chen 吸引子",
+  "catalogTitleZigZagJulia": "鋸齒形 Julia",
+  "catalogTitleZonePlateMoire": "波帶片莫列紋",
+  "tabExplore": "探索",
+  "gaussianWalk": "漫步",
+  "gaussianZoomIn": "放大",
+  "gaussianZoomOut": "縮小",
+  "gaussianMapOnly": "僅顯示有限範圍內的精確地圖，尚不支援漫步及連通分量搜尋。",
+  "gaussianDomain": "計算範圍 B={bound}：−B ≤ a,b ≤ B；範圍外尚未計算",
+  "@gaussianDomain": {
+    "placeholders": {
+      "bound": {
+        "type": "int"
+      }
+    }
+  },
+  "gaussianComputing": "正在精確計算質數…",
+  "gaussianReady": "就緒：{count, plural, other{已精確算出 {count} 個質數}}",
+  "@gaussianReady": {
+    "placeholders": {
+      "count": {
+        "description": "Number of exact Gaussian primes in the computed region.",
+        "example": "8",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianError": "計算失敗。請重試或縮小範圍。",
+  "gaussianBound": "範圍半寬 B（1–128）",
+  "gaussianInvalidBound": "請輸入 1 到 128 之間的整數。",
+  "gaussianCoordinates": "請輸入整數座標 a 和 b。",
+  "gaussianSelect": "選取候選點",
+  "gaussianSetStart": "設定起點",
+  "gaussianStepLimit": "最大步長平方",
+  "gaussianPlay": "播放半徑增長動畫",
+  "gaussianPause": "暫停半徑增長動畫",
+  "gaussianStep": "走到候選點",
+  "gaussianUndo": "復原上一步",
+  "gaussianResetPath": "重設路徑",
+  "gaussianBoundaryUnknown": " · 可能延伸至邊界外",
+  "gaussianBoundaryContained": " · 未發現與邊界相接的點",
+  "gaussianPathState": "路徑：{steps, plural, other{{steps} 步}} · 連通分量：{size, plural, other{{size} 個質數}}{truncated}",
+  "@gaussianPathState": {
+    "placeholders": {
+      "steps": {
+        "description": "Moves from the starting point, not points visited.",
+        "example": "0",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of Gaussian primes in the connected component.",
+        "example": "7",
+        "type": "int"
+      },
+      "truncated": {
+        "description": "Localized boundary status including the separator.",
+        "example": " · boundary may continue",
+        "type": "String"
+      }
+    }
+  },
+  "gaussianRoot": "起點：({a}, {b}) · {steps, plural, other{{steps} 步}}",
+  "@gaussianRoot": {
+    "placeholders": {
+      "a": {
+        "description": "Real coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "b": {
+        "description": "Imaginary coordinate of the starting Gaussian prime.",
+        "example": "1",
+        "type": "int"
+      },
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "gaussianCandidate": "候選點：({a}, {b}) · 範數 {norm} · {state}",
+  "@gaussianCandidate": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      },
+      "state": {
+        "type": "String"
+      }
+    }
+  },
+  "gaussianPrime": "高斯質數",
+  "gaussianComposite": "不是高斯質數",
+  "gaussianUncomputed": "超出範圍，尚未計算",
+  "gaussianUnavailable": "特效、比較和 Fourier 分析僅適用於探索模式。",
+  "gaussianAbout": "數學原理",
+  "gaussianMath": "若 a+bi 不在座標軸上，則當且僅當 a²+b² 為一般質數時，a+bi 才是高斯質數。若在座標軸上，則非零座標的絕對值必須是除以 4 餘 3 的質數。原點及單位元素除外。這張有限範圍的地圖無法證明無限範圍的護城河定理。",
+  "quaternionBack": "返回高斯質數地圖",
+  "quaternionTitle": "質數範數四元數切片",
+  "quaternionDisclosure": "整數點 (a,b,c,d)，−6 ≤ a,b,c ≤ 6 · d = {slice} · N(q)=a²+b²+c²+d² 為一般質數；僅顯示固定 d 的切片。",
+  "@quaternionDisclosure": {
+    "placeholders": {
+      "slice": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionSelected": "已選取 ({a}, {b}, {c}, {d}) · 範數 {norm}",
+  "@quaternionSelected": {
+    "placeholders": {
+      "a": {
+        "type": "int"
+      },
+      "b": {
+        "type": "int"
+      },
+      "c": {
+        "type": "int"
+      },
+      "d": {
+        "type": "int"
+      },
+      "norm": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionWalkState": "漫步：{steps, plural, other{{steps} 步}} · 連通分量大小 {size} · 僅限固定 d={slice} · {boundary}",
+  "@quaternionWalkState": {
+    "placeholders": {
+      "steps": {
+        "description": "Number of completed moves.",
+        "example": "1",
+        "type": "int"
+      },
+      "size": {
+        "description": "Number of points in the connected component.",
+        "example": "6",
+        "type": "int"
+      },
+      "slice": {
+        "description": "Fixed integer value of the fourth quaternion coordinate d.",
+        "example": "-1",
+        "type": "int"
+      },
+      "boundary": {
+        "description": "Localized status of the finite slice boundary.",
+        "example": "boundary contained",
+        "type": "String"
+      }
+    }
+  },
+  "quaternionBoundaryMayContinue": "可能延伸至邊界外",
+  "quaternionBoundaryContained": "完全在邊界內",
+  "quaternionStepLimit": "步長平方上限：{limit}",
+  "@quaternionStepLimit": {
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "quaternionStep": "前進一步",
+  "quaternionUndo": "復原上一步",
+  "quaternionResetPath": "重設路徑",
+  "quaternionCapture": "擷取 PNG",
+  "quaternionCaptureRequires3d": "請切換至 3D 視圖，才能將圖表擷取為 PNG。",
+  "quaternionCaptured": "已將固定 d 的視圖擷取為 PNG",
+  "quaternionDecreaseSlice": "減小固定值 d",
+  "quaternionIncreaseSlice": "增大固定值 d",
+  "quaternionCoordinateList": "座標清單",
+  "quaternionView3d": "3D 視圖",
+  "quaternionResetView": "重設視圖",
+  "quaternionNormLegend": "範數圖例：僅顯示範數為一般質數的點。旋轉相機只會改變投影，不會改變點集。",
+  "quaternionPointsSemantic": "範數為質數的四元數點。請用方向鍵旋轉，並在「座標清單」中選取重疊的點。",
+  "quaternionListSemantic": "範數為質數的四元數座標。啟用任一列即可預覽該點。",
+  "tabFavorites": "我的最愛",
+  "tabSettings": "設定",
+  "settingsLanguage": "語言",
+  "settingsLanguageSystem": "跟隨系統",
+  "settingsLanguageSaveFailed": "無法儲存語言設定，請重試。",
+  "settingsTitle": "設定",
+  "catalogTitle": "碎形目錄",
+  "semanticExploreCatalog": "探索目錄",
+  "viewerBackToCatalog": "返回目錄",
+  "viewerAddToFavorites": "加入我的最愛",
+  "viewerRemoveFromFavorites": "從我的最愛移除",
+  "autoExploreSaveView": "儲存此視圖",
+  "viewerAddedToFavorites": "已加入我的最愛",
+  "viewerRemovedFromFavorites": "已從我的最愛移除",
+  "catalogFavoriteSaveFailed": "無法儲存對「我的最愛」所做的變更，請重試。",
+  "catalogStartHere": "從這裡開始",
+  "catalogRecent": "最近開啟",
+  "catalogAllDimensions": "所有維度",
+  "catalogDimensionFilterLabel": "維度篩選條件：{value}",
+  "@catalogDimensionFilterLabel": {
+    "description": "Accessible name and tooltip of the catalog dimension filter.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "catalogDimensionFilterHint": "開啟選單",
+  "catalogSearchByNameFormulaOrFamily": "依名稱、公式或族系搜尋",
+  "catalogNameFormulaOrFamily": "名稱、公式或族系",
+  "catalogSearchHint": "搜尋碎形",
+  "catalogFavoritesEmpty": "「我的最愛」還是空的。輕點碎形上的星號即可加入。",
+  "catalogRecentEmpty": "尚未開啟任何碎形。開啟過的碎形會顯示在這裡。",
+  "catalogGoToExplore": "前往探索",
+  "catalogSearchEmpty": "找不到符合搜尋條件的碎形。",
+  "catalogSearchSuggestion": "試試族系名稱，例如 Julia 或 Lyapunov。",
+  "@catalogSearchSuggestion": {
+    "description": "Shown under the empty search result when the user searched for text; both names must stay searchable catalog families."
+  },
+  "catalogApproximatePreview": "近似預覽，畫質較低",
+  "catalogApproximatePreviewShort": "近似預覽",
+  "@catalogApproximatePreviewShort": {
+    "description": "Short badge on an approximate catalog thumbnail."
+  },
+  "catalogMathDetails": "公式與限制",
+  "actionClearSearch": "清除搜尋內容",
+  "catalogClearFilters": "全部清除",
+  "catalogResultsCount": "{count, plural, other{{count} 筆結果}}",
+  "@catalogResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerTitle": "碎形檢視器",
+  "semanticFractalCanvas": "互動式碎形畫布",
+  "controlsTitle": "控制項",
+  "presetsTitle": "預設組合",
+  "@presetsTitle": {
+    "description": "Saved parameter configurations, not factory defaults only."
+  },
+  "batchExportTitle": "批次匯出",
+  "batchExportAllPresets": "匯出所有預設組合",
+  "batchExportPreparing": "準備中…",
+  "batchExportCancelling": "正在取消…",
+  "batchExportCancelled": "已取消",
+  "batchExportDone": "完成",
+  "batchExportPartial": "已匯出 {exported} 項，共 {total} 項",
+  "@batchExportPartial": {
+    "placeholders": {
+      "exported": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportGalleryCopyFailed": "{count, plural, other{有 {count} 張影像未複製到相簿（僅儲存在應用程式資料夾中）。}}",
+  "@batchExportGalleryCopyFailed": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportNoPresets": "沒有可匯出的預設組合。",
+  "batchExportSavedTo": "儲存位置：",
+  "batchExportContactSheet": "縮圖總覽",
+  "batchExportCancel": "取消",
+  "actionClose": "關閉",
+  "actionDismiss": "關閉提示",
+  "actionCancel": "取消",
+  "actionApply": "套用",
+  "builtInPresets": "內建",
+  "userPresets": "我的預設組合",
+  "loadingPresets": "正在載入預設組合…",
+  "noUserPresets": "尚未儲存任何預設組合。",
+  "presetsLoadFailed": "無法載入預設組合。",
+  "savePreset": "儲存預設組合",
+  "presetNameHint": "預設組合名稱",
+  "presetSaved": "已儲存預設組合",
+  "presetNameRequired": "請輸入預設組合名稱。",
+  "presetSaveFailed": "無法儲存預設組合：{error}",
+  "@presetSaveFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "sectionActions": "操作",
+  "sectionParameters": "參數",
+  "sectionGlow": "輝光",
+  "glowEnable": "啟用",
+  "glowStrength": "強度",
+  "glowSoftness": "柔和度",
+  "resetView": "重設視圖",
+  "resetParams": "重設參數",
+  "randomize": "隨機設定",
+  "kaleidoscopeEnable": "啟用",
+  "kaleidoscopeSectors": "扇區數",
+  "kaleidoscopeRotation": "旋轉",
+  "kaleidoscopeMirror": "鏡射",
+  "kaleidoscopeMirrorAlternate": "交替",
+  "kaleidoscopeMirrorDouble": "雙重",
+  "kaleidoscopeMirrorTriple": "三重",
+  "@kaleidoscopeMirrorTriple": {
+    "description": "A kaleidoscope mirror mode using three reflections."
+  },
+  "kaleidoscopeMirrorNone": "無",
+  "exportTitle": "匯出",
+  "exportQuickPresets": "快速預設組合",
+  "exportPresetSocial": "社群媒體",
+  "@exportPresetSocial": {
+    "description": "Image dimensions optimized for social networks."
+  },
+  "exportPresetHighQuality": "高畫質",
+  "exportPresetWeb": "網頁",
+  "@exportPresetWeb": {
+    "description": "Small image for use on the web."
+  },
+  "exportPresetTransparent": "透明",
+  "exportFormat": "格式",
+  "exportFormatHintPng": "畫質無損，支援透明背景，最適合編輯。",
+  "exportFormatHintJpg": "檔案較小，方便分享。不支援透明背景。",
+  "exportFormatHintWebp": "尚不支援 WebP 編碼，匯出時會改用 PNG。",
+  "exportResolution": "解析度",
+  "exportWidth": "寬度",
+  "exportHeight": "高度",
+  "exportQuality": "畫質",
+  "exportAdvancedOptions": "進階選項",
+  "exportTransparentBg": "透明背景",
+  "exportTransparentBgHint": "移除背景，方便疊加影像",
+  "exportEmbedMetadata": "嵌入中繼資料",
+  "exportEmbedMetadataHint": "將碎形參數寫入影像檔",
+  "exportWatermark": "浮水印",
+  "exportWatermarkHint": "在角落加上小型 @FractalForge 標記",
+  "exportQuoteOverlay": "疊加引文",
+  "exportQuoteOverlayHint": "匯出時，文字的每個像素都會使用下方碎形的反相色。",
+  "exportQuoteOverlayPlaceholder": "輸入要放在中央的引文",
+  "textOverlayTitle": "疊加文字",
+  "textOverlaySubtitle": "在算繪出的影像上加一段簡短說明。",
+  "tooltipTextOverlayOn": "已開啟疊加文字。長按即可編輯。",
+  "tooltipTextOverlayOff": "已關閉疊加文字。輕點即可新增文字。",
+  "exportScreenResolution": "螢幕大小",
+  "exportSummary": "匯出摘要",
+  "exportNow": "立即匯出",
+  "exportPng": "PNG",
+  "@exportPng": {
+    "description": "Invariant: PNG is a standard image format identifier. Image file format. Keep the format name unchanged."
+  },
+  "exportTransparentPng": "透明 PNG",
+  "exportFailed": "匯出失敗：{error}",
+  "@exportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "exportSaved": "已儲存匯出的檔案",
+  "exportSavedAppFolderOnly": "僅儲存在應用程式資料夾中。",
+  "exportSavedAppFolderOnlyShareFailed": "僅儲存在應用程式資料夾中。未能開啟分享功能。",
+  "exporting": "正在匯出…",
+  "actionRetry": "重試",
+  "@actionRetry": {
+    "description": "Retry the failed operation, including startup."
+  },
+  "actionOpenSettings": "開啟設定",
+  "share": "分享",
+  "loadingShaders": "正在載入著色器…",
+  "moduleMandelbrot": "Mandelbrot",
+  "@moduleMandelbrot": {
+    "description": "Invariant: Mandelbrot is a proper fractal name. Name of a fractal. Preserve the proper name."
+  },
+  "moduleJulia": "Julia",
+  "@moduleJulia": {
+    "description": "Invariant: Julia is a proper fractal name. Name of a fractal. Preserve the proper name."
+  },
+  "moduleFibonacciComplexJulia": "Fibonacci 質數次 Julia",
+  "fibonacciComplexLegend": "H_c(z,w) = (zw+c,z)，c 固定；初值 (z,w) = (p,p)。C² 有四個實座標，這個 2D 初始切片並非不變集。更新 k 次後，第一個座標的次數為 F(k+2)。金色：在次數為質數時逃逸（k=1: 2; k=2: 3; k=3: 5; k=5: 13）。藍色：在其他步驟逃逸。深色：在 N 步內未逃逸，並不表示已證明有界。洋紅色：數值計算無法判定，一律不透明。兩個模長都必須超過 R=max(2+|c|, bailout)；浮點數比較並非證明。僅有索引為質數並不足夠：F19 = 4181 = 37 × 113。質數標示一律開啟；這些固定的離散色帶不採用二次平滑處理。",
+  "fibonacciComplexCpuTransparencyUnavailable": "匯出透明的 Fibonacci PNG 需要可正常運作的 GPU 算繪器。CPU 僅能輸出 RGB。請改為匯出不透明影像，或切換至 GPU。",
+  "moduleBurningShip": "燃燒之船",
+  "modulePhoenix": "Phoenix",
+  "@modulePhoenix": {
+    "description": "Invariant: Phoenix is a proper fractal name."
+  },
+  "moduleMandelbulb": "Mandelbulb",
+  "@moduleMandelbulb": {
+    "description": "Invariant: Mandelbulb is a proper fractal name. Name of a fractal. Preserve the proper name."
+  },
+  "numberWalls": "數牆",
+  "numberWallSource": "數列",
+  "numberWallPrime": "質數模數",
+  "numberWallColumns": "欄數",
+  "numberWallRows": "列數",
+  "numberWallOrigin": "起始欄",
+  "numberWallColorMode": "方格著色",
+  "numberWallWindows": "二元視窗",
+  "numberWallPrimeHint": "請輸入十進位數字，再按「套用」驗證是否為質數。",
+  "numberWallApplyPrime": "套用已驗證的質數",
+  "numberWallCheckingPrime": "正在精確檢驗質數…",
+  "numberWallPrimeApplied": "已套用驗證通過的質數。",
+  "numberWallPrimeUnverified": "尚未驗證，已保留原值。",
+  "numberWallPrimeInvalid": "質數無效，已保留原值。",
+  "numberWallVerifying": "正在驗證模數…",
+  "numberWallComputing": "正在精確計算有限體上的數牆…",
+  "numberWallVerificationFailed": "無法驗證數牆設定。",
+  "numberWallRetainedUnverified": "模數尚未驗證，已保留原本精確計算的數牆。",
+  "numberWallRetainedInvalid": "質數模數無效，已保留原本精確計算的數牆。",
+  "numberWallRetainedOrigin": "起始欄太小，已保留原本的數牆。",
+  "numberWallCancelled": "已取消檢查，保留原本的數牆。",
+  "numberWallContinue": "繼續檢查",
+  "numberWallExactCanvas": "精確整數場 · Canvas 顯示",
+  "numberWallExactSampler": "精確整數場 · GPU 顯示",
+  "numberWallGpuUnavailable": "無法使用 GPU 顯示，請選擇「自動」或 CPU。",
+  "numberWallCell": "方格 m={row}，n={column}，p={prime}，餘數={residue}。{divisibility}",
+  "@numberWallCell": {
+    "placeholders": {
+      "row": {},
+      "column": {},
+      "prime": {},
+      "residue": {},
+      "divisibility": {}
+    }
+  },
+  "numberWallDivisible": "可被 p 整除",
+  "numberWallNonzero": "無法被 p 整除",
+  "numberWallForeground": "非零值顏色",
+  "numberWallZero": "零值顏色",
+  "numberWallBackground": "背景色",
+  "numberWallGrid": "格線",
+  "numberWallRandomizeModulus": "隨機選取模數（僅限已驗證的快速選項）",
+  "numberWallSeed": "隨機種子",
+  "numberWallUndo": "復原隨機設定",
+  "numberWallReplay": "重播種子",
+  "numberWallColorHex": "RGB 十六進位值（RRGGBB）",
+  "numberWallUnsupportedTools": "精確計算的靜態數牆不支援動畫、循環播放及視覺特效。",
+  "numberWallResidues": "餘數",
+  "numberWallSignedPagoda": "帶正負號的 Pagoda 序列",
+  "numberWallRook": "Rook 序列",
+  "numberWallThueMorse": "Thue–Morse",
+  "@numberWallThueMorse": {
+    "description": "Invariant: Thue–Morse identifies the sequence by surname. Mathematical sequence named after its authors."
+  },
+  "numberWallRudinShapiro": "Rudin–Shapiro",
+  "@numberWallRudinShapiro": {
+    "description": "Invariant: Rudin–Shapiro identifies the sequence by surname. Mathematical sequence named after its authors."
+  },
+  "numberWallFibonacci": "Fibonacci",
+  "@numberWallFibonacci": {
+    "description": "Invariant: Fibonacci identifies the sequence by surname. Mathematical sequence named after its authors."
+  },
+  "numberWallSquares": "平方數",
+  "dimension2d": "2D",
+  "@dimension2d": {
+    "description": "Invariant: 2D is the standard dimension abbreviation in Chinese interfaces. Compact abbreviation for spatial dimension."
+  },
+  "dimension3d": "3D",
+  "@dimension3d": {
+    "description": "Invariant: 3D is the standard dimension abbreviation in Chinese interfaces. Compact abbreviation for spatial dimension."
+  },
+  "dimensionKaleidoscope": "萬花筒",
+  "paramIterations": "迭代次數",
+  "moduleFeedbackLoop": "回饋迴路",
+  "feedbackRotation": "每格旋轉角度（°）",
+  "feedbackScale": "每格縮放比例",
+  "feedbackOffsetX": "水平偏移（相對於寬度的比例）",
+  "feedbackOffsetY": "垂直偏移（相對於高度的比例）",
+  "feedbackHue": "每格色相偏移（°）",
+  "feedbackDecay": "每格衰減量",
+  "feedbackSeed": "種子形狀",
+  "feedbackDot": "點",
+  "feedbackRing": "環",
+  "feedbackLine": "線",
+  "feedbackTunnel": "隧道",
+  "feedbackBloom": "綻放",
+  "feedbackStep": "前進一格",
+  "feedbackReset": "重設回饋",
+  "feedbackFrame": "第 {count} 格",
+  "@feedbackFrame": {
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "feedbackSettings": "旋轉 {rotation}°，縮放比例 {scale}，衰減量 {decay}，水平偏移 {offsetX}，垂直偏移 {offsetY}，色相偏移 {hue}°，種子形狀為「{seed}」",
+  "@feedbackSettings": {
+    "placeholders": {
+      "rotation": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "scale": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "decay": {
+        "type": "double",
+        "format": "percentPattern"
+      },
+      "offsetX": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "offsetY": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "hue": {
+        "type": "int",
+        "format": "decimalPattern"
+      },
+      "seed": {
+        "type": "String"
+      }
+    }
+  },
+  "feedbackReducedMotion": "已開啟「減少動態效果」。請按「前進一格」逐格播放。",
+  "feedbackRenderFailed": "無法繪製回饋影格。請重設回饋，再試著按「前進一格」。",
+  "langtonAntRule": "轉向規則（L/R）",
+  "langtonAntInvalidRule": "請輸入 2 至 20 個字母，只能使用 L 或 R。",
+  "langtonAntComputing": "正在計算螞蟻網格…",
+  "langtonAntBoundary": "已在第 {steps} 步停止：到達網格邊界。",
+  "@langtonAntBoundary": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "langtonAntCurrentStep": "目前步數：{steps}",
+  "@langtonAntCurrentStep": {
+    "placeholders": {
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "paramSteps": "步數",
+  "paramBailout": "逃逸閾值",
+  "paramPower": "次方",
+  "paramColorScheme": "配色",
+  "paramFractalType": "碎形類型",
+  "paramJuliaCReal": "Julia C（實部）",
+  "@paramJuliaCReal": {
+    "description": "Real part of the complex constant C in the Julia formula."
+  },
+  "paramJuliaCImag": "Julia C（虛部）",
+  "@paramJuliaCImag": {
+    "description": "Imaginary part of the complex constant C in the Julia formula."
+  },
+  "paramPhoenixCReal": "Phoenix C（實部）",
+  "paramPhoenixCImag": "Phoenix C（虛部）",
+  "paramPhoenixP": "Phoenix P（記憶）",
+  "paramOpacity": "不透明度",
+  "paramLockOverlay": "鎖定疊圖",
+  "paramTransparentBg": "透明背景",
+  "fractalSection2d": "2D",
+  "@fractalSection2d": {
+    "description": "Invariant: 2D is the standard dimension abbreviation in Chinese interfaces. Compact abbreviation for spatial dimension."
+  },
+  "fractalSection3d": "3D",
+  "@fractalSection3d": {
+    "description": "Invariant: 3D is the standard dimension abbreviation in Chinese interfaces. Compact abbreviation for spatial dimension."
+  },
+  "colorSculptural": "雕塑",
+  "colorFire": "火焰",
+  "colorOcean": "海洋",
+  "colorPsychedelic": "迷幻",
+  "colorGrayscale": "灰階",
+  "colorPhoenix": "Phoenix 配色",
+  "fractalTypeMandelbulb": "Mandelbulb",
+  "@fractalTypeMandelbulb": {
+    "description": "Invariant: Mandelbulb is a proper fractal name. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeMandelbox": "Mandelbox",
+  "@fractalTypeMandelbox": {
+    "description": "Invariant: Mandelbox is a proper fractal name. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeJulia": "Julia",
+  "@fractalTypeJulia": {
+    "description": "Invariant: Julia is a proper fractal name. Name of a fractal. Preserve the proper name."
+  },
+  "fractalTypeSierpinski": "Sierpiński",
+  "@fractalTypeSierpinski": {
+    "description": "Name of a fractal. Preserve the proper name."
+  },
+  "tooltipOpenControls": "控制項",
+  "tooltipOpenPresets": "預設組合",
+  "tooltipExport": "匯出",
+  "viewerActionsMenu": "檢視器操作",
+  "tooltipWallpaper": "設為桌布",
+  "tooltipResetViewWithParams": "重設視圖。長按可重設參數",
+  "tooltipIncreaseIterationsWithDecrease": "增加迭代次數。長按可減少",
+  "tooltipColorSchemeWithPalette": "配色。長按可開啟色盤",
+  "tooltipRandomizeParamsWithControls": "隨機設定參數。長按可開啟控制項",
+  "tooltipRandomizePaletteWithSettings": "隨機選取色盤。長按可開啟色盤設定",
+  "tooltipQuickSaveWithOptions": "儲存影像。長按可開啟儲存與分享選項",
+  "tooltipKaleidoscopeOn": "萬花筒已開啟",
+  "tooltipKaleidoscopeOff": "萬花筒已關閉",
+  "tooltipCameraLooper": "相機循環播放",
+  "tooltipPlayLooper": "播放相機循環動畫",
+  "tooltipPauseLooper": "暫停相機循環動畫",
+  "tooltipFourierOn": "Fourier 視圖已開啟",
+  "tooltipFourierOff": "Fourier 視圖已關閉",
+  "fourierOptionsDescription": "從空間域和頻率域檢視目前的碎形。",
+  "fourierSettingsTitle": "Fourier 視圖",
+  "fourierDisplay": "顯示",
+  "fourierSplit": "分割畫面",
+  "fourierSpectrum": "頻譜",
+  "fourierResolution": "解析度",
+  "fourierResolutionAuto": "自動",
+  "fourierWindowHann": "對算繪影像套用 Hann 窗函數",
+  "fourierRemoveDc": "移除平均值（DC）",
+  "fourierOpenLab": "開啟碎形不確定性實驗室",
+  "fourierSpatialUnitsNote": "空間頻率的單位是每個視窗內的週期數，而非赫茲。",
+  "fourierFiniteDisclaimer": "這是有限範圍的數值實驗，並非數學證明。",
+  "fourierRequiresApp": "必須安裝應用程式才能進行 Fourier 分析。",
+  "fourierUnavailable": "無法啟動 Fourier 分析。",
+  "fourierUpdatingSpectrum": "正在更新頻譜…",
+  "fourierFrameUnavailable": "無法取得此影格的頻譜",
+  "fourierFrameUnavailableRetained": "無法取得目前影格的頻譜。現正顯示上次可用的結果。",
+  "fourierSpectrumSemantic": "Fourier 頻譜",
+  "fourierLowPower": "低頻功率",
+  "fourierMidPower": "中頻功率",
+  "fourierHighPower": "高頻功率",
+  "fourierDominantVariation": "Fourier 能量主軸",
+  "fourierNoStrongDirectionalAxis": "未偵測到明顯的方向軸",
+  "fourierOrientationHorizontal": "水平",
+  "fourierOrientationVertical": "垂直",
+  "fourierOrientationDiagonal": "斜向",
+  "fourierDegrees": "度",
+  "fourierAt": "位於",
+  "fourierPercent": "百分比",
+  "fourierEntropy": "頻譜熵",
+  "fourierFlatness": "頻譜平坦度",
+  "fourierAnisotropy": "異向性",
+  "fourierFlux": "頻譜通量",
+  "fourierViewportAnalysis": "針對目前視窗的基礎場進行有限範圍的數值分析。",
+  "fourierBaseFieldNote": "分析時會重現畫面算繪器實際使用的基礎場，不含流體、變形、慶祝特效和介面疊圖。",
+  "compareDivider": "比較分隔線",
+  "fourierSpatialPane": "算繪出的空間基礎場",
+  "fourierSpectrumPane": "取樣的 Fourier 振幅",
+  "uncertaintyLabTitle": "碎形不確定性實驗室",
+  "uncertaintyLabIntro": "估算有限訊號能在所選的空間遮罩與 Fourier 遮罩中同時維持多高的集中度。頻譜座標代表有限網格上的頻率，並非以赫茲表示的聲音頻率。",
+  "uncertaintyExperiment": "實驗",
+  "uncertaintyProductDust": "三等分去中段的乘積塵集",
+  "uncertaintySierpinski": "Sierpiński 地毯",
+  "uncertaintyOrthogonalLines": "一對正交直線",
+  "uncertaintyLineObstruction": "已知的正交直線障礙",
+  "uncertaintyLineObstructionExplanation": "僅有球孔隙性，並不能排除頻率空間中暢通無阻的直線通道。Cohen 的高維定理假設在相關的各個尺度上，物理空間具有球孔隙性，頻率空間則具有直線孔隙性。",
+  "uncertaintyRecursionDepth": "遞迴深度",
+  "uncertaintyBaseGrid": "三進位網格",
+  "uncertaintySpatialMask": "空間遮罩 X",
+  "uncertaintyFourierMask": "Fourier 遮罩 Y",
+  "uncertaintyOccupiedCells": "已佔用格數",
+  "uncertaintyTotalCells": "總格數",
+  "uncertaintyEstimating": "正在估算…",
+  "uncertaintyRun": "執行有限範圍實驗",
+  "uncertaintyUnavailable": "無法進行實驗",
+  "uncertaintyEstimatedNorm": "受限 Fourier 變換範數估計值",
+  "uncertaintyRetainedEnergy": "最大保留能量估計值",
+  "uncertaintyWorstLeakage": "最小洩漏量估計值",
+  "uncertaintyHilbertSchmidt": "Hilbert–Schmidt 界限",
+  "uncertaintyConvergenceResidual": "收斂殘差",
+  "uncertaintyAfterIterations": "迭代後",
+  "uncertaintyConverged": "已收斂",
+  "uncertaintyNotConverged": "尚未收斂",
+  "uncertaintyFiniteEstimate": "有限範圍的經驗估計值。",
+  "shareToSocialTargets": "分享到 X／Reddit",
+  "tooltipShareImage": "分享影像",
+  "wallpaperTitle": "桌布",
+  "wallpaperAndroidNote": "以裝置的原生解析度匯出並設為桌布。",
+  "wallpaperIosNote": "iOS 不允許應用程式直接設定桌布。影像會儲存到「照片」，你可以從那裡設為桌布。",
+  "wallpaperTarget": "套用位置",
+  "wallpaperTargetHome": "主畫面",
+  "wallpaperTargetLock": "鎖定畫面",
+  "wallpaperTargetBoth": "兩者",
+  "wallpaperPresets": "預設組合",
+  "wallpaperPresetPlain": "原圖",
+  "wallpaperPresetHome": "適合主畫面",
+  "wallpaperPresetLock": "適合鎖定畫面",
+  "wallpaperSaveCopy": "儲存副本",
+  "wallpaperSaveCopySubtitle": "同時在相簿中儲存一份副本。",
+  "wallpaperApply": "套用",
+  "wallpaperApplied": "桌布已備妥",
+  "wallpaperSavedToPhotos": "已儲存到「照片」",
+  "wallpaperFailed": "無法套用桌布",
+  "wallpaperAppliedCopyFailed": "桌布已備妥，但無法儲存副本",
+  "wallpaperCopySavedAppFolderOnly": "副本僅儲存在應用程式資料夾中。",
+  "wallpaperFailedWithError": "無法套用桌布：{error}",
+  "@wallpaperFailedWithError": {
+    "description": "The error is a localized recovery instruction.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "presetDefault": "預設",
+  "presetClassic": "經典",
+  "presetSoftGlow": "柔光",
+  "presetPsychedelic": "迷幻",
+  "presetDeepBloom": "濃郁光暈",
+  "tooltipExpand": "展開",
+  "tooltipCollapse": "收合",
+  "tooltipPreviousParameter": "上一個參數",
+  "tooltipNextParameter": "下一個參數",
+  "errorOverlayNotReady": "疊圖尚未就緒",
+  "errorCameraNotReady": "相機尚未就緒",
+  "shaderLoadFailed": "無法載入著色器",
+  "contextMenuResetView": "重設視圖",
+  "contextMenuOpenControls": "開啟控制項",
+  "contextMenuOpenPresets": "開啟預設組合",
+  "contextMenuRandomize": "隨機設定",
+  "contextMenuExport": "匯出",
+  "gestureDoubleTapReset": "已重設視圖",
+  "exportActionSaveImage": "儲存影像",
+  "exportActionSaveAndShare": "儲存並分享",
+  "exportSaveLocationHint": "儲存到 Pictures/FractalForge。不會要求儲存空間存取權。",
+  "exportSaveFolderHint": "儲存到 {path}",
+  "@exportSaveFolderHint": {
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "exportChooseFolderHint": "儲存時請選擇或確認資料夾。",
+  "exportFormatFallbackPng": "改用 PNG",
+  "exportSavedShareFailed": "已儲存匯出的檔案，但未能開啟分享功能。請試著從「照片」分享已儲存的影像。",
+  "accessibilityTitle": "輔助使用",
+  "accessibilityHighContrast": "高對比",
+  "accessibilityHighContrastHint": "使用對比度最高的鮮明色彩",
+  "accessibilityReducedMotion": "減少動態效果",
+  "accessibilityReducedMotionHint": "盡量減少動畫和轉場效果",
+  "accessibilityLargeTargets": "加大觸控區域",
+  "accessibilityLargeTargetsHint": "放大可互動的元件",
+  "accessibilityZoomButtons": "縮放按鈕",
+  "accessibilityZoomButtonsHint": "在碎形檢視器中顯示放大和縮小按鈕",
+  "accessibilityZoomSizeComparison": "縮放尺寸比較",
+  "accessibilityZoomSizeComparisonHint": "假設初始視圖寬一公尺，將 2D 視圖與熟悉的物體大小相比。",
+  "viewerZoomPower": "10{exponent}×",
+  "@viewerZoomPower": {
+    "description": "Invariant: The zoom multiplier is mathematical notation with a superscript exponent. Compact power-of-ten zoom. The exponent contains superscript digits.",
+    "placeholders": {
+      "exponent": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomPowerSpoken": "放大倍率約為 10 的 {exponent} 次方。",
+  "@viewerZoomPowerSpoken": {
+    "description": "Spoken power-of-ten zoom. The exponent is an ordinary number.",
+    "placeholders": {
+      "exponent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerZoomSizeComparison": "假設初始視圖寬 1 公尺，目前視圖的寬度約為{size, select, metre{一公尺} tenCentimetres{尺上的十公分} centimetre{尺上的一公分} millimetre{尺上相鄰毫米刻度的間距} hair{一根頭髮的寬度} redBloodCell{一個紅血球的寬度} bacterium{一個細菌的寬度} influenzaVirus{一個流感病毒的寬度} antibody{一個抗體的寬度} glucoseMolecule{一個葡萄糖分子的寬度} hydrogenAtom{一個氫原子的寬度} tenthOfAtom{氫原子寬度的十分之一} other{氫原子寬度的百分之一}}。",
+  "@viewerZoomSizeComparison": {
+    "description": "Hypothetical width for a 2D zoom decade, using a one-metre opening view.",
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "accessibilityScreenReaderActive": "螢幕閱讀器使用中",
+  "accessibilitySystemReducedMotion": "系統已啟用「減少動態效果」",
+  "accessibilitySystemHighContrast": "系統已啟用「高對比」",
+  "soundEffectsTitle": "音效",
+  "soundEffectsEnabled": "介面音效",
+  "soundEffectsEnabledHint": "輕點按鈕和切換畫面時播放輕柔音效",
+  "soundEffectsVolume": "音量",
+  "semanticFractalViewer": "互動式碎形檢視器。雙指開合可縮放，拖曳可平移。",
+  "semanticFractalCard": "{dimension} 碎形：{name}",
+  "@semanticFractalCard": {
+    "placeholders": {
+      "name": {},
+      "dimension": {}
+    }
+  },
+  "semanticFractalCardStartHere": "{dimension} 碎形：{name}，位於「從這裡開始」",
+  "@semanticFractalCardStartHere": {
+    "description": "Accessible label for the copy of a catalog card in the Start here section; the same fractal also appears in its family section.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "semanticSlider": "「{label}」滑桿。目前值：{value}。最小值：{min}，最大值：{max}",
+  "@semanticSlider": {
+    "placeholders": {
+      "label": {},
+      "value": {},
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticNavExplore": "探索分頁。瀏覽碎形目錄。",
+  "semanticBackButton": "返回上一個畫面",
+  "semanticCloseButton": "關閉此對話框",
+  "semanticSearchField": "依名稱搜尋碎形",
+  "semanticExportButton": "將目前的碎形匯出為影像",
+  "semanticControlsButton": "開啟碎形參數控制項",
+  "semanticPresetsButton": "開啟已儲存的預設組合",
+  "semanticRandomizeButton": "隨機設定所有碎形參數",
+  "semanticResetViewButton": "將視圖重設至預設位置",
+  "semanticResetParamsButton": "將所有參數重設為預設值",
+  "semanticZoomLevel": "縮放比例：百分之 {percent}",
+  "@semanticZoomLevel": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "semanticLoadingShaders": "正在載入碎形著色器，請稍候",
+  "semanticExportProgress": "正在匯出影像，已完成百分之 {percent}",
+  "@semanticExportProgress": {
+    "placeholders": {
+      "percent": {}
+    }
+  },
+  "announceFractalLoaded": "已載入碎形「{name}」",
+  "@announceFractalLoaded": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announcePresetApplied": "已套用預設組合「{name}」",
+  "@announcePresetApplied": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "announceExportComplete": "匯出完成",
+  "announceViewReset": "視圖已重設為預設狀態",
+  "announceParamsRandomized": "已隨機設定參數",
+  "semanticSplashScreen": "Fractal Forge 啟動畫面",
+  "@semanticSplashScreen": {
+    "description": "Screen reader heading on first launch. Fractal Forge is the app name."
+  },
+  "splashTagline": "探索無窮的數學圖樣",
+  "semanticOnboardingProgress": "入門導覽進度，第 {step} 步，共 {total} 步",
+  "@semanticOnboardingProgress": {
+    "placeholders": {
+      "step": {},
+      "total": {}
+    }
+  },
+  "tooltipExitFullscreen": "結束全螢幕檢視",
+  "announceEnteredFullscreen": "已進入全螢幕檢視",
+  "announceExitedFullscreen": "已結束全螢幕檢視",
+  "shareViewLinkTitle": "分享視圖連結",
+  "shareViewLinkDescription": "傳送互動式視圖，讓其他人也能開啟並探索。如要分享影像，請使用「匯出影像」。",
+  "shareViewLinkCopy": "複製連結",
+  "shareViewLinkShare": "分享連結",
+  "shareViewLinkFailed": "{action}失敗：{error}",
+  "@shareViewLinkFailed": {
+    "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      },
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "shareViewLinkPreviewUnavailable": "無法預覽",
+  "shareFullLinkShow": "顯示完整連結",
+  "shareFullLinkHide": "隱藏完整連結",
+  "shareTitle": "分享碎形",
+  "shareSubtitle": "來看看我創作的 {fractalName} 碎形！",
+  "@shareSubtitle": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "tooltipShare": "分享",
+  "shareExportTitle": "分享與匯出",
+  "shareLinkAction": "複製視圖連結",
+  "actionCopy": "複製",
+  "actionShare": "分享",
+  "linkCopied": "已將連結複製到剪貼簿",
+  "shareMessage": "來看看這個 {fractalName} 碎形！{link}",
+  "@shareMessage": {
+    "placeholders": {
+      "fractalName": {},
+      "link": {}
+    }
+  },
+  "shareSubject": "{fractalName} 碎形 - Flutter Fractals",
+  "@shareSubject": {
+    "placeholders": {
+      "fractalName": {}
+    }
+  },
+  "videoExportTitle": "匯出影片",
+  "videoPresetQuickGif": "快速 GIF",
+  "videoPresetSocial": "社群媒體",
+  "videoPresetHighQuality": "高畫質",
+  "videoPresetLoop": "循環 GIF",
+  "videoTabAnimation": "動畫",
+  "videoTabQuality": "畫質",
+  "videoTabAdvanced": "進階",
+  "videoAnimationType": "動畫類型",
+  "videoDuration": "持續時間",
+  "videoFrames": "影格",
+  "videoZoomFactor": "縮放倍率",
+  "videoEasing": "緩動",
+  "videoParameterSweep": "參數掃描",
+  "videoSelectParameter": "選擇參數",
+  "videoSweepStart": "起始值",
+  "videoSweepEnd": "結束值",
+  "videoPingPong": "來回播放",
+  "@videoPingPong": {
+    "description": "Playback alternates between forward and reverse."
+  },
+  "videoPingPongHint": "反向播放動畫，回到起始值",
+  "videoFormat": "格式",
+  "videoResolution": "解析度",
+  "videoFrameRate": "影格率",
+  "videoQualityPreset": "畫質",
+  "videoLoop": "循環播放",
+  "videoLoopHint": "持續重播動畫",
+  "videoWatermark": "加入浮水印",
+  "videoWatermarkHint": "加上「Flutter Fractals」品牌標記",
+  "videoEstimatedOutput": "預估輸出",
+  "videoTotalFrames": "總影格數",
+  "videoEstimatedSize": "預估檔案大小",
+  "videoExportNow": "匯出影片",
+  "videoExporting": "正在匯出影片…",
+  "videoExportProgress": "正在算繪第 {current} 格，共 {total} 格",
+  "@videoExportProgress": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "videoExportComplete": "影片已成功匯出",
+  "videoExportFailed": "影片匯出失敗：{error}",
+  "@videoExportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "tooltipExportVideo": "匯出影片",
+  "tooltipOpenHistory": "歷史紀錄",
+  "autoPilotAlignmentLabel": "自動導航已暫停。請將縮放目標對準中央十字線。",
+  "@autoPilotAlignmentLabel": {
+    "description": "Live semantics announcement while auto-pilot yields to manual zoom alignment"
+  },
+  "autoExploreTitle": "自動探索",
+  "autoExploreSubtitle": "自動尋找有趣的區域",
+  "autoExplorePausedUserCorrection": "調整視圖時，自動導航會暫停。",
+  "autoExploreZoomOnlyDescription": "自動探索會在 2D 碎形中平移到細節豐富之處。在 3D 中則只會縮放。",
+  "autoExploreMiniCopyTitle": "深入迷你副本",
+  "autoExploreMiniCopyUnavailable": "無法規劃深入迷你副本的路徑。請縮小後重試，或關閉「深入迷你副本」。",
+  "autoExploreContinueTitle": "繼續探索下一個碎形",
+  "autoExploreContinueSubtitle": "每次深入探索後，隨機挑選一個碎形繼續探索。",
+  "autoExploreTourLength": "導覽長度",
+  "autoExploreEndlessTour": "無限",
+  "autoExploreTourFinished": "導覽結束",
+  "autoExploreContinueTour": "繼續",
+  "actionResume": "繼續",
+  "tooltipStartExplore": "開始自動探索",
+  "tooltipPauseExplore": "暫停自動探索",
+  "statusIdle": "準備好探索了",
+  "statusPaused": "已暫停",
+  "statusExploring": "探索中…",
+  "speedLabel": "速度",
+  "speedSlow": "慢",
+  "speedFast": "快",
+  "actionPlay": "播放",
+  "actionPause": "暫停",
+  "actionStop": "停止",
+  "historyTitle": "歷史紀錄",
+  "historyPosition": "第 {current} 筆，共 {total} 筆",
+  "@historyPosition": {
+    "placeholders": {
+      "current": {},
+      "total": {}
+    }
+  },
+  "historyGoBack": "返回",
+  "historyGoForward": "前進",
+  "historyTabHistory": "歷史紀錄",
+  "historyTabFavorites": "我的最愛",
+  "historyEmptyTitle": "尚無歷史紀錄",
+  "historyEmptySubtitle": "開始探索碎形，就能在這裡查看歷史紀錄",
+  "favoritesEmptyTitle": "「我的最愛」還是空的",
+  "favoritesEmptySubtitle": "儲存喜愛的視圖，方便快速開啟",
+  "saveFavoriteTitle": "儲存到我的最愛",
+  "favoritePlaceholder": "輸入此視圖的名稱",
+  "buttonCancel": "取消",
+  "buttonSave": "儲存",
+  "renameFavoriteTitle": "重新命名我的最愛項目",
+  "deleteFavoriteTitle": "刪除我的最愛項目",
+  "deleteFavoriteMessage": "要刪除「{name}」嗎？此動作無法復原。",
+  "@deleteFavoriteMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "buttonDelete": "刪除",
+  "alreadyFavorite": "已儲存過",
+  "saveAsFavorite": "存入我的最愛",
+  "disable3dMessage": "此裝置已停用 3D 碎形。\n（載入 Mandelbulb 著色器時會停滯。）",
+  "deepZoomCpuFallback": "深度縮放，輕點可改用 CPU 精密運算",
+  "rendererAuto": "偏好的算繪器：自動",
+  "rendererCpu": "偏好的算繪器：僅限 CPU",
+  "rendererGpu": "偏好的算繪器：僅限 GPU（偵錯）",
+  "tooltipGpuDebug": "GPU 偵錯報告",
+  "tooltipRandomFractal": "隨機碎形",
+  "deletePresetTitle": "刪除預設組合",
+  "deletePresetMessage": "要刪除「{name}」嗎？此動作無法復原。",
+  "@deletePresetMessage": {
+    "placeholders": {
+      "name": {}
+    }
+  },
+  "presetDeleted": "已刪除預設組合",
+  "presetDeleteFailed": "無法刪除預設組合",
+  "renamePresetTitle": "重新命名預設組合",
+  "renamePresetHint": "預設組合新名稱",
+  "presetRenamed": "已重新命名預設組合",
+  "presetRenameFailed": "無法重新命名預設組合",
+  "tooltipDeletePreset": "刪除預設組合",
+  "tooltipRenamePreset": "重新命名預設組合",
+  "quickActionSaveLocation": "儲存位置",
+  "quickActionOpenPresets": "開啟預設組合",
+  "quickActionRandomFractal": "隨機碎形",
+  "quickActionBackInHistory": "回到上一筆視圖紀錄",
+  "quickActionForwardInHistory": "前往下一筆視圖紀錄",
+  "quickActionRendererMode": "算繪器模式",
+  "quickActionViewLogs": "查看記錄檔",
+  "quickActionGpuDebugReport": "GPU 偵錯報告",
+  "debugReportOpenShaderLab": "開啟著色器實驗室",
+  "debugReportCopyJson": "複製 JSON",
+  "rendererBackendTitle": "算繪後端",
+  "rendererBackendSubtitle": "選擇算繪碎形的方式。建議使用「自動」。",
+  "rendererBackendAuto": "自動",
+  "rendererBackendAutoSubtitle": "GPU 正常時使用 GPU，必要時改用 CPU。",
+  "rendererBackendCpuOnly": "僅限 CPU（穩定）",
+  "rendererBackendCpuOnlySubtitle": "一律使用穩定的 CPU 算繪器。",
+  "rendererBackendGpuOnly": "僅限 GPU（偵錯）",
+  "rendererBackendGpuOnlySubtitle": "一律嘗試使用 GPU 算繪。部分裝置可能出現黑畫面或異常影像。",
+  "cpuFallbackTryGpu": "試用 GPU",
+  "cpuFallbackReport": "回報",
+  "cpuFallbackBannerMessage": "已改用 CPU 算繪（GPU 輸出看起來一片漆黑）。",
+  "looperTitle": "相機循環播放",
+  "looperKeyframeLoop": "A/B 循環",
+  "looperSeamlessZoom": "無縫縮放",
+  "looperSuggestMiniCopy": "將迷你副本設為 B",
+  "looperMiniCopyUnavailable": "找不到更深處的迷你副本。請手動設定 B，或將 A 的視野放寬後重試。",
+  "looperSeamlessDeeperB": "請再放大一些，然後重新設定 B。",
+  "looperSeamlessUnsupported": "無縫縮放需要以著色器算繪的 2D 視圖。此視圖請使用 A/B 循環。",
+  "looperCrossfade": "接縫交叉淡化",
+  "looperCloseMatch": "高度相符",
+  "looperPartialMatch": "部分相符",
+  "looperPoorMatch": "相似度低",
+  "looperSimilaritySemantics": "{match}。平均灰階差為 {difference}，最大值為 255。",
+  "@looperSimilaritySemantics": {
+    "placeholders": {
+      "match": {
+        "type": "String"
+      },
+      "difference": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "looperSimilarityPending": "正在比對…",
+  "looperSimilarityUnavailable": "無法估算相似度。",
+  "looperGifSummary": "GIF · {duration} · 無限循環",
+  "@looperGifSummary": {
+    "placeholders": {
+      "duration": {
+        "type": "String"
+      }
+    }
+  },
+  "looperSeamlessCpuPrecision": "此縮放倍率需要 CPU 算繪器。請選擇放大倍率較低的關鍵影格，或使用 A/B 循環。",
+  "looperCrossfadeValue": "{percent}%",
+  "@looperCrossfadeValue": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    },
+    "description": "Invariant: The numeric crossfade percentage uses the same percent symbol."
+  },
+  "looperSubtitle": "儲存相機與參數的關鍵影格，再預覽或匯出循環 GIF。最長 15 秒。",
+  "looperSetStartHint": "移至起始視圖，再設定 A。",
+  "looperSetEndHint": "移至下一個視圖，再設定 B。",
+  "looperIdenticalKeyframes": "所有關鍵影格都相同。請移動視圖或變更參數，再重新設定 B。",
+  "looperReadyStatus": "{count, plural, other{已備妥 {count} 個關鍵影格}}。可以預覽或匯出循環動畫。",
+  "@looperReadyStatus": {
+    "placeholders": {
+      "count": {
+        "description": "Number of keyframes in the loop, not output video frames.",
+        "example": "3",
+        "type": "int"
+      }
+    }
+  },
+  "looperSetA": "設定 A",
+  "looperSetB": "設定 B",
+  "looperRandomizePoint": "隨機設定 {label}",
+  "@looperRandomizePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointRandomized": "已隨機設定相機位置 {label}。預覽已停止。",
+  "@looperPointRandomized": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperPointUnchanged": "相機位置 {label} 未變更：無法使用、位置無效或已達界限。",
+  "@looperPointUnchanged": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddRandomPoint": "新增隨機位置",
+  "looperRandomUnavailableTrajectory": "啟用軌跡設定時，無法隨機選取相機位置。",
+  "looperUpdatePoint": "更新 {label}",
+  "@looperUpdatePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperAddPoint": "新增 {label}",
+  "@looperAddPoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperRemovePoint": "移除關鍵影格 {label}",
+  "@looperRemovePoint": {
+    "placeholders": {
+      "label": {}
+    }
+  },
+  "looperDuration": "持續時間",
+  "looperDurationValue": "{seconds} 秒／最長 15 秒",
+  "@looperDurationValue": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperSeconds": "{seconds} 秒",
+  "@looperSeconds": {
+    "placeholders": {
+      "seconds": {}
+    }
+  },
+  "looperPreview": "預覽",
+  "looperStop": "停止",
+  "looperExportGif": "匯出 GIF",
+  "looperShareLoopTooLarge": "循環動畫太大，無法放入連結。",
+  "looperExportSuccess": "已匯出循環 GIF",
+  "looperExportFailed": "循環 GIF 匯出失敗：{error}",
+  "@looperExportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "looperExportSavedShareFailed": "已儲存循環 GIF，但未能開啟分享功能。請手動分享已儲存的檔案。",
+  "shaderErrorTryAgain": "再試一次",
+  "shaderErrorGoBack": "返回",
+  "logViewerTitle": "記錄檔（{filtered}/{total}）",
+  "@logViewerTitle": {
+    "placeholders": {
+      "filtered": {},
+      "total": {}
+    }
+  },
+  "logExportTitle": "匯出記錄檔（{count, plural, other{{count} 筆}}）",
+  "@logExportTitle": {
+    "placeholders": {
+      "count": {
+        "description": "Number of diagnostic entries to export.",
+        "example": "0",
+        "type": "int"
+      }
+    }
+  },
+  "logCopyText": "複製文字",
+  "logShareText": "分享文字",
+  "logShareJson": "分享 JSON",
+  "logCopied": "已將記錄複製到剪貼簿",
+  "logShareFailed": "分享失敗：{error}",
+  "@logShareFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "logFilterTooltip": "篩選層級",
+  "logFilterAll": "全部",
+  "logFilterDebug": "偵錯以上",
+  "logFilterInfo": "資訊以上",
+  "logFilterWarn": "警告以上",
+  "logFilterError": "錯誤",
+  "@logFilterError": {
+    "description": "Minimum diagnostic severity, not an error notification."
+  },
+  "logNoEntries": "沒有記錄",
+  "logTooltipExport": "匯出",
+  "logTooltipClear": "清除",
+  "exportSimpleModeHint": "簡易模式：選擇快速預設組合，再輕點「儲存影像」或「儲存並分享」。",
+  "exportCustomizeModeHint": "已啟用自訂模式，顯示所有匯出控制項。",
+  "exportButtonSimple": "簡易",
+  "@exportButtonSimple": {
+    "description": "The basic export mode, in contrast to advanced options."
+  },
+  "exportButtonCustomize": "自訂",
+  "exportFormatPng": "PNG",
+  "@exportFormatPng": {
+    "description": "Invariant: PNG is a standard image format identifier. Image file format. Keep the format name unchanged."
+  },
+  "exportFormatJpg": "JPG",
+  "@exportFormatJpg": {
+    "description": "Invariant: JPG is a standard image format identifier. Image file format. Keep the format name unchanged."
+  },
+  "exportFormatWebp": "WebP",
+  "@exportFormatWebp": {
+    "description": "Invariant: WebP is a standard image format identifier. Image file format. Keep the format name unchanged."
+  },
+  "homeLinkBusy": "請完成目前的操作，再重新開啟連結。",
+  "homeLinkRenderUnconfirmed": "上一個檢視器尚未完成算繪，因此未開啟連結。",
+  "homeOpenLinkAnyway": "仍要開啟連結",
+  "homeUnknownFractalType": "未知的碎形類型：{type}",
+  "@homeUnknownFractalType": {
+    "placeholders": {
+      "type": {}
+    }
+  },
+  "homeFractalCountBadge": "1106 個碎形",
+  "catalogAllFractals": "所有碎形",
+  "catalogCategoriesScrollForward": "更多類別",
+  "catalogCategoriesScrollBack": "之前的類別",
+  "catalogFilterAll": "全部",
+  "catalogFilterSortOrder": "排序方式",
+  "catalogSortByCategory": "依類別",
+  "catalogSortAlphabetical": "依字母順序 A-Z",
+  "catalogSortAlphabeticalShort": "A-Z",
+  "@catalogSortAlphabeticalShort": {
+    "description": "Invariant: A-Z shows the literal Latin sort range. Compact indicator for ascending alphabetical order."
+  },
+  "catalogSwitchToList": "切換至清單檢視",
+  "catalogSwitchToMiniatures": "切換至縮圖檢視",
+  "catalogSwitchToGrid": "切換至格狀檢視",
+  "catalogListView": "清單檢視",
+  "catalogGridView": "格狀檢視",
+  "catalogFeatured": "精選",
+  "catalogFilterCategories": "類別",
+  "catalogResults": "結果",
+  "catalogCategories": "類別",
+  "actionClearFilters": "清除篩選條件",
+  "historyCurrentLocation": "目前位置",
+  "historySaveAsFavorite": "存入我的最愛",
+  "historyUnnamed": "未命名",
+  "historyRename": "重新命名",
+  "historyDelete": "刪除",
+  "navBack": "返回",
+  "navDockZoomOutTooltip": "縮小",
+  "navDockZoomInTooltip": "放大",
+  "viewerSecondaryActionHint": "長按或按 Shift+Enter 可開啟次要操作。",
+  "viewerSecondaryActionTouchHint": "長按可開啟次要操作。",
+  "viewerRandomizeShape": "隨機設定形狀",
+  "viewerRandomizeColors": "隨機設定顏色",
+  "viewerRandomizeHint": "輕點可隨機設定，長按可編輯。",
+  "viewerDismissRandomHint": "關閉提示",
+  "tooltipFullscreen": "全螢幕檢視",
+  "semanticSliderAdjust": "可在 {min} 到 {max} 之間調整",
+  "@semanticSliderAdjust": {
+    "placeholders": {
+      "min": {},
+      "max": {}
+    }
+  },
+  "semanticSectionHeader": "「{name}」區段，{count, plural, =1{1 個碎形} other{{count} 個碎形}}",
+  "@semanticSectionHeader": {
+    "placeholders": {
+      "name": {},
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticCatalogFilterChip": "「{label}」篩選條件，{count, plural, other{{count} 個碎形}}",
+  "@semanticCatalogFilterChip": {
+    "description": "Accessible label for a catalog filter chip; selection is exposed separately.",
+    "placeholders": {
+      "label": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "semanticControlsSectionHeader": "「{title}」控制區",
+  "tooltipReportFractal": "回報碎形問題",
+  "randomOptionsTitle": "隨機選項",
+  "randomOptionsSubtitle": "隨機變換碎形、參數或顏色，並選擇適用類別。",
+  "randomCategoriesTitle": "隨機選取的類別",
+  "randomCategoriesSubtitle": "選擇可供隨機抽選的碎形類別。",
+  "randomCategoriesAll": "所有類別",
+  "randomCategoriesRequired": "請至少保留一個已選類別。",
+  "randomOptionsCatalogDescription": "切換至目錄中的另一個項目。",
+  "randomOptionsParamsDescription": "保留目前的碎形，隨機設定控制項。",
+  "randomOptionsColors": "隨機顏色",
+  "randomOptionsColorsDescription": "保留目前的碎形，另選一個色盤。",
+  "exportOptionsSubtitleWithWallpaper": "儲存、分享目前算繪的影像，或調整大小以配合裝置。",
+  "exportOptionsSubtitle": "儲存或分享目前算繪的影像。",
+  "exportOptionsExportDescription": "選擇解析度與透明背景選項。",
+  "exportOptionsLinkDescription": "複製可重現此視圖的連結。",
+  "exportOptionsImageDescription": "算繪影像並傳送至已安裝的應用程式。",
+  "exportOptionsWallpaperDescription": "將此視圖設為主畫面或鎖定畫面的桌布。",
+  "kaleidoscopeOptionsTitle": "萬花筒分區",
+  "kaleidoscopeOptionsSubtitle": "選擇此視圖的對稱階數與鏡射方式。",
+  "kaleidoscopeWedgeCount": "扇區數",
+  "kaleidoscopeMirrorWedges": "鏡射扇區",
+  "kaleidoscopeMirrorWedgesDescription": "逐一鏡射各扇區，讓徑向對稱更鮮明。",
+  "hudPalette": "色盤",
+  "hudKaleidoscope": "萬花筒",
+  "hudRotation": "旋轉",
+  "hudResetViewLabel": "重設視圖",
+  "hudResetParamsLabel": "重設參數",
+  "hudRandomizeTooltip": "隨機設定參數",
+  "hudSemanticKaleidoscopeSectors": "萬花筒扇區數",
+  "hudSemanticKaleidoscopeRotation": "萬花筒旋轉角度",
+  "palettePickerSubtitle": "為這次算繪選擇色盤。",
+  "settingsAccessibilitySubtitle": "高對比、減少動態效果、加大觸控區域",
+  "settingsControlsSubtitle": "調整觸控手勢與檢視器工具",
+  "controlsDragSensitivity": "拖曳靈敏度",
+  "controlsDragSensitivityValue": "{factor}×",
+  "@controlsDragSensitivityValue": {
+    "placeholders": {
+      "factor": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 1
+        }
+      }
+    },
+    "description": "Invariant: The sensitivity multiplier uses the same mathematical notation."
+  },
+  "controlsDoubleTapZoom": "點兩下縮放",
+  "controlsViewerToolbar": "檢視器工具列",
+  "controlsMoveToolUp": "將「{tool}」上移",
+  "@controlsMoveToolUp": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "controlsMoveToolDown": "將「{tool}」下移",
+  "@controlsMoveToolDown": {
+    "placeholders": {
+      "tool": {
+        "type": "String"
+      }
+    }
+  },
+  "settingsPaletteSubtitle": "自訂色盤",
+  "settingsFormulaLab": "公式實驗室",
+  "settingsFormulaLabSubtitle": "撰寫及預覽自訂 FRM 公式",
+  "settingsDebugMode": "偵錯模式",
+  "settingsDebugModeSubtitle": "在檢視器中顯示「回報碎形問題」按鈕",
+  "ambientSound": "環境音",
+  "ambientSoundVolume": "環境音音量",
+  "ambientSoundVolumePercent": "環境音音量：{percent}%",
+  "@ambientSoundVolumePercent": {
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "ambientSoundUnavailable": "無法播放環境音。請重新開啟以重試。",
+  "settingsExplorationReminder": "探索時間提醒",
+  "settingsExplorationReminderInterval": "提醒間隔",
+  "settingsExplorationReminderMinutes": "{minutes, plural, other{{minutes} 分鐘}}",
+  "@settingsExplorationReminderMinutes": {
+    "placeholders": {
+      "minutes": {
+        "description": "Reminder interval in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "viewerExplorationReminder": "你已探索了 {minutes, plural, other{{minutes} 分鐘}}。",
+  "@viewerExplorationReminder": {
+    "placeholders": {
+      "minutes": {
+        "description": "Elapsed exploration time in minutes.",
+        "example": "45",
+        "type": "int"
+      }
+    }
+  },
+  "settingsAbout": "關於",
+  "settingsVersion": "版本 {version}",
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {}
+    }
+  },
+  "settingsThemeDark": "深色",
+  "settingsThemeDarkDescription": "深灰色背景的宇宙紫主題",
+  "settingsThemeOled": "OLED 純黑",
+  "settingsThemeOledDescription": "適合 OLED 螢幕的純黑背景",
+  "settingsThemeHighContrast": "高對比",
+  "settingsThemeHighContrastDescription": "將對比度調至最高，方便辨識",
+  "exportResolutionScreen": "螢幕",
+  "exportResolutionHd": "HD (1280×720)",
+  "@exportResolutionHd": {
+    "description": "Invariant: HD is the standard preset name followed by its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionFullHd": "Full HD (1920×1080)",
+  "@exportResolutionFullHd": {
+    "description": "Invariant: Full HD is the standard preset name followed by its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionQuadHd": "2K (2560×1440)",
+  "@exportResolutionQuadHd": {
+    "description": "Invariant: 2K is the standard preset name followed by its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolution4k": "4K (3840×2160)",
+  "@exportResolution4k": {
+    "description": "Invariant: 4K is the standard preset name followed by its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionInstagram": "Instagram (1080×1080)",
+  "@exportResolutionInstagram": {
+    "description": "Invariant: Instagram is the standard preset name followed by its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionInstagramStory": "Instagram 限時動態（1080×1920）",
+  "@exportResolutionInstagramStory": {
+    "description": "Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionTwitter": "Twitter (2400×1350)",
+  "@exportResolutionTwitter": {
+    "description": "Invariant: Twitter is the standard preset name followed by its pixel dimensions. Export size in pixels, width × height. Preserve brand names and dimensions."
+  },
+  "exportResolutionCustom": "自訂",
+  "settingsColorTheme": "色彩主題",
+  "settingsColorThemeSubtitle": "選擇對比度與介面風格。",
+  "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1106 個碎形。",
+  "settingsSourceCode": "原始碼",
+  "settingsSourceCodeSubtitle": "在 GitHub 上查看 Fractal Forge ↗",
+  "settingsSourceCodeOpenFailed": "無法開啟原始碼。",
+  "settingsLicencesAndCredits": "授權條款與致謝",
+  "settingsLicencesLoadFailed": "無法載入授權條款與致謝，請重試。",
+  "frmFormulaFieldLabel": "FRM 公式",
+  "frmRender": "算繪",
+  "frmTapRenderToPreview": "輕點「算繪」即可預覽",
+  "frmSyntaxHelp": "支援 + - * / ^、函數（sqr、conj、exp、sin 等）及 (re, im) 形式的常值，可使用變數 pixel / z / c。預設逃逸條件為 |z|² > 4；如要自訂條件，可另起一行輸入 cabs2(z) <= 4 等判斷式。",
+  "debugReportTitle": "GPU 偵錯報告",
+  "debugReportSavedReport": "報告已儲存至：{path}",
+  "@debugReportSavedReport": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportSavedScreenshot": "螢幕截圖已儲存至：{path}",
+  "@debugReportSavedScreenshot": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "debugReportCopiedJson": "已將 GPU 偵錯 JSON 複製到剪貼簿。請貼到 Telegram。",
+  "fractalReportSaved": "報告已儲存至：{path}",
+  "@fractalReportSaved": {
+    "placeholders": {
+      "path": {}
+    }
+  },
+  "fractalReportFailed": "回報失敗：{error}",
+  "@fractalReportFailed": {
+    "description": "The error is a localized reason or recovery instruction, never an exception.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "reportDialogTitle": "回報算繪問題",
+  "reportDialogSymptoms": "選取所有觀察到的問題",
+  "reportDialogSymptomsHint": "這會儲存目前的視圖、參數和標籤。",
+  "reportDialogNotes": "備註",
+  "reportDialogNotesHint": "提供修正時可參考的細節（選填）",
+  "reportDialogCopyHint": "選取標籤並加入備註，再將報告複製給 AI 程式設計代理。系統不會自動傳送任何內容。",
+  "reportDialogPreview": "報告預覽",
+  "reportDialogCopiedText": "已複製報告",
+  "reportDialogAiInstructions": "請依據下方所選的標籤和備註，調查並修正或改善 Flutter Fractal Forge 中的這個碎形。請使用重現連結及擷取的參數與視圖來重現問題。算繪器狀態表示所選的後端，並非實測效能。請找出原因，針對問題修改，再以相關測試及算繪檢查驗證結果。",
+  "reportDialogSave": "儲存報告",
+  "reportDialogCopyJsonTitle": "複製報告 JSON",
+  "reportDialogCopiedJson": "已複製報告 JSON",
+  "reportTagLowPerformance": "效能不佳",
+  "reportTagWeakDeepZoom": "深度縮放效果不佳",
+  "reportTagLowDetail": "細節不足",
+  "reportTagNoImage": "沒有影像",
+  "reportTagBadInitialView": "初始視圖不佳",
+  "reportTagBadDefaultParams": "預設參數不佳",
+  "reportTagNeedsMoreControlParams": "需要更多控制參數",
+  "reportTagRandomizeBreaks": "隨機設定後出錯",
+  "reportTagRemoveCandidate": "建議移除",
+  "reportTagBadThumbnail": "縮圖不佳",
+  "reportTagWrongFractal": "碎形錯誤",
+  "reportTagMissingShader": "缺少著色器",
+  "reportTagOther": "其他",
+  "moduleZetaCriticalStrip": "Riemann Zeta 臨界帶",
+  "zetaContours": "色彩等高線",
+  "zetaPhaseOnly": "僅顯示相位",
+  "zetaPhaseAndModulus": "相位與模長色帶",
+  "zetaGpuOnly": "這張 Zeta 函數圖需要專用著色器。請切換至 GPU 算繪器檢視，沒有可用的 CPU 替代方案。",
+  "zetaGuides": "臨界帶與視窗輔助線",
+  "moduleRecamanArcs": "Recamán 數列",
+  "moduleSacksSpiral": "Sacks 螺旋",
+  "sacksMarks": "標記",
+  "sacksPrimes": "質數",
+  "sacksPrimesAndSquares": "質數與平方數",
+  "moduleUlamSpiral": "Ulam 螺旋",
+  "ulamStartValue": "中心值",
+  "ulamPattern": "圖樣",
+  "ulamPrimes": "質數",
+  "ulamRandom": "依質數密度隨機分布",
+  "recamanTerms": "項數",
+  "recamanLineWidth": "線寬（px）",
+  "recamanLayout": "圓弧配置",
+  "recamanAlternating": "上下交替",
+  "recamanAllAbove": "全在上方",
+  "modulePerronTree": "Besicovitch — Perron 樹（有限）",
+  "perronDepth": "建構深度",
+  "perronOverlap": "核心縮放比例",
+  "perronAngle": "旋轉角度（度）",
+  "perronGlow": "輝光強度",
+  "perronStyle": "算繪風格",
+  "perronGeometric": "幾何",
+  "perronLuminous": "發光",
+  "perronHue": "色相",
+  "perronGpuOnly": "這棵有限的 Perron 樹需要以著色器繪製。不支援 CPU 算繪，也不會顯示替代影像。",
+  "recursiveSineSphereName": "遞迴正弦扭曲球體",
+  "recursiveSineSphereDepth": "扭曲深度",
+  "recursiveSineSphereStrength": "扭曲強度",
+  "recursiveSineSphereRadius": "球半徑",
+  "recursiveSineSpherePhase": "相位（弧度）",
+  "recursiveSineSphereRaySteps": "射線步數上限",
+  "recursiveSineSphereAnimate": "播放相位動畫",
+  "viewerFormulaDetails": "公式詳情",
+  "viewerShowFormulaAndLimits": "{name}。顯示公式與限制。",
+  "@viewerShowFormulaAndLimits": {
+    "description": "Accessible label for the viewer title button that opens the formula and limits sheet.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerUndo": "復原",
+  "viewerRedo": "重做",
+  "viewerPlayCompact": "播放",
+  "viewerEditCompact": "編輯",
+  "viewerEditHint": "輕點「編輯」可隨機變換，長按可開啟控制項。",
+  "viewerEditHintValue": "{label}：{value}",
+  "viewerEditHintOn": "開",
+  "viewerEditHintOff": "關",
+  "viewerColorCompact": "顏色",
+  "@viewerColorCompact": {
+    "description": "Short toolbar label for the color tool."
+  },
+  "viewerMixCompact": "混合",
+  "viewerSaveCompact": "儲存",
+  "viewerEditTools": "編輯碎形",
+  "viewerChooseColors": "選擇顏色。長按可隨機設定",
+  "viewerToolsCompact": "工具",
+  "viewerMoreTools": "工具",
+  "viewerToolOptions": "選項",
+  "viewerCopyLinkAction": "複製連結",
+  "viewerActionSectionSaveShare": "儲存並分享",
+  "viewerActionSectionExploreAnimate": "探索與動畫",
+  "viewerActionSectionVisualEffects": "視覺特效",
+  "viewerActionSectionViewReport": "檢視與回報",
+  "viewerActionSettingsPalette": "色盤設定",
+  "viewerActionSettingsExplore": "探索設定",
+  "viewerActionSettingsKaleidoscope": "萬花筒設定",
+  "viewerActionSettingsFourier": "Fourier 設定",
+  "viewerActionSettingsText": "編輯疊加文字",
+  "viewerActionSettingsCyclePalette": "下一個色盤",
+  "viewerActionSettingsExploreCompact": "探索設定",
+  "viewerActionSettingsPaletteCompact": "編輯色盤",
+  "viewerActionSettingsCyclePaletteCompact": "下一個色盤",
+  "viewerActionSettingsFourierCompact": "Fourier 設定",
+  "viewerActionSettingsTextCompact": "編輯文字",
+  "viewerActionSettingsTextCompactTitle": "文字",
+  "viewerActionSettingsReportCompact": "回報",
+  "viewerActionSettingsRandomCompact": "隨機選項",
+  "viewerActionSettingsFourierCompactTitle": "Fourier",
+  "@viewerActionSettingsFourierCompactTitle": {
+    "description": "Invariant: Fourier is the surname identifying the transform. Fourier is a surname; compact heading for spectrum options."
+  },
+  "paletteRainbow": "彩虹",
+  "paletteReliefName": "{base}浮雕 {number}",
+  "@paletteReliefName": {
+    "placeholders": {
+      "base": {
+        "type": "String"
+      },
+      "number": {
+        "type": "int"
+      }
+    }
+  },
+  "paletteHueRed": "紅色",
+  "paletteHueOrange": "橙色",
+  "paletteHueYellow": "黃色",
+  "paletteHueLime": "萊姆綠",
+  "paletteHueGreen": "綠色",
+  "paletteHueTeal": "藍綠色",
+  "paletteHueCyan": "青色",
+  "paletteHueBlue": "藍色",
+  "paletteHueViolet": "紫羅蘭色",
+  "paletteHueMagenta": "洋紅色",
+  "@paletteHueMagenta": {
+    "description": "Name of a hue in the color palette."
+  },
+  "paletteHuePink": "粉紅色",
+  "paletteCyclic": "循環",
+  "paletteNonCyclic": "非循環",
+  "palettePreviewUnavailable": "無法預覽色盤",
+  "mathMilnorLimits": "靈感創作，並非奇異球面。在 N 步內未逃逸不代表已證明有界。僅檢查 0 的軌道，並非完整的連通軌跡。",
+  "@mathMilnorLimits": {
+    "description": "Limits of a finite orbit test. Preserve the distinction between failure to escape and proof of boundedness."
+  },
+  "mathTriangleUnion": "平移後的三角形聯集",
+  "mathPerronLimits": "有限近似，並非面積為零的集合，也未呈現針的連續運動。",
+  "@mathPerronLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathImplicitSurface": "3D 隱式曲面",
+  "mathLevelSetIntersection": "保守估計等值集交點",
+  "mathSineSphereLimits": "有限次正弦扭曲的球體，並非帶正負號的距離函數（SDF），也不是無限碎形。",
+  "@mathSineSphereLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathDomainWarping": "靈感來自 Íñigo Quílez 的定義域扭曲法",
+  "@mathDomainWarping": {
+    "description": "Keep the name and attribution to Íñigo Quílez."
+  },
+  "mathNumberWalls": "數牆",
+  "mathFiniteField": "有限體",
+  "mathDiscreteField": "離散場",
+  "mathToeplitzDeterminants": "精確的 Toeplitz 行列式",
+  "mathWallSimilarity": "自相似性取決於數列與模數",
+  "mathWallVariants": "同一數牆的不同數列變體",
+  "mathComplexDynamics": "複動力系統",
+  "@mathComplexDynamics": {
+    "description": "Iteration of functions of a complex variable."
+  },
+  "mathRootFinding": "求根",
+  "@mathRootFinding": {
+    "description": "Mathematical methods for finding zeros of functions."
+  },
+  "mathGeometricConstructions": "迭代函數系統（IFS）與幾何構造",
+  "@mathGeometricConstructions": {
+    "description": "IFS stands for iterated function systems."
+  },
+  "mathMapsAndFlows": "映射、流與吸引子",
+  "@mathMapsAndFlows": {
+    "description": "Catalog filter and section title for a family of fractals. Maps are mathematical transformations, not geographic maps."
+  },
+  "mathTilings": "鋪磚、替換與 L 系統",
+  "@mathTilings": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathAutomata": "細胞自動機與生長",
+  "@mathAutomata": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathScientificFields": "場、頻譜與科學視覺化",
+  "@mathScientificFields": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathArtisticSystems": "程序生成與藝術系統",
+  "@mathArtisticSystems": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathUnclassified": "未分類",
+  "@mathUnclassified": {
+    "description": "Catalog filter and section title for a family of fractals."
+  },
+  "mathReviewedRecurrence": "已核對原始碼的遞迴式",
+  "mathNamedConfiguration": "具名設定",
+  "mathUnverifiedIdentity": "數學定義尚未驗證",
+  "mathFormulaNotReviewed": "公式尚未審查",
+  "mathInspiredTiling": "以鋪磚為靈感的視覺化",
+  "mathInspiredPacking": "以堆積為靈感的構造",
+  "mathParameters": "參數設定",
+  "mathExponentFamily": "指數族成員",
+  "mathColoringVariant": "著色變體",
+  "mathMeasurementVariant": "著色／量測變體",
+  "mathRelatedMethod": "相關方法",
+  "mathDifferentRecurrence": "不同的遞迴式",
+  "mathParameterPlane": "參數平面",
+  "mathDynamicalPlane": "動力平面",
+  "mathRootBasins": "根的吸引域",
+  "mathEscapeView": "逃逸／有界性視圖",
+  "mathSlice2d": "2D 切片",
+  "mathVolume3d": "3D 體積",
+  "mathComplex": "複數",
+  "mathReal": "實數",
+  "@mathReal": {
+    "description": "The field of real numbers."
+  },
+  "mathQuaternion": "四元數",
+  "mathBicomplex": "雙複數",
+  "mathUnverified": "尚未驗證",
+  "mathDiscrete": "離散",
+  "mathView2d": "2D 視圖",
+  "mathView3d": "3D 視圖",
+  "mathReviewedConfiguration": "已核對原始碼中的遞迴式；採用具名初始設定",
+  "@mathReviewedConfiguration": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumericalRegularization": "已核對原始碼中的遞迴式；可能採用數值正則化",
+  "@mathNumericalRegularization": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathConvergenceCaution": "已核對原始碼中的更新規則；顏色不能證明收斂",
+  "@mathConvergenceCaution": {
+    "description": "Source inspection verifies the update rule only. A pixel color cannot establish mathematical convergence."
+  },
+  "mathUnboundUpdate": "實際更新規則尚未驗證：鬆弛參數的 uniform 未綁定值",
+  "@mathUnboundUpdate": {
+    "description": "The shader input for relaxation has no bound value. The effective update cannot be verified."
+  },
+  "mathTilingLimits": "靈感來自鋪磚；尚未驗證是否為精確的替換鋪磚",
+  "@mathTilingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPackingLimits": "靈感來自堆積；尚未驗證是否符合標準相切條件",
+  "@mathPackingLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathInspiredRule": "以規則為靈感的程序化視覺呈現",
+  "@mathInspiredRule": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathRuleView": "程序規則視圖",
+  "mathRuleVisualization": "程序規則視覺化",
+  "mathNearestRoot": "依最近的根為吸引域著色",
+  "mathInitialConditions": "顯示各初始條件下的逃逸／有界性，而非軌道密度",
+  "mathTimeSlice": "4D 狀態隨時間變化的 2D 切片",
+  "mathEscapeTime": "逃逸時間",
+  "mathOrbitTrap": "軌道陷阱著色",
+  "mathHouseholder": "Householder 修正",
+  "mathNoRelationship": "尚無已驗證的關聯",
+  "mathJuliaParameters": "二次 Julia 的參數設定",
+  "mathExponentLimits": "指數族成員，不一定是多項式",
+  "@mathExponentLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathPhoenixMemory": "遞迴式不同：含記憶項，並非 Julia 著色變體",
+  "mathMandelbrotColoring": "二次 Mandelbrot 的著色／量測變體",
+  "mathConjugatePower": "遞迴式不同：先取共軛再取冪",
+  "mathAbsolutePower": "遞迴式不同：先對各分量取絕對值再取冪",
+  "mathProceduralRule": "規則設定；以程序生成圖像，並非已驗證的細胞自動機演化",
+  "mathRootMethods": "相關的求根方法，並非同一方法的別名",
+  "mathAperiodicTilings": "相關的非週期鋪磚，並非同一鋪磚的別名",
+  "mathInversiveConstructions": "相關的反演構造，維度不同；尚未驗證切片／投影",
+  "mathAlgebraDimension": "底層代數的維度與算繪維度不同",
+  "mathDifferentAlgebra": "不同代數中的相關方法，並非複數版本的別名",
+  "mathUnverifiedFormula": "公式尚未驗證：此算繪器尚未經過數學審查",
+  "mathPerformance": "視聽表演碎形",
+  "@mathPerformance": {
+    "description": "Catalog family for interactive audiovisual performance, not computational speed."
+  },
+  "mathProjectionXZ": "將有限 3D 軌道投影至 x-z 平面",
+  "mathProjectionOblique": "將有限 3D 軌道投影至具有標準正交基底的斜平面",
+  "mathFixedStep": "固定步長 RK4 軌跡",
+  "mathTrajectoryLimits": "有限數值近似（儲存種子、步長、捨棄的起始步數及樣本數）；舊版視圖保留原先的初始條件圖",
+  "@mathTrajectoryLimits": {
+    "description": "This is a finite numerical approximation. Previously saved portraits represent initial conditions."
+  },
+  "mathNumberTheory": "數論",
+  "@mathNumberTheory": {
+    "description": "Catalog filter and section title for a family of fractals. The mathematical study of integers."
+  },
+  "mathDomainColoring": "定義域著色",
+  "mathBorwein": "Borwein 加速的 η 級數搭配函數方程式",
+  "mathZetaLimits": "在 −10 ≤ Re(s) ≤ 10 且 |Im(s)| ≤ 50 的範圍內以數值法計算 ζ。各色在零點交會：平凡零點位於實軸上的負偶數處。圖中 Re(s) = ½ 上的非平凡零點用來說明 Riemann 猜想，並非證明。",
+  "@mathZetaLimits": {
+    "description": "Preserve the domain bounds and distinguish a visual illustration of the Riemann hypothesis from proof."
+  },
+  "mathSquareGrid": "方格網",
+  "mathAntWalk": "精確的多色螞蟻漫步",
+  "mathAntLimits": "有界網格上的有限步漫步",
+  "@mathAntLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathAntRules": "同一隻螞蟻的轉向規則變體",
+  "mathIntegers": "整數",
+  "mathSquareSpiral": "整數方螺旋",
+  "mathUlam": "Ulam 質數螺旋",
+  "mathUlamLimits": "有限方螺旋上的質數分布，並非自相似碎形",
+  "@mathUlamLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathArchimedeanSpiral": "整數的 Archimedes 螺旋",
+  "mathSacks": "Sacks 數字螺旋",
+  "mathSacksLimits": "有限螺旋上的質數分布，並非自相似碎形",
+  "@mathSacksLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathNumberLine": "數線上的半圓",
+  "mathRecaman": "OEIS A005132 的圓弧圖",
+  "@mathRecaman": {
+    "description": "Sequence identifier OEIS A005132 must remain unchanged."
+  },
+  "mathRecamanLimits": "有限整數序列圖，並非自相似碎形",
+  "@mathRecamanLimits": {
+    "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
+  },
+  "mathStartingName": "初始設定：{name}",
+  "@mathStartingName": {
+    "description": "The initial preset name may differ from the current edited mathematical rule.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "mathMilnorOrbit": "{equation}；僅計算 0 的有限軌道",
+  "@mathMilnorOrbit": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathZetaRule": "{equation}，在 Re(s) < ½ 時使用反射公式。色相表示 arg ζ(s)；可選的色帶表示 log|ζ(s)|。亮輔助線標示 Re(s) = ½，暗輔助線標示 Re(s) = 0 和 1。",
+  "@mathZetaRule": {
+    "description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathAntRule": "依 {turn} 轉向，將顏色設為 (k + 1) mod 規則長度，再前進一格",
+  "@mathAntRule": {
+    "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
+    "placeholders": {
+      "turn": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUlamRule": "{equation}；中心為 k = 1，接著依序向右、上、左、下繞行，逐圈擴大成方環。第 0–500 圈以試除法精確判定是否為質數。",
+  "@mathUlamRule": {
+    "description": "The equation includes the chosen first number. Keep the range 0–500 and k = 1 unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSacksRule": "將 n 放在半徑 √n、角度 2π√n 處；平方數位於 x 軸正半軸上",
+  "@mathSacksRule": {
+    "description": "Preserve n, √n and the angle 2π√n."
+  },
+  "mathRecamanRule": "a(0) = 0；若 a(n−1) − n 為正且未曾出現，則 a(n) = a(n−1) − n，否則為 a(n−1) + n",
+  "@mathRecamanRule": {
+    "description": "Keep signs and subscripts. Subtract only when the resulting positive integer has not occurred yet."
+  },
+  "mathTrajectoryRule": "{equations}；從 {seed} 出發的有限步 RK4 近似，dt={step}，捨棄起始步數={burnIn}，樣本數={samples}；投影={projection}；舊版儲存的視圖保留初始條件圖",
+  "@mathTrajectoryRule": {
+    "description": "Numerical RK4 integration. Keep equation, seed coordinates, time step, discarded steps, retained samples and projection ID verbatim.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      },
+      "seed": {
+        "type": "String"
+      },
+      "step": {
+        "type": "String"
+      },
+      "burnIn": {
+        "type": "String"
+      },
+      "samples": {
+        "type": "String"
+      },
+      "projection": {
+        "type": "String"
+      }
+    }
+  },
+  "mathFractionalPower": "{equation}；選定分支的實數次方（atan）；{initial}；半徑下限 1e-8",
+  "@mathFractionalPower": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNegativeDegree": "{equation}；有理映射變體，並非反向迭代；{initial}；半徑下限 1e-8",
+  "@mathNegativeDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathIntegerDegree": "{equation}；整數次多項式；{initial}；半徑下限 1e-8",
+  "@mathIntegerDegree": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuadraticTricorn": "{equation}；二次 Tricorn",
+  "@mathQuadraticTricorn": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerMember": "{equation}；冪次族成員",
+  "@mathPowerMember": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathPowerBranch": "{equation}；冪次族成員；選定分支的實數次方",
+  "@mathPowerBranch": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathTrapMode": "{equation}；軌道陷阱模式 {mode} 只改變量測／著色方式，不改變遞迴式",
+  "@mathTrapMode": {
+    "description": "A mode number selects a display measurement. It leaves the underlying iteration unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "mode": {
+        "type": "String"
+      }
+    }
+  },
+  "mathSineClamp": "{equation}；超越函數分量限制在 +/-20 內；對數與除法採用安全運算",
+  "@mathSineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathCosineClamp": "{equation}；輸入分量限制在 +/-12 內；對數與除法採用安全運算",
+  "@mathCosineClamp": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathLifeRule": "類生命遊戲 {rule}；以程序呈現規則，並非已驗證的細胞自動機演化",
+  "@mathLifeRule": {
+    "description": "The rule is a literal birth/survival mask. The visual effect does not certify cellular evolution.",
+    "placeholders": {
+      "rule": {
+        "type": "String"
+      }
+    }
+  },
+  "mathNewtonRule": "{equation}；除法經正則化；顏色不能證明收斂",
+  "@mathNewtonRule": {
+    "description": "Keep the equation unchanged. Regularization affects division and displayed colors do not establish convergence.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathUnboundFormula": "實際公式尚未驗證：著色器 {equation}；鬆弛參數的 uniform 未綁定值",
+  "@mathUnboundFormula": {
+    "description": "The displayed shader formula is unverified because the relaxation uniform receives no value. Keep all symbols unchanged.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathRegularizedRule": "{equation}；除法經正則化",
+  "@mathRegularizedRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      }
+    }
+  },
+  "mathHenonRule": "{equations}；初始狀態 = 4*pixel；逃逸／有界性視圖",
+  "@mathHenonRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equations": {
+        "type": "String"
+      }
+    }
+  },
+  "mathQuaternionRule": "{equation}；四元數；{initial}",
+  "@mathQuaternionRule": {
+    "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
+    "placeholders": {
+      "equation": {
+        "type": "String"
+      },
+      "initial": {
+        "type": "String"
+      }
+    }
+  },
+  "mathStartingConfiguration": "初始設定",
+  "mathCurrentRule": "目前規則／公式",
+  "mathFibonacciStatus": "C² 的 2D 初始切片，並非不變集。深色表示在 N 步內未逃逸，不代表已證明有界。浮點數比較並非證明。",
+  "moduleUniformSpanningTree": "均勻隨機生成樹",
+  "treeDescription": "在有限方格網上進行 Wilson 消圈隨機漫步。邊界頂點只連接網格內的相鄰頂點。輕點頂點可查看通往根節點的路徑。重設後可逐步重播。",
+  "treeSide": "網格邊長",
+  "treeRoot": "根節點",
+  "treeTopLeft": "左上",
+  "treeTopRight": "右上",
+  "treeBottomLeft": "左下",
+  "treeBottomRight": "右下",
+  "treeCenter": "中央",
+  "treeSeed": "種子",
+  "treeBudget": "漫步上限（步）",
+  "treeReset": "重設漫步",
+  "treeFinish": "完成漫步",
+  "treeStep": "前進一步",
+  "treeStatus": "頂點 {vertex} · 根節點 {root}",
+  "@treeStatus": {
+    "placeholders": {
+      "vertex": {
+        "type": "int"
+      },
+      "root": {
+        "type": "int"
+      }
+    }
+  },
+  "treeWalking": "漫步第 {step} 步",
+  "@treeWalking": {
+    "placeholders": {
+      "step": {
+        "type": "int"
+      }
+    }
+  },
+  "treeCapped": "已達步數上限。請提高漫步上限或更換種子。",
+  "moduleSleTrace": "Schramm–Loewner 軌跡（SLE）",
+  "sleDescription": "觀察上半平面中弦型 SLE 的有限近似。以種子產生、變異數為 κt 的布朗運動驅動狹縫移動。理論維度描述的是極限曲線。",
+  "sleKappa": "擴散係數 κ",
+  "sleSteps": "步數",
+  "sleMillis": "時間步長（× 0.001）",
+  "sleSeed": "種子",
+  "sleReseed": "更換種子",
+  "sleSettings": "種子 {seed} · {steps} 步",
+  "@sleSettings": {
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      },
+      "steps": {
+        "type": "int"
+      }
+    }
+  },
+  "sleTheory": "理論維度 1 + κ/8 = {dimension}",
+  "@sleTheory": {
+    "placeholders": {
+      "dimension": {
+        "type": "String"
+      }
+    }
+  },
+  "moduleFkRandomCluster": "FK 隨機叢集",
+  "fkDescription": "以顏色區分相互連通的格點群。金色描繪最長的介面迴圈。接線會透過外框連接邊界格點。當 q = 1 時，各邊以機率 p 獨立開通。當 q 較大時，完成 12 輪邊的更新後，樣本仍可能尚未達到平衡。",
+  "fkSize": "每邊格點數",
+  "fkP": "邊參數 p",
+  "fkQ": "叢集權重 q",
+  "fkSeed": "種子",
+  "fkWired": "連接邊界格點",
+  "fkFreeLabel": "自由邊界",
+  "fkWiredLabel": "接線邊界",
+  "fkCount": "{count} {count, plural, =1{個叢集} other{個叢集}}",
+  "@fkCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "moduleSelfSimilarMeasure": "自相似測度",
+  "measureDescription": "比較加權映射 fᵢ(x) = rᵢx + tᵢ 如何分配質量。長條顯示界定範圍的區間，色帶顯示有限分組的直方圖。公式採用各個相異複合映射的機率，即使映射重疊也能給出估計值。",
+  "measureRate": "比率 {index}（÷12）",
+  "@measureRate": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureShift": "平移量 {index}（÷12）",
+  "@measureShift": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureWeight": "權重 {index}",
+  "@measureWeight": {
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "measureDimension": "近似維度 · min(1, h/χ) ≈ {value}",
+  "@measureDimension": {
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "measureOverlap": "已合併重合的映射",
+  "measureRebuild": "重新建構",
+  "modulePoissonVoronoiCrossing": "Poisson–Voronoi 橫越",
+  "vorDescription": "提高 p 可佔用更多區格，而不改變原有標記。以顏色區分共用邊的區格群，金色標示橫越路徑。這個有限的 Poisson 近似只在正方形內取樣，最多取 180 個點，不考慮外部的點。",
+  "vorProbability": "佔用機率 p",
+  "vorSeed": "種子",
+  "vorBudget": "搜尋上限（格）",
+  "vorFound": "找到橫越路徑",
+  "vorAbsent": "此有限視窗內沒有橫越路徑",
+  "vorCapped": "已達運算量上限，搜尋停止",
+  "moduleDoubleDimer": "雙二聚體迴圈",
+  "dimerDescription": "比較有限方格網上兩組獨立的完美匹配。重合的邊以灰色顯示一次，其餘迴圈按巢狀深度著色。此有限模型不代表半平面的尺度極限。",
+  "dimerLayer": "圖層",
+  "dimerGrid": "網格大小",
+  "dimerSeed": "種子",
+  "dimerBudget": "計數上限（狀態數）",
+  "dimerOverlay": "疊合",
+  "dimerA": "匹配 A",
+  "dimerB": "匹配 B",
+  "dimerLoops": "僅顯示迴圈",
+  "dimerCapped": "沒有樣本：已達計數上限。請提高上限或改用較小的網格。",
+  "moduleEpicycles": "本輪",
+  "epicyclesPath": "路徑",
+  "epicyclesStar": "星形",
+  "epicyclesSquare": "正方形",
+  "epicyclesKoch": "Koch 雪花",
+  "epicyclesHilbert": "Hilbert 迴圈",
+  "epicyclesCustom": "自訂路徑",
+  "epicyclesTerms": "項數",
+  "epicyclesSpeed": "速度",
+  "epicyclesShowCircles": "顯示圓形",
+  "epicyclesShowTrace": "顯示軌跡",
+  "epicyclesWave": "圓與波",
+  "epicyclesDrawing": "用圓作畫",
+  "epicyclesDraw": "繪圖",
+  "epicyclesTime": "時間",
+  "epicyclesReadyToDraw": "在圖上畫一筆。放開時，路徑會自動閉合。",
+  "epicyclesShortStroke": "請畫長一點（至少 8 個點）。已保留原本的路徑。",
+  "epicyclesEmptyStroke": "請在圖上移動並畫出一筆。已保留原本的路徑。",
+  "epicyclesUnavailable": "無法載入本輪。請重新開啟模組以重試。",
+  "epicyclesPlotValue": "本輪：{path}，{count, plural, other{{count} 個圓}}，平均重建誤差為路徑大小的百分之 {error}。",
+  "@epicyclesPlotValue": {
+    "description": "Screen reader summary of the closed path, Fourier terms and mean reconstruction error.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      },
+      "error": {
+        "type": "double",
+        "format": "decimalPatternDigits",
+        "optionalParameters": {
+          "decimalDigits": 2
+        }
+      }
+    }
+  },
+  "epicyclesWaveValue": "圓與波：旋轉點的高度變化描繪出正弦波。",
+  "param4DSlice": "4D 切片",
+  "moduleTesseract": "超立方體",
+  "tesseractView": "4D 視圖",
+  "tesseractWireframe": "超立方體線框",
+  "tesseractHypersphere": "超球面切片",
+  "tesseractSlicePosition": "切片位置（w）",
+  "tesseractAngle": "{plane} 平面旋轉",
+  "@tesseractAngle": {
+    "placeholders": {
+      "plane": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractProjectionDistance": "投影距離（w）",
+  "tesseractAxis": "{axis} 軸",
+  "@tesseractAxis": {
+    "placeholders": {
+      "axis": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationSummary": "旋轉角度：{angles}。",
+  "@tesseractRotationSummary": {
+    "placeholders": {
+      "angles": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractEmpty": "w = {w} 處的切片為空。請將 w 移至 −1 到 1 之間以查看切片。",
+  "@tesseractEmpty": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractPoint": "w = {w} 處的切片是一個點。",
+  "@tesseractPoint": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractBall": "w = {w} 處的切片是半徑為 {radius} 的球體。",
+  "@tesseractBall": {
+    "placeholders": {
+      "w": {
+        "type": "double",
+        "format": "decimalPattern"
+      },
+      "radius": {
+        "type": "double",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "tesseractLoading": "正在載入 4D 幾何圖形…",
+  "tesseractUnavailable": "無法載入 4D 幾何圖形。請重新啟動應用程式或重新載入網頁以重試。",
+  "coastlineMeasure": "量測",
+  "coastlineTitle": "海岸線量尺",
+  "coastlineShape": "參考形狀",
+  "coastlineSnowflake": "Koch 雪花",
+  "coastlineOpenCurve": "開放式 Koch 曲線",
+  "coastlineReference": "用圓規沿參考曲線逐步量測。長度以一條基準邊的長度為單位。",
+  "coastlineRuler": "量尺長度",
+  "coastlineRulerValue": "量尺長度：{ruler}",
+  "@coastlineRulerValue": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLength": "量得的長度",
+  "coastlineLengthValue": "量得的長度：{length}",
+  "@coastlineLengthValue": {
+    "placeholders": {
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineEstimate": "維度估計值：{estimate}。已知值：{known}。",
+  "@coastlineEstimate": {
+    "placeholders": {
+      "estimate": {
+        "type": "String"
+      },
+      "known": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineRange": "深度 {depth} · 量尺範圍：{small} 至 {large}",
+  "@coastlineRange": {
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      },
+      "small": {
+        "type": "String"
+      },
+      "large": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineChart": "雙對數擬合 · 維度 = 1 − 斜率",
+  "coastlineLogRuler": "ln(量尺長度)",
+  "coastlineLogLength": "ln(量得的長度)",
+  "coastlineTableRow": "量尺長度 {ruler}；量得的長度 {length}。",
+  "@coastlineTableRow": {
+    "placeholders": {
+      "ruler": {
+        "type": "String"
+      },
+      "length": {
+        "type": "String"
+      }
+    }
+  },
+  "coastlineLoading": "正在量測參考曲線…",
+  "coastlineUnavailable": "無法載入量測結果。請關閉「量測」後重新開啟。若問題持續，請重新載入應用程式。",
+  "startupLoading": "載入中…",
+  "@startupLoading": {
+    "description": "Shown while preferences and services load before Home."
+  },
+  "startupFailed": "啟動失敗",
+  "startupRecovery": "應用程式未能完成載入。請重試，或使用 SAFE_MODE=1 啟動以進行診斷。",
+  "@startupRecovery": {
+    "description": "Keep the launch flag SAFE_MODE=1 exactly as written."
+  },
+  "safeModeBanner": "安全模式：已停用著色器算繪，以排查裝置當機的原因。",
+  "catalogListPreviewApproximate": "近似預覽",
+  "@catalogListPreviewApproximate": {
+    "description": "Short label on a lower quality thumbnail in the list."
+  },
+  "gaussianQuaternionSlice": "四元數切片",
+  "@gaussianQuaternionSlice": {
+    "description": "Open a cross section of quaternion points, not a section of the menu."
+  },
+  "gaussianStepValue": "最大步長平方：{limit}",
+  "@gaussianStepValue": {
+    "description": "Squared length of one step on the Gaussian prime map.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "numberWallSeedValue": "隨機種子：{seed}",
+  "@numberWallSeedValue": {
+    "description": "Seed integer used to reproduce a random sequence.",
+    "placeholders": {
+      "seed": {
+        "type": "int"
+      }
+    }
+  },
+  "epicyclesTimeValue": "時間：{percent}%",
+  "@epicyclesTimeValue": {
+    "description": "Position in the animation as a whole percentage.",
+    "placeholders": {
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "viewerColorSchemeNumber": "配色 {index}",
+  "@viewerColorSchemeNumber": {
+    "description": "Numeric index of an unnamed color scheme.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      }
+    }
+  },
+  "looperCrossfadeLabel": "接縫交叉淡化 · {percent}",
+  "@looperCrossfadeLabel": {
+    "description": "Crossfade value including the percent sign.",
+    "placeholders": {
+      "percent": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetLabel": "{name}匯出預設組合，{details}",
+  "@exportPresetLabel": {
+    "description": "Spoken export setting name followed by file format and pixel dimensions.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPresetSelected": "{name}匯出預設組合，{details}，已選取",
+  "@exportPresetSelected": {
+    "description": "Spoken selected export setting name followed by file format and pixel dimensions.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "details": {
+        "type": "String"
+      }
+    }
+  },
+  "exportPlan": "{format} • {resolution}",
+  "@exportPlan": {
+    "description": "Invariant: The format identifier and pixel dimensions are separated by a bullet. File format and resolution in pixels, displayed on an export option.",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "resolution": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFormatWithFallback": "{format}（{fallback}）",
+  "@exportFormatWithFallback": {
+    "description": "File format and localized explanation of PNG fallback.",
+    "placeholders": {
+      "format": {
+        "type": "String"
+      },
+      "fallback": {
+        "type": "String"
+      }
+    }
+  },
+  "exportFileDetail": "{resolution} • {format} • {size}",
+  "@exportFileDetail": {
+    "description": "Invariant: Pixel dimensions, format and file size are already formatted and separated by bullets. Image dimensions in pixels, format name and file size including unit (B, KB or MB).",
+    "placeholders": {
+      "resolution": {
+        "type": "String"
+      },
+      "format": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "exportVideoDefaults": "影片匯出介面目前僅有基本架構。輕點「匯出」即可以預設選項執行。",
+  "shareFractalCaption": "Fractal Forge 中的 {name}。",
+  "@shareFractalCaption": {
+    "description": "Name of the selected fractal. Fractal Forge is the product name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "shareDiagnosticLog": "Flutter Fractal Forge 診斷記錄",
+  "@shareDiagnosticLog": {
+    "description": "Keep the product name Flutter Fractal Forge."
+  },
+  "failureRetry": "請再試一次。",
+  "@failureRetry": {
+    "description": "Recovery advice used as the reason in a failed operation message when the cause is unknown."
+  },
+  "failureStorage": "請檢查可用空間與寫入權限，然後重試。",
+  "failureDirectory": "無法開啟目的地資料夾。請檢查存取權限後重試。",
+  "failureUnsupported": "此平台不支援這項操作。",
+  "failureSize": "請選擇較小的影像尺寸後重試。",
+  "failureBusy": "請等目前的匯出作業完成後再試。",
+  "batchRestoreFailed": "無法還原原本的視圖。請重新開啟碎形。",
+  "batchExportItem": "正在匯出第 {index}/{total} 項：{name}",
+  "@batchExportItem": {
+    "description": "One-based index and total number of presets; name may be user text.",
+    "placeholders": {
+      "index": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      },
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "batchBuildingSheet": "正在建立縮圖總覽…",
+  "@batchBuildingSheet": {
+    "description": "A sheet of exported image thumbnails."
+  },
+  "batchCancelledAfter": "完成 {count}/{total} 項後已取消",
+  "@batchCancelledAfter": {
+    "description": "Completed and planned item counts at cancellation.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "batchExportLocation": "儲存位置：{path}",
+  "@batchExportLocation": {
+    "description": "The local folder path is user data.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchSheetLocation": "縮圖總覽：{path}",
+  "@batchSheetLocation": {
+    "description": "Path of the file showing all exported thumbnails.",
+    "placeholders": {
+      "path": {
+        "type": "String"
+      }
+    }
+  },
+  "batchGalleryStatus": "{status}。{warning}",
+  "@batchGalleryStatus": {
+    "description": "Batch outcome and a warning about images not copied to the gallery.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperFailedWithCopy": "無法套用桌布：{error}副本僅儲存在應用程式資料夾中。",
+  "@wallpaperFailedWithCopy": {
+    "description": "Applying the wallpaper failed after an app-only save. The localized recovery sentence includes final punctuation.",
+    "placeholders": {
+      "error": {
+        "type": "String"
+      }
+    }
+  },
+  "wallpaperCopyStatus": "{status}。{warning}",
+  "@wallpaperCopyStatus": {
+    "description": "Wallpaper outcome and a warning that a copy is only in the app folder.",
+    "placeholders": {
+      "status": {
+        "type": "String"
+      },
+      "warning": {
+        "type": "String"
+      }
+    }
+  },
+  "frmSyntaxError": "第 {position} 個字元處不符合 FRM 語法。請參考下方範例。",
+  "@frmSyntaxError": {
+    "description": "One-based position of a parser error in the entered formula. Keep FRM.",
+    "placeholders": {
+      "position": {
+        "type": "int"
+      }
+    }
+  },
+  "frmUnknownVariable": "未知的變數：{name}",
+  "@frmUnknownVariable": {
+    "description": "Variable name typed into the formula editor; do not translate the name.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "frmEvaluationFailed": "無法計算公式。請檢查變數與運算。",
+  "cpuFallbackTitle": "正在使用穩定版算繪器",
+  "@cpuFallbackTitle": {
+    "description": "The CPU fallback renderer is active."
+  },
+  "trajectoryRenderFailed": "無法算繪軌跡。請重設視圖或嘗試其他碎形。",
+  "@trajectoryRenderFailed": {
+    "description": "Shown when an attractor orbit cannot be computed safely."
+  },
+  "cpuCheckPassed": "CPU 檢查：通過，非黑色像素比例={ratio}",
+  "@cpuCheckPassed": {
+    "description": "Debug overlay: fraction of non-black pixels in a valid CPU frame, from zero to one.",
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuCheckWarning": "CPU 檢查：警告，非黑色像素比例={ratio}",
+  "@cpuCheckWarning": {
+    "description": "Debug overlay: fraction of non-black pixels in a suspect CPU frame, from zero to one.",
+    "placeholders": {
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "cpuRenderFailed": "CPU 算繪失敗。請嘗試其他碎形。",
+  "cpuHighResolution": "高解析度 ✦",
+  "rendererHighPrecision": "高精度（CPU）",
+  "rendererFiniteTrajectory": "有限步 RK4 軌跡",
+  "@rendererFiniteTrajectory": {
+    "description": "RK4 is the Runge–Kutta method; retain the abbreviation."
+  },
+  "rendererPrecisionPending": "等待精度確認",
+  "rendererDeepPreview": "GPU 深度縮放預覽",
+  "rendererCpuPrecision": "CPU 精密運算",
+  "fourierSpatialView": "空間視圖",
+  "@fourierSpatialView": {
+    "description": "The image before the Fourier transform."
+  },
+  "fourierMagnitude": "Fourier 振幅",
+  "@fourierMagnitude": {
+    "description": "Magnitude spectrum, not a physical size. Fourier is a surname."
+  },
+  "fourierAxis": "Fourier 能量主軸：{orientation}，角度為 {degrees, plural, other{{degrees} 度}}",
+  "@fourierAxis": {
+    "description": "Localized orientation and axis angle in whole degrees.",
+    "placeholders": {
+      "orientation": {
+        "type": "String"
+      },
+      "degrees": {
+        "type": "int"
+      }
+    }
+  },
+  "fourierSummary": "Fourier 頻譜。低頻功率百分之 {low}，中頻功率百分之 {mid}，高頻功率百分之 {high}。{axis}。頻譜熵 {entropy}，頻譜平坦度 {flatness}，異向性 {anisotropy}，頻譜通量 {flux}。這是針對目前視窗基礎場的有限範圍數值分析。",
+  "@fourierSummary": {
+    "description": "Spoken spectrum. Low, mid and high are percentages. Axis is a localized statement without final punctuation. Remaining statistics are dimensionless decimal values.",
+    "placeholders": {
+      "low": {
+        "type": "int"
+      },
+      "mid": {
+        "type": "int"
+      },
+      "high": {
+        "type": "int"
+      },
+      "axis": {
+        "type": "String"
+      },
+      "entropy": {
+        "type": "String"
+      },
+      "flatness": {
+        "type": "String"
+      },
+      "anisotropy": {
+        "type": "String"
+      },
+      "flux": {
+        "type": "String"
+      }
+    }
+  },
+  "fourierRetainedSummary": "無法取得目前影格的頻譜。現正顯示上次可用的結果。{summary}",
+  "@fourierRetainedSummary": {
+    "description": "Summary describes the retained spectrum, not a new sample.",
+    "placeholders": {
+      "summary": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyDepthValue": "遞迴深度：{depth}",
+  "@uncertaintyDepthValue": {
+    "description": "Number of recursive subdivisions.",
+    "placeholders": {
+      "depth": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyGridValue": "三進位網格：{side} × {side}",
+  "@uncertaintyGridValue": {
+    "description": "Grid side length measured in cells.",
+    "placeholders": {
+      "side": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyMaskValue": "{name}，{occupied, plural, other{已佔用 {occupied} 格}}，{total, plural, other{共 {total} 格}}",
+  "@uncertaintyMaskValue": {
+    "description": "Spoken mask name and counts on the finite grid.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "occupied": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "uncertaintyNormValue": "受限 Fourier 變換範數估計值：{value}",
+  "@uncertaintyNormValue": {
+    "description": "Estimated norm, a dimensionless decimal.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyEnergyValue": "最大保留能量估計值：{value}%",
+  "@uncertaintyEnergyValue": {
+    "description": "Percentage with one decimal place.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyLeakageValue": "最小洩漏量估計值：{value}%",
+  "@uncertaintyLeakageValue": {
+    "description": "Percentage with one decimal place.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyBoundValue": "Hilbert–Schmidt 界限：{value}",
+  "@uncertaintyBoundValue": {
+    "description": "Numeric upper bound; preserve both surnames.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      }
+    }
+  },
+  "uncertaintyResidualValue": "{iterations, plural, other{迭代 {iterations} 次}}後的收斂殘差：{value}（{status}）",
+  "@uncertaintyResidualValue": {
+    "description": "Residual in scientific notation, iteration count and convergence status.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "iterations": {
+        "type": "int"
+      },
+      "status": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderErrorTitle": "著色器錯誤",
+  "@shaderErrorTitle": {
+    "description": "GPU program used to render the fractal."
+  },
+  "shaderAttempt": "第 {attempt}/{total} 次嘗試",
+  "@shaderAttempt": {
+    "description": "Current shader load attempt and retry limit.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "shaderCompilationFailed": "著色器編譯失敗。此碎形可能與你的裝置不相容。",
+  "shaderMissing": "找不到著色器檔案。請重新安裝應用程式。",
+  "shaderMemory": "GPU 記憶體不足。請試著關閉其他應用程式。",
+  "shaderUnsupported": "你的 GPU 不支援此碎形的著色器所需的功能。",
+  "shaderCompilationTip": "此碎形的著色器可能與你的 GPU 不相容。請嘗試較簡單的碎形類型。",
+  "shaderMissingTip": "似乎缺少著色器檔案。重新安裝應用程式或許能解決此問題。",
+  "shaderMemoryTip": "請關閉其他應用程式以釋放 GPU 記憶體，然後重試。",
+  "shaderUnsupportedTip": "裝置的 GPU 可能不支援此碎形所需的功能。",
+  "shaderRestartTip": "若問題持續，請嘗試重新啟動應用程式或裝置。",
+  "errorShowDetails": "顯示詳細資料",
+  "errorHideDetails": "隱藏詳細資料",
+  "errorStackTrace": "堆疊追蹤",
+  "@errorStackTrace": {
+    "description": "Diagnostic call stack, not a drawing trace."
+  },
+  "errorTruncatedTrace": "{trace}\n…{count, plural, other{另有 {count} 行}}",
+  "@errorTruncatedTrace": {
+    "description": "First lines of a diagnostic stack trace and number of omitted lines.",
+    "placeholders": {
+      "trace": {
+        "type": "String"
+      },
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "errorShaderRecovery": "無法編譯或載入著色器。請嘗試其他碎形或重新啟動應用程式。",
+  "errorNetworkTitle": "連線錯誤",
+  "errorNetworkRecovery": "無法連線。請檢查網際網路連線。",
+  "errorCriticalTitle": "發生問題",
+  "errorCriticalRecovery": "發生未預期的錯誤。請重新啟動應用程式。",
+  "errorGenericTitle": "發生錯誤",
+  "errorGenericRecovery": "出了點問題。請重試。",
+  "errorShaderPermanent": "著色器載入失敗",
+  "errorShaderIncompatible": "此碎形與你的裝置不相容。請嘗試其他碎形。",
+  "errorShaderAttempt": "著色器編譯失敗。這是第 {attempt} 次嘗試，最多可嘗試 {total} 次。",
+  "@errorShaderAttempt": {
+    "description": "Current attempt number and total allowed attempts.",
+    "placeholders": {
+      "attempt": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "errorSwitchFractal": "切換碎形",
+  "shaderLabTitle": "著色器實驗室",
+  "shaderLabFailed": "FragmentProgram 載入錯誤",
+  "@shaderLabFailed": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabLoading": "FragmentProgram：載入中…",
+  "@shaderLabLoading": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabLoaded": "FragmentProgram：已載入",
+  "@shaderLabLoaded": {
+    "description": "Keep the Flutter class name FragmentProgram."
+  },
+  "shaderLabRun": "執行測試",
+  "shaderLabRunning": "執行中…",
+  "shaderLabSolid": "1) 純色（Container）",
+  "@shaderLabSolid": {
+    "description": "Container is a Flutter class."
+  },
+  "shaderLabGradient": "2) 內建 LinearGradient",
+  "@shaderLabGradient": {
+    "description": "LinearGradient is a Flutter class."
+  },
+  "shaderLabRatio": "{title}（暗色像素比例 darkRatio：{ratio}）",
+  "@shaderLabRatio": {
+    "description": "Shader test title and proportion of dark pixels or a dash.",
+    "placeholders": {
+      "title": {
+        "type": "String"
+      },
+      "ratio": {
+        "type": "String"
+      }
+    }
+  },
+  "shaderLabLoadingShader": "正在載入著色器…",
+  "viewerFourierHint": "從空間域和頻率域檢視目前的碎形。{action}",
+  "@viewerFourierHint": {
+    "description": "Screen reader hint followed by the platform-specific action for opening settings.",
+    "placeholders": {
+      "action": {
+        "type": "String"
+      }
+    }
+  },
+  "viewerZoomComparisonSpoken": "{zoom} {comparison}",
+  "@viewerZoomComparisonSpoken": {
+    "description": "Invariant: The spoken zoom and comparison are already localized sentences. Spoken zoom power and a localized comparison of physical widths.",
+    "placeholders": {
+      "zoom": {
+        "type": "String"
+      },
+      "comparison": {
+        "type": "String"
+      }
+    }
+  },
+  "tesseractRotationAndSlice": "{rotation} {slice}",
+  "@tesseractRotationAndSlice": {
+    "description": "Invariant: The rotation and slice descriptions are already localized sentences. Rotation of the 4D object and the status of the current cross section.",
+    "placeholders": {
+      "rotation": {
+        "type": "String"
+      },
+      "slice": {
+        "type": "String"
+      }
+    }
+  },
+  "screenReaderSliderValue": "{value}（{percent}%）",
+  "@screenReaderSliderValue": {
+    "description": "Current numeric value and position within the slider range.",
+    "placeholders": {
+      "value": {
+        "type": "String"
+      },
+      "percent": {
+        "type": "int"
+      }
+    }
+  },
+  "exportTooLarge": "匯出尺寸過大：{width}×{height} 超過 {limit} 像素。請選擇較小的尺寸。",
+  "@exportTooLarge": {
+    "description": "Requested image width and height in pixels and maximum total pixel count.",
+    "placeholders": {
+      "width": {
+        "type": "int"
+      },
+      "height": {
+        "type": "int"
+      },
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "performanceTitle": "效能",
+  "@performanceTitle": {
+    "description": "Heading on the frame timing overlay."
+  },
+  "performanceShort": "效能",
+  "@performanceShort": {
+    "description": "Abbreviation for rendering performance."
+  },
+  "performanceUnavailable": "無法取得",
+  "@performanceUnavailable": {
+    "description": "No process memory measurement is available."
+  },
+  "performanceBuild": "建構",
+  "@performanceBuild": {
+    "description": "Frame build time in milliseconds."
+  },
+  "performanceRaster": "光柵化",
+  "@performanceRaster": {
+    "description": "Rasterization time in milliseconds."
+  },
+  "performanceTotal": "總計",
+  "@performanceTotal": {
+    "description": "Total frame duration in milliseconds."
+  },
+  "performanceLong": "耗時過長的影格",
+  "@performanceLong": {
+    "description": "Number of frames that took too long."
+  },
+  "performanceMemory": "記憶體",
+  "@performanceMemory": {
+    "description": "Process memory in MB."
+  },
+  "performanceExcellent": "極佳",
+  "@performanceExcellent": {
+    "description": "Frame rate rating."
+  },
+  "performanceGood": "良好",
+  "@performanceGood": {
+    "description": "Frame rate rating."
+  },
+  "performanceFair": "尚可",
+  "@performanceFair": {
+    "description": "Frame rate rating."
+  },
+  "performancePoor": "不佳",
+  "@performancePoor": {
+    "description": "Frame rate rating."
+  },
+  "performanceShaders": "{count, plural, other{偵測到 {count} 次著色器編譯}}",
+  "@performanceShaders": {
+    "description": "Number of shader compilations detected during rendering.",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  }
+}
