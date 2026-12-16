@@ -232,8 +232,14 @@ consumed-code check.
 ## Release ritual
 
 1. Decide the version code from `scripts/ci/play-status.sh`, not from memory.
-2. Commit `fdroid/version.properties` + `fastlane/metadata/android/en-US/changelogs/<build>.txt`,
-   plus identical F-Droid copies `<build>1.txt`, `<build>2.txt` and `<build>3.txt`.
+2. The prep PR from `./release.sh` updates `fdroid/version.properties` and writes
+   `fastlane/metadata/android/<locale>/changelogs/<build>.txt` for `en-US` and `es-ES`.
+   Each locale gets identical copies for F-Droid codes `<build>1`, `<build>2` and `<build>3`.
+   Preview the notes with `./release.sh --dry-run`. The offline Spanish summary names
+   topics found in the English notes and falls back to a maintenance message.
+   Use `--notes-file-es PATH` for a full Spanish translation (up to 498 characters
+   plus a newline). The English override remains `--notes-file PATH`.
+   Finishing an already prepared version keeps its committed changelogs.
 3. `scripts/release-play.sh --dry-run --play-status-json <status.json>` to see the
    plan and the version-code verdict without touching anything.
 4. Run the real pipeline; keep the artifact directory.

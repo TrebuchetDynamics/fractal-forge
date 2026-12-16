@@ -1,0 +1,1 @@
+Se han mejorado la vista inicial y el renderizado de varios fractales, entre ellos Julia, Nova, Newton z³ y el copo de nieve de Koch.

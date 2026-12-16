@@ -1,0 +1,1 @@
+Toca Editar o Color para elegir valores al azar. Mantén pulsado para abrir el panel correspondiente. Ahora se distinguen mejor las herramientas seleccionadas, las descripciones y el foco del teclado. El botón para activar la CPU con mucho zoom es más grande y accesible desde el teclado.

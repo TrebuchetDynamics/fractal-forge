@@ -18,8 +18,9 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
-  testWidgets('Capture genuine full-resolution Zig-Zag Julia icon candidates',
-      (tester) async {
+  testWidgets('Capture genuine full-resolution Zig-Zag Julia icon candidates', (
+    tester,
+  ) async {
     expect(RuntimeModeService.useRendererPlaceholderSurface, isFalse);
     SharedPreferences.setMockInitialValues({});
     await PaletteService.create();
@@ -34,54 +35,95 @@ void main() {
       ..createSync(recursive: true);
     const size = 2048.0;
     for (final candidate in const [
-      (name: 'siegel', real: -0.391, imag: -0.587, zoom: 0.65),
-      (name: 'twin', real: -0.74543, imag: 0.11301, zoom: 0.35),
-      (name: 'classic', real: -0.8, imag: 0.156, zoom: 0.35),
+      (
+        name: 'siegel',
+        real: -0.391,
+        imag: -0.587,
+        zoom: 0.65,
+        palette: 0,
+        iterations: 280,
+      ),
+      (
+        name: 'twin',
+        real: -0.74543,
+        imag: 0.11301,
+        zoom: 0.35,
+        palette: 0,
+        iterations: 280,
+      ),
+      (
+        name: 'classic',
+        real: -0.8,
+        imag: 0.156,
+        zoom: 0.35,
+        palette: 0,
+        iterations: 280,
+      ),
+      (
+        name: 'aurora',
+        real: -0.835,
+        imag: -0.2321,
+        zoom: 0.225,
+        palette: 58,
+        iterations: 48,
+      ),
     ]) {
-      controller.updateParam('colorScheme', 0);
+      controller.updateParam('colorScheme', candidate.palette);
       controller.updateParam('juliaCReal', candidate.real);
       controller.updateParam('juliaCImag', candidate.imag);
+      controller.updateParam('iterations', candidate.iterations);
       controller.updateView(controller.view.copyWith(zoom: candidate.zoom));
       final key = GlobalKey();
       final sink = FractalRenderSnapshotSink();
-      await tester.pumpWidget(MaterialApp(
-        locale: const Locale('en'),
-        localizationsDelegates: AppLocalizations.localizationsDelegates,
-        supportedLocales: AppLocalizations.supportedLocales,
-        home: ChangeNotifierProvider.value(
-          value: controller,
-          // Capture the real 2048px layer, never upscale a window-sized render.
-          child: Center(
+      await tester.pumpWidget(
+        MaterialApp(
+          locale: const Locale('en'),
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ChangeNotifierProvider.value(
+            value: controller,
+            // Capture the real 2048px layer, never upscale a window-sized render.
+            child: Center(
               child: OverflowBox(
-            minWidth: size,
-            maxWidth: size,
-            minHeight: size,
-            maxHeight: size,
-            child: RepaintBoundary(
-              key: key,
-              child: SizedBox.square(
-                dimension: size,
-                child: FractalRenderer(
-                  gesturesEnabled: false,
-                  animationEnabled: false,
-                  showRendererIndicator: false,
-                  renderSnapshotSink: sink,
+                minWidth: size,
+                maxWidth: size,
+                minHeight: size,
+                maxHeight: size,
+                child: RepaintBoundary(
+                  key: key,
+                  child: SizedBox.square(
+                    dimension: size,
+                    child: FractalRenderer(
+                      gesturesEnabled: false,
+                      animationEnabled: false,
+                      showRendererIndicator: false,
+                      renderSnapshotSink: sink,
+                    ),
+                  ),
                 ),
               ),
             ),
-          )),
+          ),
         ),
-      ));
+      );
       for (var frame = 0; frame < 30 && sink.snapshot == null; frame++) {
         await tester.pump(const Duration(milliseconds: 200));
       }
       await tester.pump(const Duration(milliseconds: 100));
       expect(find.text('Shader Error'), findsNothing);
-      expect(sink.snapshot, isNotNull,
-          reason: 'Require a real renderer frame.');
+      expect(
+        sink.snapshot,
+        isNotNull,
+        reason: 'Require a real renderer frame.',
+      );
       final snapshot = sink.snapshot!;
       expect(snapshot.module.id, 'f0186_zig_zag_julia');
       expect(snapshot.time, 0);
+      expect(snapshot.state.params['colorScheme'], candidate.palette);
+      expect(snapshot.state.params['iterations'], candidate.iterations);
+      expect(snapshot.state.params['juliaCReal'], candidate.real);
+      expect(snapshot.state.params['juliaCImag'], candidate.imag);
+      expect(snapshot.state.view.zoom, candidate.zoom);
       final boundary =
           key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       expect(boundary.size, const Size(size, size));
@@ -103,7 +145,7 @@ void main() {
           'zoom': v.zoom,
           'rotX': v.rotation.x,
           'rotY': v.rotation.y,
-          'rotZ': v.rotation.z
+          'rotZ': v.rotation.z,
         },
         'time': snapshot.time,
         'animationEnabled': false,

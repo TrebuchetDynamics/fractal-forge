@@ -1,0 +1,1 @@
+Se han revisado los fractales en Linux y corregido las imágenes que fallaban en el catálogo. Hay nuevos cristales recursivos, tarjetas con favoritos más compactos y textos accesibles. El zoom conserva mejor el punto de enfoque al pellizcar. También se ha simplificado la preparación de versiones para F-Droid.

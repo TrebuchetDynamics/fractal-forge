@@ -1,0 +1,1 @@
+Se han retirado el código sin usar de los componentes de descarga diferida de Google Play y los metadatos de dependencias del APK. Así, F-Droid puede verificar los paquetes reproducibles de cada arquitectura.

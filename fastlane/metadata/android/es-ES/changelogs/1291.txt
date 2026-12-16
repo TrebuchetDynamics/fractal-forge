@@ -1,0 +1,1 @@
+Se han corregido los bloqueos y cierres que podían causar el empaquetamiento de esferas de Apolonio en 3D, la fórmula de Tglad, Hartverdrahtet y Amazing Box en algunos móviles. Si la aplicación se cierra al cargar un fractal, ya no intentará abrirlo al reiniciar. Si Android la cierra después de abrirlo, recuperarás la vista correcta.

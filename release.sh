@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Release the next patch everywhere: ./release.sh [--dry-run] [--version X.Y.Z] [--notes-file F]
+# Release the next patch everywhere: ./release.sh [--dry-run] [--version X.Y.Z] [--notes-file F] [--notes-file-es F]
 #   no arguments  scripts/release_next.py (plan, prep PR, prepare lanes, publish)
 #   --best-effort scripts/release_platform_lanes.py (one prepare or publish phase)
 set -euo pipefail

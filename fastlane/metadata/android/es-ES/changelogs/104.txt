@@ -1,0 +1,1 @@
+La búsqueda combina palabras del nombre, la dimensión y la categoría del fractal. Las paletas se animan con más fluidez y el caleidoscopio ya no deja sectores vacíos. Al tocar dos veces, el detalle elegido se mantiene en su sitio. La inercia al arrastrar es más uniforme en pantallas con distintas frecuencias de refresco.

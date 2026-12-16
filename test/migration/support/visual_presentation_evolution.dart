@@ -1299,6 +1299,10 @@ const maintenanceStages = <MaintenanceStage>[
     'presets': {'lib/core/controllers/input/fractal_view_input_bounds.dart'},
     'shader-contracts': {'lib/core/controllers/input/fractal_view_input_bounds.dart'},
   }),
+  MaintenanceStage('AURORA-APP-ICON', [
+    'pubspec.yaml',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _catalogLabelPaths = {'lib/l10n/catalog_labels.dart'};
@@ -2201,6 +2205,15 @@ void validateVisualStage(Map stage,
                   '9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f',
           'visible catalog count manifest');
     }
+    if (stage['task'] == 'AURORA-APP-ICON' &&
+        before.containsKey('pubspec.yaml')) {
+      visualRequire(
+          before['pubspec.yaml'] ==
+                  '9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f' &&
+              after['pubspec.yaml'] ==
+                  '54960bc2958d4353ce3c615bb16bfc38196448301d2a4969bf96107a2c558459',
+          'Aurora icon manifest');
+    }
     for (final map in [before, after]) {
       visualRequire(
           map.keys.every((k) => k is String) &&
@@ -2838,6 +2851,8 @@ void validateVisualSourceChain(
         '    - migration/baseline/reference-renders/smoke-inputs.json\n';
     var pubspec = File('pubspec.yaml')
         .readAsStringSync()
+        .replaceFirst('adaptive_icon_background: "#df359c"',
+            'adaptive_icon_background: "#f300d3"')
         .replaceFirst(audioEnvironment, oldAudioEnvironment)
         .replaceFirst(audioDependency, '')
         .replaceFirst(smokeInputsRegistration, '')
