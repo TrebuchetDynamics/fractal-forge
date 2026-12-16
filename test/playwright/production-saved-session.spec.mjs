@@ -31,14 +31,21 @@ async function savedSession(page) {
   return page.evaluate(() => JSON.parse(JSON.parse(localStorage.getItem('flutter.viewer_session_v1'))));
 }
 
+function newtonCanvas(page) {
+  return page.getByRole('group', { name: 'Interactive fractal canvas', exact: true })
+    .filter({ has: page.getByRole('button', {
+      name: 'Newton Fractal (z³ - 1). Show formula and limits.', exact: true,
+    }) });
+}
+
 async function expectNewton(page) {
   await expect(page.getByRole('button', { name: /back to catalog/i })).toBeVisible();
-  await expect(page.getByRole('group', { name: /Interactive fractal canvas Newton Fractal/ })).toBeVisible();
+  await expect(newtonCanvas(page)).toBeVisible();
   await expect(page.locator('canvas').first()).toBeVisible();
 }
 
 async function applyLegacyPreset(page) {
-  await page.getByRole('group', { name: /Interactive fractal canvas Newton Fractal/ })
+  await newtonCanvas(page)
     .click({ button: 'right', position: { x: 300, y: 250 }, force: true });
   await page.getByRole('menuitem', { name: /open presets/i }).click({ force: true });
   const savedPreset = page.getByRole('button', { name: preset.name, exact: true });

@@ -86,8 +86,14 @@ class FdroidMrTest(unittest.TestCase):
         self.assertFalse(any("push" in c for c in calls))
         self.assertEqual(posted, [])
 
-    def test_closed_mr_is_never_updated(self):
+    def test_merged_mr_is_distinguished_from_closed_without_writing(self):
         client, calls, _ = self.fake(state="merged")
+        with self.assertRaises(mr.AlreadyMerged):
+            client.update("1.1.137", 137, COMMIT, "new: 1\n", {})
+        self.assertEqual(len(calls), 1)
+
+    def test_closed_mr_is_never_updated(self):
+        client, calls, _ = self.fake(state="closed")
         with self.assertRaises(RuntimeError):
             client.update("1.1.130", 130, COMMIT, "new: 1\n", {})
         self.assertFalse(any("clone" in c for c in calls))

@@ -16,11 +16,18 @@ def has_julia_canvas(capture: str) -> bool:
         root = ET.fromstring(capture[start : end + len("</hierarchy>")])
     except ET.ParseError:
         return False
-    return any(
-        node.get("content-desc", "").splitlines()
-        == ["Interactive fractal canvas", "Julia"]
-        for node in root.iter("node")
-    )
+    for node in root.iter("node"):
+        label = node.get("content-desc", "")
+        if label.splitlines() == ["Interactive fractal canvas", "Julia"]:
+            return True
+        # The viewer title now opens the formula sheet from a button on the canvas.
+        if label == "Interactive fractal canvas" and any(
+            child.get("class") == "android.widget.Button"
+            and child.get("content-desc") == "Julia. Show formula and limits."
+            for child in node.findall("node")
+        ):
+            return True
+    return False
 
 
 if __name__ == "__main__":
