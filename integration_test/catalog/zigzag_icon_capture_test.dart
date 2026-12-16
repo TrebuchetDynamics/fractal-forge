@@ -34,13 +34,43 @@ void main() {
       ..createSync(recursive: true);
     const size = 2048.0;
     for (final candidate in const [
-      (name: 'siegel', real: -0.391, imag: -0.587, zoom: 0.65),
-      (name: 'twin', real: -0.74543, imag: 0.11301, zoom: 0.35),
-      (name: 'classic', real: -0.8, imag: 0.156, zoom: 0.35),
+      (
+        name: 'siegel',
+        real: -0.391,
+        imag: -0.587,
+        zoom: 0.65,
+        palette: 0,
+        iterations: 280,
+      ),
+      (
+        name: 'twin',
+        real: -0.74543,
+        imag: 0.11301,
+        zoom: 0.35,
+        palette: 0,
+        iterations: 280,
+      ),
+      (
+        name: 'classic',
+        real: -0.8,
+        imag: 0.156,
+        zoom: 0.35,
+        palette: 0,
+        iterations: 280,
+      ),
+      (
+        name: 'aurora',
+        real: -0.835,
+        imag: -0.2321,
+        zoom: 0.225,
+        palette: 58,
+        iterations: 48,
+      ),
     ]) {
-      controller.updateParam('colorScheme', 0);
+      controller.updateParam('colorScheme', candidate.palette);
       controller.updateParam('juliaCReal', candidate.real);
       controller.updateParam('juliaCImag', candidate.imag);
+      controller.updateParam('iterations', candidate.iterations);
       controller.updateView(controller.view.copyWith(zoom: candidate.zoom));
       final key = GlobalKey();
       final sink = FractalRenderSnapshotSink();
@@ -82,6 +112,11 @@ void main() {
       final snapshot = sink.snapshot!;
       expect(snapshot.module.id, 'f0186_zig_zag_julia');
       expect(snapshot.time, 0);
+      expect(snapshot.state.params['colorScheme'], candidate.palette);
+      expect(snapshot.state.params['iterations'], candidate.iterations);
+      expect(snapshot.state.params['juliaCReal'], candidate.real);
+      expect(snapshot.state.params['juliaCImag'], candidate.imag);
+      expect(snapshot.state.view.zoom, candidate.zoom);
       final boundary =
           key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
       expect(boundary.size, const Size(size, size));

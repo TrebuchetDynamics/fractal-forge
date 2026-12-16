@@ -25,7 +25,7 @@ void main() {
   testWidgets('Zig-Zag icon saved state reopens in the actual app viewer',
       (tester) async {
     final path = Platform.environment['ICON_VIEW_STATE'] ??
-        'build/test_output/zigzag-icon/raw/zigzag-palette-10.json';
+        'assets/icon/zig_zag_julia/source-state.json';
     final saved =
         jsonDecode(File(path).readAsStringSync()) as Map<String, dynamic>;
     expect(saved['moduleId'], 'f0186_zig_zag_julia');

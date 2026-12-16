@@ -626,13 +626,12 @@ PY
 )"
   [[ -n "$listing_title" ]] || die "en-US Play listing title is empty"
 
-  # Owner-approved open-spiral icon (924cb17d); refreshed after the old
-  # pre-redesign pin blocked the 1.1.116 listing update.
+  # Pin the owner-selected Aurora icon for the next authorized Play release.
   PLAY_TRACK="$PLAY_TRACK" PLAY_RELEASE_STATUS="$PLAY_RELEASE_STATUS" \
     PLAY_LISTING_TITLE="$listing_title" \
     PLAY_LISTINGS_JSON="$PROJECT_ROOT/docs/play-store-localized-listings.json" \
     PLAY_LISTING_ICON="$PROJECT_ROOT/assets/icon/ic_launcher_512.png" \
-    PLAY_LISTING_ICON_SHA256="c22c4fde194800588d21ad3ef2047749bb6335ce4b3fff605c00b1a054396c41" \
+    PLAY_LISTING_ICON_SHA256="8f1850e8c8fb1bda22dd573d210e86c1d52f31d7351dba5c5e3b795ca61bacf5" \
     PLAY_RECEIPT_PATH="$ARTIFACT_DIR/play-publication-receipt.json" \
     "$SCRIPT_DIR/build-upload-playstore.sh" --skip-build \
       --prebuilt-aab "$staged_aab" \
