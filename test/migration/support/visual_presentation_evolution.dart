@@ -1363,6 +1363,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('WEB-DEBUG-749', [
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('TOOLBAR-RESTORE-748', [
     'lib/core/services/storage/renderer_settings_service.dart',
     'lib/l10n/app_localizations.dart',

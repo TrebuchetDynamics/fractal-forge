@@ -15,20 +15,68 @@ void main() {
   ) as Map<String, dynamic>;
   final rows = (manifest['rows'] as List).cast<Map<String, dynamic>>();
 
-  test('schema1 inventory expands to exactly 119 component and 84 browser rows',
-      () {
-    expect(validateOverlayMatrix(manifest), isEmpty);
-    expect(rows, hasLength(119));
-    for (var index = 0; index < rows.length; index++) {
-      final missing = jsonDecode(jsonEncode(manifest)) as Map<String, dynamic>;
-      (missing['rows'] as List).removeAt(index);
-      expect(validateOverlayMatrix(missing),
-          contains('missing row ${rows[index]['id']}'));
-    }
-    final changed = jsonDecode(jsonEncode(manifest)) as Map<String, dynamic>;
-    changed['rows'][0]['inputs']['text_scale'] = 3;
-    expect(validateOverlayMatrix(changed), isNotEmpty);
-  });
+  test(
+    'schema1 inventory expands to exactly 119 component and 89 browser rows',
+    () {
+      expect(validateOverlayMatrix(manifest), isEmpty);
+      expect(rows, hasLength(119));
+      final states = (manifest['states'] as List).cast<Map<String, dynamic>>();
+      final enabled = states
+          .where((s) => s['browser']['available'] == true)
+          .map((s) => s['id'])
+          .toSet();
+      expect(enabled, hasLength(24));
+      expect(
+        states.where((s) => s['browser']['available'] == false),
+        hasLength(8),
+      );
+      final browser = rows.where(
+        (r) => enabled.contains(r['state']) && r['category'] != 'keyboard',
+      );
+      expect(browser, hasLength(89));
+      for (final entry in {'baseline': 72, 'stress': 16, 'oled': 1}.entries) {
+        expect(
+          browser.where((r) => r['category'] == entry.key),
+          hasLength(entry.value),
+        );
+      }
+      final reports = browser.where((r) => r['state'] == 'report-notes');
+      expect(
+        reports.map((r) => r['id']),
+        unorderedEquals([
+          'report-notes--baseline--375x667',
+          'report-notes--baseline--768x1024',
+          'report-notes--baseline--1440x900',
+          'report-notes--stress--320x568',
+          'report-notes--stress--667x375',
+        ]),
+      );
+      final duplicate =
+          jsonDecode(jsonEncode(manifest)) as Map<String, dynamic>;
+      duplicate['rows'].add(reports.first);
+      expect(validateOverlayMatrix(duplicate), isNotEmpty);
+      final excluded = jsonDecode(jsonEncode(manifest)) as Map<String, dynamic>;
+      excluded['states'].singleWhere(
+        (s) => s['id'] == 'report-notes',
+      )['browser'] = {
+        'available': false,
+        'exclusion_reason': 'native only',
+      };
+      expect(validateOverlayMatrix(excluded), isNotEmpty);
+      for (var index = 0; index < rows.length; index++) {
+        final missing =
+            jsonDecode(jsonEncode(manifest)) as Map<String, dynamic>;
+        (missing['rows'] as List).removeAt(index);
+        expect(
+          validateOverlayMatrix(missing),
+          contains('missing row ${rows[index]['id']}'),
+        );
+      }
+      final changed = jsonDecode(jsonEncode(manifest)) as Map<String, dynamic>;
+      changed['rows'][0]['inputs']['text_scale'] = 3;
+      expect(validateOverlayMatrix(changed), isNotEmpty);
+    },
+  );
 
   test('missing row, PNG, measurement, overflow and error cannot pass', () {
     final row = rows.first;

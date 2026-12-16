@@ -96,7 +96,6 @@ const _componentOnly = <String>[
   'export-progress',
   'share-fallback',
   'gpu-report',
-  'report-notes',
 ];
 
 /// Independent expansion of the issue's contract; does not trust fixture counts.
@@ -166,7 +165,7 @@ List<String> validateOverlayMatrix(Map<String, dynamic> manifest) {
   }
   add('export-options', 'oled', 375, 667, theme: 'oled');
   final seen = <String>{};
-  var browserRows = 0;
+  final browserRows = {'baseline': 0, 'stress': 0, 'oled': 0};
   for (final row in (manifest['rows'] as List).cast<Map<String, dynamic>>()) {
     final id = row['id'] as String;
     final inputs = row['inputs'] as Map;
@@ -182,14 +181,21 @@ List<String> validateOverlayMatrix(Map<String, dynamic> manifest) {
     }
     if (!_componentOnly.contains(row['state']) &&
         row['category'] != 'keyboard') {
-      browserRows++;
+      final category = row['category'];
+      if (browserRows.containsKey(category)) {
+        browserRows[category] = browserRows[category]! + 1;
+      }
     }
   }
   for (final id in expected.keys.where((id) => !seen.contains(id))) {
     errors.add('missing row $id');
   }
-  if (browserRows != 84 || manifest['browser_derivation']['text_scale'] != 1) {
-    errors.add('expected independent browser84 at text scale1');
+  final derivation = manifest['browser_derivation'] as Map;
+  if (!mapEquals(browserRows, {'baseline': 72, 'stress': 16, 'oled': 1}) ||
+      browserRows.entries.any((e) => derivation[e.key] != e.value) ||
+      derivation['total'] != 89 ||
+      derivation['text_scale'] != 1) {
+    errors.add('expected 89 browser rows at text scale 1');
   }
   return errors;
 }
@@ -911,7 +917,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
         await pumpAccessibilityTestFrames(tester);
       }
       final titleText = switch (state) {
-        'edit-menu' => l10n.viewerEditTools,
+        'edit-menu' => l10n.viewerMoreTools,
         'controls-2d' || 'controls-3d' => l10n.controlsTitle,
         'palette-top' || 'palette-last-selected' => l10n.paramColorScheme,
         'presets-built-in' ||
@@ -941,7 +947,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
         _ => throw StateError('No title contract $state'),
       };
       final title = switch (state) {
-        'theme-selector' => find.descendant(
+        'edit-menu' || 'theme-selector' => find.descendant(
           of: find.byType(BottomSheet),
           matching: find.text(titleText),
         ),

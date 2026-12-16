@@ -14,15 +14,15 @@ const digest = (bytes) => createHash('sha256').update(bytes).digest('hex');
 const output = process.env.UI_OVERLAY_CAPTURE_DIR;
 const sample = 'Capture sample preset';
 const lastPalette = { en: 'Ocean relief 4', es: 'Relieve Océano 4' }; // Index 63
-const expected = { baseline: 69, stress: 14, oled: 1 };
+const expected = { baseline: 72, stress: 16, oled: 1 };
 
 function selectRows(matrix) {
   assert.equal(matrix.schema, 1, 'unsupported matrix schema');
   assert.equal(new Set(matrix.states.map(({ id }) => id)).size, 32, 'state IDs');
   const enabled = new Set(matrix.states.filter(({ browser }) => browser.available).map(({ id }) => id));
   const excluded = matrix.states.filter(({ browser }) => !browser.available);
-  assert.equal(enabled.size, 23, 'browser state count');
-  assert.equal(excluded.length, 9, 'component-only state count');
+  assert.equal(enabled.size, 24, 'browser state count');
+  assert.equal(excluded.length, 8, 'component-only state count');
   assert.ok(excluded.every(({ browser }) => browser.exclusion_reason), 'missing exclusion reason');
   assert.equal(new Set(matrix.rows.map(({ id }) => id)).size, matrix.rows.length, 'duplicate row ID');
   const rows = matrix.rows.filter(({ category, state }) => enabled.has(state) && category !== 'keyboard');
@@ -30,14 +30,14 @@ function selectRows(matrix) {
     assert.equal(rows.filter((row) => row.category === category).length, count, `${category} count`);
     assert.equal(matrix.browser_derivation[category], count, `${category} declaration`);
   }
-  assert.equal(rows.length, 84, 'browser total');
+  assert.equal(rows.length, 89, 'browser total');
   assert.equal(matrix.rows.length, 119, 'component total');
   const stateIds = new Set(matrix.states.map(({ id }) => id));
   assert.ok(matrix.rows.every(({ state }) => stateIds.has(state)), 'row references an unknown state');
-  assert.equal(matrix.browser_derivation.total, 84);
+  assert.equal(matrix.browser_derivation.total, 89);
   assert.equal(matrix.browser_derivation.text_scale, 1);
   const stressStates = ['controls-2d', 'presets-user-populated', 'palette-last-selected',
-    'export-options', 'text-editor', 'looper-ready', 'theme-selector'];
+    'export-options', 'text-editor', 'report-notes', 'looper-ready', 'theme-selector'];
   const tuples = rows.map(({ state, category, inputs: i }) => {
     assert.equal(i.dpr, 1);
     assert.equal(i.reduced_motion, true);
@@ -184,7 +184,24 @@ async function openSurface(page, row, c) {
   switch (row.state) {
     case 'edit-menu':
       await tools();
-      return surface('viewerEditTools', { marker: b('controlsTitle') });
+      return surface('viewerMoreTools', {
+        title: page.getByRole('heading', { name: c.name('viewerMoreTools'), exact: true }),
+        marker: b('controlsTitle'),
+      });
+    case 'report-notes': {
+      await b('tooltipReportFractal').click();
+      const copy = b('actionCopy');
+      await expect(copy).toBeDisabled();
+      const field = page.getByRole('textbox').first();
+      const tag = starts('button', 'reportTagLowPerformance');
+      await field.fill('Synthetic overlay audit notes');
+      await reveal(page, tag, field, { delta: 90 });
+      await tag.click();
+      await expect(copy).toBeEnabled();
+      await reveal(page, t('reportDialogTitle'), tag, { delta: -10000, action: false });
+      return surface('reportDialogTitle', { marker: t('reportDialogNotes'),
+        actions: [close, copy], dismiss: b('buttonCancel') });
+    }
     case 'controls-2d':
     case 'controls-3d':
       await tool('controlsTitle');
@@ -340,6 +357,9 @@ async function capture(page, browser, row, result, metadata) {
       { id: 'overlay-capture-sample', name, moduleId: 'mandelbrot', params: { iterations: 100 },
         createdAt: '2026-01-01T00:00:00.000Z' },
     ]))), sample);
+  }
+  if (row.state === 'report-notes') {
+    await page.addInitScript(() => localStorage.setItem('flutter.debug_mode_enabled', 'true'));
   }
   const settings = ['theme-selector', 'about-dialog'].includes(row.state);
   const back = c.starts('button', 'viewerBackToCatalog');
@@ -519,6 +539,12 @@ if (output && process.env.PLAYWRIGHT_OVERLAY_AUDIT === '1') {
     assert.throws(() => selectRows({ ...manifest, schema: 0 }), /schema/);
     assert.throws(() => selectRows({ ...manifest, rows: manifest.rows.slice(1) }), /baseline count/);
     assert.throws(() => selectRows({ ...manifest, rows: [...manifest.rows, manifest.rows[0]] }), /duplicate row ID/);
+    const reportRow = manifest.rows.find((row) => row.state === 'report-notes');
+    assert.throws(() => selectRows({ ...manifest, rows: manifest.rows.filter((r) => r !== reportRow) }), /baseline count/);
+    assert.throws(() => selectRows({ ...manifest, rows: [...manifest.rows, reportRow] }), /duplicate row ID/);
+    const excluded = structuredClone(manifest);
+    excluded.states.find((s) => s.id === 'report-notes').browser.available = false;
+    assert.throws(() => selectRows(excluded), /browser state count/);
     report(rows, metadata);
   });
   for (const row of rows) {
