@@ -1,4 +1,5 @@
 import 'package:flutter/widgets.dart';
+import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 
 /// Shared widgets can also be embedded in a plain MaterialApp without our
@@ -6,7 +7,5 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 AppLocalizations messagesOf(BuildContext context) =>
     AppLocalizations.of(context) ??
     lookupAppLocalizations(
-      basicLocaleListResolution([
-        Localizations.localeOf(context),
-      ], AppLocalizations.supportedLocales),
+      resolveAppLocale([Localizations.localeOf(context)], supportedAppLocales),
     );

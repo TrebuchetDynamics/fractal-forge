@@ -21,11 +21,23 @@ def signature(text):
     if not isinstance(text, str) or not text.strip():
         raise ValueError('empty or non-string message')
     arguments = {}
+    isolates = 0
     pos = 0
     while pos < len(text):
         if text[pos] == '}':
             raise ValueError('unexpected }')
-        if text[pos] != '{':
+        # Each recursive call checks one real ICU branch. An isolate must
+        # not be closed by a different plural/select case or paragraph.
+        char = text[pos]
+        if '\u202a' <= char <= '\u202e':
+            raise ValueError('use bidi isolates instead of embeddings or overrides')
+        if '\u2066' <= char <= '\u2068':
+            isolates += 1
+        elif char == '\u2069':
+            isolates -= 1
+        if isolates < 0 or (isolates and char in '\n\r'):
+            raise ValueError('unbalanced bidi isolate')
+        if char != '{':
             pos += 1
             continue
         match = re.match(r'\{\s*(\w+)\s*(?:\}|,\s*(select|plural)\s*,\s*)', text[pos:])
@@ -62,6 +74,8 @@ def signature(text):
         if kind and (name, kind) in arguments:
             raise ValueError(f'duplicate {kind} for {name}')
         arguments[name, kind] = branches
+    if isolates:
+        raise ValueError('unbalanced bidi isolate')
     return arguments
 
 
@@ -106,7 +120,10 @@ def compare(source, target, language):
 def read(path):
     tag = path.stem[4:]
     try:
-        data = json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
+        source = path.read_text(encoding='utf-8')
+        if re.search(r'[\u202a-\u202e\u2066-\u2069]', source):
+            raise ValueError('write bidi controls as Unicode escapes in ARB')
+        data = json.loads(source, object_pairs_hook=unique)
         if not isinstance(data, dict) or data.get('@@locale') != tag:
             raise ValueError(f'@@locale: expected {tag}')
         return data
