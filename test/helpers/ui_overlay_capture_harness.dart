@@ -831,10 +831,11 @@ Future<OverlayCaptureResult> captureOverlayRow(
         await _activate(tester, find.byKey(launcherKey));
       } else if (settings) {
         await _activate(
-            tester,
-            find.text(state == 'theme-selector'
-                ? l10n.paramColorScheme
-                : l10n.settingsAbout));
+          tester,
+          state == 'theme-selector'
+              ? _key('settingsThemeTile')
+              : find.text(l10n.settingsAbout),
+        );
       } else if (state == 'gpu-report') {
         await _activate(tester,
             find.widgetWithText(OutlinedButton, l10n.cpuFallbackReport));
@@ -939,15 +940,26 @@ Future<OverlayCaptureResult> captureOverlayRow(
         'gpu-report' => l10n.debugReportTitle,
         _ => throw StateError('No title contract $state'),
       };
-      final title = state.startsWith('history-')
-          // The tab repeats the heading's label. Its geometry is not the title.
-          ? find
+      final title = switch (state) {
+        'theme-selector' => find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text(titleText),
+        ),
+        // The tab repeats the heading's label. Its geometry is not the title.
+        _ when state.startsWith('history-') =>
+          find
               .descendant(
-                  of: find.byType(HistorySheet), matching: find.text(titleText))
-              .first
-          : find.text(titleText).last;
-      expect(title, findsOneWidget,
-          reason: '$state title must exist before capture');
+                of: find.byType(HistorySheet),
+                matching: find.text(titleText),
+              )
+              .first,
+        _ => find.text(titleText).last,
+      };
+      expect(
+        title,
+        findsOneWidget,
+        reason: '$state title must exist before capture',
+      );
       await tester.ensureVisible(title);
       await pumpAccessibilityTestFrames(tester);
       expect(title.hitTestable(), findsOneWidget,
