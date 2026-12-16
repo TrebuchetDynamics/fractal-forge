@@ -1,0 +1,1 @@
+Zoom up to 10³⁰× into Mandelbrot, Julia and Burning Ship on supported GPUs. Startup tips, error messages and screen reader guidance now follow your language more consistently.
