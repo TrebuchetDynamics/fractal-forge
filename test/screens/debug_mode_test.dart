@@ -80,11 +80,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
     expect(error, findsOneWidget);
-    await tester.pump(const Duration(seconds: 5));
-    await tester.pumpAndSettle();
-    expect(error, findsNothing);
     navigator.pop();
     await tester.pumpAndSettle();
+    expect(error, findsNothing);
     expect(shortcut, findsNothing);
 
     store.result = Completer<bool>();

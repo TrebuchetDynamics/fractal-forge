@@ -1,23 +1,40 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/app_feedback_snack_bar.dart';
 import 'package:provider/provider.dart';
 
-/// Reports a rejected Debug or Controls edit only on its originating route.
-Future<void> reportPreferenceSave(
-    BuildContext context, Future<bool> save) async {
-  if (await save ||
-      !context.mounted ||
-      ModalRoute.of(context)?.isCurrent != true) {
-    return;
-  }
-  ScaffoldMessenger.of(context).showSnackBar(
-    appFeedbackSnackBar(
-      message: AppLocalizations.of(context)!.settingsPreferenceSaveFailed,
-      success: false,
-    ),
+/// Scope save failures to this page. Keep the outer Scaffold available for
+/// app-wide messages (such as language changes) that follow navigation.
+Widget preferenceSaveBody(Widget Function(ValueChanged<Future<bool>> save) body) {
+  return ScaffoldMessenger(
+    child: Builder(builder: (context) {
+      Future<void> save(Future<bool> result) async {
+        final messenger = ScaffoldMessenger.of(context);
+        messenger.removeCurrentSnackBar();
+        if (await result ||
+            !context.mounted ||
+            ModalRoute.of(context)?.isCurrent != true) {
+          return;
+        }
+        // Concurrent keys or successive slider ticks must not queue errors.
+        messenger
+          ..removeCurrentSnackBar()
+          ..showSnackBar(appFeedbackSnackBar(
+            message: AppLocalizations.of(context)!.settingsPreferenceSaveFailed,
+            success: false,
+          ));
+      }
+
+      return Scaffold(
+        primary: false,
+        resizeToAvoidBottomInset: false,
+        backgroundColor: Colors.transparent,
+        body: body(save),
+      );
+    }),
   );
 }
 
@@ -28,31 +45,37 @@ class ControlsSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final settings = context.watch<RendererSettingsService>();
+    final target = AccessibleSizing.touchTargetSize(
+      largeTargets: context.select<AccessibilityService, bool>(
+        (service) => service.largeTargetsEnabled,
+      ),
+    );
+    final toolbarSize = target < kToolbarHeight ? kToolbarHeight : target;
     final order = settings.viewerToolOrder;
     final textTheme = Theme.of(context).textTheme;
 
-    void save(Future<bool> result) => reportPreferenceSave(context, result);
-
-    void moveTool(int from, int to) {
+    Future<bool> moveTool(int from, int to) {
       final reordered = order.toList();
       reordered.insert(to, reordered.removeAt(from));
-      save(settings.setViewerToolOrder(reordered));
+      return settings.setViewerToolOrder(reordered);
     }
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: toolbarSize,
+        leadingWidth: toolbarSize,
         title: Text(l10n.controlsTitle),
         leading: IconButton(
           icon: const BackButtonIcon(),
           tooltip: l10n.semanticBackButton,
           onPressed: () => Navigator.of(context).pop(),
           style: IconButton.styleFrom(
-            minimumSize: const Size.square(48),
+            minimumSize: Size.square(target),
             tapTargetSize: MaterialTapTargetSize.padded,
           ),
         ),
       ),
-      body: SafeArea(
+      body: preferenceSaveBody((save) => SafeArea(
         child: Center(
           child: ConstrainedBox(
             constraints: const BoxConstraints(maxWidth: 720),
@@ -73,23 +96,26 @@ class ControlsSettingsScreen extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: 48,
-                    child: Slider(
-                      value: settings.dragSensitivity,
-                      min: RendererSettingsService.minDragSensitivity,
-                      max: RendererSettingsService.maxDragSensitivity,
-                      divisions: 15,
-                      label: l10n.controlsDragSensitivity,
-                      showValueIndicator: ShowValueIndicator.never,
-                      semanticFormatterCallback:
-                          l10n.controlsDragSensitivityValue,
-                      onChanged: (value) =>
-                          save(settings.setDragSensitivity(value)),
+                    height: target,
+                    // Merge the fixed 48px thumb semantics into the full hit area.
+                    child: MergeSemantics(
+                      child: Slider(
+                        value: settings.dragSensitivity,
+                        min: RendererSettingsService.minDragSensitivity,
+                        max: RendererSettingsService.maxDragSensitivity,
+                        divisions: 15,
+                        label: l10n.controlsDragSensitivity,
+                        showValueIndicator: ShowValueIndicator.never,
+                        semanticFormatterCallback:
+                            l10n.controlsDragSensitivityValue,
+                        onChanged: (value) =>
+                            save(settings.setDragSensitivity(value)),
+                      ),
                     ),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    minTileHeight: 48,
+                    minTileHeight: target,
                     title: Text(l10n.controlsDoubleTapZoom),
                     value: settings.doubleTapZoomEnabled,
                     onChanged: (value) =>
@@ -105,21 +131,23 @@ class ControlsSettingsScreen extends StatelessWidget {
                     _ViewerToolSetting(
                       key: ValueKey(tool),
                       tool: tool,
+                      target: target,
                       visible: !settings.hiddenViewerTools.contains(tool),
                       onVisibilityChanged: (visible) =>
                           save(settings.setViewerToolVisible(tool, visible)),
-                      moveUp:
-                          index == 0 ? null : () => moveTool(index, index - 1),
+                      moveUp: index == 0
+                          ? null
+                          : () => save(moveTool(index, index - 1)),
                       moveDown: index == order.length - 1
                           ? null
-                          : () => moveTool(index, index + 1),
+                          : () => save(moveTool(index, index + 1)),
                     ),
                 ],
               ),
             ),
           ),
         ),
-      ),
+      )),
     );
   }
 }
@@ -128,6 +156,7 @@ class _ViewerToolSetting extends StatelessWidget {
   const _ViewerToolSetting({
     super.key,
     required this.tool,
+    required this.target,
     required this.visible,
     required this.onVisibilityChanged,
     required this.moveUp,
@@ -135,6 +164,7 @@ class _ViewerToolSetting extends StatelessWidget {
   });
 
   final ViewerTool tool;
+  final double target;
   final bool visible;
   final ValueChanged<bool> onVisibilityChanged;
   final VoidCallback? moveUp;
@@ -153,19 +183,17 @@ class _ViewerToolSetting extends StatelessWidget {
       _ => throw ArgumentError.value(tool, 'tool'),
     };
     final moveButtonStyle = IconButton.styleFrom(
-      minimumSize: const Size.square(AccessibleSizing.minTouchTarget),
+      minimumSize: Size.square(target),
     );
-    return Row(
+    final toggle = SwitchListTile(
+      contentPadding: const EdgeInsetsDirectional.only(end: 4),
+      minTileHeight: target,
+      title: Text(label),
+      value: visible,
+      onChanged: onVisibilityChanged,
+    );
+    final moves = Wrap(
       children: [
-        Expanded(
-          child: SwitchListTile(
-            contentPadding: const EdgeInsetsDirectional.only(end: 4),
-            minTileHeight: 48,
-            title: Text(label),
-            value: visible,
-            onChanged: onVisibilityChanged,
-          ),
-        ),
         IconButton(
           tooltip: l10n.controlsMoveToolUp(label),
           onPressed: moveUp,
@@ -179,6 +207,19 @@ class _ViewerToolSetting extends StatelessWidget {
           style: moveButtonStyle,
         ),
       ],
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Leave room for the switch, its gap and a short scaled tool name.
+        final labelWidth = MediaQuery.textScalerOf(context).scale(16) * 8;
+        if (constraints.maxWidth < 2 * target + 80 + labelWidth) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [toggle, moves],
+          );
+        }
+        return Row(children: [Expanded(child: toggle), moves]);
+      },
     );
   }
 }

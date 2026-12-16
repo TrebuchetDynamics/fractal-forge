@@ -162,10 +162,19 @@ void main() {
 
         await capture('home');
         await tester.tap(find.byKey(const ValueKey('homeSettingsButton')));
+        await pumpForUiTransition(tester);
+        final themeTile = find.byKey(const Key('settingsThemeTile'));
+        if (themeTile.hitTestable().evaluate().isEmpty) {
+          await tester.ensureVisible(themeTile);
+        }
         await capture('settings');
-        await tester.tap(find.text(l10n.settingsPaletteSubtitle));
+        await tester.tap(themeTile.hitTestable());
         await capture('theme');
-        Navigator.of(tester.element(find.text(l10n.settingsColorTheme))).pop();
+        final themeTitle = find.descendant(
+          of: find.byType(BottomSheet),
+          matching: find.text(l10n.settingsColorTheme),
+        );
+        Navigator.of(tester.element(themeTitle)).pop();
         await pumpForUiTransition(tester);
         await tester.tap(find.byType(BackButton));
         await pumpForUiTransition(tester);

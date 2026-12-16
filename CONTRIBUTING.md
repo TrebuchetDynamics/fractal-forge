@@ -89,8 +89,12 @@ For the complete offline integration check, use the [common gate](docs/engineeri
 
 ### Translations and narrow screens
 
-Use `lib/l10n/app_en.arb` as the template. Update **every installed**
-`app_*.arb` in that directory, including Spanish. In `@key.description`, say
+Use `lib/l10n/app_en.arb` as the template. Keep all 22 languages complete
+in `lib/l10n/app_*.arb`. Brazilian Portuguese and Traditional Chinese live in
+`app_pt.arb` and `app_zh.arb`; keep `app_pt_BR.arb` and `app_zh_Hant.arb` for
+public locale registration and any variant overrides. Match `@@locale` to the
+file suffix. Never expose the two generation parents in Settings or Apple
+`CFBundleLocalizations`. In `@key.description`, say
 where the copy appears, what the control does and any space or spoken-label
 constraints. Describe variable types, examples and units in `placeholders`.
 Keep placeholder names, ICU `select` labels, explicit number cases and `other`;
@@ -98,7 +102,10 @@ translate the branch text and use the target language's plural categories.
 Never translate storage or module IDs. For a reviewed identical string, give
 that **locale and key** its own reason, for example
 `"@appTitle": {"description": "Invariant: Fractal Forge is the product name."}`.
-Keep any existing context and placeholder metadata.
+Keep any existing context and placeholder metadata. For mixed-direction
+math, use escaped isolates such as `\u2066cabs2(z) <= 4\u2069`. Balance each
+line and ICU branch separately. The checker validates ARB escapes before
+Flutter expands them into literal controls in generated Dart.
 
 With the [pinned offline setup](AGENTS.md#common-offline-integration-gate):
 
@@ -115,15 +122,10 @@ including additions and removal of obsolete outputs. CI regenerates from
 scratch, checks for untracked files and tests the public picker and screens at
 360×800 (1× and 2× text) and 1024×768 (1×) for each active locale.
 
-For an **uncommitted** language, put `app_de.arb` (`@@locale`: `de`) under
-`lib/l10n/incoming/de/` and run `tool/check_locale.sh de` on Linux. Use the
-approved picker tag as the directory and argument. For `pt-BR` supply both
-`app_pt_BR.arb` and `app_pt.arb`; for `zh-Hant` supply `app_zh_Hant.arb` and
-`app_zh.arb`. Match `@@locale` to the file suffix, including underscores.
-Keep these files out of the active directory until integration. The command
-uses the pinned `FLUTTER_ROOT` and `PUB_CACHE` (or the shared offline cache),
-regenerates in a disposable copy and prints a separate temporary directory for
-PNGs, semantics and font reports. Review then delete that directory.
+For screenshots and semantics, set `LOCALE_EVIDENCE` to an existing private
+output directory and run `flutter test --no-pub test/l10n/locale_layout_test.dart`.
+Review the PNGs and font reports, especially for combining marks, CJK and
+right-to-left copy alongside left-to-right formulas.
 
 Check the font report separately: SDK Roboto is a test substitute. If a script
 font is missing, install fontconfig and a font covering the language and rerun;

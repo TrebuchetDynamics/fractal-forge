@@ -22,6 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 // ignore: depend_on_referenced_packages
 import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
+import '../a11y/shared/painted_contrast.dart';
 import '../helpers/overflow_guard.dart';
 import '../helpers/viewer_test_app.dart';
 
@@ -30,8 +31,11 @@ Future<AccessibilityService> _pumpScreen(
   double textScale = 1.0,
   Locale locale = const Locale('en'),
   ThemeData? theme,
+  Map<String, Object>? initialPreferences = const {},
 }) async {
-  SharedPreferences.setMockInitialValues({});
+  if (initialPreferences != null) {
+    SharedPreferences.setMockInitialValues(initialPreferences);
+  }
   final accessibility = await AccessibilityService.create();
   addTearDown(accessibility.dispose);
   final language = LocalePreference(await SharedPreferences.getInstance());
@@ -65,9 +69,18 @@ Future<AccessibilityService> _pumpScreen(
   return accessibility;
 }
 
-Future<void> _openControls(WidgetTester tester, String title) async {
+final _themeTile = find.byKey(const Key('settingsThemeTile'));
+
+Finder _sheetText(String text) =>
+    find.descendant(of: find.byType(BottomSheet), matching: find.text(text));
+
+Future<void> _openSettingsPage(
+  WidgetTester tester,
+  String title, {
+  double delta = 200,
+}) async {
   final tile = find.text(title);
-  await tester.scrollUntilVisible(tile, 200);
+  await tester.scrollUntilVisible(tile, delta);
   await tester.pumpAndSettle();
   await tester.tap(tile.hitTestable());
   await tester.pumpAndSettle();
@@ -117,7 +130,7 @@ void main() {
         navigator.push(
             MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
         await tester.pumpAndSettle();
-        await _openControls(tester, 'Controles');
+        await _openSettingsPage(tester, 'Controles');
         await tester.ensureVisible(color);
         await tester.tap(color);
         await tester.pumpAndSettle();
@@ -128,6 +141,10 @@ void main() {
       store.result.completeError(StateError('Storage unavailable'));
       await tester.pumpAndSettle();
       expect(tester.widget<SwitchListTile>(color).value, isTrue);
+      expect(error, findsOneWidget);
+      // A second failure must not queue another message behind the first.
+      await tester.tap(color);
+      await tester.pumpAndSettle();
       expect(error, findsOneWidget);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
@@ -153,78 +170,205 @@ void main() {
       expect(palette, findsNothing);
     });
 
-    for (final scale in const [1.0, 1.3, 2.0, 3.0]) {
-      for (final size in const [Size(360, 640), Size(320, 568)]) {
-        testWidgets(
-            'labeled 48px targets without overflow at ${scale}x on $size',
-            (tester) async {
-          await tester.binding.setSurfaceSize(size);
-          addTearDown(() => tester.binding.setSurfaceSize(null));
-          final handle = tester.ensureSemantics();
-          try {
-            await expectNoOverflow(() async {
-              await _pumpScreen(tester, textScale: scale);
-              await _openControls(tester, 'Controls');
-              final controls = {
-                'Drag sensitivity': find.byType(Slider),
-                'Double-tap zoom':
-                    find.widgetWithText(SwitchListTile, 'Double-tap zoom'),
-                'Go back to previous screen':
-                    find.byTooltip('Go back to previous screen'),
-                for (final tool in [
-                  'Undo',
-                  'Play',
-                  'Edit',
-                  'Color',
-                  'Mix',
-                  'Save'
-                ]) ...{
-                  tool: find.widgetWithText(SwitchListTile, tool),
-                  'Move $tool up': find.byTooltip('Move $tool up'),
-                  'Move $tool down': find.byTooltip('Move $tool down'),
-                },
-              };
-              for (final entry in controls.entries) {
-                final (label, control) = (entry.key, entry.value);
-                await tester.ensureVisible(control);
-                await tester.pumpAndSettle();
-                final target = tester.getSize(control);
-                expect(target.width, greaterThanOrEqualTo(48), reason: label);
-                expect(target.height, greaterThanOrEqualTo(48), reason: label);
-                final nodes = find.semantics.byPredicate((node) =>
-                    !node.isMergedIntoParent &&
-                    (node.flagsCollection.isButton
-                        ? node.tooltip == label
-                        : node.label == label));
-                expect(nodes, findsOne, reason: label);
-                final node = nodes.evaluate().single;
-                expect(node.rect.width, greaterThanOrEqualTo(48 - 1e-6),
-                    reason: label);
-                expect(node.rect.height, greaterThanOrEqualTo(48 - 1e-6),
-                    reason: label);
-                if (label == 'Drag sensitivity') {
-                  expect(node.value, '1.0×');
-                  expect(
-                      node
-                          .getSemanticsData()
-                          .hasAction(SemanticsAction.increase),
-                      isTrue);
-                }
-              }
-              await expectLater(
-                  tester, meetsGuideline(labeledTapTargetGuideline));
-            }, reason: 'Controls at $scale x on $size');
-          } finally {
-            handle.dispose();
+    Future<void> checkControls(
+      WidgetTester tester,
+      AppLocalizations l10n, {
+      required bool large,
+    }) async {
+      final minimum = (large ? 56 : 48) - 1e-6;
+      final tools = [
+        l10n.viewerUndo,
+        l10n.viewerPlayCompact,
+        l10n.viewerEditCompact,
+        l10n.viewerColorCompact,
+        l10n.viewerMixCompact,
+        l10n.viewerSaveCompact,
+      ];
+      final controls = {
+        l10n.semanticBackButton: find.byTooltip(l10n.semanticBackButton),
+        l10n.controlsDragSensitivity: find.byType(Slider),
+        l10n.controlsDoubleTapZoom: find.widgetWithText(
+          SwitchListTile,
+          l10n.controlsDoubleTapZoom,
+        ),
+        for (final tool in tools) ...{
+          tool: find.widgetWithText(SwitchListTile, tool),
+          l10n.controlsMoveToolUp(tool): find.byTooltip(
+            l10n.controlsMoveToolUp(tool),
+          ),
+          l10n.controlsMoveToolDown(tool): find.byTooltip(
+            l10n.controlsMoveToolDown(tool),
+          ),
+        },
+      };
+      final disabled = {
+        l10n.controlsMoveToolUp(tools.first),
+        l10n.controlsMoveToolDown(tools.last),
+      };
+      final back = tester.getRect(controls[l10n.semanticBackButton]!);
+      for (final MapEntry(key: label, value: control) in controls.entries) {
+        await tester.ensureVisible(control);
+        await tester.pumpAndSettle();
+        if (!disabled.contains(label)) {
+          expect(control.hitTestable(), findsOneWidget, reason: label);
+        }
+        final rect = tester.getRect(control);
+        expect(rect.width, greaterThanOrEqualTo(minimum), reason: label);
+        expect(rect.height, greaterThanOrEqualTo(minimum), reason: label);
+        if (label != l10n.semanticBackButton) {
+          expect(
+            rect.top,
+            greaterThanOrEqualTo(back.bottom - 1e-6),
+            reason: label,
+          );
+          for (final other in controls.entries) {
+            if (other.key == label) continue;
+            expect(
+              rect.overlaps(tester.getRect(other.value)),
+              isFalse,
+              reason: '$label overlaps ${other.key}',
+            );
           }
+        }
+        final nodes = find.semantics.byPredicate((node) {
+          if (node.isMergedIntoParent) return false;
+          final data = node.getSemanticsData();
+          return data.flagsCollection.isButton
+              ? data.tooltip == label
+              : data.label == label;
         });
+        expect(nodes, findsOne, reason: label);
+        final node = nodes.evaluate().single;
+        expect(node.rect.width, greaterThanOrEqualTo(minimum), reason: label);
+        expect(node.rect.height, greaterThanOrEqualTo(minimum), reason: label);
+        final data = node.getSemanticsData();
+        if (label == l10n.controlsDragSensitivity) {
+          expect(data.flagsCollection.isSlider, isTrue);
+          expect(data.value, l10n.controlsDragSensitivityValue(1));
+          expect(data.hasAction(SemanticsAction.increase), isTrue);
+          expect(data.hasAction(SemanticsAction.decrease), isTrue);
+        } else {
+          expect(
+            data.hasAction(SemanticsAction.tap),
+            !disabled.contains(label),
+            reason: label,
+          );
+          if (tools.contains(label) || label == l10n.controlsDoubleTapZoom) {
+            expect(
+              data.flagsCollection.isToggled,
+              Tristate.isTrue,
+              reason: label,
+            );
+          }
+        }
+      }
+      await expectLater(tester, meetsGuideline(labeledTapTargetGuideline));
+    }
+
+    Future<void> checkMove(
+      WidgetTester tester,
+      AppLocalizations l10n,
+      RendererSettingsService settings,
+    ) async {
+      final color = l10n.viewerColorCompact;
+      final toggle = find.widgetWithText(SwitchListTile, color);
+      final up = find.byTooltip(l10n.controlsMoveToolUp(color));
+      final down = find.byTooltip(l10n.controlsMoveToolDown(color));
+      Future<void> tap(Finder finder) async {
+        await tester.ensureVisible(finder);
+        await tester.pumpAndSettle();
+        await tester.tap(finder);
+        await tester.pumpAndSettle();
+      }
+
+      await tap(toggle);
+      await tester.ensureVisible(up);
+      await tester.pumpAndSettle();
+      final icon = find.descendant(
+        of: up,
+        matching: find.byIcon(Icons.arrow_upward_rounded),
+      );
+      final focus = Focus.of(tester.element(icon));
+      focus.requestFocus();
+      await tester.pump();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      final moved = ViewerToolLayout.rail.toList();
+      moved.insert(2, moved.removeAt(3));
+      expect(settings.viewerToolOrder, moved);
+      expect(settings.hiddenViewerTools, {ViewerTool.palette});
+      expect(Focus.of(tester.element(icon)), same(focus));
+      expect(focus.hasFocus, isTrue);
+      await tap(down);
+      expect(settings.viewerToolOrder, ViewerToolLayout.rail);
+      expect(settings.hiddenViewerTools, {ViewerTool.palette});
+      expect(Focus.of(tester.element(icon)), same(focus));
+      expect(focus.hasFocus, isTrue);
+      await tester.ensureVisible(toggle);
+      await tester.pumpAndSettle();
+      expect(
+        tester
+            .getSemantics(toggle)
+            .getSemanticsData()
+            .flagsCollection
+            .isToggled,
+        Tristate.isFalse,
+      );
+      await tap(toggle);
+    }
+
+    for (final scale in const [1.0, 1.3, 2.0, 3.0]) {
+      for (final (size, locale) in const [
+        (Size(360, 640), Locale('en')),
+        (Size(320, 568), Locale('en')),
+        (Size(360, 640), Locale('es')),
+        (Size(320, 568), Locale('ar')),
+      ]) {
+        testWidgets(
+          'Controls follows Large Touch Targets without clipping reorder actions at ${scale}x on $size ($locale)',
+          (tester) async {
+            await tester.binding.setSurfaceSize(size);
+            addTearDown(() => tester.binding.setSurfaceSize(null));
+            await expectNoOverflow(() async {
+              final l10n = lookupAppLocalizations(locale);
+              final accessibility = await _pumpScreen(
+                tester,
+                textScale: scale,
+                locale: locale,
+              );
+              final settings = tester
+                  .element(find.byType(SettingsScreen))
+                  .read<RendererSettingsService>();
+              for (final large in [true, false]) {
+                await _openSettingsPage(
+                  tester,
+                  l10n.accessibilityTitle,
+                  delta: large ? 200 : -200,
+                );
+                final option = find.text(l10n.accessibilityLargeTargets);
+                await tester.scrollUntilVisible(option, 160);
+                await tester.pumpAndSettle();
+                await tester.tap(option);
+                await tester.pumpAndSettle();
+                expect(accessibility.largeTargetsEnabled, large);
+                await tester.tap(find.byTooltip(l10n.semanticBackButton));
+                await tester.pumpAndSettle();
+                await _openSettingsPage(tester, l10n.controlsTitle);
+                await checkControls(tester, l10n, large: large);
+                await checkMove(tester, l10n, settings);
+                await tester.tap(find.byTooltip(l10n.semanticBackButton));
+                await tester.pumpAndSettle();
+              }
+            }, reason: 'Controls at $scale x on $size');
+          },
+        );
       }
     }
 
     testWidgets('desktop high-contrast reorder buttons are 48px targets',
         (tester) async {
       await _pumpScreen(tester, theme: AppTheme.highContrast);
-      await _openControls(tester, 'Controls');
+      await _openSettingsPage(tester, 'Controls');
       for (final label in ['Move Play up', 'Move Play down']) {
         final control = find.byTooltip(label);
         await tester.ensureVisible(control);
@@ -241,7 +385,7 @@ void main() {
       final settings = tester
           .element(find.byType(SettingsScreen))
           .read<RendererSettingsService>();
-      await _openControls(tester, 'Controles');
+      await _openSettingsPage(tester, 'Controles');
       expect(find.text('Sensibilidad de arrastre'), findsOneWidget);
       expect(find.text('Herramientas del visor'), findsOneWidget);
       expect(find.text('Drag sensitivity'), findsNothing);
@@ -271,6 +415,59 @@ void main() {
   });
 
   group('SettingsScreen accessibility', () {
+    for (final (mode, theme) in [
+      (AppThemeMode.dark, AppTheme.dark),
+      (AppThemeMode.oled, AppTheme.oled),
+      (AppThemeMode.highContrast, AppTheme.highContrast),
+    ]) {
+      testWidgets(
+        'Settings descriptions meet contrast on their own painted surfaces (${mode.name})',
+        (tester) async {
+          final service = await _pumpScreen(tester, theme: theme);
+          await service.setThemeMode(mode);
+          await tester.pumpAndSettle();
+          final context = tester.element(find.byType(SettingsScreen));
+          final strings = AppLocalizations.of(context)!;
+          final settings = context.read<RendererSettingsService>();
+          for (final description in [
+            strings.settingsLanguageSystem,
+            strings.settingsAccessibilitySubtitle,
+            strings.settingsControlsSubtitle,
+            switch (mode) {
+              AppThemeMode.dark => strings.settingsThemeDark,
+              AppThemeMode.oled => strings.settingsThemeOled,
+              AppThemeMode.highContrast => strings.settingsThemeHighContrast,
+            },
+            strings.settingsFormulaLabSubtitle,
+            strings.settingsDebugModeSubtitle,
+            strings.settingsExplorationReminderMinutes(
+              settings.explorationReminderMinutes,
+            ),
+            strings.settingsVersion(kAppVersion),
+          ]) {
+            await tester.scrollUntilVisible(find.text(description), 150);
+            await tester.pumpAndSettle();
+            expectPaintedContrast(tester, description);
+          }
+          await tester.scrollUntilVisible(_themeTile, -150);
+          await tester.pumpAndSettle();
+          await tester.tap(_themeTile);
+          await tester.pumpAndSettle();
+          expect(find.byIcon(Icons.check_rounded), findsOneWidget);
+          for (final description in [
+            strings.settingsColorThemeSubtitle,
+            strings.settingsThemeDarkDescription,
+            strings.settingsThemeOledDescription,
+            strings.settingsThemeHighContrastDescription,
+          ]) {
+            await tester.ensureVisible(find.text(description));
+            await tester.pumpAndSettle();
+            expectPaintedContrast(tester, description);
+          }
+        },
+      );
+    }
+
     testWidgets('text meets the AA contrast ratio', (tester) async {
       final handle = tester.ensureSemantics();
       await _pumpScreen(tester);
@@ -318,12 +515,83 @@ void main() {
       }
     }
 
+    testWidgets('Settings theme row follows both theme entry points', (
+      tester,
+    ) async {
+      void expectRow(String title, String choice) {
+        for (final label in [title, choice]) {
+          expect(
+            find.descendant(of: _themeTile, matching: find.text(label)),
+            findsOneWidget,
+          );
+        }
+      }
+
+      Future<void> tap(Finder target) async {
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+
+      for (final locale in const [Locale('en'), Locale('es')]) {
+        for (final mode in AppThemeMode.values) {
+          await _pumpScreen(
+            tester,
+            locale: locale,
+            initialPreferences: {'app_theme_mode': mode.index},
+          );
+          final l10n = AppLocalizations.of(
+            tester.element(find.byType(SettingsScreen)),
+          )!;
+          final choices = {
+            AppThemeMode.dark: l10n.settingsThemeDark,
+            AppThemeMode.oled: l10n.settingsThemeOled,
+            AppThemeMode.highContrast: l10n.settingsThemeHighContrast,
+          };
+          expectRow(l10n.settingsColorTheme, choices[mode]!);
+          expect(find.text(l10n.paramColorScheme), findsNothing);
+          expect(find.text(l10n.settingsPaletteSubtitle), findsNothing);
+          await tap(_themeTile);
+          expect(_sheetText(l10n.settingsColorTheme), findsOneWidget);
+          for (final entry in choices.entries) {
+            final option = _sheetText(entry.value);
+            await tester.ensureVisible(option);
+            await tester.pumpAndSettle();
+            expect(
+              tester.getSemantics(option).flagsCollection.isSelected,
+              entry.key == mode ? Tristate.isTrue : Tristate.isFalse,
+            );
+          }
+          await tester.ensureVisible(_sheetText(l10n.actionCancel));
+          await tester.pumpAndSettle();
+          await tap(_sheetText(l10n.actionCancel));
+          expect(find.byType(BottomSheet), findsNothing);
+          expectRow(l10n.settingsColorTheme, choices[mode]!);
+        }
+      }
+
+      await _pumpScreen(tester);
+      await tap(_themeTile);
+      await tester.ensureVisible(_sheetText('OLED Black'));
+      await tester.pumpAndSettle();
+      await tap(_sheetText('OLED Black'));
+      expectRow('Color Theme', 'OLED Black');
+      for (final choice in ['High Contrast', 'OLED Black']) {
+        await tap(find.text('Accessibility'));
+        await tap(find.text('High Contrast'));
+        await tap(find.byTooltip('Go back to previous screen'));
+        expectRow('Color Theme', choice);
+      }
+      await tester.pumpWidget(const SizedBox.shrink());
+      await _pumpScreen(tester, initialPreferences: null);
+      expectRow('Color Theme', 'OLED Black');
+    });
+
     testWidgets('the theme selector sheet is readable', (tester) async {
       final handle = tester.ensureSemantics();
       await _pumpScreen(tester);
-      await tester.tap(find.text('Color Scheme').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
-      expect(find.text('Color Theme'), findsOneWidget);
+      expect(_sheetText('Color Theme'), findsOneWidget);
       for (final label in const [
         'Dark',
         'Cosmic purple theme with dark gray background',
@@ -332,7 +600,7 @@ void main() {
         'High Contrast',
         'Maximum contrast for accessibility',
       ]) {
-        expect(find.text(label), findsOneWidget);
+        expect(_sheetText(label), findsOneWidget);
       }
       await expectLater(tester, meetsGuideline(textContrastGuideline));
       handle.dispose();
@@ -345,7 +613,8 @@ void main() {
         if (about) await _revealAbout(tester);
         for (var edge = 0; edge < 4; edge++) {
           await tester.tap(
-              find.text(about ? 'About' : 'Color Scheme').hitTestable().first);
+            about ? find.text('About').hitTestable().first : _themeTile,
+          );
           await tester.pumpAndSettle();
           final button =
               find.widgetWithText(TextButton, about ? 'Close' : 'Cancel');
@@ -361,7 +630,7 @@ void main() {
           await tester.tapAt(point);
           await tester.pumpAndSettle();
           expect(find.byType(AlertDialog), findsNothing);
-          expect(find.text('Color Theme'), findsNothing);
+          expect(_sheetText('Color Theme'), findsNothing);
           expect(find.byType(SettingsScreen), findsOneWidget);
         }
       });
@@ -491,9 +760,9 @@ void main() {
       (title: 'High Contrast', mode: AppThemeMode.highContrast, next: 'Cancel'),
       (title: 'Dark', mode: AppThemeMode.dark, next: 'OLED Black'),
     ].indexed) {
-      await tester.tap(find.text('Color Scheme').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
-      final option = find.text(choice.title);
+      final option = _sheetText(choice.title);
       await tester.ensureVisible(option);
       await tester.pumpAndSettle();
       final node = tester.getSemantics(option);
@@ -518,8 +787,10 @@ void main() {
           Tristate.isTrue);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pumpAndSettle();
-      expect(FocusManager.instance.primaryFocus,
-          Focus.of(tester.element(find.text(choice.next))));
+      expect(
+        FocusManager.instance.primaryFocus,
+        Focus.of(tester.element(_sheetText(choice.next))),
+      );
       await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
@@ -527,14 +798,14 @@ void main() {
       expect(FocusManager.instance.primaryFocus, optionFocus);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
-      expect(find.text('Color Theme'), findsNothing);
+      expect(_sheetText('Color Theme'), findsNothing);
       expect(accessibility.themeMode, choice.mode);
       expect(changes, index + 1);
       final restored = await AccessibilityService.create();
       expect(restored.themeMode, choice.mode);
       restored.dispose();
 
-      await tester.tap(find.text('Color Scheme').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
       await tester.ensureVisible(option);
       await tester.pumpAndSettle();
@@ -654,7 +925,8 @@ void main() {
         'Sistema',
         'Accesibilidad',
         'Alto contraste, movimiento reducido, objetivos grandes',
-        'Personaliza las paletas de color',
+        'Tema de color',
+        'Oscuro',
         'Laboratorio de fórmulas',
       ]) {
         expect(find.text(label), findsWidgets, reason: label);
@@ -665,14 +937,17 @@ void main() {
         'Formula Lab',
         'Language',
         'About',
+        'Color Theme',
+        'Dark',
         'Customize color palettes',
+        'Personaliza las paletas de color',
       ]) {
         expect(find.text(label), findsNothing, reason: label);
       }
 
-      await tester.tap(find.text('Esquema de color').hitTestable().first);
+      await tester.tap(_themeTile);
       await tester.pumpAndSettle();
-      expect(find.text('Tema de color'), findsOneWidget);
+      expect(_sheetText('Tema de color'), findsOneWidget);
       for (final label in const [
         'Oscuro',
         'Tema púrpura cósmico con fondo gris oscuro',
@@ -681,7 +956,7 @@ void main() {
         'Alto contraste',
         'Contraste máximo para accesibilidad',
       ]) {
-        expect(find.text(label), findsOneWidget);
+        expect(_sheetText(label), findsOneWidget);
       }
       expect(find.text('OLED Black'), findsNothing);
       await tester.tap(find.byTooltip('Cerrar'));
