@@ -489,7 +489,7 @@
         "path": "lib/features/settings/settings_screen.dart",
         "symbol": "_SettingsScreenState._showThemeSelector"
       },
-      "setup": "SettingsScreen \u2192 palette tile",
+      "setup": "SettingsScreen \u2192 Color Theme tile",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
