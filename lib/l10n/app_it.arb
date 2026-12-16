@@ -2361,6 +2361,8 @@
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: The sensitivity multiplier is a number followed by the multiplication sign."},
   "controlsDoubleTapZoom": "Zoom con doppio tocco",
   "controlsViewerToolbar": "Barra degli strumenti del visualizzatore",
+  "controlsRestoreToolbar": "Ripristina barra degli strumenti",
+  "controlsRestoreToolbarConfirm": "Mostrare tutti e sei gli strumenti nell’ordine originale?",
   "controlsMoveToolUp": "Sposta {tool} in alto",
   "@controlsMoveToolUp": {"placeholders": {"tool": {"type": "String"}}},
   "controlsMoveToolDown": "Sposta {tool} in basso",

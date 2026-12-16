@@ -3015,6 +3015,8 @@
   },
   "controlsDoubleTapZoom": "Збільшення подвійним дотиком",
   "controlsViewerToolbar": "Панель інструментів перегляду",
+  "controlsRestoreToolbar": "Відновити панель інструментів",
+  "controlsRestoreToolbarConfirm": "Показати всі шість інструментів у початковому порядку?",
   "controlsMoveToolUp": "Перемістити «{tool}» вгору",
   "@controlsMoveToolUp": {
     "placeholders": {

@@ -7086,6 +7086,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get controlsViewerToolbar => 'Barre d’outils de la visionneuse';
 
   @override
+  String get controlsRestoreToolbar => 'Rétablir la barre d’outils';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Afficher les six outils dans leur ordre d’origine ?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Monter l’outil $tool';
   }

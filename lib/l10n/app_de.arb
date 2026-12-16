@@ -3197,6 +3197,8 @@
   },
   "controlsDoubleTapZoom": "Zoom per Doppeltipp",
   "controlsViewerToolbar": "Werkzeugleiste der Ansicht",
+  "controlsRestoreToolbar": "Werkzeugleiste zurücksetzen",
+  "controlsRestoreToolbarConfirm": "Alle sechs Werkzeuge in ihrer ursprünglichen Reihenfolge anzeigen?",
   "controlsMoveToolUp": "{tool} nach oben verschieben",
   "@controlsMoveToolUp": {
     "placeholders": {

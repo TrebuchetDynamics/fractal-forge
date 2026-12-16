@@ -3038,6 +3038,8 @@
   },
   "controlsDoubleTapZoom": "Çift dokunarak yakınlaştırma",
   "controlsViewerToolbar": "Görüntüleyici araç çubuğu",
+  "controlsRestoreToolbar": "Araç çubuğunu geri yükle",
+  "controlsRestoreToolbarConfirm": "Altı aracın tümü özgün sırasıyla gösterilsin mi?",
   "controlsMoveToolUp": "{tool} aracını yukarı taşı",
   "@controlsMoveToolUp": {
     "placeholders": {

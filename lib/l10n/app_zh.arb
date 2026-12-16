@@ -3012,6 +3012,8 @@
   },
   "controlsDoubleTapZoom": "點兩下縮放",
   "controlsViewerToolbar": "檢視器工具列",
+  "controlsRestoreToolbar": "還原工具列",
+  "controlsRestoreToolbarConfirm": "要依照原始順序顯示全部六項工具嗎？",
   "controlsMoveToolUp": "將「{tool}」上移",
   "@controlsMoveToolUp": {
     "placeholders": {

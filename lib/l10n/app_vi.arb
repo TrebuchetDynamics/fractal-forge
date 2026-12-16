@@ -3036,6 +3036,8 @@
   },
   "controlsDoubleTapZoom": "Chạm hai lần để thu phóng",
   "controlsViewerToolbar": "Thanh công cụ trình xem",
+  "controlsRestoreToolbar": "Khôi phục thanh công cụ",
+  "controlsRestoreToolbarConfirm": "Hiển thị cả sáu công cụ theo thứ tự ban đầu?",
   "controlsMoveToolUp": "Di chuyển {tool} lên",
   "@controlsMoveToolUp": {
     "placeholders": {

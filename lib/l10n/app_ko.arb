@@ -3120,6 +3120,8 @@
   },
   "controlsDoubleTapZoom": "두 번 눌러 확대",
   "controlsViewerToolbar": "뷰어 도구 모음",
+  "controlsRestoreToolbar": "도구 모음 복원",
+  "controlsRestoreToolbarConfirm": "도구 6개를 모두 원래 순서대로 표시할까요?",
   "controlsMoveToolUp": "{tool} 위로 이동",
   "@controlsMoveToolUp": {
     "placeholders": {

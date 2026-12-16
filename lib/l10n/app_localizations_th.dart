@@ -6928,6 +6928,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get controlsViewerToolbar => 'แถบเครื่องมือตัวดู';
 
   @override
+  String get controlsRestoreToolbar => 'คืนค่าแถบเครื่องมือ';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'แสดงเครื่องมือทั้งหกตามลำดับเดิมไหม';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'เลื่อน $tool ขึ้น';
   }

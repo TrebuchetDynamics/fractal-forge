@@ -6962,6 +6962,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get controlsViewerToolbar => 'منظر کی اوزار پٹی';
 
   @override
+  String get controlsRestoreToolbar => 'اوزار پٹی بحال کریں';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'کیا تمام چھ اوزار ان کی اصل ترتیب میں دکھائیں؟';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '$tool اوپر لے جائیں';
   }

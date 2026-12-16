@@ -6763,6 +6763,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get controlsViewerToolbar => 'ビューアのツールバー';
 
   @override
+  String get controlsRestoreToolbar => 'ツールバーを元に戻す';
+
+  @override
+  String get controlsRestoreToolbarConfirm => '6 つのツールをすべて元の順序で表示しますか？';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '$tool を上に移動';
   }

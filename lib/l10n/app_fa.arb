@@ -2718,6 +2718,8 @@
   },
   "controlsDoubleTapZoom": "بزرگ‌نمایی با دو ضربه",
   "controlsViewerToolbar": "نوار ابزار نمایشگر",
+  "controlsRestoreToolbar": "بازیابی نوار ابزار",
+  "controlsRestoreToolbarConfirm": "هر شش ابزار به ترتیب اصلی نمایش داده شوند؟",
   "controlsMoveToolUp": "بردن {tool} به بالا",
   "@controlsMoveToolUp": {
     "placeholders": {

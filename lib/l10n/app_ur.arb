@@ -2359,6 +2359,8 @@
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: The zoom factor is written as a number and multiplication sign."},
   "controlsDoubleTapZoom": "دو بار دبانے سے بڑائی",
   "controlsViewerToolbar": "منظر کی اوزار پٹی",
+  "controlsRestoreToolbar": "اوزار پٹی بحال کریں",
+  "controlsRestoreToolbarConfirm": "کیا تمام چھ اوزار ان کی اصل ترتیب میں دکھائیں؟",
   "controlsMoveToolUp": "{tool} اوپر لے جائیں",
   "@controlsMoveToolUp": {"placeholders": {"tool": {"type": "String"}}},
   "controlsMoveToolDown": "{tool} نیچے لے جائیں",

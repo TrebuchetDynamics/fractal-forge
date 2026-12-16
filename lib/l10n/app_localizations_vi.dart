@@ -6959,6 +6959,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get controlsViewerToolbar => 'Thanh công cụ trình xem';
 
   @override
+  String get controlsRestoreToolbar => 'Khôi phục thanh công cụ';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Hiển thị cả sáu công cụ theo thứ tự ban đầu?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Di chuyển $tool lên';
   }

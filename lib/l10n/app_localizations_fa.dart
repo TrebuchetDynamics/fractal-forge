@@ -6956,6 +6956,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get controlsViewerToolbar => 'نوار ابزار نمایشگر';
 
   @override
+  String get controlsRestoreToolbar => 'بازیابی نوار ابزار';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'هر شش ابزار به ترتیب اصلی نمایش داده شوند؟';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'بردن $tool به بالا';
   }

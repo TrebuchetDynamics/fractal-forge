@@ -7026,6 +7026,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get controlsViewerToolbar => 'Werkzeugleiste der Ansicht';
 
   @override
+  String get controlsRestoreToolbar => 'Werkzeugleiste zurücksetzen';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Alle sechs Werkzeuge in ihrer ursprünglichen Reihenfolge anzeigen?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '$tool nach oben verschieben';
   }

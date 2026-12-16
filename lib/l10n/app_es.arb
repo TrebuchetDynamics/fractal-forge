@@ -2413,6 +2413,8 @@
   "@controlsDragSensitivityValue": {"description": "Invariant: Multiplication notation and the supplied numeric value are language independent."},
   "controlsDoubleTapZoom": "Zoom con doble toque",
   "controlsViewerToolbar": "Herramientas del visor",
+  "controlsRestoreToolbar": "Restaurar barra de herramientas",
+  "controlsRestoreToolbarConfirm": "¿Mostrar las seis herramientas en su orden original?",
   "controlsMoveToolUp": "Subir {tool}",
   "controlsMoveToolDown": "Bajar {tool}",
   "settingsPaletteSubtitle": "Personaliza las paletas de color",

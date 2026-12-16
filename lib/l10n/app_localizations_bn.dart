@@ -6979,6 +6979,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get controlsViewerToolbar => 'দর্শকের সরঞ্জাম বার';
 
   @override
+  String get controlsRestoreToolbar => 'সরঞ্জাম বার পুনরুদ্ধার করুন';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'ছয়টি সরঞ্জামই কি আগের ক্রমে দেখাবেন?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '$tool ওপরে সরান';
   }

@@ -75,6 +75,37 @@ void main() {
       }
     });
 
+    test('restore snapshots visibility after rollback and stops on order failure',
+        () async {
+      final store = _PreferencesStore({
+        'flutter.viewer_tool_order':
+            ViewerToolLayout.rail.reversed.map((tool) => tool.name).toList(),
+        'flutter.viewer_hidden_tools': ['palette'],
+      });
+      SharedPreferencesStorePlatform.instance = store;
+      final service = await RendererSettingsService.create();
+      addTearDown(service.dispose);
+      store.accept = (key) async => key != 'flutter.viewer_tool_order';
+      expect(await service.restoreViewerToolbar(), isFalse);
+      expect(service.viewerToolOrder, ViewerToolLayout.rail.reversed);
+      expect(service.hiddenViewerTools, {ViewerTool.palette});
+      expect(service.restoringToolbar, isFalse);
+
+      final pending = Completer<bool>();
+      store.accept = (_) {
+        store.accept = (_) async => true;
+        return pending.future;
+      };
+      final show = service.setViewerToolVisible(ViewerTool.palette, true);
+      final restore = service.restoreViewerToolbar();
+      expect(service.restoringToolbar, isTrue);
+      expect(service.hiddenViewerTools, isEmpty);
+      pending.complete(false);
+      expect(await show, isFalse);
+      expect(await restore, isTrue);
+      expectControlDefaults(service);
+    });
+
     test('rapid edits serialize per key and silence superseded failures',
         () async {
       final store = _PreferencesStore();

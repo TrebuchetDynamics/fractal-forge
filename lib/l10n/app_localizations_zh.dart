@@ -6732,6 +6732,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get controlsViewerToolbar => '檢視器工具列';
 
   @override
+  String get controlsRestoreToolbar => '還原工具列';
+
+  @override
+  String get controlsRestoreToolbarConfirm => '要依照原始順序顯示全部六項工具嗎？';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '將「$tool」上移';
   }

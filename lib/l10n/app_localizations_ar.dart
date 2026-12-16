@@ -7000,6 +7000,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get controlsViewerToolbar => 'شريط أدوات العارض';
 
   @override
+  String get controlsRestoreToolbar => 'استعادة شريط الأدوات';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'هل تريد إظهار الأدوات الست كلها بترتيبها الأصلي؟';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'نقل $tool لأعلى';
   }

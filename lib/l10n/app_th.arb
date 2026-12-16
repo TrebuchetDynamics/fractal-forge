@@ -3012,6 +3012,8 @@
   },
   "controlsDoubleTapZoom": "แตะสองครั้งเพื่อซูม",
   "controlsViewerToolbar": "แถบเครื่องมือตัวดู",
+  "controlsRestoreToolbar": "คืนค่าแถบเครื่องมือ",
+  "controlsRestoreToolbarConfirm": "แสดงเครื่องมือทั้งหกตามลำดับเดิมไหม",
   "controlsMoveToolUp": "เลื่อน {tool} ขึ้น",
   "@controlsMoveToolUp": {
     "placeholders": {

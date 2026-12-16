@@ -6946,6 +6946,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get controlsViewerToolbar => 'Viewer toolbar';
 
   @override
+  String get controlsRestoreToolbar => 'Restore toolbar';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Show all six tools in their original order?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Move $tool up';
   }

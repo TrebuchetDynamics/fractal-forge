@@ -6989,6 +6989,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get controlsViewerToolbar => 'Görüntüleyici araç çubuğu';
 
   @override
+  String get controlsRestoreToolbar => 'Araç çubuğunu geri yükle';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Altı aracın tümü özgün sırasıyla gösterilsin mi?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '$tool aracını yukarı taşı';
   }
