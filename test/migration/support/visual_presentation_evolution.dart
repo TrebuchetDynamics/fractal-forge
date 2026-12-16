@@ -1303,6 +1303,14 @@ const maintenanceStages = <MaintenanceStage>[
     'pubspec.yaml',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DEBUG-REPORT-743', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/chrome/viewer_chrome_layout.dart',
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/features/viewer/overlays/viewer_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('L10N-22-664', [
     'lib/l10n/app_localizations.dart',
     'lib/l10n/app_localizations_en.dart',
