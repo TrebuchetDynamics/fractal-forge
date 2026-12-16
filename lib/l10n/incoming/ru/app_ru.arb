@@ -299,7 +299,7 @@
   },
   "catalogParamRelaxation": "Релаксация",
   "catalogParamResonanceMode": "Режим резонанса",
-  "catalogParamRiddleScale": "Масштаб загадки",
+  "catalogParamRiddleScale": "Масштаб изрешечённости",
   "catalogParamRidgeMix": "Смешение гребней",
   "catalogParamRingCount": "Число колец",
   "catalogParamRingRadius": "Радиус кольца",
@@ -2391,7 +2391,7 @@
       }
     }
   },
-  "viewerZoomPowerSpoken": "Увеличение примерно в 10 в степени {exponent} раз.",
+  "viewerZoomPowerSpoken": "Кратность увеличения — примерно десять в степени {exponent}.",
   "@viewerZoomPowerSpoken": {
     "description": "Spoken power-of-ten zoom. The exponent is an ordinary number.",
     "placeholders": {
@@ -2499,7 +2499,7 @@
   "announceEnteredFullscreen": "Полноэкранный режим включён",
   "announceExitedFullscreen": "Полноэкранный режим выключен",
   "shareViewLinkTitle": "Поделиться ссылкой на вид",
-  "shareViewLinkDescription": "Отправьте интерактивный вид, который другие смогут открыть и исследовать. Чтобы отправить картинку, выберите «Экспорт изображения».",
+  "shareViewLinkDescription": "Отправьте интерактивный вид, который другие смогут открыть и исследовать. Чтобы поделиться изображением, выберите «Экспорт».",
   "shareViewLinkCopy": "Копировать ссылку",
   "shareViewLinkShare": "Поделиться ссылкой",
   "shareViewLinkFailed": "Не удалось выполнить действие «{action}»: {error}",
@@ -2703,7 +2703,7 @@
   "looperKeyframeLoop": "Цикл A/B",
   "looperSeamlessZoom": "Бесшовное увеличение",
   "looperSuggestMiniCopy": "Взять мини-копию за B",
-  "looperMiniCopyUnavailable": "На большей глубине мини-копии нет. Задайте B вручную или уменьшите масштаб в A.",
+  "looperMiniCopyUnavailable": "Не удалось найти мини-копию при большем увеличении. Задайте B вручную или уменьшите масштаб для A.",
   "looperSeamlessDeeperB": "Ещё увеличьте масштаб и снова задайте B.",
   "looperSeamlessUnsupported": "Для бесшовного увеличения нужен вид 2D на шейдерах. Для этого вида используйте цикл A/B.",
   "looperCrossfade": "Плавный переход на стыке",
