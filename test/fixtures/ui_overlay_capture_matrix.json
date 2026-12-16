@@ -407,11 +407,11 @@
         "path": "lib/features/viewer/fractal_viewer_screen.dart",
         "symbol": "_FractalViewerScreenState._reportFractal"
       },
-      "setup": "viewer edit menu \u2192 viewerReportFractalFab; fill notes/select tag; do not save",
+      "setup": "Enable Debug. Use Tools on Linux or the report shortcut in browsers. Enter synthetic notes and select a tag, then cancel without saving or copying.",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
-        "available": false,
-        "exclusion_reason": "shipping viewer explicitly hides Fractal Report on web: fractal_viewer_screen.dart:1713\u20131717 and viewer_tools.dart:286"
+        "available": true,
+        "exclusion_reason": null
       },
       "required_actions": [
         "Close",
@@ -2678,10 +2678,10 @@
     }
   ],
   "browser_derivation": {
-    "baseline": 69,
-    "stress": 14,
+    "baseline": 72,
+    "stress": 16,
     "oled": 1,
-    "total": 84,
+    "total": 89,
     "text_scale": 1,
     "exclude_categories": [
       "keyboard"

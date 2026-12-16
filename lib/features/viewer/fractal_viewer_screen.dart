@@ -197,6 +197,10 @@ class FractalViewerScreen extends StatefulWidget {
   /// Override only the platform decision, leaving custom backends available.
   final bool fourierWebPlatform;
 
+  /// Exercise browser reporting in widget tests without enabling native I/O on web.
+  @visibleForTesting
+  final bool reportWebPlatform;
+
   bool get fourierAvailable =>
       !fourierWebPlatform ||
       fourierBackendFactory != IsolateFourierAnalysisBackend.spawn;
@@ -222,6 +226,7 @@ class FractalViewerScreen extends StatefulWidget {
     this.restoreViewerSession = true,
     this.fourierBackendFactory = IsolateFourierAnalysisBackend.spawn,
     this.fourierWebPlatform = kIsWeb,
+    this.reportWebPlatform = false,
     this.autoExploreFrameSampler,
     this.quickPaletteRandom,
   }) : super(key: key);
@@ -2121,6 +2126,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     );
   }
 
+  bool get _reportOnWeb => kIsWeb || widget.reportWebPlatform;
+
   Future<void> _reportFractal(BuildContext context) async {
     if (isNavigationBlocked ||
         _chromeHidden ||
@@ -2130,8 +2137,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final l10n = AppLocalizations.of(context)!;
     final selected = <String>{};
     var notes = '';
-    final copyReport =
-        !kIsWeb && defaultTargetPlatform == TargetPlatform.android;
+    final copyReport = _reportOnWeb ||
+        defaultTargetPlatform == TargetPlatform.android;
+    var copying = false;
+    var copyFailed = false;
     // Freeze reproduction details before animations can advance the view.
     final snapshot = copyReport
         ? {
@@ -2141,7 +2150,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               tags: const [],
               shareUrl: _shareUriFor(controller).toString(),
             )) as Map<String, dynamic>,
-            'platform': defaultTargetPlatform.name,
+            'platform': _reportOnWeb ? 'web' : defaultTargetPlatform.name,
             'rendererStatus':
                 _backendDecision.toLogLine(moduleId: controller.module.id),
           }
@@ -2152,6 +2161,29 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               'tags': selected.toList()..sort(),
               'notes': notes.trim(),
             })}\n```';
+
+    Future<void> copy(BuildContext sheet, StateSetter update) async {
+      if (copying || selected.isEmpty || !sheet.mounted) return;
+      final route = ModalRoute.of(sheet);
+      if (route?.isCurrent != true) return;
+      update(() {
+        copying = true;
+        copyFailed = false;
+      });
+      try {
+        await Clipboard.setData(ClipboardData(text: reportText()));
+      } catch (_) {
+        if (!sheet.mounted || route?.isCurrent != true) return;
+        update(() {
+          copying = false;
+          copyFailed = true;
+        });
+        return;
+      }
+      if (sheet.mounted && route?.isCurrent == true) {
+        Navigator.of(sheet).pop(true);
+      }
+    }
 
     final saved = await _overlayFlow.present<bool>(
       builder: (sheetContext) => StatefulBuilder(
@@ -2182,6 +2214,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               ),
               const SizedBox(height: AppSpacing.xs),
               TextFormField(
+                readOnly: copying,
                 initialValue: notes,
                 onChanged: (value) => setSheetState(() => notes = value),
                 minLines: 3,
@@ -2239,7 +2272,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       label: _reportTagLabel(l10n, tag),
                       selected: selected.contains(tag),
                       onTap: () => setSheetState(() {
-                        if (!selected.remove(tag)) selected.add(tag);
+                        if (!copying && !selected.remove(tag)) selected.add(tag);
                       }),
                     ),
                 ],
@@ -2259,6 +2292,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             ],
           ),
           actions: AppSheetActions(
+            extra: copyFailed
+                ? Semantics(
+                    liveRegion: true,
+                    child: Text(l10n.fractalReportFailed(l10n.failureRetry)),
+                  )
+                : null,
             actions: [
               AppActionButton(
                 emphasis: AppActionEmphasis.secondary,
@@ -2267,9 +2306,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               ),
               AppActionButton(
                 label: copyReport ? l10n.actionCopy : l10n.reportDialogSave,
-                onPressed: selected.isEmpty
+                onPressed: selected.isEmpty || copying
                     ? null
-                    : () => Navigator.of(sheetContext).pop(true),
+                    : copyReport
+                        ? () => copy(context, setSheetState)
+                        : () => Navigator.of(sheetContext).pop(true),
               ),
             ],
           ),
@@ -2277,26 +2318,20 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       ),
     );
 
-    if (saved != true) return;
+    if (saved != true || !mounted) return;
+    if (copyReport) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(l10n.reportDialogCopiedText)),
+      );
+      return;
+    }
 
     try {
-      final reportTags = selected.toList();
-      final moduleName = controller.module.displayName(l10n);
-      final shareUrl = _shareUriFor(controller).toString();
-      if (copyReport) {
-        await Clipboard.setData(ClipboardData(text: reportText()));
-        if (!mounted) return;
-        ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(l10n.reportDialogCopiedText)),
-        );
-        return;
-      }
-
       final file = await _viewerEffects.saveFractalReport(
         controller: controller,
-        moduleName: moduleName,
-        tags: reportTags,
-        shareUrl: shareUrl,
+        moduleName: controller.module.displayName(l10n),
+        tags: selected.toList(),
+        shareUrl: _shareUriFor(controller).toString(),
         notes: notes,
       );
       if (!mounted) return;
@@ -3101,9 +3136,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final debugMode =
                   context.watch<RendererSettingsService?>()?.debugModeEnabled ??
                       false;
-              final showFractalReport = !kIsWeb &&
-                  (defaultTargetPlatform == TargetPlatform.linux || debugMode);
-              final showDebugReportShortcut = debugMode && showFractalReport;
+              final showDebugReportShortcut = debugMode;
+              final showFractalReport = debugMode ||
+                  (!_reportOnWeb &&
+                      defaultTargetPlatform == TargetPlatform.linux);
               final viewerChrome = ViewerChromeLayout.compute(
                 viewportHeight: constraints.maxHeight,
                 topInset: topInset,
