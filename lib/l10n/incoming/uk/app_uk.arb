@@ -3225,7 +3225,7 @@
       }
     }
   },
-  "viewerUndo": "Скасувати дію",
+  "viewerUndo": "Скасувати",
   "viewerRedo": "Повторити дію",
   "viewerPlayCompact": "Пуск",
   "viewerEditCompact": "Зміна",
@@ -3237,7 +3237,7 @@
   "@viewerColorCompact": {
     "description": "Short toolbar label for the color tool."
   },
-  "viewerMixCompact": "Суміш",
+  "viewerMixCompact": "Навмання",
   "viewerSaveCompact": "Зберегти",
   "viewerEditTools": "Змінити фрактал",
   "viewerChooseColors": "Виберіть кольори. Утримуйте для випадкового вибору.",
@@ -3306,7 +3306,7 @@
     "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
   },
   "mathImplicitSurface": "Неявно задана 3D-поверхня",
-  "mathLevelSetIntersection": "Консервативна оцінка перетину множин рівня",
+  "mathLevelSetIntersection": "Консервативний пошук перетину променя з поверхнею рівня",
   "mathSineSphereLimits": "Скінченна сфера із синусним викривленням, а не SDF чи нескінченний фрактал",
   "@mathSineSphereLimits": {
     "description": "Mathematical qualification. Preserve the stated limits on what the visualization establishes."
