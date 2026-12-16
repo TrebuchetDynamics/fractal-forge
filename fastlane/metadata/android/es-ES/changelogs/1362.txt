@@ -1,0 +1,1 @@
+Explora el conjunto de Mandelbrot con un recorrido automático que se acerca a una copia en miniatura. Guarda y recupera vistas de gran aumento con el centro exacto o exporta un bucle de zoom sin saltos. Prueba los epiciclos, los bucles de realimentación y los cortes en cuatro dimensiones. Mandelbrot, Julia y Burning Ship se abren con colores más suaves.

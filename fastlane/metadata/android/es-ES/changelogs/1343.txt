@@ -1,0 +1,1 @@
+Un toque breve en Editar vuelve a elegir los parámetros al azar. Se han agilizado las pruebas en dispositivos. El proceso de publicación termina las versiones ya preparadas, vuelve a la rama de origen y muestra el resultado de cada comprobación junto con la causa de cualquier fallo.

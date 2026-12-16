@@ -313,30 +313,36 @@ void main() {
     expect(() => validateVisualStage(tampered), throwsStateError);
   });
 
-  test('visible catalog count rejects a resealed manifest change', () {
-    final stage = stageFor('VISIBLE-CATALOG-COUNT-634');
-    final maps = stage['binding_maps'] as Map;
-    final bound = maps.keys
-        .where((id) => maps[id]['before'].containsKey('pubspec.yaml'));
-    expect(bound, unorderedEquals([
-      'modules',
-      'parameters',
-      'presets',
-      'capabilities',
-      'shader-contracts',
-      'reference',
-    ]));
-    for (final id in bound) {
-      final bad = copy(stage);
-      bad['binding_maps'][id]['after']['pubspec.yaml'] = 'a' * 64;
-      seal(bad);
-      expect(
-          () => validateVisualStage(bad),
-          throwsA(isA<StateError>().having((e) => e.message, 'message',
-              'Visual presentation: visible catalog count manifest')),
-          reason: id);
-    }
-  });
+  for (final entry in const {
+    'VISIBLE-CATALOG-COUNT-634': 'visible catalog count',
+    'AURORA-APP-ICON': 'Aurora icon',
+  }.entries) {
+    final label = entry.value;
+    test('$label rejects a resealed manifest change', () {
+      final stage = stageFor(entry.key);
+      final maps = stage['binding_maps'] as Map;
+      final bound = maps.keys
+          .where((id) => maps[id]['before'].containsKey('pubspec.yaml'));
+      expect(bound, unorderedEquals([
+        'modules',
+        'parameters',
+        'presets',
+        'capabilities',
+        'shader-contracts',
+        'reference',
+      ]));
+      for (final id in bound) {
+        final bad = copy(stage);
+        bad['binding_maps'][id]['after']['pubspec.yaml'] = 'a' * 64;
+        seal(bad);
+        expect(
+            () => validateVisualStage(bad),
+            throwsA(isA<StateError>().having((e) => e.message, 'message',
+                'Visual presentation: $label manifest')),
+            reason: id);
+      }
+    });
+  }
 
   test('one maintenance record authorizes exactly its synthetic successor', () {
     const task = 'SYNTHETIC-MAINTENANCE';

@@ -1,0 +1,1 @@
+Se ha añadido la comprobación oficial de F-Droid para el código fuente y se han corregido los metadatos al compilar desde una copia limpia del repositorio. El Looper sigue exportando GIF sin necesidad de FFmpeg.

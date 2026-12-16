@@ -1,0 +1,1 @@
+Las variantes de Mandelbar, Multibrot, Tricorn, Celtic, Buffalo y Perpendicular comparten un sombreador por familia y permiten ajustar la potencia. Se han corregido las imágenes planas de Multibrot y varias fórmulas de búsqueda de raíces. También se ha cambiado el nombre de una entrada.

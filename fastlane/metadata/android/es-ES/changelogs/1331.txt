@@ -1,0 +1,1 @@
+Esta versión de mantenimiento conserva la aplicación de Android de la versión 1.1.132. La web y Linux se ponen al día con 16 fractales nuevos, los más conocidos al principio del catálogo, enlaces cortos con bucles de cámara, opciones para deshacer, rehacer y guardar favoritos en el visor, una paleta compacta, mejoras al girar la pantalla y una sección de licencias y créditos.

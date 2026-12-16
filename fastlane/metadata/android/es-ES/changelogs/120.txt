@@ -1,0 +1,1 @@
+Puedes ajustar la potencia en las familias Mandelbar, Multibrot, Tricorn, Celtic, Buffalo y Perpendicular. Se añaden mezclas de tres términos y cortes por planos afines. Los controles superpuestos son translúcidos y se ha retirado la opción de fractal transparente. Las filas del visor ya no muestran un segundo círculo de herramientas.
