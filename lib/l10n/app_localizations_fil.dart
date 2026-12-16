@@ -7099,6 +7099,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get controlsViewerToolbar => 'Hanay ng mga gamit sa pagtingin';
 
   @override
+  String get controlsRestoreToolbar => 'Ibalik ang hanay ng mga gamit';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Ipakita ang lahat ng anim na gamit sa orihinal na pagkakasunod-sunod?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Itaas ang $tool';
   }

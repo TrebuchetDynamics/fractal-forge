@@ -93,12 +93,15 @@ Future<void> _revealAbout(WidgetTester tester, {String label = 'About'}) async {
 }
 
 class _ToolbarStore extends InMemorySharedPreferencesStore {
-  _ToolbarStore() : super.empty();
+  _ToolbarStore([Map<String, Object> data = const {}]) : super.withData(data);
+
+  Future<bool> Function(String key, Object value)? accept;
 
   var result = Completer<bool>();
 
   @override
   Future<bool> setValue(String valueType, String key, Object value) async {
+    if (accept != null && !await accept!(key, value)) return false;
     if (key == 'flutter.viewer_hidden_tools' && !await result.future)
       return false;
     return super.setValue(valueType, key, value);
@@ -107,6 +110,145 @@ class _ToolbarStore extends InMemorySharedPreferencesStore {
 
 void main() {
   group('Controls settings', () {
+    final reversed = ViewerToolLayout.rail.reversed.map((e) => e.name).toList();
+    final restore = find.widgetWithText(TextButton, 'Restore toolbar');
+    final cancel = find.widgetWithText(TextButton, 'Cancel');
+
+    Future<void> tap(WidgetTester tester, Finder button) async {
+      await tester.ensureVisible(button);
+      await tester.pumpAndSettle();
+      await tester.tap(button.hitTestable());
+      await tester.pumpAndSettle();
+    }
+
+    testWidgets(
+        'Restore viewer toolbar confirms and preserves unrelated choices',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 568));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      final initial = <String, Object>{
+        'viewer_tool_order': reversed,
+        'viewer_hidden_tools': reversed,
+        'drag_sensitivity': 1.5,
+        'double_tap_zoom_enabled': false,
+        'debug_mode_enabled': true,
+        'accessibility_large_targets': true,
+      };
+      await _pumpScreen(tester, textScale: 2, initialPreferences: initial);
+      await _openSettingsPage(tester, 'Controls');
+      final prefs = await SharedPreferences.getInstance();
+      expect(restore, findsOneWidget);
+      for (final back in [true, false]) {
+        await tap(tester, restore);
+        expect(find.text('Show all six tools in their original order?'),
+            findsOneWidget);
+        for (final button in [cancel, restore.last]) {
+          expect(tester.getSize(button).height, greaterThanOrEqualTo(56));
+          expect(tester.getSize(button).width, greaterThanOrEqualTo(56));
+          await tester.ensureVisible(button);
+          await tester.pumpAndSettle();
+          expect(button.hitTestable(), findsOneWidget);
+        }
+        if (back) {
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
+        } else {
+          await tap(tester, cancel);
+        }
+        expect(cancel, findsNothing);
+        await prefs.reload();
+        expect(
+            {for (final key in prefs.getKeys()) key: prefs.get(key)}, initial);
+      }
+
+      await tap(tester, restore);
+      for (final button in [cancel, restore.last]) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+        expect(
+            Focus.of(tester.element(
+                    find.descendant(of: button, matching: find.byType(Text))))
+                .hasFocus,
+            isTrue);
+      }
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextButton>(restore).enabled, isFalse);
+      await prefs.reload();
+      final restored = await RendererSettingsService.create();
+      addTearDown(restored.dispose);
+      expect(restored.viewerToolOrder, ViewerToolLayout.rail);
+      expect(restored.hiddenViewerTools, isEmpty);
+      expect(restored.dragSensitivity, 1.5);
+      expect(restored.doubleTapZoomEnabled, isFalse);
+      expect(restored.debugModeEnabled, isTrue);
+      expect(prefs.getBool('accessibility_large_targets'), isTrue);
+    });
+
+    testWidgets(
+        'Restore viewer toolbar waits for a move and retries only unsaved changes',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final store = _ToolbarStore({
+        'flutter.viewer_tool_order': reversed,
+        'flutter.viewer_hidden_tools': reversed,
+      })
+        ..result.complete(true);
+      SharedPreferencesStorePlatform.instance = store;
+      final move = Completer<bool>();
+      final writes = <String>[];
+      store.accept = (key, value) async {
+        writes.add(key);
+        if (writes.length == 1) return move.future;
+        // Reject the second reveal, after order and one reveal were saved.
+        return key != 'flutter.viewer_hidden_tools' ||
+            (value as List).length != 4;
+      };
+      await _pumpScreen(tester, initialPreferences: null);
+      await _openSettingsPage(tester, 'Controls');
+      final down = find.ancestor(
+          of: find.byTooltip('Move Save down'), matching: find.byType(IconButton));
+      await tap(tester, down);
+      await tap(tester, restore);
+      await tap(tester, restore.last);
+      expect(writes, ['flutter.viewer_tool_order']);
+      expect(tester.widget<TextButton>(restore).enabled, isFalse);
+      expect(tester.widget<IconButton>(down).onPressed, isNull);
+      expect(
+          tester
+              .widget<SwitchListTile>(
+                  find.widgetWithText(SwitchListTile, 'Save'))
+              .onChanged,
+          isNull);
+      move.complete(true);
+      await tester.pumpAndSettle();
+      final error = find.text('Could not save this change. Try again.');
+      expect(error, findsOneWidget);
+      expect(tester.widget<TextButton>(restore).enabled, isTrue);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.reload();
+      final partial = RendererSettingsService(prefs);
+      addTearDown(partial.dispose);
+      expect(partial.viewerToolOrder, ViewerToolLayout.rail);
+      expect(partial.hiddenViewerTools,
+          ViewerToolLayout.rail.reversed.skip(1).toSet());
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(error, findsNothing);
+      writes.clear();
+      store.accept = (key, value) async {
+        writes.add(key);
+        return true;
+      };
+      await tap(tester, restore);
+      await tap(tester, restore.last);
+      expect(writes, List.filled(5, 'flutter.viewer_hidden_tools'));
+      expect(tester.widget<TextButton>(restore).enabled, isFalse);
+      expect(error, findsNothing);
+      await prefs.reload();
+      expect(prefs.getStringList('viewer_hidden_tools'), isEmpty);
+    });
+
     testWidgets(
         'toolbar save failure restores Color and reports once in Spanish',
         (tester) async {
@@ -838,7 +980,13 @@ void main() {
                 'hydrogen_orbital',
                 'epicycles',
                 'tesseract',
-                'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer',
+                'feedback_loop',
+                'sle_trace',
+                'fk_random_cluster',
+                'self_similar_measure',
+                'poisson_voronoi_crossing',
+                'uniform_spanning_tree',
+                'double_dimer',
               }.contains(m.id))
           .length;
       expect(find.textContaining('$production production fractals'),

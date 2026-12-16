@@ -2375,6 +2375,8 @@
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: “{factor}×” preserves the mathematical notation and parameter labels."},
   "controlsDoubleTapZoom": "Ketuk dua kali untuk zoom",
   "controlsViewerToolbar": "Bilah alat penampil",
+  "controlsRestoreToolbar": "Pulihkan bilah alat",
+  "controlsRestoreToolbarConfirm": "Tampilkan keenam alat dalam urutan semula?",
   "controlsMoveToolUp": "Pindahkan {tool} ke atas",
   "@controlsMoveToolUp": {"placeholders": {"tool": {"type": "String"}}},
   "controlsMoveToolDown": "Pindahkan {tool} ke bawah",

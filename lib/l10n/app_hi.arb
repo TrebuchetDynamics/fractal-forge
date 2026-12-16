@@ -3153,6 +3153,8 @@
   },
   "controlsDoubleTapZoom": "दो बार छूकर ज़ूम",
   "controlsViewerToolbar": "दर्शक की औज़ार पट्टी",
+  "controlsRestoreToolbar": "औज़ार पट्टी बहाल करें",
+  "controlsRestoreToolbarConfirm": "क्या सभी छह औज़ार उनके मूल क्रम में दिखाएँ?",
   "controlsMoveToolUp": "{tool} ऊपर ले जाएँ",
   "@controlsMoveToolUp": {
     "placeholders": {

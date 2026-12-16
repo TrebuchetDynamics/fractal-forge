@@ -7073,6 +7073,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get controlsViewerToolbar => 'Herramientas del visor';
 
   @override
+  String get controlsRestoreToolbar => 'Restaurar barra de herramientas';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      '¿Mostrar las seis herramientas en su orden original?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Subir $tool';
   }

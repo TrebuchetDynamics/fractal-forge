@@ -10,6 +10,7 @@ import 'package:flutter_fractals/core/services/platform/accessibility_service.da
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore.dart';
+import 'package:flutter_fractals/features/settings/controls_settings_screen.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -56,10 +57,12 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
   tester.view.physicalSize = viewport;
   addTearDown(tester.view.resetDevicePixelRatio);
   addTearDown(tester.view.resetPhysicalSize);
-  SharedPreferences.setMockInitialValues({
-    'accessibility_large_targets': largeTargets,
-    'accessibility_reduced_motion': true,
-  });
+  if (settings == null) {
+    SharedPreferences.setMockInitialValues({
+      'accessibility_large_targets': largeTargets,
+      'accessibility_reduced_motion': true,
+    });
+  }
   final accessibility = await AccessibilityService.create();
   final fractal = FractalController(ModuleRegistry());
   final autoExplore = AutoExploreService(controller: fractal);
@@ -99,6 +102,7 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
               isExporting: isExporting,
               looperAvailable: looperAvailable,
               showFractalReport: true,
+              showDebugReportShortcut: settings?.debugModeEnabled ?? false,
               kaleidoscopeEnabled: false,
               kaleidoscopeSectors: 8,
               kaleidoscopeMirror: true,
@@ -210,6 +214,53 @@ void main() {
     await _pumpToolbar(tester,
         viewport: const Size(1200, 800), settings: restored);
     expectRail(tester, _orderedTools.reversed);
+  });
+
+  testWidgets(
+      'returning from Controls restores visible and semantic rail order',
+      (tester) async {
+    final reversed = ViewerToolLayout.rail.reversed.map((e) => e.name).toList();
+    SharedPreferences.setMockInitialValues({
+      'viewer_tool_order': reversed,
+      'viewer_hidden_tools': reversed,
+      'debug_mode_enabled': true,
+      'accessibility_reduced_motion': true,
+    });
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    await _pumpToolbar(tester,
+        viewport: const Size(1200, 800), settings: settings);
+    final shortcut = ViewerToolLayout.debugReportKey.value;
+    expectRail(tester, [shortcut]);
+    for (final key in _orderedTools) {
+      expect(_tool(key), findsNothing);
+    }
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    navigator.push(MaterialPageRoute<void>(
+        builder: (_) => const ControlsSettingsScreen()));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Restore toolbar'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Restore toolbar').last);
+    await tester.pumpAndSettle();
+    navigator.pop();
+    await tester.pumpAndSettle();
+    expectRail(tester, [..._orderedTools, shortcut]);
+    for (final (index, key)
+        in [..._orderedTools, shortcut, 'viewerToolsButton'].indexed) {
+      final sortKey = tester.getSemantics(_tool(key)).sortKey;
+      expect((sortKey as OrdinalSortKey).order, index, reason: key);
+    }
+    final restored = await RendererSettingsService.create();
+    addTearDown(restored.dispose);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await _pumpToolbar(tester,
+        viewport: const Size(1200, 800),
+        settings: restored,
+        looperAvailable: false);
+    expect(_tool('viewerPlayButton'), findsNothing);
+    expectRail(tester,
+        [..._orderedTools.where((key) => key != 'viewerPlayButton'), shortcut]);
   });
 
   testWidgets('custom rail still respects tool availability', (tester) async {

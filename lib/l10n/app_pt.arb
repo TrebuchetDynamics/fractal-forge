@@ -2865,6 +2865,8 @@
   },
   "controlsDoubleTapZoom": "Zoom com toque duplo",
   "controlsViewerToolbar": "Barra de ferramentas do visualizador",
+  "controlsRestoreToolbar": "Restaurar barra de ferramentas",
+  "controlsRestoreToolbarConfirm": "Mostrar as seis ferramentas na ordem original?",
   "controlsMoveToolUp": "Mover {tool} para cima",
   "@controlsMoveToolUp": {
     "placeholders": {

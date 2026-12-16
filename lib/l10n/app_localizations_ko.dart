@@ -6775,6 +6775,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get controlsViewerToolbar => '뷰어 도구 모음';
 
   @override
+  String get controlsRestoreToolbar => '도구 모음 복원';
+
+  @override
+  String get controlsRestoreToolbarConfirm => '도구 6개를 모두 원래 순서대로 표시할까요?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '$tool 위로 이동';
   }

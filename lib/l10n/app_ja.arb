@@ -3099,6 +3099,8 @@
   },
   "controlsDoubleTapZoom": "ダブルタップでズーム",
   "controlsViewerToolbar": "ビューアのツールバー",
+  "controlsRestoreToolbar": "ツールバーを元に戻す",
+  "controlsRestoreToolbarConfirm": "6 つのツールをすべて元の順序で表示しますか？",
   "controlsMoveToolUp": "{tool} を上に移動",
   "@controlsMoveToolUp": {
     "placeholders": {

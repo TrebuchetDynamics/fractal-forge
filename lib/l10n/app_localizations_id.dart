@@ -6974,6 +6974,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get controlsViewerToolbar => 'Bilah alat penampil';
 
   @override
+  String get controlsRestoreToolbar => 'Pulihkan bilah alat';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Tampilkan keenam alat dalam urutan semula?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Pindahkan $tool ke atas';
   }

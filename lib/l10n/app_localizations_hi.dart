@@ -6961,6 +6961,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get controlsViewerToolbar => 'दर्शक की औज़ार पट्टी';
 
   @override
+  String get controlsRestoreToolbar => 'औज़ार पट्टी बहाल करें';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'क्या सभी छह औज़ार उनके मूल क्रम में दिखाएँ?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return '$tool ऊपर ले जाएँ';
   }

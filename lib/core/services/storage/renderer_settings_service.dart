@@ -342,6 +342,36 @@ class RendererSettingsService extends ChangeNotifier {
     );
   }
 
+  bool _restoringToolbar = false;
+
+  /// Whether Controls should disable toolbar edits, including on re-entry.
+  bool get restoringToolbar => _restoringToolbar;
+
+  /// Whether the saved layout differs from the six original, visible tools.
+  bool get toolbarCustomized =>
+      hiddenViewerTools.isNotEmpty ||
+      !listEquals(viewerToolOrder, defaultViewerToolOrder);
+
+  /// Restores only toolbar preferences. On failure, keep confirmed saves so
+  /// the next attempt can resume with the remaining hidden tools.
+  Future<bool> restoreViewerToolbar() async {
+    if (_restoringToolbar || _disposed) return false;
+    _restoringToolbar = true;
+    _notifyIfAlive();
+    try {
+      await waitForToolbarWrites();
+      final hidden = hiddenViewerTools;
+      if (!await setViewerToolOrder(defaultViewerToolOrder)) return false;
+      for (final tool in hidden) {
+        if (!await setViewerToolVisible(tool, true)) return false;
+      }
+      return true;
+    } finally {
+      _restoringToolbar = false;
+      _notifyIfAlive();
+    }
+  }
+
   /// Waits for pending toolbar order and visibility saves before restoration.
   Future<void> waitForToolbarWrites() async {
     await Future.wait([_viewerToolOrder.pending, _hiddenViewerTools.pending]);

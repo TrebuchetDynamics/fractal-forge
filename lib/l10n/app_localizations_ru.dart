@@ -7088,6 +7088,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get controlsViewerToolbar => 'Панель просмотра';
 
   @override
+  String get controlsRestoreToolbar => 'Восстановить панель инструментов';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Показать все шесть инструментов в исходном порядке?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Переместить «$tool» вверх';
   }

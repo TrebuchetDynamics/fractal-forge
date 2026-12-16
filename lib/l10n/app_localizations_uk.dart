@@ -7071,6 +7071,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get controlsViewerToolbar => 'Панель інструментів перегляду';
 
   @override
+  String get controlsRestoreToolbar => 'Відновити панель інструментів';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Показати всі шість інструментів у початковому порядку?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Перемістити «$tool» вгору';
   }

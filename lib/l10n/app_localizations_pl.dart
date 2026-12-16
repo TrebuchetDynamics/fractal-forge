@@ -7088,6 +7088,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get controlsViewerToolbar => 'Pasek narzędzi przeglądarki';
 
   @override
+  String get controlsRestoreToolbar => 'Przywróć pasek narzędzi';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Wyświetlić wszystkie sześć narzędzi w pierwotnej kolejności?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Przenieś „$tool” w górę';
   }

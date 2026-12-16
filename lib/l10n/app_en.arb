@@ -2620,6 +2620,14 @@
   },
   "controlsDoubleTapZoom": "Double-tap zoom",
   "controlsViewerToolbar": "Viewer toolbar",
+  "controlsRestoreToolbar": "Restore toolbar",
+  "@controlsRestoreToolbar": {
+    "description": "Short action beside Viewer toolbar in Settings > Controls and in its confirmation dialog. Restores only tool visibility and order; may wrap."
+  },
+  "controlsRestoreToolbarConfirm": "Show all six tools in their original order?",
+  "@controlsRestoreToolbarConfirm": {
+    "description": "Confirmation question in Settings > Controls before replacing the viewer toolbar layout. Explain that all six tools will be visible in their original order."
+  },
   "controlsMoveToolUp": "Move {tool} up",
   "@controlsMoveToolUp": {"placeholders": {"tool": {"type": "String"}}},
   "controlsMoveToolDown": "Move {tool} down",

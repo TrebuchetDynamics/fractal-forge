@@ -13055,6 +13055,18 @@ abstract class AppLocalizations {
   /// **'Viewer toolbar'**
   String get controlsViewerToolbar;
 
+  /// Short action beside Viewer toolbar in Settings > Controls and in its confirmation dialog. Restores only tool visibility and order; may wrap.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore toolbar'**
+  String get controlsRestoreToolbar;
+
+  /// Confirmation question in Settings > Controls before replacing the viewer toolbar layout. Explain that all six tools will be visible in their original order.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all six tools in their original order?'**
+  String get controlsRestoreToolbarConfirm;
+
   /// No description provided for @controlsMoveToolUp.
   ///
   /// In en, this message translates to:

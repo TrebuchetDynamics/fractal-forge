@@ -7093,6 +7093,13 @@ class AppLocalizationsIt extends AppLocalizations {
       'Barra degli strumenti del visualizzatore';
 
   @override
+  String get controlsRestoreToolbar => 'Ripristina barra degli strumenti';
+
+  @override
+  String get controlsRestoreToolbarConfirm =>
+      'Mostrare tutti e sei gli strumenti nell’ordine originale?';
+
+  @override
   String controlsMoveToolUp(String tool) {
     return 'Sposta $tool in alto';
   }

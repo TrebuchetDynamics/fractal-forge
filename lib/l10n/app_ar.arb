@@ -2234,6 +2234,8 @@
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: The formatted multiplier and multiplication sign remain together in LTR order."},
   "controlsDoubleTapZoom": "التكبير بنقرتين",
   "controlsViewerToolbar": "شريط أدوات العارض",
+  "controlsRestoreToolbar": "استعادة شريط الأدوات",
+  "controlsRestoreToolbarConfirm": "هل تريد إظهار الأدوات الست كلها بترتيبها الأصلي؟",
   "controlsMoveToolUp": "نقل {tool} لأعلى",
   "@controlsMoveToolUp": {"placeholders": {"tool": {"type": "String"}}},
   "controlsMoveToolDown": "نقل {tool} لأسفل",

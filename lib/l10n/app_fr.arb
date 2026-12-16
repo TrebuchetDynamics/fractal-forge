@@ -2383,6 +2383,8 @@
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: A sensitivity multiplier contains only a number and the multiplication sign."},
   "controlsDoubleTapZoom": "Zoom par double appui",
   "controlsViewerToolbar": "Barre d’outils de la visionneuse",
+  "controlsRestoreToolbar": "Rétablir la barre d’outils",
+  "controlsRestoreToolbarConfirm": "Afficher les six outils dans leur ordre d’origine ?",
   "controlsMoveToolUp": "Monter l’outil {tool}",
   "@controlsMoveToolUp": {"placeholders": {"tool": {"type": "String"}}},
   "controlsMoveToolDown": "Descendre l’outil {tool}",

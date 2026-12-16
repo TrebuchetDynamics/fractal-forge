@@ -52,12 +52,40 @@ class ControlsSettingsScreen extends StatelessWidget {
     );
     final toolbarSize = target < kToolbarHeight ? kToolbarHeight : target;
     final order = settings.viewerToolOrder;
+    final restoring = settings.restoringToolbar;
+    final buttonStyle = TextButton.styleFrom(minimumSize: Size.square(target));
     final textTheme = Theme.of(context).textTheme;
 
     Future<bool> moveTool(int from, int to) {
       final reordered = order.toList();
       reordered.insert(to, reordered.removeAt(from));
       return settings.setViewerToolOrder(reordered);
+    }
+
+    Future<void> confirmRestore(ValueChanged<Future<bool>> save) async {
+      final confirmed = await showDialog<bool>(
+        context: context,
+        builder: (context) => AlertDialog(
+          scrollable: true,
+          insetPadding: const EdgeInsets.all(AppSpacing.md),
+          content: Text(l10n.controlsRestoreToolbarConfirm),
+          actions: [
+            TextButton(
+              style: buttonStyle,
+              onPressed: () => Navigator.pop(context, false),
+              child: Text(l10n.actionCancel),
+            ),
+            TextButton(
+              style: buttonStyle,
+              onPressed: () => Navigator.pop(context, true),
+              child: Text(l10n.controlsRestoreToolbar),
+            ),
+          ],
+        ),
+      );
+      if (confirmed == true && context.mounted) {
+        save(settings.restoreViewerToolbar());
+      }
     }
 
     return Scaffold(
@@ -122,10 +150,25 @@ class ControlsSettingsScreen extends StatelessWidget {
                         save(settings.setDoubleTapZoomEnabled(value)),
                   ),
                   const SizedBox(height: AppSpacing.lg),
-                  Semantics(
-                    header: true,
-                    child: Text(l10n.controlsViewerToolbar,
-                        style: textTheme.titleMedium),
+                  Wrap(
+                    alignment: WrapAlignment.spaceBetween,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Semantics(
+                        header: true,
+                        child: Text(
+                          l10n.controlsViewerToolbar,
+                          style: textTheme.titleMedium,
+                        ),
+                      ),
+                      TextButton(
+                        style: buttonStyle,
+                        onPressed: restoring || !settings.toolbarCustomized
+                            ? null
+                            : () => confirmRestore(save),
+                        child: Text(l10n.controlsRestoreToolbar),
+                      ),
+                    ],
                   ),
                   for (final (index, tool) in order.indexed)
                     _ViewerToolSetting(
@@ -133,12 +176,15 @@ class ControlsSettingsScreen extends StatelessWidget {
                       tool: tool,
                       target: target,
                       visible: !settings.hiddenViewerTools.contains(tool),
-                      onVisibilityChanged: (visible) =>
-                          save(settings.setViewerToolVisible(tool, visible)),
-                      moveUp: index == 0
+                      onVisibilityChanged: restoring
+                          ? null
+                          : (visible) => save(
+                              settings.setViewerToolVisible(tool, visible),
+                            ),
+                      moveUp: restoring || index == 0
                           ? null
                           : () => save(moveTool(index, index - 1)),
-                      moveDown: index == order.length - 1
+                      moveDown: restoring || index == order.length - 1
                           ? null
                           : () => save(moveTool(index, index + 1)),
                     ),
@@ -166,7 +212,7 @@ class _ViewerToolSetting extends StatelessWidget {
   final ViewerTool tool;
   final double target;
   final bool visible;
-  final ValueChanged<bool> onVisibilityChanged;
+  final ValueChanged<bool>? onVisibilityChanged;
   final VoidCallback? moveUp;
   final VoidCallback? moveDown;
 

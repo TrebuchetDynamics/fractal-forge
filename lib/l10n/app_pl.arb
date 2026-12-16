@@ -3027,6 +3027,8 @@
   },
   "controlsDoubleTapZoom": "Powiększanie podwójnym dotknięciem",
   "controlsViewerToolbar": "Pasek narzędzi przeglądarki",
+  "controlsRestoreToolbar": "Przywróć pasek narzędzi",
+  "controlsRestoreToolbarConfirm": "Wyświetlić wszystkie sześć narzędzi w pierwotnej kolejności?",
   "controlsMoveToolUp": "Przenieś „{tool}” w górę",
   "@controlsMoveToolUp": {
     "placeholders": {
