@@ -42,6 +42,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final language = context.watch<LocalePreference?>();
+    final themeMode = context.select(
+      (AccessibilityService service) => service.themeMode,
+    );
 
     return Scaffold(
       appBar: AppBar(title: Text(l10n.tabSettings)),
@@ -94,9 +97,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     _SettingsTile(
+                      key: const Key('settingsThemeTile'),
                       icon: Icons.palette_outlined,
-                      title: l10n.paramColorScheme,
-                      subtitle: l10n.settingsPaletteSubtitle,
+                      title: l10n.settingsColorTheme,
+                      subtitle: _themeTitle(l10n, themeMode),
                       onTap: () {
                         _showThemeSelector(context);
                       },
@@ -249,6 +253,13 @@ class _SettingsScreenState extends State<SettingsScreen> {
     );
   }
 
+  String _themeTitle(AppLocalizations l10n, AppThemeMode mode) =>
+      switch (mode) {
+        AppThemeMode.dark => l10n.settingsThemeDark,
+        AppThemeMode.oled => l10n.settingsThemeOled,
+        AppThemeMode.highContrast => l10n.settingsThemeHighContrast,
+      };
+
   void _showThemeSelector(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final accessibility = context.read<AccessibilityService>();
@@ -267,7 +278,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           mainAxisSize: MainAxisSize.min,
           children: [
             _ThemeOption(
-              title: l10n.settingsThemeDark,
+              title: _themeTitle(l10n, AppThemeMode.dark),
               subtitle: l10n.settingsThemeDarkDescription,
               gradient: const LinearGradient(
                 colors: [Color(0xFF0A0A12), Color(0xFF7C4DFF)],
@@ -282,7 +293,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 12),
             _ThemeOption(
-              title: l10n.settingsThemeOled,
+              title: _themeTitle(l10n, AppThemeMode.oled),
               subtitle: l10n.settingsThemeOledDescription,
               gradient: const LinearGradient(
                 colors: [Color(0xFF000000), Color(0xFF7C4DFF)],
@@ -297,7 +308,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             const SizedBox(height: 12),
             _ThemeOption(
-              title: l10n.settingsThemeHighContrast,
+              title: _themeTitle(l10n, AppThemeMode.highContrast),
               subtitle: l10n.settingsThemeHighContrastDescription,
               gradient: const LinearGradient(
                 colors: [Color(0xFF000000), Color(0xFFFFFF00)],
@@ -499,9 +510,7 @@ class _ThemeOption extends StatelessWidget {
                         const SizedBox(height: 4),
                         Text(
                           subtitle,
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textMuted,
-                          ),
+                          style: Theme.of(context).textTheme.bodySmall,
                         ),
                       ],
                     ),
@@ -529,6 +538,7 @@ class _SettingsTile extends StatelessWidget {
   final VoidCallback onTap;
 
   const _SettingsTile({
+    super.key,
     required this.icon,
     required this.title,
     required this.subtitle,
@@ -571,9 +581,7 @@ class _SettingsTile extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: AppTypography.bodySmall.copyWith(
-                        color: AppColors.textMuted,
-                      ),
+                      style: Theme.of(context).textTheme.bodySmall,
                     ),
                   ],
                 ),

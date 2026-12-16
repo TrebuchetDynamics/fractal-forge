@@ -227,6 +227,8 @@ Widget _viewerBuildChromeHeader(
   required bool canFavorite,
   Widget? extra,
   Widget? trailing,
+  Widget? debugReport,
+  required bool stackActions,
   Widget? below,
 }) {
   final favorite = showTitle && favoriteCatalogId != null
@@ -245,7 +247,7 @@ Widget _viewerBuildChromeHeader(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (favorite == null)
+              if (favorite == null || stackActions)
                 title
               else
                 Row(
@@ -263,17 +265,30 @@ Widget _viewerBuildChromeHeader(
             ],
           ),
         ),
-      if (trailing != null) ...[
+      if (!stackActions && trailing != null) ...[
         const SizedBox(width: 8),
         trailing,
       ],
+      if (!stackActions && debugReport != null) ...[
+        const SizedBox(width: 8),
+        debugReport,
+      ],
     ],
   );
-  if (below == null) return row;
+  if (!stackActions && below == null) return row;
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     mainAxisSize: MainAxisSize.min,
-    children: [row, below],
+    children: [
+      row,
+      if (stackActions)
+        Wrap(spacing: 8, children: [
+          if (favorite != null) favorite,
+          if (trailing != null) trailing,
+          if (debugReport != null) debugReport,
+        ]),
+      if (below != null) below,
+    ],
   );
 }
 

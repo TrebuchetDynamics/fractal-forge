@@ -223,15 +223,12 @@ class _SettingTile extends StatelessWidget {
                     children: [
                       Text(
                         title,
-                        style: AppTypography.titleMedium.copyWith(
-                          color:
-                              value ? AppColors.primary : AppColors.textPrimary,
-                        ),
+                        style: Theme.of(context).textTheme.titleMedium,
                       ),
                       const SizedBox(height: 4),
                       Text(
                         subtitle,
-                        style: AppTypography.bodySmall,
+                        style: Theme.of(context).textTheme.bodySmall,
                       ),
                     ],
                   ),

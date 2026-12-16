@@ -445,7 +445,17 @@ void main() {
           await tester.ensureVisible(help);
           await tester.pumpAndSettle();
           await screen('help', help);
-          await tester.enterText(find.byType(TextField), '!');
+          final field = find.byType(TextField);
+          await tester.ensureVisible(field);
+          await tester.pumpAndSettle();
+          final source = tester.semantics
+              .simulatedAccessibilityTraversal()
+              .singleWhere((node) => node.flagsCollection.isTextField)
+              .getSemanticsData();
+          expect(source.textDirection, TextDirection.ltr);
+          expect(source.label, contains(l.frmFormulaFieldLabel));
+          expect(source.value, contains('z = z*z + c'));
+          await tester.enterText(field, '!');
           await tap(find.text(l.frmRender), l.frmRender);
           final error = find.text(l.frmSyntaxError(1));
           await tester.ensureVisible(error);

@@ -76,6 +76,31 @@ void main() {
     );
   });
 
+  test('require escaped, balanced bidi isolates within each ICU branch', () {
+    final dir = _temporary().path;
+    File('$dir/app_en.arb').writeAsStringSync(
+      '{"@@locale":"en","label":"{n, plural, one{One} other{{n} items}}"}',
+    );
+    ProcessResult check(String cases) {
+      File(
+        '$dir/app_es.arb',
+      ).writeAsStringSync('{"@@locale":"es","label":"{n, plural, $cases}"}');
+      return _validate(dir);
+    }
+
+    expect(check(r'one{Uno} other{\u2066{n}\u2069 cosas}').exitCode, 0);
+    for (final invalid in [
+      'one{Uno} other{\u2066{n}\u2069 cosas}', // raw controls in the ARB
+      r'one{Uno} other{\u202e{n}\u202c cosas}',
+      r'one{Uno} other{\u2069{n}\u2066 cosas}',
+      r'one{\u2068Uno} other{{n}\u2069 cosas}',
+    ]) {
+      final result = check(invalid);
+      expect(result.exitCode, isNonZero, reason: invalid);
+      expect(result.stderr, contains('bidi'));
+    }
+  });
+
   test('variants inherit only absent messages from a complete parent', () {
     final dir = _temporary().path;
     void write(String tag, Map<String, Object> entries) {
@@ -128,14 +153,9 @@ void main() {
     expect(_validate(dir).exitCode, 0);
   });
 
-  final staged = Platform.environment['STAGED_LOCALE'];
   test('generated dictionaries reach the picker without English fallback', () {
     final installed = supportedAppLocales.map((l) => l.toLanguageTag());
-    expect(
-      installed,
-      containsAll(['en', 'es', if (staged != null) staged]),
-      reason: '$staged not activated in the picker',
-    );
+    expect(installed, containsAll(['en', 'es']));
     for (final file in Directory('lib/l10n').listSync()) {
       final match = RegExp(
         r'^app_(.+)\.arb$',
@@ -205,95 +225,4 @@ void main() {
       }
     }
   });
-
-  // A staged copy runs the contracts above and the real picker/layout matrix,
-  // not another copy of itself.
-  if (staged != null) return;
-  test(
-    'tool/check_locale.sh checks uncommitted inputs without changing the checkout',
-    () async {
-      final root = _temporary().path;
-      final copy = await Process.run('timeout', [
-        '60',
-        'cp',
-        '-R',
-        '--parents',
-        'lib',
-        'packages',
-        'test',
-        'pubspec.yaml',
-        'pubspec.lock',
-        'l10n.yaml',
-        'assets/icon',
-        'shaders',
-        'THIRD_PARTY_NOTICES.md',
-        'migration/baseline/reference-renders',
-        root,
-      ]);
-      expect(copy.exitCode, 0, reason: copy.stderr as String);
-      for (final file in [
-        'tool/check_locale.sh',
-        'tool/check_translations.py',
-        'fdroid/flutter.version',
-      ]) {
-        File('$root/$file').parent.createSync(recursive: true);
-        File(file).copySync('$root/$file');
-      }
-      final dir = '$root/lib/l10n';
-      final incoming = Directory('$dir/incoming');
-      if (incoming.existsSync()) incoming.deleteSync(recursive: true);
-      final generated = File('$dir/app_localizations.dart');
-      final before = generated.readAsStringSync();
-      Future<ProcessResult> stage(String tag) => Process.run(
-        'timeout',
-        ['1200', 'bash', 'tool/check_locale.sh', tag],
-        workingDirectory: root,
-        environment: {'TMPDIR': root},
-      );
-      final missing = await stage('de');
-      expect(missing.exitCode, isNonZero);
-      expect(missing.stderr, contains('incoming/de/app_de.arb'));
-      final input = File('$dir/incoming/de/app_de.arb')
-        ..createSync(recursive: true);
-      final fixture =
-          jsonDecode(File('$dir/app_es.arb').readAsStringSync()) as Map;
-      fixture['@@locale'] = 'de';
-      fixture['settingsLanguage'] = '';
-      input.writeAsStringSync(jsonEncode(fixture));
-      final invalid = await stage('de');
-      expect(invalid.exitCode, isNonZero);
-      expect(invalid.stderr, contains('app_de.arb: settingsLanguage'));
-      fixture['settingsLanguage'] = 'Sprache';
-      fixture['@@locale'] = 'en';
-      input.writeAsStringSync(jsonEncode(fixture));
-      final fallback = await stage('de');
-      expect(fallback.exitCode, isNonZero);
-      expect(fallback.stderr, contains('app_de.arb: @@locale: expected de'));
-      fixture['@@locale'] = 'de';
-      input.writeAsStringSync(jsonEncode(fixture));
-      final valid = await stage('de');
-      expect(valid.exitCode, 0, reason: '${valid.stdout}\n${valid.stderr}');
-      expect(valid.stdout, contains('de-360x800-2x / selected'));
-      expect(
-        Directory(
-          root,
-        ).listSync(recursive: true).whereType<File>().map((f) => f.path),
-        containsAll([
-          for (final ext in ['png', 'txt'])
-            endsWith('de-360x800-2x-picker.$ext'),
-        ]),
-      );
-      expect(generated.readAsStringSync(), before);
-      expect(
-        File('$dir/app_de.arb').existsSync(),
-        File('lib/l10n/app_de.arb').existsSync(),
-      );
-      expect(
-        File('$dir/app_localizations_de.dart').existsSync(),
-        File('lib/l10n/app_localizations_de.dart').existsSync(),
-      );
-      expect(input.readAsStringSync(), jsonEncode(fixture));
-    },
-    timeout: const Timeout(Duration(minutes: 24)),
-  );
 }

@@ -2648,7 +2648,7 @@
       "max": {}
     }
   },
-  "semanticSectionHeader": "بخش {name}، {count, plural, =1{یک فراکتال} other{{count} فراکتال}}",
+  "semanticSectionHeader": "بخش {name}، {count, plural, =0{0 فراکتال} =1{یک فراکتال} other{{count} فراکتال}}",
   "@semanticSectionHeader": {
     "placeholders": {
       "name": {},

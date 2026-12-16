@@ -24,6 +24,7 @@ void main() {
       VoidCallback? onFourier,
       Locale locale = const Locale('en'),
       Size size = const Size(360, 780),
+      bool debug = false,
       bool largeTargets = false}) async {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = size;
@@ -64,6 +65,8 @@ void main() {
             fabController: animation,
             canGoPreviousFractal: true,
             isExporting: false,
+            showFractalReport: debug,
+            showDebugReportShortcut: debug,
             kaleidoscopeEnabled: false,
             kaleidoscopeSectors: 8,
             kaleidoscopeMirror: true,
@@ -226,6 +229,49 @@ void main() {
         expect(tester.getRect(action).overlaps(original), isFalse);
         expect(tester.getRect(tools), original);
         expect(tools.hitTestable(), findsOneWidget);
+      }
+    });
+  }
+
+  for (final size in const [Size(375, 667), Size(320, 568), Size(667, 320)]) {
+    testWidgets('Report and Tools stay pinned while tabbing at $size',
+        (tester) async {
+      tester.platformDispatcher.textScaleFactorTestValue = 2;
+      addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+      await pumpToolbar(tester, size: size, largeTargets: true, debug: true);
+      final report = find.byKey(const ValueKey('viewerDebugReportButton'));
+      final tools = find.byKey(const ValueKey('viewerToolsButton'));
+      final before = tester.getRect(report);
+      final last = tester.getRect(tools);
+      expect(before.overlaps(last), isFalse);
+      if (size.width > size.height) {
+        expect(before.bottom, last.top);
+      } else {
+        expect(before.right, last.left);
+      }
+      for (final action in [report, tools]) {
+        expect(action.hitTestable(), findsOneWidget);
+        final rect = tester.getRect(action);
+        expect(rect.shortestSide, greaterThanOrEqualTo(56));
+        expect(rect.top, greaterThanOrEqualTo(24));
+        expect(rect.bottom, lessThanOrEqualTo(size.height - 48));
+        expect(rect.left, greaterThanOrEqualTo(0));
+        expect(rect.right, lessThanOrEqualTo(size.width));
+      }
+      for (final key in [
+        ...ViewerToolLayout.rail.map(ViewerToolLayout.keyOf),
+        'viewerDebugReportButton',
+        'viewerToolsButton'
+      ]) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+        final action = find.byKey(ValueKey(key));
+        final gesture =
+            find.descendant(of: action, matching: find.byType(GestureDetector));
+        expect(Focus.of(tester.element(gesture)).hasFocus, isTrue, reason: key);
+        expect(action.hitTestable(), findsOneWidget, reason: key);
+        expect(tester.getRect(report), before);
+        expect(tester.getRect(tools), last);
       }
     });
   }

@@ -290,7 +290,7 @@ async function openSurface(page, row, c) {
       await tool('viewerActionSettingsKaleidoscope');
       return surface('kaleidoscopeOptionsTitle');
     case 'theme-selector': {
-      await starts('button', 'paramColorScheme').click();
+      await starts('button', 'settingsColorTheme').click();
       const dark = starts('button', 'settingsThemeDark');
       const marker = row.inputs.theme === 'highContrast' ? starts('button', 'settingsThemeHighContrast') : dark;
       return surface('settingsColorTheme', { actions: [b('actionCancel')], marker, anchor: dark,
@@ -350,7 +350,7 @@ async function capture(page, browser, row, result, metadata) {
     await back.click();
     await settingsButton.click();
     if (theme !== 'dark') {
-      await c.starts('button', 'paramColorScheme').click();
+      await c.starts('button', 'settingsColorTheme').click();
       const option = c.starts('button', theme === 'oled' ? 'settingsThemeOled' : 'settingsThemeHighContrast');
       await reveal(page, option, c.starts('button', 'settingsThemeDark'));
       await option.click();
@@ -486,7 +486,8 @@ async function capture(page, browser, row, result, metadata) {
     await surface.parentDismiss.click();
   }
   if (settings) {
-    await expect(c.starts('button', 'paramColorScheme')).toBeVisible();
+    const choice = { dark: 'settingsThemeDark', oled: 'settingsThemeOled', highContrast: 'settingsThemeHighContrast' }[theme];
+    await expect(c.button(`${c.name('settingsColorTheme')} ${c.name(choice)}`)).toBeVisible();
   } else {
     await expect(back).toBeVisible();
     await expect(viewer).toBeFocused();
