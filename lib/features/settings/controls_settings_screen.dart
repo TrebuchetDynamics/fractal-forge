@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -11,6 +12,12 @@ class ControlsSettingsScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final settings = context.watch<RendererSettingsService>();
+    final target = AccessibleSizing.touchTargetSize(
+      largeTargets: context.select<AccessibilityService, bool>(
+        (service) => service.largeTargetsEnabled,
+      ),
+    );
+    final toolbarSize = target < kToolbarHeight ? kToolbarHeight : target;
     final order = settings.viewerToolOrder;
     final textTheme = Theme.of(context).textTheme;
 
@@ -22,13 +29,15 @@ class ControlsSettingsScreen extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(
+        toolbarHeight: toolbarSize,
+        leadingWidth: toolbarSize,
         title: Text(l10n.controlsTitle),
         leading: IconButton(
           icon: const BackButtonIcon(),
           tooltip: l10n.semanticBackButton,
           onPressed: () => Navigator.of(context).pop(),
           style: IconButton.styleFrom(
-            minimumSize: const Size.square(48),
+            minimumSize: Size.square(target),
             tapTargetSize: MaterialTapTargetSize.padded,
           ),
         ),
@@ -54,22 +63,25 @@ class ControlsSettingsScreen extends StatelessWidget {
                     ),
                   ),
                   SizedBox(
-                    height: 48,
-                    child: Slider(
-                      value: settings.dragSensitivity,
-                      min: RendererSettingsService.minDragSensitivity,
-                      max: RendererSettingsService.maxDragSensitivity,
-                      divisions: 15,
-                      label: l10n.controlsDragSensitivity,
-                      showValueIndicator: ShowValueIndicator.never,
-                      semanticFormatterCallback:
-                          l10n.controlsDragSensitivityValue,
-                      onChanged: settings.setDragSensitivity,
+                    height: target,
+                    // Merge the fixed 48px thumb semantics into the full hit area.
+                    child: MergeSemantics(
+                      child: Slider(
+                        value: settings.dragSensitivity,
+                        min: RendererSettingsService.minDragSensitivity,
+                        max: RendererSettingsService.maxDragSensitivity,
+                        divisions: 15,
+                        label: l10n.controlsDragSensitivity,
+                        showValueIndicator: ShowValueIndicator.never,
+                        semanticFormatterCallback:
+                            l10n.controlsDragSensitivityValue,
+                        onChanged: settings.setDragSensitivity,
+                      ),
                     ),
                   ),
                   SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    minTileHeight: 48,
+                    minTileHeight: target,
                     title: Text(l10n.controlsDoubleTapZoom),
                     value: settings.doubleTapZoomEnabled,
                     onChanged: settings.setDoubleTapZoomEnabled,
@@ -84,6 +96,7 @@ class ControlsSettingsScreen extends StatelessWidget {
                     _ViewerToolSetting(
                       key: ValueKey(tool),
                       tool: tool,
+                      target: target,
                       visible: !settings.hiddenViewerTools.contains(tool),
                       onVisibilityChanged: (visible) =>
                           settings.setViewerToolVisible(tool, visible),
@@ -107,6 +120,7 @@ class _ViewerToolSetting extends StatelessWidget {
   const _ViewerToolSetting({
     super.key,
     required this.tool,
+    required this.target,
     required this.visible,
     required this.onVisibilityChanged,
     required this.moveUp,
@@ -114,6 +128,7 @@ class _ViewerToolSetting extends StatelessWidget {
   });
 
   final ViewerTool tool;
+  final double target;
   final bool visible;
   final ValueChanged<bool> onVisibilityChanged;
   final VoidCallback? moveUp;
@@ -132,19 +147,17 @@ class _ViewerToolSetting extends StatelessWidget {
       _ => throw ArgumentError.value(tool, 'tool'),
     };
     final moveButtonStyle = IconButton.styleFrom(
-      minimumSize: const Size.square(AccessibleSizing.minTouchTarget),
+      minimumSize: Size.square(target),
     );
-    return Row(
+    final toggle = SwitchListTile(
+      contentPadding: const EdgeInsetsDirectional.only(end: 4),
+      minTileHeight: target,
+      title: Text(label),
+      value: visible,
+      onChanged: onVisibilityChanged,
+    );
+    final moves = Wrap(
       children: [
-        Expanded(
-          child: SwitchListTile(
-            contentPadding: const EdgeInsetsDirectional.only(end: 4),
-            minTileHeight: 48,
-            title: Text(label),
-            value: visible,
-            onChanged: onVisibilityChanged,
-          ),
-        ),
         IconButton(
           tooltip: l10n.controlsMoveToolUp(label),
           onPressed: moveUp,
@@ -158,6 +171,19 @@ class _ViewerToolSetting extends StatelessWidget {
           style: moveButtonStyle,
         ),
       ],
+    );
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // Leave room for the switch, its gap and a short scaled tool name.
+        final labelWidth = MediaQuery.textScalerOf(context).scale(16) * 8;
+        if (constraints.maxWidth < 2 * target + 80 + labelWidth) {
+          return Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [toggle, moves],
+          );
+        }
+        return Row(children: [Expanded(child: toggle), moves]);
+      },
     );
   }
 }
