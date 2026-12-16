@@ -7,8 +7,8 @@
     "description": "Invariant: Fractal Forge is the product name. Product name. Keep Fractal Forge unchanged."
   },
   "deepestZoom": "이 프랙탈의 최고 확대 배율",
-  "catalogOption3Fold": "3회전 대칭",
-  "catalogOption6Fold": "6회전 대칭",
+  "catalogOption3Fold": "3중 회전 대칭",
+  "catalogOption6Fold": "6중 회전 대칭",
   "catalogOptionBilateral": "좌우 대칭",
   "catalogOptionBlueYellowOpponent": "파랑·노랑 대립색",
   "catalogOptionClassicBubbles": "기본 비눗방울",
@@ -228,7 +228,7 @@
   },
   "catalogParamMode": "모드",
   "catalogParamModulus": "법",
-  "catalogParamModulusK": "법 k",
+  "catalogParamModulusK": "타원 모듈러스 k",
   "catalogParamMomentumKickL": "운동량 충격 L",
   "catalogParamMortality": "사망률",
   "catalogParamMosaicMode": "모자이크 모드",
@@ -238,7 +238,7 @@
   "catalogParamNesting": "중첩",
   "catalogParamNewtonDamping": "Newton 감쇠",
   "catalogParamNodalSharpness": "마디 선명도",
-  "catalogParamNomeQ": "타원 노름 q",
+  "catalogParamNomeQ": "세타 급수의 밑 q",
   "@catalogParamNomeQ": {
     "description": "Elliptic nome. Leave the mathematical symbol q unchanged."
   },
@@ -311,7 +311,7 @@
   },
   "catalogParamRelaxation": "완화",
   "catalogParamResonanceMode": "공명 모드",
-  "catalogParamRiddleScale": "수수께끼 배율",
+  "catalogParamRiddleScale": "구멍 무늬 배율",
   "catalogParamRidgeMix": "능선 혼합",
   "catalogParamRingCount": "고리 수",
   "catalogParamRingRadius": "고리 반지름",
@@ -428,7 +428,7 @@
   "catalogPresetBlaschkeRelief": "Blaschke 부조",
   "catalogPresetBoundaryGlow": "빛나는 경계",
   "catalogPresetBoundedSphere": "유계 구",
-  "catalogPresetBranching": "가지치기",
+  "catalogPresetBranching": "가지 뻗기",
   "catalogPresetBreathingForm": "숨 쉬는 형상",
   "catalogPresetBulbilCluster": "주아 군집",
   "catalogPresetBulletShotRelief": "탄흔 부조",
@@ -485,7 +485,7 @@
   "catalogPresetCarRoadRelief": "자동차 도로 부조",
   "catalogPresetCathedral": "대성당",
   "catalogPresetChebyshevRelief": "Chebyshev 부조",
-  "catalogPresetClassicBulb": "기본 구근",
+  "catalogPresetClassicBulb": "기본 Mandelbulb",
   "catalogPresetClassicM3": "기본형 m=3",
   "catalogPresetCleanY20": "선명한 Y20",
   "catalogPresetCloseUp": "근접 보기",
@@ -524,7 +524,7 @@
   "catalogPresetDrillRelief": "드릴 부조",
   "catalogPresetDruidRelief": "드루이드 부조",
   "catalogPresetDuckyRelief": "오리 부조",
-  "catalogPresetEatenRelief": "갉아 먹힌 부조",
+  "catalogPresetEatenRelief": "갉아먹힌 부조",
   "catalogPresetElectricStorm": "뇌우",
   "catalogPresetElephantValley": "코끼리 계곡",
   "catalogPresetEmberGlow": "불씨의 빛",
@@ -807,7 +807,7 @@
   "catalogTitleCayleyGraphFractal": "Cayley 그래프 프랙탈",
   "catalogTitleCelticCubic": "3차 Celtic",
   "catalogTitleCelticCubicJulia": "3차 Celtic Julia",
-  "catalogTitleCelticHeart": "켈트 하트",
+  "catalogTitleCelticHeart": "Celtic 하트",
   "catalogTitleCelticPower7": "7제곱 Celtic",
   "catalogTitleCentrallySymmetricJulia": "중심 대칭 Julia",
   "catalogTitleCesaroFractal": "Cesàro 프랙탈",
@@ -953,7 +953,7 @@
   "catalogTitleDuckyFractal": "오리 프랙탈",
   "catalogTitleDuffingMap": "Duffing 사상",
   "catalogTitleDuffingOscillatorForced": "강제 Duffing 진동자",
-  "catalogTitleEaten": "갉아 먹힌 모습",
+  "catalogTitleEaten": "갉아먹힌 모습",
   "catalogTitleEdenGrowthModel": "Eden 성장 모형",
   "catalogTitleEightLifeB3S238": "팔 생명 게임 B3/S238",
   "@catalogTitleEightLifeB3S238": {
@@ -1464,7 +1464,7 @@
   "catalogTitlePerpendicularMandelbrot": "수직 Mandelbrot",
   "catalogTitlePerpendicularShipJulia": "수직 Ship Julia",
   "catalogTitlePeterDeJongAttractor": "Peter de Jong 끌개",
-  "catalogTitlePhasePortrait": "위상 초상화",
+  "catalogTitlePhasePortrait": "위상도",
   "catalogTitlePhoenixD2": "Phoenix d=2",
   "@catalogTitlePhoenixD2": {
     "description": "Invariant: Phoenix d=2 is a fractal name with no translatable words; preserve any parameter notation."
@@ -1682,8 +1682,8 @@
   "catalogTitleTetrahedralOrbitLantern": "정사면체 궤도 등불",
   "catalogTitleTetrationFractal": "거듭제곱탑 프랙탈",
   "catalogTitleTgladSFormula": "Tglad 공식",
-  "catalogTitleTheHatMonotile": "모자 모양 단일 타일",
-  "catalogTitleTheSpectreMonotile": "유령 모양 단일 타일",
+  "catalogTitleTheHatMonotile": "Hat 단일 타일",
+  "catalogTitleTheSpectreMonotile": "Spectre 단일 타일",
   "catalogTitleThistleJulia": "엉겅퀴 Julia",
   "catalogTitleThomaePopcornFunction": "Thomae 팝콘 함수",
   "catalogTitleThomasAttractor": "Thomas 끌개",
@@ -2851,8 +2851,8 @@
     "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {percent}%."
   },
   "looperSubtitle": "카메라와 매개변수의 키프레임을 저장한 뒤 반복 GIF를 미리 보거나 내보내세요. 최대 15초입니다.",
-  "looperSetStartHint": "시작 화면으로 이동한 뒤 A를 지정하세요.",
-  "looperSetEndHint": "다음 화면으로 이동한 뒤 B를 지정하세요.",
+  "looperSetStartHint": "화면을 시작 구도에 맞춘 뒤 A를 지정하세요.",
+  "looperSetEndHint": "화면을 다음 구도에 맞춘 뒤 B를 지정하세요.",
   "looperIdenticalKeyframes": "모든 키프레임이 같습니다. 화면을 이동하거나 매개변수를 바꾼 뒤 B를 다시 지정하세요.",
   "looperReadyStatus": "키프레임 {count, plural, other{{count}개}}가 준비되었습니다. 반복 재생을 미리 보거나 내보내세요.",
   "@looperReadyStatus": {
@@ -4359,7 +4359,7 @@
       }
     }
   },
-  "frmSyntaxError": "{position}번째 문자의 FRM 문법이 올바르지 않습니다. 아래 예시를 확인하세요.",
+  "frmSyntaxError": "FRM 수식의 {position}번째 문자에 문법 오류가 있습니다. 아래 예시를 확인하세요.",
   "@frmSyntaxError": {
     "description": "One-based position of a parser error in the entered formula. Keep FRM.",
     "placeholders": {
