@@ -4571,6 +4571,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsLanguageSaveFailed => 'บันทึกภาษาไม่ได้ ลองอีกครั้ง';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'บันทึกการเปลี่ยนแปลงนี้ไม่ได้ ลองอีกครั้ง';
+
+  @override
   String get settingsTitle => 'การตั้งค่า';
 
   @override

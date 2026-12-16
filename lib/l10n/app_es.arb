@@ -1469,6 +1469,7 @@
   "settingsLanguage": "Idioma",
   "settingsLanguageSystem": "Sistema",
   "settingsLanguageSaveFailed": "No se pudo guardar el idioma. Inténtalo de nuevo.",
+  "settingsPreferenceSaveFailed": "No se pudo guardar este cambio. Inténtalo de nuevo.",
   "settingsTitle": "Ajustes",
   "catalogTitle": "Catálogo de fractales",
   "semanticExploreCatalog": "Explorar catálogo",

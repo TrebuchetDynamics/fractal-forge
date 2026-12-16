@@ -1839,6 +1839,7 @@
   "settingsLanguage": "Ngôn ngữ",
   "settingsLanguageSystem": "Hệ thống",
   "settingsLanguageSaveFailed": "Không lưu được ngôn ngữ. Hãy thử lại.",
+  "settingsPreferenceSaveFailed": "Không lưu được thay đổi này. Hãy thử lại.",
   "settingsTitle": "Cài đặt",
   "catalogTitle": "Danh mục fractal",
   "semanticExploreCatalog": "Khám phá danh mục",

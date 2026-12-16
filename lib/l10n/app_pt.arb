@@ -1695,6 +1695,7 @@
   "settingsLanguage": "Idioma",
   "settingsLanguageSystem": "Sistema",
   "settingsLanguageSaveFailed": "Não foi possível salvar o idioma. Tente novamente.",
+  "settingsPreferenceSaveFailed": "Não foi possível salvar esta alteração. Tente novamente.",
   "settingsTitle": "Configurações",
   "catalogTitle": "Catálogo de fractais",
   "semanticExploreCatalog": "Explorar catálogo",

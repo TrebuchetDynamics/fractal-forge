@@ -4660,6 +4660,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Не вдалося зберегти мову. Спробуйте ще раз.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Не вдалося зберегти цю зміну. Спробуйте ще раз.';
+
+  @override
   String get settingsTitle => 'Налаштування';
 
   @override

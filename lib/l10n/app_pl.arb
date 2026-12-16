@@ -1821,6 +1821,7 @@
   "settingsLanguage": "Język",
   "settingsLanguageSystem": "Systemowy",
   "settingsLanguageSaveFailed": "Nie udało się zapisać języka. Spróbuj ponownie.",
+  "settingsPreferenceSaveFailed": "Nie udało się zapisać tej zmiany. Spróbuj ponownie.",
   "settingsTitle": "Ustawienia",
   "catalogTitle": "Katalog fraktali",
   "semanticExploreCatalog": "Przeglądaj katalog",

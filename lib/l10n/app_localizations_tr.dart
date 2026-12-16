@@ -4592,6 +4592,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Dil kaydedilemedi. Yeniden deneyin.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Bu değişiklik kaydedilemedi. Yeniden deneyin.';
+
+  @override
   String get settingsTitle => 'Ayarlar';
 
   @override

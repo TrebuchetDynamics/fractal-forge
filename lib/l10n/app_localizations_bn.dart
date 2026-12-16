@@ -4596,6 +4596,10 @@ class AppLocalizationsBn extends AppLocalizations {
       'ভাষা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'এই পরিবর্তনটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।';
+
+  @override
   String get settingsTitle => 'সেটিংস';
 
   @override

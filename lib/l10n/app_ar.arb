@@ -1473,6 +1473,7 @@
   "settingsLanguage": "اللغة",
   "settingsLanguageSystem": "لغة النظام",
   "settingsLanguageSaveFailed": "تعذّر حفظ اللغة. أعِد المحاولة.",
+  "settingsPreferenceSaveFailed": "تعذّر حفظ هذا التغيير. أعِد المحاولة.",
   "settingsTitle": "الإعدادات",
   "catalogTitle": "دليل الكسيريات",
   "semanticExploreCatalog": "استكشاف الدليل",

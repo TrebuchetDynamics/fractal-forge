@@ -1830,6 +1830,7 @@
   "settingsLanguage": "ভাষা",
   "settingsLanguageSystem": "সিস্টেম",
   "settingsLanguageSaveFailed": "ভাষা সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
+  "settingsPreferenceSaveFailed": "এই পরিবর্তনটি সংরক্ষণ করা যায়নি। আবার চেষ্টা করুন।",
   "settingsTitle": "সেটিংস",
   "catalogTitle": "ফ্র্যাক্টাল তালিকা",
   "semanticExploreCatalog": "তালিকা ঘুরে দেখুন",

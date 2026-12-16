@@ -4682,6 +4682,10 @@ class AppLocalizationsFil extends AppLocalizations {
       'Hindi na-save ang wika. Subukan ulit.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Hindi na-save ang pagbabagong ito. Subukan ulit.';
+
+  @override
   String get settingsTitle => 'Mga setting';
 
   @override

@@ -1579,6 +1579,7 @@
   "settingsLanguage": "Lingua",
   "settingsLanguageSystem": "Di sistema",
   "settingsLanguageSaveFailed": "Impossibile salvare la lingua. Riprova.",
+  "settingsPreferenceSaveFailed": "Impossibile salvare questa modifica. Riprova.",
   "settingsTitle": "Impostazioni",
   "catalogTitle": "Catalogo dei frattali",
   "semanticExploreCatalog": "Esplora il catalogo",

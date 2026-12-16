@@ -4456,6 +4456,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLanguageSaveFailed => '無法儲存語言設定，請重試。';
 
   @override
+  String get settingsPreferenceSaveFailed => '無法儲存這項變更，請重試。';
+
+  @override
   String get settingsTitle => '設定';
 
   @override

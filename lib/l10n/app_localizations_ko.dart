@@ -4468,6 +4468,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLanguageSaveFailed => '언어를 저장하지 못했습니다. 다시 시도하세요.';
 
   @override
+  String get settingsPreferenceSaveFailed => '변경 사항을 저장하지 못했습니다. 다시 시도하세요.';
+
+  @override
   String get settingsTitle => '설정';
 
   @override

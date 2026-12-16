@@ -1590,6 +1590,7 @@
   "settingsLanguage": "Bahasa",
   "settingsLanguageSystem": "Sistem",
   "settingsLanguageSaveFailed": "Bahasa tidak dapat disimpan. Coba lagi.",
+  "settingsPreferenceSaveFailed": "Perubahan ini tidak dapat disimpan. Coba lagi.",
   "settingsTitle": "Setelan",
   "catalogTitle": "Katalog fraktal",
   "semanticExploreCatalog": "Jelajahi katalog",

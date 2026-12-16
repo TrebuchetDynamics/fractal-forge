@@ -4605,6 +4605,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsLanguageSaveFailed => 'تعذّر حفظ اللغة. أعِد المحاولة.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'تعذّر حفظ هذا التغيير. أعِد المحاولة.';
+
+  @override
   String get settingsTitle => 'الإعدادات';
 
   @override

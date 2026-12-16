@@ -383,6 +383,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/app_localizations_zh.dart',
   ]));
   applyTransition(languages);
+  final preferenceSaves = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-747.json')
+      .readAsStringSync()) as Map;
+  expect(preferenceSaves.keys, unorderedEquals([
+    'lib/core/services/storage/renderer_settings_service.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(preferenceSaves);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

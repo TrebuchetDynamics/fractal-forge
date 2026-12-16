@@ -4679,6 +4679,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Nie udało się zapisać języka. Spróbuj ponownie.';
 
   @override
+  String get settingsPreferenceSaveFailed =>
+      'Nie udało się zapisać tej zmiany. Spróbuj ponownie.';
+
+  @override
   String get settingsTitle => 'Ustawienia';
 
   @override

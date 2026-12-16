@@ -1956,6 +1956,7 @@
     "description": "Invariant: “System” is also the German term in this context."
   },
   "settingsLanguageSaveFailed": "Sprache nicht gespeichert. Versuche es erneut.",
+  "settingsPreferenceSaveFailed": "Diese Änderung konnte nicht gespeichert werden. Versuche es erneut.",
   "settingsTitle": "Einstellungen",
   "catalogTitle": "Fraktalkatalog",
   "semanticExploreCatalog": "Katalog erkunden",

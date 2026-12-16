@@ -1815,6 +1815,7 @@
   "settingsLanguage": "Язык",
   "settingsLanguageSystem": "Системный",
   "settingsLanguageSaveFailed": "Не удалось сохранить язык. Повторите попытку.",
+  "settingsPreferenceSaveFailed": "Не удалось сохранить это изменение. Повторите попытку.",
   "settingsTitle": "Настройки",
   "catalogTitle": "Каталог фракталов",
   "semanticExploreCatalog": "Обзор каталога",
