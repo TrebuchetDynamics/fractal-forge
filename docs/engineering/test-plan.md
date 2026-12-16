@@ -746,15 +746,16 @@ Issue #20 adds **component fixture evidence**, not browser, native-font,
 physical-IME or live-GPU qualification. The schema1 inventory is
 [`ui_overlay_capture_matrix.json`](../../test/fixtures/ui_overlay_capture_matrix.json).
 It declares 32 stable state IDs, shipping owners/setup, required actions and the
-nine exact browser exclusions. Its explicit rows contain capture kind and all
+eight exact browser exclusions. Its explicit rows contain capture kind and all
 synthetic input identities: 96 dark EN baseline rows (375×667, 768×1024,
 1440×900), 20 ES high-contrast 3× text narrow/landscape rows (320×568,
 667×375), two ES 2× text/300px injected-inset rows, and one actual app OLED
 export-options row: **119**, without caps or sampling. Reduced motion and DPR1
 are fixture inputs, not claims about the host OS. The Flutter target-platform
-override is Linux; the report-notes state uses the existing debug-mode preference. The separate browser task
-has 84 derived rows (69 baseline, 14 stress at **unmodified browser text scale1**,
-one OLED); it must not inherit component 3× text or synthetic keyboard settings.
+override is Linux. The report-notes component keeps its Save action.
+The 24 browser states yield 89 rows (72 baseline, 16 stress and one OLED)
+at **unmodified browser text scale 1**. Component 3× text and synthetic
+keyboard settings stay in the component fixtures.
 
 ### Entry point and failure/repair journey
 
@@ -850,9 +851,12 @@ browser/device/production gates and Runner independent review remain separate.
 
 ### Owned Chromium overlay audit (#21)
 
-This audit visits the composed Flutter app. It derives 84 native1x browser
-rows from the same manifest; component 3× text, synthetic keyboard insets and
-component-only states are mapped separately. Component screenshots are not
+This audit visits the composed Flutter app. It derives 89 native1x browser
+rows from the same manifest. The five report-notes rows enable Debug in
+isolated contexts, open the shortcut, enter synthetic notes, choose a tag,
+check Copy and cancel without writing the clipboard. Test clipboard success
+and denial separately in a disposable browser. Component 3× text, synthetic
+keyboard insets and component-only states are mapped separately. Component screenshots are not
 browser baselines. See the [source-bound result and limitations](../tasks/UI-OVERLAY-RESPONSIVE-BROWSER-01.md).
 
 From an isolated checkout with the root `AGENTS.md` pinned setup, put the

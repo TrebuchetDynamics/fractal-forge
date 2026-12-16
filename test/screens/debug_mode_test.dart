@@ -311,6 +311,129 @@ void main() {
     });
   }
 
+  testWidgets(
+    'Web Debug opens a selectable report and retains it on clipboard denial',
+    (tester) async {
+      final writes = <String>[];
+      var pending = Completer<void>();
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          writes.add((call.arguments as Map)['text'] as String);
+          await pending.future;
+        }
+        return null;
+      });
+      addTearDown(
+        () => messenger.setMockMethodCallHandler(SystemChannels.platform, null),
+      );
+      final settings = await RendererSettingsService.create();
+      addTearDown(settings.dispose);
+      await pumpScreen(
+        tester,
+        const FractalViewerScreen(
+          restoreViewerSession: false,
+          reportWebPlatform: true,
+        ),
+        settings,
+      );
+      final toolsReport = find.byKey(const ValueKey('viewerReportFractalFab'));
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      expect(shortcut, findsNothing);
+      await openTools(tester);
+      expect(toolsReport, findsNothing);
+      navigator.pop();
+      await tester.pumpAndSettle();
+      await settings.setDebugModeEnabled(true);
+      await tester.pumpAndSettle();
+      await openTools(tester);
+      expect(toolsReport, findsOneWidget);
+      navigator.pop();
+      await tester.pumpAndSettle();
+
+      final controller = tester.element(shortcut).read<FractalController>();
+      final original = controller.view;
+      final preview = find.byKey(const Key('fractalReportPreview'));
+      final copy = find.widgetWithText(FilledButton, 'Copy');
+      final tag = find.text('Weak deep zoom');
+      Future<void> openAndTag() async {
+        await tester.tap(shortcut);
+        await tester.pumpAndSettle();
+        expect(preview, findsOneWidget);
+        expect(tester.widget<FilledButton>(copy).onPressed, isNull);
+        expect(find.text('Save report'), findsNothing);
+        await tester.enterText(
+          find.byType(TextFormField),
+          'Synthetic browser notes',
+        );
+        await tester.ensureVisible(tag);
+        await tester.tap(tag);
+        await tester.pumpAndSettle();
+      }
+
+      await openAndTag();
+      controller.updateZoom(original.zoom * 2);
+      await tester.pump();
+      final text = tester.widget<SelectableText>(preview).data!;
+      expect(text, contains('"platform": "web"'));
+      expect(text, contains('"zoom": ${original.zoom}'));
+      expect(text, contains('"x": ${original.centerAsDouble.x}'));
+      expect(text, contains('Synthetic browser notes'));
+      expect(text, contains('Weak deep zoom'));
+      expect(writes, isEmpty);
+      final send = tester.widget<FilledButton>(copy).onPressed!;
+      send();
+      send();
+      await tester.pump();
+      expect(writes, [text]);
+      expect(tester.widget<FilledButton>(copy).onPressed, isNull);
+      pending.completeError(PlatformException(code: 'denied'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<SelectableText>(preview).data, text);
+      expect(find.text('Synthetic browser notes'), findsOneWidget);
+      final failure = find.textContaining('Report failed');
+      expect(failure, findsOneWidget);
+      expect(
+        tester
+            .getSemantics(failure)
+            .getSemanticsData()
+            .flagsCollection
+            .isLiveRegion,
+        isTrue,
+      );
+      pending = Completer<void>()..complete();
+      await tester.tap(copy);
+      await tester.pumpAndSettle();
+      expect(writes, [text, text]);
+      expect(preview, findsNothing);
+      expect(shortcut, findsOneWidget);
+
+      pending = Completer<void>();
+      await openAndTag();
+      await tester.tap(copy);
+      await tester.pump();
+      expect(writes, hasLength(3));
+      navigator.pop();
+      await tester.pumpAndSettle();
+      await openAndTag();
+      final stale = tester.widget<FilledButton>(copy).onPressed!;
+      pending.complete();
+      await tester.pumpAndSettle();
+      expect(preview, findsOneWidget);
+      navigator.pop();
+      await tester.pumpAndSettle();
+      stale();
+      expect(writes, hasLength(3));
+      await tester.pumpAndSettle();
+      expect(shortcut, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+    variant: const TargetPlatformVariant({
+      TargetPlatform.linux,
+      TargetPlatform.android,
+    }),
+  );
+
   testWidgets('Android copies the labelled AI report directly from its preview',
       (tester) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.android;

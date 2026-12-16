@@ -507,14 +507,17 @@ The seven existing tasks own these contracts: MAP/SLICE own bounded generation, 
 
 Status: Accepted
 
-**2026-12-16 — Debug report shortcut (#743).** In the normal native viewer,
+**2026-12-16 — Debug report shortcut (#743, #749).** In the normal viewer,
 Debug mode pins the Settings bug icon, named “Report fractal”, immediately
 before Tools. Neither action belongs to the six configurable tools. Scroll
-only the configurable actions; if the two fixed actions would leave less
+only the configurable actions. If the two fixed actions would leave less
 than one full primary target, give Report its own safe header slot beside
-the zoom readout. Keep Tools last and Report last inside Tools. Linux keeps
-the Tools entry with Debug off. Both paths open the same report for the
-current view; neither copies, saves or sends it automatically.
+the zoom readout. Keep Tools last and Report last inside Tools. Only native
+Linux keeps the Tools entry with Debug off. Both entries open the same
+report. Android and browsers freeze the view at open and show selectable
+text. Choose a tag to enable Copy. A denied copy keeps the preview and
+notes available for manual selection or retry. Native Linux retains Save.
+Opening the sheet never copies, saves or sends anything.
 
 Source: the owner's `/autoresearch plan` request: back button is too intrusive and the three-dot menu needs a circle. The supplied Android screenshot shows a wide dark Back to catalog pill, a separate title pill, a tall action rail and unbacked overflow dots. Screenshot evidence establishes appearance only, not logical target dimensions, overlap hit testing or device behavior. This section authorizes planning/backlog changes, not implementation or timed scheduling.
 
