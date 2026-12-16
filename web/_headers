@@ -5,11 +5,21 @@
   Cross-Origin-Opener-Policy: same-origin
   Cross-Origin-Embedder-Policy: require-corp
 
+# Keep the Pages proxy from injecting Web Analytics into browser navigations.
 /
-  Cache-Control: public, max-age=0, must-revalidate
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
-/index.html
-  Cache-Control: public, max-age=0, must-revalidate
+/*.html
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/view*
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/landing
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
+
+/privacy-policy
+  Cache-Control: public, max-age=0, must-revalidate, no-transform
 
 /flutter_bootstrap.js
   Cache-Control: no-cache

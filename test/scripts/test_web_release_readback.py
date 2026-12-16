@@ -48,6 +48,7 @@ class WebReleaseReadbackTests(unittest.TestCase):
         self.urls = []
         self.production_fault = None
         self.root_fault = None
+        self.inject_on = None
 
     def archive(self, *, include_control=True, tamper_control=False):
         files = {**self.files, **({'_headers': self.control} if include_control else {})}
@@ -82,12 +83,16 @@ class WebReleaseReadbackTests(unittest.TestCase):
         if name == '/release-identity.json':
             observed = {**self.expected, 'commit': 'b' * 40} if production and self.production_fault == 'identity' else self.expected
             body = json.dumps(observed).encode()
+        elif name in ('/view', '/view/'):
+            body = self.live['index.html']
         elif name == '/':
             body = b'tampered root page' if self.root_fault == 'bytes' else self.live['index.html']
         elif name == '/_headers':
             body = self.files['index.html']  # Cloudflare serves its SPA fallback, not the control file.
         else:
             body = self.live.get(name.lstrip('/'), b'not found')
+        if production and self.inject_on == name and 'Accept: text/html' in command:
+            body += b'<script src="https://static.cloudflareinsights.com/beacon.min.js"></script>'
         if name == '/index.html' and self.redirect_index:
             if not any(option in command for option in ('-L', '--location', '-fLsS')):
                 return subprocess.CompletedProcess(command, 22, stdout=b'', stderr=b'HTTP 308')
@@ -143,6 +148,19 @@ class WebReleaseReadbackTests(unittest.TestCase):
         self.assertTrue(result and result.get('found'), result)
         roots = [urlsplit(url).hostname for url in self.urls if urlsplit(url).path == '/']
         self.assertEqual(set(roots), {'fixture.pages.dev', 'fractal.trebuchetdynamics.com'})
+
+    def test_browser_only_injection_cannot_pass_production_readback(self):
+        self.control += b'/view*\n  Cache-Control: public, no-transform\n'
+        for route in ('/view', '/view/'):
+            self.headers[route] = {'cache-control': 'public, no-transform'}
+        self.archive()
+        self.assertTrue(self.readback()['found'])
+        for route in ('/', '/index.html', '/view', '/view/'):
+            with self.subTest(route=route):
+                self.inject_on = route
+                result = self.readback()
+                self.assertTrue(result['conflict'])
+                self.assertIn('asset differs', result['publication_reason'])
 
     def test_wrong_root_bytes_or_cache_headers_cannot_hide_behind_a_valid_index_file(self):
         for fault in ('bytes', 'cache'):
@@ -234,12 +252,20 @@ class WebReleaseReadbackTests(unittest.TestCase):
 class WebEntrypointCacheTests(unittest.TestCase):
     def setUp(self):
         files = dict.fromkeys([
-            'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'flutter.js',
+            'index.html', 'landing.html', 'privacy-policy.html',
+            'flutter_bootstrap.js', 'main.dart.js', 'flutter.js',
             'pkg/fractal_bridge.js', 'pkg/fractal_bridge_bg.wasm',
             'assets/AssetManifest.bin.json', 'icons/example.png', 'landing-assets/example.png',
             '.well-known/assetlinks.json',
         ], '0' * 64)
         self.policy = RELEASE._web_header_policy((ROOT / 'web/_headers').read_bytes(), files)
+
+    def test_pages_documents_prevent_analytics_injection_without_losing_revalidation(self):
+        for route in ('/', 'index.html', 'view', 'view/', 'landing', 'landing.html',
+                      'privacy-policy', 'privacy-policy.html'):
+            with self.subTest(route=route):
+                directives = self.policy.get(route, {}).get('cache-control', '').split(', ')
+                self.assertEqual(set(directives), {'public', 'no-transform', 'max-age=0', 'must-revalidate'})
 
     def test_entrypoints_explicitly_require_revalidation_despite_a_proxy_ttl_floor(self):
         for name in ('flutter_bootstrap.js', 'main.dart.js'):

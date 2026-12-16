@@ -928,10 +928,22 @@ def _web_write(lane: dict[str, Any]) -> dict[str, Any]:
     return {"project": project, "output": result.stdout[-1000:]}
 
 
+def _web_document_routes(files: dict[str, str]) -> dict[str, str]:
+    """Map browser entry points to the HTML file Pages serves at each URL."""
+    routes = {name: name for name in files if name.endswith(".html")}
+    if "index.html" in files:
+        routes.update(dict.fromkeys(("/", "view", "view/"), "index.html"))
+    for name in ("landing", "privacy-policy"):
+        if f"{name}.html" in files:
+            routes[name] = f"{name}.html"
+    return routes
+
+
 def _web_header_policy(content: bytes, files: dict[str, str]) -> dict[str, dict[str, str]]:
     """Verify the emitted Pages control file through the response headers it sets."""
     policy: dict[str, dict[str, str]] = {}
     targets: list[str] = []
+    resources = (files.keys() | _web_document_routes(files).keys()) - {"_headers"}
     for line in content.decode("utf-8").splitlines():
         if not line.strip() or line.lstrip().startswith("#"):
             continue
@@ -940,9 +952,7 @@ def _web_header_policy(content: bytes, files: dict[str, str]) -> dict[str, dict[
             if not route.startswith("/") or any(char in route for char in "?:[]"):
                 raise ValueError("unsupported header route")
             pattern = re.escape(route).replace(r"\*", ".*")
-            targets = [name for name in files if name != "_headers" and re.fullmatch(pattern, "/" + name)]
-            if re.fullmatch(pattern, "/"):
-                targets.append("/")
+            targets = [name for name in resources if re.fullmatch(pattern, "/" if name == "/" else "/" + name)]
             if not targets:
                 raise ValueError("header route has no archived response to verify")
             continue
@@ -966,10 +976,12 @@ def _web_unknown(reason: str) -> None:
     return None
 
 
-def _web_response(url: str, header_path: Path) -> tuple[bytes, dict[str, str]] | None:
+def _web_response(url: str, header_path: Path, *, document: bool = False) -> tuple[bytes, dict[str, str]] | None:
     marker = b"\nFRACTAL_RELEASE_EFFECTIVE_URL="
     try:
-        result = subprocess.run(["curl", "-q", "-fLsS", "--max-redirs", "3", "--proto-redir", "=https",
+        # Cloudflare can inject a script only when the client accepts HTML.
+        accept = ["--header", "Accept: text/html"] if document else []
+        result = subprocess.run(["curl", "-q", "-fLsS", *accept, "--max-redirs", "3", "--proto-redir", "=https",
                                  "--max-time", "30", "--dump-header", str(header_path),
                                  "--write-out", marker.decode() + "%{url_effective}", url],
                                 cwd=ROOT, env=_lane_environment("common"), capture_output=True, timeout=35)
@@ -1069,10 +1081,15 @@ def _web_readback(lane: dict[str, Any], publication: Any) -> dict[str, Any] | No
                 return {"found": False, "conflict": True,
                         "publication_reason": "deployment metadata matches but deployed release identity does not"}
             resources = {name: digest for name, digest in files.items() if name not in controls}
-            resources["/"] = files["index.html"]
+            documents = _web_document_routes(files)
+            for route, source in documents.items():
+                # Older bundles may have no Pages routing policy. Always verify
+                # the root and every archived file, plus any configured aliases.
+                if route == "/" or route in policy:
+                    resources.setdefault(route, files[source])
             for relative, expected_hash in resources.items():
                 route = relative if relative == "/" else "/" + quote(relative, safe="/")
-                response = _web_response(f"{origin}{route}", header_path)
+                response = _web_response(f"{origin}{route}", header_path, document=relative in documents)
                 if response is None:
                     return None
                 body, headers = response
