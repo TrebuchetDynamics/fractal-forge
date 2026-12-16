@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' show Tristate;
@@ -12,13 +13,17 @@ import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/settings/settings_screen.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
+import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 import '../helpers/overflow_guard.dart';
+import '../helpers/viewer_test_app.dart';
 
 Future<AccessibilityService> _pumpScreen(
   WidgetTester tester, {
@@ -74,8 +79,80 @@ Future<void> _revealAbout(WidgetTester tester, {String label = 'About'}) async {
   await tester.pumpAndSettle();
 }
 
+class _ToolbarStore extends InMemorySharedPreferencesStore {
+  _ToolbarStore() : super.empty();
+
+  var result = Completer<bool>();
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    if (key == 'flutter.viewer_hidden_tools' && !await result.future)
+      return false;
+    return super.setValue(valueType, key, value);
+  }
+}
+
 void main() {
   group('Controls settings', () {
+    testWidgets(
+        'toolbar save failure restores Color and reports once in Spanish',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      final store = _ToolbarStore();
+      SharedPreferencesStorePlatform.instance = store;
+      final settings = await RendererSettingsService.create();
+      addTearDown(settings.dispose);
+      await tester.pumpWidget(await viewerTestApp(
+        locale: const Locale('es'),
+        rendererSettings: settings,
+        home: const FractalViewerScreen(restoreViewerSession: false),
+      ));
+      await tester.pumpAndSettle();
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      final color = find.widgetWithText(SwitchListTile, 'Color');
+      final palette = find.byKey(const ValueKey('viewerPaletteButton'));
+      final error =
+          find.text('No se pudo guardar este cambio. Inténtalo de nuevo.');
+      Future<void> edit() async {
+        navigator.push(
+            MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
+        await tester.pumpAndSettle();
+        await _openControls(tester, 'Controles');
+        await tester.ensureVisible(color);
+        await tester.tap(color);
+        await tester.pumpAndSettle();
+        expect(tester.widget<SwitchListTile>(color).value, isFalse);
+      }
+
+      await edit();
+      store.result.completeError(StateError('Storage unavailable'));
+      await tester.pumpAndSettle();
+      expect(tester.widget<SwitchListTile>(color).value, isTrue);
+      expect(error, findsOneWidget);
+      await tester.pump(const Duration(seconds: 5));
+      await tester.pumpAndSettle();
+      expect(error, findsNothing);
+      navigator.popUntil((route) => route.isFirst);
+      await tester.pumpAndSettle();
+      expect(palette, findsOneWidget);
+
+      store.result = Completer<bool>();
+      await edit();
+      navigator.popUntil((route) => route.isFirst);
+      await tester.pumpAndSettle();
+      store.result.complete(false);
+      await tester.pumpAndSettle();
+      expect(error, findsNothing);
+      expect(palette, findsOneWidget);
+
+      store.result = Completer<bool>()..complete(true);
+      await edit();
+      navigator.popUntil((route) => route.isFirst);
+      await tester.pumpAndSettle();
+      expect(error, findsNothing);
+      expect(palette, findsNothing);
+    });
+
     for (final scale in const [1.0, 1.3, 2.0, 3.0]) {
       for (final size in const [Size(360, 640), Size(320, 568)]) {
         testWidgets(

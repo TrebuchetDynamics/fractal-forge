@@ -12,8 +12,23 @@ import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 
 import '../helpers/viewer_test_app.dart';
+
+class _DebugStore extends InMemorySharedPreferencesStore {
+  _DebugStore() : super.empty();
+
+  var result = Completer<bool>();
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    if (key == 'flutter.debug_mode_enabled' && !await result.future)
+      return false;
+    return super.setValue(valueType, key, value);
+  }
+}
 
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
@@ -37,6 +52,60 @@ void main() {
   }
 
   final shortcut = find.byKey(const ValueKey('viewerDebugReportButton'));
+
+  testWidgets(
+      'failed Debug save restores the switch and viewer and allows retry',
+      (tester) async {
+    final store = _DebugStore();
+    SharedPreferencesStorePlatform.instance = store;
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    await pumpScreen(tester,
+        const FractalViewerScreen(restoreViewerSession: false), settings);
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    final toggle = find.byKey(const Key('settingsDebugModeSwitch'));
+    final error = find.text('Could not save this change. Try again.');
+    Future<void> edit() async {
+      navigator.push(
+          MaterialPageRoute<void>(builder: (_) => const SettingsScreen()));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(toggle);
+      await tester.tap(toggle);
+      await tester.pumpAndSettle();
+    }
+
+    await edit();
+    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    store.result.complete(false);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+    expect(error, findsOneWidget);
+    await tester.pump(const Duration(seconds: 5));
+    await tester.pumpAndSettle();
+    expect(error, findsNothing);
+    navigator.pop();
+    await tester.pumpAndSettle();
+    expect(shortcut, findsNothing);
+
+    store.result = Completer<bool>();
+    await edit();
+    navigator.push(MaterialPageRoute<void>(builder: (_) => const Scaffold()));
+    await tester.pumpAndSettle();
+    store.result.complete(false);
+    await tester.pumpAndSettle();
+    expect(error, findsNothing);
+    navigator.pop();
+    await tester.pumpAndSettle();
+    expect(error, findsNothing);
+    store.result = Completer<bool>()..complete(true);
+    await tester.tap(toggle);
+    await tester.pumpAndSettle();
+    expect(tester.widget<SwitchListTile>(toggle).value, isTrue);
+    navigator.pop();
+    await tester.pumpAndSettle();
+    expect(shortcut.hitTestable(), findsOneWidget);
+    expect(error, findsNothing);
+  });
 
   testWidgets('Debug on exposes Report before opening Tools', (tester) async {
     final settings = await RendererSettingsService.create();

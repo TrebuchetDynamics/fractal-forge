@@ -1596,6 +1596,7 @@
   "settingsLanguage": "زبان",
   "settingsLanguageSystem": "سیستم",
   "settingsLanguageSaveFailed": "زبان ذخیره نشد. دوباره تلاش کنید.",
+  "settingsPreferenceSaveFailed": "این تغییر ذخیره نشد. دوباره تلاش کنید.",
   "settingsTitle": "تنظیمات",
   "catalogTitle": "فهرست فراکتال‌ها",
   "semanticExploreCatalog": "کاوش در فهرست",

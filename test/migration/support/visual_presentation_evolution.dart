@@ -1311,6 +1311,13 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/overlays/viewer_hud.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('PREFERENCE-SAVES-747', [
+    'lib/core/services/storage/renderer_settings_service.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _catalogLabelPaths = {'lib/l10n/catalog_labels.dart'};

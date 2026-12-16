@@ -2,7 +2,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/widgets/app_feedback_snack_bar.dart';
 import 'package:provider/provider.dart';
+
+/// Reports a rejected Debug or Controls edit only on its originating route.
+Future<void> reportPreferenceSave(
+    BuildContext context, Future<bool> save) async {
+  if (await save ||
+      !context.mounted ||
+      ModalRoute.of(context)?.isCurrent != true) {
+    return;
+  }
+  ScaffoldMessenger.of(context).showSnackBar(
+    appFeedbackSnackBar(
+      message: AppLocalizations.of(context)!.settingsPreferenceSaveFailed,
+      success: false,
+    ),
+  );
+}
 
 class ControlsSettingsScreen extends StatelessWidget {
   const ControlsSettingsScreen({super.key});
@@ -14,10 +31,12 @@ class ControlsSettingsScreen extends StatelessWidget {
     final order = settings.viewerToolOrder;
     final textTheme = Theme.of(context).textTheme;
 
+    void save(Future<bool> result) => reportPreferenceSave(context, result);
+
     void moveTool(int from, int to) {
       final reordered = order.toList();
       reordered.insert(to, reordered.removeAt(from));
-      settings.setViewerToolOrder(reordered);
+      save(settings.setViewerToolOrder(reordered));
     }
 
     return Scaffold(
@@ -64,7 +83,8 @@ class ControlsSettingsScreen extends StatelessWidget {
                       showValueIndicator: ShowValueIndicator.never,
                       semanticFormatterCallback:
                           l10n.controlsDragSensitivityValue,
-                      onChanged: settings.setDragSensitivity,
+                      onChanged: (value) =>
+                          save(settings.setDragSensitivity(value)),
                     ),
                   ),
                   SwitchListTile(
@@ -72,7 +92,8 @@ class ControlsSettingsScreen extends StatelessWidget {
                     minTileHeight: 48,
                     title: Text(l10n.controlsDoubleTapZoom),
                     value: settings.doubleTapZoomEnabled,
-                    onChanged: settings.setDoubleTapZoomEnabled,
+                    onChanged: (value) =>
+                        save(settings.setDoubleTapZoomEnabled(value)),
                   ),
                   const SizedBox(height: AppSpacing.lg),
                   Semantics(
@@ -86,7 +107,7 @@ class ControlsSettingsScreen extends StatelessWidget {
                       tool: tool,
                       visible: !settings.hiddenViewerTools.contains(tool),
                       onVisibilityChanged: (visible) =>
-                          settings.setViewerToolVisible(tool, visible),
+                          save(settings.setViewerToolVisible(tool, visible)),
                       moveUp:
                           index == 0 ? null : () => moveTool(index, index - 1),
                       moveDown: index == order.length - 1

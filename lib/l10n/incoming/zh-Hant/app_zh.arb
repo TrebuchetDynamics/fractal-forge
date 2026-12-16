@@ -1818,6 +1818,7 @@
   "settingsLanguage": "語言",
   "settingsLanguageSystem": "跟隨系統",
   "settingsLanguageSaveFailed": "無法儲存語言設定，請重試。",
+  "settingsPreferenceSaveFailed": "無法儲存這項變更，請重試。",
   "settingsTitle": "設定",
   "catalogTitle": "碎形目錄",
   "semanticExploreCatalog": "探索目錄",

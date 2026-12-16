@@ -1842,6 +1842,7 @@
   "settingsLanguage": "Dil",
   "settingsLanguageSystem": "Sistem",
   "settingsLanguageSaveFailed": "Dil kaydedilemedi. Yeniden deneyin.",
+  "settingsPreferenceSaveFailed": "Bu değişiklik kaydedilemedi. Yeniden deneyin.",
   "settingsTitle": "Ayarlar",
   "catalogTitle": "Fraktal kataloğu",
   "semanticExploreCatalog": "Kataloğu keşfet",

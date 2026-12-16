@@ -116,13 +116,16 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Consumer<RendererSettingsService>(
-                      builder: (context, settings, _) => SwitchListTile(
+                      builder: (_, settings, _) => SwitchListTile(
                         key: const Key('settingsDebugModeSwitch'),
                         secondary: const Icon(Icons.bug_report_outlined),
                         title: Text(l10n.settingsDebugMode),
                         subtitle: Text(l10n.settingsDebugModeSubtitle),
                         value: settings.debugModeEnabled,
-                        onChanged: settings.setDebugModeEnabled,
+                        onChanged: (enabled) => reportPreferenceSave(
+                          context,
+                          settings.setDebugModeEnabled(enabled),
+                        ),
                       ),
                     ),
                     Consumer<RendererSettingsService>(

@@ -1582,6 +1582,7 @@
   "settingsLanguage": "زبان",
   "settingsLanguageSystem": "نظام کی زبان",
   "settingsLanguageSaveFailed": "زبان محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
+  "settingsPreferenceSaveFailed": "یہ تبدیلی محفوظ نہیں ہو سکی۔ دوبارہ کوشش کریں۔",
   "settingsTitle": "ترتیبات",
   "catalogTitle": "فریکٹل کی فہرست",
   "semanticExploreCatalog": "فہرست دیکھیں",

@@ -1899,6 +1899,7 @@
   "settingsLanguage": "言語",
   "settingsLanguageSystem": "システム設定に従う",
   "settingsLanguageSaveFailed": "言語を保存できませんでした。もう一度お試しください。",
+  "settingsPreferenceSaveFailed": "この変更を保存できませんでした。もう一度お試しください。",
   "settingsTitle": "設定",
   "catalogTitle": "フラクタル図鑑",
   "semanticExploreCatalog": "図鑑を探索",
