@@ -123,12 +123,17 @@ def check(directory):
     keys = {key for key in template if not key.startswith('@')}
     for path in paths:
         data = read(path)
-        language = path.stem[4:].split('_')[0]
+        language, _, variant = path.stem[4:].partition('_')
+        parent = read(directory / f'app_{language}.arb') if variant else {}
         for key in sorted(keys | {k.lstrip('@') for k in data if not k.startswith('@@')}):
             try:
                 if key not in keys:
                     raise ValueError('stale key')
                 if key not in data:
+                    # The parent is checked in full. Never use its metadata to
+                    # excuse an invalid override or an orphaned @key.
+                    if key in parent and '@' + key not in data:
+                        continue
                     raise ValueError('missing translation')
                 text = data[key]
                 args = signature(text)

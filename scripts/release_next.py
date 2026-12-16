@@ -519,6 +519,8 @@ def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
     try:
         outcome = release_fdroid_mr.FdroidMr().update(plan.version, plan.build, commit, recipe, digests)
         steps["fdroid-mr"] = {"status": "published", "reason": json.dumps(outcome)}
+    except release_fdroid_mr.AlreadyMerged as error:
+        steps["fdroid-mr"] = {"status": "skipped", "reason": str(error)}
     except RuntimeError as error:
         steps["fdroid-mr"] = {"status": "failed", "reason": str(error)}
     return steps

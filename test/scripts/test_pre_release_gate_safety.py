@@ -464,6 +464,7 @@ def test_terminal_snapshot_completes_real_soak_parser(gate):
                                     complete_soak=True)
     assert result.returncode == 0, result.stdout + result.stderr
     assert "Soak final janky frames: 0% (limit 10%)" in result.stdout
+    assert ["adb", "-s", DEVICE, "shell", "-T", "screencap", "-p"] in calls
     assert "Monkey seed: 1 (fixed); verbosity: -v -v" in result.stdout
     assert "Pre-release gate completed successfully" in result.stdout
     assert calls.index(["adb", "-s", DEVICE, "get-state"]) < calls.index(
