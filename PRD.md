@@ -327,10 +327,11 @@ Additionally in MVP:
 - Benefit: perfect 60fps loops even if the device lags during live preview.
 - Format: MP4 (H.264), seamless loop.
 
-## 8) Localization (EN/ES)
-- Keep English and Spanish UI strings in Flutter localization (ARB). The target is complete UI coverage for `en`, `es`, `pt-BR`, `hi`, `id`, `ru`, `de`, `fr`, `ja`, `tr`, `ar`, `vi`, `ko`, `it`, `pl`, `th`, `bn`, `ur`, `fil`, `zh-Hant`, `uk` and `fa`. This is a requirement, not a claim that all translations have shipped.
+## 8) Localization (22 languages)
+- The app provides Flutter localization (ARB) for `en`, `es`, `pt-BR`, `hi`, `id`, `ru`, `de`, `fr`, `ja`, `tr`, `ar`, `vi`, `ko`, `it`, `pl`, `th`, `bn`, `ur`, `fil`, `zh-Hant`, `uk` and `fa`. The `pt` and `zh` dictionaries are generation parents, not additional choices.
 - Follow device languages in preference order, falling back to English. Settings must offer System first and each installed, approved language once by native name. Apply the selection immediately without resetting work, save it locally across launches, and let System resume following the device.
-- Module `id` is stable and language-independent.
+- Resolve Portuguese to Brazilian Portuguese. Use Traditional Chinese for `zh-Hant` or a scriptless `zh` with region TW, HK or MO. Skip bare `zh` and unsupported Chinese scripts.
+- Arabic, Persian and Urdu use right-to-left layout. Keep formulas readable left-to-right. Module `id` is stable and language-independent; search accepts localized and canonical names.
 
 ## 9) Architecture requirements (refined for shaders)
 Rendering must use GLSL fragment shaders (Skia/Impeller) via `FragmentProgram` / `GlslFragmentProgram`. Avoid `CustomPainter`/Canvas paths for fractal rendering.

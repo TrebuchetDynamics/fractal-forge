@@ -342,8 +342,21 @@ void main() {
           .isSelected,
       Tristate.isTrue,
     );
+    final arabic = find.widgetWithText(ListTile, 'العربية');
+    await tester.ensureVisible(arabic);
+    await tester.pumpAndSettle();
+    await tester.tap(arabic);
+    await tester.pumpAndSettle();
+    expect(Directionality.of(tester.element(settings)), TextDirection.rtl);
+    expect(ModalRoute.of(tester.element(settings)), same(route));
+    expect(tester.element(viewer).read<FractalController>(), same(controller));
+    expect(controller.view.zoom, view.zoom);
+    expect(history.history, entries);
+    await tester.tap(find.text('اللغة'));
+    await tester.pumpAndSettle();
     await tester.tap(find.text('Español'));
     await tester.pumpAndSettle();
+    expect(Directionality.of(tester.element(settings)), TextDirection.ltr);
     expect(find.text('Ajustes'), findsOneWidget);
     expect(
       find.bySemanticsLabel(RegExp('Idioma.*Español', dotAll: true)),

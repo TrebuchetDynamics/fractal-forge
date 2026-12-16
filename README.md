@@ -108,6 +108,12 @@ With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and
 - Hold **Play** to open **Camera looper**. Set **A** and **B** at different views, then press **Play** to travel between them.
 - Hold **Save** to open **Save & share** when quick save is enabled. Choose **Save image** for a PNG.
 
+### Change the language
+
+Open **Settings → Language** and choose a language by its native name. The change takes effect immediately without closing your work. The app remembers your choice on this device. Choose **System** to follow your device’s preferred languages again. If none match, the app uses English.
+
+The 22 choices are English, Español, Português (Brasil), हिन्दी, Bahasa Indonesia, Русский, Deutsch, Français, 日本語, Türkçe, العربية, Tiếng Việt, 한국어, Italiano, Polski, ไทย, বাংলা, اردو, Filipino, 繁體中文, Українська and فارسی. Portuguese uses Brazilian Portuguese. For Traditional Chinese, select 繁體中文 if your device doesn’t specify the script or region.
+
 ## Build from source
 
 For a local web preview, use Git, Chrome with WebGL 2.0 and [Flutter 3.47.9](https://docs.flutter.dev/install/archive) with its bundled Dart SDK.

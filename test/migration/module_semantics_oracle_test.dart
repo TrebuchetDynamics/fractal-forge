@@ -351,6 +351,38 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
         'after': zoomReplay['after'][path],
       },
   });
+  // L10N-22-664: gen-l10n imports one file per language, including
+  // qualified variants in their language's file.
+  final languages = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-664.json')
+      .readAsStringSync()) as Map;
+  expect(languages.keys, unorderedEquals([
+    self,
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/app_localizations_ar.dart',
+    'lib/l10n/app_localizations_bn.dart',
+    'lib/l10n/app_localizations_de.dart',
+    'lib/l10n/app_localizations_fa.dart',
+    'lib/l10n/app_localizations_fil.dart',
+    'lib/l10n/app_localizations_fr.dart',
+    'lib/l10n/app_localizations_hi.dart',
+    'lib/l10n/app_localizations_id.dart',
+    'lib/l10n/app_localizations_it.dart',
+    'lib/l10n/app_localizations_ja.dart',
+    'lib/l10n/app_localizations_ko.dart',
+    'lib/l10n/app_localizations_pl.dart',
+    'lib/l10n/app_localizations_pt.dart',
+    'lib/l10n/app_localizations_ru.dart',
+    'lib/l10n/app_localizations_th.dart',
+    'lib/l10n/app_localizations_tr.dart',
+    'lib/l10n/app_localizations_uk.dart',
+    'lib/l10n/app_localizations_ur.dart',
+    'lib/l10n/app_localizations_vi.dart',
+    'lib/l10n/app_localizations_zh.dart',
+  ]));
+  applyTransition(languages);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
