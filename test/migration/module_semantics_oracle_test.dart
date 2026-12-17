@@ -529,6 +529,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(mengerSection);
+  final ifsCurveFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-778.json')
+      .readAsStringSync()) as Map;
+  expect(ifsCurveFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(ifsCurveFraming);
   final ifsSetFraming = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-777.json')
       .readAsStringSync()) as Map;

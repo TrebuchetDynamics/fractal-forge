@@ -75,7 +75,23 @@ const _addedAfterCapture = {
 };
 
 // New default zoom, then the captured id-derived pan x, pan y and zoom.
-const _ifsSetFraming = {
+const _ifsFraming = {
+  'dragon_curve': (
+    0.9,
+    (-0.6705882352941177, 0.1843137254901961, 1.2288235294117649),
+  ),
+  'hilbert_curve': (
+    0.75,
+    (-0.6333333333333334, 0.17490196078431375, 1.2005882352941177),
+  ),
+  'peano_curve': (
+    0.75,
+    (-0.6000000000000001, -0.17176470588235296, 0.9464705882352942),
+  ),
+  'rauzy_fractal': (
+    0.9,
+    (-0.42352941176470593, -0.18274509803921568, 0.6711764705882353),
+  ),
   'cantor_dust': (
     0.75,
     (-0.511764705882353, 0.04156862745098038, 0.6676470588235295),
@@ -165,6 +181,19 @@ void main() {
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
       }
+      final ifsView = _ifsFraming[module.id];
+      if (ifsView != null) {
+        // #777 and #778 centre these views. Classic keeps the captured
+        // view, so only these three fields leave the captured identity.
+        final (zoom, captured) = ifsView;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, zoom),
+            reason: '${module.id} default framing');
+        view
+          ..['panX'] = captured.$1
+          ..['panY'] = captured.$2
+          ..['zoom'] = captured.$3;
+      }
       // #770 appends two controls; retain the captured three and their order.
       final lyapunov = module.id == 'lyapunov';
       if (lyapunov) {
@@ -180,19 +209,6 @@ void main() {
             rate.min, rate.max, rate.step, rate.defaultValue),
             ('rateC', 'Rate C', 'float', 0, 4, .01, 3.5));
         expect(rate.options, isEmpty);
-      }
-      final ifsSetView = _ifsSetFraming[module.id];
-      if (ifsSetView != null) {
-        // #777 centres these six default views. Classic keeps the captured
-        // view, so only these three fields leave the captured identity.
-        final (zoom, captured) = ifsSetView;
-        final view = defaultPreset['view'] as Map<String, Object?>;
-        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, zoom),
-            reason: '${module.id} default framing');
-        view
-          ..['panX'] = captured.$1
-          ..['panY'] = captured.$2
-          ..['zoom'] = captured.$3;
       }
       // #765 appends a sparse option without renumbering the captured five.
       final flame = module.id == 'fractal_flame';

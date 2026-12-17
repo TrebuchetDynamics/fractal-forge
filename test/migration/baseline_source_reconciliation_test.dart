@@ -309,6 +309,7 @@ void main() {
       lyapunovTask,
       dla3dTask,
       mengerSectionTask,
+      ifsCurveFramingTask,
       ifsSetFramingTask,
     ];
     final maintenanceTasks = [
