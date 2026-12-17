@@ -61,6 +61,8 @@ class FractalController extends ChangeNotifier {
 
   // Whole-shape framing, independent of the curated opening presets.
   static const _wholeShapeBounds = {
+    'multijulia5': Rect.fromLTRB(-1.8, -1.8, 1.8, 1.8),
+    'multijulia11': Rect.fromLTRB(-1.8, -1.8, 1.8, 1.8),
     'mandelbrot': Rect.fromLTRB(-2.5, -1.25, 1, 1.25),
   };
 
