@@ -631,6 +631,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(inverseFifth);
+  final fibonacciWordFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-835.json')
+      .readAsStringSync()) as Map;
+  expect(fibonacciWordFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(fibonacciWordFraming);
   final magnetOneJulia = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-801.json')
       .readAsStringSync()) as Map;
