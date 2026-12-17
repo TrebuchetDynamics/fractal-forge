@@ -42,16 +42,22 @@ List<ui.Offset> _path(ui.Size size, int depth, double zoom) {
   return points;
 }
 
-void _checkCurve(Set<int> ink, ui.Size size, List<ui.Offset> path) {
+ui.Rect _checkCurve(Set<int> ink, ui.Size size, List<ui.Offset> path) {
   final w = size.width.toInt();
   final h = size.height.toInt();
   expect(ink, isNotEmpty);
   final xs = ink.map((p) => p % w);
   final ys = ink.map((p) => p ~/ w);
-  expect(xs.reduce(math.min), greaterThanOrEqualTo(.05 * w));
-  expect(xs.reduce(math.max), lessThan(.95 * w));
-  expect(ys.reduce(math.min), greaterThanOrEqualTo(.05 * h));
-  expect(ys.reduce(math.max), lessThan(.95 * h));
+  final bounds = ui.Rect.fromLTRB(
+    xs.reduce(math.min).toDouble(),
+    ys.reduce(math.min).toDouble(),
+    xs.reduce(math.max) + 1.0,
+    ys.reduce(math.max) + 1.0,
+  );
+  expect(bounds.left, greaterThanOrEqualTo(.05 * w));
+  expect(bounds.right, lessThanOrEqualTo(.95 * w));
+  expect(bounds.top, greaterThanOrEqualTo(.05 * h));
+  expect(bounds.bottom, lessThanOrEqualTo(.95 * h));
   // Sample every segment at subpixel spacing, including each join.
   for (var i = 1; i < path.length; i++) {
     final a = path[i - 1], b = path[i], delta = b - a;
@@ -77,6 +83,7 @@ void _checkCurve(Set<int> ink, ui.Size size, List<ui.Offset> path) {
     }
   }
   expect(ink.length, 0, reason: 'detached foreground pixels');
+  return bounds.shift(-size.center(ui.Offset.zero));
 }
 
 void main() {
@@ -114,7 +121,7 @@ void main() {
         expect(view.pan.y, closeTo(saved.pan.y, 5e-7));
         expect(view.zoom, closeTo(saved.zoom, 5e-7));
         expect(view.rotation.length, 0);
-        expect(d.extraParams['colorScheme'] ?? d.colorScheme, 0);
+        expect(d.toParams()['colorScheme'], 0);
         expect(
           [
             d.glowEnabled ?? DeepLinkCodec.defaultGlowEnabled,
@@ -158,7 +165,11 @@ void main() {
       module.setUniforms(
         shader,
         FractalRenderState(
-          params: {...preset.params, 'iterations': iterations.toDouble()},
+          params: {
+            ...preset.params,
+            'iterations': iterations.toDouble(),
+            if (fromLink) ...link.toParams(),
+          },
           view: fromLink ? link.toViewState() : preset.view,
           transparentBackground: false,
         ),
@@ -188,23 +199,32 @@ void main() {
     }
   }
 
-  for (final size in const [ui.Size(1024, 720), ui.Size.square(720)]) {
-    for (final (iterations, depth) in [(25, 4), (180, 6)]) {
-      test('one framed curve at $size and $iterations iterations', () async {
-        final path = _path(size, depth, preset.view.zoom);
-        expect(path.length, math.pow(3, depth) + 1);
-        _checkCurve(await render(size, iterations), size, path);
-      });
-    }
+  for (final (iterations, depth) in [(25, 4), (180, 6)]) {
+    test(
+      'one framed curve across aspect ratios at $iterations iterations',
+      () async {
+        Future<ui.Rect> capture(ui.Size size) async {
+          final path = _path(size, depth, preset.view.zoom);
+          expect(path.length, math.pow(3, depth) + 1);
+          return _checkCurve(await render(size, iterations), size, path);
+        }
+
+        final square = await capture(const ui.Size.square(720));
+        expect(await capture(const ui.Size(1024, 720)), square);
+      },
+    );
   }
   test('the shared view and the depth cap keep the same detail', () async {
     const size = ui.Size.square(720);
     final ink = await render(size, 180);
     expect(ink.length, greaterThan((await render(size, 25)).length));
-    expect(
-      ink.difference(await render(size, 180, fromLink: true)).length,
-      lessThan(10),
-    );
-    expect(ink.difference(await render(size, 500)).length, 0);
+    final shared = await render(size, 180, fromLink: true);
+    expect(ink.difference(shared).length, lessThan(10));
+    expect(shared.difference(ink).length, lessThan(10));
+    for (final iterations in [50, 500]) {
+      final capped = await render(size, iterations);
+      expect(capped.length, ink.length);
+      expect(ink.difference(capped), isEmpty);
+    }
   });
 }
