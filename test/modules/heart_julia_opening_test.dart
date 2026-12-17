@@ -118,6 +118,7 @@ void main() {
       expect(controller.module.id, _id);
       expect(controller.params['colorScheme'], 0);
       expect(controller.params['iterations'], 200);
+      expect(controller.params['bailout'], 4.0);
       final link = DeepLinkService.parseIncomingLink(
         'https://fractal.trebuchetdynamics.com/view?t=heart_julia&z=1.084118&x=-0.64902&y=-0.036863&p.colorScheme=0',
       )!;
@@ -129,7 +130,12 @@ void main() {
       );
       await tester.runAsync(() => _checkFrame(controller, size));
       expect(controller.view.zoom, lessThan(saved.zoom));
-      controller.updateView(saved);
+      final restored = await controller.loadState(
+        module: controller.registry.byId(link.type),
+        params: link.toParams(),
+        view: saved,
+      );
+      expect(restored, isTrue);
       expect(controller.view.zoom, saved.zoom);
       expect(controller.view.pan, saved.pan);
     });

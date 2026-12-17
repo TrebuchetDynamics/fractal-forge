@@ -57,6 +57,7 @@ import 'package:flutter_fractals/features/renderer/diagnostics/render_audit_metr
 import 'package:flutter_fractals/features/renderer/diagnostics/render_math_oracle.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/dla_3d_view.dart';
 import 'package:flutter_fractals/features/viewer/langton_ant_view.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -88,16 +89,17 @@ void main() {
     final launchMedia = launchMediaSize != null;
     final auditFast = _envBool(env, 'CATALOG_AUDIT_FAST');
     final skipShaderPreflight = _envBool(env, 'CATALOG_SKIP_SHADER_PREFLIGHT');
+    // Opt-in: capture on a transparent background, so nonTransparentRatio in
+    // renderMetrics is the share of the frame that the figure covers.
+    final transparentBackground =
+        _envBool(env, 'CATALOG_THUMB_TRANSPARENT_BG');
     final thumbSize = launchMediaSize ??
         (updateAssets
             ? _catalogAssetThumbSize
             : (auditFast ? 96 : _stagedSmokeThumbSize));
     final registry = ModuleRegistry();
-    final entries = _selectEntries(
-      CatalogRepository.fromRegistry(registry)
-          .entries
-          .where((entry) => !_isDiagnosticModule(entry.module))
-          .toList(growable: false),
+    final entries = selectAuditEntries(
+      registry,
       env,
       defaultToFeatured: launchMedia,
     );
@@ -123,6 +125,7 @@ void main() {
       'renderBackend':
           'Flutter Canvas2D for trajectory views; legacy views use module shader',
       'requestedPresetId': requestedPresetId ?? '',
+      'transparentBackground': transparentBackground,
       'updateAssets': updateAssets,
       'strict': strict,
       'thumbnailSize': thumbSize,
@@ -204,8 +207,9 @@ void main() {
         final totalStopwatch = Stopwatch()..start();
         final shaderLoadStopwatch = Stopwatch();
         final exactAnt = module.id == 'langton_ant';
-        var shaderLoadMode = exactAnt ? 'not-applicable' : 'renderer-warmup';
-        if (!exactAnt && !skipShaderPreflight) {
+        final growth = module.id == 'dla_3d';
+        var shaderLoadMode = exactAnt || growth ? 'not-applicable' : 'renderer-warmup';
+        if (!exactAnt && !growth && !skipShaderPreflight) {
           shaderLoadMode = 'preflight';
           shaderLoadStopwatch.start();
           await ui.FragmentProgram.fromAsset(module.shaderAsset);
@@ -249,6 +253,7 @@ void main() {
                 'state, including its default color scheme.',
           );
         }
+        if (transparentBackground) controller.setTransparentBackground(true);
         selectStopwatch.stop();
 
         final frameTimings = <ui.FrameTiming>[];
@@ -279,6 +284,9 @@ void main() {
                     height: thumbSize.toDouble(),
                     child: FractalRenderer(
                       gesturesEnabled: false,
+                      // Epicycles runs its own ticker, so the export capture
+                      // one frame later would differ from the thumbnail.
+                      animationEnabled: module.id != 'epicycles',
                       renderSnapshotSink: renderSnapshotSink,
                     ),
                   ),
@@ -288,10 +296,11 @@ void main() {
           );
 
           // Wait for the exact grid instead of capturing its loading surface.
-          if (exactAnt) {
+          if (exactAnt || growth) {
             final grid = find.byWidgetPredicate(
               (widget) =>
-                  widget is CustomPaint && widget.painter is LangtonAntPainter,
+                  widget is CustomPaint &&
+                  (growth ? widget.painter is DlaPainter : widget.painter is LangtonAntPainter),
             );
             for (var frame = 0;
                 frame < 120 && grid.evaluate().isEmpty;
@@ -565,8 +574,8 @@ Directory _outputDirectory({
   return Directory('build/test_output/catalog_thumbs_seeded');
 }
 
-List<CatalogEntry> _selectEntries(
-  List<CatalogEntry> entries,
+List<CatalogEntry> selectAuditEntries(
+  ModuleRegistry registry,
   Map<String, String> env, {
   bool defaultToFeatured = false,
 }) {
@@ -583,7 +592,12 @@ List<CatalogEntry> _selectEntries(
     only = kFeaturedLaunchSetModuleIds.toSet();
   }
 
-  var selected = entries;
+  // Hidden legacy identities redirect to modules whose shaders an isolated
+  // batch may not bundle. Audit only entries a player can open in Explore.
+  var selected = CatalogRepository.fromRegistry(registry)
+      .exploreEntries
+      .where((entry) => !_isDiagnosticModule(entry.module))
+      .toList(growable: false);
   final ids = only;
   if (ids != null && ids.isNotEmpty) {
     selected = selected

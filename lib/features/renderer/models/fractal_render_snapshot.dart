@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 
 /// Immutable effective state used to paint one visible fractal base-field frame.
@@ -21,6 +22,24 @@ final class FractalRenderSnapshot {
     required this.kaleidoscopeRotation,
     required this.kaleidoscopeMirrorMode,
   });
+
+  /// Freeze the finite trajectory effects together with the selected camera.
+  factory FractalRenderSnapshot.trajectory(
+    FractalController controller,
+    FractalRenderState state,
+  ) => FractalRenderSnapshot(
+    module: controller.module,
+    state: state,
+    time: 0,
+    glowEnabled: controller.glowEnabled,
+    glowSigma: controller.glowSigma,
+    glowIntensity: controller.glowIntensity,
+    kaleidoscopeEnabled: controller.kaleidoscopeEnabled,
+    kaleidoscopeSectors: controller.kaleidoscopeSectors,
+    kaleidoscopeMirror: controller.kaleidoscopeMirror,
+    kaleidoscopeRotation: controller.kaleidoscopeRotation,
+    kaleidoscopeMirrorMode: controller.kaleidoscopeMirrorMode,
+  );
 
   final FractalModule module;
   final FractalRenderState state;

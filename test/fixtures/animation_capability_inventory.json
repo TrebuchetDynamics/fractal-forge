@@ -815,6 +815,11 @@
     "capability": "static"
   },
   {
+    "id": "dla_3d",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "domain_coloring",
     "shaderAsset": "shaders/escape_time_family/orbit_and_domain/domain_coloring_gpu.frag",
     "capability": "timeDriven"
@@ -3780,6 +3785,11 @@
     "capability": "static"
   },
   {
+    "id": "lorenz_3d",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "lozi",
     "shaderAsset": "shaders/strange_attractors/lozi_gpu.frag",
     "capability": "static"
@@ -3992,6 +4002,11 @@
   {
     "id": "menger_3d_slice",
     "shaderAsset": "shaders/ifs_and_geometric/self_similar_sets/menger_3d_slice_gpu.frag",
+    "capability": "static"
+  },
+  {
+    "id": "menger_4d_slice",
+    "shaderAsset": "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag",
     "capability": "static"
   },
   {
@@ -4727,6 +4742,11 @@
   {
     "id": "rossler_2d",
     "shaderAsset": "shaders/strange_attractors/rossler_2d_gpu.frag",
+    "capability": "static"
+  },
+  {
+    "id": "rossler_3d",
+    "shaderAsset": "",
     "capability": "static"
   },
   {
