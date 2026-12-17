@@ -1,3 +1,4 @@
+// Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
 import 'dart:collection';
 import 'dart:math' as math;
 
@@ -25,6 +26,22 @@ class AttractorTrajectory {
   final List<OrbitPoint> points;
   final OrbitBounds bounds;
 
+  // Fit a fixed sphere once. Re-fitting each rotated frame would make the
+  // camera zoom in and out during a drag.
+  late final (OrbitPoint, double) cameraFrame = _cameraFrame();
+
+  (OrbitPoint, double) _cameraFrame() {
+    var low = points.first.z, high = low;
+    for (final p in points) {
+      low = math.min(low, p.z);
+      high = math.max(high, p.z);
+    }
+    final center = OrbitPoint((bounds.minX + bounds.maxX) / 2,
+        (bounds.minY + bounds.maxY) / 2, (low + high) / 2);
+    final radius = points.map((p) => (p - center).length).reduce(math.max);
+    return (center, math.max(radius, 1e-12));
+  }
+
   AttractorTrajectory._(this.settings, List<OrbitPoint> points, this.bounds)
       : points = List<OrbitPoint>.unmodifiable(points);
 }
@@ -37,7 +54,7 @@ class AttractorTrajectoryCancellation {
   void cancel() => _isCancelled = true;
 }
 
-/// Independent fixed-step RK4 model for the three reviewed vector fields.
+/// Independent fixed-step RK4 model for the reviewed vector fields.
 class AttractorTrajectoryModel {
   const AttractorTrajectoryModel._();
 
@@ -66,6 +83,7 @@ class AttractorTrajectoryModel {
     OrbitProjection projection,
   ) {
     return switch (projection) {
+      OrbitProjection.camera => ProjectedOrbitPoint(point.x, point.y),
       OrbitProjection.xz => ProjectedOrbitPoint(point.x, point.z),
       OrbitProjection.thomasOblique => ProjectedOrbitPoint(
           (point.x - point.y) / math.sqrt(2),
@@ -144,7 +162,12 @@ class AttractorTrajectoryModel {
           0.01 * p.x - 0.4 * p.y - p.x * p.z,
           -p.z - p.x * p.y + 0.6,
         ),
-      AttractorSystem.lorenz2d => OrbitPoint(
+      AttractorSystem.rossler3d => OrbitPoint(
+          -p.y - p.z,
+          p.x + 0.2 * p.y,
+          0.2 + p.z * (p.x - 5.7),
+        ),
+      AttractorSystem.lorenz2d || AttractorSystem.lorenz3d => OrbitPoint(
           10 * (p.y - p.x),
           p.x * (28 - p.z) - p.y,
           p.x * p.y - (8 / 3) * p.z,
