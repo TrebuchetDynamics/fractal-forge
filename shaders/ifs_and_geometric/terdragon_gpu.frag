@@ -1,3 +1,4 @@
+// Third-party: mathworld-terdragon, iq-cosine-palette, see THIRD_PARTY_NOTICES.md
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
@@ -22,9 +23,6 @@ vec3 linearToSRGB(vec3 lin) {
   return mix(hi, lo, vec3(cutoff));
 }
 
-const int MAX_ITERS = 500;
-const float PI = 3.14159265359;
-
 vec3 iqPalette(float t, vec3 a, vec3 b, vec3 c, vec3 d) {
   return a + b * cos(6.28318 * (c * t + d));
 }
@@ -47,57 +45,74 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
-mat2 rot(float a) {
-  float c = cos(a), s = sin(a);
-  return mat2(c, -s, s, c);
+// Triangular lattice basis 1 and w = exp(2 pi i / 3). Expanding a step d
+// produces d, w*d, d, so the parent lattice is multiplied by 2+w.
+// Its vertices have x+y divisible by three. The residue at the start of
+// a directed edge identifies exactly which of the three children it is.
+bool belongsToCurve(vec2 a, vec2 d, int depth) {
+  for (int i = 0; i < 6; i++) {
+    if (i >= depth) break;
+    float child = mod(a.x + a.y + 0.5, 3.0);
+    if (child > 2.0) {
+      a -= d + vec2(-d.y, d.x - d.y);
+    } else if (child > 1.0) {
+      d = vec2(d.y - d.x, -d.x);
+      a -= d;
+    }
+    // Divide the recovered parent start by 2+w, keeping integral sites.
+    a = floor(vec2(a.x + a.y, 2.0 * a.y - a.x) / 3.0 + 0.5);
+  }
+  return dot(a, a) < 0.5 && d.x > 0.5;
+}
+
+vec2 cartesian(vec2 site) {
+  return vec2(site.x - 0.5 * site.y, 0.866025404 * site.y);
+}
+
+// Round to the closest vertex by comparing the two nearest lattice rows.
+vec2 nearestSite(vec2 p) {
+  float y = floor(p.y / 0.866025404);
+  vec2 a = vec2(floor(p.x + 0.5 * y + 0.5), y);
+  vec2 b = vec2(floor(p.x + 0.5 * y + 1.0), y + 1.0);
+  return length(p - cartesian(a)) < length(p - cartesian(b)) ? a : b;
 }
 
 void main() {
-  vec2 fragCoord = FlutterFragCoord().xy;
-  float scale = min(uResolution.x, uResolution.y);
-  vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
-
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p *= 2.9;
-
-  int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int depth = int(clamp(float(target / 9 + 2), 2.0, 72.0));
-  float bailout = max(2.0, uBailout);
-
-  mat2 r120 = rot(2.0 * PI / 3.0);
-  mat2 rM120 = rot(-2.0 * PI / 3.0);
-
-  vec2 q = p;
-  float trap = 1e9;
-  float branch = 0.0;
-
-  for (int i = 0; i < 72; i++) {
-    if (i >= depth) break;
-
-    q *= 1.7320508;
-    if (q.x > 0.5) {
-      q = r120 * (q - vec2(1.0, 0.0));
-      branch += 1.0;
-    } else if (q.x < -0.5) {
-      q = rM120 * (q + vec2(1.0, 0.0));
-      branch += 2.0;
-    }
-
-    float d = abs(q.y) / pow(1.7320508, float(i + 1));
-    trap = min(trap, d);
-
-    if (dot(q, q) > bailout * bailout * 24.0) break;
+  float scale = max(1.0, min(uResolution.x, uResolution.y));
+  float unitPx = scale * max(0.000001, uZoom);
+  vec2 p = (FlutterFragCoord().xy - 0.5 * uResolution) / unitPx + uCenter;
+  // Place the midpoint of the unit chord at the existing opening camera.
+  vec2 local = p - vec2(-0.77843137255, 0.09333333333);
+  vec2 q = local + vec2(0.5, 0.0);
+  // One fold per low iteration. Cap at 729 segments and avoid subdividing
+  // below seven pixels per step, where adjacent strokes would coalesce.
+  int depth = 0;
+  for (int i = 0; i < 6; i++) {
+    if (i > 0 && (float(i) >= uIterations || unitPx < 12.124356)) break;
+    q = vec2(1.5 * q.x - 0.866025404 * q.y,
+             0.866025404 * q.x + 1.5 * q.y);
+    unitPx /= 1.732050808;
+    depth++;
   }
 
-  float edge = exp(-38.0 * trap);
-  if (edge < 0.02) {
-    fragColor = (uTransparentBg > 0.5) ? vec4(0.0) : vec4(0.0, 0.0, 0.0, 1.0);
-    return;
+  // Inside the narrow stroke, a nearest vertex is a segment endpoint.
+  // Examine its six incident edges, oriented along 1, w or w squared.
+  vec2 site = nearestSite(q);
+  vec2 offset = q - cartesian(site);
+  float distancePx = 1.8;
+  vec2 d = vec2(1.0, 0.0);
+  for (int i = 0; i < 3; i++) {
+    vec2 edge = cartesian(d);
+    float along = dot(offset, edge);
+    float forward = length(offset - edge * clamp(along, 0.0, 1.0)) * unitPx;
+    float backward = length(offset - edge * clamp(along, -1.0, 0.0)) * unitPx;
+    if (forward < distancePx && belongsToCurve(site, d, depth)) distancePx = forward;
+    if (backward < distancePx && belongsToCurve(site - d, d, depth)) distancePx = backward;
+    d = vec2(-d.y, d.x - d.y);
   }
 
-  float t = fract(branch / (3.0 * max(float(depth), 1.0)) + edge * 0.5 + uTime * 0.00012);
-  vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= 0.48 + 1.0 * edge;
-
-  fragColor = vec4(linearToSRGB(color), 1.0);
+  float coverage = 1.0 - smoothstep(0.8, 1.8, distancePx);
+  float t = fract(0.5 + local.x + 0.25 * local.y + uTime * 0.00012);
+  vec3 color = linearToSRGB(getPaletteColor(t, int(uColorScheme)));
+  fragColor = vec4(color * coverage, uTransparentBg > 0.5 ? coverage : 1.0);
 }

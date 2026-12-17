@@ -1490,6 +1490,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('TERDRAGON-812', [
+    'shaders/ifs_and_geometric/terdragon_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
