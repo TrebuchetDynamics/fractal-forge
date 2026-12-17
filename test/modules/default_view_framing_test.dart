@@ -5,6 +5,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_thumbnail_cache.dart';
@@ -73,7 +74,7 @@ void main() {
     for (final (width, height, margin) in [(512, 512, 20), (288, 640, 10)]) {
       test('$moduleId default view fits ${width}x$height', () async {
         final module = registry.byId(moduleId);
-        final bytes = await _renderDefault(module, width, height);
+        final bytes = await _renderPreset(module, width, height);
         final box = _foregroundBounds(bytes, width, height,
             useAlpha: module.dimension == FractalDimension.threeD);
         expect(box, isNotNull, reason: 'The default must show a shape');
@@ -86,6 +87,26 @@ void main() {
             reason: 'Foreground bounds: $box');
       });
     }
+  }
+
+  for (final (width, height) in [(480, 480), (600, 600), (800, 480)]) {
+    test('Mandelbox Folded Space shows a shaded figure at ${width}x$height',
+        () async {
+      final module = registry.byId('mandelbox');
+      final folded = module.builtInPresets
+          .singleWhere((preset) => preset.id == 'mandelbox-folded-space');
+      final bytes = await _renderPreset(module, width, height, preset: folded);
+      final colors = <int>{};
+      for (var i = 0; i < bytes.lengthInBytes; i += 4) {
+        if (bytes.getUint8(i + 3) != 0) colors.add(bytes.getUint32(i));
+      }
+      // Count only hits so the background gradient cannot satisfy the check.
+      expect(colors.length, greaterThan(256));
+      final box = _foregroundBounds(bytes, width, height, useAlpha: true)!;
+      expect([box.left, box.top, width - box.right, height - box.bottom],
+          everyElement(greaterThan(0)), reason: 'Foreground bounds: $box');
+      expect(box.longestSide, greaterThan(height * 0.5));
+    });
   }
 
   test('Sierpinski Triangle preserves Classic and its thumbnail recipe', () {
@@ -122,7 +143,7 @@ void main() {
     final retained = img.decodePng(
         File('migration/baseline/reference-renders/$_triangleId.png')
             .readAsBytesSync())!;
-    final bytes = await _renderDefault(module, retained.width, retained.height);
+    final bytes = await _renderPreset(module, retained.width, retained.height);
     expect(bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
         retained.getBytes(order: img.ChannelOrder.rgba));
   });
@@ -133,7 +154,7 @@ void main() {
         () async {
       const size = 512;
       final module = registry.byId(_triangleId);
-      final bytes = await _renderDefault(module, size, size,
+      final bytes = await _renderPreset(module, size, size,
           transparentBackground: transparent);
       final corners = [0, size - 1, size * (size - 1), size * size - 1];
       expect(corners.map((pixel) => _rgbSum(bytes, pixel)),
@@ -144,18 +165,19 @@ void main() {
   }
 }
 
-Future<ByteData> _renderDefault(FractalModule module, int width, int height,
-    {bool transparentBackground = false}) async {
+Future<ByteData> _renderPreset(FractalModule module, int width, int height,
+    {FractalPreset? preset, bool transparentBackground = false}) async {
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   final shader = program.fragmentShader();
   final size = ui.Size(width.toDouble(), height.toDouble());
   final is3D = module.dimension == FractalDimension.threeD;
-  final view = module.defaultPreset.view;
+  final selected = preset ?? module.defaultPreset;
+  final view = selected.view;
   // Match the catalog's initial camera, including the 3D portrait fit.
   module.setUniforms(
     shader,
     FractalRenderState(
-      params: module.defaultPreset.params,
+      params: selected.params,
       view: is3D ? view.fitRayMarchedPortrait(size) : view,
       transparentBackground: is3D || transparentBackground,
     ),

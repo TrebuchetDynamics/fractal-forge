@@ -1,0 +1,10 @@
+{
+  "lib/core/modules/fractals/mandelbox_module.dart": {
+    "after": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
+    "before": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "7ea4d8f743ee4d99f1d7c4d21494ca6c4a44f95557d63455e2335cc24b42468f",
+    "before": "21dba63148f2ae7005c5a7030a70a89cd1622e248a8434c84ec453c35d449685"
+  }
+}
