@@ -7190,6 +7190,20 @@ class AppLocalizationsVi extends AppLocalizations {
       'Hãy tìm hiểu và sửa lỗi hoặc cải thiện fractal này trong Flutter Fractal Forge dựa trên các nhãn đã chọn và ghi chú bên dưới. Dùng liên kết tái hiện cùng các tham số và góc nhìn đã ghi lại để tái hiện vấn đề. Trạng thái bộ kết xuất cho biết bộ xử lý được chọn, không phải kết quả đo hiệu năng. Hãy xác định nguyên nhân, chỉ thay đổi phần cần thiết rồi xác minh bằng các phép thử liên quan và kiểm tra kết quả kết xuất.';
 
   @override
+  String get reportDialogPublish => 'Đăng lên GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt sẽ nhận báo cáo của bạn. Vấn đề trên GitHub sẽ được công khai, bao gồm ghi chú và cài đặt chế độ xem.';
+
+  @override
+  String get reportPublishing => 'Đang đăng lên GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Chưa xác nhận được việc đăng lên GitHub. Báo cáo đã được lưu trên thiết bị.';
+
+  @override
   String get reportDialogSave => 'Lưu báo cáo';
 
   @override

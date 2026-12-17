@@ -12,6 +12,10 @@ hooks=(.git/hooks/pre-push .git/hooks/reference-transaction)
 target=../forge-report-hook
 case ${1:-} in
     install)
+        if (( $# > 2 )) || [[ -n ${2:-} && $2 != --publish ]]; then
+            echo "Usage: $0 install [--publish]" >&2
+            exit 2
+        fi
         for hook in "${hooks[@]}"; do
             if [[ -e $hook || -L $hook ]] && [[ $(readlink "$hook") != "$target" ]]; then
                 echo "Existing hook left untouched at $hook" >&2
@@ -29,6 +33,12 @@ case ${1:-} in
             [[ -L $hook ]] || ln -s "$target" "$hook"
         done
         echo "Push and pull will send new reports to Pi Bolt for private drafts in issues/.orbi/."
+        if [[ ${2:-} == --publish ]]; then
+            touch .git/forge-publish-reports
+            echo "The Linux viewer will publish submitted reports and notes to public GitHub issues."
+        else
+            rm -f .git/forge-publish-reports
+        fi
         ;;
     remove)
         for hook in "${hooks[@]}"; do
@@ -36,10 +46,10 @@ case ${1:-} in
                 rm "$hook"
             fi
         done
-        rm -f .git/forge-report-hook .git/forge-report-to-orbi.py .git/forge-existing-reports
+        rm -f .git/forge-report-hook .git/forge-report-to-orbi.py .git/forge-existing-reports .git/forge-publish-reports
         ;;
     *)
-        echo "Usage: $0 install|remove" >&2
+        echo "Usage: $0 install [--publish] | remove" >&2
         exit 2
         ;;
 esac

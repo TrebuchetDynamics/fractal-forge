@@ -7192,6 +7192,20 @@ class AppLocalizationsHi extends AppLocalizations {
       'कृपया नीचे चुने गए लेबल और टिप्पणियों के आधार पर Flutter Fractal Forge में इस फ्रैक्टल की जाँच करें और इसे ठीक करें या सुधारें। समस्या दोहराने के लिए दिए गए लिंक और दर्ज प्राचलों व दृश्य का उपयोग करें। रेंडरर की स्थिति चुना गया तंत्र बताती है, प्रदर्शन के माप का नतीजा नहीं। कारण पता करें, उसी से जुड़ा बदलाव करें और उपयुक्त परीक्षणों व चित्रों की जाँच से उसकी पुष्टि करें।';
 
   @override
+  String get reportDialogPublish => 'GitHub पर प्रकाशित करें';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt को आपकी रिपोर्ट मिलेगी। GitHub पर आपके नोट और दृश्य की सेटिंग के साथ रिपोर्ट सार्वजनिक होगी।';
+
+  @override
+  String get reportPublishing => 'GitHub पर प्रकाशित हो रहा है…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub पर प्रकाशन की पुष्टि नहीं हुई। रिपोर्ट डिवाइस पर सहेजी गई है।';
+
+  @override
   String get reportDialogSave => 'रिपोर्ट सहेजें';
 
   @override

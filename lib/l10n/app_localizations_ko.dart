@@ -6997,6 +6997,20 @@ class AppLocalizationsKo extends AppLocalizations {
       '아래에서 선택한 라벨과 메모를 바탕으로 Flutter Fractal Forge의 이 프랙탈을 조사하고 수정하거나 개선해 주세요. 재현 링크와 기록한 매개변수 및 화면을 사용해 문제를 재현하세요. 렌더러 상태는 선택한 백엔드를 나타내며 성능 측정 결과가 아닙니다. 원인을 파악하고 필요한 부분만 수정한 뒤 관련 테스트와 렌더링 검사로 검증하세요.';
 
   @override
+  String get reportDialogPublish => 'GitHub에 게시';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt로 보고서를 보냅니다. 메모와 보기 설정을 포함한 GitHub 이슈가 공개됩니다.';
+
+  @override
+  String get reportPublishing => 'GitHub에 게시 중…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub 게시를 확인할 수 없습니다. 보고서는 기기에 저장되었습니다.';
+
+  @override
   String get reportDialogSave => '보고서 저장';
 
   @override

@@ -7190,6 +7190,20 @@ class AppLocalizationsFa extends AppLocalizations {
       'لطفاً با توجه به برچسب‌های انتخابی و یادداشت‌های زیر، این فراکتال را در Flutter Fractal Forge بررسی و اصلاح کنید یا بهبود دهید. با پیوند بازسازی و پارامترها و نمای ثبت‌شده، وضعیت را بازسازی کنید. وضعیت پردازشگر نشان‌دهندهٔ موتور انتخابی است، نه نتیجهٔ اندازه‌گیری عملکرد. علت را پیدا کنید، تغییر مشخصی برای رفع آن بدهید و با آزمون‌های مرتبط و بررسی تصویر، نتیجه را تأیید کنید.';
 
   @override
+  String get reportDialogPublish => 'انتشار در GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'گزارش شما به Pi Bolt ارسال می‌شود. گزارش در GitHub همراه با یادداشت‌ها و تنظیمات نما عمومی خواهد بود.';
+
+  @override
+  String get reportPublishing => 'در حال انتشار در GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'انتشار در GitHub تأیید نشد. گزارش به‌صورت محلی ذخیره شد.';
+
+  @override
   String get reportDialogSave => 'ذخیرهٔ گزارش';
 
   @override

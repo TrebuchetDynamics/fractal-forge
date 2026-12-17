@@ -404,6 +404,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(deepZoomReports);
+  final appReports = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-app-reports.json')
+      .readAsStringSync()) as Map;
+  expect(appReports.keys, unorderedEquals(languages.keys));
+  applyTransition(appReports);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

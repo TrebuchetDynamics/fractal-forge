@@ -7335,6 +7335,20 @@ class AppLocalizationsFil extends AppLocalizations {
       'Pakisuri at ayusin o pagandahin ang fractal na ito sa Flutter Fractal Forge batay sa mga napiling label at tala sa ibaba. Gamitin ang link at ang mga naitalang parametro at tanaw para maulit ang problema. Ang katayuan ng renderer ay nagsasabi kung aling sistema ang pinili, hindi kung gaano ito kabilis sa aktuwal na sukat. Tukuyin ang sanhi, baguhin lang ang kailangan at tiyaking gumagana ito sa pamamagitan ng mga angkop na pagsubok at pagsusuri sa nabuong larawan.';
 
   @override
+  String get reportDialogPublish => 'I-post sa GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Matatanggap ng Pi Bolt ang ulat mo. Makikita ng lahat ang isyu sa GitHub, kasama ang mga tala at setting ng view mo.';
+
+  @override
+  String get reportPublishing => 'Nagpo-post sa GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Hindi makumpirma ang pag-post sa GitHub. Naka-save ang ulat sa device.';
+
+  @override
   String get reportDialogSave => 'I-save ang ulat';
 
   @override

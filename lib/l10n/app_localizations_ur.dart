@@ -7194,6 +7194,20 @@ class AppLocalizationsUr extends AppLocalizations {
       'ذیل میں منتخب نشانیوں اور نوٹ کی بنیاد پر Flutter Fractal Forge میں اس فریکٹل کی جانچ کر کے خرابی دور کریں یا اسے بہتر بنائیں۔ مسئلہ دوبارہ دیکھنے کے لیے دیا گیا لنک، درج شدہ قدریں اور منظر استعمال کریں۔ تصویر سازی کی حالت منتخب نظام بتاتی ہے، کارکردگی کی پیمائش نہیں۔ وجہ تلاش کریں، صرف ضروری تبدیلی کریں اور متعلقہ آزمائشوں اور تصویری جانچ سے اس کی تصدیق کریں۔';
 
   @override
+  String get reportDialogPublish => 'GitHub پر شائع کریں';
+
+  @override
+  String get reportDialogPublishHint =>
+      'آپ کی رپورٹ Pi Bolt کو بھیجی جائے گی۔ GitHub پر آپ کے نوٹس اور منظر کی ترتیبات سمیت رپورٹ سب کو نظر آئے گی۔';
+
+  @override
+  String get reportPublishing => 'GitHub پر شائع ہو رہا ہے…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub پر اشاعت کی تصدیق نہیں ہوئی۔ رپورٹ آلے پر محفوظ ہے۔';
+
+  @override
   String get reportDialogSave => 'رپورٹ محفوظ کریں';
 
   @override

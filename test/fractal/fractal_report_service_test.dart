@@ -7,6 +7,73 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';
 
 void main() {
+  test(
+    'only a configured Linux bundle publishes its own saved report',
+    () async {
+      final root = Directory.systemTemp.createTempSync('forge publish ');
+      addTearDown(() => root.deleteSync(recursive: true));
+      final app = File('${root.path}/build/linux/bundle/flutter_fractals');
+      for (final name in ['pubspec.yaml', 'scripts/linux-fractal-forge.sh']) {
+        File('${root.path}/$name').createSync(recursive: true);
+      }
+      final helper = File('${root.path}/.git/forge-report-to-orbi.py')
+        ..createSync(recursive: true);
+      final service = FractalReportService(
+        executable: app,
+        environment: const {},
+      );
+      expect(service.githubPublisher, isNull);
+      final marker = File('${root.path}/.git/forge-publish-reports')
+        ..createSync();
+      expect(
+        FractalReportService(
+          executable: app,
+          issuesDirectory: root.path,
+        ).githubPublisher,
+        isNull,
+      );
+      expect(
+        FractalReportService(
+          executable: app,
+          environment: {FractalReportService.issuesDirectoryEnv: root.path},
+        ).githubPublisher,
+        isNull,
+      );
+      final publish = service.githubPublisher!;
+      final file = await service.save(
+        moduleId: 'mandelbrot',
+        moduleName: 'Mandelbrot',
+        tags: ['No image'],
+        params: const {},
+        view: FractalViewState(
+          pan: Vector2.zero(),
+          zoom: 1,
+          rotation: Vector3.zero(),
+        ),
+        shareUrl: 'https://example.org',
+      );
+      expect(file.parent.path, '${root.path}/issues');
+      const url =
+          'https://github.com/TrebuchetDynamics/fractal-forge/issues/42';
+      helper.writeAsStringSync('''
+import sys, pathlib
+assert sys.argv[1:] == ["--submit", r"${file.path}"]
+assert pathlib.Path(sys.argv[2]).is_file()
+print("$url")
+''');
+      expect(await publish(file), url);
+      await expectLater(publish(helper), throwsA(isA<Exception>()));
+      helper.writeAsStringSync('print("not a GitHub issue")');
+      await expectLater(publish(file), throwsA(isA<Exception>()));
+      helper.writeAsStringSync('raise SystemExit(1)');
+      await expectLater(publish(file), throwsA(isA<Exception>()));
+      expect(file.existsSync(), isTrue);
+      marker.deleteSync();
+      await expectLater(publish(file), throwsA(isA<Exception>()));
+    },
+    skip: !Platform.isLinux,
+  );
+
   test('Linux resolves this checkout from the bundle or launch directory', () {
     final temp = Directory.systemTemp.createTempSync('forge_checkout_');
     addTearDown(() => temp.deleteSync(recursive: true));

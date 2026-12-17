@@ -7223,6 +7223,20 @@ class AppLocalizationsTr extends AppLocalizations {
       'Lütfen aşağıda seçilen etiketlere ve notlara göre Flutter Fractal Forge içindeki bu fraktalı inceleyip düzeltin veya iyileştirin. Sorunu yeniden oluşturmak için bağlantıyı, kaydedilen parametreleri ve görünümü kullanın. Çizici durumu, ölçülmüş bir performans sonucunu değil, seçilen çizim motorunu belirtir. Nedeni saptayın, doğrudan soruna yönelik bir değişiklik yapın ve ilgili testler ve çizim kontrolleriyle doğrulayın.';
 
   @override
+  String get reportDialogPublish => 'GitHub’da yayımla';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Raporunuz Pi Bolt’a gönderilir. Notlarınız ve görünüm ayarlarınız dahil olmak üzere GitHub kaydı herkese açık olacaktır.';
+
+  @override
+  String get reportPublishing => 'GitHub’da yayımlanıyor…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub’da yayımlandığı doğrulanamadı. Rapor cihazınıza kaydedildi.';
+
+  @override
   String get reportDialogSave => 'Raporu kaydet';
 
   @override

@@ -6951,6 +6951,19 @@ class AppLocalizationsZh extends AppLocalizations {
       '請依據下方所選的標籤和備註，調查並修正或改善 Flutter Fractal Forge 中的這個碎形。請使用重現連結及擷取的參數與視圖來重現問題。算繪器狀態表示所選的後端，並非實測效能。請找出原因，針對問題修改，再以相關測試及算繪檢查驗證結果。';
 
   @override
+  String get reportDialogPublish => '发布到 GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      '报告将发送给 Pi Bolt。GitHub 上的问题将公开显示，包括你的备注和视图设置。';
+
+  @override
+  String get reportPublishing => '正在发布到 GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed => '无法确认是否已发布到 GitHub。报告已保存在本地。';
+
+  @override
   String get reportDialogSave => '儲存報告';
 
   @override

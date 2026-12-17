@@ -87,3 +87,25 @@ SH
   [[ "$output" == *4.0.0* ]]
   [ ! -f "$LOG" ]
 }
+
+@test "the desktop launcher lets the app select the inbox and respects custom storage" {
+  mkdir -p "$project/scripts"
+  cp "$BATS_TEST_DIRNAME/../../scripts/linux-fractal-forge.sh" "$project/scripts/"
+  export PID_FILE="$project/launcher.pid" LOG_FILE="$project/app.log"
+  export FLUTTER_BIN="$project/bin/flutter"
+  cat > "$FLUTTER_BIN" <<'SH'
+#!/bin/bash
+echo "${FRACTAL_FORGE_ISSUES_DIR-unset}" >> "$LOG"
+SH
+  unset FRACTAL_FORGE_ISSUES_DIR
+  for expected in unset "$project/private reports"; do
+    if [[ $expected != unset ]]; then export FRACTAL_FORGE_ISSUES_DIR="$expected"; fi
+    run ./scripts/linux-fractal-forge.sh start
+    [ "$status" -eq 0 ]
+    for _ in {1..50}; do
+      if grep -Fxq "$expected" "$LOG" 2>/dev/null; then break; fi
+      sleep .02
+    done
+    grep -Fxq "$expected" "$LOG"
+  done
+}

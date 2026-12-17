@@ -7309,6 +7309,20 @@ class AppLocalizationsUk extends AppLocalizations {
       'Дослідіть і виправте або поліпште цей фрактал у Flutter Fractal Forge за вибраними мітками й примітками нижче. Для відтворення скористайтеся посиланням і зафіксованими параметрами та виглядом. Стан рендерера вказує на вибраний механізм побудови, а не на виміряну продуктивність. Знайдіть причину, внесіть цільову зміну й перевірте її відповідними тестами та перевірками зображення.';
 
   @override
+  String get reportDialogPublish => 'Опублікувати на GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt отримає ваш звіт. Запис на GitHub буде загальнодоступним разом із нотатками й налаштуваннями вигляду.';
+
+  @override
+  String get reportPublishing => 'Публікація на GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Публікацію на GitHub не підтверджено. Звіт збережено локально.';
+
+  @override
   String get reportDialogSave => 'Зберегти звіт';
 
   @override
