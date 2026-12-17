@@ -22,11 +22,17 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
     expect(params['iterations'], 160.0);
     params['iterations'] = 204.0;
   }
+  final view = preset.toJson()['view'] as Map<String, Object?>;
+  // #789 reframed this named preset. Keep the pre-refactor hash intact.
+  if (preset.moduleId == 'mandelbox' && preset.id == 'mandelbox-folded-space') {
+    expect(view['zoom'], 0.14, reason: 'Folded Space framing');
+    view['zoom'] = 0.55;
+  }
   return {
     'id': preset.id,
     'name': preset.name,
     'params': params,
-    'view': preset.toJson()['view'],
+    'view': view,
   };
 }
 
