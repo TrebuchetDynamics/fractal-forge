@@ -126,6 +126,7 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
   final catalog = CatalogRepository.fromRegistry(registry);
   // The ledger schema uses source categories, not the independent browse families.
   final sourceCategories = {
+    'coupled_logistic_map_lattice': 'Spatiotemporal Chaos',
     for (final config in escapeTimeCatalog) config.id: config.category,
     for (final config in raymarched3DCatalog) config.id: config.category,
   };
@@ -146,9 +147,13 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
       continue;
     }
     final exactAnt = module.id == 'langton_ant' && module.shaderAsset.isEmpty;
-    final renderer = exactAnt
-        ? 'lib/features/viewer/langton_ant_view.dart'
-        : module.shaderAsset;
+    final renderer = switch (module.id) {
+      'langton_ant' when exactAnt => 'lib/features/viewer/langton_ant_view.dart',
+      'coupled_logistic_map_lattice' when module.shaderAsset.isEmpty =>
+        'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+      _ => module.shaderAsset,
+    };
+    final canvas = module.shaderAsset.isEmpty;
     if (!File(renderer).existsSync()) {
       throw StateError(
           'Live registry renderer missing for ${module.id}: $renderer');
@@ -176,7 +181,7 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
       'mathematical_identity_type':
           exactAnt ? 'rule' : identityTypeFor(category),
       'formula_or_rule':
-          'Live app FractalModule identity: ${module.id}; source category: $category; ${exactAnt ? 'Canvas renderer' : 'shader asset'}: $renderer. Counts the module formula/rule identity only, not presets, palettes, or camera views.',
+          'Live app FractalModule identity: ${module.id}; source category: $category; ${canvas ? 'Canvas renderer' : 'shader asset'}: $renderer. Counts the module formula/rule identity only, not presets, palettes, or camera views.',
       'renderer_path': renderer,
       'parameter_schema': parameterSchema(module.parameters),
       'provenance': {
@@ -186,14 +191,14 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
             'local app module identity; count only the stable module formula/rule identity, not built-in presets or random seeds',
       },
       'license_context':
-          'local app module and ${exactAnt ? 'Canvas renderer' : 'shader artifact'}; no upstream source copied by this ledger',
+          'local app module and ${canvas ? 'Canvas renderer' : 'shader artifact'}; no upstream source copied by this ledger',
       'thumbnail_plan': 'runtime-rendered catalog preview',
       'validation': {
         'status': 'validated',
         'signals': [
           'ModuleRegistry entry exists',
           'CatalogRepository entry exists',
-          exactAnt ? 'Canvas renderer source exists' : 'shader asset exists',
+          canvas ? 'Canvas renderer source exists' : 'shader asset exists',
           'runtime thumbnail renderer available',
           'presets ignored for counted-entry total',
         ],

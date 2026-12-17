@@ -8040,6 +8040,10 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 na lugar sa isang singsing, hanggang 160 henerasyon. Ginagamit ng bawat lugar ang dalawang katabi nito sa nakaraang hanay.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Lumiko ayon sa $turn, itakda ang kulay sa (k + 1) mod haba ng tuntunin, saka umusad nang isang selula';
   }

@@ -7656,6 +7656,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '고리 위의 256개 지점, 최대 160세대. 각 지점은 이전 행의 양쪽 이웃 값을 사용합니다.';
+
+  @override
   String mathAntRule(String turn) {
     return '$turn 규칙에 따라 회전하고 색상을 (k + 1) mod 규칙 길이로 설정한 뒤 한 칸 이동합니다.';
   }

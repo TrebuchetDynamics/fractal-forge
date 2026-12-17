@@ -17,8 +17,11 @@ void main() {
       final entries = CatalogRepository.fromRegistry(
         ModuleRegistry(),
       ).exploreEntries;
-      final shaders = {
-        for (final e in entries) e.module.id: e.module.shaderAsset,
+      final renderers = {
+        for (final e in entries) e.module.id:
+          e.module.id == 'coupled_logistic_map_lattice' && e.module.shaderAsset.isEmpty
+              ? 'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart'
+              : e.module.shaderAsset,
       };
       final remaining = <String, String>{};
       final revision = RegExp(
@@ -56,9 +59,9 @@ void main() {
           continue;
         }
         final id = cells[3].split('`')[1];
-        expect(shaders, contains(id), reason: project);
-        expect(cells[3], '[`$id`](../${shaders[id]})', reason: project);
-        expect(File(shaders[id]!).existsSync(), isTrue, reason: id);
+        expect(renderers, contains(id), reason: project);
+        expect(cells[3], '[`$id`](../${renderers[id]})', reason: project);
+        expect(File(renderers[id]!).existsSync(), isTrue, reason: id);
       }
       expect(remaining, isEmpty);
       for (final c in counts.entries) {

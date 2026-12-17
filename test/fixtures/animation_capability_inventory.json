@@ -711,7 +711,7 @@
   },
   {
     "id": "coupled_logistic_map_lattice",
-    "shaderAsset": "shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag",
+    "shaderAsset": "",
     "capability": "static"
   },
   {

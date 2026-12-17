@@ -7895,6 +7895,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 titik pada cincin, hingga 160 generasi. Setiap titik menggunakan kedua tetangganya dari baris sebelumnya.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Belok sesuai $turn, atur warna menjadi (k + 1) mod panjang aturan, lalu maju satu sel';
   }

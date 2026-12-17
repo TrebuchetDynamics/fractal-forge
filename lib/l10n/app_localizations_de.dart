@@ -7955,6 +7955,10 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 Stellen auf einem Ring, bis zu 160 Generationen. Jede Stelle nutzt beide Nachbarn aus der vorherigen Zeile.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Gemäß $turn drehen, Farbe auf (k + 1) mod Regellänge setzen, dann eine Zelle weitergehen';
   }

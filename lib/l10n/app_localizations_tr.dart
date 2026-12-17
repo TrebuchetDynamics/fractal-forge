@@ -7913,6 +7913,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      'Halkada 256 nokta, en fazla 160 nesil. Her nokta önceki satırdaki iki komşusunu kullanır.';
+
+  @override
   String mathAntRule(String turn) {
     return '$turn kuralına göre dön, rengi (k + 1) mod kural uzunluğu olarak ayarla, sonra bir hücre ilerle';
   }

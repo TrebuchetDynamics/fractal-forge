@@ -38,6 +38,12 @@ void main() {
       (entry) => entry['stable_id'] == 'life_like_b000_s000',
     );
     expect(lifeLike['family'], 'cellular_automata');
+    final lattice = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'coupled_logistic_map_lattice',
+    );
+    expect(lattice['family'], 'cellular_automata');
+    expect(lattice['mathematical_identity_type'], 'rule');
+    expect(lattice['renderer_path'], 'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart');
     final ant = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'langton_ant',
     );

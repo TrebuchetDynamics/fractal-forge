@@ -1,5 +1,5 @@
 import 'dart:math';
-import 'dart:ui' show FragmentProgram, Tristate;
+import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -194,7 +194,7 @@ void main() {
         expect(selected, 1);
         final module = controller.module;
         final changed = await tester.runAsync(() async {
-          final program = await FragmentProgram.fromAsset(module.shaderAsset);
+          final program = await paletteProgram(module);
           final before = await openingFrame(module, program, 0);
           final after = await openingFrame(module, program, selected as int);
           return changedForeground(before, after);

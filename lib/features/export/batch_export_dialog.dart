@@ -137,7 +137,8 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
         applyPreset: (preset) async {
           if (!presetBelongsToModule(preset, controller.module.id)) return;
           await controller.applyPreset(preset);
-          if (controller.module.id == 'langton_ant') {
+          if (controller.module.id == 'langton_ant' ||
+              controller.module.id == 'coupled_logistic_map_lattice') {
             // The boundary is available only when the new exact grid has
             // painted. Waiting a fixed number of frames can save the prior
             // preset under this preset's name.
@@ -146,7 +147,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
             do {
               final remaining = budget - elapsed.elapsed;
               if (remaining <= Duration.zero) {
-                throw TimeoutException('Langton ant frame did not render');
+                throw TimeoutException('${controller.module.id} frame did not render');
               }
               await WidgetsBinding.instance.endOfFrame.timeout(remaining);
             } while (!_cancelled && widget.boundaryKey.currentContext == null);

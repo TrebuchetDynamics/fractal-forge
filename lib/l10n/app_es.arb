@@ -2725,6 +2725,7 @@
   "mathStartingName": "Configuración inicial: {name}",
   "mathMilnorOrbit": "{equation}; solo la órbita finita de 0",
   "mathZetaRule": "{equation}, con reflexión para Re(s) < ½. El tono indica arg ζ(s) y las bandas opcionales muestran log|ζ(s)|. La guía brillante marca Re(s) = ½ y las tenues marcan Re(s) = 0 y 1.",
+  "mathLatticeLimits": "256 sitios en un anillo, hasta 160 generaciones. Cada sitio usa ambos vecinos de la fila anterior.",
   "mathAntRule": "Gira según {turn}, cambia el color a (k + 1) mod la longitud de la regla y avanza una celda",
   "mathUlamRule": "{equation}; k = 1 en el centro. Sigue hacia la derecha, arriba, izquierda y abajo en anillos cuadrados cada vez mayores. La división por tentativa determina con exactitud la primalidad en los anillos 0–500.",
   "mathSacksRule": "n con radio √n y ángulo 2π√n; los cuadrados se sitúan en el semieje x positivo",

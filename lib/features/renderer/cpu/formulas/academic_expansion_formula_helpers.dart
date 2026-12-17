@@ -179,17 +179,6 @@ int selfAffineFiniteTypeLevel(double x, double y, int depth) {
   return depth;
 }
 
-double coupledLogisticStep({
-  required double left,
-  required double center,
-  required double right,
-  required double r,
-  required double coupling,
-}) {
-  double f(double x) => r * x * (1 - x);
-  return (1 - coupling) * f(center) + 0.5 * coupling * (f(left) + f(right));
-}
-
 double flowLeniaGrowth({
   required double potential,
   required double center,
@@ -515,22 +504,6 @@ double _lattesPoleDistance(double zx, double zy) => math.min(
   final g = flowLeniaGrowth(
       potential: 0.15 + 0.1 * math.sin(x + y), center: 0.15, width: 0.015);
   return palette(0.5 + 0.25 * g);
-}
-
-(double r, double g, double b) _cpu_coupled_logistic_map_lattice(
-  double x,
-  double y,
-  int iterations,
-  double bailout,
-  Vector2 juliaC,
-) {
-  final v = coupledLogisticStep(
-      left: 0.2,
-      center: (x + 0.5).clamp(0.0, 1.0).toDouble(),
-      right: 0.8,
-      r: 3.9,
-      coupling: 0.18);
-  return palette(v);
 }
 
 (double r, double g, double b) _cpuElementaryLinearCa(

@@ -3536,6 +3536,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 punktów na pierścieniu, do 160 pokoleń. Każdy punkt korzysta z obu sąsiadów z poprzedniego wiersza.",
   "mathAntRule": "Skręć zgodnie z {turn}, ustaw kolor na (k + 1) mod długość reguły, a następnie przejdź o jedną komórkę",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

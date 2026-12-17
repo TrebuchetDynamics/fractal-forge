@@ -3662,6 +3662,7 @@
       }
     }
   },
+  "mathLatticeLimits": "एक वलय पर 256 स्थान, अधिकतम 160 पीढ़ियाँ। हर स्थान पिछली पंक्ति के अपने दोनों पड़ोसियों का उपयोग करता है।",
   "mathAntRule": "{turn} के अनुसार मुड़ें, रंग (k + 1) mod नियम की लंबाई पर सेट करें, फिर एक खाना आगे बढ़ें",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

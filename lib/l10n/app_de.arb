@@ -3722,6 +3722,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 Stellen auf einem Ring, bis zu 160 Generationen. Jede Stelle nutzt beide Nachbarn aus der vorherigen Zeile.",
   "mathAntRule": "Gemäß {turn} drehen, Farbe auf (k + 1) mod Regellänge setzen, dann eine Zelle weitergehen",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

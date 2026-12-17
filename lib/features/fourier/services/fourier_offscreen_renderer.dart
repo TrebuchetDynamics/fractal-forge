@@ -1,6 +1,7 @@
 import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/fractal_canvas.dart';
@@ -21,6 +22,9 @@ final class FourierOffscreenRenderer {
   }) async {
     if (width <= 0 || height <= 0) {
       throw ArgumentError.value('$width x $height', 'dimensions');
+    }
+    if (snapshot.module.id == 'coupled_logistic_map_lattice') {
+      return latticeFrameFor(snapshot.state).image(width, height);
     }
     final asset = snapshot.module.shaderAsset;
     if (_program == null || _asset != asset) {

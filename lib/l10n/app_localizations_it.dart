@@ -8028,6 +8028,10 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 siti su un anello, fino a 160 generazioni. Ogni sito usa entrambi i vicini della riga precedente.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Svolta secondo $turn, imposta il colore su (k + 1) mod lunghezza della regola, poi avanza di una cella';
   }

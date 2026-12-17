@@ -3278,6 +3278,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 pontos em um anel, até 160 gerações. Cada ponto usa os dois vizinhos da linha anterior.",
   "mathAntRule": "Gire conforme {turn}, defina a cor como (k + 1) mod comprimento da regra e avance uma célula",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

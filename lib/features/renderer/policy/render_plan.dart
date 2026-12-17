@@ -65,6 +65,17 @@ class RendererPlanPolicy {
     required bool isWeb,
     required bool isEmulator,
   }) {
+    // A finite lattice has no shader or precision-refinement fallback.
+    if (precision.moduleId == 'coupled_logistic_map_lattice') {
+      return RendererPlan(
+        precision: precision,
+        backend: const BackendDecision(
+          backend: RendererBackend.cpu,
+          reasonCode: FallbackReasonCode.none,
+          detail: 'periodic_lattice',
+        ),
+      );
+    }
     final backend = backendPolicy.decide(
       BackendPolicyInput(
         isAndroid: isAndroid,

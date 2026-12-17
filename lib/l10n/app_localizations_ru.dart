@@ -8018,6 +8018,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 узлов на кольце, до 160 поколений. Каждый узел использует обоих соседей из предыдущей строки.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Повернуть по правилу $turn, задать цвет (k + 1) mod длина правила, затем перейти на одну клетку';
   }

@@ -3521,6 +3521,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 узлов на кольце, до 160 поколений. Каждый узел использует обоих соседей из предыдущей строки.",
   "mathAntRule": "Повернуть по правилу {turn}, задать цвет (k + 1) mod длина правила, затем перейти на одну клетку",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
