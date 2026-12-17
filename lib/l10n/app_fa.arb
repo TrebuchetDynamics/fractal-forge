@@ -21,6 +21,8 @@
   "catalogOptionDensity": "چگالی",
   "catalogOptionHighContrastMono": "تک‌رنگ با تضاد زیاد",
   "catalogOptionHorseshoe": "نعل اسب",
+  "catalogOptionLazySusan": "صفحهٔ گردان",
+  "lazySusanGpuOnly": "صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.",
   "catalogOptionHydrogenBlue": "آبی هیدروژن",
   "catalogOptionLinear": "خطی",
   "catalogOptionMagmaCore": "هستهٔ گدازه",

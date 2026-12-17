@@ -21,6 +21,8 @@
   "catalogOptionDensity": "घनत्व",
   "catalogOptionHighContrastMono": "तीव्र विरोध वाला एकरंगी",
   "catalogOptionHorseshoe": "घोड़े की नाल",
+  "catalogOptionLazySusan": "घूमती थाली",
+  "lazySusanGpuOnly": "घूमती थाली के लिए GPU ज़रूरी है। GPU पर स्विच करें या कोई दूसरा रूपांतरण चुनें।",
   "catalogOptionHydrogenBlue": "हाइड्रोजन का नीला रंग",
   "catalogOptionLinear": "रैखिक",
   "catalogOptionMagmaCore": "मैग्मा का केंद्र",

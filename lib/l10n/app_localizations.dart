@@ -249,6 +249,18 @@ abstract class AppLocalizations {
   /// **'Horseshoe'**
   String get catalogOptionHorseshoe;
 
+  /// Short Fractal Flame variation chip for the Lazy Susan (rotating tray) twist inside a disk.
+  ///
+  /// In en, this message translates to:
+  /// **'Lazy Susan'**
+  String get catalogOptionLazySusan;
+
+  /// Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.'**
+  String get lazySusanGpuOnly;
+
   /// No description provided for @catalogOptionHydrogenBlue.
   ///
   /// In en, this message translates to:

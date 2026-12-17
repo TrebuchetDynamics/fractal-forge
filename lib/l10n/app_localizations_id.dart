@@ -66,6 +66,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Tapal kuda';
 
   @override
+  String get catalogOptionLazySusan => 'Piring putar';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Piring putar memerlukan GPU. Beralihlah ke GPU atau pilih variasi lain.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Biru hidrogen';
 
   @override

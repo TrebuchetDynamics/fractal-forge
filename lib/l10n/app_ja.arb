@@ -21,6 +21,8 @@
   "catalogOptionDensity": "密度",
   "catalogOptionHighContrastMono": "高コントラストの白黒",
   "catalogOptionHorseshoe": "馬蹄形",
+  "catalogOptionLazySusan": "回転台",
+  "lazySusanGpuOnly": "回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。",
   "catalogOptionHydrogenBlue": "水素の青",
   "catalogOptionLinear": "線形",
   "catalogOptionMagmaCore": "マグマの核",

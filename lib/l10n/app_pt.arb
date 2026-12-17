@@ -24,6 +24,8 @@
   "catalogOptionDensity": "Densidade",
   "catalogOptionHighContrastMono": "Monocromático de alto contraste",
   "catalogOptionHorseshoe": "Ferradura",
+  "catalogOptionLazySusan": "Bandeja giratória",
+  "lazySusanGpuOnly": "A bandeja giratória requer a GPU. Mude para a GPU ou escolha outra variação.",
   "catalogOptionHydrogenBlue": "Azul de hidrogênio",
   "catalogOptionLinear": "Linear",
   "@catalogOptionLinear": {

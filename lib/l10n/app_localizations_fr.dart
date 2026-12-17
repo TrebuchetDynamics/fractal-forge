@@ -66,6 +66,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Fer à cheval';
 
   @override
+  String get catalogOptionLazySusan => 'Plateau tournant';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Le plateau tournant nécessite le GPU. Passez au GPU ou sélectionnez une autre variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Bleu hydrogène';
 
   @override
@@ -1771,7 +1778,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moduleDla3d => 'Agrégation limitée par diffusion 3D';
 
   @override
-  String get dlaSites => 'Sites';
+  String get dlaSites => 'Nombre de sites';
 
   @override
   String get dlaBudget => 'Limite de pas';

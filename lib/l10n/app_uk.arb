@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Густина",
   "catalogOptionHighContrastMono": "Контрастний монохром",
   "catalogOptionHorseshoe": "Підкова",
+  "catalogOptionLazySusan": "Обертовий диск",
+  "lazySusanGpuOnly": "Для обертового диска потрібен графічний процесор. Перейдіть на GPU або виберіть іншу варіацію.",
   "catalogOptionHydrogenBlue": "Воднева блакить",
   "catalogOptionLinear": "Лінійна",
   "catalogOptionMagmaCore": "Магматичне ядро",

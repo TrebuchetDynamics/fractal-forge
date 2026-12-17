@@ -66,6 +66,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Ferro di cavallo';
 
   @override
+  String get catalogOptionLazySusan => 'Piatto girevole';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Il piatto girevole richiede la GPU. Passa alla GPU o scegli un’altra variazione.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Blu idrogeno';
 
   @override

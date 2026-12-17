@@ -67,6 +67,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Móng ngựa';
 
   @override
+  String get catalogOptionLazySusan => 'Mâm xoay';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Mâm xoay cần GPU. Hãy chuyển sang GPU hoặc chọn một biến thể khác.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Xanh lam hiđrô';
 
   @override

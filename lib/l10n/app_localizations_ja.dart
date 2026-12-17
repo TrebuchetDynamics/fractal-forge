@@ -66,6 +66,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogOptionHorseshoe => '馬蹄形';
 
   @override
+  String get catalogOptionLazySusan => '回転台';
+
+  @override
+  String get lazySusanGpuOnly => '回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。';
+
+  @override
   String get catalogOptionHydrogenBlue => '水素の青';
 
   @override

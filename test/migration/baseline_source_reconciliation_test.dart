@@ -37,6 +37,17 @@ void _seal(Map stage) {
 }
 
 void main() {
+  test('Lazy Susan binds the compiled flame to the reference backend', () {
+    final stage = _visualStages.singleWhere((s) => s['task'] == lazySusanTask);
+    final artifact = (stage['compiled_artifacts'] as List).single as Map;
+    final manifest = jsonDecode(File('migration/baseline/reference-renders/manifest.json')
+        .readAsStringSync()) as Map;
+    expect(artifact['backend_sha256'], manifest['provenance']['backend_sha256']);
+    final compiled = File('build/unit_test_assets/${artifact['asset']}');
+    expect(sha256.convert(compiled.readAsBytesSync()).toString(),
+        artifact['compiled_sha256']);
+  });
+
   test('shared 2D frame writer binds existing sources only', () {
     final stage = _visualStages.singleWhere((s) => s['task'] == 'FRAME-UNIFORMS-630');
     expect(stage['semantic_deltas'], isEmpty);
@@ -289,6 +300,7 @@ void main() {
       latticeTask,
       bakerMapTask,
       threeplyTask,
+      lazySusanTask,
       dla3dTask,
     ];
     final maintenanceTasks = [

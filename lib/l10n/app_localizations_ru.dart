@@ -66,6 +66,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Подкова';
 
   @override
+  String get catalogOptionLazySusan => 'Вращающийся диск';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Водородная синева';
 
   @override
