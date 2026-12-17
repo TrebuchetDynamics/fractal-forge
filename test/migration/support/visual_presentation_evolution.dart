@@ -1506,6 +1506,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/renderer/widgets/canvas/fractal_canvas.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SECANT-MANDELBROT-BANDS-860', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
