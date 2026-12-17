@@ -1,5 +1,5 @@
 {
-  "base_revision": "2437bbfb2d1f1ad58c6e84d2a3a1bd0a2aa709f2",
+  "base_revision": "a0c5015bc1ebf0e23777bffda295f35ac7c743ba",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -282,7 +282,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -1012,7 +1012,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -1745,7 +1745,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -2475,7 +2475,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -3124,7 +3124,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "426f5bef57d559bd084d7f12df1fb30fe8f62a9c9c960c68ff0b360e8f58a082",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d599b547f74e72f4ca49eda992d02fcfebe54dc18dfd25b0d3ed6dfc78b7f4f9"
+        "test/migration/support/visual_presentation_evolution.dart": "5eddab096a26722e41e8397009d75b1338943b5627d1e6aa40712edf8385a434"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3320,7 +3320,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "53cd6ee7eb5368144f9235f2293f0e5d28575a3443772d1abc516d84731989bb"
+        "test/migration/support/visual_presentation_evolution.dart": "1a27e7cd33db8ddc76191371091a49640cfa0f7f7e6cf287135ab25ea6bde22e"
       }
     },
     "parameters": {
@@ -3604,7 +3604,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -4334,7 +4334,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -5167,7 +5167,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "426f5bef57d559bd084d7f12df1fb30fe8f62a9c9c960c68ff0b360e8f58a082",
-        "test/migration/support/visual_presentation_evolution.dart": "d599b547f74e72f4ca49eda992d02fcfebe54dc18dfd25b0d3ed6dfc78b7f4f9"
+        "test/migration/support/visual_presentation_evolution.dart": "5eddab096a26722e41e8397009d75b1338943b5627d1e6aa40712edf8385a434"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5546,7 +5546,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
-        "test/migration/support/visual_presentation_evolution.dart": "53cd6ee7eb5368144f9235f2293f0e5d28575a3443772d1abc516d84731989bb"
+        "test/migration/support/visual_presentation_evolution.dart": "1a27e7cd33db8ddc76191371091a49640cfa0f7f7e6cf287135ab25ea6bde22e"
       }
     },
     "precision-replay": {
@@ -5743,7 +5743,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "426f5bef57d559bd084d7f12df1fb30fe8f62a9c9c960c68ff0b360e8f58a082",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d599b547f74e72f4ca49eda992d02fcfebe54dc18dfd25b0d3ed6dfc78b7f4f9"
+        "test/migration/support/visual_presentation_evolution.dart": "5eddab096a26722e41e8397009d75b1338943b5627d1e6aa40712edf8385a434"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5936,7 +5936,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "53cd6ee7eb5368144f9235f2293f0e5d28575a3443772d1abc516d84731989bb"
+        "test/migration/support/visual_presentation_evolution.dart": "1a27e7cd33db8ddc76191371091a49640cfa0f7f7e6cf287135ab25ea6bde22e"
       }
     },
     "presets": {
@@ -6220,7 +6220,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -6950,7 +6950,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -7600,7 +7600,7 @@
         "test/migration/support/provenance_transition.dart": "426f5bef57d559bd084d7f12df1fb30fe8f62a9c9c960c68ff0b360e8f58a082",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d599b547f74e72f4ca49eda992d02fcfebe54dc18dfd25b0d3ed6dfc78b7f4f9"
+        "test/migration/support/visual_presentation_evolution.dart": "5eddab096a26722e41e8397009d75b1338943b5627d1e6aa40712edf8385a434"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7797,7 +7797,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "53cd6ee7eb5368144f9235f2293f0e5d28575a3443772d1abc516d84731989bb"
+        "test/migration/support/visual_presentation_evolution.dart": "1a27e7cd33db8ddc76191371091a49640cfa0f7f7e6cf287135ab25ea6bde22e"
       }
     },
     "reference": {
@@ -8148,7 +8148,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -8600,7 +8600,7 @@
         "test/migration/support/provenance_transition.dart": "426f5bef57d559bd084d7f12df1fb30fe8f62a9c9c960c68ff0b360e8f58a082",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "d599b547f74e72f4ca49eda992d02fcfebe54dc18dfd25b0d3ed6dfc78b7f4f9",
+        "test/migration/support/visual_presentation_evolution.dart": "5eddab096a26722e41e8397009d75b1338943b5627d1e6aa40712edf8385a434",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -8949,7 +8949,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -9401,7 +9401,7 @@
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "53cd6ee7eb5368144f9235f2293f0e5d28575a3443772d1abc516d84731989bb",
+        "test/migration/support/visual_presentation_evolution.dart": "1a27e7cd33db8ddc76191371091a49640cfa0f7f7e6cf287135ab25ea6bde22e",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -9687,7 +9687,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -10417,7 +10417,7 @@
         "shaders/escape_time_family/experimental_named/rational_singularities/space_fractal_gpu.frag": "d25ff32e1df27aed0d5c32c8488e540acb4248d22a90cf5dd9fce8884a6329d4",
         "shaders/escape_time_family/experimental_named/rational_singularities/vase_gpu.frag": "4ba80eda42f78d5e899c9e89c6a935c72b7e9a802757f1839811270c1652f607",
         "shaders/escape_time_family/families/buddhabrot/anti_buddhabrot_gpu.frag": "78cb917364a8912585d8251fc9107d932b10e750c2bb09de74f1ee93920fe1a4",
-        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "5414d8c0c14862ce20b2d746c7fbe937c82ef1b0193753be316ba4cbcd649928",
+        "shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag": "78b98c88a4827598177819cfb1e9a288a42317f4c40ce6dc9d3916b0b099487b",
         "shaders/escape_time_family/families/buddhabrot/buddhabrot_gpu.frag": "c56fc057e3d508d62702d526092123433bd2afec9a01d17e01519b8d9dd44b27",
         "shaders/escape_time_family/families/buddhabrot/nebulabrot_gpu.frag": "fd2fe76e5e7b3b87ccd3299078bfab16aae654840c558a1e8d0054882bfed8bc",
         "shaders/escape_time_family/families/buffalo/buffalo2_gpu.frag": "ae21262ffdf405b662b9669dc341d3da3cdd3149db85cd34cb0dc778ba05805e",
@@ -11063,7 +11063,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "426f5bef57d559bd084d7f12df1fb30fe8f62a9c9c960c68ff0b360e8f58a082",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d599b547f74e72f4ca49eda992d02fcfebe54dc18dfd25b0d3ed6dfc78b7f4f9"
+        "test/migration/support/visual_presentation_evolution.dart": "5eddab096a26722e41e8397009d75b1338943b5627d1e6aa40712edf8385a434"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -11256,11 +11256,11 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "af613eee24529f12782ab8c172b32d4d36078ee32c92b64767f4ea93db9fdb6e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "53cd6ee7eb5368144f9235f2293f0e5d28575a3443772d1abc516d84731989bb"
+        "test/migration/support/visual_presentation_evolution.dart": "1a27e7cd33db8ddc76191371091a49640cfa0f7f7e6cf287135ab25ea6bde22e"
       }
     }
   },
-  "candidate_identity": "785ab9692877e5513e804e488501c5eb069c6ad71f830264d77422d561473eab",
+  "candidate_identity": "02ec5a188a662b1863f66649fe73ccbccbd6806e8c0b2cc04f9b7483324d7913",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {

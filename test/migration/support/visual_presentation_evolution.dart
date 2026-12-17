@@ -1424,6 +1424,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('BUDDHABROT-FULL-BUDGETS-761', [
+    'shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1608,7 +1612,7 @@ const _langtonAntPlaybackBase = 'b22c6f494e038a8f5d81c6e38902c8de1bf79350';
 // Authorize the complete module replacement independently of its stage seal.
 const _antPlaybackDeltaHash =
     'd5907c9207f2e12c076fcba7b6646d78643baa26cdae3d9456ab41cd6f886d4a';
-const _latticeBase = '2437bbfb2d1f1ad58c6e84d2a3a1bd0a2aa709f2';
+const _latticeBase = 'a0c5015bc1ebf0e23777bffda295f35ac7c743ba';
 const _removedLatticeShader =
     'shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag';
 const _latticeDeltaHash =

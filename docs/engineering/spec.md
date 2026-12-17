@@ -16,6 +16,15 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Buddhabrot Full (`buddhabrot_full`) tests the first `samples` deterministic
+seeds per GPU fragment (slot 10, 4–32). It replays only orbits whose zero-based
+escape index is at least `minIter` (slot 11, 1–80), capped by the effective
+iteration limit (1–300). The module supplies 18 and 10 respectively for absent
+preset values. These defaults are not floors. An empty window is valid: with
+four seeds, bailout 4 and cutoff 10, palette 0 shows black. Lower the cutoff
+to 1 and zoom out to see the early paths. This is a single-pass approximation,
+not a persistent histogram or a change to the CPU orbit-length fallback.
+
 Rendering follows the capability policy in `lib/features/renderer/policy/`. Do not label a synthetic fallback as CPU precision. CPU refinement is available only when a native CPU formula supports the module. The renderer uses asynchronous Flutter shader/GPU operations and tiled CPU rendering; long-running CPU work must remain off the UI thread and support cancellation where the existing renderer contract provides it.
 
 The pure Rust counterpart in [`precision.rs`](../../rust/crates/fractal-core/src/precision.rs)

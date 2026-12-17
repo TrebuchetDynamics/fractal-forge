@@ -110,6 +110,15 @@ bool isNonFractalModule(String id) =>
     const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer'}
         .contains(id);
 
+/// Renderer source for a production shader or a dedicated simulation view.
+String rendererPathFor(FractalModule module) => module.shaderAsset.isEmpty
+    ? switch (module.id) {
+        'coupled_logistic_map_lattice' =>
+          'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+        _ => 'lib/features/viewer/${module.id}_view.dart',
+      }
+    : module.shaderAsset;
+
 String identityTypeFor(String category) {
   return categoryToIdentityType[category] ?? 'named_stable_variant';
 }
@@ -147,12 +156,7 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
       continue;
     }
     final exactAnt = module.id == 'langton_ant' && module.shaderAsset.isEmpty;
-    final renderer = switch (module.id) {
-      'langton_ant' when exactAnt => 'lib/features/viewer/langton_ant_view.dart',
-      'coupled_logistic_map_lattice' when module.shaderAsset.isEmpty =>
-        'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
-      _ => module.shaderAsset,
-    };
+    final renderer = rendererPathFor(module);
     final canvas = module.shaderAsset.isEmpty;
     if (!File(renderer).existsSync()) {
       throw StateError(
