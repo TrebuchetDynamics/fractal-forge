@@ -13,8 +13,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/viewer_test_app.dart';
 
-const _id = 'celtic_power6_julia';
-
 Future<void> _checkFrame(FractalController controller, Size size) async {
   final module = controller.module;
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
@@ -70,15 +68,18 @@ Future<void> _checkFrame(FractalController controller, Size size) async {
   }
 }
 
-void main() {
+void _checkOpening({
+  required String id,
+  required String name,
+  required String historicalUrl,
+  required List<double> historicalCamera,
+}) {
   for (final size in [
     const Size.square(480),
     const Size.square(600),
     const Size(800, 480),
   ]) {
-    testWidgets('Celtic⁶ Julia fits when opened from Explore at $size', (
-      tester,
-    ) async {
+    testWidgets('$name fits when opened from Explore at $size', (tester) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = size;
@@ -103,31 +104,27 @@ void main() {
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('catalogSearchToggleButton')));
       await tester.pumpAndSettle();
-      await tester.enterText(
-        find.byKey(const Key('catalogSearchField')),
-        'Celtic⁶ Julia',
-      );
+      await tester.enterText(find.byKey(const Key('catalogSearchField')), name);
       await tester.pump(const Duration(milliseconds: 350));
       await tester.pumpAndSettle();
-      final tile = find.byKey(const Key('catalogModuleCard_core.$_id'));
+      final tile = find.byKey(Key('catalogModuleCard_core.$id'));
       await tester.ensureVisible(tile);
       await tester.pumpAndSettle();
       await tester.tap(tile);
       await tester.pumpAndSettle();
       expect(opened, isTrue);
-      expect(controller.module.id, _id);
+      expect(controller.module.id, id);
       expect(controller.params['colorScheme'], 0);
       expect(controller.params['iterations'], 200);
-      expect(controller.params['power'], 6.0);
-      final link = DeepLinkService.parseIncomingLink(
-        'https://fractal.trebuchetdynamics.com/view?t=celtic_power6_julia&z=1.320588&x=-0.523529&y=0.152941&p.colorScheme=0',
-      )!;
-      expect(link.type, _id);
+      if (id == 'celtic_power6_julia') {
+        expect(controller.params['power'], 6.0);
+      } else {
+        expect(controller.params['bailout'], 10.0);
+      }
+      final link = DeepLinkService.parseIncomingLink(historicalUrl)!;
+      expect(link.type, id);
       final saved = link.toViewState();
-      expect(
-        [saved.pan.x, saved.pan.y, saved.zoom],
-        [-0.523529, 0.152941, 1.320588],
-      );
+      expect([saved.pan.x, saved.pan.y, saved.zoom], historicalCamera);
       await tester.runAsync(() => _checkFrame(controller, size));
       expect(controller.view.zoom, lessThan(saved.zoom));
       final restored = await controller.loadState(
@@ -140,4 +137,21 @@ void main() {
       expect(controller.view.pan, saved.pan);
     });
   }
+}
+
+void main() {
+  _checkOpening(
+    id: 'celtic_power6_julia',
+    name: 'Celtic⁶ Julia',
+    historicalUrl:
+        'https://fractal.trebuchetdynamics.com/view?t=celtic_power6_julia&z=1.320588&x=-0.523529&y=0.152941&p.colorScheme=0',
+    historicalCamera: [-0.523529, 0.152941, 1.320588],
+  );
+  _checkOpening(
+    id: 'magnet2_julia',
+    name: 'Magnet II Julia',
+    historicalUrl:
+        'https://fractal.trebuchetdynamics.com/view?t=magnet2_julia&z=0.6958824&x=-0.468627&y=0.011765&p.colorScheme=0',
+    historicalCamera: [-0.468627, 0.011765, 0.6958824],
+  );
 }
