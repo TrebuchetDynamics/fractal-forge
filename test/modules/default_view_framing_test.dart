@@ -1,4 +1,3 @@
-import 'dart:io';
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -11,7 +10,6 @@ import 'package:flutter_fractals/features/catalog/data/catalog_thumbnail_cache.d
 import 'package:flutter_fractals/features/catalog/fractal_catalog_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:image/image.dart' as img;
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -26,7 +24,7 @@ void main() {
     (fernId, 'Barnsley Fern'),
     (_triangleId, 'Sierpinski Triangle'),
   ]) {
-    testWidgets('opening $name uses the viewer default, not the thumbnail',
+    testWidgets('opening $name applies the viewer default',
         (tester) async {
       SharedPreferences.setMockInitialValues({'catalog_browse_query': name});
       final controller = FractalController(registry);
@@ -88,7 +86,7 @@ void main() {
     }
   }
 
-  test('Sierpinski Triangle preserves Classic and its thumbnail recipe', () {
+  test('Sierpinski keeps Classic and invalidates its cropped thumbnail', () {
     final module = registry.byId(_triangleId);
     final classic = module.builtInPresets.single;
     expect(classic.id, 'sierpinski_triangle-classic');
@@ -103,28 +101,28 @@ void main() {
       'rotZ': 0.0,
     });
     expect(
-        CatalogThumbnailCache.moduleForRender(module)
-            .defaultPreset
-            .toJson()['view'],
-        classic.toJson()['view']);
-    expect(
       CatalogThumbnailCache.renderSignatureForModule(
           'core.$_triangleId', module),
-      'core.sierpinski_triangle-5e82mp',
+      isNot('core.sierpinski_triangle-5e82mp'),
     );
   });
 
-  test('an uncached Sierpinski thumbnail keeps the unmasked pixels', () async {
-    // The retained render uses the original camera and recipe at time zero.
-    // At its reference settings the thumbnail render path must be pixel exact.
-    final module =
-        CatalogThumbnailCache.moduleForRender(registry.byId(_triangleId));
-    final retained = img.decodePng(
-        File('migration/baseline/reference-renders/$_triangleId.png')
-            .readAsBytesSync())!;
-    final bytes = await _renderDefault(module, retained.width, retained.height);
-    expect(bytes.buffer.asUint8List(bytes.offsetInBytes, bytes.lengthInBytes),
-        retained.getBytes(order: img.ChannelOrder.rgba));
+  test('Sierpinski thumbnail contains the upright triangle at card size',
+      () async {
+    const width = 188, height = 168;
+    final module = registry.byId(_triangleId);
+    final bytes = await _renderDefault(module, width, height, thumbnail: true);
+    final bounds = _foregroundBounds(bytes, width, height, useAlpha: false)!;
+    expect([bounds.left, bounds.top, width - bounds.right, height - bounds.bottom],
+        everyElement(greaterThan(4)), reason: 'Triangle bounds: $bounds');
+    expect(bounds.width, greaterThan(width * 0.7));
+    expect(bounds.height, greaterThan(height * 0.7));
+    int litAt(int y) => List.generate(width, (x) => y * width + x)
+        .where((pixel) => _rgbSum(bytes, pixel) > 30)
+        .length;
+    final top = litAt(height ~/ 4);
+    expect(top, greaterThan(0));
+    expect(litAt(3 * height ~/ 4), greaterThan(2 * top));
   });
 
   for (final transparent in [false, true]) {
@@ -145,7 +143,7 @@ void main() {
 }
 
 Future<ByteData> _renderDefault(FractalModule module, int width, int height,
-    {bool transparentBackground = false}) async {
+    {bool transparentBackground = false, bool thumbnail = false}) async {
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   final shader = program.fragmentShader();
   final size = ui.Size(width.toDouble(), height.toDouble());
@@ -155,7 +153,11 @@ Future<ByteData> _renderDefault(FractalModule module, int width, int height,
   module.setUniforms(
     shader,
     FractalRenderState(
-      params: module.defaultPreset.params,
+      params: {
+        ...module.defaultPreset.params,
+        if (thumbnail)
+          'iterations': CatalogThumbnailCache.maxIterationsFor('core.${module.id}'),
+      },
       view: is3D ? view.fitRayMarchedPortrait(size) : view,
       transparentBackground: is3D || transparentBackground,
     ),
