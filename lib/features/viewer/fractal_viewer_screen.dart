@@ -127,6 +127,8 @@ String _reportTagLabel(AppLocalizations l10n, String tag) {
       return l10n.reportTagLowPerformance;
     case 'Weak deep zoom':
       return l10n.reportTagWeakDeepZoom;
+    case 'NEEDS DEEP ZOOM IMPLEMENTATION':
+      return l10n.reportTagNeedsDeepZoomImplementation;
     case 'Low detail':
       return l10n.reportTagLowDetail;
     case 'No image':
@@ -4384,8 +4386,6 @@ class _SheetChoicePill extends StatelessWidget {
               Flexible(
                 child: Text(
                   label,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
                   style: AppTypography.labelMedium.copyWith(
                     color: selected
                         ? AppColors.textPrimary

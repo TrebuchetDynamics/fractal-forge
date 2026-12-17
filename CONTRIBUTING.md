@@ -238,6 +238,39 @@ class FractalPreset {
 
 Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) for scope and acceptance criteria. Orbi manages the task branch and pull request for each issue. See [queues and history](docs/README.md#queues-and-history).
 
+### Turn a Linux fractal report into an Orbi issue
+
+In a Linux checkout, **Report fractal → Save report** writes a local JSON file
+under `issues/`. Saving sends nothing. An explicit `FRACTAL_FORGE_ISSUES_DIR`
+overrides that folder. Installed copies outside a checkout use app storage.
+
+From the repo root, run `./scripts/report-to-orbi.py` to draft the newest
+report, or pass a specific file such as `issues/example.json`. This sends the
+selected report, including notes and view data, to your configured Pi Bolt
+provider. Review the private Markdown draft in `issues/.orbi/` and remove
+anything you don't want to publish. Keep the report marker in the draft.
+
+To automate drafting in the main Linux checkout, run
+`./scripts/report-hooks.sh install`. With the default Git hooks directory,
+this enables background drafts on `git push` and when `git pull` prepares
+`ORIG_HEAD` before a merge or rebase. Git has no native pre-pull hook, so a
+pull that stops before this step won't trigger drafting.
+
+The hooks send new, ignored `issues/*.json` reports, including notes, to Pi
+Bolt. They skip filenames present at installation and preserve existing
+drafts. Check `issues/.orbi/hooks.log` for results. Failures leave Git free
+to proceed and the next push or pull retries missing drafts. The installer
+copies the scripts into `.git/` so incoming changes cannot replace them.
+Rerun it to update them or use `./scripts/report-hooks.sh remove` to disable
+automation. The hooks never publish issues.
+
+Run `./scripts/report-to-orbi.py --create issues/example.json` with the same
+JSON filename to publish the reviewed draft through the authenticated GitHub
+CLI. The public issue gets the `ai-ready` label for Orbi. The script checks
+for an existing issue before creating one. If a submission is interrupted,
+retry the same command to look up the result. Check GitHub before clearing
+an unconfirmed receipt. Reports, drafts and receipts stay out of Git.
+
 ### Branch Naming
 
 - `feature/description` — New features

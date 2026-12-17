@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/services/export/export_coordinator.dart';
@@ -355,7 +356,7 @@ void main() {
       final original = controller.view;
       final preview = find.byKey(const Key('fractalReportPreview'));
       final copy = find.widgetWithText(FilledButton, 'Copy');
-      final tag = find.text('Weak deep zoom');
+      final tag = find.text('NEEDS DEEP ZOOM IMPLEMENTATION');
       Future<void> openAndTag() async {
         await tester.tap(shortcut);
         await tester.pumpAndSettle();
@@ -379,7 +380,7 @@ void main() {
       expect(text, contains('"zoom": ${original.zoom}'));
       expect(text, contains('"x": ${original.centerAsDouble.x}'));
       expect(text, contains('Synthetic browser notes'));
-      expect(text, contains('Weak deep zoom'));
+      expect(text, contains('NEEDS DEEP ZOOM IMPLEMENTATION'));
       expect(writes, isEmpty);
       final send = tester.widget<FilledButton>(copy).onPressed!;
       send();
@@ -494,6 +495,8 @@ void main() {
 
   testWidgets('Linux keeps its report action with debug mode off',
       (tester) async {
+    await tester.binding.setSurfaceSize(const Size(360, 800));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
     final settings = await RendererSettingsService.create();
@@ -510,6 +513,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(FilledButton, 'Save report'), findsOneWidget);
     expect(find.byKey(const Key('fractalReportPreview')), findsNothing);
+    final symptom = find.text('NEEDS DEEP ZOOM IMPLEMENTATION');
+    expect(symptom, findsOneWidget);
+    expect(find.text('Weak deep zoom'), findsOneWidget);
+    await tester.ensureVisible(symptom);
+    await tester.tap(symptom);
+    await tester.pumpAndSettle();
+    expect(tester.renderObject<RenderParagraph>(symptom).didExceedMaxLines,
+        isFalse);
+    expect(
+      tester
+          .widget<FilledButton>(find.widgetWithText(FilledButton, 'Save report'))
+          .onPressed,
+      isNotNull,
+    );
     Navigator.of(tester.element(find.byType(TextField))).pop();
     await tester.pumpAndSettle();
     debugDefaultTargetPlatformOverride = null;

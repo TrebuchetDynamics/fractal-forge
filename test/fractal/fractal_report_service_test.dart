@@ -7,6 +7,28 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';
 
 void main() {
+  test('Linux resolves this checkout from the bundle or launch directory', () {
+    final temp = Directory.systemTemp.createTempSync('forge_checkout_');
+    addTearDown(() => temp.deleteSync(recursive: true));
+    final root = Directory('${temp.path}/Forge checkout')..createSync();
+    final binary = File(
+      '${root.path}/build/linux/x64/release/bundle/flutter_fractals',
+    );
+    final installed = File('${temp.path}/installed/flutter_fractals');
+    final resolve = FractalReportService.linuxIssuesDirectory;
+    File('${root.path}/.git').writeAsStringSync('gitdir: ../linked-worktree');
+    File(
+      '${root.path}/pubspec.yaml',
+    ).writeAsStringSync('name: flutter_fractals');
+    expect(resolve(binary, root), isNull);
+    File(
+      '${root.path}/scripts/linux-fractal-forge.sh',
+    ).createSync(recursive: true);
+    expect(resolve(binary, temp)?.path, '${root.path}/issues');
+    expect(resolve(installed, root)?.path, '${root.path}/issues');
+    expect(resolve(installed, temp), isNull);
+  });
+
   test('exposes required study tags and portable default directory name', () {
     expect(FractalReportService.defaultIssuesSubdirectory, 'fractal-reports');
     expect(
@@ -14,6 +36,7 @@ void main() {
       containsAll(const [
         'Low performance',
         'Weak deep zoom',
+        'NEEDS DEEP ZOOM IMPLEMENTATION',
         'Low detail',
         'No image',
         'Bad initial view',
@@ -77,7 +100,11 @@ void main() {
     final file = await FractalReportService(issuesDirectory: dir.path).save(
       moduleId: 'mandelbrot',
       moduleName: 'Mandelbrot',
-      tags: const ['No image', 'Low performance'],
+      tags: const [
+        'No image',
+        'Low performance',
+        'NEEDS DEEP ZOOM IMPLEMENTATION',
+      ],
       params: const {'iterations': 200, 'colorScheme': 3},
       view: FractalViewState(
         pan: Vector2(-0.75, 0.1),
@@ -94,6 +121,7 @@ void main() {
     final json = jsonDecode(file.readAsStringSync()) as Map<String, Object?>;
     expect(json['moduleId'], 'mandelbrot');
     expect(json['tags'], contains('No image'));
+    expect(json['tags'], contains('NEEDS DEEP ZOOM IMPLEMENTATION'));
     expect(json['shareUrl'], contains('fractal.trebuchetdynamics.com'));
     expect((json['view']! as Map)['zoom'], 42);
   });

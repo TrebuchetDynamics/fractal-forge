@@ -12,6 +12,7 @@ class FractalReportService {
   static const defaultTags = [
     'Low performance',
     'Weak deep zoom',
+    'NEEDS DEEP ZOOM IMPLEMENTATION',
     'Low detail',
     'No image',
     'Bad initial view',
@@ -106,6 +107,14 @@ class FractalReportService {
       return Directory(envDirectory);
     }
 
+    if (!kIsWeb && Platform.isLinux) {
+      final local = linuxIssuesDirectory(
+        File(Platform.resolvedExecutable),
+        Directory.current,
+      );
+      if (local != null) return local;
+    }
+
     try {
       final supportDir = await getApplicationSupportDirectory();
       return Directory('${supportDir.path}/$defaultIssuesSubdirectory');
@@ -113,6 +122,25 @@ class FractalReportService {
       return Directory(
           '${Directory.systemTemp.path}/$defaultIssuesSubdirectory');
     }
+  }
+
+  /// A Linux bundle can be started directly, outside its checkout.
+  @visibleForTesting
+  static Directory? linuxIssuesDirectory(File executable, Directory cwd) {
+    bool isForge(Directory root) =>
+        File('${root.path}/scripts/linux-fractal-forge.sh').existsSync() &&
+        File('${root.path}/pubspec.yaml').existsSync() &&
+        FileSystemEntity.typeSync('${root.path}/.git') !=
+            FileSystemEntityType.notFound;
+
+    for (
+      var dir = executable.parent;
+      dir.path != dir.parent.path;
+      dir = dir.parent
+    ) {
+      if (isForge(dir)) return Directory('${dir.path}/issues');
+    }
+    return isForge(cwd) ? Directory('${cwd.path}/issues') : null;
   }
 
   static String _stamp(DateTime value) => value
