@@ -569,7 +569,7 @@ void main() {
     (
       'IFS set framing binds only its sources and exact default views',
       ifsSetFramingTask,
-      'CUBIC-JULIA-767',
+      'RENDER-AUDIT-NEAR-BLACK-776',
       ifsSetFramingPaths,
     ),
   ]) {
