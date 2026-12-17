@@ -1,4 +1,11 @@
 {
+  "Lyapunov words use the same mathematical rate symbols in every locale": {
+    "option/sequence/0/AB": "AB",
+    "option/sequence/1/AAB": "AAB",
+    "option/sequence/2/ABB": "ABB",
+    "option/sequence/3/ABC": "ABC",
+    "option/sequence/4/ABAC": "ABAC"
+  },
   "Mathematical expressions and named rules with literal exponents or masks": {
     "buffalo_power4": "Buffalo ⁴",
     "buffalo_power4_julia": "Buffalo⁴ Julia",

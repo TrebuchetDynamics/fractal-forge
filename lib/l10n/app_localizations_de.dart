@@ -70,6 +70,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogOptionLazySusan => 'Drehteller';
 
   @override
+  String get catalogParamRateSequence => 'Ratenfolge';
+
+  @override
+  String get catalogParamRateC => 'Rate C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Diese Ljapunow-Folge ist auf der CPU nicht verfügbar. Wechsle zur GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Der Drehteller benötigt die GPU. Wechsle zur GPU oder wähle eine andere Variation.';
 
@@ -1769,11 +1779,37 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroidenfraktal';
 
   @override
+  String get moduleDla3d => 'Diffusionsbegrenzte Aggregation in 3D';
+
+  @override
+  String get dlaSites => 'Gitterplätze';
+
+  @override
+  String get dlaBudget => 'Schrittlimit';
+
+  @override
+  String get dlaTruncated => 'Schrittlimit erreicht';
+
+  @override
+  String get mathDla3d =>
+      'Zufällig wandernde Teilchen haften an benachbarten Würfelflächen im begrenzten Gitter.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Kubische Quaternionen-Julia-Menge';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Die Auflösung ist begrenzt. Details unterhalb einer Strahlschrittweite können fehlen.';
+
+  @override
+  String get moduleMengerSection => 'Schnitt durch den 4D-Menger-Schwamm';
+
+  @override
+  String get paramMengerSlice => 'Schnitt k';
+
+  @override
+  String get mathMengerSection =>
+      'Pro Stufe darf höchstens eine Ternärziffer 1 sein. Die Ecken bleiben erhalten. Bei leerer Ansicht die Kamera zurücksetzen.';
 
   @override
   String get moduleBakerMap => 'Bäckerabbildung (Einheitsquadrat)';
@@ -6782,7 +6818,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 Fraktale';
+  String get homeFractalCountBadge => '1113 Fraktale';
 
   @override
   String get catalogAllFractals => 'Alle Fraktale';
@@ -7194,7 +7230,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      '1109 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
+      '1113 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
 
   @override
   String get settingsSourceCode => 'Quellcode';
@@ -8301,6 +8337,15 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vorCapped => 'Suche wegen erreichtem Rechenlimit beendet';
+
+  @override
+  String get mathProjectionCamera => 'Drehbare 3D-Bahn';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz-Attraktor (3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler-Attraktor (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Hénon-Rekurrenz';
