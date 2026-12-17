@@ -83,7 +83,7 @@ class FractalCanvas extends CustomPainter {
           ..color = Color.fromRGBO(255, 255, 255, glowIntensity.clamp(0.0, 1.0))
           ..imageFilter = ui.ImageFilter.blur(sigmaX: sigma, sigmaY: sigma),
       );
-      _paintFractal(canvas, size, basePaint);
+      _paintFractal(canvas, size, basePaint, blurPass: true);
       canvas.restore();
     }
   }
@@ -91,7 +91,12 @@ class FractalCanvas extends CustomPainter {
   /// Paints the fractal with [paint] across the canvas, applying the
   /// kaleidoscope wedge tiling when enabled. Shared by the base pass and the
   /// glow pass so the glow matches the on-screen geometry exactly.
-  void _paintFractal(Canvas canvas, Size size, Paint paint) {
+  void _paintFractal(
+    Canvas canvas,
+    Size size,
+    Paint paint, {
+    bool blurPass = false,
+  }) {
     if (!kaleidoscopeEnabled) {
       canvas.drawRect(Offset.zero & size, paint);
       return;
@@ -115,11 +120,12 @@ class FractalCanvas extends CustomPainter {
       return center + Offset(math.cos(angle), math.sin(angle)) * diagRadius;
     });
     final wedgePath = Path();
-    final fillRect = Rect.fromCenter(
-      center: center,
-      width: diagRadius * 4,
-      height: diagRadius * 4,
-    );
+    // The viewport fits inside a centered square with side equal to its
+    // diagonal at every rotation and reflection. Pad each edge by one logical
+    // pixel and retain the original overscan where glow samples outside it.
+    // Tighter per-sector bounds can shift sampling on Impeller GLES.
+    final side = blurPass ? diagRadius * 4 : diagRadius / 2 + 2;
+    final fillRect = Rect.fromCenter(center: center, width: side, height: side);
 
     for (int i = 0; i < sectors; i++) {
       canvas.save();
@@ -148,7 +154,6 @@ class FractalCanvas extends CustomPainter {
       canvas.scale(scale.dx, scale.dy);
       canvas.translate(-center.dx, -center.dy);
 
-      // Rect large enough to fill the clip region regardless of canvas rotation.
       canvas.drawRect(fillRect, paint);
       canvas.restore();
     }

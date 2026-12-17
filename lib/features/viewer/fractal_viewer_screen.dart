@@ -64,6 +64,7 @@ import 'package:flutter_fractals/core/services/storage/renderer_settings_service
 import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/fractal_canvas.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/dla_3d_view.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';

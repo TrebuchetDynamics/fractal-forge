@@ -16,6 +16,30 @@ import 'package:vector_math/vector_math_64.dart';
 /// 4. Done! No new Dart file needed.
 
 final List<Raymarched3DConfig> raymarched3DCatalog = [
+  // Third-party: menger-sponge, see THIRD_PARTY_NOTICES.md
+  Raymarched3DConfig(
+    id: 'menger_4d_slice',
+    name: '4D Menger Sponge Section',
+    displayName: (l10n) => l10n.moduleMengerSection,
+    shaderAsset: 'shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag',
+    category: 'IFS and geometric constructions',
+    exposePower: false,
+    minIterations: 1,
+    defaultIterations: 2,
+    maxIterations: 4,
+    extraParams: [
+      FractalParameter(
+        id: 'sliceIndex',
+        label: (l10n) => l10n.paramMengerSlice,
+        type: FractalParamType.integer,
+        min: 0,
+        max: 80,
+        step: 1,
+        defaultValue: 0,
+      ),
+    ],
+  ),
+
   // ── KIFS (Kaleidoscopic IFS) Family ──────────────────────────
 
   Raymarched3DConfig(

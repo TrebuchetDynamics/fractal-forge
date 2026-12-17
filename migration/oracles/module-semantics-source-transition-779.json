@@ -1,0 +1,22 @@
+{
+  "lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart": {
+    "after": "d26d9596b25eeb1d8a971d2323cb1e25d567958fc7e8ac0d6ae1ed39f10bc210",
+    "before": "bfa35c40e4bf21b5102c474b5613bb0da3644e7741873f9cd7032b7ec6adca28"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart": {
+    "after": "e2c88816bc024b5ebe76af55112e166e2f24722f49fc95d5efe3071bf8135db9",
+    "before": "a6a8835b8ff7752cfe548130ddf0319806dbf55d0d36f5d367639bb67bae1aca"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart": {
+    "after": "25ca1f072100c473326ef27ec93d0fb3571d1714822069c499b76f2134ac12bd",
+    "before": "f5ec4af15ca21b984fa9a134a61aa2f21f6afc5669b52033d5b0b7f657ebdfe3"
+  },
+  "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": {
+    "after": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
+    "before": "82341cb9e6fda0aa46278303480262ee7e9d7cd142a1168c5191527cd191315c"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "f18e72f532938155405827ec123da78387eb0ae0223d943176bfb4270fdded09",
+    "before": "fcd0475109a071852aa2ee8c857e208b89f570d90d735876519e95ff2827e323"
+  }
+}

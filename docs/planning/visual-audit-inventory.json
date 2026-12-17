@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1129,
+    "explore_core": 1131,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -179,6 +179,7 @@
       "core.dielectric_breakdown",
       "core.dirichlet_eta",
       "core.dla",
+      "core.dla_3d",
       "core.domain_coloring",
       "core.domain_warp_nebula",
       "core.double_dimer",
@@ -816,6 +817,7 @@
       "core.mcmullen_map",
       "core.mcworter_pentigree",
       "core.menger_3d_slice",
+      "core.menger_4d_slice",
       "core.menger_sponge_2d",
       "core.meromorphic_sine_julia",
       "core.milnor_brieskorn",
@@ -1219,6 +1221,20 @@
       "references": [
         "lib/core/modules/fractals/double_dimer_model.dart",
         "lib/features/renderer/widgets/renderer/double_dimer_view.dart"
+      ]
+    },
+    {
+      "id": "core.dla_3d",
+      "source_id": "dla_3d",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "dla_3d",
+      "shader": "",
+      "runtime_preview": "Seeded lattice cluster projected on Canvas with depth ordering.",
+      "references": [
+        "lib/core/modules/fractals/dla_3d_model.dart",
+        "lib/features/renderer/widgets/renderer/dla_3d_view.dart"
       ]
     },
     {
@@ -17142,6 +17158,22 @@
         "lib/features/catalog/data/catalog_repository.dart",
         "lib/core/modules/module_registry.dart",
         "shaders/escape_time_family/mandelbrot_variants/exterior_coloring/mandelbrot_orbit_trap_gpu.frag"
+      ]
+    },
+    {
+      "id": "core.menger_4d_slice",
+      "source_id": "menger_4d_slice",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "menger_4d_slice",
+      "shader": "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag",
+      "runtime_preview": "Nine depth-two masks and saved PNG replay verified in test/modules/menger_4d_slice_test.dart (Flutter tester).",
+      "cpu_formula": "not audited",
+      "references": [
+        "lib/core/modules/builders/raymarched_3d/catalog_impl.dart",
+        "lib/core/modules/module_registry.dart",
+        "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag"
       ]
     },
     {

@@ -1774,11 +1774,37 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'كسيرية المنحنى النجمي';
 
   @override
+  String get moduleDla3d => 'تراكم ثلاثي الأبعاد محدود بالانتشار';
+
+  @override
+  String get dlaSites => 'المواقع';
+
+  @override
+  String get dlaBudget => 'حد الخطوات';
+
+  @override
+  String get dlaTruncated => 'بلوغ حد الخطوات';
+
+  @override
+  String get mathDla3d =>
+      'تلتصق الجسيمات السائرة عشوائيًا عند وجه مجاور على شبكة محدودة.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'جوليا تكعيبية بالرباعيات';
 
   @override
   String get mathCubicQuaternionLimits =>
       'أخذ عينات بدقة محدودة. قد تختفي التفاصيل الأرفع من خطوة الشعاع.';
+
+  @override
+  String get moduleMengerSection => 'مقطع إسفنجة منغر رباعية الأبعاد';
+
+  @override
+  String get paramMengerSlice => 'المقطع k';
+
+  @override
+  String get mathMengerSection =>
+      'في كل مستوى يمكن أن يكون رقم ثلاثي واحد فقط في الوسط على الأكثر. تبقى الزوايا دائمًا. أعد ضبط المشهد إذا بدا فارغًا.';
 
   @override
   String get moduleBakerMap => 'تحويل الخبّاز (مربع الوحدة)';
@@ -6759,7 +6785,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 كسيريات';
+  String get homeFractalCountBadge => '1113 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7183,7 +7209,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1111 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1113 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';

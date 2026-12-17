@@ -1774,11 +1774,37 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroid';
 
   @override
+  String get moduleDla3d => 'Agregasi Terbatas Difusi 3D';
+
+  @override
+  String get dlaSites => 'Situs';
+
+  @override
+  String get dlaBudget => 'Batas langkah';
+
+  @override
+  String get dlaTruncated => 'Batas langkah tercapai';
+
+  @override
+  String get mathDla3d =>
+      'Partikel yang bergerak acak menempel pada sisi tetangga dalam kisi terbatas.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Julia Kuaternion Kubik';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Resolusi terbatas. Detail yang lebih tipis dari satu langkah sinar dapat terlewat.';
+
+  @override
+  String get moduleMengerSection => 'Irisan Spons Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Irisan k';
+
+  @override
+  String get mathMengerSection =>
+      'Di setiap tingkat, paling banyak satu digit basis tiga boleh bernilai 1. Sudut selalu tersisa. Atur ulang tampilan jika kosong.';
 
   @override
   String get moduleBakerMap => 'Pemetaan pembuat roti (persegi satuan)';
@@ -6741,7 +6767,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 fraktal';
+  String get homeFractalCountBadge => '1113 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7149,7 +7175,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1111 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1113 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';

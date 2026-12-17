@@ -67,9 +67,55 @@ const _addedAfterCapture = {
   'rossler_3d',
   'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'baker_map',
+  'dla_3d',
+  'menger_4d_slice',
   'quaternion_julia_cubic_3d',
   'feedback_loop',
   'threeply',
+};
+
+// New default zoom, then the captured id-derived pan x, pan y and zoom.
+const _ifsFraming = {
+  'dragon_curve': (
+    0.9,
+    (-0.6705882352941177, 0.1843137254901961, 1.2288235294117649),
+  ),
+  'hilbert_curve': (
+    0.75,
+    (-0.6333333333333334, 0.17490196078431375, 1.2005882352941177),
+  ),
+  'peano_curve': (
+    0.75,
+    (-0.6000000000000001, -0.17176470588235296, 0.9464705882352942),
+  ),
+  'rauzy_fractal': (
+    0.9,
+    (-0.42352941176470593, -0.18274509803921568, 0.6711764705882353),
+  ),
+  'cantor_dust': (
+    0.75,
+    (-0.511764705882353, 0.04156862745098038, 0.6676470588235295),
+  ),
+  'vicsek_fractal': (
+    0.75,
+    (-0.6431372549019608, 0.1011764705882353, 1.1864705882352942),
+  ),
+  'greek_cross_fractal': (
+    0.75,
+    (-0.7725490196078432, 0.011764705882352944, 0.713529411764706),
+  ),
+  'hexaflake': (
+    0.8,
+    (-0.45882352941176474, 0.11843137254901959, 0.9994117647058824),
+  ),
+  'pentaflake': (
+    0.8,
+    (-0.5647058823529412, -0.1011764705882353, 1.3205882352941178),
+  ),
+  'sierpinski_tetrahedron': (
+    0.8,
+    (-0.7745098039215687, -0.19058823529411764, 1.1476470588235295),
+  ),
 };
 
 void main() {
@@ -134,6 +180,36 @@ void main() {
           ..['panX'] = -0.7941176470588236
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
+      }
+      // #779 pins the new views in two_d_default_view_framing_test.
+      // Reconstruct only the three changed fields from the retained Classic,
+      // which is itself checked by the historical hash below.
+      if (const {
+        'magnet2_julia',
+        'f0513_sec_z_c',
+        'celtic_power5_julia',
+        'transcendental_sin',
+        'astroid',
+      }.contains(module.id)) {
+        final classic = module.builtInPresets.first.view;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        view
+          ..['panX'] = classic.pan.x
+          ..['panY'] = classic.pan.y
+          ..['zoom'] = classic.zoom;
+      }
+      final ifsView = _ifsFraming[module.id];
+      if (ifsView != null) {
+        // #777 and #778 centre these views. Classic keeps the captured
+        // view, so only these three fields leave the captured identity.
+        final (zoom, captured) = ifsView;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, zoom),
+            reason: '${module.id} default framing');
+        view
+          ..['panX'] = captured.$1
+          ..['panY'] = captured.$2
+          ..['zoom'] = captured.$3;
       }
       // #770 appends two controls; retain the captured three and their order.
       final lyapunov = module.id == 'lyapunov';

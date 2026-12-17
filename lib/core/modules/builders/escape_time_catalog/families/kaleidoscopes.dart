@@ -1054,6 +1054,16 @@ final List<EscapeTimeConfig> _kaleidoscopesCatalog = [
     name: 'Transcendental Sin',
     shaderAsset:
         'shaders/trigonometric_and_transcendental/elementary_trig/transcendental_sin_gpu.frag',
+    // Frame the figure. Classic keeps the view that this entry had before.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.3,
+    classicPreset: buildEscapeTimeModule(EscapeTimeConfig(
+      id: 'transcendental_sin',
+      name: 'Transcendental Sin',
+      shaderAsset:
+          'shaders/trigonometric_and_transcendental/elementary_trig/transcendental_sin_gpu.frag',
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'traub_ostrowski',
