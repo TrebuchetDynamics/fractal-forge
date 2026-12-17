@@ -1,14 +1,15 @@
+// Third-party: iq-cosine-palette, hash-without-sine, see THIRD_PARTY_NOTICES.md.
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
 
-// Buddhabrot (Full) — progressive single-pass approximation.
-// For each pixel, launch multiple test orbits from pseudo-random starting points
-// in the Mandelbrot c-plane. Track which orbits ESCAPE and count how many orbit
-// points pass through this pixel's location, approximating histogram density.
-// Extra params:
-//   uSamples (float 10): number of test orbits per pixel (default 8, range 4..32)
-//   uMinIter (float 11): minimum iterations for orbit to count (default 20)
+// Buddhabrot (Full) — single-pass density approximation.
+// Each pixel tests the same prefix of deterministic Mandelbrot seeds.
+// Only escaping paths in the selected window contribute; it can be empty.
+// The module supplies defaults for missing parameters, not lower bounds:
+//   uSamples (float 10): test orbits per pixel (default 18, range 4..32)
+//   uMinIter (float 11): first eligible zero-based escape index (default 10,
+//                        range 1..80, capped by the iteration limit)
 // Supports normal-map shading (colorScheme 50-63).
 
 uniform float uTime;          // 0
@@ -82,9 +83,7 @@ vec2 buddhabrotSeed(float index) {
 const int MAX_ITERS = 300;
 const int MAX_SAMPLES = 32;
 
-// Run a single Mandelbrot orbit from starting c, return escape iteration
-// (-1 if bounded). Store orbit points in a fixed-size array approximation:
-// we replay the orbit and count hits near our target pixel.
+// Replay eligible orbits to count nearby hits without storing orbit points.
 float buddhabrotDensity(vec2 pixel, vec2 c, int maxIter, int minIter, float bailoutSq, float pixelRadius) {
   // First pass: determine if orbit escapes
   vec2 z = vec2(0.0);
@@ -127,8 +126,8 @@ void main() {
   vec2 pixel = uv / max(0.000001, uZoom) + uCenter;
 
   int maxIter = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int numSamples = int(clamp(max(uSamples, 18.0), 4.0, float(MAX_SAMPLES)));
-  int minIter = int(clamp(max(uMinIter, 10.0), 1.0, float(maxIter)));
+  int numSamples = int(clamp(uSamples, 4.0, float(MAX_SAMPLES)));
+  int minIter = int(clamp(uMinIter, 1.0, min(80.0, float(maxIter))));
   float bailoutSq = uBailout * uBailout;
   int schemeInt = int(uColorScheme);
 

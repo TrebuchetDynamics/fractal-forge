@@ -613,6 +613,25 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## Buddhabrot Full GPU budgets
+
+```sh
+flutter test --no-pub test/modules/buddhabrot_full_visual_contract_test.dart opensource/scripts/catalog_matrix_test.dart test/preset/preset_store_test.dart
+```
+
+Compare the 64×64 frame at center (0, 0), zoom 1, 158 iterations, bailout 4,
+palette 0 and time 0 with the original (18, 10) raw RGBA on the pinned Flutter
+tester. Keep the detail thresholds and require changed RGB pixels for (4, 10),
+(32, 10), (18, 1) and (18, 80). The [matrix measurements](../../opensource/docs/catalog-opportunities.md#buddhabrot-control-response)
+record the **pre-fix** floors, not the expected response today.
+
+Check the iteration cap separately: cutoffs at and above the limit look alike.
+At zoom 0.18 use density-driven alpha, independent of palette color, to check
+that four seeds give no hits at cutoff 10 and admit early paths at 1. Replay
+serialized presets through the offscreen renderer and compare with direct
+uniforms: omitted controls must match (18, 10), explicit lows (4, 1).
+These are compiled shader readbacks, not hardware or performance qualification.
+
 ## Visual presentation evolution: immutable originals, explicit candidates
 
 Issue #9 adds test evidence only. The [staged Rust boundary](spec.md#planned-rust-engine-boundary) remains accepted and unchanged: there is no owner switch or completed Rust migration here. The [PNG/export contract](../../PRD.md#54-export-images) still requires matching the frozen selected state, including transparency. No renderer, formula, palette, default, production state, fixture PNG/JSON or historical sidecar is changed by this infrastructure.
