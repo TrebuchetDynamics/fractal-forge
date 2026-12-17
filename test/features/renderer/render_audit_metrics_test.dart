@@ -21,6 +21,37 @@ void main() {
       expect(metrics.toJson(), containsPair('verdict', 'all-black'));
     });
 
+    test('flags a near-black render with one coloured pixel', () {
+      // 96x96 with one coloured pixel: 9,215 of 9,216 pixels are black.
+      final image = img.Image(width: 96, height: 96);
+      img.fill(image, color: img.ColorRgb8(0, 0, 0));
+      image.setPixelRgb(3, 3, 255, 64, 200);
+
+      final metrics = RenderAuditMetrics.fromImage(
+        image,
+        pngBytes: 1000,
+        expectedSize: 96,
+      );
+
+      expect(metrics.blackPixelRatio, 9215 / 9216);
+      expect(metrics.verdict, 'all-black');
+      expect(metrics.warnings.join('\n'), contains('black pixel ratio'));
+    });
+
+    test('flags three colours at exactly 99.9% black', () {
+      final image = img.Image(width: 50, height: 40);
+      img.fill(image, color: img.ColorRgb8(0, 0, 0));
+      image.setPixelRgb(0, 0, 255, 0, 0);
+      image.setPixelRgb(1, 0, 0, 255, 0);
+
+      final metrics = RenderAuditMetrics.fromImage(image);
+
+      expect(metrics.uniqueRgbColors, 3);
+      expect(metrics.blackPixelRatio, 0.999);
+      expect(metrics.verdict, 'all-black');
+      expect(metrics.warnings.join('\n'), contains('black pixel ratio'));
+    });
+
     test('passes a varied opaque render', () {
       final image = img.Image(width: 32, height: 32);
       for (var y = 0; y < image.height; y++) {

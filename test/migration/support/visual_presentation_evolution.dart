@@ -55,6 +55,8 @@ const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
 const _referenceOrbitWorker = 'lib/core/services/rendering/deep_reference_orbit.dart';
 const latticeTask = 'COUPLED-LOGISTIC-LATTICE-762';
+const lyapunovTask = 'LYAPUNOV-SEQUENCES-770';
+const _lyapunovShader = 'shaders/lyapunov_and_stability/lyapunov_gpu.frag';
 const lazySusanTask = 'LAZY-SUSAN-FLAME-765';
 const _flameShader = 'shaders/escape_time_family/geometry_and_ifs/fractal_flame_gpu.frag';
 const langtonAntTask = 'LANGTON-ANT-96';
@@ -1459,6 +1461,47 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('RENDER-AUDIT-NEAR-BLACK-776', [
+    'lib/features/renderer/diagnostics/render_audit_metrics.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('IFS-CURVE-FIGURES-778', [
+    'shaders/ifs_and_geometric/dragon_curve_gpu.frag',
+    'shaders/ifs_and_geometric/hilbert_curve_gpu.frag',
+    'shaders/ifs_and_geometric/peano_curve_gpu.frag',
+    'shaders/ifs_and_geometric/rauzy_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('IFS-SET-FIGURES-777', [
+    'shaders/ifs_and_geometric/cantor_dust_gpu.frag',
+    'shaders/ifs_and_geometric/greek_cross_gpu.frag',
+    'shaders/ifs_and_geometric/hexaflake_gpu.frag',
+    'shaders/ifs_and_geometric/pentaflake_gpu.frag',
+    'shaders/ifs_and_geometric/sierpinski_tetrahedron_gpu.frag',
+    'shaders/ifs_and_geometric/vicsek_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('DIM-3D-DEFAULTS-780', [
+    'shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag',
+    'shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-779', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('CELTIC-POWER7-FRAME-785', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('CELTIC-POWER5-FRAME-784', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('HEART-JULIA-FRAME-786', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1529,6 +1572,40 @@ const catalogDefaultFramingPaths = [
 // Only Barnsley Fern default view fields; no named presets.
 const _catalogDefaultFramingDeltaHash =
     'd81106d4c07e023572be93a5e34586edd47ce7e88cc7ee371821b7e8a0dd5961';
+const ifsCurveFramingTask = 'IFS-CURVE-FRAMING-778';
+const ifsCurveFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom fields of Dragon Curve, Hilbert Curve, Peano
+// Curve and Rauzy Fractal; no named presets.
+const _ifsCurveFramingDeltaHash =
+    '764bbcffd8a8b77350a94d16aeabc01fd2775e993e8b17aa2ba59d142016419e';
+const ifsSetFramingTask = 'IFS-SET-FRAMING-777';
+const ifsSetFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom fields of Cantor Dust, Vicsek, Greek Cross,
+// Hexaflake, Pentaflake and Sierpinski Tetrahedron; no named presets.
+const _ifsSetFramingDeltaHash =
+    '666be149173745e50bddfc75a6a7c52834299d414a1f993f43a203979915ea36';
+const defaultViewFraming779Task = 'DEFAULT-VIEW-FRAMING-779';
+const defaultViewFraming779Paths = [
+  'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+  'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom fields of Astroid, Celtic 5 Julia, sec(z^2)+c,
+// Magnet II Julia and Transcendental Sin; no named presets.
+const _defaultViewFraming779DeltaHash =
+    'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -1541,7 +1618,7 @@ const _mandelboxFramingDeltaHash =
     'e5fd0f3e3a828bd895ee7f95fd2d35473049d55f7e47da13bc7ad32d759548c2';
 const foldedSpaceTask = 'MANDELBOX-FOLDED-SPACE-789';
 const _foldedSpaceDeltaHash =
-    'f004647aabd0b92ca07ec64aa4621911a7439319642422005d4514bb8423b691';
+    '55e0611adc5d6c421dcabb1ffa7a444d4d59bba09f638fc1cac0930ab0980e1b';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
 const _mandelbulbFramingDeltaHash =
@@ -1557,6 +1634,12 @@ const reliefPaletteNamesTask = 'RELIEF-PALETTE-NAMES-419';
 // parameter inventory and interpolation schema snapshots.
 const _reliefPaletteNamesDeltaHash =
     '01fc446ae5c5a63693d9b2101840d01791167f8b6b28eeecfdb21fd20326eda7';
+const lifeLikeB000ExploreTask = 'LIFE-LIKE-B000-EXPLORE-781';
+const _lifeLikeB000ExplorePaths = [
+  'lib/features/catalog/data/catalog_repository.dart',
+  'pubspec.yaml',
+  ..._maintenanceHelpers,
+];
 const catalogStartHereTask = 'CATALOG-START-HERE-203';
 const _catalogStartHerePaths = [
   'lib/features/catalog/data/catalog_repository.dart',
@@ -1725,9 +1808,44 @@ const _henonView =
     'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 const threeplyTask = 'THREEPLY-763';
 const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
+const mengerSectionTask = 'MENGER-SECTION-769';
+const _mengerSectionShader = 'shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag';
 const cubicJuliaTask = 'CUBIC-JULIA-767';
 const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag';
+const trajectoryCameraTask = 'ROTATABLE-TRAJECTORIES-771';
+const _trajectoryCanvas =
+    'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
+const dla3dTask = 'DLA-3D-768';
+const _dlaView = 'lib/features/renderer/widgets/renderer/dla_3d_view.dart';
 const _catalogAdditionPolicies = {
+  trajectoryCameraTask: {
+    'added_module_ids': ['lorenz_3d', 'rossler_3d'],
+    'added_paths': ['lib/core/modules/fractals/trajectory_3d_module.dart'],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/models/attractor_trajectory_settings.dart',
+      'lib/core/models/fractal_view_state.dart',
+      'lib/core/modules/attractor_trajectory.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/controls/module_control_sections.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/models/fractal_render_snapshot.dart',
+      _trajectoryCanvas,
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   henonRecurrenceTask: {
     'added_module_ids': ['henon_recurrence'],
     'added_paths': [
@@ -1768,6 +1886,23 @@ const _catalogAdditionPolicies = {
       'test/migration/support/visual_presentation_evolution.dart',
     ],
   },
+  mengerSectionTask: {
+    'added_module_ids': ['menger_4d_slice'],
+    'added_paths': [_mengerSectionShader],
+    'changed_paths': [
+      'lib/core/modules/builders/raymarched_3d/builder.dart',
+      'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/reference_render_test.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   bakerMapTask: {
     'added_module_ids': ['baker_map'],
     'added_paths': [
@@ -1802,6 +1937,32 @@ const _catalogAdditionPolicies = {
       'lib/l10n/app_localizations_es.dart',
       ..._languageBindings,
       'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  dla3dTask: {
+    'added_module_ids': ['dla_3d'],
+    'added_paths': [
+      'lib/core/modules/fractals/dla_3d_module.dart',
+      'lib/core/modules/fractals/dla_3d_model.dart',
+      _dlaView,
+    ],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
       'pubspec.yaml',
       'test/migration/support/visual_presentation_evolution.dart',
     ],
@@ -2319,6 +2480,9 @@ void validateVisualStage(Map stage,
         focalZoomClampTask || cantorFocalZoomTask || rotationLockFlingTask =>
           focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
+        ifsCurveFramingTask => ifsCurveFramingPaths,
+        ifsSetFramingTask => ifsSetFramingPaths,
+        defaultViewFraming779Task => defaultViewFraming779Paths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2340,6 +2504,7 @@ void validateVisualStage(Map stage,
             'lib/l10n/app_localizations_es.dart',
             ..._maintenanceHelpers,
           ],
+        lifeLikeB000ExploreTask => _lifeLikeB000ExplorePaths,
         catalogStartHereTask => _catalogStartHerePaths,
         escapeTimeUniformDefaultsTask => const [
             'lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart',
@@ -2374,6 +2539,23 @@ void validateVisualStage(Map stage,
             'shaders/legacy/precision/mandelbrot_df2.frag',
             'test/migration/support/provenance_transition.dart',
             'test/migration/support/visual_presentation_evolution.dart',
+          ],
+        lyapunovTask => const [
+            'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+            'lib/core/modules/fractal_mathematics.dart',
+            'lib/features/renderer/cpu/cpu_fractal_renderer.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            'lib/features/renderer/cpu/pipeline/cpu_render_isolate.dart',
+            'lib/features/viewer/chrome/fractal_controls_hud.dart',
+            'lib/features/viewer/export/viewer_export_actions.dart',
+            'lib/features/viewer/fractal_viewer_screen.dart',
+            'lib/features/viewer/rendering/cpu_fallback_pane.dart',
+            'lib/l10n/app_localizations.dart',
+            'lib/l10n/app_localizations_en.dart',
+            'lib/l10n/app_localizations_es.dart',
+            ..._maintenanceHelpers,
+            ..._languageBindings,
+            _lyapunovShader,
           ],
         lazySusanTask => const [
             'lib/core/models/fractal_parameter.dart',
@@ -2471,12 +2653,16 @@ void validateVisualStage(Map stage,
       'stage identity');
   final maintenance = maintenancePolicy != null;
   final editRandomize = stage['task'] == editRandomizeTask;
-  final catalogVisibility = stage['task'] == catalogStartHereTask;
+  final catalogVisibility = stage['task'] == catalogStartHereTask ||
+      stage['task'] == lifeLikeB000ExploreTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
   final rotationLockFling = stage['task'] == rotationLockFlingTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
+  final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
+  final ifsSetFraming = stage['task'] == ifsSetFramingTask;
+  final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
@@ -2485,6 +2671,7 @@ void validateVisualStage(Map stage,
   final reliefPaletteNames = stage['task'] == reliefPaletteNamesTask;
   final precisionChange = stage['task'] == mandelbrotDf2Task;
   final deepZoomPerturbation = stage['task'] == deepZoomPerturbationTask;
+  final lyapunov = stage['task'] == lyapunovTask;
   final lazySusan = stage['task'] == lazySusanTask;
   final lattice = stage['task'] == latticeTask;
   if (lattice) {
@@ -2600,6 +2787,7 @@ void validateVisualStage(Map stage,
                 ? const {_referenceOrbitWorker}
                 : const <String>{});
     if (maintenance ||
+        lyapunov ||
         lazySusan ||
         editRandomize ||
         stage['task'] == startHerePaletteTask ||
@@ -2609,6 +2797,9 @@ void validateVisualStage(Map stage,
         catalogVisibility ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
+        ifsCurveFraming ||
+        ifsSetFraming ||
+        defaultViewFraming779 ||
         mandelboxFraming ||
         foldedSpace ||
         mandelbulbFraming ||
@@ -2640,7 +2831,7 @@ void validateVisualStage(Map stage,
       }
       if (catalogPolicy == null) {
         visualRequire(allowed.contains(key), 'undeclared path $key');
-        if (lazySusan) changedPaths.add(key);
+        if (lazySusan || lyapunov) changedPaths.add(key);
       } else if (before.containsKey(key)) {
         visualRequire(catalogPolicy['changed_paths']!.contains(key),
             'undeclared path $key');
@@ -2669,7 +2860,9 @@ void validateVisualStage(Map stage,
       poissonVoronoiCrossingTask => _vorView,
       uniformSpanningTreeTask => _treeView,
       doubleDimerTask => _dimerView,
+      trajectoryCameraTask => _trajectoryCanvas,
       henonRecurrenceTask => _henonView,
+      dla3dTask => _dlaView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
     };
@@ -2685,6 +2878,14 @@ void validateVisualStage(Map stage,
         addedPaths,
         changedPaths,
         maps['shader-contracts']['after'] as Map);
+  } else if (lyapunov) {
+    visualRequire(_equal.equals(changedPaths, allowed.toSet()),
+        'Lyapunov declared paths must all change');
+    // Only lyapunov: two appended controls, default/Classic, formula,
+    // synthetic CPU capability and the two trailing float slots.
+    visualRequire(visualHash(deltas) ==
+        'd8b60eb8df7a472e4aac3d79d77a1a25b17c656b6983ab05d44d31d63077c5d7',
+        'unapproved Lyapunov slice deltas');
   } else if (lazySusan) {
     visualRequire(_equal.equals(changedPaths, allowed.toSet()),
         'Lazy Susan declared paths must all change');
@@ -2726,6 +2927,15 @@ void validateVisualStage(Map stage,
   } else if (catalogDefaultFraming) {
     visualRequire(visualHash(deltas) == _catalogDefaultFramingDeltaHash,
         'unapproved catalog default framing semantic deltas');
+  } else if (ifsCurveFraming) {
+    visualRequire(visualHash(deltas) == _ifsCurveFramingDeltaHash,
+        'unapproved IFS-CURVE-FRAMING-778 semantic deltas');
+  } else if (ifsSetFraming) {
+    visualRequire(visualHash(deltas) == _ifsSetFramingDeltaHash,
+        'unapproved IFS-SET-FRAMING-777 semantic deltas');
+  } else if (defaultViewFraming779) {
+    visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
+        'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -2790,6 +3000,9 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (lyapunov) {
+    visualRequire(artifacts.length == 1, 'Lyapunov compiled shader');
+  }
   if (lazySusan) {
     visualRequire(artifacts.length == 1, 'Lazy Susan compiled shader');
   }
@@ -2798,6 +3011,9 @@ void validateVisualStage(Map stage,
   }
   if (stage['task'] == cubicJuliaTask) {
     visualRequire(artifacts.length == 1, 'Cubic Julia compiled shader');
+  }
+  if (stage['task'] == mengerSectionTask) {
+    visualRequire(artifacts.length == 1, 'Menger section compiled shader');
   }
   if (stage['task'] == threeplyTask) {
     visualRequire(artifacts.length == 1, 'Threeply compiled shader');
@@ -2808,7 +3024,9 @@ void validateVisualStage(Map stage,
         ((stage['task'] == visualSurfaceTask &&
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
+                (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
                 (lazySusan && asset == _flameShader) ||
                 (sierpinskiTriangleFraming &&
@@ -2897,8 +3115,11 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_vorView)) ||
             (module['id'] == 'uniform_spanning_tree' &&
                 addedPaths.contains(_treeView)) ||
+            (module['id'] == 'dla_3d' && addedPaths.contains(_dlaView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
+            (const {'lorenz_3d', 'rossler_3d'}.contains(module['id']) &&
+                changedPaths.contains(_trajectoryCanvas)) ||
             (module['id'] == 'henon_recurrence' &&
                 addedPaths.contains(_henonView)) ||
             (module['id'] == 'feedback_loop' &&
@@ -3266,6 +3487,23 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Threeply adds only its shader registration and visible count');
     }
+    const mengerSectionRegistration = '    - $_mengerSectionShader\n';
+    for (final stage in ordered.where((s) => s['task'] == mengerSectionTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      const anchor = '    - shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag\n';
+      final after = before
+          .replaceFirst(anchor, '$anchor$mengerSectionRegistration')
+          .replaceFirst('1,098 fractal entries', '1,099 fractal entries');
+      visualRequire(
+          !before.contains(mengerSectionRegistration) &&
+              after.contains(mengerSectionRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Menger section adds only its shader registration and visible count');
+    }
     const cubicRegistration = '    - $_cubicShader\n';
     const quadraticRegistration = '    - shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag\n';
     for (final stage in ordered.where((s) => s['task'] == cubicJuliaTask)) {
@@ -3282,6 +3520,30 @@ void validateVisualSourceChain(
               sha256.convert(utf8.encode(after)).toString() ==
                   record['after']['pubspec.yaml'],
           'Cubic Julia adds only its shader registration and visible count');
+    }
+    for (final stage in ordered.where((s) => s['task'] == trajectoryCameraTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before.replaceFirst('1,095 fractal entries', '1,097 fractal entries');
+      visualRequire(
+          before != after &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Rotatable trajectories change only the visible count');
+    }
+    for (final stage in ordered.where((s) => s['task'] == dla3dTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before.replaceFirst('1,097 fractal entries', '1,098 fractal entries');
+      visualRequire(
+          before != after &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          '3D DLA changes only the visible catalog count');
     }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
@@ -3301,6 +3563,10 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst(mengerSectionRegistration, '')
+        .replaceFirst('1,099 fractal entries', '1,098 fractal entries')
+        .replaceFirst('1,098 fractal entries', '1,097 fractal entries')
+        .replaceFirst('1,097 fractal entries', '1,095 fractal entries')
         .replaceFirst(cubicRegistration, '')
         .replaceFirst('1,095 fractal entries', '1,094 fractal entries')
         .replaceFirst(threeplyRegistration, '')
@@ -3494,17 +3760,20 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
   final index = int.tryParse(path[2]);
   if (index == null || index < 0 || index >= records.length) return false;
   final record = records[index] as Map;
-  if (task == catalogStartHereTask) {
+  if (task == catalogStartHereTask || task == lifeLikeB000ExploreTask) {
+    final moduleId = task == catalogStartHereTask
+        ? 'f1143_anti_buddhabrot'
+        : 'life_like_b000_s000';
     final catalog = record['catalog'];
     return name == 'modules' &&
-        record['id'] == 'f1143_anti_buddhabrot' &&
+        record['id'] == moduleId &&
         path.length == 6 &&
         path[3] == 'catalog' &&
         path[4] == '0' &&
         path[5] == 'hidden_from_explore' &&
         catalog is List &&
         catalog.isNotEmpty &&
-        catalog.first['id'] == 'core.f1143_anti_buddhabrot' &&
+        catalog.first['id'] == 'core.$moduleId' &&
         delta['before'] == false &&
         delta['after'] == true;
   }
@@ -3876,6 +4145,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
       }
       visualRequire(
           // orderedVisualStages already verified these exact bundles.
+          stage['task'] == lyapunovTask ||
           stage['task'] == lazySusanTask ||
           stage['task'] == latticeTask ||
               stage['task'] == langtonAntTask ||
@@ -3885,6 +4155,9 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == cantorFocalZoomTask ||
               stage['task'] == rotationLockFlingTask ||
               stage['task'] == catalogDefaultFramingTask ||
+              stage['task'] == ifsCurveFramingTask ||
+              stage['task'] == ifsSetFramingTask ||
+              stage['task'] == defaultViewFraming779Task ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

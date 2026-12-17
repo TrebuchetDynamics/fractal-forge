@@ -1,5 +1,6 @@
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/features/controls/module_control_sections.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Control surfaces render `FractalParameter.resolvedControl`, so the schema
@@ -110,6 +111,13 @@ void main() {
             if (!parameter.showInControls) '${module.id}.${parameter.id}',
       };
       expect(hidden, {'mandelbrot.bailout', 'threeply.bailout', 'coupled_logistic_map_lattice.bailout'});
+      final aggregate = registry.byId('dla_3d');
+      expect({for (final p in aggregate.parameters.where((p) => p.showInControls))
+        p.id: (p.resolvedControl, p.min, p.max, p.step, p.defaultValue)}, {
+        'seed': (FractalParamControl.slider, 0, 9999, 1, 19),
+        'sites': (FractalParamControl.slider, 1, 256, 1, 256),
+        'budget': (FractalParamControl.slider, 1, 1000000, 1, 1000000),
+      });
       final lattice = registry.byId('coupled_logistic_map_lattice');
       final epsilon = registry.byId('henon_recurrence').parameters.single;
       expect((epsilon.id, epsilon.resolvedControl, epsilon.min, epsilon.max,
@@ -133,6 +141,17 @@ void main() {
       }
     });
 
+    test('the 3D orbits share a camera section and four Canvas palettes', () {
+      for (final id in ['lorenz_3d', 'rossler_3d']) {
+        final palette = registry.byId(id).parameters.single;
+        expect((palette.id, palette.resolvedControl, palette.min, palette.max,
+            palette.step, palette.defaultValue),
+            ('colorScheme', FractalParamControl.chips, 0, 3, 1, 0));
+        expect(moduleControlSections[id], isNotNull);
+      }
+      expect(moduleControlSections['lorenz_3d'], moduleControlSections['rossler_3d']);
+    });
+
     test('Canvas modules can replace shared effect controls', () {
       final hiding = {
         for (final module in registry.modules)
@@ -143,7 +162,7 @@ void main() {
         'coupled_logistic_map_lattice', 'langton_ant',
         'epicycles',
         'tesseract',
-        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence',
+        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence', 'dla_3d',
       });
     });
   });

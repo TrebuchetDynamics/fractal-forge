@@ -326,6 +326,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == mandelbrotDf2Task ||
           s['task'] == mandelbrotPerturbationTask ||
           s['task'] == deepZoomPerturbationTask ||
+          s['task'] == lyapunovTask ||
           s['task'] == lazySusanTask ||
           s['task'] == latticeTask ||
           s['task'] == langtonAntTask ||
@@ -336,6 +337,10 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == rotationLockFlingTask ||
           s['task'] == catalogStartHereTask ||
           s['task'] == catalogDefaultFramingTask ||
+          s['task'] == ifsCurveFramingTask ||
+          s['task'] == ifsSetFramingTask ||
+          s['task'] == defaultViewFraming779Task ||
+          s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == mandelboxFramingTask ||
           s['task'] == foldedSpaceTask ||
           s['task'] == mandelbulbFramingTask ||
