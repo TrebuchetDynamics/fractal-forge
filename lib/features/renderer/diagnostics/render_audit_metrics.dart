@@ -116,12 +116,13 @@ final class RenderAuditMetrics {
     }
     final looksBlank = uniqueColors.length < minimumUniqueRgbColors &&
         luminanceStdDev < minimumLuminanceStdDev;
-    if (looksBlank) {
-      if (blackPixelRatio >= maximumAllBlackPixelRatio) {
-        warnings.add(
-          'blank black render: black pixel ratio ${blackPixelRatio.toStringAsFixed(4)} >= $maximumAllBlackPixelRatio, unique RGB colors ${uniqueColors.length} < $minimumUniqueRgbColors, luminance stddev ${luminanceStdDev.toStringAsFixed(2)} < $minimumLuminanceStdDev',
-        );
-      } else if (blackPixelRatio >= maximumMostlyBlackPixelRatio) {
+    if (blackPixelRatio >= maximumAllBlackPixelRatio) {
+      // A few stray coloured pixels do not make a black frame a picture.
+      warnings.add(
+        'blank black render: black pixel ratio ${blackPixelRatio.toStringAsFixed(4)} >= $maximumAllBlackPixelRatio, unique RGB colors ${uniqueColors.length}, luminance stddev ${luminanceStdDev.toStringAsFixed(2)}',
+      );
+    } else if (looksBlank) {
+      if (blackPixelRatio >= maximumMostlyBlackPixelRatio) {
         warnings.add(
           'mostly blank black render: black pixel ratio ${blackPixelRatio.toStringAsFixed(4)} >= $maximumMostlyBlackPixelRatio, unique RGB colors ${uniqueColors.length} < $minimumUniqueRgbColors, luminance stddev ${luminanceStdDev.toStringAsFixed(2)} < $minimumLuminanceStdDev',
         );
@@ -179,10 +180,10 @@ final class RenderAuditMetrics {
     if (nonTransparentRatio < minimumNonTransparentPixelRatio) {
       return 'transparent';
     }
+    if (blackPixelRatio >= maximumAllBlackPixelRatio) return 'all-black';
     final looksBlank = uniqueRgbColors < minimumUniqueRgbColors &&
         luminanceStdDev < minimumLuminanceStdDev;
     if (!looksBlank) return 'pass';
-    if (blackPixelRatio >= maximumAllBlackPixelRatio) return 'all-black';
     if (blackPixelRatio >= maximumMostlyBlackPixelRatio) return 'mostly-black';
     return 'blank';
   }

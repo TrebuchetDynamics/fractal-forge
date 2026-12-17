@@ -69,6 +69,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogOptionLazySusan => 'گھومتی تھالی';
 
   @override
+  String get catalogParamRateSequence => 'شرحوں کی ترتیب';
+
+  @override
+  String get catalogParamRateC => 'شرح ⁦C⁩';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'یہ لیاپونوف ترتیب مرکزی پروسیسر پر دستیاب نہیں ہے۔ گرافکس پروسیسر استعمال کریں۔';
+
+  @override
   String get lazySusanGpuOnly =>
       'گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔';
 
@@ -1765,11 +1775,37 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'ستارہ نما منحنی کا فریکٹل';
 
   @override
+  String get moduleDla3d => 'سہ جہتی پھیلاؤ سے محدود تجمع';
+
+  @override
+  String get dlaSites => 'مقامات';
+
+  @override
+  String get dlaBudget => 'قدموں کی حد';
+
+  @override
+  String get dlaTruncated => 'قدموں کی حد پوری ہو گئی';
+
+  @override
+  String get mathDla3d =>
+      'محدود جالی پر بے ترتیب چلنے والے ذرات پڑوسی سطح سے چپک جاتے ہیں۔';
+
+  @override
   String get moduleCubicQuaternionJulia => 'مکعب کواترنیئن جولیا';
 
   @override
   String get mathCubicQuaternionLimits =>
       'ریزولوشن محدود ہے۔ شعاع کے ایک قدم سے پتلی تفصیلات نظر نہیں آ سکتیں۔';
+
+  @override
+  String get moduleMengerSection => 'چار جہتی مینجر اسفنج کا مقطع';
+
+  @override
+  String get paramMengerSlice => 'مقطع k';
+
+  @override
+  String get mathMengerSection =>
+      'ہر سطح پر اساس تین میں زیادہ سے زیادہ ایک ہندسہ ۱ ہو سکتا ہے۔ کونے ہمیشہ رہتے ہیں۔ منظر خالی لگے تو اسے ری سیٹ کریں۔';
 
   @override
   String get moduleBakerMap => 'نان بائی کا نقشہ (اکائی مربع)';
@@ -6720,7 +6756,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 فریکٹل';
+  String get homeFractalCountBadge => '1113 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7129,7 +7165,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1109 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1113 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -8227,6 +8263,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vorCapped => 'کام کی حد پر تلاش رک گئی';
+
+  @override
+  String get mathProjectionCamera => 'قابل گردش سہ جہتی مدار';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz کا جاذب (سہ جہتی)';
+
+  @override
+  String get moduleRossler3D => 'Rössler کا جاذب (سہ جہتی)';
 
   @override
   String get moduleHenonRecurrence => 'ہینون کی واپسی';

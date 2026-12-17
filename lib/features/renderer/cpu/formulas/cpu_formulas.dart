@@ -58,6 +58,7 @@ typedef CpuFormulaPlanePoint = ({double x, double y});
 /// Keeping these entries as data avoids one identical wrapper function per
 /// module and lets the resolver instantiate only formulas used by CPU fallback.
 const Map<String, int> _syntheticSeedByModuleId = <String, int>{
+  'lyapunov': 0x92b5be81, // Legacy AB preview only, not CPU precision.
   'sierpinski_triangle': 0x2929b303,
   'sierpinski_carpet': 0x228b196c,
   'koch_snowflake': 0xa1e241db,
@@ -226,7 +227,6 @@ final Map<String, CpuFormula> cpuFormulasByModuleId = <String, CpuFormula>{
   'cosh_mandelbrot': _cpu_cosh_mandelbrot,
   'tanh_mandelbrot': _cpu_tanh_mandelbrot,
   'log_spiral': _cpu_log_spiral,
-  'lyapunov': _cpu_lyapunov,
   'logistic_lyapunov': _cpu_logistic_lyapunov,
   'circle_map_lyapunov': _cpu_circle_map_lyapunov,
   'sine_map_lyapunov': _cpu_sine_map_lyapunov,
@@ -333,6 +333,14 @@ final Map<String, CpuFormula> _syntheticFallbackByModuleId =
 bool isLazySusan(String moduleId, Object? variation) =>
     moduleId == 'fractal_flame' && variation == 41;
 
+bool _longLyapunovWord(String moduleId, Object? sequence) =>
+    moduleId == 'lyapunov' && (sequence ?? 0) != 0;
+
+/// Whether CPU fallback would substitute an unrelated image for this selection.
+bool requiresGpuForParams(String moduleId, Map<String, Object> params) =>
+    isLazySusan(moduleId, params['variation']) ||
+    _longLyapunovWord(moduleId, params['sequence']);
+
 /// True when [moduleId] has an explicit CPU implementation that mirrors its
 /// native recurrence closely enough for the deep-zoom precision ladder.
 bool hasNativeCpuFormula(String moduleId, {Object? variation}) =>
@@ -340,17 +348,22 @@ bool hasNativeCpuFormula(String moduleId, {Object? variation}) =>
 
 /// True when [moduleId] has either a native implementation or a curated,
 /// deterministic approximation suitable for CPU-only fallback rendering.
-bool hasCuratedCpuFormula(String moduleId, {Object? variation}) =>
+bool hasCuratedCpuFormula(String moduleId, {Object? variation, Object? sequence}) =>
     moduleId == 'coupled_logistic_map_lattice' ||
     hasNativeCpuFormula(moduleId, variation: variation) ||
-    _syntheticSeedByModuleId.containsKey(moduleId);
+    (_syntheticSeedByModuleId.containsKey(moduleId) &&
+        !_longLyapunovWord(moduleId, sequence));
 
 /// Resolves a CPU formula for [moduleId].
 ///
 /// If no explicit implementation exists, returns a deterministic synthetic
 /// fallback keyed by module id (instead of silently reusing Mandelbrot).
 CpuFormula cpuFormulaForModuleId(String moduleId,
-    {double power = 2, Object? variation}) {
+    {double power = 2, Object? variation, Object? sequence}) {
+  if (_longLyapunovWord(moduleId, sequence)) {
+    throw UnsupportedError(
+        'This Lyapunov sequence is unavailable on CPU. Switch to GPU.');
+  }
   if (isLazySusan(moduleId, variation)) {
     throw UnsupportedError('Lazy Susan requires the GPU renderer.');
   }
@@ -2225,17 +2238,6 @@ CpuFormula cpuFormulaForModuleId(String moduleId,
 ) {
   // Ported from shaders/escape_time_family/transcendental_maps/discrete_chaos/log_spiral_gpu.frag (CPU approximation, seed=0xbea6fea3)
   return _cpu_synthetic(0xbea6fea3, x, y, iterations, bailout);
-}
-
-(double r, double g, double b) _cpu_lyapunov(
-  double x,
-  double y,
-  int iterations,
-  double bailout,
-  Vector2 juliaC,
-) {
-  // Ported from shaders/lyapunov_and_stability/lyapunov_gpu.frag (CPU approximation, seed=0x92b5be81)
-  return _cpu_synthetic(0x92b5be81, x, y, iterations, bailout);
 }
 
 (double r, double g, double b) _cpu_logistic_lyapunov(
