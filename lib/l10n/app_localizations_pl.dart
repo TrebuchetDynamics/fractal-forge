@@ -71,6 +71,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogOptionLazySusan => 'Taca obrotowa';
 
   @override
+  String get catalogParamRateSequence => 'Kolejność współczynników';
+
+  @override
+  String get catalogParamRateC => 'Współczynnik C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Ta sekwencja Lapunowa jest niedostępna na CPU. Przełącz na GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Taca obrotowa wymaga GPU. Przełącz się na GPU lub wybierz inną wariację.';
 
@@ -1773,12 +1783,38 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroidy';
 
   @override
+  String get moduleDla3d => 'Agregacja ograniczona dyfuzją 3D';
+
+  @override
+  String get dlaSites => 'Węzły';
+
+  @override
+  String get dlaBudget => 'Limit kroków';
+
+  @override
+  String get dlaTruncated => 'Osiągnięto limit kroków';
+
+  @override
+  String get mathDla3d =>
+      'Cząstki poruszają się losowo i przylegają do sąsiednich ścian na skończonej siatce.';
+
+  @override
   String get moduleCubicQuaternionJulia =>
       'Sześcienny zbiór Julii kwaternionów';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Rozdzielczość jest ograniczona. Szczegóły cieńsze niż jeden krok promienia mogą zniknąć.';
+
+  @override
+  String get moduleMengerSection => 'Przekrój gąbki Mengera 4D';
+
+  @override
+  String get paramMengerSlice => 'Przekrój k';
+
+  @override
+  String get mathMengerSection =>
+      'Na każdym poziomie najwyżej jedna cyfra trójkowa może być równa 1. Narożniki zawsze pozostają. Jeśli nic nie widać, zresetuj widok.';
 
   @override
   String get moduleBakerMap => 'Odwzorowanie piekarza (kwadrat jednostkowy)';
@@ -6840,7 +6876,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fraktali';
+  String get homeFractalCountBadge => '1113 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7262,7 +7298,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1109 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1113 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';
@@ -8372,6 +8408,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get vorCapped => 'Przerwano wyszukiwanie po osiągnięciu limitu pracy';
+
+  @override
+  String get mathProjectionCamera => 'Obracalna orbita 3D';
+
+  @override
+  String get moduleLorenz3D => 'Atraktor Lorenza (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atraktor Rösslera (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Rekurencja Hénona';

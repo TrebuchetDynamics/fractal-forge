@@ -44,7 +44,7 @@ import 'package:flutter_fractals/core/services/rendering/palette/palette_service
 import 'package:flutter_fractals/core/services/platform/haptic_service.dart';
 import 'package:flutter_fractals/core/services/storage/exploration_stats_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
-import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart' show isLazySusan;
+import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart' show requiresGpuForParams;
 import 'package:flutter_fractals/features/renderer/policy/render_plan.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore_zoom_planner.dart';
@@ -64,6 +64,8 @@ import 'package:flutter_fractals/core/services/storage/renderer_settings_service
 import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/fractal_canvas.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/dla_3d_view.dart';
+import 'package:flutter_fractals/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';

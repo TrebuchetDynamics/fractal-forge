@@ -16,10 +16,13 @@ void main() {
     };
 
     expect(ids, {
+      'lorenz_3d',
+      'rossler_3d',
       'mandelbox',
       'coral_growth_3d',
       'f0597_sierpinski_carpet_3d_menger_cross',
       'kifs_menger',
+      'menger_4d_slice',
       'kifs_sierpinski_tetra',
       'kifs_koch_fold',
       'kifs_snowflake_fold',
@@ -30,6 +33,7 @@ void main() {
       'cantor_dust_3d',
       'pseudo_kleinian',
       'quaternion_julia_3d',
+      'dla_3d',
       'quaternion_julia_cubic_3d',
       'quaternion_mandelbrot_3d',
       'tetrabrot_3d',

@@ -1,10 +1,10 @@
 {
   "lib/features/catalog/data/catalog_repository.dart": {
-    "after": "86d342a02368738e897d4052e3766cdb68604974abd28283b45bf32b22d3a137",
-    "before": "573c3d93c70f3dbe68714ff6a0fb773f04cb820eaa98316b11c5b616b0020cfa"
+    "after": "a0f1ac4e7e5bb7ecbdd4554ad44675d7e44db4c733ce8a261cac0f71940dfb73",
+    "before": "4b7e64434d2b91e2b80861297c7d8c0ac8b1b70bbcd5c08d471f2fdaf213e3b9"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "1040170794079eedf8eb4d5a07995b62806453a952b1b1009502a4a92c4c4bed",
-    "before": "21dba63148f2ae7005c5a7030a70a89cd1622e248a8434c84ec453c35d449685"
+    "after": "85b2830a98e9f616b4f2e06c80ca9952c37326d7f014f673d60a28d815af1928",
+    "before": "fcd0475109a071852aa2ee8c857e208b89f570d90d735876519e95ff2827e323"
   }
 }

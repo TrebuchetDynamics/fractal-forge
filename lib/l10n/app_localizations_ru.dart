@@ -69,6 +69,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogOptionLazySusan => 'Вращающийся диск';
 
   @override
+  String get catalogParamRateSequence => 'Последовательность коэффициентов';
+
+  @override
+  String get catalogParamRateC => 'Коэффициент C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Эта последовательность Ляпунова недоступна на ЦП. Переключитесь на ГП.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.';
 
@@ -1771,12 +1781,38 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал-астроида';
 
   @override
+  String get moduleDla3d => 'Трёхмерная агрегация, ограниченная диффузией';
+
+  @override
+  String get dlaSites => 'Узлы';
+
+  @override
+  String get dlaBudget => 'Предел шагов';
+
+  @override
+  String get dlaTruncated => 'Достигнут предел шагов';
+
+  @override
+  String get mathDla3d =>
+      'На конечной решётке случайно блуждающие частицы прилипают к соседним граням.';
+
+  @override
   String get moduleCubicQuaternionJulia =>
       'Кубическое множество Жюлиа на кватернионах';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Разрешение ограничено. Детали тоньше одного шага луча могут исчезать.';
+
+  @override
+  String get moduleMengerSection => 'Сечение четырёхмерной губки Менгера';
+
+  @override
+  String get paramMengerSlice => 'Сечение k';
+
+  @override
+  String get mathMengerSection =>
+      'На каждом уровне не более одной троичной цифры может быть равна 1. Углы всегда остаются. Если ничего не видно, сбросьте вид.';
 
   @override
   String get moduleBakerMap => 'Отображение пекаря (единичный квадрат)';
@@ -6840,7 +6876,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 фракталов';
+  String get homeFractalCountBadge => '1113 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7261,7 +7297,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1109 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1113 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';
@@ -8368,6 +8404,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get vorCapped => 'Поиск остановлен: исчерпан лимит вычислений';
+
+  @override
+  String get mathProjectionCamera => 'Вращаемая 3D-орбита';
+
+  @override
+  String get moduleLorenz3D => 'Аттрактор Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Аттрактор Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Возвраты Эно';
