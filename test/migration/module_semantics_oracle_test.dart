@@ -605,6 +605,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(foldedSpace);
+  final tricornSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-792.json')
+      .readAsStringSync()) as Map;
+  expect(tricornSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(tricornSixJulia);
   final magnetTwoJulia = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-793.json')
       .readAsStringSync()) as Map;

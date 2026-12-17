@@ -67,6 +67,8 @@ class FractalController extends ChangeNotifier {
     'heart_julia': Rect.fromLTRB(-1.33, -0.92, 1.1, 0.92),
     // Folding preserves magnitude. For the default c, 1.1^6 - |c| > 1.1.
     'celtic_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
+    // Conjugation preserves magnitude. For the default c, 1.1^6 - |c| > 1.1.
+    'tricorn_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
     'magnet2_julia': Rect.fromLTRB(-9.8, -9.4, 5.1, 9.7),
   };
 
