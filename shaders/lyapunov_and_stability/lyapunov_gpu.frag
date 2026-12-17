@@ -1,8 +1,9 @@
 #version 460 core
-// Lyapunov Fractal — Standard sequence "AB"
+// Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
+// Lyapunov Fractal — linked A–B slices at a fixed C.
 // Maps (a, b) parameters to complex plane coords.
 // Computes Lyapunov exponent λ for logistic map x = r*x*(1-x)
-// where r alternates between a and b per the sequence.
+// where r follows the selected periodic word.
 // λ > 0 = chaos (warm colors), λ < 0 = stability (cool colors).
 
 precision highp float;
@@ -18,6 +19,8 @@ uniform float uIterations;
 uniform float uBailout;    // unused but kept for layout compat
 uniform float uColorScheme;
 uniform float uTransparentBg;
+uniform float uSequence;
+uniform float uRateC;
 
 out vec4 fragColor;
 
@@ -52,6 +55,20 @@ vec3 getPaletteColor(float t, int scheme) {
   return iqPalette(t, a, b, c, d);
 }
 
+// Index from the start of the orbit, not the start of measurement.
+float rateAt(int n, float a, float b) {
+  int word = int(uSequence);
+  if (word == 0) return (n - (n / 2) * 2) == 0 ? a : b;
+  if (word == 4) {
+    int phase = n - (n / 4) * 4;
+    return phase == 1 ? b : (phase == 3 ? uRateC : a); // ABAC
+  }
+  int phase = n - (n / 3) * 3;
+  if (word == 1) return phase == 2 ? b : a; // AAB
+  if (word == 2) return phase == 0 ? a : b; // ABB
+  return phase == 0 ? a : (phase == 1 ? b : uRateC); // ABC
+}
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float aspect = uResolution.x / uResolution.y;
@@ -66,11 +83,9 @@ void main() {
 
   // Warmup: run a few iterations to settle
   float x = 0.5;
-  int warmup = 50;
-  for (int i = 0; i < 50; i++) {
-    if (i >= warmup) break;
-    // Sequence "AB": even=a, odd=b
-    float r = (i - (i / 2) * 2) == 0 ? a : b;
+  const int warmup = 50;
+  for (int i = 0; i < warmup; i++) {
+    float r = rateAt(i, a, b);
     x = r * x * (1.0 - x);
     x = clamp(x, 1e-10, 1.0 - 1e-10);
   }
@@ -79,7 +94,7 @@ void main() {
   float lyapunov = 0.0;
   for (int i = 0; i < MAX_ITERS; i++) {
     if (i >= iters) break;
-    float r = (i - (i / 2) * 2) == 0 ? a : b;
+    float r = rateAt(warmup + i, a, b);
     x = r * x * (1.0 - x);
     x = clamp(x, 1e-10, 1.0 - 1e-10);
     float deriv = abs(r * (1.0 - 2.0 * x));

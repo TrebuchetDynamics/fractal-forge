@@ -13,6 +13,9 @@ class SharedDirectTranscendentalCatalogEntry {
   final double bailout;
   final double? variant;
 
+  /// Overrides the id-derived framing, which remains available as Classic.
+  final ({double x, double y, double zoom})? defaultView;
+
   const SharedDirectTranscendentalCatalogEntry({
     required this.id,
     required this.name,
@@ -20,6 +23,7 @@ class SharedDirectTranscendentalCatalogEntry {
     this.iterations = 140,
     this.bailout = 4.0,
     this.variant,
+    this.defaultView,
   });
 }
 
@@ -84,6 +88,7 @@ const List<SharedDirectTranscendentalCatalogEntry>
     shaderAsset:
         'shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag',
     iterations: 140,
+    defaultView: (x: 1.0, y: 0.0, zoom: 0.2),
   ),
   SharedDirectTranscendentalCatalogEntry(
     id: 'f0514_cot_z_c',
@@ -110,6 +115,18 @@ List<FractalModule> buildSharedDirectTranscendentalCatalogModules() =>
               shaderAsset: entry.shaderAsset,
               defaultIterations: entry.iterations,
               defaultBailout: entry.bailout,
+              defaultCenterX: entry.defaultView?.x,
+              defaultCenterY: entry.defaultView?.y,
+              defaultZoom: entry.defaultView?.zoom ?? 1.0,
+              classicPreset: entry.defaultView == null
+                  ? null
+                  : buildEscapeTimeModule(EscapeTimeConfig(
+                      id: entry.id,
+                      name: entry.name,
+                      shaderAsset: entry.shaderAsset,
+                      defaultIterations: entry.iterations,
+                      defaultBailout: entry.bailout,
+                    )).builtInPresets.single,
               extraParams: [
                 if (entry.variant != null)
                   FractalParameter(

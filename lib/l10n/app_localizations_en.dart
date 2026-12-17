@@ -69,6 +69,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogOptionLazySusan => 'Lazy Susan';
 
   @override
+  String get catalogParamRateSequence => 'Rate sequence';
+
+  @override
+  String get catalogParamRateC => 'Rate C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'This Lyapunov sequence is unavailable on CPU. Switch to GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.';
 
@@ -1766,11 +1776,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroid Fractal';
 
   @override
+  String get moduleDla3d => '3D Diffusion-Limited Aggregation';
+
+  @override
+  String get dlaSites => 'Sites';
+
+  @override
+  String get dlaBudget => 'Move limit';
+
+  @override
+  String get dlaTruncated => 'Move limit reached';
+
+  @override
+  String get mathDla3d =>
+      'Random walkers stick to neighboring faces on a finite lattice.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Cubic Quaternion Julia';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Finite resolution. Ray samples can miss details thinner than one step.';
+
+  @override
+  String get moduleMengerSection => '4D Menger Sponge Section';
+
+  @override
+  String get paramMengerSlice => 'Slice k';
+
+  @override
+  String get mathMengerSection =>
+      'At each level at most one base-three digit may be 1. Every slice keeps the corners. Reset the view if it looks empty.';
 
   @override
   String get moduleBakerMap => 'Baker’s Map (Unit Square)';
@@ -6703,7 +6739,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 fractals';
+  String get homeFractalCountBadge => '1113 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7114,7 +7150,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1111 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1113 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';

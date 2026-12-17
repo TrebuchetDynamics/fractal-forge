@@ -19,6 +19,7 @@ import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/dla_3d_view.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
@@ -104,6 +105,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     // Freeze each applied preset before the batch pump yields. Resizing the
     // viewport bitmap would lose sites and rows in the Full HD output.
     final discrete = initialModule.id == coupledLogisticId ||
+        initialModule.id == 'dla_3d' ||
         initialModule.id == 'henon_recurrence' ||
         initialModule.id == 'lorenz_3d' || initialModule.id == 'rossler_3d';
     late Future<Uint8List> Function(int, int) frozenPng;
@@ -169,6 +171,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
             );
             frozenPng = switch (initialModule.id) {
               coupledLogisticId => latticeFrameFor(state).png,
+              'dla_3d' => DlaFrame(state).png,
               'henon_recurrence' => HenonRecurrenceFrame(state).png,
               _ => AttractorTrajectoryPainter.frozen(
                   FractalRenderSnapshot.trajectory(controller, state),

@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/viewer_test_app.dart';
 
-const _id = 'magnet2_julia';
+const _id = 'celtic_power5';
 
 Future<void> _checkFrame(FractalController controller, Size size) async {
   final module = controller.module;
@@ -76,7 +76,7 @@ void main() {
     const Size.square(600),
     const Size(800, 480),
   ]) {
-    testWidgets('Magnet II Julia fits when opened from Explore at $size', (
+    testWidgets('Celtic ⁵ fits when opened from Explore at $size', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -105,7 +105,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(const Key('catalogSearchField')),
-        'Magnet II Julia',
+        'Celtic ⁵',
       );
       await tester.pump(const Duration(milliseconds: 350));
       await tester.pumpAndSettle();
@@ -116,20 +116,25 @@ void main() {
       await tester.pumpAndSettle();
       expect(opened, isTrue);
       expect(controller.module.id, _id);
-      expect(controller.params['colorScheme'], 0);
-      expect(controller.params['iterations'], 200);
+      expect(controller.params['power'], 5);
       final link = DeepLinkService.parseIncomingLink(
-        'https://fractal.trebuchetdynamics.com/view?t=magnet2_julia&z=0.6958824&x=-0.468627&y=0.011765&p.colorScheme=0',
+        'https://fractal.trebuchetdynamics.com/view?t=celtic_power5&z=1.475882&x=-0.443137&y=-0.134118&p.colorScheme=0',
       )!;
       expect(link.type, _id);
       final saved = link.toViewState();
       expect(
         [saved.pan.x, saved.pan.y, saved.zoom],
-        [-0.468627, 0.011765, 0.6958824],
+        [-.443137, -.134118, 1.475882],
       );
       await tester.runAsync(() => _checkFrame(controller, size));
       expect(controller.view.zoom, lessThan(saved.zoom));
-      controller.updateView(saved);
+      final restored = await controller.loadState(
+        moduleId: link.type,
+        params: link.toParams(),
+        view: saved,
+      );
+      expect(restored, isTrue);
+      expect(controller.module.id, _id);
       expect(controller.view.zoom, saved.zoom);
       expect(controller.view.pan, saved.pan);
     });
