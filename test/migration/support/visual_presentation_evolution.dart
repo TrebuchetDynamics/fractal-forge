@@ -1490,6 +1490,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DRUID-FRAMING-807', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
