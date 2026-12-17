@@ -557,6 +557,22 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(defaultViewFraming);
+  final lifeLikeExplore = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-781.json')
+      .readAsStringSync()) as Map;
+  expect(lifeLikeExplore.keys, unorderedEquals([
+    'lib/features/catalog/data/catalog_repository.dart',
+    self,
+  ]));
+  applyTransition(lifeLikeExplore);
+  final celticSeventh = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-785.json')
+      .readAsStringSync()) as Map;
+  expect(celticSeventh.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSeventh);
   final celticFifth = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-784.json')
       .readAsStringSync()) as Map;
