@@ -94,11 +94,8 @@ void main() {
             ? _catalogAssetThumbSize
             : (auditFast ? 96 : _stagedSmokeThumbSize));
     final registry = ModuleRegistry();
-    final entries = _selectEntries(
-      CatalogRepository.fromRegistry(registry)
-          .entries
-          .where((entry) => !_isDiagnosticModule(entry.module))
-          .toList(growable: false),
+    final entries = selectAuditEntries(
+      registry,
       env,
       defaultToFeatured: launchMedia,
     );
@@ -281,6 +278,9 @@ void main() {
                     height: thumbSize.toDouble(),
                     child: FractalRenderer(
                       gesturesEnabled: false,
+                      // Epicycles runs its own ticker, so the export capture
+                      // one frame later would differ from the thumbnail.
+                      animationEnabled: module.id != 'epicycles',
                       renderSnapshotSink: renderSnapshotSink,
                     ),
                   ),
@@ -568,8 +568,8 @@ Directory _outputDirectory({
   return Directory('build/test_output/catalog_thumbs_seeded');
 }
 
-List<CatalogEntry> _selectEntries(
-  List<CatalogEntry> entries,
+List<CatalogEntry> selectAuditEntries(
+  ModuleRegistry registry,
   Map<String, String> env, {
   bool defaultToFeatured = false,
 }) {
@@ -586,7 +586,12 @@ List<CatalogEntry> _selectEntries(
     only = kFeaturedLaunchSetModuleIds.toSet();
   }
 
-  var selected = entries;
+  // Hidden legacy identities redirect to modules whose shaders an isolated
+  // batch may not bundle. Audit only entries a player can open in Explore.
+  var selected = CatalogRepository.fromRegistry(registry)
+      .exploreEntries
+      .where((entry) => !_isDiagnosticModule(entry.module))
+      .toList(growable: false);
   final ids = only;
   if (ids != null && ids.isNotEmpty) {
     selected = selected

@@ -25,7 +25,9 @@ def main() -> int:
     assets = list(RUNTIME_SHADERS)
     for entry in catalog.get("selectedEntries", []):
         if entry.get("moduleId") in wanted or entry.get("catalogId") in wanted:
-            assets.append(entry["shaderAsset"])
+            # Canvas-drawn modules have no shader; an empty asset breaks pubspec.yaml.
+            if entry.get("shaderAsset"):
+                assets.append(entry["shaderAsset"])
     assets = list(dict.fromkeys(assets))
     print(",".join(assets))
     return 0
