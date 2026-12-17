@@ -69,6 +69,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogOptionLazySusan => '回転台';
 
   @override
+  String get catalogParamRateSequence => '係数の順序';
+
+  @override
+  String get catalogParamRateC => '係数 C';
+
+  @override
+  String get lyapunovGpuOnly => 'このリアプノフ数列は CPU では表示できません。GPU に切り替えてください。';
+
+  @override
   String get lazySusanGpuOnly => '回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。';
 
   @override

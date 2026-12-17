@@ -722,6 +722,21 @@ serialized presets through the offscreen renderer and compare with direct
 uniforms: omitted controls must match (18, 10), explicit lows (4, 1).
 These are compiled shader readbacks, not hardware or performance qualification.
 
+## Lyapunov sequence slices
+
+Run `flutter test --no-pub test/modules/lyapunov_sequences_test.dart` for
+the retained AB frame, ABAB trace equivalence, asymmetric AAB/ABB, the
+first post-warmup sample and capped shader output against a scalar orbit.
+Check that changing C changes both ABC and ABAC without changing the axes,
+and compare frozen RGBA before and after a preset-store reload. The host
+shader readback is not evidence of hardware precision or performance.
+
+In Lyapunov Fractal, open the controls and switch from AB to ABC. Move Rate C
+from 3.50, select ABAC and check that the same C and viewport are retained.
+Save, edit and reopen; verify the selected word, C and framing. On CPU only,
+check that a longer word shows a GPU requirement rather than an AB preview
+or a successful image/loop capture. Switch to GPU to display the same slice.
+
 ## Visual presentation evolution: immutable originals, explicit candidates
 
 Issue #9 adds test evidence only. The [staged Rust boundary](spec.md#planned-rust-engine-boundary) remains accepted and unchanged: there is no owner switch or completed Rust migration here. The [PNG/export contract](../../PRD.md#54-export-images) still requires matching the frozen selected state, including transparency. No renderer, formula, palette, default, production state, fixture PNG/JSON or historical sidecar is changed by this infrastructure.

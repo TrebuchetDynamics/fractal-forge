@@ -71,6 +71,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogOptionLazySusan => 'Taca obrotowa';
 
   @override
+  String get catalogParamRateSequence => 'Kolejność współczynników';
+
+  @override
+  String get catalogParamRateC => 'Współczynnik C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Ta sekwencja Lapunowa jest niedostępna na CPU. Przełącz na GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Taca obrotowa wymaga GPU. Przełącz się na GPU lub wybierz inną wariację.';
 

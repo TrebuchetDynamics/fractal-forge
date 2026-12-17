@@ -69,6 +69,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogOptionLazySusan => 'Lazy Susan';
 
   @override
+  String get catalogParamRateSequence => 'Rate sequence';
+
+  @override
+  String get catalogParamRateC => 'Rate C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'This Lyapunov sequence is unavailable on CPU. Switch to GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.';
 

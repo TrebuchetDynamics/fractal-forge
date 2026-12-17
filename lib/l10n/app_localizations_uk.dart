@@ -69,6 +69,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogOptionLazySusan => 'Обертовий диск';
 
   @override
+  String get catalogParamRateSequence => 'Послідовність коефіцієнтів';
+
+  @override
+  String get catalogParamRateC => 'Коефіцієнт C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Ця послідовність Ляпунова недоступна на ЦП. Перейдіть на ГП.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Для обертового диска потрібен графічний процесор. Перейдіть на GPU або виберіть іншу варіацію.';
 

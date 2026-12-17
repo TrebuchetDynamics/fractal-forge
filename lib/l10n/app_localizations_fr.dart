@@ -69,6 +69,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogOptionLazySusan => 'Plateau tournant';
 
   @override
+  String get catalogParamRateSequence => 'Suite des taux';
+
+  @override
+  String get catalogParamRateC => 'Taux C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Cette suite de Lyapunov est indisponible sur CPU. Passez au GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Le plateau tournant nécessite le GPU. Passez au GPU ou sélectionnez une autre variation.';
 

@@ -69,6 +69,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogOptionLazySusan => 'Bandeja giratória';
 
   @override
+  String get catalogParamRateSequence => 'Sequência de taxas';
+
+  @override
+  String get catalogParamRateC => 'Taxa C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Esta sequência de Lyapunov não está disponível na CPU. Mude para a GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'A bandeja giratória requer a GPU. Mude para a GPU ou escolha outra variação.';
 

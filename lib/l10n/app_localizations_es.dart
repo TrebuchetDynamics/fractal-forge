@@ -70,6 +70,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catalogOptionLazySusan => 'Plato giratorio';
 
   @override
+  String get catalogParamRateSequence => 'Secuencia de tasas';
+
+  @override
+  String get catalogParamRateC => 'Tasa C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Esta secuencia de Lyapunov no está disponible en la CPU. Cambia a la GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.';
 

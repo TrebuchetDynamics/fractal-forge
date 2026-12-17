@@ -69,6 +69,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogOptionLazySusan => 'صفحهٔ گردان';
 
   @override
+  String get catalogParamRateSequence => 'دنبالهٔ نرخ‌ها';
+
+  @override
+  String get catalogParamRateC => 'نرخ ⁦C⁩';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'نمایش این دنبالهٔ لیاپانوف با پردازندهٔ مرکزی ممکن نیست. به پردازندهٔ گرافیکی تغییر دهید.';
+
+  @override
   String get lazySusanGpuOnly =>
       'صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.';
 
