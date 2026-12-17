@@ -46,61 +46,53 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
-float crossDist(vec2 p, float w) {
-  vec2 a = abs(p);
-  float armX = max(a.x - 1.5 * w, a.y - 0.5 * w);
-  float armY = max(a.x - 0.5 * w, a.y - 1.5 * w);
-  return min(armX, armY);
-}
-
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
   vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p *= 2.0;
+  float zoom = max(0.000001, uZoom);
+
+  // The figure fills the unit square: at zoom 1 it spans the shorter screen side.
+  vec2 p = uv / zoom + uCenter + 0.5;
 
   int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int depth = int(clamp(float(target / 20 + 1), 1.0, 14.0));
+  // Stop subdividing when a cell would be smaller than three pixels, so the
+  // figure keeps visible area. Zooming in reveals the deeper levels.
+  float px = 1.0 / (max(1.0, scale) * zoom);
+  float fit = floor(log(1.0 / (3.0 * px)) / log(3.0));
+  float depthF = clamp(min(float(target / 20 + 1), fit), 1.0, 14.0);
+  int depth = int(depthF);
 
-  vec2 q = p;
-  float trap = 1e9;
-  float reached = float(depth);
-  float keep = 1.0;
-
-  for (int i = 0; i < 14; i++) {
-    if (i >= depth) break;
-
-    vec2 cell = fract(q + 0.5) - 0.5;
-    vec2 a = abs(cell);
-
-    bool inCross = (a.x < (1.0 / 6.0) || a.y < (1.0 / 6.0));
-    trap = min(trap, abs(crossDist(cell * 3.0, 1.0 / 3.0)) / pow(3.0, float(i)));
-
-    if (!inCross) {
-      keep = 0.0;
-      reached = float(i);
-      break;
+  bool inside = p.x >= 0.0 && p.x <= 1.0 && p.y >= 0.0 && p.y <= 1.0;
+  float survived = 0.0;
+  vec2 c = p;
+  if (inside) {
+    for (int i = 0; i < 14; i++) {
+      if (i >= depth) break;
+      // Split the cell into a 3x3 grid; d is the sub-cell index (0, 1 or 2).
+      vec2 t3 = c * 3.0;
+      vec2 d = min(floor(t3), vec2(2.0));
+      // The cross keeps the centre row and the centre column.
+      if (d.x != 1.0 && d.y != 1.0) break;
+      survived += 1.0;
+      c = t3 - d;
     }
-
-    q *= 3.0;
   }
 
-  if (keep < 0.5) {
+  // Draw the last two approximations: the deepest one bright, the one
+  // before it dim. Everything removed earlier is backdrop.
+  if (!inside || survived < max(depthF - 1.0, 1.0)) {
     if (uTransparentBg > 0.5) {
       fragColor = vec4(0.0);
     } else {
-      float bgT = fract(0.18 * sin(17.0 * p.x + 11.0 * p.y) + 0.16 * length(p));
-      vec3 bg = getPaletteColor(bgT, int(uColorScheme)) * 0.24;
-      fragColor = vec4(linearToSRGB(bg), 1.0);
+      // Plain backdrop: the figure is the only structure in the frame.
+      fragColor = vec4(linearToSRGB(vec3(0.012, 0.014, 0.022)), 1.0);
     }
     return;
   }
 
-  float edge = exp(-32.0 * trap);
-  float t = fract(reached / max(float(depth), 1.0) + 0.2 * edge + uTime * 0.0001);
-  vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= 0.45 + 0.9 * edge;
-
+  float full = step(depthF, survived);
+  float t = fract(0.11 * survived + 0.30 * full + 0.07 * (c.x + c.y) + uTime * 0.0001);
+  vec3 color = getPaletteColor(t, int(uColorScheme)) * mix(0.40, 1.0, full);
   fragColor = vec4(linearToSRGB(color), 1.0);
 }
