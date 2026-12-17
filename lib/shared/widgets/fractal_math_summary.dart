@@ -95,6 +95,8 @@ String mathematicalLabel(BuildContext context, String value) {
       l10n.mathDla3d,
     'Finite resolution. Ray samples can miss details thinner than one step.' =>
       l10n.mathCubicQuaternionLimits,
+    'At each level at most one base-three digit may be 1. Every slice keeps the corners. Reset the view if it looks empty.' =>
+      l10n.mathMengerSection,
     'Quaternion' => l10n.mathQuaternion,
     'Bicomplex' => l10n.mathBicomplex,
     'Unverified' => l10n.mathUnverified,

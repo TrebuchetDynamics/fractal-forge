@@ -707,6 +707,9 @@
   "mathDla3d": "유한한 격자에서 무작위로 움직이는 입자가 이웃 면에 달라붙습니다.",
   "moduleCubicQuaternionJulia": "3차 사원수 줄리아 집합",
   "mathCubicQuaternionLimits": "해상도가 제한되어 광선 한 단계보다 얇은 부분은 보이지 않을 수 있습니다.",
+  "moduleMengerSection": "4차원 멩거 스펀지 단면",
+  "paramMengerSlice": "단면 k",
+  "mathMengerSection": "각 단계에서 3진수 자릿값이 1인 축은 최대 하나입니다. 모든 단면에 모서리가 남습니다. 비어 보이면 보기를 초기화하세요.",
   "moduleBakerMap": "제빵사 사상(단위 정사각형)",
   "mathBakerLimits": "늘여서 쌓습니다. 빨간색과 초록색은 최종 좌표를 나타냅니다. 정사각형 밖의 점은 표시하지 않습니다.",
   "catalogTitleBakerWanderingDomainMap": "Baker 사상 / 방랑 영역 사상",
@@ -3021,7 +3024,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "프랙탈 1,112개",
+  "homeFractalCountBadge": "프랙탈 1,113개",
   "catalogAllFractals": "모든 프랙탈",
   "catalogCategoriesScrollForward": "카테고리 더 보기",
   "catalogCategoriesScrollBack": "이전 카테고리",
@@ -3237,7 +3240,7 @@
   "exportResolutionCustom": "사용자 지정",
   "settingsColorTheme": "색상 테마",
   "settingsColorThemeSubtitle": "대비와 배경 스타일을 선택하세요.",
-  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,112개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
+  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,113개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
   "settingsSourceCode": "소스 코드",
   "settingsSourceCodeSubtitle": "GitHub에서 Fractal Forge 보기 ↗",
   "settingsSourceCodeOpenFailed": "소스 코드를 열 수 없습니다.",

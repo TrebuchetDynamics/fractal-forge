@@ -653,6 +653,9 @@
   "mathDla3d": "Partículas em movimento aleatório aderem às faces vizinhas em uma rede finita.",
   "moduleCubicQuaternionJulia": "Julia cúbico de quatérnios",
   "mathCubicQuaternionLimits": "A resolução é limitada. Detalhes mais finos que um passo do raio podem desaparecer.",
+  "moduleMengerSection": "Seção da esponja de Menger 4D",
+  "paramMengerSlice": "Corte k",
+  "mathMengerSection": "Em cada nível, no máximo um dígito ternário pode ser 1. Os cantos sempre permanecem. Se a vista parecer vazia, redefina-a.",
   "moduleBakerMap": "Mapa do padeiro (quadrado unitário)",
   "mathBakerLimits": "Esticar e empilhar. O vermelho e o verde mostram as coordenadas finais. Os pontos fora do quadrado são omitidos.",
   "catalogTitleBakerWanderingDomainMap": "Mapa do padeiro / de domínio errante",
@@ -2766,7 +2769,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1112 fractais",
+  "homeFractalCountBadge": "1113 fractais",
   "catalogAllFractals": "Todos os fractais",
   "catalogCategoriesScrollForward": "Mais categorias",
   "catalogCategoriesScrollBack": "Categorias anteriores",
@@ -2979,7 +2982,7 @@
   "exportResolutionCustom": "Personalizado",
   "settingsColorTheme": "Tema de cores",
   "settingsColorThemeSubtitle": "Escolha o contraste e o estilo das superfícies.",
-  "settingsAboutBlurb": "Explore 1112 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
+  "settingsAboutBlurb": "Explore 1113 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
   "settingsSourceCode": "Código-fonte",
   "settingsSourceCodeSubtitle": "Ver o Fractal Forge no GitHub ↗",
   "settingsSourceCodeOpenFailed": "Não foi possível abrir o código-fonte.",

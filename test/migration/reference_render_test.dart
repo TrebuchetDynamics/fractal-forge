@@ -38,6 +38,17 @@ void main() {
     validateRgba(await drawReference(module, module.defaultPreset));
   });
 
+  test('Menger section candidate binds the compiled shader on this backend', () async {
+    final module = ModuleRegistry().byId('menger_4d_slice');
+    final stage = readVisualStages().singleWhere((s) => s['task'] == mengerSectionTask);
+    final artifact = (stage['compiled_artifacts'] as List).single as Map;
+    expect(artifact['asset'], module.shaderAsset);
+    expect(artifact['backend_sha256'], objectHash(capture.backend));
+    expect(artifact['compiled_sha256'], referenceHash(
+        File('build/unit_test_assets/${module.shaderAsset}').readAsBytesSync()));
+    validateRgba(await drawReference(module, module.defaultPreset));
+  });
+
   // Independent tests give each real rasterization its own bounded deadline.
   for (final stateId in referenceStates) {
     test('source-bound reference readback: $stateId', () async {

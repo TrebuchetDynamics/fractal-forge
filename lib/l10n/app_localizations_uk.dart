@@ -1801,6 +1801,16 @@ class AppLocalizationsUk extends AppLocalizations {
       'Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.';
 
   @override
+  String get moduleMengerSection => 'Переріз чотиривимірної губки Менгера';
+
+  @override
+  String get paramMengerSlice => 'Переріз k';
+
+  @override
+  String get mathMengerSection =>
+      'На кожному рівні не більше однієї трійкової цифри може дорівнювати 1. Кути завжди залишаються. Якщо нічого не видно, скиньте вигляд.';
+
+  @override
   String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
 
   @override
@@ -6848,7 +6858,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 фракталів';
+  String get homeFractalCountBadge => '1113 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7269,7 +7279,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1112 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1113 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';

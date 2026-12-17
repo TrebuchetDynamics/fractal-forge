@@ -68,6 +68,7 @@ const _addedAfterCapture = {
   'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'baker_map',
   'dla_3d',
+  'menger_4d_slice',
   'quaternion_julia_cubic_3d',
   'feedback_loop',
   'threeply',

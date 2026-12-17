@@ -1724,6 +1724,8 @@ const _henonView =
     'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 const threeplyTask = 'THREEPLY-763';
 const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
+const mengerSectionTask = 'MENGER-SECTION-769';
+const _mengerSectionShader = 'shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag';
 const cubicJuliaTask = 'CUBIC-JULIA-767';
 const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag';
 const trajectoryCameraTask = 'ROTATABLE-TRAJECTORIES-771';
@@ -1795,6 +1797,23 @@ const _catalogAdditionPolicies = {
       'lib/l10n/app_localizations_es.dart',
       ..._languageBindings,
       'lib/l10n/catalog_labels.dart',
+      'pubspec.yaml',
+      'test/migration/reference_render_test.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  mengerSectionTask: {
+    'added_module_ids': ['menger_4d_slice'],
+    'added_paths': [_mengerSectionShader],
+    'changed_paths': [
+      'lib/core/modules/builders/raymarched_3d/builder.dart',
+      'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
       'pubspec.yaml',
       'test/migration/reference_render_test.dart',
       'test/migration/support/visual_presentation_evolution.dart',
@@ -2880,6 +2899,9 @@ void validateVisualStage(Map stage,
   if (stage['task'] == cubicJuliaTask) {
     visualRequire(artifacts.length == 1, 'Cubic Julia compiled shader');
   }
+  if (stage['task'] == mengerSectionTask) {
+    visualRequire(artifacts.length == 1, 'Menger section compiled shader');
+  }
   if (stage['task'] == threeplyTask) {
     visualRequire(artifacts.length == 1, 'Threeply compiled shader');
   }
@@ -2889,6 +2911,7 @@ void validateVisualStage(Map stage,
         ((stage['task'] == visualSurfaceTask &&
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
+                (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
@@ -3351,6 +3374,23 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Threeply adds only its shader registration and visible count');
     }
+    const mengerSectionRegistration = '    - $_mengerSectionShader\n';
+    for (final stage in ordered.where((s) => s['task'] == mengerSectionTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      const anchor = '    - shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag\n';
+      final after = before
+          .replaceFirst(anchor, '$anchor$mengerSectionRegistration')
+          .replaceFirst('1,098 fractal entries', '1,099 fractal entries');
+      visualRequire(
+          !before.contains(mengerSectionRegistration) &&
+              after.contains(mengerSectionRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Menger section adds only its shader registration and visible count');
+    }
     const cubicRegistration = '    - $_cubicShader\n';
     const quadraticRegistration = '    - shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag\n';
     for (final stage in ordered.where((s) => s['task'] == cubicJuliaTask)) {
@@ -3410,6 +3450,8 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst(mengerSectionRegistration, '')
+        .replaceFirst('1,099 fractal entries', '1,098 fractal entries')
         .replaceFirst('1,098 fractal entries', '1,097 fractal entries')
         .replaceFirst('1,097 fractal entries', '1,095 fractal entries')
         .replaceFirst(cubicRegistration, '')

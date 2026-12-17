@@ -656,6 +656,9 @@
   "mathDla3d": "На конечной решётке случайно блуждающие частицы прилипают к соседним граням.",
   "moduleCubicQuaternionJulia": "Кубическое множество Жюлиа на кватернионах",
   "mathCubicQuaternionLimits": "Разрешение ограничено. Детали тоньше одного шага луча могут исчезать.",
+  "moduleMengerSection": "Сечение четырёхмерной губки Менгера",
+  "paramMengerSlice": "Сечение k",
+  "mathMengerSection": "На каждом уровне не более одной троичной цифры может быть равна 1. Углы всегда остаются. Если ничего не видно, сбросьте вид.",
   "moduleBakerMap": "Отображение пекаря (единичный квадрат)",
   "mathBakerLimits": "Растяжение и укладка слоями. Красный и зелёный показывают конечные координаты. Точки за пределами квадрата не отображаются.",
   "catalogTitleBakerWanderingDomainMap": "Отображение Baker / блуждающая область",
@@ -2913,7 +2916,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1112 фракталов",
+  "homeFractalCountBadge": "1113 фракталов",
   "catalogAllFractals": "Все фракталы",
   "catalogCategoriesScrollForward": "Другие категории",
   "catalogCategoriesScrollBack": "Предыдущие категории",
@@ -3129,7 +3132,7 @@
   "exportResolutionCustom": "Свой размер",
   "settingsColorTheme": "Цветовая тема",
   "settingsColorThemeSubtitle": "Выберите контрастность и оформление фона.",
-  "settingsAboutBlurb": "Исследуйте 1112 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
+  "settingsAboutBlurb": "Исследуйте 1113 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
   "settingsSourceCode": "Исходный код",
   "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не удалось открыть исходный код.",

@@ -308,6 +308,7 @@ void main() {
       trajectoryCameraTask,
       lyapunovTask,
       dla3dTask,
+      mengerSectionTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
