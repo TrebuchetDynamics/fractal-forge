@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/models/saved_view.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
@@ -42,21 +43,29 @@ List<double> _edges(ByteData frame) {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  final module = ModuleRegistry().byId(_id);
+  final registry = ModuleRegistry();
+  final module = registry.byId(_id);
   final preset = module.defaultPreset;
   final link = DeepLinkService.parseIncomingLink(_url)!;
   late ui.FragmentProgram program;
   setUpAll(() async {
     program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   });
-  final reported = preset.view.copyWith(zoom: _zoom);
+  late FractalController controller;
+  setUp(() {
+    controller = FractalController(registry);
+    addTearDown(controller.dispose);
+  });
   const params = <String, Object>{
     'iterations': 198,
     'colorScheme': 0,
     'bailout': 4.0,
   };
-  test('the link and saved view keep the paused camera and effects', () {
-    final saved = decodeSavedView(_id, encodeSavedView(reported));
+  test('the link and saved view keep the paused camera and effects', () async {
+    final saved = decodeSavedView(
+      _id,
+      encodeSavedView(preset.view.copyWith(zoom: _zoom)),
+    );
     expect(saved.zoom, _zoom);
     expect(saved.pan.length, 0);
     expect(saved.rotation.length, 0);
@@ -70,12 +79,21 @@ void main() {
       DeepLinkService.parseIncomingLink(shared.toString())!,
     ]) {
       expect(d.type, _id);
-      final view = d.toViewState();
-      expect(view.pan.length, 0);
-      expect(view.rotation.length, 0);
-      expect(view.zoom, closeTo(_zoom, 5e-7));
-      expect(d.extraParams['iterations'] ?? d.iterations, 198);
-      expect(d.extraParams['colorScheme'] ?? d.colorScheme, 0);
+      expect(
+        await controller.loadState(
+          moduleId: d.type,
+          params: d.toParams(),
+          view: d.toViewState(),
+          transparentBackground:
+              d.transparentBackground ??
+              DeepLinkCodec.defaultTransparentBackground,
+        ),
+        isTrue,
+      );
+      expect(controller.view.pan.length, 0);
+      expect(controller.view.rotation.length, 0);
+      expect(controller.view.zoom, closeTo(_zoom, 5e-7));
+      expect(controller.params, params);
       expect(
         [
           d.glowEnabled ?? DeepLinkCodec.defaultGlowEnabled,
@@ -96,10 +114,7 @@ void main() {
         [false, true, 0, 0.0, 8],
       );
       expect(d.rotationLocked ?? DeepLinkCodec.defaultRotationLocked, isFalse);
-      expect(
-        d.transparentBackground ?? DeepLinkCodec.defaultTransparentBackground,
-        isFalse,
-      );
+      expect(controller.transparentBackground, isFalse);
     }
   });
 
@@ -141,11 +156,15 @@ void main() {
     ('opening', preset.params),
   ]) {
     test('$title bands follow centered zoom at 560 × 480', () async {
-      expect(preset.view.zoom, 1);
-      expect(preset.view.centerAsDouble.length, lessThan(1e-12));
-      expect(reported.centerAsDouble.length, lessThan(1e-12));
-      final start = await render(preset.view, values);
-      final end = await render(reported, values);
+      controller.selectModule(module, animate: false);
+      expect(controller.view.zoom, 1);
+      expect(controller.view.centerAsDouble.length, lessThan(1e-12));
+      final start = await render(controller.view, values);
+      controller.updateZoom(_zoom);
+      expect(controller.view.zoom, _zoom);
+      expect(controller.view.centerAsDouble.length, lessThan(1e-12));
+      // Keep iterations fixed even when the controller adapts them on zoom.
+      final end = await render(controller.view, values);
       var changed = 0;
       for (var j = 0; j < start.lengthInBytes; j += 4) {
         // One channel level of rounding noise is not motion.
@@ -164,6 +183,9 @@ void main() {
       expect(changed, greaterThan(0));
       expect(source.length, greaterThanOrEqualTo(2));
       expect(target.length, source.length);
+      // Anchor the opening capture too: a constant complex offset could
+      // otherwise move both frames while preserving their magnification.
+      expect(source, contains(closeTo(-3.61, 1)));
       for (var i = 0; i < source.length; i++) {
         expect(
           target[i],
