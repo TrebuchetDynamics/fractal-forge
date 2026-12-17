@@ -56,6 +56,9 @@ float cx_cosh(float x) { return (exp(x)+exp(-x))*0.5; }
 float cx_sinh(float x) { return (exp(x)-exp(-x))*0.5; }
 vec2 cx_cos(vec2 z) { return vec2(cos(z.x)*cx_cosh(z.y), -sin(z.x)*cx_sinh(z.y)); }
 
+// A step shorter than this counts as arrival at an attracting fixed point.
+const float SETTLE = 0.001;
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
@@ -70,17 +73,51 @@ void main() {
   int target = int(clamp(uIterations, 0.0, float(MAX_ITERS)));
   int it = 0;
 
+  // Most orbits of this map do not escape: they go to an attracting fixed
+  // point. An orbit has settled when one step is shorter than SETTLE. The
+  // step count to that moment colours it, with the direction of the last
+  // step turned back by the turn of each step, so the angle is continuous.
+  bool settled = false;
+  float settleAt = 0.0;
+  float prevStep = 1.0;
+  vec2 lastStep = vec2(1.0, 0.0);
+  float turn = 0.0;
   for (int j = 0; j < MAX_ITERS; j++) {
     if (j >= target) { it = target; break; }
     vec2 z2 = cx_mul(z, z);
     vec2 cz = cx_cos(z2);
-    z = cx_div(vec2(1.0, 0.0), cz) + c;
+    vec2 next = cx_div(vec2(1.0, 0.0), cz) + c;
+    vec2 stepBefore = lastStep;
+    lastStep = next - z;
+    float stepLen = length(lastStep);
+    z = next;
     if (dot(z, z) > bailoutSq) { it = j; break; }
+    if (stepLen < SETTLE) {
+      // The part of this step before the length passed SETTLE.
+      float prev = max(prevStep, SETTLE);
+      float part = log(SETTLE / prev) / min(log(max(stepLen, 1e-20) / prev), -1e-6);
+      settleAt = float(j) + clamp(part, 0.0, 1.0);
+      float perStep = atan(stepBefore.x * lastStep.y - stepBefore.y * lastStep.x,
+          dot(stepBefore, lastStep));
+      turn = (atan(lastStep.y, lastStep.x) - float(j) * perStep) / 6.28318;
+      settled = true;
+      it = target;
+      break;
+    }
+    prevStep = stepLen;
     it = j + 1;
   }
-
   if (it >= target) {
-    fragColor = (uTransparentBg > 0.5) ? vec4(0.0) : vec4(0.0, 0.0, 0.0, 1.0);
+    if (!settled) {
+      fragColor = (uTransparentBg > 0.5) ? vec4(0.0) : vec4(0.0, 0.0, 0.0, 1.0);
+      return;
+    }
+    float tSettled = fract(0.11 * settleAt + turn + uTime * 0.0001);
+    int settledPal = schemeInt >= 50
+        ? (schemeInt - 50) - ((schemeInt - 50) / 4) * 4
+        : schemeInt;
+    float shade = 0.72 + 0.28 * cos(6.28318 * 0.5 * settleAt);
+    fragColor = vec4(linearToSRGB(palette(tSettled, settledPal) * shade), 1.0);
     return;
   }
 

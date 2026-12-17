@@ -1472,6 +1472,11 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/rauzy_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SECANT-SETTLED-ORBITS-838', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
