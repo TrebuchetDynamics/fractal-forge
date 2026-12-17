@@ -62,6 +62,7 @@ const _addedAfterCapture = {
   'baker_map',
   'quaternion_julia_cubic_3d',
   'feedback_loop',
+  'threeply',
 };
 
 void main() {

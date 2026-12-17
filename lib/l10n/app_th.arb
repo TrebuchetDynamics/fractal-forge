@@ -1005,6 +1005,7 @@
   "catalogTitleHeartFractal": "แฟร็กทัลหัวใจ",
   "catalogTitleHeartJulia": "Julia หัวใจ",
   "catalogTitleHenonHeilesEscapeBasins": "แอ่งหลุดออก Hénon–Heiles",
+  "catalogTitleThreeplyMap": "การส่ง Threeply",
   "catalogTitleHenonMap": "การส่ง Hénon",
   "catalogTitleHermanRingToralBandFatou": "วงแหวน Herman / แถบวงแหวน Fatou",
   "catalogTitleHermiteFractal": "แฟร็กทัล Hermite",
@@ -2902,7 +2903,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "แฟร็กทัล 1108 แบบ",
+  "homeFractalCountBadge": "แฟร็กทัล 1109 แบบ",
   "catalogAllFractals": "แฟร็กทัลทั้งหมด",
   "catalogCategoriesScrollForward": "หมวดหมู่เพิ่มเติม",
   "catalogCategoriesScrollBack": "หมวดหมู่ก่อนหน้า",
@@ -3118,7 +3119,7 @@
   "exportResolutionCustom": "กำหนดเอง",
   "settingsColorTheme": "ธีมสี",
   "settingsColorThemeSubtitle": "เลือกระดับการตัดกันของสีและรูปแบบพื้นผิว",
-  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1108 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
+  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1109 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
   "settingsSourceCode": "ซอร์สโค้ด",
   "settingsSourceCodeSubtitle": "ดู Fractal Forge บน GitHub ↗",
   "settingsSourceCodeOpenFailed": "เปิดซอร์สโค้ดไม่ได้",
@@ -3709,6 +3710,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; หน่วยเรเดียน เริ่มจาก (0.1, 0) แล้วข้าม 50 ขั้นแรก สีของแต่ละพิกเซลแสดงระยะถึงจุดที่ใกล้ที่สุดในวงโคจรที่เหลือ ไม่ใช่จำนวนครั้งที่ผ่าน",
   "mathHenonRule": "{equations} สถานะเริ่มต้น = 4*pixel มุมมองการหลุดออกหรือการมีขอบเขต",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

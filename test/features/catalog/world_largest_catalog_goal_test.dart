@@ -17,6 +17,11 @@ void main() {
       final registry = ModuleRegistry();
       final catalog = CatalogRepository.fromRegistry(registry);
 
+      final threeply = catalog.byCatalogId('core.threeply');
+      expect(threeply.category, 'Maps, flows and attractors');
+      expect(threeply.module.shaderAsset,
+          'shaders/strange_attractors/threeply_gpu.frag');
+
       final cubic = catalog.byCatalogId('core.quaternion_julia_cubic_3d');
       expect(cubic.category, 'Complex dynamics');
       expect(cubic.module.shaderAsset, 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag');

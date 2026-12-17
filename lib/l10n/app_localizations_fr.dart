@@ -2837,6 +2837,9 @@ class AppLocalizationsFr extends AppLocalizations {
       'Bassins d’échappement de Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'Application de Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Application de Hénon';
 
   @override
@@ -6829,7 +6832,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 108 fractales';
+  String get homeFractalCountBadge => '1 109 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7246,7 +7249,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 108 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 109 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -8143,6 +8146,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation ; division régularisée';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; En radians. À partir de (0.1, 0), on ignore les 50 premiers pas. La couleur de chaque pixel indique la distance au point le plus proche de l’orbite restante, pas le nombre de passages.';
   }
 
   @override

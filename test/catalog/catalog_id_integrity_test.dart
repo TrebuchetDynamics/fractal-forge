@@ -16,7 +16,7 @@ import '../helpers/catalog_id_collisions.dart';
 ///
 /// ## Expected counts (update when catalog composition intentionally changes)
 ///
-/// - Escape-time catalog raw unique IDs       : 595
+/// - Escape-time catalog raw unique IDs       : 596
 /// - Raymarched-3D catalog unique IDs         :  59
 /// - Custom hand-built modules                :  31
 ///   (julia, julia_dual, phoenix, nova, mandelbulb, mandelbox,
@@ -24,9 +24,9 @@ import '../helpers/catalog_id_collisions.dart';
 ///    perron_tree, milnor_brieskorn, number_wall, fibonacci_complex_julia,
 ///    recursive_sine_sphere, recaman_arcs, ulam_spiral, sacks_spiral, zeta_critical_strip,
 ///    coupled_logistic_map_lattice, langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure, poisson_voronoi_crossing, uniform_spanning_tree, double_dimer, baker_map)
-/// - Total ModuleRegistry modules (debug/test) : 1125
-/// - Production modules excluding diagnostics  : 1118
-/// - Production fractals excluding visualizations and Feedback Loop : 1108
+/// - Total ModuleRegistry modules (debug/test) : 1126
+/// - Production modules excluding diagnostics  : 1119
+/// - Production fractals excluding visualizations and Feedback Loop : 1109
 ///
 /// The README and package description count the subset visible in Explore.
 /// See readme_catalog_claims_test.dart for the filter and regeneration check.
@@ -41,8 +41,8 @@ void main() {
       catalog = escapeTimeCatalog;
     });
 
-    test('total entry count is 595', () {
-      expect(catalog.length, 595,
+    test('total entry count is 596', () {
+      expect(catalog.length, 596,
           reason: 'Update this constant when entries are intentionally '
               'added to or removed from escape_time_catalog.dart.');
     });
@@ -126,10 +126,10 @@ void main() {
       registry = ModuleRegistry();
     });
 
-    test('total module count is 1125 in debug/test', () {
+    test('total module count is 1126 in debug/test', () {
       // Debug/test builds include 7 diagnostic modules. The public fractal count
       // also excludes visualizations and image effects.
-      expect(registry.modules.length, 1125,
+      expect(registry.modules.length, 1126,
           reason: 'Update this constant when modules are intentionally '
               'added to or removed from the de-duplicated registry.');
     });

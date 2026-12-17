@@ -288,6 +288,7 @@ void main() {
       doubleDimerTask,
       latticeTask,
       bakerMapTask,
+      threeplyTask,
       cubicJuliaTask,
     ];
     final maintenanceTasks = [

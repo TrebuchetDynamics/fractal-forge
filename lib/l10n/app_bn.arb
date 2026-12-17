@@ -1017,6 +1017,7 @@
   "catalogTitleHeartFractal": "হৃদয় ফ্র্যাক্টাল",
   "catalogTitleHeartJulia": "হৃদয় Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles মুক্তি অঞ্চল",
+  "catalogTitleThreeplyMap": "Threeply ম্যাপ",
   "catalogTitleHenonMap": "Hénon ম্যাপ",
   "catalogTitleHermanRingToralBandFatou": "Herman বলয় / বলয়পৃষ্ঠের Fatou পটি",
   "catalogTitleHermiteFractal": "Hermite ফ্র্যাক্টাল",
@@ -2917,7 +2918,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "১১০৮টি ফ্র্যাক্টাল",
+  "homeFractalCountBadge": "১১০৯টি ফ্র্যাক্টাল",
   "catalogAllFractals": "সব ফ্র্যাক্টাল",
   "catalogCategoriesScrollForward": "আরও বিভাগ",
   "catalogCategoriesScrollBack": "আগের বিভাগ",
@@ -3133,7 +3134,7 @@
   "exportResolutionCustom": "নিজের পছন্দমতো",
   "settingsColorTheme": "রঙের থিম",
   "settingsColorThemeSubtitle": "বৈপরীত্য ও পৃষ্ঠের ধরন বাছুন।",
-  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৮টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
+  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৯টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
   "settingsSourceCode": "সোর্স কোড",
   "settingsSourceCodeSubtitle": "GitHub-এ Fractal Forge দেখুন ↗",
   "settingsSourceCodeOpenFailed": "সোর্স কোড খোলা যাচ্ছে না।",
@@ -3724,6 +3725,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; রেডিয়ানে। (0.1, 0) থেকে প্রথম ৫০ ধাপ বাদ দিন। প্রতিটি পিক্সেলের রং নির্ভর করে কক্ষপথের বাকি বিন্দুগুলোর মধ্যে নিকটতমটির দূরত্বের ওপর, কতবার সেখানে যাওয়া হয়েছে তার ওপর নয়।",
   "mathHenonRule": "{equations}; প্রাথমিক অবস্থা = 4*pixel; মুক্তি বা সীমাবদ্ধতার দৃশ্য",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

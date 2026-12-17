@@ -1,5 +1,5 @@
 name: flutter_fractals
-description: GPU-accelerated exploration of 1,094 fractal entries with deep zoom and real-time rendering.
+description: GPU-accelerated exploration of 1,095 fractal entries with deep zoom and real-time rendering.
 publish_to: none
 version: 1.1.0+38
 environment:
@@ -204,6 +204,7 @@ flutter:
     - shaders/strange_attractors/duffing_gpu.frag
     - shaders/strange_attractors/ikeda_gpu.frag
     - shaders/strange_attractors/hopalong_gpu.frag
+    - shaders/strange_attractors/threeply_gpu.frag
     - shaders/strange_attractors/pickover_gpu.frag
     - shaders/lyapunov_and_stability/feigenbaum_gpu.frag
     - shaders/lyapunov_and_stability/gauss_map_gpu.frag
