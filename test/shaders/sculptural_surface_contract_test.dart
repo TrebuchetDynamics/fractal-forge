@@ -219,6 +219,15 @@ void main() {
       expect(controller.params['colorScheme'], max);
       expect(viewJson(controller.view), viewJson(module.defaultPreset.view));
       final retained = retainedBaselineRecord('presets', module.id);
+      // #789 changed only the Folded Space zoom. Check every other field
+      // against the original record, including the preset order and palette.
+      if (module.id == 'mandelbox') {
+        final folded = (retained['built_in'] as List).cast<Map>().singleWhere(
+              (preset) => preset['id'] == 'mandelbox-folded-space',
+            );
+        expect(folded['view']['zoom'], 0.55);
+        folded['view']['zoom'] = 0.14;
+      }
       expect([
         for (var i = 0; i < module.builtInPresets.length; i++)
           {

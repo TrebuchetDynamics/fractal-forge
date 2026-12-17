@@ -267,7 +267,7 @@ Uint8List renderCpuRectRgba({
   // pixel loop; otherwise dispatch by module id as usual.
   final formula = formulaOverride ??
       cpuFormulaForModuleId(moduleId,
-          power: power, variation: params['variation']);
+          power: power, variation: params['variation'], sequence: params['sequence']);
   final viewport = CpuViewportMapping.fromScalars(
     panX: panX,
     panY: panY,

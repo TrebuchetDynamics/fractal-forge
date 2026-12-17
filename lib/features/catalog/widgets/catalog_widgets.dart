@@ -2069,8 +2069,7 @@ class _RuntimePreviewThumbnailState extends State<_RuntimePreviewThumbnail> {
     Size viewport,
   ) {
     final controller = FractalController(context.read<ModuleRegistry>());
-    controller.selectModule(CatalogThumbnailCache.moduleForRender(module),
-        animate: false);
+    controller.selectModule(module, animate: false);
     final maxIterations = CatalogThumbnailCache.maxIterationsFor(catalogId);
     final iterations = controller.params['iterations'];
     if (iterations is int && iterations > maxIterations) {

@@ -567,9 +567,27 @@ void main() {
       mandelboxFramingPaths,
     ),
     (
+      'IFS-CURVE-FRAMING-778 binds only its sources and exact default views',
+      ifsCurveFramingTask,
+      'RENDER-AUDIT-NEAR-BLACK-776',
+      ifsCurveFramingPaths,
+    ),
+    (
+      'IFS set framing binds only its sources and exact default views',
+      ifsSetFramingTask,
+      'IFS-CURVE-FIGURES-778',
+      ifsSetFramingPaths,
+    ),
+    (
+      'DEFAULT-VIEW-FRAMING-779 binds only its sources and exact default views',
+      defaultViewFraming779Task,
+      'DIM-3D-DEFAULTS-780',
+      defaultViewFraming779Paths,
+    ),
+    (
       'FIBONACCI-WORD-FRAMING-835 binds only its sources and exact default view',
       fibonacciWordFramingTask,
-      'ROTATABLE-TRAJECTORIES-771',
+      'MIX-FLAT-DEFAULTS-788',
       fibonacciWordFramingPaths,
     ),
   ]) {
