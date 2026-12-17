@@ -1533,6 +1533,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/services/platform/deep_link_codec.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-883', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

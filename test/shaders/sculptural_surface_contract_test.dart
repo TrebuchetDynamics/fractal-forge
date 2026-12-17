@@ -219,6 +219,13 @@ void main() {
       expect(controller.params['colorScheme'], max);
       expect(viewJson(controller.view), viewJson(module.defaultPreset.view));
       final retained = retainedBaselineRecord('presets', module.id);
+      if (module.id == 'mandelbox') {
+        // #789 changes only Folded Space's zoom, not its material or pose.
+        final folded = retained['built_in'][0] as Map;
+        expect(folded['id'], 'mandelbox-folded-space');
+        expect(folded['view']['zoom'], 0.55);
+        folded['view']['zoom'] = 0.14;
+      }
       expect([
         for (var i = 0; i < module.builtInPresets.length; i++)
           {
