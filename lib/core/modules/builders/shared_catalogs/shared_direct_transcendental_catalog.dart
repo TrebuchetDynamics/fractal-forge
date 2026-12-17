@@ -13,6 +13,12 @@ class SharedDirectTranscendentalCatalogEntry {
   final double bailout;
   final double? variant;
 
+  /// Default view. When [zoom] is null the builder derives the view from
+  /// the id.
+  final double centerX;
+  final double centerY;
+  final double? zoom;
+
   const SharedDirectTranscendentalCatalogEntry({
     required this.id,
     required this.name,
@@ -20,6 +26,9 @@ class SharedDirectTranscendentalCatalogEntry {
     this.iterations = 140,
     this.bailout = 4.0,
     this.variant,
+    this.centerX = 0.0,
+    this.centerY = 0.0,
+    this.zoom,
   });
 }
 
@@ -84,6 +93,8 @@ const List<SharedDirectTranscendentalCatalogEntry>
     shaderAsset:
         'shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag',
     iterations: 140,
+    // Frame the figure. Classic keeps the id-derived view.
+    zoom: 0.2,
   ),
   SharedDirectTranscendentalCatalogEntry(
     id: 'f0514_cot_z_c',
@@ -102,25 +113,40 @@ const List<SharedDirectTranscendentalCatalogEntry>
   ),
 ];
 
+EscapeTimeConfig _config(
+  SharedDirectTranscendentalCatalogEntry entry, {
+  required bool framed,
+}) =>
+    EscapeTimeConfig(
+      id: entry.id,
+      name: entry.name,
+      shaderAsset: entry.shaderAsset,
+      defaultIterations: entry.iterations,
+      defaultBailout: entry.bailout,
+      defaultCenterX: framed ? entry.centerX : null,
+      defaultCenterY: framed ? entry.centerY : null,
+      defaultZoom: framed ? entry.zoom! : 1.0,
+      classicPreset: framed
+          ? buildEscapeTimeModule(_config(entry, framed: false))
+              .builtInPresets
+              .single
+          : null,
+      extraParams: [
+        if (entry.variant != null)
+          FractalParameter(
+            id: 'variant',
+            label: (_) => 'Variant',
+            type: FractalParamType.integer,
+            min: 0,
+            max: 2,
+            step: 1,
+            defaultValue: entry.variant!,
+          ),
+      ],
+    );
+
 List<FractalModule> buildSharedDirectTranscendentalCatalogModules() =>
     sharedDirectTranscendentalCatalogEntries
-        .map((entry) => buildEscapeTimeModule(EscapeTimeConfig(
-              id: entry.id,
-              name: entry.name,
-              shaderAsset: entry.shaderAsset,
-              defaultIterations: entry.iterations,
-              defaultBailout: entry.bailout,
-              extraParams: [
-                if (entry.variant != null)
-                  FractalParameter(
-                    id: 'variant',
-                    label: (_) => 'Variant',
-                    type: FractalParamType.integer,
-                    min: 0,
-                    max: 2,
-                    step: 1,
-                    defaultValue: entry.variant!,
-                  ),
-              ],
-            )))
+        .map((entry) =>
+            buildEscapeTimeModule(_config(entry, framed: entry.zoom != null)))
         .toList(growable: false);

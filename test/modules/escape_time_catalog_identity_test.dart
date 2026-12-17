@@ -64,6 +64,27 @@ const _addedAfterCapture = {
   'threeply',
 };
 
+// The framed default (pan x, pan y, zoom), then the captured one.
+const _framedDefaults = {
+  'magnet2_julia': (
+    (2.0, 0.3, 0.2),
+    (-0.4686274509803922, 0.011764705882352944, 0.6958823529411765),
+  ),
+  'f0513_sec_z_c': (
+    (0.0, 0.0, 0.2),
+    (-0.7627450980392158, 0.18117647058823527, 1.3841176470588237),
+  ),
+  'celtic_power5_julia': (
+    (0.0, 0.0, 0.45),
+    (-0.37647058823529417, -0.10745098039215686, 1.362941176470588),
+  ),
+  'transcendental_sin': (
+    (0.0, 0.0, 0.3),
+    (-0.6352941176470589, 0.14196078431372547, 1.1441176470588237),
+  ),
+  'astroid': ((0.0, 0.0, 0.2), (0.4, 0.0, 0.4)),
+};
+
 void main() {
   test('registry modules preserve their pre-refactor catalog identity', () {
     final l10n = AppLocalizationsEn();
@@ -126,6 +147,19 @@ void main() {
           ..['panX'] = -0.7941176470588236
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
+      }
+      final framedView = _framedDefaults[module.id];
+      if (framedView != null) {
+        // #779 frames these five default views. Classic keeps the captured
+        // view, so only these three fields leave the captured identity.
+        final (framed, captured) = framedView;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), framed,
+            reason: '${module.id} default framing');
+        view
+          ..['panX'] = captured.$1
+          ..['panY'] = captured.$2
+          ..['zoom'] = captured.$3;
       }
       // #762 retires only the lattice shader and bounds the row control.
       final lattice = module.id == 'coupled_logistic_map_lattice';

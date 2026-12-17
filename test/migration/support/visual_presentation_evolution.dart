@@ -1457,6 +1457,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-779', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1527,6 +1531,19 @@ const catalogDefaultFramingPaths = [
 // Only Barnsley Fern default view fields; no named presets.
 const _catalogDefaultFramingDeltaHash =
     'd81106d4c07e023572be93a5e34586edd47ce7e88cc7ee371821b7e8a0dd5961';
+const defaultViewFraming779Task = 'DEFAULT-VIEW-FRAMING-779';
+const defaultViewFraming779Paths = [
+  'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+  'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom fields of Astroid, Celtic 5 Julia, sec(z^2)+c,
+// Magnet II Julia and Transcendental Sin; no named presets.
+const _defaultViewFraming779DeltaHash =
+    'eab9fd29303193b151f6d67b609d3d5cf59330a0d39ce2e2c7baadf127feca73';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2267,6 +2284,7 @@ void validateVisualStage(Map stage,
         focalZoomClampTask || cantorFocalZoomTask || rotationLockFlingTask =>
           focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
+        defaultViewFraming779Task => defaultViewFraming779Paths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2399,6 +2417,7 @@ void validateVisualStage(Map stage,
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
   final rotationLockFling = stage['task'] == rotationLockFlingTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
+  final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2528,6 +2547,7 @@ void validateVisualStage(Map stage,
         catalogVisibility ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
+        defaultViewFraming779 ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2634,6 +2654,9 @@ void validateVisualStage(Map stage,
   } else if (catalogDefaultFraming) {
     visualRequire(visualHash(deltas) == _catalogDefaultFramingDeltaHash,
         'unapproved catalog default framing semantic deltas');
+  } else if (defaultViewFraming779) {
+    visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
+        'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -3750,6 +3773,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == cantorFocalZoomTask ||
               stage['task'] == rotationLockFlingTask ||
               stage['task'] == catalogDefaultFramingTask ||
+              stage['task'] == defaultViewFraming779Task ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

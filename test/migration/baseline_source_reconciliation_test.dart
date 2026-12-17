@@ -289,6 +289,7 @@ void main() {
       latticeTask,
       bakerMapTask,
       threeplyTask,
+      defaultViewFraming779Task,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

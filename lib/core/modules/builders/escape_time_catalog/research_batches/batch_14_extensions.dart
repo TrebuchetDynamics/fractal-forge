@@ -392,6 +392,18 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
         'shaders/escape_time_family/families/celtic/julia/celtic_power_julia_gpu.frag',
     defaultIterations: 200,
     extraParams: [_powerParam(5.0), ..._juliaParams(-0.46, 0.38)],
+    // Frame the figure. Classic keeps the view that this entry had before.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.45,
+    classicPreset: buildEscapeTimeModule(EscapeTimeConfig(
+      id: 'celtic_power5_julia',
+      name: 'Celtic⁵ Julia',
+      shaderAsset:
+          'shaders/escape_time_family/families/celtic/julia/celtic_power_julia_gpu.frag',
+      defaultIterations: 200,
+      extraParams: [_powerParam(5.0), ..._juliaParams(-0.46, 0.38)],
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'buffalo_power5_julia',
@@ -424,6 +436,18 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
         'shaders/escape_time_family/julia_variants/magnet2_julia_gpu.frag',
     defaultIterations: 200,
     defaultBailout: 10.0,
+    // Frame the figure. Classic keeps the view that this entry had before.
+    defaultCenterX: 2.0,
+    defaultCenterY: 0.3,
+    defaultZoom: 0.2,
+    classicPreset: buildEscapeTimeModule(EscapeTimeConfig(
+      id: 'magnet2_julia',
+      name: 'Magnet II Julia',
+      shaderAsset:
+          'shaders/escape_time_family/julia_variants/magnet2_julia_gpu.frag',
+      defaultIterations: 200,
+      defaultBailout: 10.0,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'mandelbar_power6',

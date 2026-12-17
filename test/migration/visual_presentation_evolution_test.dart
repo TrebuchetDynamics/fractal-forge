@@ -566,6 +566,12 @@ void main() {
       _performanceStageTask,
       mandelboxFramingPaths,
     ),
+    (
+      'DEFAULT-VIEW-FRAMING-779 binds only its sources and exact default views',
+      defaultViewFraming779Task,
+      'THREEPLY-763',
+      defaultViewFraming779Paths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

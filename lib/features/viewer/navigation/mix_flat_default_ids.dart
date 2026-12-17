@@ -5,7 +5,6 @@
 const mixFlatDefaultIds = <String>{
   'art_phyllotaxis_spokes',
   'art_vogel_phyllotaxis',
-  'astroid',
   'barnsley_fern',
   'bedford_mcmullen_carpet',
   'biomorph',
@@ -20,7 +19,6 @@ const mixFlatDefaultIds = <String>{
   'celtic_power4',
   'celtic_power4_julia',
   'celtic_power5',
-  'celtic_power5_julia',
   'celtic_power6',
   'celtic_power6_julia',
   'celtic_power7',
@@ -100,7 +98,6 @@ const mixFlatDefaultIds = <String>{
   'ternary_cayley_lumen',
   'tetrahedral_orbit_lantern',
   'tortoise_toroidal_fractal',
-  'transcendental_sin',
   'tricorn_power6_julia',
   'twin_dragon',
   'vase',
