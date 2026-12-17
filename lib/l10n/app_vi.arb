@@ -2114,6 +2114,7 @@
   },
   "numberWallSquares": "Số chính phương",
   "dimension2d": "2D",
+  "catalogDeepZoom": "Phóng sâu",
   "@dimension2d": {
     "description": "Invariant: 2D is the customary dimension abbreviation in Vietnamese. Compact abbreviation for spatial dimension."
   },
@@ -3190,6 +3191,7 @@
   "reportDialogCopiedJson": "Đã sao chép báo cáo JSON",
   "reportTagLowPerformance": "Hiệu năng thấp",
   "reportTagWeakDeepZoom": "Phóng sâu kém",
+  "reportTagNeedsDeepZoomImplementation": "Cần triển khai tính năng phóng sâu",
   "reportTagLowDetail": "Ít chi tiết",
   "reportTagNoImage": "Không có hình ảnh",
   "reportTagBadInitialView": "Góc nhìn ban đầu chưa phù hợp",

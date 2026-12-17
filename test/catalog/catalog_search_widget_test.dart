@@ -1127,6 +1127,28 @@ void main() {
   });
 
   for (final mode in CatalogViewMode.values) {
+    testWidgets('Deep zoom tag in ${mode.name} is visible and announced',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'catalog_view_mode': mode.index,
+        'catalog_browse_query': 'deep zoom',
+      });
+      await pumpCatalog(tester);
+      final card = find.byKey(const Key('catalogModuleCard_core.mandelbrot'));
+      expect(card, findsOneWidget);
+      expect(find.bySemanticsLabel(RegExp('Mandelbrot.*Deep zoom')),
+          findsWidgets);
+      expect(
+        find.descendant(
+          of: card,
+          matching: mode == CatalogViewMode.miniatures
+              ? find.byTooltip('Deep zoom')
+              : find.textContaining('Deep zoom'),
+        ),
+        findsOneWidget,
+      );
+    });
+
     testWidgets('Recent stays newest first across families in ${mode.name}',
         (tester) async {
       await tester.binding.setSurfaceSize(const Size(800, 1600));

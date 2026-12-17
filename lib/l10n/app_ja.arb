@@ -2177,6 +2177,7 @@
   },
   "numberWallSquares": "平方数",
   "dimension2d": "2D",
+  "catalogDeepZoom": "高倍率ズーム",
   "@dimension2d": {
     "description": "Invariant: 2D is the compact dimension label used in Japanese. Compact abbreviation for spatial dimension."
   },
@@ -3253,6 +3254,7 @@
   "reportDialogCopiedJson": "レポートの JSON をコピーしました",
   "reportTagLowPerformance": "動作が遅い",
   "reportTagWeakDeepZoom": "高倍率ズームに弱い",
+  "reportTagNeedsDeepZoomImplementation": "高倍率ズームの実装が必要",
   "reportTagLowDetail": "細部が粗い",
   "reportTagNoImage": "画像が出ない",
   "reportTagBadInitialView": "初期表示が不適切",

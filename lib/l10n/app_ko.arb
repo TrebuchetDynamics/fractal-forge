@@ -2198,6 +2198,7 @@
   },
   "numberWallSquares": "제곱수",
   "dimension2d": "2D",
+  "catalogDeepZoom": "고배율 확대",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard compact dimension label in Korean. Compact abbreviation for spatial dimension."
   },
@@ -3274,6 +3275,7 @@
   "reportDialogCopiedJson": "보고서 JSON을 복사했습니다.",
   "reportTagLowPerformance": "성능 저하",
   "reportTagWeakDeepZoom": "고배율 확대 미흡",
+  "reportTagNeedsDeepZoomImplementation": "고배율 확대 구현 필요",
   "reportTagLowDetail": "세부 묘사 부족",
   "reportTagNoImage": "이미지 없음",
   "reportTagBadInitialView": "초기 화면 부적절",

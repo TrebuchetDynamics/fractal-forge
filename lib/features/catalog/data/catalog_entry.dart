@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_mathematics.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_family.dart';
@@ -26,6 +27,15 @@ class CatalogEntry {
 
   /// Optional search aliases used by catalog filtering.
   final List<String> aliases;
+
+  /// Whether the opening preset supports deep navigation on a healthy GPU.
+  bool get supportsDeepZoom =>
+      FractalViewInputBounds.maxZoomFor(
+        moduleId: module.id,
+        params: module.defaultPreset.params,
+        deepZoomBackend: true,
+      ) >
+      FractalViewInputBounds.legacyMaxZoom;
 
   FractalMathematics get mathematics =>
       FractalMathematics.forModule(module, category: category);

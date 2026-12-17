@@ -2243,6 +2243,7 @@
   },
   "numberWallSquares": "Quadratzahlen",
   "dimension2d": "2D",
+  "catalogDeepZoom": "Tiefenzoom",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard dimension abbreviation in German. Compact abbreviation for spatial dimension."
   },
@@ -3352,6 +3353,7 @@
   "reportDialogCopiedJson": "Berichts-JSON kopiert",
   "reportTagLowPerformance": "Geringe Leistung",
   "reportTagWeakDeepZoom": "Schwächen bei tiefem Zoom",
+  "reportTagNeedsDeepZoomImplementation": "Tiefenzoom muss implementiert werden",
   "reportTagLowDetail": "Wenig Details",
   "reportTagNoImage": "Kein Bild",
   "reportTagBadInitialView": "Ungünstige Startansicht",

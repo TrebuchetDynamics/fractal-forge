@@ -5021,6 +5021,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => '高倍率ズーム';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -6994,6 +6997,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => '高倍率ズームに弱い';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation => '高倍率ズームの実装が必要';
 
   @override
   String get reportTagLowDetail => '細部が粗い';

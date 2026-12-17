@@ -2105,6 +2105,7 @@
   },
   "numberWallSquares": "বর্গসংখ্যা",
   "dimension2d": "2D",
+  "catalogDeepZoom": "গভীর জুম",
   "@dimension2d": {
     "description": "Invariant: 2D is the compact dimension notation. Compact abbreviation for spatial dimension."
   },
@@ -3181,6 +3182,7 @@
   "reportDialogCopiedJson": "প্রতিবেদনের JSON কপি হয়েছে",
   "reportTagLowPerformance": "ধীরগতি",
   "reportTagWeakDeepZoom": "গভীর জুম দুর্বল",
+  "reportTagNeedsDeepZoomImplementation": "গভীর জুম যোগ করা দরকার",
   "reportTagLowDetail": "সূক্ষ্মতা কম",
   "reportTagNoImage": "ছবি নেই",
   "reportTagBadInitialView": "শুরুর দৃশ্য ভালো নয়",

@@ -5163,6 +5163,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => 'गहरा ज़ूम';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -7202,6 +7205,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => 'गहरा ज़ूम कमज़ोर है';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation =>
+      'गहरा ज़ूम जोड़ना ज़रूरी है';
 
   @override
   String get reportTagLowDetail => 'बारीकियाँ कम हैं';

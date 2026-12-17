@@ -9963,6 +9963,12 @@ abstract class AppLocalizations {
   /// **'2D'**
   String get dimension2d;
 
+  /// No description provided for @catalogDeepZoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Deep zoom'**
+  String get catalogDeepZoom;
+
   /// Compact abbreviation for spatial dimension.
   ///
   /// In en, this message translates to:
@@ -13450,6 +13456,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Weak deep zoom'**
   String get reportTagWeakDeepZoom;
+
+  /// No description provided for @reportTagNeedsDeepZoomImplementation.
+  ///
+  /// In en, this message translates to:
+  /// **'NEEDS DEEP ZOOM IMPLEMENTATION'**
+  String get reportTagNeedsDeepZoomImplementation;
 
   /// No description provided for @reportTagLowDetail.
   ///

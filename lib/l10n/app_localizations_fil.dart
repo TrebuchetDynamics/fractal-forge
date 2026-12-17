@@ -5273,6 +5273,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => 'Malalim na zoom';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -7345,6 +7348,10 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => 'Mahina ang malalim na zoom';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation =>
+      'Kailangang idagdag ang malalim na zoom';
 
   @override
   String get reportTagLowDetail => 'Kulang sa detalye';

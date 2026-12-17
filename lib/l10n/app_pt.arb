@@ -1955,6 +1955,7 @@
   },
   "numberWallSquares": "Quadrados",
   "dimension2d": "2D",
+  "catalogDeepZoom": "Zoom profundo",
   "@dimension2d": {
     "description": "Invariant: 2D is the conventional dimension abbreviation in Portuguese."
   },
@@ -3016,6 +3017,7 @@
   "reportDialogCopiedJson": "JSON do relatório copiado",
   "reportTagLowPerformance": "Baixo desempenho",
   "reportTagWeakDeepZoom": "Zoom profundo limitado",
+  "reportTagNeedsDeepZoomImplementation": "É preciso implementar o zoom profundo",
   "reportTagLowDetail": "Poucos detalhes",
   "reportTagNoImage": "Sem imagem",
   "reportTagBadInitialView": "Vista inicial ruim",

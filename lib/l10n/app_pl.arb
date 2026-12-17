@@ -2099,6 +2099,7 @@
   },
   "numberWallSquares": "Kwadraty",
   "dimension2d": "2D",
+  "catalogDeepZoom": "Głębokie powiększenie",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard Polish dimension abbreviation. Compact abbreviation for spatial dimension."
   },
@@ -3181,6 +3182,7 @@
   "reportDialogCopiedJson": "Skopiowano raport w formacie JSON",
   "reportTagLowPerformance": "Niska wydajność",
   "reportTagWeakDeepZoom": "Słaba jakość przy dużym powiększeniu",
+  "reportTagNeedsDeepZoomImplementation": "Trzeba wdrożyć głębokie powiększenie",
   "reportTagLowDetail": "Mało szczegółów",
   "reportTagNoImage": "Brak obrazu",
   "reportTagBadInitialView": "Zły widok początkowy",

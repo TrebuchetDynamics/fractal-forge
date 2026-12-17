@@ -123,6 +123,10 @@ final class CatalogSearchQuery {
   ) sync* {
     yield entry.category;
     yield catalogCategory(l10n, entry.category);
+    if (entry.supportsDeepZoom) {
+      yield l10n.catalogDeepZoom;
+      if (l10n.localeName != _english.localeName) yield _english.catalogDeepZoom;
+    }
     final math = entry.mathematics;
     yield math.family;
     yield math.algebra;

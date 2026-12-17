@@ -2093,6 +2093,7 @@
   },
   "numberWallSquares": "平方數",
   "dimension2d": "2D",
+  "catalogDeepZoom": "深度縮放",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard dimension abbreviation in Chinese interfaces. Compact abbreviation for spatial dimension."
   },
@@ -3166,6 +3167,7 @@
   "reportDialogCopiedJson": "已複製報告 JSON",
   "reportTagLowPerformance": "效能不佳",
   "reportTagWeakDeepZoom": "深度縮放效果不佳",
+  "reportTagNeedsDeepZoomImplementation": "需要實作深度縮放功能",
   "reportTagLowDetail": "細節不足",
   "reportTagNoImage": "沒有影像",
   "reportTagBadInitialView": "初始視圖不佳",

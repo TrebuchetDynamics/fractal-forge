@@ -5163,6 +5163,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => 'Phóng sâu';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -7200,6 +7203,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => 'Phóng sâu kém';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation =>
+      'Cần triển khai tính năng phóng sâu';
 
   @override
   String get reportTagLowDetail => 'Ít chi tiết';

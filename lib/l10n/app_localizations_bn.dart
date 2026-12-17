@@ -5180,6 +5180,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => 'গভীর জুম';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -7221,6 +7224,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => 'গভীর জুম দুর্বল';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation => 'গভীর জুম যোগ করা দরকার';
 
   @override
   String get reportTagLowDetail => 'সূক্ষ্মতা কম';

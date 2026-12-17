@@ -5152,6 +5152,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dimension2d => 'دوبعدی';
 
   @override
+  String get catalogDeepZoom => 'بزرگ‌نمایی عمیق';
+
+  @override
   String get dimension3d => 'سه‌بعدی';
 
   @override
@@ -7200,6 +7203,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => 'ضعف در بزرگ‌نمایی عمیق';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation =>
+      'بزرگ‌نمایی عمیق باید پیاده‌سازی شود';
 
   @override
   String get reportTagLowDetail => 'جزئیات کم';

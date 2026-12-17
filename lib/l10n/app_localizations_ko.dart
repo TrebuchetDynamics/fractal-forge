@@ -5026,6 +5026,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => '고배율 확대';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -7007,6 +7010,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => '고배율 확대 미흡';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation => '고배율 확대 구현 필요';
 
   @override
   String get reportTagLowDetail => '세부 묘사 부족';

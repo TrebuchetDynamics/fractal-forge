@@ -5179,6 +5179,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dimension2d => '2B';
 
   @override
+  String get catalogDeepZoom => 'Derin yakınlaştırma';
+
+  @override
   String get dimension3d => '3B';
 
   @override
@@ -7233,6 +7236,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => 'Yetersiz derin yakınlaştırma';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation =>
+      'Derin yakınlaştırma eklenmeli';
 
   @override
   String get reportTagLowDetail => 'Az ayrıntı';

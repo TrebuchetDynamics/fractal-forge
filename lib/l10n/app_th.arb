@@ -2090,6 +2090,7 @@
   },
   "numberWallSquares": "จำนวนกำลังสอง",
   "dimension2d": "2 มิติ",
+  "catalogDeepZoom": "ซูมลึก",
   "@dimension2d": {
     "description": "Compact abbreviation for spatial dimension."
   },
@@ -3166,6 +3167,7 @@
   "reportDialogCopiedJson": "คัดลอก JSON ของรายงานแล้ว",
   "reportTagLowPerformance": "ประสิทธิภาพต่ำ",
   "reportTagWeakDeepZoom": "ซูมลึกได้ไม่ดี",
+  "reportTagNeedsDeepZoomImplementation": "ต้องเพิ่มฟังก์ชันซูมลึก",
   "reportTagLowDetail": "รายละเอียดน้อย",
   "reportTagNoImage": "ไม่มีภาพ",
   "reportTagBadInitialView": "มุมมองเริ่มต้นไม่ดี",

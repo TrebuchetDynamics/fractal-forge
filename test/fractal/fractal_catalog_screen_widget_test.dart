@@ -1838,7 +1838,7 @@ void main() {
 
       final subtitle = find.descendant(
         of: startHereCard('mandelbrot'),
-        matching: find.text('2D / Complex dynamics'),
+        matching: find.text('2D · Deep zoom / Complex dynamics'),
       );
       final color = tester.widget<Text>(subtitle).style!.color!;
       expect(contrastRatio(color, AppColors.surface), greaterThanOrEqualTo(7));

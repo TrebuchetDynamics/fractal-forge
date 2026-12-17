@@ -2117,6 +2117,7 @@
   },
   "numberWallSquares": "Kareler",
   "dimension2d": "2B",
+  "catalogDeepZoom": "Derin yakınlaştırma",
   "@dimension2d": {
     "description": "Compact abbreviation for spatial dimension."
   },
@@ -3192,6 +3193,7 @@
   "reportDialogCopiedJson": "JSON raporu kopyalandı",
   "reportTagLowPerformance": "Düşük performans",
   "reportTagWeakDeepZoom": "Yetersiz derin yakınlaştırma",
+  "reportTagNeedsDeepZoomImplementation": "Derin yakınlaştırma eklenmeli",
   "reportTagLowDetail": "Az ayrıntı",
   "reportTagNoImage": "Görüntü yok",
   "reportTagBadInitialView": "Kötü başlangıç görünümü",

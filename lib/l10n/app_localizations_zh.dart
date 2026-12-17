@@ -5007,6 +5007,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => '深度縮放';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -6961,6 +6964,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => '深度縮放效果不佳';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation => '需要實作深度縮放功能';
 
   @override
   String get reportTagLowDetail => '細節不足';

@@ -5249,6 +5249,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dimension2d => '2D';
 
   @override
+  String get catalogDeepZoom => 'Глибоке збільшення';
+
+  @override
   String get dimension3d => '3D';
 
   @override
@@ -7319,6 +7322,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get reportTagWeakDeepZoom => 'Недостатня глибина збільшення';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation =>
+      'Потрібно реалізувати глибоке збільшення';
 
   @override
   String get reportTagLowDetail => 'Мало деталей';

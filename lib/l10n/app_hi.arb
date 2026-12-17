@@ -2231,6 +2231,7 @@
   },
   "numberWallSquares": "वर्ग",
   "dimension2d": "2D",
+  "catalogDeepZoom": "गहरा ज़ूम",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard dimension abbreviation used in the catalog. Compact abbreviation for spatial dimension."
   },
@@ -3307,6 +3308,7 @@
   "reportDialogCopiedJson": "रिपोर्ट का JSON कॉपी हुआ",
   "reportTagLowPerformance": "धीमा प्रदर्शन",
   "reportTagWeakDeepZoom": "गहरा ज़ूम कमज़ोर है",
+  "reportTagNeedsDeepZoomImplementation": "गहरा ज़ूम जोड़ना ज़रूरी है",
   "reportTagLowDetail": "बारीकियाँ कम हैं",
   "reportTagNoImage": "चित्र नहीं है",
   "reportTagBadInitialView": "शुरुआती दृश्य खराब है",

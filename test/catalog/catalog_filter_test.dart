@@ -7,6 +7,7 @@ import 'package:flutter_fractals/features/catalog/data/catalog_entry.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_filter.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
+import 'package:flutter_fractals/l10n/app_localizations_es.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -98,6 +99,22 @@ void main() {
   group('CatalogFilter.apply', () {
     final exploreEntries =
         CatalogRepository.fromRegistry(ModuleRegistry()).exploreEntries;
+
+    test('Deep zoom finds the entries with deep navigation at launch', () {
+      for (final (locale, query) in [
+        (l10n, 'deep zoom'),
+        (AppLocalizationsEs(), 'zoom profundo'),
+        (AppLocalizationsEs(), 'deep zoom'),
+      ]) {
+        final result = CatalogFilter.apply(
+          entries: exploreEntries,
+          criteria: CatalogFilterCriteria(query: query),
+          l10n: locale,
+        );
+        expect(result.filteredEntries.map((entry) => entry.module.id),
+            unorderedEquals(['mandelbrot', 'julia', 'burning_ship']));
+      }
+    });
 
     for (final (query, firstId) in [
       ('mandel', 'mandelbrot'),

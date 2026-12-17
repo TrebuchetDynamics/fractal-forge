@@ -2093,6 +2093,7 @@
   },
   "numberWallSquares": "Квадрати",
   "dimension2d": "2D",
+  "catalogDeepZoom": "Глибоке збільшення",
   "@dimension2d": {
     "description": "Invariant: Compact abbreviation for spatial dimension."
   },
@@ -3169,6 +3170,7 @@
   "reportDialogCopiedJson": "JSON звіту скопійовано",
   "reportTagLowPerformance": "Низька продуктивність",
   "reportTagWeakDeepZoom": "Недостатня глибина збільшення",
+  "reportTagNeedsDeepZoomImplementation": "Потрібно реалізувати глибоке збільшення",
   "reportTagLowDetail": "Мало деталей",
   "reportTagNoImage": "Немає зображення",
   "reportTagBadInitialView": "Невдалий початковий вигляд",

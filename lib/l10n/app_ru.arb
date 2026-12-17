@@ -2090,6 +2090,7 @@
   },
   "numberWallSquares": "Квадраты",
   "dimension2d": "2D",
+  "catalogDeepZoom": "Глубокое увеличение",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard dimension label. Compact abbreviation for spatial dimension."
   },
@@ -3166,6 +3167,7 @@
   "reportDialogCopiedJson": "Отчёт в JSON скопирован",
   "reportTagLowPerformance": "Низкая производительность",
   "reportTagWeakDeepZoom": "Проблемы при сильном увеличении",
+  "reportTagNeedsDeepZoomImplementation": "Нужно реализовать глубокое увеличение",
   "reportTagLowDetail": "Мало деталей",
   "reportTagNoImage": "Нет изображения",
   "reportTagBadInitialView": "Неудачный начальный вид",

@@ -632,6 +632,15 @@ Key _catalogEntryKey(String part, String catalogId, bool startHere) {
 const _catalogGridControlSize = 48.0;
 const _catalogGridBorderWidth = 1.0;
 
+String _catalogMetadata(CatalogEntry entry, AppLocalizations l10n) {
+  final dimension = entry.module.dimension == FractalDimension.threeD
+      ? l10n.dimension3d
+      : l10n.dimension2d;
+  return entry.supportsDeepZoom
+      ? '$dimension · ${l10n.catalogDeepZoom}'
+      : dimension;
+}
+
 class _ModuleGridTile extends StatefulWidget {
   final CatalogEntry entry;
   final AppLocalizations l10n;
@@ -663,9 +672,7 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
 
   @override
   Widget build(BuildContext context) {
-    final is3D = widget.entry.module.dimension == FractalDimension.threeD;
-    final dimensionLabel =
-        is3D ? widget.l10n.dimension3d : widget.l10n.dimension2d;
+    final metadata = _catalogMetadata(widget.entry, widget.l10n);
     final name = widget.entry.module.displayName(widget.l10n);
     final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
         (context.read<AccessibilityService?>()?.reducedMotionEnabled ?? false);
@@ -679,8 +686,8 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
     return Semantics(
       // The Start here copy repeats a card from a family section; say which.
       label: widget.startHere
-          ? widget.l10n.semanticFractalCardStartHere(name, dimensionLabel)
-          : widget.l10n.semanticFractalCard(name, dimensionLabel),
+          ? widget.l10n.semanticFractalCardStartHere(name, metadata)
+          : widget.l10n.semanticFractalCard(name, metadata),
       button: true,
       child: _FocusableTapRegion(
         regionKey:
@@ -759,6 +766,26 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
                               ),
                             ),
                           ),
+                        if (widget.miniatures && widget.entry.supportsDeepZoom)
+                          PositionedDirectional(
+                            top: 3,
+                            start: 3,
+                            child: Tooltip(
+                              message: widget.l10n.catalogDeepZoom,
+                              excludeFromSemantics: true,
+                              child: const DecoratedBox(
+                                decoration: BoxDecoration(
+                                  color: Colors.black87,
+                                  shape: BoxShape.circle,
+                                ),
+                                child: Padding(
+                                  padding: EdgeInsets.all(2),
+                                  child: Icon(Icons.zoom_in_rounded,
+                                      size: 16, color: Colors.white),
+                                ),
+                              ),
+                            ),
+                          ),
                         if (!widget.miniatures)
                           PositionedDirectional(
                             top: 0,
@@ -805,7 +832,7 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
                             ),
                             const SizedBox(height: 4),
                             Text(
-                              dimensionLabel,
+                              metadata,
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.labelSmall.copyWith(
@@ -1048,19 +1075,17 @@ class _ModuleCardState extends State<_ModuleCard>
 
   @override
   Widget build(BuildContext context) {
-    final is3D = widget.entry.module.dimension == FractalDimension.threeD;
-    final dimensionLabel =
-        is3D ? widget.l10n.dimension3d : widget.l10n.dimension2d;
+    final metadata = _catalogMetadata(widget.entry, widget.l10n);
     final name = widget.entry.module.displayName(widget.l10n);
     // See the sibling card: localized via the existing key rather than built
     // inline in English.
     final semanticLabel = widget.startHere
-        ? widget.l10n.semanticFractalCardStartHere(name, dimensionLabel)
-        : widget.l10n.semanticFractalCard(name, dimensionLabel);
+        ? widget.l10n.semanticFractalCardStartHere(name, metadata)
+        : widget.l10n.semanticFractalCard(name, metadata);
 
     final reduceMotion = _catalogReducesMotion(context);
     final content =
-        _buildCardContent(name, dimensionLabel, reduceMotion: reduceMotion);
+        _buildCardContent(name, metadata, reduceMotion: reduceMotion);
 
     return Padding(
       padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -1137,7 +1162,7 @@ class _ModuleCardState extends State<_ModuleCard>
     });
   }
 
-  Widget _buildCardContent(String name, String dimensionLabel,
+  Widget _buildCardContent(String name, String metadata,
       {required bool reduceMotion}) {
     final highlighted = _isHovered || _isPressed;
     final duration = reduceMotion ? Duration.zero : AppAnimations.fast;
@@ -1190,7 +1215,7 @@ class _ModuleCardState extends State<_ModuleCard>
                       _buildTitle(name),
                       const SizedBox(height: 4),
                       Text(
-                        '$dimensionLabel / ${catalogCategory(widget.l10n, widget.entry.category)}',
+                        '$metadata / ${catalogCategory(widget.l10n, widget.entry.category)}',
                         style: AppTypography.bodySmall,
                       ),
                       const SizedBox(height: 4),
