@@ -1,5 +1,5 @@
 {
-  "base_revision": "1f3d512503f67e0c103d24f6eaba80fb16eff419",
+  "base_revision": "87348c6fe1573f27f90ddecc6269b260afb084ee",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -110,7 +110,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -850,7 +850,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -1592,7 +1592,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -2332,7 +2332,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -3083,7 +3083,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -3165,9 +3165,9 @@
         "test/migration/param_interpolation_oracle_test.dart": "c378e4b0f4e4d5fdb22605dddcef27333405c4c84b21bc7cb325f687aa830411",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d29f879c14f99cc1c9398bbc1e7ff7b58e939cd221efa0e0cf696c76c05c498c"
+        "test/migration/support/visual_presentation_evolution.dart": "c26be98d8eacbc7cc60a507fd87cca675b55c353284b8d4c36b615aec915b12d"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3286,7 +3286,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -3368,9 +3368,9 @@
         "test/migration/param_interpolation_oracle_test.dart": "c378e4b0f4e4d5fdb22605dddcef27333405c4c84b21bc7cb325f687aa830411",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "87dd0e8ee6a7b5c37cc90d794c91579835f02e7c323c751f98cdc93925a3b93f"
+        "test/migration/support/visual_presentation_evolution.dart": "b8781e44d161ed64075427752357d2de803a3728ef6dcb58dee425096ad6cdf4"
       }
     },
     "parameters": {
@@ -3482,7 +3482,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -4222,7 +4222,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -5001,7 +5001,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -5243,8 +5243,8 @@
         "test/migration/physical_events_oracle_test.dart": "01a916798cab7d1656e0b7445fc322db8c66b4757100d745ed979df01ade9971",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
-        "test/migration/support/visual_presentation_evolution.dart": "d29f879c14f99cc1c9398bbc1e7ff7b58e939cd221efa0e0cf696c76c05c498c"
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
+        "test/migration/support/visual_presentation_evolution.dart": "c26be98d8eacbc7cc60a507fd87cca675b55c353284b8d4c36b615aec915b12d"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5391,7 +5391,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -5633,8 +5633,8 @@
         "test/migration/physical_events_oracle_test.dart": "01a916798cab7d1656e0b7445fc322db8c66b4757100d745ed979df01ade9971",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
-        "test/migration/support/visual_presentation_evolution.dart": "87dd0e8ee6a7b5c37cc90d794c91579835f02e7c323c751f98cdc93925a3b93f"
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
+        "test/migration/support/visual_presentation_evolution.dart": "b8781e44d161ed64075427752357d2de803a3728ef6dcb58dee425096ad6cdf4"
       }
     },
     "precision-replay": {
@@ -5753,7 +5753,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -5834,9 +5834,9 @@
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d29f879c14f99cc1c9398bbc1e7ff7b58e939cd221efa0e0cf696c76c05c498c"
+        "test/migration/support/visual_presentation_evolution.dart": "c26be98d8eacbc7cc60a507fd87cca675b55c353284b8d4c36b615aec915b12d"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5953,7 +5953,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -6034,9 +6034,9 @@
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "87dd0e8ee6a7b5c37cc90d794c91579835f02e7c323c751f98cdc93925a3b93f"
+        "test/migration/support/visual_presentation_evolution.dart": "b8781e44d161ed64075427752357d2de803a3728ef6dcb58dee425096ad6cdf4"
       }
     },
     "presets": {
@@ -6148,7 +6148,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -6888,7 +6888,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -7639,7 +7639,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -7721,10 +7721,10 @@
         "test/migration/randomization_oracle_test.dart": "f3e8f4c93e979020c8ec82e6f6a69d3268777634e6e27bb21ce54e12e902d8e8",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d29f879c14f99cc1c9398bbc1e7ff7b58e939cd221efa0e0cf696c76c05c498c"
+        "test/migration/support/visual_presentation_evolution.dart": "c26be98d8eacbc7cc60a507fd87cca675b55c353284b8d4c36b615aec915b12d"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7843,7 +7843,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -7925,10 +7925,10 @@
         "test/migration/randomization_oracle_test.dart": "f3e8f4c93e979020c8ec82e6f6a69d3268777634e6e27bb21ce54e12e902d8e8",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "87dd0e8ee6a7b5c37cc90d794c91579835f02e7c323c751f98cdc93925a3b93f"
+        "test/migration/support/visual_presentation_evolution.dart": "b8781e44d161ed64075427752357d2de803a3728ef6dcb58dee425096ad6cdf4"
       }
     },
     "reference": {
@@ -8051,7 +8051,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -8740,10 +8740,10 @@
         "shaders/trigonometric_and_transcendental/special_functions/zeta_gpu.frag": "8cbebf70cd73810939448f39b8b66bcd65919aff7485b4550322d682346f2612",
         "test/migration/reference_render_test.dart": "c4cefe503994313d4cbe21243bb67e32e6e504cd3719ae1a41a45b28ead25ffb",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "d29f879c14f99cc1c9398bbc1e7ff7b58e939cd221efa0e0cf696c76c05c498c",
+        "test/migration/support/visual_presentation_evolution.dart": "c26be98d8eacbc7cc60a507fd87cca675b55c353284b8d4c36b615aec915b12d",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -8866,7 +8866,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -9555,10 +9555,10 @@
         "shaders/trigonometric_and_transcendental/special_functions/zeta_gpu.frag": "8cbebf70cd73810939448f39b8b66bcd65919aff7485b4550322d682346f2612",
         "test/migration/reference_render_test.dart": "c4cefe503994313d4cbe21243bb67e32e6e504cd3719ae1a41a45b28ead25ffb",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "87dd0e8ee6a7b5c37cc90d794c91579835f02e7c323c751f98cdc93925a3b93f",
+        "test/migration/support/visual_presentation_evolution.dart": "b8781e44d161ed64075427752357d2de803a3728ef6dcb58dee425096ad6cdf4",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -9672,7 +9672,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -10412,7 +10412,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -11161,7 +11161,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -11242,9 +11242,9 @@
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "d29f879c14f99cc1c9398bbc1e7ff7b58e939cd221efa0e0cf696c76c05c498c"
+        "test/migration/support/visual_presentation_evolution.dart": "c26be98d8eacbc7cc60a507fd87cca675b55c353284b8d4c36b615aec915b12d"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -11361,7 +11361,7 @@
         "lib/core/modules/fractals/juliabulb_3d_module.dart": "fc69f0b122c949d65af6c783aa80d6a3cf4a4a4f6f31d7f040ddc4e1fe6e346c",
         "lib/core/modules/fractals/langton_ant_frame.dart": "705f8d5d3961c1593194c8a647c2a96f5145346f36b679892222ebb715e51dc1",
         "lib/core/modules/fractals/langton_ant_module.dart": "c71613e3952215037f7c2deb6dfb9522ceb762557189da133d50c0a028023851",
-        "lib/core/modules/fractals/mandelbox_module.dart": "24c4f6a06542f2beaa73fbb91a106d28274707c2c8b833999dd4c3ada96ec493",
+        "lib/core/modules/fractals/mandelbox_module.dart": "b6c5e04ec40214b93bd9b5c6a9ba4f3277ae900c2c3889ee02c464ee7b3be3dd",
         "lib/core/modules/fractals/mandelbulb_module.dart": "c97198b95088795466b5599ffd0ea3b8335426d1d405d4e1601d9020eab327ec",
         "lib/core/modules/fractals/milnor_brieskorn_module.dart": "9c04dbc8aba8dc588ae55e2957afc11c34b990ec80db4fef2def9b579d8e0c79",
         "lib/core/modules/fractals/nova_module.dart": "8c5253752387b9ca6da5162c8363a3378ff3c48fbea580864169e28f647a745b",
@@ -11442,13 +11442,13 @@
         "pubspec.lock": "bdef0273bc2a108863d94cd2398337fa23c00e31f17defeb146c5dab24302dff",
         "test/migration/state_replay_test.dart": "66a3d910ed610be84daab536f9dbb374c2e4d17f043551bc5a23faf4965a66e2",
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
-        "test/migration/support/provenance_transition.dart": "0f33a739123b84f90496239ec02b84e10bac568c54aa8597ab63e26e5e45554d",
+        "test/migration/support/provenance_transition.dart": "3d9ec8a05a9eea5dff7c16cfa3a86ec21c51f872bda506ddba7030883ddf1dba",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "87dd0e8ee6a7b5c37cc90d794c91579835f02e7c323c751f98cdc93925a3b93f"
+        "test/migration/support/visual_presentation_evolution.dart": "b8781e44d161ed64075427752357d2de803a3728ef6dcb58dee425096ad6cdf4"
       }
     }
   },
-  "candidate_identity": "8e43dbc18f9637bf05267aff7ff248e57a669e14d2a14e4143ef09c60d143a71",
+  "candidate_identity": "8791070b67f3619061a294aa417f313f801838e67d1b016724d164cb652b641d",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},

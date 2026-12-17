@@ -313,6 +313,7 @@ void main() {
       ifsSetFramingTask,
       defaultViewFraming779Task,
       lifeLikeB000ExploreTask,
+      foldedSpaceTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
