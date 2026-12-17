@@ -1598,6 +1598,13 @@ const defaultViewFraming779Paths = [
 // Magnet II Julia and Transcendental Sin; no named presets.
 const _defaultViewFraming779DeltaHash =
     'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
+const burningSixJuliaTask = 'BURNING-SHIP-SIX-JULIA-815';
+const burningSixJuliaPaths = [
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+  ..._maintenanceHelpers,
+];
+const _burningSixJuliaDeltaHash =
+    '0e4d4c02748c7f2a48deab91ab5633d93c89631bc26ae524af37c329f9e8f238';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2472,6 +2479,7 @@ void validateVisualStage(Map stage,
         ifsCurveFramingTask => ifsCurveFramingPaths,
         ifsSetFramingTask => ifsSetFramingPaths,
         defaultViewFraming779Task => defaultViewFraming779Paths,
+        burningSixJuliaTask => burningSixJuliaPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2648,6 +2656,7 @@ void validateVisualStage(Map stage,
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
   final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
+  final burningSixJulia = stage['task'] == burningSixJuliaTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2784,6 +2793,7 @@ void validateVisualStage(Map stage,
         ifsCurveFraming ||
         ifsSetFraming ||
         defaultViewFraming779 ||
+        burningSixJulia ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2919,6 +2929,9 @@ void validateVisualStage(Map stage,
   } else if (defaultViewFraming779) {
     visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
         'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
+  } else if (burningSixJulia) {
+    visualRequire(visualHash(deltas) == _burningSixJuliaDeltaHash,
+        'unapproved BURNING-SHIP-SIX-JULIA-815 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4128,6 +4141,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == ifsCurveFramingTask ||
               stage['task'] == ifsSetFramingTask ||
               stage['task'] == defaultViewFraming779Task ||
+              stage['task'] == burningSixJuliaTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

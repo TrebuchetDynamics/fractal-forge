@@ -130,15 +130,17 @@ void main() {
         'mandelbrot': 1,
         'julia': 0,
         'burning_ship': 1,
+        'burning_ship_power6_julia': 0,
       };
       final previous = previousOpeningPalettes[module.id];
       if (previous != null) {
         // Only the opening palette changes, not the captured identity.
         final params = defaultPreset['params'] as Map<String, Object>;
-        expect(params['colorScheme'], 19);
+        final scheme = module.id == 'burning_ship_power6_julia' ? 52 : 19;
+        expect(params['colorScheme'], scheme);
         final palette =
             module.parameters.singleWhere((p) => p.id == 'colorScheme');
-        expect(palette.defaultValue, module.id == 'julia' ? 0 : 19);
+        expect(palette.defaultValue, module.id == 'julia' ? 0 : scheme);
         defaultPreset['params'] = {...params, 'colorScheme': previous};
       } else if (module.id == 'barnsley_fern') {
         // #232 supersedes only these three fields. Check their new values,
@@ -181,10 +183,11 @@ void main() {
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
       }
-      // #779 pins the new views in two_d_default_view_framing_test.
+      // #779 and #815 pin the new views in focused tests.
       // Reconstruct only the three changed fields from the retained Classic,
       // which is itself checked by the historical hash below.
       if (const {
+        'burning_ship_power6_julia',
         'magnet2_julia',
         'f0513_sec_z_c',
         'celtic_power5_julia',

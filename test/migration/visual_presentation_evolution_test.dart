@@ -584,6 +584,12 @@ void main() {
       'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
+    (
+      'BURNING-SHIP-SIX-JULIA-815 binds only the opening view and palette',
+      burningSixJuliaTask,
+      'CELTIC-POWER7-FRAME-785',
+      burningSixJuliaPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
