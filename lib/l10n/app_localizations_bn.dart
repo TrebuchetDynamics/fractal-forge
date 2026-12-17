@@ -8234,6 +8234,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get vorCapped => 'কাজের সীমায় পৌঁছে খোঁজা থেমেছে';
 
   @override
+  String get moduleHenonRecurrence => 'হেনন পুনরাবৃত্তি';
+
+  @override
+  String get henonRecurrenceRate => 'পুনরাবৃত্তির হার';
+
+  @override
+  String get mathHenonRecurrence =>
+      'মূলবিন্দু থেকে 100 ধাপ পরে 256টি বিন্দু তুলনা করুন। উজ্জ্বল ঘর এমন দুটি অবস্থান দেখায় যাদের দূরত্ব নির্ধারিত সীমার বেশি নয়।';
+
+  @override
   String get moduleDoubleDimer => 'দ্বৈত ডাইমার লুপ';
 
   @override

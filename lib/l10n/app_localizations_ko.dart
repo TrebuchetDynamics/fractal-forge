@@ -7994,6 +7994,16 @@ class AppLocalizationsKo extends AppLocalizations {
   String get vorCapped => '작업 한도에 도달해 탐색을 멈췄습니다.';
 
   @override
+  String get moduleHenonRecurrence => '에농 사상의 재현도';
+
+  @override
+  String get henonRecurrenceRate => '재현율';
+
+  @override
+  String get mathHenonRecurrence =>
+      '원점에서 100단계 진행한 후 256개 점을 비교합니다. 밝은 칸은 두 방문 위치의 거리가 임계값 이하임을 나타냅니다.';
+
+  @override
   String get moduleDoubleDimer => '이중 이합체 고리';
 
   @override

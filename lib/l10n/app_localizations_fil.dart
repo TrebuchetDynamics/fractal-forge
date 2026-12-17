@@ -8384,6 +8384,16 @@ class AppLocalizationsFil extends AppLocalizations {
       'Huminto ang paghahanap dahil naabot ang limitasyon sa pagkukuwenta';
 
   @override
+  String get moduleHenonRecurrence => 'Pagbalik sa mapa ni Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Dalas ng pagbalik';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Ihambing ang 256 na punto matapos ang 100 hakbang mula sa pinagmulan. Ang maliwanag na kahon ay tanda ng dalawang pagbisita na ang layo ay hindi lampas sa hangganan.';
+
+  @override
   String get moduleDoubleDimer => 'Mga ikot ng dobleng dimer';
 
   @override

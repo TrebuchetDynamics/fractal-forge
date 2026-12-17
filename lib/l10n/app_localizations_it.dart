@@ -8371,6 +8371,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Ricerca interrotta al raggiungimento del limite di calcolo';
 
   @override
+  String get moduleHenonRecurrence => 'Ricorrenza di Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Ricorrenza';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Confronta 256 punti dopo 100 passi dall’origine. Una cella illuminata indica due visite a una distanza non superiore alla soglia.';
+
+  @override
   String get moduleDoubleDimer => 'Cicli a doppio dimero';
 
   @override

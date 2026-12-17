@@ -8220,6 +8220,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get vorCapped => 'Đã dừng tìm kiếm vì đạt giới hạn tính toán';
 
   @override
+  String get moduleHenonRecurrence => 'Hồi quy Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Tỷ lệ hồi quy';
+
+  @override
+  String get mathHenonRecurrence =>
+      'So sánh 256 điểm sau 100 bước từ gốc tọa độ. Ô sáng biểu thị hai lần ghé qua có khoảng cách không vượt ngưỡng.';
+
+  @override
   String get moduleDoubleDimer => 'Vòng lặp dimer kép';
 
   @override

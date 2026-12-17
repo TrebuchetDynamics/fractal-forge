@@ -8201,6 +8201,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vorCapped => 'Search stopped at the work cap';
 
   @override
+  String get moduleHenonRecurrence => 'Hénon recurrence';
+
+  @override
+  String get henonRecurrenceRate => 'Recurrence';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Compare 256 points after 100 steps from the origin. A lit cell marks two visits within the threshold.';
+
+  @override
   String get moduleDoubleDimer => 'Double-dimer loops';
 
   @override

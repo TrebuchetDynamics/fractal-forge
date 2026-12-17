@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1125,
+    "explore_core": 1126,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -673,6 +673,7 @@
       "core.heart_julia",
       "core.henon",
       "core.henon_heiles_escape_basin",
+      "core.henon_recurrence",
       "core.herman_ring_julia",
       "core.hermite",
       "core.hexaflake",
@@ -1145,6 +1146,20 @@
     "performance": []
   },
   "rows": [
+    {
+      "id": "core.henon_recurrence",
+      "source_id": "henon_recurrence",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "henon_recurrence",
+      "shader": "",
+      "runtime_preview": "Canvas thumbnail, threshold edits and decoded PNG checked in test/modules/henon_recurrence_test.dart (Flutter tester, not hardware GPU qualification).",
+      "references": [
+        "lib/core/modules/fractals/henon_recurrence.dart",
+        "lib/features/renderer/widgets/renderer/henon_recurrence_view.dart"
+      ]
+    },
     {
       "id": "core.baker_map",
       "source_id": "baker_map",

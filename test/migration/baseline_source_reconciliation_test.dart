@@ -301,6 +301,7 @@ void main() {
       bakerMapTask,
       threeplyTask,
       lazySusanTask,
+      henonRecurrenceTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

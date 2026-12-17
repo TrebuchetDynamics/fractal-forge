@@ -8215,6 +8215,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
 
   @override
+  String get moduleHenonRecurrence => 'بازگشت هنون';
+
+  @override
+  String get henonRecurrenceRate => 'نرخ بازگشت';
+
+  @override
+  String get mathHenonRecurrence =>
+      'پس از 100 گام از مبدأ، 256 نقطه را مقایسه کنید. خانهٔ روشن دو بازدید را نشان می‌دهد که فاصلهٔ آن‌ها از آستانه بیشتر نیست.';
+
+  @override
   String get moduleDoubleDimer => 'حلقه‌های دایمر دوگانه';
 
   @override
