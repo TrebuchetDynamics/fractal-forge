@@ -422,15 +422,16 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   bool _requiresGpuForExport(BuildContext context, FractalController controller,
       {LooperPlan? loop}) {
     // A loop exports its saved points, not the current preview frame.
+    final id = loop?.module.id ?? controller.module.id;
     final needsGpu = loop == null
-        ? isLazySusan(controller.module.id, controller.params['variation'])
-        : loop.points.any((point) =>
-            isLazySusan(loop.module.id, point.params['variation']));
+        ? requiresGpuForParams(id, controller.params)
+        : loop.points.any((point) => requiresGpuForParams(id, point.params));
     if (!needsGpu || !_currentRendererPlan(controller).usesCpuRenderer) {
       return false;
     }
+    final l10n = AppLocalizations.of(context)!;
     ScaffoldMessenger.of(context).showSnackBar(appFeedbackSnackBar(
-      message: AppLocalizations.of(context)!.lazySusanGpuOnly,
+      message: id == 'lyapunov' ? l10n.lyapunovGpuOnly : l10n.lazySusanGpuOnly,
       success: false,
     ));
     return true;
@@ -641,6 +642,9 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final frozenPng = switch (exportModule.id) {
       'coupled_logistic_map_lattice' => latticeFrameFor(exportState).png,
       'henon_recurrence' => HenonRecurrenceFrame(exportState).png,
+      'lorenz_3d' || 'rossler_3d' => AttractorTrajectoryPainter.frozen(
+          FractalRenderSnapshot.trajectory(controller, exportState),
+        ).png,
       _ => null,
     };
     final fibonacciCapture = exportModule.id == 'fibonacci_complex_julia'

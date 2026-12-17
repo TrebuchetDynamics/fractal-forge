@@ -255,6 +255,24 @@ abstract class AppLocalizations {
   /// **'Lazy Susan'**
   String get catalogOptionLazySusan;
 
+  /// Lyapunov editor: short heading for chips choosing the repeating rate order.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate sequence'**
+  String get catalogParamRateSequence;
+
+  /// Lyapunov editor slider for the third rate, 0–4. Keep the symbol C.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate C'**
+  String get catalogParamRateC;
+
+  /// Viewer and export error for longer Lyapunov words on CPU. Direct the user to GPU rendering; a CPU preview is not available on every platform.
+  ///
+  /// In en, this message translates to:
+  /// **'This Lyapunov sequence is unavailable on CPU. Switch to GPU.'**
+  String get lyapunovGpuOnly;
+
   /// Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices.
   ///
   /// In en, this message translates to:
@@ -12674,7 +12692,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1110 fractals'**
+  /// **'1112 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13340,7 +13358,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1110 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1112 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.
@@ -15251,6 +15269,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search stopped at the work cap'**
   String get vorCapped;
+
+  /// Short math summary and formula label for the 3D trajectory camera projection.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotatable 3D orbit'**
+  String get mathProjectionCamera;
+
+  /// Explore title for the rotatable Lorenz trajectory, distinct from the planar entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorenz Attractor (3D)'**
+  String get moduleLorenz3D;
+
+  /// Explore title for the rotatable Rossler trajectory, distinct from the planar entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rössler Attractor (3D)'**
+  String get moduleRossler3D;
 
   /// Explore title for the Hénon recurrence plot, distinct from the map.
   ///

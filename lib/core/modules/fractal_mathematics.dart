@@ -1,3 +1,5 @@
+// Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
+// Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
 // Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
 // Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
 // Third-party: baker-map, see THIRD_PARTY_NOTICES.md
@@ -66,6 +68,7 @@ class FractalMathematics {
       family = 'Maps, flows and attractors';
       algebra = 'Real';
       view = switch (trajectory.projection) {
+        OrbitProjection.camera => _english.mathProjectionCamera,
         OrbitProjection.xz => 'Finite 3D orbit projected to x-z',
         OrbitProjection.thomasOblique =>
           'Finite 3D orbit projected to an orthonormal oblique plane',
@@ -338,6 +341,14 @@ class FractalMathematics {
       return display('x′ = 1 − 1.4x² + y; y′ = 0.3x; '
           '‖pᵢ − pⱼ‖₂ ≤ ε = $epsilon; i,j = 0…255');
     }
+    if (_module.id == 'lyapunov') {
+      final options = _module.parameters.singleWhere((p) => p.id == 'sequence').options;
+      final selected = options.where((o) => o.value == params['sequence']).firstOrNull;
+      final word = (selected ?? options.first).label(l10n);
+      final rate = (params['rateC'] as num? ?? 3.5).toStringAsFixed(2);
+      final slice = word.contains('C') ? ', C = $rate' : '';
+      return display('$word$slice; x₀ = 0.5; x′ = r·x(1−x); λ = ⟨ln |r(1−2x′)|⟩');
+    }
     if (_module.id == 'fractal_flame' && params['variation'] == 41) {
       return display('${l10n.catalogOptionLazySusan}: '
           'p′ = R(θ)p, θ = (π/2) max(1 − ‖p‖, 0)');
@@ -403,7 +414,7 @@ class FractalMathematics {
     if (_module.id == 'menger_4d_slice') {
       final k = bounded('sliceIndex').round();
       return display('(x,y,z,w) ∈ [0,1)⁴, w = ($k + ½)/81, '
-          'N = ${bounded('iterations').round()}');
+          'N = ${bounded('depth').round()}');
     }
     if (_module.id == 'baker_map') {
       return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
@@ -417,7 +428,9 @@ class FractalMathematics {
           'dx/dt = sin(y)-0.208186x; dy/dt = sin(z)-0.208186y; dz/dt = sin(x)-0.208186z',
         AttractorSystem.fourWing =>
           'dx/dt = 0.2x+yz; dy/dt = 0.01x-0.4y-xz; dz/dt = -z-xy+0.6',
-        AttractorSystem.lorenz2d =>
+        AttractorSystem.rossler3d =>
+          'dx/dt = -y-z; dy/dt = x+0.2y; dz/dt = 0.2+z(x-5.7)',
+        AttractorSystem.lorenz2d || AttractorSystem.lorenz3d =>
           'dx/dt = 10(y-x); dy/dt = x(28-z)-y; dz/dt = xy-(8/3)z',
       };
       final seed = trajectory.seed;
@@ -427,7 +440,9 @@ class FractalMathematics {
         trajectory.stepSize.toString(),
         trajectory.burnInSteps.toString(),
         trajectory.retainedSteps.toString(),
-        trajectory.projection.name,
+        trajectory.projection == OrbitProjection.camera
+            ? l10n.mathProjectionCamera
+            : trajectory.projection.name,
       ));
     }
     switch (file) {

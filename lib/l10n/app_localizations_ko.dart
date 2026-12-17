@@ -69,6 +69,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogOptionLazySusan => '회전판';
 
   @override
+  String get catalogParamRateSequence => '비율 순서';
+
+  @override
+  String get catalogParamRateC => '비율 C';
+
+  @override
+  String get lyapunovGpuOnly => '이 랴푸노프 수열은 CPU에서 표시할 수 없습니다. GPU로 전환하세요.';
+
+  @override
   String get lazySusanGpuOnly => '회전판에는 GPU가 필요합니다. GPU로 전환하거나 다른 변형을 선택하세요.';
 
   @override
@@ -6553,7 +6562,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,110개';
+  String get homeFractalCountBadge => '프랙탈 1,112개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6942,7 +6951,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,110개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,112개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';
@@ -8009,6 +8018,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vorCapped => '작업 한도에 도달해 탐색을 멈췄습니다.';
+
+  @override
+  String get mathProjectionCamera => '회전 가능한 3D 궤도';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz 끌개(3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler 끌개(3D)';
 
   @override
   String get moduleHenonRecurrence => '에농 사상의 재현도';

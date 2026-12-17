@@ -69,6 +69,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogOptionLazySusan => 'Bandeja giratória';
 
   @override
+  String get catalogParamRateSequence => 'Sequência de taxas';
+
+  @override
+  String get catalogParamRateC => 'Taxa C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Esta sequência de Lyapunov não está disponível na CPU. Mude para a GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'A bandeja giratória requer a GPU. Mude para a GPU ou escolha outra variação.';
 
@@ -6831,7 +6841,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 fractais';
+  String get homeFractalCountBadge => '1112 fractais';
 
   @override
   String get catalogAllFractals => 'Todos os fractais';
@@ -7246,7 +7256,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explore 1110 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
+      'Explore 1112 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
 
   @override
   String get settingsSourceCode => 'Código-fonte';
@@ -8353,6 +8363,15 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get vorCapped => 'Busca interrompida ao atingir o limite de cálculo';
+
+  @override
+  String get mathProjectionCamera => 'Órbita 3D giratória';
+
+  @override
+  String get moduleLorenz3D => 'Atrator de Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atrator de Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Recorrência de Hénon';

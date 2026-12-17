@@ -69,6 +69,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogOptionLazySusan => 'Lazy Susan';
 
   @override
+  String get catalogParamRateSequence => 'Rate sequence';
+
+  @override
+  String get catalogParamRateC => 'Rate C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'This Lyapunov sequence is unavailable on CPU. Switch to GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.';
 
@@ -6713,7 +6723,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 fractals';
+  String get homeFractalCountBadge => '1112 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7124,7 +7134,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1110 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1112 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';
@@ -8216,6 +8226,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vorCapped => 'Search stopped at the work cap';
+
+  @override
+  String get mathProjectionCamera => 'Rotatable 3D orbit';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz Attractor (3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler Attractor (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Hénon recurrence';

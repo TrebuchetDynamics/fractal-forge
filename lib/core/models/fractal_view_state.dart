@@ -202,7 +202,8 @@ class FractalViewState {
   /// Compensates for the narrower horizontal field of a height-scaled 3D
   /// shader in portrait, without changing the recorded camera orientation.
   FractalViewState fitRayMarchedPortrait(Size viewport) {
-    if (viewport.isEmpty ||
+    if (trajectory != null ||
+        viewport.isEmpty ||
         !viewport.isFinite ||
         viewport.width >= viewport.height) {
       return this;

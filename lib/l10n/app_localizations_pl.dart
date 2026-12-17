@@ -71,6 +71,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogOptionLazySusan => 'Taca obrotowa';
 
   @override
+  String get catalogParamRateSequence => 'Kolejność współczynników';
+
+  @override
+  String get catalogParamRateC => 'Współczynnik C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Ta sekwencja Lapunowa jest niedostępna na CPU. Przełącz na GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Taca obrotowa wymaga GPU. Przełącz się na GPU lub wybierz inną wariację.';
 
@@ -6850,7 +6860,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 fraktali';
+  String get homeFractalCountBadge => '1112 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7272,7 +7282,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1110 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1112 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';
@@ -8382,6 +8392,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get vorCapped => 'Przerwano wyszukiwanie po osiągnięciu limitu pracy';
+
+  @override
+  String get mathProjectionCamera => 'Obracalna orbita 3D';
+
+  @override
+  String get moduleLorenz3D => 'Atraktor Lorenza (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atraktor Rösslera (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Rekurencja Hénona';

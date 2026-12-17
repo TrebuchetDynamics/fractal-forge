@@ -69,6 +69,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogOptionLazySusan => 'صفحهٔ گردان';
 
   @override
+  String get catalogParamRateSequence => 'دنبالهٔ نرخ‌ها';
+
+  @override
+  String get catalogParamRateC => 'نرخ ⁦C⁩';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'نمایش این دنبالهٔ لیاپانوف با پردازندهٔ مرکزی ممکن نیست. به پردازندهٔ گرافیکی تغییر دهید.';
+
+  @override
   String get lazySusanGpuOnly =>
       'صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.';
 
@@ -6721,7 +6731,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۱۰ فراکتال';
+  String get homeFractalCountBadge => '۱۱۱۲ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7134,7 +7144,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۱۰ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۱۲ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -8230,6 +8240,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
+
+  @override
+  String get mathProjectionCamera => 'مدار سه‌بعدی چرخاندنی';
+
+  @override
+  String get moduleLorenz3D => 'جاذب Lorenz (سه‌بعدی)';
+
+  @override
+  String get moduleRossler3D => 'جاذب Rössler (سه‌بعدی)';
 
   @override
   String get moduleHenonRecurrence => 'بازگشت هنون';

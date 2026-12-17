@@ -69,6 +69,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogOptionLazySusan => 'Plateau tournant';
 
   @override
+  String get catalogParamRateSequence => 'Suite des taux';
+
+  @override
+  String get catalogParamRateC => 'Taux C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Cette suite de Lyapunov est indisponible sur CPU. Passez au GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Le plateau tournant nécessite le GPU. Passez au GPU ou sélectionnez une autre variation.';
 
@@ -6849,7 +6859,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 110 fractales';
+  String get homeFractalCountBadge => '1 112 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7266,7 +7276,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 110 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 112 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -8376,6 +8386,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vorCapped => 'Recherche arrêtée à la limite de calcul';
+
+  @override
+  String get mathProjectionCamera => 'Orbite 3D orientable';
+
+  @override
+  String get moduleLorenz3D => 'Attracteur de Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Attracteur de Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Récurrence de Hénon';

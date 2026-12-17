@@ -70,6 +70,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogOptionLazySusan => 'Döner tabla';
 
   @override
+  String get catalogParamRateSequence => 'Oran dizisi';
+
+  @override
+  String get catalogParamRateC => 'C oranı';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Bu Lyapunov dizisi CPU’da kullanılamaz. GPU’ya geçin.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.';
 
@@ -6753,7 +6763,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 fraktal';
+  String get homeFractalCountBadge => '1112 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7166,7 +7176,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1110 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1112 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';
@@ -8269,6 +8279,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get vorCapped => 'İşlem sınırına ulaşıldığı için arama durdu';
+
+  @override
+  String get mathProjectionCamera => 'Döndürülebilir 3B yörünge';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz çekicisi (3B)';
+
+  @override
+  String get moduleRossler3D => 'Rössler çekicisi (3B)';
 
   @override
   String get moduleHenonRecurrence => 'Hénon yinelemesi';

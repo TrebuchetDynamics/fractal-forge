@@ -16,6 +16,8 @@ void main() {
     };
 
     expect(ids, {
+      'lorenz_3d',
+      'rossler_3d',
       'mandelbox',
       'coral_growth_3d',
       'f0597_sierpinski_carpet_3d_menger_cross',

@@ -69,6 +69,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogOptionLazySusan => 'گھومتی تھالی';
 
   @override
+  String get catalogParamRateSequence => 'شرحوں کی ترتیب';
+
+  @override
+  String get catalogParamRateC => 'شرح ⁦C⁩';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'یہ لیاپونوف ترتیب مرکزی پروسیسر پر دستیاب نہیں ہے۔ گرافکس پروسیسر استعمال کریں۔';
+
+  @override
   String get lazySusanGpuOnly =>
       'گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔';
 
@@ -6730,7 +6740,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 فریکٹل';
+  String get homeFractalCountBadge => '1112 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7139,7 +7149,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1110 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1112 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -8237,6 +8247,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vorCapped => 'کام کی حد پر تلاش رک گئی';
+
+  @override
+  String get mathProjectionCamera => 'قابل گردش سہ جہتی مدار';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz کا جاذب (سہ جہتی)';
+
+  @override
+  String get moduleRossler3D => 'Rössler کا جاذب (سہ جہتی)';
 
   @override
   String get moduleHenonRecurrence => 'ہینون کی واپسی';

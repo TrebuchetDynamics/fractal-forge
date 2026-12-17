@@ -69,6 +69,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogOptionLazySusan => 'Вращающийся диск';
 
   @override
+  String get catalogParamRateSequence => 'Последовательность коэффициентов';
+
+  @override
+  String get catalogParamRateC => 'Коэффициент C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Эта последовательность Ляпунова недоступна на ЦП. Переключитесь на ГП.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.';
 
@@ -6850,7 +6860,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 фракталов';
+  String get homeFractalCountBadge => '1112 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7271,7 +7281,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1110 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1112 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';
@@ -8378,6 +8388,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get vorCapped => 'Поиск остановлен: исчерпан лимит вычислений';
+
+  @override
+  String get mathProjectionCamera => 'Вращаемая 3D-орбита';
+
+  @override
+  String get moduleLorenz3D => 'Аттрактор Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Аттрактор Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Возвраты Эно';

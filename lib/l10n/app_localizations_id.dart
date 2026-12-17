@@ -69,6 +69,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogOptionLazySusan => 'Piring putar';
 
   @override
+  String get catalogParamRateSequence => 'Urutan laju';
+
+  @override
+  String get catalogParamRateC => 'Laju C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Urutan Lyapunov ini tidak tersedia di CPU. Beralihlah ke GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Piring putar memerlukan GPU. Beralihlah ke GPU atau pilih variasi lain.';
 
@@ -6741,7 +6751,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 fraktal';
+  String get homeFractalCountBadge => '1112 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7149,7 +7159,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1110 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1112 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';
@@ -8252,6 +8262,15 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get vorCapped => 'Pencarian dihentikan karena batas kerja tercapai';
+
+  @override
+  String get mathProjectionCamera => 'Orbit 3D yang dapat diputar';
+
+  @override
+  String get moduleLorenz3D => 'Atraktor Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atraktor Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Rekurensi Hénon';

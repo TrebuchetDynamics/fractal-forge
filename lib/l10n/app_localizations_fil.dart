@@ -70,6 +70,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogOptionLazySusan => 'Umiikot na plato';
 
   @override
+  String get catalogParamRateSequence => 'Pagkakasunod ng mga rate';
+
+  @override
+  String get catalogParamRateC => 'Halaga ng C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Hindi available sa CPU ang sequence na ito ng Lyapunov. Lumipat sa GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Kailangan ng GPU para sa umiikot na plato. Lumipat sa GPU o pumili ng ibang baryasyon.';
 
@@ -6863,7 +6873,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1110 na fractal';
+  String get homeFractalCountBadge => '1112 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7277,7 +7287,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1110 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1112 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
@@ -8399,6 +8409,15 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get vorCapped =>
       'Huminto ang paghahanap dahil naabot ang limitasyon sa pagkukuwenta';
+
+  @override
+  String get mathProjectionCamera => 'Naiikot na orbit na 3D';
+
+  @override
+  String get moduleLorenz3D => 'Atraktor ni Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atraktor ni Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Pagbalik sa mapa ni Hénon';

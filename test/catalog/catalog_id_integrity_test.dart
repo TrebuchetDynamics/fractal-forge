@@ -18,15 +18,15 @@ import '../helpers/catalog_id_collisions.dart';
 ///
 /// - Escape-time catalog raw unique IDs       : 596
 /// - Raymarched-3D catalog unique IDs         :  60
-/// - Custom hand-built modules                :  32
+/// - Custom hand-built modules                :  34
 ///   (julia, julia_dual, phoenix, nova, mandelbulb, mandelbox,
 ///    hydrogen_orbital, quaternion_julia_3d, quaternion_julia_cubic_3d, juliabulb_3d,
 ///    perron_tree, milnor_brieskorn, number_wall, fibonacci_complex_julia,
 ///    recursive_sine_sphere, recaman_arcs, ulam_spiral, sacks_spiral, zeta_critical_strip,
-///    coupled_logistic_map_lattice, langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure, poisson_voronoi_crossing, uniform_spanning_tree, double_dimer, baker_map, henon_recurrence)
-/// - Total ModuleRegistry modules (debug/test) : 1128
-/// - Production modules excluding diagnostics  : 1121
-/// - Production fractals excluding visualizations and Feedback Loop : 1110
+///    coupled_logistic_map_lattice, langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure, poisson_voronoi_crossing, uniform_spanning_tree, double_dimer, baker_map, henon_recurrence, lorenz_3d, rossler_3d)
+/// - Total ModuleRegistry modules (debug/test) : 1130
+/// - Production modules excluding diagnostics  : 1123
+/// - Production fractals excluding visualizations and Feedback Loop : 1112
 ///
 /// The README and package description count the subset visible in Explore.
 /// See readme_catalog_claims_test.dart for the filter and regeneration check.
@@ -126,10 +126,10 @@ void main() {
       registry = ModuleRegistry();
     });
 
-    test('total module count is 1128 in debug/test', () {
+    test('total module count is 1130 in debug/test', () {
       // Debug/test builds include 7 diagnostic modules. The public fractal count
       // also excludes visualizations and image effects.
-      expect(registry.modules.length, 1128,
+      expect(registry.modules.length, 1130,
           reason: 'Update this constant when modules are intentionally '
               'added to or removed from the de-duplicated registry.');
     });
@@ -164,7 +164,7 @@ void main() {
           .toList();
       expect(
         empty,
-        unorderedEquals(['coupled_logistic_map_lattice', 'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence']),
+        unorderedEquals(['coupled_logistic_map_lattice', 'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence', 'lorenz_3d', 'rossler_3d']),
       );
     });
 
@@ -190,7 +190,7 @@ void main() {
         'number_wall',
         'coupled_logistic_map_lattice', 'langton_ant',
         'epicycles',
-        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence',
+        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence', 'lorenz_3d', 'rossler_3d',
         'tesseract',
         'fibonacci_complex_julia',
         'recaman_arcs',

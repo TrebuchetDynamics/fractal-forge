@@ -1,3 +1,4 @@
+import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -81,11 +82,11 @@ void main() {
         [slider.min, slider.max, slider.step, slider.defaultValue],
         [0, 80, 1, 0],
       );
-      final depth = m.parameters.singleWhere((p) => p.id == 'iterations');
+      final depth = m.parameters.singleWhere((p) => p.id == 'depth');
       expect([depth.min, depth.max, depth.step], [1, 4, 1]);
       expect(
         m.parameters.map((p) => p.id),
-        unorderedEquals(['iterations', 'sliceIndex', 'colorScheme']),
+        unorderedEquals(['depth', 'sliceIndex', 'colorScheme']),
       );
       final cells = _cells(1);
       expect(cells.length, 48);
@@ -105,7 +106,7 @@ void main() {
     return rgba(
       await render(
         p.copyWith(
-          params: {...p.params, 'iterations': depth, 'sliceIndex': k},
+          params: {...p.params, 'depth': depth, 'sliceIndex': k},
           view: p.view.copyWith(
             rotation: rotation ?? Vector3.zero(),
             zoom: size == 27 ? 0.5 : 1,
@@ -129,6 +130,26 @@ void main() {
       expect(alpha(7, 2), 0);
       expect(alpha(8, 2), 0);
     }
+  });
+
+  test('a quarter turn preserves half-open face and third ownership', () async {
+    // Looking along +x swaps the fixed x coordinate for z. The mask is
+    // symmetric under that permutation, even on a ternary boundary.
+    final front = await at(1, 40, 9);
+    final side = await at(1, 40, 9, rotation: Vector3(0, math.pi / 2, 0));
+    for (var i = 3; i < front.length; i += 4) {
+      expect(side[i], front[i], reason: 'pixel ${i ~/ 4}');
+    }
+  });
+
+  test('an oblique ray enters through a hole and hits the far layer', () async {
+    // At pixel (8,7) the ray has y=0 and x+z/2=sqrt(5)/20 relative to
+    // the center. At z=1/2, x is in the middle third. At z=-1/4 both
+    // x and z are outer digits. A middle w excludes this entire ray.
+    final rotation = Vector3(0, math.atan(0.5), 0);
+    const alpha = (7 * 15 + 8) * 4 + 3;
+    expect((await at(1, 13, 15, rotation: rotation))[alpha], 255);
+    expect((await at(1, 40, 15, rotation: rotation))[alpha], 0);
   });
 
   test(
@@ -168,7 +189,7 @@ void main() {
       final controller = FractalController(registry)
         ..selectModule(map(), animate: false);
       addTearDown(controller.dispose);
-      controller.updateParam('iterations', 3);
+      controller.updateParam('depth', 3);
       controller.updateParam('sliceIndex', 40);
       final angles = Vector3(.44, -.31, .2);
       controller.updateRotation(angles);
@@ -181,17 +202,26 @@ void main() {
       );
       const side = 64;
       final before = await rgba(await render(current(), side));
+      // FractalRenderer injects a scaled iteration budget into the live frame.
+      // It must not change the selected geometry relative to preset/export.
+      final liveFrame = current().copyWith(
+        params: {...controller.params, 'iterations': 160},
+      );
+      expect(await rgba(await render(liveFrame, side)), before);
       await (await PresetStore.create()).saveUserPreset(current());
-      await controller.applyPreset(map().defaultPreset);
+      controller.resetParams();
       expect(controller.params['sliceIndex'], 0);
-      expect(controller.params['iterations'], 2);
+      expect(controller.params['depth'], 2);
+      expect(controller.view.rotation, angles);
+      controller.resetView(viewport: const ui.Size.square(64));
       expect(controller.view.rotation, map().defaultPreset.view.rotation);
+      expect(controller.view.zoom, map().defaultPreset.view.zoom);
       final saved = (await (await PresetStore.create()).loadUserPresets(
         _id,
       )).single;
       await controller.applyPreset(saved);
       expect(controller.params['sliceIndex'], 40);
-      expect(controller.params['iterations'], 3);
+      expect(controller.params['depth'], 3);
       expect(controller.view.rotation, angles);
       expect(controller.view.zoom, 1.25);
       final reopened = await render(current(), side);

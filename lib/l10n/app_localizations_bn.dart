@@ -70,6 +70,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogOptionLazySusan => 'ঘূর্ণায়মান চাকতি';
 
   @override
+  String get catalogParamRateSequence => 'হারের ক্রম';
+
+  @override
+  String get catalogParamRateC => 'হার C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'এই লিয়াপুনভ ক্রমটি CPU-তে দেখানো যায় না। GPU-তে যান।';
+
+  @override
   String get lazySusanGpuOnly =>
       'ঘূর্ণায়মান চাকতির জন্য GPU প্রয়োজন। GPU-তে যান বা অন্য রূপান্তর বেছে নিন।';
 
@@ -6746,7 +6756,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১১০টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১১২টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7156,7 +7166,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১১০টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১১২টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
@@ -8249,6 +8259,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get vorCapped => 'কাজের সীমায় পৌঁছে খোঁজা থেমেছে';
+
+  @override
+  String get mathProjectionCamera => 'ঘোরানো যায় এমন ত্রিমাত্রিক কক্ষপথ';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz আকর্ষক (ত্রিমাত্রিক)';
+
+  @override
+  String get moduleRossler3D => 'Rössler আকর্ষক (ত্রিমাত্রিক)';
 
   @override
   String get moduleHenonRecurrence => 'হেনন পুনরাবৃত্তি';

@@ -21,6 +21,9 @@
   "catalogOptionHighContrastMono": "Monocromo de alto contraste",
   "catalogOptionHorseshoe": "Herradura",
   "catalogOptionLazySusan": "Plato giratorio",
+  "catalogParamRateSequence": "Secuencia de tasas",
+  "catalogParamRateC": "Tasa C",
+  "lyapunovGpuOnly": "Esta secuencia de Lyapunov no está disponible en la CPU. Cambia a la GPU.",
   "lazySusanGpuOnly": "El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.",
   "catalogOptionHydrogenBlue": "Azul de hidrógeno",
   "catalogOptionLinear": "Lineal",
@@ -2326,7 +2329,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1110 fractales",
+  "homeFractalCountBadge": "1112 fractales",
 
   "catalogAllFractals": "Todos los fractales",
   "catalogCategoriesScrollForward": "Más categorías",
@@ -2471,7 +2474,7 @@
   "exportResolutionCustom": "Personalizada",
   "settingsColorTheme": "Tema de color",
   "settingsColorThemeSubtitle": "Elige un estilo de contraste y superficie.",
-  "settingsAboutBlurb": "Exploración acelerada por GPU de 1110 fractales de producción, con zoom profundo y renderizado en tiempo real.",
+  "settingsAboutBlurb": "Exploración acelerada por GPU de 1112 fractales de producción, con zoom profundo y renderizado en tiempo real.",
   "settingsSourceCode": "Código fuente",
   "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub ↗",
   "settingsSourceCodeOpenFailed": "No se pudo abrir el código fuente.",
@@ -2816,6 +2819,9 @@
   "treeStatus": "Vértice {vertex} · Raíz {root}",
   "treeWalking": "Paso {step} de la caminata",
   "treeCapped": "Límite de pasos alcanzado. Aumenta el límite o cambia la semilla.",
+  "mathProjectionCamera": "Órbita 3D giratoria",
+  "moduleLorenz3D": "Atractor de Lorenz (3D)",
+  "moduleRossler3D": "Atractor de Rössler (3D)",
   "moduleHenonRecurrence": "Recurrencia de Hénon",
   "henonRecurrenceRate": "Recurrencia",
   "mathHenonRecurrence": "Compara 256 puntos tras 100 pasos desde el origen. Una celda iluminada indica dos visitas cuya distancia no supera el umbral.",

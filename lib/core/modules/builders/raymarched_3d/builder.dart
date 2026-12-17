@@ -98,6 +98,9 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
   final sculpturalBulb = config.id == 'mandelbulb';
   // A finite voxel grid determines its own traversal bound and extent.
   final voxels = config.id == 'menger_4d_slice';
+  // The live renderer scales 'iterations' with zoom and clamps it to >= 4.
+  // Voxel depth is geometry, not a work budget, even though it uses slot 10.
+  final iterationKey = voxels ? 'depth' : 'iterations';
   final parameters = [
     if (config.exposePower)
       FractalParameter(
@@ -111,7 +114,7 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
       ),
     if (voxels)
       FractalParameter(
-        id: 'iterations',
+        id: iterationKey,
         label: (l10n) => l10n.catalogParamDepth,
         type: FractalParamType.integer,
         min: config.minIterations,
@@ -157,7 +160,7 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
 
   final defaultParams = <String, Object>{
     if (config.exposePower) 'power': config.defaultPower,
-    'iterations': config.defaultIterations,
+    iterationKey: config.defaultIterations,
     if (!voxels) 'steps': config.defaultSteps,
     if (!voxels) 'bailout': config.defaultBailout,
     'colorScheme': config.defaultColorScheme,
@@ -215,7 +218,7 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
         power: readDouble(state.params, 'power', config.defaultPower),
         iterations: readDouble(
           state.params,
-          'iterations',
+          iterationKey,
           config.defaultIterations,
         ),
         steps: readDouble(state.params, 'steps', config.defaultSteps),
