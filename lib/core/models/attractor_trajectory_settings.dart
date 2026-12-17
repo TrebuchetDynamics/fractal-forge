@@ -3,10 +3,10 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 /// The bounded continuous systems with an approved trajectory presentation.
-enum AttractorSystem { thomas, fourWing, lorenz2d }
+enum AttractorSystem { thomas, fourWing, lorenz2d, lorenz3d, rossler3d }
 
 /// Projection from the three-dimensional trajectory to the visible plane.
-enum OrbitProjection { xz, thomasOblique }
+enum OrbitProjection { xz, thomasOblique, camera }
 
 @immutable
 class OrbitPoint {
@@ -92,6 +92,15 @@ class OrbitTrajectorySettings {
           system: AttractorSystem.fourWing,
           seed: const OrbitPoint(1, 1, 1),
           projection: OrbitProjection.xz,
+        ),
+      'lorenz_3d' || 'rossler_3d' => OrbitTrajectorySettings(
+          system: moduleId == 'lorenz_3d'
+              ? AttractorSystem.lorenz3d
+              : AttractorSystem.rossler3d,
+          seed: const OrbitPoint(1, 1, 1),
+          burnInSteps: 0,
+          retainedSteps: 8192,
+          projection: OrbitProjection.camera,
         ),
       'lorenz_2d' => OrbitTrajectorySettings(
           system: AttractorSystem.lorenz2d,
@@ -194,7 +203,8 @@ class OrbitTrajectorySettings {
     final defaults = defaultsForOrNull(moduleId);
     return defaults != null &&
         defaults.system == system &&
-        defaults.projection == projection;
+        defaults.projection == projection &&
+        (projection != OrbitProjection.camera || this == defaults);
   }
 
   String get cacheKey =>

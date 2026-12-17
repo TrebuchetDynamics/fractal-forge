@@ -30,6 +30,18 @@ bats test/scripts/*.bats
 
 The preflight regenerates checkout-local metadata without changing `pubspec.lock` or `rust/Cargo.lock`. Both lock hashes are checked and reported; Rust lock drift stops the gate before Flutter analysis. A full gate requires every terminal stage result; targeted unittest runs above are not a substitute for the complete Python family. See [the export-preparation runbook](runbook.md#offline-check-export-preparation) for the bounded native-assets repair and its dated source-bound results. ACAD-008-74 is done in `7ae1dbd6`; this does not qualify unintegrated feature candidates, device/browser journeys or a later source snapshot. No app suite was rerun by this documentation pass.
 
+## Rotatable trajectories (#771)
+
+Run `flutter test --no-pub test/modules/rotatable_trajectories_test.dart test/modules/attractor_trajectory_model_test.dart test/fractal/attractor_trajectory_compatibility_test.dart test/fractal/attractor_trajectory_pan_test.dart test/fractal/fractal_renderer_gesture_test.dart`.
+Compare each coordinate of steps 1–10 to independent decimal RK4 within 1e-9,
+then check finite bounds, not long-term solver identity. Search Explore for each
+attractor, check its live 3D thumbnail, drag, adjust rotation with accessibility
+actions, and reset. Verify lock, sample reuse, preset replay, decoded frozen PNG
+pixels and switching or disposing while pending. Reopen old 2D views without
+converting them to 3D. Run the catalog, translation, attribution and migration
+gates; the Canvas pair changes no compiled shader. Browser and widget checks
+do not qualify hardware performance or a production build.
+
 ## Lazy Susan flame (#765)
 
 Run `flutter test --no-pub test/modules/lazy_susan_flame_test.dart test/features/catalog/shared_fractal_flame_catalog_test.dart test/modules/fractal_flame_iteration_cap_test.dart test/animated/animated_fractal_flame_frame_delta_test.dart`.
@@ -631,6 +643,17 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## Three-dimensional diffusion-limited aggregation
+
+Run `flutter test --no-pub test/modules/dla_3d_test.dart`. Compare two
+seeded walks cell by cell. Check uniqueness, earlier face neighbors,
+nonzero depth, lattice bounds, budget exhaustion and cancellation during
+an edit. Check that a locked drag leaves the cluster still, an unlocked drag
+rotates it, and portrait reset restores the default framing without regrowing
+it. Rotate a saved cluster by 90 degrees, verify the PNG changes, then reopen
+it and require byte-identical export. Compare the live thumbnail to the frozen
+frame. Check both `dla_3d` and `dla` in the Linux thumbnail audit.
+
 ## Cubic quaternion Julia
 
 Run `flutter test --no-pub test/modules/quaternion_julia_cubic_3d_test.dart`
@@ -662,6 +685,17 @@ Move Threshold from 0 to 0.10 to 0.50. The diagonal stays lit as the percentage
 rises from 0.39% to 5.15% to 33.99% for 256 samples. If you see “No fractals
 match your search.”, clear the query and search for `recurrence`. This checks
 the diagnostic, not hardware performance or OS file delivery.
+
+## 4D Menger sponge section
+
+Run `flutter test --no-pub test/modules/menger_4d_slice_test.dart`.
+Check 20, 8 and 20 occupied first-level cells at w = 1/6, 1/2 and 5/6.
+Compare transparent axis views of all nine depth-two sections with the
+projections of 2,304 enumerated cells. Check both cube faces and exact
+thirds after a quarter turn, an oblique ray hitting the far layer, and a
+rotated depth-four view. Check parameter and camera resets and pixel equality
+with the live iteration budget, preset storage and PNG export. Hardware
+performance requires separate testing.
 
 ## Unit-square baker’s map
 
@@ -709,6 +743,21 @@ that four seeds give no hits at cutoff 10 and admit early paths at 1. Replay
 serialized presets through the offscreen renderer and compare with direct
 uniforms: omitted controls must match (18, 10), explicit lows (4, 1).
 These are compiled shader readbacks, not hardware or performance qualification.
+
+## Lyapunov sequence slices
+
+Run `flutter test --no-pub test/modules/lyapunov_sequences_test.dart` for
+the retained AB frame, ABAB trace equivalence, asymmetric AAB/ABB, the
+first post-warmup sample and capped shader output against a scalar orbit.
+Check that changing C changes both ABC and ABAC without changing the axes,
+and compare frozen RGBA before and after a preset-store reload. The host
+shader readback is not evidence of hardware precision or performance.
+
+In Lyapunov Fractal, open the controls and switch from AB to ABC. Move Rate C
+from 3.50, select ABAC and check that the same C and viewport are retained.
+Save, edit and reopen; verify the selected word, C and framing. On CPU only,
+check that a longer word shows a GPU requirement rather than an AB preview
+or a successful image/loop capture. Switch to GPU to display the same slice.
 
 ## Visual presentation evolution: immutable originals, explicit candidates
 

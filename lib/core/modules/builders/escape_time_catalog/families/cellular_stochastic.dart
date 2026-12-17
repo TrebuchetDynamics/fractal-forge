@@ -650,6 +650,17 @@ final List<EscapeTimeConfig> _cellularStochasticCatalog = [
     name: 'Sierpinski Tetrahedron (2D Projection)',
     shaderAsset: 'shaders/ifs_and_geometric/sierpinski_tetrahedron_gpu.frag',
     defaultIterations: 160,
+    // Frame the whole figure. Classic keeps the view that the id-derived
+    // auto-defaults gave before, which differs between native and web.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.8,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'sierpinski_tetrahedron',
+      name: 'Sierpinski Tetrahedron (2D Projection)',
+      shaderAsset: 'shaders/ifs_and_geometric/sierpinski_tetrahedron_gpu.frag',
+      defaultIterations: 160,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'jerusalem_cube',
