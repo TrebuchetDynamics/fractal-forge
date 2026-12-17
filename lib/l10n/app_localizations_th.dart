@@ -1766,6 +1766,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'แฟร็กทัลรูปดาวสี่แฉก';
 
   @override
+  String get moduleCubicQuaternionJulia => 'เซตจูเลียควอเทอร์เนียนกำลังสาม';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'ความละเอียดมีจำกัด รายละเอียดที่บางกว่าหนึ่งก้าวของรังสีอาจหายไป';
+
+  @override
   String get moduleMengerSection => 'หน้าตัดฟองน้ำเมงเกอร์ 4 มิติ';
 
   @override
@@ -6692,7 +6699,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1109 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1110 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7095,7 +7102,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1109 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1110 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -8188,6 +8195,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get vorCapped => 'หยุดค้นหาเพราะถึงขีดจำกัดงานแล้ว';
+
+  @override
+  String get moduleHenonRecurrence => 'การกลับซ้ำของเอนง';
+
+  @override
+  String get henonRecurrenceRate => 'อัตราการกลับซ้ำ';
+
+  @override
+  String get mathHenonRecurrence =>
+      'เปรียบเทียบ 256 จุดหลังจากเดิน 100 ก้าวจากจุดกำเนิด ช่องสว่างแสดงตำแหน่งสองครั้งที่มีระยะห่างไม่เกินเกณฑ์';
 
   @override
   String get moduleDoubleDimer => 'วงวนไดเมอร์คู่';

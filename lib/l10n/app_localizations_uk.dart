@@ -1767,6 +1767,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал астроїди';
 
   @override
+  String get moduleCubicQuaternionJulia =>
+      'Кубічна множина Жуліа на кватерніонах';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.';
+
+  @override
   String get moduleMengerSection => 'Переріз чотиривимірної губки Менгера';
 
   @override
@@ -6824,7 +6832,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 фракталів';
+  String get homeFractalCountBadge => '1110 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7245,7 +7253,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1109 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1110 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';
@@ -8352,6 +8360,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get vorCapped => 'Пошук зупинено через ліміт обчислень';
+
+  @override
+  String get moduleHenonRecurrence => 'Повернення Ено';
+
+  @override
+  String get henonRecurrenceRate => 'Частка повернень';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Порівняйте 256 точок після 100 кроків від початку координат. Світла клітинка позначає два відвідування, відстань між якими не перевищує поріг.';
 
   @override
   String get moduleDoubleDimer => 'Петлі подвійної димерної моделі';

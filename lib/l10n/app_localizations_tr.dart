@@ -1768,6 +1768,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroit fraktalı';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Kübik Kuaterniyon Julia';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Çözünürlük sınırlıdır. Bir ışın adımından ince ayrıntılar kaybolabilir.';
+
+  @override
   String get moduleMengerSection => '4B Menger süngeri kesiti';
 
   @override
@@ -6746,7 +6753,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fraktal';
+  String get homeFractalCountBadge => '1110 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7159,7 +7166,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1109 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1110 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';
@@ -8262,6 +8269,16 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get vorCapped => 'İşlem sınırına ulaşıldığı için arama durdu';
+
+  @override
+  String get moduleHenonRecurrence => 'Hénon yinelemesi';
+
+  @override
+  String get henonRecurrenceRate => 'Yineleme';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Orijinden 100 adım sonra 256 noktayı karşılaştırın. Aydınlık hücre, aralarındaki uzaklık eşiği aşmayan iki ziyareti gösterir.';
 
   @override
   String get moduleDoubleDimer => 'Çift dimer döngüleri';

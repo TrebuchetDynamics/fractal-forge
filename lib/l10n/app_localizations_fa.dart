@@ -1768,6 +1768,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
 
   @override
+  String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.';
+
+  @override
   String get moduleMengerSection => 'برش اسفنج منگر چهاربعدی';
 
   @override
@@ -6714,7 +6721,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
+  String get homeFractalCountBadge => '۱۱۱۰ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7127,7 +7134,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۱۰ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -8223,6 +8230,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
+
+  @override
+  String get moduleHenonRecurrence => 'بازگشت هنون';
+
+  @override
+  String get henonRecurrenceRate => 'نرخ بازگشت';
+
+  @override
+  String get mathHenonRecurrence =>
+      'پس از 100 گام از مبدأ، 256 نقطه را مقایسه کنید. خانهٔ روشن دو بازدید را نشان می‌دهد که فاصلهٔ آن‌ها از آستانه بیشتر نیست.';
 
   @override
   String get moduleDoubleDimer => 'حلقه‌های دایمر دوگانه';

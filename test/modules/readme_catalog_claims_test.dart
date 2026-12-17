@@ -46,6 +46,7 @@ void main() {
         .where((m) => m.shaderAsset.startsWith('shaders/diagnostic/'))
         .length;
     final (:production, :visible) = productionCatalog(registry);
+    expect(visible.map((e) => e.module.id), isNot(contains('henon_recurrence')));
 
     // A 3D or hypercomplex entry can also have a mathematical family.
     // Group it here first so each visible entry contributes exactly once.
@@ -73,7 +74,7 @@ void main() {
     expect(pubspec['description'].toString().replaceAll(',', ''),
         contains('${visible.length} fractal entries'));
 
-    expect(production, 1109,
+    expect(production, 1110,
         reason: 'Update the public count when adding a production fractal');
     expect(diagnostics, 7);
 

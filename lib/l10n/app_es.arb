@@ -587,6 +587,8 @@
   "catalogTitleArnouxRauzyFractal": "Fractal de Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Telar de sellos astrales",
   "catalogTitleAstroidFractal": "Fractal astroide",
+  "moduleCubicQuaternionJulia": "Julia cuaterniónico cúbico",
+  "mathCubicQuaternionLimits": "La resolución es limitada. El muestreo puede omitir detalles más finos que un paso del rayo.",
   "moduleMengerSection": "Sección de la esponja de Menger 4D",
   "paramMengerSlice": "Corte k",
   "mathMengerSection": "En cada nivel, como máximo un dígito ternario puede ser 1. Todas las secciones conservan las esquinas. Si no ves nada, restablece la vista.",
@@ -2324,7 +2326,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1109 fractales",
+  "homeFractalCountBadge": "1110 fractales",
 
   "catalogAllFractals": "Todos los fractales",
   "catalogCategoriesScrollForward": "Más categorías",
@@ -2469,7 +2471,7 @@
   "exportResolutionCustom": "Personalizada",
   "settingsColorTheme": "Tema de color",
   "settingsColorThemeSubtitle": "Elige un estilo de contraste y superficie.",
-  "settingsAboutBlurb": "Exploración acelerada por GPU de 1109 fractales de producción, con zoom profundo y renderizado en tiempo real.",
+  "settingsAboutBlurb": "Exploración acelerada por GPU de 1110 fractales de producción, con zoom profundo y renderizado en tiempo real.",
   "settingsSourceCode": "Código fuente",
   "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub ↗",
   "settingsSourceCodeOpenFailed": "No se pudo abrir el código fuente.",
@@ -2814,6 +2816,9 @@
   "treeStatus": "Vértice {vertex} · Raíz {root}",
   "treeWalking": "Paso {step} de la caminata",
   "treeCapped": "Límite de pasos alcanzado. Aumenta el límite o cambia la semilla.",
+  "moduleHenonRecurrence": "Recurrencia de Hénon",
+  "henonRecurrenceRate": "Recurrencia",
+  "mathHenonRecurrence": "Compara 256 puntos tras 100 pasos desde el origen. Una celda iluminada indica dos visitas cuya distancia no supera el umbral.",
   "moduleDoubleDimer": "Bucles de dímeros dobles",
   "dimerDescription": "Compara dos emparejamientos perfectos independientes en una cuadrícula finita. Las aristas compartidas aparecen una vez en gris. El color de los demás bucles indica su nivel de anidamiento. Este modelo finito no representa el límite de escala del semiplano.",
   "dimerLayer": "Capa",

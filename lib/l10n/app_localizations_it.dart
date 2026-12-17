@@ -1772,6 +1772,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Frattale ad astroide';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia cubico a quaternioni';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Risoluzione limitata. I dettagli più sottili di un passo del raggio possono sfuggire.';
+
+  @override
   String get moduleMengerSection => 'Sezione della spugna di Menger 4D';
 
   @override
@@ -6849,7 +6856,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 frattali';
+  String get homeFractalCountBadge => '1110 frattali';
 
   @override
   String get catalogAllFractals => 'Tutti i frattali';
@@ -7266,7 +7273,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Esplora 1109 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
+      'Esplora 1110 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
 
   @override
   String get settingsSourceCode => 'Codice sorgente';
@@ -8379,6 +8386,16 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get vorCapped =>
       'Ricerca interrotta al raggiungimento del limite di calcolo';
+
+  @override
+  String get moduleHenonRecurrence => 'Ricorrenza di Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Ricorrenza';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Confronta 256 punti dopo 100 passi dall’origine. Una cella illuminata indica due visite a una distanza non superiore alla soglia.';
 
   @override
   String get moduleDoubleDimer => 'Cicli a doppio dimero';

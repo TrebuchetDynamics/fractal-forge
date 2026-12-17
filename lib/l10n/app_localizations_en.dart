@@ -1766,6 +1766,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroid Fractal';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Cubic Quaternion Julia';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Finite resolution. Ray samples can miss details thinner than one step.';
+
+  @override
   String get moduleMengerSection => '4D Menger Sponge Section';
 
   @override
@@ -6706,7 +6713,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fractals';
+  String get homeFractalCountBadge => '1110 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7117,7 +7124,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1109 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1110 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';
@@ -8209,6 +8216,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vorCapped => 'Search stopped at the work cap';
+
+  @override
+  String get moduleHenonRecurrence => 'Hénon recurrence';
+
+  @override
+  String get henonRecurrenceRate => 'Recurrence';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Compare 256 points after 100 steps from the origin. A lit cell marks two visits within the threshold.';
 
   @override
   String get moduleDoubleDimer => 'Double-dimer loops';

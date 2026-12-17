@@ -1761,6 +1761,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogTitleAstroidFractal => '星形線碎形';
 
   @override
+  String get moduleCubicQuaternionJulia => '三次四元數茱莉亞集';
+
+  @override
+  String get mathCubicQuaternionLimits => '解析度有限，可能會漏掉比光線步長更細的部分。';
+
+  @override
   String get moduleMengerSection => '四維門格海綿截面';
 
   @override
@@ -6506,7 +6512,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 個碎形';
+  String get homeFractalCountBadge => '1110 個碎形';
 
   @override
   String get catalogAllFractals => '所有碎形';
@@ -6889,7 +6895,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsColorThemeSubtitle => '選擇對比度與介面風格。';
 
   @override
-  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1109 個碎形。';
+  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1110 個碎形。';
 
   @override
   String get settingsSourceCode => '原始碼';
@@ -7944,6 +7950,16 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get vorCapped => '已達運算量上限，搜尋停止';
+
+  @override
+  String get moduleHenonRecurrence => '埃農映射的回歸圖';
+
+  @override
+  String get henonRecurrenceRate => '回歸率';
+
+  @override
+  String get mathHenonRecurrence =>
+      '從原點走 100 步後，比較接下來的 256 個點。亮格表示兩次到達的位置相距不超過閾值。';
 
   @override
   String get moduleDoubleDimer => '雙二聚體迴圈';

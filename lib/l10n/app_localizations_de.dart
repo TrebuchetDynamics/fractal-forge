@@ -1769,6 +1769,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroidenfraktal';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Kubische Quaternionen-Julia-Menge';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Die Auflösung ist begrenzt. Details unterhalb einer Strahlschrittweite können fehlen.';
+
+  @override
   String get moduleMengerSection => 'Schnitt durch den 4D-Menger-Schwamm';
 
   @override
@@ -6785,7 +6792,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 Fraktale';
+  String get homeFractalCountBadge => '1110 Fraktale';
 
   @override
   String get catalogAllFractals => 'Alle Fraktale';
@@ -7197,7 +7204,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      '1109 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
+      '1110 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
 
   @override
   String get settingsSourceCode => 'Quellcode';
@@ -8304,6 +8311,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vorCapped => 'Suche wegen erreichtem Rechenlimit beendet';
+
+  @override
+  String get moduleHenonRecurrence => 'Hénon-Rekurrenz';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurrenz';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Vergleiche 256 Punkte nach 100 Schritten vom Ursprung aus. Eine helle Zelle markiert zwei Besuche mit einem Abstand bis zum Schwellenwert.';
 
   @override
   String get moduleDoubleDimer => 'Doppeldimer-Schleifen';

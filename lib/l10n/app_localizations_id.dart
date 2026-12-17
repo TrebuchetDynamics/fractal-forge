@@ -1764,6 +1764,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroid';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia Kuaternion Kubik';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Resolusi terbatas. Detail yang lebih tipis dari satu langkah sinar dapat terlewat.';
+
+  @override
   String get moduleMengerSection => 'Irisan Spons Menger 4D';
 
   @override
@@ -6734,7 +6741,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fraktal';
+  String get homeFractalCountBadge => '1110 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7142,7 +7149,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1109 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1110 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';
@@ -8245,6 +8252,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get vorCapped => 'Pencarian dihentikan karena batas kerja tercapai';
+
+  @override
+  String get moduleHenonRecurrence => 'Rekurensi Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurensi';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Bandingkan 256 titik setelah 100 langkah dari titik asal. Sel terang menandai dua kunjungan dengan jarak yang tidak melebihi ambang.';
 
   @override
   String get moduleDoubleDimer => 'Siklus dimer ganda';

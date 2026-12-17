@@ -3285,6 +3285,11 @@
     "capability": "static"
   },
   {
+    "id": "henon_recurrence",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "herman_ring_julia",
     "shaderAsset": "shaders/escape_time_family/transcendental_maps/herman_ring_julia_gpu.frag",
     "capability": "static"
@@ -4642,6 +4647,11 @@
   {
     "id": "quaternion_julia_3d",
     "shaderAsset": "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag",
+    "capability": "static"
+  },
+  {
+    "id": "quaternion_julia_cubic_3d",
+    "shaderAsset": "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag",
     "capability": "static"
   },
   {

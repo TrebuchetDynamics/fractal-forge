@@ -1767,6 +1767,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal đường sao';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia quaternion bậc ba';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Độ phân giải hữu hạn. Chi tiết mỏng hơn một bước tia có thể bị bỏ sót.';
+
+  @override
   String get moduleMengerSection => 'Mặt cắt bọt biển Menger 4D';
 
   @override
@@ -6721,7 +6728,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 mẫu fractal';
+  String get homeFractalCountBadge => '1110 mẫu fractal';
 
   @override
   String get catalogAllFractals => 'Tất cả fractal';
@@ -7127,7 +7134,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Khám phá 1109 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
+      'Khám phá 1110 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
 
   @override
   String get settingsSourceCode => 'Mã nguồn';
@@ -8228,6 +8235,16 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get vorCapped => 'Đã dừng tìm kiếm vì đạt giới hạn tính toán';
+
+  @override
+  String get moduleHenonRecurrence => 'Hồi quy Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Tỷ lệ hồi quy';
+
+  @override
+  String get mathHenonRecurrence =>
+      'So sánh 256 điểm sau 100 bước từ gốc tọa độ. Ô sáng biểu thị hai lần ghé qua có khoảng cách không vượt ngưỡng.';
 
   @override
   String get moduleDoubleDimer => 'Vòng lặp dimer kép';

@@ -58,6 +58,7 @@ String mathematicalLabel(BuildContext context, String value) {
     'Finite field' => l10n.mathFiniteField,
     '256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.' => l10n.mathLatticeLimits,
     'Discrete field' => l10n.mathDiscreteField,
+    'Compare 256 points after 100 steps from the origin. A lit cell marks two visits within the threshold.' => l10n.mathHenonRecurrence,
     'Exact Toeplitz determinants' => l10n.mathToeplitzDeterminants,
     'Self-similarity depends on sequence and modulus' => l10n.mathWallSimilarity,
     'Sequence variants of one number wall' => l10n.mathWallVariants,
@@ -90,6 +91,8 @@ String mathematicalLabel(BuildContext context, String value) {
     '3D volume' => l10n.mathVolume3d,
     'Complex' => l10n.mathComplex,
     'Real' => l10n.mathReal,
+    'Finite resolution. Ray samples can miss details thinner than one step.' =>
+      l10n.mathCubicQuaternionLimits,
     'At each level at most one base-three digit may be 1. Every slice keeps the corners. Reset the view if it looks empty.' =>
       l10n.mathMengerSection,
     'Quaternion' => l10n.mathQuaternion,
