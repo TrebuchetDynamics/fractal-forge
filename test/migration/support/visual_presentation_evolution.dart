@@ -1722,6 +1722,8 @@ const _henonView =
     'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 const threeplyTask = 'THREEPLY-763';
 const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
+const cubicJuliaTask = 'CUBIC-JULIA-767';
+const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag';
 const _catalogAdditionPolicies = {
   henonRecurrenceTask: {
     'added_module_ids': ['henon_recurrence'],
@@ -1768,6 +1770,25 @@ const _catalogAdditionPolicies = {
     'added_paths': [
       'lib/core/modules/fractals/baker_map_module.dart',
       _bakerShader,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  cubicJuliaTask: {
+    'added_module_ids': ['quaternion_julia_cubic_3d'],
+    'added_paths': [
+      'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+      _cubicShader,
     ],
     'changed_paths': [
       'lib/core/modules/fractal_mathematics.dart',
@@ -2763,6 +2784,9 @@ void validateVisualStage(Map stage,
   if (sierpinskiTriangleFraming) {
     visualRequire(artifacts.length == 1, 'Sierpinski Triangle compiled shader');
   }
+  if (stage['task'] == cubicJuliaTask) {
+    visualRequire(artifacts.length == 1, 'Cubic Julia compiled shader');
+  }
   if (stage['task'] == threeplyTask) {
     visualRequire(artifacts.length == 1, 'Threeply compiled shader');
   }
@@ -2773,6 +2797,7 @@ void validateVisualStage(Map stage,
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
                 (lazySusan && asset == _flameShader) ||
                 (sierpinskiTriangleFraming &&
                     asset == _sierpinskiTriangleShader)) &&
@@ -3229,6 +3254,23 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Threeply adds only its shader registration and visible count');
     }
+    const cubicRegistration = '    - $_cubicShader\n';
+    const quadraticRegistration = '    - shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag\n';
+    for (final stage in ordered.where((s) => s['task'] == cubicJuliaTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before
+          .replaceFirst(quadraticRegistration, '$quadraticRegistration$cubicRegistration')
+          .replaceFirst('1,094 fractal entries', '1,095 fractal entries');
+      visualRequire(
+          !before.contains(cubicRegistration) &&
+              after.contains(cubicRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Cubic Julia adds only its shader registration and visible count');
+    }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
     // Undo the exact later registrations and dependency edits for that witness.
@@ -3247,6 +3289,8 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst(cubicRegistration, '')
+        .replaceFirst('1,095 fractal entries', '1,094 fractal entries')
         .replaceFirst(threeplyRegistration, '')
         .replaceFirst('1,094 fractal entries', '1,093 fractal entries')
         .replaceFirst(bakerRegistration, '')

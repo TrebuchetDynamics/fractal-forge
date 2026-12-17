@@ -16,6 +16,14 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Cubic Quaternion Julia (`quaternion_julia_cubic_3d`) uses the quadratic
+camera and real-first coordinates (x, y, z, sliceW). It iterates q³ + c
+with a fixed four-component constant. The shared 3D slots carry degree 3,
+escape radius 4, the constant at 16–19 and sliceW at 20. The shader samples
+bounded orbits along the ray inside a radius-two ball and bisects the
+first transition six times. Thin features can fall between samples.
+Quadratic presets and Rust session IDs keep their original meaning.
+
 Hénon recurrence (`henon_recurrence`) is a standalone Explore diagnostic,
 not another production fractal. From (0, 0), apply (x, y) → (1 − 1.4x² + y, 0.3x)
 and keep steps 101–356. Rows and columns index these 256 points from 0 to 255,

@@ -47,6 +47,7 @@ class CatalogRepository {
     'feedback_loop': 'Procedural and artistic systems',
     // Phoenix is a custom module with no catalog config.
     'phoenix': 'Escape-Time',
+    'quaternion_julia_cubic_3d': 'Complex dynamics',
     'number_wall': 'Number Walls',
   };
 

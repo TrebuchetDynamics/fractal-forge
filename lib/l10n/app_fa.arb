@@ -586,6 +586,8 @@
   "catalogTitleArnouxRauzyFractal": "فراکتال Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "دار نشان‌های اختری",
   "catalogTitleAstroidFractal": "فراکتال ستاره‌گون",
+  "moduleCubicQuaternionJulia": "جولیای کواترنیونی درجه سه",
+  "mathCubicQuaternionLimits": "وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.",
   "moduleBakerMap": "نگاشت نانوا (مربع واحد)",
   "mathBakerLimits": "کشش و روی هم چیدن. قرمز و سبز مختصات نهایی را نشان می‌دهند. نقاط بیرون مربع حذف می‌شوند.",
   "catalogTitleBakerWanderingDomainMap": "نگاشت نانوا / دامنهٔ سرگردان",
@@ -2614,7 +2616,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "۱۱۰۸ فراکتال",
+  "homeFractalCountBadge": "۱۱۰۹ فراکتال",
   "catalogAllFractals": "همهٔ فراکتال‌ها",
   "catalogCategoriesScrollForward": "دسته‌های بیشتر",
   "catalogCategoriesScrollBack": "دسته‌های قبلی",
@@ -2825,7 +2827,7 @@
   "exportResolutionCustom": "سفارشی",
   "settingsColorTheme": "پوستهٔ رنگی",
   "settingsColorThemeSubtitle": "تضاد رنگی و سبک سطوح را انتخاب کنید.",
-  "settingsAboutBlurb": "کاوش در ۱۱۰۸ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
+  "settingsAboutBlurb": "کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
   "settingsSourceCode": "کد منبع",
   "settingsSourceCodeSubtitle": "مشاهدهٔ Fractal Forge در GitHub ↗",
   "settingsSourceCodeOpenFailed": "کد منبع باز نشد.",

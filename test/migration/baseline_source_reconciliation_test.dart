@@ -37,6 +37,17 @@ void _seal(Map stage) {
 }
 
 void main() {
+  test('Cubic Julia binds the compiled shader to the reference backend', () {
+    final stage = _visualStages.singleWhere((s) => s['task'] == cubicJuliaTask);
+    final artifact = (stage['compiled_artifacts'] as List).single as Map;
+    final manifest = jsonDecode(File('migration/baseline/reference-renders/manifest.json')
+        .readAsStringSync()) as Map;
+    expect(artifact['backend_sha256'], manifest['provenance']['backend_sha256']);
+    final compiled = File('build/unit_test_assets/${artifact['asset']}');
+    expect(sha256.convert(compiled.readAsBytesSync()).toString(),
+        artifact['compiled_sha256']);
+  });
+
   test('Lazy Susan binds the compiled flame to the reference backend', () {
     final stage = _visualStages.singleWhere((s) => s['task'] == lazySusanTask);
     final artifact = (stage['compiled_artifacts'] as List).single as Map;
@@ -302,6 +313,7 @@ void main() {
       threeplyTask,
       lazySusanTask,
       henonRecurrenceTask,
+      cubicJuliaTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

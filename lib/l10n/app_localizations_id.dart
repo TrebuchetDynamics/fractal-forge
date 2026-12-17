@@ -1764,6 +1764,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroid';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia Kuaternion Kubik';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Resolusi terbatas. Detail yang lebih tipis dari satu langkah sinar dapat terlewat.';
+
+  @override
   String get moduleBakerMap => 'Pemetaan pembuat roti (persegi satuan)';
 
   @override
@@ -6724,7 +6731,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fraktal';
+  String get homeFractalCountBadge => '1109 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7132,7 +7139,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1108 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1109 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';

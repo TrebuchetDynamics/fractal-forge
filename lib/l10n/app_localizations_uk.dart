@@ -1767,6 +1767,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал астроїди';
 
   @override
+  String get moduleCubicQuaternionJulia =>
+      'Кубічна множина Жуліа на кватерніонах';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.';
+
+  @override
   String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
 
   @override
@@ -6814,7 +6822,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 фракталів';
+  String get homeFractalCountBadge => '1109 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7235,7 +7243,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1108 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1109 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';
