@@ -52,8 +52,8 @@ void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scalePix = max(1.0, min(uResolution.x, uResolution.y));
   vec2 uv = (fragCoord - 0.5 * uResolution) / scalePix;
-  // Map to the unit carpet; uCenter/zoom allow panning into detail.
-  vec2 p = uv + vec2(0.5 + uCenter.x, 0.5 + uCenter.y);
+  // Ordinary float camera only. Zoom changes the sampled area, never the 16-level depth cap.
+  vec2 p = uv / max(uZoom, 1e-9) + vec2(0.5 + uCenter.x, 0.5 + uCenter.y);
   p = clamp(p, 0.0, 1.0 - 1e-6);
 
   float keep = clamp(uProbability, 0.02, 1.0);
