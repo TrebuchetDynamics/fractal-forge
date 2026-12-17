@@ -569,7 +569,7 @@ void main() {
     (
       'IFS-CURVE-FRAMING-778 binds only its sources and exact default views',
       ifsCurveFramingTask,
-      'APP-REPORTS',
+      'CUBIC-JULIA-767',
       ifsCurveFramingPaths,
     ),
   ]) {

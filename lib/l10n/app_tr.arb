@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Yoğunluk",
   "catalogOptionHighContrastMono": "Yüksek kontrastlı tek renk",
   "catalogOptionHorseshoe": "At nalı",
+  "catalogOptionLazySusan": "Döner tabla",
+  "lazySusanGpuOnly": "Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.",
   "catalogOptionHydrogenBlue": "Hidrojen mavisi",
   "catalogOptionLinear": "Doğrusal",
   "catalogOptionMagmaCore": "Magma çekirdeği",
@@ -662,6 +664,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy fraktalı",
   "catalogTitleAstralSigilLoom": "Yıldız mührü tezgâhı",
   "catalogTitleAstroidFractal": "Astroit fraktalı",
+  "moduleCubicQuaternionJulia": "Kübik Kuaterniyon Julia",
+  "mathCubicQuaternionLimits": "Çözünürlük sınırlıdır. Bir ışın adımından ince ayrıntılar kaybolabilir.",
   "moduleBakerMap": "Fırıncı dönüşümü (birim kare)",
   "mathBakerLimits": "Germe ve üst üste koyma. Kırmızı ve yeşil son koordinatları gösterir. Karenin dışındaki noktalar gösterilmez.",
   "catalogTitleBakerWanderingDomainMap": "Fırıncı / Gezinen bölge dönüşümü",
@@ -1021,6 +1025,7 @@
   "catalogTitleHeartFractal": "Kalp fraktalı",
   "catalogTitleHeartJulia": "Kalp Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles kaçış havzaları",
+  "catalogTitleThreeplyMap": "Threeply dönüşümü",
   "catalogTitleHenonMap": "Hénon dönüşümü",
   "catalogTitleHermanRingToralBandFatou": "Herman halkası / Torus bantlı Fatou",
   "catalogTitleHermiteFractal": "Hermite fraktalı",
@@ -2926,7 +2931,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 fraktal",
+  "homeFractalCountBadge": "1109 fraktal",
   "catalogAllFractals": "Tüm fraktallar",
   "catalogCategoriesScrollForward": "Diğer kategoriler",
   "catalogCategoriesScrollBack": "Önceki kategoriler",
@@ -3142,7 +3147,7 @@
   "exportResolutionCustom": "Özel",
   "settingsColorTheme": "Renk teması",
   "settingsColorThemeSubtitle": "Kontrast ve yüzey stilini seçin.",
-  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1107 fraktalı GPU hızlandırmasıyla keşfedin.",
+  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1109 fraktalı GPU hızlandırmasıyla keşfedin.",
   "settingsSourceCode": "Kaynak kodu",
   "settingsSourceCodeSubtitle": "Fractal Forge projesini GitHub’da görüntüle ↗",
   "settingsSourceCodeOpenFailed": "Kaynak kodu açılamadı.",
@@ -3733,6 +3738,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; Radyan cinsinden. (0.1, 0) noktasından itibaren ilk 50 adımı atlayın. Her pikselin rengi ziyaret sayısını değil, kalan en yakın yörünge noktasına uzaklığı gösterir.",
   "mathHenonRule": "{equations}; başlangıç durumu = 4*pixel; kaçış/sınırlılık görünümü",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3878,6 +3884,9 @@
   "vorFound": "Geçiş bulundu",
   "vorAbsent": "Bu sonlu pencerede geçiş yok",
   "vorCapped": "İşlem sınırına ulaşıldığı için arama durdu",
+  "moduleHenonRecurrence": "Hénon yinelemesi",
+  "henonRecurrenceRate": "Yineleme",
+  "mathHenonRecurrence": "Orijinden 100 adım sonra 256 noktayı karşılaştırın. Aydınlık hücre, aralarındaki uzaklık eşiği aşmayan iki ziyareti gösterir.",
   "moduleDoubleDimer": "Çift dimer döngüleri",
   "dimerDescription": "Sonlu bir kare ızgaranın birbirinden bağımsız iki tam eşlemesini karşılaştırın. Ortak kenarlar yalnızca bir kez, gri renkte gösterilir. Kalan döngüler iç içe geçme derinliğine göre renklendirilir. Bu sonlu model, yarı düzlemdeki ölçekleme limitini temsil etmez.",
   "dimerLayer": "Katman",

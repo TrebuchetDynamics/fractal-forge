@@ -67,6 +67,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogOptionHorseshoe => 'ঘোড়ার খুরের নাল';
 
   @override
+  String get catalogOptionLazySusan => 'ঘূর্ণায়মান চাকতি';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'ঘূর্ণায়মান চাকতির জন্য GPU প্রয়োজন। GPU-তে যান বা অন্য রূপান্তর বেছে নিন।';
+
+  @override
   String get catalogOptionHydrogenBlue => 'হাইড্রোজেনের নীল';
 
   @override
@@ -1761,6 +1768,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'অ্যাস্ট্রয়েড ফ্র্যাক্টাল';
 
   @override
+  String get moduleCubicQuaternionJulia => 'ঘন কোয়াটার্নিয়ন জুলিয়া';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'সীমিত রেজোলিউশনে রশ্মির এক ধাপের চেয়ে সরু অংশ বাদ পড়তে পারে।';
+
+  @override
   String get moduleBakerMap => 'বেকারের ম্যাপ (একক বর্গ)';
 
   @override
@@ -2802,6 +2816,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles মুক্তি অঞ্চল';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply ম্যাপ';
 
   @override
   String get catalogTitleHenonMap => 'Hénon ম্যাপ';
@@ -6719,7 +6736,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৭টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১০৯টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7129,7 +7146,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১০৯টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
@@ -8013,6 +8030,11 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; রেডিয়ানে। (0.1, 0) থেকে প্রথম ৫০ ধাপ বাদ দিন। প্রতিটি পিক্সেলের রং নির্ভর করে কক্ষপথের বাকি বিন্দুগুলোর মধ্যে নিকটতমটির দূরত্বের ওপর, কতবার সেখানে যাওয়া হয়েছে তার ওপর নয়।';
+  }
+
+  @override
   String mathHenonRule(String equations) {
     return '$equations; প্রাথমিক অবস্থা = 4*pixel; মুক্তি বা সীমাবদ্ধতার দৃশ্য';
   }
@@ -8217,6 +8239,16 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get vorCapped => 'কাজের সীমায় পৌঁছে খোঁজা থেমেছে';
+
+  @override
+  String get moduleHenonRecurrence => 'হেনন পুনরাবৃত্তি';
+
+  @override
+  String get henonRecurrenceRate => 'পুনরাবৃত্তির হার';
+
+  @override
+  String get mathHenonRecurrence =>
+      'মূলবিন্দু থেকে 100 ধাপ পরে 256টি বিন্দু তুলনা করুন। উজ্জ্বল ঘর এমন দুটি অবস্থান দেখায় যাদের দূরত্ব নির্ধারিত সীমার বেশি নয়।';
 
   @override
   String get moduleDoubleDimer => 'দ্বৈত ডাইমার লুপ';

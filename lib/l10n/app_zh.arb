@@ -21,6 +21,8 @@
   "catalogOptionDensity": "密度",
   "catalogOptionHighContrastMono": "高對比單色",
   "catalogOptionHorseshoe": "馬蹄形",
+  "catalogOptionLazySusan": "旋轉盤",
+  "lazySusanGpuOnly": "旋轉盤需要 GPU。請切換至 GPU 或選擇其他變體。",
   "catalogOptionHydrogenBlue": "氫藍",
   "catalogOptionLinear": "線性",
   "catalogOptionMagmaCore": "岩漿核心",
@@ -644,6 +646,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy 碎形",
   "catalogTitleAstralSigilLoom": "星符織機",
   "catalogTitleAstroidFractal": "星形線碎形",
+  "moduleCubicQuaternionJulia": "三次四元數茱莉亞集",
+  "mathCubicQuaternionLimits": "解析度有限，可能會漏掉比光線步長更細的部分。",
   "moduleBakerMap": "麵包師映射（單位正方形）",
   "mathBakerLimits": "拉伸後堆疊。紅色和綠色表示最終座標。正方形外的點不顯示。",
   "catalogTitleBakerWanderingDomainMap": "Baker／遊蕩域映射",
@@ -1003,6 +1007,7 @@
   "catalogTitleHeartFractal": "心形碎形",
   "catalogTitleHeartJulia": "心形 Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles 逃逸域",
+  "catalogTitleThreeplyMap": "Threeply 映射",
   "catalogTitleHenonMap": "Hénon 映射",
   "catalogTitleHermanRingToralBandFatou": "Herman 環／環帶形 Fatou 域",
   "catalogTitleHermiteFractal": "Hermite 碎形",
@@ -2900,7 +2905,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 個碎形",
+  "homeFractalCountBadge": "1109 個碎形",
   "catalogAllFractals": "所有碎形",
   "catalogCategoriesScrollForward": "更多類別",
   "catalogCategoriesScrollBack": "之前的類別",
@@ -3116,7 +3121,7 @@
   "exportResolutionCustom": "自訂",
   "settingsColorTheme": "色彩主題",
   "settingsColorThemeSubtitle": "選擇對比度與介面風格。",
-  "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1107 個碎形。",
+  "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1109 個碎形。",
   "settingsSourceCode": "原始碼",
   "settingsSourceCodeSubtitle": "在 GitHub 上查看 Fractal Forge ↗",
   "settingsSourceCodeOpenFailed": "無法開啟原始碼。",
@@ -3704,6 +3709,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; 角度以弧度表示。從 (0.1, 0) 開始，略過前 50 步。每個像素依其與剩餘軌道上最近點的距離著色，而非依造訪次數。",
   "mathHenonRule": "{equations}；初始狀態 = 4*pixel；逃逸／有界性視圖",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3849,6 +3855,9 @@
   "vorFound": "找到橫越路徑",
   "vorAbsent": "此有限視窗內沒有橫越路徑",
   "vorCapped": "已達運算量上限，搜尋停止",
+  "moduleHenonRecurrence": "埃農映射的回歸圖",
+  "henonRecurrenceRate": "回歸率",
+  "mathHenonRecurrence": "從原點走 100 步後，比較接下來的 256 個點。亮格表示兩次到達的位置相距不超過閾值。",
   "moduleDoubleDimer": "雙二聚體迴圈",
   "dimerDescription": "比較有限方格網上兩組獨立的完美匹配。重合的邊以灰色顯示一次，其餘迴圈按巢狀深度著色。此有限模型不代表半平面的尺度極限。",
   "dimerLayer": "圖層",

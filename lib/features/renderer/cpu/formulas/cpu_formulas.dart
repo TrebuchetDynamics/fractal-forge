@@ -329,23 +329,31 @@ final Map<String, CpuFormula> cpuFormulasByModuleId = <String, CpuFormula>{
 final Map<String, CpuFormula> _syntheticFallbackByModuleId =
     <String, CpuFormula>{};
 
+/// The legacy flame CPU approximation cannot render the unit-disk twist.
+bool isLazySusan(String moduleId, Object? variation) =>
+    moduleId == 'fractal_flame' && variation == 41;
+
 /// True when [moduleId] has an explicit CPU implementation that mirrors its
 /// native recurrence closely enough for the deep-zoom precision ladder.
-bool hasNativeCpuFormula(String moduleId) =>
-    cpuFormulasByModuleId.containsKey(moduleId);
+bool hasNativeCpuFormula(String moduleId, {Object? variation}) =>
+    !isLazySusan(moduleId, variation) && cpuFormulasByModuleId.containsKey(moduleId);
 
 /// True when [moduleId] has either a native implementation or a curated,
 /// deterministic approximation suitable for CPU-only fallback rendering.
-bool hasCuratedCpuFormula(String moduleId) =>
+bool hasCuratedCpuFormula(String moduleId, {Object? variation}) =>
     moduleId == 'coupled_logistic_map_lattice' ||
-    hasNativeCpuFormula(moduleId) ||
+    hasNativeCpuFormula(moduleId, variation: variation) ||
     _syntheticSeedByModuleId.containsKey(moduleId);
 
 /// Resolves a CPU formula for [moduleId].
 ///
 /// If no explicit implementation exists, returns a deterministic synthetic
 /// fallback keyed by module id (instead of silently reusing Mandelbrot).
-CpuFormula cpuFormulaForModuleId(String moduleId, {double power = 2}) {
+CpuFormula cpuFormulaForModuleId(String moduleId,
+    {double power = 2, Object? variation}) {
+  if (isLazySusan(moduleId, variation)) {
+    throw UnsupportedError('Lazy Susan requires the GPU renderer.');
+  }
   if (moduleId == 'burning_ship' && power != 2) {
     final degree = power.isFinite ? power.abs().clamp(0.5, 16.0) : 2.0;
     return (x, y, iterations, bailout, juliaC) {

@@ -59,8 +59,11 @@ const _addedAfterCapture = {
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
+  'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'baker_map',
+  'quaternion_julia_cubic_3d',
   'feedback_loop',
+  'threeply',
 };
 
 // New default zoom, then the captured id-derived pan x, pan y and zoom.
@@ -159,6 +162,14 @@ void main() {
           ..['panY'] = captured.$2
           ..['zoom'] = captured.$3;
       }
+      // #765 appends a sparse option without renumbering the captured five.
+      final flame = module.id == 'fractal_flame';
+      if (flame) {
+        final variation = module.parameters.singleWhere((p) => p.id == 'variation');
+        expect(variation.max, 41);
+        expect(variation.options.map((o) => o.value), [0, 1, 2, 3, 4, 41]);
+        expect(variation.options.last.label(l10n), 'Lazy Susan');
+      }
       // #762 retires only the lattice shader and bounds the row control.
       final lattice = module.id == 'coupled_logistic_map_lattice';
       if (lattice) {
@@ -182,13 +193,18 @@ void main() {
               'label': parameter.label(l10n),
               'type': parameter.type.name,
               'min': lattice && parameter.id == 'iterations' ? 20.0 : parameter.min,
-              'max': lattice && parameter.id == 'iterations' ? 500.0 : parameter.max,
+              'max': flame && parameter.id == 'variation' ? 4.0
+                  : lattice && parameter.id == 'iterations' ? 500.0 : parameter.max,
               'step': parameter.step,
               'defaultValue':
                   previous != null && parameter.id == 'colorScheme'
                       ? previous
                       : lattice && parameter.id == 'iterations' ? 204.0 : parameter.defaultValue,
-              'options': [for (final option in parameter.options) option.value],
+              'options': [
+                for (final option in parameter.options)
+                  if (!(flame && parameter.id == 'variation' && option.value == 41))
+                    option.value,
+              ],
             },
         ],
         'defaultPreset': defaultPreset,

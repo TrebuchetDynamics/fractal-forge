@@ -67,6 +67,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Hugis ng herradura';
 
   @override
+  String get catalogOptionLazySusan => 'Umiikot na plato';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Kailangan ng GPU para sa umiikot na plato. Lumipat sa GPU o pumili ng ibang baryasyon.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Asul ng hydrogen';
 
   @override
@@ -1770,6 +1777,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal na astroid';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Kubikong Quaternion Julia';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Limitado ang resolusyon. Maaaring mawala ang detalyeng mas manipis sa isang hakbang ng sinag.';
+
+  @override
   String get moduleBakerMap => 'Mapa ng panadero (yunit na parisukat)';
 
   @override
@@ -2835,6 +2849,9 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Mga basin ng pagtakas ng Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Mapa ng Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Mapa ni Hénon';
@@ -6836,7 +6853,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 na fractal';
+  String get homeFractalCountBadge => '1109 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7250,7 +7267,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1107 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1109 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
@@ -8160,6 +8177,11 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Sa radian. Mula sa (0.1, 0), laktawan ang 50 hakbang. Ang kulay ng bawat pixel ay batay sa layo sa pinakamalapit na natitirang punto ng orbit, hindi sa bilang ng pagbisita.';
+  }
+
+  @override
   String mathHenonRule(String equations) {
     return '$equations; panimulang estado = 4*pixel; tanaw ng pagtakas o pananatili sa loob ng hangganan';
   }
@@ -8367,6 +8389,16 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get vorCapped =>
       'Huminto ang paghahanap dahil naabot ang limitasyon sa pagkukuwenta';
+
+  @override
+  String get moduleHenonRecurrence => 'Pagbalik sa mapa ni Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Dalas ng pagbalik';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Ihambing ang 256 na punto matapos ang 100 hakbang mula sa pinagmulan. Ang maliwanag na kahon ay tanda ng dalawang pagbisita na ang layo ay hindi lampas sa hangganan.';
 
   @override
   String get moduleDoubleDimer => 'Mga ikot ng dobleng dimer';

@@ -44,6 +44,7 @@ import 'poisson_voronoi_crossing_view.dart';
 import 'uniform_spanning_tree_view.dart';
 import 'coupled_logistic_lattice_view.dart';
 import 'double_dimer_view.dart';
+import 'henon_recurrence_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
 import 'package:flutter_fractals/features/viewer/epicycles_view.dart';
@@ -501,7 +502,8 @@ class _FractalRendererState extends State<FractalRenderer>
       );
     }
 
-    if (module.id == 'coupled_logistic_map_lattice') {
+    if (module.id == 'coupled_logistic_map_lattice' ||
+        module.id == 'henon_recurrence') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       final state = FractalRenderState(
         params: controller.params,
@@ -521,6 +523,15 @@ class _FractalRendererState extends State<FractalRenderer>
         kaleidoscopeRotation: 0,
         kaleidoscopeMirrorMode: 0,
       );
+      if (module.id == 'henon_recurrence') {
+        return _wrapWithGestures(HenonRecurrenceView(
+          frame: HenonRecurrenceFrame(state),
+          boundaryKey: widget.boundaryKey,
+          readoutClearance: widget.gesturesEnabled
+              ? widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy)
+              : null,
+        ));
+      }
       return _wrapWithGestures(CoupledLogisticLatticeView(
         frame: latticeFrameFor(state),
         boundaryKey: widget.boundaryKey,
@@ -716,6 +727,7 @@ class _FractalRendererState extends State<FractalRenderer>
             zoom: controller.view.zoom,
             anchored: controller.view.deepAnchor != null,
             power: (controller.params['power'] as num?)?.toDouble() ?? 2,
+            variation: controller.params['variation'],
           ),
         );
     final precisionDecision = renderPlan.precision;

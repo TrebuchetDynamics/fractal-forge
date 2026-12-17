@@ -55,6 +55,8 @@ const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
 const _referenceOrbitWorker = 'lib/core/services/rendering/deep_reference_orbit.dart';
 const latticeTask = 'COUPLED-LOGISTIC-LATTICE-762';
+const lazySusanTask = 'LAZY-SUSAN-FLAME-765';
+const _flameShader = 'shaders/escape_time_family/geometry_and_ifs/fractal_flame_gpu.frag';
 const langtonAntTask = 'LANGTON-ANT-96';
 const langtonAntPlaybackTask = 'LANGTON-ANT-97';
 const ulamSpiralTask = 'ULAM-SPIRAL-111';
@@ -1543,7 +1545,7 @@ const ifsCurveFramingPaths = [
 // Only the default pan and zoom fields of Dragon Curve, Hilbert Curve, Peano
 // Curve and Rauzy Fractal; no named presets.
 const _ifsCurveFramingDeltaHash =
-    '2894f24e7be8b9f5286919e19aca0584d282c40203c352c139471a2fcfeff7a4';
+    '27163a87ef15ce3108972e9aca340962ed87b427ffc114644fbac4c65ef2bf51';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -1732,12 +1734,78 @@ const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
 const bakerMapTask = 'BAKER-MAP-764';
 const _bakerShader = 'shaders/strange_attractors/baker_map_gpu.frag';
+const henonRecurrenceTask = 'HENON-RECURRENCE-766';
+const _henonView =
+    'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart';
+const threeplyTask = 'THREEPLY-763';
+const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
+const cubicJuliaTask = 'CUBIC-JULIA-767';
+const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag';
 const _catalogAdditionPolicies = {
+  henonRecurrenceTask: {
+    'added_module_ids': ['henon_recurrence'],
+    'added_paths': [
+      'lib/core/modules/fractals/henon_recurrence.dart',
+      _henonView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  threeplyTask: {
+    'added_module_ids': ['threeply'],
+    'added_paths': [_threeplyShader],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/l10n/catalog_labels.dart',
+      'pubspec.yaml',
+      'test/migration/reference_render_test.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   bakerMapTask: {
     'added_module_ids': ['baker_map'],
     'added_paths': [
       'lib/core/modules/fractals/baker_map_module.dart',
       _bakerShader,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  cubicJuliaTask: {
+    'added_module_ids': ['quaternion_julia_cubic_3d'],
+    'added_paths': [
+      'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+      _cubicShader,
     ],
     'changed_paths': [
       'lib/core/modules/fractal_mathematics.dart',
@@ -2318,6 +2386,28 @@ void validateVisualStage(Map stage,
             'test/migration/support/provenance_transition.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        lazySusanTask => const [
+            'lib/core/models/fractal_parameter.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_18_web_researched.dart',
+            'lib/core/modules/fractal_mathematics.dart',
+            'lib/features/looper/looper_controller.dart',
+            'lib/features/renderer/cpu/cpu_fractal_renderer.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            'lib/features/renderer/cpu/pipeline/cpu_render_isolate.dart',
+            'lib/features/renderer/policy/precision_ladder_policy.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            'lib/features/viewer/diagnostics/gpu_health_probe.dart',
+            'lib/features/viewer/export/viewer_export_actions.dart',
+            'lib/features/viewer/fractal_viewer_screen.dart',
+            'lib/features/viewer/rendering/cpu_fallback_pane.dart',
+            'lib/l10n/app_localizations.dart',
+            'lib/l10n/app_localizations_en.dart',
+            'lib/l10n/app_localizations_es.dart',
+            'lib/l10n/catalog_labels.dart',
+            ..._maintenanceHelpers,
+            ..._languageBindings,
+            _flameShader,
+          ],
         latticeTask => const [
             'lib/core/controllers/fractal_controller.dart',
             'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
@@ -2406,6 +2496,7 @@ void validateVisualStage(Map stage,
   final reliefPaletteNames = stage['task'] == reliefPaletteNamesTask;
   final precisionChange = stage['task'] == mandelbrotDf2Task;
   final deepZoomPerturbation = stage['task'] == deepZoomPerturbationTask;
+  final lazySusan = stage['task'] == lazySusanTask;
   final lattice = stage['task'] == latticeTask;
   if (lattice) {
     visualRequire(stage['base_revision'] == _latticeBase, 'lattice base');
@@ -2520,6 +2611,7 @@ void validateVisualStage(Map stage,
                 ? const {_referenceOrbitWorker}
                 : const <String>{});
     if (maintenance ||
+        lazySusan ||
         editRandomize ||
         stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
@@ -2559,6 +2651,7 @@ void validateVisualStage(Map stage,
       }
       if (catalogPolicy == null) {
         visualRequire(allowed.contains(key), 'undeclared path $key');
+        if (lazySusan) changedPaths.add(key);
       } else if (before.containsKey(key)) {
         visualRequire(catalogPolicy['changed_paths']!.contains(key),
             'undeclared path $key');
@@ -2587,6 +2680,7 @@ void validateVisualStage(Map stage,
       poissonVoronoiCrossingTask => _vorView,
       uniformSpanningTreeTask => _treeView,
       doubleDimerTask => _dimerView,
+      henonRecurrenceTask => _henonView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
     };
@@ -2602,6 +2696,14 @@ void validateVisualStage(Map stage,
         addedPaths,
         changedPaths,
         maps['shader-contracts']['after'] as Map);
+  } else if (lazySusan) {
+    visualRequire(_equal.equals(changedPaths, allowed.toSet()),
+        'Lazy Susan declared paths must all change');
+    // Only the selector maximum and the appended option on fractal_flame.
+    visualRequire(
+        visualHash(deltas) ==
+            '4e7e50e5647649d5a62f966423bac6c5d245eacdce008bdb84825fd8627fc800',
+        'unapproved Lazy Susan parameter deltas');
   } else if (lattice) {
     visualRequire(visualHash(deltas) == _latticeDeltaHash,
         'unapproved coupled lattice semantic deltas');
@@ -2699,8 +2801,17 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (lazySusan) {
+    visualRequire(artifacts.length == 1, 'Lazy Susan compiled shader');
+  }
   if (sierpinskiTriangleFraming) {
     visualRequire(artifacts.length == 1, 'Sierpinski Triangle compiled shader');
+  }
+  if (stage['task'] == cubicJuliaTask) {
+    visualRequire(artifacts.length == 1, 'Cubic Julia compiled shader');
+  }
+  if (stage['task'] == threeplyTask) {
+    visualRequire(artifacts.length == 1, 'Threeply compiled shader');
   }
   for (final artifact in artifacts) {
     final asset = artifact['asset'];
@@ -2708,6 +2819,9 @@ void validateVisualStage(Map stage,
         ((stage['task'] == visualSurfaceTask &&
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
+                (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
+                (lazySusan && asset == _flameShader) ||
                 (sierpinskiTriangleFraming &&
                     asset == _sierpinskiTriangleShader)) &&
             _equal.equals(artifact.keys.toSet(), {
@@ -2796,6 +2910,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_treeView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
+            (module['id'] == 'henon_recurrence' &&
+                addedPaths.contains(_henonView)) ||
             (module['id'] == 'feedback_loop' &&
                 addedPaths.contains(_feedbackLoopView)))) {
       continue;
@@ -3144,6 +3260,40 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Baker adds only its shader registration and visible count');
     }
+    const threeplyRegistration = '    - $_threeplyShader\n';
+    for (final stage in ordered.where((s) => s['task'] == threeplyTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      const anchor = '    - shaders/strange_attractors/hopalong_gpu.frag\n';
+      final after = before
+          .replaceFirst(anchor, '$anchor$threeplyRegistration')
+          .replaceFirst('1,093 fractal entries', '1,094 fractal entries');
+      visualRequire(
+          !before.contains(threeplyRegistration) &&
+              after.contains(threeplyRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Threeply adds only its shader registration and visible count');
+    }
+    const cubicRegistration = '    - $_cubicShader\n';
+    const quadraticRegistration = '    - shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag\n';
+    for (final stage in ordered.where((s) => s['task'] == cubicJuliaTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before
+          .replaceFirst(quadraticRegistration, '$quadraticRegistration$cubicRegistration')
+          .replaceFirst('1,094 fractal entries', '1,095 fractal entries');
+      visualRequire(
+          !before.contains(cubicRegistration) &&
+              after.contains(cubicRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Cubic Julia adds only its shader registration and visible count');
+    }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
     // Undo the exact later registrations and dependency edits for that witness.
@@ -3162,6 +3312,10 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst(cubicRegistration, '')
+        .replaceFirst('1,095 fractal entries', '1,094 fractal entries')
+        .replaceFirst(threeplyRegistration, '')
+        .replaceFirst('1,094 fractal entries', '1,093 fractal entries')
         .replaceFirst(bakerRegistration, '')
         .replaceFirst('1,093 fractal entries', '1,092 fractal entries')
         .replaceFirst('1,092 fractal entries', art5Count)
@@ -3723,6 +3877,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
       }
       visualRequire(
           // orderedVisualStages already verified these exact bundles.
+          stage['task'] == lazySusanTask ||
           stage['task'] == latticeTask ||
               stage['task'] == langtonAntTask ||
               stage['task'] == langtonAntPlaybackTask ||

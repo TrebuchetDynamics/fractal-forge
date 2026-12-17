@@ -66,6 +66,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogOptionHorseshoe => 'نعل اسب';
 
   @override
+  String get catalogOptionLazySusan => 'صفحهٔ گردان';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'آبی هیدروژن';
 
   @override
@@ -1761,6 +1768,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
 
   @override
+  String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.';
+
+  @override
   String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
 
   @override
@@ -2795,6 +2809,9 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'حوضه‌های گریز Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'نگاشت Threeply';
 
   @override
   String get catalogTitleHenonMap => 'نگاشت Hénon';
@@ -6694,7 +6711,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۷ فراکتال';
+  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7107,7 +7124,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۷ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -7994,6 +8011,11 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; بر حسب رادیان. از ⁦(0.1, 0)⁩ شروع می‌کنیم و ۵۰ گام اول را کنار می‌گذاریم. رنگ هر پیکسل فاصله تا نزدیک‌ترین نقطهٔ باقی‌ماندهٔ مدار را نشان می‌دهد، نه تعداد بازدیدها را.';
+  }
+
+  @override
   String mathHenonRule(String equations) {
     return '⁧⁦$equations⁩؛ حالت آغازین برابر ⁦4*pixel⁩؛ نمای گریز یا کرانداری⁩';
   }
@@ -8198,6 +8220,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
+
+  @override
+  String get moduleHenonRecurrence => 'بازگشت هنون';
+
+  @override
+  String get henonRecurrenceRate => 'نرخ بازگشت';
+
+  @override
+  String get mathHenonRecurrence =>
+      'پس از 100 گام از مبدأ، 256 نقطه را مقایسه کنید. خانهٔ روشن دو بازدید را نشان می‌دهد که فاصلهٔ آن‌ها از آستانه بیشتر نیست.';
 
   @override
   String get moduleDoubleDimer => 'حلقه‌های دایمر دوگانه';

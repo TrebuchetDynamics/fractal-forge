@@ -17,7 +17,7 @@ const _helpers = <String,
     ({String canonicalFile, int canonicalCount, List<_Variant> variants})>{
   'linearToSRGB': (
     canonicalFile: _color,
-    canonicalCount: 468,
+    canonicalCount: 469,
     variants: [
       // Same transfer function using value/high/low variable names.
       (
@@ -47,7 +47,7 @@ const _helpers = <String,
   ),
   'iqPalette': (
     canonicalFile: _color,
-    canonicalCount: 185,
+    canonicalCount: 186,
     variants: [
       // Uses more digits of tau in the cosine phase.
       (
@@ -60,7 +60,7 @@ const _helpers = <String,
   'cmul': (canonicalFile: _complex, canonicalCount: 212, variants: []),
   'getPaletteColor': (
     canonicalFile: _color,
-    canonicalCount: 139,
+    canonicalCount: 140,
     variants: [
       // Keeps the alternate procedural coefficients and scheme 1 phases.
       (

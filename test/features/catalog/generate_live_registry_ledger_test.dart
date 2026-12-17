@@ -23,7 +23,7 @@ void main() {
     final skipped = ledger['skipped']! as Map<String, Object>;
 
     expect(entries.length, greaterThanOrEqualTo(890));
-    expect(skipped['nonFractal'], 10);
+    expect(skipped['nonFractal'], 11);
     expect(skipped['missingThumbnail'], 0);
     expect(skipped['unknownFamily'], 0);
     expect(File(ledgerPath).existsSync(), isTrue);
@@ -34,6 +34,12 @@ void main() {
     expect(decoded['entries'], hasLength(entries.length));
     final decodedEntries =
         (decoded['entries']! as List).cast<Map<String, Object?>>();
+    final threeply = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'threeply',
+    );
+    expect(threeply['family'], 'strange_attractors_maps');
+    expect(threeply['mathematical_identity_type'], 'map');
+    expect(threeply['renderer_path'], 'shaders/strange_attractors/threeply_gpu.frag');
     final lifeLike = decodedEntries.firstWhere(
       (entry) => entry['stable_id'] == 'life_like_b000_s000',
     );
@@ -44,6 +50,11 @@ void main() {
     expect(lattice['family'], 'cellular_automata');
     expect(lattice['mathematical_identity_type'], 'rule');
     expect(lattice['renderer_path'], 'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart');
+    final cubic = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'quaternion_julia_cubic_3d',
+    );
+    expect(cubic['family'], 'distance_estimated_3d_raymarch');
+    expect(cubic['renderer_path'], 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag');
     final baker = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'baker_map',
     );
@@ -58,7 +69,7 @@ void main() {
     expect(ant['renderer_path'], 'lib/features/viewer/langton_ant_view.dart');
     expect(
       decodedEntries.any((entry) =>
-          const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer'}
+          const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence'}
               .contains(entry['stable_id'])),
       isFalse,
     );

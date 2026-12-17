@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Mật độ",
   "catalogOptionHighContrastMono": "Đơn sắc tương phản cao",
   "catalogOptionHorseshoe": "Móng ngựa",
+  "catalogOptionLazySusan": "Mâm xoay",
+  "lazySusanGpuOnly": "Mâm xoay cần GPU. Hãy chuyển sang GPU hoặc chọn một biến thể khác.",
   "catalogOptionHydrogenBlue": "Xanh lam hiđrô",
   "catalogOptionLinear": "Tuyến tính",
   "catalogOptionMagmaCore": "Lõi mắc ma",
@@ -662,6 +664,8 @@
   "catalogTitleArnouxRauzyFractal": "Fractal Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Khung dệt ấn tinh tú",
   "catalogTitleAstroidFractal": "Fractal đường sao",
+  "moduleCubicQuaternionJulia": "Julia quaternion bậc ba",
+  "mathCubicQuaternionLimits": "Độ phân giải hữu hạn. Chi tiết mỏng hơn một bước tia có thể bị bỏ sót.",
   "moduleBakerMap": "Ánh xạ thợ làm bánh (hình vuông đơn vị)",
   "mathBakerLimits": "Kéo giãn và xếp chồng. Màu đỏ và xanh lục biểu thị tọa độ cuối. Các điểm ngoài hình vuông bị ẩn.",
   "catalogTitleBakerWanderingDomainMap": "Ánh xạ thợ bánh / miền lang thang",
@@ -1021,6 +1025,7 @@
   "catalogTitleHeartFractal": "Fractal trái tim",
   "catalogTitleHeartJulia": "Julia trái tim",
   "catalogTitleHenonHeilesEscapeBasins": "Miền thoát Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Ánh xạ Threeply",
   "catalogTitleHenonMap": "Ánh xạ Hénon",
   "catalogTitleHermanRingToralBandFatou": "Vành Herman / miền Fatou dạng dải xuyến",
   "catalogTitleHermiteFractal": "Fractal Hermite",
@@ -2924,7 +2929,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 mẫu fractal",
+  "homeFractalCountBadge": "1109 mẫu fractal",
   "catalogAllFractals": "Tất cả fractal",
   "catalogCategoriesScrollForward": "Thêm danh mục",
   "catalogCategoriesScrollBack": "Các danh mục trước",
@@ -3140,7 +3145,7 @@
   "exportResolutionCustom": "Tùy chỉnh",
   "settingsColorTheme": "Giao diện màu",
   "settingsColorThemeSubtitle": "Chọn độ tương phản và kiểu bề mặt.",
-  "settingsAboutBlurb": "Khám phá 1107 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
+  "settingsAboutBlurb": "Khám phá 1109 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
   "settingsSourceCode": "Mã nguồn",
   "settingsSourceCodeSubtitle": "Xem Fractal Forge trên GitHub ↗",
   "settingsSourceCodeOpenFailed": "Không mở được mã nguồn.",
@@ -3731,6 +3736,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; Đơn vị radian. Từ (0.1, 0), bỏ qua 50 bước đầu. Màu mỗi điểm ảnh thể hiện khoảng cách đến điểm gần nhất còn lại trên quỹ đạo, không phải số lần đi qua.",
   "mathHenonRule": "{equations}; trạng thái ban đầu = 4*pixel; hiển thị sự thoát và tính bị chặn",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3876,6 +3882,9 @@
   "vorFound": "Đã tìm thấy đường nối hai bờ",
   "vorAbsent": "Không có đường nối hai bờ trong cửa sổ hữu hạn này",
   "vorCapped": "Đã dừng tìm kiếm vì đạt giới hạn tính toán",
+  "moduleHenonRecurrence": "Hồi quy Hénon",
+  "henonRecurrenceRate": "Tỷ lệ hồi quy",
+  "mathHenonRecurrence": "So sánh 256 điểm sau 100 bước từ gốc tọa độ. Ô sáng biểu thị hai lần ghé qua có khoảng cách không vượt ngưỡng.",
   "moduleDoubleDimer": "Vòng lặp dimer kép",
   "dimerDescription": "So sánh hai ghép cặp hoàn hảo độc lập trên lưới vuông hữu hạn. Cạnh chung chỉ hiện một lần bằng màu xám. Các vòng còn lại được tô màu theo độ sâu lồng nhau. Mô hình hữu hạn này không biểu diễn giới hạn đổi thang trên nửa mặt phẳng.",
   "dimerLayer": "Lớp",
