@@ -2931,7 +2931,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1109 fraktal",
+  "homeFractalCountBadge": "1111 fraktal",
   "catalogAllFractals": "Tüm fraktallar",
   "catalogCategoriesScrollForward": "Diğer kategoriler",
   "catalogCategoriesScrollBack": "Önceki kategoriler",
@@ -3147,7 +3147,7 @@
   "exportResolutionCustom": "Özel",
   "settingsColorTheme": "Renk teması",
   "settingsColorThemeSubtitle": "Kontrast ve yüzey stilini seçin.",
-  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1109 fraktalı GPU hızlandırmasıyla keşfedin.",
+  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1111 fraktalı GPU hızlandırmasıyla keşfedin.",
   "settingsSourceCode": "Kaynak kodu",
   "settingsSourceCodeSubtitle": "Fractal Forge projesini GitHub’da görüntüle ↗",
   "settingsSourceCodeOpenFailed": "Kaynak kodu açılamadı.",
@@ -3884,6 +3884,9 @@
   "vorFound": "Geçiş bulundu",
   "vorAbsent": "Bu sonlu pencerede geçiş yok",
   "vorCapped": "İşlem sınırına ulaşıldığı için arama durdu",
+  "mathProjectionCamera": "Döndürülebilir 3B yörünge",
+  "moduleLorenz3D": "Lorenz çekicisi (3B)",
+  "moduleRossler3D": "Rössler çekicisi (3B)",
   "moduleHenonRecurrence": "Hénon yinelemesi",
   "henonRecurrenceRate": "Yineleme",
   "mathHenonRecurrence": "Orijinden 100 adım sonra 256 noktayı karşılaştırın. Aydınlık hücre, aralarındaki uzaklık eşiği aşmayan iki ziyareti gösterir.",

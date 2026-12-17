@@ -6840,7 +6840,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 фракталов';
+  String get homeFractalCountBadge => '1111 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7261,7 +7261,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1109 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1111 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';
@@ -8368,6 +8368,15 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get vorCapped => 'Поиск остановлен: исчерпан лимит вычислений';
+
+  @override
+  String get mathProjectionCamera => 'Вращаемая 3D-орбита';
+
+  @override
+  String get moduleLorenz3D => 'Аттрактор Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Аттрактор Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Возвраты Эно';

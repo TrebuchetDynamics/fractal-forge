@@ -34,6 +34,12 @@ void main() {
     expect(decoded['entries'], hasLength(entries.length));
     final decodedEntries =
         (decoded['entries']! as List).cast<Map<String, Object?>>();
+    for (final id in ['lorenz_3d', 'rossler_3d']) {
+      final orbit = decodedEntries.singleWhere((e) => e['stable_id'] == id);
+      expect(orbit['family'], 'strange_attractors_maps');
+      expect(orbit['renderer_path'],
+          'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart');
+    }
     final threeply = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'threeply',
     );

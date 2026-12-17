@@ -1,3 +1,4 @@
+// Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
 // Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
 // Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
 // Third-party: baker-map, see THIRD_PARTY_NOTICES.md
@@ -66,6 +67,7 @@ class FractalMathematics {
       family = 'Maps, flows and attractors';
       algebra = 'Real';
       view = switch (trajectory.projection) {
+        OrbitProjection.camera => _english.mathProjectionCamera,
         OrbitProjection.xz => 'Finite 3D orbit projected to x-z',
         OrbitProjection.thomasOblique =>
           'Finite 3D orbit projected to an orthonormal oblique plane',
@@ -405,7 +407,9 @@ class FractalMathematics {
           'dx/dt = sin(y)-0.208186x; dy/dt = sin(z)-0.208186y; dz/dt = sin(x)-0.208186z',
         AttractorSystem.fourWing =>
           'dx/dt = 0.2x+yz; dy/dt = 0.01x-0.4y-xz; dz/dt = -z-xy+0.6',
-        AttractorSystem.lorenz2d =>
+        AttractorSystem.rossler3d =>
+          'dx/dt = -y-z; dy/dt = x+0.2y; dz/dt = 0.2+z(x-5.7)',
+        AttractorSystem.lorenz2d || AttractorSystem.lorenz3d =>
           'dx/dt = 10(y-x); dy/dt = x(28-z)-y; dz/dt = xy-(8/3)z',
       };
       final seed = trajectory.seed;
@@ -415,7 +419,9 @@ class FractalMathematics {
         trajectory.stepSize.toString(),
         trajectory.burnInSteps.toString(),
         trajectory.retainedSteps.toString(),
-        trajectory.projection.name,
+        trajectory.projection == OrbitProjection.camera
+            ? l10n.mathProjectionCamera
+            : trajectory.projection.name,
       ));
     }
     switch (file) {

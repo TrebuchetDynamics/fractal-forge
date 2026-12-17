@@ -663,20 +663,9 @@ class _FractalRendererState extends State<FractalRenderer>
         view: controller.view,
         transparentBackground: controller.transparentBackground,
       );
-      widget.renderSnapshotSink?.snapshot = FractalRenderSnapshot(
-        module: module,
-        state: state,
-        time: 0,
-        glowEnabled: controller.glowEnabled,
-        glowSigma: controller.glowSigma,
-        glowIntensity: controller.glowIntensity,
-        kaleidoscopeEnabled: controller.kaleidoscopeEnabled,
-        kaleidoscopeSectors: controller.kaleidoscopeSectors,
-        kaleidoscopeMirror: controller.kaleidoscopeMirror,
-        kaleidoscopeRotation: controller.kaleidoscopeRotation,
-        kaleidoscopeMirrorMode: controller.kaleidoscopeMirrorMode,
-      );
+      widget.renderSnapshotSink?.snapshot = FractalRenderSnapshot.trajectory(controller, state);
       final orbit = AttractorTrajectoryCanvas(
+        captureKey: widget.gesturesEnabled ? null : widget.boundaryKey,
         settings: trajectory,
         view: controller.view,
         colorScheme: (controller.params['colorScheme'] as num?)?.round() ?? 0,
@@ -696,7 +685,7 @@ class _FractalRendererState extends State<FractalRenderer>
         },
       );
       final content = RepaintBoundary(
-        key: widget.boundaryKey,
+        key: widget.gesturesEnabled ? widget.boundaryKey : null,
         child: FluidWarpEffect(
           enabled: controller.fluidModeEnabled,
           strength: controller.fluidStrength,

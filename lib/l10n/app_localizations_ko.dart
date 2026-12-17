@@ -6543,7 +6543,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,109개';
+  String get homeFractalCountBadge => '프랙탈 1,111개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6932,7 +6932,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,109개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,111개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';
@@ -7999,6 +7999,15 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vorCapped => '작업 한도에 도달해 탐색을 멈췄습니다.';
+
+  @override
+  String get mathProjectionCamera => '회전 가능한 3D 궤도';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz 끌개(3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler 끌개(3D)';
 
   @override
   String get moduleHenonRecurrence => '에농 사상의 재현도';

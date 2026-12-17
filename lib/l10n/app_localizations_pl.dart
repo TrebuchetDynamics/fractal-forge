@@ -6840,7 +6840,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fraktali';
+  String get homeFractalCountBadge => '1111 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7262,7 +7262,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1109 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1111 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';
@@ -8372,6 +8372,15 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get vorCapped => 'Przerwano wyszukiwanie po osiągnięciu limitu pracy';
+
+  @override
+  String get mathProjectionCamera => 'Obracalna orbita 3D';
+
+  @override
+  String get moduleLorenz3D => 'Atraktor Lorenza (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atraktor Rösslera (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Rekurencja Hénona';

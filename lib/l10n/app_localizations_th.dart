@@ -6689,7 +6689,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1109 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1111 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7092,7 +7092,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1109 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1111 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -8185,6 +8185,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get vorCapped => 'หยุดค้นหาเพราะถึงขีดจำกัดงานแล้ว';
+
+  @override
+  String get mathProjectionCamera => 'วงโคจร 3 มิติที่หมุนได้';
+
+  @override
+  String get moduleLorenz3D => 'ตัวดึงดูด Lorenz (3 มิติ)';
+
+  @override
+  String get moduleRossler3D => 'ตัวดึงดูด Rössler (3 มิติ)';
 
   @override
   String get moduleHenonRecurrence => 'การกลับซ้ำของเอนง';

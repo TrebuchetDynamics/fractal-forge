@@ -74,7 +74,7 @@ void main() {
     expect(pubspec['description'].toString().replaceAll(',', ''),
         contains('${visible.length} fractal entries'));
 
-    expect(production, 1109,
+    expect(production, 1111,
         reason: 'Update the public count when adding a production fractal');
     expect(diagnostics, 7);
 

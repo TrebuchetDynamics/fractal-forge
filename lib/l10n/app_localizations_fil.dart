@@ -6853,7 +6853,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 na fractal';
+  String get homeFractalCountBadge => '1111 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7267,7 +7267,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1109 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1111 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
@@ -8389,6 +8389,15 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get vorCapped =>
       'Huminto ang paghahanap dahil naabot ang limitasyon sa pagkukuwenta';
+
+  @override
+  String get mathProjectionCamera => 'Naiikot na orbit na 3D';
+
+  @override
+  String get moduleLorenz3D => 'Atraktor ni Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atraktor ni Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Pagbalik sa mapa ni Hénon';
