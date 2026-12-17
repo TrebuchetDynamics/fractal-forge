@@ -19,9 +19,12 @@ class CatalogRepository {
   const CatalogRepository({required this.entries});
 
   /// Hide legacy copies from Explore without removing their saved identities.
+  /// Life-like rule B/S has no birth or survival counts, so it only shows an
+  /// empty grid.
   Iterable<CatalogEntry> get exploreEntries => entries.where((entry) =>
       !burningShipDegrees.containsKey(entry.module.id) &&
-      entry.catalogId != 'core.f1143_anti_buddhabrot');
+      entry.catalogId != 'core.f1143_anti_buddhabrot' &&
+      entry.catalogId != 'core.life_like_b000_s000');
 
   factory CatalogRepository.fromRegistry(ModuleRegistry registry) {
     return CatalogRepository.fromFamilies(

@@ -336,6 +336,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == rotationLockFlingTask ||
           s['task'] == catalogStartHereTask ||
           s['task'] == catalogDefaultFramingTask ||
+          s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == mandelboxFramingTask ||
           s['task'] == mandelbulbFramingTask ||
           s['task'] == sierpinskiTriangleFramingTask ||

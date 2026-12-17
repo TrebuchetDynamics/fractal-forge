@@ -1,0 +1,10 @@
+{
+  "lib/features/catalog/data/catalog_repository.dart": {
+    "after": "86d342a02368738e897d4052e3766cdb68604974abd28283b45bf32b22d3a137",
+    "before": "573c3d93c70f3dbe68714ff6a0fb773f04cb820eaa98316b11c5b616b0020cfa"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "1040170794079eedf8eb4d5a07995b62806453a952b1b1009502a4a92c4c4bed",
+    "before": "21dba63148f2ae7005c5a7030a70a89cd1622e248a8434c84ec453c35d449685"
+  }
+}
