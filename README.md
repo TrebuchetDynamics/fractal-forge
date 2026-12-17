@@ -116,6 +116,14 @@ The 22 choices are English, Español, Português (Brasil), हिन्दी, B
 
 ## Build from source
 
+### Linux
+
+Install the [Linux desktop tools](https://docs.flutter.dev/platform-integration/linux/setup), [Flutter 3.47.9](fdroid/flutter.version) with its bundled Dart SDK and the [Rust toolchain](docs/engineering/development/DEVELOPMENT.md#rust-core-for-linux-android-windows-and-macos). Run `./run.sh` from the project folder in a desktop terminal.
+
+The launcher prepares locked dependencies, builds the release app and opens it. The first run can take several minutes and may download dependencies. Use `./run.sh --debug` for hot reload or `./run.sh --build-only` to build without opening a window.
+
+### Web
+
 For a local web preview, use Git, Chrome with WebGL 2.0 and [Flutter 3.47.9](https://docs.flutter.dev/install/archive) with its bundled Dart SDK.
 
 ```bash

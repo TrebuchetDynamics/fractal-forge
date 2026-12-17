@@ -1,0 +1,89 @@
+#!/usr/bin/env bats
+
+setup() {
+  project="$BATS_TEST_TMPDIR/Forge checkout"
+  mkdir -p "$project"/{fdroid,rust,bin}
+  cp "$BATS_TEST_DIRNAME/../../run.sh" "$project/"
+  cd "$project" || return
+  git init -q
+  echo 3.4.5 > fdroid/flutter.version
+  echo 'channel = "1.2.3"' > rust/rust-toolchain.toml
+  unset AUTOWORK_CACHE FLUTTER_ROOT PUB_CACHE CARGO_HOME RUSTUP_HOME WAYLAND_DISPLAY
+  export DISPLAY=:1 PATH="$project/bin:$PATH" LOG="$project/calls"
+  cat > bin/flutter <<'SH'
+#!/bin/bash
+[[ -f fdroid/flutter.version ]] || exit 10
+if [[ $1 == --version ]]; then
+  echo '{"frameworkVersion":"3.4.5"}'
+else
+  echo "flutter $*" >> "$LOG"
+  if [[ $1 == pub ]]; then exit "${PUB_RESULT:-0}"; fi
+fi
+SH
+  cat > bin/cargo <<'SH'
+#!/bin/bash
+[[ -f rust-toolchain.toml ]] || exit 11
+if [[ $1 == --version ]]; then
+  echo "cargo 1.2.3 (fixture)"
+else
+  echo "cargo $*" >> "$LOG"
+fi
+SH
+  chmod +x bin/*
+}
+
+@test "run.sh prepares a fresh checkout and runs the release app from any directory" {
+  cd "$BATS_TEST_TMPDIR"
+  run "$project/run.sh"
+  [ "$status" -eq 0 ]
+  grep -Fx 'cargo fetch --locked' "$LOG"
+  grep -Fx 'flutter pub get --enforce-lockfile' "$LOG"
+  [ "$(tail -1 "$LOG")" = 'flutter run -d linux --release --no-pub' ]
+}
+
+@test "the shared Git cache supplies pinned tools and locked offline dependencies" {
+  cache="$project/.git/autowork-execution/cache"
+  tools="$cache/rustup-1.2.3/toolchains/1.2.3-$(uname -m)-unknown-linux-gnu/bin"
+  mkdir -p "$tools" "$cache"/{flutter-3.4.5/bin,cargo-1.2.3/registry,pub-cache}
+  mv bin/flutter "$cache/flutter-3.4.5/bin/"
+  mv bin/cargo "$tools/"
+  run ./run.sh --debug
+  [ "$status" -eq 0 ]
+  grep -Fx 'cargo fetch --locked --offline' "$LOG"
+  grep -Fx 'flutter pub get --enforce-lockfile --offline' "$LOG"
+  [ "$(tail -1 "$LOG")" = 'flutter run -d linux --debug --no-pub' ]
+}
+
+@test "headless runs explain how to build without opening a window" {
+  unset DISPLAY
+  run ./run.sh
+  [ "$status" -ne 0 ]
+  [[ "$output" == *--build-only* ]]
+  [ ! -f "$LOG" ]
+  run ./run.sh --build-only
+  [ "$status" -eq 0 ]
+  [ "$(tail -1 "$LOG")" = 'flutter build linux --release --no-pub' ]
+}
+
+@test "failed dependency preparation never opens a stale app" {
+  export PUB_RESULT=17
+  run ./run.sh
+  [ "$status" -eq 17 ]
+  [ "$(tail -1 "$LOG")" = 'flutter pub get --enforce-lockfile' ]
+}
+
+@test "a requested offline cache never falls back to system tools" {
+  export AUTOWORK_CACHE="$project/missing"
+  run ./run.sh
+  [ "$status" -ne 0 ]
+  [[ "$output" == *"Incomplete offline cache"* ]]
+  [ ! -f "$LOG" ]
+}
+
+@test "a mismatched Flutter SDK stops before fetching dependencies" {
+  echo 4.0.0 > fdroid/flutter.version
+  run ./run.sh
+  [ "$status" -ne 0 ]
+  [[ "$output" == *4.0.0* ]]
+  [ ! -f "$LOG" ]
+}
