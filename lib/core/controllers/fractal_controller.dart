@@ -62,6 +62,14 @@ class FractalController extends ChangeNotifier {
   // Whole-shape framing, independent of the curated opening presets.
   static const _wholeShapeBounds = {
     'mandelbrot': Rect.fromLTRB(-2.5, -1.25, 1, 1.25),
+    'celtic_power5': Rect.fromLTRB(-1.2, -1.1, 0.64, 1.1),
+    'celtic_power7': Rect.fromLTRB(-1.15, -1.13, 0.71, 1.13),
+    'heart_julia': Rect.fromLTRB(-1.33, -0.92, 1.1, 0.92),
+    // Folding preserves magnitude. For the default c, 1.1^6 - |c| > 1.1.
+    'celtic_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
+    // Conjugation preserves magnitude. For the default c, 1.1^6 - |c| > 1.1.
+    'tricorn_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
+    'magnet2_julia': Rect.fromLTRB(-9.8, -9.4, 5.1, 9.7),
   };
 
   /// Plane bounds for framing a whole set, when defined for [moduleId].
@@ -611,8 +619,9 @@ class FractalController extends ChangeNotifier {
 
   /// Computes the camera [resetView] would use without changing it.
   FractalViewState viewForReset({Size? viewport}) {
+    // These Canvas projections already fit the shortest viewport side.
     if (_module.dimension == FractalDimension.threeD &&
-        _module.defaultPreset.view.trajectory != null) {
+        (_module.id == 'dla_3d' || _module.defaultPreset.view.trajectory != null)) {
       return _module.defaultPreset.view;
     }
     if (viewport != null && !viewport.isEmpty && viewport.isFinite) {

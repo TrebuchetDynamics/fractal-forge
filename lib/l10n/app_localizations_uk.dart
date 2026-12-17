@@ -69,6 +69,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogOptionLazySusan => 'Обертовий диск';
 
   @override
+  String get catalogParamRateSequence => 'Послідовність коефіцієнтів';
+
+  @override
+  String get catalogParamRateC => 'Коефіцієнт C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Ця послідовність Ляпунова недоступна на ЦП. Перейдіть на ГП.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Для обертового диска потрібен графічний процесор. Перейдіть на GPU або виберіть іншу варіацію.';
 
@@ -1767,12 +1777,38 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал астроїди';
 
   @override
+  String get moduleDla3d => 'Тривимірна агрегація, обмежена дифузією';
+
+  @override
+  String get dlaSites => 'Вузли';
+
+  @override
+  String get dlaBudget => 'Межа кроків';
+
+  @override
+  String get dlaTruncated => 'Досягнуто межі кроків';
+
+  @override
+  String get mathDla3d =>
+      'На скінченній ґратці частинки рухаються випадково і прилипають до сусідніх граней.';
+
+  @override
   String get moduleCubicQuaternionJulia =>
       'Кубічна множина Жуліа на кватерніонах';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.';
+
+  @override
+  String get moduleMengerSection => 'Переріз чотиривимірної губки Менгера';
+
+  @override
+  String get paramMengerSlice => 'Переріз k';
+
+  @override
+  String get mathMengerSection =>
+      'На кожному рівні не більше однієї трійкової цифри може дорівнювати 1. Кути завжди залишаються. Якщо нічого не видно, скиньте вигляд.';
 
   @override
   String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
@@ -6822,7 +6858,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 фракталів';
+  String get homeFractalCountBadge => '1113 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7243,7 +7279,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1111 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1113 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';

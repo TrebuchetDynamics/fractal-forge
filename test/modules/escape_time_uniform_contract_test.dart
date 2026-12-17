@@ -19,6 +19,7 @@ const _uniformAuditExclusions = {
   'self_similar_measure', // Finite measure on Canvas.
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'uniform_spanning_tree', // Finite geometry on Canvas.
+  'dla_3d', // Projects cached lattice sites on Canvas.
   'double_dimer', // Finite geometry on Canvas.
   'lorenz_3d', // Rotatable finite orbits on Canvas.
   'rossler_3d',

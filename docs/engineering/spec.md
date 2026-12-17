@@ -16,6 +16,18 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Lyapunov Fractal (`lyapunov`) uses the same A (horizontal) and B (vertical)
+viewport for every slice. After the standard ten floats, `uSequence` (slot 10)
+reads `sequence`: 0 AB (legacy default), 1 AAB, 2 ABB, 3 ABC, 4 ABAC.
+`uRateC` (slot 11) reads `rateC` (default 3.50, range 0–4, step 0.01).
+Only ABC and ABAC show and use C. Selecting another word retains C.
+Starting at x = 0.5, cycle the word continuously through 50 discarded steps
+and at most 500 measured steps. Update x ← clamp(r x (1−x), 10⁻¹⁰, 1−10⁻¹⁰)
+first, then accumulate log |r (1−2x)| for magnitudes above 10⁻¹⁰; divide by
+all measured steps. Saved and frozen shader views include both parameters.
+The legacy synthetic CPU preview is not a precision tier. Longer words require
+the GPU renderer for viewing and export. Switch to GPU to retain the slice.
+
 Lorenz and Rössler (`lorenz_3d`, `rossler_3d`) are finite Canvas trajectories,
 not ray-marched volumes. From (1, 1, 1), take 8,192 RK4 steps of 0.01 and keep
 each post-step XYZ point, with no burn-in. Lorenz uses (10, 28, 8/3); Rössler
@@ -54,6 +66,26 @@ the origin, boundary and exterior stay fixed. This is a forward-orbit shader
 variation. CPU Precision and the legacy sinusoidal CPU approximation cannot
 render it. On CPU the viewer reports unavailability instead of providing a
 capture; use a working GPU or choose another variation.
+
+3D diffusion-limited aggregation (`dla_3d`) starts with the origin of a
+41³ lattice. Each seeded walker starts outside the aggregate radius, moves
+one face at a time and sticks beside an occupied site. Walkers that escape
+restart. The viewer shows the occupied count and indicates when the move
+limit interrupts growth. A run uses at most 256 sites and 1,000,000 moves.
+Seed, requested sites and move limit determine the cached cluster. Rotation,
+zoom and frozen PNG export use the same depth-ordered orthographic projection.
+The planar approximation (`dla`) remains separate.
+
+The 4D Menger sponge section (`menger_4d_slice`) uses [0,1)⁴. At each
+level it keeps a child if at most one of the four ternary digits is 1.
+This convention retains 48 of 81 children. The slider stores integer
+`sliceIndex` k at slot 16. Its coordinate w = (k + ½)/81 has 81 positions
+from k = 0 through 80. The integer `depth` (1–4) uses slot 10 independently
+of the renderer’s zoom-scaled `iterations` budget.
+The orthographic ray crosses voxel faces in order, including simultaneous
+edge crossings, with at most 80 internal faces per axis. All w slices
+retain the corners. A ray through a hole or outside the cube misses, so
+reset the camera if a zoomed view appears empty.
 
 Baker’s map (`baker_map`) is a discrete real map, separate from the complex
 `baker_wandering_domain`. The shortest viewport side spans one unit at zoom 1,

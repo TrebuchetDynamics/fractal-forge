@@ -255,6 +255,24 @@ abstract class AppLocalizations {
   /// **'Lazy Susan'**
   String get catalogOptionLazySusan;
 
+  /// Lyapunov editor: short heading for chips choosing the repeating rate order.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate sequence'**
+  String get catalogParamRateSequence;
+
+  /// Lyapunov editor slider for the third rate, 0–4. Keep the symbol C.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate C'**
+  String get catalogParamRateC;
+
+  /// Viewer and export error for longer Lyapunov words on CPU. Direct the user to GPU rendering; a CPU preview is not available on every platform.
+  ///
+  /// In en, this message translates to:
+  /// **'This Lyapunov sequence is unavailable on CPU. Switch to GPU.'**
+  String get lyapunovGpuOnly;
+
   /// Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices.
   ///
   /// In en, this message translates to:
@@ -3639,6 +3657,36 @@ abstract class AppLocalizations {
   /// **'Astroid Fractal'**
   String get catalogTitleAstroidFractal;
 
+  /// No description provided for @moduleDla3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Diffusion-Limited Aggregation'**
+  String get moduleDla3d;
+
+  /// No description provided for @dlaSites.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get dlaSites;
+
+  /// No description provided for @dlaBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Move limit'**
+  String get dlaBudget;
+
+  /// No description provided for @dlaTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Move limit reached'**
+  String get dlaTruncated;
+
+  /// No description provided for @mathDla3d.
+  ///
+  /// In en, this message translates to:
+  /// **'Random walkers stick to neighboring faces on a finite lattice.'**
+  String get mathDla3d;
+
   /// No description provided for @moduleCubicQuaternionJulia.
   ///
   /// In en, this message translates to:
@@ -3650,6 +3698,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Finite resolution. Ray samples can miss details thinner than one step.'**
   String get mathCubicQuaternionLimits;
+
+  /// No description provided for @moduleMengerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'4D Menger Sponge Section'**
+  String get moduleMengerSection;
+
+  /// No description provided for @paramMengerSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'Slice k'**
+  String get paramMengerSlice;
+
+  /// No description provided for @mathMengerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'At each level at most one base-three digit may be 1. Every slice keeps the corners. Reset the view if it looks empty.'**
+  String get mathMengerSection;
 
   /// Explore and viewer title. Distinguish the unit-square map from the complex Baker domain.
   ///
@@ -12656,7 +12722,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1111 fractals'**
+  /// **'1113 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13322,7 +13388,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1111 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1113 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.
