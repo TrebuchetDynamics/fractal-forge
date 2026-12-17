@@ -1602,6 +1602,16 @@ const defaultViewFraming779Paths = [
 // Magnet II Julia and Transcendental Sin; no named presets.
 const _defaultViewFraming779DeltaHash =
     'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
+const chebyshevJuliaBandsTask = 'CHEBYSHEV-JULIA-BANDS-839';
+const chebyshevShader = 'shaders/escape_time_family/core/julia_gpu.frag';
+const chebyshevJuliaBandsPaths = [
+  'lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart',
+  'lib/core/controllers/fractal_controller.dart',
+  chebyshevShader,
+  ..._maintenanceHelpers,
+];
+const _chebyshevJuliaBandsDeltaHash =
+    'b7075316ff96665c874ce59a3cf3dd5503e01a70b54f9f12e2f534cd33de5ce3';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2476,6 +2486,7 @@ void validateVisualStage(Map stage,
         ifsCurveFramingTask => ifsCurveFramingPaths,
         ifsSetFramingTask => ifsSetFramingPaths,
         defaultViewFraming779Task => defaultViewFraming779Paths,
+        chebyshevJuliaBandsTask => chebyshevJuliaBandsPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2652,6 +2663,7 @@ void validateVisualStage(Map stage,
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
   final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
+  final chebyshevJuliaBands = stage['task'] == chebyshevJuliaBandsTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2788,6 +2800,7 @@ void validateVisualStage(Map stage,
         ifsCurveFraming ||
         ifsSetFraming ||
         defaultViewFraming779 ||
+        chebyshevJuliaBands ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2923,6 +2936,9 @@ void validateVisualStage(Map stage,
   } else if (defaultViewFraming779) {
     visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
         'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
+  } else if (chebyshevJuliaBands) {
+    visualRequire(visualHash(deltas) == _chebyshevJuliaBandsDeltaHash,
+        'unapproved CHEBYSHEV-JULIA-BANDS-839 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -2984,6 +3000,10 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (chebyshevJuliaBands) {
+    visualRequire(artifacts.length == 1 && artifacts.single['asset'] == chebyshevShader,
+        'Chebyshev Julia compiled shader');
+  }
   if (lyapunov) {
     visualRequire(artifacts.length == 1, 'Lyapunov compiled shader');
   }
@@ -3010,6 +3030,7 @@ void validateVisualStage(Map stage,
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (chebyshevJuliaBands && asset == chebyshevShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
                 (lazySusan && asset == _flameShader) ||
@@ -4132,6 +4153,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == ifsCurveFramingTask ||
               stage['task'] == ifsSetFramingTask ||
               stage['task'] == defaultViewFraming779Task ||
+              stage['task'] == chebyshevJuliaBandsTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

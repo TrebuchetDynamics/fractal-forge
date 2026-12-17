@@ -130,15 +130,17 @@ void main() {
         'mandelbrot': 1,
         'julia': 0,
         'burning_ship': 1,
+        'f0166_chebyshev_julia': 0,
       };
       final previous = previousOpeningPalettes[module.id];
       if (previous != null) {
         // Only the opening palette changes, not the captured identity.
         final params = defaultPreset['params'] as Map<String, Object>;
-        expect(params['colorScheme'], 19);
+        final scheme = module.id == 'f0166_chebyshev_julia' ? 1 : 19;
+        expect(params['colorScheme'], scheme);
         final palette =
             module.parameters.singleWhere((p) => p.id == 'colorScheme');
-        expect(palette.defaultValue, module.id == 'julia' ? 0 : 19);
+        expect(palette.defaultValue, module.id == 'julia' ? 0 : scheme);
         defaultPreset['params'] = {...params, 'colorScheme': previous};
       } else if (module.id == 'barnsley_fern') {
         // #232 supersedes only these three fields. Check their new values,
@@ -180,6 +182,15 @@ void main() {
           ..['panX'] = -0.7941176470588236
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
+      }
+      final builtIns = module.builtInPresets.map(_presetIdentity).toList();
+      if (module.id == 'f0166_chebyshev_julia') {
+        // #839 retains the previous preset ID and values as Classic.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect(view['zoom'], 0.22);
+        view['zoom'] = 1.25;
+        expect(builtIns.single['name'], 'Classic');
+        builtIns.single['name'] = 'Default';
       }
       // #779 pins the new views in two_d_default_view_framing_test.
       // Reconstruct only the three changed fields from the retained Classic,
@@ -274,7 +285,7 @@ void main() {
             },
         ],
         'defaultPreset': defaultPreset,
-        'builtInPresets': module.builtInPresets.map(_presetIdentity).toList(),
+        'builtInPresets': builtIns,
       });
     }).join('\n');
 

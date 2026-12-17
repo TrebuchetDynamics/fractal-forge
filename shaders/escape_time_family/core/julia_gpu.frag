@@ -76,7 +76,10 @@ void main() {
   vec2 der = vec2(1.0, 0.0);
 
   float bailoutSq = uBailout * uBailout;
-  int scheme = int(uColorScheme);
+  // Chebyshev Julia escapes in a handful of iterations. Its Ocean preset
+  // uses the same palette with a shorter exterior period (private code 65).
+  bool shortOcean = uColorScheme == 65.0;
+  int scheme = shortOcean ? 1 : int(uColorScheme);
 
   const int MAX_ITERS = 320;
   int target = int(clamp(uIterations, 0.0, float(MAX_ITERS)));
@@ -141,7 +144,7 @@ void main() {
     return;
   }
 
-  float t = fract(smoothVal / 64.0 + uTime * 0.0001);
+  float t = fract(smoothVal / (shortOcean ? 3.0 : 64.0) + uTime * 0.0001);
   vec3 color = palette(t, scheme);
   fragColor = vec4(linearToSRGB(color), 1.0);
 }
