@@ -1486,6 +1486,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-779', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1577,6 +1581,19 @@ const ifsSetFramingPaths = [
 // Hexaflake, Pentaflake and Sierpinski Tetrahedron; no named presets.
 const _ifsSetFramingDeltaHash =
     '666be149173745e50bddfc75a6a7c52834299d414a1f993f43a203979915ea36';
+const defaultViewFraming779Task = 'DEFAULT-VIEW-FRAMING-779';
+const defaultViewFraming779Paths = [
+  'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+  'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom fields of Astroid, Celtic 5 Julia, sec(z^2)+c,
+// Magnet II Julia and Transcendental Sin; no named presets.
+const _defaultViewFraming779DeltaHash =
+    'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2450,6 +2467,7 @@ void validateVisualStage(Map stage,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
         ifsCurveFramingTask => ifsCurveFramingPaths,
         ifsSetFramingTask => ifsSetFramingPaths,
+        defaultViewFraming779Task => defaultViewFraming779Paths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2625,6 +2643,7 @@ void validateVisualStage(Map stage,
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
+  final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2760,6 +2779,7 @@ void validateVisualStage(Map stage,
         catalogDefaultFraming ||
         ifsCurveFraming ||
         ifsSetFraming ||
+        defaultViewFraming779 ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2892,6 +2912,9 @@ void validateVisualStage(Map stage,
   } else if (ifsSetFraming) {
     visualRequire(visualHash(deltas) == _ifsSetFramingDeltaHash,
         'unapproved IFS-SET-FRAMING-777 semantic deltas');
+  } else if (defaultViewFraming779) {
+    visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
+        'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4100,6 +4123,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == catalogDefaultFramingTask ||
               stage['task'] == ifsCurveFramingTask ||
               stage['task'] == ifsSetFramingTask ||
+              stage['task'] == defaultViewFraming779Task ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

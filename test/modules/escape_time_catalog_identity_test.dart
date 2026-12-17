@@ -181,6 +181,23 @@ void main() {
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
       }
+      // #779 pins the new views in two_d_default_view_framing_test.
+      // Reconstruct only the three changed fields from the retained Classic,
+      // which is itself checked by the historical hash below.
+      if (const {
+        'magnet2_julia',
+        'f0513_sec_z_c',
+        'celtic_power5_julia',
+        'transcendental_sin',
+        'astroid',
+      }.contains(module.id)) {
+        final classic = module.builtInPresets.first.view;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        view
+          ..['panX'] = classic.pan.x
+          ..['panY'] = classic.pan.y
+          ..['zoom'] = classic.zoom;
+      }
       final ifsView = _ifsFraming[module.id];
       if (ifsView != null) {
         // #777 and #778 centre these views. Classic keeps the captured

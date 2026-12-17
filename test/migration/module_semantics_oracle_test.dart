@@ -546,6 +546,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(ifsSetFraming);
+  final defaultViewFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-779.json')
+      .readAsStringSync()) as Map;
+  expect(defaultViewFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+    self,
+  ]));
+  applyTransition(defaultViewFraming);
   final lifeLikeExplore = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-781.json')
       .readAsStringSync()) as Map;

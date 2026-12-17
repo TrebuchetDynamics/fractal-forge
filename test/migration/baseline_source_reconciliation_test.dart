@@ -311,6 +311,7 @@ void main() {
       mengerSectionTask,
       ifsCurveFramingTask,
       ifsSetFramingTask,
+      defaultViewFraming779Task,
       lifeLikeB000ExploreTask,
     ];
     final maintenanceTasks = [
