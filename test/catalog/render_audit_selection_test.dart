@@ -1,19 +1,25 @@
-import 'dart:io';
-
+import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
-void main() {
-  test('the render audit selects only entries a player can open in Explore',
-      () {
-    final source = File(
-      'integration_test/catalog/generate_gpu_thumbnails_test.dart',
-    ).readAsStringSync();
-    final selection = RegExp(
-      r'CatalogRepository\.fromRegistry\(registry\)\s*\.(\w+)',
-    ).firstMatch(source);
+import '../../integration_test/catalog/generate_gpu_thumbnails_test.dart'
+    show selectAuditEntries;
 
-    // Hidden legacy identities redirect to another module, whose shader an
-    // isolated audit batch does not bundle.
-    expect(selection?.group(1), 'exploreEntries');
+void main() {
+  test('the default audit selects Burning Ship but not its legacy copies', () {
+    final ids = selectAuditEntries(ModuleRegistry(), const {})
+        .map((entry) => entry.module.id)
+        .toSet();
+
+    expect(ids, contains('burning_ship'));
+    expect(ids, contains('epicycles'));
+    for (final legacyId in const [
+      'burning_ship_cubic',
+      'burning_ship_power4',
+      'burning_ship_power5',
+      'burning_ship_power6',
+      'burning_ship_power7',
+    ]) {
+      expect(ids, isNot(contains(legacyId)));
+    }
   });
 }

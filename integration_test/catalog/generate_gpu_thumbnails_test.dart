@@ -93,13 +93,8 @@ void main() {
             ? _catalogAssetThumbSize
             : (auditFast ? 96 : _stagedSmokeThumbSize));
     final registry = ModuleRegistry();
-    final entries = _selectEntries(
-      // Audit what a player can open: hidden legacy identities redirect to
-      // another module, whose shader an isolated batch does not bundle.
-      CatalogRepository.fromRegistry(registry)
-          .exploreEntries
-          .where((entry) => !_isDiagnosticModule(entry.module))
-          .toList(growable: false),
+    final entries = selectAuditEntries(
+      registry,
       env,
       defaultToFeatured: launchMedia,
     );
@@ -570,8 +565,8 @@ Directory _outputDirectory({
   return Directory('build/test_output/catalog_thumbs_seeded');
 }
 
-List<CatalogEntry> _selectEntries(
-  List<CatalogEntry> entries,
+List<CatalogEntry> selectAuditEntries(
+  ModuleRegistry registry,
   Map<String, String> env, {
   bool defaultToFeatured = false,
 }) {
@@ -588,7 +583,12 @@ List<CatalogEntry> _selectEntries(
     only = kFeaturedLaunchSetModuleIds.toSet();
   }
 
-  var selected = entries;
+  // Hidden legacy identities redirect to modules whose shaders an isolated
+  // batch may not bundle. Audit only entries a player can open in Explore.
+  var selected = CatalogRepository.fromRegistry(registry)
+      .exploreEntries
+      .where((entry) => !_isDiagnosticModule(entry.module))
+      .toList(growable: false);
   final ids = only;
   if (ids != null && ids.isNotEmpty) {
     selected = selected
