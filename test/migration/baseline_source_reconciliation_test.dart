@@ -315,6 +315,7 @@ void main() {
       henonRecurrenceTask,
       cubicJuliaTask,
       trajectoryCameraTask,
+      fibonacciWordFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

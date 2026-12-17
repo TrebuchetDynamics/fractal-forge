@@ -497,6 +497,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(trajectories);
+  final fibonacciWordFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-835.json')
+      .readAsStringSync()) as Map;
+  expect(fibonacciWordFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(fibonacciWordFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

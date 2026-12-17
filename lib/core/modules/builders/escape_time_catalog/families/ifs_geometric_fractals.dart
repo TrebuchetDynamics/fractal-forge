@@ -182,8 +182,18 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
     name: 'Fibonacci Word Fractal',
     shaderAsset: 'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
     defaultIterations: 160,
-    defaultCenterX: 0.2,
-    defaultZoom: 0.4,
+    // Frame the whole curve. Classic keeps the view from before.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.8,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'fibonacci_word',
+      name: 'Fibonacci Word Fractal',
+      shaderAsset: 'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
+      defaultIterations: 160,
+      defaultCenterX: 0.2,
+      defaultZoom: 0.4,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'rauzy_fractal',

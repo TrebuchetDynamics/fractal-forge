@@ -566,6 +566,12 @@ void main() {
       _performanceStageTask,
       mandelboxFramingPaths,
     ),
+    (
+      'FIBONACCI-WORD-FRAMING-835 binds only its sources and exact default view',
+      fibonacciWordFramingTask,
+      'ROTATABLE-TRAJECTORIES-771',
+      fibonacciWordFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
