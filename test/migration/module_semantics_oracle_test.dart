@@ -396,6 +396,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(toolbarRestore.keys, unorderedEquals(preferenceSaves.keys));
   applyTransition(toolbarRestore);
+  final deepZoomReports = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-deep-zoom-reports.json')
+      .readAsStringSync()) as Map;
+  expect(deepZoomReports.keys, unorderedEquals([
+    'lib/features/catalog/data/catalog_entry.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(deepZoomReports);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
