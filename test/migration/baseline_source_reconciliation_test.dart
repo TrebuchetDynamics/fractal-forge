@@ -311,6 +311,10 @@ void main() {
       mengerSectionTask,
       ifsCurveFramingTask,
       ifsSetFramingTask,
+      defaultViewFraming779Task,
+      lifeLikeB000ExploreTask,
+      foldedSpaceTask,
+      fibonacciWordFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

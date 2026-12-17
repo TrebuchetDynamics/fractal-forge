@@ -578,6 +578,18 @@ void main() {
       'IFS-CURVE-FIGURES-778',
       ifsSetFramingPaths,
     ),
+    (
+      'DEFAULT-VIEW-FRAMING-779 binds only its sources and exact default views',
+      defaultViewFraming779Task,
+      'DIM-3D-DEFAULTS-780',
+      defaultViewFraming779Paths,
+    ),
+    (
+      'FIBONACCI-WORD-FRAMING-835 binds only its sources and exact default view',
+      fibonacciWordFramingTask,
+      'MIX-FLAT-DEFAULTS-788',
+      fibonacciWordFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
