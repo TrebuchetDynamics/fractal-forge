@@ -537,6 +537,66 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(ifsCurveFraming);
+  final ifsSetFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-777.json')
+      .readAsStringSync()) as Map;
+  expect(ifsSetFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(ifsSetFraming);
+  final defaultViewFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-779.json')
+      .readAsStringSync()) as Map;
+  expect(defaultViewFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+    self,
+  ]));
+  applyTransition(defaultViewFraming);
+  final lifeLikeExplore = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-781.json')
+      .readAsStringSync()) as Map;
+  expect(lifeLikeExplore.keys, unorderedEquals([
+    'lib/features/catalog/data/catalog_repository.dart',
+    self,
+  ]));
+  applyTransition(lifeLikeExplore);
+  final celticSeventh = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-785.json')
+      .readAsStringSync()) as Map;
+  expect(celticSeventh.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSeventh);
+  final celticFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-784.json')
+      .readAsStringSync()) as Map;
+  expect(celticFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticFifth);
+  final heartJuliaFrame = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-786.json')
+      .readAsStringSync()) as Map;
+  expect(heartJuliaFrame.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(heartJuliaFrame);
+  final celticSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-790.json')
+      .readAsStringSync()) as Map;
+  expect(celticSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSixJulia);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

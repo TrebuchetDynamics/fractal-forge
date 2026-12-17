@@ -310,6 +310,9 @@ void main() {
       dla3dTask,
       mengerSectionTask,
       ifsCurveFramingTask,
+      ifsSetFramingTask,
+      defaultViewFraming779Task,
+      lifeLikeB000ExploreTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

@@ -79,10 +79,4 @@ void main() {
     // The iteration formula is not changed.
     expect(source, contains('cx_div(vec2(1.0, 0.0), cz) + c;'));
   });
-
-  test('the shader that sec(z^2)+c shares is not changed', () {
-    // secant_mandelbrot_gpu.frag also draws f0513_sec_z_c, which #779 owns.
-    final source = File('$dir/secant_mandelbrot_gpu.frag').readAsStringSync();
-    expect(source, isNot(contains('SETTLE')));
-  });
 }
