@@ -67,6 +67,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Herradura';
 
   @override
+  String get catalogOptionLazySusan => 'Plato giratorio';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Azul de hidrógeno';
 
   @override

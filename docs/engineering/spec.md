@@ -16,6 +16,16 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Fractal Flame (`fractal_flame`) stores the Variation option value in slot 10,
+not its chip index. Choices are 0–4 and 41 (Lazy Susan); Swirl remains 3.
+The 41 fixed entries keep their own IDs 0–40. Lazy Susan rotates the post-affine
+point **p** about the origin in two dimensions by θ = (π/2)(1 − ‖**p**‖)
+for ‖**p**‖ < 1. Radius is one, base spin and exterior displacement are zero:
+the origin, boundary and exterior stay fixed. This is a forward-orbit shader
+variation. CPU Precision and the legacy sinusoidal CPU approximation cannot
+render it. On CPU the viewer reports unavailability instead of providing a
+capture; use a working GPU or choose another variation.
+
 Baker’s map (`baker_map`) is a discrete real map, separate from the complex
 `baker_wandering_domain`. The shortest viewport side spans one unit at zoom 1,
 centred on (0.5, 0.5), with y increasing upwards. Clip outside [0,1)² to black

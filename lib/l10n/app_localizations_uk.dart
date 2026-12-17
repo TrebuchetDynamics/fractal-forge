@@ -66,6 +66,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Підкова';
 
   @override
+  String get catalogOptionLazySusan => 'Обертовий диск';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Для обертового диска потрібен графічний процесор. Перейдіть на GPU або виберіть іншу варіацію.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Воднева блакить';
 
   @override

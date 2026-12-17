@@ -20,6 +20,8 @@
   "catalogOptionDensity": "Densidad",
   "catalogOptionHighContrastMono": "Monocromo de alto contraste",
   "catalogOptionHorseshoe": "Herradura",
+  "catalogOptionLazySusan": "Plato giratorio",
+  "lazySusanGpuOnly": "El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.",
   "catalogOptionHydrogenBlue": "Azul de hidrógeno",
   "catalogOptionLinear": "Lineal",
   "catalogOptionMagmaCore": "Núcleo de magma",

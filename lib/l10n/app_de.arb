@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Dichte",
   "catalogOptionHighContrastMono": "Monochrom mit hohem Kontrast",
   "catalogOptionHorseshoe": "Hufeisen",
+  "catalogOptionLazySusan": "Drehteller",
+  "lazySusanGpuOnly": "Der Drehteller benötigt die GPU. Wechsle zur GPU oder wähle eine andere Variation.",
   "catalogOptionHydrogenBlue": "Wasserstoffblau",
   "catalogOptionLinear": "Linear",
   "@catalogOptionLinear": {

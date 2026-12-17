@@ -21,6 +21,8 @@
   "catalogOptionDensity": "密度",
   "catalogOptionHighContrastMono": "高對比單色",
   "catalogOptionHorseshoe": "馬蹄形",
+  "catalogOptionLazySusan": "旋轉盤",
+  "lazySusanGpuOnly": "旋轉盤需要 GPU。請切換至 GPU 或選擇其他變體。",
   "catalogOptionHydrogenBlue": "氫藍",
   "catalogOptionLinear": "線性",
   "catalogOptionMagmaCore": "岩漿核心",

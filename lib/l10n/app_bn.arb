@@ -21,6 +21,8 @@
   "catalogOptionDensity": "ঘনত্ব",
   "catalogOptionHighContrastMono": "তীব্র বৈপরীত্যের একরঙা ছবি",
   "catalogOptionHorseshoe": "ঘোড়ার খুরের নাল",
+  "catalogOptionLazySusan": "ঘূর্ণায়মান চাকতি",
+  "lazySusanGpuOnly": "ঘূর্ণায়মান চাকতির জন্য GPU প্রয়োজন। GPU-তে যান বা অন্য রূপান্তর বেছে নিন।",
   "catalogOptionHydrogenBlue": "হাইড্রোজেনের নীল",
   "catalogOptionLinear": "রৈখিক",
   "catalogOptionMagmaCore": "ম্যাগমার কেন্দ্র",

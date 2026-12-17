@@ -66,6 +66,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogOptionHorseshoe => 'घोड़े की नाल';
 
   @override
+  String get catalogOptionLazySusan => 'घूमती थाली';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'घूमती थाली के लिए GPU ज़रूरी है। GPU पर स्विच करें या कोई दूसरा रूपांतरण चुनें।';
+
+  @override
   String get catalogOptionHydrogenBlue => 'हाइड्रोजन का नीला रंग';
 
   @override

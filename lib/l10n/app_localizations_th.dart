@@ -67,6 +67,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogOptionHorseshoe => 'เกือกม้า';
 
   @override
+  String get catalogOptionLazySusan => 'จานหมุน';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'จานหมุนต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือกรูปแบบอื่น';
+
+  @override
   String get catalogOptionHydrogenBlue => 'สีฟ้าไฮโดรเจน';
 
   @override

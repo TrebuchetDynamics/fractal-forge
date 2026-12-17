@@ -19,6 +19,8 @@
   "catalogOptionDensity": "Densidad",
   "catalogOptionHighContrastMono": "Iisang kulay, matinding contrast",
   "catalogOptionHorseshoe": "Hugis ng herradura",
+  "catalogOptionLazySusan": "Umiikot na plato",
+  "lazySusanGpuOnly": "Kailangan ng GPU para sa umiikot na plato. Lumipat sa GPU o pumili ng ibang baryasyon.",
   "catalogOptionHydrogenBlue": "Asul ng hydrogen",
   "catalogOptionLinear": "Linyar",
   "catalogOptionMagmaCore": "Pusod ng magma",

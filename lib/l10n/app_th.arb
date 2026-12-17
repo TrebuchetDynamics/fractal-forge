@@ -21,6 +21,8 @@
   "catalogOptionDensity": "ความหนาแน่น",
   "catalogOptionHighContrastMono": "ขาวดำตัดกันชัด",
   "catalogOptionHorseshoe": "เกือกม้า",
+  "catalogOptionLazySusan": "จานหมุน",
+  "lazySusanGpuOnly": "จานหมุนต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือกรูปแบบอื่น",
   "catalogOptionHydrogenBlue": "สีฟ้าไฮโดรเจน",
   "catalogOptionLinear": "เชิงเส้น",
   "catalogOptionMagmaCore": "แกนหินหนืด",

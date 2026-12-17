@@ -67,6 +67,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Hugis ng herradura';
 
   @override
+  String get catalogOptionLazySusan => 'Umiikot na plato';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Kailangan ng GPU para sa umiikot na plato. Lumipat sa GPU o pumili ng ibang baryasyon.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Asul ng hydrogen';
 
   @override

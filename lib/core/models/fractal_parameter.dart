@@ -160,7 +160,7 @@ class FractalParameter {
 
   /// The maximum allowed value (for numeric types).
   ///
-  /// For [FractalParamType.enumeration], this should match `options.length - 1`.
+  /// For numeric enums, bound the option values, not their list indices.
   final double max;
 
   /// The step increment for slider-based inputs.

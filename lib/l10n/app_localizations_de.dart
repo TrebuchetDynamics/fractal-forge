@@ -67,6 +67,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Hufeisen';
 
   @override
+  String get catalogOptionLazySusan => 'Drehteller';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Der Drehteller benötigt die GPU. Wechsle zur GPU oder wähle eine andere Variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Wasserstoffblau';
 
   @override
