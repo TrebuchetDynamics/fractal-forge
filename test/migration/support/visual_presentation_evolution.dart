@@ -1423,6 +1423,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('BUDDHABROT-FULL-BUDGETS-761', [
+    'shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
