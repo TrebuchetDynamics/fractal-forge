@@ -1,5 +1,7 @@
 # Quaternion local execution — QUAT-LOCAL-01
 
+The PNG captures were removed from this tree after commit `34320d32bfa4402002c50f2a95de22ec24b7b725`, the last revision containing them for the verification scripts and hash checks.
+
 Retained local Linux/Chromium slice, walk and PNG evidence. **Not physical-device,
 hardware-GPU, screen-reader or human visual/mathematical qualification.**
 Authority: [local execution decision](../../tasks/UNBLOCK-20261026.md).
@@ -57,16 +59,16 @@ evidence, **not a successful physical pointer-pan claim**.
 
 | Original plot bytes | Decoded size | Visible-alpha pixels | Distinct RGBA |
 | --- | --- | ---: | ---: |
-| [Native before walk](evidence/native/before-walk.png) | 1280×540 | 27,992 | 3,347 |
-| [Native after walk](evidence/native/after-walk.png) | 1280×540 | 28,153 | 3,406 |
-| [Browser before walk](evidence/browser/before-walk.png) | 1280×675 | 8,143 | 361 |
-| [Browser after walk](evidence/browser/after-walk.png) | 1280×675 | 8,333 | 378 |
-| [Browser rotated](evidence/browser/rotated.png) | 1280×675 | 8,514 | 1,540 |
+| Native before walk | 1280×540 | 27,992 | 3,347 |
+| Native after walk | 1280×540 | 28,153 | 3,406 |
+| Browser before walk | 1280×675 | 8,143 | 361 |
+| Browser after walk | 1280×675 | 8,333 | 378 |
+| Browser rotated | 1280×675 | 8,514 | 1,540 |
 
 Independent full-RGBA comparison finds **228 native walk**, **208 browser walk**
 and **16,331 browser rotation** changed pixels, each on equal-sized plot captures.
 Transparent backgrounds are intentional; these are plot-only exports, not UI
-screenshots. The separate [rotated screen](evidence/browser/rotated-screen.png)
+screenshots. The separate rotated screen
 is a 1280×900 full-page capture. Numerical content/difference checks do not prove
 human composition quality or complete mathematical pixel fidelity.
 

@@ -11,7 +11,7 @@ The [frame audit](../../test/modules/mandelbrot_opening_frame_test.dart) rendere
 
 All candidates cleared the gates (loud share below 25%, dominant color ratio below 90%, contrast at least 3:1). Schemes 19 and 41 tied for lowest loud share; 19 won by lower scheme number.
 
-![Mandelbrot in the Linux viewer: a black silhouette with pale edge detail against a rose-pink field that deepens near the set.](mandelbrot-default-578-linux.png)
+The Linux viewer shows Mandelbrot as a black silhouette with pale edge detail against a rose-pink field that deepens near the set.
 
 Captured with `run-flutter-fractal-forge` using `open:Mandelbrot|mandelbrot;shot:mandelbrot-default`. In the UI-free strip (rows 65–624), none of 612,742 nonblack pixels met the loud thresholds. This screenshot measurement is separate from the selection audit and does not qualify appearance on a physical device.
 

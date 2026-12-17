@@ -123,6 +123,10 @@ reports/**
 # But keep canonical and seeds checked in
 !research/canonical/
 !research/seeds/
+
+# Local QA captures
+/docs/qa/**/*.png
+
 # Generated store listing screenshot output; curated listing docs stay tracked
 !docs/store_listing/screenshots/
 docs/store_listing/screenshots/*

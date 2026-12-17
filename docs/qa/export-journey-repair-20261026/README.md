@@ -1,5 +1,7 @@
 # Edited native export journey repair — 2026-10-26 UTC
 
+The PNG captures were removed from this tree after commit `34320d32bfa4402002c50f2a95de22ec24b7b725`, the last revision containing them for the verification scripts and hash checks.
+
 **QUAL-EXPORT-REPAIR-01:** the original complete Linux fixture now reaches official terminal protocol success and retains both real edited Mandelbrot/Mandelbulb PNG/state pairs. This is **local software-rendered functional/export evidence**, not physical-device, hardware-GPU or human visual qualification. No original live task or hold is closed here.
 
 Authority and scope: [the unblock decision](../../tasks/UNBLOCK-20261026.md). The [previous failed packet](../delegated-qualification-20261025/README.md) and its private historical receipts are unchanged. This packet also preserves a fresh pre-fix diagnostic failure; it is not relabeled as success.
@@ -53,8 +55,8 @@ The native skip remains the existing Barnsley Fern runtime/declaration default-v
 
 | Module | Decoded output | Every-fourth-pixel RGB samples | Observed edited view |
 |---|---|---|---|
-| [Mandelbrot PNG](evidence/after/exports/fractal_mandelbrot_1792981654165.png) / [state](evidence/after/exports/fractal_mandelbrot_1792981654165.png.state.json) | 1280 × 720 RGBA; alpha 255 throughout | 57,600 samples; **975** distinct RGB; 48,189 nonblack | pan `(-0.6523809523809524, -0.0761904761904762)`, zoom `0.35`, rotation `(0,0,0)` |
-| [Mandelbulb PNG](evidence/after/exports/fractal_mandelbulb_1792981663866.png) / [state](evidence/after/exports/fractal_mandelbulb_1792981663866.png.state.json) | 1280 × 720 RGBA; alpha 255 throughout | 57,600 samples; **2,683** distinct RGB; 57,600 nonblack | pan `(0,0)`, zoom `1`, rotation `(0.2162241959042722, -0.5178097245096173, 0)` |
+| Mandelbrot PNG / [state](evidence/after/exports/fractal_mandelbrot_1792981654165.png.state.json) | 1280 × 720 RGBA; alpha 255 throughout | 57,600 samples; **975** distinct RGB; 48,189 nonblack | pan `(-0.6523809523809524, -0.0761904761904762)`, zoom `0.35`, rotation `(0,0,0)` |
+| Mandelbulb PNG / [state](evidence/after/exports/fractal_mandelbulb_1792981663866.png.state.json) | 1280 × 720 RGBA; alpha 255 throughout | 57,600 samples; **2,683** distinct RGB; 57,600 nonblack | pan `(0,0)`, zoom `1`, rotation `(0.2162241959042722, -0.5178097245096173, 0)` |
 
 These are original saved bytes and sidecars, not re-encoded or reconstructed exports. The fixture asserts a gesture changes each view, formula/qualification is visible, HD output has more than 16 sampled colors, export preserves the edited view, and favorites/user preset survive both journeys. Sidecars record the actual post-export parameters and view. They do **not** record every effect/export toggle, an unedited baseline image or independent mathematical fidelity. A varied opaque PNG does not establish the selected transparency option or human composition quality.
 
