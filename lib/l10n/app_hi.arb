@@ -1119,6 +1119,7 @@
   "catalogTitleHeartFractal": "दिल फ्रैक्टल",
   "catalogTitleHeartJulia": "दिल Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles पलायन क्षेत्र",
+  "catalogTitleThreeplyMap": "Threeply प्रतिचित्र",
   "catalogTitleHenonMap": "Hénon प्रतिचित्र",
   "catalogTitleHermanRingToralBandFatou": "Herman वलय / वलयाकार पट्टी Fatou",
   "catalogTitleHermiteFractal": "Hermite फ्रैक्टल",
@@ -3046,7 +3047,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1108 फ्रैक्टल",
+  "homeFractalCountBadge": "1109 फ्रैक्टल",
   "catalogAllFractals": "सभी फ्रैक्टल",
   "catalogCategoriesScrollForward": "और श्रेणियाँ",
   "catalogCategoriesScrollBack": "पिछली श्रेणियाँ",
@@ -3262,7 +3263,7 @@
   "exportResolutionCustom": "मनचाहा",
   "settingsColorTheme": "रंग रूप",
   "settingsColorThemeSubtitle": "कंट्रास्ट और सतह की शैली चुनें।",
-  "settingsAboutBlurb": "GPU की मदद से ऐप में उपलब्ध 1108 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।",
+  "settingsAboutBlurb": "GPU की मदद से ऐप में उपलब्ध 1109 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।",
   "settingsSourceCode": "स्रोत कोड",
   "settingsSourceCodeSubtitle": "GitHub पर Fractal Forge देखें ↗",
   "settingsSourceCodeOpenFailed": "स्रोत कोड नहीं खुल सका।",
@@ -3853,6 +3854,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; रेडियन में। (0.1, 0) से पहले 50 चरण छोड़ें। हर पिक्सेल का रंग कक्षा के बचे हुए सबसे नज़दीकी बिंदु की दूरी दिखाता है, वहाँ पहुँचने की संख्या नहीं।",
   "mathHenonRule": "{equations}; आरंभिक अवस्था = 4*pixel; पलायन/परिबद्धता दृश्य",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

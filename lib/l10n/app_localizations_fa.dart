@@ -2813,6 +2813,9 @@ class AppLocalizationsFa extends AppLocalizations {
       'حوضه‌های گریز Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'نگاشت Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'نگاشت Hénon';
 
   @override
@@ -6710,7 +6713,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۸ فراکتال';
+  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7123,7 +7126,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۸ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -8007,6 +8010,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '⁧⁦$equation⁩؛ تقسیم منظم‌سازی‌شده⁩';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; بر حسب رادیان. از ⁦(0.1, 0)⁩ شروع می‌کنیم و ۵۰ گام اول را کنار می‌گذاریم. رنگ هر پیکسل فاصله تا نزدیک‌ترین نقطهٔ باقی‌ماندهٔ مدار را نشان می‌دهد، نه تعداد بازدیدها را.';
   }
 
   @override

@@ -641,6 +641,21 @@ map separately. The latter opens at three steps with eight strips. Move Steps
 to zero for the unsliced coordinate field. If the search is empty, clear it
 and retry `unit square`. This does not qualify hardware or OS file delivery.
 
+## Threeply signed orbit
+
+Run `flutter test --no-pub test/modules/threeply_test.dart` and the migration
+suite. Check ten double-precision steps from (0.1, 0), (−0.1, 0) and (0, 0.25)
+against independent scalar values within 1e−8. Compare alpha at asymmetric
+128×96 pixel centers with distances to steps 51–70; this tests the compiled
+shader separately from the double calculation. The 256×256 candidate readback
+also verifies the compiled bytes and tester backend, not hardware precision.
+
+In Explore, correct a misspelled search after “No fractals match your search.”
+Open **Threeply Map**, check three colored loops, then change `b` in Controls.
+Reset parameters and compare with the opening frame. Replay the saved preset
+and export PNG. Require changed RGB on edit and identical decoded pixels for
+reset, replay and the frozen export at the same size on the same backend.
+
 ## Buddhabrot Full GPU budgets
 
 ```sh

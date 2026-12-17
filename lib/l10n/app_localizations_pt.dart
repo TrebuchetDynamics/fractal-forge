@@ -2836,6 +2836,9 @@ class AppLocalizationsPt extends AppLocalizations {
       'Bacias de escape de Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'Mapa de Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Mapa de Hénon';
 
   @override
@@ -6820,7 +6823,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fractais';
+  String get homeFractalCountBadge => '1109 fractais';
 
   @override
   String get catalogAllFractals => 'Todos os fractais';
@@ -7235,7 +7238,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explore 1108 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
+      'Explore 1109 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
 
   @override
   String get settingsSourceCode => 'Código-fonte';
@@ -8129,6 +8132,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; divisão regularizada';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Em radianos. A partir de (0.1, 0), pule 50 passos. A cor de cada pixel indica a distância até o ponto mais próximo da órbita restante, não o número de visitas.';
   }
 
   @override

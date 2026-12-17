@@ -2812,6 +2812,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Cekungan lepas Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'Pemetaan Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Pemetaan Hénon';
 
   @override
@@ -6730,7 +6733,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fraktal';
+  String get homeFractalCountBadge => '1109 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7138,7 +7141,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1108 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1109 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';
@@ -8028,6 +8031,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; pembagian diregularisasi';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radian. Mulai dari (0.1, 0), lewati 50 langkah. Warna tiap piksel menunjukkan jarak ke titik orbit tersisa yang terdekat, bukan jumlah kunjungan.';
   }
 
   @override

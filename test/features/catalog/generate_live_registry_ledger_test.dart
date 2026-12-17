@@ -34,6 +34,12 @@ void main() {
     expect(decoded['entries'], hasLength(entries.length));
     final decodedEntries =
         (decoded['entries']! as List).cast<Map<String, Object?>>();
+    final threeply = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'threeply',
+    );
+    expect(threeply['family'], 'strange_attractors_maps');
+    expect(threeply['mathematical_identity_type'], 'map');
+    expect(threeply['renderer_path'], 'shaders/strange_attractors/threeply_gpu.frag');
     final lifeLike = decodedEntries.firstWhere(
       (entry) => entry['stable_id'] == 'life_like_b000_s000',
     );

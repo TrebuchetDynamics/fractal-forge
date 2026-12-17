@@ -437,6 +437,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(appReports.keys, unorderedEquals(languages.keys));
   applyTransition(appReports);
+  final threeply = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-763.json')
+      .readAsStringSync()) as Map;
+  expect(threeply.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/l10n/catalog_labels.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(threeply);
   final dla3d = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-768.json')
       .readAsStringSync()) as Map;

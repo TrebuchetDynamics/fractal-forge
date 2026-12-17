@@ -1014,6 +1014,7 @@
   "catalogTitleHeartFractal": "Fraktal serca",
   "catalogTitleHeartJulia": "Julia – serce",
   "catalogTitleHenonHeilesEscapeBasins": "Baseny ucieczki Hénona–Heilesa",
+  "catalogTitleThreeplyMap": "Odwzorowanie Threeply",
   "catalogTitleHenonMap": "Odwzorowanie Hénona",
   "catalogTitleHermanRingToralBandFatou": "Pierścień Hermana / pas Fatou na torusie",
   "catalogTitleHermiteFractal": "Fraktal Hermite’a",
@@ -2920,7 +2921,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1108 fraktali",
+  "homeFractalCountBadge": "1109 fraktali",
   "catalogAllFractals": "Wszystkie fraktale",
   "catalogCategoriesScrollForward": "Więcej kategorii",
   "catalogCategoriesScrollBack": "Poprzednie kategorie",
@@ -3136,7 +3137,7 @@
   "exportResolutionCustom": "Własna",
   "settingsColorTheme": "Motyw kolorystyczny",
   "settingsColorThemeSubtitle": "Wybierz kontrast i styl powierzchni.",
-  "settingsAboutBlurb": "Odkrywaj 1108 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
+  "settingsAboutBlurb": "Odkrywaj 1109 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
   "settingsSourceCode": "Kod źródłowy",
   "settingsSourceCodeSubtitle": "Zobacz Fractal Forge w serwisie GitHub ↗",
   "settingsSourceCodeOpenFailed": "Nie udało się otworzyć kodu źródłowego.",
@@ -3727,6 +3728,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; W radianach. Od (0.1, 0) pomijamy 50 kroków. Kolor piksela wskazuje odległość do najbliższego z pozostałych punktów orbity, a nie liczbę odwiedzin.",
   "mathHenonRule": "{equations}; stan początkowy = 4*pixel; widok ucieczki i ograniczoności",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

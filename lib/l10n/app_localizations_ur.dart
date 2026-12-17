@@ -2811,6 +2811,9 @@ class AppLocalizationsUr extends AppLocalizations {
       'Hénon–Heiles کے خطہ ہائے فرار';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply کی تبدیلی';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon کی تبدیلی';
 
   @override
@@ -6719,7 +6722,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 فریکٹل';
+  String get homeFractalCountBadge => '1109 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7128,7 +7131,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1108 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1109 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -8014,6 +8017,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '⁦$equation⁩؛ عددی استحکام کے لیے ترمیم شدہ تقسیم';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; زاویے ریڈیئن میں ہیں۔ ⁦(0.1, 0)⁩ سے پہلے 50 قدم چھوڑ دیں۔ ہر پکسل کا رنگ مدار کے باقی قریب ترین نقطے سے فاصلہ دکھاتا ہے، وہاں آنے کی تعداد نہیں۔';
   }
 
   @override

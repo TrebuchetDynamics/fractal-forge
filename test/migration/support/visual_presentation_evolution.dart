@@ -1715,9 +1715,28 @@ const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
 const bakerMapTask = 'BAKER-MAP-764';
 const _bakerShader = 'shaders/strange_attractors/baker_map_gpu.frag';
+const threeplyTask = 'THREEPLY-763';
+const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
 const dla3dTask = 'DLA-3D-768';
 const _dlaView = 'lib/features/renderer/widgets/renderer/dla_3d_view.dart';
 const _catalogAdditionPolicies = {
+  threeplyTask: {
+    'added_module_ids': ['threeply'],
+    'added_paths': [_threeplyShader],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/l10n/catalog_labels.dart',
+      'pubspec.yaml',
+      'test/migration/reference_render_test.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   bakerMapTask: {
     'added_module_ids': ['baker_map'],
     'added_paths': [
@@ -2706,12 +2725,16 @@ void validateVisualStage(Map stage,
   if (sierpinskiTriangleFraming) {
     visualRequire(artifacts.length == 1, 'Sierpinski Triangle compiled shader');
   }
+  if (stage['task'] == threeplyTask) {
+    visualRequire(artifacts.length == 1, 'Threeply compiled shader');
+  }
   for (final artifact in artifacts) {
     final asset = artifact['asset'];
     visualRequire(
         ((stage['task'] == visualSurfaceTask &&
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
+                (stage['task'] == threeplyTask && asset == _threeplyShader) ||
                 (sierpinskiTriangleFraming &&
                     asset == _sierpinskiTriangleShader)) &&
             _equal.equals(artifact.keys.toSet(), {
@@ -3149,10 +3172,27 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Baker adds only its shader registration and visible count');
     }
+    const threeplyRegistration = '    - $_threeplyShader\n';
+    for (final stage in ordered.where((s) => s['task'] == threeplyTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      const anchor = '    - shaders/strange_attractors/hopalong_gpu.frag\n';
+      final after = before
+          .replaceFirst(anchor, '$anchor$threeplyRegistration')
+          .replaceFirst('1,093 fractal entries', '1,094 fractal entries');
+      visualRequire(
+          !before.contains(threeplyRegistration) &&
+              after.contains(threeplyRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Threeply adds only its shader registration and visible count');
+    }
     for (final stage in ordered.where((s) => s['task'] == dla3dTask)) {
       final record = stage['binding_maps'][name] as Map;
       final before = pubspecAt(stage['base_revision']);
-      final after = before.replaceFirst('1,093 fractal entries', '1,094 fractal entries');
+      final after = before.replaceFirst('1,094 fractal entries', '1,095 fractal entries');
       visualRequire(
           before != after &&
               sha256.convert(utf8.encode(before)).toString() ==
@@ -3179,6 +3219,8 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst('1,095 fractal entries', '1,094 fractal entries')
+        .replaceFirst(threeplyRegistration, '')
         .replaceFirst('1,094 fractal entries', '1,093 fractal entries')
         .replaceFirst(bakerRegistration, '')
         .replaceFirst('1,093 fractal entries', '1,092 fractal entries')

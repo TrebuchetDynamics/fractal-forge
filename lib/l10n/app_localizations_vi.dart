@@ -2825,6 +2825,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catalogTitleHenonHeilesEscapeBasins => 'Miền thoát Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'Ánh xạ Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Ánh xạ Hénon';
 
   @override
@@ -6717,7 +6720,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 mẫu fractal';
+  String get homeFractalCountBadge => '1109 mẫu fractal';
 
   @override
   String get catalogAllFractals => 'Tất cả fractal';
@@ -7123,7 +7126,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Khám phá 1108 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
+      'Khám phá 1109 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
 
   @override
   String get settingsSourceCode => 'Mã nguồn';
@@ -8011,6 +8014,11 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; phép chia đã chính quy hóa';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Đơn vị radian. Từ (0.1, 0), bỏ qua 50 bước đầu. Màu mỗi điểm ảnh thể hiện khoảng cách đến điểm gần nhất còn lại trên quỹ đạo, không phải số lần đi qua.';
   }
 
   @override

@@ -2763,6 +2763,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles 系の脱出域';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply 写像';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon 写像';
 
   @override
@@ -6533,7 +6536,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 種類のフラクタル';
+  String get homeFractalCountBadge => '1109 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6918,7 +6921,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1108 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';
@@ -7768,6 +7771,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation。除算を正則化しています。';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; 角度はラジアン。(0.1, 0) から最初の 50 ステップを除き、各ピクセルを通過回数ではなく、残りの軌道上の最も近い点までの距離で色付けします。';
   }
 
   @override

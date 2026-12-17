@@ -62,6 +62,7 @@ const _addedAfterCapture = {
   'baker_map',
   'dla_3d',
   'feedback_loop',
+  'threeply',
 };
 
 void main() {
