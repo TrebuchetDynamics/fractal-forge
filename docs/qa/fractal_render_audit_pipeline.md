@@ -132,5 +132,5 @@ The #779 preset reveals a curl but cuts off the dark figure at the top,
 bottom and left in all three windows. Explore now fits both lobes and their
 inward curls against the pink field. No near-black pixels touch an edge.
 The separate Flutter tester captures show the same framing at
-[480×480](opening-793/after/480x480.png), [600×600](opening-793/after/600x600.png)
-and [800×480](opening-793/after/800x480.png).
+480×480, 600×600
+and 800×480.
