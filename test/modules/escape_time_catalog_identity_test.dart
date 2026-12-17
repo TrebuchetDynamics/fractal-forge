@@ -22,11 +22,20 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
     expect(params['iterations'], 160.0);
     params['iterations'] = 204.0;
   }
+  final view = preset.toJson()['view'] as Map<String, Object?>;
+  // #814 changes only the opening and Relief cameras. Check both new
+  // values before reconstructing the pre-refactor identity.
+  if (preset.moduleId == 'magnet_type_1' &&
+      const {'magnet_type_1-default', 'magnet1-relief'}.contains(preset.id)) {
+    expect([view['panX'], view['zoom']], [1.3, 0.2]);
+    view['panX'] = 1.0;
+    view['zoom'] = 1.2;
+  }
   return {
     'id': preset.id,
     'name': preset.name,
     'params': params,
-    'view': preset.toJson()['view'],
+    'view': view,
   };
 }
 

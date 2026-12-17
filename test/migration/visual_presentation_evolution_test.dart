@@ -584,6 +584,12 @@ void main() {
       'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
+    (
+      'MAGNET-TYPE-1-FRAMING-814 binds only the intended preset changes',
+      magnetTypeOneFramingTask,
+      'LIFE-LIKE-B000-EXPLORE-781',
+      magnetTypeOneFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

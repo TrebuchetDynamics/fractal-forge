@@ -313,6 +313,7 @@ void main() {
       ifsSetFramingTask,
       defaultViewFraming779Task,
       lifeLikeB000ExploreTask,
+      magnetTypeOneFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
