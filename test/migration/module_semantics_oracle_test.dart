@@ -437,6 +437,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(appReports.keys, unorderedEquals(languages.keys));
   applyTransition(appReports);
+  final ifsSetFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-777.json')
+      .readAsStringSync()) as Map;
+  expect(ifsSetFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(ifsSetFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

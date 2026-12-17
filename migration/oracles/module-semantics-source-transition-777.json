@@ -1,0 +1,14 @@
+{
+  "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": {
+    "after": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+    "before": "c24fc52d227a43d627de29050fcaa9d26bebe0e17798c319384a86a7e809f66a"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart": {
+    "after": "850369e447356aca2c3fc7d887c0e51d78fd7389c365a1dab5edee4504698acc",
+    "before": "3e5d7dc009485dffe2e525714a3ba79ef11bf7344e33baf4446a1d279073b994"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "12e112c42dd0f3dae23ea695d203b349ff92358a7036455ffde3f3f16cf5e922",
+    "before": "701764cabf46db2a52b00a146b561cf2b1960ce7dd16ac6006db9fde6cb2aebf"
+  }
+}

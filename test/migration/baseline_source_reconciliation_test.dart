@@ -288,6 +288,7 @@ void main() {
       doubleDimerTask,
       latticeTask,
       bakerMapTask,
+      ifsSetFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

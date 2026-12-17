@@ -566,6 +566,12 @@ void main() {
       _performanceStageTask,
       mandelboxFramingPaths,
     ),
+    (
+      'IFS set framing binds only its sources and exact default views',
+      ifsSetFramingTask,
+      'APP-REPORTS',
+      ifsSetFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

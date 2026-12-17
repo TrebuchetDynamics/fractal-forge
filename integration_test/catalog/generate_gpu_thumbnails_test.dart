@@ -88,6 +88,10 @@ void main() {
     final launchMedia = launchMediaSize != null;
     final auditFast = _envBool(env, 'CATALOG_AUDIT_FAST');
     final skipShaderPreflight = _envBool(env, 'CATALOG_SKIP_SHADER_PREFLIGHT');
+    // Opt-in: capture on a transparent background, so nonTransparentRatio in
+    // renderMetrics is the share of the frame that the figure covers.
+    final transparentBackground =
+        _envBool(env, 'CATALOG_THUMB_TRANSPARENT_BG');
     final thumbSize = launchMediaSize ??
         (updateAssets
             ? _catalogAssetThumbSize
@@ -123,6 +127,7 @@ void main() {
       'renderBackend':
           'Flutter Canvas2D for trajectory views; legacy views use module shader',
       'requestedPresetId': requestedPresetId ?? '',
+      'transparentBackground': transparentBackground,
       'updateAssets': updateAssets,
       'strict': strict,
       'thumbnailSize': thumbSize,
@@ -249,6 +254,7 @@ void main() {
                 'state, including its default color scheme.',
           );
         }
+        if (transparentBackground) controller.setTransparentBackground(true);
         selectStopwatch.stop();
 
         final frameTimings = <ui.FrameTiming>[];
