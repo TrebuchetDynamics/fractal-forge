@@ -78,7 +78,6 @@ const mixFlatDefaultIds = <String>{
   'pascal_ulam_number_fractals',
   'perp_celtic_cubic',
   'perron_tree',
-  'phoenix_julia',
   'pythagorean_tree',
   'rule90_linear_ca',
   'secant_julia',

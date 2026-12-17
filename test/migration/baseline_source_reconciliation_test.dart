@@ -312,6 +312,7 @@ void main() {
       ifsCurveFramingTask,
       ifsSetFramingTask,
       defaultViewFraming779Task,
+      phoenixJuliaFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

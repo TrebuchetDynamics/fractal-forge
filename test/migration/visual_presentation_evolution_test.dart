@@ -584,6 +584,12 @@ void main() {
       'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
+    (
+      'PHOENIX-JULIA-FRAMING-808 binds only its sources and exact default view',
+      phoenixJuliaFramingTask,
+      'MIX-FLAT-DEFAULTS-779',
+      phoenixJuliaFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

@@ -1604,6 +1604,16 @@ const mandelboxFramingPaths = [
 // Only Mandelbox default zoom and X/Y rotation; no named presets.
 const _mandelboxFramingDeltaHash =
     'e5fd0f3e3a828bd895ee7f95fd2d35473049d55f7e47da13bc7ad32d759548c2';
+const phoenixJuliaFramingTask = 'PHOENIX-JULIA-FRAMING-808';
+const phoenixJuliaFramingPaths = [
+  'lib/core/controllers/fractal_controller.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+  'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+const _phoenixJuliaFramingDeltaHash =
+    '98994fbaf83b27e9ebc7a84aff995597a60e3ffa1898b0ce963172f97511970d';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
 const _mandelbulbFramingDeltaHash =
@@ -2463,6 +2473,7 @@ void validateVisualStage(Map stage,
         ifsSetFramingTask => ifsSetFramingPaths,
         defaultViewFraming779Task => defaultViewFraming779Paths,
         mandelboxFramingTask => mandelboxFramingPaths,
+        phoenixJuliaFramingTask => phoenixJuliaFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
             ..._maintenanceHelpers,
@@ -2637,6 +2648,7 @@ void validateVisualStage(Map stage,
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
   final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
+  final phoenixJuliaFraming = stage['task'] == phoenixJuliaFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
       stage['task'] == sierpinskiTriangleFramingTask;
@@ -2773,6 +2785,7 @@ void validateVisualStage(Map stage,
         ifsSetFraming ||
         defaultViewFraming779 ||
         mandelboxFraming ||
+        phoenixJuliaFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
         reliefPaletteNames ||
@@ -2910,6 +2923,9 @@ void validateVisualStage(Map stage,
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
+  } else if (phoenixJuliaFraming) {
+    visualRequire(visualHash(deltas) == _phoenixJuliaFramingDeltaHash,
+        'unapproved Phoenix Julia default framing change');
   } else if (mandelbulbFraming) {
     visualRequire(visualHash(deltas) == _mandelbulbFramingDeltaHash,
         'unapproved Mandelbulb framing semantic deltas');
@@ -3751,6 +3767,14 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         path[3] == 'default' &&
         path[4] == 'view' &&
         ['zoom', 'rotX', 'rotY'].contains(path[5]);
+  }
+  if (task == phoenixJuliaFramingTask) {
+    return name == 'presets' &&
+        id == 'phoenix_julia' &&
+        path.length == 6 &&
+        path[3] == 'default' &&
+        path[4] == 'view' &&
+        ['panX', 'panY', 'zoom'].contains(path[5]);
   }
   if (task == mandelbulbFramingTask) {
     return name == 'presets' &&
