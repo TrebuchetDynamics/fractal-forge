@@ -507,6 +507,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
   ]));
   applyTransition(lyapunov);
+  final secZSquared = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-796.json')
+      .readAsStringSync()) as Map;
+  expect(secZSquared.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(secZSquared);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
