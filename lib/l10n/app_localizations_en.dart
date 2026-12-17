@@ -2793,6 +2793,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Hénon–Heiles Escape Basins';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply Map';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon Map';
 
   @override
@@ -6686,7 +6689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fractals';
+  String get homeFractalCountBadge => '1108 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7097,7 +7100,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';
@@ -7977,6 +7980,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; regularized division';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radians. From (0.1, 0), skip 50 steps. Color each pixel by its distance to the nearest remaining orbit point, not by visit count.';
   }
 
   @override

@@ -1,7 +1,47 @@
+// Third-party: par-threeply, see THIRD_PARTY_NOTICES.md
 part of '../../escape_time_catalog.dart';
 
 final List<EscapeTimeConfig> _mapsAttractorsCatalog = [
 // ── X. 2D Maps / Attractors ─────────────────────────────
+  EscapeTimeConfig(
+    // Leave room for viewer controls around the roughly 81-unit orbit.
+    id: 'threeply',
+    name: 'Threeply Map',
+    category: 'Strange Attractors',
+    shaderAsset: 'shaders/strange_attractors/threeply_gpu.frag',
+    defaultCenterX: -0.23,
+    defaultCenterY: -0.32,
+    defaultZoom: 0.86,
+    defaultIterations: 160,
+    maxIterations: 256,
+    showBailoutControl: false,
+    extraParams: [
+      _floatParam(
+        id: 'a',
+        label: 'a',
+        min: -60,
+        max: -50,
+        step: 0.01,
+        defaultValue: -55,
+      ),
+      _floatParam(
+        id: 'b',
+        label: 'b',
+        min: -3,
+        max: 3,
+        step: 0.01,
+        defaultValue: -1,
+      ),
+      _floatParam(
+        id: 'c',
+        label: 'c',
+        min: -47,
+        max: -37,
+        step: 0.01,
+        defaultValue: -42,
+      ),
+    ],
+  ),
   EscapeTimeConfig(
     id: 'henon',
     name: 'Hénon Map',

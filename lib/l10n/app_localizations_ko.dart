@@ -2749,6 +2749,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles 탈출 영역';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply 사상';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon 사상';
 
   @override
@@ -6527,7 +6530,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,107개';
+  String get homeFractalCountBadge => '프랙탈 1,108개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6916,7 +6919,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,108개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';
@@ -7772,6 +7775,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; 정규화된 나눗셈';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; 라디안 단위입니다. (0.1, 0)에서 시작해 처음 50단계를 건너뜁니다. 각 픽셀의 색은 방문 횟수가 아니라 남은 궤도에서 가장 가까운 점까지의 거리를 나타냅니다.';
   }
 
   @override

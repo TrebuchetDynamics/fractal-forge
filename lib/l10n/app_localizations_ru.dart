@@ -2834,6 +2834,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Бассейны выхода Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'Отображение Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Отображение Hénon';
 
   @override
@@ -6822,7 +6825,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 фракталов';
+  String get homeFractalCountBadge => '1108 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7243,7 +7246,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1107 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1108 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';
@@ -8135,6 +8138,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; деление с регуляризацией';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; В радианах. От (0.1, 0) пропускаем 50 шагов. Цвет пикселя показывает расстояние до ближайшей из оставшихся точек орбиты, а не число посещений.';
   }
 
   @override

@@ -2790,6 +2790,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogTitleHenonHeilesEscapeBasins => 'أحواض إفلات Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'تطبيق Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'تطبيق Hénon';
 
   @override
@@ -6732,7 +6735,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 كسيريات';
+  String get homeFractalCountBadge => '1108 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7156,7 +7159,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1107 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1108 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';
@@ -8040,6 +8043,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '⁦$equation⁩؛ قسمة مع تنظيم عددي';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; بالراديان. نبدأ من ⁦(0.1, 0)⁩ ونتخطى أول 50 خطوة. يتحدد لون كل بكسل بالمسافة إلى أقرب نقطة متبقية في المدار، لا بعدد الزيارات.';
   }
 
   @override

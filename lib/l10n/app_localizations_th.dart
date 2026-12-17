@@ -2793,6 +2793,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogTitleHenonHeilesEscapeBasins => 'แอ่งหลุดออก Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'การส่ง Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'การส่ง Hénon';
 
   @override
@@ -6672,7 +6675,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1107 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1108 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7075,7 +7078,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1107 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1108 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -7956,6 +7959,11 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation ปรับการหารเพื่อเสถียรภาพเชิงตัวเลข';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; หน่วยเรเดียน เริ่มจาก (0.1, 0) แล้วข้าม 50 ขั้นแรก สีของแต่ละพิกเซลแสดงระยะถึงจุดที่ใกล้ที่สุดในวงโคจรที่เหลือ ไม่ใช่จำนวนครั้งที่ผ่าน';
   }
 
   @override

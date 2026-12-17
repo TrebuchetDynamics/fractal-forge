@@ -1003,6 +1003,7 @@
   "catalogTitleHeartFractal": "Fractal de coração",
   "catalogTitleHeartJulia": "Julia coração",
   "catalogTitleHenonHeilesEscapeBasins": "Bacias de escape de Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Mapa de Threeply",
   "catalogTitleHenonMap": "Mapa de Hénon",
   "catalogTitleHermanRingToralBandFatou": "Anel de Herman / Faixa toroidal de Fatou",
   "catalogTitleHermiteFractal": "Fractal de Hermite",
@@ -2753,7 +2754,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 fractais",
+  "homeFractalCountBadge": "1108 fractais",
   "catalogAllFractals": "Todos os fractais",
   "catalogCategoriesScrollForward": "Mais categorias",
   "catalogCategoriesScrollBack": "Categorias anteriores",
@@ -2966,7 +2967,7 @@
   "exportResolutionCustom": "Personalizado",
   "settingsColorTheme": "Tema de cores",
   "settingsColorThemeSubtitle": "Escolha o contraste e o estilo das superfícies.",
-  "settingsAboutBlurb": "Explore 1107 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
+  "settingsAboutBlurb": "Explore 1108 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
   "settingsSourceCode": "Código-fonte",
   "settingsSourceCodeSubtitle": "Ver o Fractal Forge no GitHub ↗",
   "settingsSourceCodeOpenFailed": "Não foi possível abrir o código-fonte.",
@@ -3458,6 +3459,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; Em radianos. A partir de (0.1, 0), pule 50 passos. A cor de cada pixel indica a distância até o ponto mais próximo da órbita restante, não o número de visitas.",
   "mathHenonRule": "{equations}; estado inicial = 4*pixel; vista de escape e limitação",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

@@ -2831,6 +2831,9 @@ class AppLocalizationsEs extends AppLocalizations {
       'Cuencas de escape de Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'Mapa de Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Mapa de Hénon';
 
   @override
@@ -6811,7 +6814,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fractales';
+  String get homeFractalCountBadge => '1108 fractales';
 
   @override
   String get catalogAllFractals => 'Todos los fractales';
@@ -7227,7 +7230,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Exploración acelerada por GPU de 1107 fractales de producción, con zoom profundo y renderizado en tiempo real.';
+      'Exploración acelerada por GPU de 1108 fractales de producción, con zoom profundo y renderizado en tiempo real.';
 
   @override
   String get settingsSourceCode => 'Código fuente';
@@ -8119,6 +8122,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; división regularizada';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radianes. Desde (0.1, 0), se omiten 50 pasos. El color de cada píxel indica la distancia al punto más cercano de la órbita restante, no el número de visitas.';
   }
 
   @override

@@ -913,6 +913,7 @@
   "catalogTitleHeartFractal": "فراکتال قلب",
   "catalogTitleHeartJulia": "Julia قلب",
   "catalogTitleHenonHeilesEscapeBasins": "حوضه‌های گریز Hénon–Heiles",
+  "catalogTitleThreeplyMap": "نگاشت Threeply",
   "catalogTitleHenonMap": "نگاشت Hénon",
   "catalogTitleHermanRingToralBandFatou": "حلقهٔ Herman / نوار چنبره‌ای Fatou",
   "catalogTitleHermiteFractal": "فراکتال Hermite",
@@ -2611,7 +2612,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "۱۱۰۷ فراکتال",
+  "homeFractalCountBadge": "۱۱۰۸ فراکتال",
   "catalogAllFractals": "همهٔ فراکتال‌ها",
   "catalogCategoriesScrollForward": "دسته‌های بیشتر",
   "catalogCategoriesScrollBack": "دسته‌های قبلی",
@@ -2822,7 +2823,7 @@
   "exportResolutionCustom": "سفارشی",
   "settingsColorTheme": "پوستهٔ رنگی",
   "settingsColorThemeSubtitle": "تضاد رنگی و سبک سطوح را انتخاب کنید.",
-  "settingsAboutBlurb": "کاوش در ۱۱۰۷ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
+  "settingsAboutBlurb": "کاوش در ۱۱۰۸ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
   "settingsSourceCode": "کد منبع",
   "settingsSourceCodeSubtitle": "مشاهدهٔ Fractal Forge در GitHub ↗",
   "settingsSourceCodeOpenFailed": "کد منبع باز نشد.",
@@ -3284,6 +3285,7 @@
       }
     }
   },
+  "mathThreeplyRule": "\u2066{equations}\u2069; بر حسب رادیان. از \u2066(0.1, 0)\u2069 شروع می‌کنیم و ۵۰ گام اول را کنار می‌گذاریم. رنگ هر پیکسل فاصله تا نزدیک‌ترین نقطهٔ باقی‌ماندهٔ مدار را نشان می‌دهد، نه تعداد بازدیدها را.",
   "mathHenonRule": "\u2067\u2066{equations}\u2069؛ حالت آغازین برابر \u20664*pixel\u2069؛ نمای گریز یا کرانداری\u2069",
   "@mathHenonRule": {
     "placeholders": {

@@ -1003,6 +1003,7 @@
   "catalogTitleHeartFractal": "Фрактал «Сердце»",
   "catalogTitleHeartJulia": "Julia: сердце",
   "catalogTitleHenonHeilesEscapeBasins": "Бассейны выхода Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Отображение Threeply",
   "catalogTitleHenonMap": "Отображение Hénon",
   "catalogTitleHermanRingToralBandFatou": "Кольцо Herman / тороидальная полоса Fatou",
   "catalogTitleHermiteFractal": "Фрактал Hermite",
@@ -2900,7 +2901,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 фракталов",
+  "homeFractalCountBadge": "1108 фракталов",
   "catalogAllFractals": "Все фракталы",
   "catalogCategoriesScrollForward": "Другие категории",
   "catalogCategoriesScrollBack": "Предыдущие категории",
@@ -3116,7 +3117,7 @@
   "exportResolutionCustom": "Свой размер",
   "settingsColorTheme": "Цветовая тема",
   "settingsColorThemeSubtitle": "Выберите контрастность и оформление фона.",
-  "settingsAboutBlurb": "Исследуйте 1107 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
+  "settingsAboutBlurb": "Исследуйте 1108 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
   "settingsSourceCode": "Исходный код",
   "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не удалось открыть исходный код.",
@@ -3707,6 +3708,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; В радианах. От (0.1, 0) пропускаем 50 шагов. Цвет пикселя показывает расстояние до ближайшей из оставшихся точек орбиты, а не число посещений.",
   "mathHenonRule": "{equations}; начальное состояние = 4*pixel; выход и ограниченность",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

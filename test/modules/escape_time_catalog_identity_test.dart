@@ -61,6 +61,7 @@ const _addedAfterCapture = {
   'double_dimer', // Finite geometry on Canvas.
   'baker_map',
   'feedback_loop',
+  'threeply',
 };
 
 void main() {
