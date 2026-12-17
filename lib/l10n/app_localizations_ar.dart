@@ -69,6 +69,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogOptionLazySusan => 'القرص الدوّار';
 
   @override
+  String get catalogParamRateSequence => 'تسلسل المعدلات';
+
+  @override
+  String get catalogParamRateC => 'المعدل ⁦C⁩';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'لا يمكن عرض متتالية ليابونوف هذه بالمعالج المركزي. انتقل إلى معالج الرسوميات.';
+
+  @override
   String get lazySusanGpuOnly =>
       'يتطلب القرص الدوّار معالج الرسومات. بدّل إلى معالج الرسومات أو اختر تحويلاً آخر.';
 

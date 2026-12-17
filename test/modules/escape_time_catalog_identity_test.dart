@@ -10,6 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 Map<String, Object?> _presetIdentity(FractalPreset preset) {
   final params = {...preset.params};
+  if (preset.moduleId == 'lyapunov') {
+    expect(params.remove('sequence'), 0);
+    expect(params.remove('rateC'), 3.5);
+  }
   // #580 adds a zero-default slice without changing any retained values.
   if (preset.moduleId == 'quaternion_julia_3d') {
     expect(params.remove('sliceW'), 0.0);
@@ -132,6 +136,22 @@ void main() {
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
       }
+      // #770 appends two controls; retain the captured three and their order.
+      final lyapunov = module.id == 'lyapunov';
+      if (lyapunov) {
+        final sequence = module.parameters[3], rate = module.parameters[4];
+        expect(module.parameters, hasLength(5));
+        expect((sequence.id, sequence.label(l10n), sequence.type.name,
+            sequence.min, sequence.max, sequence.step, sequence.defaultValue),
+            ('sequence', 'Rate sequence', 'enumeration', 0, 4, 1, 0));
+        expect(sequence.options.map((o) => o.value), [0, 1, 2, 3, 4]);
+        expect(sequence.options.map((o) => o.label(l10n)),
+            ['AB', 'AAB', 'ABB', 'ABC', 'ABAC']);
+        expect((rate.id, rate.label(l10n), rate.type.name,
+            rate.min, rate.max, rate.step, rate.defaultValue),
+            ('rateC', 'Rate C', 'float', 0, 4, .01, 3.5));
+        expect(rate.options, isEmpty);
+      }
       // #765 appends a sparse option without renumbering the captured five.
       final flame = module.id == 'fractal_flame';
       if (flame) {
@@ -157,7 +177,8 @@ void main() {
         'dimension': module.dimension.name,
         'parameters': [
           for (final parameter in module.parameters)
-            if (!(module.id == 'quaternion_julia_3d' && parameter.id == 'sliceW'))
+            if (!(module.id == 'quaternion_julia_3d' && parameter.id == 'sliceW') &&
+                !(lyapunov && const {'sequence', 'rateC'}.contains(parameter.id)))
             {
               'id': parameter.id,
               'label': parameter.label(l10n),

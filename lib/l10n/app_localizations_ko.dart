@@ -69,6 +69,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogOptionLazySusan => '회전판';
 
   @override
+  String get catalogParamRateSequence => '비율 순서';
+
+  @override
+  String get catalogParamRateC => '비율 C';
+
+  @override
+  String get lyapunovGpuOnly => '이 랴푸노프 수열은 CPU에서 표시할 수 없습니다. GPU로 전환하세요.';
+
+  @override
   String get lazySusanGpuOnly => '회전판에는 GPU가 필요합니다. GPU로 전환하거나 다른 변형을 선택하세요.';
 
   @override

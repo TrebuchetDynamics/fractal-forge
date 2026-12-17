@@ -1,3 +1,4 @@
+// Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
 part of '../../escape_time_catalog.dart';
 
 final List<EscapeTimeConfig> _lyapunovCatalog = [
@@ -9,6 +10,30 @@ final List<EscapeTimeConfig> _lyapunovCatalog = [
     defaultIterations: 200,
     defaultCenterX: 3.0,
     defaultCenterY: 3.0,
+    extraParams: [
+      FractalParameter(
+        id: 'sequence',
+        label: (l10n) => l10n.catalogParamRateSequence,
+        type: FractalParamType.enumeration,
+        min: 0,
+        max: 4,
+        step: 1,
+        defaultValue: 0,
+        options: [
+          for (final (id, word) in const ['AB', 'AAB', 'ABB', 'ABC', 'ABAC'].indexed)
+            FractalParamOption(value: id, label: (_) => word),
+        ],
+      ),
+      FractalParameter(
+        id: 'rateC',
+        label: (l10n) => l10n.catalogParamRateC,
+        type: FractalParamType.float,
+        min: 0,
+        max: 4,
+        step: 0.01,
+        defaultValue: 3.5,
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'logistic_lyapunov',

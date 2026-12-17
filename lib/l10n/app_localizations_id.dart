@@ -69,6 +69,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogOptionLazySusan => 'Piring putar';
 
   @override
+  String get catalogParamRateSequence => 'Urutan laju';
+
+  @override
+  String get catalogParamRateC => 'Laju C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Urutan Lyapunov ini tidak tersedia di CPU. Beralihlah ke GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Piring putar memerlukan GPU. Beralihlah ke GPU atau pilih variasi lain.';
 

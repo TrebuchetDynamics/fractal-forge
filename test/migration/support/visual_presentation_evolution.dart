@@ -55,6 +55,8 @@ const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
 const _referenceOrbitWorker = 'lib/core/services/rendering/deep_reference_orbit.dart';
 const latticeTask = 'COUPLED-LOGISTIC-LATTICE-762';
+const lyapunovTask = 'LYAPUNOV-SEQUENCES-770';
+const _lyapunovShader = 'shaders/lyapunov_and_stability/lyapunov_gpu.frag';
 const lazySusanTask = 'LAZY-SUSAN-FLAME-765';
 const _flameShader = 'shaders/escape_time_family/geometry_and_ifs/fractal_flame_gpu.frag';
 const langtonAntTask = 'LANGTON-ANT-96';
@@ -2427,6 +2429,23 @@ void validateVisualStage(Map stage,
             'test/migration/support/provenance_transition.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        lyapunovTask => const [
+            'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+            'lib/core/modules/fractal_mathematics.dart',
+            'lib/features/renderer/cpu/cpu_fractal_renderer.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            'lib/features/renderer/cpu/pipeline/cpu_render_isolate.dart',
+            'lib/features/viewer/chrome/fractal_controls_hud.dart',
+            'lib/features/viewer/export/viewer_export_actions.dart',
+            'lib/features/viewer/fractal_viewer_screen.dart',
+            'lib/features/viewer/rendering/cpu_fallback_pane.dart',
+            'lib/l10n/app_localizations.dart',
+            'lib/l10n/app_localizations_en.dart',
+            'lib/l10n/app_localizations_es.dart',
+            ..._maintenanceHelpers,
+            ..._languageBindings,
+            _lyapunovShader,
+          ],
         lazySusanTask => const [
             'lib/core/models/fractal_parameter.dart',
             'lib/core/modules/builders/escape_time_catalog/research_batches/batch_18_web_researched.dart',
@@ -2536,6 +2555,7 @@ void validateVisualStage(Map stage,
   final reliefPaletteNames = stage['task'] == reliefPaletteNamesTask;
   final precisionChange = stage['task'] == mandelbrotDf2Task;
   final deepZoomPerturbation = stage['task'] == deepZoomPerturbationTask;
+  final lyapunov = stage['task'] == lyapunovTask;
   final lazySusan = stage['task'] == lazySusanTask;
   final lattice = stage['task'] == latticeTask;
   if (lattice) {
@@ -2651,6 +2671,7 @@ void validateVisualStage(Map stage,
                 ? const {_referenceOrbitWorker}
                 : const <String>{});
     if (maintenance ||
+        lyapunov ||
         lazySusan ||
         editRandomize ||
         stage['task'] == startHerePaletteTask ||
@@ -2690,7 +2711,7 @@ void validateVisualStage(Map stage,
       }
       if (catalogPolicy == null) {
         visualRequire(allowed.contains(key), 'undeclared path $key');
-        if (lazySusan) changedPaths.add(key);
+        if (lazySusan || lyapunov) changedPaths.add(key);
       } else if (before.containsKey(key)) {
         visualRequire(catalogPolicy['changed_paths']!.contains(key),
             'undeclared path $key');
@@ -2737,6 +2758,14 @@ void validateVisualStage(Map stage,
         addedPaths,
         changedPaths,
         maps['shader-contracts']['after'] as Map);
+  } else if (lyapunov) {
+    visualRequire(_equal.equals(changedPaths, allowed.toSet()),
+        'Lyapunov declared paths must all change');
+    // Only lyapunov: two appended controls, default/Classic, formula,
+    // synthetic CPU capability and the two trailing float slots.
+    visualRequire(visualHash(deltas) ==
+        'd8b60eb8df7a472e4aac3d79d77a1a25b17c656b6983ab05d44d31d63077c5d7',
+        'unapproved Lyapunov slice deltas');
   } else if (lazySusan) {
     visualRequire(_equal.equals(changedPaths, allowed.toSet()),
         'Lazy Susan declared paths must all change');
@@ -2839,6 +2868,9 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (lyapunov) {
+    visualRequire(artifacts.length == 1, 'Lyapunov compiled shader');
+  }
   if (lazySusan) {
     visualRequire(artifacts.length == 1, 'Lazy Susan compiled shader');
   }
@@ -2858,6 +2890,7 @@ void validateVisualStage(Map stage,
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
                 (lazySusan && asset == _flameShader) ||
                 (sierpinskiTriangleFraming &&
@@ -3944,6 +3977,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
       }
       visualRequire(
           // orderedVisualStages already verified these exact bundles.
+          stage['task'] == lyapunovTask ||
           stage['task'] == lazySusanTask ||
           stage['task'] == latticeTask ||
               stage['task'] == langtonAntTask ||

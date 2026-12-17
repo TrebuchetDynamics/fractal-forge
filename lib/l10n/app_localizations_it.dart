@@ -69,6 +69,16 @@ class AppLocalizationsIt extends AppLocalizations {
   String get catalogOptionLazySusan => 'Piatto girevole';
 
   @override
+  String get catalogParamRateSequence => 'Sequenza dei tassi';
+
+  @override
+  String get catalogParamRateC => 'Tasso C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Questa sequenza di Lyapunov non è disponibile sulla CPU. Passa alla GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Il piatto girevole richiede la GPU. Passa alla GPU o scegli un’altra variazione.';
 

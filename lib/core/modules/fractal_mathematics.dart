@@ -1,3 +1,4 @@
+// Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
 // Third-party: dla-3d, see THIRD_PARTY_NOTICES.md
 // Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
 // Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
@@ -339,6 +340,14 @@ class FractalMathematics {
       final epsilon = params['epsilon'] ?? .1;
       return display('x′ = 1 − 1.4x² + y; y′ = 0.3x; '
           '‖pᵢ − pⱼ‖₂ ≤ ε = $epsilon; i,j = 0…255');
+    }
+    if (_module.id == 'lyapunov') {
+      final options = _module.parameters.singleWhere((p) => p.id == 'sequence').options;
+      final selected = options.where((o) => o.value == params['sequence']).firstOrNull;
+      final word = (selected ?? options.first).label(l10n);
+      final rate = (params['rateC'] as num? ?? 3.5).toStringAsFixed(2);
+      final slice = word.contains('C') ? ', C = $rate' : '';
+      return display('$word$slice; x₀ = 0.5; x′ = r·x(1−x); λ = ⟨ln |r(1−2x′)|⟩');
     }
     if (_module.id == 'fractal_flame' && params['variation'] == 41) {
       return display('${l10n.catalogOptionLazySusan}: '
