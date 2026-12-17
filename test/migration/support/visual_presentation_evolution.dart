@@ -1461,6 +1461,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('RENDER-AUDIT-NEAR-BLACK-776', [
+    'lib/features/renderer/diagnostics/render_audit_metrics.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('IFS-CURVE-FIGURES-778', [
     'shaders/ifs_and_geometric/dragon_curve_gpu.frag',
     'shaders/ifs_and_geometric/hilbert_curve_gpu.frag',

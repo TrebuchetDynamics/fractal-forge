@@ -1,6 +1,6 @@
 # Fractal render audit pipeline
 
-Use the GPU thumbnail integration test as the catalog-wide render-health pipeline. It renders every non-diagnostic catalog entry by default, records load/render/capture timings, captures a PNG, writes objective image metrics, and runs cheap CPU/reference math oracles where stable known points exist.
+Use the GPU thumbnail integration test as the catalog-wide render-health pipeline. It renders every non-diagnostic catalog entry that a player can open in Explore by default (hidden legacy identities, such as the Burning Ship degree copies, are not selected), records load/render/capture timings, captures a PNG, writes objective image metrics, and runs cheap CPU/reference math oracles where stable known points exist.
 
 ## Run
 
@@ -29,6 +29,14 @@ flutter test integration_test/catalog/generate_gpu_thumbnails_test.dart \
   --dart-define=FORCE_GPU_RENDER=true
 ```
 
+On a host without a display, run the wrapper under Xvfb on a private session bus:
+
+```bash
+dbus-run-session -- xvfb-run -a -s "-screen 0 1280x720x24" scripts/run_fractal_render_audit.sh
+```
+
+Add `CATALOG_THUMB_USE_MODULE_DEFAULTS=true` to capture each module's default colours and view instead of the seeded colour scheme.
+
 ## Output
 
 Desktop output is written to:
@@ -49,5 +57,7 @@ Important report fields:
 - `mathOracle[]` — per-fractal CPU/reference known-point checks and `verdict` (`pass`, `fail`, or `skipped`).
 - `mathOracleSummary` — pass/fail/skipped counts for the selected run.
 - `generated[].mathVerdict` — shortcut field for triage tables.
+
+A frame with `blackPixelRatio` of 0.999 or more gets the verdict `all-black`, even when a few coloured pixels remain. Epicycles is captured with its animation stopped, so that the export comparison uses the same frame.
 
 Use `blackPixelRatio`, render `verdict`, and `mathVerdict` to prioritize broken or mathematically suspect fractals before deeper shader debugging. Unsupported formulas intentionally report `skipped`; add a known-point oracle only when the expected math is stable.

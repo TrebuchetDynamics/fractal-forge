@@ -569,7 +569,7 @@ void main() {
     (
       'IFS-CURVE-FRAMING-778 binds only its sources and exact default views',
       ifsCurveFramingTask,
-      'MENGER-SECTION-769',
+      'RENDER-AUDIT-NEAR-BLACK-776',
       ifsCurveFramingPaths,
     ),
   ]) {
