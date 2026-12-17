@@ -1486,6 +1486,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('COSH-JULIA-ZOOM-803', [
+    'shaders/trigonometric_and_transcendental/hyperbolic/cosh_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
