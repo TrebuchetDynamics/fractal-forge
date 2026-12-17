@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Yoğunluk",
   "catalogOptionHighContrastMono": "Yüksek kontrastlı tek renk",
   "catalogOptionHorseshoe": "At nalı",
+  "catalogOptionLazySusan": "Döner tabla",
+  "lazySusanGpuOnly": "Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.",
   "catalogOptionHydrogenBlue": "Hidrojen mavisi",
   "catalogOptionLinear": "Doğrusal",
   "catalogOptionMagmaCore": "Magma çekirdeği",

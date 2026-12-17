@@ -19,6 +19,8 @@
   "catalogOptionDensity": "Densità",
   "catalogOptionHighContrastMono": "Monocromatico ad alto contrasto",
   "catalogOptionHorseshoe": "Ferro di cavallo",
+  "catalogOptionLazySusan": "Piatto girevole",
+  "lazySusanGpuOnly": "Il piatto girevole richiede la GPU. Passa alla GPU o scegli un’altra variazione.",
   "catalogOptionHydrogenBlue": "Blu idrogeno",
   "catalogOptionLinear": "Lineare",
   "catalogOptionMagmaCore": "Nucleo di magma",

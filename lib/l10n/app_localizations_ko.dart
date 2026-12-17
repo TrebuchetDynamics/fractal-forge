@@ -66,6 +66,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogOptionHorseshoe => '말발굽';
 
   @override
+  String get catalogOptionLazySusan => '회전판';
+
+  @override
+  String get lazySusanGpuOnly => '회전판에는 GPU가 필요합니다. GPU로 전환하거나 다른 변형을 선택하세요.';
+
+  @override
   String get catalogOptionHydrogenBlue => '수소의 푸른빛';
 
   @override

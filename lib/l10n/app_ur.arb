@@ -19,6 +19,8 @@
   "catalogOptionDensity": "کثافت",
   "catalogOptionHighContrastMono": "نمایاں تضاد، یک رنگ",
   "catalogOptionHorseshoe": "گھوڑے کی نعل",
+  "catalogOptionLazySusan": "گھومتی تھالی",
+  "lazySusanGpuOnly": "گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔",
   "catalogOptionHydrogenBlue": "ہائیڈروجن کا نیلا رنگ",
   "catalogOptionLinear": "خطی",
   "catalogOptionMagmaCore": "پگھلی چٹان کا مرکز",

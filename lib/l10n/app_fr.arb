@@ -20,6 +20,8 @@
   "catalogOptionDensity": "Densité",
   "catalogOptionHighContrastMono": "Monochrome à fort contraste",
   "catalogOptionHorseshoe": "Fer à cheval",
+  "catalogOptionLazySusan": "Plateau tournant",
+  "lazySusanGpuOnly": "Le plateau tournant nécessite le GPU. Passez au GPU ou sélectionnez une autre variation.",
   "catalogOptionHydrogenBlue": "Bleu hydrogène",
   "catalogOptionLinear": "Linéaire",
   "catalogOptionMagmaCore": "Cœur de magma",

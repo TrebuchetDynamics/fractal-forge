@@ -361,6 +361,7 @@ String catalogOption(AppLocalizations l10n, String label) => switch (label) {
   'Spherical' => l10n.catalogOptionSpherical,
   'Swirl' => l10n.catalogOptionSwirl,
   'Horseshoe' => l10n.catalogOptionHorseshoe,
+  'Lazy Susan' => l10n.catalogOptionLazySusan,
   'None' => l10n.catalogOptionNone,
   'Bilateral' => l10n.catalogOptionBilateral,
   '3-fold' => l10n.catalogOption3Fold,

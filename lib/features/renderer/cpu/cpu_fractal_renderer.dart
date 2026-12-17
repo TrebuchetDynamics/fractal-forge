@@ -11,6 +11,7 @@ import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/param_reader.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import '../validation/render_validation.dart';
+import 'formulas/cpu_formulas.dart' show isLazySusan;
 import 'formulas/cpu_iterators.dart';
 import 'math/cpu_viewport_mapping.dart';
 import 'pipeline/cpu_iteration_budget.dart';
@@ -134,12 +135,16 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
     return DateTime.now().difference(t) < const Duration(milliseconds: 220);
   }
 
+  bool get _requiresGpu =>
+      isLazySusan(widget.module.id, widget.state.params['variation']);
+
   void _scheduleRender() {
     _debounce?.cancel();
+    _refineTimer?.cancel();
+    if (_requiresGpu) return;
     _debounce = Timer(const Duration(milliseconds: 60), _renderPreview);
 
     // Schedule a refine pass after user stops touching.
-    _refineTimer?.cancel();
     _refineTimer = Timer(const Duration(milliseconds: 260), () {
       if (!mounted) return;
       if (_shouldStillBeInteracting()) {
@@ -614,6 +619,9 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
 
   @override
   Widget build(BuildContext context) {
+    if (_requiresGpu) {
+      return Center(child: Text(messagesOf(context).lazySusanGpuOnly));
+    }
     if (_error != null) {
       return Center(
         child: Text(

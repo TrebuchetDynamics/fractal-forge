@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Плотность",
   "catalogOptionHighContrastMono": "Контрастный монохром",
   "catalogOptionHorseshoe": "Подкова",
+  "catalogOptionLazySusan": "Вращающийся диск",
+  "lazySusanGpuOnly": "Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.",
   "catalogOptionHydrogenBlue": "Водородная синева",
   "catalogOptionLinear": "Линейная",
   "catalogOptionMagmaCore": "Ядро магмы",

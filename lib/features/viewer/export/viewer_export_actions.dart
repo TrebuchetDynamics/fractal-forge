@@ -200,6 +200,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         looper.isExporting ||
         _exportFlowActive ||
         _exportService.coordinator.isBusy) return;
+    if (_requiresGpuForExport(context, looper.controller)) return;
     looper.setExporting(true);
     try {
       if (plan.kind == LooperKind.seamlessZoom) {
@@ -418,12 +419,23 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   Future<void> _openExport(BuildContext context) =>
       _startImageExport(context, _ImageAction.options);
 
+  bool _requiresGpuForExport(BuildContext context, FractalController controller) {
+    if (!isLazySusan(controller.module.id, controller.params['variation']) ||
+        !_currentRendererPlan(controller).usesCpuRenderer) return false;
+    ScaffoldMessenger.of(context).showSnackBar(appFeedbackSnackBar(
+      message: AppLocalizations.of(context)!.lazySusanGpuOnly,
+      success: false,
+    ));
+    return true;
+  }
+
   Future<void> _startImageExport(
     BuildContext context,
     _ImageAction action,
   ) async {
     if (_exportFlowActive) return;
     final controller = _activeController(context);
+    if (_requiresGpuForExport(context, controller)) return;
     if (controller.module.id == 'langton_ant') {
       return _exportLangtonAnt(
         context,
@@ -912,6 +924,10 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   }
 
   Future<void> _openWallpaper(BuildContext context) async {
+    if (_requiresGpuForExport(context, _activeController(context))) {
+      if (_exportSession.freezeFrame) setState(_finishExportFlow);
+      return;
+    }
     _log.info('action', 'Open wallpaper');
     final canSetWallpaper = ExportActionAvailability.canSetWallpaper(
       isWeb: kIsWeb,

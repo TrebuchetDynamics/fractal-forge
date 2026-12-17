@@ -67,6 +67,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'At nalı';
 
   @override
+  String get catalogOptionLazySusan => 'Döner tabla';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Hidrojen mavisi';
 
   @override
