@@ -4,6 +4,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
+import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
@@ -18,7 +19,11 @@ import '../helpers/viewer_test_app.dart';
 const _id = 'f0105_inverse_multibrot_d_5';
 
 typedef _Detail = ({double contrast, int pixels, Rect bounds});
-Future<_Detail> _measure(FractalController controller, Size size) async {
+Future<_Detail> _measure(
+  FractalController controller,
+  Size size,
+  FractalViewState view,
+) async {
   final module = controller.module;
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   final shader = program.fragmentShader();
@@ -29,7 +34,7 @@ Future<_Detail> _measure(FractalController controller, Size size) async {
       shader,
       FractalRenderState(
         params: controller.params,
-        view: controller.view,
+        view: view,
         transparentBackground: false,
       ),
       size,
@@ -133,23 +138,59 @@ void main() {
       expect(preset.view.zoom, 1);
       expect(preset.view.pan.length, 0);
       expect(preset.view.rotation.length, 0);
-      final fresh = await tester.runAsync(() => _measure(controller, size));
+      Future<_Detail> measure(FractalViewState view) async =>
+          (await tester.runAsync(() => _measure(controller, size, view)))!;
+      final fresh = await measure(preset.view);
+      expect(await measure(controller.view), fresh);
+      final openingZoom = controller.view.zoom;
       final link = DeepLinkService.parseIncomingLink(
         'https://fractal.trebuchetdynamics.com/view?t=f0105_inverse_multibrot_d_5&p.colorScheme=0',
       )!;
       expect(link.type, _id);
-      final saved = FractalPreset.fromJson(
-        preset.copyWith(view: link.toViewState()).toJson(),
+      expect(
+        await controller.loadState(
+          moduleId: link.type,
+          params: link.toParams(),
+          view: link.toViewState(),
+        ),
+        isTrue,
       );
+      expect(controller.view.zoom, openingZoom);
+      expect(controller.view.pan.length, 0);
+      expect(controller.view.rotation.length, 0);
+      expect(controller.params, preset.params);
+
+      // Old saves at the same coordinates encode an absolute unit camera.
+      const unitCamera = {
+        'panX': 0.0,
+        'panY': 0.0,
+        'zoom': 1.0,
+        'rotX': 0.0,
+        'rotY': 0.0,
+        'rotZ': 0.0,
+      };
+      final saved = FractalPreset.fromJson({
+        ...preset.toJson(),
+        'isBuiltIn': false,
+        'view': unitCamera,
+      });
+      expect(saved.toJson()['view'], unitCamera);
       await controller.applyPreset(saved);
       expect(controller.view.zoom, 1);
       expect(controller.view.pan.length, 0);
       expect(controller.view.rotation.length, 0);
-      final original = await tester.runAsync(() => _measure(controller, size));
+      final original = await measure(controller.view);
+      final uri = DeepLinkService.buildWebUri(
+        moduleId: _id,
+        params: controller.params,
+        view: controller.view,
+      );
+      expect(DeepLinkService.parseUri(uri)!.toViewState().zoom, 1);
       controller.updateZoom(.75);
-      final reference = await tester.runAsync(() => _measure(controller, size));
-      expect(fresh!.contrast, greaterThan(reference!.contrast));
-      expect(fresh.pixels, greaterThan(original!.pixels));
+      final reference = await measure(controller.view);
+      expect(original.contrast, lessThan(reference.contrast));
+      expect(fresh.contrast, greaterThan(reference.contrast));
+      expect(fresh.pixels, greaterThan(original.pixels));
       final margin = size.shortestSide * .04;
       expect(fresh.bounds.left, greaterThan(margin));
       expect(fresh.bounds.top, greaterThan(margin));
