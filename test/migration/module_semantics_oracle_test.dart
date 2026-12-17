@@ -589,6 +589,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(heartJuliaFrame);
+  final celticSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-790.json')
+      .readAsStringSync()) as Map;
+  expect(celticSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSixJulia);
   final foldedSpace = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-789.json')
       .readAsStringSync()) as Map;
