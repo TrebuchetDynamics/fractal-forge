@@ -311,6 +311,7 @@ void main() {
       mengerSectionTask,
       ifsCurveFramingTask,
       ifsSetFramingTask,
+      defaultViewFraming779Task,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
