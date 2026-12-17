@@ -309,6 +309,11 @@ void main() {
       lyapunovTask,
       dla3dTask,
       mengerSectionTask,
+      ifsCurveFramingTask,
+      ifsSetFramingTask,
+      defaultViewFraming779Task,
+      lifeLikeB000ExploreTask,
+      foldedSpaceTask,
       deltoidFramingTask,
     ];
     final maintenanceTasks = [

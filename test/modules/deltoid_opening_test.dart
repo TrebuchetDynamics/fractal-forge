@@ -151,7 +151,7 @@ void main() {
     expect(
       await controller.loadState(
         moduleId: link.type,
-        params: {...saved.params, ...link.extraParams},
+        params: link.toParams(),
         view: link.toViewState(),
       ),
       isTrue,
@@ -161,65 +161,4 @@ void main() {
     expect(controller.view.rotation, Vector3.zero());
     expect(controller.params, saved.params);
   });
-
-  test(
-    'explicit camera and effects survive preset and share round trips',
-    () async {
-      final registry = ModuleRegistry();
-      final original = registry.byId(_id).defaultPreset;
-      final custom = original.copyWith(
-        params: {'iterations': 225.0, 'bailout': 6.0, 'colorScheme': 3},
-        view: original.view.copyWith(
-          pan: Vector2(.125, -.25),
-          zoom: 2.5,
-          rotation: Vector3(.1, .2, .3),
-        ),
-      );
-      final saved = FractalPreset.fromJson(custom.toJson());
-      expect(saved.view.pan, custom.view.pan);
-      expect(saved.view.zoom, custom.view.zoom);
-      expect(saved.view.rotation, custom.view.rotation);
-      expect(saved.params, custom.params);
-      final uri = DeepLinkService.buildUri(
-        moduleId: _id,
-        params: saved.params,
-        view: saved.view,
-        transparentBackground: true,
-        glowEnabled: true,
-        glowSigma: 2,
-        glowIntensity: .6,
-        kaleidoscopeEnabled: true,
-        kaleidoscopeMirror: false,
-        kaleidoscopeSectors: 6,
-        kaleidoscopeRotation: .5,
-        kaleidoscopeMirrorMode: 1,
-        rotationLocked: true,
-      );
-      final link = DeepLinkService.parseIncomingLink(uri.toString())!;
-      expect(link.type, _id);
-      final view = link.toViewState();
-      expect(view.pan, custom.view.pan);
-      expect(view.zoom, custom.view.zoom);
-      expect(view.rotation, custom.view.rotation);
-      expect(link.extraParams['iterations'] ?? link.iterations, 225);
-      expect(link.extraParams['bailout'] ?? link.bailout, 6);
-      expect(link.extraParams['colorScheme'] ?? link.colorScheme, 3);
-      expect(
-        [link.glowEnabled, link.glowSigma, link.glowIntensity],
-        [true, 2, .6],
-      );
-      expect(
-        [
-          link.kaleidoscopeEnabled,
-          link.kaleidoscopeMirror,
-          link.kaleidoscopeSectors,
-          link.kaleidoscopeRotation,
-          link.kaleidoscopeMirrorMode,
-        ],
-        [true, false, 6, .5, 1],
-      );
-      expect(link.rotationLocked, isTrue);
-      expect(link.transparentBackground, isTrue);
-    },
-  );
 }

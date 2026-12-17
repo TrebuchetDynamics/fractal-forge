@@ -139,9 +139,19 @@ final List<EscapeTimeConfig> _newEscapeTimeFractalsCatalog = [
     name: 'Astroid Fractal',
     shaderAsset: 'shaders/escape_time_family/polynomial_maps/astroid_gpu.frag',
     defaultIterations: 160,
-    defaultCenterX: 0.4,
+    // Frame the figure. Classic keeps the view that this entry had before.
+    defaultCenterX: -0.5,
     defaultCenterY: 0.0,
-    defaultZoom: 0.4,
+    defaultZoom: 0.2,
+    classicPreset: buildEscapeTimeModule(EscapeTimeConfig(
+      id: 'astroid',
+      name: 'Astroid Fractal',
+      shaderAsset: 'shaders/escape_time_family/polynomial_maps/astroid_gpu.frag',
+      defaultIterations: 160,
+      defaultCenterX: 0.4,
+      defaultCenterY: 0.0,
+      defaultZoom: 0.4,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'deltoid',
