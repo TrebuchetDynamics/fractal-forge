@@ -8315,6 +8315,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get vorCapped => 'Пошук зупинено через ліміт обчислень';
 
   @override
+  String get moduleHenonRecurrence => 'Повернення Ено';
+
+  @override
+  String get henonRecurrenceRate => 'Частка повернень';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Порівняйте 256 точок після 100 кроків від початку координат. Світла клітинка позначає два відвідування, відстань між якими не перевищує поріг.';
+
+  @override
   String get moduleDoubleDimer => 'Петлі подвійної димерної моделі';
 
   @override

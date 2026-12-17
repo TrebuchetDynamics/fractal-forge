@@ -619,6 +619,20 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## Hénon recurrence in Explore
+
+Run `flutter test --no-pub test/modules/henon_recurrence_test.dart`. Check
+coordinates after burn-in, equality at the distance limit, every diagonal and
+mirrored cell, and monotone occupancy up to ε = 2. The test renders the live
+thumbnail, saves and reloads an edit, changes the live threshold after capture,
+and compares the frozen snapshot and decoded 256×256 PNG against the mask.
+
+Search Explore for **Hénon** and open **Hénon recurrence**, not **Hénon Map**.
+Move Threshold from 0 to 0.10 to 0.50. The diagonal stays lit as the percentage
+rises from 0.39% to 5.15% to 33.99% for 256 samples. If you see “No fractals
+match your search.”, clear the query and search for `recurrence`. This checks
+the diagnostic, not hardware performance or OS file delivery.
+
 ## Unit-square baker’s map
 
 Run `flutter test --no-pub test/modules/baker_map_test.dart`. The offscreen

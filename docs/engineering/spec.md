@@ -16,6 +16,16 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Hénon recurrence (`henon_recurrence`) is a standalone Explore diagnostic,
+not another production fractal. From (0, 0), apply (x, y) → (1 − 1.4x² + y, 0.3x)
+and keep steps 101–356. Rows and columns index these 256 points from 0 to 255,
+starting at the top left. A cell is lit when the Euclidean distance between
+its points is at most ε (`epsilon`, 0–2, default 0.1). Changing ε replaces the
+mask, not the orbit. The readout counts both halves and the diagonal out of
+65,536 pairs. The Canvas view, live thumbnail and frozen raster use the same
+square grid at the selected pan and zoom. Export omits the readout and leaves
+unlit cells transparent when requested. There is no shader or precision tier.
+
 Baker’s map (`baker_map`) is a discrete real map, separate from the complex
 `baker_wandering_domain`. The shortest viewport side spans one unit at zoom 1,
 centred on (0.5, 0.5), with y increasing upwards. Clip outside [0,1)² to black

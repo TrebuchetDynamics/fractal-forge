@@ -29,6 +29,7 @@ import 'package:flutter_fractals/core/modules/fractals/poisson_voronoi_crossing_
 import 'package:flutter_fractals/core/modules/fractals/uniform_spanning_tree_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/henon_recurrence.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_sampler_diag_module.dart';
@@ -176,6 +177,9 @@ class ModuleRegistry {
         result.addAll(nova);
       }
       result.add(catalogModules[i]);
+      if (catalogModules[i].id == 'henon') {
+        result.add(buildHenonRecurrenceModule());
+      }
       // Insert Julia and Julia Dual right after Mandelbrot
       if (i == mandelbrotIdx) {
         final julia = customModules.where((m) => m.id == 'julia');

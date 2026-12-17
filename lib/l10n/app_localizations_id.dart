@@ -8208,6 +8208,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get vorCapped => 'Pencarian dihentikan karena batas kerja tercapai';
 
   @override
+  String get moduleHenonRecurrence => 'Rekurensi Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurensi';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Bandingkan 256 titik setelah 100 langkah dari titik asal. Sel terang menandai dua kunjungan dengan jarak yang tidak melebihi ambang.';
+
+  @override
   String get moduleDoubleDimer => 'Siklus dimer ganda';
 
   @override

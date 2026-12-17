@@ -8188,6 +8188,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vorCapped => 'काम की सीमा पर खोज रुक गई';
 
   @override
+  String get moduleHenonRecurrence => 'हेनॉन पुनरावृत्ति';
+
+  @override
+  String get henonRecurrenceRate => 'पुनरावृत्ति दर';
+
+  @override
+  String get mathHenonRecurrence =>
+      'मूल बिंदु से 100 कदम के बाद 256 बिंदुओं की तुलना करें। चमकीला खाना दो ऐसे पड़ाव दिखाता है जिनकी दूरी सीमा से अधिक नहीं है।';
+
+  @override
   String get moduleDoubleDimer => 'दोहरे डाइमर के चक्र';
 
   @override

@@ -8309,6 +8309,16 @@ class AppLocalizationsPt extends AppLocalizations {
   String get vorCapped => 'Busca interrompida ao atingir o limite de cálculo';
 
   @override
+  String get moduleHenonRecurrence => 'Recorrência de Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Recorrência';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Compare 256 pontos após 100 passos a partir da origem. Uma célula iluminada indica duas visitas cuja distância não ultrapassa o limite.';
+
+  @override
   String get moduleDoubleDimer => 'Laços do modelo de dímeros duplos';
 
   @override

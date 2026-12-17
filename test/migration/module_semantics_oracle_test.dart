@@ -432,6 +432,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(bakerMap);
+  final henonRecurrence = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-766.json')
+      .readAsStringSync()) as Map;
+  expect(henonRecurrence.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/henon_recurrence.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(henonRecurrence);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

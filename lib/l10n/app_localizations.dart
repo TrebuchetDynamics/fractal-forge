@@ -15174,6 +15174,24 @@ abstract class AppLocalizations {
   /// **'Search stopped at the work cap'**
   String get vorCapped;
 
+  /// Explore title for the Hénon recurrence plot, distinct from the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Hénon recurrence'**
+  String get moduleHenonRecurrence;
+
+  /// Short viewer label for the percentage of recurrent pairs, including the diagonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurrence'**
+  String get henonRecurrenceRate;
+
+  /// Catalog and viewer explanation of the sampling window and distance threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare 256 points after 100 steps from the origin. A lit cell marks two visits within the threshold.'**
+  String get mathHenonRecurrence;
+
   /// No description provided for @moduleDoubleDimer.
   ///
   /// In en, this message translates to:
