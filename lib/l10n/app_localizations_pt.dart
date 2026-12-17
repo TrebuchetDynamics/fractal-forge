@@ -7996,6 +7996,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 pontos em um anel, até 160 gerações. Cada ponto usa os dois vizinhos da linha anterior.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Gire conforme $turn, defina a cor como (k + 1) mod comprimento da regra e avance uma célula';
   }

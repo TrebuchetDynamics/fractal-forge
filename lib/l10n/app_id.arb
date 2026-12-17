@@ -2706,6 +2706,7 @@
   "@mathMilnorOrbit": {"description": "Formula disclosure. Preserve all mathematical notation and technical parameters.", "placeholders": {"equation": {"type": "String"}}},
   "mathZetaRule": "{equation}, dicerminkan untuk Re(s) < ½. Rona menunjukkan arg ζ(s); pita opsional menunjukkan log|ζ(s)|. Garis bantu terang menandai Re(s) = ½, garis bantu redup menandai Re(s) = 0 dan 1.",
   "@mathZetaRule": {"description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.", "placeholders": {"equation": {"type": "String"}}},
+  "mathLatticeLimits": "256 titik pada cincin, hingga 160 generasi. Setiap titik menggunakan kedua tetangganya dari baris sebelumnya.",
   "mathAntRule": "Belok sesuai {turn}, atur warna menjadi (k + 1) mod panjang aturan, lalu maju satu sel",
   "@mathAntRule": {"description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.", "placeholders": {"turn": {"type": "String"}}},
   "mathUlamRule": "{equation}; k = 1 di tengah, lalu ke kanan, atas, kiri, dan bawah membentuk cincin persegi yang makin besar. Keprimaan diuji secara eksak dengan pembagian coba pada cincin 0–500.",

@@ -2525,6 +2525,7 @@
   "@mathMilnorOrbit": {"description": "Formula disclosure. Preserve all mathematical notation and technical parameters.", "placeholders": {"equation": {"type": "String"}}},
   "mathZetaRule": "\u2066{equation}\u2069، مع الانعكاس عند \u2066Re(s) < ½\u2069. تبيّن درجة اللون \u2066arg ζ(s)\u2069، وتبيّن النطاقات الاختيارية \u2066log|ζ(s)|\u2069. يحدّد الخط الساطع \u2066Re(s) = ½\u2069، ويحدّد الخطّان الخافتان \u2066Re(s) = 0\u2069 و\u2066Re(s) = 1\u2069.",
   "@mathZetaRule": {"description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.", "placeholders": {"equation": {"type": "String"}}},
+  "mathLatticeLimits": "256 موقعًا على حلقة، حتى 160 جيلًا. يستخدم كل موقع جارَيه من الصف السابق.",
   "mathAntRule": "انعطف وفق \u2066{turn}\u2069، واضبط اللون على \u2066(k + 1) mod\u2069 طول القاعدة، ثم تقدّم خلية واحدة",
   "@mathAntRule": {"description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.", "placeholders": {"turn": {"type": "String"}}},
   "mathUlamRule": "\u2066{equation}\u2069؛ عند المركز \u2066k = 1\u2069، ثم يمينًا فأعلى فيسارًا فأسفل في حلقات مربّعة تتّسع تدريجيًا. يُتحقّق من الأولية بدقة بالقسمة التجريبية في الحلقات \u20660–500\u2069.",

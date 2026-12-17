@@ -8022,6 +8022,10 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 punktów na pierścieniu, do 160 pokoleń. Każdy punkt korzysta z obu sąsiadów z poprzedniego wiersza.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Skręć zgodnie z $turn, ustaw kolor na (k + 1) mod długość reguły, a następnie przejdź o jedną komórkę';
   }

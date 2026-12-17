@@ -14,7 +14,7 @@ This document describes the current Flutter application architecture. Product in
 
 ## Rendering interface
 
-Each module supplies a stable ID, shader asset, parameter definitions, presets, and a uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
+Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
 Buddhabrot Full (`buddhabrot_full`) tests the first `samples` deterministic
 seeds per GPU fragment (slot 10, 4–32). It replays only orbits whose zero-based
@@ -38,6 +38,30 @@ capability, independently of Burning Ship's power restriction; CPU availability
 never grants an unsupported module an exactness claim. See the
 [precision parity checks](test-plan.md#rust-precision-policy-parity) for evidence
 and limits.
+
+### Coupled logistic lattice
+
+`coupled_logistic_map_lattice` is a static Canvas view, not a shader or an
+escape-time precision fallback. Site `i` in row zero is
+`fract(sin(i * 17.17) * 43758.5453)` for `i = 0…255`, evaluated once in Dart
+per isolate. For `f(x) = r x (1 − x)` and coupling `c`, write
+`(1 − c) f(x[i]) + c (f(x[i−1]) + f(x[i+1])) / 2` to the other buffer, indexing
+modulo 256. Swap only after a complete row. Cache up to two scalar histories (one
+per Compare pane) keyed by seed row, `r` (0–4, default 3.9),
+`coupling` (0–1, default 0.18) and
+`iterations` (1–160, default 160). Old Default and Classic IDs and the camera
+survive; clamp larger saved budgets and retain but hide the inert bailout.
+The former triplet preview and single CPU sample were approximations, not
+historical captures of this evolution.
+
+Map pixel centers to `p = (pixel − size/2) / min(width,height) / zoom + pan`.
+Use `floor((p.x + .5) * 256)` modulo 256 and
+`floor((p.y + .5) * iterations)` clamped to 1…iterations. Every sample is
+foreground. Color maps that scalar through the 64 cosine schemes and sRGB
+conversion; changing Color or the camera does not advance the simulation.
+Thumbnails, viewer, CPU tiles and frozen PNGs use this mapping. Retire pending
+image owners on edits, resize or close. Rerasterize the frozen state at export
+size; never substitute a later boundary or a synthetic point formula.
 
 ## State and persistence
 

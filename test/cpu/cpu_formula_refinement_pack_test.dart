@@ -27,7 +27,12 @@ void main() {
       ];
 
       for (final moduleId in moduleIds) {
-        expect(hasNativeCpuFormula(moduleId), isTrue, reason: moduleId);
+        if (moduleId == 'coupled_logistic_map_lattice') {
+          expect(hasCuratedCpuFormula(moduleId), isTrue);
+          expect(hasNativeCpuFormula(moduleId), isFalse);
+        } else {
+          expect(hasNativeCpuFormula(moduleId), isTrue, reason: moduleId);
+        }
         final frame = await renderCpuFrame(
           moduleId: moduleId,
           viewPan: Vector2.zero(),

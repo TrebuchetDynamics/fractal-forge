@@ -8000,6 +8000,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 вузлів на кільці, до 160 поколінь. Кожен вузол використовує обох сусідів із попереднього рядка.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Повернути за правилом $turn, задати колір (k + 1) mod довжина правила, потім перейти на одну клітину';
   }

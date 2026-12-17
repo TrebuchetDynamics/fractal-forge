@@ -2690,6 +2690,7 @@
   "@mathMilnorOrbit": {"description": "Formula disclosure. Preserve all mathematical notation and technical parameters.", "placeholders": {"equation": {"type": "String"}}},
   "mathZetaRule": "\u2066{equation}\u2069، \u2066Re(s) < ½\u2069 کے لیے انعکاس لیا جاتا ہے۔ رنگت \u2066arg ζ(s)\u2069 اور اختیاری پٹیاں \u2066log|ζ(s)|\u2069 دکھاتی ہیں۔ روشن لکیر \u2066Re(s) = ½\u2069 اور مدھم لکیریں \u2066Re(s) = 0\u2069 اور 1 ظاہر کرتی ہیں۔",
   "@mathZetaRule": {"description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.", "placeholders": {"equation": {"type": "String"}}},
+  "mathLatticeLimits": "ایک حلقے پر 256 مقامات، زیادہ سے زیادہ 160 نسلیں۔ ہر مقام پچھلی قطار میں اپنے دونوں پڑوسیوں کی قدریں استعمال کرتا ہے۔",
   "mathAntRule": "\u2066{turn}\u2069 کے مطابق مڑیں، رنگ کو \u2066(k + 1) mod\u2069 قاعدے کی لمبائی کے برابر رکھیں، پھر ایک خانہ آگے بڑھیں",
   "@mathAntRule": {"description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.", "placeholders": {"turn": {"type": "String"}}},
   "mathUlamRule": "\u2066{equation}\u2069؛ مرکز پر \u2066k = 1\u2069، پھر پھیلتے ہوئے مربع حلقوں میں دائیں، اوپر، بائیں اور نیچے۔ حلقوں \u20660–500\u2069 میں آزمائشی تقسیم سے عددِ اوّل ہونے کا قطعی تعین ہوتا ہے۔",

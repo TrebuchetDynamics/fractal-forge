@@ -7874,6 +7874,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 نقطه روی یک حلقه، تا 160 نسل. هر نقطه از هر دو همسایه در ردیف قبلی استفاده می‌کند.';
+
+  @override
   String mathAntRule(String turn) {
     return '⁧طبق ⁦$turn⁩ بچرخید، مقدار رنگ را از ⁦(k + 1) mod طول قاعده⁩ به دست آورید و یک خانه جلو بروید⁩';
   }

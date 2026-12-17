@@ -56,6 +56,7 @@ String mathematicalLabel(BuildContext context, String value) {
     "Inspired by Íñigo Quílez's domain warping" => l10n.mathDomainWarping,
     'Number Walls' => l10n.mathNumberWalls,
     'Finite field' => l10n.mathFiniteField,
+    '256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.' => l10n.mathLatticeLimits,
     'Discrete field' => l10n.mathDiscreteField,
     'Exact Toeplitz determinants' => l10n.mathToeplitzDeterminants,
     'Self-similarity depends on sequence and modulus' => l10n.mathWallSimilarity,

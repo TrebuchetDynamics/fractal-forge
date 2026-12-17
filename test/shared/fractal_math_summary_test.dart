@@ -150,6 +150,17 @@ void main() {
           findsOneWidget);
     });
 
+    testWidgets('lattice describes the current ring parameters ($locale)', (tester) async {
+      await tester.pumpWidget(harness.wrapScaffold(
+        FractalMathSummary(module: harness.registry.byId('coupled_logistic_map_lattice'),
+          params: const {'r': 3.7, 'coupling': .42}),
+        locale: locale,
+      ));
+      expect(find.textContaining('f(x) = 3.7·x(1−x); c = 0.42'), findsOneWidget);
+      expect(find.textContaining(locale.languageCode == 'es'
+          ? 'ambos vecinos de la fila anterior' : 'both neighbors from the previous row'), findsOneWidget);
+    });
+
     testWidgets('combined qualifiers, unbound updates and rule tokens ($locale)',
         (tester) async {
       final unbound = buildEscapeTimeModule(

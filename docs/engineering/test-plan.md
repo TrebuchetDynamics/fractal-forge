@@ -30,6 +30,12 @@ bats test/scripts/*.bats
 
 The preflight regenerates checkout-local metadata without changing `pubspec.lock` or `rust/Cargo.lock`. Both lock hashes are checked and reported; Rust lock drift stops the gate before Flutter analysis. A full gate requires every terminal stage result; targeted unittest runs above are not a substitute for the complete Python family. See [the export-preparation runbook](runbook.md#offline-check-export-preparation) for the bounded native-assets repair and its dated source-bound results. ACAD-008-74 is done in `7ae1dbd6`; this does not qualify unintegrated feature candidates, device/browser journeys or a later source snapshot. No app suite was rerun by this documentation pass.
 
+## Coupled logistic lattice (#762)
+
+Run `flutter test --no-pub test/modules/coupled_logistic_lattice_test.dart test/modules/selected_palette_frame_test.dart test/fractal/palette_picker_test.dart test/cpu/cpu_formula_refinement_pack_test.dart` on the pinned setup. Check two known four-site rows, rotation, zero coupling, seed and wrap, non-square CPU tiles, stored controls, the live 128×128 boundary, snapshot and decoded lossless PNG. Verify 64 distinct frames, >100 changed foreground pixels for 0→1, grayscale 3, invariant alpha and identical grid on palette edits. Complete older images after a newer edit and after close; neither may publish. A point request must throw `UnsupportedError`; use `renderCpuFrame` with the stored parameters instead.
+
+In Explore search for **Coupled Logistic Map Lattice**, check the runtime thumbnail, open it, change R, Coupling, Iterations and Color, then save a PNG. Check the exported colors against the selected state, not an earlier thumbnail. In Compare, set different growth rates and drag the divider; neither pane should clear or recompute its grid. On desktop, batch-export Classic and an edited preset. Compare each decoded 1920×1080 PNG with its full-size grid, not a resized preview, and verify the original controls return after completion. Run the catalog matrix and live ledger guards and `flutter test --no-pub test/migration`: the successor retires just this shader and binds the Canvas view, with no replacement compiled shader. Software rendering is not hardware, cross-platform bit identity or release qualification.
+
 ## Rust bootstrap verification
 
 RUST-CORE-BOOTSTRAP preserves the Flutter renderer and existing StateSession/camera

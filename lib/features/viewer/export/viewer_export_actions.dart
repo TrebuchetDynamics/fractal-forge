@@ -614,6 +614,13 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           fractalName: exportModule.displayName(l10n),
           shareUrl: exportShareUrl,
         );
+    final lattice = exportModule.id == 'coupled_logistic_map_lattice'
+        ? latticeFrameFor(FractalRenderState(
+            params: exportParams,
+            view: exportView,
+            transparentBackground: options.transparentBackground,
+          ))
+        : null;
     final fibonacciCapture = exportModule.id == 'fibonacci_complex_julia'
         ? FibonacciComplexExportCapture.fromBoundary(
             snapshot: FractalRenderSnapshot(
@@ -677,6 +684,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
     try {
       if (numberWallCapture == null &&
+          lattice == null &&
           fibonacciCapture == null &&
           options.transparentBackground != previousTransparency) {
         _setExportTransparency(controller, options.transparentBackground);
@@ -697,10 +705,17 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
                         height: height,
                         transparentBackground: transparent,
                         cancellationToken: token))
-                : fibonacciCapture == null
-                    ? _exportService
-                    : _exportService.withCapture((ratio) => fibonacciCapture
-                        .capturePng(ratio, cancellationToken: token));
+                : lattice != null
+                    ? _exportService.withRasterizer((width, height, _) async {
+                        token.throwIfCancelled();
+                        final png = await lattice.png(width, height);
+                        token.throwIfCancelled();
+                        return png;
+                      })
+                    : fibonacciCapture == null
+                        ? _exportService
+                        : _exportService.withCapture((ratio) => fibonacciCapture
+                            .capturePng(ratio, cancellationToken: token));
             result = await service.exportWithOptions(
               boundaryKey,
               options: options,
@@ -723,7 +738,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           } catch (primaryError) {
             // A boundary fallback would recapture mutable/new navigation state
             // and could turn a GPU alpha failure into an opaque CPU success.
-            if (numberWallCapture != null || fibonacciCapture != null) rethrow;
+            if (numberWallCapture != null || lattice != null ||
+                fibonacciCapture != null) rethrow;
             _log.error(
               'export',
               'Primary export failed, trying PNG fallback',
@@ -803,7 +819,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         );
       }
     } finally {
-      if (numberWallCapture == null && fibonacciCapture == null) {
+      if (numberWallCapture == null && lattice == null &&
+          fibonacciCapture == null) {
         _setExportTransparency(controller, previousTransparency);
       }
       if (mounted) {

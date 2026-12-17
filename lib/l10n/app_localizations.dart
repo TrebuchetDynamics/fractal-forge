@@ -14699,6 +14699,12 @@ abstract class AppLocalizations {
   /// **'{equation}, reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.'**
   String mathZetaRule(String equation);
 
+  /// Catalog and viewer formula caption. Explain the periodic boundary, row limit and simultaneous update in a short spoken sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.'**
+  String get mathLatticeLimits;
+
   /// The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.
   ///
   /// In en, this message translates to:

@@ -3545,6 +3545,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 điểm trên một vòng, tối đa 160 thế hệ. Mỗi điểm dùng cả hai điểm lân cận ở hàng trước.",
   "mathAntRule": "Rẽ theo {turn}, đặt màu thành (k + 1) mod độ dài quy tắc, rồi tiến một ô",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

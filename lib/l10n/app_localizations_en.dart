@@ -7860,6 +7860,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Turn by $turn, set colour to (k + 1) mod rule length, then move one cell';
   }

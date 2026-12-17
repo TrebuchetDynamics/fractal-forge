@@ -310,7 +310,6 @@ flutter:
     - shaders/cellular_and_stochastic/mimura_murray_predator_prey_gpu.frag
     - shaders/cellular_and_stochastic/stable_square_turing_model_gpu.frag
     - shaders/cellular_and_stochastic/flow_lenia_gpu.frag
-    - shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag
     - shaders/cellular_and_stochastic/sandpile_gpu.frag
     - shaders/cellular_and_stochastic/dla_gpu.frag
     - shaders/cellular_and_stochastic/forest_fire_gpu.frag

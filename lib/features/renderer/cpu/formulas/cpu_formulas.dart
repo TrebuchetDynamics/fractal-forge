@@ -15,6 +15,8 @@ import 'cpu_seed_hash.dart';
 import '../math/cpu_complex_math.dart';
 import '../math/cpu_scalar_math.dart';
 
+export 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice.dart' show coupledLogisticStep;
+
 part 'academic_expansion_formula_helpers.dart';
 
 typedef CpuFormula = (double r, double g, double b) Function(
@@ -246,7 +248,6 @@ final Map<String, CpuFormula> cpuFormulasByModuleId = <String, CpuFormula>{
   'mimura_murray_predator_prey': _cpu_mimura_murray_predator_prey,
   'stable_square_turing_model': _cpu_stable_square_turing_model,
   'flow_lenia': _cpu_flow_lenia,
-  'coupled_logistic_map_lattice': _cpu_coupled_logistic_map_lattice,
   'turmite': _cpu_turmite,
   'wireworld': _cpu_wireworld,
   'sandpile': _cpu_sandpile,
@@ -336,6 +337,7 @@ bool hasNativeCpuFormula(String moduleId) =>
 /// True when [moduleId] has either a native implementation or a curated,
 /// deterministic approximation suitable for CPU-only fallback rendering.
 bool hasCuratedCpuFormula(String moduleId) =>
+    moduleId == 'coupled_logistic_map_lattice' ||
     hasNativeCpuFormula(moduleId) ||
     _syntheticSeedByModuleId.containsKey(moduleId);
 
@@ -360,6 +362,9 @@ CpuFormula cpuFormulaForModuleId(String moduleId, {double power = 2}) {
         );
       }, power: degree);
     };
+  }
+  if (moduleId == 'coupled_logistic_map_lattice') {
+    throw UnsupportedError('A coupled lattice needs a full grid. Use renderCpuFrame.');
   }
   if (moduleId == 'milnor_brieskorn') {
     throw UnsupportedError(

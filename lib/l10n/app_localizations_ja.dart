@@ -7639,6 +7639,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits => '環状に並ぶ256点、最大160世代。各点は前の行の両隣の値を使います。';
+
+  @override
   String mathAntRule(String turn) {
     return '$turn に従って曲がり、色を (k + 1) mod（規則の長さ）に変更してから、1マス進みます';
   }
