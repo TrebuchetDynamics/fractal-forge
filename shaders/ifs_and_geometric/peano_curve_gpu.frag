@@ -121,7 +121,7 @@ void main() {
 
   // Inside a cell the curve is two half segments: from the cell centre
   // towards the cell before it and towards the cell after it.
-  float dist = 1.0;
+  float dist = 1e9; // No segment, even if a pixel spans many cells.
   float index = 0.0;
   if (inside) {
     vec2 local = g - cell - 0.5;

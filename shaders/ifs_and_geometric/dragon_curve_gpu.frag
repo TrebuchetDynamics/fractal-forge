@@ -156,7 +156,7 @@ void main() {
   // The curve turns at every vertex. Draw each turn as a quarter circle
   // between the middles of two edges that follow each other on the curve,
   // so the curve never touches itself where it visits a vertex twice.
-  float dist = 1.0;
+  float dist = 1e9; // No segment, even if a pixel spans many cells.
   float index = 0.0;
   if (bottom && left && abs(iBottom - iLeft) < 1.5) {
     float d = abs(length(f) - 0.5);

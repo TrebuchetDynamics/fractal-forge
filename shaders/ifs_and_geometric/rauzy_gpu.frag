@@ -69,12 +69,12 @@ void main() {
   vec2 p = uv / zoom + uCenter;
   vec2 q = vec2(p.x, -p.y) * 3.0 + TILE_CENTER;
 
-  int count = int(clamp(uIterations, 24.0, float(MAX_ITERS)));
+  int count = int(clamp(uIterations, 20.0, float(MAX_ITERS)));
   // Each point owns an equal share of the tile. A disc a little wider than
   // that share closes the gaps between neighbours.
   float radius = 0.68 * sqrt(TILE_AREA / float(count));
 
-  float best = 1e9;
+  float best = 1e18; // Squared distance outside the tile.
   float letter = 0.0;
   vec2 fromCenter = abs(q - TILE_CENTER);
   if (fromCenter.x < 1.45 && fromCenter.y < 1.1) {
