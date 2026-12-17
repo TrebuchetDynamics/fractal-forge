@@ -22,11 +22,17 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
     expect(params['iterations'], 160.0);
     params['iterations'] = 204.0;
   }
+  final view = preset.toJson()['view'] as Map<String, Object?>;
+  // #789 reframed this named preset. Keep the pre-refactor hash intact.
+  if (preset.moduleId == 'mandelbox' && preset.id == 'mandelbox-folded-space') {
+    expect(view['zoom'], 0.14, reason: 'Folded Space framing');
+    view['zoom'] = 0.55;
+  }
   return {
     'id': preset.id,
     'name': preset.name,
     'params': params,
-    'view': preset.toJson()['view'],
+    'view': view,
   };
 }
 
@@ -180,6 +186,23 @@ void main() {
           ..['panX'] = -0.7941176470588236
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
+      }
+      // #779 pins the new views in two_d_default_view_framing_test.
+      // Reconstruct only the three changed fields from the retained Classic,
+      // which is itself checked by the historical hash below.
+      if (const {
+        'magnet2_julia',
+        'f0513_sec_z_c',
+        'celtic_power5_julia',
+        'transcendental_sin',
+        'astroid',
+      }.contains(module.id)) {
+        final classic = module.builtInPresets.first.view;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        view
+          ..['panX'] = classic.pan.x
+          ..['panY'] = classic.pan.y
+          ..['zoom'] = classic.zoom;
       }
       final ifsView = _ifsFraming[module.id];
       if (ifsView != null) {

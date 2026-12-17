@@ -48,8 +48,12 @@ mat3 rotationMatrix(vec3 angles) {
 // Two reflection vectors at +/-60 degrees create 6-fold symmetry in the
 // XY plane.  The Z axis is clamped (bounded fold) to keep the solid
 // finite.  The standard IFS scale-translate drives self-similarity.
+const float SOLID_SHRINK = 1.5;
+
 float snowflakeDE(vec3 p, int maxIter) {
     float scale = max(uPower, 1.5); // default 3.0
+    // Shrink the solid so the default camera sees all of it.
+    p *= SOLID_SHRINK;
 
     // Unit vectors for 60-degree hexagonal reflections
     // n1 = (-sin30, cos30, 0) = (-0.5, 0.866, 0)
@@ -63,11 +67,11 @@ float snowflakeDE(vec3 p, int maxIter) {
         p = abs(p);
 
         // Hexagonal fold 1: reflect across n1 plane
-        float k1 = max(0.0, dot(p.xy, n1));
+        float k1 = min(0.0, dot(p.xy, n1));
         p.xy -= 2.0 * n1 * k1;
 
         // Hexagonal fold 2: reflect across n2 plane
-        float k2 = max(0.0, dot(p.xy, n2));
+        float k2 = min(0.0, dot(p.xy, n2));
         p.xy -= 2.0 * n2 * k2;
 
         // Bounded Z fold: clamp keeps the fractal finite in Z
@@ -76,7 +80,7 @@ float snowflakeDE(vec3 p, int maxIter) {
         // Scale and translate
         p = p * scale - vec3(scale - 1.0);
     }
-    return length(p) * pow(scale, -float(maxIter));
+    return length(p) * pow(scale, -float(maxIter)) / SOLID_SHRINK;
 }
 
 // ── Colour palette (4 schemes) ─────────────────────────────────────────

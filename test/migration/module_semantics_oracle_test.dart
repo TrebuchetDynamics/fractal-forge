@@ -546,12 +546,97 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(ifsSetFraming);
+  final defaultViewFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-779.json')
+      .readAsStringSync()) as Map;
+  expect(defaultViewFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+    self,
+  ]));
+  applyTransition(defaultViewFraming);
+  final lifeLikeExplore = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-781.json')
+      .readAsStringSync()) as Map;
+  expect(lifeLikeExplore.keys, unorderedEquals([
+    'lib/features/catalog/data/catalog_repository.dart',
+    self,
+  ]));
+  applyTransition(lifeLikeExplore);
+  final celticSeventh = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-785.json')
+      .readAsStringSync()) as Map;
+  expect(celticSeventh.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSeventh);
+  final celticFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-784.json')
+      .readAsStringSync()) as Map;
+  expect(celticFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticFifth);
+  final heartJuliaFrame = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-786.json')
+      .readAsStringSync()) as Map;
+  expect(heartJuliaFrame.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(heartJuliaFrame);
+  final celticSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-790.json')
+      .readAsStringSync()) as Map;
+  expect(celticSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSixJulia);
+  final foldedSpace = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-789.json')
+      .readAsStringSync()) as Map;
+  expect(foldedSpace.keys, unorderedEquals([
+    'lib/core/modules/fractals/mandelbox_module.dart',
+    self,
+  ]));
+  applyTransition(foldedSpace);
+  final tricornSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-792.json')
+      .readAsStringSync()) as Map;
+  expect(tricornSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(tricornSixJulia);
+  final magnetTwoJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-793.json')
+      .readAsStringSync()) as Map;
+  expect(magnetTwoJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(magnetTwoJulia);
+  final inverseFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-800.json')
+      .readAsStringSync()) as Map;
+  expect(inverseFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    self,
+  ]));
+  applyTransition(inverseFifth);
   final magnetOneJulia = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-801.json')
       .readAsStringSync()) as Map;
   expect(magnetOneJulia.keys, unorderedEquals([
     'lib/core/controllers/fractal_controller.dart',
-    'test/migration/module_semantics_oracle_test.dart',
+    self,
   ]));
   applyTransition(magnetOneJulia);
   expect(fresh['source_bindings'], expectedBindings,
