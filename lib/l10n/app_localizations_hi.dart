@@ -1760,6 +1760,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'तारक वक्र फ्रैक्टल';
 
   @override
+  String get moduleBakerMap => 'बेकर मैप (इकाई वर्ग)';
+
+  @override
+  String get mathBakerLimits =>
+      'खींचकर परतें लगाएँ। लाल और हरा अंतिम निर्देशांक दिखाते हैं। वर्ग के बाहर के बिंदु हटा दिए जाते हैं।';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / भटकते प्रांत का प्रतिचित्र';
 
@@ -6696,7 +6703,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 फ्रैक्टल';
+  String get homeFractalCountBadge => '1108 फ्रैक्टल';
 
   @override
   String get catalogAllFractals => 'सभी फ्रैक्टल';
@@ -7106,7 +7113,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU की मदद से ऐप में उपलब्ध 1107 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
+      'GPU की मदद से ऐप में उपलब्ध 1108 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
 
   @override
   String get settingsSourceCode => 'स्रोत कोड';
@@ -7193,6 +7200,20 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'कृपया नीचे चुने गए लेबल और टिप्पणियों के आधार पर Flutter Fractal Forge में इस फ्रैक्टल की जाँच करें और इसे ठीक करें या सुधारें। समस्या दोहराने के लिए दिए गए लिंक और दर्ज प्राचलों व दृश्य का उपयोग करें। रेंडरर की स्थिति चुना गया तंत्र बताती है, प्रदर्शन के माप का नतीजा नहीं। कारण पता करें, उसी से जुड़ा बदलाव करें और उपयुक्त परीक्षणों व चित्रों की जाँच से उसकी पुष्टि करें।';
+
+  @override
+  String get reportDialogPublish => 'GitHub पर प्रकाशित करें';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt को आपकी रिपोर्ट मिलेगी। GitHub पर आपके नोट और दृश्य की सेटिंग के साथ रिपोर्ट सार्वजनिक होगी।';
+
+  @override
+  String get reportPublishing => 'GitHub पर प्रकाशित हो रहा है…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub पर प्रकाशन की पुष्टि नहीं हुई। रिपोर्ट डिवाइस पर सहेजी गई है।';
 
   @override
   String get reportDialogSave => 'रिपोर्ट सहेजें';
@@ -7877,6 +7898,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, Re(s) < ½ के लिए परावर्तित। रंगत arg ζ(s) दिखाती है और वैकल्पिक पट्टियाँ log|ζ(s)| दिखाती हैं। चमकीली रेखा Re(s) = ½ पर है और हल्की रेखाएँ Re(s) = 0 और 1 पर हैं।';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      'एक वलय पर 256 स्थान, अधिकतम 160 पीढ़ियाँ। हर स्थान पिछली पंक्ति के अपने दोनों पड़ोसियों का उपयोग करता है।';
 
   @override
   String mathAntRule(String turn) {

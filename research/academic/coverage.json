@@ -1,6 +1,6 @@
 {
   "counts": {
-    "app": 1124,
+    "app": 1125,
     "planned": 1,
     "reference": 200,
     "registry": 1623
@@ -351,6 +351,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.astroid",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.baker_map",
       "name": "",
       "namespace": "app",
       "paper_ids": [],

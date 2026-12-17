@@ -1761,6 +1761,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
 
   @override
+  String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
+
+  @override
+  String get mathBakerLimits =>
+      'کشش و روی هم چیدن. قرمز و سبز مختصات نهایی را نشان می‌دهند. نقاط بیرون مربع حذف می‌شوند.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'نگاشت نانوا / دامنهٔ سرگردان';
 
@@ -6690,7 +6697,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۷ فراکتال';
+  String get homeFractalCountBadge => '۱۱۰۸ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7103,7 +7110,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۷ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۰۸ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -7191,6 +7198,20 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'لطفاً با توجه به برچسب‌های انتخابی و یادداشت‌های زیر، این فراکتال را در Flutter Fractal Forge بررسی و اصلاح کنید یا بهبود دهید. با پیوند بازسازی و پارامترها و نمای ثبت‌شده، وضعیت را بازسازی کنید. وضعیت پردازشگر نشان‌دهندهٔ موتور انتخابی است، نه نتیجهٔ اندازه‌گیری عملکرد. علت را پیدا کنید، تغییر مشخصی برای رفع آن بدهید و با آزمون‌های مرتبط و بررسی تصویر، نتیجه را تأیید کنید.';
+
+  @override
+  String get reportDialogPublish => 'انتشار در GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'گزارش شما به Pi Bolt ارسال می‌شود. گزارش در GitHub همراه با یادداشت‌ها و تنظیمات نما عمومی خواهد بود.';
+
+  @override
+  String get reportPublishing => 'در حال انتشار در GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'انتشار در GitHub تأیید نشد. گزارش به‌صورت محلی ذخیره شد.';
 
   @override
   String get reportDialogSave => 'ذخیرهٔ گزارش';
@@ -7875,6 +7896,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '⁧⁦$equation⁩، با بازتاب برای ⁦Re(s) < ½⁩. فام نشان‌دهندهٔ ⁦arg ζ(s)⁩ و نوارهای اختیاری نشان‌دهندهٔ ⁦log|ζ(s)|⁩ هستند. خط راهنمای روشن ⁦Re(s) = ½⁩ و خطوط کم‌نور ⁦Re(s) = 0⁩ و ⁦Re(s) = 1⁩ را نشان می‌دهند.⁩';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 نقطه روی یک حلقه، تا 160 نسل. هر نقطه از هر دو همسایه در ردیف قبلی استفاده می‌کند.';
 
   @override
   String mathAntRule(String turn) {

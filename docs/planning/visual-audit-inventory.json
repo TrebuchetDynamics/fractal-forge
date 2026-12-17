@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1124,
+    "explore_core": 1125,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -59,6 +59,7 @@
       "core.art_zone_plate_moire",
       "core.astral_sigil_loom",
       "core.astroid",
+      "core.baker_map",
       "core.baker_wandering_domain",
       "core.barnsley_fern",
       "core.barnsley_j1",
@@ -1144,6 +1145,20 @@
     "performance": []
   },
   "rows": [
+    {
+      "id": "core.baker_map",
+      "source_id": "baker_map",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "baker_map",
+      "shader": "shaders/strange_attractors/baker_map_gpu.frag",
+      "runtime_preview": "Runtime-effect pixel centres and decoded PNG checked in test/modules/baker_map_test.dart (Flutter tester, not hardware GPU qualification).",
+      "references": [
+        "lib/core/modules/fractals/baker_map_module.dart",
+        "shaders/strange_attractors/baker_map_gpu.frag"
+      ]
+    },
     {
       "id": "core.double_dimer",
       "source_id": "double_dimer",
@@ -21269,23 +21284,7 @@
         }
       },
       {
-        "id": "core.threeply",
-      "source_id": "threeply",
-      "source": "Explore",
-      "group": "core",
-      "status": "renderer_registered",
-      "module_id": "threeply",
-      "shader": "shaders/strange_attractors/threeply_gpu.frag",
-      "runtime_preview": "Runtime shader preview; software readback covered by test/modules/threeply_test.dart",
-      "cpu_formula": "not supported",
-      "references": [
-        "lib/features/catalog/data/catalog_repository.dart",
-        "lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart",
-        "shaders/strange_attractors/threeply_gpu.frag"
-      ]
-    },
-    {
-      "id": "core.henon",
+        "id": "core.henon",
         "family_group": "attractor / discrete map",
         "distinctness": "distinct system/group; parameters or color presets do not count as new systems",
         "verdicts": {

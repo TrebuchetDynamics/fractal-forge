@@ -286,6 +286,8 @@ void main() {
       poissonVoronoiCrossingTask,
       uniformSpanningTreeTask,
       doubleDimerTask,
+      latticeTask,
+      bakerMapTask,
       threeplyTask,
     ];
     final maintenanceTasks = [

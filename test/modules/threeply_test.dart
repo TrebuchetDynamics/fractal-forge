@@ -5,10 +5,10 @@ import 'dart:ui' as ui;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/export_options.dart';
-import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
+import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_filter.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/features/fourier/services/fourier_offscreen_renderer.dart';
@@ -16,6 +16,7 @@ import 'package:flutter_fractals/features/renderer/models/fractal_render_snapsho
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/render_test_shader.dart';
 
@@ -205,6 +206,8 @@ void main() {
 
       Future<List<int>> pixels() async =>
           (await (await draw(freeze())).toByteData())!.buffer.asUint8List();
+      final view = controller.view;
+      expect((view.pan.x, view.pan.y, view.zoom), (-0.23, -0.32, 0.86));
       final frozen = freeze();
       final original = await pixels();
       expect({for (var i = 3; i < original.length; i += 4) original[i]}, {255});
@@ -212,10 +215,14 @@ void main() {
         {for (var i = 0; i < original.length; i += 4) original[i]}.length,
         greaterThan(40),
       );
-      final saved = FractalPreset.fromJson(
-        module.defaultPreset
-            .copyWith(params: controller.params, view: controller.view)
-            .toJson(),
+      SharedPreferences.setMockInitialValues({});
+      await (await PresetStore.create()).saveUserPreset(
+        module.defaultPreset.copyWith(
+          id: 'threeply-saved',
+          isBuiltIn: false,
+          params: controller.params,
+          view: view,
+        ),
       );
       controller.updateParam('b', -0.9);
       final edited = await pixels();
@@ -230,10 +237,15 @@ void main() {
       expect(await pixels(), original);
       controller.updateParam('c', -41.5);
       expect(await pixels(), isNot(original));
-      await controller.applyPreset(saved);
+      controller.updateZoom(1.5);
+      final saved = await (await PresetStore.create()).loadUserPresets(
+        module.id,
+      );
+      await controller.applyPreset(saved.single);
       expect(await pixels(), original);
       controller.updateParam('a', -54.5);
       expect(await pixels(), isNot(original));
+      controller.updateZoom(2);
       final export = await const ExportService()
           .withCapture((_) async {
             final image = await draw(frozen);

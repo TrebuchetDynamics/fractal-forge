@@ -1760,6 +1760,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal đường sao';
 
   @override
+  String get moduleBakerMap => 'Ánh xạ thợ làm bánh (hình vuông đơn vị)';
+
+  @override
+  String get mathBakerLimits =>
+      'Kéo giãn và xếp chồng. Màu đỏ và xanh lục biểu thị tọa độ cuối. Các điểm ngoài hình vuông bị ẩn.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Ánh xạ thợ bánh / miền lang thang';
 
@@ -6697,7 +6704,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 mẫu fractal';
+  String get homeFractalCountBadge => '1108 mẫu fractal';
 
   @override
   String get catalogAllFractals => 'Tất cả fractal';
@@ -7103,7 +7110,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Khám phá 1107 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
+      'Khám phá 1108 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
 
   @override
   String get settingsSourceCode => 'Mã nguồn';
@@ -7191,6 +7198,20 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Hãy tìm hiểu và sửa lỗi hoặc cải thiện fractal này trong Flutter Fractal Forge dựa trên các nhãn đã chọn và ghi chú bên dưới. Dùng liên kết tái hiện cùng các tham số và góc nhìn đã ghi lại để tái hiện vấn đề. Trạng thái bộ kết xuất cho biết bộ xử lý được chọn, không phải kết quả đo hiệu năng. Hãy xác định nguyên nhân, chỉ thay đổi phần cần thiết rồi xác minh bằng các phép thử liên quan và kiểm tra kết quả kết xuất.';
+
+  @override
+  String get reportDialogPublish => 'Đăng lên GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt sẽ nhận báo cáo của bạn. Vấn đề trên GitHub sẽ được công khai, bao gồm ghi chú và cài đặt chế độ xem.';
+
+  @override
+  String get reportPublishing => 'Đang đăng lên GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Chưa xác nhận được việc đăng lên GitHub. Báo cáo đã được lưu trên thiết bị.';
 
   @override
   String get reportDialogSave => 'Lưu báo cáo';
@@ -7879,6 +7900,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, áp dụng công thức phản xạ khi Re(s) < ½. Sắc độ biểu thị arg ζ(s); các dải tùy chọn biểu thị log|ζ(s)|. Đường sáng đánh dấu Re(s) = ½, các đường mờ đánh dấu Re(s) = 0 và 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 điểm trên một vòng, tối đa 160 thế hệ. Mỗi điểm dùng cả hai điểm lân cận ở hàng trước.';
 
   @override
   String mathAntRule(String turn) {

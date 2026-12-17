@@ -42,6 +42,7 @@ import 'fk_random_cluster_view.dart';
 import 'self_similar_measure_view.dart';
 import 'poisson_voronoi_crossing_view.dart';
 import 'uniform_spanning_tree_view.dart';
+import 'coupled_logistic_lattice_view.dart';
 import 'double_dimer_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
@@ -498,6 +499,32 @@ class _FractalRendererState extends State<FractalRenderer>
             ? (child, select) => _wrapWithGestures(child, onTapUp: select)
             : null,
       );
+    }
+
+    if (module.id == 'coupled_logistic_map_lattice') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      final state = FractalRenderState(
+        params: controller.params,
+        view: controller.view,
+        transparentBackground: controller.transparentBackground,
+      );
+      widget.renderSnapshotSink?.snapshot = FractalRenderSnapshot(
+        module: module,
+        state: state,
+        time: 0,
+        glowEnabled: false,
+        glowSigma: 0,
+        glowIntensity: 0,
+        kaleidoscopeEnabled: false,
+        kaleidoscopeSectors: 1,
+        kaleidoscopeMirror: false,
+        kaleidoscopeRotation: 0,
+        kaleidoscopeMirrorMode: 0,
+      );
+      return _wrapWithGestures(CoupledLogisticLatticeView(
+        frame: latticeFrameFor(state),
+        boundaryKey: widget.boundaryKey,
+      ));
     }
 
     if (module.id == 'double_dimer') {

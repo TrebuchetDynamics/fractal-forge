@@ -1765,6 +1765,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Frattale ad astroide';
 
   @override
+  String get moduleBakerMap => 'Mappa del fornaio (quadrato unitario)';
+
+  @override
+  String get mathBakerLimits =>
+      'Allungamento e sovrapposizione. Il rosso e il verde indicano le coordinate finali. I punti esterni al quadrato sono esclusi.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Mappa del fornaio / dei domini erranti';
 
@@ -6825,7 +6832,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 frattali';
+  String get homeFractalCountBadge => '1108 frattali';
 
   @override
   String get catalogAllFractals => 'Tutti i frattali';
@@ -7242,7 +7249,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Esplora 1107 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
+      'Esplora 1108 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
 
   @override
   String get settingsSourceCode => 'Codice sorgente';
@@ -7330,6 +7337,20 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Analizza e correggi o migliora questo frattale in Flutter Fractal Forge in base alle etichette selezionate e alle note qui sotto. Riproduci il problema usando il link di riproduzione, i parametri e la vista acquisiti. Lo stato del motore di rendering indica il backend selezionato, non una misura delle prestazioni. Individua la causa, apporta una modifica mirata e verificala con test pertinenti e controlli del rendering.';
+
+  @override
+  String get reportDialogPublish => 'Pubblica su GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt riceverà la segnalazione. La segnalazione su GitHub sarà pubblica, incluse le note e le impostazioni della vista.';
+
+  @override
+  String get reportPublishing => 'Pubblicazione su GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Pubblicazione su GitHub non confermata. Segnalazione salvata in locale.';
 
   @override
   String get reportDialogSave => 'Salva rapporto';
@@ -8029,6 +8050,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, con riflessione per Re(s) < ½. La tonalità indica arg ζ(s); le bande facoltative indicano log|ζ(s)|. La guida luminosa segna Re(s) = ½, quelle più tenui segnano Re(s) = 0 e 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 siti su un anello, fino a 160 generazioni. Ogni sito usa entrambi i vicini della riga precedente.';
 
   @override
   String mathAntRule(String turn) {

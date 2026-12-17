@@ -644,6 +644,8 @@
   "catalogTitleArnouxRauzyFractal": "Фрактал Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Ткацкий станок астральных знаков",
   "catalogTitleAstroidFractal": "Фрактал-астроида",
+  "moduleBakerMap": "Отображение пекаря (единичный квадрат)",
+  "mathBakerLimits": "Растяжение и укладка слоями. Красный и зелёный показывают конечные координаты. Точки за пределами квадрата не отображаются.",
   "catalogTitleBakerWanderingDomainMap": "Отображение Baker / блуждающая область",
   "catalogTitleBarnsleyFern": "Папоротник Barnsley",
   "catalogTitleBasilicaJulia": "Julia: базилика",
@@ -2899,7 +2901,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 фракталов",
+  "homeFractalCountBadge": "1108 фракталов",
   "catalogAllFractals": "Все фракталы",
   "catalogCategoriesScrollForward": "Другие категории",
   "catalogCategoriesScrollBack": "Предыдущие категории",
@@ -3115,7 +3117,7 @@
   "exportResolutionCustom": "Свой размер",
   "settingsColorTheme": "Цветовая тема",
   "settingsColorThemeSubtitle": "Выберите контрастность и оформление фона.",
-  "settingsAboutBlurb": "Исследуйте 1107 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
+  "settingsAboutBlurb": "Исследуйте 1108 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
   "settingsSourceCode": "Исходный код",
   "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не удалось открыть исходный код.",
@@ -3163,6 +3165,10 @@
   "reportDialogPreview": "Предпросмотр отчёта",
   "reportDialogCopiedText": "Отчёт скопирован",
   "reportDialogAiInstructions": "Исследуйте и исправьте или улучшите этот фрактал в Flutter Fractal Forge с учётом выбранных меток и примечаний ниже. Воспроизведите проблему по ссылке, используя сохранённые параметры и вид. Статус рендерера указывает на выбранный способ отрисовки, а не на измеренную производительность. Найдите причину, внесите точечное изменение и проверьте его подходящими тестами и проверками отрисовки.",
+  "reportDialogPublish": "Опубликовать на GitHub",
+  "reportDialogPublishHint": "Отчёт будет отправлен в Pi Bolt. Задача на GitHub будет общедоступной, включая заметки и настройки вида.",
+  "reportPublishing": "Публикация на GitHub…",
+  "reportPublicationUnconfirmed": "Публикация на GitHub не подтверждена. Отчёт сохранён локально.",
   "reportDialogSave": "Сохранить отчёт",
   "reportDialogCopyJsonTitle": "Копировать отчёт в JSON",
   "reportDialogCopiedJson": "Отчёт в JSON скопирован",
@@ -3522,6 +3528,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 узлов на кольце, до 160 поколений. Каждый узел использует обоих соседей из предыдущей строки.",
   "mathAntRule": "Повернуть по правилу {turn}, задать цвет (k + 1) mod длина правила, затем перейти на одну клетку",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

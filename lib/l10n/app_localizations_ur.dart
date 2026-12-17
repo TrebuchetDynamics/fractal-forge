@@ -1758,6 +1758,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'ستارہ نما منحنی کا فریکٹل';
 
   @override
+  String get moduleBakerMap => 'نان بائی کا نقشہ (اکائی مربع)';
+
+  @override
+  String get mathBakerLimits =>
+      'کھینچ کر تہیں لگائیں۔ سرخ اور سبز رنگ آخری محدد دکھاتے ہیں۔ مربع سے باہر کے نقاط نہیں دکھائے جاتے۔';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / بھٹکتے دامنے کی تبدیلی';
 
@@ -6699,7 +6706,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 فریکٹل';
+  String get homeFractalCountBadge => '1108 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7108,7 +7115,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1107 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1108 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -7195,6 +7202,20 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'ذیل میں منتخب نشانیوں اور نوٹ کی بنیاد پر Flutter Fractal Forge میں اس فریکٹل کی جانچ کر کے خرابی دور کریں یا اسے بہتر بنائیں۔ مسئلہ دوبارہ دیکھنے کے لیے دیا گیا لنک، درج شدہ قدریں اور منظر استعمال کریں۔ تصویر سازی کی حالت منتخب نظام بتاتی ہے، کارکردگی کی پیمائش نہیں۔ وجہ تلاش کریں، صرف ضروری تبدیلی کریں اور متعلقہ آزمائشوں اور تصویری جانچ سے اس کی تصدیق کریں۔';
+
+  @override
+  String get reportDialogPublish => 'GitHub پر شائع کریں';
+
+  @override
+  String get reportDialogPublishHint =>
+      'آپ کی رپورٹ Pi Bolt کو بھیجی جائے گی۔ GitHub پر آپ کے نوٹس اور منظر کی ترتیبات سمیت رپورٹ سب کو نظر آئے گی۔';
+
+  @override
+  String get reportPublishing => 'GitHub پر شائع ہو رہا ہے…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub پر اشاعت کی تصدیق نہیں ہوئی۔ رپورٹ آلے پر محفوظ ہے۔';
 
   @override
   String get reportDialogSave => 'رپورٹ محفوظ کریں';
@@ -7882,6 +7903,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '⁦$equation⁩، ⁦Re(s) < ½⁩ کے لیے انعکاس لیا جاتا ہے۔ رنگت ⁦arg ζ(s)⁩ اور اختیاری پٹیاں ⁦log|ζ(s)|⁩ دکھاتی ہیں۔ روشن لکیر ⁦Re(s) = ½⁩ اور مدھم لکیریں ⁦Re(s) = 0⁩ اور 1 ظاہر کرتی ہیں۔';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      'ایک حلقے پر 256 مقامات، زیادہ سے زیادہ 160 نسلیں۔ ہر مقام پچھلی قطار میں اپنے دونوں پڑوسیوں کی قدریں استعمال کرتا ہے۔';
 
   @override
   String mathAntRule(String turn) {

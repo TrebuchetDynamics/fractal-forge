@@ -240,9 +240,29 @@ Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) f
 
 ### Turn a Linux fractal report into an Orbi issue
 
-In a Linux checkout, **Report fractal → Save report** writes a local JSON file
-under `issues/`. Saving sends nothing. An explicit `FRACTAL_FORGE_ISSUES_DIR`
-overrides that folder. Installed copies outside a checkout use app storage.
+For one-step filing in a Linux checkout, configure Pi Bolt and sign in to
+GitHub CLI with access to create issues and apply the `ai-ready` label in
+`TrebuchetDynamics/fractal-forge`. Run `./scripts/report-hooks.sh install --publish`
+once in the main checkout. In the Linux app built there, choose **Report
+fractal**, select the symptoms and press **Publish on GitHub**.
+
+This saves the JSON under `issues/`, sends the report to Pi Bolt and immediately
+opens a **public GitHub issue** for Orbi. Notes, tags, parameters, view settings
+and the reproduction link are public. Leave out private information. If Pi Bolt
+is unavailable, the app submits the captured report with a basic description.
+The viewer shows the issue URL with a copy action. No Git operation is needed.
+
+If GitHub cannot confirm publication, use **Retry** on the same report.
+After leaving the app, run `./scripts/report-to-orbi.py --submit issues/example.json`
+with the original file. An empty receipt means a request might already have
+reached GitHub. The script looks up the marker before retrying and refuses a
+second create while that receipt is unresolved. Check GitHub before removing it.
+
+Running `./scripts/report-hooks.sh install` without `--publish` switches back
+to draft-only hooks and **Save report**. An explicit `FRACTAL_FORGE_ISSUES_DIR`
+overrides the local folder and disables in-app publication. Installed copies
+outside a checkout cannot publish via this helper. Android and web retain the
+copy action.
 
 From the repo root, run `./scripts/report-to-orbi.py` to draft the newest
 report, or pass a specific file such as `issues/example.json`. This sends the
@@ -262,7 +282,7 @@ drafts. Check `issues/.orbi/hooks.log` for results. Failures leave Git free
 to proceed and the next push or pull retries missing drafts. The installer
 copies the scripts into `.git/` so incoming changes cannot replace them.
 Rerun it to update them or use `./scripts/report-hooks.sh remove` to disable
-automation. The hooks never publish issues.
+automation, including in-app publication. The Git hooks themselves only draft.
 
 Run `./scripts/report-to-orbi.py --create issues/example.json` with the same
 JSON filename to publish the reviewed draft through the authenticated GitHub

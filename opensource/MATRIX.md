@@ -18,7 +18,7 @@ or [deep zoom](#deep-zoom). Search this page for a module ID to compare multiple
 | Exclude | 1 | Keep the directory record for traceability. No useful generator was located at that revision. |
 
 The project link opens a specific file or README at the directory commit. The Forge
-link opens the shader used by the named Explore module. A comparison is a proposed
+link opens the shader or dedicated view used by the named Explore module. A comparison is a proposed
 experiment. It does not assert the two programs produce the same output or that
 the upstream implements the proposed change. A project's other opportunities can
 appear in the [detailed comparisons](docs/catalog-opportunities.md#family-comparisons).
@@ -28,7 +28,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## apple-metal
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [mmar/mandelbrot-explorer](https://github.com/mmar/mandelbrot-explorer/blob/e945eb7e9e89e69f8d161fdf0a115ec6b998a747/Shared%20Code/mandelbrot.metal) | Compare | Metal sampling | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Round-trip an off-center zoom and measure drift in pixels. |
 | [haawa799/Metal-Mandelbrot-Fractal](https://github.com/haawa799/Metal-Mandelbrot-Fractal/blob/d3246552a09ed78a17846358682ac0476eb895b3/Mandelbrot/Shaders.metal) | Compare | Metal iteration kernel | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Compare escape steps at the cardioid edge before applying a palette. |
@@ -37,7 +37,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## browser-webgpu
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [davidbau/mandelbrot](https://github.com/davidbau/mandelbrot/blob/af077effb1f7bb695b83c6b30a6e190fd699433c/docs/QD-PRECISION.md) | Extend | Deep coordinate precision | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Find the first scale at which adjacent real coordinates collapse. |
 | [trebeljahr/fractal-garden](https://github.com/trebeljahr/fractal-garden/blob/06f1bc7e0bb8a4feb258036f1d9901441343768c/utils/miraMap.ts) | Compare | Mira map | [`gumowski_mira`](../shaders/strange_attractors/gumowski_mira_gpu.frag) | Compare the first ten iterates with identical signs and coefficients. |
@@ -68,7 +68,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## cli-small
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [esimov/asciibrot](https://github.com/esimov/asciibrot/blob/2fef8df4c1471ca39da873430516a8a1819827f2/examples/julia.go) | Tool | Text rendering | [`julia`](../shaders/escape_time_family/core/julia_gpu.frag) | Quantize a smooth escape ramp and measure how many levels remain distinguishable. |
 | [MicheleFiladelfia/fractals-cli](https://github.com/MicheleFiladelfia/fractals-cli/blob/89b53ec15a0e93d788a3ab675a258747fee37091/palette.go) | Tool | CLI color ramps | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Recreate a saved palette and compare both endpoints. |
@@ -84,7 +84,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## deep-zoom
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [munrocket/deep-mandelbrot](https://github.com/munrocket/deep-mandelbrot/blob/15a48448c53c5eb8d54b5e81147e5b958130928e/src/deepzoom/perturbation.js) | Extend | Wide-range perturbation | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Measure the first orbit delta that underflows along a fixed zoom. |
 | [byronbuzz/DeepGPU-Zoomer](https://github.com/byronbuzz/DeepGPU-Zoomer/blob/eab9420ba9264174762d8f8f2f85bb11641e2af5/src/render/wide.wgsl) | Extend | Wide-range Julia coordinates | [`julia`](../shaders/escape_time_family/core/julia_gpu.frag) | Hold the Julia constant fixed while changing the reference center. |
@@ -97,7 +97,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## desktop-classics
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [lobis/fractal-explorer](https://github.com/lobis/fractal-explorer/blob/fdb1ba4e3eb26b3c297a911a5bc94eff76974815/src/shaders/shader.wgsl) | Extend | Linked complex planes | [`mandel_julia_dual`](../shaders/escape_time_family/core/mandel_julia_dual_gpu.frag) | Compare sign and scale when moving the selection above the real axis. |
 | [williamfiset/FractalExplorer](https://github.com/williamfiset/FractalExplorer/blob/7c0e4df687dc7863a6b57c6651fb3a2abbbdbc8c/FractalExplorer.java) | Tool | Numeric entry | [`julia`](../shaders/escape_time_family/core/julia_gpu.frag) | Test pasted coordinates, invalid input and undo without changing the previous view. |
@@ -118,7 +118,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## dynamics
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [JuliaDynamics/Attractors.jl](https://github.com/JuliaDynamics/Attractors.jl/blob/41248aef215d24cf10a889586301cf5fa4b4981d/src/mapping/basin_map.jl) | Tool | Basin classification | [`henon`](../shaders/strange_attractors/henon_gpu.frag) | Compare classifications after doubling the discarded transient. |
 | [JuliaDynamics/ChaosTools.jl](https://github.com/JuliaDynamics/ChaosTools.jl/blob/f8c0eef7e13ba611e6e3398d1110892727f9ca39/src/chaosdetection/lyapunovs/lyapunov.jl) | Tool | Lyapunov estimates | [`logistic_lyapunov`](../shaders/lyapunov_and_stability/logistic_lyapunov_gpu.frag) | Compare finite-time exponents away from zero derivatives before mapping colors. |
@@ -131,7 +131,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## flames-ifs
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [xyrus02/apophysis-7x](https://github.com/xyrus02/apophysis-7x/blob/1cefa4099927e296d365412bd0b91b96f85606ca/src/Plugin/julia.c) | Compare | Julia flame variation | [`f1114_fractal_flame_v13_julia`](../shaders/escape_time_family/geometry_and_ifs/fractal_flame_gpu.frag) | Compare branch occupancy before mixing in other transforms. |
 | [jmbhughes/barnsley](https://github.com/jmbhughes/barnsley/blob/75bdffa98d08cbe56fb3a64053b7070e4980ba32/src/ifs.rs) | Compare | Affine IFS | [`barnsley_fern`](../shaders/ifs_and_geometric/barnsley_fern_gpu.frag) | Record branch frequencies and the bounding box of the stem. |
@@ -158,7 +158,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## formula-catalogs
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [fract4d/formulas](https://github.com/fract4d/formulas/blob/2b3e04ba5bfb08c0b77193bba18a10de66b939a7/orgform/fotdv7.frm) | Extend | MandelbrotMix family | [`mix_2_3`](../shaders/escape_time_family/families/mix/mandelbrot_mix_gpu.frag) | Keep the existing power mixtures and isolate the seed change in Mix2. |
 | [BrutPitt/glChAoS.P](https://github.com/BrutPitt/glChAoS.P/blob/f3b604a6885f7e80567c2bffe91f7dd2ef2be4b7/src/src/attractorsDLA3D.cpp) | Add | 3D diffusion-limited aggregation | [`dla`](../shaders/cellular_and_stochastic/dla_gpu.frag) | Compare seeded growth in a volume with projected occupancy from two cameras. |
@@ -168,7 +168,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## lsystems
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [nylki/aframe-lsystem-component](https://github.com/nylki/aframe-lsystem-component/blob/df91c09d8a80fbeba5b2b551ea81b0d1901b5402/README.md) | Extend | Spatial turtle branches | [`sculpture_branching_tree`](../shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag) | Test whether nested turns restore position and orientation after a branch. |
 | [FdelMazo/cl-aristid](https://github.com/FdelMazo/cl-aristid/blob/d26c642212548165a4ab4aee39644b231ff6e797/fractal.lisp) | Tool | Grammar evaluation | [`l_system_plants_trees`](../shaders/ifs_and_geometric/l_system_plants_gpu.frag) | Compare expanded symbol counts for the first four iterations. |
@@ -178,7 +178,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## mobile
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [SJopez/Chaos-Viewer](https://github.com/SJopez/Chaos-Viewer/blob/bb2aa57c274b825bbe1c396f200c73ad3095e988/app/src/main/java/com/example/learning/fractals/Koch.kt) | Extend | Mobile Koch curves | [`koch_snowflake`](../shaders/ifs_and_geometric/koch_snowflake_gpu.frag) | Check corner orientation and line thickness on high-density screens. |
 | [d3xvn/fractals](https://github.com/d3xvn/fractals/blob/302a38bbd81893cbec1b77d3dc43861469b38642/shaders/quaternion.frag) | Compare | Flutter quaternion shader | [`quaternion_julia_3d`](../shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag) | Align component order and compare a central slice before adding lighting. |
@@ -191,7 +191,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## renderers
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [NeKon69/CUDA-FractalExplorer](https://github.com/NeKon69/CUDA-FractalExplorer/blob/8c175b1450f31e524240a89ffc11fa55f4f37941/src/fractals/julia.cu) | Tool | CUDA Julia kernel | [`julia`](../shaders/escape_time_family/core/julia_gpu.frag) | Check the initial state and constant are assigned to the correct variables. |
 | [dirkwhoffmann/DeepDrill](https://github.com/dirkwhoffmann/DeepDrill/blob/512c1c744275bc96c6e44aec9f46df15ed288224/src/dzoom/Zoomer.cpp) | Extend | Deep zoom sequence | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Track when reference orbit reuse first changes an escape count. |
@@ -213,7 +213,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## research-toolkits
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [cinder/Cinder](https://github.com/cinder/Cinder/blob/5bf90ffbd9566715293e622384d9a3493c121957/src/cinder/Color.cpp) | Tool | Color arithmetic | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Compare midpoint interpolation in linear and display color spaces. |
 | [patriciogonzalezvivo/glslViewer](https://github.com/patriciogonzalezvivo/glslViewer/blob/3ccc51bebaa2179707fd4f0e3449af96398e2fe9/README.md) | Tool | Standalone shader preview | [`julia`](../shaders/escape_time_family/core/julia_gpu.frag) | Replay a fixed resolution, time and parameter set outside the viewer. |
@@ -227,9 +227,9 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## specialized
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
-| [openfluids/chaos-atlas](https://github.com/openfluids/chaos-atlas/blob/e60a84c8252baffda4103a7ea45275e6e718904e/lib/maps/cml.ts) | Extend | Coupled map lattice | [`coupled_logistic_map_lattice`](../shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag) | Compare synchronous periodic rows with our local shader update and CPU sample. |
+| [openfluids/chaos-atlas](https://github.com/openfluids/chaos-atlas/blob/e60a84c8252baffda4103a7ea45275e6e718904e/lib/maps/cml.ts) | Extend | Coupled map lattice | [`coupled_logistic_map_lattice`](../lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart) | Compare synchronous periodic rows in the preview, CPU tiles and saved PNG. |
 | [TheodorUtvik/ChaosGame](https://github.com/TheodorUtvik/ChaosGame/blob/09a5c719ffdde4863dd12aedf0f68ee441393ba8/src/main/java/no/ntnu/idatg2003/view/ChaosGameApp.java) | Compare | Chaos game | [`sierpinski_triangle`](../shaders/ifs_and_geometric/sierpinski_triangle_gpu.frag) | Compare the empty central triangle with the deterministic construction. |
 | [Carbonfreezer/cinefractal](https://github.com/Carbonfreezer/cinefractal/blob/8b8ceb378338c132be9d1d73b134a97f93422bf0/cinefractal/src/py_focal_system.rs) | Tool | Animation focus | [`mandelbrot`](../shaders/legacy/escape_time/mandel_step_smooth.frag) | Check whether a selected landmark survives interpolation between keyframes. |
 | [yalue/cudabrot](https://github.com/yalue/cudabrot/blob/7c8fd891dcbba4693e264a33b1006746166669d7/README.md) | Extend | CUDA orbit accumulation | [`buddhabrot_full`](../shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag) | Compare a fixed escape window against a shared orbit histogram. |
@@ -264,7 +264,7 @@ Review [provenance and reuse](docs/reference-corpus-workflow.md) before adopting
 
 ## terrain
 
-| Source at inspected commit | Use | Comparison topic | Forge shader by module ID | Proposed check |
+| Source at inspected commit | Use | Comparison topic | Forge renderer by module ID | Proposed check |
 | --- | --- | --- | --- | --- |
 | [Auburn/FastNoiseLite](https://github.com/Auburn/FastNoiseLite/blob/785f37a9ad76e283586a379675085f2063ae03f7/Cpp/FastNoiseLite.h) | Extend | Cross-language noise | [`fractal_terrain_noise`](../shaders/cellular_and_stochastic/fractal_terrain_noise_gpu.frag) | Compare seeded samples at negative coordinates and integer boundaries. |
 | [dimitri-justeau/flsgen](https://github.com/dimitri-justeau/flsgen/blob/d1d3958347178b856fa70fca7802374976303d57/flsgen-cli/src/main/java/org/flsgen/cli/CLI_FractalTerrain.java) | Tool | Landscape targets | [`fractal_terrain_noise`](../shaders/cellular_and_stochastic/fractal_terrain_noise_gpu.frag) | Count connected regions at a fixed elevation cutoff. |

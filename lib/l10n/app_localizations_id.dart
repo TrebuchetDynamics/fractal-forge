@@ -1757,6 +1757,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroid';
 
   @override
+  String get moduleBakerMap => 'Pemetaan pembuat roti (persegi satuan)';
+
+  @override
+  String get mathBakerLimits =>
+      'Regangkan dan tumpuk. Merah dan hijau menunjukkan koordinat akhir. Titik di luar persegi tidak ditampilkan.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Pemetaan Baker / domain mengembara';
 
@@ -6710,7 +6717,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fraktal';
+  String get homeFractalCountBadge => '1108 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7118,7 +7125,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1107 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1108 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';
@@ -7207,6 +7214,20 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Selidiki dan perbaiki atau tingkatkan fraktal ini di Flutter Fractal Forge berdasarkan label yang dipilih dan catatan di bawah. Gunakan tautan reproduksi serta parameter dan tampilan yang direkam untuk memunculkan kembali masalah. Status perender menunjukkan mesin yang dipilih, bukan hasil pengukuran kinerja. Temukan penyebabnya, lakukan perubahan yang terarah, lalu verifikasi dengan pengujian dan pemeriksaan hasil render yang relevan.';
+
+  @override
+  String get reportDialogPublish => 'Terbitkan di GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt menerima laporan Anda. Isu GitHub akan bersifat publik, termasuk catatan dan pengaturan tampilan Anda.';
+
+  @override
+  String get reportPublishing => 'Menerbitkan di GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Publikasi di GitHub belum terkonfirmasi. Laporan disimpan di perangkat.';
 
   @override
   String get reportDialogSave => 'Simpan laporan';
@@ -7896,6 +7917,10 @@ class AppLocalizationsId extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, dicerminkan untuk Re(s) < ½. Rona menunjukkan arg ζ(s); pita opsional menunjukkan log|ζ(s)|. Garis bantu terang menandai Re(s) = ½, garis bantu redup menandai Re(s) = 0 dan 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 titik pada cincin, hingga 160 generasi. Setiap titik menggunakan kedua tetangganya dari baris sebelumnya.';
 
   @override
   String mathAntRule(String turn) {

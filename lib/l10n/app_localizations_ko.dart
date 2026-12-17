@@ -1755,6 +1755,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogTitleAstroidFractal => '별모양선 프랙탈';
 
   @override
+  String get moduleBakerMap => '제빵사 사상(단위 정사각형)';
+
+  @override
+  String get mathBakerLimits =>
+      '늘여서 쌓습니다. 빨간색과 초록색은 최종 좌표를 나타냅니다. 정사각형 밖의 점은 표시하지 않습니다.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'Baker 사상 / 방랑 영역 사상';
 
   @override
@@ -6523,7 +6530,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,107개';
+  String get homeFractalCountBadge => '프랙탈 1,108개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6912,7 +6919,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,108개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';
@@ -6998,6 +7005,20 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       '아래에서 선택한 라벨과 메모를 바탕으로 Flutter Fractal Forge의 이 프랙탈을 조사하고 수정하거나 개선해 주세요. 재현 링크와 기록한 매개변수 및 화면을 사용해 문제를 재현하세요. 렌더러 상태는 선택한 백엔드를 나타내며 성능 측정 결과가 아닙니다. 원인을 파악하고 필요한 부분만 수정한 뒤 관련 테스트와 렌더링 검사로 검증하세요.';
+
+  @override
+  String get reportDialogPublish => 'GitHub에 게시';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt로 보고서를 보냅니다. 메모와 보기 설정을 포함한 GitHub 이슈가 공개됩니다.';
+
+  @override
+  String get reportPublishing => 'GitHub에 게시 중…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub 게시를 확인할 수 없습니다. 보고서는 기기에 저장되었습니다.';
 
   @override
   String get reportDialogSave => '보고서 저장';
@@ -7657,6 +7678,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, Re(s) < ½에서는 반사합니다. 색조는 arg ζ(s)를 나타내며 선택 사항인 띠는 log|ζ(s)|를 나타냅니다. 밝은 안내선은 Re(s) = ½을, 흐린 안내선은 Re(s) = 0과 1을 표시합니다.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '고리 위의 256개 지점, 최대 160세대. 각 지점은 이전 행의 양쪽 이웃 값을 사용합니다.';
 
   @override
   String mathAntRule(String turn) {

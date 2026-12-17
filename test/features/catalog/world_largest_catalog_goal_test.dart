@@ -17,6 +17,15 @@ void main() {
       final registry = ModuleRegistry();
       final catalog = CatalogRepository.fromRegistry(registry);
 
+      final threeply = catalog.byCatalogId('core.threeply');
+      expect(threeply.category, 'Maps, flows and attractors');
+      expect(threeply.module.shaderAsset,
+          'shaders/strange_attractors/threeply_gpu.frag');
+
+      final baker = catalog.byCatalogId('core.baker_map');
+      expect(baker.category, 'Maps, flows and attractors');
+      expect(baker.module.shaderAsset, 'shaders/strange_attractors/baker_map_gpu.frag');
+
       var nonDiagnostic = 0;
       var shaderBacked = 0;
       var canvasModules = 0;
@@ -36,6 +45,8 @@ void main() {
             'lib/features/renderer/widgets/renderer/poisson_voronoi_crossing_view.dart',
         'uniform_spanning_tree':
             'lib/features/renderer/widgets/renderer/uniform_spanning_tree_view.dart',
+        'coupled_logistic_map_lattice':
+            'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
         'double_dimer':
             'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
         'feedback_loop':

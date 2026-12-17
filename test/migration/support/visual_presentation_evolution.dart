@@ -54,6 +54,7 @@ const mandelbrotPerturbationTask = 'DEEP-ZOOM-001-MANDELBROT-ROUTE';
 const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
 const _referenceOrbitWorker = 'lib/core/services/rendering/deep_reference_orbit.dart';
+const latticeTask = 'COUPLED-LOGISTIC-LATTICE-762';
 const langtonAntTask = 'LANGTON-ANT-96';
 const langtonAntPlaybackTask = 'LANGTON-ANT-97';
 const ulamSpiralTask = 'ULAM-SPIRAL-111';
@@ -1427,6 +1428,35 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('APP-REPORTS', [
+    'lib/core/services/rendering/fractal_report_service.dart',
+    'lib/features/viewer/actions/viewer_effects_controller.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_ar.dart',
+    'lib/l10n/app_localizations_bn.dart',
+    'lib/l10n/app_localizations_de.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/app_localizations_fa.dart',
+    'lib/l10n/app_localizations_fil.dart',
+    'lib/l10n/app_localizations_fr.dart',
+    'lib/l10n/app_localizations_hi.dart',
+    'lib/l10n/app_localizations_id.dart',
+    'lib/l10n/app_localizations_it.dart',
+    'lib/l10n/app_localizations_ja.dart',
+    'lib/l10n/app_localizations_ko.dart',
+    'lib/l10n/app_localizations_pl.dart',
+    'lib/l10n/app_localizations_pt.dart',
+    'lib/l10n/app_localizations_ru.dart',
+    'lib/l10n/app_localizations_th.dart',
+    'lib/l10n/app_localizations_tr.dart',
+    'lib/l10n/app_localizations_uk.dart',
+    'lib/l10n/app_localizations_ur.dart',
+    'lib/l10n/app_localizations_vi.dart',
+    'lib/l10n/app_localizations_zh.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1611,6 +1641,11 @@ const _langtonAntPlaybackBase = 'b22c6f494e038a8f5d81c6e38902c8de1bf79350';
 // Authorize the complete module replacement independently of its stage seal.
 const _antPlaybackDeltaHash =
     'd5907c9207f2e12c076fcba7b6646d78643baa26cdae3d9456ab41cd6f886d4a';
+const _latticeBase = 'a0c5015bc1ebf0e23777bffda295f35ac7c743ba';
+const _removedLatticeShader =
+    'shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag';
+const _latticeDeltaHash =
+    '30f9cc6b3f8f617266e36ac03e1fad0c4731c32dd894651a7854bd35bfbc7464';
 const _langtonAntBase = 'df7183703bd6cb8e54744ae49fbbaff766bb4487';
 const _removedAntShader =
     'shaders/cellular_and_stochastic/langton_ant_gpu.frag';
@@ -1678,6 +1713,8 @@ const _treeView =
 const doubleDimerTask = 'DOUBLE-DIMER-677';
 const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
+const bakerMapTask = 'BAKER-MAP-764';
+const _bakerShader = 'shaders/strange_attractors/baker_map_gpu.frag';
 const threeplyTask = 'THREEPLY-763';
 const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
 const _catalogAdditionPolicies = {
@@ -1695,6 +1732,25 @@ const _catalogAdditionPolicies = {
       'lib/l10n/catalog_labels.dart',
       'pubspec.yaml',
       'test/migration/reference_render_test.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  bakerMapTask: {
+    'added_module_ids': ['baker_map'],
+    'added_paths': [
+      'lib/core/modules/fractals/baker_map_module.dart',
+      _bakerShader,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
       'test/migration/support/visual_presentation_evolution.dart',
     ],
   },
@@ -2263,6 +2319,30 @@ void validateVisualStage(Map stage,
             'test/migration/support/provenance_transition.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        latticeTask => const [
+            'lib/core/controllers/fractal_controller.dart',
+            'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+            'lib/core/modules/fractal_mathematics.dart',
+            'lib/core/modules/module_registry.dart',
+            'lib/features/catalog/data/catalog_repository.dart',
+            'lib/features/export/batch_export_dialog.dart',
+            'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+            'lib/features/renderer/cpu/cpu_fractal_renderer.dart',
+            'lib/features/renderer/cpu/formulas/academic_expansion_formula_helpers.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            'lib/features/renderer/cpu/pipeline/cpu_render_isolate.dart',
+            'lib/features/renderer/policy/render_plan.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            'lib/features/viewer/export/viewer_export_actions.dart',
+            'lib/features/viewer/fractal_viewer_screen.dart',
+            'lib/l10n/app_localizations.dart',
+            'lib/l10n/app_localizations_en.dart',
+            'lib/l10n/app_localizations_es.dart',
+            'lib/shared/widgets/fractal_math_summary.dart',
+            'pubspec.yaml',
+            ..._languageBindings,
+            ..._maintenanceHelpers,
+          ],
         langtonAntTask => const [
             'lib/core/controllers/fractal_controller.dart',
             'lib/core/controllers/params/fractal_param_randomizer.dart',
@@ -2326,6 +2406,10 @@ void validateVisualStage(Map stage,
   final reliefPaletteNames = stage['task'] == reliefPaletteNamesTask;
   final precisionChange = stage['task'] == mandelbrotDf2Task;
   final deepZoomPerturbation = stage['task'] == deepZoomPerturbationTask;
+  final lattice = stage['task'] == latticeTask;
+  if (lattice) {
+    visualRequire(stage['base_revision'] == _latticeBase, 'lattice base');
+  }
   final exactAnt = stage['task'] == langtonAntTask;
   final antPlayback = stage['task'] == langtonAntPlaybackTask;
   if (exactAnt) {
@@ -2388,7 +2472,20 @@ void validateVisualStage(Map stage,
           'binding hash format');
     }
     final removed = before.keys.toSet().difference(after.keys.toSet());
-    if (exactAnt) {
+    if (lattice) {
+      visualRequire(
+          _equal.equals(after.keys.toSet().difference(before.keys.toSet()), {
+            'lib/core/modules/fractals/coupled_logistic_lattice.dart',
+            'lib/core/modules/fractals/coupled_logistic_lattice_module.dart',
+            if (entry.key == 'reference' || entry.key == 'physical-events')
+              'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+          }) &&
+          _equal.equals(removed, {
+            if (baselineNames.contains(entry.key) || entry.key == 'reference')
+              _removedLatticeShader,
+          }),
+          'lattice binding key sets');
+    } else if (exactAnt) {
       final expectedAdded = {
         'lib/core/modules/fractals/langton_ant_module.dart',
         'lib/core/modules/fractals/langton_ant_frame.dart',
@@ -2456,7 +2553,7 @@ void validateVisualStage(Map stage,
       if (before[key] == after[key]) continue;
       changed = true;
       if (addedDependencies.contains(key) ||
-          (exactAnt && !before.containsKey(key))) {
+          ((exactAnt || lattice) && !before.containsKey(key))) {
         continue; // Additions have already been checked against exact sets.
       }
       if (catalogPolicy == null) {
@@ -2504,6 +2601,9 @@ void validateVisualStage(Map stage,
         addedPaths,
         changedPaths,
         maps['shader-contracts']['after'] as Map);
+  } else if (lattice) {
+    visualRequire(visualHash(deltas) == _latticeDeltaHash,
+        'unapproved coupled lattice semantic deltas');
   } else if (exactAnt) {
     visualRequire(visualHash(deltas) == _langtonAntDeltaHash,
         'unapproved exact ant semantic deltas');
@@ -2828,6 +2928,19 @@ void validateVisualSourceChain(
   }
 
   if (name == 'shader-contracts') {
+    const latticeRegistration = '    - $_removedLatticeShader\n';
+    for (final stage in ordered.where((s) => s['task'] == latticeTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before.replaceFirst(latticeRegistration, '');
+      visualRequire(
+          before != after &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'lattice removes only its retired shader registration');
+    }
     String? beforeAnt;
     for (final stage in ordered.where((s) => s['task'] == langtonAntTask)) {
       final record = stage['binding_maps'][name] as Map;
@@ -3014,6 +3127,23 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Ambient audio changes only the toolchain minimums and synth dependency');
     }
+    const bakerRegistration = '    - $_bakerShader\n';
+    const catRegistration = '    - shaders/strange_attractors/arnold_cat_gpu.frag\n';
+    for (final stage in ordered.where((s) => s['task'] == bakerMapTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before
+          .replaceFirst(catRegistration, '$catRegistration$bakerRegistration')
+          .replaceFirst('1,092 fractal entries', '1,093 fractal entries');
+      visualRequire(
+          !before.contains(bakerRegistration) &&
+              after.contains(bakerRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Baker adds only its shader registration and visible count');
+    }
     const threeplyRegistration = '    - $_threeplyShader\n';
     for (final stage in ordered.where((s) => s['task'] == threeplyTask)) {
       final record = stage['binding_maps'][name] as Map;
@@ -3021,9 +3151,11 @@ void validateVisualSourceChain(
       const anchor = '    - shaders/strange_attractors/hopalong_gpu.frag\n';
       final after = before
           .replaceFirst(anchor, '$anchor$threeplyRegistration')
-          .replaceFirst('1,092 fractal entries', '1,093 fractal entries');
+          .replaceFirst('1,093 fractal entries', '1,094 fractal entries');
       visualRequire(
-          sha256.convert(utf8.encode(before)).toString() ==
+          !before.contains(threeplyRegistration) &&
+              after.contains(threeplyRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
                   record['before']['pubspec.yaml'] &&
               sha256.convert(utf8.encode(after)).toString() ==
                   record['after']['pubspec.yaml'],
@@ -3042,8 +3174,14 @@ void validateVisualSourceChain(
         .replaceFirst(audioDependency, '')
         .replaceFirst(smokeInputsRegistration, '')
         .replaceFirst(noticesRegistration, '');
+    if (!pubspec.contains(latticeRegistration)) {
+      const next = '    - shaders/cellular_and_stochastic/sandpile_gpu.frag\n';
+      pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
+    }
     pubspec = pubspec
         .replaceFirst(threeplyRegistration, '')
+        .replaceFirst('1,094 fractal entries', '1,093 fractal entries')
+        .replaceFirst(bakerRegistration, '')
         .replaceFirst('1,093 fractal entries', '1,092 fractal entries')
         .replaceFirst('1,092 fractal entries', art5Count)
         .replaceFirst(art5Count, chaosCount)
@@ -3604,7 +3742,8 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
       }
       visualRequire(
           // orderedVisualStages already verified these exact bundles.
-          stage['task'] == langtonAntTask ||
+          stage['task'] == latticeTask ||
+              stage['task'] == langtonAntTask ||
               stage['task'] == langtonAntPlaybackTask ||
               stage['task'] == offsetDefaultViewsTask ||
               stage['task'] == focalZoomClampTask ||
@@ -3632,7 +3771,8 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
           after is Map || after is List ? jsonDecode(jsonEncode(after)) : after;
       if (parent is List) {
         final index = int.parse(path.last);
-        if (stage['task'] == langtonAntTask && name == 'shader-contracts') {
+        if ((stage['task'] == langtonAntTask || stage['task'] == latticeTask) &&
+            name == 'shader-contracts') {
           parent.removeAt(index); // Verified retired shader record above.
         } else {
           parent[index] = replacement;

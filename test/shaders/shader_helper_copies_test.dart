@@ -28,7 +28,7 @@ const _helpers = <String,
       // Inlines both branches and keeps the cutoff in a local named c.
       (
         'inline-branches',
-        10,
+        9,
         'a73a4a32e07778cc0ee2de37d8707a98f6f3f2de502e6f53fa044335ea4f4a00',
       ),
       // Inlines only the low branch and keeps the cutoff in cut.
@@ -47,7 +47,7 @@ const _helpers = <String,
   ),
   'iqPalette': (
     canonicalFile: _color,
-    canonicalCount: 187,
+    canonicalCount: 186,
     variants: [
       // Uses more digits of tau in the cosine phase.
       (
@@ -60,7 +60,7 @@ const _helpers = <String,
   'cmul': (canonicalFile: _complex, canonicalCount: 212, variants: []),
   'getPaletteColor': (
     canonicalFile: _color,
-    canonicalCount: 141,
+    canonicalCount: 140,
     variants: [
       // Keeps the alternate procedural coefficients and scheme 1 phases.
       (

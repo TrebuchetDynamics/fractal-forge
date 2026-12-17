@@ -644,6 +644,8 @@
   "catalogTitleArnouxRauzyFractal": "Фрактал Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Верстат астральних знаків",
   "catalogTitleAstroidFractal": "Фрактал астроїди",
+  "moduleBakerMap": "Відображення пекаря (одиничний квадрат)",
+  "mathBakerLimits": "Розтягування й укладання шарами. Червоний і зелений показують кінцеві координати. Точки поза квадратом не відображаються.",
   "catalogTitleBakerWanderingDomainMap": "Відображення пекаря / блукаючої області",
   "catalogTitleBarnsleyFern": "Папороть Barnsley",
   "catalogTitleBasilicaJulia": "Julia: базиліка",
@@ -2902,7 +2904,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 фракталів",
+  "homeFractalCountBadge": "1108 фракталів",
   "catalogAllFractals": "Усі фрактали",
   "catalogCategoriesScrollForward": "Інші категорії",
   "catalogCategoriesScrollBack": "Попередні категорії",
@@ -3118,7 +3120,7 @@
   "exportResolutionCustom": "Власна",
   "settingsColorTheme": "Колірна тема",
   "settingsColorThemeSubtitle": "Виберіть контрастність і стиль поверхонь.",
-  "settingsAboutBlurb": "Досліджуйте 1107 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
+  "settingsAboutBlurb": "Досліджуйте 1108 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
   "settingsSourceCode": "Вихідний код",
   "settingsSourceCodeSubtitle": "Переглянути Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не вдалося відкрити вихідний код.",
@@ -3166,6 +3168,10 @@
   "reportDialogPreview": "Перегляд звіту",
   "reportDialogCopiedText": "Звіт скопійовано",
   "reportDialogAiInstructions": "Дослідіть і виправте або поліпште цей фрактал у Flutter Fractal Forge за вибраними мітками й примітками нижче. Для відтворення скористайтеся посиланням і зафіксованими параметрами та виглядом. Стан рендерера вказує на вибраний механізм побудови, а не на виміряну продуктивність. Знайдіть причину, внесіть цільову зміну й перевірте її відповідними тестами та перевірками зображення.",
+  "reportDialogPublish": "Опублікувати на GitHub",
+  "reportDialogPublishHint": "Pi Bolt отримає ваш звіт. Запис на GitHub буде загальнодоступним разом із нотатками й налаштуваннями вигляду.",
+  "reportPublishing": "Публікація на GitHub…",
+  "reportPublicationUnconfirmed": "Публікацію на GitHub не підтверджено. Звіт збережено локально.",
   "reportDialogSave": "Зберегти звіт",
   "reportDialogCopyJsonTitle": "Копіювати JSON звіту",
   "reportDialogCopiedJson": "JSON звіту скопійовано",
@@ -3522,6 +3528,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 вузлів на кільці, до 160 поколінь. Кожен вузол використовує обох сусідів із попереднього рядка.",
   "mathAntRule": "Повернути за правилом {turn}, задати колір (k + 1) mod довжина правила, потім перейти на одну клітину",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

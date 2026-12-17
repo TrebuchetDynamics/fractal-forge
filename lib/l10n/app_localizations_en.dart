@@ -1759,6 +1759,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroid Fractal';
 
   @override
+  String get moduleBakerMap => 'Baker’s Map (Unit Square)';
+
+  @override
+  String get mathBakerLimits =>
+      'Stretch and stack. Red and green show the final coordinates. Points outside the square are clipped.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / Wandering-Domain Map';
 
@@ -6682,7 +6689,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fractals';
+  String get homeFractalCountBadge => '1108 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7093,7 +7100,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';
@@ -7180,6 +7187,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Please investigate and fix or improve this fractal in Flutter Fractal Forge based on the selected labels and notes below. Use the reproduction link and captured parameters/view to reproduce it. Renderer status describes the selected backend, not a measured performance result. Identify the cause, make a focused change, and verify it with relevant tests and rendering checks.';
+
+  @override
+  String get reportDialogPublish => 'Publish on GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt receives your report. The GitHub issue will be public, including your notes and view settings.';
+
+  @override
+  String get reportPublishing => 'Publishing on GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub publication unconfirmed. Your report is saved locally.';
 
   @override
   String get reportDialogSave => 'Save report';
@@ -7861,6 +7882,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.';
 
   @override
   String mathAntRule(String turn) {

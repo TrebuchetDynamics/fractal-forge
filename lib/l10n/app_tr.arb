@@ -662,6 +662,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy fraktalı",
   "catalogTitleAstralSigilLoom": "Yıldız mührü tezgâhı",
   "catalogTitleAstroidFractal": "Astroit fraktalı",
+  "moduleBakerMap": "Fırıncı dönüşümü (birim kare)",
+  "mathBakerLimits": "Germe ve üst üste koyma. Kırmızı ve yeşil son koordinatları gösterir. Karenin dışındaki noktalar gösterilmez.",
   "catalogTitleBakerWanderingDomainMap": "Fırıncı / Gezinen bölge dönüşümü",
   "catalogTitleBarnsleyFern": "Barnsley eğrelti otu",
   "catalogTitleBasilicaJulia": "Bazilika Julia",
@@ -2925,7 +2927,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 fraktal",
+  "homeFractalCountBadge": "1108 fraktal",
   "catalogAllFractals": "Tüm fraktallar",
   "catalogCategoriesScrollForward": "Diğer kategoriler",
   "catalogCategoriesScrollBack": "Önceki kategoriler",
@@ -3141,7 +3143,7 @@
   "exportResolutionCustom": "Özel",
   "settingsColorTheme": "Renk teması",
   "settingsColorThemeSubtitle": "Kontrast ve yüzey stilini seçin.",
-  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1107 fraktalı GPU hızlandırmasıyla keşfedin.",
+  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1108 fraktalı GPU hızlandırmasıyla keşfedin.",
   "settingsSourceCode": "Kaynak kodu",
   "settingsSourceCodeSubtitle": "Fractal Forge projesini GitHub’da görüntüle ↗",
   "settingsSourceCodeOpenFailed": "Kaynak kodu açılamadı.",
@@ -3189,6 +3191,10 @@
   "reportDialogPreview": "Rapor önizlemesi",
   "reportDialogCopiedText": "Rapor kopyalandı",
   "reportDialogAiInstructions": "Lütfen aşağıda seçilen etiketlere ve notlara göre Flutter Fractal Forge içindeki bu fraktalı inceleyip düzeltin veya iyileştirin. Sorunu yeniden oluşturmak için bağlantıyı, kaydedilen parametreleri ve görünümü kullanın. Çizici durumu, ölçülmüş bir performans sonucunu değil, seçilen çizim motorunu belirtir. Nedeni saptayın, doğrudan soruna yönelik bir değişiklik yapın ve ilgili testler ve çizim kontrolleriyle doğrulayın.",
+  "reportDialogPublish": "GitHub’da yayımla",
+  "reportDialogPublishHint": "Raporunuz Pi Bolt’a gönderilir. Notlarınız ve görünüm ayarlarınız dahil olmak üzere GitHub kaydı herkese açık olacaktır.",
+  "reportPublishing": "GitHub’da yayımlanıyor…",
+  "reportPublicationUnconfirmed": "GitHub’da yayımlandığı doğrulanamadı. Rapor cihazınıza kaydedildi.",
   "reportDialogSave": "Raporu kaydet",
   "reportDialogCopyJsonTitle": "Raporu JSON olarak kopyala",
   "reportDialogCopiedJson": "JSON raporu kopyalandı",
@@ -3548,6 +3554,7 @@
       }
     }
   },
+  "mathLatticeLimits": "Halkada 256 nokta, en fazla 160 nesil. Her nokta önceki satırdaki iki komşusunu kullanır.",
   "mathAntRule": "{turn} kuralına göre dön, rengi (k + 1) mod kural uzunluğu olarak ayarla, sonra bir hücre ilerle",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

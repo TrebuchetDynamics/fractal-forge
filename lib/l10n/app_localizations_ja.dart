@@ -1755,6 +1755,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'アステロイド曲線のフラクタル';
 
   @override
+  String get moduleBakerMap => 'パン屋の写像（単位正方形）';
+
+  @override
+  String get mathBakerLimits => '引き伸ばして重ねます。赤と緑は最終座標を表します。正方形の外の点は表示しません。';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'Baker 写像／遊走領域をもつ写像';
 
   @override
@@ -6515,7 +6521,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 種類のフラクタル';
+  String get homeFractalCountBadge => '1108 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6900,7 +6906,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1107 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1108 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';
@@ -6985,6 +6991,20 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       '以下で選択したラベルとメモをもとに、Flutter Fractal Forge のこのフラクタルを調査し、修正または改善してください。再現用リンクと記録されたパラメータや表示を使って現象を再現してください。描画状態が示すのは選択した描画方式であり、性能の実測結果ではありません。原因を特定し、必要な箇所だけを変更して、関連テストと描画確認で検証してください。';
+
+  @override
+  String get reportDialogPublish => 'GitHub に公開';
+
+  @override
+  String get reportDialogPublishHint =>
+      'レポートは Pi Bolt に送信されます。メモと表示設定を含む Issue が GitHub で一般公開されます。';
+
+  @override
+  String get reportPublishing => 'GitHub に公開中…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub への公開を確認できませんでした。レポートは端末に保存されています。';
 
   @override
   String get reportDialogSave => 'レポートを保存';
@@ -7640,6 +7660,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation。Re(s) < ½ では反射公式を使います。色相は arg ζ(s)、任意で表示できる帯は log|ζ(s)| を示します。明るい補助線は Re(s) = ½、暗い補助線は Re(s) = 0 と 1 を示します。';
   }
+
+  @override
+  String get mathLatticeLimits => '環状に並ぶ256点、最大160世代。各点は前の行の両隣の値を使います。';
 
   @override
   String mathAntRule(String turn) {

@@ -1757,6 +1757,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'كسيرية المنحنى النجمي';
 
   @override
+  String get moduleBakerMap => 'تحويل الخبّاز (مربع الوحدة)';
+
+  @override
+  String get mathBakerLimits =>
+      'تمديد وتكديس. يُظهر الأحمر والأخضر الإحداثيات النهائية. تُستبعد النقاط خارج المربع.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'تطبيق Baker / المجال المتجوّل';
 
@@ -6728,7 +6735,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 كسيريات';
+  String get homeFractalCountBadge => '1108 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7152,7 +7159,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1107 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1108 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';
@@ -7239,6 +7246,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'يُرجى فحص هذه الكسيرية في Flutter Fractal Forge وإصلاحها أو تحسينها وفق الوسوم المحدّدة والملاحظات أدناه. استخدم الرابط والمعاملات والمشهد المسجّل لإعادة إنتاج المشكلة. تصف حالة العارض المحرّك المختار ولا تمثّل نتيجة قياس للأداء. حدّد السبب وأجرِ تعديلًا محدّدًا وتحقّق منه بالاختبارات المناسبة وفحص الرسم.';
+
+  @override
+  String get reportDialogPublish => 'النشر على GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'يتلقى Pi Bolt بلاغك. سيكون البلاغ على GitHub علنيًا بما في ذلك ملاحظاتك وإعدادات العرض.';
+
+  @override
+  String get reportPublishing => 'جارٍ النشر على GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'تعذّر تأكيد النشر على GitHub. تم حفظ البلاغ محليًا.';
 
   @override
   String get reportDialogSave => 'حفظ التقرير';
@@ -7924,6 +7945,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '⁦$equation⁩، مع الانعكاس عند ⁦Re(s) < ½⁩. تبيّن درجة اللون ⁦arg ζ(s)⁩، وتبيّن النطاقات الاختيارية ⁦log|ζ(s)|⁩. يحدّد الخط الساطع ⁦Re(s) = ½⁩، ويحدّد الخطّان الخافتان ⁦Re(s) = 0⁩ و⁦Re(s) = 1⁩.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 موقعًا على حلقة، حتى 160 جيلًا. يستخدم كل موقع جارَيه من الصف السابق.';
 
   @override
   String mathAntRule(String turn) {

@@ -1755,6 +1755,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogTitleAstroidFractal => '星形線碎形';
 
   @override
+  String get moduleBakerMap => '麵包師映射（單位正方形）';
+
+  @override
+  String get mathBakerLimits => '拉伸後堆疊。紅色和綠色表示最終座標。正方形外的點不顯示。';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'Baker／遊蕩域映射';
 
   @override
@@ -6485,7 +6491,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 個碎形';
+  String get homeFractalCountBadge => '1108 個碎形';
 
   @override
   String get catalogAllFractals => '所有碎形';
@@ -6868,7 +6874,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsColorThemeSubtitle => '選擇對比度與介面風格。';
 
   @override
-  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1107 個碎形。';
+  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1108 個碎形。';
 
   @override
   String get settingsSourceCode => '原始碼';
@@ -6952,6 +6958,19 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       '請依據下方所選的標籤和備註，調查並修正或改善 Flutter Fractal Forge 中的這個碎形。請使用重現連結及擷取的參數與視圖來重現問題。算繪器狀態表示所選的後端，並非實測效能。請找出原因，針對問題修改，再以相關測試及算繪檢查驗證結果。';
+
+  @override
+  String get reportDialogPublish => '发布到 GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      '报告将发送给 Pi Bolt。GitHub 上的问题将公开显示，包括你的备注和视图设置。';
+
+  @override
+  String get reportPublishing => '正在发布到 GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed => '无法确认是否已发布到 GitHub。报告已保存在本地。';
 
   @override
   String get reportDialogSave => '儲存報告';
@@ -7603,6 +7622,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation，在 Re(s) < ½ 時使用反射公式。色相表示 arg ζ(s)；可選的色帶表示 log|ζ(s)|。亮輔助線標示 Re(s) = ½，暗輔助線標示 Re(s) = 0 和 1。';
   }
+
+  @override
+  String get mathLatticeLimits => '環上有 256 個位置，最多 160 代。每個位置都使用上一列左右兩側的鄰居值。';
 
   @override
   String mathAntRule(String turn) {

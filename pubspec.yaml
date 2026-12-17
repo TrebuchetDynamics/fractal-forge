@@ -1,5 +1,5 @@
 name: flutter_fractals
-description: GPU-accelerated exploration of 1,093 fractal entries with deep zoom and real-time rendering.
+description: GPU-accelerated exploration of 1,094 fractal entries with deep zoom and real-time rendering.
 publish_to: none
 version: 1.1.0+38
 environment:
@@ -251,6 +251,7 @@ flutter:
     - shaders/strange_attractors/svensson_gpu.frag
     - shaders/strange_attractors/gumowski_mira_gpu.frag
     - shaders/strange_attractors/arnold_cat_gpu.frag
+    - shaders/strange_attractors/baker_map_gpu.frag
     - shaders/strange_attractors/standard_map_gpu.frag
     - shaders/strange_attractors/zaslavsky_gpu.frag
     - shaders/strange_attractors/kicked_rotator_gpu.frag
@@ -311,7 +312,6 @@ flutter:
     - shaders/cellular_and_stochastic/mimura_murray_predator_prey_gpu.frag
     - shaders/cellular_and_stochastic/stable_square_turing_model_gpu.frag
     - shaders/cellular_and_stochastic/flow_lenia_gpu.frag
-    - shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag
     - shaders/cellular_and_stochastic/sandpile_gpu.frag
     - shaders/cellular_and_stochastic/dla_gpu.frag
     - shaders/cellular_and_stochastic/forest_fire_gpu.frag

@@ -215,6 +215,11 @@
     "capability": "static"
   },
   {
+    "id": "baker_map",
+    "shaderAsset": "shaders/strange_attractors/baker_map_gpu.frag",
+    "capability": "static"
+  },
+  {
     "id": "baker_wandering_domain",
     "shaderAsset": "shaders/escape_time_family/transcendental_maps/baker_wandering_domain_gpu.frag",
     "capability": "static"
@@ -711,7 +716,7 @@
   },
   {
     "id": "coupled_logistic_map_lattice",
-    "shaderAsset": "shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag",
+    "shaderAsset": "",
     "capability": "static"
   },
   {

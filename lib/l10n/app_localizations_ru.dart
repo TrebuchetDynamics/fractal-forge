@@ -1764,6 +1764,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал-астроида';
 
   @override
+  String get moduleBakerMap => 'Отображение пекаря (единичный квадрат)';
+
+  @override
+  String get mathBakerLimits =>
+      'Растяжение и укладка слоями. Красный и зелёный показывают конечные координаты. Точки за пределами квадрата не отображаются.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Отображение Baker / блуждающая область';
 
@@ -6818,7 +6825,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 фракталов';
+  String get homeFractalCountBadge => '1108 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7239,7 +7246,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1107 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1108 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';
@@ -7327,6 +7334,20 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Исследуйте и исправьте или улучшите этот фрактал в Flutter Fractal Forge с учётом выбранных меток и примечаний ниже. Воспроизведите проблему по ссылке, используя сохранённые параметры и вид. Статус рендерера указывает на выбранный способ отрисовки, а не на измеренную производительность. Найдите причину, внесите точечное изменение и проверьте его подходящими тестами и проверками отрисовки.';
+
+  @override
+  String get reportDialogPublish => 'Опубликовать на GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Отчёт будет отправлен в Pi Bolt. Задача на GitHub будет общедоступной, включая заметки и настройки вида.';
+
+  @override
+  String get reportPublishing => 'Публикация на GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Публикация на GitHub не подтверждена. Отчёт сохранён локально.';
 
   @override
   String get reportDialogSave => 'Сохранить отчёт';
@@ -8019,6 +8040,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, с отражением при Re(s) < ½. Цветовой тон показывает arg ζ(s), дополнительные полосы — log|ζ(s)|. Яркая линия отмечает Re(s) = ½, тусклые — Re(s) = 0 и 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 узлов на кольце, до 160 поколений. Каждый узел использует обоих соседей из предыдущей строки.';
 
   @override
   String mathAntRule(String turn) {

@@ -1768,6 +1768,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractale en astroïde';
 
   @override
+  String get moduleBakerMap => 'Transformation du boulanger (carré unité)';
+
+  @override
+  String get mathBakerLimits =>
+      'Étirement et empilement. Le rouge et le vert indiquent les coordonnées finales. Les points hors du carré sont masqués.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Application de Baker / à domaine errant';
 
@@ -6818,7 +6825,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 107 fractales';
+  String get homeFractalCountBadge => '1 108 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7235,7 +7242,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 107 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 108 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -7324,6 +7331,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Analysez cette fractale dans Flutter Fractal Forge et corrigez-la ou améliorez-la en vous appuyant sur les étiquettes sélectionnées et les notes ci-dessous. Reproduisez le problème à l’aide du lien de reproduction, des paramètres et de la vue enregistrés. L’état du moteur de rendu indique le mode choisi, pas une mesure de performance. Identifiez la cause, apportez une modification ciblée et vérifiez-la à l’aide de tests et de contrôles de rendu adaptés.';
+
+  @override
+  String get reportDialogPublish => 'Publier sur GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt reçoit votre rapport. Le ticket GitHub sera public, y compris vos notes et les paramètres de la vue.';
+
+  @override
+  String get reportPublishing => 'Publication sur GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Publication sur GitHub non confirmée. Le rapport est enregistré localement.';
 
   @override
   String get reportDialogSave => 'Enregistrer le rapport';
@@ -8020,6 +8041,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, avec réflexion pour Re(s) < ½. La teinte représente arg ζ(s) ; les bandes facultatives indiquent log|ζ(s)|. Le repère lumineux marque Re(s) = ½ et les repères plus sombres marquent Re(s) = 0 et 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 sites sur un anneau, jusqu’à 160 générations. Chaque site utilise ses deux voisins de la ligne précédente.';
 
   @override
   String mathAntRule(String turn) {

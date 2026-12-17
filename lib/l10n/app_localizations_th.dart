@@ -1759,6 +1759,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'แฟร็กทัลรูปดาวสี่แฉก';
 
   @override
+  String get moduleBakerMap => 'แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)';
+
+  @override
+  String get mathBakerLimits =>
+      'ยืดแล้ววางซ้อนกัน สีแดงและสีเขียวแสดงพิกัดสุดท้าย ไม่แสดงจุดนอกสี่เหลี่ยมจัตุรัส';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'การส่ง Baker / โดเมนพเนจร';
 
   @override
@@ -6668,7 +6675,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1107 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1108 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7071,7 +7078,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1107 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1108 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -7158,6 +7165,20 @@ class AppLocalizationsTh extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'โปรดตรวจสอบและแก้ไขหรือปรับปรุงแฟร็กทัลนี้ใน Flutter Fractal Forge ตามป้ายกำกับและบันทึกด้านล่าง ใช้ลิงก์ พารามิเตอร์ และมุมมองที่บันทึกไว้เพื่อทำให้เกิดปัญหาซ้ำ สถานะตัวแสดงผลระบุระบบที่เลือกใช้ ไม่ใช่ผลวัดประสิทธิภาพ หาสาเหตุ แก้ให้ตรงจุด แล้วยืนยันผลด้วยการทดสอบที่เกี่ยวข้องและตรวจภาพที่แสดง';
+
+  @override
+  String get reportDialogPublish => 'เผยแพร่บน GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt จะได้รับรายงานของคุณ ปัญหาบน GitHub จะเปิดเผยต่อสาธารณะ รวมถึงบันทึกและการตั้งค่ามุมมองของคุณ';
+
+  @override
+  String get reportPublishing => 'กำลังเผยแพร่บน GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'ยืนยันการเผยแพร่บน GitHub ไม่ได้ บันทึกรายงานไว้ในเครื่องแล้ว';
 
   @override
   String get reportDialogSave => 'บันทึกรายงาน';
@@ -7840,6 +7861,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation สะท้อนเมื่อ Re(s) < ½ เฉดสีแสดง arg ζ(s) แถบที่เลือกเปิดได้แสดง log|ζ(s)| เส้นสว่างระบุ Re(s) = ½ เส้นจางระบุ Re(s) = 0 และ 1';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 จุดบนวงแหวน สูงสุด 160 รุ่น แต่ละจุดใช้ค่าของจุดข้างเคียงทั้งสองจากแถวก่อนหน้า';
 
   @override
   String mathAntRule(String turn) {

@@ -1761,6 +1761,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'অ্যাস্ট্রয়েড ফ্র্যাক্টাল';
 
   @override
+  String get moduleBakerMap => 'বেকারের ম্যাপ (একক বর্গ)';
+
+  @override
+  String get mathBakerLimits =>
+      'প্রসারিত করে স্তরে স্তরে সাজানো হয়। লাল ও সবুজ চূড়ান্ত স্থানাঙ্ক দেখায়। বর্গের বাইরের বিন্দু বাদ দেওয়া হয়।';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / বিচরণশীল ডোমেন ম্যাপ';
 
@@ -6715,7 +6722,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৭টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১০৮টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7125,7 +7132,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১০৮টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
@@ -7212,6 +7219,20 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'নিচে বাছাই করা লেবেল ও মন্তব্যের ভিত্তিতে Flutter Fractal Forge-এর এই ফ্র্যাক্টালটি পরীক্ষা করে সংশোধন বা উন্নত করুন। একই অবস্থা আবার তৈরি করতে দেওয়া লিংক এবং সংরক্ষিত পরামিতি ও দৃশ্য ব্যবহার করুন। রেন্ডারারের অবস্থা থেকে শুধু নির্বাচিত ব্যবস্থা জানা যায়, কর্মদক্ষতার পরিমাপ নয়। কারণ নির্ণয় করে শুধু প্রয়োজনীয় পরিবর্তন করুন। প্রাসঙ্গিক পরীক্ষা চালিয়ে ও আঁকা ছবি যাচাই করে ফল নিশ্চিত করুন।';
+
+  @override
+  String get reportDialogPublish => 'GitHub-এ প্রকাশ করুন';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt আপনার প্রতিবেদন পাবে। নোট ও দৃশ্যের সেটিংসসহ GitHub ইস্যুটি সবার জন্য উন্মুক্ত থাকবে।';
+
+  @override
+  String get reportPublishing => 'GitHub-এ প্রকাশ করা হচ্ছে…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub-এ প্রকাশ নিশ্চিত করা যায়নি। প্রতিবেদনটি স্থানীয়ভাবে সংরক্ষিত হয়েছে।';
 
   @override
   String get reportDialogSave => 'প্রতিবেদন রাখুন';
@@ -7894,6 +7915,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, Re(s) < ½ হলে প্রতিফলিত। বর্ণ দেখায় arg ζ(s); ঐচ্ছিক পটি দেখায় log|ζ(s)|। উজ্জ্বল নির্দেশক রেখা Re(s) = ½ এবং ম্লান রেখাগুলো Re(s) = 0 ও 1 চিহ্নিত করে।';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      'একটি বলয়ে 256টি স্থান, সর্বোচ্চ 160টি প্রজন্ম। প্রতিটি স্থান আগের সারির দুই পাশের প্রতিবেশী ব্যবহার করে।';
 
   @override
   String mathAntRule(String turn) {

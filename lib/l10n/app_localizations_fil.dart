@@ -1770,6 +1770,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal na astroid';
 
   @override
+  String get moduleBakerMap => 'Mapa ng panadero (yunit na parisukat)';
+
+  @override
+  String get mathBakerLimits =>
+      'Unatin at ipatong. Ipinapakita ng pula at berde ang mga huling coordinate. Hindi kasama ang mga punto sa labas ng parisukat.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Mapa ng domain ni Baker / palipat-lipat na domain';
 
@@ -6832,7 +6839,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 na fractal';
+  String get homeFractalCountBadge => '1108 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7246,7 +7253,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1107 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1108 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
@@ -7336,6 +7343,20 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Pakisuri at ayusin o pagandahin ang fractal na ito sa Flutter Fractal Forge batay sa mga napiling label at tala sa ibaba. Gamitin ang link at ang mga naitalang parametro at tanaw para maulit ang problema. Ang katayuan ng renderer ay nagsasabi kung aling sistema ang pinili, hindi kung gaano ito kabilis sa aktuwal na sukat. Tukuyin ang sanhi, baguhin lang ang kailangan at tiyaking gumagana ito sa pamamagitan ng mga angkop na pagsubok at pagsusuri sa nabuong larawan.';
+
+  @override
+  String get reportDialogPublish => 'I-post sa GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Matatanggap ng Pi Bolt ang ulat mo. Makikita ng lahat ang isyu sa GitHub, kasama ang mga tala at setting ng view mo.';
+
+  @override
+  String get reportPublishing => 'Nagpo-post sa GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Hindi makumpirma ang pag-post sa GitHub. Naka-save ang ulat sa device.';
 
   @override
   String get reportDialogSave => 'I-save ang ulat';
@@ -8041,6 +8062,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, sinalamin para sa Re(s) < ½. Ipinapakita ng tono ng kulay ang arg ζ(s) at ng mga opsiyonal na banda ang log|ζ(s)|. Ang maliwanag na gabay ang tanda ng Re(s) = ½ at ang mga malalamlam na gabay ang tanda ng Re(s) = 0 at 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 na lugar sa isang singsing, hanggang 160 henerasyon. Ginagamit ng bawat lugar ang dalawang katabi nito sa nakaraang hanay.';
 
   @override
   String mathAntRule(String turn) {

@@ -1760,6 +1760,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал астроїди';
 
   @override
+  String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
+
+  @override
+  String get mathBakerLimits =>
+      'Розтягування й укладання шарами. Червоний і зелений показують кінцеві координати. Точки поза квадратом не відображаються.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Відображення пекаря / блукаючої області';
 
@@ -6800,7 +6807,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 фракталів';
+  String get homeFractalCountBadge => '1108 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7221,7 +7228,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1107 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1108 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';
@@ -7310,6 +7317,20 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Дослідіть і виправте або поліпште цей фрактал у Flutter Fractal Forge за вибраними мітками й примітками нижче. Для відтворення скористайтеся посиланням і зафіксованими параметрами та виглядом. Стан рендерера вказує на вибраний механізм побудови, а не на виміряну продуктивність. Знайдіть причину, внесіть цільову зміну й перевірте її відповідними тестами та перевірками зображення.';
+
+  @override
+  String get reportDialogPublish => 'Опублікувати на GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt отримає ваш звіт. Запис на GitHub буде загальнодоступним разом із нотатками й налаштуваннями вигляду.';
+
+  @override
+  String get reportPublishing => 'Публікація на GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Публікацію на GitHub не підтверджено. Звіт збережено локально.';
 
   @override
   String get reportDialogSave => 'Зберегти звіт';
@@ -8001,6 +8022,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, із відбиттям для Re(s) < ½. Відтінок показує arg ζ(s), додаткові смуги — log|ζ(s)|. Яскрава напрямна позначає Re(s) = ½, тьмяні — Re(s) = 0 та 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 вузлів на кільці, до 160 поколінь. Кожен вузол використовує обох сусідів із попереднього рядка.';
 
   @override
   String mathAntRule(String turn) {
