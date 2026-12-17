@@ -69,6 +69,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogOptionLazySusan => 'घूमती थाली';
 
   @override
+  String get catalogParamRateSequence => 'दरों का क्रम';
+
+  @override
+  String get catalogParamRateC => 'दर C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'यह ल्यापुनोव अनुक्रम CPU पर उपलब्ध नहीं है। GPU पर जाएँ।';
+
+  @override
   String get lazySusanGpuOnly =>
       'घूमती थाली के लिए GPU ज़रूरी है। GPU पर स्विच करें या कोई दूसरा रूपांतरण चुनें।';
 
@@ -1767,11 +1777,37 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'तारक वक्र फ्रैक्टल';
 
   @override
+  String get moduleDla3d => 'त्रिविमीय विसरण-सीमित समूहन';
+
+  @override
+  String get dlaSites => 'स्थान';
+
+  @override
+  String get dlaBudget => 'चाल सीमा';
+
+  @override
+  String get dlaTruncated => 'चाल सीमा पूरी हुई';
+
+  @override
+  String get mathDla3d =>
+      'सीमित जाल में यादृच्छिक रूप से चलते कण पड़ोसी फलक पर चिपकते हैं।';
+
+  @override
   String get moduleCubicQuaternionJulia => 'घन क्वाटरनियन जूलिया';
 
   @override
   String get mathCubicQuaternionLimits =>
       'रिज़ॉल्यूशन सीमित है। किरण के एक चरण से पतले विवरण छूट सकते हैं।';
+
+  @override
+  String get moduleMengerSection => '4D मेंगर स्पंज का खंड';
+
+  @override
+  String get paramMengerSlice => 'खंड k';
+
+  @override
+  String get mathMengerSection =>
+      'हर स्तर पर आधार तीन का अधिकतम एक अंक 1 हो सकता है। हर खंड में कोने बचे रहते हैं। खाली दिखने पर दृश्य रीसेट करें।';
 
   @override
   String get moduleBakerMap => 'बेकर मैप (इकाई वर्ग)';
@@ -6717,7 +6753,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 फ्रैक्टल';
+  String get homeFractalCountBadge => '1113 फ्रैक्टल';
 
   @override
   String get catalogAllFractals => 'सभी फ्रैक्टल';
@@ -7127,7 +7163,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU की मदद से ऐप में उपलब्ध 1111 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
+      'GPU की मदद से ऐप में उपलब्ध 1113 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
 
   @override
   String get settingsSourceCode => 'स्रोत कोड';

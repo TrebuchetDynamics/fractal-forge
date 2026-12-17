@@ -1414,7 +1414,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     final preset = module.defaultPreset;
     controller.applyPreset(module.dimension == FractalDimension.threeD
         ? preset.copyWith(
-            view: preset.view.fitRayMarchedPortrait(MediaQuery.sizeOf(context)))
+            view: controller.viewForReset(viewport: MediaQuery.sizeOf(context)))
         : preset);
     final bounds = FractalController.wholeShapeBoundsFor(module.id);
     if (bounds != null) {
