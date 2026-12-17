@@ -1731,6 +1731,8 @@ const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_
 const trajectoryCameraTask = 'ROTATABLE-TRAJECTORIES-771';
 const _trajectoryCanvas =
     'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
+const dla3dTask = 'DLA-3D-768';
+const _dlaView = 'lib/features/renderer/widgets/renderer/dla_3d_view.dart';
 const _catalogAdditionPolicies = {
   trajectoryCameraTask: {
     'added_module_ids': ['lorenz_3d', 'rossler_3d'],
@@ -1851,6 +1853,32 @@ const _catalogAdditionPolicies = {
       'lib/l10n/app_localizations_es.dart',
       ..._languageBindings,
       'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  dla3dTask: {
+    'added_module_ids': ['dla_3d'],
+    'added_paths': [
+      'lib/core/modules/fractals/dla_3d_module.dart',
+      'lib/core/modules/fractals/dla_3d_model.dart',
+      _dlaView,
+    ],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
       'pubspec.yaml',
       'test/migration/support/visual_presentation_evolution.dart',
     ],
@@ -2733,6 +2761,7 @@ void validateVisualStage(Map stage,
       doubleDimerTask => _dimerView,
       trajectoryCameraTask => _trajectoryCanvas,
       henonRecurrenceTask => _henonView,
+      dla3dTask => _dlaView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
     };
@@ -2973,6 +3002,7 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_vorView)) ||
             (module['id'] == 'uniform_spanning_tree' &&
                 addedPaths.contains(_treeView)) ||
+            (module['id'] == 'dla_3d' && addedPaths.contains(_dlaView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
             (const {'lorenz_3d', 'rossler_3d'}.contains(module['id']) &&
@@ -3351,7 +3381,7 @@ void validateVisualSourceChain(
       const anchor = '    - shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag\n';
       final after = before
           .replaceFirst(anchor, '$anchor$mengerSectionRegistration')
-          .replaceFirst('1,097 fractal entries', '1,098 fractal entries');
+          .replaceFirst('1,098 fractal entries', '1,099 fractal entries');
       visualRequire(
           !before.contains(mengerSectionRegistration) &&
               after.contains(mengerSectionRegistration) &&
@@ -3390,6 +3420,18 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Rotatable trajectories change only the visible count');
     }
+    for (final stage in ordered.where((s) => s['task'] == dla3dTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before.replaceFirst('1,097 fractal entries', '1,098 fractal entries');
+      visualRequire(
+          before != after &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          '3D DLA changes only the visible catalog count');
+    }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
     // Undo the exact later registrations and dependency edits for that witness.
@@ -3409,6 +3451,7 @@ void validateVisualSourceChain(
     }
     pubspec = pubspec
         .replaceFirst(mengerSectionRegistration, '')
+        .replaceFirst('1,099 fractal entries', '1,098 fractal entries')
         .replaceFirst('1,098 fractal entries', '1,097 fractal entries')
         .replaceFirst('1,097 fractal entries', '1,095 fractal entries')
         .replaceFirst(cubicRegistration, '')

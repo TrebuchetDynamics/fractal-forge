@@ -815,6 +815,11 @@
     "capability": "static"
   },
   {
+    "id": "dla_3d",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "domain_coloring",
     "shaderAsset": "shaders/escape_time_family/orbit_and_domain/domain_coloring_gpu.frag",
     "capability": "timeDriven"

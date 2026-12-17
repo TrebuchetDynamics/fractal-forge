@@ -1778,6 +1778,22 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
 
   @override
+  String get moduleDla3d => 'تجمع سه‌بعدی محدود به انتشار';
+
+  @override
+  String get dlaSites => 'خانه‌ها';
+
+  @override
+  String get dlaBudget => 'حد حرکت';
+
+  @override
+  String get dlaTruncated => 'به حد حرکت رسید';
+
+  @override
+  String get mathDla3d =>
+      'ذرات با حرکت تصادفی روی شبکه محدود به وجه همسایه می‌چسبند.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
 
   @override
@@ -6731,7 +6747,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۱۲ فراکتال';
+  String get homeFractalCountBadge => '۱۱۱۳ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7144,7 +7160,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۱۲ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۱۳ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';

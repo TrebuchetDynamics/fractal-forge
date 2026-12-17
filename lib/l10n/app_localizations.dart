@@ -3657,6 +3657,36 @@ abstract class AppLocalizations {
   /// **'Astroid Fractal'**
   String get catalogTitleAstroidFractal;
 
+  /// No description provided for @moduleDla3d.
+  ///
+  /// In en, this message translates to:
+  /// **'3D Diffusion-Limited Aggregation'**
+  String get moduleDla3d;
+
+  /// No description provided for @dlaSites.
+  ///
+  /// In en, this message translates to:
+  /// **'Sites'**
+  String get dlaSites;
+
+  /// No description provided for @dlaBudget.
+  ///
+  /// In en, this message translates to:
+  /// **'Move limit'**
+  String get dlaBudget;
+
+  /// No description provided for @dlaTruncated.
+  ///
+  /// In en, this message translates to:
+  /// **'Move limit reached'**
+  String get dlaTruncated;
+
+  /// No description provided for @mathDla3d.
+  ///
+  /// In en, this message translates to:
+  /// **'Random walkers stick to neighboring faces on a finite lattice.'**
+  String get mathDla3d;
+
   /// No description provided for @moduleCubicQuaternionJulia.
   ///
   /// In en, this message translates to:
@@ -12692,7 +12722,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1112 fractals'**
+  /// **'1113 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13358,7 +13388,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1112 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1113 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.

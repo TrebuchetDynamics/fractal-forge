@@ -67,6 +67,15 @@ variation. CPU Precision and the legacy sinusoidal CPU approximation cannot
 render it. On CPU the viewer reports unavailability instead of providing a
 capture; use a working GPU or choose another variation.
 
+3D diffusion-limited aggregation (`dla_3d`) starts with the origin of a
+41³ lattice. Each seeded walker starts outside the aggregate radius, moves
+one face at a time and sticks beside an occupied site. Walkers that escape
+restart. The viewer shows the occupied count and indicates when the move
+limit interrupts growth. A run uses at most 256 sites and 1,000,000 moves.
+Seed, requested sites and move limit determine the cached cluster. Rotation,
+zoom and frozen PNG export use the same depth-ordered orthographic projection.
+The planar approximation (`dla`) remains separate.
+
 The 4D Menger sponge section (`menger_4d_slice`) uses [0,1)⁴. At each
 level it keeps a child if at most one of the four ternary digits is 1.
 This convention retains 48 of 81 children. The slider stores integer

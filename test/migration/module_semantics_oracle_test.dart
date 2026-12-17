@@ -507,6 +507,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
   ]));
   applyTransition(lyapunov);
+  final dla3d = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-768.json')
+      .readAsStringSync()) as Map;
+  expect(dla3d.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/dla_3d_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(dla3d);
   final mengerSection = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-769.json')
       .readAsStringSync()) as Map;

@@ -307,6 +307,7 @@ void main() {
       cubicJuliaTask,
       trajectoryCameraTask,
       lyapunovTask,
+      dla3dTask,
       mengerSectionTask,
     ];
     final maintenanceTasks = [

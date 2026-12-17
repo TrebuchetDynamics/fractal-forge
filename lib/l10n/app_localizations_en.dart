@@ -1776,6 +1776,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroid Fractal';
 
   @override
+  String get moduleDla3d => '3D Diffusion-Limited Aggregation';
+
+  @override
+  String get dlaSites => 'Sites';
+
+  @override
+  String get dlaBudget => 'Move limit';
+
+  @override
+  String get dlaTruncated => 'Move limit reached';
+
+  @override
+  String get mathDla3d =>
+      'Random walkers stick to neighboring faces on a finite lattice.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Cubic Quaternion Julia';
 
   @override
@@ -6723,7 +6739,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 fractals';
+  String get homeFractalCountBadge => '1113 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7134,7 +7150,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1112 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1113 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';

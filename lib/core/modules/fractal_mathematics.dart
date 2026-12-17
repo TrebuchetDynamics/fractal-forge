@@ -1,4 +1,5 @@
 // Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
+// Third-party: dla-3d, see THIRD_PARTY_NOTICES.md
 // Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
 // Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
 // Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
@@ -255,6 +256,12 @@ class FractalMathematics {
       qualification = 'Finite walk on a bounded grid';
       relationship = 'Turn-rule variants of one ant';
     }
+    if (module.id == 'dla_3d') {
+      family = 'Cellular automata and growth';
+      algebra = 'Integers';
+      method = 'Discrete';
+      qualification = _english.mathDla3d;
+    }
     if (module.id == 'quaternion_julia_cubic_3d') {
       algebra = 'Quaternion';
       method = 'Escape-time';
@@ -406,6 +413,10 @@ class FractalMathematics {
       return raw;
     }
 
+    if (_module.id == 'dla_3d') {
+      return display('pₙ₊₁ = pₙ ± eᵢ, i ∈ {1,2,3}, p ∈ [−20,20]³, '
+          'N ≤ ${bounded('sites').round()}, t ≤ ${bounded('budget').round()}');
+    }
     if (_module.id == 'quaternion_julia_cubic_3d') {
       final c = [for (var i = 0; i < 4; i++) bounded('c$i')].join(', ');
       return display('q₀ = (x, y, z, ${bounded('sliceW')}), qₙ₊₁ = qₙ³ + c, '
