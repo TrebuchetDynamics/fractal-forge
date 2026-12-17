@@ -566,6 +566,18 @@ void main() {
       _performanceStageTask,
       mandelboxFramingPaths,
     ),
+    (
+      'IFS-CURVE-FRAMING-778 binds only its sources and exact default views',
+      ifsCurveFramingTask,
+      'RENDER-AUDIT-NEAR-BLACK-776',
+      ifsCurveFramingPaths,
+    ),
+    (
+      'IFS set framing binds only its sources and exact default views',
+      ifsSetFramingTask,
+      'IFS-CURVE-FIGURES-778',
+      ifsSetFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

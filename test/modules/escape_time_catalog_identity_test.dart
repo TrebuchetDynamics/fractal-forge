@@ -10,6 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 Map<String, Object?> _presetIdentity(FractalPreset preset) {
   final params = {...preset.params};
+  if (preset.moduleId == 'lyapunov') {
+    expect(params.remove('sequence'), 0);
+    expect(params.remove('rateC'), 3.5);
+  }
   // #580 adds a zero-default slice without changing any retained values.
   if (preset.moduleId == 'quaternion_julia_3d') {
     expect(params.remove('sliceW'), 0.0);
@@ -59,10 +63,59 @@ const _addedAfterCapture = {
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
+  'lorenz_3d', // Rotatable finite orbits on Canvas.
+  'rossler_3d',
   'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'baker_map',
+  'dla_3d',
+  'menger_4d_slice',
+  'quaternion_julia_cubic_3d',
   'feedback_loop',
   'threeply',
+};
+
+// New default zoom, then the captured id-derived pan x, pan y and zoom.
+const _ifsFraming = {
+  'dragon_curve': (
+    0.9,
+    (-0.6705882352941177, 0.1843137254901961, 1.2288235294117649),
+  ),
+  'hilbert_curve': (
+    0.75,
+    (-0.6333333333333334, 0.17490196078431375, 1.2005882352941177),
+  ),
+  'peano_curve': (
+    0.75,
+    (-0.6000000000000001, -0.17176470588235296, 0.9464705882352942),
+  ),
+  'rauzy_fractal': (
+    0.9,
+    (-0.42352941176470593, -0.18274509803921568, 0.6711764705882353),
+  ),
+  'cantor_dust': (
+    0.75,
+    (-0.511764705882353, 0.04156862745098038, 0.6676470588235295),
+  ),
+  'vicsek_fractal': (
+    0.75,
+    (-0.6431372549019608, 0.1011764705882353, 1.1864705882352942),
+  ),
+  'greek_cross_fractal': (
+    0.75,
+    (-0.7725490196078432, 0.011764705882352944, 0.713529411764706),
+  ),
+  'hexaflake': (
+    0.8,
+    (-0.45882352941176474, 0.11843137254901959, 0.9994117647058824),
+  ),
+  'pentaflake': (
+    0.8,
+    (-0.5647058823529412, -0.1011764705882353, 1.3205882352941178),
+  ),
+  'sierpinski_tetrahedron': (
+    0.8,
+    (-0.7745098039215687, -0.19058823529411764, 1.1476470588235295),
+  ),
 };
 
 void main() {
@@ -128,6 +181,35 @@ void main() {
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
       }
+      final ifsView = _ifsFraming[module.id];
+      if (ifsView != null) {
+        // #777 and #778 centre these views. Classic keeps the captured
+        // view, so only these three fields leave the captured identity.
+        final (zoom, captured) = ifsView;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, zoom),
+            reason: '${module.id} default framing');
+        view
+          ..['panX'] = captured.$1
+          ..['panY'] = captured.$2
+          ..['zoom'] = captured.$3;
+      }
+      // #770 appends two controls; retain the captured three and their order.
+      final lyapunov = module.id == 'lyapunov';
+      if (lyapunov) {
+        final sequence = module.parameters[3], rate = module.parameters[4];
+        expect(module.parameters, hasLength(5));
+        expect((sequence.id, sequence.label(l10n), sequence.type.name,
+            sequence.min, sequence.max, sequence.step, sequence.defaultValue),
+            ('sequence', 'Rate sequence', 'enumeration', 0, 4, 1, 0));
+        expect(sequence.options.map((o) => o.value), [0, 1, 2, 3, 4]);
+        expect(sequence.options.map((o) => o.label(l10n)),
+            ['AB', 'AAB', 'ABB', 'ABC', 'ABAC']);
+        expect((rate.id, rate.label(l10n), rate.type.name,
+            rate.min, rate.max, rate.step, rate.defaultValue),
+            ('rateC', 'Rate C', 'float', 0, 4, .01, 3.5));
+        expect(rate.options, isEmpty);
+      }
       // #765 appends a sparse option without renumbering the captured five.
       final flame = module.id == 'fractal_flame';
       if (flame) {
@@ -153,7 +235,8 @@ void main() {
         'dimension': module.dimension.name,
         'parameters': [
           for (final parameter in module.parameters)
-            if (!(module.id == 'quaternion_julia_3d' && parameter.id == 'sliceW'))
+            if (!(module.id == 'quaternion_julia_3d' && parameter.id == 'sliceW') &&
+                !(lyapunov && const {'sequence', 'rateC'}.contains(parameter.id)))
             {
               'id': parameter.id,
               'label': parameter.label(l10n),

@@ -70,6 +70,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogOptionLazySusan => 'จานหมุน';
 
   @override
+  String get catalogParamRateSequence => 'ลำดับอัตรา';
+
+  @override
+  String get catalogParamRateC => 'อัตรา C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'ไม่สามารถแสดงลำดับเลียปูนอฟนี้บน CPU ได้ โปรดเปลี่ยนไปใช้ GPU';
+
+  @override
   String get lazySusanGpuOnly =>
       'จานหมุนต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือกรูปแบบอื่น';
 
@@ -1764,6 +1774,38 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'แฟร็กทัลรูปดาวสี่แฉก';
+
+  @override
+  String get moduleDla3d => 'การรวมตัวแบบจำกัดการแพร่สามมิติ';
+
+  @override
+  String get dlaSites => 'จุด';
+
+  @override
+  String get dlaBudget => 'จำนวนก้าวสูงสุด';
+
+  @override
+  String get dlaTruncated => 'ถึงจำนวนก้าวสูงสุดแล้ว';
+
+  @override
+  String get mathDla3d => 'อนุภาคเดินสุ่มเกาะกับหน้าที่ติดกันในโครงตาข่ายจำกัด';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'เซตจูเลียควอเทอร์เนียนกำลังสาม';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'ความละเอียดมีจำกัด รายละเอียดที่บางกว่าหนึ่งก้าวของรังสีอาจหายไป';
+
+  @override
+  String get moduleMengerSection => 'หน้าตัดฟองน้ำเมงเกอร์ 4 มิติ';
+
+  @override
+  String get paramMengerSlice => 'หน้าตัด k';
+
+  @override
+  String get mathMengerSection =>
+      'ในแต่ละระดับ ตัวเลขฐานสามเป็น 1 ได้ไม่เกินหนึ่งแกน มุมยังคงอยู่ทุกหน้าตัด หากดูว่างเปล่าให้รีเซ็ตมุมมอง';
 
   @override
   String get moduleBakerMap => 'แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)';
@@ -6682,7 +6724,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1108 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1113 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7085,7 +7127,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1108 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1113 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -8178,6 +8220,15 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get vorCapped => 'หยุดค้นหาเพราะถึงขีดจำกัดงานแล้ว';
+
+  @override
+  String get mathProjectionCamera => 'วงโคจร 3 มิติที่หมุนได้';
+
+  @override
+  String get moduleLorenz3D => 'ตัวดึงดูด Lorenz (3 มิติ)';
+
+  @override
+  String get moduleRossler3D => 'ตัวดึงดูด Rössler (3 มิติ)';
 
   @override
   String get moduleHenonRecurrence => 'การกลับซ้ำของเอนง';

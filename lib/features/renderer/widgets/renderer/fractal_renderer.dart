@@ -44,6 +44,7 @@ import 'poisson_voronoi_crossing_view.dart';
 import 'uniform_spanning_tree_view.dart';
 import 'coupled_logistic_lattice_view.dart';
 import 'double_dimer_view.dart';
+import 'dla_3d_view.dart';
 import 'henon_recurrence_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
@@ -503,6 +504,7 @@ class _FractalRendererState extends State<FractalRenderer>
     }
 
     if (module.id == 'coupled_logistic_map_lattice' ||
+        module.id == 'dla_3d' ||
         module.id == 'henon_recurrence') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       final state = FractalRenderState(
@@ -523,6 +525,15 @@ class _FractalRendererState extends State<FractalRenderer>
         kaleidoscopeRotation: 0,
         kaleidoscopeMirrorMode: 0,
       );
+      if (module.id == 'dla_3d') {
+        return _wrapWithGestures(Dla3DView(
+          frame: DlaFrame(state),
+          boundaryKey: widget.boundaryKey,
+          readoutClearance: widget.gesturesEnabled
+              ? widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy)
+              : null,
+        ));
+      }
       if (module.id == 'henon_recurrence') {
         return _wrapWithGestures(HenonRecurrenceView(
           frame: HenonRecurrenceFrame(state),
@@ -663,20 +674,9 @@ class _FractalRendererState extends State<FractalRenderer>
         view: controller.view,
         transparentBackground: controller.transparentBackground,
       );
-      widget.renderSnapshotSink?.snapshot = FractalRenderSnapshot(
-        module: module,
-        state: state,
-        time: 0,
-        glowEnabled: controller.glowEnabled,
-        glowSigma: controller.glowSigma,
-        glowIntensity: controller.glowIntensity,
-        kaleidoscopeEnabled: controller.kaleidoscopeEnabled,
-        kaleidoscopeSectors: controller.kaleidoscopeSectors,
-        kaleidoscopeMirror: controller.kaleidoscopeMirror,
-        kaleidoscopeRotation: controller.kaleidoscopeRotation,
-        kaleidoscopeMirrorMode: controller.kaleidoscopeMirrorMode,
-      );
+      widget.renderSnapshotSink?.snapshot = FractalRenderSnapshot.trajectory(controller, state);
       final orbit = AttractorTrajectoryCanvas(
+        captureKey: widget.gesturesEnabled ? null : widget.boundaryKey,
         settings: trajectory,
         view: controller.view,
         colorScheme: (controller.params['colorScheme'] as num?)?.round() ?? 0,
@@ -696,7 +696,7 @@ class _FractalRendererState extends State<FractalRenderer>
         },
       );
       final content = RepaintBoundary(
-        key: widget.boundaryKey,
+        key: widget.gesturesEnabled ? widget.boundaryKey : null,
         child: FluidWarpEffect(
           enabled: controller.fluidModeEnabled,
           strength: controller.fluidStrength,

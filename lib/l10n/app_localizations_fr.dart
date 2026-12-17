@@ -69,6 +69,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogOptionLazySusan => 'Plateau tournant';
 
   @override
+  String get catalogParamRateSequence => 'Suite des taux';
+
+  @override
+  String get catalogParamRateC => 'Taux C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Cette suite de Lyapunov est indisponible sur CPU. Passez au GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Le plateau tournant nécessite le GPU. Passez au GPU ou sélectionnez une autre variation.';
 
@@ -1773,6 +1783,39 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'Fractale en astroïde';
+
+  @override
+  String get moduleDla3d => 'Agrégation limitée par diffusion 3D';
+
+  @override
+  String get dlaSites => 'Nombre de sites';
+
+  @override
+  String get dlaBudget => 'Limite de pas';
+
+  @override
+  String get dlaTruncated => 'Limite de pas atteinte';
+
+  @override
+  String get mathDla3d =>
+      'Les particules en marche aléatoire se fixent aux faces voisines sur un réseau fini.';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'Julia cubique en quaternions';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'La résolution est limitée. Les détails plus fins qu’un pas du rayon peuvent disparaître.';
+
+  @override
+  String get moduleMengerSection => 'Section de l’éponge de Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Coupe k';
+
+  @override
+  String get mathMengerSection =>
+      'À chaque niveau, un seul chiffre ternaire au plus peut valoir 1. Chaque coupe conserve les coins. Si la vue est vide, réinitialisez-la.';
 
   @override
   String get moduleBakerMap => 'Transformation du boulanger (carré unité)';
@@ -6832,7 +6875,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 108 fractales';
+  String get homeFractalCountBadge => '1 113 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7249,7 +7292,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 108 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 113 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -8359,6 +8402,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vorCapped => 'Recherche arrêtée à la limite de calcul';
+
+  @override
+  String get mathProjectionCamera => 'Orbite 3D orientable';
+
+  @override
+  String get moduleLorenz3D => 'Attracteur de Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Attracteur de Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Récurrence de Hénon';

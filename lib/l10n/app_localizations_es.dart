@@ -70,6 +70,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catalogOptionLazySusan => 'Plato giratorio';
 
   @override
+  String get catalogParamRateSequence => 'Secuencia de tasas';
+
+  @override
+  String get catalogParamRateC => 'Tasa C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Esta secuencia de Lyapunov no está disponible en la CPU. Cambia a la GPU.';
+
+  @override
   String get lazySusanGpuOnly =>
       'El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.';
 
@@ -1774,6 +1784,39 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'Fractal astroide';
+
+  @override
+  String get moduleDla3d => 'Agregación limitada por difusión 3D';
+
+  @override
+  String get dlaSites => 'Sitios';
+
+  @override
+  String get dlaBudget => 'Límite de pasos';
+
+  @override
+  String get dlaTruncated => 'Límite de pasos alcanzado';
+
+  @override
+  String get mathDla3d =>
+      'Las partículas se mueven al azar y se adhieren a caras vecinas en una malla finita.';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'Julia cuaterniónico cúbico';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'La resolución es limitada. El muestreo puede omitir detalles más finos que un paso del rayo.';
+
+  @override
+  String get moduleMengerSection => 'Sección de la esponja de Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Corte k';
+
+  @override
+  String get mathMengerSection =>
+      'En cada nivel, como máximo un dígito ternario puede ser 1. Todas las secciones conservan las esquinas. Si no ves nada, restablece la vista.';
 
   @override
   String get moduleBakerMap => 'Mapa del panadero (cuadrado unidad)';
@@ -6821,7 +6864,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fractales';
+  String get homeFractalCountBadge => '1113 fractales';
 
   @override
   String get catalogAllFractals => 'Todos los fractales';
@@ -7237,7 +7280,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Exploración acelerada por GPU de 1108 fractales de producción, con zoom profundo y renderizado en tiempo real.';
+      'Exploración acelerada por GPU de 1113 fractales de producción, con zoom profundo y renderizado en tiempo real.';
 
   @override
   String get settingsSourceCode => 'Código fuente';
@@ -8341,6 +8384,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vorCapped => 'Se alcanzó el límite de búsqueda';
+
+  @override
+  String get mathProjectionCamera => 'Órbita 3D giratoria';
+
+  @override
+  String get moduleLorenz3D => 'Atractor de Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atractor de Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Recurrencia de Hénon';
