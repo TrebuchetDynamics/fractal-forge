@@ -19,6 +19,11 @@ CATALOG_SKIP_SHADER_PREFLIGHT=false scripts/run_fractal_render_audit.sh
 # Fail the run on crashes or image-health warnings
 STRICT_CATALOG_THUMBS=true scripts/run_fractal_render_audit.sh
 
+# Measure figure coverage for these four default views on a transparent background.
+CATALOG_THUMB_TRANSPARENT_BG=true CATALOG_THUMB_USE_MODULE_DEFAULTS=true \
+  CATALOG_THUMB_ONLY=hilbert_curve,peano_curve,dragon_curve,rauzy_fractal \
+  timeout 900 scripts/run_fractal_render_audit.sh
+
 # Equivalent raw Flutter command
 flutter test integration_test/catalog/generate_gpu_thumbnails_test.dart \
   -d linux \
@@ -48,7 +53,7 @@ Important report fields:
 - `performance[].shaderLoadMode` — `renderer-warmup` by default; `preflight` when `CATALOG_SKIP_SHADER_PREFLIGHT=false`.
 - `generated[]` / `failed[]` / `skipped[]` — per-fractal status.
 - `performance[]` — `shaderLoadMs`, `moduleSelectMs`, `renderWarmupMs`, `captureMs`, `totalMs`, frame timing stats.
-- `renderMetrics[]` — `blackPixelRatio`, `nonBlackPixelRatio`, `transparentPixelRatio`, `uniqueRgbColors`, `luminanceStdDev`, `dominantColorRatio`, `verdict`, `warnings`.
+- `renderMetrics[]` — `blackPixelRatio`, `nonBlackPixelRatio`, `transparentPixelRatio`, `nonTransparentRatio`, `uniqueRgbColors`, `luminanceStdDev`, `dominantColorRatio`, `verdict`, `warnings`.
 - `renderHealthSummary` — pass/all-black/mostly-black/transparent/flat/low-color/blank counts plus thresholds.
 - `mathOracle[]` — per-fractal CPU/reference known-point checks and `verdict` (`pass`, `fail`, or `skipped`).
 - `mathOracleSummary` — pass/fail/skipped counts for the selected run.
@@ -57,3 +62,12 @@ Important report fields:
 A frame with `blackPixelRatio` of 0.999 or more gets the verdict `all-black`, even when a few coloured pixels remain. Epicycles is captured with its animation stopped, so that the export comparison uses the same frame.
 
 Use `blackPixelRatio`, render `verdict`, and `mathVerdict` to prioritize broken or mathematically suspect fractals before deeper shader debugging. Unsupported formulas intentionally report `skipped`; add a known-point oracle only when the expected math is stable.
+
+## Checking the four default figures
+
+With `CATALOG_THUMB_TRANSPARENT_BG=true`, `renderMetrics[].nonTransparentRatio` measures figure coverage for these shaders. Coverage alone cannot identify a curve. Compare the shape against these 1280×720 Linux viewer captures:
+
+- [Hilbert Curve](ifs-curves-778/hilbert_curve.png) fills a square with a continuous path of nested right-angle turns.
+- [Peano Curve](ifs-curves-778/peano_curve.png) snakes through nine square regions in alternating directions.
+- [Dragon Curve](ifs-curves-778/dragon_curve.png) folds a rounded line into two lobes, from pink on the left to orange on the right.
+- [Rauzy Fractal](ifs-curves-778/rauzy_fractal.png) shows the three parts of the tile as adjoining groups of pink, blue and green discs.
