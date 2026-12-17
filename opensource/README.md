@@ -14,6 +14,38 @@ cover new maps and 3D systems, existing variants to check before adding more,
 and measured control behavior in Buddhabrot Full. The [reproduction steps](docs/catalog-opportunities.md#reproduce-the-checks)
 work without the external clones.
 
+### Search and export offline
+
+From the checkout root, use the [pinned offline setup](../AGENTS.md#common-offline-integration-gate) and run:
+
+```bash
+flutter pub get --offline --enforce-lockfile
+./opensource/scripts/clone-all.sh --check
+flutter test --no-pub --dart-define=WRITE_CATALOG_MATRIX=true opensource/scripts/catalog_matrix_test.dart
+```
+
+Open `build/catalog-matrix.html` directly in a browser. No server or clones are
+needed. Keep the file in `build/` for local links; following GitHub links needs a
+connection. Normal tests do not write this ignored file. Regenerate it after
+changing the inputs. The **Projects** view preserves the dated [matrix](MATRIX.md)
+and [ranked decisions](docs/catalog-opportunities.md); **Explore entries** uses the
+visible production registry at generation time.
+
+Search any field or select a category. Try **Add** and **renderers** together.
+**Export CSV** downloads only matching rows in display order. If nothing matches,
+use **Reset**. Switching datasets clears filters. UTF-8 CSV columns, in order:
+
+- Projects: `project,revision,category,license,action,topic,module,experiment,source,renderer`
+- Explore entries: `label,module,catalogId,category,aliases,renderer`
+
+`license` is a directory signal, not permission. `source` is the pinned project file URL;
+`renderer` is a checkout-relative shader or view path. Excluded projects have no
+module or renderer. Aliases are separated by semicolons. Formula-like cells get a
+leading apostrophe for spreadsheet safety.
+
+To verify the page offline with an existing Python Playwright and headless Chromium
+(verification only), run `python3 opensource/scripts/test_catalog_browser.py build/catalog-matrix.html`.
+
 ## Pick a starting point
 
 | Question | Compare | What to measure |

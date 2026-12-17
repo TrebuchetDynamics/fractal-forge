@@ -1,0 +1,141 @@
+<!doctype html>
+<!-- Third-party: fractal-reference-directory, see THIRD_PARTY_NOTICES.md -->
+<!-- Third-party: fractal-catalog-matrix, see THIRD_PARTY_NOTICES.md -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Comparison catalog · Fractal Forge</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: auto; max-width: 82rem; padding: clamp(1rem, 3vw, 3rem); background: #f3f6f5; color: #182f38; font: 1rem/1.5 system-ui, sans-serif; }
+  h1, h2, p { margin: 0 0 .5rem; }
+  h1 { font-size: clamp(1.7rem, 5vw, 2.6rem); line-height: 1.15; }
+  h2 { font-size: 1.18rem; }
+  a { color: #00665d; text-underline-offset: .15em; }
+  small, label { font-weight: 600; color: #405963; }
+  nav, section { display: flex; flex-wrap: wrap; gap: .5rem 1rem; }
+  nav { margin-bottom: 1.4rem; }
+  section { align-items: end; }
+  label { flex: 1 1 10rem; min-width: 0; }
+  label:has(input) { flex: 2 1 18rem; }
+  select, input, button { font: inherit; font-weight: normal; color: inherit; border: 1px solid #759092; border-radius: .4rem; background: white; padding: .55rem; min-height: 2.8rem; }
+  select, input { display: block; width: 100%; }
+  button { cursor: pointer; padding-inline: 1rem; }
+  #export { background: #00665d; color: white; }
+  button:disabled { opacity: .55; cursor: not-allowed; }
+  output { display: block; margin: 1rem 0; font-weight: bold; }
+  main { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr)); }
+  article { background: white; border: 1px solid #d2dedd; border-radius: .6rem; padding: 1rem; overflow-wrap: anywhere; }
+  article small { display: block; margin-bottom: .5rem; }
+  article a { overflow-wrap: anywhere; }
+  footer { margin-top: 1.5rem; }
+</style>
+</head>
+<body>
+<header>
+  <small>FRACTAL FORGE / RESEARCH</small>
+  <h1>Comparison catalog</h1>
+  <p>Project actions reflect the 16 December 2026 study. Explore entries reflect the registry at generation.</p>
+  <nav>
+    <a href="../opensource/MATRIX.md">Complete matrix</a>
+    <a href="../opensource/docs/catalog-opportunities.md">Ranked findings</a>
+    <a href="../opensource/REPOSITORIES.md">Project directory</a>
+  </nav>
+</header>
+<section aria-label="Catalog filters">
+  <label>Dataset<select id="dataset"><option value="projects">Projects</option><option value="entries">Explore entries</option></select></label>
+  <label>Search<input id="search" type="search" placeholder="Search all fields"></label>
+  <label>Category<select id="category"></select></label>
+  <label>Action<select id="action"></select></label>
+  <button id="reset">Reset</button>
+  <button id="export">Export CSV</button>
+</section>
+<output id="count"></output>
+<main></main>
+<footer>License signals are not permission to reuse. See the directory and comparison <a href="../THIRD_PARTY_NOTICES.md">source credits</a>.</footer>
+<script type="application/json" id="catalog">@@CATALOG@@</script>
+<script>
+  const data = JSON.parse(document.getElementById('catalog').textContent);
+  const dataset = document.getElementById('dataset');
+  const search = document.getElementById('search');
+  const category = document.getElementById('category');
+  const action = document.getElementById('action');
+  const download = document.getElementById('export');
+  const results = document.querySelector('main');
+  let filtered = [];
+
+  function link(text, href) {
+    const anchor = document.createElement('a');
+    anchor.href = href;
+    anchor.textContent = text;
+    return anchor;
+  }
+
+  function card(row) {
+    const article = document.createElement('article');
+    const meta = document.createElement('small');
+    const title = document.createElement('h2');
+    const detail = document.createElement('p');
+    const description = document.createElement('p');
+    if (row.project) {
+      meta.textContent = `${row.action} · ${row.category} · ${row.license}`;
+      title.append(link(row.project, row.source));
+      detail.append('Revision ', link(row.revision.slice(0, 9), `https://github.com/${row.project}/tree/${row.revision}`));
+      description.textContent = `${row.topic} — ${row.experiment}`;
+    } else {
+      meta.textContent = row.category;
+      title.textContent = row.label;
+      detail.textContent = row.catalogId;
+      description.textContent = row.aliases;
+    }
+    article.append(meta, title, detail, description);
+    if (row.renderer) article.append(link(row.project ? row.module : row.renderer, '../' + row.renderer));
+    return article;
+  }
+
+  function render() {
+    const rows = data[dataset.value];
+    const query = search.value.trim().toLowerCase();
+    filtered = rows.filter(row =>
+      (!action.value || row.action === action.value) &&
+      (!category.value || row.category === category.value) &&
+      (!query || Object.values(row).some(value => value.toLowerCase().includes(query))));
+    document.getElementById('count').textContent = `${filtered.length} of ${rows.length} results`;
+    download.disabled = !filtered.length;
+    results.replaceChildren(...filtered.map(card));
+    if (!filtered.length) results.append('No matching rows. Reset the filters or try a different search.');
+  }
+
+  function reset() {
+    search.value = '';
+    action.parentElement.hidden = dataset.value !== 'projects';
+    for (const select of [category, action]) {
+      const values = new Set(data[dataset.value].map(row => row[select.id]).filter(Boolean));
+      select.replaceChildren(new Option('All', ''));
+      for (const value of [...values].sort()) select.add(new Option(value, value));
+    }
+    render();
+  }
+
+  function csvCell(value) {
+    if (/^\s*[=+@-]|^[\t\r\n]/.test(value)) value = "'" + value;
+    return '"' + value.replaceAll('"', '""') + '"';
+  }
+
+  download.onclick = () => {
+    const columns = Object.keys(filtered[0]);
+    const lines = [columns, ...filtered.map(row => columns.map(key => row[key]))];
+    const csv = lines.map(line => line.map(csvCell).join(',')).join('\r\n');
+    const url = URL.createObjectURL(new Blob([csv], {type: 'text/csv;charset=utf-8'}));
+    const anchor = link('CSV', url);
+    anchor.download = `catalog-${dataset.value}.csv`;
+    anchor.click();
+    URL.revokeObjectURL(url);
+  };
+  dataset.onchange = document.getElementById('reset').onclick = reset;
+  search.oninput = category.onchange = action.onchange = render;
+  reset();
+</script>
+</body>
+</html>
