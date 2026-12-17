@@ -1755,6 +1755,21 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogTitleAstroidFractal => '별모양선 프랙탈';
 
   @override
+  String get moduleDla3d => '3차원 확산 제한 응집';
+
+  @override
+  String get dlaSites => '격자점';
+
+  @override
+  String get dlaBudget => '이동 한도';
+
+  @override
+  String get dlaTruncated => '이동 한도 도달';
+
+  @override
+  String get mathDla3d => '유한한 격자에서 무작위로 움직이는 입자가 이웃 면에 달라붙습니다.';
+
+  @override
   String get moduleBakerMap => '제빵사 사상(단위 정사각형)';
 
   @override
@@ -6527,7 +6542,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,107개';
+  String get homeFractalCountBadge => '프랙탈 1,108개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6916,7 +6931,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,108개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';

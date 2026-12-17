@@ -1761,6 +1761,22 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroit fraktalı';
 
   @override
+  String get moduleDla3d => '3B Difüzyon Sınırlı Kümelenme';
+
+  @override
+  String get dlaSites => 'Noktalar';
+
+  @override
+  String get dlaBudget => 'Adım sınırı';
+
+  @override
+  String get dlaTruncated => 'Adım sınırına ulaşıldı';
+
+  @override
+  String get mathDla3d =>
+      'Rastgele hareket eden parçacıklar sonlu bir kafeste komşu yüzlere yapışır.';
+
+  @override
   String get moduleBakerMap => 'Fırıncı dönüşümü (birim kare)';
 
   @override
@@ -6726,7 +6742,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fraktal';
+  String get homeFractalCountBadge => '1108 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7139,7 +7155,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1107 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1108 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';

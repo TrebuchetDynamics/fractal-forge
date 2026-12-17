@@ -288,6 +288,7 @@ void main() {
       doubleDimerTask,
       latticeTask,
       bakerMapTask,
+      dla3dTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

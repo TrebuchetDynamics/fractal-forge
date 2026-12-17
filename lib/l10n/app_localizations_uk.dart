@@ -1760,6 +1760,22 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал астроїди';
 
   @override
+  String get moduleDla3d => 'Тривимірна агрегація, обмежена дифузією';
+
+  @override
+  String get dlaSites => 'Вузли';
+
+  @override
+  String get dlaBudget => 'Межа кроків';
+
+  @override
+  String get dlaTruncated => 'Досягнуто межі кроків';
+
+  @override
+  String get mathDla3d =>
+      'На скінченній ґратці частинки рухаються випадково і прилипають до сусідніх граней.';
+
+  @override
   String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
 
   @override
@@ -6804,7 +6820,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 фракталів';
+  String get homeFractalCountBadge => '1108 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7225,7 +7241,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1107 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1108 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';

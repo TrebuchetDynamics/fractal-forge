@@ -90,6 +90,8 @@ String mathematicalLabel(BuildContext context, String value) {
     '3D volume' => l10n.mathVolume3d,
     'Complex' => l10n.mathComplex,
     'Real' => l10n.mathReal,
+    'Random walkers stick to neighboring faces on a finite lattice.' =>
+      l10n.mathDla3d,
     'Quaternion' => l10n.mathQuaternion,
     'Bicomplex' => l10n.mathBicomplex,
     'Unverified' => l10n.mathUnverified,

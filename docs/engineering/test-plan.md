@@ -619,6 +619,15 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## Three-dimensional diffusion-limited aggregation
+
+Run `flutter test --no-pub test/modules/dla_3d_test.dart`. Compare two
+seeded walks cell by cell. Check uniqueness, earlier face neighbors,
+nonzero depth, lattice bounds, budget exhaustion and cancellation during
+an edit. Rotate a saved cluster by 90 degrees, verify the PNG changes,
+then reopen it and require byte-identical export. Check both `dla_3d` and
+`dla` in the Linux thumbnail audit.
+
 ## Unit-square baker’s map
 
 Run `flutter test --no-pub test/modules/baker_map_test.dart`. The offscreen

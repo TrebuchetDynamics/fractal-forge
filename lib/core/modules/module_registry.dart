@@ -29,6 +29,7 @@ import 'package:flutter_fractals/core/modules/fractals/poisson_voronoi_crossing_
 import 'package:flutter_fractals/core/modules/fractals/uniform_spanning_tree_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/dla_3d_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_sampler_diag_module.dart';
@@ -122,6 +123,7 @@ class ModuleRegistry {
       buildPoissonVoronoiCrossingModule(),
       buildUniformSpanningTreeModule(),
       buildDoubleDimerModule(),
+      buildDla3DModule(),
       buildTesseractModule(),
       // Nova needs relaxation param instead of bailout
       if (!catalogIds.contains('nova')) buildNovaModule(),

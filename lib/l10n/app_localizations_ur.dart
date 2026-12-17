@@ -1758,6 +1758,22 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'ستارہ نما منحنی کا فریکٹل';
 
   @override
+  String get moduleDla3d => 'سہ جہتی پھیلاؤ سے محدود تجمع';
+
+  @override
+  String get dlaSites => 'مقامات';
+
+  @override
+  String get dlaBudget => 'قدموں کی حد';
+
+  @override
+  String get dlaTruncated => 'قدموں کی حد پوری ہو گئی';
+
+  @override
+  String get mathDla3d =>
+      'محدود جالی پر بے ترتیب چلنے والے ذرات پڑوسی سطح سے چپک جاتے ہیں۔';
+
+  @override
   String get moduleBakerMap => 'نان بائی کا نقشہ (اکائی مربع)';
 
   @override
@@ -6703,7 +6719,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 فریکٹل';
+  String get homeFractalCountBadge => '1108 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7112,7 +7128,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1107 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1108 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';

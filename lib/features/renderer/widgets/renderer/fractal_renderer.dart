@@ -44,6 +44,7 @@ import 'poisson_voronoi_crossing_view.dart';
 import 'uniform_spanning_tree_view.dart';
 import 'coupled_logistic_lattice_view.dart';
 import 'double_dimer_view.dart';
+import 'dla_3d_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
 import 'package:flutter_fractals/features/viewer/epicycles_view.dart';
@@ -501,7 +502,7 @@ class _FractalRendererState extends State<FractalRenderer>
       );
     }
 
-    if (module.id == 'coupled_logistic_map_lattice') {
+    if (module.id == 'coupled_logistic_map_lattice' || module.id == 'dla_3d') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       final state = FractalRenderState(
         params: controller.params,
@@ -521,6 +522,13 @@ class _FractalRendererState extends State<FractalRenderer>
         kaleidoscopeRotation: 0,
         kaleidoscopeMirrorMode: 0,
       );
+      if (module.id == 'dla_3d') {
+        return _wrapWithGestures(Dla3DView(
+          frame: DlaFrame(state),
+          interactive: widget.gesturesEnabled,
+          boundaryKey: widget.boundaryKey,
+        ));
+      }
       return _wrapWithGestures(CoupledLogisticLatticeView(
         frame: latticeFrameFor(state),
         boundaryKey: widget.boundaryKey,

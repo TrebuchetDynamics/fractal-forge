@@ -30,6 +30,7 @@ void main() {
       'cantor_dust_3d',
       'pseudo_kleinian',
       'quaternion_julia_3d',
+      'dla_3d',
       'quaternion_mandelbrot_3d',
       'tetrabrot_3d',
       'arrowheadbrot_3d',

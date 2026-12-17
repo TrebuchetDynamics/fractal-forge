@@ -1761,6 +1761,21 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'অ্যাস্ট্রয়েড ফ্র্যাক্টাল';
 
   @override
+  String get moduleDla3d => 'বিসরণ-সীমিত ত্রিমাত্রিক সমষ্টি';
+
+  @override
+  String get dlaSites => 'স্থান';
+
+  @override
+  String get dlaBudget => 'পদক্ষেপ সীমা';
+
+  @override
+  String get dlaTruncated => 'সীমায় থেমেছে';
+
+  @override
+  String get mathDla3d => 'সসীম জালে এলোমেলোভাবে চলা কণা পাশের তলে লেগে যায়।';
+
+  @override
   String get moduleBakerMap => 'বেকারের ম্যাপ (একক বর্গ)';
 
   @override
@@ -6719,7 +6734,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৭টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১০৮টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7129,7 +7144,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১০৮টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';

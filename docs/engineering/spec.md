@@ -16,6 +16,15 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+3D diffusion-limited aggregation (`dla_3d`) starts with the origin of a
+41³ lattice. Each seeded walker starts outside the aggregate radius, moves
+one face at a time and sticks beside an occupied site. Walkers that escape
+restart. The viewer shows the occupied count and indicates when the move
+limit interrupts growth. A run uses at most 256 sites and 1,000,000 moves.
+Seed, requested sites and move limit determine the cached cluster. Rotation,
+zoom and frozen PNG export use the same depth-ordered orthographic projection.
+The planar approximation (`dla`) remains separate.
+
 Baker’s map (`baker_map`) is a discrete real map, separate from the complex
 `baker_wandering_domain`. The shortest viewport side spans one unit at zoom 1,
 centred on (0.5, 0.5), with y increasing upwards. Clip outside [0,1)² to black

@@ -236,6 +236,12 @@ class FractalMathematics {
       qualification = 'Finite walk on a bounded grid';
       relationship = 'Turn-rule variants of one ant';
     }
+    if (module.id == 'dla_3d') {
+      family = 'Cellular automata and growth';
+      algebra = 'Integers';
+      method = 'Discrete';
+      qualification = _english.mathDla3d;
+    }
     if (module.id == 'baker_map') {
       algebra = 'Real';
       method = 'Discrete';
@@ -357,6 +363,10 @@ class FractalMathematics {
       return raw;
     }
 
+    if (_module.id == 'dla_3d') {
+      return display('pₙ₊₁ = pₙ ± eᵢ, i ∈ {1,2,3}, p ∈ [−20,20]³, '
+          'N ≤ ${bounded('sites').round()}, t ≤ ${bounded('budget').round()}');
+    }
     if (_module.id == 'baker_map') {
       return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
           'N = ${bounded('steps').round()}');

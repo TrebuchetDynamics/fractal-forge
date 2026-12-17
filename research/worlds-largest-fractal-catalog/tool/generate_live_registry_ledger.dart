@@ -113,6 +113,8 @@ bool isNonFractalModule(String id) =>
 /// Renderer source for a production shader or a dedicated simulation view.
 String rendererPathFor(FractalModule module) => module.shaderAsset.isEmpty
     ? switch (module.id) {
+        'dla_3d' =>
+          'lib/features/renderer/widgets/renderer/dla_3d_view.dart',
         'coupled_logistic_map_lattice' =>
           'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
         _ => 'lib/features/viewer/${module.id}_view.dart',
@@ -135,6 +137,7 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
   final catalog = CatalogRepository.fromRegistry(registry);
   // The ledger schema uses source categories, not the independent browse families.
   final sourceCategories = {
+    'dla_3d': 'Cellular & Stochastic Growth',
     'coupled_logistic_map_lattice': 'Spatiotemporal Chaos',
     for (final config in escapeTimeCatalog) config.id: config.category,
     for (final config in raymarched3DCatalog) config.id: config.category,

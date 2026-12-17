@@ -1766,6 +1766,22 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroidy';
 
   @override
+  String get moduleDla3d => 'Agregacja ograniczona dyfuzją 3D';
+
+  @override
+  String get dlaSites => 'Węzły';
+
+  @override
+  String get dlaBudget => 'Limit kroków';
+
+  @override
+  String get dlaTruncated => 'Osiągnięto limit kroków';
+
+  @override
+  String get mathDla3d =>
+      'Cząstki poruszają się losowo i przylegają do sąsiednich ścian na skończonej siatce.';
+
+  @override
   String get moduleBakerMap => 'Odwzorowanie piekarza (kwadrat jednostkowy)';
 
   @override
@@ -6822,7 +6838,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fraktali';
+  String get homeFractalCountBadge => '1108 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7244,7 +7260,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1107 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1108 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';

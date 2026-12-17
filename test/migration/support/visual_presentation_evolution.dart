@@ -1715,6 +1715,8 @@ const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
 const bakerMapTask = 'BAKER-MAP-764';
 const _bakerShader = 'shaders/strange_attractors/baker_map_gpu.frag';
+const dla3dTask = 'DLA-3D-768';
+const _dlaView = 'lib/features/renderer/widgets/renderer/dla_3d_view.dart';
 const _catalogAdditionPolicies = {
   bakerMapTask: {
     'added_module_ids': ['baker_map'],
@@ -1731,6 +1733,30 @@ const _catalogAdditionPolicies = {
       'lib/l10n/app_localizations_es.dart',
       ..._languageBindings,
       'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  dla3dTask: {
+    'added_module_ids': ['dla_3d'],
+    'added_paths': [
+      'lib/core/modules/fractals/dla_3d_module.dart',
+      'lib/core/modules/fractals/dla_3d_model.dart',
+      _dlaView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
       'pubspec.yaml',
       'test/migration/support/visual_presentation_evolution.dart',
     ],
@@ -2567,6 +2593,7 @@ void validateVisualStage(Map stage,
       poissonVoronoiCrossingTask => _vorView,
       uniformSpanningTreeTask => _treeView,
       doubleDimerTask => _dimerView,
+      dla3dTask => _dlaView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
     };
@@ -2771,6 +2798,7 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_vorView)) ||
             (module['id'] == 'uniform_spanning_tree' &&
                 addedPaths.contains(_treeView)) ||
+            (module['id'] == 'dla_3d' && addedPaths.contains(_dlaView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
             (module['id'] == 'feedback_loop' &&
@@ -3121,6 +3149,18 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Baker adds only its shader registration and visible count');
     }
+    for (final stage in ordered.where((s) => s['task'] == dla3dTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before.replaceFirst('1,093 fractal entries', '1,094 fractal entries');
+      visualRequire(
+          before != after &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          '3D DLA changes only the visible catalog count');
+    }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
     // Undo the exact later registrations and dependency edits for that witness.
@@ -3139,6 +3179,7 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst('1,094 fractal entries', '1,093 fractal entries')
         .replaceFirst(bakerRegistration, '')
         .replaceFirst('1,093 fractal entries', '1,092 fractal entries')
         .replaceFirst('1,092 fractal entries', art5Count)

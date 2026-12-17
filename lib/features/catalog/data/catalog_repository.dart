@@ -42,6 +42,7 @@ class CatalogRepository {
     'poisson_voronoi_crossing': 'Cellular automata and growth',
     'uniform_spanning_tree': 'Cellular automata and growth',
     'coupled_logistic_map_lattice': 'Spatiotemporal Chaos',
+    'dla_3d': 'Cellular automata and growth',
     'double_dimer': 'Cellular automata and growth',
     'feedback_loop': 'Procedural and artistic systems',
     // Phoenix is a custom module with no catalog config.
@@ -83,7 +84,9 @@ class CatalogRepository {
                   .family),
       aliases: module.id == 'baker_map'
           ? const ["baker's map", 'baker map', 'stretch and stack', 'unit square']
-          : const [],
+          : module.id == 'dla_3d'
+              ? const ['3D DLA', 'diffusion limited aggregation']
+              : const [],
       family: family,
     );
   }

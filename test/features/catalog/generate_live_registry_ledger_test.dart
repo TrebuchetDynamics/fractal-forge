@@ -44,6 +44,12 @@ void main() {
     expect(lattice['family'], 'cellular_automata');
     expect(lattice['mathematical_identity_type'], 'rule');
     expect(lattice['renderer_path'], 'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart');
+    final dla = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'dla_3d',
+    );
+    expect(dla['family'], 'cellular_automata');
+    expect(dla['mathematical_identity_type'], 'rule');
+    expect(dla['renderer_path'], 'lib/features/renderer/widgets/renderer/dla_3d_view.dart');
     final baker = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'baker_map',
     );

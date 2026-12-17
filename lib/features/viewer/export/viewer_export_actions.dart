@@ -614,13 +614,16 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           fractalName: exportModule.displayName(l10n),
           shareUrl: exportShareUrl,
         );
-    final lattice = exportModule.id == 'coupled_logistic_map_lattice'
-        ? latticeFrameFor(FractalRenderState(
-            params: exportParams,
-            view: exportView,
-            transparentBackground: options.transparentBackground,
-          ))
-        : null;
+    final frozenState = FractalRenderState(
+      params: exportParams,
+      view: exportView,
+      transparentBackground: options.transparentBackground,
+    );
+    final frozenPng = switch (exportModule.id) {
+      'coupled_logistic_map_lattice' => latticeFrameFor(frozenState).png,
+      'dla_3d' => DlaFrame(frozenState).png,
+      _ => null,
+    };
     final fibonacciCapture = exportModule.id == 'fibonacci_complex_julia'
         ? FibonacciComplexExportCapture.fromBoundary(
             snapshot: FractalRenderSnapshot(
@@ -684,7 +687,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
     try {
       if (numberWallCapture == null &&
-          lattice == null &&
+          frozenPng == null &&
           fibonacciCapture == null &&
           options.transparentBackground != previousTransparency) {
         _setExportTransparency(controller, options.transparentBackground);
@@ -705,10 +708,10 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
                         height: height,
                         transparentBackground: transparent,
                         cancellationToken: token))
-                : lattice != null
+                : frozenPng != null
                     ? _exportService.withRasterizer((width, height, _) async {
                         token.throwIfCancelled();
-                        final png = await lattice.png(width, height);
+                        final png = await frozenPng(width, height);
                         token.throwIfCancelled();
                         return png;
                       })
@@ -738,7 +741,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           } catch (primaryError) {
             // A boundary fallback would recapture mutable/new navigation state
             // and could turn a GPU alpha failure into an opaque CPU success.
-            if (numberWallCapture != null || lattice != null ||
+            if (numberWallCapture != null || frozenPng != null ||
                 fibonacciCapture != null) rethrow;
             _log.error(
               'export',
@@ -819,7 +822,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         );
       }
     } finally {
-      if (numberWallCapture == null && lattice == null &&
+      if (numberWallCapture == null && frozenPng == null &&
           fibonacciCapture == null) {
         _setExportTransparency(controller, previousTransparency);
       }

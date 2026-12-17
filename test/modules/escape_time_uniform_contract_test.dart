@@ -19,6 +19,7 @@ const _uniformAuditExclusions = {
   'self_similar_measure', // Finite measure on Canvas.
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'uniform_spanning_tree', // Finite geometry on Canvas.
+  'dla_3d', // Projects cached lattice sites on Canvas.
   'double_dimer', // Finite geometry on Canvas.
   'feedback_loop', // Viewer-local raster compositing has no shader uniforms.
   'coupled_logistic_map_lattice', // Bounded periodic grid, no shader.

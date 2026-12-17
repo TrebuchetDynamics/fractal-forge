@@ -1770,6 +1770,22 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal na astroid';
 
   @override
+  String get moduleDla3d => '3D na pagsasama sa pamamagitan ng diffusion';
+
+  @override
+  String get dlaSites => 'Mga puwesto';
+
+  @override
+  String get dlaBudget => 'Limitasyon ng hakbang';
+
+  @override
+  String get dlaTruncated => 'Naabot ang limitasyon';
+
+  @override
+  String get mathDla3d =>
+      'Ang mga partikulong gumagalaw nang sapalaran ay dumidikit sa katabing mukha sa isang limitadong sala-sala.';
+
+  @override
   String get moduleBakerMap => 'Mapa ng panadero (yunit na parisukat)';
 
   @override
@@ -6836,7 +6852,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 na fractal';
+  String get homeFractalCountBadge => '1108 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7250,7 +7266,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1107 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1108 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
