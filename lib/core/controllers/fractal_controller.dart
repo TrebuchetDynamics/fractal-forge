@@ -62,6 +62,9 @@ class FractalController extends ChangeNotifier {
   // Whole-shape framing, independent of the curated opening presets.
   static const _wholeShapeBounds = {
     'mandelbrot': Rect.fromLTRB(-2.5, -1.25, 1, 1.25),
+    'celtic_power5': Rect.fromLTRB(-1.2, -1.1, 0.64, 1.1),
+    'celtic_power7': Rect.fromLTRB(-1.15, -1.13, 0.71, 1.13),
+    'heart_julia': Rect.fromLTRB(-1.33, -0.92, 1.1, 0.92),
   };
 
   /// Plane bounds for framing a whole set, when defined for [moduleId].
@@ -611,6 +614,11 @@ class FractalController extends ChangeNotifier {
 
   /// Computes the camera [resetView] would use without changing it.
   FractalViewState viewForReset({Size? viewport}) {
+    // These Canvas projections already fit the shortest viewport side.
+    if (_module.dimension == FractalDimension.threeD &&
+        (_module.id == 'dla_3d' || _module.defaultPreset.view.trajectory != null)) {
+      return _module.defaultPreset.view;
+    }
     if (viewport != null && !viewport.isEmpty && viewport.isFinite) {
       final bounds = _wholeShapeBounds[_module.id];
       if (bounds != null) return fitPlaneBounds(bounds, viewport);
@@ -622,7 +630,7 @@ class FractalController extends ChangeNotifier {
   }
 
   void _resetViewState([FractalViewState? view]) {
-    _view = view ?? FractalViewState.initial();
+    _view = view ?? viewForReset();
     _viewJumpRevision++;
     _lastAdaptiveZoom = _view.zoom;
   }
@@ -1154,6 +1162,12 @@ class FractalController extends ChangeNotifier {
   }
 
   FractalViewState _normalizeView(FractalViewState view) {
+    // Unlike legacy planar portraits, these modules have no shader fallback.
+    final fixedOrbit = _module.defaultPreset.view.trajectory;
+    if (_module.dimension == FractalDimension.threeD && fixedOrbit != null &&
+        view.trajectory != fixedOrbit) {
+      view = view.copyWith(trajectory: fixedOrbit);
+    }
     return FractalViewInputBounds.normalizeView(
       maxZoom: maxZoom,
       candidate: view,
