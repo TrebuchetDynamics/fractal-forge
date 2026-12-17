@@ -1807,6 +1807,16 @@ class AppLocalizationsPl extends AppLocalizations {
       'Rozdzielczość jest ograniczona. Szczegóły cieńsze niż jeden krok promienia mogą zniknąć.';
 
   @override
+  String get moduleMengerSection => 'Przekrój gąbki Mengera 4D';
+
+  @override
+  String get paramMengerSlice => 'Przekrój k';
+
+  @override
+  String get mathMengerSection =>
+      'Na każdym poziomie najwyżej jedna cyfra trójkowa może być równa 1. Narożniki zawsze pozostają. Jeśli nic nie widać, zresetuj widok.';
+
+  @override
   String get moduleBakerMap => 'Odwzorowanie piekarza (kwadrat jednostkowy)';
 
   @override
@@ -6866,7 +6876,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 fraktali';
+  String get homeFractalCountBadge => '1113 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7288,7 +7298,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1112 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1113 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';

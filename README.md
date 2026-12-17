@@ -50,8 +50,8 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 | Complex dynamics (466) | Mandelbrot · Bas-Relief: Moonlit |
 | Maps, flows and attractors (257) | Lorenz Attractor (2D) · Default |
 | IFS and geometric constructions (99) | Sierpinski Carpet · Classic |
-| Cellular automata and growth (102) | Rule 90 Linear CA · Classic |
-| 3D and hypercomplex (75) | Mandelbulb · Classic Bulb<br>Mandelbox · Default |
+| Cellular automata and growth (101) | Rule 90 Linear CA · Classic |
+| 3D and hypercomplex (76) | Mandelbulb · Classic Bulb<br>Mandelbox · Default |
 | Root finding (48) | Newton Fractal (z³ - 1) · Default |
 | Other (51) | Penrose Tiling (P3) · Classic |
 

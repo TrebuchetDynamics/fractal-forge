@@ -308,6 +308,12 @@ void main() {
       trajectoryCameraTask,
       lyapunovTask,
       dla3dTask,
+      mengerSectionTask,
+      ifsCurveFramingTask,
+      ifsSetFramingTask,
+      defaultViewFraming779Task,
+      lifeLikeB000ExploreTask,
+      foldedSpaceTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

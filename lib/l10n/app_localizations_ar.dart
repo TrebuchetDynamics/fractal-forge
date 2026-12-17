@@ -1797,6 +1797,16 @@ class AppLocalizationsAr extends AppLocalizations {
       'أخذ عينات بدقة محدودة. قد تختفي التفاصيل الأرفع من خطوة الشعاع.';
 
   @override
+  String get moduleMengerSection => 'مقطع إسفنجة منغر رباعية الأبعاد';
+
+  @override
+  String get paramMengerSlice => 'المقطع k';
+
+  @override
+  String get mathMengerSection =>
+      'في كل مستوى يمكن أن يكون رقم ثلاثي واحد فقط في الوسط على الأكثر. تبقى الزوايا دائمًا. أعد ضبط المشهد إذا بدا فارغًا.';
+
+  @override
   String get moduleBakerMap => 'تحويل الخبّاز (مربع الوحدة)';
 
   @override
@@ -6775,7 +6785,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 كسيريات';
+  String get homeFractalCountBadge => '1113 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7199,7 +7209,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1112 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1113 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';

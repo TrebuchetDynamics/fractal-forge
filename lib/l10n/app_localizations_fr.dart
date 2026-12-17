@@ -1808,6 +1808,16 @@ class AppLocalizationsFr extends AppLocalizations {
       'La résolution est limitée. Les détails plus fins qu’un pas du rayon peuvent disparaître.';
 
   @override
+  String get moduleMengerSection => 'Section de l’éponge de Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Coupe k';
+
+  @override
+  String get mathMengerSection =>
+      'À chaque niveau, un seul chiffre ternaire au plus peut valoir 1. Chaque coupe conserve les coins. Si la vue est vide, réinitialisez-la.';
+
+  @override
   String get moduleBakerMap => 'Transformation du boulanger (carré unité)';
 
   @override
@@ -6865,7 +6875,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 112 fractales';
+  String get homeFractalCountBadge => '1 113 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7282,7 +7292,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 112 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 113 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';

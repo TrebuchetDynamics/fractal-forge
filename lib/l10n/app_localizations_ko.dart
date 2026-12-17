@@ -1792,6 +1792,16 @@ class AppLocalizationsKo extends AppLocalizations {
       '해상도가 제한되어 광선 한 단계보다 얇은 부분은 보이지 않을 수 있습니다.';
 
   @override
+  String get moduleMengerSection => '4차원 멩거 스펀지 단면';
+
+  @override
+  String get paramMengerSlice => '단면 k';
+
+  @override
+  String get mathMengerSection =>
+      '각 단계에서 3진수 자릿값이 1인 축은 최대 하나입니다. 모든 단면에 모서리가 남습니다. 비어 보이면 보기를 초기화하세요.';
+
+  @override
   String get moduleBakerMap => '제빵사 사상(단위 정사각형)';
 
   @override
@@ -6567,7 +6577,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,112개';
+  String get homeFractalCountBadge => '프랙탈 1,113개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6956,7 +6966,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,112개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,113개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';

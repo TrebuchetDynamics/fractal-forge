@@ -1805,6 +1805,16 @@ class AppLocalizationsPt extends AppLocalizations {
       'A resolução é limitada. Detalhes mais finos que um passo do raio podem desaparecer.';
 
   @override
+  String get moduleMengerSection => 'Seção da esponja de Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Corte k';
+
+  @override
+  String get mathMengerSection =>
+      'Em cada nível, no máximo um dígito ternário pode ser 1. Os cantos sempre permanecem. Se a vista parecer vazia, redefina-a.';
+
+  @override
   String get moduleBakerMap => 'Mapa do padeiro (quadrado unitário)';
 
   @override
@@ -6847,7 +6857,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 fractais';
+  String get homeFractalCountBadge => '1113 fractais';
 
   @override
   String get catalogAllFractals => 'Todos os fractais';
@@ -7262,7 +7272,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explore 1112 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
+      'Explore 1113 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
 
   @override
   String get settingsSourceCode => 'Código-fonte';

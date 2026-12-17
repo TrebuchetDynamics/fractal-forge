@@ -1802,6 +1802,16 @@ class AppLocalizationsDe extends AppLocalizations {
       'Die Auflösung ist begrenzt. Details unterhalb einer Strahlschrittweite können fehlen.';
 
   @override
+  String get moduleMengerSection => 'Schnitt durch den 4D-Menger-Schwamm';
+
+  @override
+  String get paramMengerSlice => 'Schnitt k';
+
+  @override
+  String get mathMengerSection =>
+      'Pro Stufe darf höchstens eine Ternärziffer 1 sein. Die Ecken bleiben erhalten. Bei leerer Ansicht die Kamera zurücksetzen.';
+
+  @override
   String get moduleBakerMap => 'Bäckerabbildung (Einheitsquadrat)';
 
   @override
@@ -6808,7 +6818,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 Fraktale';
+  String get homeFractalCountBadge => '1113 Fraktale';
 
   @override
   String get catalogAllFractals => 'Alle Fraktale';
@@ -7220,7 +7230,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      '1112 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
+      '1113 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
 
   @override
   String get settingsSourceCode => 'Quellcode';

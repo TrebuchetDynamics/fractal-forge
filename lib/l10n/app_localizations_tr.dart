@@ -1801,6 +1801,16 @@ class AppLocalizationsTr extends AppLocalizations {
       'Çözünürlük sınırlıdır. Bir ışın adımından ince ayrıntılar kaybolabilir.';
 
   @override
+  String get moduleMengerSection => '4B Menger süngeri kesiti';
+
+  @override
+  String get paramMengerSlice => 'Kesit k';
+
+  @override
+  String get mathMengerSection =>
+      'Her düzeyde üç tabanındaki en fazla bir rakam 1 olabilir. Köşeler her zaman kalır. Görünüm boşsa sıfırlayın.';
+
+  @override
   String get moduleBakerMap => 'Fırıncı dönüşümü (birim kare)';
 
   @override
@@ -6769,7 +6779,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 fraktal';
+  String get homeFractalCountBadge => '1113 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7182,7 +7192,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1112 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1113 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';
