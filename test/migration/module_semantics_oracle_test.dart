@@ -597,6 +597,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(celticSixJulia);
+  final foldedSpace = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-789.json')
+      .readAsStringSync()) as Map;
+  expect(foldedSpace.keys, unorderedEquals([
+    'lib/core/modules/fractals/mandelbox_module.dart',
+    self,
+  ]));
+  applyTransition(foldedSpace);
   final magnetTwoJulia = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-793.json')
       .readAsStringSync()) as Map;
