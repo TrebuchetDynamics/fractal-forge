@@ -1461,6 +1461,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('TENT-MAP-ORBIT-DIAGRAM-837', [
+    'shaders/lyapunov_and_stability/tent_map_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1531,6 +1535,15 @@ const catalogDefaultFramingPaths = [
 // Only Barnsley Fern default view fields; no named presets.
 const _catalogDefaultFramingDeltaHash =
     'd81106d4c07e023572be93a5e34586edd47ce7e88cc7ee371821b7e8a0dd5961';
+const tentMapFramingTask = 'TENT-MAP-FRAMING-837';
+const tentMapFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan y and zoom of Tent Map; no named presets.
+const _tentMapFramingDeltaHash =
+    'd6c59c48f1af14a6424b9f5f703c56590212db89a2e230308e81f76664f3533a';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2377,6 +2390,7 @@ void validateVisualStage(Map stage,
         focalZoomClampTask || cantorFocalZoomTask || rotationLockFlingTask =>
           focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
+        tentMapFramingTask => tentMapFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2548,6 +2562,7 @@ void validateVisualStage(Map stage,
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
   final rotationLockFling = stage['task'] == rotationLockFlingTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
+  final tentMapFraming = stage['task'] == tentMapFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2681,6 +2696,7 @@ void validateVisualStage(Map stage,
         catalogVisibility ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
+        tentMapFraming ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2807,6 +2823,9 @@ void validateVisualStage(Map stage,
   } else if (catalogDefaultFraming) {
     visualRequire(visualHash(deltas) == _catalogDefaultFramingDeltaHash,
         'unapproved catalog default framing semantic deltas');
+  } else if (tentMapFraming) {
+    visualRequire(visualHash(deltas) == _tentMapFramingDeltaHash,
+        'unapproved TENT-MAP-FRAMING-837 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -3987,6 +4006,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == cantorFocalZoomTask ||
               stage['task'] == rotationLockFlingTask ||
               stage['task'] == catalogDefaultFramingTask ||
+              stage['task'] == tentMapFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

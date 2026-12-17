@@ -1,0 +1,10 @@
+{
+  "lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart": {
+    "after": "b9dd1e9be1323ab15c3f3fa0939ad23de3a690138ea1067871521d102e67b56b",
+    "before": "dff7f8463cc44c79f04b43ce645433e6ec3b7515a98ada232960b45fde178d5a"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "73236efb9a8e6ad4f80fac3b2c2ab736bfbc7bffa70d32b5dd7db1cefb589b62",
+    "before": "768783ff82f85cf09951d42bfd5e2b77e33e2a18ff7b6a732f82f327bd54c08f"
+  }
+}

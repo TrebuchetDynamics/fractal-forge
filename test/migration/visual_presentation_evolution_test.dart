@@ -566,6 +566,12 @@ void main() {
       _performanceStageTask,
       mandelboxFramingPaths,
     ),
+    (
+      'TENT-MAP-FRAMING-837 binds only its sources and exact default view',
+      tentMapFramingTask,
+      'DLA-3D-768',
+      tentMapFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
