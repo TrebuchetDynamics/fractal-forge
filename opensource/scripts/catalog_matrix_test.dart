@@ -63,6 +63,10 @@ void main() {
         renderers['langton_ant'],
         'lib/features/viewer/langton_ant_view.dart',
       );
+      expect(
+        renderers['coupled_logistic_map_lattice'],
+        'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+      );
       for (final renderer in renderers.values.toSet()) {
         expect(File(renderer).existsSync(), isTrue, reason: renderer);
       }

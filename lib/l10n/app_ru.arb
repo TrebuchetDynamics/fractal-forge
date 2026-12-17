@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Плотность",
   "catalogOptionHighContrastMono": "Контрастный монохром",
   "catalogOptionHorseshoe": "Подкова",
+  "catalogOptionLazySusan": "Вращающийся диск",
+  "lazySusanGpuOnly": "Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.",
   "catalogOptionHydrogenBlue": "Водородная синева",
   "catalogOptionLinear": "Линейная",
   "catalogOptionMagmaCore": "Ядро магмы",
@@ -644,6 +646,10 @@
   "catalogTitleArnouxRauzyFractal": "Фрактал Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Ткацкий станок астральных знаков",
   "catalogTitleAstroidFractal": "Фрактал-астроида",
+  "moduleCubicQuaternionJulia": "Кубическое множество Жюлиа на кватернионах",
+  "mathCubicQuaternionLimits": "Разрешение ограничено. Детали тоньше одного шага луча могут исчезать.",
+  "moduleBakerMap": "Отображение пекаря (единичный квадрат)",
+  "mathBakerLimits": "Растяжение и укладка слоями. Красный и зелёный показывают конечные координаты. Точки за пределами квадрата не отображаются.",
   "catalogTitleBakerWanderingDomainMap": "Отображение Baker / блуждающая область",
   "catalogTitleBarnsleyFern": "Папоротник Barnsley",
   "catalogTitleBasilicaJulia": "Julia: базилика",
@@ -1001,6 +1007,7 @@
   "catalogTitleHeartFractal": "Фрактал «Сердце»",
   "catalogTitleHeartJulia": "Julia: сердце",
   "catalogTitleHenonHeilesEscapeBasins": "Бассейны выхода Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Отображение Threeply",
   "catalogTitleHenonMap": "Отображение Hénon",
   "catalogTitleHermanRingToralBandFatou": "Кольцо Herman / тороидальная полоса Fatou",
   "catalogTitleHermiteFractal": "Фрактал Hermite",
@@ -2898,7 +2905,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 фракталов",
+  "homeFractalCountBadge": "1109 фракталов",
   "catalogAllFractals": "Все фракталы",
   "catalogCategoriesScrollForward": "Другие категории",
   "catalogCategoriesScrollBack": "Предыдущие категории",
@@ -3114,7 +3121,7 @@
   "exportResolutionCustom": "Свой размер",
   "settingsColorTheme": "Цветовая тема",
   "settingsColorThemeSubtitle": "Выберите контрастность и оформление фона.",
-  "settingsAboutBlurb": "Исследуйте 1106 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
+  "settingsAboutBlurb": "Исследуйте 1109 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
   "settingsSourceCode": "Исходный код",
   "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не удалось открыть исходный код.",
@@ -3162,6 +3169,10 @@
   "reportDialogPreview": "Предпросмотр отчёта",
   "reportDialogCopiedText": "Отчёт скопирован",
   "reportDialogAiInstructions": "Исследуйте и исправьте или улучшите этот фрактал в Flutter Fractal Forge с учётом выбранных меток и примечаний ниже. Воспроизведите проблему по ссылке, используя сохранённые параметры и вид. Статус рендерера указывает на выбранный способ отрисовки, а не на измеренную производительность. Найдите причину, внесите точечное изменение и проверьте его подходящими тестами и проверками отрисовки.",
+  "reportDialogPublish": "Опубликовать на GitHub",
+  "reportDialogPublishHint": "Отчёт будет отправлен в Pi Bolt. Задача на GitHub будет общедоступной, включая заметки и настройки вида.",
+  "reportPublishing": "Публикация на GitHub…",
+  "reportPublicationUnconfirmed": "Публикация на GitHub не подтверждена. Отчёт сохранён локально.",
   "reportDialogSave": "Сохранить отчёт",
   "reportDialogCopyJsonTitle": "Копировать отчёт в JSON",
   "reportDialogCopiedJson": "Отчёт в JSON скопирован",
@@ -3521,6 +3532,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 узлов на кольце, до 160 поколений. Каждый узел использует обоих соседей из предыдущей строки.",
   "mathAntRule": "Повернуть по правилу {turn}, задать цвет (k + 1) mod длина правила, затем перейти на одну клетку",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
@@ -3700,6 +3712,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; В радианах. От (0.1, 0) пропускаем 50 шагов. Цвет пикселя показывает расстояние до ближайшей из оставшихся точек орбиты, а не число посещений.",
   "mathHenonRule": "{equations}; начальное состояние = 4*pixel; выход и ограниченность",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3845,6 +3858,9 @@
   "vorFound": "Пересечение найдено",
   "vorAbsent": "В этом конечном окне пересечения нет",
   "vorCapped": "Поиск остановлен: исчерпан лимит вычислений",
+  "moduleHenonRecurrence": "Возвраты Эно",
+  "henonRecurrenceRate": "Доля возвратов",
+  "mathHenonRecurrence": "Сравните 256 точек после 100 шагов от начала координат. Светлая ячейка отмечает два посещения, расстояние между которыми не превышает порог.",
   "moduleDoubleDimer": "Петли двойной димерной модели",
   "dimerDescription": "Сравните два независимых совершенных паросочетания на конечной квадратной сетке. Общие рёбра показаны один раз серым цветом. Остальные петли окрашены по глубине вложенности. Эта конечная модель не описывает масштабный предел в полуплоскости.",
   "dimerLayer": "Слой",

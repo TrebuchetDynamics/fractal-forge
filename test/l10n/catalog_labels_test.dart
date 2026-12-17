@@ -101,6 +101,16 @@ void main() {
     );
     expect(seen, exceptions.keys.toSet());
   });
+  test('Lazy Susan keeps its stored value across locales', () {
+    final variation = registry
+        .byId('fractal_flame')
+        .parameters
+        .singleWhere((p) => p.id == 'variation');
+    final option = variation.options.singleWhere((o) => o.value == 41);
+    expect(option.label(en), 'Lazy Susan');
+    expect(option.label(es), 'Plato giratorio');
+  });
+
   test('escape-time power controls use the shared dictionary label', () {
     final power = registry
         .byId('tricorn')

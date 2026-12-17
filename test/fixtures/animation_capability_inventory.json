@@ -215,6 +215,11 @@
     "capability": "static"
   },
   {
+    "id": "baker_map",
+    "shaderAsset": "shaders/strange_attractors/baker_map_gpu.frag",
+    "capability": "static"
+  },
+  {
     "id": "baker_wandering_domain",
     "shaderAsset": "shaders/escape_time_family/transcendental_maps/baker_wandering_domain_gpu.frag",
     "capability": "static"
@@ -711,7 +716,7 @@
   },
   {
     "id": "coupled_logistic_map_lattice",
-    "shaderAsset": "shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag",
+    "shaderAsset": "",
     "capability": "static"
   },
   {
@@ -3280,6 +3285,11 @@
     "capability": "static"
   },
   {
+    "id": "henon_recurrence",
+    "shaderAsset": "",
+    "capability": "static"
+  },
+  {
     "id": "herman_ring_julia",
     "shaderAsset": "shaders/escape_time_family/transcendental_maps/herman_ring_julia_gpu.frag",
     "capability": "static"
@@ -4635,6 +4645,11 @@
     "capability": "static"
   },
   {
+    "id": "quaternion_julia_cubic_3d",
+    "shaderAsset": "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag",
+    "capability": "static"
+  },
+  {
     "id": "quaternion_mandelbrot_3d",
     "shaderAsset": "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_mandelbrot_3d_gpu.frag",
     "capability": "timeDriven"
@@ -5372,6 +5387,11 @@
   {
     "id": "thomas_attractor",
     "shaderAsset": "shaders/strange_attractors/thomas_attractor_gpu.frag",
+    "capability": "static"
+  },
+  {
+    "id": "threeply",
+    "shaderAsset": "shaders/strange_attractors/threeply_gpu.frag",
     "capability": "static"
   },
   {

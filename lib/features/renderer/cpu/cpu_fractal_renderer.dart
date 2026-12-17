@@ -11,6 +11,7 @@ import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/param_reader.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import '../validation/render_validation.dart';
+import 'formulas/cpu_formulas.dart' show isLazySusan;
 import 'formulas/cpu_iterators.dart';
 import 'math/cpu_viewport_mapping.dart';
 import 'pipeline/cpu_iteration_budget.dart';
@@ -134,12 +135,16 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
     return DateTime.now().difference(t) < const Duration(milliseconds: 220);
   }
 
+  bool get _requiresGpu =>
+      isLazySusan(widget.module.id, widget.state.params['variation']);
+
   void _scheduleRender() {
     _debounce?.cancel();
+    _refineTimer?.cancel();
+    if (_requiresGpu) return;
     _debounce = Timer(const Duration(milliseconds: 60), _renderPreview);
 
     // Schedule a refine pass after user stops touching.
-    _refineTimer?.cancel();
     _refineTimer = Timer(const Duration(milliseconds: 260), () {
       if (!mounted) return;
       if (_shouldStillBeInteracting()) {
@@ -254,6 +259,8 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
 
       final req = CpuTileRenderRequest(
         moduleId: widget.module.id,
+        params: widget.module.id == 'coupled_logistic_map_lattice'
+            ? widget.state.params : const {},
         power: readDouble(widget.state.params, 'power', 2),
         panX: widget.state.view.pan.x,
         panY: widget.state.view.pan.y,
@@ -329,13 +336,15 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
       final juliaC = cpuJuliaCForModule(widget.module.id, widget.state.params);
 
       // This family's N is a finite experiment, not a refinement hint.
-      final iterations = widget.module.id == 'fibonacci_complex_julia'
-          ? baseIterations.clamp(1, 45)
-          : CpuIterationBudget.forZoom(
-              baseIterations: baseIterations,
-              maxIterations: maxIterations,
-              zoom: widget.state.view.zoom,
-            );
+      final iterations = switch (widget.module.id) {
+        'fibonacci_complex_julia' => baseIterations.clamp(1, 45),
+        'coupled_logistic_map_lattice' => baseIterations.clamp(1, 160),
+        _ => CpuIterationBudget.forZoom(
+            baseIterations: baseIterations,
+            maxIterations: maxIterations,
+            zoom: widget.state.view.zoom,
+          ),
+      };
 
       final resolution = widget.module.id == 'fibonacci_complex_julia'
           ? CpuRenderResolution(
@@ -386,7 +395,8 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
           final probe = await _renderFrameTiled(
             width: w,
             height: h,
-            iterations: widget.module.id == 'fibonacci_complex_julia'
+            iterations: widget.module.id == 'fibonacci_complex_julia' ||
+                    widget.module.id == 'coupled_logistic_map_lattice'
                 ? iterations
                 : iterations + 16,
             bailout: control,
@@ -490,13 +500,15 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
         widget.state.params,
       );
       final juliaC = cpuJuliaCForModule(widget.module.id, widget.state.params);
-      final iterations = widget.module.id == 'fibonacci_complex_julia'
-          ? baseIterations.clamp(1, 45)
-          : CpuIterationBudget.forZoom(
-              baseIterations: baseIterations,
-              maxIterations: maxIterations,
-              zoom: widget.state.view.zoom,
-            );
+      final iterations = switch (widget.module.id) {
+        'fibonacci_complex_julia' => baseIterations.clamp(1, 45),
+        'coupled_logistic_map_lattice' => baseIterations.clamp(1, 160),
+        _ => CpuIterationBudget.forZoom(
+            baseIterations: baseIterations,
+            maxIterations: maxIterations,
+            zoom: widget.state.view.zoom,
+          ),
+      };
 
       // Batch rows 0, then 8 at a time, into one isolate request each. This
       // removes thousands of mobile IPC round trips from a high-resolution
@@ -518,6 +530,8 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
         final completedRow = row + tileHeight - 1;
         final req = CpuTileRenderRequest(
           moduleId: widget.module.id,
+          params: widget.module.id == 'coupled_logistic_map_lattice'
+              ? widget.state.params : const {},
           power: readDouble(widget.state.params, 'power', 2),
           panX: widget.state.view.pan.x,
           panY: widget.state.view.pan.y,
@@ -605,6 +619,9 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
 
   @override
   Widget build(BuildContext context) {
+    if (_requiresGpu) {
+      return Center(child: Text(messagesOf(context).lazySusanGpuOnly));
+    }
     if (_error != null) {
       return Center(
         child: Text(
@@ -732,9 +749,11 @@ Future<CpuRenderFrame> renderCpuFrame({
   required int width,
   required int height,
   int sampleCount = 4,
+  Map<String, Object> params = const {},
   double power = 2,
 }) async {
   final bytes = renderCpuRectRgba(
+    params: params,
     moduleId: moduleId,
     power: power,
     panX: viewPan.x,
@@ -781,6 +800,7 @@ Future<Uint16List?> renderCpuIterationBuffer({
     useLegacyScale: moduleId == 'fibonacci_complex_julia',
   );
 
+  if (moduleId == 'coupled_logistic_map_lattice') return null;
   final itFn = proxyIteratorForModule(moduleId);
 
   final xCoordinates = Float64List(width);

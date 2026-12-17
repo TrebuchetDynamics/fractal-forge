@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Густина",
   "catalogOptionHighContrastMono": "Контрастний монохром",
   "catalogOptionHorseshoe": "Підкова",
+  "catalogOptionLazySusan": "Обертовий диск",
+  "lazySusanGpuOnly": "Для обертового диска потрібен графічний процесор. Перейдіть на GPU або виберіть іншу варіацію.",
   "catalogOptionHydrogenBlue": "Воднева блакить",
   "catalogOptionLinear": "Лінійна",
   "catalogOptionMagmaCore": "Магматичне ядро",
@@ -644,6 +646,10 @@
   "catalogTitleArnouxRauzyFractal": "Фрактал Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Верстат астральних знаків",
   "catalogTitleAstroidFractal": "Фрактал астроїди",
+  "moduleCubicQuaternionJulia": "Кубічна множина Жуліа на кватерніонах",
+  "mathCubicQuaternionLimits": "Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.",
+  "moduleBakerMap": "Відображення пекаря (одиничний квадрат)",
+  "mathBakerLimits": "Розтягування й укладання шарами. Червоний і зелений показують кінцеві координати. Точки поза квадратом не відображаються.",
   "catalogTitleBakerWanderingDomainMap": "Відображення пекаря / блукаючої області",
   "catalogTitleBarnsleyFern": "Папороть Barnsley",
   "catalogTitleBasilicaJulia": "Julia: базиліка",
@@ -1001,6 +1007,7 @@
   "catalogTitleHeartFractal": "Фрактал серця",
   "catalogTitleHeartJulia": "Julia: серце",
   "catalogTitleHenonHeilesEscapeBasins": "Басейни виходу Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Відображення Threeply",
   "catalogTitleHenonMap": "Відображення Hénon",
   "catalogTitleHermanRingToralBandFatou": "Кільце Herman / тороїдальна смуга Fatou",
   "catalogTitleHermiteFractal": "Фрактал Hermite",
@@ -2901,7 +2908,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 фракталів",
+  "homeFractalCountBadge": "1109 фракталів",
   "catalogAllFractals": "Усі фрактали",
   "catalogCategoriesScrollForward": "Інші категорії",
   "catalogCategoriesScrollBack": "Попередні категорії",
@@ -3117,7 +3124,7 @@
   "exportResolutionCustom": "Власна",
   "settingsColorTheme": "Колірна тема",
   "settingsColorThemeSubtitle": "Виберіть контрастність і стиль поверхонь.",
-  "settingsAboutBlurb": "Досліджуйте 1106 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
+  "settingsAboutBlurb": "Досліджуйте 1109 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
   "settingsSourceCode": "Вихідний код",
   "settingsSourceCodeSubtitle": "Переглянути Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не вдалося відкрити вихідний код.",
@@ -3165,6 +3172,10 @@
   "reportDialogPreview": "Перегляд звіту",
   "reportDialogCopiedText": "Звіт скопійовано",
   "reportDialogAiInstructions": "Дослідіть і виправте або поліпште цей фрактал у Flutter Fractal Forge за вибраними мітками й примітками нижче. Для відтворення скористайтеся посиланням і зафіксованими параметрами та виглядом. Стан рендерера вказує на вибраний механізм побудови, а не на виміряну продуктивність. Знайдіть причину, внесіть цільову зміну й перевірте її відповідними тестами та перевірками зображення.",
+  "reportDialogPublish": "Опублікувати на GitHub",
+  "reportDialogPublishHint": "Pi Bolt отримає ваш звіт. Запис на GitHub буде загальнодоступним разом із нотатками й налаштуваннями вигляду.",
+  "reportPublishing": "Публікація на GitHub…",
+  "reportPublicationUnconfirmed": "Публікацію на GitHub не підтверджено. Звіт збережено локально.",
   "reportDialogSave": "Зберегти звіт",
   "reportDialogCopyJsonTitle": "Копіювати JSON звіту",
   "reportDialogCopiedJson": "JSON звіту скопійовано",
@@ -3521,6 +3532,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 вузлів на кільці, до 160 поколінь. Кожен вузол використовує обох сусідів із попереднього рядка.",
   "mathAntRule": "Повернути за правилом {turn}, задати колір (k + 1) mod довжина правила, потім перейти на одну клітину",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
@@ -3700,6 +3712,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; У радіанах. Від (0.1, 0) пропускаємо 50 кроків. Колір пікселя показує відстань до найближчої з решти точок орбіти, а не кількість відвідувань.",
   "mathHenonRule": "{equations}; початковий стан = 4*pixel; перегляд виходу й обмеженості",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3845,6 +3858,9 @@
   "vorFound": "Наскрізний шлях знайдено",
   "vorAbsent": "У цьому скінченному вікні немає наскрізного шляху",
   "vorCapped": "Пошук зупинено через ліміт обчислень",
+  "moduleHenonRecurrence": "Повернення Ено",
+  "henonRecurrenceRate": "Частка повернень",
+  "mathHenonRecurrence": "Порівняйте 256 точок після 100 кроків від початку координат. Світла клітинка позначає два відвідування, відстань між якими не перевищує поріг.",
   "moduleDoubleDimer": "Петлі подвійної димерної моделі",
   "dimerDescription": "Порівняйте два незалежні досконалі паросполучення скінченної квадратної сітки. Спільні ребра показано один раз сірим кольором. Решту петель розфарбовано за глибиною вкладеності. Ця скінченна модель не відображає масштабної границі в півплощині.",
   "dimerLayer": "Шар",

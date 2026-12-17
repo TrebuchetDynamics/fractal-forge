@@ -2,6 +2,8 @@ import 'dart:typed_data';
 
 import 'package:vector_math/vector_math_64.dart' show Vector2;
 
+import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice.dart';
+
 import '../formulas/cpu_formulas.dart';
 import '../math/cpu_viewport_mapping.dart';
 
@@ -11,6 +13,7 @@ export '../math/cpu_viewport_mapping.dart'
 /// Message used to request a CPU frame render from an isolate.
 final class CpuRenderRequest {
   const CpuRenderRequest({
+    this.params = const {},
     this.power = 2,
     required this.moduleId,
     required this.panX,
@@ -37,6 +40,7 @@ final class CpuRenderRequest {
   final int height;
   final int sampleCount;
   final double power;
+  final Map<String, Object> params;
 }
 
 final class CpuRenderResponse {
@@ -55,6 +59,7 @@ final class CpuRenderResponse {
 /// Top-level entrypoint suitable for [Isolate.run].
 CpuRenderResponse renderCpuFrameInIsolate(CpuRenderRequest req) {
   final bytes = renderCpuRectRgba(
+    params: req.params,
     power: req.power,
     moduleId: req.moduleId,
     panX: req.panX,
@@ -79,6 +84,7 @@ CpuRenderResponse renderCpuFrameInIsolate(CpuRenderRequest req) {
 
 final class CpuTileRenderRequest {
   const CpuTileRenderRequest({
+    this.params = const {},
     this.power = 2,
     required this.moduleId,
     required this.panX,
@@ -114,6 +120,7 @@ final class CpuTileRenderRequest {
   final int h;
   final int sampleCount;
   final double power;
+  final Map<String, Object> params;
 }
 
 final class CpuTileRenderResponse {
@@ -186,6 +193,7 @@ CpuViewportCoordinate cpuViewportCoordinateForSample({
 
 CpuTileRenderResponse renderCpuTileInIsolate(CpuTileRenderRequest req) {
   final bytes = renderCpuRectRgba(
+    params: req.params,
     power: req.power,
     moduleId: req.moduleId,
     panX: req.panX,
@@ -234,6 +242,7 @@ Uint8List renderCpuRectRgba({
   required int w,
   required int h,
   required int sampleCount,
+  Map<String, Object> params = const {},
   CpuFormula? formulaOverride,
   double power = 2,
 }) {
@@ -246,14 +255,19 @@ Uint8List renderCpuRectRgba({
     h: h,
   ).validate();
 
+  if (moduleId == coupledLogisticId) {
+    return LatticeFrame(params, panX, panY, zoom, iterations: iterations)
+        .rgba(fullWidth, fullHeight, x0: x0, y0: y0, w: w, h: h);
+  }
   final bytes = Uint8List(w * h * 4);
   final sampleGrid = CpuSampleGrid.fromRequestedCount(sampleCount);
 
   final juliaC = Vector2(juliaCX, juliaCY);
   // [formulaOverride] lets non-catalog formulas (e.g. parsed FRM) reuse this
   // pixel loop; otherwise dispatch by module id as usual.
-  final formula =
-      formulaOverride ?? cpuFormulaForModuleId(moduleId, power: power);
+  final formula = formulaOverride ??
+      cpuFormulaForModuleId(moduleId,
+          power: power, variation: params['variation']);
   final viewport = CpuViewportMapping.fromScalars(
     panX: panX,
     panY: panY,

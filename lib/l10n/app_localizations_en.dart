@@ -66,6 +66,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Horseshoe';
 
   @override
+  String get catalogOptionLazySusan => 'Lazy Susan';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Hydrogen blue';
 
   @override
@@ -1759,6 +1766,20 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroid Fractal';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Cubic Quaternion Julia';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Finite resolution. Ray samples can miss details thinner than one step.';
+
+  @override
+  String get moduleBakerMap => 'Baker’s Map (Unit Square)';
+
+  @override
+  String get mathBakerLimits =>
+      'Stretch and stack. Red and green show the final coordinates. Points outside the square are clipped.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / Wandering-Domain Map';
 
@@ -2784,6 +2805,9 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Hénon–Heiles Escape Basins';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply Map';
 
   @override
   String get catalogTitleHenonMap => 'Hénon Map';
@@ -6679,7 +6703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fractals';
+  String get homeFractalCountBadge => '1109 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7090,7 +7114,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1106 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1109 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';
@@ -7177,6 +7201,20 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Please investigate and fix or improve this fractal in Flutter Fractal Forge based on the selected labels and notes below. Use the reproduction link and captured parameters/view to reproduce it. Renderer status describes the selected backend, not a measured performance result. Identify the cause, make a focused change, and verify it with relevant tests and rendering checks.';
+
+  @override
+  String get reportDialogPublish => 'Publish on GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt receives your report. The GitHub issue will be public, including your notes and view settings.';
+
+  @override
+  String get reportPublishing => 'Publishing on GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub publication unconfirmed. Your report is saved locally.';
 
   @override
   String get reportDialogSave => 'Save report';
@@ -7860,6 +7898,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Turn by $turn, set colour to (k + 1) mod rule length, then move one cell';
   }
@@ -7952,6 +7994,11 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; regularized division';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radians. From (0.1, 0), skip 50 steps. Color each pixel by its distance to the nearest remaining orbit point, not by visit count.';
   }
 
   @override
@@ -8159,6 +8206,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vorCapped => 'Search stopped at the work cap';
+
+  @override
+  String get moduleHenonRecurrence => 'Hénon recurrence';
+
+  @override
+  String get henonRecurrenceRate => 'Recurrence';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Compare 256 points after 100 steps from the origin. A lit cell marks two visits within the threshold.';
 
   @override
   String get moduleDoubleDimer => 'Double-dimer loops';

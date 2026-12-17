@@ -30,6 +30,24 @@ bats test/scripts/*.bats
 
 The preflight regenerates checkout-local metadata without changing `pubspec.lock` or `rust/Cargo.lock`. Both lock hashes are checked and reported; Rust lock drift stops the gate before Flutter analysis. A full gate requires every terminal stage result; targeted unittest runs above are not a substitute for the complete Python family. See [the export-preparation runbook](runbook.md#offline-check-export-preparation) for the bounded native-assets repair and its dated source-bound results. ACAD-008-74 is done in `7ae1dbd6`; this does not qualify unintegrated feature candidates, device/browser journeys or a later source snapshot. No app suite was rerun by this documentation pass.
 
+## Lazy Susan flame (#765)
+
+Run `flutter test --no-pub test/modules/lazy_susan_flame_test.dart test/features/catalog/shared_fractal_flame_catalog_test.dart test/modules/fractal_flame_iteration_cap_test.dart test/animated/animated_fractal_flame_frame_delta_test.dart`.
+The one-step scalar probes invert the first affine transform at time 9 and
+compare shader readback for radii 0, ½, 1 and 1½. Only ½ turns, by π/4.
+Open Fractal Flame → Variation, confirm Swirl, choose Lazy Susan, save and
+restore. Expect value 41 and identical fixed-time pixels; 5–40 must not be
+selectable. In CPU-only mode verify the GPU-required message and no image
+export, then select Linear to resume. Run the catalog identity, localization,
+provenance and migration checks with the pinned offline gate. Software
+readback does not qualify hardware performance or live devices.
+
+## Coupled logistic lattice (#762)
+
+Run `flutter test --no-pub test/modules/coupled_logistic_lattice_test.dart test/modules/selected_palette_frame_test.dart test/fractal/palette_picker_test.dart test/cpu/cpu_formula_refinement_pack_test.dart` on the pinned setup. Check two known four-site rows, rotation, zero coupling, seed and wrap, non-square CPU tiles, stored controls, the live 128×128 boundary, snapshot and decoded lossless PNG. Verify 64 distinct frames, >100 changed foreground pixels for 0→1, grayscale 3, invariant alpha and identical grid on palette edits. Complete older images after a newer edit and after close; neither may publish. A point request must throw `UnsupportedError`; use `renderCpuFrame` with the stored parameters instead.
+
+In Explore search for **Coupled Logistic Map Lattice**, check the runtime thumbnail, open it, change R, Coupling, Iterations and Color, then save a PNG. Check the exported colors against the selected state, not an earlier thumbnail. In Compare, set different growth rates and drag the divider; neither pane should clear or recompute its grid. On desktop, batch-export Classic and an edited preset. Compare each decoded 1920×1080 PNG with its full-size grid, not a resized preview, and verify the original controls return after completion. Run the catalog matrix and live ledger guards and `flutter test --no-pub test/migration`: the successor retires just this shader and binds the Canvas view, with no replacement compiled shader. Software rendering is not hardware, cross-platform bit identity or release qualification.
+
 ## Rust bootstrap verification
 
 RUST-CORE-BOOTSTRAP preserves the Flutter renderer and existing StateSession/camera
@@ -612,6 +630,66 @@ See [the mathematics owner](../../research/milnor-brieskorn.md). `test/modules/m
 The final combined canonical check passed 46 selected shader, mathematics, public-count, shared-modal, Share-feedback and live-HUD tests, plus three academic-coverage tests and a clean analyzer. Earlier integrated attempts exposed stale public/localized counts; those failures were retained and the source counts were reconciled before the passing rerun. Fresh canonical 960×720 previews were decoded and bound to the unchanged shader hash. This focused pass does not replace the full common integration suite.
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
+
+## Cubic quaternion Julia
+
+Run `flutter test --no-pub test/modules/quaternion_julia_cubic_3d_test.dart`
+with the quadratic slice and rotation tests. Compare each transparent
+64 × 64 hit mask against 1,025 samples per ray using Hamilton products.
+Require both occupied and empty pixels and zero differences outside a
+one-pixel contour band. Check zero and mixed seeds, three camera and slice
+combinations, and PNG pixel equality after saving and reopening a rotated
+slice with a custom constant. At maximum steps and iterations, Grayscale
+must give equal channels on the centre ray. When zoom places the camera
+inside the set, the first exit must still give a nonuniform image.
+
+In Explore, open **Cubic Quaternion Julia**. Drag to rotate, change C2 and
+4D Slice, then save, reopen and export a PNG. If the slice is empty, return
+to Classic and move the slice away from zero in smaller increments. A thin
+feature may fall between ray samples; increase Steps to check it. The
+offscreen test measures finite resolution, not hardware GPU performance.
+
+## Hénon recurrence in Explore
+
+Run `flutter test --no-pub test/modules/henon_recurrence_test.dart`. Check
+coordinates after burn-in, equality at the distance limit, every diagonal and
+mirrored cell, and monotone occupancy up to ε = 2. The test renders the live
+thumbnail, saves and reloads an edit, changes the live threshold after capture,
+and compares the frozen snapshot and decoded 256×256 PNG against the mask.
+
+Search Explore for **Hénon** and open **Hénon recurrence**, not **Hénon Map**.
+Move Threshold from 0 to 0.10 to 0.50. The diagonal stays lit as the percentage
+rises from 0.39% to 5.15% to 33.99% for 256 samples. If you see “No fractals
+match your search.”, clear the query and search for `recurrence`. This checks
+the diagnostic, not hardware performance or OS file delivery.
+
+## Unit-square baker’s map
+
+Run `flutter test --no-pub test/modules/baker_map_test.dart`. The offscreen
+shader test places pixel centres on both sides of the split, the split itself
+and the included/excluded edges. Compare identity, three steps and twelve
+steps against binary strip reversal. Reopen an edited preset through the
+store and compare the decoded PNG export with the original RGBA frame.
+
+In Explore, search **Baker**. Open the wandering domain and the unit-square
+map separately. The latter opens at three steps with eight strips. Move Steps
+to zero for the unsliced coordinate field. If the search is empty, clear it
+and retry `unit square`. This does not qualify hardware or OS file delivery.
+
+## Threeply signed orbit
+
+Run `flutter test --no-pub test/modules/threeply_test.dart` and the migration
+suite. Check ten double-precision steps from (0.1, 0), (−0.1, 0) and (0, 0.25)
+against independent scalar values within 1e−8. Compare alpha at asymmetric
+128×96 pixel centers with distances to steps 51–70; this tests the compiled
+shader separately from the double calculation. The 256×256 candidate readback
+also verifies the compiled bytes and tester backend, not hardware precision.
+
+In Explore, correct a misspelled search after “No fractals match your search.”
+Open **Threeply Map**, check three colored loops, then change `b` in Controls.
+Reset parameters and compare with the opening frame. Replay the saved preset
+and export PNG. Require changed RGB on edit and identical decoded pixels for
+reset, replay and the frozen export at the same size on the same backend.
 
 ## Buddhabrot Full GPU budgets
 

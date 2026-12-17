@@ -1,3 +1,8 @@
+// Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
+// Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
+// Third-party: baker-map, see THIRD_PARTY_NOTICES.md
+// Third-party: henon-recurrence, see THIRD_PARTY_NOTICES.md
+// Third-party: par-threeply, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart';
@@ -156,6 +161,11 @@ class FractalMathematics {
             'Unverified effective update: relaxation uniform is not bound';
       }
       relationship = 'Related root-finding methods; not aliases';
+    } else if (file == 'threeply_gpu.frag') {
+      algebra = 'Real';
+      view = '2D view';
+      method = 'Orbit-trap coloring';
+      qualification = 'Source-reviewed recurrence';
     } else if (file == 'henon_gpu.frag') {
       family = 'Maps, flows and attractors';
       algebra = 'Real';
@@ -220,6 +230,20 @@ class FractalMathematics {
       qualification =
           'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
     }
+    if (module.id == 'henon_recurrence') {
+      family = 'Maps, flows and attractors';
+      algebra = 'Real';
+      view = 'Discrete field';
+      method = 'Source-reviewed recurrence';
+      qualification = _english.mathHenonRecurrence;
+    }
+    if (module.id == 'coupled_logistic_map_lattice') {
+      family = 'Cellular automata and growth';
+      algebra = 'Real';
+      view = 'Discrete field';
+      method = 'Source-reviewed recurrence';
+      qualification = _english.mathLatticeLimits;
+    }
     if (module.id == 'langton_ant') {
       family = 'Cellular automata and growth';
       algebra = 'Discrete';
@@ -227,6 +251,17 @@ class FractalMathematics {
       method = 'Exact multicolour ant walk';
       qualification = 'Finite walk on a bounded grid';
       relationship = 'Turn-rule variants of one ant';
+    }
+    if (module.id == 'quaternion_julia_cubic_3d') {
+      algebra = 'Quaternion';
+      method = 'Escape-time';
+      view = '3D volume';
+      qualification = _english.mathCubicQuaternionLimits;
+    }
+    if (module.id == 'baker_map') {
+      algebra = 'Real';
+      method = 'Discrete';
+      qualification = 'Stretch and stack on the half-open unit square';
     }
     if (module.id == 'ulam_spiral') {
       family = 'Number Theory';
@@ -291,6 +326,21 @@ class FractalMathematics {
     if (_module.id == 'zeta_critical_strip') {
       return display(l10n.mathZetaRule('ζ(s) = η(s)/(1 − 2^(1−s))'));
     }
+    if (_module.id == 'henon_recurrence') {
+      final epsilon = params['epsilon'] ?? .1;
+      return display('x′ = 1 − 1.4x² + y; y′ = 0.3x; '
+          '‖pᵢ − pⱼ‖₂ ≤ ε = $epsilon; i,j = 0…255');
+    }
+    if (_module.id == 'fractal_flame' && params['variation'] == 41) {
+      return display('${l10n.catalogOptionLazySusan}: '
+          'p′ = R(θ)p, θ = (π/2) max(1 − ‖p‖, 0)');
+    }
+    if (_module.id == 'coupled_logistic_map_lattice') {
+      final r = params['r'] ?? 3.9;
+      final c = params['coupling'] ?? 0.18;
+      return display('f(x) = $r·x(1−x); c = $c; '
+          'x′ᵢ = (1−c)f(xᵢ) + c/2·[f(xᵢ₋₁) + f(xᵢ₊₁)]');
+    }
     if (_module.id == 'langton_ant') {
       final rule = params['rule'] ?? _module.defaultPreset.params['rule'];
       return display(l10n.mathAntRule('$rule[k]'));
@@ -338,6 +388,15 @@ class FractalMathematics {
       return raw;
     }
 
+    if (_module.id == 'quaternion_julia_cubic_3d') {
+      final c = [for (var i = 0; i < 4; i++) bounded('c$i')].join(', ');
+      return display('q₀ = (x, y, z, ${bounded('sliceW')}), qₙ₊₁ = qₙ³ + c, '
+          'c = ($c), |q| > 4, N = ${bounded('iterations').round()}');
+    }
+    if (_module.id == 'baker_map') {
+      return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
+          'N = ${bounded('steps').round()}');
+    }
     final file = _reviewedFile(_module.shaderAsset);
     final trajectory = OrbitTrajectorySettings.defaultsForOrNull(_module.id);
     if (trajectory != null) {
@@ -430,6 +489,11 @@ class FractalMathematics {
       case 'householder_gpu.frag':
         return display(l10n.mathRegularizedRule(
             'z(n+1) = z - ${bounded('relaxation', 1)}*(u + 0.5*(f\'\'/f\')*u^2); u = f/f\'; f(z) = z^3 - 1'));
+      case 'threeply_gpu.frag':
+        return display(l10n.mathThreeplyRule(
+            'x′ = y − sign(x) |sin(x) cos(b) + c − x sin(a+b+c)|; '
+            'y′ = a − x; sign(0) = 0; '
+            'a = ${bounded('a')}, b = ${bounded('b')}, c = ${bounded('c')}'));
       case 'henon_gpu.frag':
         return display(l10n.mathHenonRule(
             'x(n+1) = 1 - 1.4*x(n)^2 + y(n); y(n+1) = 0.3*x(n)'));
@@ -457,6 +521,7 @@ class FractalMathematics {
         'shaders/root_finding/halley_gpu.frag',
         'shaders/root_finding/householder_gpu.frag',
         'shaders/strange_attractors/henon_gpu.frag',
+        'shaders/strange_attractors/threeply_gpu.frag',
         'shaders/3d_and_hypercomplex/hypercomplex_escape_time/quaternion_julia_2d_gpu.frag',
         'shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag',
         'shaders/ifs_and_geometric/ammann_beenker_gpu.frag',

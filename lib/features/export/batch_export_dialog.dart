@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
@@ -7,12 +8,16 @@ import 'package:provider/provider.dart';
 
 import 'package:flutter_fractals/core/models/export_options.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
+import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice.dart';
 import 'package:flutter_fractals/core/services/export/batch_export_service.dart';
 import 'package:flutter_fractals/core/services/export/export_coordinator.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
@@ -57,8 +62,7 @@ class BatchExportDialog extends StatefulWidget {
 }
 
 class _BatchExportDialogState extends State<BatchExportDialog> {
-  BatchExportService get _service =>
-      widget.batchExportService ?? const BatchExportService();
+  late final BatchExportService _service;
   ExportService get _exportService =>
       widget.exportService ?? const ExportService();
 
@@ -95,6 +99,19 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     final l10n = AppLocalizations.of(context)!;
 
     final initialModule = controller.module;
+    // Freeze each applied preset before the batch pump yields. Resizing the
+    // viewport bitmap would lose sites and rows in the Full HD output.
+    final discrete = initialModule.id == coupledLogisticId ||
+        initialModule.id == 'henon_recurrence';
+    late Future<Uint8List> Function(int, int) frozenPng;
+    _service = widget.batchExportService ??
+        (discrete
+            ? BatchExportService(
+                exportService: _exportService.withRasterizer(
+                  (width, height, _) => frozenPng(width, height),
+                ),
+              )
+            : const BatchExportService());
     final initialParams = Map<String, Object>.from(controller.params);
     final initialView = controller.view;
     final initialTransparent = controller.transparentBackground;
@@ -135,9 +152,22 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
       final result = await _service.exportPresets(
         boundaryKey: widget.boundaryKey,
         applyPreset: (preset) async {
+          if (discrete &&
+              controller.module.id != initialModule.id) {
+            throw StateError('Discrete batch lost its selected module');
+          }
           if (!presetBelongsToModule(preset, controller.module.id)) return;
           await controller.applyPreset(preset);
-          if (controller.module.id == 'langton_ant') {
+          if (discrete) {
+            final state = FractalRenderState(
+              params: controller.params,
+              view: controller.view,
+              transparentBackground: options.transparentBackground,
+            );
+            frozenPng = initialModule.id == coupledLogisticId
+                ? latticeFrameFor(state).png
+                : HenonRecurrenceFrame(state).png;
+          } else if (controller.module.id == 'langton_ant') {
             // The boundary is available only when the new exact grid has
             // painted. Waiting a fixed number of frames can save the prior
             // preset under this preset's name.

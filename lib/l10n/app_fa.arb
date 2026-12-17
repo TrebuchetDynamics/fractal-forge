@@ -21,6 +21,8 @@
   "catalogOptionDensity": "چگالی",
   "catalogOptionHighContrastMono": "تک‌رنگ با تضاد زیاد",
   "catalogOptionHorseshoe": "نعل اسب",
+  "catalogOptionLazySusan": "صفحهٔ گردان",
+  "lazySusanGpuOnly": "صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.",
   "catalogOptionHydrogenBlue": "آبی هیدروژن",
   "catalogOptionLinear": "خطی",
   "catalogOptionMagmaCore": "هستهٔ گدازه",
@@ -584,6 +586,10 @@
   "catalogTitleArnouxRauzyFractal": "فراکتال Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "دار نشان‌های اختری",
   "catalogTitleAstroidFractal": "فراکتال ستاره‌گون",
+  "moduleCubicQuaternionJulia": "جولیای کواترنیونی درجه سه",
+  "mathCubicQuaternionLimits": "وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.",
+  "moduleBakerMap": "نگاشت نانوا (مربع واحد)",
+  "mathBakerLimits": "کشش و روی هم چیدن. قرمز و سبز مختصات نهایی را نشان می‌دهند. نقاط بیرون مربع حذف می‌شوند.",
   "catalogTitleBakerWanderingDomainMap": "نگاشت نانوا / دامنهٔ سرگردان",
   "catalogTitleBarnsleyFern": "سرخس Barnsley",
   "catalogTitleBasilicaJulia": "Julia کلیسا",
@@ -911,6 +917,7 @@
   "catalogTitleHeartFractal": "فراکتال قلب",
   "catalogTitleHeartJulia": "Julia قلب",
   "catalogTitleHenonHeilesEscapeBasins": "حوضه‌های گریز Hénon–Heiles",
+  "catalogTitleThreeplyMap": "نگاشت Threeply",
   "catalogTitleHenonMap": "نگاشت Hénon",
   "catalogTitleHermanRingToralBandFatou": "حلقهٔ Herman / نوار چنبره‌ای Fatou",
   "catalogTitleHermiteFractal": "فراکتال Hermite",
@@ -2609,7 +2616,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "۱۱۰۶ فراکتال",
+  "homeFractalCountBadge": "۱۱۰۹ فراکتال",
   "catalogAllFractals": "همهٔ فراکتال‌ها",
   "catalogCategoriesScrollForward": "دسته‌های بیشتر",
   "catalogCategoriesScrollBack": "دسته‌های قبلی",
@@ -2820,7 +2827,7 @@
   "exportResolutionCustom": "سفارشی",
   "settingsColorTheme": "پوستهٔ رنگی",
   "settingsColorThemeSubtitle": "تضاد رنگی و سبک سطوح را انتخاب کنید.",
-  "settingsAboutBlurb": "کاوش در ۱۱۰۶ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
+  "settingsAboutBlurb": "کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
   "settingsSourceCode": "کد منبع",
   "settingsSourceCodeSubtitle": "مشاهدهٔ Fractal Forge در GitHub ↗",
   "settingsSourceCodeOpenFailed": "کد منبع باز نشد.",
@@ -2867,6 +2874,10 @@
   "reportDialogPreview": "پیش‌نمایش گزارش",
   "reportDialogCopiedText": "گزارش کپی شد",
   "reportDialogAiInstructions": "لطفاً با توجه به برچسب‌های انتخابی و یادداشت‌های زیر، این فراکتال را در Flutter Fractal Forge بررسی و اصلاح کنید یا بهبود دهید. با پیوند بازسازی و پارامترها و نمای ثبت‌شده، وضعیت را بازسازی کنید. وضعیت پردازشگر نشان‌دهندهٔ موتور انتخابی است، نه نتیجهٔ اندازه‌گیری عملکرد. علت را پیدا کنید، تغییر مشخصی برای رفع آن بدهید و با آزمون‌های مرتبط و بررسی تصویر، نتیجه را تأیید کنید.",
+  "reportDialogPublish": "انتشار در GitHub",
+  "reportDialogPublishHint": "گزارش شما به Pi Bolt ارسال می‌شود. گزارش در GitHub همراه با یادداشت‌ها و تنظیمات نما عمومی خواهد بود.",
+  "reportPublishing": "در حال انتشار در GitHub…",
+  "reportPublicationUnconfirmed": "انتشار در GitHub تأیید نشد. گزارش به‌صورت محلی ذخیره شد.",
   "reportDialogSave": "ذخیرهٔ گزارش",
   "reportDialogCopyJsonTitle": "کپی گزارش JSON",
   "reportDialogCopiedJson": "گزارش JSON کپی شد",
@@ -3120,6 +3131,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 نقطه روی یک حلقه، تا 160 نسل. هر نقطه از هر دو همسایه در ردیف قبلی استفاده می‌کند.",
   "mathAntRule": "\u2067طبق \u2066{turn}\u2069 بچرخید، مقدار رنگ را از \u2066(k + 1) mod طول قاعده\u2069 به دست آورید و یک خانه جلو بروید\u2069",
   "@mathAntRule": {
     "placeholders": {
@@ -3277,6 +3289,7 @@
       }
     }
   },
+  "mathThreeplyRule": "\u2066{equations}\u2069; بر حسب رادیان. از \u2066(0.1, 0)\u2069 شروع می‌کنیم و ۵۰ گام اول را کنار می‌گذاریم. رنگ هر پیکسل فاصله تا نزدیک‌ترین نقطهٔ باقی‌ماندهٔ مدار را نشان می‌دهد، نه تعداد بازدیدها را.",
   "mathHenonRule": "\u2067\u2066{equations}\u2069؛ حالت آغازین برابر \u20664*pixel\u2069؛ نمای گریز یا کرانداری\u2069",
   "@mathHenonRule": {
     "placeholders": {
@@ -3420,6 +3433,9 @@
   "vorFound": "گذر پیدا شد",
   "vorAbsent": "در این پنجرهٔ متناهی گذری نیست",
   "vorCapped": "جست‌وجو با رسیدن به سقف محاسبات متوقف شد",
+  "moduleHenonRecurrence": "بازگشت هنون",
+  "henonRecurrenceRate": "نرخ بازگشت",
+  "mathHenonRecurrence": "پس از 100 گام از مبدأ، 256 نقطه را مقایسه کنید. خانهٔ روشن دو بازدید را نشان می‌دهد که فاصلهٔ آن‌ها از آستانه بیشتر نیست.",
   "moduleDoubleDimer": "حلقه‌های دایمر دوگانه",
   "dimerDescription": "دو تطابق کامل و مستقل روی یک شبکهٔ مربعی متناهی را مقایسه کنید. یال‌های مشترک یک بار به رنگ خاکستری نمایش داده می‌شوند. حلقه‌های دیگر بر اساس عمق تودرتویی رنگ می‌گیرند. این مدل متناهی نشان‌دهندهٔ حد مقیاس در نیم‌صفحه نیست.",
   "dimerLayer": "لایه",

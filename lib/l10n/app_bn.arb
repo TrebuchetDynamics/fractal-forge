@@ -21,6 +21,8 @@
   "catalogOptionDensity": "ঘনত্ব",
   "catalogOptionHighContrastMono": "তীব্র বৈপরীত্যের একরঙা ছবি",
   "catalogOptionHorseshoe": "ঘোড়ার খুরের নাল",
+  "catalogOptionLazySusan": "ঘূর্ণায়মান চাকতি",
+  "lazySusanGpuOnly": "ঘূর্ণায়মান চাকতির জন্য GPU প্রয়োজন। GPU-তে যান বা অন্য রূপান্তর বেছে নিন।",
   "catalogOptionHydrogenBlue": "হাইড্রোজেনের নীল",
   "catalogOptionLinear": "রৈখিক",
   "catalogOptionMagmaCore": "ম্যাগমার কেন্দ্র",
@@ -656,6 +658,10 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy ফ্র্যাক্টাল",
   "catalogTitleAstralSigilLoom": "নক্ষত্রচিহ্নের তাঁত",
   "catalogTitleAstroidFractal": "অ্যাস্ট্রয়েড ফ্র্যাক্টাল",
+  "moduleCubicQuaternionJulia": "ঘন কোয়াটার্নিয়ন জুলিয়া",
+  "mathCubicQuaternionLimits": "সীমিত রেজোলিউশনে রশ্মির এক ধাপের চেয়ে সরু অংশ বাদ পড়তে পারে।",
+  "moduleBakerMap": "বেকারের ম্যাপ (একক বর্গ)",
+  "mathBakerLimits": "প্রসারিত করে স্তরে স্তরে সাজানো হয়। লাল ও সবুজ চূড়ান্ত স্থানাঙ্ক দেখায়। বর্গের বাইরের বিন্দু বাদ দেওয়া হয়।",
   "catalogTitleBakerWanderingDomainMap": "Baker / বিচরণশীল ডোমেন ম্যাপ",
   "catalogTitleBarnsleyFern": "Barnsley ফার্ন",
   "catalogTitleBasilicaJulia": "ব্যাসিলিকা Julia",
@@ -1013,6 +1019,7 @@
   "catalogTitleHeartFractal": "হৃদয় ফ্র্যাক্টাল",
   "catalogTitleHeartJulia": "হৃদয় Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles মুক্তি অঞ্চল",
+  "catalogTitleThreeplyMap": "Threeply ম্যাপ",
   "catalogTitleHenonMap": "Hénon ম্যাপ",
   "catalogTitleHermanRingToralBandFatou": "Herman বলয় / বলয়পৃষ্ঠের Fatou পটি",
   "catalogTitleHermiteFractal": "Hermite ফ্র্যাক্টাল",
@@ -2913,7 +2920,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "১১০৬টি ফ্র্যাক্টাল",
+  "homeFractalCountBadge": "১১০৯টি ফ্র্যাক্টাল",
   "catalogAllFractals": "সব ফ্র্যাক্টাল",
   "catalogCategoriesScrollForward": "আরও বিভাগ",
   "catalogCategoriesScrollBack": "আগের বিভাগ",
@@ -3129,7 +3136,7 @@
   "exportResolutionCustom": "নিজের পছন্দমতো",
   "settingsColorTheme": "রঙের থিম",
   "settingsColorThemeSubtitle": "বৈপরীত্য ও পৃষ্ঠের ধরন বাছুন।",
-  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৬টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
+  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৯টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
   "settingsSourceCode": "সোর্স কোড",
   "settingsSourceCodeSubtitle": "GitHub-এ Fractal Forge দেখুন ↗",
   "settingsSourceCodeOpenFailed": "সোর্স কোড খোলা যাচ্ছে না।",
@@ -3177,6 +3184,10 @@
   "reportDialogPreview": "প্রতিবেদনের পূর্বরূপ",
   "reportDialogCopiedText": "প্রতিবেদন কপি হয়েছে",
   "reportDialogAiInstructions": "নিচে বাছাই করা লেবেল ও মন্তব্যের ভিত্তিতে Flutter Fractal Forge-এর এই ফ্র্যাক্টালটি পরীক্ষা করে সংশোধন বা উন্নত করুন। একই অবস্থা আবার তৈরি করতে দেওয়া লিংক এবং সংরক্ষিত পরামিতি ও দৃশ্য ব্যবহার করুন। রেন্ডারারের অবস্থা থেকে শুধু নির্বাচিত ব্যবস্থা জানা যায়, কর্মদক্ষতার পরিমাপ নয়। কারণ নির্ণয় করে শুধু প্রয়োজনীয় পরিবর্তন করুন। প্রাসঙ্গিক পরীক্ষা চালিয়ে ও আঁকা ছবি যাচাই করে ফল নিশ্চিত করুন।",
+  "reportDialogPublish": "GitHub-এ প্রকাশ করুন",
+  "reportDialogPublishHint": "Pi Bolt আপনার প্রতিবেদন পাবে। নোট ও দৃশ্যের সেটিংসসহ GitHub ইস্যুটি সবার জন্য উন্মুক্ত থাকবে।",
+  "reportPublishing": "GitHub-এ প্রকাশ করা হচ্ছে…",
+  "reportPublicationUnconfirmed": "GitHub-এ প্রকাশ নিশ্চিত করা যায়নি। প্রতিবেদনটি স্থানীয়ভাবে সংরক্ষিত হয়েছে।",
   "reportDialogSave": "প্রতিবেদন রাখুন",
   "reportDialogCopyJsonTitle": "প্রতিবেদনের JSON কপি করুন",
   "reportDialogCopiedJson": "প্রতিবেদনের JSON কপি হয়েছে",
@@ -3536,6 +3547,7 @@
       }
     }
   },
+  "mathLatticeLimits": "একটি বলয়ে 256টি স্থান, সর্বোচ্চ 160টি প্রজন্ম। প্রতিটি স্থান আগের সারির দুই পাশের প্রতিবেশী ব্যবহার করে।",
   "mathAntRule": "{turn} অনুযায়ী ঘুরুন, রঙের মান দিন (k + 1) mod নিয়মের দৈর্ঘ্য, তারপর এক ঘর এগোন",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
@@ -3715,6 +3727,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; রেডিয়ানে। (0.1, 0) থেকে প্রথম ৫০ ধাপ বাদ দিন। প্রতিটি পিক্সেলের রং নির্ভর করে কক্ষপথের বাকি বিন্দুগুলোর মধ্যে নিকটতমটির দূরত্বের ওপর, কতবার সেখানে যাওয়া হয়েছে তার ওপর নয়।",
   "mathHenonRule": "{equations}; প্রাথমিক অবস্থা = 4*pixel; মুক্তি বা সীমাবদ্ধতার দৃশ্য",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3860,6 +3873,9 @@
   "vorFound": "পারাপার পাওয়া গেছে",
   "vorAbsent": "এই সসীম জানালায় পারাপার নেই",
   "vorCapped": "কাজের সীমায় পৌঁছে খোঁজা থেমেছে",
+  "moduleHenonRecurrence": "হেনন পুনরাবৃত্তি",
+  "henonRecurrenceRate": "পুনরাবৃত্তির হার",
+  "mathHenonRecurrence": "মূলবিন্দু থেকে 100 ধাপ পরে 256টি বিন্দু তুলনা করুন। উজ্জ্বল ঘর এমন দুটি অবস্থান দেখায় যাদের দূরত্ব নির্ধারিত সীমার বেশি নয়।",
   "moduleDoubleDimer": "দ্বৈত ডাইমার লুপ",
   "dimerDescription": "সসীম বর্গাকার ছকের দুটি স্বাধীন পূর্ণ জোড়বিন্যাস তুলনা করুন। অভিন্ন প্রান্তগুলো ধূসর রঙে একবার দেখা যায়। বাকি লুপগুলো কত স্তর ভেতরে আছে সেই অনুযায়ী রং করা হয়। এই সসীম মডেল অর্ধসমতলের স্কেল পরিবর্তনের সীমা নির্দেশ করে না।",
   "dimerLayer": "স্তর",

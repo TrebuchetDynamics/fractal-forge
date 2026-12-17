@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Gęstość",
   "catalogOptionHighContrastMono": "Monochromatyczny o dużym kontraście",
   "catalogOptionHorseshoe": "Podkowa",
+  "catalogOptionLazySusan": "Taca obrotowa",
+  "lazySusanGpuOnly": "Taca obrotowa wymaga GPU. Przełącz się na GPU lub wybierz inną wariację.",
   "catalogOptionHydrogenBlue": "Błękit wodoru",
   "catalogOptionLinear": "Liniowa",
   "catalogOptionMagmaCore": "Jądro magmy",
@@ -650,6 +652,10 @@
   "catalogTitleArnouxRauzyFractal": "Fraktal Arnoux–Rauzy’ego",
   "catalogTitleAstralSigilLoom": "Krosno astralnych znaków",
   "catalogTitleAstroidFractal": "Fraktal astroidy",
+  "moduleCubicQuaternionJulia": "Sześcienny zbiór Julii kwaternionów",
+  "mathCubicQuaternionLimits": "Rozdzielczość jest ograniczona. Szczegóły cieńsze niż jeden krok promienia mogą zniknąć.",
+  "moduleBakerMap": "Odwzorowanie piekarza (kwadrat jednostkowy)",
+  "mathBakerLimits": "Rozciąganie i układanie warstw. Czerwień i zieleń wskazują końcowe współrzędne. Punkty poza kwadratem są pomijane.",
   "catalogTitleBakerWanderingDomainMap": "Odwzorowanie Bakera / obszaru wędrującego",
   "catalogTitleBarnsleyFern": "Paproć Barnsleya",
   "catalogTitleBasilicaJulia": "Julia – bazylika",
@@ -1007,6 +1013,7 @@
   "catalogTitleHeartFractal": "Fraktal serca",
   "catalogTitleHeartJulia": "Julia – serce",
   "catalogTitleHenonHeilesEscapeBasins": "Baseny ucieczki Hénona–Heilesa",
+  "catalogTitleThreeplyMap": "Odwzorowanie Threeply",
   "catalogTitleHenonMap": "Odwzorowanie Hénona",
   "catalogTitleHermanRingToralBandFatou": "Pierścień Hermana / pas Fatou na torusie",
   "catalogTitleHermiteFractal": "Fraktal Hermite’a",
@@ -2913,7 +2920,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 fraktali",
+  "homeFractalCountBadge": "1109 fraktali",
   "catalogAllFractals": "Wszystkie fraktale",
   "catalogCategoriesScrollForward": "Więcej kategorii",
   "catalogCategoriesScrollBack": "Poprzednie kategorie",
@@ -3129,7 +3136,7 @@
   "exportResolutionCustom": "Własna",
   "settingsColorTheme": "Motyw kolorystyczny",
   "settingsColorThemeSubtitle": "Wybierz kontrast i styl powierzchni.",
-  "settingsAboutBlurb": "Odkrywaj 1106 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
+  "settingsAboutBlurb": "Odkrywaj 1109 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
   "settingsSourceCode": "Kod źródłowy",
   "settingsSourceCodeSubtitle": "Zobacz Fractal Forge w serwisie GitHub ↗",
   "settingsSourceCodeOpenFailed": "Nie udało się otworzyć kodu źródłowego.",
@@ -3177,6 +3184,10 @@
   "reportDialogPreview": "Podgląd raportu",
   "reportDialogCopiedText": "Skopiowano raport",
   "reportDialogAiInstructions": "Zbadaj i napraw lub ulepsz ten fraktal w aplikacji Flutter Fractal Forge na podstawie poniższych etykiet i uwag. Aby odtworzyć problem, użyj linku oraz zapisanych parametrów i widoku. Stan renderowania wskazuje wybrany silnik, a nie wynik pomiaru wydajności. Ustal przyczynę, wprowadź zmianę ograniczoną do problemu i sprawdź ją za pomocą odpowiednich testów oraz kontroli renderowania.",
+  "reportDialogPublish": "Opublikuj na GitHubie",
+  "reportDialogPublishHint": "Pi Bolt otrzyma zgłoszenie. Zgłoszenie na GitHubie będzie publiczne wraz z notatkami i ustawieniami widoku.",
+  "reportPublishing": "Publikowanie na GitHubie…",
+  "reportPublicationUnconfirmed": "Nie potwierdzono publikacji na GitHubie. Zgłoszenie zapisano lokalnie.",
   "reportDialogSave": "Zapisz raport",
   "reportDialogCopyJsonTitle": "Kopiuj raport w formacie JSON",
   "reportDialogCopiedJson": "Skopiowano raport w formacie JSON",
@@ -3536,6 +3547,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 punktów na pierścieniu, do 160 pokoleń. Każdy punkt korzysta z obu sąsiadów z poprzedniego wiersza.",
   "mathAntRule": "Skręć zgodnie z {turn}, ustaw kolor na (k + 1) mod długość reguły, a następnie przejdź o jedną komórkę",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
@@ -3715,6 +3727,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; W radianach. Od (0.1, 0) pomijamy 50 kroków. Kolor piksela wskazuje odległość do najbliższego z pozostałych punktów orbity, a nie liczbę odwiedzin.",
   "mathHenonRule": "{equations}; stan początkowy = 4*pixel; widok ucieczki i ograniczoności",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3860,6 +3873,9 @@
   "vorFound": "Znaleziono przejście",
   "vorAbsent": "Brak przejścia w tym skończonym oknie",
   "vorCapped": "Przerwano wyszukiwanie po osiągnięciu limitu pracy",
+  "moduleHenonRecurrence": "Rekurencja Hénona",
+  "henonRecurrenceRate": "Rekurencja",
+  "mathHenonRecurrence": "Porównaj 256 punktów po 100 krokach od początku układu. Jasna komórka oznacza dwie wizyty oddalone o nie więcej niż wartość progową.",
   "moduleDoubleDimer": "Pętle podwójnego modelu dimerowego",
   "dimerDescription": "Porównaj dwa niezależne skojarzenia doskonałe na skończonej siatce kwadratowej. Wspólne krawędzie widać raz, na szaro. Kolory pozostałych pętli zależą od głębokości zagnieżdżenia. Ten skończony model nie przedstawia granicy skalowania na półpłaszczyźnie.",
   "dimerLayer": "Warstwa",

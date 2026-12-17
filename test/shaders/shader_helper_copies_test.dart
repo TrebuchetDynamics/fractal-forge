@@ -17,7 +17,7 @@ const _helpers = <String,
     ({String canonicalFile, int canonicalCount, List<_Variant> variants})>{
   'linearToSRGB': (
     canonicalFile: _color,
-    canonicalCount: 468,
+    canonicalCount: 469,
     variants: [
       // Same transfer function using value/high/low variable names.
       (
@@ -28,7 +28,7 @@ const _helpers = <String,
       // Inlines both branches and keeps the cutoff in a local named c.
       (
         'inline-branches',
-        10,
+        9,
         'a73a4a32e07778cc0ee2de37d8707a98f6f3f2de502e6f53fa044335ea4f4a00',
       ),
       // Inlines only the low branch and keeps the cutoff in cut.

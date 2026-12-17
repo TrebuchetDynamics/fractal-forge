@@ -26,10 +26,65 @@ class FractalReportService {
     'Other',
   ];
 
-  const FractalReportService({this.issuesDirectory, this.environment});
+  const FractalReportService({
+    this.issuesDirectory,
+    this.environment,
+    this.executable,
+  });
 
   final String? issuesDirectory;
   final Map<String, String>? environment;
+  final File? executable;
+
+  String? get _directoryOverride =>
+      issuesDirectory ??
+      (environment ??
+              (kIsWeb ? const {} : Platform.environment))[issuesDirectoryEnv]
+          ?.trim();
+
+  /// Only execute the installed helper belonging to this Linux bundle.
+  /// A launch directory or a custom report directory cannot opt in.
+  Future<String> Function(File)? get githubPublisher {
+    if (kIsWeb || !Platform.isLinux || (_directoryOverride ?? '').isNotEmpty) {
+      return null;
+    }
+    final inbox = linuxIssuesDirectory(
+      executable ?? File(Platform.resolvedExecutable),
+      null,
+    );
+    if (inbox == null) return null;
+    final root = inbox.parent.path;
+    final helper = '$root/.git/forge-report-to-orbi.py';
+    bool regular(String path) =>
+        FileSystemEntity.typeSync(path, followLinks: false) ==
+        FileSystemEntityType.file;
+    bool enabled() =>
+        !Link('$root/.git').existsSync() &&
+        !Link(inbox.path).existsSync() &&
+        regular('$root/.git/forge-publish-reports') &&
+        regular(helper);
+    if (!enabled()) return null;
+
+    return (file) async {
+      if (!enabled() || file.parent.path != inbox.path || !regular(file.path)) {
+        throw const FileSystemException('Report publication unavailable');
+      }
+      final result = await Process.run('/usr/bin/python3', [
+        '-I',
+        helper,
+        '--submit',
+        file.path,
+      ], workingDirectory: root);
+      final url = (result.stdout as String).trim();
+      if (result.exitCode != 0 ||
+          !RegExp(
+            r'^https://github\.com/TrebuchetDynamics/fractal-forge/issues/[0-9]+$',
+          ).hasMatch(url)) {
+        throw const FormatException('Unconfirmed GitHub issue');
+      }
+      return url;
+    };
+  }
 
   Future<File> save({
     required String moduleId,
@@ -97,19 +152,14 @@ class FractalReportService {
   }
 
   Future<Directory> _resolveIssuesDirectory() async {
-    final explicitDirectory = issuesDirectory;
-    if (explicitDirectory != null) return Directory(explicitDirectory);
-
-    final envDirectory = (environment ??
-            (kIsWeb ? const {} : Platform.environment))[issuesDirectoryEnv]
-        ?.trim();
+    final envDirectory = _directoryOverride;
     if (envDirectory != null && envDirectory.isNotEmpty) {
       return Directory(envDirectory);
     }
 
     if (!kIsWeb && Platform.isLinux) {
       final local = linuxIssuesDirectory(
-        File(Platform.resolvedExecutable),
+        executable ?? File(Platform.resolvedExecutable),
         Directory.current,
       );
       if (local != null) return local;
@@ -126,7 +176,7 @@ class FractalReportService {
 
   /// A Linux bundle can be started directly, outside its checkout.
   @visibleForTesting
-  static Directory? linuxIssuesDirectory(File executable, Directory cwd) {
+  static Directory? linuxIssuesDirectory(File executable, Directory? cwd) {
     bool isForge(Directory root) =>
         File('${root.path}/scripts/linux-fractal-forge.sh').existsSync() &&
         File('${root.path}/pubspec.yaml').existsSync() &&
@@ -140,7 +190,7 @@ class FractalReportService {
     ) {
       if (isForge(dir)) return Directory('${dir.path}/issues');
     }
-    return isForge(cwd) ? Directory('${cwd.path}/issues') : null;
+    return cwd != null && isForge(cwd) ? Directory('${cwd.path}/issues') : null;
   }
 
   static String _stamp(DateTime value) => value

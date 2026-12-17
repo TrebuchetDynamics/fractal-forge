@@ -66,6 +66,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'حدوة حصان';
 
   @override
+  String get catalogOptionLazySusan => 'القرص الدوّار';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'يتطلب القرص الدوّار معالج الرسومات. بدّل إلى معالج الرسومات أو اختر تحويلاً آخر.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'أزرق الهيدروجين';
 
   @override
@@ -1757,6 +1764,20 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'كسيرية المنحنى النجمي';
 
   @override
+  String get moduleCubicQuaternionJulia => 'جوليا تكعيبية بالرباعيات';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'أخذ عينات بدقة محدودة. قد تختفي التفاصيل الأرفع من خطوة الشعاع.';
+
+  @override
+  String get moduleBakerMap => 'تحويل الخبّاز (مربع الوحدة)';
+
+  @override
+  String get mathBakerLimits =>
+      'تمديد وتكديس. يُظهر الأحمر والأخضر الإحداثيات النهائية. تُستبعد النقاط خارج المربع.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'تطبيق Baker / المجال المتجوّل';
 
@@ -2781,6 +2802,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'أحواض إفلات Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'تطبيق Threeply';
 
   @override
   String get catalogTitleHenonMap => 'تطبيق Hénon';
@@ -6725,7 +6749,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 كسيريات';
+  String get homeFractalCountBadge => '1109 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7149,7 +7173,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1106 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1109 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';
@@ -7236,6 +7260,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'يُرجى فحص هذه الكسيرية في Flutter Fractal Forge وإصلاحها أو تحسينها وفق الوسوم المحدّدة والملاحظات أدناه. استخدم الرابط والمعاملات والمشهد المسجّل لإعادة إنتاج المشكلة. تصف حالة العارض المحرّك المختار ولا تمثّل نتيجة قياس للأداء. حدّد السبب وأجرِ تعديلًا محدّدًا وتحقّق منه بالاختبارات المناسبة وفحص الرسم.';
+
+  @override
+  String get reportDialogPublish => 'النشر على GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'يتلقى Pi Bolt بلاغك. سيكون البلاغ على GitHub علنيًا بما في ذلك ملاحظاتك وإعدادات العرض.';
+
+  @override
+  String get reportPublishing => 'جارٍ النشر على GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'تعذّر تأكيد النشر على GitHub. تم حفظ البلاغ محليًا.';
 
   @override
   String get reportDialogSave => 'حفظ التقرير';
@@ -7923,6 +7961,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 موقعًا على حلقة، حتى 160 جيلًا. يستخدم كل موقع جارَيه من الصف السابق.';
+
+  @override
   String mathAntRule(String turn) {
     return 'انعطف وفق ⁦$turn⁩، واضبط اللون على ⁦(k + 1) mod⁩ طول القاعدة، ثم تقدّم خلية واحدة';
   }
@@ -8015,6 +8057,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '⁦$equation⁩؛ قسمة مع تنظيم عددي';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; بالراديان. نبدأ من ⁦(0.1, 0)⁩ ونتخطى أول 50 خطوة. يتحدد لون كل بكسل بالمسافة إلى أقرب نقطة متبقية في المدار، لا بعدد الزيارات.';
   }
 
   @override
@@ -8225,6 +8272,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vorCapped => 'توقّف البحث عند بلوغ حدّ العمليات';
+
+  @override
+  String get moduleHenonRecurrence => 'تكرار هينون';
+
+  @override
+  String get henonRecurrenceRate => 'نسبة التكرار';
+
+  @override
+  String get mathHenonRecurrence =>
+      'قارن 256 نقطة بعد 100 خطوة من نقطة الأصل. تشير الخلية المضيئة إلى زيارتين لا تتجاوز المسافة بينهما العتبة.';
 
   @override
   String get moduleDoubleDimer => 'حلقات المطابقة المزدوجة';

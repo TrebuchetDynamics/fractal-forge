@@ -66,6 +66,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Ferradura';
 
   @override
+  String get catalogOptionLazySusan => 'Bandeja giratória';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'A bandeja giratória requer a GPU. Mude para a GPU ou escolha outra variação.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Azul de hidrogênio';
 
   @override
@@ -1765,6 +1772,20 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal de astroide';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia cúbico de quatérnios';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'A resolução é limitada. Detalhes mais finos que um passo do raio podem desaparecer.';
+
+  @override
+  String get moduleBakerMap => 'Mapa do padeiro (quadrado unitário)';
+
+  @override
+  String get mathBakerLimits =>
+      'Esticar e empilhar. O vermelho e o verde mostram as coordenadas finais. Os pontos fora do quadrado são omitidos.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Mapa do padeiro / de domínio errante';
 
@@ -2811,6 +2832,9 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Bacias de escape de Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Mapa de Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Mapa de Hénon';
@@ -6797,7 +6821,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fractais';
+  String get homeFractalCountBadge => '1109 fractais';
 
   @override
   String get catalogAllFractals => 'Todos os fractais';
@@ -7212,7 +7236,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explore 1106 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
+      'Explore 1109 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
 
   @override
   String get settingsSourceCode => 'Código-fonte';
@@ -7300,6 +7324,20 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Investigue e corrija ou melhore este fractal no Flutter Fractal Forge com base nas etiquetas selecionadas e nas observações abaixo. Use o link de reprodução, os parâmetros e a vista capturados para reproduzir o problema. O status do renderizador indica o motor selecionado, não uma medição de desempenho. Identifique a causa, faça uma alteração pontual e verifique o resultado com testes e verificações de renderização pertinentes.';
+
+  @override
+  String get reportDialogPublish => 'Publicar no GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'O Pi Bolt recebe o relatório. A ocorrência no GitHub será pública, incluindo as suas notas e as definições da vista.';
+
+  @override
+  String get reportPublishing => 'A publicar no GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Publicação no GitHub não confirmada. O relatório foi guardado localmente.';
 
   @override
   String get reportDialogSave => 'Salvar relatório';
@@ -7996,6 +8034,10 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 pontos em um anel, até 160 gerações. Cada ponto usa os dois vizinhos da linha anterior.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Gire conforme $turn, defina a cor como (k + 1) mod comprimento da regra e avance uma célula';
   }
@@ -8088,6 +8130,11 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; divisão regularizada';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Em radianos. A partir de (0.1, 0), pule 50 passos. A cor de cada pixel indica a distância até o ponto mais próximo da órbita restante, não o número de visitas.';
   }
 
   @override
@@ -8296,6 +8343,16 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get vorCapped => 'Busca interrompida ao atingir o limite de cálculo';
+
+  @override
+  String get moduleHenonRecurrence => 'Recorrência de Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Recorrência';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Compare 256 pontos após 100 passos a partir da origem. Uma célula iluminada indica duas visitas cuja distância não ultrapassa o limite.';
 
   @override
   String get moduleDoubleDimer => 'Laços do modelo de dímeros duplos';

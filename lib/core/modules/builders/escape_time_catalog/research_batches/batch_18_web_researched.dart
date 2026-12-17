@@ -409,7 +409,7 @@ final List<EscapeTimeConfig> _batch18WebResearchedCatalog = [
         label: (l10n) => 'Variation',
         type: FractalParamType.enumeration,
         min: 0,
-        max: 4,
+        max: 41, // IDs 5–40 belong to the fixed flame entries.
         step: 1,
         defaultValue: 3,
         options: [
@@ -418,6 +418,7 @@ final List<EscapeTimeConfig> _batch18WebResearchedCatalog = [
           FractalParamOption(value: 2, label: (l10n) => 'Spherical'),
           FractalParamOption(value: 3, label: (l10n) => 'Swirl'),
           FractalParamOption(value: 4, label: (l10n) => 'Horseshoe'),
+          FractalParamOption(value: 41, label: (l10n) => 'Lazy Susan'),
         ],
       ),
       FractalParameter(

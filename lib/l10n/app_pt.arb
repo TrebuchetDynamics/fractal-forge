@@ -24,6 +24,8 @@
   "catalogOptionDensity": "Densidade",
   "catalogOptionHighContrastMono": "Monocromático de alto contraste",
   "catalogOptionHorseshoe": "Ferradura",
+  "catalogOptionLazySusan": "Bandeja giratória",
+  "lazySusanGpuOnly": "A bandeja giratória requer a GPU. Mude para a GPU ou escolha outra variação.",
   "catalogOptionHydrogenBlue": "Azul de hidrogênio",
   "catalogOptionLinear": "Linear",
   "@catalogOptionLinear": {
@@ -641,6 +643,10 @@
   "catalogTitleArnouxRauzyFractal": "Fractal de Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Tear de sigilos astrais",
   "catalogTitleAstroidFractal": "Fractal de astroide",
+  "moduleCubicQuaternionJulia": "Julia cúbico de quatérnios",
+  "mathCubicQuaternionLimits": "A resolução é limitada. Detalhes mais finos que um passo do raio podem desaparecer.",
+  "moduleBakerMap": "Mapa do padeiro (quadrado unitário)",
+  "mathBakerLimits": "Esticar e empilhar. O vermelho e o verde mostram as coordenadas finais. Os pontos fora do quadrado são omitidos.",
   "catalogTitleBakerWanderingDomainMap": "Mapa do padeiro / de domínio errante",
   "catalogTitleBarnsleyFern": "Samambaia de Barnsley",
   "catalogTitleBasilicaJulia": "Julia basílica",
@@ -1001,6 +1007,7 @@
   "catalogTitleHeartFractal": "Fractal de coração",
   "catalogTitleHeartJulia": "Julia coração",
   "catalogTitleHenonHeilesEscapeBasins": "Bacias de escape de Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Mapa de Threeply",
   "catalogTitleHenonMap": "Mapa de Hénon",
   "catalogTitleHermanRingToralBandFatou": "Anel de Herman / Faixa toroidal de Fatou",
   "catalogTitleHermiteFractal": "Fractal de Hermite",
@@ -2751,7 +2758,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 fractais",
+  "homeFractalCountBadge": "1109 fractais",
   "catalogAllFractals": "Todos os fractais",
   "catalogCategoriesScrollForward": "Mais categorias",
   "catalogCategoriesScrollBack": "Categorias anteriores",
@@ -2964,7 +2971,7 @@
   "exportResolutionCustom": "Personalizado",
   "settingsColorTheme": "Tema de cores",
   "settingsColorThemeSubtitle": "Escolha o contraste e o estilo das superfícies.",
-  "settingsAboutBlurb": "Explore 1106 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
+  "settingsAboutBlurb": "Explore 1109 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
   "settingsSourceCode": "Código-fonte",
   "settingsSourceCodeSubtitle": "Ver o Fractal Forge no GitHub ↗",
   "settingsSourceCodeOpenFailed": "Não foi possível abrir o código-fonte.",
@@ -3012,6 +3019,10 @@
   "reportDialogPreview": "Prévia do relatório",
   "reportDialogCopiedText": "Relatório copiado",
   "reportDialogAiInstructions": "Investigue e corrija ou melhore este fractal no Flutter Fractal Forge com base nas etiquetas selecionadas e nas observações abaixo. Use o link de reprodução, os parâmetros e a vista capturados para reproduzir o problema. O status do renderizador indica o motor selecionado, não uma medição de desempenho. Identifique a causa, faça uma alteração pontual e verifique o resultado com testes e verificações de renderização pertinentes.",
+  "reportDialogPublish": "Publicar no GitHub",
+  "reportDialogPublishHint": "O Pi Bolt recebe o relatório. A ocorrência no GitHub será pública, incluindo as suas notas e as definições da vista.",
+  "reportPublishing": "A publicar no GitHub…",
+  "reportPublicationUnconfirmed": "Publicação no GitHub não confirmada. O relatório foi guardado localmente.",
   "reportDialogSave": "Salvar relatório",
   "reportDialogCopyJsonTitle": "Copiar JSON do relatório",
   "reportDialogCopiedJson": "JSON do relatório copiado",
@@ -3278,6 +3289,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 pontos em um anel, até 160 gerações. Cada ponto usa os dois vizinhos da linha anterior.",
   "mathAntRule": "Gire conforme {turn}, defina a cor como (k + 1) mod comprimento da regra e avance uma célula",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",
@@ -3451,6 +3463,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; Em radianos. A partir de (0.1, 0), pule 50 passos. A cor de cada pixel indica a distância até o ponto mais próximo da órbita restante, não o número de visitas.",
   "mathHenonRule": "{equations}; estado inicial = 4*pixel; vista de escape e limitação",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",
@@ -3596,6 +3609,9 @@
   "vorFound": "Travessia encontrada",
   "vorAbsent": "Sem travessia nesta janela finita",
   "vorCapped": "Busca interrompida ao atingir o limite de cálculo",
+  "moduleHenonRecurrence": "Recorrência de Hénon",
+  "henonRecurrenceRate": "Recorrência",
+  "mathHenonRecurrence": "Compare 256 pontos após 100 passos a partir da origem. Uma célula iluminada indica duas visitas cuja distância não ultrapassa o limite.",
   "moduleDoubleDimer": "Laços do modelo de dímeros duplos",
   "dimerDescription": "Compare dois emparelhamentos perfeitos independentes de uma grade quadrada finita. As arestas comuns aparecem uma só vez em cinza. Os demais laços recebem cores conforme a profundidade de aninhamento. Este modelo finito não representa o limite de escala no semiplano.",
   "dimerLayer": "Camada",

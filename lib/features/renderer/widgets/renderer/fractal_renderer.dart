@@ -42,7 +42,9 @@ import 'fk_random_cluster_view.dart';
 import 'self_similar_measure_view.dart';
 import 'poisson_voronoi_crossing_view.dart';
 import 'uniform_spanning_tree_view.dart';
+import 'coupled_logistic_lattice_view.dart';
 import 'double_dimer_view.dart';
+import 'henon_recurrence_view.dart';
 import 'feedback_loop_view.dart';
 import 'number_wall_exact_renderer.dart';
 import 'package:flutter_fractals/features/viewer/epicycles_view.dart';
@@ -500,6 +502,42 @@ class _FractalRendererState extends State<FractalRenderer>
       );
     }
 
+    if (module.id == 'coupled_logistic_map_lattice' ||
+        module.id == 'henon_recurrence') {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      final state = FractalRenderState(
+        params: controller.params,
+        view: controller.view,
+        transparentBackground: controller.transparentBackground,
+      );
+      widget.renderSnapshotSink?.snapshot = FractalRenderSnapshot(
+        module: module,
+        state: state,
+        time: 0,
+        glowEnabled: false,
+        glowSigma: 0,
+        glowIntensity: 0,
+        kaleidoscopeEnabled: false,
+        kaleidoscopeSectors: 1,
+        kaleidoscopeMirror: false,
+        kaleidoscopeRotation: 0,
+        kaleidoscopeMirrorMode: 0,
+      );
+      if (module.id == 'henon_recurrence') {
+        return _wrapWithGestures(HenonRecurrenceView(
+          frame: HenonRecurrenceFrame(state),
+          boundaryKey: widget.boundaryKey,
+          readoutClearance: widget.gesturesEnabled
+              ? widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy)
+              : null,
+        ));
+      }
+      return _wrapWithGestures(CoupledLogisticLatticeView(
+        frame: latticeFrameFor(state),
+        boundaryKey: widget.boundaryKey,
+      ));
+    }
+
     if (module.id == 'double_dimer') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       widget.renderSnapshotSink?.snapshot = null;
@@ -689,6 +727,7 @@ class _FractalRendererState extends State<FractalRenderer>
             zoom: controller.view.zoom,
             anchored: controller.view.deepAnchor != null,
             power: (controller.params['power'] as num?)?.toDouble() ?? 2,
+            variation: controller.params['variation'],
           ),
         );
     final precisionDecision = renderPlan.precision;

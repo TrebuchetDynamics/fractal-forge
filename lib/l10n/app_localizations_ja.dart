@@ -66,6 +66,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogOptionHorseshoe => '馬蹄形';
 
   @override
+  String get catalogOptionLazySusan => '回転台';
+
+  @override
+  String get lazySusanGpuOnly => '回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。';
+
+  @override
   String get catalogOptionHydrogenBlue => '水素の青';
 
   @override
@@ -1755,6 +1761,19 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'アステロイド曲線のフラクタル';
 
   @override
+  String get moduleCubicQuaternionJulia => '3次四元数ジュリア集合';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      '解像度には限りがあります。レイの刻み幅より細い部分は表示されないことがあります。';
+
+  @override
+  String get moduleBakerMap => 'パン屋の写像（単位正方形）';
+
+  @override
+  String get mathBakerLimits => '引き伸ばして重ねます。赤と緑は最終座標を表します。正方形の外の点は表示しません。';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'Baker 写像／遊走領域をもつ写像';
 
   @override
@@ -2740,6 +2759,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles 系の脱出域';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply 写像';
 
   @override
   String get catalogTitleHenonMap => 'Hénon 写像';
@@ -6512,7 +6534,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 種類のフラクタル';
+  String get homeFractalCountBadge => '1109 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6897,7 +6919,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1106 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';
@@ -6982,6 +7004,20 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       '以下で選択したラベルとメモをもとに、Flutter Fractal Forge のこのフラクタルを調査し、修正または改善してください。再現用リンクと記録されたパラメータや表示を使って現象を再現してください。描画状態が示すのは選択した描画方式であり、性能の実測結果ではありません。原因を特定し、必要な箇所だけを変更して、関連テストと描画確認で検証してください。';
+
+  @override
+  String get reportDialogPublish => 'GitHub に公開';
+
+  @override
+  String get reportDialogPublishHint =>
+      'レポートは Pi Bolt に送信されます。メモと表示設定を含む Issue が GitHub で一般公開されます。';
+
+  @override
+  String get reportPublishing => 'GitHub に公開中…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub への公開を確認できませんでした。レポートは端末に保存されています。';
 
   @override
   String get reportDialogSave => 'レポートを保存';
@@ -7639,6 +7675,9 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits => '環状に並ぶ256点、最大160世代。各点は前の行の両隣の値を使います。';
+
+  @override
   String mathAntRule(String turn) {
     return '$turn に従って曲がり、色を (k + 1) mod（規則の長さ）に変更してから、1マス進みます';
   }
@@ -7730,6 +7769,11 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation。除算を正則化しています。';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; 角度はラジアン。(0.1, 0) から最初の 50 ステップを除き、各ピクセルを通過回数ではなく、残りの軌道上の最も近い点までの距離で色付けします。';
   }
 
   @override
@@ -7936,6 +7980,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get vorCapped => '計算量の上限に達したため探索を停止しました';
+
+  @override
+  String get moduleHenonRecurrence => 'エノン写像の再帰プロット';
+
+  @override
+  String get henonRecurrenceRate => '再帰率';
+
+  @override
+  String get mathHenonRecurrence =>
+      '原点から 100 ステップ進んだ後の 256 点を比較します。明るいセルは、2 回の訪問位置の距離がしきい値以下であることを示します。';
 
   @override
   String get moduleDoubleDimer => '二重ダイマーのループ';

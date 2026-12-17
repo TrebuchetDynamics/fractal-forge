@@ -55,7 +55,9 @@ import 'package:vector_math/vector_math_64.dart';
 /// controller.resetSession();
 /// ```
 class FractalController extends ChangeNotifier {
-  static const _curated2DPilotIds = {'mandelbrot', 'burning_ship', 'newton_z3'};
+  static const _curated2DIds = {
+    'mandelbrot', 'burning_ship', 'newton_z3', 'threeply',
+  };
 
   // Whole-shape framing, independent of the curated opening presets.
   static const _wholeShapeBounds = {
@@ -641,11 +643,11 @@ class FractalController extends ChangeNotifier {
     }
     cancelParamAnimation();
     _applyPreset(_module.defaultPreset);
-    // Pilot sessions keep their curated framing; other modules retain the
+    // These sessions keep their curated framing; other modules retain the
     // neutral session reset (distinct from applying a preset).
     if (_module.id != 'mandelbulb' &&
         _module.id != 'mandelbox' &&
-        !_curated2DPilotIds.contains(_module.id)) {
+        !_curated2DIds.contains(_module.id)) {
       _resetViewState();
     }
     _transparentBackground = false;
@@ -1165,6 +1167,7 @@ class FractalController extends ChangeNotifier {
     required bool zoomingIn,
   }) {
     if (_module.id == 'fibonacci_complex_julia' ||
+        _module.id == 'coupled_logistic_map_lattice' ||
         !_adaptiveIterationsEnabled ||
         !zoomingIn) {
       return null;

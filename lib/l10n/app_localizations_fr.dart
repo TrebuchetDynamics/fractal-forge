@@ -66,6 +66,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Fer à cheval';
 
   @override
+  String get catalogOptionLazySusan => 'Plateau tournant';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Le plateau tournant nécessite le GPU. Passez au GPU ou sélectionnez une autre variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Bleu hydrogène';
 
   @override
@@ -1768,6 +1775,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractale en astroïde';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia cubique en quaternions';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'La résolution est limitée. Les détails plus fins qu’un pas du rayon peuvent disparaître.';
+
+  @override
+  String get moduleBakerMap => 'Transformation du boulanger (carré unité)';
+
+  @override
+  String get mathBakerLimits =>
+      'Étirement et empilement. Le rouge et le vert indiquent les coordonnées finales. Les points hors du carré sont masqués.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Application de Baker / à domaine errant';
 
@@ -2821,6 +2842,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Bassins d’échappement de Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Application de Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Application de Hénon';
@@ -6815,7 +6839,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 106 fractales';
+  String get homeFractalCountBadge => '1 109 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7232,7 +7256,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 106 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 109 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -7321,6 +7345,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Analysez cette fractale dans Flutter Fractal Forge et corrigez-la ou améliorez-la en vous appuyant sur les étiquettes sélectionnées et les notes ci-dessous. Reproduisez le problème à l’aide du lien de reproduction, des paramètres et de la vue enregistrés. L’état du moteur de rendu indique le mode choisi, pas une mesure de performance. Identifiez la cause, apportez une modification ciblée et vérifiez-la à l’aide de tests et de contrôles de rendu adaptés.';
+
+  @override
+  String get reportDialogPublish => 'Publier sur GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt reçoit votre rapport. Le ticket GitHub sera public, y compris vos notes et les paramètres de la vue.';
+
+  @override
+  String get reportPublishing => 'Publication sur GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Publication sur GitHub non confirmée. Le rapport est enregistré localement.';
 
   @override
   String get reportDialogSave => 'Enregistrer le rapport';
@@ -8019,6 +8057,10 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 sites sur un anneau, jusqu’à 160 générations. Chaque site utilise ses deux voisins de la ligne précédente.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Tourner selon $turn, attribuer la couleur (k + 1) mod longueur de la règle, puis avancer d’une cellule';
   }
@@ -8111,6 +8153,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation ; division régularisée';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; En radians. À partir de (0.1, 0), on ignore les 50 premiers pas. La couleur de chaque pixel indique la distance au point le plus proche de l’orbite restante, pas le nombre de passages.';
   }
 
   @override
@@ -8319,6 +8366,16 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vorCapped => 'Recherche arrêtée à la limite de calcul';
+
+  @override
+  String get moduleHenonRecurrence => 'Récurrence de Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Récurrence';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Comparez 256 points après 100 pas depuis l’origine. Une case allumée indique deux visites séparées d’une distance inférieure ou égale au seuil.';
 
   @override
   String get moduleDoubleDimer => 'Boucles de doubles dimères';

@@ -9,7 +9,7 @@ without downloading anything. The app builds independently of this folder.
 ## Compare with Fractal Forge
 
 Use the [project matrix](MATRIX.md) to find a source file, its closest Forge
-shader and a comparison to run. The [ranked findings](docs/catalog-opportunities.md)
+renderer and a comparison to run. The [ranked findings](docs/catalog-opportunities.md)
 cover new maps and 3D systems, existing variants to check before adding more,
 and measured control behavior in Buddhabrot Full. The [reproduction steps](docs/catalog-opportunities.md#reproduce-the-checks)
 work without the external clones.
