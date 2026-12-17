@@ -1490,6 +1490,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('TANH-JULIA-ZOOM-806', [
+    'shaders/trigonometric_and_transcendental/hyperbolic/tanh_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
