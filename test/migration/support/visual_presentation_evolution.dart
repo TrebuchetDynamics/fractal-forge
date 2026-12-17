@@ -1481,6 +1481,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/vicsek_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('INVERSE-FIFTH-FRAMING-800', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
