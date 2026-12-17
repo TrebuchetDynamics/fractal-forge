@@ -1459,6 +1459,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DIM-3D-DEFAULTS-780', [
+    'shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag',
+    'shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

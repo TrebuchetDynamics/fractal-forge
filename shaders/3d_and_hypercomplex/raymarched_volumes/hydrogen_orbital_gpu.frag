@@ -90,6 +90,11 @@ vec2 raySphere(vec3 origin, vec3 dir, float radius) {
   return vec2(-b - h, -b + h);
 }
 
+// Without these two factors only a core less than one unit wide passed
+// the density threshold, and the cloud added less than 2% to the backdrop.
+const float OPACITY_GAIN = 6.0;
+const float DENSITY_BOOST = 40.0;
+
 float orbitalDensity(vec3 p) {
   float scale = max(uRadialScale, 0.1);
   vec3 q = p / scale;
@@ -101,7 +106,7 @@ float orbitalDensity(vec3 p) {
   float psi = radial * y20;
 
   // Raw |ψ|² is tiny (~1e-2). Normalize into the prompt's ρ thresholds.
-  float rho = psi * psi * 48.0 * max(uDensityGain, 0.0);
+  float rho = psi * psi * 48.0 * DENSITY_BOOST * max(uDensityGain, 0.0);
 
   // Prompt perturbation: Δ = noise_perlin(4x,4y,4z) * 0.4 for r > 1.2.
   // The phase is periodic, so animation/export loops do not jump abruptly.
@@ -185,7 +190,9 @@ void main() {
     if (matter > 0.001) {
       vec3 sampleColor = densityColor(rho, p);
       float sampleAlpha = matter * (0.045 + 0.075 * clamp(rho, 0.0, 1.0)) * dt;
-      sampleAlpha = clamp(sampleAlpha, 0.0, 0.18);
+      // The cloud is thin: without this gain it adds less than 2% to the
+      // backdrop and the orbital cannot be seen.
+      sampleAlpha = clamp(sampleAlpha * OPACITY_GAIN, 0.0, 0.18);
 
       // Front-to-back compositing in linear color.
       float oneMinusA = 1.0 - accumAlpha;
