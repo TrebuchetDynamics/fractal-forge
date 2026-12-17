@@ -2845,6 +2845,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Bacini di fuga di Hénon–Heiles';
 
   @override
+  String get catalogTitleThreeplyMap => 'Mappa di Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Mappa di Hénon';
 
   @override
@@ -6836,7 +6839,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 frattali';
+  String get homeFractalCountBadge => '1108 frattali';
 
   @override
   String get catalogAllFractals => 'Tutti i frattali';
@@ -7253,7 +7256,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Esplora 1107 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
+      'Esplora 1108 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
 
   @override
   String get settingsSourceCode => 'Codice sorgente';
@@ -8152,6 +8155,11 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; divisione regolarizzata';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radianti. Da (0.1, 0) si saltano 50 passi. Il colore di ogni pixel indica la distanza dal punto più vicino dell’orbita rimanente, non il numero di passaggi.';
   }
 
   @override

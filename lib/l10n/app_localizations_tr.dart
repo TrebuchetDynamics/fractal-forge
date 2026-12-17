@@ -2805,6 +2805,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Hénon–Heiles kaçış havzaları';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply dönüşümü';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon dönüşümü';
 
   @override
@@ -6733,7 +6736,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fraktal';
+  String get homeFractalCountBadge => '1108 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7146,7 +7149,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1107 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1108 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';
@@ -8037,6 +8040,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; düzenlileştirilmiş bölme';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radyan cinsinden. (0.1, 0) noktasından itibaren ilk 50 adımı atlayın. Her pikselin rengi ziyaret sayısını değil, kalan en yakın yörünge noktasına uzaklığı gösterir.';
   }
 
   @override

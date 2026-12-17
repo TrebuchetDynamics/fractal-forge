@@ -1101,6 +1101,7 @@
   "catalogTitleHeartFractal": "하트 프랙탈",
   "catalogTitleHeartJulia": "하트 Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles 탈출 영역",
+  "catalogTitleThreeplyMap": "Threeply 사상",
   "catalogTitleHenonMap": "Hénon 사상",
   "catalogTitleHermanRingToralBandFatou": "Herman 고리 / 원환 띠 Fatou 영역",
   "catalogTitleHermiteFractal": "Hermite 프랙탈",
@@ -3010,7 +3011,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "프랙탈 1,107개",
+  "homeFractalCountBadge": "프랙탈 1,108개",
   "catalogAllFractals": "모든 프랙탈",
   "catalogCategoriesScrollForward": "카테고리 더 보기",
   "catalogCategoriesScrollBack": "이전 카테고리",
@@ -3226,7 +3227,7 @@
   "exportResolutionCustom": "사용자 지정",
   "settingsColorTheme": "색상 테마",
   "settingsColorThemeSubtitle": "대비와 배경 스타일을 선택하세요.",
-  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
+  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,108개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
   "settingsSourceCode": "소스 코드",
   "settingsSourceCodeSubtitle": "GitHub에서 Fractal Forge 보기 ↗",
   "settingsSourceCodeOpenFailed": "소스 코드를 열 수 없습니다.",
@@ -3817,6 +3818,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; 라디안 단위입니다. (0.1, 0)에서 시작해 처음 50단계를 건너뜁니다. 각 픽셀의 색은 방문 횟수가 아니라 남은 궤도에서 가장 가까운 점까지의 거리를 나타냅니다.",
   "mathHenonRule": "{equations}; 초기 상태 = 4*pixel; 탈출 여부와 유계성 보기",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

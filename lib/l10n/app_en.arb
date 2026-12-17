@@ -946,6 +946,10 @@
   "catalogTitleHeartFractal": "Heart Fractal",
   "catalogTitleHeartJulia": "Heart Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles Escape Basins",
+  "catalogTitleThreeplyMap": "Threeply Map",
+  "@catalogTitleThreeplyMap": {
+    "description": "Short name of the Threeply map in Explore and the viewer title."
+  },
   "catalogTitleHenonMap": "Hénon Map",
   "catalogTitleHermanRingToralBandFatou": "Herman Ring / Toral-Band Fatou",
   "catalogTitleHermiteFractal": "Hermite Fractal",
@@ -2517,7 +2521,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 fractals",
+  "homeFractalCountBadge": "1108 fractals",
 
   "catalogAllFractals": "All Fractals",
   "catalogCategoriesScrollForward": "More categories",
@@ -2685,7 +2689,7 @@
   "exportResolutionCustom": "Custom",
   "settingsColorTheme": "Color Theme",
   "settingsColorThemeSubtitle": "Choose a contrast and surface style.",
-  "settingsAboutBlurb": "GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.",
+  "settingsAboutBlurb": "GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.",
   "settingsSourceCode": "Source code",
   "settingsSourceCodeSubtitle": "View Fractal Forge on GitHub ↗",
   "settingsSourceCodeOpenFailed": "Unable to open source code.",
@@ -3231,6 +3235,16 @@
     "placeholders": {
       "equation": {
         "type": "String"
+      }
+    }
+  },
+  "mathThreeplyRule": "{equations}; Radians. From (0.1, 0), skip 50 steps. Color each pixel by its distance to the nearest remaining orbit point, not by visit count.",
+  "@mathThreeplyRule": {
+    "description": "Viewer formula details: explain how pixel colors measure a finite orbit. Preserve the seed coordinates.",
+    "placeholders": {
+      "equations": {
+        "type": "String",
+        "description": "Simultaneous update equations with the current coefficients, e.g. a = −55. Angles in radians."
       }
     }
   },

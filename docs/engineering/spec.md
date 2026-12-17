@@ -35,6 +35,17 @@ encode the final x and y, and blue alternates across eighths of the final y.
 The shader takes resolution (slots 0–1), pan (2–3), zoom (4), integer Steps
 (5, 0–12, default 3, zero is identity) and transparent background (6).
 
+Threeply (`threeply`) uses the map shader with coefficients `a`, `b`, `c` in
+float slots 10–12 (defaults −55, −1, −42). In radians, simultaneously update
+`x′ = y − sign(x) abs(sin(x) cos(b) + c − x sin(a+b+c))` and `y′ = a − x`,
+with `sign(0) = 0`. Each pixel starts the same orbit at (0.1, 0), discards
+50 steps and measures its minimum Euclidean distance to the next 20–256
+points (Iterations, default 160). This is neither a density histogram nor an
+escape test; the standard bailout slot has no editor. One camera unit spans
+100 map units. The default center (−0.23, −0.32) and zoom 0.86 fit the three
+loops. Distance drives the palette and brightness; transparent export uses
+`exp(−0.35 × distance)` as alpha. No CPU precision route is provided.
+
 Buddhabrot Full (`buddhabrot_full`) tests the first `samples` deterministic
 seeds per GPU fragment (slot 10, 4–32). It replays only orbits whose zero-based
 escape index is at least `minIter` (slot 11, 1–80), capped by the effective
