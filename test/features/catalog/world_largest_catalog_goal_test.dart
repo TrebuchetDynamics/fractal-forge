@@ -17,6 +17,9 @@ void main() {
       final registry = ModuleRegistry();
       final catalog = CatalogRepository.fromRegistry(registry);
 
+      final cubic = catalog.byCatalogId('core.quaternion_julia_cubic_3d');
+      expect(cubic.category, 'Complex dynamics');
+      expect(cubic.module.shaderAsset, 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag');
       final baker = catalog.byCatalogId('core.baker_map');
       expect(baker.category, 'Maps, flows and attractors');
       expect(baker.module.shaderAsset, 'shaders/strange_attractors/baker_map_gpu.frag');

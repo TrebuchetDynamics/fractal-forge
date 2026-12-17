@@ -692,6 +692,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy फ्रैक्टल",
   "catalogTitleAstralSigilLoom": "तारकीय चिह्नों का करघा",
   "catalogTitleAstroidFractal": "तारक वक्र फ्रैक्टल",
+  "moduleCubicQuaternionJulia": "घन क्वाटरनियन जूलिया",
+  "mathCubicQuaternionLimits": "रिज़ॉल्यूशन सीमित है। किरण के एक चरण से पतले विवरण छूट सकते हैं।",
   "moduleBakerMap": "बेकर मैप (इकाई वर्ग)",
   "mathBakerLimits": "खींचकर परतें लगाएँ। लाल और हरा अंतिम निर्देशांक दिखाते हैं। वर्ग के बाहर के बिंदु हटा दिए जाते हैं।",
   "catalogTitleBakerWanderingDomainMap": "Baker / भटकते प्रांत का प्रतिचित्र",
@@ -3041,7 +3043,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 फ्रैक्टल",
+  "homeFractalCountBadge": "1108 फ्रैक्टल",
   "catalogAllFractals": "सभी फ्रैक्टल",
   "catalogCategoriesScrollForward": "और श्रेणियाँ",
   "catalogCategoriesScrollBack": "पिछली श्रेणियाँ",
@@ -3257,7 +3259,7 @@
   "exportResolutionCustom": "मनचाहा",
   "settingsColorTheme": "रंग रूप",
   "settingsColorThemeSubtitle": "कंट्रास्ट और सतह की शैली चुनें।",
-  "settingsAboutBlurb": "GPU की मदद से ऐप में उपलब्ध 1107 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।",
+  "settingsAboutBlurb": "GPU की मदद से ऐप में उपलब्ध 1108 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।",
   "settingsSourceCode": "स्रोत कोड",
   "settingsSourceCodeSubtitle": "GitHub पर Fractal Forge देखें ↗",
   "settingsSourceCodeOpenFailed": "स्रोत कोड नहीं खुल सका।",

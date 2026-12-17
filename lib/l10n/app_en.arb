@@ -601,6 +601,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy Fractal",
   "catalogTitleAstralSigilLoom": "Astral Sigil Loom",
   "catalogTitleAstroidFractal": "Astroid Fractal",
+  "moduleCubicQuaternionJulia": "Cubic Quaternion Julia",
+  "mathCubicQuaternionLimits": "Finite resolution. Ray samples can miss details thinner than one step.",
   "moduleBakerMap": "Baker’s Map (Unit Square)",
   "mathBakerLimits": "Stretch and stack. Red and green show the final coordinates. Points outside the square are clipped.",
   "@moduleBakerMap": {"description": "Explore and viewer title. Distinguish the unit-square map from the complex Baker domain."},
@@ -2513,7 +2515,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 fractals",
+  "homeFractalCountBadge": "1108 fractals",
 
   "catalogAllFractals": "All Fractals",
   "catalogCategoriesScrollForward": "More categories",
@@ -2681,7 +2683,7 @@
   "exportResolutionCustom": "Custom",
   "settingsColorTheme": "Color Theme",
   "settingsColorThemeSubtitle": "Choose a contrast and surface style.",
-  "settingsAboutBlurb": "GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.",
+  "settingsAboutBlurb": "GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.",
   "settingsSourceCode": "Source code",
   "settingsSourceCodeSubtitle": "View Fractal Forge on GitHub ↗",
   "settingsSourceCodeOpenFailed": "Unable to open source code.",

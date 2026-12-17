@@ -4640,6 +4640,11 @@
     "capability": "static"
   },
   {
+    "id": "quaternion_julia_cubic_3d",
+    "shaderAsset": "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag",
+    "capability": "static"
+  },
+  {
     "id": "quaternion_mandelbrot_3d",
     "shaderAsset": "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_mandelbrot_3d_gpu.frag",
     "capability": "timeDriven"

@@ -1768,6 +1768,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractale en astroïde';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia cubique en quaternions';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'La résolution est limitée. Les détails plus fins qu’un pas du rayon peuvent disparaître.';
+
+  @override
   String get moduleBakerMap => 'Transformation du boulanger (carré unité)';
 
   @override
@@ -6822,7 +6829,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 107 fractales';
+  String get homeFractalCountBadge => '1 108 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7239,7 +7246,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 107 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 108 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';

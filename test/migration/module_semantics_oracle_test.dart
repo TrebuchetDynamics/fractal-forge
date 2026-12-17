@@ -437,6 +437,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(appReports.keys, unorderedEquals(languages.keys));
   applyTransition(appReports);
+  final cubicJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-767.json')
+      .readAsStringSync()) as Map;
+  expect(cubicJulia.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(cubicJulia);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

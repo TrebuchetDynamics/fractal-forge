@@ -662,6 +662,8 @@
   "catalogTitleArnouxRauzyFractal": "Fractal Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Khung dệt ấn tinh tú",
   "catalogTitleAstroidFractal": "Fractal đường sao",
+  "moduleCubicQuaternionJulia": "Julia quaternion bậc ba",
+  "mathCubicQuaternionLimits": "Độ phân giải hữu hạn. Chi tiết mỏng hơn một bước tia có thể bị bỏ sót.",
   "moduleBakerMap": "Ánh xạ thợ làm bánh (hình vuông đơn vị)",
   "mathBakerLimits": "Kéo giãn và xếp chồng. Màu đỏ và xanh lục biểu thị tọa độ cuối. Các điểm ngoài hình vuông bị ẩn.",
   "catalogTitleBakerWanderingDomainMap": "Ánh xạ thợ bánh / miền lang thang",
@@ -2924,7 +2926,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 mẫu fractal",
+  "homeFractalCountBadge": "1108 mẫu fractal",
   "catalogAllFractals": "Tất cả fractal",
   "catalogCategoriesScrollForward": "Thêm danh mục",
   "catalogCategoriesScrollBack": "Các danh mục trước",
@@ -3140,7 +3142,7 @@
   "exportResolutionCustom": "Tùy chỉnh",
   "settingsColorTheme": "Giao diện màu",
   "settingsColorThemeSubtitle": "Chọn độ tương phản và kiểu bề mặt.",
-  "settingsAboutBlurb": "Khám phá 1107 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
+  "settingsAboutBlurb": "Khám phá 1108 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
   "settingsSourceCode": "Mã nguồn",
   "settingsSourceCodeSubtitle": "Xem Fractal Forge trên GitHub ↗",
   "settingsSourceCodeOpenFailed": "Không mở được mã nguồn.",

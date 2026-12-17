@@ -1755,6 +1755,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogTitleAstroidFractal => '별모양선 프랙탈';
 
   @override
+  String get moduleCubicQuaternionJulia => '3차 사원수 줄리아 집합';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      '해상도가 제한되어 광선 한 단계보다 얇은 부분은 보이지 않을 수 있습니다.';
+
+  @override
   String get moduleBakerMap => '제빵사 사상(단위 정사각형)';
 
   @override
@@ -6527,7 +6534,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,107개';
+  String get homeFractalCountBadge => '프랙탈 1,108개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6916,7 +6923,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,108개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';

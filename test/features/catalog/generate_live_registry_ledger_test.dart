@@ -44,6 +44,11 @@ void main() {
     expect(lattice['family'], 'cellular_automata');
     expect(lattice['mathematical_identity_type'], 'rule');
     expect(lattice['renderer_path'], 'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart');
+    final cubic = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'quaternion_julia_cubic_3d',
+    );
+    expect(cubic['family'], 'distance_estimated_3d_raymarch');
+    expect(cubic['renderer_path'], 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag');
     final baker = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'baker_map',
     );

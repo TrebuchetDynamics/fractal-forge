@@ -3627,6 +3627,18 @@ abstract class AppLocalizations {
   /// **'Astroid Fractal'**
   String get catalogTitleAstroidFractal;
 
+  /// No description provided for @moduleCubicQuaternionJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic Quaternion Julia'**
+  String get moduleCubicQuaternionJulia;
+
+  /// No description provided for @mathCubicQuaternionLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite resolution. Ray samples can miss details thinner than one step.'**
+  String get mathCubicQuaternionLimits;
+
   /// Explore and viewer title. Distinguish the unit-square map from the complex Baker domain.
   ///
   /// In en, this message translates to:
@@ -12626,7 +12638,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1107 fractals'**
+  /// **'1108 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13292,7 +13304,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.

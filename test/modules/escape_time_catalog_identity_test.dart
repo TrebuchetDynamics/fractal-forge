@@ -60,6 +60,7 @@ const _addedAfterCapture = {
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
   'baker_map',
+  'quaternion_julia_cubic_3d',
   'feedback_loop',
 };
 
