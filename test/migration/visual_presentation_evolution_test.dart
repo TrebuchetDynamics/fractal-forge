@@ -573,9 +573,15 @@ void main() {
       ifsCurveFramingPaths,
     ),
     (
+      'IFS set framing binds only its sources and exact default views',
+      ifsSetFramingTask,
+      'IFS-CURVE-FIGURES-778',
+      ifsSetFramingPaths,
+    ),
+    (
       'DEFAULT-VIEW-FRAMING-779 binds only its sources and exact default views',
       defaultViewFraming779Task,
-      'IFS-CURVE-FIGURES-778',
+      'IFS-SET-FIGURES-777',
       defaultViewFraming779Paths,
     ),
   ]) {

@@ -310,6 +310,7 @@ void main() {
       dla3dTask,
       mengerSectionTask,
       ifsCurveFramingTask,
+      ifsSetFramingTask,
       defaultViewFraming779Task,
     ];
     final maintenanceTasks = [

@@ -537,6 +537,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(ifsCurveFraming);
+  final ifsSetFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-777.json')
+      .readAsStringSync()) as Map;
+  expect(ifsSetFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(ifsSetFraming);
   final defaultViewFraming = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-779.json')
       .readAsStringSync()) as Map;

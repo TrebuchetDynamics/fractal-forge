@@ -140,7 +140,7 @@ final List<EscapeTimeConfig> _newEscapeTimeFractalsCatalog = [
     shaderAsset: 'shaders/escape_time_family/polynomial_maps/astroid_gpu.frag',
     defaultIterations: 160,
     // Frame the figure. Classic keeps the view that this entry had before.
-    defaultCenterX: 0.0,
+    defaultCenterX: -0.5,
     defaultCenterY: 0.0,
     defaultZoom: 0.2,
     classicPreset: buildEscapeTimeModule(EscapeTimeConfig(

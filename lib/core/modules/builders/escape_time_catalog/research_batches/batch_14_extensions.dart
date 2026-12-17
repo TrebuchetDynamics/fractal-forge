@@ -437,7 +437,7 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     defaultIterations: 200,
     defaultBailout: 10.0,
     // Frame the figure. Classic keeps the view that this entry had before.
-    defaultCenterX: 2.0,
+    defaultCenterX: 3.0,
     defaultCenterY: 0.3,
     defaultZoom: 0.2,
     classicPreset: buildEscapeTimeModule(EscapeTimeConfig(
