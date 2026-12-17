@@ -200,7 +200,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         looper.isExporting ||
         _exportFlowActive ||
         _exportService.coordinator.isBusy) return;
-    if (_requiresGpuForExport(context, looper.controller)) return;
+    if (_requiresGpuForExport(context, looper.controller, loop: plan)) return;
     looper.setExporting(true);
     try {
       if (plan.kind == LooperKind.seamlessZoom) {
@@ -419,9 +419,16 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   Future<void> _openExport(BuildContext context) =>
       _startImageExport(context, _ImageAction.options);
 
-  bool _requiresGpuForExport(BuildContext context, FractalController controller) {
-    if (!isLazySusan(controller.module.id, controller.params['variation']) ||
-        !_currentRendererPlan(controller).usesCpuRenderer) return false;
+  bool _requiresGpuForExport(BuildContext context, FractalController controller,
+      {LooperPlan? loop}) {
+    // A loop exports its saved points, not the current preview frame.
+    final needsGpu = loop == null
+        ? isLazySusan(controller.module.id, controller.params['variation'])
+        : loop.points.any((point) =>
+            isLazySusan(loop.module.id, point.params['variation']));
+    if (!needsGpu || !_currentRendererPlan(controller).usesCpuRenderer) {
+      return false;
+    }
     ScaffoldMessenger.of(context).showSnackBar(appFeedbackSnackBar(
       message: AppLocalizations.of(context)!.lazySusanGpuOnly,
       success: false,

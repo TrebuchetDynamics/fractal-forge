@@ -6996,6 +6996,20 @@ class AppLocalizationsJa extends AppLocalizations {
       '以下で選択したラベルとメモをもとに、Flutter Fractal Forge のこのフラクタルを調査し、修正または改善してください。再現用リンクと記録されたパラメータや表示を使って現象を再現してください。描画状態が示すのは選択した描画方式であり、性能の実測結果ではありません。原因を特定し、必要な箇所だけを変更して、関連テストと描画確認で検証してください。';
 
   @override
+  String get reportDialogPublish => 'GitHub に公開';
+
+  @override
+  String get reportDialogPublishHint =>
+      'レポートは Pi Bolt に送信されます。メモと表示設定を含む Issue が GitHub で一般公開されます。';
+
+  @override
+  String get reportPublishing => 'GitHub に公開中…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub への公開を確認できませんでした。レポートは端末に保存されています。';
+
+  @override
   String get reportDialogSave => 'レポートを保存';
 
   @override

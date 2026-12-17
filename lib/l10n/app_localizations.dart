@@ -13451,6 +13451,30 @@ abstract class AppLocalizations {
   /// **'Please investigate and fix or improve this fractal in Flutter Fractal Forge based on the selected labels and notes below. Use the reproduction link and captured parameters/view to reproduce it. Renderer status describes the selected backend, not a measured performance result. Identify the cause, make a focused change, and verify it with relevant tests and rendering checks.'**
   String get reportDialogAiInstructions;
 
+  /// No description provided for @reportDialogPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish on GitHub'**
+  String get reportDialogPublish;
+
+  /// No description provided for @reportDialogPublishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pi Bolt receives your report. The GitHub issue will be public, including your notes and view settings.'**
+  String get reportDialogPublishHint;
+
+  /// No description provided for @reportPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing on GitHub…'**
+  String get reportPublishing;
+
+  /// No description provided for @reportPublicationUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub publication unconfirmed. Your report is saved locally.'**
+  String get reportPublicationUnconfirmed;
+
   /// No description provided for @reportDialogSave.
   ///
   /// In en, this message translates to:

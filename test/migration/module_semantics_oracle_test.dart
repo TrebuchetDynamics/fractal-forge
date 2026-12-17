@@ -432,6 +432,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(bakerMap);
+  final appReports = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-app-reports.json')
+      .readAsStringSync()) as Map;
+  expect(appReports.keys, unorderedEquals(languages.keys));
+  applyTransition(appReports);
   final lazySusan = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-765.json')
       .readAsStringSync()) as Map;

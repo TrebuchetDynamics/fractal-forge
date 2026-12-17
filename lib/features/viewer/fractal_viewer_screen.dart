@@ -2143,6 +2143,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     var notes = '';
     final copyReport = _reportOnWeb ||
         defaultTargetPlatform == TargetPlatform.android;
+    final publish = copyReport ? null : _viewerEffects.reportPublisher;
     var copying = false;
     var copyFailed = false;
     // Freeze reproduction details before animations can advance the view.
@@ -2261,7 +2262,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               Text(
                 copyReport
                     ? l10n.reportDialogCopyHint
-                    : l10n.reportDialogSymptomsHint,
+                    : publish != null
+                        ? l10n.reportDialogPublishHint
+                        : l10n.reportDialogSymptomsHint,
                 style: AppTypography.bodySmall.copyWith(
                   color: AppColors.textMuted,
                 ),
@@ -2309,7 +2312,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 onPressed: () => Navigator.of(sheetContext).pop(false),
               ),
               AppActionButton(
-                label: copyReport ? l10n.actionCopy : l10n.reportDialogSave,
+                label: copyReport
+                    ? l10n.actionCopy
+                    : publish != null
+                        ? l10n.reportDialogPublish
+                        : l10n.reportDialogSave,
                 onPressed: selected.isEmpty || copying
                     ? null
                     : copyReport
@@ -2330,6 +2337,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       return;
     }
 
+    final messenger = ScaffoldMessenger.of(context);
     try {
       final file = await _viewerEffects.saveFractalReport(
         controller: controller,
@@ -2338,12 +2346,41 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         shareUrl: _shareUriFor(controller).toString(),
         notes: notes,
       );
-      if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+      if (publish == null) {
+        if (!mounted) return;
+        messenger.showSnackBar(SnackBar(
           content: Text(l10n.fractalReportSaved(isolateLtr(context, file.path))),
-        ),
-      );
+        ));
+        return;
+      }
+
+      // A retry must reuse the saved payload, timestamp and issue receipt.
+      Future<void> submit() async {
+        if (messenger.mounted) {
+          messenger.showSnackBar(SnackBar(content: Text(l10n.reportPublishing)));
+        }
+        final String url;
+        try {
+          url = await publish(file);
+        } on Exception {
+          if (!messenger.mounted) return;
+          messenger.showSnackBar(SnackBar(
+            content: Text(l10n.reportPublicationUnconfirmed),
+            action: SnackBarAction(label: l10n.actionRetry, onPressed: submit),
+          ));
+          return;
+        }
+        if (!messenger.mounted) return;
+        messenger.showSnackBar(SnackBar(
+          content: Text(url, textDirection: TextDirection.ltr),
+          action: SnackBarAction(
+            label: l10n.actionCopy,
+            onPressed: () => Clipboard.setData(ClipboardData(text: url)),
+          ),
+        ));
+      }
+
+      await submit();
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

@@ -59,7 +59,6 @@ case "$MODE" in
     cd "$ROOT_DIR"
     env_cmd=(
       DISPLAY="$DISPLAY_VALUE"
-      FRACTAL_FORGE_ISSUES_DIR="$ROOT_DIR/issues"
       PATH="$PATH"
       FRACTAL_FORGE_FULLSCREEN="$FULLSCREEN"
     )

@@ -7225,6 +7225,20 @@ class AppLocalizationsBn extends AppLocalizations {
       'নিচে বাছাই করা লেবেল ও মন্তব্যের ভিত্তিতে Flutter Fractal Forge-এর এই ফ্র্যাক্টালটি পরীক্ষা করে সংশোধন বা উন্নত করুন। একই অবস্থা আবার তৈরি করতে দেওয়া লিংক এবং সংরক্ষিত পরামিতি ও দৃশ্য ব্যবহার করুন। রেন্ডারারের অবস্থা থেকে শুধু নির্বাচিত ব্যবস্থা জানা যায়, কর্মদক্ষতার পরিমাপ নয়। কারণ নির্ণয় করে শুধু প্রয়োজনীয় পরিবর্তন করুন। প্রাসঙ্গিক পরীক্ষা চালিয়ে ও আঁকা ছবি যাচাই করে ফল নিশ্চিত করুন।';
 
   @override
+  String get reportDialogPublish => 'GitHub-এ প্রকাশ করুন';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt আপনার প্রতিবেদন পাবে। নোট ও দৃশ্যের সেটিংসসহ GitHub ইস্যুটি সবার জন্য উন্মুক্ত থাকবে।';
+
+  @override
+  String get reportPublishing => 'GitHub-এ প্রকাশ করা হচ্ছে…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub-এ প্রকাশ নিশ্চিত করা যায়নি। প্রতিবেদনটি স্থানীয়ভাবে সংরক্ষিত হয়েছে।';
+
+  @override
   String get reportDialogSave => 'প্রতিবেদন রাখুন';
 
   @override

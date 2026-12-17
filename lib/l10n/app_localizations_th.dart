@@ -7171,6 +7171,20 @@ class AppLocalizationsTh extends AppLocalizations {
       'โปรดตรวจสอบและแก้ไขหรือปรับปรุงแฟร็กทัลนี้ใน Flutter Fractal Forge ตามป้ายกำกับและบันทึกด้านล่าง ใช้ลิงก์ พารามิเตอร์ และมุมมองที่บันทึกไว้เพื่อทำให้เกิดปัญหาซ้ำ สถานะตัวแสดงผลระบุระบบที่เลือกใช้ ไม่ใช่ผลวัดประสิทธิภาพ หาสาเหตุ แก้ให้ตรงจุด แล้วยืนยันผลด้วยการทดสอบที่เกี่ยวข้องและตรวจภาพที่แสดง';
 
   @override
+  String get reportDialogPublish => 'เผยแพร่บน GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt จะได้รับรายงานของคุณ ปัญหาบน GitHub จะเปิดเผยต่อสาธารณะ รวมถึงบันทึกและการตั้งค่ามุมมองของคุณ';
+
+  @override
+  String get reportPublishing => 'กำลังเผยแพร่บน GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'ยืนยันการเผยแพร่บน GitHub ไม่ได้ บันทึกรายงานไว้ในเครื่องแล้ว';
+
+  @override
   String get reportDialogSave => 'บันทึกรายงาน';
 
   @override

@@ -7193,6 +7193,20 @@ class AppLocalizationsEn extends AppLocalizations {
       'Please investigate and fix or improve this fractal in Flutter Fractal Forge based on the selected labels and notes below. Use the reproduction link and captured parameters/view to reproduce it. Renderer status describes the selected backend, not a measured performance result. Identify the cause, make a focused change, and verify it with relevant tests and rendering checks.';
 
   @override
+  String get reportDialogPublish => 'Publish on GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt receives your report. The GitHub issue will be public, including your notes and view settings.';
+
+  @override
+  String get reportPublishing => 'Publishing on GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub publication unconfirmed. Your report is saved locally.';
+
+  @override
   String get reportDialogSave => 'Save report';
 
   @override

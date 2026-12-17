@@ -7252,6 +7252,20 @@ class AppLocalizationsAr extends AppLocalizations {
       'يُرجى فحص هذه الكسيرية في Flutter Fractal Forge وإصلاحها أو تحسينها وفق الوسوم المحدّدة والملاحظات أدناه. استخدم الرابط والمعاملات والمشهد المسجّل لإعادة إنتاج المشكلة. تصف حالة العارض المحرّك المختار ولا تمثّل نتيجة قياس للأداء. حدّد السبب وأجرِ تعديلًا محدّدًا وتحقّق منه بالاختبارات المناسبة وفحص الرسم.';
 
   @override
+  String get reportDialogPublish => 'النشر على GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'يتلقى Pi Bolt بلاغك. سيكون البلاغ على GitHub علنيًا بما في ذلك ملاحظاتك وإعدادات العرض.';
+
+  @override
+  String get reportPublishing => 'جارٍ النشر على GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'تعذّر تأكيد النشر على GitHub. تم حفظ البلاغ محليًا.';
+
+  @override
   String get reportDialogSave => 'حفظ التقرير';
 
   @override

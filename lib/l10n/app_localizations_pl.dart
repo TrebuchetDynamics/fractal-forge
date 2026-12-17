@@ -7344,6 +7344,20 @@ class AppLocalizationsPl extends AppLocalizations {
       'Zbadaj i napraw lub ulepsz ten fraktal w aplikacji Flutter Fractal Forge na podstawie poniższych etykiet i uwag. Aby odtworzyć problem, użyj linku oraz zapisanych parametrów i widoku. Stan renderowania wskazuje wybrany silnik, a nie wynik pomiaru wydajności. Ustal przyczynę, wprowadź zmianę ograniczoną do problemu i sprawdź ją za pomocą odpowiednich testów oraz kontroli renderowania.';
 
   @override
+  String get reportDialogPublish => 'Opublikuj na GitHubie';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt otrzyma zgłoszenie. Zgłoszenie na GitHubie będzie publiczne wraz z notatkami i ustawieniami widoku.';
+
+  @override
+  String get reportPublishing => 'Publikowanie na GitHubie…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Nie potwierdzono publikacji na GitHubie. Zgłoszenie zapisano lokalnie.';
+
+  @override
   String get reportDialogSave => 'Zapisz raport';
 
   @override

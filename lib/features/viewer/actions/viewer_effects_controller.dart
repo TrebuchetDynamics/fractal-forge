@@ -11,6 +11,9 @@ class ViewerEffectsController {
   ViewerEffectsController({FractalReportService? reportService})
       : _reportService = reportService ?? const FractalReportService();
 
+  Future<String> Function(File)? get reportPublisher =>
+      _reportService.githubPublisher;
+
   Future<File> saveFractalReport({
     required FractalController controller,
     required String moduleName,
