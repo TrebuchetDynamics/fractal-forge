@@ -584,6 +584,12 @@ void main() {
       'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
+    (
+      'CHEN-DADRAS-TRAJECTORIES-840 binds only the four approved defaults and equations',
+      chenDadrasTrajectoriesTask,
+      'HEART-JULIA-FRAME-786',
+      chenDadrasTrajectoriesPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

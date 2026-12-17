@@ -181,6 +181,18 @@ void main() {
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
       }
+      final builtIns = module.builtInPresets.map(_presetIdentity).toList();
+      if (const {
+        'chen', 'dadras', 'f0053_chen_attractor', 'f0061_dadras_attractor',
+      }.contains(module.id)) {
+        // #840 keeps the original cameras under their existing preset IDs.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect(view['zoom'], 1.0);
+        expect(view.remove('trajectory'), isNotNull);
+        view['zoom'] = (builtIns.single['view'] as Map)['zoom'];
+        expect(builtIns.single['name'], 'Classic');
+        if (module.id.startsWith('f00')) builtIns.single['name'] = 'Default';
+      }
       // #779 pins the new views in two_d_default_view_framing_test.
       // Reconstruct only the three changed fields from the retained Classic,
       // which is itself checked by the historical hash below.
@@ -274,7 +286,7 @@ void main() {
             },
         ],
         'defaultPreset': defaultPreset,
-        'builtInPresets': module.builtInPresets.map(_presetIdentity).toList(),
+        'builtInPresets': builtIns,
       });
     }).join('\n');
 

@@ -1,0 +1,26 @@
+{
+  "lib/core/controllers/fractal_controller.dart": {
+    "after": "b170162fa9e7c7354c4c860ab8523dcfe07339fad4cdbb84028f07c75e167757",
+    "before": "055e68bfa2e399b4b6de8a5c8d4f41f067a793d2991ab7d0f07fdec1729c556c"
+  },
+  "lib/core/models/attractor_trajectory_settings.dart": {
+    "after": "08f1713125363ad393aaf697cfd6b7906575ac148951e941498c7521d6f955ee",
+    "before": "35326817e1f773050efc35402344eae99c3eda631097cd169ec2cce34ce88806"
+  },
+  "lib/core/modules/builders/escape_time/builder.dart": {
+    "after": "ced83d7732c6138ca7fbb63b6c9a20aea2f4e9f221950f949f48611c4a1db949",
+    "before": "484c3aa01cb00b9d8adce6a72dd3d63e072e9637871c38052ef2d1102e0f8703"
+  },
+  "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": {
+    "after": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
+    "before": "f9eaca49f930be68c5439250d44da008f9c51ada9cd80d03a824e9fb1108d851"
+  },
+  "lib/core/modules/fractal_mathematics.dart": {
+    "after": "2cdeaafad3bd63189ce1d5c7e8f24d5fe04fd297fdc47e21443d012bdef1b6f6",
+    "before": "8c37a5197ffac9b3182043dca1c77fb9ec9a0ff26c30fa19bb11787eba9b513b"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "e6e8c8a99f5dcf7a01c4a5906e1d79f4629e878e8abb818c0d96a85bbfdf1503",
+    "before": "92a7b377929986d48d7e874c2c9565b0d30c3838bfd19983152e32eb71279c80"
+  }
+}

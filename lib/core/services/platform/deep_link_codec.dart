@@ -138,7 +138,7 @@ class DeepLinkData {
           deepZoom: deepZoom,
         ).copyWith(
           rotation: Vector3(rotX ?? 0.0, rotY ?? 0.0, rotZ ?? 0.0),
-          trajectory: trajectory ?? OrbitTrajectorySettings.defaultsForOrNull(type),
+          trajectory: trajectory ?? OrbitTrajectorySettings.implicitLinkSettings(type),
         ) {
     loop = DeepLinkCodec._decodeLoop(loopPayload, this);
   }
@@ -807,7 +807,7 @@ class DeepLinkCodec {
     final trajectory = view.trajectory;
     if (trajectory != null &&
         trajectory.isCompatibleWith(moduleId) &&
-        trajectory != OrbitTrajectorySettings.defaultsForOrNull(moduleId)) {
+        trajectory != OrbitTrajectorySettings.implicitLinkSettings(moduleId)) {
       queryParams[_trajectoryPayloadName] = _encodeTrajectory(trajectory);
     }
 

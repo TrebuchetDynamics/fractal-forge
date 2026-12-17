@@ -1606,6 +1606,22 @@ const defaultViewFraming779Paths = [
 // Magnet II Julia and Transcendental Sin; no named presets.
 const _defaultViewFraming779DeltaHash =
     'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
+const chenDadrasTrajectoriesTask = 'CHEN-DADRAS-TRAJECTORIES-840';
+const chenDadrasTrajectoriesPaths = [
+  'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart',
+  'lib/core/modules/builders/escape_time/builder.dart',
+  'lib/core/controllers/fractal_controller.dart',
+  'lib/core/models/attractor_trajectory_settings.dart',
+  'lib/core/modules/attractor_trajectory.dart',
+  'lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart',
+  'lib/core/modules/fractal_mathematics.dart',
+  'lib/core/services/platform/deep_link_codec.dart',
+  'lib/features/viewer/export/viewer_export_actions.dart',
+
+  ..._maintenanceHelpers,
+];
+const _chenDadrasTrajectoriesDeltaHash =
+    'cfc4c90b9c412b72a4d9ea0bc499448a090da28010596d95619e01ea8ee81269';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2480,6 +2496,7 @@ void validateVisualStage(Map stage,
         ifsCurveFramingTask => ifsCurveFramingPaths,
         ifsSetFramingTask => ifsSetFramingPaths,
         defaultViewFraming779Task => defaultViewFraming779Paths,
+        chenDadrasTrajectoriesTask => chenDadrasTrajectoriesPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2656,6 +2673,7 @@ void validateVisualStage(Map stage,
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
   final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
+  final chenDadrasTrajectories = stage['task'] == chenDadrasTrajectoriesTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2792,6 +2810,7 @@ void validateVisualStage(Map stage,
         ifsCurveFraming ||
         ifsSetFraming ||
         defaultViewFraming779 ||
+        chenDadrasTrajectories ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2927,6 +2946,9 @@ void validateVisualStage(Map stage,
   } else if (defaultViewFraming779) {
     visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
         'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
+  } else if (chenDadrasTrajectories) {
+    visualRequire(visualHash(deltas) == _chenDadrasTrajectoriesDeltaHash,
+        'unapproved CHEN-DADRAS-TRAJECTORIES-840 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4136,6 +4158,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == ifsCurveFramingTask ||
               stage['task'] == ifsSetFramingTask ||
               stage['task'] == defaultViewFraming779Task ||
+              stage['task'] == chenDadrasTrajectoriesTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
