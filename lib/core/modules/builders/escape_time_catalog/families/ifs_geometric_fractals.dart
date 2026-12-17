@@ -41,6 +41,18 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
     shaderAsset: 'shaders/ifs_and_geometric/dragon_curve_gpu.frag',
     defaultIterations: 140,
     defaultBailout: 8.0,
+    // Frame the whole figure. Classic keeps the view that the id-derived
+    // auto-defaults gave before, which differs between native and web.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.9,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'dragon_curve',
+      name: 'Dragon Curve',
+      shaderAsset: 'shaders/ifs_and_geometric/dragon_curve_gpu.frag',
+      defaultIterations: 140,
+      defaultBailout: 8.0,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'barnsley_fern',
@@ -75,12 +87,34 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
     name: 'Hilbert Curve',
     shaderAsset: 'shaders/ifs_and_geometric/hilbert_curve_gpu.frag',
     defaultIterations: 160,
+    // Frame the whole figure. Classic keeps the view that the id-derived
+    // auto-defaults gave before, which differs between native and web.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.75,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'hilbert_curve',
+      name: 'Hilbert Curve',
+      shaderAsset: 'shaders/ifs_and_geometric/hilbert_curve_gpu.frag',
+      defaultIterations: 160,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'peano_curve',
     name: 'Peano Curve',
     shaderAsset: 'shaders/ifs_and_geometric/peano_curve_gpu.frag',
     defaultIterations: 140,
+    // Frame the whole figure. Classic keeps the view that the id-derived
+    // auto-defaults gave before, which differs between native and web.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.75,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'peano_curve',
+      name: 'Peano Curve',
+      shaderAsset: 'shaders/ifs_and_geometric/peano_curve_gpu.frag',
+      defaultIterations: 140,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'gosper_curve',
@@ -190,6 +224,17 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
     name: 'Rauzy Fractal',
     shaderAsset: 'shaders/ifs_and_geometric/rauzy_gpu.frag',
     defaultIterations: 200,
+    // Frame the whole figure. Classic keeps the view that the id-derived
+    // auto-defaults gave before, which differs between native and web.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.9,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'rauzy_fractal',
+      name: 'Rauzy Fractal',
+      shaderAsset: 'shaders/ifs_and_geometric/rauzy_gpu.frag',
+      defaultIterations: 200,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'arnoux_rauzy_fractal',

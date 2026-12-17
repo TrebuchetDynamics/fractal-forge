@@ -2,7 +2,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
-import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart' show isLazySusan;
+import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart' show requiresGpuForParams;
 import 'package:flutter_fractals/features/renderer/cpu/cpu_fractal_renderer.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -50,13 +50,17 @@ class _CpuFallbackPaneState extends State<CpuFallbackPane> {
     final controller = context.watch<FractalController>();
     final module = controller.module;
 
-    final lazySusan = isLazySusan(module.id, controller.params['variation']);
-    if (lazySusan || module.id == 'milnor_brieskorn') {
+    if (requiresGpuForParams(module.id, controller.params) ||
+        module.id == 'milnor_brieskorn') {
       final l10n = AppLocalizations.of(context)!;
       return Center(
           child: Padding(
               padding: const EdgeInsets.all(24),
-              child: Text(lazySusan ? l10n.lazySusanGpuOnly : l10n.milnorGpuOnly,
+              child: Text(switch (module.id) {
+                'lyapunov' => l10n.lyapunovGpuOnly,
+                'fractal_flame' => l10n.lazySusanGpuOnly,
+                _ => l10n.milnorGpuOnly,
+              },
                   textAlign: TextAlign.center,
                   style: const TextStyle(color: Colors.white70))));
     }

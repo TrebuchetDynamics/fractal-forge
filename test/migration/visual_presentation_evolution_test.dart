@@ -567,9 +567,15 @@ void main() {
       mandelboxFramingPaths,
     ),
     (
+      'IFS-CURVE-FRAMING-778 binds only its sources and exact default views',
+      ifsCurveFramingTask,
+      'RENDER-AUDIT-NEAR-BLACK-776',
+      ifsCurveFramingPaths,
+    ),
+    (
       'DEFAULT-VIEW-FRAMING-779 binds only its sources and exact default views',
       defaultViewFraming779Task,
-      'CUBIC-JULIA-767',
+      'IFS-CURVE-FIGURES-778',
       defaultViewFraming779Paths,
     ),
   ]) {

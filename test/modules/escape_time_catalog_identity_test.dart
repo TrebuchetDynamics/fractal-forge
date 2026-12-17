@@ -10,6 +10,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 Map<String, Object?> _presetIdentity(FractalPreset preset) {
   final params = {...preset.params};
+  if (preset.moduleId == 'lyapunov') {
+    expect(params.remove('sequence'), 0);
+    expect(params.remove('rateC'), 3.5);
+  }
   // #580 adds a zero-default slice without changing any retained values.
   if (preset.moduleId == 'quaternion_julia_3d') {
     expect(params.remove('sliceW'), 0.0);
@@ -59,32 +63,35 @@ const _addedAfterCapture = {
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
+  'lorenz_3d', // Rotatable finite orbits on Canvas.
+  'rossler_3d',
   'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'baker_map',
+  'dla_3d',
+  'menger_4d_slice',
   'quaternion_julia_cubic_3d',
   'feedback_loop',
   'threeply',
 };
 
-// The framed default (pan x, pan y, zoom), then the captured one.
-const _framedDefaults = {
-  'magnet2_julia': (
-    (2.0, 0.3, 0.2),
-    (-0.4686274509803922, 0.011764705882352944, 0.6958823529411765),
+// New default zoom, then the captured id-derived pan x, pan y and zoom.
+const _ifsCurveFraming = {
+  'dragon_curve': (
+    0.9,
+    (-0.6705882352941177, 0.1843137254901961, 1.2288235294117649),
   ),
-  'f0513_sec_z_c': (
-    (0.0, 0.0, 0.2),
-    (-0.7627450980392158, 0.18117647058823527, 1.3841176470588237),
+  'hilbert_curve': (
+    0.75,
+    (-0.6333333333333334, 0.17490196078431375, 1.2005882352941177),
   ),
-  'celtic_power5_julia': (
-    (0.0, 0.0, 0.45),
-    (-0.37647058823529417, -0.10745098039215686, 1.362941176470588),
+  'peano_curve': (
+    0.75,
+    (-0.6000000000000001, -0.17176470588235296, 0.9464705882352942),
   ),
-  'transcendental_sin': (
-    (0.0, 0.0, 0.3),
-    (-0.6352941176470589, 0.14196078431372547, 1.1441176470588237),
+  'rauzy_fractal': (
+    0.9,
+    (-0.42352941176470593, -0.18274509803921568, 0.6711764705882353),
   ),
-  'astroid': ((0.0, 0.0, 0.2), (0.4, 0.0, 0.4)),
 };
 
 void main() {
@@ -150,18 +157,51 @@ void main() {
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
       }
-      final framedView = _framedDefaults[module.id];
-      if (framedView != null) {
-        // #779 frames these five default views. Classic keeps the captured
-        // view, so only these three fields leave the captured identity.
-        final (framed, captured) = framedView;
+      // #779 pins the new views in two_d_default_view_framing_test.
+      // Reconstruct only the three changed fields from the retained Classic,
+      // which is itself checked by the historical hash below.
+      if (const {
+        'magnet2_julia',
+        'f0513_sec_z_c',
+        'celtic_power5_julia',
+        'transcendental_sin',
+        'astroid',
+      }.contains(module.id)) {
+        final classic = module.builtInPresets.first.view;
         final view = defaultPreset['view'] as Map<String, Object?>;
-        expect((view['panX'], view['panY'], view['zoom']), framed,
+        view
+          ..['panX'] = classic.pan.x
+          ..['panY'] = classic.pan.y
+          ..['zoom'] = classic.zoom;
+      }
+      final ifsCurveView = _ifsCurveFraming[module.id];
+      if (ifsCurveView != null) {
+        // #778 centres these four default views. Classic keeps the captured
+        // view, so only these three fields leave the captured identity.
+        final (zoom, captured) = ifsCurveView;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, zoom),
             reason: '${module.id} default framing');
         view
           ..['panX'] = captured.$1
           ..['panY'] = captured.$2
           ..['zoom'] = captured.$3;
+      }
+      // #770 appends two controls; retain the captured three and their order.
+      final lyapunov = module.id == 'lyapunov';
+      if (lyapunov) {
+        final sequence = module.parameters[3], rate = module.parameters[4];
+        expect(module.parameters, hasLength(5));
+        expect((sequence.id, sequence.label(l10n), sequence.type.name,
+            sequence.min, sequence.max, sequence.step, sequence.defaultValue),
+            ('sequence', 'Rate sequence', 'enumeration', 0, 4, 1, 0));
+        expect(sequence.options.map((o) => o.value), [0, 1, 2, 3, 4]);
+        expect(sequence.options.map((o) => o.label(l10n)),
+            ['AB', 'AAB', 'ABB', 'ABC', 'ABAC']);
+        expect((rate.id, rate.label(l10n), rate.type.name,
+            rate.min, rate.max, rate.step, rate.defaultValue),
+            ('rateC', 'Rate C', 'float', 0, 4, .01, 3.5));
+        expect(rate.options, isEmpty);
       }
       // #765 appends a sparse option without renumbering the captured five.
       final flame = module.id == 'fractal_flame';
@@ -188,7 +228,8 @@ void main() {
         'dimension': module.dimension.name,
         'parameters': [
           for (final parameter in module.parameters)
-            if (!(module.id == 'quaternion_julia_3d' && parameter.id == 'sliceW'))
+            if (!(module.id == 'quaternion_julia_3d' && parameter.id == 'sliceW') &&
+                !(lyapunov && const {'sequence', 'rateC'}.contains(parameter.id)))
             {
               'id': parameter.id,
               'label': parameter.label(l10n),

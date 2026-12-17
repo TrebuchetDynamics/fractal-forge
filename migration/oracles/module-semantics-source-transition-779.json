@@ -12,11 +12,11 @@
     "before": "f5ec4af15ca21b984fa9a134a61aa2f21f6afc5669b52033d5b0b7f657ebdfe3"
   },
   "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": {
-    "after": "f6b449b39b16a13c20e830013147aa24b8cd1bda869b876ac556516821ea66a0",
+    "after": "572f09a8ac6de790b5dc4def0ab1c8a0cf8e4b4c862a64e711f5dba183f11e51",
     "before": "82341cb9e6fda0aa46278303480262ee7e9d7cd142a1168c5191527cd191315c"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "b151c8de64968a5a692bd9635f9a30a26f33f8f87cf48f00c1247e6741b0a4eb",
-    "before": "21dba63148f2ae7005c5a7030a70a89cd1622e248a8434c84ec453c35d449685"
+    "after": "40a9d91bb1e93577c2f27bf5081e2df9e9f976a9469d6464f65ae915954f2097",
+    "before": "712004087d2188aaa7eaf75ca1ac95fc8c258e329c8a59bd70150321ba8a6deb"
   }
 }

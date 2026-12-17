@@ -17,7 +17,7 @@ The documentation tree is organized by responsibility:
 
 ## Catalog and rendering
 
-The [module registry](../lib/core/modules/module_registry.dart) contains 1109 production fractals. [Explore](../lib/features/catalog/data/catalog_repository.dart) hides 14 legacy copies, leaving 1,095 visible fractal entries. These counts exclude diagnostic modules, standalone visualizations, image effects and presets. The README and package description use the Explore count. The README groups 3D views and shaders under `shaders/3d_and_hypercomplex/` first, then assigns each remaining entry to its Explore family. For example, Hypercomplex Newton appears only in the 3D and hypercomplex row.
+The [module registry](../lib/core/modules/module_registry.dart) contains 1113 production fractals. [Explore](../lib/features/catalog/data/catalog_repository.dart) hides 14 legacy copies, leaving 1,099 visible fractal entries. These counts exclude diagnostic modules, standalone visualizations, image effects and presets. The README and package description use the Explore count. The README groups 3D views and shaders under `shaders/3d_and_hypercomplex/` first, then assigns each remaining entry to its Explore family. For example, Hypercomplex Newton appears only in the 3D and hypercomplex row.
 
 Regenerate the README and package description counts with `flutter test --no-pub --dart-define=UPDATE_CATALOG_COUNTS=true test/modules/readme_catalog_claims_test.dart`. Without the flag, the [catalog checks](../test/modules/readme_catalog_claims_test.dart) report stale counts without changing files.
 
