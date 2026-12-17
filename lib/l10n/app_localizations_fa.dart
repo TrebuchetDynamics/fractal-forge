@@ -69,6 +69,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogOptionLazySusan => 'صفحهٔ گردان';
 
   @override
+  String get catalogParamRateSequence => 'دنبالهٔ نرخ‌ها';
+
+  @override
+  String get catalogParamRateC => 'نرخ ⁦C⁩';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'نمایش این دنبالهٔ لیاپانوف با پردازندهٔ مرکزی ممکن نیست. به پردازندهٔ گرافیکی تغییر دهید.';
+
+  @override
   String get lazySusanGpuOnly =>
       'صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.';
 
@@ -1768,11 +1778,37 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
 
   @override
+  String get moduleDla3d => 'تجمع سه‌بعدی محدود به انتشار';
+
+  @override
+  String get dlaSites => 'خانه‌ها';
+
+  @override
+  String get dlaBudget => 'حد حرکت';
+
+  @override
+  String get dlaTruncated => 'به حد حرکت رسید';
+
+  @override
+  String get mathDla3d =>
+      'ذرات با حرکت تصادفی روی شبکه محدود به وجه همسایه می‌چسبند.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
 
   @override
   String get mathCubicQuaternionLimits =>
       'وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.';
+
+  @override
+  String get moduleMengerSection => 'برش اسفنج منگر چهاربعدی';
+
+  @override
+  String get paramMengerSlice => 'برش k';
+
+  @override
+  String get mathMengerSection =>
+      'در هر سطح حداکثر یک رقم در مبنای سه می‌تواند ۱ باشد. گوشه‌ها همیشه می‌مانند. اگر نما خالی است آن را بازنشانی کنید.';
 
   @override
   String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
@@ -6711,7 +6747,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
+  String get homeFractalCountBadge => '۱۱۱۳ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7124,7 +7160,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۱۳ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -8220,6 +8256,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
+
+  @override
+  String get mathProjectionCamera => 'مدار سه‌بعدی چرخاندنی';
+
+  @override
+  String get moduleLorenz3D => 'جاذب Lorenz (سه‌بعدی)';
+
+  @override
+  String get moduleRossler3D => 'جاذب Rössler (سه‌بعدی)';
 
   @override
   String get moduleHenonRecurrence => 'بازگشت هنون';
