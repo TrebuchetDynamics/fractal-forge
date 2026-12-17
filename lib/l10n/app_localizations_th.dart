@@ -70,6 +70,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogOptionLazySusan => 'จานหมุน';
 
   @override
+  String get catalogParamRateSequence => 'ลำดับอัตรา';
+
+  @override
+  String get catalogParamRateC => 'อัตรา C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'ลำดับเลียปูนอฟต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือก AB';
+
+  @override
   String get lazySusanGpuOnly =>
       'จานหมุนต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือกรูปแบบอื่น';
 

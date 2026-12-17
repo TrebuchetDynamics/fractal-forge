@@ -69,6 +69,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogOptionLazySusan => 'گھومتی تھالی';
 
   @override
+  String get catalogParamRateSequence => 'شرحوں کی ترتیب';
+
+  @override
+  String get catalogParamRateC => 'شرح ⁦C⁩';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'لیاپونوف کی ترتیبوں کے لیے گرافکس پروسیسر درکار ہے۔ گرافکس پروسیسر استعمال کریں یا ⁦AB⁩ منتخب کریں۔';
+
+  @override
   String get lazySusanGpuOnly =>
       'گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔';
 

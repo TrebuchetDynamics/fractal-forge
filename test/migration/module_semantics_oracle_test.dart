@@ -472,6 +472,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(henonRecurrence);
+  final lyapunov = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-770.json')
+      .readAsStringSync()) as Map;
+  expect(lyapunov.keys, unorderedEquals([
+    ...languages.keys,
+    'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+  ]));
+  applyTransition(lyapunov);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

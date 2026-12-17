@@ -16,6 +16,18 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Lyapunov Fractal (`lyapunov`) uses the same A (horizontal) and B (vertical)
+viewport for every slice. After the standard ten floats, `uSequence` (slot 10)
+reads `sequence`: 0 AB (legacy default), 1 AAB, 2 ABB, 3 ABC, 4 ABAC.
+`uRateC` (slot 11) reads `rateC` (default 3.50, range 0–4, step 0.01).
+Only ABC and ABAC show and use C. Selecting another word retains C.
+Starting at x = 0.5, cycle the word continuously through 50 discarded steps
+and at most 500 measured steps. Update x ← clamp(r x (1−x), 10⁻¹⁰, 1−10⁻¹⁰)
+first, then accumulate log |r (1−2x)| for magnitudes above 10⁻¹⁰; divide by
+all measured steps. Saved and frozen shader views include both parameters.
+The legacy synthetic CPU preview is not a precision tier. Longer words require
+the GPU renderer for viewing and export; switch to GPU or choose AB.
+
 Hénon recurrence (`henon_recurrence`) is a standalone Explore diagnostic,
 not another production fractal. From (0, 0), apply (x, y) → (1 − 1.4x² + y, 0.3x)
 and keep steps 101–356. Rows and columns index these 256 points from 0 to 255,

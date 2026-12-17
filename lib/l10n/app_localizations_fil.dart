@@ -70,6 +70,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogOptionLazySusan => 'Umiikot na plato';
 
   @override
+  String get catalogParamRateSequence => 'Pagkakasunod ng mga rate';
+
+  @override
+  String get catalogParamRateC => 'Halaga ng C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Kailangan ng GPU para sa mga sequence ng Lyapunov. Lumipat sa GPU o piliin ang AB.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Kailangan ng GPU para sa umiikot na plato. Lumipat sa GPU o pumili ng ibang baryasyon.';
 

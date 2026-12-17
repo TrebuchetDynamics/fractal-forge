@@ -69,6 +69,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogOptionLazySusan => 'Вращающийся диск';
 
   @override
+  String get catalogParamRateSequence => 'Последовательность коэффициентов';
+
+  @override
+  String get catalogParamRateC => 'Коэффициент C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Для последовательностей Ляпунова нужен графический процессор. Переключитесь на GPU или выберите AB.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.';
 

@@ -70,6 +70,16 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catalogOptionLazySusan => 'Mâm xoay';
 
   @override
+  String get catalogParamRateSequence => 'Chuỗi hệ số';
+
+  @override
+  String get catalogParamRateC => 'Hệ số C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Chuỗi Lyapunov cần GPU. Hãy chuyển sang GPU hoặc chọn AB.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Mâm xoay cần GPU. Hãy chuyển sang GPU hoặc chọn một biến thể khác.';
 

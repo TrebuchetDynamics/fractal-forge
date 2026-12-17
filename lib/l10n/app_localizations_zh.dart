@@ -69,6 +69,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogOptionLazySusan => '旋轉盤';
 
   @override
+  String get catalogParamRateSequence => '速率順序';
+
+  @override
+  String get catalogParamRateC => '速率 C';
+
+  @override
+  String get lyapunovGpuOnly => '李雅普諾夫序列需要 GPU。請切換至 GPU 或選擇 AB。';
+
+  @override
   String get lazySusanGpuOnly => '旋轉盤需要 GPU。請切換至 GPU 或選擇其他變體。';
 
   @override

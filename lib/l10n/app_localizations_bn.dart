@@ -70,6 +70,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogOptionLazySusan => 'ঘূর্ণায়মান চাকতি';
 
   @override
+  String get catalogParamRateSequence => 'হারের ক্রম';
+
+  @override
+  String get catalogParamRateC => 'হার C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'লিয়াপুনভ ক্রমের জন্য GPU প্রয়োজন। GPU-তে যান অথবা AB বেছে নিন।';
+
+  @override
   String get lazySusanGpuOnly =>
       'ঘূর্ণায়মান চাকতির জন্য GPU প্রয়োজন। GPU-তে যান বা অন্য রূপান্তর বেছে নিন।';
 

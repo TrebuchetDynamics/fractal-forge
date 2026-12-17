@@ -69,6 +69,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogOptionLazySusan => 'घूमती थाली';
 
   @override
+  String get catalogParamRateSequence => 'दरों का क्रम';
+
+  @override
+  String get catalogParamRateC => 'दर C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'ल्यापुनोव अनुक्रमों के लिए GPU चाहिए। GPU पर जाएँ या AB चुनें।';
+
+  @override
   String get lazySusanGpuOnly =>
       'घूमती थाली के लिए GPU ज़रूरी है। GPU पर स्विच करें या कोई दूसरा रूपांतरण चुनें।';
 

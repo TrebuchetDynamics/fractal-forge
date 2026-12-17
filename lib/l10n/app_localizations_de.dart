@@ -70,6 +70,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogOptionLazySusan => 'Drehteller';
 
   @override
+  String get catalogParamRateSequence => 'Ratenfolge';
+
+  @override
+  String get catalogParamRateC => 'Rate C';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Ljapunow-Folgen benötigen die GPU. Wechsle zur GPU oder wähle AB.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Der Drehteller benötigt die GPU. Wechsle zur GPU oder wähle eine andere Variation.';
 

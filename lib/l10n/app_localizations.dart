@@ -255,6 +255,24 @@ abstract class AppLocalizations {
   /// **'Lazy Susan'**
   String get catalogOptionLazySusan;
 
+  /// Lyapunov editor: short heading for chips choosing the repeating rate order.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate sequence'**
+  String get catalogParamRateSequence;
+
+  /// Lyapunov editor slider for the third rate, 0–4. Keep the symbol C.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate C'**
+  String get catalogParamRateC;
+
+  /// Viewer and export error for longer Lyapunov words on CPU. Keep the GPU and AB recovery options.
+  ///
+  /// In en, this message translates to:
+  /// **'Lyapunov sequences require the GPU renderer. Switch to GPU or choose AB.'**
+  String get lyapunovGpuOnly;
+
   /// Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices.
   ///
   /// In en, this message translates to:

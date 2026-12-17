@@ -70,6 +70,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogOptionLazySusan => 'Döner tabla';
 
   @override
+  String get catalogParamRateSequence => 'Oran dizisi';
+
+  @override
+  String get catalogParamRateC => 'C oranı';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Lyapunov dizileri GPU gerektirir. GPU’ya geçin veya AB’yi seçin.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.';
 
