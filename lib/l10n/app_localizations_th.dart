@@ -67,6 +67,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogOptionHorseshoe => 'เกือกม้า';
 
   @override
+  String get catalogOptionLazySusan => 'จานหมุน';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'จานหมุนต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือกรูปแบบอื่น';
+
+  @override
   String get catalogOptionHydrogenBlue => 'สีฟ้าไฮโดรเจน';
 
   @override
@@ -1757,6 +1764,13 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'แฟร็กทัลรูปดาวสี่แฉก';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'เซตจูเลียควอเทอร์เนียนกำลังสาม';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'ความละเอียดมีจำกัด รายละเอียดที่บางกว่าหนึ่งก้าวของรังสีอาจหายไป';
 
   @override
   String get moduleBakerMap => 'แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)';
@@ -6675,7 +6689,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1108 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1109 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7078,7 +7092,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1108 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1109 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -8171,6 +8185,16 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get vorCapped => 'หยุดค้นหาเพราะถึงขีดจำกัดงานแล้ว';
+
+  @override
+  String get moduleHenonRecurrence => 'การกลับซ้ำของเอนง';
+
+  @override
+  String get henonRecurrenceRate => 'อัตราการกลับซ้ำ';
+
+  @override
+  String get mathHenonRecurrence =>
+      'เปรียบเทียบ 256 จุดหลังจากเดิน 100 ก้าวจากจุดกำเนิด ช่องสว่างแสดงตำแหน่งสองครั้งที่มีระยะห่างไม่เกินเกณฑ์';
 
   @override
   String get moduleDoubleDimer => 'วงวนไดเมอร์คู่';

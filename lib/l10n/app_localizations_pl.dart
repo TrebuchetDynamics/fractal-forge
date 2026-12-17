@@ -68,6 +68,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Podkowa';
 
   @override
+  String get catalogOptionLazySusan => 'Taca obrotowa';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Taca obrotowa wymaga GPU. Przełącz się na GPU lub wybierz inną wariację.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Błękit wodoru';
 
   @override
@@ -1764,6 +1771,14 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'Fraktal astroidy';
+
+  @override
+  String get moduleCubicQuaternionJulia =>
+      'Sześcienny zbiór Julii kwaternionów';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Rozdzielczość jest ograniczona. Szczegóły cieńsze niż jeden krok promienia mogą zniknąć.';
 
   @override
   String get moduleBakerMap => 'Odwzorowanie piekarza (kwadrat jednostkowy)';
@@ -6825,7 +6840,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fraktali';
+  String get homeFractalCountBadge => '1109 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7247,7 +7262,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1108 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1109 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';
@@ -8357,6 +8372,16 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get vorCapped => 'Przerwano wyszukiwanie po osiągnięciu limitu pracy';
+
+  @override
+  String get moduleHenonRecurrence => 'Rekurencja Hénona';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurencja';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Porównaj 256 punktów po 100 krokach od początku układu. Jasna komórka oznacza dwie wizyty oddalone o nie więcej niż wartość progową.';
 
   @override
   String get moduleDoubleDimer => 'Pętle podwójnego modelu dimerowego';

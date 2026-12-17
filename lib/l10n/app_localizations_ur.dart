@@ -66,6 +66,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'گھوڑے کی نعل';
 
   @override
+  String get catalogOptionLazySusan => 'گھومتی تھالی';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔';
+
+  @override
   String get catalogOptionHydrogenBlue => 'ہائیڈروجن کا نیلا رنگ';
 
   @override
@@ -1756,6 +1763,13 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'ستارہ نما منحنی کا فریکٹل';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'مکعب کواترنیئن جولیا';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'ریزولوشن محدود ہے۔ شعاع کے ایک قدم سے پتلی تفصیلات نظر نہیں آ سکتیں۔';
 
   @override
   String get moduleBakerMap => 'نان بائی کا نقشہ (اکائی مربع)';
@@ -6706,7 +6720,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 فریکٹل';
+  String get homeFractalCountBadge => '1109 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7115,7 +7129,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1108 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1109 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -8213,6 +8227,16 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vorCapped => 'کام کی حد پر تلاش رک گئی';
+
+  @override
+  String get moduleHenonRecurrence => 'ہینون کی واپسی';
+
+  @override
+  String get henonRecurrenceRate => 'واپسی کی شرح';
+
+  @override
+  String get mathHenonRecurrence =>
+      'مبدا سے 100 قدم کے بعد 256 نقاط کا موازنہ کریں۔ روشن خانہ دو ایسے مقامات کو ظاہر کرتا ہے جن کا فاصلہ مقررہ حد سے زیادہ نہیں ہے۔';
 
   @override
   String get moduleDoubleDimer => 'دوہری جوڑ بندی کے چکر';

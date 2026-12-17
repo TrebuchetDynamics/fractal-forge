@@ -67,6 +67,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Hufeisen';
 
   @override
+  String get catalogOptionLazySusan => 'Drehteller';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Der Drehteller benötigt die GPU. Wechsle zur GPU oder wähle eine andere Variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Wasserstoffblau';
 
   @override
@@ -1760,6 +1767,13 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'Astroidenfraktal';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'Kubische Quaternionen-Julia-Menge';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Die Auflösung ist begrenzt. Details unterhalb einer Strahlschrittweite können fehlen.';
 
   @override
   String get moduleBakerMap => 'Bäckerabbildung (Einheitsquadrat)';
@@ -6768,7 +6782,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 Fraktale';
+  String get homeFractalCountBadge => '1109 Fraktale';
 
   @override
   String get catalogAllFractals => 'Alle Fraktale';
@@ -7180,7 +7194,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      '1108 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
+      '1109 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
 
   @override
   String get settingsSourceCode => 'Quellcode';
@@ -8287,6 +8301,16 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get vorCapped => 'Suche wegen erreichtem Rechenlimit beendet';
+
+  @override
+  String get moduleHenonRecurrence => 'Hénon-Rekurrenz';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurrenz';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Vergleiche 256 Punkte nach 100 Schritten vom Ursprung aus. Eine helle Zelle markiert zwei Besuche mit einem Abstand bis zum Schwellenwert.';
 
   @override
   String get moduleDoubleDimer => 'Doppeldimer-Schleifen';

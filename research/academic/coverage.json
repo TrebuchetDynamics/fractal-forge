@@ -1,6 +1,6 @@
 {
   "counts": {
-    "app": 1125,
+    "app": 1127,
     "planned": 1,
     "reference": 200,
     "registry": 1623
@@ -5270,6 +5270,14 @@
     },
     {
       "alias_review": "unresolved",
+      "identity": "core.henon_recurrence",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
       "identity": "core.herman_ring_julia",
       "name": "",
       "namespace": "app",
@@ -7431,6 +7439,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.quaternion_julia_3d",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.quaternion_julia_cubic_3d",
       "name": "",
       "namespace": "app",
       "paper_ids": [],

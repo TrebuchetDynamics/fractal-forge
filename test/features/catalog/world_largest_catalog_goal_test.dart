@@ -16,12 +16,17 @@ void main() {
     test('live registry keeps the current shader-backed renderable floor', () {
       final registry = ModuleRegistry();
       final catalog = CatalogRepository.fromRegistry(registry);
+      expect(catalog.byCatalogId('core.henon_recurrence').category,
+          'Maps, flows and attractors');
 
       final threeply = catalog.byCatalogId('core.threeply');
       expect(threeply.category, 'Maps, flows and attractors');
       expect(threeply.module.shaderAsset,
           'shaders/strange_attractors/threeply_gpu.frag');
 
+      final cubic = catalog.byCatalogId('core.quaternion_julia_cubic_3d');
+      expect(cubic.category, 'Complex dynamics');
+      expect(cubic.module.shaderAsset, 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag');
       final baker = catalog.byCatalogId('core.baker_map');
       expect(baker.category, 'Maps, flows and attractors');
       expect(baker.module.shaderAsset, 'shaders/strange_attractors/baker_map_gpu.frag');
@@ -49,6 +54,8 @@ void main() {
             'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
         'double_dimer':
             'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
+        'henon_recurrence':
+            'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart',
         'feedback_loop':
             'lib/features/renderer/widgets/renderer/feedback_loop_view.dart',
       };

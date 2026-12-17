@@ -66,6 +66,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'حدوة حصان';
 
   @override
+  String get catalogOptionLazySusan => 'القرص الدوّار';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'يتطلب القرص الدوّار معالج الرسومات. بدّل إلى معالج الرسومات أو اختر تحويلاً آخر.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'أزرق الهيدروجين';
 
   @override
@@ -1755,6 +1762,13 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'كسيرية المنحنى النجمي';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'جوليا تكعيبية بالرباعيات';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'أخذ عينات بدقة محدودة. قد تختفي التفاصيل الأرفع من خطوة الشعاع.';
 
   @override
   String get moduleBakerMap => 'تحويل الخبّاز (مربع الوحدة)';
@@ -6735,7 +6749,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 كسيريات';
+  String get homeFractalCountBadge => '1109 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7159,7 +7173,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1108 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1109 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';
@@ -8258,6 +8272,16 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vorCapped => 'توقّف البحث عند بلوغ حدّ العمليات';
+
+  @override
+  String get moduleHenonRecurrence => 'تكرار هينون';
+
+  @override
+  String get henonRecurrenceRate => 'نسبة التكرار';
+
+  @override
+  String get mathHenonRecurrence =>
+      'قارن 256 نقطة بعد 100 خطوة من نقطة الأصل. تشير الخلية المضيئة إلى زيارتين لا تتجاوز المسافة بينهما العتبة.';
 
   @override
   String get moduleDoubleDimer => 'حلقات المطابقة المزدوجة';

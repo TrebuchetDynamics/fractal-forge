@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/fractal_canvas.dart';
@@ -25,6 +26,9 @@ final class FourierOffscreenRenderer {
     }
     if (snapshot.module.id == 'coupled_logistic_map_lattice') {
       return latticeFrameFor(snapshot.state).image(width, height);
+    }
+    if (snapshot.module.id == 'henon_recurrence') {
+      return HenonRecurrenceFrame(snapshot.state).image(width, height);
     }
     final asset = snapshot.module.shaderAsset;
     if (_program == null || _asset != asset) {

@@ -66,6 +66,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogOptionHorseshoe => 'نعل اسب';
 
   @override
+  String get catalogOptionLazySusan => 'صفحهٔ گردان';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'آبی هیدروژن';
 
   @override
@@ -1759,6 +1766,13 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
+
+  @override
+  String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.';
 
   @override
   String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
@@ -6697,7 +6711,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۸ فراکتال';
+  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7110,7 +7124,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۸ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -8206,6 +8220,16 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
+
+  @override
+  String get moduleHenonRecurrence => 'بازگشت هنون';
+
+  @override
+  String get henonRecurrenceRate => 'نرخ بازگشت';
+
+  @override
+  String get mathHenonRecurrence =>
+      'پس از 100 گام از مبدأ، 256 نقطه را مقایسه کنید. خانهٔ روشن دو بازدید را نشان می‌دهد که فاصلهٔ آن‌ها از آستانه بیشتر نیست.';
 
   @override
   String get moduleDoubleDimer => 'حلقه‌های دایمر دوگانه';

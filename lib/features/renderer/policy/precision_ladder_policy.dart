@@ -209,6 +209,7 @@ class PrecisionLadderPolicy {
     bool cpuFallbackActive = true,
     bool anchored = false,
     double power = 2,
+    Object? variation,
   }) {
     if (dimension != FractalDimension.twoD) {
       return PrecisionLadderDecision(
@@ -258,7 +259,8 @@ class PrecisionLadderPolicy {
     );
     // CPU Precision is exact-intended; unknown modules would use the synthetic
     // CPU preview fallback, so keep them on GPU instead of mislabeling them.
-    final needsCpu = overCpuThreshold && hasNativeCpuFormula(moduleId);
+    final needsCpu = overCpuThreshold &&
+        hasNativeCpuFormula(moduleId, variation: variation);
     if (needsCpu && cpuFallbackActive) {
       return PrecisionLadderDecision(
         moduleId: moduleId,
@@ -406,6 +408,7 @@ class PrecisionLadderHysteresis {
     required double zoom,
     bool anchored = false,
     double power = 2,
+    Object? variation,
   }) {
     final candidate = policy.decide(
       moduleId: moduleId,
@@ -413,6 +416,7 @@ class PrecisionLadderHysteresis {
       zoom: zoom,
       anchored: anchored,
       power: power,
+      variation: variation,
     );
 
     _state = _state.next(
@@ -428,6 +432,7 @@ class PrecisionLadderHysteresis {
       cpuFallbackActive: _state.cpuActive,
       anchored: anchored,
       power: power,
+      variation: variation,
     );
   }
 

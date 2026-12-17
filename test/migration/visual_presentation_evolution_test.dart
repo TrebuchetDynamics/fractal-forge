@@ -569,7 +569,7 @@ void main() {
     (
       'DEFAULT-VIEW-FRAMING-779 binds only its sources and exact default views',
       defaultViewFraming779Task,
-      'THREEPLY-763',
+      'CUBIC-JULIA-767',
       defaultViewFraming779Paths,
     ),
   ]) {

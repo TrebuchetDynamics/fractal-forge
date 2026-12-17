@@ -200,6 +200,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         looper.isExporting ||
         _exportFlowActive ||
         _exportService.coordinator.isBusy) return;
+    if (_requiresGpuForExport(context, looper.controller, loop: plan)) return;
     looper.setExporting(true);
     try {
       if (plan.kind == LooperKind.seamlessZoom) {
@@ -418,12 +419,30 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   Future<void> _openExport(BuildContext context) =>
       _startImageExport(context, _ImageAction.options);
 
+  bool _requiresGpuForExport(BuildContext context, FractalController controller,
+      {LooperPlan? loop}) {
+    // A loop exports its saved points, not the current preview frame.
+    final needsGpu = loop == null
+        ? isLazySusan(controller.module.id, controller.params['variation'])
+        : loop.points.any((point) =>
+            isLazySusan(loop.module.id, point.params['variation']));
+    if (!needsGpu || !_currentRendererPlan(controller).usesCpuRenderer) {
+      return false;
+    }
+    ScaffoldMessenger.of(context).showSnackBar(appFeedbackSnackBar(
+      message: AppLocalizations.of(context)!.lazySusanGpuOnly,
+      success: false,
+    ));
+    return true;
+  }
+
   Future<void> _startImageExport(
     BuildContext context,
     _ImageAction action,
   ) async {
     if (_exportFlowActive) return;
     final controller = _activeController(context);
+    if (_requiresGpuForExport(context, controller)) return;
     if (controller.module.id == 'langton_ant') {
       return _exportLangtonAnt(
         context,
@@ -614,21 +633,21 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           fractalName: exportModule.displayName(l10n),
           shareUrl: exportShareUrl,
         );
-    final lattice = exportModule.id == 'coupled_logistic_map_lattice'
-        ? latticeFrameFor(FractalRenderState(
-            params: exportParams,
-            view: exportView,
-            transparentBackground: options.transparentBackground,
-          ))
-        : null;
+    final exportState = FractalRenderState(
+      params: exportParams,
+      view: exportView,
+      transparentBackground: options.transparentBackground,
+    );
+    final frozenPng = switch (exportModule.id) {
+      'coupled_logistic_map_lattice' => latticeFrameFor(exportState).png,
+      'henon_recurrence' => HenonRecurrenceFrame(exportState).png,
+      _ => null,
+    };
     final fibonacciCapture = exportModule.id == 'fibonacci_complex_julia'
         ? FibonacciComplexExportCapture.fromBoundary(
             snapshot: FractalRenderSnapshot(
               module: exportModule,
-              state: FractalRenderState(
-                  params: exportParams,
-                  view: exportView,
-                  transparentBackground: options.transparentBackground),
+              state: exportState,
               time: 0,
               glowEnabled: controller.glowEnabled,
               glowSigma: controller.glowSigma,
@@ -684,7 +703,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
     try {
       if (numberWallCapture == null &&
-          lattice == null &&
+          frozenPng == null &&
           fibonacciCapture == null &&
           options.transparentBackground != previousTransparency) {
         _setExportTransparency(controller, options.transparentBackground);
@@ -705,10 +724,10 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
                         height: height,
                         transparentBackground: transparent,
                         cancellationToken: token))
-                : lattice != null
+                : frozenPng != null
                     ? _exportService.withRasterizer((width, height, _) async {
                         token.throwIfCancelled();
-                        final png = await lattice.png(width, height);
+                        final png = await frozenPng(width, height);
                         token.throwIfCancelled();
                         return png;
                       })
@@ -738,7 +757,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           } catch (primaryError) {
             // A boundary fallback would recapture mutable/new navigation state
             // and could turn a GPU alpha failure into an opaque CPU success.
-            if (numberWallCapture != null || lattice != null ||
+            if (numberWallCapture != null || frozenPng != null ||
                 fibonacciCapture != null) rethrow;
             _log.error(
               'export',
@@ -819,7 +838,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         );
       }
     } finally {
-      if (numberWallCapture == null && lattice == null &&
+      if (numberWallCapture == null && frozenPng == null &&
           fibonacciCapture == null) {
         _setExportTransparency(controller, previousTransparency);
       }
@@ -912,6 +931,10 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   }
 
   Future<void> _openWallpaper(BuildContext context) async {
+    if (_requiresGpuForExport(context, _activeController(context))) {
+      if (_exportSession.freezeFrame) setState(_finishExportFlow);
+      return;
+    }
     _log.info('action', 'Open wallpaper');
     final canSetWallpaper = ExportActionAvailability.canSetWallpaper(
       isWeb: kIsWeb,

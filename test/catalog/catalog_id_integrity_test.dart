@@ -18,15 +18,15 @@ import '../helpers/catalog_id_collisions.dart';
 ///
 /// - Escape-time catalog raw unique IDs       : 596
 /// - Raymarched-3D catalog unique IDs         :  59
-/// - Custom hand-built modules                :  30
+/// - Custom hand-built modules                :  32
 ///   (julia, julia_dual, phoenix, nova, mandelbulb, mandelbox,
-///    hydrogen_orbital, quaternion_julia_3d, juliabulb_3d,
+///    hydrogen_orbital, quaternion_julia_3d, quaternion_julia_cubic_3d, juliabulb_3d,
 ///    perron_tree, milnor_brieskorn, number_wall, fibonacci_complex_julia,
 ///    recursive_sine_sphere, recaman_arcs, ulam_spiral, sacks_spiral, zeta_critical_strip,
-///    coupled_logistic_map_lattice, langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure, poisson_voronoi_crossing, uniform_spanning_tree, double_dimer, baker_map)
-/// - Total ModuleRegistry modules (debug/test) : 1125
-/// - Production modules excluding diagnostics  : 1118
-/// - Production fractals excluding visualizations and Feedback Loop : 1108
+///    coupled_logistic_map_lattice, langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure, poisson_voronoi_crossing, uniform_spanning_tree, double_dimer, baker_map, henon_recurrence)
+/// - Total ModuleRegistry modules (debug/test) : 1127
+/// - Production modules excluding diagnostics  : 1120
+/// - Production fractals excluding visualizations and Feedback Loop : 1109
 ///
 /// The README and package description count the subset visible in Explore.
 /// See readme_catalog_claims_test.dart for the filter and regeneration check.
@@ -126,10 +126,10 @@ void main() {
       registry = ModuleRegistry();
     });
 
-    test('total module count is 1125 in debug/test', () {
+    test('total module count is 1127 in debug/test', () {
       // Debug/test builds include 7 diagnostic modules. The public fractal count
       // also excludes visualizations and image effects.
-      expect(registry.modules.length, 1125,
+      expect(registry.modules.length, 1127,
           reason: 'Update this constant when modules are intentionally '
               'added to or removed from the de-duplicated registry.');
     });
@@ -164,7 +164,7 @@ void main() {
           .toList();
       expect(
         empty,
-        unorderedEquals(['coupled_logistic_map_lattice', 'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer']),
+        unorderedEquals(['coupled_logistic_map_lattice', 'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence']),
       );
     });
 
@@ -190,7 +190,7 @@ void main() {
         'number_wall',
         'coupled_logistic_map_lattice', 'langton_ant',
         'epicycles',
-        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer',
+        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence',
         'tesseract',
         'fibonacci_complex_julia',
         'recaman_arcs',
@@ -205,6 +205,7 @@ void main() {
         'mandelbox',
         'hydrogen_orbital',
         'quaternion_julia_3d',
+        'quaternion_julia_cubic_3d',
         'juliabulb_3d',
         'recursive_sine_sphere',
       ];
@@ -244,6 +245,7 @@ void main() {
         'kifs_menger',
         'kifs_sierpinski_tetra',
         'quaternion_julia_3d',
+        'quaternion_julia_cubic_3d',
         'amazing_box',
         'bulbils',
         'hartverdrahtet',
