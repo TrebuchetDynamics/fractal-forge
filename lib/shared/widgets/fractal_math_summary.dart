@@ -130,6 +130,7 @@ String mathematicalLabel(BuildContext context, String value) {
     'Related method in a different algebra; not a complex alias' => l10n.mathDifferentAlgebra,
     'Unverified formula: this renderer has not been mathematically reviewed' => l10n.mathUnverifiedFormula,
     'Performance Fractals' => l10n.mathPerformance,
+    'Rotatable 3D orbit' => l10n.mathProjectionCamera,
     'Finite 3D orbit projected to x-z' => l10n.mathProjectionXZ,
     'Finite 3D orbit projected to an orthonormal oblique plane' => l10n.mathProjectionOblique,
     'Fixed-step RK4 trajectory' => l10n.mathFixedStep,

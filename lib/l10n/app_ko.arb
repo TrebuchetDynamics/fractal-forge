@@ -3013,7 +3013,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "프랙탈 1,109개",
+  "homeFractalCountBadge": "프랙탈 1,111개",
   "catalogAllFractals": "모든 프랙탈",
   "catalogCategoriesScrollForward": "카테고리 더 보기",
   "catalogCategoriesScrollBack": "이전 카테고리",
@@ -3229,7 +3229,7 @@
   "exportResolutionCustom": "사용자 지정",
   "settingsColorTheme": "색상 테마",
   "settingsColorThemeSubtitle": "대비와 배경 스타일을 선택하세요.",
-  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,109개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
+  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,111개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
   "settingsSourceCode": "소스 코드",
   "settingsSourceCodeSubtitle": "GitHub에서 Fractal Forge 보기 ↗",
   "settingsSourceCodeOpenFailed": "소스 코드를 열 수 없습니다.",
@@ -3966,6 +3966,9 @@
   "vorFound": "가로지르는 경로를 찾았습니다.",
   "vorAbsent": "이 유한 영역에는 가로지르는 경로가 없습니다.",
   "vorCapped": "작업 한도에 도달해 탐색을 멈췄습니다.",
+  "mathProjectionCamera": "회전 가능한 3D 궤도",
+  "moduleLorenz3D": "Lorenz 끌개(3D)",
+  "moduleRossler3D": "Rössler 끌개(3D)",
   "moduleHenonRecurrence": "에농 사상의 재현도",
   "henonRecurrenceRate": "재현율",
   "mathHenonRecurrence": "원점에서 100단계 진행한 후 256개 점을 비교합니다. 밝은 칸은 두 방문 위치의 거리가 임계값 이하임을 나타냅니다.",

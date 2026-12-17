@@ -2616,7 +2616,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "۱۱۰۹ فراکتال",
+  "homeFractalCountBadge": "۱۱۱۱ فراکتال",
   "catalogAllFractals": "همهٔ فراکتال‌ها",
   "catalogCategoriesScrollForward": "دسته‌های بیشتر",
   "catalogCategoriesScrollBack": "دسته‌های قبلی",
@@ -2827,7 +2827,7 @@
   "exportResolutionCustom": "سفارشی",
   "settingsColorTheme": "پوستهٔ رنگی",
   "settingsColorThemeSubtitle": "تضاد رنگی و سبک سطوح را انتخاب کنید.",
-  "settingsAboutBlurb": "کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
+  "settingsAboutBlurb": "کاوش در ۱۱۱۱ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
   "settingsSourceCode": "کد منبع",
   "settingsSourceCodeSubtitle": "مشاهدهٔ Fractal Forge در GitHub ↗",
   "settingsSourceCodeOpenFailed": "کد منبع باز نشد.",
@@ -3433,6 +3433,9 @@
   "vorFound": "گذر پیدا شد",
   "vorAbsent": "در این پنجرهٔ متناهی گذری نیست",
   "vorCapped": "جست‌وجو با رسیدن به سقف محاسبات متوقف شد",
+  "mathProjectionCamera": "مدار سه‌بعدی چرخاندنی",
+  "moduleLorenz3D": "جاذب Lorenz (سه‌بعدی)",
+  "moduleRossler3D": "جاذب Rössler (سه‌بعدی)",
   "moduleHenonRecurrence": "بازگشت هنون",
   "henonRecurrenceRate": "نرخ بازگشت",
   "mathHenonRecurrence": "پس از 100 گام از مبدأ، 256 نقطه را مقایسه کنید. خانهٔ روشن دو بازدید را نشان می‌دهد که فاصلهٔ آن‌ها از آستانه بیشتر نیست.",

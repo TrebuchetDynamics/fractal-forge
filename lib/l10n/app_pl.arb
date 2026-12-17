@@ -2920,7 +2920,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1109 fraktali",
+  "homeFractalCountBadge": "1111 fraktali",
   "catalogAllFractals": "Wszystkie fraktale",
   "catalogCategoriesScrollForward": "Więcej kategorii",
   "catalogCategoriesScrollBack": "Poprzednie kategorie",
@@ -3136,7 +3136,7 @@
   "exportResolutionCustom": "Własna",
   "settingsColorTheme": "Motyw kolorystyczny",
   "settingsColorThemeSubtitle": "Wybierz kontrast i styl powierzchni.",
-  "settingsAboutBlurb": "Odkrywaj 1109 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
+  "settingsAboutBlurb": "Odkrywaj 1111 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
   "settingsSourceCode": "Kod źródłowy",
   "settingsSourceCodeSubtitle": "Zobacz Fractal Forge w serwisie GitHub ↗",
   "settingsSourceCodeOpenFailed": "Nie udało się otworzyć kodu źródłowego.",
@@ -3873,6 +3873,9 @@
   "vorFound": "Znaleziono przejście",
   "vorAbsent": "Brak przejścia w tym skończonym oknie",
   "vorCapped": "Przerwano wyszukiwanie po osiągnięciu limitu pracy",
+  "mathProjectionCamera": "Obracalna orbita 3D",
+  "moduleLorenz3D": "Atraktor Lorenza (3D)",
+  "moduleRossler3D": "Atraktor Rösslera (3D)",
   "moduleHenonRecurrence": "Rekurencja Hénona",
   "henonRecurrenceRate": "Rekurencja",
   "mathHenonRecurrence": "Porównaj 256 punktów po 100 krokach od początku układu. Jasna komórka oznacza dwie wizyty oddalone o nie więcej niż wartość progową.",

@@ -611,6 +611,10 @@ class FractalController extends ChangeNotifier {
 
   /// Computes the camera [resetView] would use without changing it.
   FractalViewState viewForReset({Size? viewport}) {
+    if (_module.dimension == FractalDimension.threeD &&
+        _module.defaultPreset.view.trajectory != null) {
+      return _module.defaultPreset.view;
+    }
     if (viewport != null && !viewport.isEmpty && viewport.isFinite) {
       final bounds = _wholeShapeBounds[_module.id];
       if (bounds != null) return fitPlaneBounds(bounds, viewport);
@@ -622,7 +626,7 @@ class FractalController extends ChangeNotifier {
   }
 
   void _resetViewState([FractalViewState? view]) {
-    _view = view ?? FractalViewState.initial();
+    _view = view ?? viewForReset();
     _viewJumpRevision++;
     _lastAdaptiveZoom = _view.zoom;
   }
@@ -1154,6 +1158,12 @@ class FractalController extends ChangeNotifier {
   }
 
   FractalViewState _normalizeView(FractalViewState view) {
+    // Unlike legacy planar portraits, these modules have no shader fallback.
+    final fixedOrbit = _module.defaultPreset.view.trajectory;
+    if (_module.dimension == FractalDimension.threeD && fixedOrbit != null &&
+        view.trajectory != fixedOrbit) {
+      view = view.copyWith(trajectory: fixedOrbit);
+    }
     return FractalViewInputBounds.normalizeView(
       maxZoom: maxZoom,
       candidate: view,

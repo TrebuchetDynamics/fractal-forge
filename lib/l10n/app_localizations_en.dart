@@ -6703,7 +6703,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fractals';
+  String get homeFractalCountBadge => '1111 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7114,7 +7114,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1109 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1111 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';
@@ -8206,6 +8206,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vorCapped => 'Search stopped at the work cap';
+
+  @override
+  String get mathProjectionCamera => 'Rotatable 3D orbit';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz Attractor (3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler Attractor (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Hénon recurrence';

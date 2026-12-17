@@ -1724,7 +1724,38 @@ const threeplyTask = 'THREEPLY-763';
 const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
 const cubicJuliaTask = 'CUBIC-JULIA-767';
 const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag';
+const trajectoryCameraTask = 'ROTATABLE-TRAJECTORIES-771';
+const _trajectoryCanvas =
+    'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
 const _catalogAdditionPolicies = {
+  trajectoryCameraTask: {
+    'added_module_ids': ['lorenz_3d', 'rossler_3d'],
+    'added_paths': ['lib/core/modules/fractals/trajectory_3d_module.dart'],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/models/attractor_trajectory_settings.dart',
+      'lib/core/models/fractal_view_state.dart',
+      'lib/core/modules/attractor_trajectory.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/controls/module_control_sections.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/models/fractal_render_snapshot.dart',
+      _trajectoryCanvas,
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   henonRecurrenceTask: {
     'added_module_ids': ['henon_recurrence'],
     'added_paths': [
@@ -2660,6 +2691,7 @@ void validateVisualStage(Map stage,
       poissonVoronoiCrossingTask => _vorView,
       uniformSpanningTreeTask => _treeView,
       doubleDimerTask => _dimerView,
+      trajectoryCameraTask => _trajectoryCanvas,
       henonRecurrenceTask => _henonView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
@@ -2887,6 +2919,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_treeView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
+            (const {'lorenz_3d', 'rossler_3d'}.contains(module['id']) &&
+                changedPaths.contains(_trajectoryCanvas)) ||
             (module['id'] == 'henon_recurrence' &&
                 addedPaths.contains(_henonView)) ||
             (module['id'] == 'feedback_loop' &&
@@ -3271,6 +3305,18 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Cubic Julia adds only its shader registration and visible count');
     }
+    for (final stage in ordered.where((s) => s['task'] == trajectoryCameraTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before.replaceFirst('1,095 fractal entries', '1,097 fractal entries');
+      visualRequire(
+          before != after &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Rotatable trajectories change only the visible count');
+    }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
     // Undo the exact later registrations and dependency edits for that witness.
@@ -3289,6 +3335,7 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst('1,097 fractal entries', '1,095 fractal entries')
         .replaceFirst(cubicRegistration, '')
         .replaceFirst('1,095 fractal entries', '1,094 fractal entries')
         .replaceFirst(threeplyRegistration, '')

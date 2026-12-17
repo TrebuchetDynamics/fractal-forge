@@ -6720,7 +6720,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 فریکٹل';
+  String get homeFractalCountBadge => '1111 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7129,7 +7129,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1109 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1111 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -8227,6 +8227,15 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get vorCapped => 'کام کی حد پر تلاش رک گئی';
+
+  @override
+  String get mathProjectionCamera => 'قابل گردش سہ جہتی مدار';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz کا جاذب (سہ جہتی)';
+
+  @override
+  String get moduleRossler3D => 'Rössler کا جاذب (سہ جہتی)';
 
   @override
   String get moduleHenonRecurrence => 'ہینون کی واپسی';

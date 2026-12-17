@@ -314,6 +314,7 @@ void main() {
       lazySusanTask,
       henonRecurrenceTask,
       cubicJuliaTask,
+      trajectoryCameraTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

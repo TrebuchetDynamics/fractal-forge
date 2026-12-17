@@ -6534,7 +6534,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 種類のフラクタル';
+  String get homeFractalCountBadge => '1111 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6919,7 +6919,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1111 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';
@@ -7980,6 +7980,15 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get vorCapped => '計算量の上限に達したため探索を停止しました';
+
+  @override
+  String get mathProjectionCamera => '回転可能な3D軌道';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz アトラクター（3D）';
+
+  @override
+  String get moduleRossler3D => 'Rössler アトラクター（3D）';
 
   @override
   String get moduleHenonRecurrence => 'エノン写像の再帰プロット';
