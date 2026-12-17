@@ -65,6 +65,7 @@ const _addedAfterCapture = {
   'double_dimer', // Finite geometry on Canvas.
   'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'baker_map',
+  'quaternion_julia_cubic_3d',
   'feedback_loop',
   'threeply',
 };

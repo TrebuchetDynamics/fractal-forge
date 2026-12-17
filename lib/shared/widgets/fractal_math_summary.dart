@@ -91,6 +91,8 @@ String mathematicalLabel(BuildContext context, String value) {
     '3D volume' => l10n.mathVolume3d,
     'Complex' => l10n.mathComplex,
     'Real' => l10n.mathReal,
+    'Finite resolution. Ray samples can miss details thinner than one step.' =>
+      l10n.mathCubicQuaternionLimits,
     'Quaternion' => l10n.mathQuaternion,
     'Bicomplex' => l10n.mathBicomplex,
     'Unverified' => l10n.mathUnverified,

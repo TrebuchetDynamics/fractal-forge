@@ -1,4 +1,5 @@
 // Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
+// Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
 // Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
 // Third-party: baker-map, see THIRD_PARTY_NOTICES.md
 // Third-party: henon-recurrence, see THIRD_PARTY_NOTICES.md
@@ -252,6 +253,12 @@ class FractalMathematics {
       qualification = 'Finite walk on a bounded grid';
       relationship = 'Turn-rule variants of one ant';
     }
+    if (module.id == 'quaternion_julia_cubic_3d') {
+      algebra = 'Quaternion';
+      method = 'Escape-time';
+      view = '3D volume';
+      qualification = _english.mathCubicQuaternionLimits;
+    }
     if (module.id == 'baker_map') {
       algebra = 'Real';
       method = 'Discrete';
@@ -390,6 +397,11 @@ class FractalMathematics {
       return raw;
     }
 
+    if (_module.id == 'quaternion_julia_cubic_3d') {
+      final c = [for (var i = 0; i < 4; i++) bounded('c$i')].join(', ');
+      return display('q₀ = (x, y, z, ${bounded('sliceW')}), qₙ₊₁ = qₙ³ + c, '
+          'c = ($c), |q| > 4, N = ${bounded('iterations').round()}');
+    }
     if (_module.id == 'baker_map') {
       return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
           'N = ${bounded('steps').round()}');

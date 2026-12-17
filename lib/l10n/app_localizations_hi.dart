@@ -1777,6 +1777,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'तारक वक्र फ्रैक्टल';
 
   @override
+  String get moduleCubicQuaternionJulia => 'घन क्वाटरनियन जूलिया';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'रिज़ॉल्यूशन सीमित है। किरण के एक चरण से पतले विवरण छूट सकते हैं।';
+
+  @override
   String get moduleBakerMap => 'बेकर मैप (इकाई वर्ग)';
 
   @override
@@ -6720,7 +6727,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 फ्रैक्टल';
+  String get homeFractalCountBadge => '1109 फ्रैक्टल';
 
   @override
   String get catalogAllFractals => 'सभी फ्रैक्टल';
@@ -7130,7 +7137,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU की मदद से ऐप में उपलब्ध 1108 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
+      'GPU की मदद से ऐप में उपलब्ध 1109 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
 
   @override
   String get settingsSourceCode => 'स्रोत कोड';

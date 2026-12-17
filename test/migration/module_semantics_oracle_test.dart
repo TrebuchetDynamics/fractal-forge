@@ -472,6 +472,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(henonRecurrence);
+  final cubicJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-767.json')
+      .readAsStringSync()) as Map;
+  expect(cubicJulia.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(cubicJulia);
   final lyapunov = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-770.json')
       .readAsStringSync()) as Map;

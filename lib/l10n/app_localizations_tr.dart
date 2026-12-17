@@ -1778,6 +1778,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroit fraktalı';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Kübik Kuaterniyon Julia';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Çözünürlük sınırlıdır. Bir ışın adımından ince ayrıntılar kaybolabilir.';
+
+  @override
   String get moduleBakerMap => 'Fırıncı dönüşümü (birim kare)';
 
   @override
@@ -6746,7 +6753,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fraktal';
+  String get homeFractalCountBadge => '1109 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7159,7 +7166,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1108 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1109 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';

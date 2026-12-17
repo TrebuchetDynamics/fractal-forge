@@ -631,6 +631,24 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## Cubic quaternion Julia
+
+Run `flutter test --no-pub test/modules/quaternion_julia_cubic_3d_test.dart`
+with the quadratic slice and rotation tests. Compare each transparent
+64 × 64 hit mask against 1,025 samples per ray using Hamilton products.
+Require both occupied and empty pixels and zero differences outside a
+one-pixel contour band. Check zero and mixed seeds, three camera and slice
+combinations, and PNG pixel equality after saving and reopening a rotated
+slice with a custom constant. At maximum steps and iterations, Grayscale
+must give equal channels on the centre ray. When zoom places the camera
+inside the set, the first exit must still give a nonuniform image.
+
+In Explore, open **Cubic Quaternion Julia**. Drag to rotate, change C2 and
+4D Slice, then save, reopen and export a PNG. If the slice is empty, return
+to Classic and move the slice away from zero in smaller increments. A thin
+feature may fall between ray samples; increase Steps to check it. The
+offscreen test measures finite resolution, not hardware GPU performance.
+
 ## Hénon recurrence in Explore
 
 Run `flutter test --no-pub test/modules/henon_recurrence_test.dart`. Check

@@ -28,6 +28,14 @@ all measured steps. Saved and frozen shader views include both parameters.
 The legacy synthetic CPU preview is not a precision tier. Longer words require
 the GPU renderer for viewing and export; switch to GPU or choose AB.
 
+Cubic Quaternion Julia (`quaternion_julia_cubic_3d`) uses the quadratic
+camera and real-first coordinates (x, y, z, sliceW). It iterates q³ + c
+with a fixed four-component constant. The shared 3D slots carry degree 3,
+escape radius 4, the constant at 16–19 and sliceW at 20. The shader samples
+bounded orbits along the ray inside a radius-two ball and bisects the
+first transition six times. Thin features can fall between samples.
+Quadratic presets and Rust session IDs keep their original meaning.
+
 Hénon recurrence (`henon_recurrence`) is a standalone Explore diagnostic,
 not another production fractal. From (0, 0), apply (x, y) → (1 − 1.4x² + y, 0.3x)
 and keep steps 101–356. Rows and columns index these 256 points from 0 to 255,
