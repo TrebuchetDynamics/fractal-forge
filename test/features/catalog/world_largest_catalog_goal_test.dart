@@ -37,6 +37,7 @@ void main() {
       final missingShaders = <String>[];
 
       const canvasRenderers = {
+        'dla_3d': 'lib/features/renderer/widgets/renderer/dla_3d_view.dart',
         'langton_ant': 'lib/features/viewer/langton_ant_view.dart',
         'epicycles': 'lib/features/viewer/epicycles_view.dart',
         'tesseract': 'lib/features/viewer/tesseract_view.dart',

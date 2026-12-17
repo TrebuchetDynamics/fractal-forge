@@ -1782,6 +1782,22 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal de astroide';
 
   @override
+  String get moduleDla3d => 'Agregação limitada por difusão 3D';
+
+  @override
+  String get dlaSites => 'Sítios';
+
+  @override
+  String get dlaBudget => 'Limite de passos';
+
+  @override
+  String get dlaTruncated => 'Limite de passos atingido';
+
+  @override
+  String get mathDla3d =>
+      'Partículas em movimento aleatório aderem às faces vizinhas em uma rede finita.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Julia cúbico de quatérnios';
 
   @override
@@ -6831,7 +6847,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 fractais';
+  String get homeFractalCountBadge => '1112 fractais';
 
   @override
   String get catalogAllFractals => 'Todos os fractais';
@@ -7246,7 +7262,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explore 1111 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
+      'Explore 1112 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
 
   @override
   String get settingsSourceCode => 'Código-fonte';

@@ -641,6 +641,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     );
     final frozenPng = switch (exportModule.id) {
       'coupled_logistic_map_lattice' => latticeFrameFor(exportState).png,
+      'dla_3d' => DlaFrame(exportState).png,
       'henon_recurrence' => HenonRecurrenceFrame(exportState).png,
       'lorenz_3d' || 'rossler_3d' => AttractorTrajectoryPainter.frozen(
           FractalRenderSnapshot.trajectory(controller, exportState),

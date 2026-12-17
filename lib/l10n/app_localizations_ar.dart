@@ -1774,6 +1774,22 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'كسيرية المنحنى النجمي';
 
   @override
+  String get moduleDla3d => 'تراكم ثلاثي الأبعاد محدود بالانتشار';
+
+  @override
+  String get dlaSites => 'المواقع';
+
+  @override
+  String get dlaBudget => 'حد الخطوات';
+
+  @override
+  String get dlaTruncated => 'بلوغ حد الخطوات';
+
+  @override
+  String get mathDla3d =>
+      'تلتصق الجسيمات السائرة عشوائيًا عند وجه مجاور على شبكة محدودة.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'جوليا تكعيبية بالرباعيات';
 
   @override
@@ -6759,7 +6775,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 كسيريات';
+  String get homeFractalCountBadge => '1112 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7183,7 +7199,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1111 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1112 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';

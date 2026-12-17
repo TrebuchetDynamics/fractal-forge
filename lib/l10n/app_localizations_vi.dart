@@ -1777,6 +1777,22 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal đường sao';
 
   @override
+  String get moduleDla3d => 'Kết tụ giới hạn bởi khuếch tán 3D';
+
+  @override
+  String get dlaSites => 'Vị trí';
+
+  @override
+  String get dlaBudget => 'Giới hạn bước';
+
+  @override
+  String get dlaTruncated => 'Đã đạt giới hạn bước';
+
+  @override
+  String get mathDla3d =>
+      'Các hạt chuyển động ngẫu nhiên bám vào mặt kề trên lưới hữu hạn.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Julia quaternion bậc ba';
 
   @override
@@ -6728,7 +6744,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 mẫu fractal';
+  String get homeFractalCountBadge => '1112 mẫu fractal';
 
   @override
   String get catalogAllFractals => 'Tất cả fractal';
@@ -7134,7 +7150,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Khám phá 1111 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
+      'Khám phá 1112 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
 
   @override
   String get settingsSourceCode => 'Mã nguồn';

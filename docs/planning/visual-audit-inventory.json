@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1129,
+    "explore_core": 1130,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -179,6 +179,7 @@
       "core.dielectric_breakdown",
       "core.dirichlet_eta",
       "core.dla",
+      "core.dla_3d",
       "core.domain_coloring",
       "core.domain_warp_nebula",
       "core.double_dimer",
@@ -1219,6 +1220,20 @@
       "references": [
         "lib/core/modules/fractals/double_dimer_model.dart",
         "lib/features/renderer/widgets/renderer/double_dimer_view.dart"
+      ]
+    },
+    {
+      "id": "core.dla_3d",
+      "source_id": "dla_3d",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "dla_3d",
+      "shader": "",
+      "runtime_preview": "Seeded lattice cluster projected on Canvas with depth ordering.",
+      "references": [
+        "lib/core/modules/fractals/dla_3d_model.dart",
+        "lib/features/renderer/widgets/renderer/dla_3d_view.dart"
       ]
     },
     {

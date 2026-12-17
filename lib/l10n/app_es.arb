@@ -590,6 +590,11 @@
   "catalogTitleArnouxRauzyFractal": "Fractal de Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Telar de sellos astrales",
   "catalogTitleAstroidFractal": "Fractal astroide",
+  "moduleDla3d": "Agregación limitada por difusión 3D",
+  "dlaSites": "Sitios",
+  "dlaBudget": "Límite de pasos",
+  "dlaTruncated": "Límite de pasos alcanzado",
+  "mathDla3d": "Las partículas se mueven al azar y se adhieren a caras vecinas en una malla finita.",
   "moduleCubicQuaternionJulia": "Julia cuaterniónico cúbico",
   "mathCubicQuaternionLimits": "La resolución es limitada. El muestreo puede omitir detalles más finos que un paso del rayo.",
   "moduleBakerMap": "Mapa del panadero (cuadrado unidad)",
@@ -2326,7 +2331,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1111 fractales",
+  "homeFractalCountBadge": "1112 fractales",
 
   "catalogAllFractals": "Todos los fractales",
   "catalogCategoriesScrollForward": "Más categorías",
@@ -2471,7 +2476,7 @@
   "exportResolutionCustom": "Personalizada",
   "settingsColorTheme": "Tema de color",
   "settingsColorThemeSubtitle": "Elige un estilo de contraste y superficie.",
-  "settingsAboutBlurb": "Exploración acelerada por GPU de 1111 fractales de producción, con zoom profundo y renderizado en tiempo real.",
+  "settingsAboutBlurb": "Exploración acelerada por GPU de 1112 fractales de producción, con zoom profundo y renderizado en tiempo real.",
   "settingsSourceCode": "Código fuente",
   "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub ↗",
   "settingsSourceCodeOpenFailed": "No se pudo abrir el código fuente.",

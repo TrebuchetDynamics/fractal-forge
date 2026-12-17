@@ -57,6 +57,7 @@ import 'package:flutter_fractals/features/renderer/diagnostics/render_audit_metr
 import 'package:flutter_fractals/features/renderer/diagnostics/render_math_oracle.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/dla_3d_view.dart';
 import 'package:flutter_fractals/features/viewer/langton_ant_view.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -204,8 +205,9 @@ void main() {
         final totalStopwatch = Stopwatch()..start();
         final shaderLoadStopwatch = Stopwatch();
         final exactAnt = module.id == 'langton_ant';
-        var shaderLoadMode = exactAnt ? 'not-applicable' : 'renderer-warmup';
-        if (!exactAnt && !skipShaderPreflight) {
+        final growth = module.id == 'dla_3d';
+        var shaderLoadMode = exactAnt || growth ? 'not-applicable' : 'renderer-warmup';
+        if (!exactAnt && !growth && !skipShaderPreflight) {
           shaderLoadMode = 'preflight';
           shaderLoadStopwatch.start();
           await ui.FragmentProgram.fromAsset(module.shaderAsset);
@@ -288,10 +290,11 @@ void main() {
           );
 
           // Wait for the exact grid instead of capturing its loading surface.
-          if (exactAnt) {
+          if (exactAnt || growth) {
             final grid = find.byWidgetPredicate(
               (widget) =>
-                  widget is CustomPaint && widget.painter is LangtonAntPainter,
+                  widget is CustomPaint &&
+                  (growth ? widget.painter is DlaPainter : widget.painter is LangtonAntPainter),
             );
             for (var frame = 0;
                 frame < 120 && grid.evaluate().isEmpty;

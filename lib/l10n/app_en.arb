@@ -611,6 +611,11 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy Fractal",
   "catalogTitleAstralSigilLoom": "Astral Sigil Loom",
   "catalogTitleAstroidFractal": "Astroid Fractal",
+  "moduleDla3d": "3D Diffusion-Limited Aggregation",
+  "dlaSites": "Sites",
+  "dlaBudget": "Move limit",
+  "dlaTruncated": "Move limit reached",
+  "mathDla3d": "Random walkers stick to neighboring faces on a finite lattice.",
   "moduleCubicQuaternionJulia": "Cubic Quaternion Julia",
   "mathCubicQuaternionLimits": "Finite resolution. Ray samples can miss details thinner than one step.",
   "moduleBakerMap": "Baker’s Map (Unit Square)",
@@ -2529,7 +2534,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1111 fractals",
+  "homeFractalCountBadge": "1112 fractals",
 
   "catalogAllFractals": "All Fractals",
   "catalogCategoriesScrollForward": "More categories",
@@ -2697,7 +2702,7 @@
   "exportResolutionCustom": "Custom",
   "settingsColorTheme": "Color Theme",
   "settingsColorThemeSubtitle": "Choose a contrast and surface style.",
-  "settingsAboutBlurb": "GPU-accelerated exploration of 1111 production fractals, with deep zoom and real-time rendering.",
+  "settingsAboutBlurb": "GPU-accelerated exploration of 1112 production fractals, with deep zoom and real-time rendering.",
   "settingsSourceCode": "Source code",
   "settingsSourceCodeSubtitle": "View Fractal Forge on GitHub ↗",
   "settingsSourceCodeOpenFailed": "Unable to open source code.",

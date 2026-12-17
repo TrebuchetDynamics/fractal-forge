@@ -611,8 +611,9 @@ class FractalController extends ChangeNotifier {
 
   /// Computes the camera [resetView] would use without changing it.
   FractalViewState viewForReset({Size? viewport}) {
+    // These Canvas projections already fit the shortest viewport side.
     if (_module.dimension == FractalDimension.threeD &&
-        _module.defaultPreset.view.trajectory != null) {
+        (_module.id == 'dla_3d' || _module.defaultPreset.view.trajectory != null)) {
       return _module.defaultPreset.view;
     }
     if (viewport != null && !viewport.isEmpty && viewport.isFinite) {

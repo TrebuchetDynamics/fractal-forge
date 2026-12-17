@@ -111,6 +111,13 @@ void main() {
             if (!parameter.showInControls) '${module.id}.${parameter.id}',
       };
       expect(hidden, {'mandelbrot.bailout', 'threeply.bailout', 'coupled_logistic_map_lattice.bailout'});
+      final aggregate = registry.byId('dla_3d');
+      expect({for (final p in aggregate.parameters.where((p) => p.showInControls))
+        p.id: (p.resolvedControl, p.min, p.max, p.step, p.defaultValue)}, {
+        'seed': (FractalParamControl.slider, 0, 9999, 1, 19),
+        'sites': (FractalParamControl.slider, 1, 256, 1, 256),
+        'budget': (FractalParamControl.slider, 1, 1000000, 1, 1000000),
+      });
       final lattice = registry.byId('coupled_logistic_map_lattice');
       final epsilon = registry.byId('henon_recurrence').parameters.single;
       expect((epsilon.id, epsilon.resolvedControl, epsilon.min, epsilon.max,
@@ -155,7 +162,7 @@ void main() {
         'coupled_logistic_map_lattice', 'langton_ant',
         'epicycles',
         'tesseract',
-        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence',
+        'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence', 'dla_3d',
       });
     });
   });

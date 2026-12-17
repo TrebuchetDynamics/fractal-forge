@@ -67,6 +67,15 @@ variation. CPU Precision and the legacy sinusoidal CPU approximation cannot
 render it. On CPU the viewer reports unavailability instead of providing a
 capture; use a working GPU or choose another variation.
 
+3D diffusion-limited aggregation (`dla_3d`) starts with the origin of a
+41³ lattice. Each seeded walker starts outside the aggregate radius, moves
+one face at a time and sticks beside an occupied site. Walkers that escape
+restart. The viewer shows the occupied count and indicates when the move
+limit interrupts growth. A run uses at most 256 sites and 1,000,000 moves.
+Seed, requested sites and move limit determine the cached cluster. Rotation,
+zoom and frozen PNG export use the same depth-ordered orthographic projection.
+The planar approximation (`dla`) remains separate.
+
 Baker’s map (`baker_map`) is a discrete real map, separate from the complex
 `baker_wandering_domain`. The shortest viewport side spans one unit at zoom 1,
 centred on (0.5, 0.5), with y increasing upwards. Clip outside [0,1)² to black

@@ -1770,6 +1770,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogTitleAstroidFractal => '星形線碎形';
 
   @override
+  String get moduleDla3d => '三維擴散限制聚集';
+
+  @override
+  String get dlaSites => '格點數';
+
+  @override
+  String get dlaBudget => '移動上限';
+
+  @override
+  String get dlaTruncated => '已達移動上限';
+
+  @override
+  String get mathDla3d => '粒子在有限晶格中隨機移動，接觸相鄰面時會附著。';
+
+  @override
   String get moduleCubicQuaternionJulia => '三次四元數茱莉亞集';
 
   @override
@@ -6512,7 +6527,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 個碎形';
+  String get homeFractalCountBadge => '1112 個碎形';
 
   @override
   String get catalogAllFractals => '所有碎形';
@@ -6895,7 +6910,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsColorThemeSubtitle => '選擇對比度與介面風格。';
 
   @override
-  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1111 個碎形。';
+  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1112 個碎形。';
 
   @override
   String get settingsSourceCode => '原始碼';
