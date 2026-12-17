@@ -22,7 +22,7 @@
   "catalogOptionLazySusan": "Piatto girevole",
   "catalogParamRateSequence": "Sequenza dei tassi",
   "catalogParamRateC": "Tasso C",
-  "lyapunovGpuOnly": "Le sequenze di Lyapunov richiedono la GPU. Passa alla GPU o scegli AB.",
+  "lyapunovGpuOnly": "Questa sequenza di Lyapunov non è disponibile sulla CPU. Passa alla GPU.",
   "lazySusanGpuOnly": "Il piatto girevole richiede la GPU. Passa alla GPU o scegli un’altra variazione.",
   "catalogOptionHydrogenBlue": "Blu idrogeno",
   "catalogOptionLinear": "Lineare",

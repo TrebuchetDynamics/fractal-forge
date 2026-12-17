@@ -24,7 +24,7 @@
   "catalogOptionLazySusan": "Döner tabla",
   "catalogParamRateSequence": "Oran dizisi",
   "catalogParamRateC": "C oranı",
-  "lyapunovGpuOnly": "Lyapunov dizileri GPU gerektirir. GPU’ya geçin veya AB’yi seçin.",
+  "lyapunovGpuOnly": "Bu Lyapunov dizisi CPU’da kullanılamaz. GPU’ya geçin.",
   "lazySusanGpuOnly": "Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.",
   "catalogOptionHydrogenBlue": "Hidrojen mavisi",
   "catalogOptionLinear": "Doğrusal",

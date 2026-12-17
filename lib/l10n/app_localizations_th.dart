@@ -77,7 +77,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'ลำดับเลียปูนอฟต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือก AB';
+      'ไม่สามารถแสดงลำดับเลียปูนอฟนี้บน CPU ได้ โปรดเปลี่ยนไปใช้ GPU';
 
   @override
   String get lazySusanGpuOnly =>

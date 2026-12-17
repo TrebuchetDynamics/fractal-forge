@@ -217,7 +217,10 @@ void main() {
       await tester.pumpWidget(
         h.wrapScaffold(CpuFallbackPane(boundaryKey: boundary)),
       );
-      expect(find.textContaining('Switch to GPU or choose AB'), findsOneWidget);
+      expect(
+        find.text('This Lyapunov sequence is unavailable on CPU. Switch to GPU.'),
+        findsOneWidget,
+      );
       expect(boundary.currentContext, isNull);
     },
   );

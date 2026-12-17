@@ -76,7 +76,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'Для послідовностей Ляпунова потрібен графічний процесор. Перейдіть на GPU або виберіть AB.';
+      'Ця послідовність Ляпунова недоступна на ЦП. Перейдіть на ГП.';
 
   @override
   String get lazySusanGpuOnly =>

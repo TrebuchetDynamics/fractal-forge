@@ -76,7 +76,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'لیاپونوف کی ترتیبوں کے لیے گرافکس پروسیسر درکار ہے۔ گرافکس پروسیسر استعمال کریں یا ⁦AB⁩ منتخب کریں۔';
+      'یہ لیاپونوف ترتیب مرکزی پروسیسر پر دستیاب نہیں ہے۔ گرافکس پروسیسر استعمال کریں۔';
 
   @override
   String get lazySusanGpuOnly =>

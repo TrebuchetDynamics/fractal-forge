@@ -75,7 +75,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogParamRateC => '係数 C';
 
   @override
-  String get lyapunovGpuOnly => 'リアプノフ数列には GPU が必要です。GPU に切り替えるか AB を選択してください。';
+  String get lyapunovGpuOnly => 'このリアプノフ数列は CPU では表示できません。GPU に切り替えてください。';
 
   @override
   String get lazySusanGpuOnly => '回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。';

@@ -22,7 +22,7 @@
   "catalogOptionLazySusan": "Umiikot na plato",
   "catalogParamRateSequence": "Pagkakasunod ng mga rate",
   "catalogParamRateC": "Halaga ng C",
-  "lyapunovGpuOnly": "Kailangan ng GPU para sa mga sequence ng Lyapunov. Lumipat sa GPU o piliin ang AB.",
+  "lyapunovGpuOnly": "Hindi available sa CPU ang sequence na ito ng Lyapunov. Lumipat sa GPU.",
   "lazySusanGpuOnly": "Kailangan ng GPU para sa umiikot na plato. Lumipat sa GPU o pumili ng ibang baryasyon.",
   "catalogOptionHydrogenBlue": "Asul ng hydrogen",
   "catalogOptionLinear": "Linyar",

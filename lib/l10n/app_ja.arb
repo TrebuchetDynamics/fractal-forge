@@ -24,7 +24,7 @@
   "catalogOptionLazySusan": "回転台",
   "catalogParamRateSequence": "係数の順序",
   "catalogParamRateC": "係数 C",
-  "lyapunovGpuOnly": "リアプノフ数列には GPU が必要です。GPU に切り替えるか AB を選択してください。",
+  "lyapunovGpuOnly": "このリアプノフ数列は CPU では表示できません。GPU に切り替えてください。",
   "lazySusanGpuOnly": "回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。",
   "catalogOptionHydrogenBlue": "水素の青",
   "catalogOptionLinear": "線形",

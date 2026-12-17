@@ -22,7 +22,7 @@
   "catalogOptionLazySusan": "القرص الدوّار",
   "catalogParamRateSequence": "تسلسل المعدلات",
   "catalogParamRateC": "المعدل \u2066C\u2069",
-  "lyapunovGpuOnly": "تتطلب متتاليات ليابونوف معالج الرسوميات. انتقل إلى معالج الرسوميات أو اختر \u2066AB\u2069.",
+  "lyapunovGpuOnly": "لا يمكن عرض متتالية ليابونوف هذه بالمعالج المركزي. انتقل إلى معالج الرسوميات.",
   "lazySusanGpuOnly": "يتطلب القرص الدوّار معالج الرسومات. بدّل إلى معالج الرسومات أو اختر تحويلاً آخر.",
   "catalogOptionHydrogenBlue": "أزرق الهيدروجين",
   "catalogOptionLinear": "خطّي",

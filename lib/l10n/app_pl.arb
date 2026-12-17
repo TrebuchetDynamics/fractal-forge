@@ -24,7 +24,7 @@
   "catalogOptionLazySusan": "Taca obrotowa",
   "catalogParamRateSequence": "Kolejność współczynników",
   "catalogParamRateC": "Współczynnik C",
-  "lyapunovGpuOnly": "Ciągi Lapunowa wymagają GPU. Przełącz na GPU lub wybierz AB.",
+  "lyapunovGpuOnly": "Ta sekwencja Lapunowa jest niedostępna na CPU. Przełącz na GPU.",
   "lazySusanGpuOnly": "Taca obrotowa wymaga GPU. Przełącz się na GPU lub wybierz inną wariację.",
   "catalogOptionHydrogenBlue": "Błękit wodoru",
   "catalogOptionLinear": "Liniowa",

@@ -76,7 +76,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'Urutan Lyapunov memerlukan GPU. Beralih ke GPU atau pilih AB.';
+      'Urutan Lyapunov ini tidak tersedia di CPU. Beralihlah ke GPU.';
 
   @override
   String get lazySusanGpuOnly =>

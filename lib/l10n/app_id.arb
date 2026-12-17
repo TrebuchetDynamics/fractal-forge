@@ -23,7 +23,7 @@
   "catalogOptionLazySusan": "Piring putar",
   "catalogParamRateSequence": "Urutan laju",
   "catalogParamRateC": "Laju C",
-  "lyapunovGpuOnly": "Urutan Lyapunov memerlukan GPU. Beralih ke GPU atau pilih AB.",
+  "lyapunovGpuOnly": "Urutan Lyapunov ini tidak tersedia di CPU. Beralihlah ke GPU.",
   "lazySusanGpuOnly": "Piring putar memerlukan GPU. Beralihlah ke GPU atau pilih variasi lain.",
   "catalogOptionHydrogenBlue": "Biru hidrogen",
   "catalogOptionLinear": "Linier",

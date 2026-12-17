@@ -267,10 +267,10 @@ abstract class AppLocalizations {
   /// **'Rate C'**
   String get catalogParamRateC;
 
-  /// Viewer and export error for longer Lyapunov words on CPU. Keep the GPU and AB recovery options.
+  /// Viewer and export error for longer Lyapunov words on CPU. Direct the user to GPU rendering; a CPU preview is not available on every platform.
   ///
   /// In en, this message translates to:
-  /// **'Lyapunov sequences require the GPU renderer. Switch to GPU or choose AB.'**
+  /// **'This Lyapunov sequence is unavailable on CPU. Switch to GPU.'**
   String get lyapunovGpuOnly;
 
   /// Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices.

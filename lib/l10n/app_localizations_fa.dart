@@ -76,7 +76,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'دنباله‌های لیاپانوف به پردازندهٔ گرافیکی نیاز دارند. به پردازندهٔ گرافیکی بروید یا ⁦AB⁩ را انتخاب کنید.';
+      'نمایش این دنبالهٔ لیاپانوف با پردازندهٔ مرکزی ممکن نیست. به پردازندهٔ گرافیکی تغییر دهید.';
 
   @override
   String get lazySusanGpuOnly =>

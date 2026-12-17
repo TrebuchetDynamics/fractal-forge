@@ -24,7 +24,7 @@
   "catalogOptionLazySusan": "จานหมุน",
   "catalogParamRateSequence": "ลำดับอัตรา",
   "catalogParamRateC": "อัตรา C",
-  "lyapunovGpuOnly": "ลำดับเลียปูนอฟต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือก AB",
+  "lyapunovGpuOnly": "ไม่สามารถแสดงลำดับเลียปูนอฟนี้บน CPU ได้ โปรดเปลี่ยนไปใช้ GPU",
   "lazySusanGpuOnly": "จานหมุนต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือกรูปแบบอื่น",
   "catalogOptionHydrogenBlue": "สีฟ้าไฮโดรเจน",
   "catalogOptionLinear": "เชิงเส้น",

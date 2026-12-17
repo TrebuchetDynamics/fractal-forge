@@ -27,7 +27,7 @@
   "catalogOptionLazySusan": "Bandeja giratória",
   "catalogParamRateSequence": "Sequência de taxas",
   "catalogParamRateC": "Taxa C",
-  "lyapunovGpuOnly": "As sequências de Lyapunov exigem a GPU. Mude para a GPU ou escolha AB.",
+  "lyapunovGpuOnly": "Esta sequência de Lyapunov não está disponível na CPU. Mude para a GPU.",
   "lazySusanGpuOnly": "A bandeja giratória requer a GPU. Mude para a GPU ou escolha outra variação.",
   "catalogOptionHydrogenBlue": "Azul de hidrogênio",
   "catalogOptionLinear": "Linear",

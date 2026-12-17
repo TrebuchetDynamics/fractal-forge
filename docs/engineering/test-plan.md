@@ -735,7 +735,7 @@ In Lyapunov Fractal, open the controls and switch from AB to ABC. Move Rate C
 from 3.50, select ABAC and check that the same C and viewport are retained.
 Save, edit and reopen; verify the selected word, C and framing. On CPU only,
 check that a longer word shows a GPU requirement rather than an AB preview
-or a successful image/loop capture. Switch to GPU or select AB to recover.
+or a successful image/loop capture. Switch to GPU to display the same slice.
 
 ## Visual presentation evolution: immutable originals, explicit candidates
 

@@ -24,7 +24,7 @@
   "catalogOptionLazySusan": "घूमती थाली",
   "catalogParamRateSequence": "दरों का क्रम",
   "catalogParamRateC": "दर C",
-  "lyapunovGpuOnly": "ल्यापुनोव अनुक्रमों के लिए GPU चाहिए। GPU पर जाएँ या AB चुनें।",
+  "lyapunovGpuOnly": "यह ल्यापुनोव अनुक्रम CPU पर उपलब्ध नहीं है। GPU पर जाएँ।",
   "lazySusanGpuOnly": "घूमती थाली के लिए GPU ज़रूरी है। GPU पर स्विच करें या कोई दूसरा रूपांतरण चुनें।",
   "catalogOptionHydrogenBlue": "हाइड्रोजन का नीला रंग",
   "catalogOptionLinear": "रैखिक",

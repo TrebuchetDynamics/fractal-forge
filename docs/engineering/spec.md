@@ -26,7 +26,7 @@ and at most 500 measured steps. Update x ← clamp(r x (1−x), 10⁻¹⁰, 1−
 first, then accumulate log |r (1−2x)| for magnitudes above 10⁻¹⁰; divide by
 all measured steps. Saved and frozen shader views include both parameters.
 The legacy synthetic CPU preview is not a precision tier. Longer words require
-the GPU renderer for viewing and export; switch to GPU or choose AB.
+the GPU renderer for viewing and export. Switch to GPU to retain the slice.
 
 Lorenz and Rössler (`lorenz_3d`, `rossler_3d`) are finite Canvas trajectories,
 not ray-marched volumes. From (1, 1, 1), take 8,192 RK4 steps of 0.01 and keep

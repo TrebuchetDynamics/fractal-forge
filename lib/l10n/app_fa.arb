@@ -24,7 +24,7 @@
   "catalogOptionLazySusan": "صفحهٔ گردان",
   "catalogParamRateSequence": "دنبالهٔ نرخ‌ها",
   "catalogParamRateC": "نرخ \u2066C\u2069",
-  "lyapunovGpuOnly": "دنباله‌های لیاپانوف به پردازندهٔ گرافیکی نیاز دارند. به پردازندهٔ گرافیکی بروید یا \u2066AB\u2069 را انتخاب کنید.",
+  "lyapunovGpuOnly": "نمایش این دنبالهٔ لیاپانوف با پردازندهٔ مرکزی ممکن نیست. به پردازندهٔ گرافیکی تغییر دهید.",
   "lazySusanGpuOnly": "صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.",
   "catalogOptionHydrogenBlue": "آبی هیدروژن",
   "catalogOptionLinear": "خطی",

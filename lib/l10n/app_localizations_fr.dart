@@ -76,7 +76,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'Les suites de Lyapunov nécessitent le GPU. Passez au GPU ou choisissez AB.';
+      'Cette suite de Lyapunov est indisponible sur CPU. Passez au GPU.';
 
   @override
   String get lazySusanGpuOnly =>

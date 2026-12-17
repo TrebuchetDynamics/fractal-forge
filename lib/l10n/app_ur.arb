@@ -22,7 +22,7 @@
   "catalogOptionLazySusan": "گھومتی تھالی",
   "catalogParamRateSequence": "شرحوں کی ترتیب",
   "catalogParamRateC": "شرح \u2066C\u2069",
-  "lyapunovGpuOnly": "لیاپونوف کی ترتیبوں کے لیے گرافکس پروسیسر درکار ہے۔ گرافکس پروسیسر استعمال کریں یا \u2066AB\u2069 منتخب کریں۔",
+  "lyapunovGpuOnly": "یہ لیاپونوف ترتیب مرکزی پروسیسر پر دستیاب نہیں ہے۔ گرافکس پروسیسر استعمال کریں۔",
   "lazySusanGpuOnly": "گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔",
   "catalogOptionHydrogenBlue": "ہائیڈروجن کا نیلا رنگ",
   "catalogOptionLinear": "خطی",

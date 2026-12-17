@@ -76,7 +76,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'ल्यापुनोव अनुक्रमों के लिए GPU चाहिए। GPU पर जाएँ या AB चुनें।';
+      'यह ल्यापुनोव अनुक्रम CPU पर उपलब्ध नहीं है। GPU पर जाएँ।';
 
   @override
   String get lazySusanGpuOnly =>

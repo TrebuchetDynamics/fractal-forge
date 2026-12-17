@@ -75,7 +75,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogParamRateC => '速率 C';
 
   @override
-  String get lyapunovGpuOnly => '李雅普諾夫序列需要 GPU。請切換至 GPU 或選擇 AB。';
+  String get lyapunovGpuOnly => '無法使用 CPU 顯示此李雅普諾夫序列。請切換至 GPU。';
 
   @override
   String get lazySusanGpuOnly => '旋轉盤需要 GPU。請切換至 GPU 或選擇其他變體。';

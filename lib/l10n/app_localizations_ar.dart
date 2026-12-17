@@ -76,7 +76,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'تتطلب متتاليات ليابونوف معالج الرسوميات. انتقل إلى معالج الرسوميات أو اختر ⁦AB⁩.';
+      'لا يمكن عرض متتالية ليابونوف هذه بالمعالج المركزي. انتقل إلى معالج الرسوميات.';
 
   @override
   String get lazySusanGpuOnly =>

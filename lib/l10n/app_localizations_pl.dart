@@ -78,7 +78,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'Ciągi Lapunowa wymagają GPU. Przełącz na GPU lub wybierz AB.';
+      'Ta sekwencja Lapunowa jest niedostępna na CPU. Przełącz na GPU.';
 
   @override
   String get lazySusanGpuOnly =>

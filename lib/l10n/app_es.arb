@@ -23,7 +23,7 @@
   "catalogOptionLazySusan": "Plato giratorio",
   "catalogParamRateSequence": "Secuencia de tasas",
   "catalogParamRateC": "Tasa C",
-  "lyapunovGpuOnly": "Las secuencias de Lyapunov requieren la GPU. Cambia a GPU o elige AB.",
+  "lyapunovGpuOnly": "Esta secuencia de Lyapunov no está disponible en la CPU. Cambia a la GPU.",
   "lazySusanGpuOnly": "El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.",
   "catalogOptionHydrogenBlue": "Azul de hidrógeno",
   "catalogOptionLinear": "Lineal",

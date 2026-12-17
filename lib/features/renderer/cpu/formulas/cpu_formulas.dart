@@ -362,7 +362,7 @@ CpuFormula cpuFormulaForModuleId(String moduleId,
     {double power = 2, Object? variation, Object? sequence}) {
   if (_longLyapunovWord(moduleId, sequence)) {
     throw UnsupportedError(
-        'Lyapunov sequences require the GPU renderer. Switch to GPU or choose AB.');
+        'This Lyapunov sequence is unavailable on CPU. Switch to GPU.');
   }
   if (isLazySusan(moduleId, variation)) {
     throw UnsupportedError('Lazy Susan requires the GPU renderer.');

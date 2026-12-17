@@ -77,7 +77,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get lyapunovGpuOnly =>
-      'Chuỗi Lyapunov cần GPU. Hãy chuyển sang GPU hoặc chọn AB.';
+      'Chuỗi Lyapunov này không khả dụng trên CPU. Hãy chuyển sang GPU.';
 
   @override
   String get lazySusanGpuOnly =>

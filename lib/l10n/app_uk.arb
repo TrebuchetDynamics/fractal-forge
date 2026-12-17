@@ -24,7 +24,7 @@
   "catalogOptionLazySusan": "Обертовий диск",
   "catalogParamRateSequence": "Послідовність коефіцієнтів",
   "catalogParamRateC": "Коефіцієнт C",
-  "lyapunovGpuOnly": "Для послідовностей Ляпунова потрібен графічний процесор. Перейдіть на GPU або виберіть AB.",
+  "lyapunovGpuOnly": "Ця послідовність Ляпунова недоступна на ЦП. Перейдіть на ГП.",
   "lazySusanGpuOnly": "Для обертового диска потрібен графічний процесор. Перейдіть на GPU або виберіть іншу варіацію.",
   "catalogOptionHydrogenBlue": "Воднева блакить",
   "catalogOptionLinear": "Лінійна",
