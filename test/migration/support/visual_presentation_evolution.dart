@@ -1619,6 +1619,12 @@ const reliefPaletteNamesTask = 'RELIEF-PALETTE-NAMES-419';
 // parameter inventory and interpolation schema snapshots.
 const _reliefPaletteNamesDeltaHash =
     '01fc446ae5c5a63693d9b2101840d01791167f8b6b28eeecfdb21fd20326eda7';
+const lifeLikeB000ExploreTask = 'LIFE-LIKE-B000-EXPLORE-781';
+const _lifeLikeB000ExplorePaths = [
+  'lib/features/catalog/data/catalog_repository.dart',
+  'pubspec.yaml',
+  ..._maintenanceHelpers,
+];
 const catalogStartHereTask = 'CATALOG-START-HERE-203';
 const _catalogStartHerePaths = [
   'lib/features/catalog/data/catalog_repository.dart',
@@ -2479,6 +2485,7 @@ void validateVisualStage(Map stage,
             'lib/l10n/app_localizations_es.dart',
             ..._maintenanceHelpers,
           ],
+        lifeLikeB000ExploreTask => _lifeLikeB000ExplorePaths,
         catalogStartHereTask => _catalogStartHerePaths,
         escapeTimeUniformDefaultsTask => const [
             'lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart',
@@ -2627,7 +2634,8 @@ void validateVisualStage(Map stage,
       'stage identity');
   final maintenance = maintenancePolicy != null;
   final editRandomize = stage['task'] == editRandomizeTask;
-  final catalogVisibility = stage['task'] == catalogStartHereTask;
+  final catalogVisibility = stage['task'] == catalogStartHereTask ||
+      stage['task'] == lifeLikeB000ExploreTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
@@ -3728,17 +3736,20 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
   final index = int.tryParse(path[2]);
   if (index == null || index < 0 || index >= records.length) return false;
   final record = records[index] as Map;
-  if (task == catalogStartHereTask) {
+  if (task == catalogStartHereTask || task == lifeLikeB000ExploreTask) {
+    final moduleId = task == catalogStartHereTask
+        ? 'f1143_anti_buddhabrot'
+        : 'life_like_b000_s000';
     final catalog = record['catalog'];
     return name == 'modules' &&
-        record['id'] == 'f1143_anti_buddhabrot' &&
+        record['id'] == moduleId &&
         path.length == 6 &&
         path[3] == 'catalog' &&
         path[4] == '0' &&
         path[5] == 'hidden_from_explore' &&
         catalog is List &&
         catalog.isNotEmpty &&
-        catalog.first['id'] == 'core.f1143_anti_buddhabrot' &&
+        catalog.first['id'] == 'core.$moduleId' &&
         delta['before'] == false &&
         delta['after'] == true;
   }

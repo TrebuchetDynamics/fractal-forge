@@ -557,6 +557,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(defaultViewFraming);
+  final lifeLikeExplore = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-781.json')
+      .readAsStringSync()) as Map;
+  expect(lifeLikeExplore.keys, unorderedEquals([
+    'lib/features/catalog/data/catalog_repository.dart',
+    self,
+  ]));
+  applyTransition(lifeLikeExplore);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
