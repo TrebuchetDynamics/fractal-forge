@@ -66,6 +66,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'حدوة حصان';
 
   @override
+  String get catalogOptionLazySusan => 'القرص الدوّار';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'يتطلب القرص الدوّار معالج الرسومات. بدّل إلى معالج الرسومات أو اختر تحويلاً آخر.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'أزرق الهيدروجين';
 
   @override

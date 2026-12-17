@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Mật độ",
   "catalogOptionHighContrastMono": "Đơn sắc tương phản cao",
   "catalogOptionHorseshoe": "Móng ngựa",
+  "catalogOptionLazySusan": "Mâm xoay",
+  "lazySusanGpuOnly": "Mâm xoay cần GPU. Hãy chuyển sang GPU hoặc chọn một biến thể khác.",
   "catalogOptionHydrogenBlue": "Xanh lam hiđrô",
   "catalogOptionLinear": "Tuyến tính",
   "catalogOptionMagmaCore": "Lõi mắc ma",

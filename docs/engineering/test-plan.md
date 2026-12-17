@@ -30,6 +30,18 @@ bats test/scripts/*.bats
 
 The preflight regenerates checkout-local metadata without changing `pubspec.lock` or `rust/Cargo.lock`. Both lock hashes are checked and reported; Rust lock drift stops the gate before Flutter analysis. A full gate requires every terminal stage result; targeted unittest runs above are not a substitute for the complete Python family. See [the export-preparation runbook](runbook.md#offline-check-export-preparation) for the bounded native-assets repair and its dated source-bound results. ACAD-008-74 is done in `7ae1dbd6`; this does not qualify unintegrated feature candidates, device/browser journeys or a later source snapshot. No app suite was rerun by this documentation pass.
 
+## Lazy Susan flame (#765)
+
+Run `flutter test --no-pub test/modules/lazy_susan_flame_test.dart test/features/catalog/shared_fractal_flame_catalog_test.dart test/modules/fractal_flame_iteration_cap_test.dart test/animated/animated_fractal_flame_frame_delta_test.dart`.
+The one-step scalar probes invert the first affine transform at time 9 and
+compare shader readback for radii 0, ½, 1 and 1½. Only ½ turns, by π/4.
+Open Fractal Flame → Variation, confirm Swirl, choose Lazy Susan, save and
+restore. Expect value 41 and identical fixed-time pixels; 5–40 must not be
+selectable. In CPU-only mode verify the GPU-required message and no image
+export, then select Linear to resume. Run the catalog identity, localization,
+provenance and migration checks with the pinned offline gate. Software
+readback does not qualify hardware performance or live devices.
+
 ## Coupled logistic lattice (#762)
 
 Run `flutter test --no-pub test/modules/coupled_logistic_lattice_test.dart test/modules/selected_palette_frame_test.dart test/fractal/palette_picker_test.dart test/cpu/cpu_formula_refinement_pack_test.dart` on the pinned setup. Check two known four-site rows, rotation, zero coupling, seed and wrap, non-square CPU tiles, stored controls, the live 128×128 boundary, snapshot and decoded lossless PNG. Verify 64 distinct frames, >100 changed foreground pixels for 0→1, grayscale 3, invariant alpha and identical grid on palette edits. Complete older images after a newer edit and after close; neither may publish. A point request must throw `UnsupportedError`; use `renderCpuFrame` with the stored parameters instead.
@@ -627,8 +639,15 @@ with the quadratic slice and rotation tests. Compare each transparent
 Require both occupied and empty pixels and zero differences outside a
 one-pixel contour band. Check zero and mixed seeds, three camera and slice
 combinations, and PNG pixel equality after saving and reopening a rotated
-slice with a custom constant. The offscreen test measures finite resolution.
-Hardware GPU performance requires separate qualification.
+slice with a custom constant. At maximum steps and iterations, Grayscale
+must give equal channels on the centre ray. When zoom places the camera
+inside the set, the first exit must still give a nonuniform image.
+
+In Explore, open **Cubic Quaternion Julia**. Drag to rotate, change C2 and
+4D Slice, then save, reopen and export a PNG. If the slice is empty, return
+to Classic and move the slice away from zero in smaller increments. A thin
+feature may fall between ray samples; increase Steps to check it. The
+offscreen test measures finite resolution, not hardware GPU performance.
 
 ## Unit-square baker’s map
 

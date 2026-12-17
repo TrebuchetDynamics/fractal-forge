@@ -1,3 +1,4 @@
+// Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/builders/built_in_preset_contract.dart';

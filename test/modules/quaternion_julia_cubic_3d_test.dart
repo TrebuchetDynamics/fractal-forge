@@ -107,7 +107,11 @@ void main() {
       final m = map();
       expect(m.id, _id);
       expect(m.parameters.map((p) => p.id), isNot(contains('power')));
-      expect(registry.byId(_domain).defaultPreset.params['power'], 2.0);
+      final quadratic = registry.byId(_domain);
+      expect(quadratic.defaultPreset.params['power'], 2.0);
+      final square = File(quadratic.shaderAsset).readAsStringSync();
+      expect(square, contains('zsq.x = z.x * z.x - dot(z.yzw, z.yzw);'));
+      expect(square, contains('z = zsq + c;'));
       final code = File(m.shaderAsset).readAsStringSync();
       expect(code, contains('q = cube(q) + uJuliaC;'));
       expect(code, contains('a * (a * a - 3.0 * vv)'));
@@ -141,6 +145,8 @@ void main() {
             params: {
               ...p.params,
               'iterations': 20,
+              'steps': 200,
+              'colorScheme': 3, // Grayscale
               for (var j = 0; j < 4; j++) 'c$j': 0.0,
               'sliceW': 0.0,
             },
@@ -151,8 +157,26 @@ void main() {
       );
       final center = (32 * 65 + 32) * 4;
       expect(bytes[center + 3], 255);
-      expect(bytes.sublist(center, center + 3).any((v) => v > 0), isTrue);
+      expect(bytes[center], greaterThan(0));
+      expect(bytes[center + 1], bytes[center]);
+      expect(bytes[center + 2], bytes[center]);
       expect(bytes[3], 0);
+    },
+  );
+
+  test(
+    'pinching inside the set resolves the exit instead of a flat frame',
+    () async {
+      final p = map().defaultPreset;
+      final inside = p.copyWith(
+        view: p.view.copyWith(zoom: 6, rotation: Vector3.zero()),
+        params: {...p.params, for (var j = 0; j < 4; j++) 'c$j': 0.0},
+      );
+      final bytes = await rgba(await render(inside, 33));
+      final center = (16 * 33 + 16) * 4;
+      expect(bytes[3], 255);
+      expect(bytes[center + 3], 255);
+      expect(bytes.sublist(0, 3), isNot(bytes.sublist(center, center + 3)));
     },
   );
 
@@ -231,6 +255,10 @@ void main() {
       );
       const side = 64;
       final before = await rgba(await render(current(), side));
+      final originalC = current().copyWith(
+        params: {...controller.params, 'c2': map().defaultPreset.params['c2']!},
+      );
+      expect(await rgba(await render(originalC, side)), isNot(equals(before)));
       await (await PresetStore.create()).saveUserPreset(current());
       controller.selectModule(registry.byId(_domain), animate: false);
       controller.selectModule(map(), animate: false);

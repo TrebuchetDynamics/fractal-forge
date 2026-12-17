@@ -66,6 +66,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogOptionHorseshoe => '馬蹄形';
 
   @override
+  String get catalogOptionLazySusan => '旋轉盤';
+
+  @override
+  String get lazySusanGpuOnly => '旋轉盤需要 GPU。請切換至 GPU 或選擇其他變體。';
+
+  @override
   String get catalogOptionHydrogenBlue => '氫藍';
 
   @override

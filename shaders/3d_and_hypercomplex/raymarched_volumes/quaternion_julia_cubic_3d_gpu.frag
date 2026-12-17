@@ -1,3 +1,5 @@
+// Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
+// Third-party: iq-cosine-palette, see THIRD_PARTY_NOTICES.md
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
@@ -50,8 +52,8 @@ bool occupied(vec3 p) {
 }
 
 // |c| <= 2. For |q| >= 2, |q^3+c| >= 6. Only sample the chord inside
-// this sphere. Refine the first outside-to-inside bracket by bisection.
-// Components thinner than a step can still be missed.
+// this sphere. Refine the first occupancy change by bisection, including
+// the first exit if zoom places the eye inside. Thin features may be missed.
 float firstHit(vec3 eye, vec3 dir) {
     float center = -dot(eye, dir);
     float disc = center * center + 4.0 - uSliceW * uSliceW - dot(eye, eye);
@@ -62,14 +64,15 @@ float firstHit(vec3 eye, vec3 dir) {
     if (end < start) return -1.0;
     float count = clamp(uSteps, 20.0, 200.0);
     float stepSize = (end - start) / count;
-    for (int i = 0; i <= 200; i++) {
+    bool inside = start == 0.0 && occupied(eye);
+    for (int i = 1; i <= 200; i++) {
         if (float(i) > count) break;
         float hi = start + float(i) * stepSize;
-        if (!occupied(eye + hi * dir)) continue;
-        float lo = max(start, hi - stepSize);
+        if (occupied(eye + hi * dir) == inside) continue;
+        float lo = hi - stepSize;
         for (int j = 0; j < 6; j++) {
             float mid = (lo + hi) * 0.5;
-            if (occupied(eye + mid * dir)) {
+            if (occupied(eye + mid * dir) != inside) {
                 hi = mid;
             } else {
                 lo = mid;
@@ -89,7 +92,6 @@ void main() {
     vec3 camPos = target + rot * vec3(0.0, 0.0, 3.0 / max(uZoom, 0.1));
     vec3 rayDir = normalize(rot * vec3(uv.x, uv.y, -1.5));
 
-
     float t = firstHit(camPos, rayDir);
     if (t < 0.0) {
         fragColor = uTransparentBg > 0.5 ? vec4(0.0) : vec4(0.03, 0.04, 0.09, 1.0);
@@ -98,7 +100,17 @@ void main() {
 
     vec3 p = camPos + t * rayDir;
     float rim = clamp(0.5 + 0.5 * dot(p, normalize(vec3(-1.0, 1.5, 1.0))), 0.0, 1.0);
-    float hue = 0.48 * t + 0.17 * uColorScheme + 0.13 * p.y;
-    vec3 pigment = 0.55 + 0.42 * cos(6.2831853 * (hue + vec3(0.0, 0.17, 0.35)));
+    float hue = 0.48 * t + 0.13 * p.y;
+    float level = 0.55 + 0.42 * cos(6.2831853 * hue);
+    vec3 pigment;
+    if (uColorScheme < 0.5) {
+        pigment = mix(vec3(0.42, 0.04, 0.02), vec3(1.0, 0.83, 0.26), level);
+    } else if (uColorScheme < 1.5) {
+        pigment = mix(vec3(0.02, 0.12, 0.41), vec3(0.32, 0.96, 1.0), level);
+    } else if (uColorScheme < 2.5) {
+        pigment = 0.55 + 0.42 * cos(6.2831853 * (hue + vec3(0.0, 0.17, 0.35)));
+    } else {
+        pigment = vec3(level);
+    }
     fragColor = vec4(pigment * (0.48 + 0.52 * rim), 1.0);
 }

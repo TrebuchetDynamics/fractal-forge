@@ -19,6 +19,8 @@
   "catalogOptionDensity": "الكثافة",
   "catalogOptionHighContrastMono": "أحادي اللون عالي التباين",
   "catalogOptionHorseshoe": "حدوة حصان",
+  "catalogOptionLazySusan": "القرص الدوّار",
+  "lazySusanGpuOnly": "يتطلب القرص الدوّار معالج الرسومات. بدّل إلى معالج الرسومات أو اختر تحويلاً آخر.",
   "catalogOptionHydrogenBlue": "أزرق الهيدروجين",
   "catalogOptionLinear": "خطّي",
   "catalogOptionMagmaCore": "لبّ الصهارة",

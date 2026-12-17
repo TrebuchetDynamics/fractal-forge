@@ -66,6 +66,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogOptionHorseshoe => 'نعل اسب';
 
   @override
+  String get catalogOptionLazySusan => 'صفحهٔ گردان';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'آبی هیدروژن';
 
   @override

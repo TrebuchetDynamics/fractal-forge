@@ -44,6 +44,7 @@ import 'package:flutter_fractals/core/services/rendering/palette/palette_service
 import 'package:flutter_fractals/core/services/platform/haptic_service.dart';
 import 'package:flutter_fractals/core/services/storage/exploration_stats_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart' show isLazySusan;
 import 'package:flutter_fractals/features/renderer/policy/render_plan.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore_zoom_planner.dart';

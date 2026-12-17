@@ -66,6 +66,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'گھوڑے کی نعل';
 
   @override
+  String get catalogOptionLazySusan => 'گھومتی تھالی';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔';
+
+  @override
   String get catalogOptionHydrogenBlue => 'ہائیڈروجن کا نیلا رنگ';
 
   @override

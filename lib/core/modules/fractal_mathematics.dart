@@ -1,3 +1,5 @@
+// Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
+// Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
 // Third-party: baker-map, see THIRD_PARTY_NOTICES.md
 // Third-party: par-threeply, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -315,6 +317,10 @@ class FractalMathematics {
     }
     if (_module.id == 'zeta_critical_strip') {
       return display(l10n.mathZetaRule('ζ(s) = η(s)/(1 − 2^(1−s))'));
+    }
+    if (_module.id == 'fractal_flame' && params['variation'] == 41) {
+      return display('${l10n.catalogOptionLazySusan}: '
+          'p′ = R(θ)p, θ = (π/2) max(1 − ‖p‖, 0)');
     }
     if (_module.id == 'coupled_logistic_map_lattice') {
       final r = params['r'] ?? 3.9;

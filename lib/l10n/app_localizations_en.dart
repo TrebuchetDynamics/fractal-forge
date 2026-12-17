@@ -66,6 +66,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Horseshoe';
 
   @override
+  String get catalogOptionLazySusan => 'Lazy Susan';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Hydrogen blue';
 
   @override

@@ -68,6 +68,13 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Podkowa';
 
   @override
+  String get catalogOptionLazySusan => 'Taca obrotowa';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Taca obrotowa wymaga GPU. Przełącz się na GPU lub wybierz inną wariację.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Błękit wodoru';
 
   @override

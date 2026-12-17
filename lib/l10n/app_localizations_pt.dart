@@ -66,6 +66,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Ferradura';
 
   @override
+  String get catalogOptionLazySusan => 'Bandeja giratória';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'A bandeja giratória requer a GPU. Mude para a GPU ou escolha outra variação.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Azul de hidrogênio';
 
   @override

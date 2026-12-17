@@ -448,6 +448,19 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(threeply);
+  final lazySusan = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-765.json')
+      .readAsStringSync()) as Map;
+  expect(lazySusan.keys, unorderedEquals([
+    ...languages.keys,
+    'lib/core/models/fractal_parameter.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_18_web_researched.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    'lib/l10n/catalog_labels.dart',
+  ]));
+  applyTransition(lazySusan);
   final cubicJulia = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-767.json')
       .readAsStringSync()) as Map;
