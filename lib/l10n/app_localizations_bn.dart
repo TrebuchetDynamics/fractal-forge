@@ -7900,6 +7900,10 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      'একটি বলয়ে 256টি স্থান, সর্বোচ্চ 160টি প্রজন্ম। প্রতিটি স্থান আগের সারির দুই পাশের প্রতিবেশী ব্যবহার করে।';
+
+  @override
   String mathAntRule(String turn) {
     return '$turn অনুযায়ী ঘুরুন, রঙের মান দিন (k + 1) mod নিয়মের দৈর্ঘ্য, তারপর এক ঘর এগোন';
   }

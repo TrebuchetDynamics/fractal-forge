@@ -221,6 +221,13 @@ class FractalMathematics {
       qualification =
           'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
     }
+    if (module.id == 'coupled_logistic_map_lattice') {
+      family = 'Cellular automata and growth';
+      algebra = 'Real';
+      view = 'Discrete field';
+      method = 'Source-reviewed recurrence';
+      qualification = _english.mathLatticeLimits;
+    }
     if (module.id == 'langton_ant') {
       family = 'Cellular automata and growth';
       algebra = 'Discrete';
@@ -296,6 +303,12 @@ class FractalMathematics {
     }
     if (_module.id == 'zeta_critical_strip') {
       return display(l10n.mathZetaRule('ζ(s) = η(s)/(1 − 2^(1−s))'));
+    }
+    if (_module.id == 'coupled_logistic_map_lattice') {
+      final r = params['r'] ?? 3.9;
+      final c = params['coupling'] ?? 0.18;
+      return display('f(x) = $r·x(1−x); c = $c; '
+          'x′ᵢ = (1−c)f(xᵢ) + c/2·[f(xᵢ₋₁) + f(xᵢ₊₁)]');
     }
     if (_module.id == 'langton_ant') {
       final rule = params['rule'] ?? _module.defaultPreset.params['rule'];

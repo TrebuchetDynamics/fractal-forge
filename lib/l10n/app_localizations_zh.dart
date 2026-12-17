@@ -7608,6 +7608,9 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits => '環上有 256 個位置，最多 160 代。每個位置都使用上一列左右兩側的鄰居值。';
+
+  @override
   String mathAntRule(String turn) {
     return '依 $turn 轉向，將顏色設為 (k + 1) mod 規則長度，再前進一格';
   }

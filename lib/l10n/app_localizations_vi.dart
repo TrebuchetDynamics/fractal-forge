@@ -7885,6 +7885,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 điểm trên một vòng, tối đa 160 thế hệ. Mỗi điểm dùng cả hai điểm lân cận ở hàng trước.';
+
+  @override
   String mathAntRule(String turn) {
     return 'Rẽ theo $turn, đặt màu thành (k + 1) mod độ dài quy tắc, rồi tiến một ô';
   }

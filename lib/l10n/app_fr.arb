@@ -2721,6 +2721,7 @@
   "@mathMilnorOrbit": {"description": "Formula disclosure. Preserve all mathematical notation and technical parameters.", "placeholders": {"equation": {"type": "String"}}},
   "mathZetaRule": "{equation}, avec réflexion pour Re(s) < ½. La teinte représente arg ζ(s) ; les bandes facultatives indiquent log|ζ(s)|. Le repère lumineux marque Re(s) = ½ et les repères plus sombres marquent Re(s) = 0 et 1.",
   "@mathZetaRule": {"description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.", "placeholders": {"equation": {"type": "String"}}},
+  "mathLatticeLimits": "256 sites sur un anneau, jusqu’à 160 générations. Chaque site utilise ses deux voisins de la ligne précédente.",
   "mathAntRule": "Tourner selon {turn}, attribuer la couleur (k + 1) mod longueur de la règle, puis avancer d’une cellule",
   "@mathAntRule": {"description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.", "placeholders": {"turn": {"type": "String"}}},
   "mathUlamRule": "{equation} ; k = 1 au centre, puis progression vers la droite, le haut, la gauche et le bas en anneaux carrés croissants. La primalité est déterminée exactement par divisions successives dans les anneaux 0–500.",

@@ -16,14 +16,14 @@ import '../helpers/catalog_id_collisions.dart';
 ///
 /// ## Expected counts (update when catalog composition intentionally changes)
 ///
-/// - Escape-time catalog raw unique IDs       : 596
+/// - Escape-time catalog raw unique IDs       : 595
 /// - Raymarched-3D catalog unique IDs         :  59
-/// - Custom hand-built modules                :  29
+/// - Custom hand-built modules                :  30
 ///   (julia, julia_dual, phoenix, nova, mandelbulb, mandelbox,
 ///    hydrogen_orbital, quaternion_julia_3d, juliabulb_3d,
 ///    perron_tree, milnor_brieskorn, number_wall, fibonacci_complex_julia,
 ///    recursive_sine_sphere, recaman_arcs, ulam_spiral, sacks_spiral, zeta_critical_strip,
-///    langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure, poisson_voronoi_crossing, uniform_spanning_tree, double_dimer, baker_map)
+///    coupled_logistic_map_lattice, langton_ant, epicycles, tesseract, feedback_loop, sle_trace, fk_random_cluster, self_similar_measure, poisson_voronoi_crossing, uniform_spanning_tree, double_dimer, baker_map)
 /// - Total ModuleRegistry modules (debug/test) : 1124
 /// - Production modules excluding diagnostics  : 1117
 /// - Production fractals excluding visualizations and Feedback Loop : 1107
@@ -41,8 +41,8 @@ void main() {
       catalog = escapeTimeCatalog;
     });
 
-    test('total entry count is 596', () {
-      expect(catalog.length, 596,
+    test('total entry count is 595', () {
+      expect(catalog.length, 595,
           reason: 'Update this constant when entries are intentionally '
               'added to or removed from escape_time_catalog.dart.');
     });
@@ -164,7 +164,7 @@ void main() {
           .toList();
       expect(
         empty,
-        unorderedEquals(['langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer']),
+        unorderedEquals(['coupled_logistic_map_lattice', 'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer']),
       );
     });
 
@@ -188,7 +188,7 @@ void main() {
     test('byId lookup succeeds for all custom hand-built modules', () {
       const customIds = [
         'number_wall',
-        'langton_ant',
+        'coupled_logistic_map_lattice', 'langton_ant',
         'epicycles',
         'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer',
         'tesseract',

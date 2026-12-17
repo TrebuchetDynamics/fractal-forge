@@ -7930,6 +7930,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 موقعًا على حلقة، حتى 160 جيلًا. يستخدم كل موقع جارَيه من الصف السابق.';
+
+  @override
   String mathAntRule(String turn) {
     return 'انعطف وفق ⁦$turn⁩، واضبط اللون على ⁦(k + 1) mod⁩ طول القاعدة، ثم تقدّم خلية واحدة';
   }

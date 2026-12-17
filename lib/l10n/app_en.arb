@@ -3043,6 +3043,10 @@
       }
     }
   },
+  "mathLatticeLimits": "256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.",
+  "@mathLatticeLimits": {
+    "description": "Catalog and viewer formula caption. Explain the periodic boundary, row limit and simultaneous update in a short spoken sentence."
+  },
   "mathAntRule": "Turn by {turn}, set colour to (k + 1) mod rule length, then move one cell",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

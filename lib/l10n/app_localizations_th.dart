@@ -7846,6 +7846,10 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      '256 จุดบนวงแหวน สูงสุด 160 รุ่น แต่ละจุดใช้ค่าของจุดข้างเคียงทั้งสองจากแถวก่อนหน้า';
+
+  @override
   String mathAntRule(String turn) {
     return 'เลี้ยวตาม $turn ตั้งสีเป็น (k + 1) mod ความยาวกฎ แล้วเดินไปหนึ่งช่อง';
   }

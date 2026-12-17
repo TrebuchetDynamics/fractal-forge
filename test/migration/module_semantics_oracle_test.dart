@@ -404,6 +404,23 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(deepZoomReports);
+  final lattice = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-762.json')
+      .readAsStringSync()) as Map;
+  expect(lattice.keys, unorderedEquals([
+    ...languages.keys,
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/coupled_logistic_lattice.dart',
+    'lib/core/modules/fractals/coupled_logistic_lattice_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    'lib/features/renderer/cpu/formulas/academic_expansion_formula_helpers.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/features/renderer/policy/render_plan.dart',
+  ]));
+  applyTransition(lattice);
   final bakerMap = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-764.json')
       .readAsStringSync()) as Map;

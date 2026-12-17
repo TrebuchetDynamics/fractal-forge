@@ -2,6 +2,12 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
+
+Future<ui.FragmentProgram?> paletteProgram(FractalModule module) async =>
+    module.id == 'coupled_logistic_map_lattice'
+        ? null
+        : ui.FragmentProgram.fromAsset(module.shaderAsset);
 
 const selectedPaletteModules = [
   'stable_square_turing_model',
@@ -22,12 +28,20 @@ const _size = ui.Size.square(paletteFrameSide * 1.0);
 
 Future<ByteData> openingFrame(
   FractalModule module,
-  ui.FragmentProgram program,
+  ui.FragmentProgram? program,
   int scheme, {
   bool transparent = false,
 }) async {
   final preset = module.defaultPreset;
-  final shader = program.fragmentShader();
+  if (module.id == 'coupled_logistic_map_lattice') {
+    final frame = latticeFrameFor(FractalRenderState(
+      transparentBackground: transparent,
+      params: {...preset.params, 'colorScheme': scheme},
+      view: preset.view,
+    ));
+    return ByteData.sublistView(frame.rgba(paletteFrameSide, paletteFrameSide));
+  }
+  final shader = program!.fragmentShader();
   ui.Picture? picture;
   ui.Image? frame;
   try {

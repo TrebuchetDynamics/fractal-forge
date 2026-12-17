@@ -7883,6 +7883,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      'एक वलय पर 256 स्थान, अधिकतम 160 पीढ़ियाँ। हर स्थान पिछली पंक्ति के अपने दोनों पड़ोसियों का उपयोग करता है।';
+
+  @override
   String mathAntRule(String turn) {
     return '$turn के अनुसार मुड़ें, रंग (k + 1) mod नियम की लंबाई पर सेट करें, फिर एक खाना आगे बढ़ें';
   }

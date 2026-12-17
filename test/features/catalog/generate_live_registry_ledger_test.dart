@@ -38,11 +38,19 @@ void main() {
       (entry) => entry['stable_id'] == 'life_like_b000_s000',
     );
     expect(lifeLike['family'], 'cellular_automata');
+    final lattice = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'coupled_logistic_map_lattice',
+    );
+    expect(lattice['family'], 'cellular_automata');
+    expect(lattice['mathematical_identity_type'], 'rule');
+    expect(lattice['renderer_path'], 'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart');
     final baker = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'baker_map',
     );
     expect(baker['family'], 'strange_attractors_maps');
-    expect(baker['renderer_path'], 'shaders/strange_attractors/baker_map_gpu.frag');
+    expect(baker['mathematical_identity_type'], 'map');
+    expect(baker['renderer_path'],
+        'shaders/strange_attractors/baker_map_gpu.frag');
     final ant = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'langton_ant',
     );

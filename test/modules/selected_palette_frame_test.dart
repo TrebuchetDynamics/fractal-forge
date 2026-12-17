@@ -1,5 +1,4 @@
 import 'dart:typed_data';
-import 'dart:ui' as ui;
 
 // Existing locked test dependency.
 // ignore: depend_on_referenced_packages
@@ -18,7 +17,7 @@ void main() {
   for (final id in [...selectedPaletteModules, 'cantor_set']) {
     test('selected palette recolors $id without changing coverage', () async {
       final module = ModuleRegistry().byId(id);
-      final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
+      final program = await paletteProgram(module);
       final original = await openingFrame(module, program, 0);
       final mask = await openingFrame(module, program, 0, transparent: true);
       final frames = {_digest(original)};

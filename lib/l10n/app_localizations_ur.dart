@@ -7888,6 +7888,10 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
+  String get mathLatticeLimits =>
+      'ایک حلقے پر 256 مقامات، زیادہ سے زیادہ 160 نسلیں۔ ہر مقام پچھلی قطار میں اپنے دونوں پڑوسیوں کی قدریں استعمال کرتا ہے۔';
+
+  @override
   String mathAntRule(String turn) {
     return '⁦$turn⁩ کے مطابق مڑیں، رنگ کو ⁦(k + 1) mod⁩ قاعدے کی لمبائی کے برابر رکھیں، پھر ایک خانہ آگے بڑھیں';
   }

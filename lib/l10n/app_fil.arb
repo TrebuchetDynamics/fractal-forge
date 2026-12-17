@@ -2669,6 +2669,7 @@
   "@mathMilnorOrbit": {"description": "Formula disclosure. Preserve all mathematical notation and technical parameters.", "placeholders": {"equation": {"type": "String"}}},
   "mathZetaRule": "{equation}, sinalamin para sa Re(s) < ½. Ipinapakita ng tono ng kulay ang arg ζ(s) at ng mga opsiyonal na banda ang log|ζ(s)|. Ang maliwanag na gabay ang tanda ng Re(s) = ½ at ang mga malalamlam na gabay ang tanda ng Re(s) = 0 at 1.",
   "@mathZetaRule": {"description": "Hue encodes phase. Keep ζ, η, Re(s), arg, log and all numerical limits unchanged.", "placeholders": {"equation": {"type": "String"}}},
+  "mathLatticeLimits": "256 na lugar sa isang singsing, hanggang 160 henerasyon. Ginagamit ng bawat lugar ang dalawang katabi nito sa nakaraang hanay.",
   "mathAntRule": "Lumiko ayon sa {turn}, itakda ang kulay sa (k + 1) mod haba ng tuntunin, saka umusad nang isang selula",
   "@mathAntRule": {"description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.", "placeholders": {"turn": {"type": "String"}}},
   "mathUlamRule": "{equation}; k = 1 sa gitna, saka pakanan, pataas, pakaliwa at pababa sa mga palaking parisukat na singsing. Eksaktong sinusuri sa pagsubok ng mga panghati kung primo ang mga bilang sa mga singsing 0–500.",

@@ -3523,6 +3523,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 จุดบนวงแหวน สูงสุด 160 รุ่น แต่ละจุดใช้ค่าของจุดข้างเคียงทั้งสองจากแถวก่อนหน้า",
   "mathAntRule": "เลี้ยวตาม {turn} ตั้งสีเป็น (k + 1) mod ความยาวกฎ แล้วเดินไปหนึ่งช่อง",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

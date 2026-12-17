@@ -3549,6 +3549,7 @@
       }
     }
   },
+  "mathLatticeLimits": "Halkada 256 nokta, en fazla 160 nesil. Her nokta önceki satırdaki iki komşusunu kullanır.",
   "mathAntRule": "{turn} kuralına göre dön, rengi (k + 1) mod kural uzunluğu olarak ayarla, sonra bir hücre ilerle",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

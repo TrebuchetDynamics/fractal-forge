@@ -290,31 +290,6 @@ final List<EscapeTimeConfig> _cellularStochasticCatalog = [
     ],
   ),
   EscapeTimeConfig(
-    id: 'coupled_logistic_map_lattice',
-    name: 'Coupled Logistic Map Lattice',
-    shaderAsset:
-        'shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag',
-    category: 'Spatiotemporal Chaos',
-    extraParams: [
-      _floatParam(
-        id: 'r',
-        label: 'R',
-        min: 0,
-        max: 4,
-        step: 0.05,
-        defaultValue: 3.9,
-      ),
-      _floatParam(
-        id: 'coupling',
-        label: 'Coupling',
-        min: 0,
-        max: 1,
-        step: 0.01,
-        defaultValue: 0.18,
-      ),
-    ],
-  ),
-  EscapeTimeConfig(
     id: 'turmite',
     name: 'Turmite',
     shaderAsset: 'shaders/cellular_and_stochastic/turmite_gpu.frag',
