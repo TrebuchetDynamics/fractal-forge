@@ -21,6 +21,8 @@
   "catalogOptionDensity": "ความหนาแน่น",
   "catalogOptionHighContrastMono": "ขาวดำตัดกันชัด",
   "catalogOptionHorseshoe": "เกือกม้า",
+  "catalogOptionLazySusan": "จานหมุน",
+  "lazySusanGpuOnly": "จานหมุนต้องใช้ GPU โปรดเปลี่ยนไปใช้ GPU หรือเลือกรูปแบบอื่น",
   "catalogOptionHydrogenBlue": "สีฟ้าไฮโดรเจน",
   "catalogOptionLinear": "เชิงเส้น",
   "catalogOptionMagmaCore": "แกนหินหนืด",
@@ -1003,6 +1005,7 @@
   "catalogTitleHeartFractal": "แฟร็กทัลหัวใจ",
   "catalogTitleHeartJulia": "Julia หัวใจ",
   "catalogTitleHenonHeilesEscapeBasins": "แอ่งหลุดออก Hénon–Heiles",
+  "catalogTitleThreeplyMap": "การส่ง Threeply",
   "catalogTitleHenonMap": "การส่ง Hénon",
   "catalogTitleHermanRingToralBandFatou": "วงแหวน Herman / แถบวงแหวน Fatou",
   "catalogTitleHermiteFractal": "แฟร็กทัล Hermite",
@@ -2900,7 +2903,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "แฟร็กทัล 1107 แบบ",
+  "homeFractalCountBadge": "แฟร็กทัล 1108 แบบ",
   "catalogAllFractals": "แฟร็กทัลทั้งหมด",
   "catalogCategoriesScrollForward": "หมวดหมู่เพิ่มเติม",
   "catalogCategoriesScrollBack": "หมวดหมู่ก่อนหน้า",
@@ -3116,7 +3119,7 @@
   "exportResolutionCustom": "กำหนดเอง",
   "settingsColorTheme": "ธีมสี",
   "settingsColorThemeSubtitle": "เลือกระดับการตัดกันของสีและรูปแบบพื้นผิว",
-  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1107 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
+  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1108 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
   "settingsSourceCode": "ซอร์สโค้ด",
   "settingsSourceCodeSubtitle": "ดู Fractal Forge บน GitHub ↗",
   "settingsSourceCodeOpenFailed": "เปิดซอร์สโค้ดไม่ได้",
@@ -3164,6 +3167,10 @@
   "reportDialogPreview": "ตัวอย่างรายงาน",
   "reportDialogCopiedText": "คัดลอกรายงานแล้ว",
   "reportDialogAiInstructions": "โปรดตรวจสอบและแก้ไขหรือปรับปรุงแฟร็กทัลนี้ใน Flutter Fractal Forge ตามป้ายกำกับและบันทึกด้านล่าง ใช้ลิงก์ พารามิเตอร์ และมุมมองที่บันทึกไว้เพื่อทำให้เกิดปัญหาซ้ำ สถานะตัวแสดงผลระบุระบบที่เลือกใช้ ไม่ใช่ผลวัดประสิทธิภาพ หาสาเหตุ แก้ให้ตรงจุด แล้วยืนยันผลด้วยการทดสอบที่เกี่ยวข้องและตรวจภาพที่แสดง",
+  "reportDialogPublish": "เผยแพร่บน GitHub",
+  "reportDialogPublishHint": "Pi Bolt จะได้รับรายงานของคุณ ปัญหาบน GitHub จะเปิดเผยต่อสาธารณะ รวมถึงบันทึกและการตั้งค่ามุมมองของคุณ",
+  "reportPublishing": "กำลังเผยแพร่บน GitHub…",
+  "reportPublicationUnconfirmed": "ยืนยันการเผยแพร่บน GitHub ไม่ได้ บันทึกรายงานไว้ในเครื่องแล้ว",
   "reportDialogSave": "บันทึกรายงาน",
   "reportDialogCopyJsonTitle": "คัดลอก JSON ของรายงาน",
   "reportDialogCopiedJson": "คัดลอก JSON ของรายงานแล้ว",
@@ -3703,6 +3710,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; หน่วยเรเดียน เริ่มจาก (0.1, 0) แล้วข้าม 50 ขั้นแรก สีของแต่ละพิกเซลแสดงระยะถึงจุดที่ใกล้ที่สุดในวงโคจรที่เหลือ ไม่ใช่จำนวนครั้งที่ผ่าน",
   "mathHenonRule": "{equations} สถานะเริ่มต้น = 4*pixel มุมมองการหลุดออกหรือการมีขอบเขต",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

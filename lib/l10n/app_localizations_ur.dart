@@ -66,6 +66,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'گھوڑے کی نعل';
 
   @override
+  String get catalogOptionLazySusan => 'گھومتی تھالی';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'گھومتی تھالی کے لیے GPU درکار ہے۔ GPU پر منتقل ہوں یا کوئی اور تبدیلی منتخب کریں۔';
+
+  @override
   String get catalogOptionHydrogenBlue => 'ہائیڈروجن کا نیلا رنگ';
 
   @override
@@ -2793,6 +2800,9 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Hénon–Heiles کے خطہ ہائے فرار';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply کی تبدیلی';
 
   @override
   String get catalogTitleHenonMap => 'Hénon کی تبدیلی';
@@ -6703,7 +6713,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 فریکٹل';
+  String get homeFractalCountBadge => '1108 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7112,7 +7122,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1107 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1108 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -7199,6 +7209,20 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'ذیل میں منتخب نشانیوں اور نوٹ کی بنیاد پر Flutter Fractal Forge میں اس فریکٹل کی جانچ کر کے خرابی دور کریں یا اسے بہتر بنائیں۔ مسئلہ دوبارہ دیکھنے کے لیے دیا گیا لنک، درج شدہ قدریں اور منظر استعمال کریں۔ تصویر سازی کی حالت منتخب نظام بتاتی ہے، کارکردگی کی پیمائش نہیں۔ وجہ تلاش کریں، صرف ضروری تبدیلی کریں اور متعلقہ آزمائشوں اور تصویری جانچ سے اس کی تصدیق کریں۔';
+
+  @override
+  String get reportDialogPublish => 'GitHub پر شائع کریں';
+
+  @override
+  String get reportDialogPublishHint =>
+      'آپ کی رپورٹ Pi Bolt کو بھیجی جائے گی۔ GitHub پر آپ کے نوٹس اور منظر کی ترتیبات سمیت رپورٹ سب کو نظر آئے گی۔';
+
+  @override
+  String get reportPublishing => 'GitHub پر شائع ہو رہا ہے…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub پر اشاعت کی تصدیق نہیں ہوئی۔ رپورٹ آلے پر محفوظ ہے۔';
 
   @override
   String get reportDialogSave => 'رپورٹ محفوظ کریں';
@@ -7984,6 +8008,11 @@ class AppLocalizationsUr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '⁦$equation⁩؛ عددی استحکام کے لیے ترمیم شدہ تقسیم';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; زاویے ریڈیئن میں ہیں۔ ⁦(0.1, 0)⁩ سے پہلے 50 قدم چھوڑ دیں۔ ہر پکسل کا رنگ مدار کے باقی قریب ترین نقطے سے فاصلہ دکھاتا ہے، وہاں آنے کی تعداد نہیں۔';
   }
 
   @override

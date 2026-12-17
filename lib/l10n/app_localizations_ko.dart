@@ -66,6 +66,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogOptionHorseshoe => '말발굽';
 
   @override
+  String get catalogOptionLazySusan => '회전판';
+
+  @override
+  String get lazySusanGpuOnly => '회전판에는 GPU가 필요합니다. GPU로 전환하거나 다른 변형을 선택하세요.';
+
+  @override
   String get catalogOptionHydrogenBlue => '수소의 푸른빛';
 
   @override
@@ -2747,6 +2753,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles 탈출 영역';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply 사상';
 
   @override
   String get catalogTitleHenonMap => 'Hénon 사상';
@@ -6527,7 +6536,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,107개';
+  String get homeFractalCountBadge => '프랙탈 1,108개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6916,7 +6925,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,108개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';
@@ -7002,6 +7011,20 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       '아래에서 선택한 라벨과 메모를 바탕으로 Flutter Fractal Forge의 이 프랙탈을 조사하고 수정하거나 개선해 주세요. 재현 링크와 기록한 매개변수 및 화면을 사용해 문제를 재현하세요. 렌더러 상태는 선택한 백엔드를 나타내며 성능 측정 결과가 아닙니다. 원인을 파악하고 필요한 부분만 수정한 뒤 관련 테스트와 렌더링 검사로 검증하세요.';
+
+  @override
+  String get reportDialogPublish => 'GitHub에 게시';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt로 보고서를 보냅니다. 메모와 보기 설정을 포함한 GitHub 이슈가 공개됩니다.';
+
+  @override
+  String get reportPublishing => 'GitHub에 게시 중…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub 게시를 확인할 수 없습니다. 보고서는 기기에 저장되었습니다.';
 
   @override
   String get reportDialogSave => '보고서 저장';
@@ -7758,6 +7781,11 @@ class AppLocalizationsKo extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; 정규화된 나눗셈';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; 라디안 단위입니다. (0.1, 0)에서 시작해 처음 50단계를 건너뜁니다. 각 픽셀의 색은 방문 횟수가 아니라 남은 궤도에서 가장 가까운 점까지의 거리를 나타냅니다.';
   }
 
   @override

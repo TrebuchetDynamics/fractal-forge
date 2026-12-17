@@ -66,6 +66,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogOptionHorseshoe => 'نعل اسب';
 
   @override
+  String get catalogOptionLazySusan => 'صفحهٔ گردان';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'صفحهٔ گردان به پردازندهٔ گرافیکی نیاز دارد. از پردازندهٔ گرافیکی استفاده کنید یا تبدیل دیگری برگزینید.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'آبی هیدروژن';
 
   @override
@@ -2795,6 +2802,9 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'حوضه‌های گریز Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'نگاشت Threeply';
 
   @override
   String get catalogTitleHenonMap => 'نگاشت Hénon';
@@ -6694,7 +6704,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۷ فراکتال';
+  String get homeFractalCountBadge => '۱۱۰۸ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7107,7 +7117,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۷ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۰۸ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -7195,6 +7205,20 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'لطفاً با توجه به برچسب‌های انتخابی و یادداشت‌های زیر، این فراکتال را در Flutter Fractal Forge بررسی و اصلاح کنید یا بهبود دهید. با پیوند بازسازی و پارامترها و نمای ثبت‌شده، وضعیت را بازسازی کنید. وضعیت پردازشگر نشان‌دهندهٔ موتور انتخابی است، نه نتیجهٔ اندازه‌گیری عملکرد. علت را پیدا کنید، تغییر مشخصی برای رفع آن بدهید و با آزمون‌های مرتبط و بررسی تصویر، نتیجه را تأیید کنید.';
+
+  @override
+  String get reportDialogPublish => 'انتشار در GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'گزارش شما به Pi Bolt ارسال می‌شود. گزارش در GitHub همراه با یادداشت‌ها و تنظیمات نما عمومی خواهد بود.';
+
+  @override
+  String get reportPublishing => 'در حال انتشار در GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'انتشار در GitHub تأیید نشد. گزارش به‌صورت محلی ذخیره شد.';
 
   @override
   String get reportDialogSave => 'ذخیرهٔ گزارش';
@@ -7977,6 +8001,11 @@ class AppLocalizationsFa extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '⁧⁦$equation⁩؛ تقسیم منظم‌سازی‌شده⁩';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; بر حسب رادیان. از ⁦(0.1, 0)⁩ شروع می‌کنیم و ۵۰ گام اول را کنار می‌گذاریم. رنگ هر پیکسل فاصله تا نزدیک‌ترین نقطهٔ باقی‌ماندهٔ مدار را نشان می‌دهد، نه تعداد بازدیدها را.';
   }
 
   @override

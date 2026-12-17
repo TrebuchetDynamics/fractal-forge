@@ -67,6 +67,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Herradura';
 
   @override
+  String get catalogOptionLazySusan => 'Plato giratorio';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Azul de hidrógeno';
 
   @override
@@ -2829,6 +2836,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Cuencas de escape de Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Mapa de Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Mapa de Hénon';
@@ -6811,7 +6821,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fractales';
+  String get homeFractalCountBadge => '1108 fractales';
 
   @override
   String get catalogAllFractals => 'Todos los fractales';
@@ -7227,7 +7237,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Exploración acelerada por GPU de 1107 fractales de producción, con zoom profundo y renderizado en tiempo real.';
+      'Exploración acelerada por GPU de 1108 fractales de producción, con zoom profundo y renderizado en tiempo real.';
 
   @override
   String get settingsSourceCode => 'Código fuente';
@@ -7315,6 +7325,20 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Investiga y corrige o mejora este fractal en Flutter Fractal Forge según las etiquetas y notas seleccionadas. Usa el enlace de reproducción y los parámetros y la vista capturados para reproducirlo. El estado del renderizador describe el motor seleccionado, no una medición de rendimiento. Identifica la causa, realiza un cambio acotado y verifícalo con pruebas y comprobaciones de renderizado pertinentes.';
+
+  @override
+  String get reportDialogPublish => 'Publicar en GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt recibe tu informe. La incidencia en GitHub será pública, incluidas tus notas y la configuración de la vista.';
+
+  @override
+  String get reportPublishing => 'Publicando en GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'No se pudo confirmar la publicación en GitHub. El informe se guardó localmente.';
 
   @override
   String get reportDialogSave => 'Guardar informe';
@@ -8105,6 +8129,11 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; división regularizada';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radianes. Desde (0.1, 0), se omiten 50 pasos. El color de cada píxel indica la distancia al punto más cercano de la órbita restante, no el número de visitas.';
   }
 
   @override

@@ -19,6 +19,11 @@ void main() {
       expect(catalog.byCatalogId('core.henon_recurrence').category,
           'Maps, flows and attractors');
 
+      final threeply = catalog.byCatalogId('core.threeply');
+      expect(threeply.category, 'Maps, flows and attractors');
+      expect(threeply.module.shaderAsset,
+          'shaders/strange_attractors/threeply_gpu.frag');
+
       final baker = catalog.byCatalogId('core.baker_map');
       expect(baker.category, 'Maps, flows and attractors');
       expect(baker.module.shaderAsset, 'shaders/strange_attractors/baker_map_gpu.frag');

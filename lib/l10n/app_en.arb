@@ -18,6 +18,10 @@
   "catalogOptionDensity": "Density",
   "catalogOptionHighContrastMono": "High Contrast Mono",
   "catalogOptionHorseshoe": "Horseshoe",
+  "catalogOptionLazySusan": "Lazy Susan",
+  "@catalogOptionLazySusan": {"description": "Short Fractal Flame variation chip for the Lazy Susan (rotating tray) twist inside a disk."},
+  "lazySusanGpuOnly": "Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.",
+  "@lazySusanGpuOnly": {"description": "Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices."},
   "catalogOptionHydrogenBlue": "Hydrogen blue",
   "catalogOptionLinear": "Linear",
   "catalogOptionMagmaCore": "Magma Core",
@@ -942,6 +946,10 @@
   "catalogTitleHeartFractal": "Heart Fractal",
   "catalogTitleHeartJulia": "Heart Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles Escape Basins",
+  "catalogTitleThreeplyMap": "Threeply Map",
+  "@catalogTitleThreeplyMap": {
+    "description": "Short name of the Threeply map in Explore and the viewer title."
+  },
   "catalogTitleHenonMap": "Hénon Map",
   "catalogTitleHermanRingToralBandFatou": "Herman Ring / Toral-Band Fatou",
   "catalogTitleHermiteFractal": "Hermite Fractal",
@@ -2513,7 +2521,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 fractals",
+  "homeFractalCountBadge": "1108 fractals",
 
   "catalogAllFractals": "All Fractals",
   "catalogCategoriesScrollForward": "More categories",
@@ -2681,7 +2689,7 @@
   "exportResolutionCustom": "Custom",
   "settingsColorTheme": "Color Theme",
   "settingsColorThemeSubtitle": "Choose a contrast and surface style.",
-  "settingsAboutBlurb": "GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.",
+  "settingsAboutBlurb": "GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.",
   "settingsSourceCode": "Source code",
   "settingsSourceCodeSubtitle": "View Fractal Forge on GitHub ↗",
   "settingsSourceCodeOpenFailed": "Unable to open source code.",
@@ -2729,6 +2737,10 @@
   "reportDialogPreview": "Report preview",
   "reportDialogCopiedText": "Report copied",
   "reportDialogAiInstructions": "Please investigate and fix or improve this fractal in Flutter Fractal Forge based on the selected labels and notes below. Use the reproduction link and captured parameters/view to reproduce it. Renderer status describes the selected backend, not a measured performance result. Identify the cause, make a focused change, and verify it with relevant tests and rendering checks.",
+  "reportDialogPublish": "Publish on GitHub",
+  "reportDialogPublishHint": "Pi Bolt receives your report. The GitHub issue will be public, including your notes and view settings.",
+  "reportPublishing": "Publishing on GitHub…",
+  "reportPublicationUnconfirmed": "GitHub publication unconfirmed. Your report is saved locally.",
   "reportDialogSave": "Save report",
   "reportDialogCopyJsonTitle": "Copy report JSON",
   "reportDialogCopiedJson": "Report JSON copied",
@@ -3223,6 +3235,16 @@
     "placeholders": {
       "equation": {
         "type": "String"
+      }
+    }
+  },
+  "mathThreeplyRule": "{equations}; Radians. From (0.1, 0), skip 50 steps. Color each pixel by its distance to the nearest remaining orbit point, not by visit count.",
+  "@mathThreeplyRule": {
+    "description": "Viewer formula details: explain how pixel colors measure a finite orbit. Preserve the seed coordinates.",
+    "placeholders": {
+      "equations": {
+        "type": "String",
+        "description": "Simultaneous update equations with the current coefficients, e.g. a = −55. Angles in radians."
       }
     }
   },

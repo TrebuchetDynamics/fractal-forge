@@ -21,6 +21,8 @@
   "catalogOptionDensity": "密度",
   "catalogOptionHighContrastMono": "高コントラストの白黒",
   "catalogOptionHorseshoe": "馬蹄形",
+  "catalogOptionLazySusan": "回転台",
+  "lazySusanGpuOnly": "回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。",
   "catalogOptionHydrogenBlue": "水素の青",
   "catalogOptionLinear": "線形",
   "catalogOptionMagmaCore": "マグマの核",
@@ -1084,6 +1086,7 @@
   "catalogTitleHeartFractal": "ハートのフラクタル",
   "catalogTitleHeartJulia": "ハートの Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles 系の脱出域",
+  "catalogTitleThreeplyMap": "Threeply 写像",
   "catalogTitleHenonMap": "Hénon 写像",
   "catalogTitleHermanRingToralBandFatou": "Herman 環／トーラス帯状の Fatou 領域",
   "catalogTitleHermiteFractal": "Hermite フラクタル",
@@ -2987,7 +2990,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 種類のフラクタル",
+  "homeFractalCountBadge": "1108 種類のフラクタル",
   "catalogAllFractals": "すべてのフラクタル",
   "catalogCategoriesScrollForward": "他のカテゴリ",
   "catalogCategoriesScrollBack": "前のカテゴリ",
@@ -3203,7 +3206,7 @@
   "exportResolutionCustom": "カスタム",
   "settingsColorTheme": "配色テーマ",
   "settingsColorThemeSubtitle": "コントラストと背景のスタイルを選びます。",
-  "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1107 種類のフラクタルを探索できます。",
+  "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1108 種類のフラクタルを探索できます。",
   "settingsSourceCode": "ソースコード",
   "settingsSourceCodeSubtitle": "GitHub で Fractal Forge を見る ↗",
   "settingsSourceCodeOpenFailed": "ソースコードを開けません。",
@@ -3251,6 +3254,10 @@
   "reportDialogPreview": "レポートのプレビュー",
   "reportDialogCopiedText": "レポートをコピーしました",
   "reportDialogAiInstructions": "以下で選択したラベルとメモをもとに、Flutter Fractal Forge のこのフラクタルを調査し、修正または改善してください。再現用リンクと記録されたパラメータや表示を使って現象を再現してください。描画状態が示すのは選択した描画方式であり、性能の実測結果ではありません。原因を特定し、必要な箇所だけを変更して、関連テストと描画確認で検証してください。",
+  "reportDialogPublish": "GitHub に公開",
+  "reportDialogPublishHint": "レポートは Pi Bolt に送信されます。メモと表示設定を含む Issue が GitHub で一般公開されます。",
+  "reportPublishing": "GitHub に公開中…",
+  "reportPublicationUnconfirmed": "GitHub への公開を確認できませんでした。レポートは端末に保存されています。",
   "reportDialogSave": "レポートを保存",
   "reportDialogCopyJsonTitle": "レポートの JSON をコピー",
   "reportDialogCopiedJson": "レポートの JSON をコピーしました",
@@ -3787,6 +3794,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; 角度はラジアン。(0.1, 0) から最初の 50 ステップを除き、各ピクセルを通過回数ではなく、残りの軌道上の最も近い点までの距離で色付けします。",
   "mathHenonRule": "{equations}。初期状態 = 4*pixel。発散・有界性を表示します。",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

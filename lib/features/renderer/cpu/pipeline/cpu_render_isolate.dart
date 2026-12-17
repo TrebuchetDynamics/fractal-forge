@@ -265,8 +265,9 @@ Uint8List renderCpuRectRgba({
   final juliaC = Vector2(juliaCX, juliaCY);
   // [formulaOverride] lets non-catalog formulas (e.g. parsed FRM) reuse this
   // pixel loop; otherwise dispatch by module id as usual.
-  final formula =
-      formulaOverride ?? cpuFormulaForModuleId(moduleId, power: power);
+  final formula = formulaOverride ??
+      cpuFormulaForModuleId(moduleId,
+          power: power, variation: params['variation']);
   final viewport = CpuViewportMapping.fromScalars(
     panX: panX,
     panY: panY,

@@ -67,6 +67,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Hufeisen';
 
   @override
+  String get catalogOptionLazySusan => 'Drehteller';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Der Drehteller benötigt die GPU. Wechsle zur GPU oder wähle eine andere Variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Wasserstoffblau';
 
   @override
@@ -2819,6 +2826,9 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Hénon–Heiles-Fluchtgebiete';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply-Abbildung';
 
   @override
   String get catalogTitleHenonMap => 'Hénon-Abbildung';
@@ -6765,7 +6775,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 Fraktale';
+  String get homeFractalCountBadge => '1108 Fraktale';
 
   @override
   String get catalogAllFractals => 'Alle Fraktale';
@@ -7177,7 +7187,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      '1107 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
+      '1108 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
 
   @override
   String get settingsSourceCode => 'Quellcode';
@@ -7265,6 +7275,20 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Bitte untersuche und korrigiere oder verbessere dieses Fraktal in Flutter Fractal Forge anhand der unten ausgewählten Schlagwörter und Notizen. Stelle das Problem mit dem Reproduktionslink, den erfassten Parametern und der Ansicht nach. Der Rendererstatus gibt das gewählte Backend an, keine gemessene Leistung. Ermittle die Ursache, ändere gezielt nur das Nötige und überprüfe das Ergebnis mit passenden Tests und Renderprüfungen.';
+
+  @override
+  String get reportDialogPublish => 'Auf GitHub posten';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt erhält deinen Bericht. Der GitHub-Eintrag wird mit deinen Notizen und Ansichtseinstellungen veröffentlicht.';
+
+  @override
+  String get reportPublishing => 'Wird auf GitHub veröffentlicht…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Veröffentlichung auf GitHub unbestätigt. Der Bericht wurde lokal gespeichert.';
 
   @override
   String get reportDialogSave => 'Bericht speichern';
@@ -8058,6 +8082,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; regularisierte Division';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Bogenmaß. Ab (0.1, 0) entfallen die ersten 50 Schritte. Die Pixelfarbe zeigt den Abstand zum nächsten verbleibenden Bahnpunkt, nicht die Anzahl der Besuche.';
   }
 
   @override

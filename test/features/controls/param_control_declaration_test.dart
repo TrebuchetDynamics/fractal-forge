@@ -102,14 +102,14 @@ void main() {
       expect(colourOwners, {'number_wall'});
     });
 
-    test('Mandelbrot and the finite lattice retain a hidden bailout value',
+    test('Mandelbrot, Threeply and the finite lattice retain a hidden bailout value',
         () {
       final hidden = {
         for (final module in registry.modules)
           for (final parameter in module.parameters)
             if (!parameter.showInControls) '${module.id}.${parameter.id}',
       };
-      expect(hidden, {'mandelbrot.bailout', 'coupled_logistic_map_lattice.bailout'});
+      expect(hidden, {'mandelbrot.bailout', 'threeply.bailout', 'coupled_logistic_map_lattice.bailout'});
       final lattice = registry.byId('coupled_logistic_map_lattice');
       final epsilon = registry.byId('henon_recurrence').parameters.single;
       expect((epsilon.id, epsilon.resolvedControl, epsilon.min, epsilon.max,
@@ -123,13 +123,14 @@ void main() {
         'colorScheme': (FractalParamControl.chips, 0, 63, 1, 0),
       });
 
-      final mandelbrot = registry.byId('mandelbrot');
-      final bailout =
-          mandelbrot.parameters.singleWhere((p) => p.id == 'bailout');
-      expect(bailout.min, 2.0);
-      expect(bailout.max, 8.0);
-      expect(bailout.defaultValue, 4.0);
-      expect(mandelbrot.defaultPreset.params['bailout'], 4.0);
+      for (final id in ['mandelbrot', 'threeply']) {
+        final module = registry.byId(id);
+        final bailout = module.parameters.singleWhere((p) => p.id == 'bailout');
+        expect(bailout.min, 2.0);
+        expect(bailout.max, 8.0);
+        expect(bailout.defaultValue, 4.0);
+        expect(module.defaultPreset.params['bailout'], 4.0);
+      }
     });
 
     test('Canvas modules can replace shared effect controls', () {

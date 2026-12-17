@@ -66,6 +66,13 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Подкова';
 
   @override
+  String get catalogOptionLazySusan => 'Вращающийся диск';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Водородная синева';
 
   @override
@@ -2832,6 +2839,9 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Бассейны выхода Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Отображение Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Отображение Hénon';
@@ -6822,7 +6832,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 фракталов';
+  String get homeFractalCountBadge => '1108 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7243,7 +7253,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1107 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1108 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';
@@ -7331,6 +7341,20 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Исследуйте и исправьте или улучшите этот фрактал в Flutter Fractal Forge с учётом выбранных меток и примечаний ниже. Воспроизведите проблему по ссылке, используя сохранённые параметры и вид. Статус рендерера указывает на выбранный способ отрисовки, а не на измеренную производительность. Найдите причину, внесите точечное изменение и проверьте его подходящими тестами и проверками отрисовки.';
+
+  @override
+  String get reportDialogPublish => 'Опубликовать на GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Отчёт будет отправлен в Pi Bolt. Задача на GitHub будет общедоступной, включая заметки и настройки вида.';
+
+  @override
+  String get reportPublishing => 'Публикация на GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Публикация на GitHub не подтверждена. Отчёт сохранён локально.';
 
   @override
   String get reportDialogSave => 'Сохранить отчёт';
@@ -8121,6 +8145,11 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; деление с регуляризацией';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; В радианах. От (0.1, 0) пропускаем 50 шагов. Цвет пикселя показывает расстояние до ближайшей из оставшихся точек орбиты, а не число посещений.';
   }
 
   @override

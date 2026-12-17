@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1125,
+    "explore_core": 1126,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -1093,6 +1093,7 @@
       "core.tglad_formula",
       "core.thomae_popcorn_field",
       "core.thomas_attractor",
+      "core.threeply",
       "core.tinkerbell",
       "core.tortoise_toroidal_fractal",
       "core.transcendental_sin",
@@ -2521,6 +2522,22 @@
         "lib/features/catalog/data/catalog_repository.dart",
         "lib/core/modules/module_registry.dart",
         "shaders/ifs_and_geometric/schottky_limit_set_gpu.frag"
+      ]
+    },
+    {
+      "id": "core.threeply",
+      "source_id": "threeply",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "threeply",
+      "shader": "shaders/strange_attractors/threeply_gpu.frag",
+      "runtime_preview": "Runtime shader preview; software readback covered by test/modules/threeply_test.dart",
+      "cpu_formula": "not supported",
+      "references": [
+        "lib/features/catalog/data/catalog_repository.dart",
+        "lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart",
+        "shaders/strange_attractors/threeply_gpu.frag"
       ]
     },
     {

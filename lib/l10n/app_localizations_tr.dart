@@ -67,6 +67,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'At nalı';
 
   @override
+  String get catalogOptionLazySusan => 'Döner tabla';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Hidrojen mavisi';
 
   @override
@@ -2796,6 +2803,9 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Hénon–Heiles kaçış havzaları';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply dönüşümü';
 
   @override
   String get catalogTitleHenonMap => 'Hénon dönüşümü';
@@ -6726,7 +6736,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fraktal';
+  String get homeFractalCountBadge => '1108 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7139,7 +7149,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1107 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1108 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';
@@ -7228,6 +7238,20 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Lütfen aşağıda seçilen etiketlere ve notlara göre Flutter Fractal Forge içindeki bu fraktalı inceleyip düzeltin veya iyileştirin. Sorunu yeniden oluşturmak için bağlantıyı, kaydedilen parametreleri ve görünümü kullanın. Çizici durumu, ölçülmüş bir performans sonucunu değil, seçilen çizim motorunu belirtir. Nedeni saptayın, doğrudan soruna yönelik bir değişiklik yapın ve ilgili testler ve çizim kontrolleriyle doğrulayın.';
+
+  @override
+  String get reportDialogPublish => 'GitHub’da yayımla';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Raporunuz Pi Bolt’a gönderilir. Notlarınız ve görünüm ayarlarınız dahil olmak üzere GitHub kaydı herkese açık olacaktır.';
+
+  @override
+  String get reportPublishing => 'GitHub’da yayımlanıyor…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub’da yayımlandığı doğrulanamadı. Rapor cihazınıza kaydedildi.';
 
   @override
   String get reportDialogSave => 'Raporu kaydet';
@@ -8016,6 +8040,11 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; düzenlileştirilmiş bölme';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radyan cinsinden. (0.1, 0) noktasından itibaren ilk 50 adımı atlayın. Her pikselin rengi ziyaret sayısını değil, kalan en yakın yörünge noktasına uzaklığı gösterir.';
   }
 
   @override

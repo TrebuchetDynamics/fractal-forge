@@ -66,6 +66,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Tapal kuda';
 
   @override
+  String get catalogOptionLazySusan => 'Piring putar';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Piring putar memerlukan GPU. Beralihlah ke GPU atau pilih variasi lain.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Biru hidrogen';
 
   @override
@@ -2794,6 +2801,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Cekungan lepas Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Pemetaan Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Pemetaan Hénon';
@@ -6714,7 +6724,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fraktal';
+  String get homeFractalCountBadge => '1108 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7122,7 +7132,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1107 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1108 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';
@@ -7211,6 +7221,20 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Selidiki dan perbaiki atau tingkatkan fraktal ini di Flutter Fractal Forge berdasarkan label yang dipilih dan catatan di bawah. Gunakan tautan reproduksi serta parameter dan tampilan yang direkam untuk memunculkan kembali masalah. Status perender menunjukkan mesin yang dipilih, bukan hasil pengukuran kinerja. Temukan penyebabnya, lakukan perubahan yang terarah, lalu verifikasi dengan pengujian dan pemeriksaan hasil render yang relevan.';
+
+  @override
+  String get reportDialogPublish => 'Terbitkan di GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt menerima laporan Anda. Isu GitHub akan bersifat publik, termasuk catatan dan pengaturan tampilan Anda.';
+
+  @override
+  String get reportPublishing => 'Menerbitkan di GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Publikasi di GitHub belum terkonfirmasi. Laporan disimpan di perangkat.';
 
   @override
   String get reportDialogSave => 'Simpan laporan';
@@ -7998,6 +8022,11 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; pembagian diregularisasi';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radian. Mulai dari (0.1, 0), lewati 50 langkah. Warna tiap piksel menunjukkan jarak ke titik orbit tersisa yang terdekat, bukan jumlah kunjungan.';
   }
 
   @override

@@ -30,6 +30,18 @@ bats test/scripts/*.bats
 
 The preflight regenerates checkout-local metadata without changing `pubspec.lock` or `rust/Cargo.lock`. Both lock hashes are checked and reported; Rust lock drift stops the gate before Flutter analysis. A full gate requires every terminal stage result; targeted unittest runs above are not a substitute for the complete Python family. See [the export-preparation runbook](runbook.md#offline-check-export-preparation) for the bounded native-assets repair and its dated source-bound results. ACAD-008-74 is done in `7ae1dbd6`; this does not qualify unintegrated feature candidates, device/browser journeys or a later source snapshot. No app suite was rerun by this documentation pass.
 
+## Lazy Susan flame (#765)
+
+Run `flutter test --no-pub test/modules/lazy_susan_flame_test.dart test/features/catalog/shared_fractal_flame_catalog_test.dart test/modules/fractal_flame_iteration_cap_test.dart test/animated/animated_fractal_flame_frame_delta_test.dart`.
+The one-step scalar probes invert the first affine transform at time 9 and
+compare shader readback for radii 0, ½, 1 and 1½. Only ½ turns, by π/4.
+Open Fractal Flame → Variation, confirm Swirl, choose Lazy Susan, save and
+restore. Expect value 41 and identical fixed-time pixels; 5–40 must not be
+selectable. In CPU-only mode verify the GPU-required message and no image
+export, then select Linear to resume. Run the catalog identity, localization,
+provenance and migration checks with the pinned offline gate. Software
+readback does not qualify hardware performance or live devices.
+
 ## Coupled logistic lattice (#762)
 
 Run `flutter test --no-pub test/modules/coupled_logistic_lattice_test.dart test/modules/selected_palette_frame_test.dart test/fractal/palette_picker_test.dart test/cpu/cpu_formula_refinement_pack_test.dart` on the pinned setup. Check two known four-site rows, rotation, zero coupling, seed and wrap, non-square CPU tiles, stored controls, the live 128×128 boundary, snapshot and decoded lossless PNG. Verify 64 distinct frames, >100 changed foreground pixels for 0→1, grayscale 3, invariant alpha and identical grid on palette edits. Complete older images after a newer edit and after close; neither may publish. A point request must throw `UnsupportedError`; use `renderCpuFrame` with the stored parameters instead.
@@ -645,6 +657,21 @@ In Explore, search **Baker**. Open the wandering domain and the unit-square
 map separately. The latter opens at three steps with eight strips. Move Steps
 to zero for the unsliced coordinate field. If the search is empty, clear it
 and retry `unit square`. This does not qualify hardware or OS file delivery.
+
+## Threeply signed orbit
+
+Run `flutter test --no-pub test/modules/threeply_test.dart` and the migration
+suite. Check ten double-precision steps from (0.1, 0), (−0.1, 0) and (0, 0.25)
+against independent scalar values within 1e−8. Compare alpha at asymmetric
+128×96 pixel centers with distances to steps 51–70; this tests the compiled
+shader separately from the double calculation. The 256×256 candidate readback
+also verifies the compiled bytes and tester backend, not hardware precision.
+
+In Explore, correct a misspelled search after “No fractals match your search.”
+Open **Threeply Map**, check three colored loops, then change `b` in Controls.
+Reset parameters and compare with the opening frame. Replay the saved preset
+and export PNG. Require changed RGB on edit and identical decoded pixels for
+reset, replay and the frozen export at the same size on the same backend.
 
 ## Buddhabrot Full GPU budgets
 

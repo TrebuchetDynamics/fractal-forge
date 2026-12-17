@@ -214,3 +214,54 @@ def test_hook_install_respects_custom_hooks(hook_repo, tmp_path):
     assert run("./scripts/report-hooks.sh", "install", check=False).returncode != 0
     assert custom.read_text() == "custom hook"
     assert not (custom.parent / "pre-push").exists()
+
+
+def test_submit_creates_exact_report_and_returns_only_issue_url(checkout):
+    run, calls, report = checkout
+    assert run("--submit").returncode != 0
+    assert run("--submit", "--create", report).returncode != 0
+    for _ in range(2):
+        result = run("--submit", report)
+        assert result.returncode == 0, result.stderr
+        assert result.stdout.strip() == "https://github.com/TrebuchetDynamics/fractal-forge/issues/123"
+    assert [name for name, _, _ in calls()] == ["pi-bolt", "gh", "gh"]
+    _, args, body = calls()[-1]
+    assert args[:2] == ["issue", "create"] and "ai-ready" in args
+    assert "Check the anchored camera." in body and "1e+25" in body
+    assert report.is_file()
+
+
+def test_submit_can_file_original_when_pi_returns_invalid_output(checkout):
+    run, calls, report = checkout
+    result = run("--submit", report, PI_REPLY="bad response")
+    assert result.returncode == 0, result.stderr
+    _, args, body = calls()[-1]
+    assert args[:2] == ["issue", "create"]
+    assert "Mandelbrot" in args[args.index("--title")+1]
+    assert "NEEDS DEEP ZOOM IMPLEMENTATION" in body and "type=mandelbrot" in body
+
+
+def test_submit_never_repeats_an_unconfirmed_create(checkout):
+    run, calls, report = checkout
+    assert run("--submit", report, GH_FAIL="1").returncode != 0
+    assert run("--submit", report).returncode != 0
+    assert sum(args[:2] == ["issue", "create"] for _, args, _ in calls()) == 1
+    assert report.exists()
+
+
+def test_app_publication_requires_explicit_install(hook_repo, tmp_path):
+    run, calls, new_report, _ = hook_repo
+    marker = tmp_path / ".git/forge-publish-reports"
+    run("./scripts/report-hooks.sh", "install")
+    assert not marker.exists()
+    run("./scripts/report-hooks.sh", "install", "--publish")
+    assert marker.is_file()
+    draft = new_report("selected")
+    result = run("/usr/bin/python3", "-I", ".git/forge-report-to-orbi.py", "--submit",
+                 "issues/selected.json")
+    assert result.stdout.strip().endswith("/issues/123")
+    assert draft.exists()
+    assert not (draft.parent / "one.md").exists()
+    assert [call[0] for call in calls()] == ["pi-bolt", "gh", "gh"]
+    run("./scripts/report-hooks.sh", "remove")
+    assert not marker.exists()

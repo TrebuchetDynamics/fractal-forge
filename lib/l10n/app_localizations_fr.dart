@@ -66,6 +66,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Fer à cheval';
 
   @override
+  String get catalogOptionLazySusan => 'Plateau tournant';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Le plateau tournant nécessite le GPU. Passez au GPU ou sélectionnez une autre variation.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Bleu hydrogène';
 
   @override
@@ -2828,6 +2835,9 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Bassins d’échappement de Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Application de Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Application de Hénon';
@@ -6822,7 +6832,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 107 fractales';
+  String get homeFractalCountBadge => '1 108 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7239,7 +7249,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 107 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 108 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -7328,6 +7338,20 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Analysez cette fractale dans Flutter Fractal Forge et corrigez-la ou améliorez-la en vous appuyant sur les étiquettes sélectionnées et les notes ci-dessous. Reproduisez le problème à l’aide du lien de reproduction, des paramètres et de la vue enregistrés. L’état du moteur de rendu indique le mode choisi, pas une mesure de performance. Identifiez la cause, apportez une modification ciblée et vérifiez-la à l’aide de tests et de contrôles de rendu adaptés.';
+
+  @override
+  String get reportDialogPublish => 'Publier sur GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt reçoit votre rapport. Le ticket GitHub sera public, y compris vos notes et les paramètres de la vue.';
+
+  @override
+  String get reportPublishing => 'Publication sur GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Publication sur GitHub non confirmée. Le rapport est enregistré localement.';
 
   @override
   String get reportDialogSave => 'Enregistrer le rapport';
@@ -8122,6 +8146,11 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation ; division régularisée';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; En radians. À partir de (0.1, 0), on ignore les 50 premiers pas. La couleur de chaque pixel indique la distance au point le plus proche de l’orbite restante, pas le nombre de passages.';
   }
 
   @override

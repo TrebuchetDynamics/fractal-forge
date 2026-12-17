@@ -727,6 +727,7 @@ class _FractalRendererState extends State<FractalRenderer>
             zoom: controller.view.zoom,
             anchored: controller.view.deepAnchor != null,
             power: (controller.params['power'] as num?)?.toDouble() ?? 2,
+            variation: controller.params['variation'],
           ),
         );
     final precisionDecision = renderPlan.precision;

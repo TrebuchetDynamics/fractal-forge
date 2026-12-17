@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Dichte",
   "catalogOptionHighContrastMono": "Monochrom mit hohem Kontrast",
   "catalogOptionHorseshoe": "Hufeisen",
+  "catalogOptionLazySusan": "Drehteller",
+  "lazySusanGpuOnly": "Der Drehteller benötigt die GPU. Wechsle zur GPU oder wähle eine andere Variation.",
   "catalogOptionHydrogenBlue": "Wasserstoffblau",
   "catalogOptionLinear": "Linear",
   "@catalogOptionLinear": {
@@ -1135,6 +1137,7 @@
   "catalogTitleHeartFractal": "Herzfraktal",
   "catalogTitleHeartJulia": "Herz-Julia",
   "catalogTitleHenonHeilesEscapeBasins": "Hénon–Heiles-Fluchtgebiete",
+  "catalogTitleThreeplyMap": "Threeply-Abbildung",
   "catalogTitleHenonMap": "Hénon-Abbildung",
   "catalogTitleHermanRingToralBandFatou": "Herman-Ring / torusförmiges Fatou-Band",
   "catalogTitleHermiteFractal": "Hermite-Fraktal",
@@ -3082,7 +3085,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 Fraktale",
+  "homeFractalCountBadge": "1108 Fraktale",
   "catalogAllFractals": "Alle Fraktale",
   "catalogCategoriesScrollForward": "Weitere Kategorien",
   "catalogCategoriesScrollBack": "Vorige Kategorien",
@@ -3302,7 +3305,7 @@
   "exportResolutionCustom": "Benutzerdefiniert",
   "settingsColorTheme": "Farbstil",
   "settingsColorThemeSubtitle": "Kontrast und Oberflächenstil wählen.",
-  "settingsAboutBlurb": "1107 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.",
+  "settingsAboutBlurb": "1108 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.",
   "settingsSourceCode": "Quellcode",
   "settingsSourceCodeSubtitle": "Fractal Forge auf GitHub ansehen ↗",
   "settingsSourceCodeOpenFailed": "Quellcode konnte nicht geöffnet werden.",
@@ -3350,6 +3353,10 @@
   "reportDialogPreview": "Berichtsvorschau",
   "reportDialogCopiedText": "Bericht kopiert",
   "reportDialogAiInstructions": "Bitte untersuche und korrigiere oder verbessere dieses Fraktal in Flutter Fractal Forge anhand der unten ausgewählten Schlagwörter und Notizen. Stelle das Problem mit dem Reproduktionslink, den erfassten Parametern und der Ansicht nach. Der Rendererstatus gibt das gewählte Backend an, keine gemessene Leistung. Ermittle die Ursache, ändere gezielt nur das Nötige und überprüfe das Ergebnis mit passenden Tests und Renderprüfungen.",
+  "reportDialogPublish": "Auf GitHub posten",
+  "reportDialogPublishHint": "Pi Bolt erhält deinen Bericht. Der GitHub-Eintrag wird mit deinen Notizen und Ansichtseinstellungen veröffentlicht.",
+  "reportPublishing": "Wird auf GitHub veröffentlicht…",
+  "reportPublicationUnconfirmed": "Veröffentlichung auf GitHub unbestätigt. Der Bericht wurde lokal gespeichert.",
   "reportDialogSave": "Bericht speichern",
   "reportDialogCopyJsonTitle": "Berichts-JSON kopieren",
   "reportDialogCopiedJson": "Berichts-JSON kopiert",
@@ -3904,6 +3911,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; Bogenmaß. Ab (0.1, 0) entfallen die ersten 50 Schritte. Die Pixelfarbe zeigt den Abstand zum nächsten verbleibenden Bahnpunkt, nicht die Anzahl der Besuche.",
   "mathHenonRule": "{equations}; Anfangszustand = 4*pixel; Darstellung von Flucht und Beschränktheit",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

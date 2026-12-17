@@ -249,6 +249,18 @@ abstract class AppLocalizations {
   /// **'Horseshoe'**
   String get catalogOptionHorseshoe;
 
+  /// Short Fractal Flame variation chip for the Lazy Susan (rotating tray) twist inside a disk.
+  ///
+  /// In en, this message translates to:
+  /// **'Lazy Susan'**
+  String get catalogOptionLazySusan;
+
+  /// Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.'**
+  String get lazySusanGpuOnly;
+
   /// No description provided for @catalogOptionHydrogenBlue.
   ///
   /// In en, this message translates to:
@@ -5600,6 +5612,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hénon–Heiles Escape Basins'**
   String get catalogTitleHenonHeilesEscapeBasins;
+
+  /// Short name of the Threeply map in Explore and the viewer title.
+  ///
+  /// In en, this message translates to:
+  /// **'Threeply Map'**
+  String get catalogTitleThreeplyMap;
 
   /// No description provided for @catalogTitleHenonMap.
   ///
@@ -12626,7 +12644,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1107 fractals'**
+  /// **'1108 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13292,7 +13310,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.
@@ -13438,6 +13456,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please investigate and fix or improve this fractal in Flutter Fractal Forge based on the selected labels and notes below. Use the reproduction link and captured parameters/view to reproduce it. Renderer status describes the selected backend, not a measured performance result. Identify the cause, make a focused change, and verify it with relevant tests and rendering checks.'**
   String get reportDialogAiInstructions;
+
+  /// No description provided for @reportDialogPublish.
+  ///
+  /// In en, this message translates to:
+  /// **'Publish on GitHub'**
+  String get reportDialogPublish;
+
+  /// No description provided for @reportDialogPublishHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Pi Bolt receives your report. The GitHub issue will be public, including your notes and view settings.'**
+  String get reportDialogPublishHint;
+
+  /// No description provided for @reportPublishing.
+  ///
+  /// In en, this message translates to:
+  /// **'Publishing on GitHub…'**
+  String get reportPublishing;
+
+  /// No description provided for @reportPublicationUnconfirmed.
+  ///
+  /// In en, this message translates to:
+  /// **'GitHub publication unconfirmed. Your report is saved locally.'**
+  String get reportPublicationUnconfirmed;
 
   /// No description provided for @reportDialogSave.
   ///
@@ -14831,6 +14873,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{equation}; regularized division'**
   String mathRegularizedRule(String equation);
+
+  /// Viewer formula details: explain how pixel colors measure a finite orbit. Preserve the seed coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'{equations}; Radians. From (0.1, 0), skip 50 steps. Color each pixel by its distance to the nearest remaining orbit point, not by visit count.'**
+  String mathThreeplyRule(String equations);
 
   /// Formula disclosure. Preserve all mathematical notation and technical parameters.
   ///

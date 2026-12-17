@@ -66,6 +66,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogOptionHorseshoe => '馬蹄形';
 
   @override
+  String get catalogOptionLazySusan => '旋轉盤';
+
+  @override
+  String get lazySusanGpuOnly => '旋轉盤需要 GPU。請切換至 GPU 或選擇其他變體。';
+
+  @override
   String get catalogOptionHydrogenBlue => '氫藍';
 
   @override
@@ -2742,6 +2748,9 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles 逃逸域';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply 映射';
 
   @override
   String get catalogTitleHenonMap => 'Hénon 映射';
@@ -6488,7 +6497,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 個碎形';
+  String get homeFractalCountBadge => '1108 個碎形';
 
   @override
   String get catalogAllFractals => '所有碎形';
@@ -6871,7 +6880,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsColorThemeSubtitle => '選擇對比度與介面風格。';
 
   @override
-  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1107 個碎形。';
+  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1108 個碎形。';
 
   @override
   String get settingsSourceCode => '原始碼';
@@ -6955,6 +6964,19 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       '請依據下方所選的標籤和備註，調查並修正或改善 Flutter Fractal Forge 中的這個碎形。請使用重現連結及擷取的參數與視圖來重現問題。算繪器狀態表示所選的後端，並非實測效能。請找出原因，針對問題修改，再以相關測試及算繪檢查驗證結果。';
+
+  @override
+  String get reportDialogPublish => '发布到 GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      '报告将发送给 Pi Bolt。GitHub 上的问题将公开显示，包括你的备注和视图设置。';
+
+  @override
+  String get reportPublishing => '正在发布到 GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed => '无法确认是否已发布到 GitHub。报告已保存在本地。';
 
   @override
   String get reportDialogSave => '儲存報告';
@@ -7702,6 +7724,11 @@ class AppLocalizationsZh extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation；除法經正則化';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; 角度以弧度表示。從 (0.1, 0) 開始，略過前 50 步。每個像素依其與剩餘軌道上最近點的距離著色，而非依造訪次數。';
   }
 
   @override

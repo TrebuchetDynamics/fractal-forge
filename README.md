@@ -1,6 +1,6 @@
 # Fractal Forge
 
-Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a linked Mandelbrot/Julia viewer. Browse 1,093 fractal entries in **Explore**.
+Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a linked Mandelbrot/Julia viewer. Browse 1,094 fractal entries in **Explore**.
 
 [![Flutter checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml)
 [![Rust checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml)
@@ -48,7 +48,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 | Group | Fractal · preset |
 | --- | --- |
 | Complex dynamics (466) | Mandelbrot · Bas-Relief: Moonlit |
-| Maps, flows and attractors (256) | Lorenz Attractor (2D) · Default |
+| Maps, flows and attractors (257) | Lorenz Attractor (2D) · Default |
 | IFS and geometric constructions (99) | Sierpinski Carpet · Classic |
 | Cellular automata and growth (102) | Rule 90 Linear CA · Classic |
 | 3D and hypercomplex (71) | Mandelbulb · Classic Bulb<br>Mandelbox · Default |

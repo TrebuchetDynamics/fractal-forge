@@ -21,6 +21,8 @@
   "catalogOptionDensity": "Плотность",
   "catalogOptionHighContrastMono": "Контрастный монохром",
   "catalogOptionHorseshoe": "Подкова",
+  "catalogOptionLazySusan": "Вращающийся диск",
+  "lazySusanGpuOnly": "Для вращающегося диска нужен графический процессор. Переключитесь на GPU или выберите другую вариацию.",
   "catalogOptionHydrogenBlue": "Водородная синева",
   "catalogOptionLinear": "Линейная",
   "catalogOptionMagmaCore": "Ядро магмы",
@@ -1003,6 +1005,7 @@
   "catalogTitleHeartFractal": "Фрактал «Сердце»",
   "catalogTitleHeartJulia": "Julia: сердце",
   "catalogTitleHenonHeilesEscapeBasins": "Бассейны выхода Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Отображение Threeply",
   "catalogTitleHenonMap": "Отображение Hénon",
   "catalogTitleHermanRingToralBandFatou": "Кольцо Herman / тороидальная полоса Fatou",
   "catalogTitleHermiteFractal": "Фрактал Hermite",
@@ -2900,7 +2903,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1107 фракталов",
+  "homeFractalCountBadge": "1108 фракталов",
   "catalogAllFractals": "Все фракталы",
   "catalogCategoriesScrollForward": "Другие категории",
   "catalogCategoriesScrollBack": "Предыдущие категории",
@@ -3116,7 +3119,7 @@
   "exportResolutionCustom": "Свой размер",
   "settingsColorTheme": "Цветовая тема",
   "settingsColorThemeSubtitle": "Выберите контрастность и оформление фона.",
-  "settingsAboutBlurb": "Исследуйте 1107 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
+  "settingsAboutBlurb": "Исследуйте 1108 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
   "settingsSourceCode": "Исходный код",
   "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не удалось открыть исходный код.",
@@ -3164,6 +3167,10 @@
   "reportDialogPreview": "Предпросмотр отчёта",
   "reportDialogCopiedText": "Отчёт скопирован",
   "reportDialogAiInstructions": "Исследуйте и исправьте или улучшите этот фрактал в Flutter Fractal Forge с учётом выбранных меток и примечаний ниже. Воспроизведите проблему по ссылке, используя сохранённые параметры и вид. Статус рендерера указывает на выбранный способ отрисовки, а не на измеренную производительность. Найдите причину, внесите точечное изменение и проверьте его подходящими тестами и проверками отрисовки.",
+  "reportDialogPublish": "Опубликовать на GitHub",
+  "reportDialogPublishHint": "Отчёт будет отправлен в Pi Bolt. Задача на GitHub будет общедоступной, включая заметки и настройки вида.",
+  "reportPublishing": "Публикация на GitHub…",
+  "reportPublicationUnconfirmed": "Публикация на GitHub не подтверждена. Отчёт сохранён локально.",
   "reportDialogSave": "Сохранить отчёт",
   "reportDialogCopyJsonTitle": "Копировать отчёт в JSON",
   "reportDialogCopiedJson": "Отчёт в JSON скопирован",
@@ -3703,6 +3710,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; В радианах. От (0.1, 0) пропускаем 50 шагов. Цвет пикселя показывает расстояние до ближайшей из оставшихся точек орбиты, а не число посещений.",
   "mathHenonRule": "{equations}; начальное состояние = 4*pixel; выход и ограниченность",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

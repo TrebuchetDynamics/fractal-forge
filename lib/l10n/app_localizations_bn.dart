@@ -67,6 +67,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogOptionHorseshoe => 'ঘোড়ার খুরের নাল';
 
   @override
+  String get catalogOptionLazySusan => 'ঘূর্ণায়মান চাকতি';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'ঘূর্ণায়মান চাকতির জন্য GPU প্রয়োজন। GPU-তে যান বা অন্য রূপান্তর বেছে নিন।';
+
+  @override
   String get catalogOptionHydrogenBlue => 'হাইড্রোজেনের নীল';
 
   @override
@@ -2802,6 +2809,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles মুক্তি অঞ্চল';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply ম্যাপ';
 
   @override
   String get catalogTitleHenonMap => 'Hénon ম্যাপ';
@@ -6719,7 +6729,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৭টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১০৮টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7129,7 +7139,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১০৮টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
@@ -7216,6 +7226,20 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'নিচে বাছাই করা লেবেল ও মন্তব্যের ভিত্তিতে Flutter Fractal Forge-এর এই ফ্র্যাক্টালটি পরীক্ষা করে সংশোধন বা উন্নত করুন। একই অবস্থা আবার তৈরি করতে দেওয়া লিংক এবং সংরক্ষিত পরামিতি ও দৃশ্য ব্যবহার করুন। রেন্ডারারের অবস্থা থেকে শুধু নির্বাচিত ব্যবস্থা জানা যায়, কর্মদক্ষতার পরিমাপ নয়। কারণ নির্ণয় করে শুধু প্রয়োজনীয় পরিবর্তন করুন। প্রাসঙ্গিক পরীক্ষা চালিয়ে ও আঁকা ছবি যাচাই করে ফল নিশ্চিত করুন।';
+
+  @override
+  String get reportDialogPublish => 'GitHub-এ প্রকাশ করুন';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Pi Bolt আপনার প্রতিবেদন পাবে। নোট ও দৃশ্যের সেটিংসসহ GitHub ইস্যুটি সবার জন্য উন্মুক্ত থাকবে।';
+
+  @override
+  String get reportPublishing => 'GitHub-এ প্রকাশ করা হচ্ছে…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'GitHub-এ প্রকাশ নিশ্চিত করা যায়নি। প্রতিবেদনটি স্থানীয়ভাবে সংরক্ষিত হয়েছে।';
 
   @override
   String get reportDialogSave => 'প্রতিবেদন রাখুন';
@@ -7996,6 +8020,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; নিয়মিতকৃত ভাগ';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; রেডিয়ানে। (0.1, 0) থেকে প্রথম ৫০ ধাপ বাদ দিন। প্রতিটি পিক্সেলের রং নির্ভর করে কক্ষপথের বাকি বিন্দুগুলোর মধ্যে নিকটতমটির দূরত্বের ওপর, কতবার সেখানে যাওয়া হয়েছে তার ওপর নয়।';
   }
 
   @override

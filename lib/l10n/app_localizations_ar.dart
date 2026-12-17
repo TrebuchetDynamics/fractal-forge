@@ -66,6 +66,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogOptionHorseshoe => 'حدوة حصان';
 
   @override
+  String get catalogOptionLazySusan => 'القرص الدوّار';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'يتطلب القرص الدوّار معالج الرسومات. بدّل إلى معالج الرسومات أو اختر تحويلاً آخر.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'أزرق الهيدروجين';
 
   @override
@@ -2788,6 +2795,9 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'أحواض إفلات Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'تطبيق Threeply';
 
   @override
   String get catalogTitleHenonMap => 'تطبيق Hénon';
@@ -6732,7 +6742,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 كسيريات';
+  String get homeFractalCountBadge => '1108 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7156,7 +7166,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1107 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1108 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';
@@ -7243,6 +7253,20 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'يُرجى فحص هذه الكسيرية في Flutter Fractal Forge وإصلاحها أو تحسينها وفق الوسوم المحدّدة والملاحظات أدناه. استخدم الرابط والمعاملات والمشهد المسجّل لإعادة إنتاج المشكلة. تصف حالة العارض المحرّك المختار ولا تمثّل نتيجة قياس للأداء. حدّد السبب وأجرِ تعديلًا محدّدًا وتحقّق منه بالاختبارات المناسبة وفحص الرسم.';
+
+  @override
+  String get reportDialogPublish => 'النشر على GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'يتلقى Pi Bolt بلاغك. سيكون البلاغ على GitHub علنيًا بما في ذلك ملاحظاتك وإعدادات العرض.';
+
+  @override
+  String get reportPublishing => 'جارٍ النشر على GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'تعذّر تأكيد النشر على GitHub. تم حفظ البلاغ محليًا.';
 
   @override
   String get reportDialogSave => 'حفظ التقرير';
@@ -8026,6 +8050,11 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '⁦$equation⁩؛ قسمة مع تنظيم عددي';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '⁦$equations⁩; بالراديان. نبدأ من ⁦(0.1, 0)⁩ ونتخطى أول 50 خطوة. يتحدد لون كل بكسل بالمسافة إلى أقرب نقطة متبقية في المدار، لا بعدد الزيارات.';
   }
 
   @override

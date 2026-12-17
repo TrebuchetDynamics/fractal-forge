@@ -67,6 +67,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Hugis ng herradura';
 
   @override
+  String get catalogOptionLazySusan => 'Umiikot na plato';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Kailangan ng GPU para sa umiikot na plato. Lumipat sa GPU o pumili ng ibang baryasyon.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Asul ng hydrogen';
 
   @override
@@ -2835,6 +2842,9 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Mga basin ng pagtakas ng Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Mapa ng Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Mapa ni Hénon';
@@ -6836,7 +6846,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 na fractal';
+  String get homeFractalCountBadge => '1108 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7250,7 +7260,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1107 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1108 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
@@ -7340,6 +7350,20 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get reportDialogAiInstructions =>
       'Pakisuri at ayusin o pagandahin ang fractal na ito sa Flutter Fractal Forge batay sa mga napiling label at tala sa ibaba. Gamitin ang link at ang mga naitalang parametro at tanaw para maulit ang problema. Ang katayuan ng renderer ay nagsasabi kung aling sistema ang pinili, hindi kung gaano ito kabilis sa aktuwal na sukat. Tukuyin ang sanhi, baguhin lang ang kailangan at tiyaking gumagana ito sa pamamagitan ng mga angkop na pagsubok at pagsusuri sa nabuong larawan.';
+
+  @override
+  String get reportDialogPublish => 'I-post sa GitHub';
+
+  @override
+  String get reportDialogPublishHint =>
+      'Matatanggap ng Pi Bolt ang ulat mo. Makikita ng lahat ang isyu sa GitHub, kasama ang mga tala at setting ng view mo.';
+
+  @override
+  String get reportPublishing => 'Nagpo-post sa GitHub…';
+
+  @override
+  String get reportPublicationUnconfirmed =>
+      'Hindi makumpirma ang pag-post sa GitHub. Naka-save ang ulat sa device.';
 
   @override
   String get reportDialogSave => 'I-save ang ulat';
@@ -8143,6 +8167,11 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; paghahating may regularisasyon';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Sa radian. Mula sa (0.1, 0), laktawan ang 50 hakbang. Ang kulay ng bawat pixel ay batay sa layo sa pinakamalapit na natitirang punto ng orbit, hindi sa bilang ng pagbisita.';
   }
 
   @override
