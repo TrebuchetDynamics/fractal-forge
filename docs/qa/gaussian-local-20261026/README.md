@@ -1,7 +1,5 @@
 # Gaussian bounded execution and retained exports — GAUSS-LOCAL-01
 
-The PNG captures were removed from this tree after commit `34320d32bfa4402002c50f2a95de22ec24b7b725`, the last revision containing them for the verification scripts and hash checks.
-
 Local evidence, **not physical-device or human qualification**. Observed on
 2026-10-25 UTC; `20261026` is the task's evidence-directory identity. Source
 baseline: `0f97ccf25f0dfea380eef7b1f27335aaaa7c0814` plus the candidate hashes in
@@ -24,8 +22,8 @@ HEAD, not a claim that the baseline already contained these changes.
   inside this run's `20200..20299` allocation; Xvfb TCP disabled.
 - Native journey uses the actual catalog, Walk, candidate selection, keyboard
   Step, growth/pause, and viewer HD export sheet. Retained
-  pre-walk.png and
-  paused-growth.png independently decode to
+  [pre-walk.png](evidence/pre-walk.png) and
+  [paused-growth.png](evidence/paused-growth.png) independently decode to
   **1280×720**, fully opaque, with **145,962 changed RGBA pixels**.
 - [State](evidence/state.json) records B=32, 868 prime vertices, root `(1,1)`,
   pre-walk `k=4`/632 component vertices, and paused `k=8`/824 component vertices,

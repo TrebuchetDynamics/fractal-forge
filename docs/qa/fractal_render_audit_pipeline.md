@@ -2,7 +2,7 @@
 
 Use the GPU thumbnail integration test as the catalog-wide render-health pipeline. It renders every non-diagnostic catalog entry that a player can open in Explore by default (hidden legacy identities, such as the Burning Ship degree copies, are not selected), records load/render/capture timings, captures a PNG, writes objective image metrics, and runs cheap CPU/reference math oracles where stable known points exist.
 
-Keep QA capture images local. Git ignores PNGs under `docs/qa/`. Describe each capture in the pull request so readers can verify the result without an image. Include the viewer size, renderer, visible shapes and any measurements used to judge the change.
+Keep QA capture images local. Git ignores PNG files in per-issue folders below `docs/qa/`, that is, folders with a name that ends in a hyphen and an issue number of three or four digits. Describe each capture in the pull request so readers can verify the result without an image. Include the viewer size, renderer, visible shapes and any measurements used to judge the change.
 
 ## Run
 

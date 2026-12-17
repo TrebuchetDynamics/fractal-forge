@@ -342,6 +342,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == defaultViewFraming779Task ||
           s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == mandelboxFramingTask ||
+          s['task'] == foldedSpaceTask ||
           s['task'] == mandelbulbFramingTask ||
           s['task'] == sierpinskiTriangleFramingTask ||
           s['task'] == reliefPaletteNamesTask ||

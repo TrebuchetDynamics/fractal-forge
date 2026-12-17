@@ -1,7 +1,5 @@
 # Number Walls host evidence — 2026-10-25
 
-The PNG captures were removed from this tree after commit `34320d32bfa4402002c50f2a95de22ec24b7b725`, the last revision containing them for the verification scripts and hash checks.
-
 ## Result and boundary
 
 Production sources: `9c8b4902e2b44e435646d1001acf83ef9515bade`, plus the two new journey targets. No production Dart/shader changes, font substitution, fake exporter or placeholder viewer were used. `verification.json` pins both journey files by SHA-256. The release JavaScript bundle SHA-256 is `ad084f445288e2403c36b1e248bb889cb6441a116cd86c6de6b22c7d03855208`.
