@@ -19,6 +19,10 @@ CATALOG_SKIP_SHADER_PREFLIGHT=false scripts/run_fractal_render_audit.sh
 # Fail the run on crashes or image-health warnings
 STRICT_CATALOG_THUMBS=true scripts/run_fractal_render_audit.sh
 
+# Measure how much of the frame the figure covers: render on a transparent
+# background, then read nonTransparentRatio in the report
+CATALOG_THUMB_TRANSPARENT_BG=true CATALOG_THUMB_USE_MODULE_DEFAULTS=true scripts/run_fractal_render_audit.sh
+
 # Equivalent raw Flutter command
 flutter test integration_test/catalog/generate_gpu_thumbnails_test.dart \
   -d linux \

@@ -46,55 +46,80 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
+// Tribonacci number system: every count n is a sum of the numbers 1, 2, 4,
+// 7, 13, ... with no three neighbours used together. The point of n is the
+// same sum with the number at place k replaced by ALPHA^k, where ALPHA is
+// the complex root of x^3 = x^2 + x + 1 inside the unit circle. The closure
+// of these points is the Rauzy fractal. Counting up by one moves the point
+// by one of three fixed steps, chosen by how many ones end the digits of n.
+// That count is also the letter of the Tribonacci word at n: it names the
+// part of the tile that holds the point.
+const vec2 STEP_NONE = vec2(1.0, 0.0);                  // 1
+const vec2 STEP_ONE = vec2(-1.41964338, 0.60629073);    // ALPHA - 1
+const vec2 STEP_TWO = vec2(-0.77184451, -1.11514251);   // ALPHA^2 - ALPHA - 1
+const vec2 TILE_CENTER = vec2(0.296, 0.119);
+const float TILE_AREA = 3.4;
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
-  vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p *= 2.8;
+  vec2 uv = (fragCoord - 0.5 * uResolution.xy) / max(1.0, scale);
+  float zoom = max(uZoom, 0.000001);
+  // The tile is 2.6 units wide and 1.9 high. Screen y points down.
+  vec2 p = uv / zoom + uCenter;
+  vec2 q = vec2(p.x, -p.y) * 3.0 + TILE_CENTER;
 
-  int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int depth = int(clamp(float(target / 18 + 4), 4.0, 40.0));
+  int count = int(clamp(uIterations, 24.0, float(MAX_ITERS)));
+  // Each point owns an equal share of the tile. A disc a little wider than
+  // that share closes the gaps between neighbours.
+  float radius = 0.68 * sqrt(TILE_AREA / float(count));
 
-  // Rauzy-like membership via tribonacci substitution contraction maps.
-  vec2 q = p;
-  float trap = 1e9;
-  float code = 0.0;
-
-  for (int i = 0; i < 40; i++) {
-    if (i >= depth) break;
-
-    if (q.x >= q.y && q.x >= 0.0) {
-      q = vec2(0.62 * q.x - 0.28 * q.y - 0.18, 0.38 * q.x + 0.72 * q.y - 0.06);
-      code += 1.0;
-    } else if (q.y >= q.x && q.y >= 0.0) {
-      q = vec2(0.68 * q.x + 0.22 * q.y + 0.14, -0.34 * q.x + 0.58 * q.y - 0.09);
-      code += 2.0;
-    } else {
-      q = vec2(0.54 * q.x - 0.46 * q.y + 0.03, 0.41 * q.x + 0.49 * q.y + 0.21);
-      code += 3.0;
+  float best = 1e9;
+  float letter = 0.0;
+  vec2 fromCenter = abs(q - TILE_CENTER);
+  if (fromCenter.x < 1.45 && fromCenter.y < 1.1) {
+    vec2 point = vec2(0.0);
+    float digits = 0.0; // The digits of n, packed as a binary number.
+    for (int i = 0; i < MAX_ITERS; i++) {
+      if (i >= count) break;
+      float ones = 0.0;
+      if (mod(digits, 2.0) > 0.5) {
+        ones = mod(floor(digits * 0.5), 2.0) > 0.5 ? 2.0 : 1.0;
+      }
+      vec2 delta = q - point;
+      float d2 = dot(delta, delta);
+      if (d2 < best) {
+        best = d2;
+        letter = ones;
+      }
+      point += ones < 0.5 ? STEP_NONE : (ones < 1.5 ? STEP_ONE : STEP_TWO);
+      // Add one, then carry: three ones in a row become a one at the next
+      // place, because each number is the sum of the three before it.
+      digits += 1.0;
+      float place = ones < 0.5 ? 1.0 : (ones < 1.5 ? 2.0 : 4.0);
+      for (int k = 0; k < 4; k++) {
+        if (mod(floor(digits / (2.0 * place)), 4.0) > 2.5) {
+          digits += place;
+          place *= 8.0;
+        }
+      }
     }
-
-    trap = min(trap, length(q));
   }
 
-  float member = smoothstep(0.85, 0.05, trap);
-  if (member < 0.05) {
-    if (uTransparentBg > 0.5) {
-      fragColor = vec4(0.0);
-    } else {
-      float bgT = fract(0.18 * sin(17.0 * p.x + 11.0 * p.y) + 0.16 * length(p));
-      vec3 bg = getPaletteColor(bgT, int(uColorScheme)) * 0.24;
-      fragColor = vec4(linearToSRGB(bg), 1.0);
-    }
+  float dist = sqrt(best);
+  float edge = 3.0 / (max(1.0, scale) * zoom);
+  float fill = 1.0 - smoothstep(radius - edge, radius + edge, dist);
+  if (fill <= 0.0) {
+    fragColor = uTransparentBg > 0.5
+        ? vec4(0.0)
+        : vec4(linearToSRGB(vec3(0.012, 0.014, 0.022)), 1.0);
     return;
   }
-
-  float contour = 0.20 * sin(11.0 * p.x + 6.0 * p.y) +
-      0.14 * cos(17.0 * length(p));
-  float t = fract(0.07 * code / float(depth) + 0.8 * member + contour + uTime * 0.0001);
+  // One colour for each of the three parts; each disc is darker at its rim.
+  float t = fract(0.10 + 0.31 * letter + uTime * 0.0001);
   vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= 0.40 + 0.85 * member + 0.30 * abs(contour);
-
-  fragColor = vec4(linearToSRGB(color), 1.0);
+  color *= mix(1.0, 0.62, clamp(dist / radius, 0.0, 1.0));
+  fragColor = uTransparentBg > 0.5
+      ? vec4(linearToSRGB(color) * fill, fill)
+      : vec4(linearToSRGB(mix(vec3(0.012, 0.014, 0.022), color, fill)), 1.0);
 }

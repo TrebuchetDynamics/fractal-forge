@@ -46,69 +46,110 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
+const int MAX_ORDER = 7;
+
+// Cell of the curve at index d. Base-4 digits of d, lowest first: each digit
+// places the earlier, smaller curve in one quadrant, turned so the ends meet.
+vec2 hilbertCell(float d, int order) {
+  vec2 c = vec2(0.0);
+  float s = 1.0;
+  for (int i = 0; i < MAX_ORDER; i++) {
+    if (i >= order) break;
+    float q = mod(d, 4.0);
+    float rx = floor(q * 0.5);
+    float ry = (q == 1.0 || q == 2.0) ? 1.0 : 0.0;
+    if (ry == 0.0) {
+      if (rx == 1.0) c = vec2(s - 1.0) - c;
+      c = c.yx;
+    }
+    c += s * vec2(rx, ry);
+    d = floor(d * 0.25);
+    s *= 2.0;
+  }
+  return c;
+}
+
+// Inverse of hilbertCell: the index of a cell, highest digit first.
+float hilbertIndex(vec2 c, int order) {
+  float d = 0.0;
+  float s = exp2(float(order - 1));
+  for (int i = 0; i < MAX_ORDER; i++) {
+    if (i >= order) break;
+    float rx = step(s, c.x);
+    float ry = step(s, c.y);
+    float q = ry == 0.0 ? 3.0 * rx : 1.0 + rx;
+    d += s * s * q;
+    c -= s * vec2(rx, ry);
+    if (ry == 0.0) {
+      if (rx == 1.0) c = vec2(s - 1.0) - c;
+      c = c.yx;
+    }
+    s *= 0.5;
+  }
+  return d;
+}
+
+// Distance from p to the segment from the origin to b.
+float segmentDistance(vec2 p, vec2 b) {
+  float h = clamp(dot(p, b) / dot(b, b), 0.0, 1.0);
+  return length(p - b * h);
+}
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
-  vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
+  vec2 uv = (fragCoord - 0.5 * uResolution.xy) / max(1.0, scale);
+  float zoom = max(uZoom, 0.000001);
+  // The curve fills the unit square: at zoom 1 it spans the shorter screen
+  // side. Screen y points down; the curve starts at the lower left.
+  vec2 p = uv / zoom + uCenter;
+  p = vec2(p.x + 0.5, 0.5 - p.y);
 
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p = p * 1.8;
-
+  // One pixel in figure units. Keep each cell at least six pixels wide, so
+  // the line and the gaps between its turns stay separate.
+  float px = 1.0 / (max(1.0, scale) * zoom);
+  float fit = floor(log2(1.0 / (6.0 * px)));
   int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int depth = int(clamp(float(int(floor(log2(float(target + 1))))), 1.0, 12.0));
+  float requested = floor(log2(float(target + 1)));
+  int order = int(clamp(min(requested, fit), 1.0, float(MAX_ORDER)));
 
-  float gridF = exp2(float(depth));
-  vec2 g = (p + 0.5) * gridF;
+  float n = exp2(float(order));
+  vec2 g = p * n;
   vec2 cell = floor(g);
+  bool inside = p.x >= 0.0 && p.x < 1.0 && p.y >= 0.0 && p.y < 1.0;
 
-  float onCurve = 1.0;
-  float level = float(depth);
-
-  for (int i = 0; i < 12; i++) {
-    if (i >= depth) break;
-
-    vec2 local = fract(g) - 0.5;
-
-    int div = int(exp2(float(depth - i - 1)));
-    float bx = mod(floor(cell.x / max(float(div), 1.0)), 2.0);
-    float by = mod(floor(cell.y / max(float(div), 1.0)), 2.0);
-
-    float quad = bx + 2.0 * by;
-    float d = max(abs(local.x), abs(local.y));
-
-    if (quad < 1.0) {
-      d = abs(local.x + local.y);
-    } else if (quad < 2.0) {
-      d = abs(local.y - local.x);
-    } else if (quad < 3.0) {
-      d = abs(local.x + local.y);
-    } else {
-      d = abs(local.y - local.x);
+  // Inside a cell the curve is two half segments: from the cell centre
+  // towards the cell before it and towards the cell after it.
+  float dist = 1.0;
+  float index = 0.0;
+  if (inside) {
+    vec2 local = g - cell - 0.5;
+    index = hilbertIndex(cell, order);
+    dist = length(local);
+    if (index > 0.5) {
+      vec2 toPrev = hilbertCell(index - 1.0, order) - cell;
+      dist = min(dist, segmentDistance(local, 0.5 * toPrev));
     }
-
-    float thickness = 0.18 / exp2(float(i) * 0.5);
-    if (d > thickness) {
-      onCurve = 0.0;
-      level = float(i);
-      break;
+    if (index < n * n - 1.5) {
+      vec2 toNext = hilbertCell(index + 1.0, order) - cell;
+      dist = min(dist, segmentDistance(local, 0.5 * toNext));
     }
-
-    g *= 2.0;
   }
 
-  if (onCurve < 0.5) {
-    if (uTransparentBg > 0.5) {
-      fragColor = vec4(0.0);
-    } else {
-      float bgT = fract(0.18 * sin(17.0 * p.x + 11.0 * p.y) + 0.16 * length(p));
-      vec3 bg = getPaletteColor(bgT, int(uColorScheme)) * 0.24;
-      fragColor = vec4(linearToSRGB(bg), 1.0);
-    }
+  // Colour runs along the curve, from its first cell to its last.
+  float t = fract(0.85 * index / (n * n) + 0.08 + uTime * 0.0001);
+  float edge = px * n;
+
+  // Line half-width in cell units, with one pixel of soft edge.
+  float line = 1.0 - smoothstep(0.17 - edge, 0.17 + edge, dist);
+  if (line <= 0.0) {
+    fragColor = uTransparentBg > 0.5
+        ? vec4(0.0)
+        : vec4(linearToSRGB(vec3(0.012, 0.014, 0.022)), 1.0);
     return;
   }
-
-  float t = fract(level / max(float(depth), 1.0) + uTime * 0.0001);
   vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= 0.6 + 0.5 * (level / max(float(depth), 1.0));
-  fragColor = vec4(linearToSRGB(color), 1.0);
+  fragColor = uTransparentBg > 0.5
+      ? vec4(linearToSRGB(color) * line, line)
+      : vec4(linearToSRGB(mix(vec3(0.012, 0.014, 0.022), color, line)), 1.0);
 }

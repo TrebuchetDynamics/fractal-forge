@@ -63,6 +63,26 @@ const _addedAfterCapture = {
   'feedback_loop',
 };
 
+// New default zoom, then the captured id-derived pan x, pan y and zoom.
+const _ifsCurveFraming = {
+  'dragon_curve': (
+    0.9,
+    (-0.6705882352941177, 0.1843137254901961, 1.2288235294117649),
+  ),
+  'hilbert_curve': (
+    0.75,
+    (-0.6333333333333334, 0.17490196078431375, 1.2005882352941177),
+  ),
+  'peano_curve': (
+    0.75,
+    (-0.6000000000000001, -0.17176470588235296, 0.9464705882352942),
+  ),
+  'rauzy_fractal': (
+    0.9,
+    (-0.42352941176470593, -0.18274509803921568, 0.6711764705882353),
+  ),
+};
+
 void main() {
   test('registry modules preserve their pre-refactor catalog identity', () {
     final l10n = AppLocalizationsEn();
@@ -125,6 +145,19 @@ void main() {
           ..['panX'] = -0.7941176470588236
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
+      }
+      final ifsCurveView = _ifsCurveFraming[module.id];
+      if (ifsCurveView != null) {
+        // #778 centres these four default views. Classic keeps the captured
+        // view, so only these three fields leave the captured identity.
+        final (zoom, captured) = ifsCurveView;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, zoom),
+            reason: '${module.id} default framing');
+        view
+          ..['panX'] = captured.$1
+          ..['panY'] = captured.$2
+          ..['zoom'] = captured.$3;
       }
       // #762 retires only the lattice shader and bounds the row control.
       final lattice = module.id == 'coupled_logistic_map_lattice';

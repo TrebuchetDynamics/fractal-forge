@@ -1,0 +1,10 @@
+{
+  "lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart": {
+    "after": "c213f4e4cfe09f4eb3596d0765c125ae741ea3f0556f50c32e5e03245ad8bb93",
+    "before": "3e5d7dc009485dffe2e525714a3ba79ef11bf7344e33baf4446a1d279073b994"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "80c695c47e323012d9065febedda5b3e715bb8539210d3966ed695a76b9154ba",
+    "before": "701764cabf46db2a52b00a146b561cf2b1960ce7dd16ac6006db9fde6cb2aebf"
+  }
+}
