@@ -81,6 +81,9 @@ class CatalogRepository {
               : FractalMathematics.forModule(module,
                       category: _categoriesById[module.id])
                   .family),
+      aliases: module.id == 'baker_map'
+          ? const ["baker's map", 'baker map', 'stretch and stack', 'unit square']
+          : const [],
       family: family,
     );
   }

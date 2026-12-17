@@ -1,5 +1,6 @@
 import 'builders/fibonacci_complex_module.dart';
 import 'burning_ship_degrees.dart';
+import 'fractals/baker_map_module.dart';
 import 'fractals/perron_tree_module.dart';
 import 'fractals/recaman_arcs_module.dart';
 import 'fractals/sacks_spiral_module.dart';
@@ -136,6 +137,7 @@ class ModuleRegistry {
       buildUlamSpiralModule(),
       buildSacksSpiralModule(),
       buildZetaCriticalStripModule(),
+      buildBakerMapModule(),
     ];
 
     // Diagnostics (debug only, always last)

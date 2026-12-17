@@ -421,6 +421,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/features/renderer/policy/render_plan.dart',
   ]));
   applyTransition(lattice);
+  final bakerMap = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-764.json')
+      .readAsStringSync()) as Map;
+  expect(bakerMap.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/baker_map_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(bakerMap);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

@@ -1760,6 +1760,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'तारक वक्र फ्रैक्टल';
 
   @override
+  String get moduleBakerMap => 'बेकर मैप (इकाई वर्ग)';
+
+  @override
+  String get mathBakerLimits =>
+      'खींचकर परतें लगाएँ। लाल और हरा अंतिम निर्देशांक दिखाते हैं। वर्ग के बाहर के बिंदु हटा दिए जाते हैं।';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / भटकते प्रांत का प्रतिचित्र';
 
@@ -6693,7 +6700,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 फ्रैक्टल';
+  String get homeFractalCountBadge => '1107 फ्रैक्टल';
 
   @override
   String get catalogAllFractals => 'सभी फ्रैक्टल';
@@ -7103,7 +7110,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU की मदद से ऐप में उपलब्ध 1106 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
+      'GPU की मदद से ऐप में उपलब्ध 1107 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
 
   @override
   String get settingsSourceCode => 'स्रोत कोड';

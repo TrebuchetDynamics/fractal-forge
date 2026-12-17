@@ -155,7 +155,6 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
       skippedNonFractal++;
       continue;
     }
-    final exactAnt = module.id == 'langton_ant' && module.shaderAsset.isEmpty;
     final renderer = rendererPathFor(module);
     final canvas = module.shaderAsset.isEmpty;
     if (!File(renderer).existsSync()) {
@@ -182,8 +181,11 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
       'stable_id': module.id,
       'display_name': module.id.replaceAll('_', ' '),
       'family': targetFamily,
-      'mathematical_identity_type':
-          exactAnt ? 'rule' : identityTypeFor(category),
+      'mathematical_identity_type': switch (module.id) {
+        'langton_ant' when canvas => 'rule',
+        'baker_map' => 'map',
+        _ => identityTypeFor(category),
+      },
       'formula_or_rule':
           'Live app FractalModule identity: ${module.id}; source category: $category; ${canvas ? 'Canvas renderer' : 'shader asset'}: $renderer. Counts the module formula/rule identity only, not presets, palettes, or camera views.',
       'renderer_path': renderer,

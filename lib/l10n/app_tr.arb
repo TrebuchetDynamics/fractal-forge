@@ -662,6 +662,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy fraktalı",
   "catalogTitleAstralSigilLoom": "Yıldız mührü tezgâhı",
   "catalogTitleAstroidFractal": "Astroit fraktalı",
+  "moduleBakerMap": "Fırıncı dönüşümü (birim kare)",
+  "mathBakerLimits": "Germe ve üst üste koyma. Kırmızı ve yeşil son koordinatları gösterir. Karenin dışındaki noktalar gösterilmez.",
   "catalogTitleBakerWanderingDomainMap": "Fırıncı / Gezinen bölge dönüşümü",
   "catalogTitleBarnsleyFern": "Barnsley eğrelti otu",
   "catalogTitleBasilicaJulia": "Bazilika Julia",
@@ -2924,7 +2926,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 fraktal",
+  "homeFractalCountBadge": "1107 fraktal",
   "catalogAllFractals": "Tüm fraktallar",
   "catalogCategoriesScrollForward": "Diğer kategoriler",
   "catalogCategoriesScrollBack": "Önceki kategoriler",
@@ -3140,7 +3142,7 @@
   "exportResolutionCustom": "Özel",
   "settingsColorTheme": "Renk teması",
   "settingsColorThemeSubtitle": "Kontrast ve yüzey stilini seçin.",
-  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1106 fraktalı GPU hızlandırmasıyla keşfedin.",
+  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1107 fraktalı GPU hızlandırmasıyla keşfedin.",
   "settingsSourceCode": "Kaynak kodu",
   "settingsSourceCodeSubtitle": "Fractal Forge projesini GitHub’da görüntüle ↗",
   "settingsSourceCodeOpenFailed": "Kaynak kodu açılamadı.",

@@ -1760,6 +1760,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал астроїди';
 
   @override
+  String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
+
+  @override
+  String get mathBakerLimits =>
+      'Розтягування й укладання шарами. Червоний і зелений показують кінцеві координати. Точки поза квадратом не відображаються.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Відображення пекаря / блукаючої області';
 
@@ -6797,7 +6804,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 фракталів';
+  String get homeFractalCountBadge => '1107 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7218,7 +7225,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1106 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1107 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';

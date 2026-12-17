@@ -1761,6 +1761,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroit fraktalı';
 
   @override
+  String get moduleBakerMap => 'Fırıncı dönüşümü (birim kare)';
+
+  @override
+  String get mathBakerLimits =>
+      'Germe ve üst üste koyma. Kırmızı ve yeşil son koordinatları gösterir. Karenin dışındaki noktalar gösterilmez.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Fırıncı / Gezinen bölge dönüşümü';
 
@@ -6719,7 +6726,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fraktal';
+  String get homeFractalCountBadge => '1107 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7132,7 +7139,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1106 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1107 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';

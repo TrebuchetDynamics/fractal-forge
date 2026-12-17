@@ -1755,6 +1755,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogTitleAstroidFractal => '별모양선 프랙탈';
 
   @override
+  String get moduleBakerMap => '제빵사 사상(단위 정사각형)';
+
+  @override
+  String get mathBakerLimits =>
+      '늘여서 쌓습니다. 빨간색과 초록색은 최종 좌표를 나타냅니다. 정사각형 밖의 점은 표시하지 않습니다.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'Baker 사상 / 방랑 영역 사상';
 
   @override
@@ -6520,7 +6527,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,106개';
+  String get homeFractalCountBadge => '프랙탈 1,107개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6909,7 +6916,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,106개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';

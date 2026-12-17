@@ -1757,6 +1757,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroid';
 
   @override
+  String get moduleBakerMap => 'Pemetaan pembuat roti (persegi satuan)';
+
+  @override
+  String get mathBakerLimits =>
+      'Regangkan dan tumpuk. Merah dan hijau menunjukkan koordinat akhir. Titik di luar persegi tidak ditampilkan.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Pemetaan Baker / domain mengembara';
 
@@ -6707,7 +6714,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fraktal';
+  String get homeFractalCountBadge => '1107 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7115,7 +7122,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1106 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1107 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';

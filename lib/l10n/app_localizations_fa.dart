@@ -1761,6 +1761,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
 
   @override
+  String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
+
+  @override
+  String get mathBakerLimits =>
+      'کشش و روی هم چیدن. قرمز و سبز مختصات نهایی را نشان می‌دهند. نقاط بیرون مربع حذف می‌شوند.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'نگاشت نانوا / دامنهٔ سرگردان';
 
@@ -6687,7 +6694,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۶ فراکتال';
+  String get homeFractalCountBadge => '۱۱۰۷ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7100,7 +7107,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۶ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۰۷ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';

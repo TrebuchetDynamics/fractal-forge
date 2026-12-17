@@ -1759,6 +1759,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'แฟร็กทัลรูปดาวสี่แฉก';
 
   @override
+  String get moduleBakerMap => 'แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)';
+
+  @override
+  String get mathBakerLimits =>
+      'ยืดแล้ววางซ้อนกัน สีแดงและสีเขียวแสดงพิกัดสุดท้าย ไม่แสดงจุดนอกสี่เหลี่ยมจัตุรัส';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'การส่ง Baker / โดเมนพเนจร';
 
   @override
@@ -6665,7 +6672,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1106 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1107 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7068,7 +7075,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1106 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1107 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';

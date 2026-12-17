@@ -1,3 +1,4 @@
+// Third-party: baker-map, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart';
@@ -235,6 +236,11 @@ class FractalMathematics {
       qualification = 'Finite walk on a bounded grid';
       relationship = 'Turn-rule variants of one ant';
     }
+    if (module.id == 'baker_map') {
+      algebra = 'Real';
+      method = 'Discrete';
+      qualification = 'Stretch and stack on the half-open unit square';
+    }
     if (module.id == 'ulam_spiral') {
       family = 'Number Theory';
       algebra = 'Integers';
@@ -351,6 +357,10 @@ class FractalMathematics {
       return raw;
     }
 
+    if (_module.id == 'baker_map') {
+      return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
+          'N = ${bounded('steps').round()}');
+    }
     final file = _reviewedFile(_module.shaderAsset);
     final trajectory = OrbitTrajectorySettings.defaultsForOrNull(_module.id);
     if (trajectory != null) {

@@ -287,6 +287,7 @@ void main() {
       uniformSpanningTreeTask,
       doubleDimerTask,
       latticeTask,
+      bakerMapTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

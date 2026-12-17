@@ -1761,6 +1761,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'অ্যাস্ট্রয়েড ফ্র্যাক্টাল';
 
   @override
+  String get moduleBakerMap => 'বেকারের ম্যাপ (একক বর্গ)';
+
+  @override
+  String get mathBakerLimits =>
+      'প্রসারিত করে স্তরে স্তরে সাজানো হয়। লাল ও সবুজ চূড়ান্ত স্থানাঙ্ক দেখায়। বর্গের বাইরের বিন্দু বাদ দেওয়া হয়।';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / বিচরণশীল ডোমেন ম্যাপ';
 
@@ -6712,7 +6719,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৬টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১০৭টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7122,7 +7129,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৬টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
