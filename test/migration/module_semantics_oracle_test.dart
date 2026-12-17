@@ -483,12 +483,126 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(cubicJulia);
+  final trajectories = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-771.json')
+      .readAsStringSync()) as Map;
+  expect(trajectories.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/attractor_trajectory_settings.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/trajectory_3d_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(trajectories);
+  final lyapunov = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-770.json')
+      .readAsStringSync()) as Map;
+  expect(lyapunov.keys, unorderedEquals([
+    ...languages.keys,
+    'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+  ]));
+  applyTransition(lyapunov);
+  final dla3d = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-768.json')
+      .readAsStringSync()) as Map;
+  expect(dla3d.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/dla_3d_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(dla3d);
+  final mengerSection = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-769.json')
+      .readAsStringSync()) as Map;
+  expect(mengerSection.keys, unorderedEquals([
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(mengerSection);
+  final ifsCurveFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-778.json')
+      .readAsStringSync()) as Map;
+  expect(ifsCurveFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(ifsCurveFraming);
+  final ifsSetFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-777.json')
+      .readAsStringSync()) as Map;
+  expect(ifsSetFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(ifsSetFraming);
+  final defaultViewFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-779.json')
+      .readAsStringSync()) as Map;
+  expect(defaultViewFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+    self,
+  ]));
+  applyTransition(defaultViewFraming);
+  final lifeLikeExplore = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-781.json')
+      .readAsStringSync()) as Map;
+  expect(lifeLikeExplore.keys, unorderedEquals([
+    'lib/features/catalog/data/catalog_repository.dart',
+    self,
+  ]));
+  applyTransition(lifeLikeExplore);
+  final celticSeventh = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-785.json')
+      .readAsStringSync()) as Map;
+  expect(celticSeventh.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSeventh);
+  final celticFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-784.json')
+      .readAsStringSync()) as Map;
+  expect(celticFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticFifth);
+  final heartJuliaFrame = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-786.json')
+      .readAsStringSync()) as Map;
+  expect(heartJuliaFrame.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(heartJuliaFrame);
+  final celticSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-790.json')
+      .readAsStringSync()) as Map;
+  expect(celticSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSixJulia);
   final tricornSixJulia = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-792.json')
       .readAsStringSync()) as Map;
   expect(tricornSixJulia.keys, unorderedEquals([
     'lib/core/controllers/fractal_controller.dart',
-    'test/migration/module_semantics_oracle_test.dart',
+    self,
   ]));
   applyTransition(tricornSixJulia);
   expect(fresh['source_bindings'], expectedBindings,

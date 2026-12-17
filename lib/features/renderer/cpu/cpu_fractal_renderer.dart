@@ -11,7 +11,7 @@ import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/param_reader.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import '../validation/render_validation.dart';
-import 'formulas/cpu_formulas.dart' show isLazySusan;
+import 'formulas/cpu_formulas.dart' show requiresGpuForParams;
 import 'formulas/cpu_iterators.dart';
 import 'math/cpu_viewport_mapping.dart';
 import 'pipeline/cpu_iteration_budget.dart';
@@ -136,7 +136,7 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
   }
 
   bool get _requiresGpu =>
-      isLazySusan(widget.module.id, widget.state.params['variation']);
+      requiresGpuForParams(widget.module.id, widget.state.params);
 
   void _scheduleRender() {
     _debounce?.cancel();
@@ -620,7 +620,9 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
   @override
   Widget build(BuildContext context) {
     if (_requiresGpu) {
-      return Center(child: Text(messagesOf(context).lazySusanGpuOnly));
+      final messages = messagesOf(context);
+      return Center(child: Text(widget.module.id == 'lyapunov'
+          ? messages.lyapunovGpuOnly : messages.lazySusanGpuOnly));
     }
     if (_error != null) {
       return Center(

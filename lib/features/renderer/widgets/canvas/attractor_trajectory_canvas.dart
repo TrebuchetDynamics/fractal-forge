@@ -1,5 +1,10 @@
 import 'dart:collection';
 import 'dart:math' as math;
+import 'dart:typed_data';
+import 'dart:ui' as ui;
+
+import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
+import 'package:vector_math/vector_math_64.dart' show Matrix3;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
@@ -12,6 +17,8 @@ final AttractorTrajectoryCache _trajectoryCache = AttractorTrajectoryCache();
 /// Stateful finite-orbit surface; integration runs in cancellable chunks and is
 /// cached independently of pan, zoom, palette and output size.
 class AttractorTrajectoryCanvas extends StatefulWidget {
+  /// Thumbnail captures must wait for geometry, not record the loading spinner.
+  final GlobalKey? captureKey;
   final OrbitTrajectorySettings settings;
   final FractalViewState view;
   final int colorScheme;
@@ -28,6 +35,7 @@ class AttractorTrajectoryCanvas extends StatefulWidget {
 
   const AttractorTrajectoryCanvas({
     super.key,
+    this.captureKey,
     required this.settings,
     required this.view,
     required this.colorScheme,
@@ -90,14 +98,16 @@ class _AttractorTrajectoryCanvasState extends State<AttractorTrajectoryCanvas> {
     _trajectoryCache
         .getOrGenerate(settings, cancellation: cancellation)
         .then((trajectory) {
-      stopwatch.stop();
-      if (!mounted || generation != _generation || trajectory == null) return;
-      widget.onGenerationComplete?.call(stopwatch.elapsed, false);
-      setState(() => _trajectory = trajectory);
-    }).catchError((Object error) {
-      if (!mounted || generation != _generation) return;
-      setState(() => _error = error);
-    });
+          stopwatch.stop();
+          if (!mounted || generation != _generation || trajectory == null)
+            return;
+          widget.onGenerationComplete?.call(stopwatch.elapsed, false);
+          setState(() => _trajectory = trajectory);
+        })
+        .catchError((Object error) {
+          if (!mounted || generation != _generation) return;
+          setState(() => _error = error);
+        });
   }
 
   @override
@@ -129,7 +139,7 @@ class _AttractorTrajectoryCanvasState extends State<AttractorTrajectoryCanvas> {
         ),
       );
     }
-    return CustomPaint(
+    final painted = CustomPaint(
       key: const Key('attractorTrajectoryRendered'),
       painter: AttractorTrajectoryPainter(
         trajectory: trajectory,
@@ -147,6 +157,9 @@ class _AttractorTrajectoryCanvasState extends State<AttractorTrajectoryCanvas> {
       ),
       child: const SizedBox.expand(),
     );
+    return widget.captureKey == null
+        ? painted
+        : RepaintBoundary(key: widget.captureKey, child: painted);
   }
 }
 
@@ -179,6 +192,55 @@ class AttractorTrajectoryPainter extends CustomPainter {
     required this.kaleidoscopeMirrorMode,
   });
 
+  /// Freeze the effective camera and effects; share the live sample cache.
+  factory AttractorTrajectoryPainter.frozen(FractalRenderSnapshot snapshot) {
+    final state = snapshot.state;
+    final settings = state.view.trajectory!;
+    var orbit = _trajectoryCache[settings];
+    if (orbit == null) {
+      orbit = AttractorTrajectoryModel.generate(settings);
+      _trajectoryCache.store(orbit);
+    }
+    return AttractorTrajectoryPainter(
+      trajectory: orbit,
+      view: state.view,
+      colorScheme: (state.params['colorScheme'] as num?)?.round() ?? 0,
+      transparentBackground: state.transparentBackground,
+      glowEnabled: snapshot.glowEnabled,
+      glowSigma: snapshot.glowSigma,
+      glowIntensity: snapshot.glowIntensity,
+      kaleidoscopeEnabled: snapshot.kaleidoscopeEnabled,
+      kaleidoscopeSectors: snapshot.kaleidoscopeSectors,
+      kaleidoscopeMirror: snapshot.kaleidoscopeMirror,
+      kaleidoscopeRotation: snapshot.kaleidoscopeRotation,
+      kaleidoscopeMirrorMode: snapshot.kaleidoscopeMirrorMode,
+    );
+  }
+
+  /// Draw the frozen frame at output resolution. The caller owns the image.
+  Future<ui.Image> image(int width, int height) async {
+    final recorder = ui.PictureRecorder();
+    paint(Canvas(recorder), Size(width.toDouble(), height.toDouble()));
+    final picture = recorder.endRecording();
+    try {
+      return await picture.toImage(width, height);
+    } finally {
+      picture.dispose();
+    }
+  }
+
+  /// Encode without sampling the live controller or its viewport.
+  Future<Uint8List> png(int width, int height) async {
+    final rendered = await image(width, height);
+    try {
+      return Uint8List.sublistView(
+        (await rendered.toByteData(format: ui.ImageByteFormat.png))!,
+      );
+    } finally {
+      rendered.dispose();
+    }
+  }
+
   @override
   void paint(Canvas canvas, Size size) {
     if (size.isEmpty) return;
@@ -197,8 +259,9 @@ class AttractorTrajectoryPainter extends CustomPainter {
           canvas.drawPath(
             path,
             Paint()
-              ..color =
-                  color.withValues(alpha: glowIntensity.clamp(0.0, 1.0) * 0.22)
+              ..color = color.withValues(
+                alpha: glowIntensity.clamp(0.0, 1.0) * 0.22,
+              )
               ..style = PaintingStyle.stroke
               ..strokeWidth = 2 + glowSigma.clamp(0.1, 5.0) * 1.5
               ..maskFilter = MaskFilter.blur(
@@ -287,10 +350,11 @@ class AttractorTrajectoryPainter extends CustomPainter {
         d = const [0, 0.33, 0.67];
     }
     final components = List<int>.generate(3, (channel) {
-      final linear = (a[channel] +
-              b[channel] *
-                  math.cos(2 * math.pi * (c[channel] * t + d[channel])))
-          .clamp(0.0, 1.0);
+      final linear =
+          (a[channel] +
+                  b[channel] *
+                      math.cos(2 * math.pi * (c[channel] * t + d[channel])))
+              .clamp(0.0, 1.0);
       final double srgb = linear <= 0.0031308
           ? linear * 12.92
           : 1.055 * math.pow(linear, 1 / 2.4) - 0.055;
@@ -302,6 +366,8 @@ class AttractorTrajectoryPainter extends CustomPainter {
   @override
   bool shouldRepaint(covariant AttractorTrajectoryPainter oldDelegate) {
     return oldDelegate.trajectory.settings != trajectory.settings ||
+        (trajectory.settings.projection == OrbitProjection.camera &&
+            oldDelegate.view.rotation != view.rotation) ||
         oldDelegate.view.zoom != view.zoom ||
         oldDelegate.view.pan.x != view.pan.x ||
         oldDelegate.view.pan.y != view.pan.y ||
@@ -331,8 +397,12 @@ class _TrajectoryPathCache {
     Size size,
   ) {
     final pan = view.pan;
-    final key = '${trajectory.settings.cacheKey}:${size.width}:${size.height}:'
-        '${pan.x}:${pan.y}:${view.zoom}';
+    final camera = trajectory.settings.projection == OrbitProjection.camera;
+    final rotation = view.rotation;
+    final angles = camera ? '${rotation.x}:${rotation.y}:${rotation.z}' : '';
+    final key =
+        '${trajectory.settings.cacheKey}:${size.width}:${size.height}:'
+        '${pan.x}:${pan.y}:${view.zoom}:$angles';
     final cached = _paths.remove(key);
     if (cached != null) {
       _paths[key] = cached;
@@ -344,12 +414,12 @@ class _TrajectoryPathCache {
     final rangeY = math.max(1e-12, bounds.maxY - bounds.minY);
     final scale =
         math.min(size.width * 0.84 / rangeX, size.height * 0.84 / rangeY) *
-            view.zoom;
+        view.zoom;
     final centerX = (bounds.minX + bounds.maxX) / 2;
     final centerY = (bounds.minY + bounds.maxY) / 2;
     // Match the gesture mapping: pan is normalized by the zoomed short side.
     final panScale = size.shortestSide * view.zoom;
-    Offset screenPoint(OrbitPoint point) {
+    Offset planarPoint(OrbitPoint point) {
       final projected = AttractorTrajectoryModel.project(
         point,
         trajectory.settings.projection,
@@ -360,17 +430,24 @@ class _TrajectoryPathCache {
       );
     }
 
+    final screenPoint = camera
+        ? _cameraProjection(trajectory, view, size)
+        : planarPoint;
     const paletteBands = 64;
     final paths = List<Path>.generate(paletteBands, (_) => Path());
     final points = trajectory.points;
     final segmentCount = points.length - 1;
+    var start = screenPoint(points.first);
     for (var i = 0; i < segmentCount; i++) {
-      final band =
-          (i * paletteBands ~/ segmentCount).clamp(0, paletteBands - 1);
-      final path = paths[band]
-        ..moveTo(screenPoint(points[i]).dx, screenPoint(points[i]).dy);
+      final band = (i * paletteBands ~/ segmentCount).clamp(
+        0,
+        paletteBands - 1,
+      );
       final end = screenPoint(points[i + 1]);
-      path.lineTo(end.dx, end.dy);
+      paths[band]
+        ..moveTo(start.dx, start.dy)
+        ..lineTo(end.dx, end.dy);
+      start = end;
     }
     final result = List<Path>.unmodifiable(paths);
     _paths[key] = result;
@@ -379,4 +456,31 @@ class _TrajectoryPathCache {
     }
     return result;
   }
+}
+
+// The shared 3D gesture handler moves a target on the world XY plane.
+// Project onto the same camera-right and camera-up axes (six units high).
+Offset Function(OrbitPoint) _cameraProjection(
+  AttractorTrajectory trajectory,
+  FractalViewState view,
+  Size size,
+) {
+  final (center, radius) = trajectory.cameraFrame;
+  final angles = view.rotation;
+  final camera = Matrix3.rotationX(-angles.x)
+    ..multiply(Matrix3.rotationY(-angles.y))
+    ..multiply(Matrix3.rotationZ(-angles.z));
+  final right = camera.getColumn(0), up = camera.getColumn(1);
+  final pan = view.pan;
+  final target = size.height * view.zoom / 6;
+  final scale = size.shortestSide * .42 * view.zoom / radius;
+  return (point) {
+    final x = (point.x - center.x) * scale - pan.x * target;
+    final y = (point.y - center.y) * scale - pan.y * target;
+    final z = (point.z - center.z) * scale;
+    return Offset(
+      size.width / 2 + right.x * x + right.y * y + right.z * z,
+      size.height / 2 - up.x * x - up.y * y - up.z * z,
+    );
+  };
 }

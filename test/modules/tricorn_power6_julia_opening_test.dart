@@ -130,7 +130,13 @@ void main() {
       );
       await tester.runAsync(() => _checkFrame(controller, size));
       expect(controller.view.zoom, lessThan(saved.zoom));
-      controller.updateView(saved);
+      final restored = await controller.loadState(
+        module: controller.registry.byId(link.type),
+        params: link.toParams(),
+        view: saved,
+        animateModule: false,
+      );
+      expect(restored, isTrue);
       expect(controller.view.zoom, saved.zoom);
       expect(controller.view.pan, saved.pan);
     });

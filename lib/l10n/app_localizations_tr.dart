@@ -70,6 +70,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogOptionLazySusan => 'Döner tabla';
 
   @override
+  String get catalogParamRateSequence => 'Oran dizisi';
+
+  @override
+  String get catalogParamRateC => 'C oranı';
+
+  @override
+  String get lyapunovGpuOnly =>
+      'Bu Lyapunov dizisi CPU’da kullanılamaz. GPU’ya geçin.';
+
+  @override
   String get lazySusanGpuOnly =>
       'Döner tabla için GPU gerekir. GPU’ya geçin veya başka bir varyasyon seçin.';
 
@@ -1768,11 +1778,37 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroit fraktalı';
 
   @override
+  String get moduleDla3d => '3B Difüzyon Sınırlı Kümelenme';
+
+  @override
+  String get dlaSites => 'Noktalar';
+
+  @override
+  String get dlaBudget => 'Adım sınırı';
+
+  @override
+  String get dlaTruncated => 'Adım sınırına ulaşıldı';
+
+  @override
+  String get mathDla3d =>
+      'Rastgele hareket eden parçacıklar sonlu bir kafeste komşu yüzlere yapışır.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Kübik Kuaterniyon Julia';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Çözünürlük sınırlıdır. Bir ışın adımından ince ayrıntılar kaybolabilir.';
+
+  @override
+  String get moduleMengerSection => '4B Menger süngeri kesiti';
+
+  @override
+  String get paramMengerSlice => 'Kesit k';
+
+  @override
+  String get mathMengerSection =>
+      'Her düzeyde üç tabanındaki en fazla bir rakam 1 olabilir. Köşeler her zaman kalır. Görünüm boşsa sıfırlayın.';
 
   @override
   String get moduleBakerMap => 'Fırıncı dönüşümü (birim kare)';
@@ -6743,7 +6779,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fraktal';
+  String get homeFractalCountBadge => '1113 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7156,7 +7192,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1109 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1113 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';
@@ -8259,6 +8295,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get vorCapped => 'İşlem sınırına ulaşıldığı için arama durdu';
+
+  @override
+  String get mathProjectionCamera => 'Döndürülebilir 3B yörünge';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz çekicisi (3B)';
+
+  @override
+  String get moduleRossler3D => 'Rössler çekicisi (3B)';
 
   @override
   String get moduleHenonRecurrence => 'Hénon yinelemesi';
