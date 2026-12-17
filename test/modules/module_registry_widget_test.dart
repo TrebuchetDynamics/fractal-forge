@@ -324,7 +324,7 @@ void main() {
 
     testWidgets('each module has valid shader asset', (tester) async {
       for (final module in registry.modules) {
-        if (const {'coupled_logistic_map_lattice', 'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence'}
+        if (const {'coupled_logistic_map_lattice', 'langton_ant', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence', 'lorenz_3d', 'rossler_3d'}
             .contains(module.id)) {
           expect(module.shaderAsset, isEmpty);
           continue;

@@ -28,6 +28,17 @@ all measured steps. Saved and frozen shader views include both parameters.
 The legacy synthetic CPU preview is not a precision tier. Longer words require
 the GPU renderer for viewing and export; switch to GPU or choose AB.
 
+Lorenz and Rössler (`lorenz_3d`, `rossler_3d`) are finite Canvas trajectories,
+not ray-marched volumes. From (1, 1, 1), take 8,192 RK4 steps of 0.01 and keep
+each post-step XYZ point, with no burn-in. Lorenz uses (10, 28, 8/3); Rössler
+uses (0.2, 0.2, 5.7). Orthographically project the centered samples onto the
+rotated camera axes with a fixed bounding radius. Drag and the three rotation
+sliders edit the same saved angles. Reset restores the opening pose. Rotation
+invalidates projected paths, not integration. Live thumbnails wait for geometry;
+frozen PNGs redraw the selected camera at output resolution. This adds no
+precision tier or Rust session support. The original planar IDs, serialized
+projections and 5,000/20,000 trajectory defaults are unchanged.
+
 Cubic Quaternion Julia (`quaternion_julia_cubic_3d`) uses the quadratic
 camera and real-first coordinates (x, y, z, sliceW). It iterates q³ + c
 with a fixed four-component constant. The shared 3D slots carry degree 3,

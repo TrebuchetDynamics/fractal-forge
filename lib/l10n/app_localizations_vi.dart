@@ -6728,7 +6728,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 mẫu fractal';
+  String get homeFractalCountBadge => '1111 mẫu fractal';
 
   @override
   String get catalogAllFractals => 'Tất cả fractal';
@@ -7134,7 +7134,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Khám phá 1109 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
+      'Khám phá 1111 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
 
   @override
   String get settingsSourceCode => 'Mã nguồn';
@@ -8235,6 +8235,15 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get vorCapped => 'Đã dừng tìm kiếm vì đạt giới hạn tính toán';
+
+  @override
+  String get mathProjectionCamera => 'Quỹ đạo 3D có thể xoay';
+
+  @override
+  String get moduleLorenz3D => 'Tập hút Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Tập hút Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Hồi quy Hénon';

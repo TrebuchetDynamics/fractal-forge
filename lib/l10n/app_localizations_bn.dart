@@ -6746,7 +6746,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৯টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১১১টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7156,7 +7156,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৯টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১১১টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
@@ -8249,6 +8249,15 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get vorCapped => 'কাজের সীমায় পৌঁছে খোঁজা থেমেছে';
+
+  @override
+  String get mathProjectionCamera => 'ঘোরানো যায় এমন ত্রিমাত্রিক কক্ষপথ';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz আকর্ষক (ত্রিমাত্রিক)';
+
+  @override
+  String get moduleRossler3D => 'Rössler আকর্ষক (ত্রিমাত্রিক)';
 
   @override
   String get moduleHenonRecurrence => 'হেনন পুনরাবৃত্তি';

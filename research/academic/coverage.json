@@ -1,6 +1,6 @@
 {
   "counts": {
-    "app": 1127,
+    "app": 1129,
     "planned": 1,
     "reference": 200,
     "registry": 1623
@@ -6062,6 +6062,14 @@
     },
     {
       "alias_review": "unresolved",
+      "identity": "core.lorenz_3d",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
       "identity": "core.lozi",
       "name": "",
       "namespace": "app",
@@ -7575,6 +7583,14 @@
     {
       "alias_review": "unresolved",
       "identity": "core.rossler_2d",
+      "name": "",
+      "namespace": "app",
+      "paper_ids": [],
+      "status": "gap"
+    },
+    {
+      "alias_review": "unresolved",
+      "identity": "core.rossler_3d",
       "name": "",
       "namespace": "app",
       "paper_ids": [],

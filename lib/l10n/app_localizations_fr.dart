@@ -6849,7 +6849,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 109 fractales';
+  String get homeFractalCountBadge => '1 111 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7266,7 +7266,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 109 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 111 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -8376,6 +8376,15 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vorCapped => 'Recherche arrêtée à la limite de calcul';
+
+  @override
+  String get mathProjectionCamera => 'Orbite 3D orientable';
+
+  @override
+  String get moduleLorenz3D => 'Attracteur de Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Attracteur de Rössler (3D)';
 
   @override
   String get moduleHenonRecurrence => 'Récurrence de Hénon';

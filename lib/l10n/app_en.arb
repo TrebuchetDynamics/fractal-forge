@@ -2529,7 +2529,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1109 fractals",
+  "homeFractalCountBadge": "1111 fractals",
 
   "catalogAllFractals": "All Fractals",
   "catalogCategoriesScrollForward": "More categories",
@@ -2697,7 +2697,7 @@
   "exportResolutionCustom": "Custom",
   "settingsColorTheme": "Color Theme",
   "settingsColorThemeSubtitle": "Choose a contrast and surface style.",
-  "settingsAboutBlurb": "GPU-accelerated exploration of 1109 production fractals, with deep zoom and real-time rendering.",
+  "settingsAboutBlurb": "GPU-accelerated exploration of 1111 production fractals, with deep zoom and real-time rendering.",
   "settingsSourceCode": "Source code",
   "settingsSourceCodeSubtitle": "View Fractal Forge on GitHub ↗",
   "settingsSourceCodeOpenFailed": "Unable to open source code.",
@@ -3401,6 +3401,12 @@
   "vorFound": "Crossing found",
   "vorAbsent": "No crossing in this finite window",
   "vorCapped": "Search stopped at the work cap",
+  "mathProjectionCamera": "Rotatable 3D orbit",
+  "@mathProjectionCamera": {"description": "Short math summary and formula label for the 3D trajectory camera projection."},
+  "moduleLorenz3D": "Lorenz Attractor (3D)",
+  "@moduleLorenz3D": {"description": "Explore title for the rotatable Lorenz trajectory, distinct from the planar entry."},
+  "moduleRossler3D": "Rössler Attractor (3D)",
+  "@moduleRossler3D": {"description": "Explore title for the rotatable Rossler trajectory, distinct from the planar entry."},
   "moduleHenonRecurrence": "Hénon recurrence",
   "@moduleHenonRecurrence": {"description": "Explore title for the Hénon recurrence plot, distinct from the map."},
   "henonRecurrenceRate": "Recurrence",

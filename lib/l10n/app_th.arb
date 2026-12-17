@@ -2908,7 +2908,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "แฟร็กทัล 1109 แบบ",
+  "homeFractalCountBadge": "แฟร็กทัล 1111 แบบ",
   "catalogAllFractals": "แฟร็กทัลทั้งหมด",
   "catalogCategoriesScrollForward": "หมวดหมู่เพิ่มเติม",
   "catalogCategoriesScrollBack": "หมวดหมู่ก่อนหน้า",
@@ -3124,7 +3124,7 @@
   "exportResolutionCustom": "กำหนดเอง",
   "settingsColorTheme": "ธีมสี",
   "settingsColorThemeSubtitle": "เลือกระดับการตัดกันของสีและรูปแบบพื้นผิว",
-  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1109 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
+  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1111 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
   "settingsSourceCode": "ซอร์สโค้ด",
   "settingsSourceCodeSubtitle": "ดู Fractal Forge บน GitHub ↗",
   "settingsSourceCodeOpenFailed": "เปิดซอร์สโค้ดไม่ได้",
@@ -3861,6 +3861,9 @@
   "vorFound": "พบทางข้าม",
   "vorAbsent": "ไม่มีทางข้ามในกรอบจำกัดนี้",
   "vorCapped": "หยุดค้นหาเพราะถึงขีดจำกัดงานแล้ว",
+  "mathProjectionCamera": "วงโคจร 3 มิติที่หมุนได้",
+  "moduleLorenz3D": "ตัวดึงดูด Lorenz (3 มิติ)",
+  "moduleRossler3D": "ตัวดึงดูด Rössler (3 มิติ)",
   "moduleHenonRecurrence": "การกลับซ้ำของเอนง",
   "henonRecurrenceRate": "อัตราการกลับซ้ำ",
   "mathHenonRecurrence": "เปรียบเทียบ 256 จุดหลังจากเดิน 100 ก้าวจากจุดกำเนิด ช่องสว่างแสดงตำแหน่งสองครั้งที่มีระยะห่างไม่เกินเกณฑ์",

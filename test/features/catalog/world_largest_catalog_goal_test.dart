@@ -54,6 +54,8 @@ void main() {
             'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
         'double_dimer':
             'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
+        'lorenz_3d': 'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart',
+        'rossler_3d': 'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart',
         'henon_recurrence':
             'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart',
         'feedback_loop':

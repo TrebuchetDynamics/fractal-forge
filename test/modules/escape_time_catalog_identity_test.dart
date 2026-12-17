@@ -63,6 +63,8 @@ const _addedAfterCapture = {
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
+  'lorenz_3d', // Rotatable finite orbits on Canvas.
+  'rossler_3d',
   'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'baker_map',
   'quaternion_julia_cubic_3d',

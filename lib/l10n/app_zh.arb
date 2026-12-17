@@ -2908,7 +2908,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1109 個碎形",
+  "homeFractalCountBadge": "1111 個碎形",
   "catalogAllFractals": "所有碎形",
   "catalogCategoriesScrollForward": "更多類別",
   "catalogCategoriesScrollBack": "之前的類別",
@@ -3124,7 +3124,7 @@
   "exportResolutionCustom": "自訂",
   "settingsColorTheme": "色彩主題",
   "settingsColorThemeSubtitle": "選擇對比度與介面風格。",
-  "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1109 個碎形。",
+  "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1111 個碎形。",
   "settingsSourceCode": "原始碼",
   "settingsSourceCodeSubtitle": "在 GitHub 上查看 Fractal Forge ↗",
   "settingsSourceCodeOpenFailed": "無法開啟原始碼。",
@@ -3858,6 +3858,9 @@
   "vorFound": "找到橫越路徑",
   "vorAbsent": "此有限視窗內沒有橫越路徑",
   "vorCapped": "已達運算量上限，搜尋停止",
+  "mathProjectionCamera": "可旋轉的 3D 軌道",
+  "moduleLorenz3D": "Lorenz 吸引子（3D）",
+  "moduleRossler3D": "Rössler 吸引子（3D）",
   "moduleHenonRecurrence": "埃農映射的回歸圖",
   "henonRecurrenceRate": "回歸率",
   "mathHenonRecurrence": "從原點走 100 步後，比較接下來的 256 個點。亮格表示兩次到達的位置相距不超過閾值。",

@@ -30,6 +30,7 @@ import 'package:flutter_fractals/core/modules/fractals/uniform_spanning_tree_mod
 import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/henon_recurrence.dart';
+import 'package:flutter_fractals/core/modules/fractals/trajectory_3d_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_sampler_diag_module.dart';
@@ -141,6 +142,8 @@ class ModuleRegistry {
       buildSacksSpiralModule(),
       buildZetaCriticalStripModule(),
       buildBakerMapModule(),
+      buildTrajectory3DModule('lorenz_3d'),
+      buildTrajectory3DModule('rossler_3d'),
     ];
 
     // Diagnostics (debug only, always last)

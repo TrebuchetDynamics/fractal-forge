@@ -305,6 +305,7 @@ void main() {
       lazySusanTask,
       henonRecurrenceTask,
       cubicJuliaTask,
+      trajectoryCameraTask,
       lyapunovTask,
     ];
     final maintenanceTasks = [

@@ -6759,7 +6759,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 كسيريات';
+  String get homeFractalCountBadge => '1111 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7183,7 +7183,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1109 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1111 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';
@@ -8282,6 +8282,15 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get vorCapped => 'توقّف البحث عند بلوغ حدّ العمليات';
+
+  @override
+  String get mathProjectionCamera => 'مدار ثلاثي الأبعاد قابل للدوران';
+
+  @override
+  String get moduleLorenz3D => 'جاذب Lorenz (ثلاثي الأبعاد)';
+
+  @override
+  String get moduleRossler3D => 'جاذب Rössler (ثلاثي الأبعاد)';
 
   @override
   String get moduleHenonRecurrence => 'تكرار هينون';

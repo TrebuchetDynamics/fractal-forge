@@ -6753,7 +6753,7 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 fraktal';
+  String get homeFractalCountBadge => '1111 fraktal';
 
   @override
   String get catalogAllFractals => 'Tüm fraktallar';
@@ -7166,7 +7166,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1109 fraktalı GPU hızlandırmasıyla keşfedin.';
+      'Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1111 fraktalı GPU hızlandırmasıyla keşfedin.';
 
   @override
   String get settingsSourceCode => 'Kaynak kodu';
@@ -8269,6 +8269,15 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get vorCapped => 'İşlem sınırına ulaşıldığı için arama durdu';
+
+  @override
+  String get mathProjectionCamera => 'Döndürülebilir 3B yörünge';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz çekicisi (3B)';
+
+  @override
+  String get moduleRossler3D => 'Rössler çekicisi (3B)';
 
   @override
   String get moduleHenonRecurrence => 'Hénon yinelemesi';

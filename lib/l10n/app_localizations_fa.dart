@@ -6721,7 +6721,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
+  String get homeFractalCountBadge => '۱۱۱۱ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7134,7 +7134,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۱۱ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -8230,6 +8230,15 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
+
+  @override
+  String get mathProjectionCamera => 'مدار سه‌بعدی چرخاندنی';
+
+  @override
+  String get moduleLorenz3D => 'جاذب Lorenz (سه‌بعدی)';
+
+  @override
+  String get moduleRossler3D => 'جاذب Rössler (سه‌بعدی)';
 
   @override
   String get moduleHenonRecurrence => 'بازگشت هنون';

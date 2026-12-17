@@ -6727,7 +6727,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 फ्रैक्टल';
+  String get homeFractalCountBadge => '1111 फ्रैक्टल';
 
   @override
   String get catalogAllFractals => 'सभी फ्रैक्टल';
@@ -7137,7 +7137,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU की मदद से ऐप में उपलब्ध 1109 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
+      'GPU की मदद से ऐप में उपलब्ध 1111 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
 
   @override
   String get settingsSourceCode => 'स्रोत कोड';
@@ -8232,6 +8232,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vorCapped => 'काम की सीमा पर खोज रुक गई';
+
+  @override
+  String get mathProjectionCamera => 'घुमाने योग्य 3D कक्षा';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz आकर्षक (3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler आकर्षक (3D)';
 
   @override
   String get moduleHenonRecurrence => 'हेनॉन पुनरावृत्ति';

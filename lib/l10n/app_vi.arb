@@ -2932,7 +2932,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1109 mẫu fractal",
+  "homeFractalCountBadge": "1111 mẫu fractal",
   "catalogAllFractals": "Tất cả fractal",
   "catalogCategoriesScrollForward": "Thêm danh mục",
   "catalogCategoriesScrollBack": "Các danh mục trước",
@@ -3148,7 +3148,7 @@
   "exportResolutionCustom": "Tùy chỉnh",
   "settingsColorTheme": "Giao diện màu",
   "settingsColorThemeSubtitle": "Chọn độ tương phản và kiểu bề mặt.",
-  "settingsAboutBlurb": "Khám phá 1109 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
+  "settingsAboutBlurb": "Khám phá 1111 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
   "settingsSourceCode": "Mã nguồn",
   "settingsSourceCodeSubtitle": "Xem Fractal Forge trên GitHub ↗",
   "settingsSourceCodeOpenFailed": "Không mở được mã nguồn.",
@@ -3885,6 +3885,9 @@
   "vorFound": "Đã tìm thấy đường nối hai bờ",
   "vorAbsent": "Không có đường nối hai bờ trong cửa sổ hữu hạn này",
   "vorCapped": "Đã dừng tìm kiếm vì đạt giới hạn tính toán",
+  "mathProjectionCamera": "Quỹ đạo 3D có thể xoay",
+  "moduleLorenz3D": "Tập hút Lorenz (3D)",
+  "moduleRossler3D": "Tập hút Rössler (3D)",
   "moduleHenonRecurrence": "Hồi quy Hénon",
   "henonRecurrenceRate": "Tỷ lệ hồi quy",
   "mathHenonRecurrence": "So sánh 256 điểm sau 100 bước từ gốc tọa độ. Ô sáng biểu thị hai lần ghé qua có khoảng cách không vượt ngưỡng.",

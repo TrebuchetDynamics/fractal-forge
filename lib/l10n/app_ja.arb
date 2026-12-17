@@ -2995,7 +2995,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1109 種類のフラクタル",
+  "homeFractalCountBadge": "1111 種類のフラクタル",
   "catalogAllFractals": "すべてのフラクタル",
   "catalogCategoriesScrollForward": "他のカテゴリ",
   "catalogCategoriesScrollBack": "前のカテゴリ",
@@ -3211,7 +3211,7 @@
   "exportResolutionCustom": "カスタム",
   "settingsColorTheme": "配色テーマ",
   "settingsColorThemeSubtitle": "コントラストと背景のスタイルを選びます。",
-  "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。",
+  "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1111 種類のフラクタルを探索できます。",
   "settingsSourceCode": "ソースコード",
   "settingsSourceCodeSubtitle": "GitHub で Fractal Forge を見る ↗",
   "settingsSourceCodeOpenFailed": "ソースコードを開けません。",
@@ -3945,6 +3945,9 @@
   "vorFound": "横断経路が見つかりました",
   "vorAbsent": "この有限の範囲には横断経路がありません",
   "vorCapped": "計算量の上限に達したため探索を停止しました",
+  "mathProjectionCamera": "回転可能な3D軌道",
+  "moduleLorenz3D": "Lorenz アトラクター（3D）",
+  "moduleRossler3D": "Rössler アトラクター（3D）",
   "moduleHenonRecurrence": "エノン写像の再帰プロット",
   "henonRecurrenceRate": "再帰率",
   "mathHenonRecurrence": "原点から 100 ステップ進んだ後の 256 点を比較します。明るいセルは、2 回の訪問位置の距離がしきい値以下であることを示します。",
