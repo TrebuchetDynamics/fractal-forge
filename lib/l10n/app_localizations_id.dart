@@ -66,6 +66,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Tapal kuda';
 
   @override
+  String get catalogOptionLazySusan => 'Piring putar';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Piring putar memerlukan GPU. Beralihlah ke GPU atau pilih variasi lain.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Biru hidrogen';
 
   @override
@@ -1757,6 +1764,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroid';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia Kuaternion Kubik';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Resolusi terbatas. Detail yang lebih tipis dari satu langkah sinar dapat terlewat.';
+
+  @override
   String get moduleBakerMap => 'Pemetaan pembuat roti (persegi satuan)';
 
   @override
@@ -2794,6 +2808,9 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Cekungan lepas Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Pemetaan Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Pemetaan Hénon';
@@ -6714,7 +6731,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fraktal';
+  String get homeFractalCountBadge => '1109 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7122,7 +7139,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1107 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1109 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';
@@ -8015,6 +8032,11 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radian. Mulai dari (0.1, 0), lewati 50 langkah. Warna tiap piksel menunjukkan jarak ke titik orbit tersisa yang terdekat, bukan jumlah kunjungan.';
+  }
+
+  @override
   String mathHenonRule(String equations) {
     return '$equations; keadaan awal = 4*pixel; tampilan pelepasan/keterbatasan';
   }
@@ -8220,6 +8242,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get vorCapped => 'Pencarian dihentikan karena batas kerja tercapai';
+
+  @override
+  String get moduleHenonRecurrence => 'Rekurensi Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurensi';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Bandingkan 256 titik setelah 100 langkah dari titik asal. Sel terang menandai dua kunjungan dengan jarak yang tidak melebihi ambang.';
 
   @override
   String get moduleDoubleDimer => 'Siklus dimer ganda';

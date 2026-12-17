@@ -67,6 +67,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Herradura';
 
   @override
+  String get catalogOptionLazySusan => 'Plato giratorio';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'El plato giratorio requiere la GPU. Cambia a la GPU o elige otra variación.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Azul de hidrógeno';
 
   @override
@@ -1769,6 +1776,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal astroide';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia cuaterniónico cúbico';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'La resolución es limitada. El muestreo puede omitir detalles más finos que un paso del rayo.';
+
+  @override
   String get moduleBakerMap => 'Mapa del panadero (cuadrado unidad)';
 
   @override
@@ -2829,6 +2843,9 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Cuencas de escape de Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Mapa de Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Mapa de Hénon';
@@ -6811,7 +6828,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 fractales';
+  String get homeFractalCountBadge => '1109 fractales';
 
   @override
   String get catalogAllFractals => 'Todos los fractales';
@@ -7227,7 +7244,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Exploración acelerada por GPU de 1107 fractales de producción, con zoom profundo y renderizado en tiempo real.';
+      'Exploración acelerada por GPU de 1109 fractales de producción, con zoom profundo y renderizado en tiempo real.';
 
   @override
   String get settingsSourceCode => 'Código fuente';
@@ -8122,6 +8139,11 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Radianes. Desde (0.1, 0), se omiten 50 pasos. El color de cada píxel indica la distancia al punto más cercano de la órbita restante, no el número de visitas.';
+  }
+
+  @override
   String mathHenonRule(String equations) {
     return '$equations; estado inicial = 4*pixel; vista de escape o acotación';
   }
@@ -8326,6 +8348,16 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get vorCapped => 'Se alcanzó el límite de búsqueda';
+
+  @override
+  String get moduleHenonRecurrence => 'Recurrencia de Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Recurrencia';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Compara 256 puntos tras 100 pasos desde el origen. Una celda iluminada indica dos visitas cuya distancia no supera el umbral.';
 
   @override
   String get moduleDoubleDimer => 'Bucles de dímeros dobles';

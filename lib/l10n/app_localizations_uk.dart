@@ -66,6 +66,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogOptionHorseshoe => 'Підкова';
 
   @override
+  String get catalogOptionLazySusan => 'Обертовий диск';
+
+  @override
+  String get lazySusanGpuOnly =>
+      'Для обертового диска потрібен графічний процесор. Перейдіть на GPU або виберіть іншу варіацію.';
+
+  @override
   String get catalogOptionHydrogenBlue => 'Воднева блакить';
 
   @override
@@ -1760,6 +1767,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Фрактал астроїди';
 
   @override
+  String get moduleCubicQuaternionJulia =>
+      'Кубічна множина Жуліа на кватерніонах';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.';
+
+  @override
   String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
 
   @override
@@ -2829,6 +2844,9 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get catalogTitleHenonHeilesEscapeBasins =>
       'Басейни виходу Hénon–Heiles';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Відображення Threeply';
 
   @override
   String get catalogTitleHenonMap => 'Відображення Hénon';
@@ -6804,7 +6822,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 фракталів';
+  String get homeFractalCountBadge => '1109 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7225,7 +7243,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1107 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1109 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';
@@ -8120,6 +8138,11 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; У радіанах. Від (0.1, 0) пропускаємо 50 кроків. Колір пікселя показує відстань до найближчої з решти точок орбіти, а не кількість відвідувань.';
+  }
+
+  @override
   String mathHenonRule(String equations) {
     return '$equations; початковий стан = 4*pixel; перегляд виходу й обмеженості';
   }
@@ -8327,6 +8350,16 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get vorCapped => 'Пошук зупинено через ліміт обчислень';
+
+  @override
+  String get moduleHenonRecurrence => 'Повернення Ено';
+
+  @override
+  String get henonRecurrenceRate => 'Частка повернень';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Порівняйте 256 точок після 100 кроків від початку координат. Світла клітинка позначає два відвідування, відстань між якими не перевищує поріг.';
 
   @override
   String get moduleDoubleDimer => 'Петлі подвійної димерної моделі';

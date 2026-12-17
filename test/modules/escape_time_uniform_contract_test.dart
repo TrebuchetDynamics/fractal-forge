@@ -20,6 +20,7 @@ const _uniformAuditExclusions = {
   'poisson_voronoi_crossing', // Finite geometry on Canvas.
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
+  'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'feedback_loop', // Viewer-local raster compositing has no shader uniforms.
   'coupled_logistic_map_lattice', // Bounded periodic grid, no shader.
   'langton_ant', // The exact Canvas view has no shader uniforms.

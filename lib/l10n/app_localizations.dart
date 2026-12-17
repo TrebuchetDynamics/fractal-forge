@@ -249,6 +249,18 @@ abstract class AppLocalizations {
   /// **'Horseshoe'**
   String get catalogOptionHorseshoe;
 
+  /// Short Fractal Flame variation chip for the Lazy Susan (rotating tray) twist inside a disk.
+  ///
+  /// In en, this message translates to:
+  /// **'Lazy Susan'**
+  String get catalogOptionLazySusan;
+
+  /// Viewer and export error when the selected Lazy Susan variation cannot be rendered on CPU. Include both recovery choices.
+  ///
+  /// In en, this message translates to:
+  /// **'Lazy Susan requires the GPU renderer. Switch to GPU or choose another variation.'**
+  String get lazySusanGpuOnly;
+
   /// No description provided for @catalogOptionHydrogenBlue.
   ///
   /// In en, this message translates to:
@@ -3627,6 +3639,18 @@ abstract class AppLocalizations {
   /// **'Astroid Fractal'**
   String get catalogTitleAstroidFractal;
 
+  /// No description provided for @moduleCubicQuaternionJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic Quaternion Julia'**
+  String get moduleCubicQuaternionJulia;
+
+  /// No description provided for @mathCubicQuaternionLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite resolution. Ray samples can miss details thinner than one step.'**
+  String get mathCubicQuaternionLimits;
+
   /// Explore and viewer title. Distinguish the unit-square map from the complex Baker domain.
   ///
   /// In en, this message translates to:
@@ -5600,6 +5624,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hénon–Heiles Escape Basins'**
   String get catalogTitleHenonHeilesEscapeBasins;
+
+  /// Short name of the Threeply map in Explore and the viewer title.
+  ///
+  /// In en, this message translates to:
+  /// **'Threeply Map'**
+  String get catalogTitleThreeplyMap;
 
   /// No description provided for @catalogTitleHenonMap.
   ///
@@ -12626,7 +12656,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1107 fractals'**
+  /// **'1109 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13292,7 +13322,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1109 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.
@@ -14856,6 +14886,12 @@ abstract class AppLocalizations {
   /// **'{equation}; regularized division'**
   String mathRegularizedRule(String equation);
 
+  /// Viewer formula details: explain how pixel colors measure a finite orbit. Preserve the seed coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'{equations}; Radians. From (0.1, 0), skip 50 steps. Color each pixel by its distance to the nearest remaining orbit point, not by visit count.'**
+  String mathThreeplyRule(String equations);
+
   /// Formula disclosure. Preserve all mathematical notation and technical parameters.
   ///
   /// In en, this message translates to:
@@ -15197,6 +15233,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search stopped at the work cap'**
   String get vorCapped;
+
+  /// Explore title for the Hénon recurrence plot, distinct from the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Hénon recurrence'**
+  String get moduleHenonRecurrence;
+
+  /// Short viewer label for the percentage of recurrent pairs, including the diagonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurrence'**
+  String get henonRecurrenceRate;
+
+  /// Catalog and viewer explanation of the sampling window and distance threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare 256 points after 100 steps from the origin. A lit cell marks two visits within the threshold.'**
+  String get mathHenonRecurrence;
 
   /// No description provided for @moduleDoubleDimer.
   ///

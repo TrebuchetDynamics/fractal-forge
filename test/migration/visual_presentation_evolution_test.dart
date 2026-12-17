@@ -569,7 +569,7 @@ void main() {
     (
       'IFS set framing binds only its sources and exact default views',
       ifsSetFramingTask,
-      'APP-REPORTS',
+      'CUBIC-JULIA-767',
       ifsSetFramingPaths,
     ),
   ]) {

@@ -5885,6 +5885,35 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
+    testWidgets('CPU GIF export checks Lazy Susan in saved keyframes',
+        (tester) async {
+      final exports = _LooperExportService(pickerResult: false);
+      await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);
+      controller
+        ..selectModule(registry.byId('fractal_flame'), animate: false)
+        ..updateParam('variation', 41);
+      await tester.pumpWidget(await buildTestWidget(exportService: exports));
+      await tester.pumpAndSettle();
+      await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
+      await tester.pumpAndSettle();
+      await tester.tap(find.byKey(const ValueKey('looperSetAButton')));
+      controller.updateParam('variation', 0);
+      await tester.pump();
+      await tester.tap(find.byKey(const ValueKey('looperSetBButton')));
+      await tester.pump();
+      expect(find.textContaining('Switch to GPU'), findsNothing);
+      final export = find.byKey(const ValueKey('looperExportGifButton'));
+      await tester.ensureVisible(export);
+      await tester.pump();
+      await tester.tap(export);
+      await tester.pump();
+      expect(exports.pickerCalls, 0);
+      expect(find.textContaining('Switch to GPU'), findsOneWidget);
+      expect(controller.params['variation'], 0);
+      historyProvider.cancelPendingRecord();
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
     testWidgets('seamless GIF requires confirmation before the picker',
         (tester) async {
       final exportService = _LooperExportService();

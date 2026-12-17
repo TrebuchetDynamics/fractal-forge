@@ -66,6 +66,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogOptionHorseshoe => '馬蹄形';
 
   @override
+  String get catalogOptionLazySusan => '回転台';
+
+  @override
+  String get lazySusanGpuOnly => '回転台には GPU が必要です。GPU に切り替えるか、別の変換を選んでください。';
+
+  @override
   String get catalogOptionHydrogenBlue => '水素の青';
 
   @override
@@ -1755,6 +1761,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'アステロイド曲線のフラクタル';
 
   @override
+  String get moduleCubicQuaternionJulia => '3次四元数ジュリア集合';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      '解像度には限りがあります。レイの刻み幅より細い部分は表示されないことがあります。';
+
+  @override
   String get moduleBakerMap => 'パン屋の写像（単位正方形）';
 
   @override
@@ -2746,6 +2759,9 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles 系の脱出域';
+
+  @override
+  String get catalogTitleThreeplyMap => 'Threeply 写像';
 
   @override
   String get catalogTitleHenonMap => 'Hénon 写像';
@@ -6518,7 +6534,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1107 種類のフラクタル';
+  String get homeFractalCountBadge => '1109 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6903,7 +6919,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1107 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';
@@ -7756,6 +7772,11 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; 角度はラジアン。(0.1, 0) から最初の 50 ステップを除き、各ピクセルを通過回数ではなく、残りの軌道上の最も近い点までの距離で色付けします。';
+  }
+
+  @override
   String mathHenonRule(String equations) {
     return '$equations。初期状態 = 4*pixel。発散・有界性を表示します。';
   }
@@ -7959,6 +7980,16 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get vorCapped => '計算量の上限に達したため探索を停止しました';
+
+  @override
+  String get moduleHenonRecurrence => 'エノン写像の再帰プロット';
+
+  @override
+  String get henonRecurrenceRate => '再帰率';
+
+  @override
+  String get mathHenonRecurrence =>
+      '原点から 100 ステップ進んだ後の 256 点を比較します。明るいセルは、2 回の訪問位置の距離がしきい値以下であることを示します。';
 
   @override
   String get moduleDoubleDimer => '二重ダイマーのループ';

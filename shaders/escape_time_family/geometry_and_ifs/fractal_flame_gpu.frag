@@ -1,3 +1,4 @@
+// Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
@@ -6,7 +7,7 @@ precision highp float;
 // Legacy variations run a forward IFS from each pixel's world position.
 // Sinusoidal and Perspective instead estimate density from a shared orbit.
 // Extra params:
-//   uVariation (float 10): 0=linear, 1=sinusoidal, 2=spherical, 3=swirl, 4=horseshoe
+//   uVariation (float 10): 0=linear, 1=sinusoidal, 2=spherical, 3=swirl, 4=horseshoe, 5–40=fixed entries, 41=Lazy Susan
 //   uSymmetry  (float 11): 0=none, 1=bilateral, 2=3-fold, 3=6-fold
 // Supports normal-map shading (colorScheme 50-63).
 
@@ -112,6 +113,14 @@ vec2 cdiv(vec2 a, vec2 b) {
 }
 
 vec2 applyVariation(vec2 p, int var_id) {
+  // Centered Lazy Susan: unit radius, no base spin or exterior displacement.
+  if (var_id == 41) {
+    float radius = length(p);
+    if (radius >= 1.0) return p;
+    float twist = (1.0 - radius) * 1.57079632679;
+    return cos(twist) * p + sin(twist) * vec2(-p.y, p.x);
+  }
+
   float r = max(length(p), 1e-6);
   float r2 = max(dot(p, p), 1e-6);
   float theta = atan(p.y, p.x);
@@ -315,7 +324,7 @@ void main() {
   vec2 p = uv / max(0.000001, uZoom) + uCenter;
 
   int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int var_id = int(clamp(uVariation, 0.0, 40.0));
+  int var_id = int(clamp(uVariation, 0.0, 41.0));
   int sym = int(clamp(uSymmetry, 0.0, 3.0));
   int schemeInt = int(uColorScheme);
   float time = uTime * 0.01;

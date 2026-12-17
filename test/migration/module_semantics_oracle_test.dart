@@ -437,6 +437,52 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(appReports.keys, unorderedEquals(languages.keys));
   applyTransition(appReports);
+  final threeply = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-763.json')
+      .readAsStringSync()) as Map;
+  expect(threeply.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/l10n/catalog_labels.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(threeply);
+  final lazySusan = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-765.json')
+      .readAsStringSync()) as Map;
+  expect(lazySusan.keys, unorderedEquals([
+    ...languages.keys,
+    'lib/core/models/fractal_parameter.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_18_web_researched.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    'lib/l10n/catalog_labels.dart',
+  ]));
+  applyTransition(lazySusan);
+  final henonRecurrence = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-766.json')
+      .readAsStringSync()) as Map;
+  expect(henonRecurrence.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/henon_recurrence.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(henonRecurrence);
+  final cubicJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-767.json')
+      .readAsStringSync()) as Map;
+  expect(cubicJulia.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+    'lib/core/modules/module_registry.dart',
+    'lib/features/catalog/data/catalog_repository.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(cubicJulia);
   final ifsSetFraming = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-777.json')
       .readAsStringSync()) as Map;
