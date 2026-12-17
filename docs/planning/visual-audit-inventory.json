@@ -10,7 +10,7 @@
     "module_registry": "lib/core/modules/module_registry.dart"
   },
   "counts": {
-    "explore_core": 1126,
+    "explore_core": 1130,
     "explore_performance": 0,
     "manifest": 200
   },
@@ -674,6 +674,7 @@
       "core.heart_julia",
       "core.henon",
       "core.henon_heiles_escape_basin",
+      "core.henon_recurrence",
       "core.herman_ring_julia",
       "core.hermite",
       "core.hexaflake",
@@ -772,6 +773,7 @@
       "core.log_spiral",
       "core.logistic_lyapunov",
       "core.lorenz_2d",
+      "core.lorenz_3d",
       "core.lozi",
       "core.lu_chen",
       "core.luminous_fold_lattice",
@@ -945,6 +947,7 @@
       "core.quasicrystal_interference",
       "core.quaternion_julia_2d",
       "core.quaternion_julia_3d",
+      "core.quaternion_julia_cubic_3d",
       "core.quaternion_mandelbrot_3d",
       "core.rabinovich_fabrikant",
       "core.rational_map",
@@ -961,6 +964,7 @@
       "core.rikitake",
       "core.robinson",
       "core.rossler_2d",
+      "core.rossler_3d",
       "core.rucklidge",
       "core.rule150_linear_ca",
       "core.rule90_linear_ca",
@@ -1146,6 +1150,50 @@
     "performance": []
   },
   "rows": [
+    {
+      "id": "core.lorenz_3d",
+      "source_id": "lorenz_3d",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "lorenz_3d",
+      "shader": "",
+      "runtime_preview": "Canvas thumbnail, camera edits and frozen PNG covered by test/modules/rotatable_trajectories_test.dart.",
+      "references": [
+        "lib/core/modules/fractals/trajectory_3d_module.dart",
+        "lib/core/modules/attractor_trajectory.dart",
+        "lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart"
+      ]
+    },
+    {
+      "id": "core.rossler_3d",
+      "source_id": "rossler_3d",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "rossler_3d",
+      "shader": "",
+      "runtime_preview": "Canvas thumbnail, camera edits and frozen PNG covered by test/modules/rotatable_trajectories_test.dart.",
+      "references": [
+        "lib/core/modules/fractals/trajectory_3d_module.dart",
+        "lib/core/modules/attractor_trajectory.dart",
+        "lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart"
+      ]
+    },
+    {
+      "id": "core.henon_recurrence",
+      "source_id": "henon_recurrence",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "henon_recurrence",
+      "shader": "",
+      "runtime_preview": "Canvas thumbnail, threshold edits and decoded PNG checked in test/modules/henon_recurrence_test.dart (Flutter tester, not hardware GPU qualification).",
+      "references": [
+        "lib/core/modules/fractals/henon_recurrence.dart",
+        "lib/features/renderer/widgets/renderer/henon_recurrence_view.dart"
+      ]
+    },
     {
       "id": "core.baker_map",
       "source_id": "baker_map",
@@ -10139,6 +10187,22 @@
         "lib/features/catalog/data/catalog_repository.dart",
         "lib/core/modules/module_registry.dart",
         "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag"
+      ]
+    },
+    {
+      "id": "core.quaternion_julia_cubic_3d",
+      "source_id": "quaternion_julia_cubic_3d",
+      "source": "Explore",
+      "group": "core",
+      "status": "renderer_registered",
+      "module_id": "quaternion_julia_cubic_3d",
+      "shader": "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag",
+      "runtime_preview": "Offscreen 64x64 masks and exported PNG verified in test/modules/quaternion_julia_cubic_3d_test.dart (Flutter tester).",
+      "cpu_formula": "not audited",
+      "references": [
+        "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart",
+        "lib/core/modules/module_registry.dart",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag"
       ]
     },
     {

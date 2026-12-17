@@ -107,7 +107,7 @@ bool isDiagnosticModule(String id, String shaderAsset) {
 }
 
 bool isNonFractalModule(String id) =>
-    const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer'}
+    const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer', 'henon_recurrence'}
         .contains(id);
 
 /// Renderer source for a production shader or a dedicated simulation view.
@@ -117,6 +117,10 @@ String rendererPathFor(FractalModule module) => module.shaderAsset.isEmpty
           'lib/features/renderer/widgets/renderer/dla_3d_view.dart',
         'coupled_logistic_map_lattice' =>
           'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+        'lorenz_3d' || 'rossler_3d' =>
+          'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart',
+        'henon_recurrence' =>
+          'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart',
         _ => 'lib/features/viewer/${module.id}_view.dart',
       }
     : module.shaderAsset;
@@ -138,6 +142,8 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
   // The ledger schema uses source categories, not the independent browse families.
   final sourceCategories = {
     'dla_3d': 'Cellular & Stochastic Growth',
+    'lorenz_3d': 'Strange Attractors',
+    'rossler_3d': 'Strange Attractors',
     'coupled_logistic_map_lattice': 'Spatiotemporal Chaos',
     for (final config in escapeTimeCatalog) config.id: config.category,
     for (final config in raymarched3DCatalog) config.id: config.category,

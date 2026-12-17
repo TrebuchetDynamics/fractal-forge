@@ -1,3 +1,4 @@
+// Third-party: dla-3d, see THIRD_PARTY_NOTICES.md
 import 'dart:math' as math;
 
 typedef DlaSettings = ({int seed, int sites, int budget});

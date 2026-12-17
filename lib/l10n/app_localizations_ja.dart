@@ -1776,6 +1776,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mathDla3d => '有限格子上でランダムに動く粒子が隣の面に付着します。';
 
   @override
+  String get moduleCubicQuaternionJulia => '3次四元数ジュリア集合';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      '解像度には限りがあります。レイの刻み幅より細い部分は表示されないことがあります。';
+
+  @override
   String get moduleBakerMap => 'パン屋の写像（単位正方形）';
 
   @override
@@ -6542,7 +6549,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 種類のフラクタル';
+  String get homeFractalCountBadge => '1112 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6927,7 +6934,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1112 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';
@@ -7988,6 +7995,25 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get vorCapped => '計算量の上限に達したため探索を停止しました';
+
+  @override
+  String get mathProjectionCamera => '回転可能な3D軌道';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz アトラクター（3D）';
+
+  @override
+  String get moduleRossler3D => 'Rössler アトラクター（3D）';
+
+  @override
+  String get moduleHenonRecurrence => 'エノン写像の再帰プロット';
+
+  @override
+  String get henonRecurrenceRate => '再帰率';
+
+  @override
+  String get mathHenonRecurrence =>
+      '原点から 100 ステップ進んだ後の 256 点を比較します。明るいセルは、2 回の訪問位置の距離がしきい値以下であることを示します。';
 
   @override
   String get moduleDoubleDimer => '二重ダイマーのループ';

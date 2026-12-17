@@ -1717,11 +1717,70 @@ const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
 const bakerMapTask = 'BAKER-MAP-764';
 const _bakerShader = 'shaders/strange_attractors/baker_map_gpu.frag';
+const henonRecurrenceTask = 'HENON-RECURRENCE-766';
+const _henonView =
+    'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 const threeplyTask = 'THREEPLY-763';
 const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
+const cubicJuliaTask = 'CUBIC-JULIA-767';
+const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag';
+const trajectoryCameraTask = 'ROTATABLE-TRAJECTORIES-771';
+const _trajectoryCanvas =
+    'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
 const dla3dTask = 'DLA-3D-768';
 const _dlaView = 'lib/features/renderer/widgets/renderer/dla_3d_view.dart';
 const _catalogAdditionPolicies = {
+  trajectoryCameraTask: {
+    'added_module_ids': ['lorenz_3d', 'rossler_3d'],
+    'added_paths': ['lib/core/modules/fractals/trajectory_3d_module.dart'],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/models/attractor_trajectory_settings.dart',
+      'lib/core/models/fractal_view_state.dart',
+      'lib/core/modules/attractor_trajectory.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/controls/module_control_sections.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/models/fractal_render_snapshot.dart',
+      _trajectoryCanvas,
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  henonRecurrenceTask: {
+    'added_module_ids': ['henon_recurrence'],
+    'added_paths': [
+      'lib/core/modules/fractals/henon_recurrence.dart',
+      _henonView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   threeplyTask: {
     'added_module_ids': ['threeply'],
     'added_paths': [_threeplyShader],
@@ -1758,12 +1817,11 @@ const _catalogAdditionPolicies = {
       'test/migration/support/visual_presentation_evolution.dart',
     ],
   },
-  dla3dTask: {
-    'added_module_ids': ['dla_3d'],
+  cubicJuliaTask: {
+    'added_module_ids': ['quaternion_julia_cubic_3d'],
     'added_paths': [
-      'lib/core/modules/fractals/dla_3d_module.dart',
-      'lib/core/modules/fractals/dla_3d_model.dart',
-      _dlaView,
+      'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+      _cubicShader,
     ],
     'changed_paths': [
       'lib/core/modules/fractal_mathematics.dart',
@@ -1774,6 +1832,28 @@ const _catalogAdditionPolicies = {
       'lib/l10n/app_localizations_es.dart',
       ..._languageBindings,
       'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
+  dla3dTask: {
+    'added_module_ids': ['dla_3d'],
+    'added_paths': [
+      'lib/core/modules/fractals/dla_3d_module.dart',
+      'lib/core/modules/fractals/dla_3d_model.dart',
+      _dlaView,
+    ],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'lib/features/export/batch_export_dialog.dart',
       'lib/features/fourier/services/fourier_offscreen_renderer.dart',
       'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
       'lib/features/viewer/export/viewer_export_actions.dart',
@@ -2639,6 +2719,8 @@ void validateVisualStage(Map stage,
       poissonVoronoiCrossingTask => _vorView,
       uniformSpanningTreeTask => _treeView,
       doubleDimerTask => _dimerView,
+      trajectoryCameraTask => _trajectoryCanvas,
+      henonRecurrenceTask => _henonView,
       dla3dTask => _dlaView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
@@ -2763,6 +2845,9 @@ void validateVisualStage(Map stage,
   if (sierpinskiTriangleFraming) {
     visualRequire(artifacts.length == 1, 'Sierpinski Triangle compiled shader');
   }
+  if (stage['task'] == cubicJuliaTask) {
+    visualRequire(artifacts.length == 1, 'Cubic Julia compiled shader');
+  }
   if (stage['task'] == threeplyTask) {
     visualRequire(artifacts.length == 1, 'Threeply compiled shader');
   }
@@ -2773,6 +2858,7 @@ void validateVisualStage(Map stage,
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
                 (lazySusan && asset == _flameShader) ||
                 (sierpinskiTriangleFraming &&
                     asset == _sierpinskiTriangleShader)) &&
@@ -2863,6 +2949,10 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
             (module['id'] == 'dla_3d' && addedPaths.contains(_dlaView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
+            (const {'lorenz_3d', 'rossler_3d'}.contains(module['id']) &&
+                changedPaths.contains(_trajectoryCanvas)) ||
+            (module['id'] == 'henon_recurrence' &&
+                addedPaths.contains(_henonView)) ||
             (module['id'] == 'feedback_loop' &&
                 addedPaths.contains(_feedbackLoopView)))) {
       continue;
@@ -3228,10 +3318,39 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Threeply adds only its shader registration and visible count');
     }
+    const cubicRegistration = '    - $_cubicShader\n';
+    const quadraticRegistration = '    - shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag\n';
+    for (final stage in ordered.where((s) => s['task'] == cubicJuliaTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before
+          .replaceFirst(quadraticRegistration, '$quadraticRegistration$cubicRegistration')
+          .replaceFirst('1,094 fractal entries', '1,095 fractal entries');
+      visualRequire(
+          !before.contains(cubicRegistration) &&
+              after.contains(cubicRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Cubic Julia adds only its shader registration and visible count');
+    }
+    for (final stage in ordered.where((s) => s['task'] == trajectoryCameraTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before.replaceFirst('1,095 fractal entries', '1,097 fractal entries');
+      visualRequire(
+          before != after &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Rotatable trajectories change only the visible count');
+    }
     for (final stage in ordered.where((s) => s['task'] == dla3dTask)) {
       final record = stage['binding_maps'][name] as Map;
       final before = pubspecAt(stage['base_revision']);
-      final after = before.replaceFirst('1,094 fractal entries', '1,095 fractal entries');
+      final after = before.replaceFirst('1,097 fractal entries', '1,098 fractal entries');
       visualRequire(
           before != after &&
               sha256.convert(utf8.encode(before)).toString() ==
@@ -3258,6 +3377,9 @@ void validateVisualSourceChain(
       pubspec = pubspec.replaceFirst(next, '$latticeRegistration$next');
     }
     pubspec = pubspec
+        .replaceFirst('1,098 fractal entries', '1,097 fractal entries')
+        .replaceFirst('1,097 fractal entries', '1,095 fractal entries')
+        .replaceFirst(cubicRegistration, '')
         .replaceFirst('1,095 fractal entries', '1,094 fractal entries')
         .replaceFirst(threeplyRegistration, '')
         .replaceFirst('1,094 fractal entries', '1,093 fractal entries')

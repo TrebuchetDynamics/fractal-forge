@@ -1791,6 +1791,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Les particules en marche aléatoire se fixent aux faces voisines sur un réseau fini.';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Julia cubique en quaternions';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'La résolution est limitée. Les détails plus fins qu’un pas du rayon peuvent disparaître.';
+
+  @override
   String get moduleBakerMap => 'Transformation du boulanger (carré unité)';
 
   @override
@@ -6848,7 +6855,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1 109 fractales';
+  String get homeFractalCountBadge => '1 112 fractales';
 
   @override
   String get catalogAllFractals => 'Toutes les fractales';
@@ -7265,7 +7272,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explorez 1 109 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
+      'Explorez 1 112 fractales disponibles avec accélération GPU, zoom profond et rendu en temps réel.';
 
   @override
   String get settingsSourceCode => 'Code source';
@@ -8375,6 +8382,25 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get vorCapped => 'Recherche arrêtée à la limite de calcul';
+
+  @override
+  String get mathProjectionCamera => 'Orbite 3D orientable';
+
+  @override
+  String get moduleLorenz3D => 'Attracteur de Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Attracteur de Rössler (3D)';
+
+  @override
+  String get moduleHenonRecurrence => 'Récurrence de Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Récurrence';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Comparez 256 points après 100 pas depuis l’origine. Une case allumée indique deux visites séparées d’une distance inférieure ou égale au seuil.';
 
   @override
   String get moduleDoubleDimer => 'Boucles de doubles dimères';

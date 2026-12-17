@@ -1784,6 +1784,13 @@ class AppLocalizationsFa extends AppLocalizations {
       'ذرات با حرکت تصادفی روی شبکه محدود به وجه همسایه می‌چسبند.';
 
   @override
+  String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.';
+
+  @override
   String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
 
   @override
@@ -6720,7 +6727,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
+  String get homeFractalCountBadge => '۱۱۱۲ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7133,7 +7140,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۱۲ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';
@@ -8229,6 +8236,25 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get vorCapped => 'جست‌وجو با رسیدن به سقف محاسبات متوقف شد';
+
+  @override
+  String get mathProjectionCamera => 'مدار سه‌بعدی چرخاندنی';
+
+  @override
+  String get moduleLorenz3D => 'جاذب Lorenz (سه‌بعدی)';
+
+  @override
+  String get moduleRossler3D => 'جاذب Rössler (سه‌بعدی)';
+
+  @override
+  String get moduleHenonRecurrence => 'بازگشت هنون';
+
+  @override
+  String get henonRecurrenceRate => 'نرخ بازگشت';
+
+  @override
+  String get mathHenonRecurrence =>
+      'پس از 100 گام از مبدأ، 256 نقطه را مقایسه کنید. خانهٔ روشن دو بازدید را نشان می‌دهد که فاصلهٔ آن‌ها از آستانه بیشتر نیست.';
 
   @override
   String get moduleDoubleDimer => 'حلقه‌های دایمر دوگانه';

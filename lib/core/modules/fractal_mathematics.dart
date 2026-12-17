@@ -1,5 +1,9 @@
+// Third-party: dla-3d, see THIRD_PARTY_NOTICES.md
+// Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
+// Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
 // Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
 // Third-party: baker-map, see THIRD_PARTY_NOTICES.md
+// Third-party: henon-recurrence, see THIRD_PARTY_NOTICES.md
 // Third-party: par-threeply, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
@@ -64,6 +68,7 @@ class FractalMathematics {
       family = 'Maps, flows and attractors';
       algebra = 'Real';
       view = switch (trajectory.projection) {
+        OrbitProjection.camera => _english.mathProjectionCamera,
         OrbitProjection.xz => 'Finite 3D orbit projected to x-z',
         OrbitProjection.thomasOblique =>
           'Finite 3D orbit projected to an orthonormal oblique plane',
@@ -228,6 +233,13 @@ class FractalMathematics {
       qualification =
           'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
     }
+    if (module.id == 'henon_recurrence') {
+      family = 'Maps, flows and attractors';
+      algebra = 'Real';
+      view = 'Discrete field';
+      method = 'Source-reviewed recurrence';
+      qualification = _english.mathHenonRecurrence;
+    }
     if (module.id == 'coupled_logistic_map_lattice') {
       family = 'Cellular automata and growth';
       algebra = 'Real';
@@ -248,6 +260,12 @@ class FractalMathematics {
       algebra = 'Integers';
       method = 'Discrete';
       qualification = _english.mathDla3d;
+    }
+    if (module.id == 'quaternion_julia_cubic_3d') {
+      algebra = 'Quaternion';
+      method = 'Escape-time';
+      view = '3D volume';
+      qualification = _english.mathCubicQuaternionLimits;
     }
     if (module.id == 'baker_map') {
       algebra = 'Real';
@@ -317,6 +335,11 @@ class FractalMathematics {
     if (_module.id == 'zeta_critical_strip') {
       return display(l10n.mathZetaRule('ζ(s) = η(s)/(1 − 2^(1−s))'));
     }
+    if (_module.id == 'henon_recurrence') {
+      final epsilon = params['epsilon'] ?? .1;
+      return display('x′ = 1 − 1.4x² + y; y′ = 0.3x; '
+          '‖pᵢ − pⱼ‖₂ ≤ ε = $epsilon; i,j = 0…255');
+    }
     if (_module.id == 'fractal_flame' && params['variation'] == 41) {
       return display('${l10n.catalogOptionLazySusan}: '
           'p′ = R(θ)p, θ = (π/2) max(1 − ‖p‖, 0)');
@@ -378,6 +401,11 @@ class FractalMathematics {
       return display('pₙ₊₁ = pₙ ± eᵢ, i ∈ {1,2,3}, p ∈ [−20,20]³, '
           'N ≤ ${bounded('sites').round()}, t ≤ ${bounded('budget').round()}');
     }
+    if (_module.id == 'quaternion_julia_cubic_3d') {
+      final c = [for (var i = 0; i < 4; i++) bounded('c$i')].join(', ');
+      return display('q₀ = (x, y, z, ${bounded('sliceW')}), qₙ₊₁ = qₙ³ + c, '
+          'c = ($c), |q| > 4, N = ${bounded('iterations').round()}');
+    }
     if (_module.id == 'baker_map') {
       return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
           'N = ${bounded('steps').round()}');
@@ -390,7 +418,9 @@ class FractalMathematics {
           'dx/dt = sin(y)-0.208186x; dy/dt = sin(z)-0.208186y; dz/dt = sin(x)-0.208186z',
         AttractorSystem.fourWing =>
           'dx/dt = 0.2x+yz; dy/dt = 0.01x-0.4y-xz; dz/dt = -z-xy+0.6',
-        AttractorSystem.lorenz2d =>
+        AttractorSystem.rossler3d =>
+          'dx/dt = -y-z; dy/dt = x+0.2y; dz/dt = 0.2+z(x-5.7)',
+        AttractorSystem.lorenz2d || AttractorSystem.lorenz3d =>
           'dx/dt = 10(y-x); dy/dt = x(28-z)-y; dz/dt = xy-(8/3)z',
       };
       final seed = trajectory.seed;
@@ -400,7 +430,9 @@ class FractalMathematics {
         trajectory.stepSize.toString(),
         trajectory.burnInSteps.toString(),
         trajectory.retainedSteps.toString(),
-        trajectory.projection.name,
+        trajectory.projection == OrbitProjection.camera
+            ? l10n.mathProjectionCamera
+            : trajectory.projection.name,
       ));
     }
     switch (file) {

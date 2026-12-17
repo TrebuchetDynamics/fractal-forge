@@ -1787,6 +1787,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'На конечной решётке случайно блуждающие частицы прилипают к соседним граням.';
 
   @override
+  String get moduleCubicQuaternionJulia =>
+      'Кубическое множество Жюлиа на кватернионах';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Разрешение ограничено. Детали тоньше одного шага луча могут исчезать.';
+
+  @override
   String get moduleBakerMap => 'Отображение пекаря (единичный квадрат)';
 
   @override
@@ -6848,7 +6856,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 фракталов';
+  String get homeFractalCountBadge => '1112 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7269,7 +7277,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1109 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1112 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';
@@ -8376,6 +8384,25 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get vorCapped => 'Поиск остановлен: исчерпан лимит вычислений';
+
+  @override
+  String get mathProjectionCamera => 'Вращаемая 3D-орбита';
+
+  @override
+  String get moduleLorenz3D => 'Аттрактор Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Аттрактор Rössler (3D)';
+
+  @override
+  String get moduleHenonRecurrence => 'Возвраты Эно';
+
+  @override
+  String get henonRecurrenceRate => 'Доля возвратов';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Сравните 256 точек после 100 шагов от начала координат. Светлая ячейка отмечает два посещения, расстояние между которыми не превышает порог.';
 
   @override
   String get moduleDoubleDimer => 'Петли двойной димерной модели';

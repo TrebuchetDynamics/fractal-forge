@@ -1783,6 +1783,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'На скінченній ґратці частинки рухаються випадково і прилипають до сусідніх граней.';
 
   @override
+  String get moduleCubicQuaternionJulia =>
+      'Кубічна множина Жуліа на кватерніонах';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.';
+
+  @override
   String get moduleBakerMap => 'Відображення пекаря (одиничний квадрат)';
 
   @override
@@ -6830,7 +6838,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 фракталів';
+  String get homeFractalCountBadge => '1112 фракталів';
 
   @override
   String get catalogAllFractals => 'Усі фрактали';
@@ -7251,7 +7259,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Досліджуйте 1109 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
+      'Досліджуйте 1112 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.';
 
   @override
   String get settingsSourceCode => 'Вихідний код';
@@ -8358,6 +8366,25 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get vorCapped => 'Пошук зупинено через ліміт обчислень';
+
+  @override
+  String get mathProjectionCamera => '3D-орбіта, яку можна обертати';
+
+  @override
+  String get moduleLorenz3D => 'Атрактор Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Атрактор Rössler (3D)';
+
+  @override
+  String get moduleHenonRecurrence => 'Повернення Ено';
+
+  @override
+  String get henonRecurrenceRate => 'Частка повернень';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Порівняйте 256 точок після 100 кроків від початку координат. Світла клітинка позначає два відвідування, відстань між якими не перевищує поріг.';
 
   @override
   String get moduleDoubleDimer => 'Петлі подвійної димерної моделі';

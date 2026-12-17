@@ -1,3 +1,4 @@
+// Third-party: dla-3d, see THIRD_PARTY_NOTICES.md
 import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -52,11 +53,11 @@ class Dla3DView extends StatefulWidget {
     super.key,
     required this.frame,
     required this.boundaryKey,
-    required this.interactive,
+    this.readoutClearance,
   });
   final DlaFrame frame;
   final GlobalKey? boundaryKey;
-  final bool interactive;
+  final EdgeInsets? readoutClearance;
   @override
   State<Dla3DView> createState() => _DlaState();
 }
@@ -98,19 +99,26 @@ class _DlaState extends State<Dla3DView> {
             painter: DlaPainter(sample, f.view, f.transparent),
           ),
         ),
-        if (widget.interactive)
-          Align(
-            alignment: const Alignment(0, .62),
-            child: Container(
-              decoration: BoxDecoration(
-                color: const Color(0xed122135),
-                borderRadius: BorderRadius.circular(12),
-              ),
-              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-              child: Text(
-                '${sample.cells.length} / ${f.settings.sites} · ${sample.truncated ? AppLocalizations.of(context)!.dlaTruncated : AppLocalizations.of(context)!.dlaSites}',
-                textAlign: TextAlign.center,
-                style: const TextStyle(color: Colors.white, fontSize: 14),
+        if (widget.readoutClearance case final clearance?)
+          Padding(
+            padding: clearance,
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Container(
+                margin: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: const Color(0xed122135),
+                  borderRadius: BorderRadius.circular(12),
+                ),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 12,
+                  vertical: 6,
+                ),
+                child: Text(
+                  '${sample.cells.length} / ${f.settings.sites} · ${sample.truncated ? AppLocalizations.of(context)!.dlaTruncated : AppLocalizations.of(context)!.dlaSites}',
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: Colors.white, fontSize: 14),
+                ),
               ),
             ),
           ),
@@ -127,6 +135,8 @@ class DlaPainter extends CustomPainter {
   final bool transparent;
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.save();
+    canvas.clipRect(Offset.zero & size);
     if (!transparent) canvas.drawColor(const Color(0xff081226), BlendMode.src);
     final a = view.rotation;
     final rotation = Matrix3.rotationZ(a.z)
@@ -141,9 +151,13 @@ class DlaPainter extends CustomPainter {
     }
     points.sort((a, b) => a.z.compareTo(b.z));
     final step = .46 * size.shortestSide * view.zoom / (extent + .55);
+    // The shared 3D gesture handler pans a world XY target, six units high.
+    final pan = view.pan;
+    final target = rotation.transform(Vector3(pan.x, pan.y, 0));
     final center =
         size.center(Offset.zero) -
-        Offset(view.pan.x, view.pan.y) * size.shortestSide * view.zoom;
+        Offset(target.x, -target.y) * (size.height * view.zoom / 6);
+
     final paint = Paint();
     for (final p in points) {
       final position = center + Offset(p.x, -p.y) * step;
@@ -161,6 +175,7 @@ class DlaPainter extends CustomPainter {
         paint,
       );
     }
+    canvas.restore();
   }
 
   @override

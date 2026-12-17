@@ -633,24 +633,25 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           fractalName: exportModule.displayName(l10n),
           shareUrl: exportShareUrl,
         );
-    final frozenState = FractalRenderState(
+    final exportState = FractalRenderState(
       params: exportParams,
       view: exportView,
       transparentBackground: options.transparentBackground,
     );
     final frozenPng = switch (exportModule.id) {
-      'coupled_logistic_map_lattice' => latticeFrameFor(frozenState).png,
-      'dla_3d' => DlaFrame(frozenState).png,
+      'coupled_logistic_map_lattice' => latticeFrameFor(exportState).png,
+      'dla_3d' => DlaFrame(exportState).png,
+      'henon_recurrence' => HenonRecurrenceFrame(exportState).png,
+      'lorenz_3d' || 'rossler_3d' => AttractorTrajectoryPainter.frozen(
+          FractalRenderSnapshot.trajectory(controller, exportState),
+        ).png,
       _ => null,
     };
     final fibonacciCapture = exportModule.id == 'fibonacci_complex_julia'
         ? FibonacciComplexExportCapture.fromBoundary(
             snapshot: FractalRenderSnapshot(
               module: exportModule,
-              state: FractalRenderState(
-                  params: exportParams,
-                  view: exportView,
-                  transparentBackground: options.transparentBackground),
+              state: exportState,
               time: 0,
               glowEnabled: controller.glowEnabled,
               glowSigma: controller.glowSigma,

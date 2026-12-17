@@ -21,6 +21,9 @@ const _uniformAuditExclusions = {
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'dla_3d', // Projects cached lattice sites on Canvas.
   'double_dimer', // Finite geometry on Canvas.
+  'lorenz_3d', // Rotatable finite orbits on Canvas.
+  'rossler_3d',
+  'henon_recurrence', // Thresholded orbit pairs on Canvas.
   'feedback_loop', // Viewer-local raster compositing has no shader uniforms.
   'coupled_logistic_map_lattice', // Bounded periodic grid, no shader.
   'langton_ant', // The exact Canvas view has no shader uniforms.

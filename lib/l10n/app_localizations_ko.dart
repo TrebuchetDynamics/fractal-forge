@@ -1776,6 +1776,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mathDla3d => '유한한 격자에서 무작위로 움직이는 입자가 이웃 면에 달라붙습니다.';
 
   @override
+  String get moduleCubicQuaternionJulia => '3차 사원수 줄리아 집합';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      '해상도가 제한되어 광선 한 단계보다 얇은 부분은 보이지 않을 수 있습니다.';
+
+  @override
   String get moduleBakerMap => '제빵사 사상(단위 정사각형)';
 
   @override
@@ -6551,7 +6558,7 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '프랙탈 1,109개';
+  String get homeFractalCountBadge => '프랙탈 1,112개';
 
   @override
   String get catalogAllFractals => '모든 프랙탈';
@@ -6940,7 +6947,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU 가속으로 앱에 탑재된 프랙탈 1,109개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
+      'GPU 가속으로 앱에 탑재된 프랙탈 1,112개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.';
 
   @override
   String get settingsSourceCode => '소스 코드';
@@ -8007,6 +8014,25 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get vorCapped => '작업 한도에 도달해 탐색을 멈췄습니다.';
+
+  @override
+  String get mathProjectionCamera => '회전 가능한 3D 궤도';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz 끌개(3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler 끌개(3D)';
+
+  @override
+  String get moduleHenonRecurrence => '에농 사상의 재현도';
+
+  @override
+  String get henonRecurrenceRate => '재현율';
+
+  @override
+  String get mathHenonRecurrence =>
+      '원점에서 100단계 진행한 후 256개 점을 비교합니다. 밝은 칸은 두 방문 위치의 거리가 임계값 이하임을 나타냅니다.';
 
   @override
   String get moduleDoubleDimer => '이중 이합체 고리';

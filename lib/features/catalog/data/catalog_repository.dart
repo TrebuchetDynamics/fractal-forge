@@ -37,6 +37,9 @@ class CatalogRepository {
     'epicycles': 'Spectral Fractals',
     'tesseract': 'Scientific Visualization',
     'sle_trace': 'Maps, flows and attractors',
+    'lorenz_3d': 'Maps, flows and attractors',
+    'rossler_3d': 'Maps, flows and attractors',
+    'henon_recurrence': 'Maps, flows and attractors',
     'fk_random_cluster': 'Cellular automata and growth',
     'self_similar_measure': 'IFS and geometric constructions',
     'poisson_voronoi_crossing': 'Cellular automata and growth',
@@ -47,6 +50,7 @@ class CatalogRepository {
     'feedback_loop': 'Procedural and artistic systems',
     // Phoenix is a custom module with no catalog config.
     'phoenix': 'Escape-Time',
+    'quaternion_julia_cubic_3d': 'Complex dynamics',
     'number_wall': 'Number Walls',
   };
 

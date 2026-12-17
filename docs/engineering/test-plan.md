@@ -30,6 +30,18 @@ bats test/scripts/*.bats
 
 The preflight regenerates checkout-local metadata without changing `pubspec.lock` or `rust/Cargo.lock`. Both lock hashes are checked and reported; Rust lock drift stops the gate before Flutter analysis. A full gate requires every terminal stage result; targeted unittest runs above are not a substitute for the complete Python family. See [the export-preparation runbook](runbook.md#offline-check-export-preparation) for the bounded native-assets repair and its dated source-bound results. ACAD-008-74 is done in `7ae1dbd6`; this does not qualify unintegrated feature candidates, device/browser journeys or a later source snapshot. No app suite was rerun by this documentation pass.
 
+## Rotatable trajectories (#771)
+
+Run `flutter test --no-pub test/modules/rotatable_trajectories_test.dart test/modules/attractor_trajectory_model_test.dart test/fractal/attractor_trajectory_compatibility_test.dart test/fractal/attractor_trajectory_pan_test.dart test/fractal/fractal_renderer_gesture_test.dart`.
+Compare each coordinate of steps 1–10 to independent decimal RK4 within 1e-9,
+then check finite bounds, not long-term solver identity. Search Explore for each
+attractor, check its live 3D thumbnail, drag, adjust rotation with accessibility
+actions, and reset. Verify lock, sample reuse, preset replay, decoded frozen PNG
+pixels and switching or disposing while pending. Reopen old 2D views without
+converting them to 3D. Run the catalog, translation, attribution and migration
+gates; the Canvas pair changes no compiled shader. Browser and widget checks
+do not qualify hardware performance or a production build.
+
 ## Lazy Susan flame (#765)
 
 Run `flutter test --no-pub test/modules/lazy_susan_flame_test.dart test/features/catalog/shared_fractal_flame_catalog_test.dart test/modules/fractal_flame_iteration_cap_test.dart test/animated/animated_fractal_flame_frame_delta_test.dart`.
@@ -636,9 +648,43 @@ The isolated focused module/metadata/catalog/shader run passed 292 cases with si
 Run `flutter test --no-pub test/modules/dla_3d_test.dart`. Compare two
 seeded walks cell by cell. Check uniqueness, earlier face neighbors,
 nonzero depth, lattice bounds, budget exhaustion and cancellation during
-an edit. Rotate a saved cluster by 90 degrees, verify the PNG changes,
-then reopen it and require byte-identical export. Check both `dla_3d` and
-`dla` in the Linux thumbnail audit.
+an edit. Check that a locked drag leaves the cluster still, an unlocked drag
+rotates it, and portrait reset restores the default framing without regrowing
+it. Rotate a saved cluster by 90 degrees, verify the PNG changes, then reopen
+it and require byte-identical export. Compare the live thumbnail to the frozen
+frame. Check both `dla_3d` and `dla` in the Linux thumbnail audit.
+
+## Cubic quaternion Julia
+
+Run `flutter test --no-pub test/modules/quaternion_julia_cubic_3d_test.dart`
+with the quadratic slice and rotation tests. Compare each transparent
+64 × 64 hit mask against 1,025 samples per ray using Hamilton products.
+Require both occupied and empty pixels and zero differences outside a
+one-pixel contour band. Check zero and mixed seeds, three camera and slice
+combinations, and PNG pixel equality after saving and reopening a rotated
+slice with a custom constant. At maximum steps and iterations, Grayscale
+must give equal channels on the centre ray. When zoom places the camera
+inside the set, the first exit must still give a nonuniform image.
+
+In Explore, open **Cubic Quaternion Julia**. Drag to rotate, change C2 and
+4D Slice, then save, reopen and export a PNG. If the slice is empty, return
+to Classic and move the slice away from zero in smaller increments. A thin
+feature may fall between ray samples; increase Steps to check it. The
+offscreen test measures finite resolution, not hardware GPU performance.
+
+## Hénon recurrence in Explore
+
+Run `flutter test --no-pub test/modules/henon_recurrence_test.dart`. Check
+coordinates after burn-in, equality at the distance limit, every diagonal and
+mirrored cell, and monotone occupancy up to ε = 2. The test renders the live
+thumbnail, saves and reloads an edit, changes the live threshold after capture,
+and compares the frozen snapshot and decoded 256×256 PNG against the mask.
+
+Search Explore for **Hénon** and open **Hénon recurrence**, not **Hénon Map**.
+Move Threshold from 0 to 0.10 to 0.50. The diagonal stays lit as the percentage
+rises from 0.39% to 5.15% to 33.99% for 256 samples. If you see “No fractals
+match your search.”, clear the query and search for `recurrence`. This checks
+the diagnostic, not hardware performance or OS file delivery.
 
 ## Unit-square baker’s map
 

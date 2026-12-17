@@ -30,6 +30,8 @@ import 'package:flutter_fractals/core/modules/fractals/uniform_spanning_tree_mod
 import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/dla_3d_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/henon_recurrence.dart';
+import 'package:flutter_fractals/core/modules/fractals/trajectory_3d_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_sampler_diag_module.dart';
@@ -43,6 +45,7 @@ import 'package:flutter_fractals/core/modules/fractals/number_wall_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/langton_ant_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/phoenix_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/quaternion_julia_3d_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/quaternion_julia_cubic_3d_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/recursive_sine_sphere_module.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_julia_catalog.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_life_like_catalog.dart';
@@ -133,6 +136,7 @@ class ModuleRegistry {
       if (!catalogIds.contains('hydrogen_orbital'))
         buildHydrogenOrbitalModule(),
       buildQuaternionJulia3DModule(),
+      buildQuaternionJuliaCubic3DModule(),
       buildJuliabulb3DModule(),
       buildRecursiveSineSphereModule(),
       buildRecamanArcsModule(),
@@ -140,6 +144,8 @@ class ModuleRegistry {
       buildSacksSpiralModule(),
       buildZetaCriticalStripModule(),
       buildBakerMapModule(),
+      buildTrajectory3DModule('lorenz_3d'),
+      buildTrajectory3DModule('rossler_3d'),
     ];
 
     // Diagnostics (debug only, always last)
@@ -178,6 +184,9 @@ class ModuleRegistry {
         result.addAll(nova);
       }
       result.add(catalogModules[i]);
+      if (catalogModules[i].id == 'henon') {
+        result.add(buildHenonRecurrenceModule());
+      }
       // Insert Julia and Julia Dual right after Mandelbrot
       if (i == mandelbrotIdx) {
         final julia = customModules.where((m) => m.id == 'julia');

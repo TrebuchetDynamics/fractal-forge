@@ -16,6 +16,35 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, parameter definitions and presets. Shader-backed modules also supply a shader asset and uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Lorenz and Rössler (`lorenz_3d`, `rossler_3d`) are finite Canvas trajectories,
+not ray-marched volumes. From (1, 1, 1), take 8,192 RK4 steps of 0.01 and keep
+each post-step XYZ point, with no burn-in. Lorenz uses (10, 28, 8/3); Rössler
+uses (0.2, 0.2, 5.7). Orthographically project the centered samples onto the
+rotated camera axes with a fixed bounding radius. Drag and the three rotation
+sliders edit the same saved angles. Reset restores the opening pose. Rotation
+invalidates projected paths, not integration. Live thumbnails wait for geometry;
+frozen PNGs redraw the selected camera at output resolution. This adds no
+precision tier or Rust session support. The original planar IDs, serialized
+projections and 5,000/20,000 trajectory defaults are unchanged.
+
+Cubic Quaternion Julia (`quaternion_julia_cubic_3d`) uses the quadratic
+camera and real-first coordinates (x, y, z, sliceW). It iterates q³ + c
+with a fixed four-component constant. The shared 3D slots carry degree 3,
+escape radius 4, the constant at 16–19 and sliceW at 20. The shader samples
+bounded orbits along the ray inside a radius-two ball and bisects the
+first transition six times. Thin features can fall between samples.
+Quadratic presets and Rust session IDs keep their original meaning.
+
+Hénon recurrence (`henon_recurrence`) is a standalone Explore diagnostic,
+not another production fractal. From (0, 0), apply (x, y) → (1 − 1.4x² + y, 0.3x)
+and keep steps 101–356. Rows and columns index these 256 points from 0 to 255,
+starting at the top left. A cell is lit when the Euclidean distance between
+its points is at most ε (`epsilon`, 0–2, default 0.1). Changing ε replaces the
+mask, not the orbit. The readout counts both halves and the diagonal out of
+65,536 pairs. The Canvas view, live thumbnail and frozen raster use the same
+square grid at the selected pan and zoom. Export omits the readout and leaves
+unlit cells transparent when requested. There is no shader or precision tier.
+
 Fractal Flame (`fractal_flame`) stores the Variation option value in slot 10,
 not its chip index. Choices are 0–4 and 41 (Lazy Susan); Swirl remains 3.
 The 41 fixed entries keep their own IDs 0–40. Lazy Susan rotates the post-affine

@@ -1783,6 +1783,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'सीमित जाल में यादृच्छिक रूप से चलते कण पड़ोसी फलक पर चिपकते हैं।';
 
   @override
+  String get moduleCubicQuaternionJulia => 'घन क्वाटरनियन जूलिया';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'रिज़ॉल्यूशन सीमित है। किरण के एक चरण से पतले विवरण छूट सकते हैं।';
+
+  @override
   String get moduleBakerMap => 'बेकर मैप (इकाई वर्ग)';
 
   @override
@@ -6726,7 +6733,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 फ्रैक्टल';
+  String get homeFractalCountBadge => '1112 फ्रैक्टल';
 
   @override
   String get catalogAllFractals => 'सभी फ्रैक्टल';
@@ -7136,7 +7143,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU की मदद से ऐप में उपलब्ध 1109 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
+      'GPU की मदद से ऐप में उपलब्ध 1112 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
 
   @override
   String get settingsSourceCode => 'स्रोत कोड';
@@ -8231,6 +8238,25 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vorCapped => 'काम की सीमा पर खोज रुक गई';
+
+  @override
+  String get mathProjectionCamera => 'घुमाने योग्य 3D कक्षा';
+
+  @override
+  String get moduleLorenz3D => 'Lorenz आकर्षक (3D)';
+
+  @override
+  String get moduleRossler3D => 'Rössler आकर्षक (3D)';
+
+  @override
+  String get moduleHenonRecurrence => 'हेनॉन पुनरावृत्ति';
+
+  @override
+  String get henonRecurrenceRate => 'पुनरावृत्ति दर';
+
+  @override
+  String get mathHenonRecurrence =>
+      'मूल बिंदु से 100 कदम के बाद 256 बिंदुओं की तुलना करें। चमकीला खाना दो ऐसे पड़ाव दिखाता है जिनकी दूरी सीमा से अधिक नहीं है।';
 
   @override
   String get moduleDoubleDimer => 'दोहरे डाइमर के चक्र';

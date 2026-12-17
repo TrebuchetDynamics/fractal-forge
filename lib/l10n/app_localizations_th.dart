@@ -1781,6 +1781,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mathDla3d => 'อนุภาคเดินสุ่มเกาะกับหน้าที่ติดกันในโครงตาข่ายจำกัด';
 
   @override
+  String get moduleCubicQuaternionJulia => 'เซตจูเลียควอเทอร์เนียนกำลังสาม';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'ความละเอียดมีจำกัด รายละเอียดที่บางกว่าหนึ่งก้าวของรังสีอาจหายไป';
+
+  @override
   String get moduleBakerMap => 'แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)';
 
   @override
@@ -6697,7 +6704,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1109 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1112 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7100,7 +7107,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1109 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1112 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -8193,6 +8200,25 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get vorCapped => 'หยุดค้นหาเพราะถึงขีดจำกัดงานแล้ว';
+
+  @override
+  String get mathProjectionCamera => 'วงโคจร 3 มิติที่หมุนได้';
+
+  @override
+  String get moduleLorenz3D => 'ตัวดึงดูด Lorenz (3 มิติ)';
+
+  @override
+  String get moduleRossler3D => 'ตัวดึงดูด Rössler (3 มิติ)';
+
+  @override
+  String get moduleHenonRecurrence => 'การกลับซ้ำของเอนง';
+
+  @override
+  String get henonRecurrenceRate => 'อัตราการกลับซ้ำ';
+
+  @override
+  String get mathHenonRecurrence =>
+      'เปรียบเทียบ 256 จุดหลังจากเดิน 100 ก้าวจากจุดกำเนิด ช่องสว่างแสดงตำแหน่งสองครั้งที่มีระยะห่างไม่เกินเกณฑ์';
 
   @override
   String get moduleDoubleDimer => 'วงวนไดเมอร์คู่';

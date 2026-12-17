@@ -3669,6 +3669,18 @@ abstract class AppLocalizations {
   /// **'Random walkers stick to neighboring faces on a finite lattice.'**
   String get mathDla3d;
 
+  /// No description provided for @moduleCubicQuaternionJulia.
+  ///
+  /// In en, this message translates to:
+  /// **'Cubic Quaternion Julia'**
+  String get moduleCubicQuaternionJulia;
+
+  /// No description provided for @mathCubicQuaternionLimits.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite resolution. Ray samples can miss details thinner than one step.'**
+  String get mathCubicQuaternionLimits;
+
   /// Explore and viewer title. Distinguish the unit-square map from the complex Baker domain.
   ///
   /// In en, this message translates to:
@@ -12674,7 +12686,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1109 fractals'**
+  /// **'1112 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13340,7 +13352,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1109 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1112 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.
@@ -15251,6 +15263,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Search stopped at the work cap'**
   String get vorCapped;
+
+  /// Short math summary and formula label for the 3D trajectory camera projection.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotatable 3D orbit'**
+  String get mathProjectionCamera;
+
+  /// Explore title for the rotatable Lorenz trajectory, distinct from the planar entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Lorenz Attractor (3D)'**
+  String get moduleLorenz3D;
+
+  /// Explore title for the rotatable Rossler trajectory, distinct from the planar entry.
+  ///
+  /// In en, this message translates to:
+  /// **'Rössler Attractor (3D)'**
+  String get moduleRossler3D;
+
+  /// Explore title for the Hénon recurrence plot, distinct from the map.
+  ///
+  /// In en, this message translates to:
+  /// **'Hénon recurrence'**
+  String get moduleHenonRecurrence;
+
+  /// Short viewer label for the percentage of recurrent pairs, including the diagonal.
+  ///
+  /// In en, this message translates to:
+  /// **'Recurrence'**
+  String get henonRecurrenceRate;
+
+  /// Catalog and viewer explanation of the sampling window and distance threshold.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare 256 points after 100 steps from the origin. A lit cell marks two visits within the threshold.'**
+  String get mathHenonRecurrence;
 
   /// No description provided for @moduleDoubleDimer.
   ///

@@ -1793,6 +1793,13 @@ class AppLocalizationsFil extends AppLocalizations {
       'Ang mga partikulong gumagalaw nang sapalaran ay dumidikit sa katabing mukha sa isang limitadong sala-sala.';
 
   @override
+  String get moduleCubicQuaternionJulia => 'Kubikong Quaternion Julia';
+
+  @override
+  String get mathCubicQuaternionLimits =>
+      'Limitado ang resolusyon. Maaaring mawala ang detalyeng mas manipis sa isang hakbang ng sinag.';
+
+  @override
   String get moduleBakerMap => 'Mapa ng panadero (yunit na parisukat)';
 
   @override
@@ -6862,7 +6869,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1109 na fractal';
+  String get homeFractalCountBadge => '1112 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7276,7 +7283,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1109 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1112 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
@@ -8398,6 +8405,25 @@ class AppLocalizationsFil extends AppLocalizations {
   @override
   String get vorCapped =>
       'Huminto ang paghahanap dahil naabot ang limitasyon sa pagkukuwenta';
+
+  @override
+  String get mathProjectionCamera => 'Naiikot na orbit na 3D';
+
+  @override
+  String get moduleLorenz3D => 'Atraktor ni Lorenz (3D)';
+
+  @override
+  String get moduleRossler3D => 'Atraktor ni Rössler (3D)';
+
+  @override
+  String get moduleHenonRecurrence => 'Pagbalik sa mapa ni Hénon';
+
+  @override
+  String get henonRecurrenceRate => 'Dalas ng pagbalik';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Ihambing ang 256 na punto matapos ang 100 hakbang mula sa pinagmulan. Ang maliwanag na kahon ay tanda ng dalawang pagbisita na ang layo ay hindi lampas sa hangganan.';
 
   @override
   String get moduleDoubleDimer => 'Mga ikot ng dobleng dimer';
