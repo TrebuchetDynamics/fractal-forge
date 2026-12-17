@@ -1510,6 +1510,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/lyapunov_and_stability/kicked_harper_map_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CELTIC-SIX-JULIA-790', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
