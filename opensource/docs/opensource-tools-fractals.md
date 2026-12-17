@@ -1,12 +1,13 @@
 # Open-Source Fractal Tools — Reference Document
 
+[Library](../README.md) · [Directory](../REPOSITORIES.md) · [Provenance](reference-corpus-workflow.md)
+
 > **Retained research/planning snapshot, not current implementation guidance.** Upstream capabilities, performance figures, “current” app paths and proposed work below have not been revalidated in this sweep; they carry no current endorsement. Use the [provenance workflow](reference-corpus-workflow.md), [current renderer policy](../../docs/engineering/spec.md#rendering-interface) and [verification plan](../../docs/engineering/test-plan.md) before reuse. Ignored clone paths are not resolvable tracked documentation links or proof of license compatibility.
 
-Analysis of eight open-source projects for applicability to Flutter Fractal Forge (GPU shader-based
-interactive fractal explorer). Each section extracts concrete algorithms, formulas, parameter ranges,
-and GPU patterns that can be directly ported or adapted.
-
----
+These eight studies compare algorithms, parameters and GPU rendering.
+Follow each source link to identify the project. The snippets reflect the
+original investigation. Check the [attribution audit](../../docs/engineering/third-party-audit-2026-12.md)
+and [credit registry](../../THIRD_PARTY_NOTICES.md#registry) before considering reuse.
 
 ## Table of Contents
 
@@ -24,7 +25,7 @@ and GPU patterns that can be directly ported or adapted.
 
 ## 1. glChAoS.P
 
-**Repo**: `opensource/repos/formula-catalogs/glChAoS.P`
+**Source** [BrutPitt/glChAoS.P](https://github.com/BrutPitt/glChAoS.P) · `opensource/repos/formula-catalogs/glChAoS.P`
 **Language**: C++ / OpenGL 4.1 / GLSL
 **Purpose**: Real-time visualization of chaotic dynamical systems (strange attractors) as particle
 clouds. Up to 265 million particles at 60 fps. Also ships a WebGL2/WASM port (wglChAoS.P).
@@ -215,7 +216,7 @@ nearest-neighbor queries. Xorshiro128p PRNG. PLY import/export.
 
 ## 2. Mandelbulber2
 
-**Repo**: `opensource/repos/formula-catalogs/mandelbulber2`
+**Source** [buddhi1980/mandelbulber2](https://github.com/buddhi1980/mandelbulber2) · `opensource/repos/formula-catalogs/mandelbulber2`
 **Language**: C++/Qt5 + OpenCL
 **Purpose**: Professional 3D fractal renderer with 460+ formulas, ray-marching, physically-based
 shading, and distributed rendering. OpenCL kernels exist for every C++ formula.
@@ -538,7 +539,7 @@ Lighting:
 
 ## 3. Psychtoolbox-3
 
-**Repo**: `opensource/repos/research-toolkits/Psychtoolbox-3`
+**Source** [Psychtoolbox-3/Psychtoolbox-3](https://github.com/Psychtoolbox-3/Psychtoolbox-3) · `opensource/repos/research-toolkits/Psychtoolbox-3`
 **Language**: MATLAB/Octave + C/C++ + GLSL
 **Purpose**: Neuroscience visual-stimulus toolkit — GPU-accelerated procedural generation,
 high-precision color science, display calibration, and a complete Mandelbrot demo.
@@ -719,7 +720,7 @@ For fractals, map: `FreqTwoPi` → `zoom`, `Offset` → `center + colorOffset`.
 
 ## 4. FractalExplorer
 
-**Repo**: `opensource/repos/renderers/FractalExplorer`
+**Source** [Kiaticara/FractalExplorer](https://github.com/Kiaticara/FractalExplorer) · `opensource/repos/renderers/interactive-cpp/FractalExplorer`
 **Language**: C++ / GLSL 3.30 (desktop) + GLSL 1.00 ES (web via emscripten)
 **Framework**: raylib + OpenGL 3.3
 **Purpose**: Interactive GPU-accelerated 2D fractal explorer with 10 fractal types. Clean reference
@@ -739,7 +740,7 @@ implementation with one shader file per fractal type.
 
 ### 4.2 Complete Complex Number Library (GLSL)
 
-Directly portable to Flutter fragment shaders:
+Historical fragment shader example
 
 ```glsl
 // Multiply: (a+bi)(c+di) = (ac−bd) + (ad+bc)i
@@ -887,7 +888,7 @@ z -= ComplexDivide(ComplexSin(z), ComplexCos(z));
 
 ## 5. Fractals-Explorer
 
-**Repo**: `opensource/repos/renderers/Fractals-Explorer`
+**Source** [Greece4ever/Fractals-Explorer](https://github.com/Greece4ever/Fractals-Explorer) · `opensource/repos/renderers/interactive-cpp/Fractals-Explorer`
 **Language**: JavaScript/GLSL ES 3.0 (web) + C++/GLSL (native) + C++/OpenCL
 **Purpose**: Multi-backend fractal explorer (WebGL, OpenGL, OpenCL, software CPU). 5 fractal types
 with rotation support and 7 Mandelbrot coloring algorithms.
@@ -1012,7 +1013,7 @@ under the cursor doesn't move.
 
 ## 6. FractalShark
 
-**Repo**: `opensource/repos/renderers/FractalShark`
+**Source** [mattsaccount364/FractalShark](https://github.com/mattsaccount364/FractalShark) · `opensource/repos/renderers/deep-zoom/FractalShark`
 **Language**: C++/CUDA
 **Purpose**: Extreme deep-zoom Mandelbrot renderer supporting magnifications up to 10^150,000.
 Implements perturbation theory, bilinear approximation (BLA), and linear approximation (LA) to
@@ -1031,7 +1032,7 @@ maintain sub-pixel accuracy without arbitrary-precision arithmetic in the hot lo
 
 ### 6.2 Double-Float Arithmetic (GPU-Portable)
 
-The `dblflt` type emulates 64-bit precision from two 32-bit floats. Directly portable to GLSL:
+The `dblflt` type emulates 64-bit precision from two 32-bit floats. Historical GLSL example follows.
 
 ```glsl
 // head + tail decomposition
@@ -1134,7 +1135,7 @@ float smooth_iter = float(n) + 1.0 - log2(log2(length(z)));
 
 ## 7. giulia
 
-**Repo**: `opensource/repos/renderers/giulia`
+**Source** [bernardocrodrigues/giulia](https://github.com/bernardocrodrigues/giulia) · `opensource/repos/renderers/interactive-cpp/giulia`
 **Language**: C++ / GLSL 4.0 + OpenCL 1.2
 **Framework**: OpenGL 4.0 + ImGui + GLFW
 **Purpose**: Interactive Mandelbrot/Julia explorer with dual-precision shaders and 5 color presets.
@@ -1246,7 +1247,7 @@ This is the correct dual-mode shader pattern.
 
 ## 8. shader-fractals
 
-**Repo**: `opensource/repos/formula-catalogs/shader-fractals`
+**Source** [pedrotrschneider/shader-fractals](https://github.com/pedrotrschneider/shader-fractals) · `opensource/repos/formula-catalogs/shader-fractals`
 **Language**: GLSL (Shadertoy-style)
 **Purpose**: Library of 11 standalone GLSL shaders — 5 × 2D (escape-time + geometric) and
 6 × 3D (ray-marched). Thin C++ host; shaders are the entire product.

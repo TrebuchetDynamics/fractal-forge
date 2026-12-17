@@ -1,29 +1,33 @@
-# Flutter Fractal Forge — Refactor & Enhancement Plan
+# Archived rendering proposals
+
+[Library](../README.md) · [Directory](../REPOSITORIES.md) · [Provenance](reference-corpus-workflow.md)
 
 > **Retained research/planning snapshot, not current implementation guidance.** Upstream capabilities, performance figures, “current” app paths and proposed work below have not been revalidated in this sweep; they carry no current endorsement. Use the [provenance workflow](reference-corpus-workflow.md), [current renderer policy](../../docs/engineering/spec.md#rendering-interface) and [verification plan](../../docs/engineering/test-plan.md) before reuse. Ignored clone paths are not resolvable tracked documentation links or proof of license compatibility.
 
-**Based on**: Analysis of 8 open-source fractal projects (see `opensource-tools-fractals.md`)
-**Current state**: ~200 shaders, escape-time catalog pattern, Mandelbulb 3D, Provider state management
-**Dart SDK**: 3.10.7 · **Platforms**: Linux desktop, Android (Impeller/GLES), iOS (Impeller/Metal)
-**Hard constraints**: `provider` only · GLSL ES 3.0 · no new pub.dev deps without justification
+## How to revisit a proposal
 
----
+This plan used an earlier SDK, shader layout and feature set. Reproduce the
+symptom against the [pinned SDK](../../fdroid/flutter.version) before making a
+change. Check the [source studies](opensource-tools-fractals.md) and
+[credit registry](../../THIRD_PARTY_NOTICES.md#registry). Use
+[GitHub Issues and Orbi](../../docs/README.md#queues-and-history) for current work.
 
-## 0. Immediate: Diagnostic Return in mandelbrot_et.frag
+| Historical suggestion | Check first |
+| --- | --- |
+| Replace a diagnostic output | The [legacy Mandelbrot shader](../../shaders/legacy/escape_time/mandelbrot_et.frag) no longer contains the cited `uv01_diag` return. Reproduce any new failure before changing it. |
+| Convert every shader to sRGB | Check the [color study](visual-fidelity-extraction.md) and compare displayed samples before changing a transfer function. |
+| Add a precision tier | Inspect the [precision policy](../../lib/features/renderer/policy/precision_ladder_policy.dart) and its [tests](../../test/renderer/precision_ladder_policy_test.dart). |
 
-`shaders/mandelbrot_et.frag` line ~78 has:
+## 0. Historical diagnostic return
+
+The previous plan reported this temporary diagnostic in the former shader location.
+
 ```glsl
 fragColor = vec4(uv01_diag.x, 0.25, uv01_diag.y, 1.0);
 return;   // ← BLOCKS ALL MANDELBROT RENDERING
 ```
-This was a debug diagnostic that was never removed. **Fix before anything else.**
 
-**File**: `shaders/mandelbrot_et.frag` — delete the two lines above.
-**Verify**: `flutter run` → Mandelbrot renders colored pixels, not a pink-ish gradient.
-
----
-
-## 1. Bug Fixes (prerequisite to all new features)
+## 1. Earlier bug reports
 
 ### Bug 1 — `ProviderNotFoundException` for `FractalController`
 

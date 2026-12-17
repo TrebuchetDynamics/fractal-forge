@@ -1,17 +1,18 @@
 # Visual Fidelity Reference Corpus Extraction
 
-> **Retained research/planning snapshot, not current implementation guidance.** Original source commits and validation receipts below are preserved, including former app paths. Use the [current renderer contract](../../docs/engineering/spec.md#rendering-interface), [shader evidence](../../docs/engineering/performance/SHADER_OPTIMIZATIONS.md) and [provenance workflow](reference-corpus-workflow.md) before reuse; no upstream capability or performance claim was revalidated here.
+[Library](../README.md) · [Directory](../REPOSITORIES.md) · [Provenance](reference-corpus-workflow.md)
 
-Status: second Reference Corpus mining lane. This note distills low-risk visual polish patterns that can improve Flutter Fractal Forge screenshots, catalog thumbnails, and the Browser Web Preview without treating upstream code as app source.
+> **Retained research/planning snapshot, not current implementation guidance.** Original source commits and validation receipts below are preserved, including former app paths. Use the [current renderer contract](../../docs/engineering/spec.md#rendering-interface), [shader evidence](../../docs/engineering/performance/SHADER_OPTIMIZATIONS.md) and [provenance workflow](reference-corpus-workflow.md) before reuse; no upstream capability or performance claim was revalidated here.
 
 ## Current app fit
 
-Visual polish should be mined under the Reference Corpus rules:
+Use the [source records](#provenance-records) to identify the historical
+examples, then compare one change at a time. Keep viewport, device pixel ratio,
+palette, iteration budget and rendering backend fixed.
 
-- Prefer adapted implementations in our own shader/app style.
-- Keep source URL, path, commit, license, and validation signal attached to each idea.
-- Do not copy shader code from GPL/unknown-license projects into app shaders without explicit license review.
-- Validate visual changes with analyzer/shader compile plus screenshot, pixel, or golden-like checks where practical.
+- For palette concerns, compare [rasterized colors](../../test/palette/palette_texture_rasterization_test.dart) before changing the output transfer function.
+- For thumbnail differences, start with the [catalog audit](../../test/catalog/catalog_thumbnail_audit_test.dart) and the [current audit scope](../../docs/planning/visual-fidelity-audit-next.md).
+- For performance claims, keep the same device and report timing separately from the pixel comparison.
 
 ## Ranked implementation candidates
 
@@ -71,7 +72,7 @@ Recommended slice:
 
 - Source repo: https://github.com/Psychtoolbox-3/Psychtoolbox-3
 - Source path: `Psychtoolbox/PsychGLImageProcessing/kPsychEnableSRGBRendering.m`; `Psychtoolbox/License.txt`
-- Source commit: `0749271298e9896756e97e06b3ac9049d814c343`
+- Source commit: [`0749271298e9896756e97e06b3ac9049d814c343`](https://github.com/Psychtoolbox-3/Psychtoolbox-3/tree/0749271298e9896756e97e06b3ac9049d814c343)
 - License: mixed distribution; license file says unlisted material outside `PsychContributed` can generally be assumed MIT, but component-specific license review is required.
 - Idea summary: Treat sRGB/display output as an explicit rendering policy, not an accidental shader detail.
 - Reuse mode: adapted idea only
@@ -82,7 +83,7 @@ Recommended slice:
 
 - Source repo: https://github.com/BrutPitt/glChAoS.P
 - Source path: `readme.md`; `Shaders/colorSpaces.glsl`; `Shaders/filtersFrag.glsl`; `Shaders/bilateralVersions.glsl`; `src/src/ShadersClasses.cpp`
-- Source commit: `f3b604a6885f7e80567c2bffe91f7dd2ef2be4b7`
+- Source commit: [`f3b604a6885f7e80567c2bffe91f7dd2ef2be4b7`](https://github.com/BrutPitt/glChAoS.P/tree/f3b604a6885f7e80567c2bffe91f7dd2ef2be4b7)
 - License: BSD-2-Clause via `license.txt`
 - Idea summary: Post-render stack with gamma/exposure/brightness/contrast, FXAA, multi-pass glow, and threshold/bilateral smoothing; useful as architecture inspiration for optional launch polish.
 - Reuse mode: adapted idea only
@@ -93,7 +94,7 @@ Recommended slice:
 
 - Source repo: https://github.com/paulrobello/par-fractal
 - Source path: `docs/README.md`; `docs/FEATURES.md`; `docs/ARCHITECTURE.md`; `src/fractal/palettes.rs`; `LICENSE`
-- Source commit: `dd7318132b24ff0a0f5255e7a25c833eedbb536b`
+- Source commit: [`dd7318132b24ff0a0f5255e7a25c833eedbb536b`](https://github.com/paulrobello/par-fractal/tree/dd7318132b24ff0a0f5255e7a25c833eedbb536b)
 - License: MIT via `LICENSE`
 - Idea summary: Large static/procedural palette system, cosine palette parameters, palette cycling UX, and explicit render pass ordering with bloom/FXAA options.
 - Reuse mode: adapted idea only
@@ -104,7 +105,7 @@ Recommended slice:
 
 - Source repo: https://github.com/Yilmaz4/MV2
 - Source path: `README.md`; `shaders/render.glsl`; `src/main.cpp`; `LICENSE.txt`
-- Source commit: `d13ac77b6b8cfd440957698c4b736beb9965b052`
+- Source commit: [`d13ac77b6b8cfd440957698c4b736beb9965b052`](https://github.com/Yilmaz4/MV2/tree/d13ac77b6b8cfd440957698c4b736beb9965b052)
 - License: GPL-3.0 via `LICENSE.txt`
 - Idea summary: Smooth coloring, cardioid/period-2 bulb skipping, normal-map lighting, and palette buffer workflow for high-quality Mandelbrot visuals.
 - Reuse mode: adapted idea only
@@ -115,7 +116,7 @@ Recommended slice:
 
 - Source repo: https://github.com/bernardocrodrigues/giulia
 - Source path: `README.md`; `src/gl/shaders/single_precision.shader`; `src/gl/shaders/double_precision.shader`
-- Source commit: `9b4a073a6383b21b2e655b391c01e84a0b9fb744`
+- Source commit: [`9b4a073a6383b21b2e655b391c01e84a0b9fb744`](https://github.com/bernardocrodrigues/giulia/tree/9b4a073a6383b21b2e655b391c01e84a0b9fb744)
 - License: unknown; no local license file found.
 - Idea summary: Compact color preset controls and simple HSV-based fractal coloring UX.
 - Reuse mode: concept only until license is resolved
@@ -126,7 +127,7 @@ Recommended slice:
 
 - Source repo: https://github.com/Greece4ever/Fractals-Explorer
 - Source path: `README.md`; `web/shaders/mandel.glsl`; `docs/shaders/mandel.glsl`
-- Source commit: `07f33315064ef60cdc97e356a6dba251e598d7e6`
+- Source commit: [`07f33315064ef60cdc97e356a6dba251e598d7e6`](https://github.com/Greece4ever/Fractals-Explorer/tree/07f33315064ef60cdc97e356a6dba251e598d7e6)
 - License: unknown; no local license file found.
 - Idea summary: Browser/WebGL escape-time viewer using multiple coloring modes, smooth iteration values, and cosine palette styling.
 - Reuse mode: concept only until license is resolved

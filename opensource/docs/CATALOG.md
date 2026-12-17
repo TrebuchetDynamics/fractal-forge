@@ -1,20 +1,21 @@
-# Flutter Fractal Forge — Opensource Learning Catalog
+# Fractal rendering studies
+
+[Library](../README.md) · [Current project matrix](../MATRIX.md) · [Directory](../REPOSITORIES.md) · [Provenance](reference-corpus-workflow.md)
 
 > **Retained research/planning snapshot, not current implementation guidance.** Upstream capabilities, performance figures, “current” app paths and proposed work below have not been revalidated in this sweep; they carry no current endorsement. Use the [provenance workflow](reference-corpus-workflow.md), [current renderer policy](../../docs/engineering/spec.md#rendering-interface) and [verification plan](../../docs/engineering/test-plan.md) before reuse. Ignored clone paths are not resolvable tracked documentation links or proof of license compatibility.
 
-**19 projects analyzed · All techniques mapped to our codebase · Ready to implement**
-
-Cross-references our actual files in `lib/` and `shaders/`. Companion to
-`opensource-tools-fractals.md` (deep code listings) and `refactor-plan.md` (action plan).
-
----
+This historical matrix has 19 entries. Rows 4 and 10 share an upstream
+name and a combined study. Use the [project directory](../REPOSITORIES.md)
+for unique repositories, revision links, license signals and clone locations.
+See the [eight code studies](opensource-tools-fractals.md) for examples and
+the [archived proposals](refactor-plan.md) for the original implementation ideas.
 
 ## Quick Navigation
 
-- [Project Matrix](#project-matrix) — all 19 at a glance
+- [Project Matrix](#project-matrix) — 19 historical entries
 - [Project Entries](#project-entries) — per-project findings
 - [Synthesis: What to Build](#synthesis-what-to-build)
-- [Shader Pattern Vault](#shader-pattern-vault) — provenance-reviewed GLSL patterns to adapt
+- [Shader Pattern Vault](#shader-pattern-vault) — historical examples subject to source review
 - [Coloring Algorithm Comparison](#coloring-algorithm-comparison)
 - [Precision Tier Map](#precision-tier-map)
 
@@ -32,11 +33,11 @@ Cross-references our actual files in `lib/` and `shaders/`. Companion to
 | 6 | **FractalShark** | C++/CUDA | Mandelbrot deep zoom | CUDA | float→quad→NTT | Perturbation theory, double-float (head+tail) |
 | 7 | **giulia** | C++/GLSL | Mandelbrot, Julia | OpenGL 4.0 | float+double | Dual-mode shader, 5 cosine presets, HSV 3-line |
 | 8 | **shader-fractals** | GLSL | 11 (2D+3D IFS+ray-march) | OpenGL | float | Complete DE library: Mandelbulb/Mandelbox/Menger/Sierpinski |
-| 9 | **DeepDrill** | Swift/macOS | Mandelbrot deep zoom | Metal? | arbitrary | Perturbation + series approx, location/palette files |
+| 9 | **DeepDrill** | C | Mandelbrot deep zoom | Unverified | arbitrary | Perturbation + series approx, location/palette files |
 | 10 | **FractalExplorer** | C++/raylib | 10 types | OpenGL | float | Modular per-type shaders, integer power fast path |
 | 11 | **Fractals-Generator** | C++/CMake | Mandelbrot+variants | CPU/GPU | float+double | Preset system, config-driven rendering |
 | 12 | **MV2** | C++/GLSL 4.6 | Mandelbrot+Julia | OpenGL 4.6 | **native double** | dvec2 uniforms, reference-orbit SSBO, TAA, normal map |
-| 13 | **MandlebrotSetSFML** | C++/CUDA | Any (user-defined) | CUDA | float+double | **NVRTC runtime formula compiler**, custom DSL |
+| 13 | **CUDA-FractalExplorer** | C++/CUDA | Any (user-defined) | CUDA | float+double | **NVRTC runtime formula compiler**, custom DSL |
 | 14 | **KF2** | C++ | Mandelbrot + variants | CPU/OpenCL | MPFR arbitrary | Gold standard perturbation + series approx + glitch detection |
 | 15 | **par-fractal** | Rust/WGSL | 2D+3D, Buddhabrot | WebGPU | float | Multi-pass post-FX (bloom+FXAA), LOD, preset YAML |
 | 16 | **JWildfire** | Java | Flame IFS (903 variations) | GPU partial | float | Largest variation library, keyframe animation |
@@ -49,7 +50,7 @@ Cross-references our actual files in `lib/` and `shaders/`. Companion to
 ## Project Entries
 
 ### 1. glChAoS.P
-**Repo**: `opensource/repos/formula-catalogs/glChAoS.P` · **Docs**: `opensource-tools-fractals.md §1`
+**Source** [BrutPitt/glChAoS.P](https://github.com/BrutPitt/glChAoS.P) · `opensource/repos/formula-catalogs/glChAoS.P` · [Study 1](opensource-tools-fractals.md#1-glchaosp)
 
 **Unique**: Real-time GPU particle visualization of strange attractors. Transform-feedback
 pipeline writes next position back to VBO without CPU roundtrip.
@@ -68,7 +69,7 @@ pipeline writes next position back to VBO without CPU roundtrip.
 ---
 
 ### 2. mandelbulber2
-**Repo**: `opensource/repos/formula-catalogs/mandelbulber2` · **Docs**: `opensource-tools-fractals.md §2`
+**Source** [buddhi1980/mandelbulber2](https://github.com/buddhi1980/mandelbulber2) · `opensource/repos/formula-catalogs/mandelbulber2` · [Study 2](opensource-tools-fractals.md#2-mandelbulber2)
 
 **Unique**: 460+ 3D fractal formulas with OpenCL kernels, full ray-march with physically-based shading.
 
@@ -94,7 +95,7 @@ Lighting: ambient 0.0–0.5, shininess 8–256, aoSamples 4–16
 ---
 
 ### 3. Psychtoolbox-3
-**Repo**: `opensource/repos/research-toolkits/Psychtoolbox-3` · **Docs**: `opensource-tools-fractals.md §3`
+**Source** [Psychtoolbox-3/Psychtoolbox-3](https://github.com/Psychtoolbox-3/Psychtoolbox-3) · `opensource/repos/research-toolkits/Psychtoolbox-3` · [Study 3](opensource-tools-fractals.md#3-psychtoolbox-3)
 
 **Unique**: Neuroscience stimulus toolkit — provides the cleanest minimal Mandelbrot shader
 reference plus rigorous color science.
@@ -106,21 +107,19 @@ reference plus rigorous color science.
 - **Perlin noise GLSL library** (`ClassicPerlinNoiseLib.frag.txt`): for noise-hybrid fractals
 - **Virtual texture pattern**: 1×1 GPU texture with full computation in fragment shader
 
-**Most important code**: `linearToSRGB()` — apply as last step before `fragColor` in every shader.
-
-**Our files**: ALL `shaders/*.frag` files need `linearToSRGB()` added (see `refactor-plan.md §2.2`)
+**Check first.** Trace the output transfer function from the palette to the displayed pixel. The [color study](visual-fidelity-extraction.md#ranked-implementation-candidates) explains the risk of applying sRGB conversion twice.
 
 ---
 
-### 4 & 10. FractalExplorer (two projects)
-**Repos**: `opensource/repos/renderers/FractalExplorer` (raylib/C++) · **Docs**: `opensource-tools-fractals.md §4`
+### 4 & 10. FractalExplorer
+**Source** [Kiaticara/FractalExplorer](https://github.com/Kiaticara/FractalExplorer) · `opensource/repos/renderers/interactive-cpp/FractalExplorer` (raylib/C++) · [Study 4](opensource-tools-fractals.md#4-fractalexplorer)
 
 **Unique**: Complete GLSL complex-number library + one shader file per fractal type (clean reference).
 
 **Fractal types**: Multibrot (z^n+c), Multicorn (conj(z)^n+c), Burning Ship (|Re|+i|Im|)^n+c,
 Julia, Newton z³−1, Newton sin(z), polynomial degree 2/3.
 
-**Key code** (directly portable to Flutter GLSL):
+**Historical code study**
 ```glsl
 vec2 complexPow(vec2 z, float p) {
     float r = pow(dot(z,z), p*0.5);
@@ -146,7 +145,7 @@ vec2 complexCos(vec2 z) { return vec2(cos(z.x)*cosh(z.y), -sin(z.x)*sinh(z.y)); 
 ---
 
 ### 5. Fractals-Explorer
-**Repo**: `opensource/repos/renderers/Fractals-Explorer` · **Docs**: `opensource-tools-fractals.md §5`
+**Source** [Greece4ever/Fractals-Explorer](https://github.com/Greece4ever/Fractals-Explorer) · `opensource/repos/renderers/interactive-cpp/Fractals-Explorer` · [Study 5](opensource-tools-fractals.md#5-fractals-explorer)
 
 **Unique**: Multi-backend (WebGL/OpenGL/OpenCL/CPU) with 7 distinct Mandelbrot coloring algorithms.
 
@@ -171,7 +170,7 @@ void ZoomIntoPoint(vec2i cursor, float delta) {
 ---
 
 ### 6. FractalShark
-**Repo**: `opensource/repos/renderers/FractalShark` · **Docs**: `opensource-tools-fractals.md §6`
+**Source** [mattsaccount364/FractalShark](https://github.com/mattsaccount364/FractalShark) · `opensource/repos/renderers/deep-zoom/FractalShark` · [Study 6](opensource-tools-fractals.md#6-fractalshark)
 
 **Unique**: Extreme deep zoom (10^150,000 magnification) via CUDA perturbation + bilinear
 approximation (BLA). The reference for GPU double-float arithmetic.
@@ -207,7 +206,7 @@ Reference orbit computed once at high precision; all pixels iterate as small flo
 ---
 
 ### 7. giulia
-**Repo**: `opensource/repos/renderers/giulia` (no declared license — do not copy code verbatim; local analysis docs removed before publication)
+**Source** [bernardocrodrigues/giulia](https://github.com/bernardocrodrigues/giulia) · `opensource/repos/renderers/interactive-cpp/giulia` (no declared license — do not copy code verbatim; local analysis docs removed before publication)
 
 **Unique**: Clean dual-mode Mandelbrot/Julia in a single shader. The simplest correct reference implementation.
 
@@ -240,7 +239,7 @@ vec3 hsv2rgb(vec3 c) {
 ---
 
 ### 8. shader-fractals
-**Repo**: `opensource/repos/formula-catalogs/shader-fractals` · **Docs**: `opensource-tools-fractals.md §8`
+**Source** [pedrotrschneider/shader-fractals](https://github.com/pedrotrschneider/shader-fractals) · `opensource/repos/formula-catalogs/shader-fractals` · [Study 8](opensource-tools-fractals.md#8-shader-fractals)
 
 **Unique**: Standalone GLSL library covering 5 × 2D and 6 × 3D fractals. The fastest path to verified DE functions.
 
@@ -272,7 +271,7 @@ vec3 hsv2rgb(vec3 c) {
 ---
 
 ### 9. DeepDrill
-**Repo**: `opensource/repos/renderers/DeepDrill` · **Platform**: macOS Swift
+**Source** [dirkwhoffmann/DeepDrill](https://github.com/dirkwhoffmann/DeepDrill) · `opensource/repos/renderers/deep-zoom/DeepDrill` · **Scope**: Mandelbrot rendering
 
 **Unique**: End-to-end workflow for extreme deep zoom including location files, palette files, and
 a separate `DeepMake` video composer. Demonstrates the full user-facing product around perturbation theory.
@@ -288,7 +287,7 @@ a separate `DeepMake` video composer. Demonstrates the full user-facing product 
 ---
 
 ### 11. fractals-generator
-**Repo**: `opensource/repos/renderers/fractals-generator` · **Language**: C++/CMake with Nix flake
+**Source** [leoraclet/fractals-generator](https://github.com/leoraclet/fractals-generator) · `opensource/repos/renderers/interactive-cpp/fractals-generator` · **Language**: C++/CMake with Nix flake
 
 **Unique**: Preset-driven rendering with examples directory showing parameter combinations.
 
@@ -302,7 +301,7 @@ a separate `DeepMake` video composer. Demonstrates the full user-facing product 
 ---
 
 ### 12. MV2 ⭐ HIGH VALUE
-**Repo**: `opensource/repos/renderers/MV2` · **Language**: C++/GLSL 4.60
+**Source** [Yilmaz4/MV2](https://github.com/Yilmaz4/MV2) · `opensource/repos/renderers/deep-zoom/MV2` · **Language**: C++/GLSL 4.60
 
 **Unique**: The most feature-complete single-shader Mandelbrot reference. Uses **native GPU double
 precision** (`dvec2`, `double` uniforms), SSBOs for reference orbit, perturbation, TAA, normal map.
@@ -365,8 +364,8 @@ for correct atan2 with double inputs where hardware double support is unavailabl
 
 ---
 
-### 13. MandlebrotSetSFML ⭐ HIGH VALUE
-**Repo**: `opensource/repos/renderers/MandlebrotSetSFML` · **Language**: C++/CUDA
+### 13. CUDA-FractalExplorer (formerly MandlebrotSetSFML)
+**Source** [NeKon69/CUDA-FractalExplorer](https://github.com/NeKon69/CUDA-FractalExplorer) · `opensource/repos/renderers/deep-zoom/CUDA-FractalExplorer` · **Language**: C++/CUDA
 
 **Unique**: **Runtime formula compiler** using NVRTC. Users type a formula in a DSL, it compiles to
 CUDA PTX at runtime and runs on GPU. This is the most flexible formula system of all 19 projects.
@@ -398,7 +397,7 @@ Ensure the DSL supports: `sin`, `cos`, `fabs`, `PI`, `GOLDEN_RATIO`, `pow`, `exp
 ---
 
 ### 14. KF2 (Kalles Fraktaler 2)
-**Repo**: `opensource/repos/renderers/kf2` · **Docs**: agent analysis (KF2 section above)
+**Source** [smurfix/kf2](https://github.com/smurfix/kf2) · `opensource/repos/renderers/deep-zoom/kf2` · [KF2 provenance](deep-zoom-precision-ladder-extraction.md#provenance-records)
 
 **Unique**: The gold standard for deep-zoom correctness. Used by the fractal community for
 record-setting zoom depths. Implements the full perturbation + series approximation + glitch
@@ -429,7 +428,7 @@ Where `epsilon` is tuned per zoom level.
 ---
 
 ### 15. par-fractal ⭐ HIGH VALUE
-**Repo**: `opensource/par-fractal` · **Language**: Rust/WGSL · **Has CLAUDE.md**
+**Source** [paulrobello/par-fractal](https://github.com/paulrobello/par-fractal) · `opensource/repos/renderers/rust-wgpu/par-fractal` · **Language**: Rust/WGSL · [Legacy path notes](../repos/README.md#check-or-refresh)
 
 **Unique**: Modern WebGPU renderer with the most complete post-processing pipeline and adaptive LOD system.
 
@@ -465,7 +464,7 @@ density buffer rather than coloring by escape iteration count. Produces nebula-l
 ---
 
 ### 16. JWildfire
-**Repo**: `opensource/repos/formula-catalogs/JWildfire` · **Language**: Java
+**Source** [thargor6/JWildfire](https://github.com/thargor6/JWildfire) · `opensource/repos/formula-catalogs/JWildfire` · **Language**: Java
 
 **Unique**: 903 parameterizable variation functions for flame IFS fractals. The largest open-source
 variation library. Also includes "Dancing Flames" (audio-reactive animation) and MutaGen (genetic
@@ -507,7 +506,7 @@ envelopes. In our context: could map to parameter oscillation.
 ---
 
 ### 17. FractaVista
-**Repo**: `opensource/repos/renderers/FractaVista` · **Language**: C++17/OpenGL 4.3
+**Source** [Krish2882005/FractaVista](https://github.com/Krish2882005/FractaVista) · `opensource/repos/renderers/interactive-cpp/FractaVista` · **Language**: C++17/OpenGL 4.3
 
 **Unique**: OpenGL **compute shaders** (not fragment shaders) for fractal generation. Clean
 modular architecture with nlohmann/json for preset serialization and spdlog for structured logging.
@@ -538,7 +537,7 @@ one pixel. Writes directly to image2D. Different from fragment shader approach:
 ---
 
 ### 18. Fractl
-**Repo**: `opensource/repos/renderers/Fractl` · **Language**: Rust
+**Source** [Shapur1234/Fractl](https://github.com/Shapur1234/Fractl) · `opensource/repos/renderers/rust-wgpu/Fractl` · **Language**: Rust
 
 **Unique**: Compile-time feature flags selecting precision and backend.
 
@@ -564,7 +563,7 @@ future Flutter Web fractal support.
 ---
 
 ### 19. GAPFixFractal ⭐ UNIQUE
-**Repo**: `opensource/repos/renderers/GAPFixFractal` · **Language**: C++/Qt5/CUDA
+**Source** [bernds/GAPFixFractal](https://github.com/bernds/GAPFixFractal) · `opensource/repos/renderers/deep-zoom/GAPFixFractal` · **Language**: C++/Qt5/CUDA
 
 **Unique**: The most sophisticated arbitrary-precision fractal renderer with a hybrid formula system,
 gradient editor, and CUDA acceleration.

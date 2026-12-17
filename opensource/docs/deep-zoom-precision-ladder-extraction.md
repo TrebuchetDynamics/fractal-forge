@@ -1,17 +1,23 @@
 # Deep-Zoom Precision Ladder Extraction
 
-> **Retained research/planning snapshot, not current implementation guidance.** Original source commits and validation receipts below are preserved, including former app paths. Use the [current renderer contract](../../docs/engineering/spec.md#rendering-interface), [shader evidence](../../docs/engineering/performance/SHADER_OPTIMIZATIONS.md) and [provenance workflow](reference-corpus-workflow.md) before reuse; no upstream capability or performance claim was revalidated here.
+[Library](../README.md) · [Directory](../REPOSITORIES.md) · [Provenance](reference-corpus-workflow.md)
 
-Status: first Reference Corpus mining lane. This note distills deep-zoom patterns that can inform Flutter Fractal Forge's `Precision Ladder` without treating upstream code as app source.
+> **Retained research/planning snapshot, not current implementation guidance.** Original source commits and validation receipts below are preserved, including former app paths. Use the [current renderer contract](../../docs/engineering/spec.md#rendering-interface), [shader evidence](../../docs/engineering/performance/SHADER_OPTIMIZATIONS.md) and [provenance workflow](reference-corpus-workflow.md) before reuse; no upstream capability or performance claim was revalidated here.
 
 ## Current app seam
 
-Flutter Fractal Forge already has a deep-zoom routing seam:
+Use these paths to repeat the investigation. The later experiment logs retain
+the paths and checks used at the time.
 
-- `lib/features/renderer/policy/precision_ladder_policy.dart` selects `gpuFloat`, `gpuDoubleFloat`, `gpuPerturbation`, or `cpu`.
-- `lib/features/renderer/policy/deep_zoom_precision_policy.dart` owns zoom thresholds and hysteresis inputs.
-- `lib/features/renderer/cpu/cpu_render_isolate.dart` is the current CPU Precision execution seam.
-- `test/deep_zoom_precision_policy_test.dart` checks threshold and routing behavior.
+| Question | Implementation | Check |
+| --- | --- | --- |
+| Which rendering path is selected? | [Precision ladder](../../lib/features/renderer/policy/precision_ladder_policy.dart) | [Routing tests](../../test/renderer/precision_ladder_policy_test.dart) |
+| How is the reference orbit computed? | [Deep reference orbit](../../lib/core/services/rendering/deep_reference_orbit.dart) | [Orbit tests](../../test/services/deep_reference_orbit_test.dart) |
+| Where does CPU rendering run? | [CPU render isolate](../../lib/features/renderer/cpu/pipeline/cpu_render_isolate.dart) | [Isolate tests](../../test/cpu/cpu_render_isolate_test.dart) |
+
+Start with the [source records](#provenance-records). For a comparison, keep the
+center as decimal text, hold the iteration budget fixed and report both the
+chosen path and any pixels that could not be resolved.
 
 ## Extracted patterns
 
@@ -36,7 +42,7 @@ Build a CPU-side reference-orbit model and tests before changing shaders:
 
 - Source repo: https://github.com/smurfix/kf2
 - Source path: `README.md`; `HACKING.md`; `cl/floatexp_pre.cl`; `cl/double_pre.cl`
-- Source commit: `a5ec69a7b94a0a648e4548f5934cf3fd2d3298a4`
+- Source commit: [`a5ec69a7b94a0a648e4548f5934cf3fd2d3298a4`](https://github.com/smurfix/kf2/tree/a5ec69a7b94a0a648e4548f5934cf3fd2d3298a4)
 - License: AGPL-3.0 via `LICENSE.md`
 - Idea summary: Perturbation plus series approximation from a high-precision reference; glitch/rebase loop is part of correctness, not optional polish.
 - Reuse mode: adapted idea only
@@ -47,7 +53,7 @@ Build a CPU-side reference-orbit model and tests before changing shaders:
 
 - Source repo: https://github.com/mattsaccount364/FractalShark
 - Source path: `README.md`
-- Source commit: `5c599e0c8c75bc020c0235fd9a926d328bacf1c5`
+- Source commit: [`5c599e0c8c75bc020c0235fd9a926d328bacf1c5`](https://github.com/mattsaccount364/FractalShark/tree/5c599e0c8c75bc020c0235fd9a926d328bacf1c5)
 - License: GPL-3.0 via `LICENSE`
 - Idea summary: Experimental CUDA reference-orbit acceleration, linear approximation variants, float+exponent numeric types, reference orbit compression, and periodic feature finding.
 - Reuse mode: adapted idea only
@@ -58,7 +64,7 @@ Build a CPU-side reference-orbit model and tests before changing shaders:
 
 - Source repo: https://github.com/Yilmaz4/MV2
 - Source path: `README.md`
-- Source commit: `d13ac77b6b8cfd440957698c4b736beb9965b052`
+- Source commit: [`d13ac77b6b8cfd440957698c4b736beb9965b052`](https://github.com/Yilmaz4/MV2/tree/d13ac77b6b8cfd440957698c4b736beb9965b052)
 - License: GPL-3.0 via `LICENSE.txt`
 - Idea summary: GPU-side Mandelbrot perturbation and native `dvec2` custom-equation UX, with explicit limitations for non-Mandelbrot and non-integer powers.
 - Reuse mode: adapted idea only
@@ -69,7 +75,7 @@ Build a CPU-side reference-orbit model and tests before changing shaders:
 
 - Source repo: https://github.com/dirkwhoffmann/DeepDrill
 - Source path: `docs/docs/Theory/Perturbation.html`; `docs/docs/Overview/About.html`
-- Source commit: `2b143c34b653ffd3d45c0a468db0ee8105edeb80`
+- Source commit: [`2b143c34b653ffd3d45c0a468db0ee8105edeb80`](https://github.com/dirkwhoffmann/DeepDrill/tree/2b143c34b653ffd3d45c0a468db0ee8105edeb80)
 - License: GPL-3.0 via `LICENSE`
 - Idea summary: Clear explanation of reference orbit, delta orbit, Pauldelbrot glitch criterion, and multi-round recomputation.
 - Reuse mode: adapted idea only
@@ -80,7 +86,7 @@ Build a CPU-side reference-orbit model and tests before changing shaders:
 
 - Source repo: https://github.com/rust-fractal/rust-fractal-core
 - Source path: `README.md`; `benchmarks/4096.toml`; `benchmarks/512.toml`
-- Source commit: `6af4724c0c613ae26bddce9db953bc92da302922`
+- Source commit: [`6af4724c0c613ae26bddce9db953bc92da302922`](https://github.com/rust-fractal/rust-fractal-core/tree/6af4724c0c613ae26bddce9db953bc92da302922)
 - License: GPL-3.0 via `LICENSE`
 - Idea summary: Perturbation, automatic glitch correction, series approximation, probe-based skip selection, Rayon loops, and location/options files.
 - Reuse mode: adapted idea only
@@ -91,7 +97,7 @@ Build a CPU-side reference-orbit model and tests before changing shaders:
 
 - Source repo: https://github.com/rust-fractal/rust-fractal-gui
 - Source path: `README.md`; `src/render_thread.rs`
-- Source commit: `c6f2e8c87d0aef042abf2da46eecc5d83b80efa7`
+- Source commit: [`c6f2e8c87d0aef042abf2da46eecc5d83b80efa7`](https://github.com/rust-fractal/rust-fractal-gui/tree/c6f2e8c87d0aef042abf2da46eecc5d83b80efa7)
 - License: GPL-3.0 via `LICENSE`
 - Idea summary: GUI progress model around glitched-pixel work, render thread communication, and deep-zoom navigation shortcuts.
 - Reuse mode: adapted idea only

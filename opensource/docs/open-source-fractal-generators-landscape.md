@@ -1,14 +1,26 @@
-# Topological Fidelity and Computational Paradigms in Open-Source Fractal Generation
+# Fractal generators by rendering approach
+
+[Library](../README.md) · [Directory](../REPOSITORIES.md) · [Provenance](reference-corpus-workflow.md)
+
+Jump to the [desktop](#mature-desktop-explorers), [browser](#browser-native-and-webgpu-webgl-projects),
+[deep zoom](#deep-zoom-cli-and-rendering-core-projects) or [flame and IFS](#flame-and-ifs-ecosystem)
+tables. The [starting points](../README.md#pick-a-starting-point) include newer studies of mobile viewers, grammars, dynamics and terrain.
 
 > **Retained research/planning snapshot, not current implementation guidance.** Upstream capabilities, performance figures, “current” app paths and proposed work below have not been revalidated in this sweep; they carry no current endorsement. Use the [provenance workflow](reference-corpus-workflow.md), [current renderer policy](../../docs/engineering/spec.md#rendering-interface) and [verification plan](../../docs/engineering/test-plan.md) before reuse. Ignored clone paths are not resolvable tracked documentation links or proof of license compatibility.
 
 ## The Intersection of Mathematical Dynamics and Open-Source Software Engineering
 
-The generation of fractal geometry represents one of the most computationally demanding, mathematically rich, and visually spectacular domains within computer science. Defined by the property of self-similarity across infinite scales, fractals are manifestations of iterative mathematical functions that require recursive evaluations either in the complex plane or within higher-dimensional topological spaces. The exploration of these boundaries—whether through the classic Mandelbrot set, multidimensional Julia sets, or highly complex Iterated Function Systems (IFS)—has historically been constrained by the processing limitations of central processing units (CPUs) and the rigid precision of standard floating-point architectures. However, the open-source software ecosystem has continuously democratized access to these mathematical structures, effectively transforming fractal generation into a premier proving ground for high-performance computing, novel programming languages, and advanced graphical application programming interfaces (APIs).
+A useful first distinction is what a renderer accumulates. An escape-time
+explorer evaluates orbits for a grid of pixels. A flame renderer builds a
+density image from visits to points. A ray marcher takes steps through a
+volume. The three produce pictures, but their error signals differ.
 
-The repository landscape on platforms such as GitHub reveals a vibrant, multi-disciplinary intersection of theoretical mathematics and pragmatic software engineering. Developers frequently leverage fractal generation to benchmark concurrent programming models, test parallel execution pipelines, and push the limits of modern rendering engines, including WebGPU, CUDA, OpenCL, and Apple's Metal architecture. This exhaustive analysis conducts a deep investigation into the open-source fractal generation landscape, categorizing prominent repositories by their underlying mathematical principles, architectural designs, user interface paradigms, and the specific software engineering techniques they employ.
-
-By tracing the lineage from classic DOS-based assembly programs to contemporary, massively parallel, browser-based rendering engines, this report articulates how the pursuit of topological fidelity drives ongoing innovations in computational geometry and algorithm optimization.
+| Approach | Control in a comparison | First sign of a problem |
+| --- | --- | --- |
+| Escape time | Same complex coordinates, bailout and iteration count | Adjacent positions collapse or escape counts disagree |
+| Orbit density | Same seed, sample count and exposure | Empty regions or unstable density after normalization |
+| Ray marching | Same camera, step limit and hit tolerance | Holes, clipping or unstable silhouettes |
+| L-systems | Same axiom, rule order and depth | A divergent word or an unbalanced turtle stack |
 
 ## The Foundations: Classic and Historical Fractal Generation
 
@@ -253,15 +265,15 @@ As arbitrary precision libraries continue to push the theoretical boundaries of 
 
 ---
 
-# Open-Source Fractal Generators on GitHub
+## GitHub project comparisons
 
 ## Scope and methodology
 
-GitHub’s fractal scene is broad enough that simple topic browsing is not sufficient on its own. At the time of research, GitHub’s topic pages showed 1,457 public repositories under fractal, 1,044 under mandelbrot, 38 under mandelbulb, and 14 under fractal-flame. The broad fractal topic is also noisy: some of its most-starred results are unrelated package wrappers such as Laravel API tools, so a useful list has to be manually filtered for actual mathematical renderers, explorers, editors, and rendering cores.
-
-This ecosystem is also more alive than people often assume. XaoS published 4.3.3 in late November 2025; Mandelbulber published v2.33 on March 29, 2026; Fraqtive shipped a GitHub release in March 2023; and FractalAI showed open pull-request activity in June 2026. In other words, GitHub fractal software is a mix of long-lived classics, maintained forks, and very modern WebGPU/WebGL experiments.
-
-I treated “fractal generator” broadly enough to include polished desktop applications, browser explorers, flame/IFS editors, deep-zoom renderers, command-line tools, and rendering libraries with example applications. I excluded unrelated libraries that merely use the word “fractal” for API transformation or other non-mathematical purposes.
+This survey grouped projects by the questions they could help investigate.
+Titles and feature descriptions below reflect the earlier survey. Follow a
+project link for its current home or use the [revision directory](../REPOSITORIES.md)
+to inspect a specific snapshot. For aliases and ambiguous names see the
+[identity notes](landscape-unresolved.md).
 
 ## Mature desktop explorers
 
@@ -269,16 +281,16 @@ For people who want installable software rather than demo code, the strongest Gi
 
 | Project | Primary stack | Main niche | Why it stands out |
 |---|---|---|---|
-| xaos-project/XaoS | C++ / Qt desktop | Real-time 2D exploration | The defining classic for smooth zooming: XaoS describes itself as a real-time interactive fractal zoomer with smooth zoom, multiple fractal types, coloring modes, autopilot, random palettes, and ongoing releases. |
-| fract4d/gnofract4d | Python desktop | Formula-driven 2D rendering | Gnofract 4D is a long-running fractal program for Unix-like systems, and the surrounding fract4d/formulas repository explicitly says many formulas are compatible with Gnofract 4D and FRACTINT. |
-| mimecorg/fraqtive | Qt desktop | Mandelbrot-family rendering | Fraqtive focuses on Mandelbrot-family fractals, anti-aliased image output, real-time navigation, Julia previews, and even OpenGL-rendered 3D scenes. |
-| LegalizeAdulthood/iterated-dynamics | C++17 desktop | Huge formula catalog | Iterated Dynamics is unusually broad: its README lists Mandelbrot and Julia variants, Barnsley IFS, Lyapunov, Lorenz attractors, Burning Ship, bifurcation plots, and much more. |
-| PaulTheLionHeart/manpwin | Windows desktop | FRACTINT-derived workflow | A Windows fractal generator derived from DOS FRACTINT, useful if you want an older-school formula ecosystem in a Windows-native program. |
-| thargor6/JWildfire | Java desktop | Flame fractals and animation | JWildfire describes itself as a powerful, flexible flame fractal generator/editor, Java-based, cross-platform, able to render huge images, with an alternative GPU renderer available. |
-| mfeemster/fractorium | Qt / C++ / OpenCL | Flame-fractal editing | Fractorium is a Qt-based flame editor built around the Ember and EmberCL engines, with OpenCL support and packaged installers for Windows, macOS, and Linux. |
-| Syntopia/Fragmentarium | C++ / OpenGL / GLSL / Qt | GPU fractals and shader experimentation | Fragmentarium is a cross-platform GPU IDE/renderer aimed at fractals and generative systems, with examples such as Mandelbulb, Mandelbox, kaleidoscopic IFS, and quaternion Julia. |
-| 3Dickulus/FragM | Fragmentarium-derived desktop app | Maintained Fragmentarium fork | FragM is a long-running fork of Fragmentarium that bundles years of community fixes and features; GitHub shows a release line continuing into late 2024. |
-| buddhi1980/mandelbulber2 | Desktop 3D renderer | High-end 3D fractal art | Mandelbulber is still the heavyweight 3D choice on GitHub: Mandelbulb, Mandelbox, IFS, many other 3D formulas, customizable materials, image/video workflows, and releases continuing into 2026. |
+| [xaos-project/XaoS](https://github.com/xaos-project/XaoS) | C++ / Qt desktop | Real-time 2D exploration | The defining classic for smooth zooming: XaoS describes itself as a real-time interactive fractal zoomer with smooth zoom, multiple fractal types, coloring modes, autopilot, random palettes, and ongoing releases. |
+| [fract4d/gnofract4d](https://github.com/fract4d/gnofract4d) | Python desktop | Formula-driven 2D rendering | Gnofract 4D is a long-running fractal program for Unix-like systems, and the surrounding fract4d/formulas repository explicitly says many formulas are compatible with Gnofract 4D and FRACTINT. |
+| [mimecorg/fraqtive](https://github.com/mimecorg/fraqtive) | Qt desktop | Mandelbrot-family rendering | Fraqtive focuses on Mandelbrot-family fractals, anti-aliased image output, real-time navigation, Julia previews, and even OpenGL-rendered 3D scenes. |
+| [LegalizeAdulthood/iterated-dynamics](https://github.com/LegalizeAdulthood/iterated-dynamics) | C++17 desktop | Huge formula catalog | Iterated Dynamics is unusually broad: its README lists Mandelbrot and Julia variants, Barnsley IFS, Lyapunov, Lorenz attractors, Burning Ship, bifurcation plots, and much more. |
+| [PaulTheLionHeart/manpwin](https://github.com/PaulTheLionHeart/manpwin) | Windows desktop | FRACTINT-derived workflow | A Windows fractal generator derived from DOS FRACTINT, useful if you want an older-school formula ecosystem in a Windows-native program. |
+| [thargor6/JWildfire](https://github.com/thargor6/JWildfire) | Java desktop | Flame fractals and animation | JWildfire describes itself as a powerful, flexible flame fractal generator/editor, Java-based, cross-platform, able to render huge images, with an alternative GPU renderer available. |
+| [mfeemster/fractorium](https://github.com/mfeemster/fractorium) | Qt / C++ / OpenCL | Flame-fractal editing | Fractorium is a Qt-based flame editor built around the Ember and EmberCL engines, with OpenCL support and packaged installers for Windows, macOS, and Linux. |
+| [Syntopia/Fragmentarium](https://github.com/Syntopia/Fragmentarium) | C++ / OpenGL / GLSL / Qt | GPU fractals and shader experimentation | Fragmentarium is a cross-platform GPU IDE/renderer aimed at fractals and generative systems, with examples such as Mandelbulb, Mandelbox, kaleidoscopic IFS, and quaternion Julia. |
+| [3Dickulus/FragM](https://github.com/3Dickulus/FragM) | Fragmentarium-derived desktop app | Maintained Fragmentarium fork | FragM is a long-running fork of Fragmentarium that bundles years of community fixes and features; GitHub shows a release line continuing into late 2024. |
+| [buddhi1980/mandelbulber2](https://github.com/buddhi1980/mandelbulber2) | Desktop 3D renderer | High-end 3D fractal art | Mandelbulber is still the heavyweight 3D choice on GitHub: Mandelbulb, Mandelbox, IFS, many other 3D formulas, customizable materials, image/video workflows, and releases continuing into 2026. |
 
 ## Browser-native and WebGPU WebGL projects
 
@@ -286,16 +298,16 @@ Several names from your seed list are easiest to verify today under slightly dif
 
 | Project | Primary stack | Main niche | Why it stands out |
 |---|---|---|---|
-| JMaio/mandelbrot-maps | React / WebGL / TypeScript | Modern Mandelbrot/Julia explorer | A polished web Mandelbrot and Julia explorer built with React and WebGL, and the clearest current GitHub home for Mandelbrot Maps. |
-| zz85/FractalLab | JavaScript / WebGL | Classic web 3D fractal raytracer | An early but still important WebGL interactive fractal renderer/raytracer; historically notable and still easy to reference on GitHub. |
-| Syntopia/FragmentariumWeb | React / TypeScript / WebGL2 | Browser 3D fractal IDE | A web version of the Fragmentarium idea: live fragment editing, progressive rendering, keyframing, sessions, and GitHub-backed session sources. |
-| Shinigami92/Fractr | TypeScript / Vue / WebGPU / WGSL | Real-time first-person 3D exploration | One of the most ambitious modern browser fractal repos I found: 19 fractals, many color and render modes, first-person controls, saves, mobile support, and WebGPU rendering. |
-| Nooshu/FractalAI | Web app | Large 2D fractal catalog | FractalAI presents itself as a web-based 2D generator with a very large fractal collection and an ML-assisted “interesting view” discovery system. |
-| Greece4ever/Fractals-Explorer | OpenGL / WebGL / OpenCL | Multi-backend 2D exploration | A GPU-accelerated explorer covering Mandelbrot, Julia, Newton, Tricorn, and Burning Ship, with both native and browser-facing angles. |
-| ikelaiah/webgl-fractal-explorer | WebGL + JS/Web Workers | Deep-zoom browser playground | GitHub topic pages describe it as a 2D browser playground with fast WebGL rendering plus a CPU refinement path for sharper deep zooms. |
-| Xhst/multibrot-set | TypeScript / WebGL | Multibrot and Julia visualization | A focused visualizer for Multibrot and Julia sets with multiple coloring techniques and WebGL rendering. |
-| cslarsen/mandelbrot-js | JavaScript / HTML5 Canvas | Minimal, readable Mandelbrot renderer | A well-known vanilla JavaScript Canvas renderer; useful both as a demo and as a codebase to study. |
-| Ngalstyan4/mandelbrot-wasm-rust-rayon | Rust / Rayon / WASM / Web Workers | Rust-in-the-browser Mandelbrot | An interactive Mandelbrot explorer that parallelizes with Rayon and compiles to WebAssembly, demonstrating a strong browser-performance path without a large framework. |
+| [JMaio/mandelbrot-maps](https://github.com/JMaio/mandelbrot-maps) | React / WebGL / TypeScript | Modern Mandelbrot/Julia explorer | A polished web Mandelbrot and Julia explorer built with React and WebGL, and the clearest current GitHub home for Mandelbrot Maps. |
+| [zz85/FractalLab](https://github.com/zz85/FractalLab) | JavaScript / WebGL | Classic web 3D fractal raytracer | An early but still important WebGL interactive fractal renderer/raytracer; historically notable and still easy to reference on GitHub. |
+| [Syntopia/FragmentariumWeb](https://github.com/Syntopia/FragmentariumWeb) | React / TypeScript / WebGL2 | Browser 3D fractal IDE | A web version of the Fragmentarium idea: live fragment editing, progressive rendering, keyframing, sessions, and GitHub-backed session sources. |
+| [Shinigami92/Fractr](https://github.com/Shinigami92/Fractr) | TypeScript / Vue / WebGPU / WGSL | Real-time first-person 3D exploration | One of the most ambitious modern browser fractal repos I found: 19 fractals, many color and render modes, first-person controls, saves, mobile support, and WebGPU rendering. |
+| [Nooshu/FractalAI](https://github.com/Nooshu/FractalAI) | Web app | Large 2D fractal catalog | FractalAI presents itself as a web-based 2D generator with a very large fractal collection and an ML-assisted “interesting view” discovery system. |
+| [Greece4ever/Fractals-Explorer](https://github.com/Greece4ever/Fractals-Explorer) | OpenGL / WebGL / OpenCL | Multi-backend 2D exploration | A GPU-accelerated explorer covering Mandelbrot, Julia, Newton, Tricorn, and Burning Ship, with both native and browser-facing angles. |
+| [ikelaiah/webgl-fractal-explorer](https://github.com/ikelaiah/webgl-fractal-explorer) | WebGL + JS/Web Workers | Deep-zoom browser playground | GitHub topic pages describe it as a 2D browser playground with fast WebGL rendering plus a CPU refinement path for sharper deep zooms. |
+| [Xhst/multibrot-set](https://github.com/Xhst/multibrot-set) | TypeScript / WebGL | Multibrot and Julia visualization | A focused visualizer for Multibrot and Julia sets with multiple coloring techniques and WebGL rendering. |
+| [cslarsen/mandelbrot-js](https://github.com/cslarsen/mandelbrot-js) | JavaScript / HTML5 Canvas | Minimal, readable Mandelbrot renderer | A well-known vanilla JavaScript Canvas renderer; useful both as a demo and as a codebase to study. |
+| [Ngalstyan4/mandelbrot-wasm-rust-rayon](https://github.com/Ngalstyan4/mandelbrot-wasm-rust-rayon) | Rust / Rayon / WASM / Web Workers | Rust-in-the-browser Mandelbrot | An interactive Mandelbrot explorer that parallelizes with Rayon and compiles to WebAssembly, demonstrating a strong browser-performance path without a large framework. |
 
 ## Deep-zoom CLI and rendering-core projects
 
@@ -303,16 +315,16 @@ The deepest technical innovation on GitHub is concentrated in Mandelbrot-focused
 
 | Project | Primary stack | Main niche | Why it stands out |
 |---|---|---|---|
-| rust-fractal/rust-fractal-core | Rust | Deep-zoom Mandelbrot core | Implements perturbation, series approximation, glitch correction, MPFR-backed arbitrary precision, and multiple save formats; explicitly aimed at very deep zooms. |
-| rust-fractal/rust-fractal-gui | Rust / Druid | GUI for deep-zoom Mandelbrot | A GUI frontend for rust-fractal-core, exposing perturbation-based rendering and multithreading in an end-user application. |
-| mattsaccount364/FractalShark | C++ / CUDA / Windows | Experimental Mandelbrot research renderer | The author describes FractalShark as an experimental, NVIDIA-focused Mandelbrot renderer and explicitly notes that it is a research project rather than a polished consumer app. |
-| smurfix/kf2 | C++ / C | Kalles Fraktaler lineage on GitHub | A GitHub fork of Kalle’s Fractaler, representing the deep-zoom Mandelbrot tradition that many later high-precision renderers build on. |
-| flutomax/nanobrot | Pascal / C++ | Huge-zoom Mandelbrot renderer | Nanobrot focuses on high-quality Mandelbrot rendering at huge zoom values and can import/export Kalles Fraktaler files. |
-| paulrobello/par-fractal | Rust / WebGPU | Cross-platform 2D and 3D renderer | A modern Rust/WebGPU renderer that advertises 35 fractal types across 2D and 3D, browser support, screenshots, video, palettes, and interaction tooling. |
-| IsaMorphic/FractalSharp | C# | Extensible rendering library | Best viewed as a toolkit rather than a turnkey desktop app: a C# rendering library with algorithms and an example application for building your own renderer. |
-| NeKon69/CUDA-FractalExplorer | C++20 / CUDA / SFML / TGUI | Dual-view Mandelbrot/Julia exploration | Pairs a GPU-first Mandelbrot explorer with an instant Julia side view and even runtime formula compilation via NVRTC. |
-| esimov/gobrot | Go | Simple PNG generator | A clean Go command-line Mandelbrot image renderer that uses goroutines and exposes palettes, smoothness, output size, and iteration settings. |
-| crapp/geomandel | C++11 CLI | Batch rendering and export | A command-line renderer for Mandelbrot, Julia, Tricorn, and Burning Ship with image output or CSV export, good for scripting and pipeline work. |
+| [rust-fractal/rust-fractal-core](https://github.com/rust-fractal/rust-fractal-core) | Rust | Deep-zoom Mandelbrot core | Implements perturbation, series approximation, glitch correction, MPFR-backed arbitrary precision, and multiple save formats; explicitly aimed at very deep zooms. |
+| [rust-fractal/rust-fractal-gui](https://github.com/rust-fractal/rust-fractal-gui) | Rust / Druid | GUI for deep-zoom Mandelbrot | A GUI frontend for rust-fractal-core, exposing perturbation-based rendering and multithreading in an end-user application. |
+| [mattsaccount364/FractalShark](https://github.com/mattsaccount364/FractalShark) | C++ / CUDA / Windows | Experimental Mandelbrot research renderer | The author describes FractalShark as an experimental, NVIDIA-focused Mandelbrot renderer and explicitly notes that it is a research project rather than a polished consumer app. |
+| [smurfix/kf2](https://github.com/smurfix/kf2) | C++ / C | Kalles Fraktaler lineage on GitHub | A GitHub fork of Kalle’s Fractaler, representing the deep-zoom Mandelbrot tradition that many later high-precision renderers build on. |
+| [flutomax/nanobrot](https://github.com/flutomax/nanobrot) | Pascal / C++ | Huge-zoom Mandelbrot renderer | Nanobrot focuses on high-quality Mandelbrot rendering at huge zoom values and can import/export Kalles Fraktaler files. |
+| [paulrobello/par-fractal](https://github.com/paulrobello/par-fractal) | Rust / WebGPU | Cross-platform 2D and 3D renderer | A modern Rust/WebGPU renderer that advertises 35 fractal types across 2D and 3D, browser support, screenshots, video, palettes, and interaction tooling. |
+| [IsaMorphic/FractalSharp](https://github.com/IsaMorphic/FractalSharp) | C# | Extensible rendering library | Best viewed as a toolkit rather than a turnkey desktop app: a C# rendering library with algorithms and an example application for building your own renderer. |
+| [NeKon69/CUDA-FractalExplorer](https://github.com/NeKon69/CUDA-FractalExplorer) | C++20 / CUDA / SFML / TGUI | Dual-view Mandelbrot/Julia exploration | Pairs a GPU-first Mandelbrot explorer with an instant Julia side view and even runtime formula compilation via NVRTC. |
+| [esimov/gobrot](https://github.com/esimov/gobrot) | Go | Simple PNG generator | A clean Go command-line Mandelbrot image renderer that uses goroutines and exposes palettes, smoothness, output size, and iteration settings. |
+| [crapp/geomandel](https://github.com/crapp/geomandel) | C++11 CLI | Batch rendering and export | A command-line renderer for Mandelbrot, Julia, Tricorn, and Burning Ship with image output or CSV export, good for scripting and pipeline work. |
 
 ## Flame and IFS ecosystem
 
@@ -320,13 +332,13 @@ GitHub’s fractal-flame topic is much smaller than its Mandelbrot and mandelbul
 
 | Project | Primary stack | Main niche | Why it stands out |
 |---|---|---|---|
-| scottdraves/flam3 | C / command line | Original flame engine | The canonical open-source flame renderer: still images, animations, genome manipulation tools, and the historical foundation for much of the flame ecosystem. |
-| gijzelaerr/fr0st | Python-based desktop editor | Scriptable flame editing | Fr0st is a flame editor with GUI and Python scripting, built on flam3 and able to work with alternate renderers such as flam4. |
-| bitsed/qosmic | Qt desktop | Flam3 image editing | Qosmic is a flam3-based Qt editor aimed at creating and rendering fractal flame images, including Electric Sheep-style workflows. |
-| AstridFox/flamelet | TypeScript / browser Canvas | Lightweight browser flames | A newer browser-native flame renderer with JSON presets, classic and exotic IFS variations, and a roadmap toward export and acceleration features. |
-| tkoz0/flame-fractal-renderer | C++ | Small renderer core | A compact C++ flame renderer that supports image output or internal-buffer output; a good lower-level reference. |
-| jonas-lj/IFS-Fractals | Java | IFS teaching and experimentation | Generates fractals from iterated function systems, explicitly including fractal flames, Sierpiński triangle, and Barnsley’s fern. |
-| alexnardini/FLAM3_for_SideFX_Houdini | Houdini / Python / OpenCL | DCC-native flame workflows | A Houdini implementation of the flame algorithm with CPU and GPU modes, OpenCL acceleration, and real-time editing workflows inside Houdini. |
+| [scottdraves/flam3](https://github.com/scottdraves/flam3) | C / command line | Original flame engine | The canonical open-source flame renderer: still images, animations, genome manipulation tools, and the historical foundation for much of the flame ecosystem. |
+| [gijzelaerr/fr0st](https://github.com/gijzelaerr/fr0st) | Python-based desktop editor | Scriptable flame editing | Fr0st is a flame editor with GUI and Python scripting, built on flam3 and able to work with alternate renderers such as flam4. |
+| [bitsed/qosmic](https://github.com/bitsed/qosmic) | Qt desktop | Flam3 image editing | Qosmic is a flam3-based Qt editor aimed at creating and rendering fractal flame images, including Electric Sheep-style workflows. |
+| [AstridFox/flamelet](https://github.com/AstridFox/flamelet) | TypeScript / browser Canvas | Lightweight browser flames | A newer browser-native flame renderer with JSON presets, classic and exotic IFS variations, and a roadmap toward export and acceleration features. |
+| [tkoz0/flame-fractal-renderer](https://github.com/tkoz0/flame-fractal-renderer) | C++ | Small renderer core | A compact C++ flame renderer that supports image output or internal-buffer output; a good lower-level reference. |
+| [jonas-lj/IFS-Fractals](https://github.com/jonas-lj/IFS-Fractals) | Java | IFS teaching and experimentation | Generates fractals from iterated function systems, explicitly including fractal flames, Sierpiński triangle, and Barnsley’s fern. |
+| [alexnardini/FLAM3_for_SideFX_Houdini](https://github.com/alexnardini/FLAM3_for_SideFX_Houdini) | Houdini / Python / OpenCL | DCC-native flame workflows | A Houdini implementation of the flame algorithm with CPU and GPU modes, OpenCL acceleration, and real-time editing workflows inside Houdini. |
 
 Projects already listed in the desktop section—especially Fractorium and JWildfire—are probably the first places most artists should start if they want a fully packaged flame editor on GitHub today. flam3 matters most as the base engine and file-format lineage; Fr0st, qosmic, and Houdini-oriented FLAM3H matter when scripting, alternate UI preferences, or DCC integration are the priority.
 
@@ -344,14 +356,14 @@ The projects below are smaller, more educational, or more specialized than the m
 
 | Project | Primary stack | Main niche | Quick note |
 |---|---|---|---|
-| 0xAdriaTorralba/YetAnotherFractalExplorer | Web app | 2D and 3D exploration | A final-degree-project explorer that covers Mandelbrot, Multibrot, Julia, Mandelbulb, and some IFS fractals in a web-facing app. |
-| leoraclet/fractals | C/C++ GPU app | Lightweight real-time exploration | A colorful real-time GPU explorer with Mandelbrot, Julia, Burning Ship, Newton, and simulated double precision for deeper zooming. |
-| esimov/asciibrot | Go terminal app | ASCII Mandelbrot | A surprisingly charming terminal-based Mandelbrot generator that is useful both as a demo and as a tiny codebase. |
-| wswright/jfx-fractal | JavaFX | Educational desktop renderer | Multi-threaded JavaFX generator with click-to-center, pan/zoom, color shading, and dynamic class loading for custom equations. |
-| xtrinch/fractal_generator | Java Swing | Wide grab-bag of fractal types | Covers Mandelbrot, Julia, Newton, Barnsley fern, dragon curve, terrain, Pythagoras tree, Brownian tree, and even flame-style images. |
-| TheodorUtvik/ChaosGame | Java | Chaos games + Mandelbrot | Lets users create and run their own chaos games, while also including Mandelbrot browsing and Julia generation. |
-| jtcass01/FractalLab | Python | Learning-oriented playground | A Python “lab” for multiple fractal algorithms and interactive exploration rather than a battle-tested production renderer. |
-| mimecuvalo/fractals-js | JavaScript | Small Julia/Mandelbrot explorer | A compact web explorer project that is much smaller than Mandelbrot Maps but easier to read end-to-end. |
+| [0xAdriaTorralba/YetAnotherFractalExplorer](https://github.com/0xAdriaTorralba/YetAnotherFractalExplorer) | Web app | 2D and 3D exploration | A final-degree-project explorer that covers Mandelbrot, Multibrot, Julia, Mandelbulb, and some IFS fractals in a web-facing app. |
+| [leoraclet/fractals-generator](https://github.com/leoraclet/fractals-generator) | C/C++ GPU app | Lightweight real-time exploration | A colorful real-time GPU explorer with Mandelbrot, Julia, Burning Ship, Newton, and simulated double precision for deeper zooming. |
+| [esimov/asciibrot](https://github.com/esimov/asciibrot) | Go terminal app | ASCII Mandelbrot | A surprisingly charming terminal-based Mandelbrot generator that is useful both as a demo and as a tiny codebase. |
+| [wswright/jfx-fractal](https://github.com/wswright/jfx-fractal) | JavaFX | Educational desktop renderer | Multi-threaded JavaFX generator with click-to-center, pan/zoom, color shading, and dynamic class loading for custom equations. |
+| [xtrinch/fractal_generator](https://github.com/xtrinch/fractal_generator) | Java Swing | Wide grab-bag of fractal types | Covers Mandelbrot, Julia, Newton, Barnsley fern, dragon curve, terrain, Pythagoras tree, Brownian tree, and even flame-style images. |
+| [TheodorUtvik/ChaosGame](https://github.com/TheodorUtvik/ChaosGame) | Java | Chaos games + Mandelbrot | Lets users create and run their own chaos games, while also including Mandelbrot browsing and Julia generation. |
+| [jtcass01/FractalLab](https://github.com/jtcass01/FractalLab) | Python | Learning-oriented playground | A Python “lab” for multiple fractal algorithms and interactive exploration rather than a battle-tested production renderer. |
+| [mimecuvalo/fractals-js](https://github.com/mimecuvalo/fractals-js) | JavaScript | Small Julia/Mandelbrot explorer | A compact web explorer project that is much smaller than Mandelbrot Maps but easier to read end-to-end. |
 
 ## Best entry points by use case
 
