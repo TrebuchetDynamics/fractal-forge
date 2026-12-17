@@ -1502,6 +1502,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/controllers/fractal_controller.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('KALEIDOSCOPE-FILL-787', [
+    'lib/features/renderer/widgets/canvas/fractal_canvas.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
