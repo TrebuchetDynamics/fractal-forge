@@ -1538,7 +1538,7 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/pythagorean_tree_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
-  MaintenanceStage('MIX-FLAT-DEFAULTS-883', [
+  MaintenanceStage('MIX-FLAT-DEFAULTS-788', [
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
