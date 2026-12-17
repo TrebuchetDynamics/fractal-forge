@@ -1461,6 +1461,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SIERPINSKI-PENTAGON-FIGURE-836', [
+    'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1531,6 +1535,15 @@ const catalogDefaultFramingPaths = [
 // Only Barnsley Fern default view fields; no named presets.
 const _catalogDefaultFramingDeltaHash =
     'd81106d4c07e023572be93a5e34586edd47ce7e88cc7ee371821b7e8a0dd5961';
+const sierpinskiPentagonFramingTask = 'SIERPINSKI-PENTAGON-FRAMING-836';
+const sierpinskiPentagonFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom of Sierpinski Pentagon; no named presets.
+const _sierpinskiPentagonFramingDeltaHash =
+    '168470760effc2d3fb72d0ca42b7d9a37b7b42ae969dc7ae2e41847916dedb87';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2349,6 +2362,7 @@ void validateVisualStage(Map stage,
         focalZoomClampTask || cantorFocalZoomTask || rotationLockFlingTask =>
           focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
+        sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2520,6 +2534,7 @@ void validateVisualStage(Map stage,
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
   final rotationLockFling = stage['task'] == rotationLockFlingTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
+  final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2653,6 +2668,7 @@ void validateVisualStage(Map stage,
         catalogVisibility ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
+        sierpinskiPentagonFraming ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2778,6 +2794,9 @@ void validateVisualStage(Map stage,
   } else if (catalogDefaultFraming) {
     visualRequire(visualHash(deltas) == _catalogDefaultFramingDeltaHash,
         'unapproved catalog default framing semantic deltas');
+  } else if (sierpinskiPentagonFraming) {
+    visualRequire(visualHash(deltas) == _sierpinskiPentagonFramingDeltaHash,
+        'unapproved SIERPINSKI-PENTAGON-FRAMING-836 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -3944,6 +3963,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == cantorFocalZoomTask ||
               stage['task'] == rotationLockFlingTask ||
               stage['task'] == catalogDefaultFramingTask ||
+              stage['task'] == sierpinskiPentagonFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

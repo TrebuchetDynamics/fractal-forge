@@ -507,6 +507,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
   ]));
   applyTransition(lyapunov);
+  final sierpinskiPentagonFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-836.json')
+      .readAsStringSync()) as Map;
+  expect(sierpinskiPentagonFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(sierpinskiPentagonFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

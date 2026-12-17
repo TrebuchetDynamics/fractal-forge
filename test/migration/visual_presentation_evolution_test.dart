@@ -566,6 +566,12 @@ void main() {
       _performanceStageTask,
       mandelboxFramingPaths,
     ),
+    (
+      'SIERPINSKI-PENTAGON-FRAMING-836 binds only its sources and exact default view',
+      sierpinskiPentagonFramingTask,
+      'LYAPUNOV-SEQUENCES-770',
+      sierpinskiPentagonFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

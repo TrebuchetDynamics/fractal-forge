@@ -307,6 +307,7 @@ void main() {
       cubicJuliaTask,
       trajectoryCameraTask,
       lyapunovTask,
+      sierpinskiPentagonFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

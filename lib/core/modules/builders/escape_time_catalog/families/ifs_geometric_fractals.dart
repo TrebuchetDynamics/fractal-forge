@@ -297,6 +297,17 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
     name: 'Sierpinski Pentagon',
     shaderAsset: 'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
     defaultIterations: 140,
+    // Frame the whole figure. Classic keeps the view that the id-derived
+    // auto-defaults gave before.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.8,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'sierpinski_pentagon',
+      name: 'Sierpinski Pentagon',
+      shaderAsset: 'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
+      defaultIterations: 140,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'hexaflake',

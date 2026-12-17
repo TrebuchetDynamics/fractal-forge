@@ -167,6 +167,17 @@ void main() {
         final rows = module.parameters.singleWhere((p) => p.id == 'iterations');
         expect((rows.min, rows.max, rows.defaultValue), (1, 160, 160));
       }
+      if (module.id == 'sierpinski_pentagon') {
+        // #836 centres the default view. Classic keeps the captured view, so
+        // only these three fields leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, 0.8),
+            reason: 'Sierpinski Pentagon default framing');
+        view
+          ..['panX'] = -0.6058823529411765
+          ..['panY'] = 0.14352941176470588
+          ..['zoom'] = 0.7594117647058823;
+      }
       return jsonEncode({
         'id': module.id,
         'name': module.displayName(l10n),
