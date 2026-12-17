@@ -1,0 +1,91 @@
+{
+  "issue": 794,
+  "module": "transcendental_sin",
+  "baseline": "e83dbea0b70b683753049bad8a6654e3fa0cc5b4",
+  "candidate": "863b061c81795a281bafbc43b339df7552290e3f",
+  "renderer": "Linux flutter_tester, pinned Flutter 3.47.9, module fragment shader, opaque, time 0",
+  "params": {
+    "bailout": 4.0,
+    "colorScheme": 0,
+    "iterations": 143
+  },
+  "historical_link": "https://fractal.trebuchetdynamics.com/view?t=transcendental_sin&z=1.144118&x=-0.635294&y=0.141961&p.colorScheme=0",
+  "near_black": "max(red, green, blue) <= 8 of 255",
+  "captures": [
+    {
+      "size": "480x480",
+      "revision": "baseline",
+      "view": "fresh",
+      "near_black_pixels": 228668,
+      "total_pixels": 230400
+    },
+    {
+      "size": "480x480",
+      "revision": "candidate",
+      "view": "link",
+      "near_black_pixels": 228668,
+      "total_pixels": 230400,
+      "file": "link-480x480.png",
+      "sha256": "dd35361b7a9dc853da4a5c020aee6087ed7eb2fa6cb1655a9195c9c9d4270428"
+    },
+    {
+      "size": "480x480",
+      "revision": "candidate",
+      "view": "fresh",
+      "near_black_pixels": 119912,
+      "total_pixels": 230400,
+      "file": "fresh-480x480.png",
+      "sha256": "a81d4d89f7eebb2b699c34dfa5f79684d65f44c3f7c9be7133758d9ebc3d3735"
+    },
+    {
+      "size": "600x600",
+      "revision": "baseline",
+      "view": "fresh",
+      "near_black_pixels": 357293,
+      "total_pixels": 360000
+    },
+    {
+      "size": "600x600",
+      "revision": "candidate",
+      "view": "link",
+      "near_black_pixels": 357293,
+      "total_pixels": 360000,
+      "file": "link-600x600.png",
+      "sha256": "ae9f0f97242bfc2a03318df2b7a81548481c038b1634503a1f300de1f5c28196"
+    },
+    {
+      "size": "600x600",
+      "revision": "candidate",
+      "view": "fresh",
+      "near_black_pixels": 187430,
+      "total_pixels": 360000,
+      "file": "fresh-600x600.png",
+      "sha256": "e2c63a43419dca08b67ec48bf69914cc2d6d7feaf5ce79dfd34b4b24433caaaa"
+    },
+    {
+      "size": "800x480",
+      "revision": "baseline",
+      "view": "fresh",
+      "near_black_pixels": 348151,
+      "total_pixels": 384000
+    },
+    {
+      "size": "800x480",
+      "revision": "candidate",
+      "view": "link",
+      "near_black_pixels": 348154,
+      "total_pixels": 384000,
+      "file": "link-800x480.png",
+      "sha256": "d6a6f7fb50e1174accc64e6564d16469a25acb6aa91358726b9f65f77bbf22f3"
+    },
+    {
+      "size": "800x480",
+      "revision": "candidate",
+      "view": "fresh",
+      "near_black_pixels": 206450,
+      "total_pixels": 384000,
+      "file": "fresh-800x480.png",
+      "sha256": "734ae3dfefec904ee1efd639387aef53c8f6c1332bc7168ba1220c4f4fff2952"
+    }
+  ]
+}
