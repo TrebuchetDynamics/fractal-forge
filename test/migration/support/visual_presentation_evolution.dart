@@ -1472,6 +1472,15 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/rauzy_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('IFS-SET-FIGURES-777', [
+    'shaders/ifs_and_geometric/cantor_dust_gpu.frag',
+    'shaders/ifs_and_geometric/greek_cross_gpu.frag',
+    'shaders/ifs_and_geometric/hexaflake_gpu.frag',
+    'shaders/ifs_and_geometric/pentaflake_gpu.frag',
+    'shaders/ifs_and_geometric/sierpinski_tetrahedron_gpu.frag',
+    'shaders/ifs_and_geometric/vicsek_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1552,6 +1561,17 @@ const ifsCurveFramingPaths = [
 // Curve and Rauzy Fractal; no named presets.
 const _ifsCurveFramingDeltaHash =
     '764bbcffd8a8b77350a94d16aeabc01fd2775e993e8b17aa2ba59d142016419e';
+const ifsSetFramingTask = 'IFS-SET-FRAMING-777';
+const ifsSetFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom fields of Cantor Dust, Vicsek, Greek Cross,
+// Hexaflake, Pentaflake and Sierpinski Tetrahedron; no named presets.
+const _ifsSetFramingDeltaHash =
+    '666be149173745e50bddfc75a6a7c52834299d414a1f993f43a203979915ea36';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2418,6 +2438,7 @@ void validateVisualStage(Map stage,
           focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
         ifsCurveFramingTask => ifsCurveFramingPaths,
+        ifsSetFramingTask => ifsSetFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
@@ -2590,6 +2611,7 @@ void validateVisualStage(Map stage,
   final rotationLockFling = stage['task'] == rotationLockFlingTask;
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
+  final ifsSetFraming = stage['task'] == ifsSetFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -2724,6 +2746,7 @@ void validateVisualStage(Map stage,
         offsetDefaultViews ||
         catalogDefaultFraming ||
         ifsCurveFraming ||
+        ifsSetFraming ||
         mandelboxFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -2853,6 +2876,9 @@ void validateVisualStage(Map stage,
   } else if (ifsCurveFraming) {
     visualRequire(visualHash(deltas) == _ifsCurveFramingDeltaHash,
         'unapproved IFS-CURVE-FRAMING-778 semantic deltas');
+  } else if (ifsSetFraming) {
+    visualRequire(visualHash(deltas) == _ifsSetFramingDeltaHash,
+        'unapproved IFS-SET-FRAMING-777 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4057,6 +4083,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == rotationLockFlingTask ||
               stage['task'] == catalogDefaultFramingTask ||
               stage['task'] == ifsCurveFramingTask ||
+              stage['task'] == ifsSetFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

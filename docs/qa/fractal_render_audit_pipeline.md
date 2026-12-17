@@ -24,6 +24,11 @@ CATALOG_THUMB_TRANSPARENT_BG=true CATALOG_THUMB_USE_MODULE_DEFAULTS=true \
   CATALOG_THUMB_ONLY=hilbert_curve,peano_curve,dragon_curve,rauzy_fractal \
   timeout 900 scripts/run_fractal_render_audit.sh
 
+# Measure figure coverage on a transparent background for the six IFS sets.
+GDK_BACKEND=x11 CATALOG_THUMB_TRANSPARENT_BG=true CATALOG_THUMB_USE_MODULE_DEFAULTS=true \
+  CATALOG_THUMB_ONLY=cantor_dust,vicsek_fractal,greek_cross_fractal,hexaflake,pentaflake,sierpinski_tetrahedron \
+  timeout 900 dbus-run-session -- xvfb-run -a -s "-screen 0 1280x720x24" scripts/run_fractal_render_audit.sh
+
 # Equivalent raw Flutter command
 flutter test integration_test/catalog/generate_gpu_thumbnails_test.dart \
   -d linux \
@@ -53,6 +58,7 @@ Important report fields:
 - `performance[].shaderLoadMode` — `renderer-warmup` by default; `preflight` when `CATALOG_SKIP_SHADER_PREFLIGHT=false`.
 - `generated[]` / `failed[]` / `skipped[]` — per-fractal status.
 - `performance[]` — `shaderLoadMs`, `moduleSelectMs`, `renderWarmupMs`, `captureMs`, `totalMs`, frame timing stats.
+- `transparentBackground` — whether the audit requested a transparent backdrop. For shaders that honour it, `renderMetrics[].nonTransparentRatio` measures figure coverage. Omit `CATALOG_THUMB_TRANSPARENT_BG` for the normal opaque health verdict.
 - `renderMetrics[]` — `blackPixelRatio`, `nonBlackPixelRatio`, `transparentPixelRatio`, `nonTransparentRatio`, `uniqueRgbColors`, `luminanceStdDev`, `dominantColorRatio`, `verdict`, `warnings`.
 - `renderHealthSummary` — pass/all-black/mostly-black/transparent/flat/low-color/blank counts plus thresholds.
 - `mathOracle[]` — per-fractal CPU/reference known-point checks and `verdict` (`pass`, `fail`, or `skipped`).
@@ -71,3 +77,16 @@ With `CATALOG_THUMB_TRANSPARENT_BG=true`, `renderMetrics[].nonTransparentRatio` 
 - [Peano Curve](ifs-curves-778/peano_curve.png) snakes through nine square regions in alternating directions.
 - [Dragon Curve](ifs-curves-778/dragon_curve.png) folds a rounded line into two lobes, from pink on the left to orange on the right.
 - [Rauzy Fractal](ifs-curves-778/rauzy_fractal.png) shows the three parts of the tile as adjoining groups of pink, blue and green discs.
+
+## IFS default views (#777)
+
+The links show the 1280×720 Linux app after opening each entry from Explore. Coverage is `nonTransparentRatio` from separate 96×96 transparent audits under Xvfb, before and after the shader and framing changes. The baseline used the same audit switch with the original shaders and views. All six opaque defaults passed. The transparent audit flags coverage below 0.05 as `transparent`; the target for these sets is 0.03–0.85.
+
+| Default capture | Before | After | Visible figure |
+| --- | ---: | ---: | --- |
+| [Cantor Dust](ifs-777/cantor_dust.png) | 0.0001 | 0.0694 | Four square clusters repeat in the corners of each larger square. |
+| [Vicsek Fractal](ifs-777/vicsek_fractal.png) | 0.0101 | 0.0563 | Five smaller X shapes form a larger X. |
+| [Greek Cross Fractal](ifs-777/greek_cross_fractal.png) | 0.0087 | 0.0569 | An upright plus sign branches into smaller crosses along each arm. |
+| [Hexaflake](ifs-777/hexaflake.png) | 0.0489 | 0.0868 | Six hexagonal clusters surround a seventh at the centre. |
+| [Pentaflake](ifs-777/pentaflake.png) | 0.0043 | 0.1046 | Five pentagonal clusters surround an inverted central one. |
+| [Sierpinski Tetrahedron](ifs-777/sierpinski_tetrahedron.png) | 0.0000 | 0.0678 | Four coloured copies overlap inside the triangular projection. |
