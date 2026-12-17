@@ -8303,6 +8303,16 @@ class AppLocalizationsDe extends AppLocalizations {
   String get vorCapped => 'Suche wegen erreichtem Rechenlimit beendet';
 
   @override
+  String get moduleHenonRecurrence => 'Hénon-Rekurrenz';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurrenz';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Vergleiche 256 Punkte nach 100 Schritten vom Ursprung aus. Eine helle Zelle markiert zwei Besuche mit einem Abstand bis zum Schwellenwert.';
+
+  @override
   String get moduleDoubleDimer => 'Doppeldimer-Schleifen';
 
   @override

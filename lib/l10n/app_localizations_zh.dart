@@ -7943,6 +7943,16 @@ class AppLocalizationsZh extends AppLocalizations {
   String get vorCapped => '已達運算量上限，搜尋停止';
 
   @override
+  String get moduleHenonRecurrence => '埃農映射的回歸圖';
+
+  @override
+  String get henonRecurrenceRate => '回歸率';
+
+  @override
+  String get mathHenonRecurrence =>
+      '從原點走 100 步後，比較接下來的 256 個點。亮格表示兩次到達的位置相距不超過閾值。';
+
+  @override
   String get moduleDoubleDimer => '雙二聚體迴圈';
 
   @override

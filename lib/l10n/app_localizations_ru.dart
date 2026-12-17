@@ -8370,6 +8370,16 @@ class AppLocalizationsRu extends AppLocalizations {
   String get vorCapped => 'Поиск остановлен: исчерпан лимит вычислений';
 
   @override
+  String get moduleHenonRecurrence => 'Возвраты Эно';
+
+  @override
+  String get henonRecurrenceRate => 'Доля возвратов';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Сравните 256 точек после 100 шагов от начала координат. Светлая ячейка отмечает два посещения, расстояние между которыми не превышает порог.';
+
+  @override
   String get moduleDoubleDimer => 'Петли двойной димерной модели';
 
   @override

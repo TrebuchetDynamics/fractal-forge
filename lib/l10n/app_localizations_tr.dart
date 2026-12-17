@@ -8261,6 +8261,16 @@ class AppLocalizationsTr extends AppLocalizations {
   String get vorCapped => 'İşlem sınırına ulaşıldığı için arama durdu';
 
   @override
+  String get moduleHenonRecurrence => 'Hénon yinelemesi';
+
+  @override
+  String get henonRecurrenceRate => 'Yineleme';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Orijinden 100 adım sonra 256 noktayı karşılaştırın. Aydınlık hücre, aralarındaki uzaklık eşiği aşmayan iki ziyareti gösterir.';
+
+  @override
   String get moduleDoubleDimer => 'Çift dimer döngüleri';
 
   @override

@@ -1,6 +1,7 @@
 // Third-party: norton-quaternion-julia, see THIRD_PARTY_NOTICES.md
 // Third-party: lazy-susan, see THIRD_PARTY_NOTICES.md
 // Third-party: baker-map, see THIRD_PARTY_NOTICES.md
+// Third-party: henon-recurrence, see THIRD_PARTY_NOTICES.md
 // Third-party: par-threeply, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
@@ -229,6 +230,13 @@ class FractalMathematics {
       qualification =
           'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
     }
+    if (module.id == 'henon_recurrence') {
+      family = 'Maps, flows and attractors';
+      algebra = 'Real';
+      view = 'Discrete field';
+      method = 'Source-reviewed recurrence';
+      qualification = _english.mathHenonRecurrence;
+    }
     if (module.id == 'coupled_logistic_map_lattice') {
       family = 'Cellular automata and growth';
       algebra = 'Real';
@@ -317,6 +325,11 @@ class FractalMathematics {
     }
     if (_module.id == 'zeta_critical_strip') {
       return display(l10n.mathZetaRule('ζ(s) = η(s)/(1 − 2^(1−s))'));
+    }
+    if (_module.id == 'henon_recurrence') {
+      final epsilon = params['epsilon'] ?? .1;
+      return display('x′ = 1 − 1.4x² + y; y′ = 0.3x; '
+          '‖pᵢ − pⱼ‖₂ ≤ ε = $epsilon; i,j = 0…255');
     }
     if (_module.id == 'fractal_flame' && params['variation'] == 41) {
       return display('${l10n.catalogOptionLazySusan}: '

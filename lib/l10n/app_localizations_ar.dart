@@ -8274,6 +8274,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get vorCapped => 'توقّف البحث عند بلوغ حدّ العمليات';
 
   @override
+  String get moduleHenonRecurrence => 'تكرار هينون';
+
+  @override
+  String get henonRecurrenceRate => 'نسبة التكرار';
+
+  @override
+  String get mathHenonRecurrence =>
+      'قارن 256 نقطة بعد 100 خطوة من نقطة الأصل. تشير الخلية المضيئة إلى زيارتين لا تتجاوز المسافة بينهما العتبة.';
+
+  @override
   String get moduleDoubleDimer => 'حلقات المطابقة المزدوجة';
 
   @override

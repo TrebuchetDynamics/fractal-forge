@@ -16,6 +16,8 @@ void main() {
     test('live registry keeps the current shader-backed renderable floor', () {
       final registry = ModuleRegistry();
       final catalog = CatalogRepository.fromRegistry(registry);
+      expect(catalog.byCatalogId('core.henon_recurrence').category,
+          'Maps, flows and attractors');
 
       final threeply = catalog.byCatalogId('core.threeply');
       expect(threeply.category, 'Maps, flows and attractors');
@@ -52,6 +54,8 @@ void main() {
             'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
         'double_dimer':
             'lib/features/renderer/widgets/renderer/double_dimer_view.dart',
+        'henon_recurrence':
+            'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart',
         'feedback_loop':
             'lib/features/renderer/widgets/renderer/feedback_loop_view.dart',
       };

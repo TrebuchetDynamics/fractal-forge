@@ -8187,6 +8187,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get vorCapped => 'หยุดค้นหาเพราะถึงขีดจำกัดงานแล้ว';
 
   @override
+  String get moduleHenonRecurrence => 'การกลับซ้ำของเอนง';
+
+  @override
+  String get henonRecurrenceRate => 'อัตราการกลับซ้ำ';
+
+  @override
+  String get mathHenonRecurrence =>
+      'เปรียบเทียบ 256 จุดหลังจากเดิน 100 ก้าวจากจุดกำเนิด ช่องสว่างแสดงตำแหน่งสองครั้งที่มีระยะห่างไม่เกินเกณฑ์';
+
+  @override
   String get moduleDoubleDimer => 'วงวนไดเมอร์คู่';
 
   @override

@@ -37,6 +37,7 @@ class CatalogRepository {
     'epicycles': 'Spectral Fractals',
     'tesseract': 'Scientific Visualization',
     'sle_trace': 'Maps, flows and attractors',
+    'henon_recurrence': 'Maps, flows and attractors',
     'fk_random_cluster': 'Cellular automata and growth',
     'self_similar_measure': 'IFS and geometric constructions',
     'poisson_voronoi_crossing': 'Cellular automata and growth',

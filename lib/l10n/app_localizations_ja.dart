@@ -7982,6 +7982,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get vorCapped => '計算量の上限に達したため探索を停止しました';
 
   @override
+  String get moduleHenonRecurrence => 'エノン写像の再帰プロット';
+
+  @override
+  String get henonRecurrenceRate => '再帰率';
+
+  @override
+  String get mathHenonRecurrence =>
+      '原点から 100 ステップ進んだ後の 256 点を比較します。明るいセルは、2 回の訪問位置の距離がしきい値以下であることを示します。';
+
+  @override
   String get moduleDoubleDimer => '二重ダイマーのループ';
 
   @override

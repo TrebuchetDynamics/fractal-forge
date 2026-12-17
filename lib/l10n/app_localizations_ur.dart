@@ -8229,6 +8229,16 @@ class AppLocalizationsUr extends AppLocalizations {
   String get vorCapped => 'کام کی حد پر تلاش رک گئی';
 
   @override
+  String get moduleHenonRecurrence => 'ہینون کی واپسی';
+
+  @override
+  String get henonRecurrenceRate => 'واپسی کی شرح';
+
+  @override
+  String get mathHenonRecurrence =>
+      'مبدا سے 100 قدم کے بعد 256 نقاط کا موازنہ کریں۔ روشن خانہ دو ایسے مقامات کو ظاہر کرتا ہے جن کا فاصلہ مقررہ حد سے زیادہ نہیں ہے۔';
+
+  @override
   String get moduleDoubleDimer => 'دوہری جوڑ بندی کے چکر';
 
   @override

@@ -312,6 +312,7 @@ void main() {
       bakerMapTask,
       threeplyTask,
       lazySusanTask,
+      henonRecurrenceTask,
       cubicJuliaTask,
     ];
     final maintenanceTasks = [

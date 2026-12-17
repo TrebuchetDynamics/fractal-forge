@@ -8374,6 +8374,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get vorCapped => 'Przerwano wyszukiwanie po osiągnięciu limitu pracy';
 
   @override
+  String get moduleHenonRecurrence => 'Rekurencja Hénona';
+
+  @override
+  String get henonRecurrenceRate => 'Rekurencja';
+
+  @override
+  String get mathHenonRecurrence =>
+      'Porównaj 256 punktów po 100 krokach od początku układu. Jasna komórka oznacza dwie wizyty oddalone o nie więcej niż wartość progową.';
+
+  @override
   String get moduleDoubleDimer => 'Pętle podwójnego modelu dimerowego';
 
   @override

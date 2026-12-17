@@ -1717,11 +1717,37 @@ const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
 const bakerMapTask = 'BAKER-MAP-764';
 const _bakerShader = 'shaders/strange_attractors/baker_map_gpu.frag';
+const henonRecurrenceTask = 'HENON-RECURRENCE-766';
+const _henonView =
+    'lib/features/renderer/widgets/renderer/henon_recurrence_view.dart';
 const threeplyTask = 'THREEPLY-763';
 const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
 const cubicJuliaTask = 'CUBIC-JULIA-767';
 const _cubicShader = 'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag';
 const _catalogAdditionPolicies = {
+  henonRecurrenceTask: {
+    'added_module_ids': ['henon_recurrence'],
+    'added_paths': [
+      'lib/core/modules/fractals/henon_recurrence.dart',
+      _henonView,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/features/export/batch_export_dialog.dart',
+      'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+      'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+      'lib/features/viewer/export/viewer_export_actions.dart',
+      'lib/features/viewer/fractal_viewer_screen.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   threeplyTask: {
     'added_module_ids': ['threeply'],
     'added_paths': [_threeplyShader],
@@ -2634,6 +2660,7 @@ void validateVisualStage(Map stage,
       poissonVoronoiCrossingTask => _vorView,
       uniformSpanningTreeTask => _treeView,
       doubleDimerTask => _dimerView,
+      henonRecurrenceTask => _henonView,
       feedbackLoopTask => _feedbackLoopView,
       _ => null,
     };
@@ -2860,6 +2887,8 @@ void _validateCatalogAdditionRecords(Map deltas, Set<String> ids,
                 addedPaths.contains(_treeView)) ||
             (module['id'] == 'double_dimer' &&
                 addedPaths.contains(_dimerView)) ||
+            (module['id'] == 'henon_recurrence' &&
+                addedPaths.contains(_henonView)) ||
             (module['id'] == 'feedback_loop' &&
                 addedPaths.contains(_feedbackLoopView)))) {
       continue;
