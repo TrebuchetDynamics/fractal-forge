@@ -30,6 +30,12 @@ bats test/scripts/*.bats
 
 The preflight regenerates checkout-local metadata without changing `pubspec.lock` or `rust/Cargo.lock`. Both lock hashes are checked and reported; Rust lock drift stops the gate before Flutter analysis. A full gate requires every terminal stage result; targeted unittest runs above are not a substitute for the complete Python family. See [the export-preparation runbook](runbook.md#offline-check-export-preparation) for the bounded native-assets repair and its dated source-bound results. ACAD-008-74 is done in `7ae1dbd6`; this does not qualify unintegrated feature candidates, device/browser journeys or a later source snapshot. No app suite was rerun by this documentation pass.
 
+## Coupled logistic lattice (#762)
+
+Run `flutter test --no-pub test/modules/coupled_logistic_lattice_test.dart test/modules/selected_palette_frame_test.dart test/fractal/palette_picker_test.dart test/cpu/cpu_formula_refinement_pack_test.dart` on the pinned setup. Check two known four-site rows, rotation, zero coupling, seed and wrap, non-square CPU tiles, stored controls, the live 128×128 boundary, snapshot and decoded lossless PNG. Verify 64 distinct frames, >100 changed foreground pixels for 0→1, grayscale 3, invariant alpha and identical grid on palette edits. Complete older images after a newer edit and after close; neither may publish. A point request must throw `UnsupportedError`; use `renderCpuFrame` with the stored parameters instead.
+
+In Explore search for **Coupled Logistic Map Lattice**, check the runtime thumbnail, open it, change R, Coupling, Iterations and Color, then save a PNG. Check the exported colors against the selected state, not an earlier thumbnail. In Compare, set different growth rates and drag the divider; neither pane should clear or recompute its grid. On desktop, batch-export Classic and an edited preset. Compare each decoded 1920×1080 PNG with its full-size grid, not a resized preview, and verify the original controls return after completion. Run the catalog matrix and live ledger guards and `flutter test --no-pub test/migration`: the successor retires just this shader and binds the Canvas view, with no replacement compiled shader. Software rendering is not hardware, cross-platform bit identity or release qualification.
+
 ## Rust bootstrap verification
 
 RUST-CORE-BOOTSTRAP preserves the Flutter renderer and existing StateSession/camera
@@ -612,6 +618,38 @@ See [the mathematics owner](../../research/milnor-brieskorn.md). `test/modules/m
 The final combined canonical check passed 46 selected shader, mathematics, public-count, shared-modal, Share-feedback and live-HUD tests, plus three academic-coverage tests and a clean analyzer. Earlier integrated attempts exposed stale public/localized counts; those failures were retained and the source counts were reconciled before the passing rerun. Fresh canonical 960×720 previews were decoded and bound to the unchanged shader hash. This focused pass does not replace the full common integration suite.
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
+
+## Unit-square baker’s map
+
+Run `flutter test --no-pub test/modules/baker_map_test.dart`. The offscreen
+shader test places pixel centres on both sides of the split, the split itself
+and the included/excluded edges. Compare identity, three steps and twelve
+steps against binary strip reversal. Reopen an edited preset through the
+store and compare the decoded PNG export with the original RGBA frame.
+
+In Explore, search **Baker**. Open the wandering domain and the unit-square
+map separately. The latter opens at three steps with eight strips. Move Steps
+to zero for the unsliced coordinate field. If the search is empty, clear it
+and retry `unit square`. This does not qualify hardware or OS file delivery.
+
+## Buddhabrot Full GPU budgets
+
+```sh
+flutter test --no-pub test/modules/buddhabrot_full_visual_contract_test.dart opensource/scripts/catalog_matrix_test.dart test/preset/preset_store_test.dart
+```
+
+Compare the 64×64 frame at center (0, 0), zoom 1, 158 iterations, bailout 4,
+palette 0 and time 0 with the original (18, 10) raw RGBA on the pinned Flutter
+tester. Keep the detail thresholds and require changed RGB pixels for (4, 10),
+(32, 10), (18, 1) and (18, 80). The [matrix measurements](../../opensource/docs/catalog-opportunities.md#buddhabrot-control-response)
+record the **pre-fix** floors, not the expected response today.
+
+Check the iteration cap separately: cutoffs at and above the limit look alike.
+At zoom 0.18 use density-driven alpha, independent of palette color, to check
+that four seeds give no hits at cutoff 10 and admit early paths at 1. Replay
+serialized presets through the offscreen renderer and compare with direct
+uniforms: omitted controls must match (18, 10), explicit lows (4, 1).
+These are compiled shader readbacks, not hardware or performance qualification.
 
 ## Visual presentation evolution: immutable originals, explicit candidates
 

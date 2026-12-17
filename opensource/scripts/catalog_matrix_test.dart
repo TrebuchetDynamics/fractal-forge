@@ -1,33 +1,91 @@
+import 'dart:convert';
 import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:flutter_fractals/core/modules/module_registry.dart';
-import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart';
+import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../../research/worlds-largest-fractal-catalog/tool/generate_live_registry_ledger.dart'
+    show rendererPathFor;
+import '../../test/helpers/production_catalog.dart';
 import '../../test/helpers/render_test_shader.dart';
 
+String _page(Map<String, Object> data) {
+  final template = File(
+    'opensource/scripts/catalog_matrix.html',
+  ).readAsStringSync();
+  // JSON in a script data block must never close the surrounding element.
+  final json = jsonEncode(data).replaceAll('<', r'\u003c');
+  return template.replaceFirst('@@CATALOG@@', json);
+}
+
+Object? _payload(String page) => jsonDecode(
+  page
+      .split('<script type="application/json" id="catalog">')
+      .last
+      .split('</script>')
+      .first,
+);
+
 void main() {
+  test('the embedded JSON is literal text, including markup and quotes', () {
+    const data = {'example': '</script><b>"π" & +1</b>'};
+    final page = _page(data);
+    expect(page, isNot(contains('</script><b>')));
+    expect(_payload(page), data);
+  });
+
   test(
     'each directory revision has one comparison with a live Explore target',
     () {
       final directory = File('opensource/REPOSITORIES.md').readAsLinesSync();
       final matrix = File('opensource/MATRIX.md').readAsLinesSync();
-      final entries = CatalogRepository.fromRegistry(
-        ModuleRegistry(),
-      ).exploreEntries;
-      final shaders = {
-        for (final e in entries) e.module.id: e.module.shaderAsset,
+      final visible = productionCatalog(ModuleRegistry()).visible;
+      final english = AppLocalizationsEn();
+      final entries = [
+        for (final entry in visible)
+          {
+            'label': entry.module.displayName(english),
+            'module': entry.module.id,
+            'catalogId': entry.catalogId,
+            'category': entry.category,
+            'aliases': entry.aliases.join('; '),
+            'renderer': rendererPathFor(entry.module),
+          },
+      ];
+      final renderers = {
+        for (final row in entries) row['module']!: row['renderer']!,
       };
-      final remaining = <String, String>{};
+      expect(renderers, hasLength(visible.length));
+      expect(
+        renderers['langton_ant'],
+        'lib/features/viewer/langton_ant_view.dart',
+      );
+      expect(
+        renderers['coupled_logistic_map_lattice'],
+        'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+      );
+      for (final renderer in renderers.values.toSet()) {
+        expect(File(renderer).existsSync(), isTrue, reason: renderer);
+      }
+      final projects = <Map<String, String>>[];
+      final remaining =
+          <String, ({String sha, String category, String license})>{};
       final revision = RegExp(
         r'https://github\.com/([^/]+/[^/]+)/tree/([0-9a-f]{40})',
       );
       for (final line in directory.where((s) => s.startsWith('| ['))) {
         final match = revision.firstMatch(line)!;
         expect(remaining.containsKey(match[1]), isFalse, reason: line);
-        remaining[match[1]!] = match[2]!;
+        final cells = line.split(' | ');
+        expect(cells.first, startsWith('| [${match[1]}]('));
+        remaining[match[1]!] = (
+          sha: match[2]!,
+          category: cells[1].substring(1).split('/').first,
+          license: cells[3],
+        );
       }
       expect(remaining, isNotEmpty);
       final counts = <String, int>{};
@@ -35,36 +93,60 @@ void main() {
       for (final line in matrix) {
         if (line.startsWith('## ')) category = line.substring(3);
         if (!line.startsWith('| [')) continue;
-        final cells = line.split(' | ');
+        expect(line, endsWith(' |'));
+        final cells = line.substring(2, line.length - 2).split(' | ');
         expect(cells, hasLength(5), reason: line);
-        final project = cells.first.split('](').first.substring(3);
-        final sha = remaining.remove(project);
-        expect(sha, isNotNull, reason: 'Duplicate or unknown project $project');
+        final link = RegExp(r'^\[([^\]]+)\]\((.+)\)$').firstMatch(cells.first)!;
+        final project = link[1]!;
+        final source = link[2]!;
+        final record = remaining.remove(project);
         expect(
-          cells.first,
-          startsWith('| [$project](https://github.com/$project/blob/$sha/'),
+          record,
+          isNotNull,
+          reason: 'Duplicate or unknown project $project',
         );
         expect(
-          directory.singleWhere((s) => s.startsWith('| [$project](')),
-          contains(' `$category/'),
+          source,
+          startsWith('https://github.com/$project/blob/${record!.sha}/'),
         );
+        expect(category, record.category, reason: project);
         final use = cells[1];
         expect(['Add', 'Compare', 'Extend', 'Tool', 'Exclude'], contains(use));
         counts.update(use, (v) => v + 1, ifAbsent: () => 1);
+        final id = use == 'Exclude' ? '' : cells[3].split('`')[1];
         if (use == 'Exclude') {
           expect(cells[3], '—');
-          continue;
+        } else {
+          expect(renderers, contains(id), reason: project);
+          expect(cells[3], '[`$id`](../${renderers[id]})', reason: project);
         }
-        final id = cells[3].split('`')[1];
-        expect(shaders, contains(id), reason: project);
-        expect(cells[3], '[`$id`](../${shaders[id]})', reason: project);
-        expect(File(shaders[id]!).existsSync(), isTrue, reason: id);
+        projects.add({
+          'project': project,
+          'revision': record.sha,
+          'category': record.category,
+          'license': record.license,
+          'action': use,
+          'topic': cells[2],
+          'module': id,
+          'experiment': cells.last,
+          'source': source,
+          'renderer': renderers[id] ?? '',
+        });
       }
       expect(remaining, isEmpty);
       for (final c in counts.entries) {
         expect(
           matrix.any((s) => s.startsWith('| ${c.key} | ${c.value} | ')),
           isTrue,
+        );
+      }
+      final data = {'projects': projects, 'entries': entries};
+      final page = _page(data);
+      expect(_payload(page), data);
+      if (const bool.fromEnvironment('WRITE_CATALOG_MATRIX')) {
+        File('build/catalog-matrix.html').writeAsStringSync(page);
+        stdout.writeln(
+          'Wrote ${projects.length} projects and ${entries.length} entries to build/catalog-matrix.html',
         );
       }
     },

@@ -1759,6 +1759,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'แฟร็กทัลรูปดาวสี่แฉก';
 
   @override
+  String get moduleBakerMap => 'แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)';
+
+  @override
+  String get mathBakerLimits =>
+      'ยืดแล้ววางซ้อนกัน สีแดงและสีเขียวแสดงพิกัดสุดท้าย ไม่แสดงจุดนอกสี่เหลี่ยมจัตุรัส';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'การส่ง Baker / โดเมนพเนจร';
 
   @override
@@ -6665,7 +6672,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1106 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1107 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7068,7 +7075,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1106 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1107 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';
@@ -7851,6 +7858,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation สะท้อนเมื่อ Re(s) < ½ เฉดสีแสดง arg ζ(s) แถบที่เลือกเปิดได้แสดง log|ζ(s)| เส้นสว่างระบุ Re(s) = ½ เส้นจางระบุ Re(s) = 0 และ 1';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 จุดบนวงแหวน สูงสุด 160 รุ่น แต่ละจุดใช้ค่าของจุดข้างเคียงทั้งสองจากแถวก่อนหน้า';
 
   @override
   String mathAntRule(String turn) {

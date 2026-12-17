@@ -1,3 +1,4 @@
+// Third-party: baker-map, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart';
@@ -220,6 +221,13 @@ class FractalMathematics {
       qualification =
           'Numerical ζ for −10 ≤ Re(s) ≤ 10 and |Im(s)| ≤ 50. Colours meet at zeros: the trivial zeros lie at negative even integers on the real axis. The non-trivial zeros shown on Re(s) = ½ illustrate the Riemann hypothesis; this is not a proof.';
     }
+    if (module.id == 'coupled_logistic_map_lattice') {
+      family = 'Cellular automata and growth';
+      algebra = 'Real';
+      view = 'Discrete field';
+      method = 'Source-reviewed recurrence';
+      qualification = _english.mathLatticeLimits;
+    }
     if (module.id == 'langton_ant') {
       family = 'Cellular automata and growth';
       algebra = 'Discrete';
@@ -227,6 +235,11 @@ class FractalMathematics {
       method = 'Exact multicolour ant walk';
       qualification = 'Finite walk on a bounded grid';
       relationship = 'Turn-rule variants of one ant';
+    }
+    if (module.id == 'baker_map') {
+      algebra = 'Real';
+      method = 'Discrete';
+      qualification = 'Stretch and stack on the half-open unit square';
     }
     if (module.id == 'ulam_spiral') {
       family = 'Number Theory';
@@ -291,6 +304,12 @@ class FractalMathematics {
     if (_module.id == 'zeta_critical_strip') {
       return display(l10n.mathZetaRule('ζ(s) = η(s)/(1 − 2^(1−s))'));
     }
+    if (_module.id == 'coupled_logistic_map_lattice') {
+      final r = params['r'] ?? 3.9;
+      final c = params['coupling'] ?? 0.18;
+      return display('f(x) = $r·x(1−x); c = $c; '
+          'x′ᵢ = (1−c)f(xᵢ) + c/2·[f(xᵢ₋₁) + f(xᵢ₊₁)]');
+    }
     if (_module.id == 'langton_ant') {
       final rule = params['rule'] ?? _module.defaultPreset.params['rule'];
       return display(l10n.mathAntRule('$rule[k]'));
@@ -338,6 +357,10 @@ class FractalMathematics {
       return raw;
     }
 
+    if (_module.id == 'baker_map') {
+      return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
+          'N = ${bounded('steps').round()}');
+    }
     final file = _reviewedFile(_module.shaderAsset);
     final trajectory = OrbitTrajectorySettings.defaultsForOrNull(_module.id);
     if (trajectory != null) {

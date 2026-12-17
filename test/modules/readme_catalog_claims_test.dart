@@ -5,10 +5,11 @@ import 'package:flutter_fractals/core/modules/common_params.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_filter.dart';
-import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:intl/intl.dart';
 import 'package:yaml/yaml.dart';
+
+import '../helpers/production_catalog.dart';
 
 // Only the explicit regeneration command in docs/README.md writes files.
 void _syncCounts(String path, int total, {Map<String, int> groups = const {}}) {
@@ -44,24 +45,7 @@ void main() {
     final diagnostics = modules
         .where((m) => m.shaderAsset.startsWith('shaders/diagnostic/'))
         .length;
-    final productionModules = modules
-        .where((m) =>
-            !m.shaderAsset.startsWith('shaders/diagnostic/') &&
-            // Standalone visualizations and image effects are not fractals.
-            !const {
-              'hydrogen_orbital',
-              'epicycles',
-              'tesseract',
-              'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer',
-            }.contains(m.id))
-        .toList();
-    final production = productionModules.length;
-
-    final productionIds = productionModules.map((m) => m.id).toSet();
-    final visible = CatalogRepository.fromRegistry(registry)
-        .exploreEntries
-        .where((entry) => productionIds.contains(entry.module.id))
-        .toList();
+    final (:production, :visible) = productionCatalog(registry);
 
     // A 3D or hypercomplex entry can also have a mathematical family.
     // Group it here first so each visible entry contributes exactly once.
@@ -89,7 +73,7 @@ void main() {
     expect(pubspec['description'].toString().replaceAll(',', ''),
         contains('${visible.length} fractal entries'));
 
-    expect(production, 1106,
+    expect(production, 1107,
         reason: 'Update the public count when adding a production fractal');
     expect(diagnostics, 7);
 

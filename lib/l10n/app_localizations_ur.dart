@@ -1758,6 +1758,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'ستارہ نما منحنی کا فریکٹل';
 
   @override
+  String get moduleBakerMap => 'نان بائی کا نقشہ (اکائی مربع)';
+
+  @override
+  String get mathBakerLimits =>
+      'کھینچ کر تہیں لگائیں۔ سرخ اور سبز رنگ آخری محدد دکھاتے ہیں۔ مربع سے باہر کے نقاط نہیں دکھائے جاتے۔';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / بھٹکتے دامنے کی تبدیلی';
 
@@ -6696,7 +6703,7 @@ class AppLocalizationsUr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 فریکٹل';
+  String get homeFractalCountBadge => '1107 فریکٹل';
 
   @override
   String get catalogAllFractals => 'سب فریکٹل';
@@ -7105,7 +7112,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU کی مدد سے 1106 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
+      'GPU کی مدد سے 1107 تیار فریکٹل کی تیز رفتار کھوج، گہری بڑائی اور فوری تصویر سازی کے ساتھ۔';
 
   @override
   String get settingsSourceCode => 'ماخذ کوڈ';
@@ -7893,6 +7900,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '⁦$equation⁩، ⁦Re(s) < ½⁩ کے لیے انعکاس لیا جاتا ہے۔ رنگت ⁦arg ζ(s)⁩ اور اختیاری پٹیاں ⁦log|ζ(s)|⁩ دکھاتی ہیں۔ روشن لکیر ⁦Re(s) = ½⁩ اور مدھم لکیریں ⁦Re(s) = 0⁩ اور 1 ظاہر کرتی ہیں۔';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      'ایک حلقے پر 256 مقامات، زیادہ سے زیادہ 160 نسلیں۔ ہر مقام پچھلی قطار میں اپنے دونوں پڑوسیوں کی قدریں استعمال کرتا ہے۔';
 
   @override
   String mathAntRule(String turn) {

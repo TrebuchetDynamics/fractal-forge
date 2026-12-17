@@ -1757,6 +1757,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'كسيرية المنحنى النجمي';
 
   @override
+  String get moduleBakerMap => 'تحويل الخبّاز (مربع الوحدة)';
+
+  @override
+  String get mathBakerLimits =>
+      'تمديد وتكديس. يُظهر الأحمر والأخضر الإحداثيات النهائية. تُستبعد النقاط خارج المربع.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'تطبيق Baker / المجال المتجوّل';
 
@@ -6725,7 +6732,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 كسيريات';
+  String get homeFractalCountBadge => '1107 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7149,7 +7156,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1106 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1107 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';
@@ -7935,6 +7942,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '⁦$equation⁩، مع الانعكاس عند ⁦Re(s) < ½⁩. تبيّن درجة اللون ⁦arg ζ(s)⁩، وتبيّن النطاقات الاختيارية ⁦log|ζ(s)|⁩. يحدّد الخط الساطع ⁦Re(s) = ½⁩، ويحدّد الخطّان الخافتان ⁦Re(s) = 0⁩ و⁦Re(s) = 1⁩.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 موقعًا على حلقة، حتى 160 جيلًا. يستخدم كل موقع جارَيه من الصف السابق.';
 
   @override
   String mathAntRule(String turn) {

@@ -1761,6 +1761,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'অ্যাস্ট্রয়েড ফ্র্যাক্টাল';
 
   @override
+  String get moduleBakerMap => 'বেকারের ম্যাপ (একক বর্গ)';
+
+  @override
+  String get mathBakerLimits =>
+      'প্রসারিত করে স্তরে স্তরে সাজানো হয়। লাল ও সবুজ চূড়ান্ত স্থানাঙ্ক দেখায়। বর্গের বাইরের বিন্দু বাদ দেওয়া হয়।';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / বিচরণশীল ডোমেন ম্যাপ';
 
@@ -6712,7 +6719,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৬টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১০৭টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7122,7 +7129,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৬টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
@@ -7905,6 +7912,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, Re(s) < ½ হলে প্রতিফলিত। বর্ণ দেখায় arg ζ(s); ঐচ্ছিক পটি দেখায় log|ζ(s)|। উজ্জ্বল নির্দেশক রেখা Re(s) = ½ এবং ম্লান রেখাগুলো Re(s) = 0 ও 1 চিহ্নিত করে।';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      'একটি বলয়ে 256টি স্থান, সর্বোচ্চ 160টি প্রজন্ম। প্রতিটি স্থান আগের সারির দুই পাশের প্রতিবেশী ব্যবহার করে।';
 
   @override
   String mathAntRule(String turn) {

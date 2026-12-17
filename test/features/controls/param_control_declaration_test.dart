@@ -102,14 +102,22 @@ void main() {
       expect(colourOwners, {'number_wall'});
     });
 
-    test('only Mandelbrot hides a bailout editor without removing its value',
+    test('Mandelbrot and the finite lattice retain a hidden bailout value',
         () {
       final hidden = {
         for (final module in registry.modules)
           for (final parameter in module.parameters)
             if (!parameter.showInControls) '${module.id}.${parameter.id}',
       };
-      expect(hidden, {'mandelbrot.bailout'});
+      expect(hidden, {'mandelbrot.bailout', 'coupled_logistic_map_lattice.bailout'});
+      final lattice = registry.byId('coupled_logistic_map_lattice');
+      expect({for (final p in lattice.parameters.where((p) => p.showInControls))
+        p.id: (p.resolvedControl, p.min, p.max, p.step, p.defaultValue)}, {
+        'iterations': (FractalParamControl.slider, 1, 160, 1, 160),
+        'r': (FractalParamControl.slider, 0, 4, .05, 3.9),
+        'coupling': (FractalParamControl.slider, 0, 1, .01, .18),
+        'colorScheme': (FractalParamControl.chips, 0, 63, 1, 0),
+      });
 
       final mandelbrot = registry.byId('mandelbrot');
       final bailout =
@@ -127,7 +135,7 @@ void main() {
       };
       expect(hiding, {
         'number_wall',
-        'langton_ant',
+        'coupled_logistic_map_lattice', 'langton_ant',
         'epicycles',
         'tesseract',
         'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer',

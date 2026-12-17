@@ -644,6 +644,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy 碎形",
   "catalogTitleAstralSigilLoom": "星符織機",
   "catalogTitleAstroidFractal": "星形線碎形",
+  "moduleBakerMap": "麵包師映射（單位正方形）",
+  "mathBakerLimits": "拉伸後堆疊。紅色和綠色表示最終座標。正方形外的點不顯示。",
   "catalogTitleBakerWanderingDomainMap": "Baker／遊蕩域映射",
   "catalogTitleBarnsleyFern": "Barnsley 蕨",
   "catalogTitleBasilicaJulia": "教堂 Julia",
@@ -2898,7 +2900,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 個碎形",
+  "homeFractalCountBadge": "1107 個碎形",
   "catalogAllFractals": "所有碎形",
   "catalogCategoriesScrollForward": "更多類別",
   "catalogCategoriesScrollBack": "之前的類別",
@@ -3114,7 +3116,7 @@
   "exportResolutionCustom": "自訂",
   "settingsColorTheme": "色彩主題",
   "settingsColorThemeSubtitle": "選擇對比度與介面風格。",
-  "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1106 個碎形。",
+  "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1107 個碎形。",
   "settingsSourceCode": "原始碼",
   "settingsSourceCodeSubtitle": "在 GitHub 上查看 Fractal Forge ↗",
   "settingsSourceCodeOpenFailed": "無法開啟原始碼。",
@@ -3522,6 +3524,7 @@
       }
     }
   },
+  "mathLatticeLimits": "環上有 256 個位置，最多 160 代。每個位置都使用上一列左右兩側的鄰居值。",
   "mathAntRule": "依 {turn} 轉向，將顏色設為 (k + 1) mod 規則長度，再前進一格",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

@@ -110,6 +110,15 @@ bool isNonFractalModule(String id) =>
     const {'hydrogen_orbital', 'epicycles', 'tesseract', 'feedback_loop', 'sle_trace', 'fk_random_cluster', 'self_similar_measure', 'poisson_voronoi_crossing', 'uniform_spanning_tree', 'double_dimer'}
         .contains(id);
 
+/// Renderer source for a production shader or a dedicated simulation view.
+String rendererPathFor(FractalModule module) => module.shaderAsset.isEmpty
+    ? switch (module.id) {
+        'coupled_logistic_map_lattice' =>
+          'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+        _ => 'lib/features/viewer/${module.id}_view.dart',
+      }
+    : module.shaderAsset;
+
 String identityTypeFor(String category) {
   return categoryToIdentityType[category] ?? 'named_stable_variant';
 }
@@ -126,6 +135,7 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
   final catalog = CatalogRepository.fromRegistry(registry);
   // The ledger schema uses source categories, not the independent browse families.
   final sourceCategories = {
+    'coupled_logistic_map_lattice': 'Spatiotemporal Chaos',
     for (final config in escapeTimeCatalog) config.id: config.category,
     for (final config in raymarched3DCatalog) config.id: config.category,
   };
@@ -145,10 +155,8 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
       skippedNonFractal++;
       continue;
     }
-    final exactAnt = module.id == 'langton_ant' && module.shaderAsset.isEmpty;
-    final renderer = exactAnt
-        ? 'lib/features/viewer/langton_ant_view.dart'
-        : module.shaderAsset;
+    final renderer = rendererPathFor(module);
+    final canvas = module.shaderAsset.isEmpty;
     if (!File(renderer).existsSync()) {
       throw StateError(
           'Live registry renderer missing for ${module.id}: $renderer');
@@ -173,10 +181,13 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
       'stable_id': module.id,
       'display_name': module.id.replaceAll('_', ' '),
       'family': targetFamily,
-      'mathematical_identity_type':
-          exactAnt ? 'rule' : identityTypeFor(category),
+      'mathematical_identity_type': switch (module.id) {
+        'langton_ant' when canvas => 'rule',
+        'baker_map' => 'map',
+        _ => identityTypeFor(category),
+      },
       'formula_or_rule':
-          'Live app FractalModule identity: ${module.id}; source category: $category; ${exactAnt ? 'Canvas renderer' : 'shader asset'}: $renderer. Counts the module formula/rule identity only, not presets, palettes, or camera views.',
+          'Live app FractalModule identity: ${module.id}; source category: $category; ${canvas ? 'Canvas renderer' : 'shader asset'}: $renderer. Counts the module formula/rule identity only, not presets, palettes, or camera views.',
       'renderer_path': renderer,
       'parameter_schema': parameterSchema(module.parameters),
       'provenance': {
@@ -186,14 +197,14 @@ Map<String, Object> buildLiveRegistryLedger({DateTime? generatedAt}) {
             'local app module identity; count only the stable module formula/rule identity, not built-in presets or random seeds',
       },
       'license_context':
-          'local app module and ${exactAnt ? 'Canvas renderer' : 'shader artifact'}; no upstream source copied by this ledger',
+          'local app module and ${canvas ? 'Canvas renderer' : 'shader artifact'}; no upstream source copied by this ledger',
       'thumbnail_plan': 'runtime-rendered catalog preview',
       'validation': {
         'status': 'validated',
         'signals': [
           'ModuleRegistry entry exists',
           'CatalogRepository entry exists',
-          exactAnt ? 'Canvas renderer source exists' : 'shader asset exists',
+          canvas ? 'Canvas renderer source exists' : 'shader asset exists',
           'runtime thumbnail renderer available',
           'presets ignored for counted-entry total',
         ],

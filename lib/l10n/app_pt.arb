@@ -641,6 +641,8 @@
   "catalogTitleArnouxRauzyFractal": "Fractal de Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Tear de sigilos astrais",
   "catalogTitleAstroidFractal": "Fractal de astroide",
+  "moduleBakerMap": "Mapa do padeiro (quadrado unitário)",
+  "mathBakerLimits": "Esticar e empilhar. O vermelho e o verde mostram as coordenadas finais. Os pontos fora do quadrado são omitidos.",
   "catalogTitleBakerWanderingDomainMap": "Mapa do padeiro / de domínio errante",
   "catalogTitleBarnsleyFern": "Samambaia de Barnsley",
   "catalogTitleBasilicaJulia": "Julia basílica",
@@ -2751,7 +2753,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 fractais",
+  "homeFractalCountBadge": "1107 fractais",
   "catalogAllFractals": "Todos os fractais",
   "catalogCategoriesScrollForward": "Mais categorias",
   "catalogCategoriesScrollBack": "Categorias anteriores",
@@ -2964,7 +2966,7 @@
   "exportResolutionCustom": "Personalizado",
   "settingsColorTheme": "Tema de cores",
   "settingsColorThemeSubtitle": "Escolha o contraste e o estilo das superfícies.",
-  "settingsAboutBlurb": "Explore 1106 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
+  "settingsAboutBlurb": "Explore 1107 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
   "settingsSourceCode": "Código-fonte",
   "settingsSourceCodeSubtitle": "Ver o Fractal Forge no GitHub ↗",
   "settingsSourceCodeOpenFailed": "Não foi possível abrir o código-fonte.",
@@ -3282,6 +3284,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 pontos em um anel, até 160 gerações. Cada ponto usa os dois vizinhos da linha anterior.",
   "mathAntRule": "Gire conforme {turn}, defina a cor como (k + 1) mod comprimento da regra e avance uma célula",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

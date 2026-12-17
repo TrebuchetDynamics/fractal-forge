@@ -650,6 +650,8 @@
   "catalogTitleArnouxRauzyFractal": "Fraktal Arnoux–Rauzy’ego",
   "catalogTitleAstralSigilLoom": "Krosno astralnych znaków",
   "catalogTitleAstroidFractal": "Fraktal astroidy",
+  "moduleBakerMap": "Odwzorowanie piekarza (kwadrat jednostkowy)",
+  "mathBakerLimits": "Rozciąganie i układanie warstw. Czerwień i zieleń wskazują końcowe współrzędne. Punkty poza kwadratem są pomijane.",
   "catalogTitleBakerWanderingDomainMap": "Odwzorowanie Bakera / obszaru wędrującego",
   "catalogTitleBarnsleyFern": "Paproć Barnsleya",
   "catalogTitleBasilicaJulia": "Julia – bazylika",
@@ -2913,7 +2915,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 fraktali",
+  "homeFractalCountBadge": "1107 fraktali",
   "catalogAllFractals": "Wszystkie fraktale",
   "catalogCategoriesScrollForward": "Więcej kategorii",
   "catalogCategoriesScrollBack": "Poprzednie kategorie",
@@ -3129,7 +3131,7 @@
   "exportResolutionCustom": "Własna",
   "settingsColorTheme": "Motyw kolorystyczny",
   "settingsColorThemeSubtitle": "Wybierz kontrast i styl powierzchni.",
-  "settingsAboutBlurb": "Odkrywaj 1106 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
+  "settingsAboutBlurb": "Odkrywaj 1107 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
   "settingsSourceCode": "Kod źródłowy",
   "settingsSourceCodeSubtitle": "Zobacz Fractal Forge w serwisie GitHub ↗",
   "settingsSourceCodeOpenFailed": "Nie udało się otworzyć kodu źródłowego.",
@@ -3540,6 +3542,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 punktów na pierścieniu, do 160 pokoleń. Każdy punkt korzysta z obu sąsiadów z poprzedniego wiersza.",
   "mathAntRule": "Skręć zgodnie z {turn}, ustaw kolor na (k + 1) mod długość reguły, a następnie przejdź o jedną komórkę",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

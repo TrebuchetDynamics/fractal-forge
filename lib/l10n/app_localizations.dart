@@ -3627,6 +3627,18 @@ abstract class AppLocalizations {
   /// **'Astroid Fractal'**
   String get catalogTitleAstroidFractal;
 
+  /// Explore and viewer title. Distinguish the unit-square map from the complex Baker domain.
+  ///
+  /// In en, this message translates to:
+  /// **'Baker’s Map (Unit Square)'**
+  String get moduleBakerMap;
+
+  /// Formula details: explain the two coordinate colors and clipping of points outside the domain.
+  ///
+  /// In en, this message translates to:
+  /// **'Stretch and stack. Red and green show the final coordinates. Points outside the square are clipped.'**
+  String get mathBakerLimits;
+
   /// No description provided for @catalogTitleBakerWanderingDomainMap.
   ///
   /// In en, this message translates to:
@@ -12614,7 +12626,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1106 fractals'**
+  /// **'1107 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13280,7 +13292,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1106 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.
@@ -14722,6 +14734,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{equation}, reflected for Re(s) < ½. Hue shows arg ζ(s); optional bands show log|ζ(s)|. The bright guide marks Re(s) = ½, the dim guides mark Re(s) = 0 and 1.'**
   String mathZetaRule(String equation);
+
+  /// Catalog and viewer formula caption. Explain the periodic boundary, row limit and simultaneous update in a short spoken sentence.
+  ///
+  /// In en, this message translates to:
+  /// **'256 sites on a ring, up to 160 generations. Each site uses both neighbors from the previous row.'**
+  String get mathLatticeLimits;
 
   /// The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.
   ///

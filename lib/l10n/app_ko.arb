@@ -695,6 +695,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy 프랙탈",
   "catalogTitleAstralSigilLoom": "별의 인장을 짜는 베틀",
   "catalogTitleAstroidFractal": "별모양선 프랙탈",
+  "moduleBakerMap": "제빵사 사상(단위 정사각형)",
+  "mathBakerLimits": "늘여서 쌓습니다. 빨간색과 초록색은 최종 좌표를 나타냅니다. 정사각형 밖의 점은 표시하지 않습니다.",
   "catalogTitleBakerWanderingDomainMap": "Baker 사상 / 방랑 영역 사상",
   "catalogTitleBarnsleyFern": "Barnsley 양치식물",
   "catalogTitleBasilicaJulia": "바실리카 Julia",
@@ -3006,7 +3008,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "프랙탈 1,106개",
+  "homeFractalCountBadge": "프랙탈 1,107개",
   "catalogAllFractals": "모든 프랙탈",
   "catalogCategoriesScrollForward": "카테고리 더 보기",
   "catalogCategoriesScrollBack": "이전 카테고리",
@@ -3222,7 +3224,7 @@
   "exportResolutionCustom": "사용자 지정",
   "settingsColorTheme": "색상 테마",
   "settingsColorThemeSubtitle": "대비와 배경 스타일을 선택하세요.",
-  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,106개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
+  "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,107개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
   "settingsSourceCode": "소스 코드",
   "settingsSourceCodeSubtitle": "GitHub에서 Fractal Forge 보기 ↗",
   "settingsSourceCodeOpenFailed": "소스 코드를 열 수 없습니다.",
@@ -3633,6 +3635,7 @@
       }
     }
   },
+  "mathLatticeLimits": "고리 위의 256개 지점, 최대 160세대. 각 지점은 이전 행의 양쪽 이웃 값을 사용합니다.",
   "mathAntRule": "{turn} 규칙에 따라 회전하고 색상을 (k + 1) mod 규칙 길이로 설정한 뒤 한 칸 이동합니다.",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

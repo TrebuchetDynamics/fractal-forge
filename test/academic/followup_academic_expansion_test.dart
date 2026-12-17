@@ -5,6 +5,8 @@ import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../modules/palette_frame.dart';
+
 const _expectedModules = <String, String>{
   'complex_henon_julia_slice':
       'shaders/escape_time_family/transcendental_maps/complex_henon_julia_slice_gpu.frag',
@@ -17,8 +19,6 @@ const _expectedModules = <String, String>{
       'shaders/cellular_and_stochastic/mimura_murray_predator_prey_gpu.frag',
   'gerhardt_schuster_tyson_ca':
       'shaders/cellular_and_stochastic/gerhardt_schuster_tyson_ca_gpu.frag',
-  'coupled_logistic_map_lattice':
-      'shaders/cellular_and_stochastic/coupled_logistic_map_lattice_gpu.frag',
   'higher_order_root_basin_family':
       'shaders/root_finding/higher_order_root_basin_family_gpu.frag',
   'self_affine_finite_type':
@@ -51,6 +51,15 @@ void main() {
     }
   });
 
+  test('coupled logistic lattice uses its live periodic grid, not a shader', () async {
+    final module = ModuleRegistry().byId('coupled_logistic_map_lattice');
+    expect(module.shaderAsset, isEmpty);
+    expect(module.defaultPreset.moduleId, module.id);
+    expect(File('pubspec.yaml').readAsStringSync(), isNot(contains('${module.id}_gpu.frag')));
+    final original = await openingFrame(module, null, 0);
+    expect(changedForeground(original, await openingFrame(module, null, 1)), greaterThan(100));
+  });
+
   test('follow-up shader sources expose the researched formulas/rules', () {
     expect(
       File(_expectedModules['complex_henon_julia_slice']!).readAsStringSync(),
@@ -59,11 +68,6 @@ void main() {
     expect(
       File(_expectedModules['bedford_mcmullen_carpet']!).readAsStringSync(),
       contains('Bedford'),
-    );
-    expect(
-      File(_expectedModules['coupled_logistic_map_lattice']!)
-          .readAsStringSync(),
-      contains('uCoupling'),
     );
     expect(
       File(_expectedModules['flow_lenia']!).readAsStringSync(),

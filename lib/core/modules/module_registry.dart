@@ -1,5 +1,6 @@
 import 'builders/fibonacci_complex_module.dart';
 import 'burning_ship_degrees.dart';
+import 'fractals/baker_map_module.dart';
 import 'fractals/perron_tree_module.dart';
 import 'fractals/recaman_arcs_module.dart';
 import 'fractals/sacks_spiral_module.dart';
@@ -26,6 +27,7 @@ import 'package:flutter_fractals/core/modules/fractals/fk_random_cluster_module.
 import 'package:flutter_fractals/core/modules/fractals/self_similar_measure_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/poisson_voronoi_crossing_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/uniform_spanning_tree_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/double_dimer_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/gpu_gradient_module.dart';
@@ -135,6 +137,7 @@ class ModuleRegistry {
       buildUlamSpiralModule(),
       buildSacksSpiralModule(),
       buildZetaCriticalStripModule(),
+      buildBakerMapModule(),
     ];
 
     // Diagnostics (debug only, always last)
@@ -162,8 +165,9 @@ class ModuleRegistry {
     final novaJuliaIdx = catalogModules.indexWhere((m) => m.id == 'nova_julia');
 
     for (int i = 0; i < catalogModules.length; i++) {
-      // Keep the exact ant in its original catalog slot beside Turmite.
+      // Keep both grid views in their original catalog slots beside Turmite.
       if (catalogModules[i].id == 'turmite') {
+        result.add(buildCoupledLogisticLatticeModule());
         result.add(buildLangtonAntModule());
       }
       // Insert Nova right before Nova Julia

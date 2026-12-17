@@ -1765,6 +1765,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal de astroide';
 
   @override
+  String get moduleBakerMap => 'Mapa do padeiro (quadrado unitário)';
+
+  @override
+  String get mathBakerLimits =>
+      'Esticar e empilhar. O vermelho e o verde mostram as coordenadas finais. Os pontos fora do quadrado são omitidos.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Mapa do padeiro / de domínio errante';
 
@@ -6797,7 +6804,7 @@ class AppLocalizationsPt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fractais';
+  String get homeFractalCountBadge => '1107 fractais';
 
   @override
   String get catalogAllFractals => 'Todos os fractais';
@@ -7212,7 +7219,7 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Explore 1106 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
+      'Explore 1107 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.';
 
   @override
   String get settingsSourceCode => 'Código-fonte';
@@ -8008,6 +8015,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, refletida para Re(s) < ½. O matiz mostra arg ζ(s); as faixas opcionais mostram log|ζ(s)|. A guia clara marca Re(s) = ½ e as guias tênues marcam Re(s) = 0 e 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 pontos em um anel, até 160 gerações. Cada ponto usa os dois vizinhos da linha anterior.';
 
   @override
   String mathAntRule(String turn) {

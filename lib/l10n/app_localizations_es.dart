@@ -1769,6 +1769,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal astroide';
 
   @override
+  String get moduleBakerMap => 'Mapa del panadero (cuadrado unidad)';
+
+  @override
+  String get mathBakerLimits =>
+      'Estirar y apilar. El rojo y el verde muestran las coordenadas finales. Se omiten los puntos fuera del cuadrado.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Mapa del panadero y dominio errante';
 
@@ -6804,7 +6811,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fractales';
+  String get homeFractalCountBadge => '1107 fractales';
 
   @override
   String get catalogAllFractals => 'Todos los fractales';
@@ -7220,7 +7227,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Exploración acelerada por GPU de 1106 fractales de producción, con zoom profundo y renderizado en tiempo real.';
+      'Exploración acelerada por GPU de 1107 fractales de producción, con zoom profundo y renderizado en tiempo real.';
 
   @override
   String get settingsSourceCode => 'Código fuente';
@@ -8014,6 +8021,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, con reflexión para Re(s) < ½. El tono indica arg ζ(s) y las bandas opcionales muestran log|ζ(s)|. La guía brillante marca Re(s) = ½ y las tenues marcan Re(s) = 0 y 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 sitios en un anillo, hasta 160 generaciones. Cada sitio usa ambos vecinos de la fila anterior.';
 
   @override
   String mathAntRule(String turn) {

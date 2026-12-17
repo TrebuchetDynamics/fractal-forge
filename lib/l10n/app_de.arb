@@ -737,6 +737,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy-Fraktal",
   "catalogTitleAstralSigilLoom": "Webstuhl der Sternensiegel",
   "catalogTitleAstroidFractal": "Astroidenfraktal",
+  "moduleBakerMap": "Bäckerabbildung (Einheitsquadrat)",
+  "mathBakerLimits": "Strecken und Stapeln. Rot und Grün zeigen die Endkoordinaten. Punkte außerhalb des Quadrats werden ausgeblendet.",
   "catalogTitleBakerWanderingDomainMap": "Bäckerabbildung / wanderndes Gebiet",
   "catalogTitleBarnsleyFern": "Barnsley-Farn",
   "catalogTitleBasilicaJulia": "Basilika-Julia",
@@ -3080,7 +3082,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 Fraktale",
+  "homeFractalCountBadge": "1107 Fraktale",
   "catalogAllFractals": "Alle Fraktale",
   "catalogCategoriesScrollForward": "Weitere Kategorien",
   "catalogCategoriesScrollBack": "Vorige Kategorien",
@@ -3300,7 +3302,7 @@
   "exportResolutionCustom": "Benutzerdefiniert",
   "settingsColorTheme": "Farbstil",
   "settingsColorThemeSubtitle": "Kontrast und Oberflächenstil wählen.",
-  "settingsAboutBlurb": "1106 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.",
+  "settingsAboutBlurb": "1107 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.",
   "settingsSourceCode": "Quellcode",
   "settingsSourceCodeSubtitle": "Fractal Forge auf GitHub ansehen ↗",
   "settingsSourceCodeOpenFailed": "Quellcode konnte nicht geöffnet werden.",
@@ -3726,6 +3728,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 Stellen auf einem Ring, bis zu 160 Generationen. Jede Stelle nutzt beide Nachbarn aus der vorherigen Zeile.",
   "mathAntRule": "Gemäß {turn} drehen, Farbe auf (k + 1) mod Regellänge setzen, dann eine Zelle weitergehen",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

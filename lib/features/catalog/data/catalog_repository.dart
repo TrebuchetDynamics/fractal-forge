@@ -41,6 +41,7 @@ class CatalogRepository {
     'self_similar_measure': 'IFS and geometric constructions',
     'poisson_voronoi_crossing': 'Cellular automata and growth',
     'uniform_spanning_tree': 'Cellular automata and growth',
+    'coupled_logistic_map_lattice': 'Spatiotemporal Chaos',
     'double_dimer': 'Cellular automata and growth',
     'feedback_loop': 'Procedural and artistic systems',
     // Phoenix is a custom module with no catalog config.
@@ -80,6 +81,9 @@ class CatalogRepository {
               : FractalMathematics.forModule(module,
                       category: _categoriesById[module.id])
                   .family),
+      aliases: module.id == 'baker_map'
+          ? const ["baker's map", 'baker map', 'stretch and stack', 'unit square']
+          : const [],
       family: family,
     );
   }

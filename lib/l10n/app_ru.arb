@@ -644,6 +644,8 @@
   "catalogTitleArnouxRauzyFractal": "Фрактал Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Ткацкий станок астральных знаков",
   "catalogTitleAstroidFractal": "Фрактал-астроида",
+  "moduleBakerMap": "Отображение пекаря (единичный квадрат)",
+  "mathBakerLimits": "Растяжение и укладка слоями. Красный и зелёный показывают конечные координаты. Точки за пределами квадрата не отображаются.",
   "catalogTitleBakerWanderingDomainMap": "Отображение Baker / блуждающая область",
   "catalogTitleBarnsleyFern": "Папоротник Barnsley",
   "catalogTitleBasilicaJulia": "Julia: базилика",
@@ -2898,7 +2900,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 фракталов",
+  "homeFractalCountBadge": "1107 фракталов",
   "catalogAllFractals": "Все фракталы",
   "catalogCategoriesScrollForward": "Другие категории",
   "catalogCategoriesScrollBack": "Предыдущие категории",
@@ -3114,7 +3116,7 @@
   "exportResolutionCustom": "Свой размер",
   "settingsColorTheme": "Цветовая тема",
   "settingsColorThemeSubtitle": "Выберите контрастность и оформление фона.",
-  "settingsAboutBlurb": "Исследуйте 1106 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
+  "settingsAboutBlurb": "Исследуйте 1107 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
   "settingsSourceCode": "Исходный код",
   "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не удалось открыть исходный код.",
@@ -3525,6 +3527,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 узлов на кольце, до 160 поколений. Каждый узел использует обоих соседей из предыдущей строки.",
   "mathAntRule": "Повернуть по правилу {turn}, задать цвет (k + 1) mod длина правила, затем перейти на одну клетку",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

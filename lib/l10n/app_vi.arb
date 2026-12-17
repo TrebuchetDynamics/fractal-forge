@@ -662,6 +662,8 @@
   "catalogTitleArnouxRauzyFractal": "Fractal Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Khung dệt ấn tinh tú",
   "catalogTitleAstroidFractal": "Fractal đường sao",
+  "moduleBakerMap": "Ánh xạ thợ làm bánh (hình vuông đơn vị)",
+  "mathBakerLimits": "Kéo giãn và xếp chồng. Màu đỏ và xanh lục biểu thị tọa độ cuối. Các điểm ngoài hình vuông bị ẩn.",
   "catalogTitleBakerWanderingDomainMap": "Ánh xạ thợ bánh / miền lang thang",
   "catalogTitleBarnsleyFern": "Dương xỉ Barnsley",
   "catalogTitleBasilicaJulia": "Julia vương cung thánh đường",
@@ -2922,7 +2924,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 mẫu fractal",
+  "homeFractalCountBadge": "1107 mẫu fractal",
   "catalogAllFractals": "Tất cả fractal",
   "catalogCategoriesScrollForward": "Thêm danh mục",
   "catalogCategoriesScrollBack": "Các danh mục trước",
@@ -3138,7 +3140,7 @@
   "exportResolutionCustom": "Tùy chỉnh",
   "settingsColorTheme": "Giao diện màu",
   "settingsColorThemeSubtitle": "Chọn độ tương phản và kiểu bề mặt.",
-  "settingsAboutBlurb": "Khám phá 1106 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
+  "settingsAboutBlurb": "Khám phá 1107 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
   "settingsSourceCode": "Mã nguồn",
   "settingsSourceCodeSubtitle": "Xem Fractal Forge trên GitHub ↗",
   "settingsSourceCodeOpenFailed": "Không mở được mã nguồn.",
@@ -3549,6 +3551,7 @@
       }
     }
   },
+  "mathLatticeLimits": "256 điểm trên một vòng, tối đa 160 thế hệ. Mỗi điểm dùng cả hai điểm lân cận ở hàng trước.",
   "mathAntRule": "Rẽ theo {turn}, đặt màu thành (k + 1) mod độ dài quy tắc, rồi tiến một ô",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

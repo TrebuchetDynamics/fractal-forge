@@ -656,6 +656,8 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy ফ্র্যাক্টাল",
   "catalogTitleAstralSigilLoom": "নক্ষত্রচিহ্নের তাঁত",
   "catalogTitleAstroidFractal": "অ্যাস্ট্রয়েড ফ্র্যাক্টাল",
+  "moduleBakerMap": "বেকারের ম্যাপ (একক বর্গ)",
+  "mathBakerLimits": "প্রসারিত করে স্তরে স্তরে সাজানো হয়। লাল ও সবুজ চূড়ান্ত স্থানাঙ্ক দেখায়। বর্গের বাইরের বিন্দু বাদ দেওয়া হয়।",
   "catalogTitleBakerWanderingDomainMap": "Baker / বিচরণশীল ডোমেন ম্যাপ",
   "catalogTitleBarnsleyFern": "Barnsley ফার্ন",
   "catalogTitleBasilicaJulia": "ব্যাসিলিকা Julia",
@@ -2913,7 +2915,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "১১০৬টি ফ্র্যাক্টাল",
+  "homeFractalCountBadge": "১১০৭টি ফ্র্যাক্টাল",
   "catalogAllFractals": "সব ফ্র্যাক্টাল",
   "catalogCategoriesScrollForward": "আরও বিভাগ",
   "catalogCategoriesScrollBack": "আগের বিভাগ",
@@ -3129,7 +3131,7 @@
   "exportResolutionCustom": "নিজের পছন্দমতো",
   "settingsColorTheme": "রঙের থিম",
   "settingsColorThemeSubtitle": "বৈপরীত্য ও পৃষ্ঠের ধরন বাছুন।",
-  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৬টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
+  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
   "settingsSourceCode": "সোর্স কোড",
   "settingsSourceCodeSubtitle": "GitHub-এ Fractal Forge দেখুন ↗",
   "settingsSourceCodeOpenFailed": "সোর্স কোড খোলা যাচ্ছে না।",
@@ -3540,6 +3542,7 @@
       }
     }
   },
+  "mathLatticeLimits": "একটি বলয়ে 256টি স্থান, সর্বোচ্চ 160টি প্রজন্ম। প্রতিটি স্থান আগের সারির দুই পাশের প্রতিবেশী ব্যবহার করে।",
   "mathAntRule": "{turn} অনুযায়ী ঘুরুন, রঙের মান দিন (k + 1) mod নিয়মের দৈর্ঘ্য, তারপর এক ঘর এগোন",
   "@mathAntRule": {
     "description": "The turn placeholder includes the rule letters and the index [k]. Preserve the operator and expression (k + 1) mod.",

@@ -1770,6 +1770,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal na astroid';
 
   @override
+  String get moduleBakerMap => 'Mapa ng panadero (yunit na parisukat)';
+
+  @override
+  String get mathBakerLimits =>
+      'Unatin at ipatong. Ipinapakita ng pula at berde ang mga huling coordinate. Hindi kasama ang mga punto sa labas ng parisukat.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Mapa ng domain ni Baker / palipat-lipat na domain';
 
@@ -6829,7 +6836,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 na fractal';
+  String get homeFractalCountBadge => '1107 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7243,7 +7250,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1106 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1107 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
@@ -8052,6 +8059,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String mathZetaRule(String equation) {
     return '$equation, sinalamin para sa Re(s) < ½. Ipinapakita ng tono ng kulay ang arg ζ(s) at ng mga opsiyonal na banda ang log|ζ(s)|. Ang maliwanag na gabay ang tanda ng Re(s) = ½ at ang mga malalamlam na gabay ang tanda ng Re(s) = 0 at 1.';
   }
+
+  @override
+  String get mathLatticeLimits =>
+      '256 na lugar sa isang singsing, hanggang 160 henerasyon. Ginagamit ng bawat lugar ang dalawang katabi nito sa nakaraang hanay.';
 
   @override
   String mathAntRule(String turn) {
