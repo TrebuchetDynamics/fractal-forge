@@ -584,6 +584,12 @@ void main() {
       'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
+    (
+      'MULTIROT-PLANES-FRAMING-816 binds only the intended preset changes',
+      multirotPlanesFramingTask,
+      'CELTIC-POWER7-FRAME-785',
+      multirotPlanesFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

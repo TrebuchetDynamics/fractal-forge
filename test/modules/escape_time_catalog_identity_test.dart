@@ -22,11 +22,19 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
     expect(params['iterations'], 160.0);
     params['iterations'] = 204.0;
   }
+  final view = preset.toJson()['view'] as Map<String, Object?>;
+  if (preset.moduleId == 'slice_multirot_planes') {
+    // #816 changes only the camera shared by Default, Classic and the cuts.
+    expect((view['panY'], view['zoom']), (-0.12, 0.3));
+    view
+      ..['panY'] = 0.0
+      ..['zoom'] = 0.9;
+  }
   return {
     'id': preset.id,
     'name': preset.name,
     'params': params,
-    'view': preset.toJson()['view'],
+    'view': view,
   };
 }
 

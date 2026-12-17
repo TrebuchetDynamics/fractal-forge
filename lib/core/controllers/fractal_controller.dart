@@ -612,6 +612,8 @@ class FractalController extends ChangeNotifier {
 
   /// Computes the camera [resetView] would use without changing it.
   FractalViewState viewForReset({Size? viewport}) {
+    // The three Multirot cuts share one camera calibrated to the short side.
+    if (_module.id == 'slice_multirot_planes') return _module.defaultPreset.view;
     // These Canvas projections already fit the shortest viewport side.
     if (_module.dimension == FractalDimension.threeD &&
         (_module.id == 'dla_3d' || _module.defaultPreset.view.trajectory != null)) {
