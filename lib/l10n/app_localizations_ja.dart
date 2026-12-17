@@ -1755,6 +1755,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'アステロイド曲線のフラクタル';
 
   @override
+  String get moduleBakerMap => 'パン屋の写像（単位正方形）';
+
+  @override
+  String get mathBakerLimits => '引き伸ばして重ねます。赤と緑は最終座標を表します。正方形の外の点は表示しません。';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap => 'Baker 写像／遊走領域をもつ写像';
 
   @override
@@ -6512,7 +6518,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 種類のフラクタル';
+  String get homeFractalCountBadge => '1107 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6897,7 +6903,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1106 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1107 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';

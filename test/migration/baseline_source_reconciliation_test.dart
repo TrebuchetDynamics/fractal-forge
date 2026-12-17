@@ -286,6 +286,7 @@ void main() {
       poissonVoronoiCrossingTask,
       uniformSpanningTreeTask,
       doubleDimerTask,
+      bakerMapTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

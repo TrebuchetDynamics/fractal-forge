@@ -585,6 +585,8 @@
   "catalogTitleArnouxRauzyFractal": "Fractal de Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Telar de sellos astrales",
   "catalogTitleAstroidFractal": "Fractal astroide",
+  "moduleBakerMap": "Mapa del panadero (cuadrado unidad)",
+  "mathBakerLimits": "Estirar y apilar. El rojo y el verde muestran las coordenadas finales. Se omiten los puntos fuera del cuadrado.",
   "catalogTitleBakerWanderingDomainMap": "Mapa del panadero y dominio errante",
   "catalogTitleBarnsleyFern": "Helecho de Barnsley",
   "catalogTitleBasilicaJulia": "Julia de basílica",
@@ -2316,7 +2318,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 fractales",
+  "homeFractalCountBadge": "1107 fractales",
 
   "catalogAllFractals": "Todos los fractales",
   "catalogCategoriesScrollForward": "Más categorías",
@@ -2461,7 +2463,7 @@
   "exportResolutionCustom": "Personalizada",
   "settingsColorTheme": "Tema de color",
   "settingsColorThemeSubtitle": "Elige un estilo de contraste y superficie.",
-  "settingsAboutBlurb": "Exploración acelerada por GPU de 1106 fractales de producción, con zoom profundo y renderizado en tiempo real.",
+  "settingsAboutBlurb": "Exploración acelerada por GPU de 1107 fractales de producción, con zoom profundo y renderizado en tiempo real.",
   "settingsSourceCode": "Código fuente",
   "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub ↗",
   "settingsSourceCodeOpenFailed": "No se pudo abrir el código fuente.",

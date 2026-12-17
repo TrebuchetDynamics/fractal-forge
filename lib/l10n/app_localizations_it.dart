@@ -1765,6 +1765,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Frattale ad astroide';
 
   @override
+  String get moduleBakerMap => 'Mappa del fornaio (quadrato unitario)';
+
+  @override
+  String get mathBakerLimits =>
+      'Allungamento e sovrapposizione. Il rosso e il verde indicano le coordinate finali. I punti esterni al quadrato sono esclusi.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Mappa del fornaio / dei domini erranti';
 
@@ -6822,7 +6829,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 frattali';
+  String get homeFractalCountBadge => '1107 frattali';
 
   @override
   String get catalogAllFractals => 'Tutti i frattali';
@@ -7239,7 +7246,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Esplora 1106 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
+      'Esplora 1107 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
 
   @override
   String get settingsSourceCode => 'Codice sorgente';

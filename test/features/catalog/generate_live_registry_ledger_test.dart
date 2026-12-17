@@ -38,6 +38,11 @@ void main() {
       (entry) => entry['stable_id'] == 'life_like_b000_s000',
     );
     expect(lifeLike['family'], 'cellular_automata');
+    final baker = decodedEntries.singleWhere(
+      (entry) => entry['stable_id'] == 'baker_map',
+    );
+    expect(baker['family'], 'strange_attractors_maps');
+    expect(baker['renderer_path'], 'shaders/strange_attractors/baker_map_gpu.frag');
     final ant = decodedEntries.singleWhere(
       (entry) => entry['stable_id'] == 'langton_ant',
     );

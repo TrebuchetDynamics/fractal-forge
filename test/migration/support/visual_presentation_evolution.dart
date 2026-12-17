@@ -1678,7 +1678,28 @@ const _treeView =
 const doubleDimerTask = 'DOUBLE-DIMER-677';
 const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
+const bakerMapTask = 'BAKER-MAP-764';
+const _bakerShader = 'shaders/strange_attractors/baker_map_gpu.frag';
 const _catalogAdditionPolicies = {
+  bakerMapTask: {
+    'added_module_ids': ['baker_map'],
+    'added_paths': [
+      'lib/core/modules/fractals/baker_map_module.dart',
+      _bakerShader,
+    ],
+    'changed_paths': [
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/core/modules/module_registry.dart',
+      'lib/features/catalog/data/catalog_repository.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/shared/widgets/fractal_math_summary.dart',
+      'pubspec.yaml',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   sleTraceTask: {
     'added_module_ids': ['sle_trace'],
     'added_paths': [
@@ -2991,6 +3012,23 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Ambient audio changes only the toolchain minimums and synth dependency');
     }
+    const bakerRegistration = '    - $_bakerShader\n';
+    const catRegistration = '    - shaders/strange_attractors/arnold_cat_gpu.frag\n';
+    for (final stage in ordered.where((s) => s['task'] == bakerMapTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      final after = before
+          .replaceFirst(catRegistration, '$catRegistration$bakerRegistration')
+          .replaceFirst('1,092 fractal entries', '1,093 fractal entries');
+      visualRequire(
+          !before.contains(bakerRegistration) &&
+              after.contains(bakerRegistration) &&
+              sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Baker adds only its shader registration and visible count');
+    }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
     // Undo the exact later registrations and dependency edits for that witness.
@@ -3005,6 +3043,8 @@ void validateVisualSourceChain(
         .replaceFirst(smokeInputsRegistration, '')
         .replaceFirst(noticesRegistration, '');
     pubspec = pubspec
+        .replaceFirst(bakerRegistration, '')
+        .replaceFirst('1,093 fractal entries', '1,092 fractal entries')
         .replaceFirst('1,092 fractal entries', art5Count)
         .replaceFirst(art5Count, chaosCount)
         .replaceFirst(chaosRegistration, '')

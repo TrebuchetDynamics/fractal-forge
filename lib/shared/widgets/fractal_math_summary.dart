@@ -92,6 +92,7 @@ String mathematicalLabel(BuildContext context, String value) {
     'Quaternion' => l10n.mathQuaternion,
     'Bicomplex' => l10n.mathBicomplex,
     'Unverified' => l10n.mathUnverified,
+    'Stretch and stack on the half-open unit square' => l10n.mathBakerLimits,
     'Discrete' => l10n.mathDiscrete,
     '2D view' => l10n.mathView2d,
     '3D view' => l10n.mathView3d,

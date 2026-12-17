@@ -644,6 +644,8 @@
   "catalogTitleArnouxRauzyFractal": "Фрактал Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Верстат астральних знаків",
   "catalogTitleAstroidFractal": "Фрактал астроїди",
+  "moduleBakerMap": "Відображення пекаря (одиничний квадрат)",
+  "mathBakerLimits": "Розтягування й укладання шарами. Червоний і зелений показують кінцеві координати. Точки поза квадратом не відображаються.",
   "catalogTitleBakerWanderingDomainMap": "Відображення пекаря / блукаючої області",
   "catalogTitleBarnsleyFern": "Папороть Barnsley",
   "catalogTitleBasilicaJulia": "Julia: базиліка",
@@ -2901,7 +2903,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 фракталів",
+  "homeFractalCountBadge": "1107 фракталів",
   "catalogAllFractals": "Усі фрактали",
   "catalogCategoriesScrollForward": "Інші категорії",
   "catalogCategoriesScrollBack": "Попередні категорії",
@@ -3117,7 +3119,7 @@
   "exportResolutionCustom": "Власна",
   "settingsColorTheme": "Колірна тема",
   "settingsColorThemeSubtitle": "Виберіть контрастність і стиль поверхонь.",
-  "settingsAboutBlurb": "Досліджуйте 1106 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
+  "settingsAboutBlurb": "Досліджуйте 1107 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
   "settingsSourceCode": "Вихідний код",
   "settingsSourceCodeSubtitle": "Переглянути Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не вдалося відкрити вихідний код.",

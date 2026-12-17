@@ -16,6 +16,15 @@ This document describes the current Flutter application architecture. Product in
 
 Each module supplies a stable ID, shader asset, parameter definitions, presets, and a uniform setter. Shader uniform order and types are an interface contract between the module builder and its GLSL shader. Register shader assets under `flutter.shaders` in `pubspec.yaml` and cover module/shader compatibility with tests.
 
+Baker’s map (`baker_map`) is a discrete real map, separate from the complex
+`baker_wandering_domain`. The shortest viewport side spans one unit at zoom 1,
+centred on (0.5, 0.5), with y increasing upwards. Clip outside [0,1)² to black
+(or transparent black). With b = floor(2x), one step sends (x,y) to
+(2x − b, (y + b)/2); the split itself belongs to the right strip. Red and green
+encode the final x and y, and blue alternates across eighths of the final y.
+The shader takes resolution (slots 0–1), pan (2–3), zoom (4), integer Steps
+(5, 0–12, default 3, zero is identity) and transparent background (6).
+
 Buddhabrot Full (`buddhabrot_full`) tests the first `samples` deterministic
 seeds per GPU fragment (slot 10, 4–32). It replays only orbits whose zero-based
 escape index is at least `minIter` (slot 11, 1–80), capped by the effective

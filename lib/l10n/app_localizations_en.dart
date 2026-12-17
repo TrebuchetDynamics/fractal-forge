@@ -1759,6 +1759,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroid Fractal';
 
   @override
+  String get moduleBakerMap => 'Baker’s Map (Unit Square)';
+
+  @override
+  String get mathBakerLimits =>
+      'Stretch and stack. Red and green show the final coordinates. Points outside the square are clipped.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Baker / Wandering-Domain Map';
 
@@ -6679,7 +6686,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fractals';
+  String get homeFractalCountBadge => '1107 fractals';
 
   @override
   String get catalogAllFractals => 'All Fractals';
@@ -7090,7 +7097,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-accelerated exploration of 1106 production fractals, with deep zoom and real-time rendering.';
+      'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.';
 
   @override
   String get settingsSourceCode => 'Source code';

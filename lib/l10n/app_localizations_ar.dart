@@ -1757,6 +1757,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'كسيرية المنحنى النجمي';
 
   @override
+  String get moduleBakerMap => 'تحويل الخبّاز (مربع الوحدة)';
+
+  @override
+  String get mathBakerLimits =>
+      'تمديد وتكديس. يُظهر الأحمر والأخضر الإحداثيات النهائية. تُستبعد النقاط خارج المربع.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'تطبيق Baker / المجال المتجوّل';
 
@@ -6725,7 +6732,7 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 كسيريات';
+  String get homeFractalCountBadge => '1107 كسيريات';
 
   @override
   String get catalogAllFractals => 'كل الكسيريات';
@@ -7149,7 +7156,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'استكشف 1106 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
+      'استكشف 1107 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.';
 
   @override
   String get settingsSourceCode => 'الشيفرة المصدرية';

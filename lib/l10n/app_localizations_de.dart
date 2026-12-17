@@ -1762,6 +1762,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Astroidenfraktal';
 
   @override
+  String get moduleBakerMap => 'Bäckerabbildung (Einheitsquadrat)';
+
+  @override
+  String get mathBakerLimits =>
+      'Strecken und Stapeln. Rot und Grün zeigen die Endkoordinaten. Punkte außerhalb des Quadrats werden ausgeblendet.';
+
+  @override
   String get catalogTitleBakerWanderingDomainMap =>
       'Bäckerabbildung / wanderndes Gebiet';
 
@@ -6758,7 +6765,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 Fraktale';
+  String get homeFractalCountBadge => '1107 Fraktale';
 
   @override
   String get catalogAllFractals => 'Alle Fraktale';
@@ -7170,7 +7177,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      '1106 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
+      '1107 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
 
   @override
   String get settingsSourceCode => 'Quellcode';

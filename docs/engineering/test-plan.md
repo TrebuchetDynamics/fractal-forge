@@ -613,6 +613,19 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## Unit-square baker’s map
+
+Run `flutter test --no-pub test/modules/baker_map_test.dart`. The offscreen
+shader test places pixel centres on both sides of the split, the split itself
+and the included/excluded edges. Compare identity, three steps and twelve
+steps against binary strip reversal. Reopen an edited preset through the
+store and compare the decoded PNG export with the original RGBA frame.
+
+In Explore, search **Baker**. Open the wandering domain and the unit-square
+map separately. The latter opens at three steps with eight strips. Move Steps
+to zero for the unsliced coordinate field. If the search is empty, clear it
+and retry `unit square`. This does not qualify hardware or OS file delivery.
+
 ## Buddhabrot Full GPU budgets
 
 ```sh

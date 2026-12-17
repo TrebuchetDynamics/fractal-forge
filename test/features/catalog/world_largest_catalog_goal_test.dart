@@ -17,6 +17,10 @@ void main() {
       final registry = ModuleRegistry();
       final catalog = CatalogRepository.fromRegistry(registry);
 
+      final baker = catalog.byCatalogId('core.baker_map');
+      expect(baker.category, 'Maps, flows and attractors');
+      expect(baker.module.shaderAsset, 'shaders/strange_attractors/baker_map_gpu.frag');
+
       var nonDiagnostic = 0;
       var shaderBacked = 0;
       var canvasModules = 0;
