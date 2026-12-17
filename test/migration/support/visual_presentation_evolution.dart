@@ -1490,6 +1490,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('LEVY-C-CURVE-811', [
+    'shaders/ifs_and_geometric/levy_c_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
