@@ -1506,6 +1506,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/renderer/widgets/canvas/fractal_canvas.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('KICKED-HARPER-CONTRAST-788', [
+    'shaders/lyapunov_and_stability/kicked_harper_map_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
