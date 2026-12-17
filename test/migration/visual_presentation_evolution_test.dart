@@ -566,6 +566,12 @@ void main() {
       _performanceStageTask,
       mandelboxFramingPaths,
     ),
+    (
+      'Deltoid framing binds only its sources and exact default view',
+      deltoidFramingTask,
+      'RENDER-AUDIT-NEAR-BLACK-776',
+      deltoidFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

@@ -28,7 +28,6 @@ const mixFlatDefaultIds = <String>{
   'coral_growth_3d',
   'curved_chaos_game_curvature',
   'curved_chaos_game_hyperbolic',
-  'deltoid',
   'druid',
   'ducky',
   'f0139_tricorn_z_2_5',

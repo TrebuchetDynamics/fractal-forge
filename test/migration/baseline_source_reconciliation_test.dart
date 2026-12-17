@@ -309,6 +309,7 @@ void main() {
       lyapunovTask,
       dla3dTask,
       mengerSectionTask,
+      deltoidFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
