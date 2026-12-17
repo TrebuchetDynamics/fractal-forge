@@ -108,6 +108,11 @@ FractalModule _buildSharedMultibrotModule(SharedMultibrotCatalogEntry entry) {
               ? Vector2(-0.0008405148983001709, -0.09912946820259094)
               : Vector2.zero(),
           zoom: isZ19 ? 0.46999487672785484 : 1.0,
+          // The six tips fit in ±1.6, plus the usual 10% plane padding.
+          // The shader scales both axes by the shorter viewport side.
+          openingZoom: entry.id == 'f0105_inverse_multibrot_d_5'
+              ? 1 / (3.2 * 1.1)
+              : null,
           rotation: Vector3.zero()));
 
   return FractalModule(
@@ -138,7 +143,7 @@ FractalModule _buildSharedMultibrotModule(SharedMultibrotCatalogEntry entry) {
           time: time,
           width: size.width,
           height: size.height,
-          view: state.view,
+          view: state.view.resolveOpening(),
         );
         shader.setFloat(
             6, readDouble(state.params, 'iterations', 180).clamp(20.0, 320.0));

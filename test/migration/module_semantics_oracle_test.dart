@@ -621,6 +621,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(magnetTwoJulia);
+  final inverseFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-800.json')
+      .readAsStringSync()) as Map;
+  expect(inverseFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    self,
+  ]));
+  applyTransition(inverseFifth);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

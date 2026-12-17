@@ -1526,6 +1526,13 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/sierpinski_arrowhead_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('INVERSE-FIFTH-FRAMING-800', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    'lib/core/services/platform/deep_link_codec.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('PYTHAGOREAN-TREE-799', [
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'shaders/ifs_and_geometric/pythagorean_tree_gpu.frag',

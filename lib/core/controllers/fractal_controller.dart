@@ -625,6 +625,8 @@ class FractalController extends ChangeNotifier {
       return _module.defaultPreset.view;
     }
     if (viewport != null && !viewport.isEmpty && viewport.isFinite) {
+      final preset = _module.defaultPreset.view;
+      if (preset.openingZoom != null) return preset.resolveOpening();
       final bounds = _wholeShapeBounds[_module.id];
       if (bounds != null) return fitPlaneBounds(bounds, viewport);
       if (_module.dimension == FractalDimension.threeD) {
@@ -1143,6 +1145,7 @@ class FractalController extends ChangeNotifier {
   }
 
   FractalViewState _normalizedViewForSnapshot(FractalViewState view) {
+    view = view.resolveOpening();
     // Recognize legacy shader-space coordinates within the old intended
     // frame. Those ranges are disjoint from today's bounded local pan.
     double localPan(double saved, double origin) {
