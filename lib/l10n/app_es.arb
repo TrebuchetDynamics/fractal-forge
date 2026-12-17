@@ -587,6 +587,9 @@
   "catalogTitleArnouxRauzyFractal": "Fractal de Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Telar de sellos astrales",
   "catalogTitleAstroidFractal": "Fractal astroide",
+  "moduleMengerSection": "Sección de la esponja de Menger 4D",
+  "paramMengerSlice": "Corte k",
+  "mathMengerSection": "En cada nivel, como máximo un dígito ternario puede ser 1. Todas las secciones conservan las esquinas. Si no ves nada, restablece la vista.",
   "moduleBakerMap": "Mapa del panadero (cuadrado unidad)",
   "mathBakerLimits": "Estirar y apilar. El rojo y el verde muestran las coordenadas finales. Se omiten los puntos fuera del cuadrado.",
   "catalogTitleBakerWanderingDomainMap": "Mapa del panadero y dominio errante",
@@ -2321,7 +2324,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1108 fractales",
+  "homeFractalCountBadge": "1109 fractales",
 
   "catalogAllFractals": "Todos los fractales",
   "catalogCategoriesScrollForward": "Más categorías",
@@ -2466,7 +2469,7 @@
   "exportResolutionCustom": "Personalizada",
   "settingsColorTheme": "Tema de color",
   "settingsColorThemeSubtitle": "Elige un estilo de contraste y superficie.",
-  "settingsAboutBlurb": "Exploración acelerada por GPU de 1108 fractales de producción, con zoom profundo y renderizado en tiempo real.",
+  "settingsAboutBlurb": "Exploración acelerada por GPU de 1109 fractales de producción, con zoom profundo y renderizado en tiempo real.",
   "settingsSourceCode": "Código fuente",
   "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub ↗",
   "settingsSourceCodeOpenFailed": "No se pudo abrir el código fuente.",

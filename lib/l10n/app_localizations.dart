@@ -3639,6 +3639,24 @@ abstract class AppLocalizations {
   /// **'Astroid Fractal'**
   String get catalogTitleAstroidFractal;
 
+  /// No description provided for @moduleMengerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'4D Menger Sponge Section'**
+  String get moduleMengerSection;
+
+  /// No description provided for @paramMengerSlice.
+  ///
+  /// In en, this message translates to:
+  /// **'Slice k'**
+  String get paramMengerSlice;
+
+  /// No description provided for @mathMengerSection.
+  ///
+  /// In en, this message translates to:
+  /// **'At each level at most one base-three digit may be 1. Every slice keeps the corners. Reset the view if it looks empty.'**
+  String get mathMengerSection;
+
   /// Explore and viewer title. Distinguish the unit-square map from the complex Baker domain.
   ///
   /// In en, this message translates to:
@@ -12644,7 +12662,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1108 fractals'**
+  /// **'1109 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13310,7 +13328,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1108 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1109 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.

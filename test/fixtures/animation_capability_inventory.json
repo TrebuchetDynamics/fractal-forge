@@ -3990,6 +3990,11 @@
     "capability": "static"
   },
   {
+    "id": "menger_4d_slice",
+    "shaderAsset": "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag",
+    "capability": "static"
+  },
+  {
     "id": "menger_sponge_2d",
     "shaderAsset": "shaders/ifs_and_geometric/self_similar_sets/menger_sponge_gpu.frag",
     "capability": "static"

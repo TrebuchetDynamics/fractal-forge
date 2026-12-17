@@ -658,6 +658,9 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy ফ্র্যাক্টাল",
   "catalogTitleAstralSigilLoom": "নক্ষত্রচিহ্নের তাঁত",
   "catalogTitleAstroidFractal": "অ্যাস্ট্রয়েড ফ্র্যাক্টাল",
+  "moduleMengerSection": "মেঙ্গার স্পঞ্জের ৪ডি ছেদ",
+  "paramMengerSlice": "ছেদ k",
+  "mathMengerSection": "প্রতি ধাপে সর্বোচ্চ একটি ত্রিমিক অঙ্ক মাঝেরটি হতে পারে। কোণগুলি সব সময় থাকে। ফাঁকা দেখালে দৃশ্য রিসেট করুন।",
   "moduleBakerMap": "বেকারের ম্যাপ (একক বর্গ)",
   "mathBakerLimits": "প্রসারিত করে স্তরে স্তরে সাজানো হয়। লাল ও সবুজ চূড়ান্ত স্থানাঙ্ক দেখায়। বর্গের বাইরের বিন্দু বাদ দেওয়া হয়।",
   "catalogTitleBakerWanderingDomainMap": "Baker / বিচরণশীল ডোমেন ম্যাপ",
@@ -2918,7 +2921,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "১১০৮টি ফ্র্যাক্টাল",
+  "homeFractalCountBadge": "১১০৯টি ফ্র্যাক্টাল",
   "catalogAllFractals": "সব ফ্র্যাক্টাল",
   "catalogCategoriesScrollForward": "আরও বিভাগ",
   "catalogCategoriesScrollBack": "আগের বিভাগ",
@@ -3134,7 +3137,7 @@
   "exportResolutionCustom": "নিজের পছন্দমতো",
   "settingsColorTheme": "রঙের থিম",
   "settingsColorThemeSubtitle": "বৈপরীত্য ও পৃষ্ঠের ধরন বাছুন।",
-  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৮টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
+  "settingsAboutBlurb": "GPU-এর সহায়তায় ১১০৯টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
   "settingsSourceCode": "সোর্স কোড",
   "settingsSourceCodeSubtitle": "GitHub-এ Fractal Forge দেখুন ↗",
   "settingsSourceCodeOpenFailed": "সোর্স কোড খোলা যাচ্ছে না।",

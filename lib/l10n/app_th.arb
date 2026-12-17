@@ -646,6 +646,9 @@
   "catalogTitleArnouxRauzyFractal": "แฟร็กทัล Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "กี่ทอตราดารา",
   "catalogTitleAstroidFractal": "แฟร็กทัลรูปดาวสี่แฉก",
+  "moduleMengerSection": "หน้าตัดฟองน้ำเมงเกอร์ 4 มิติ",
+  "paramMengerSlice": "หน้าตัด k",
+  "mathMengerSection": "ในแต่ละระดับ ตัวเลขฐานสามเป็น 1 ได้ไม่เกินหนึ่งแกน มุมยังคงอยู่ทุกหน้าตัด หากดูว่างเปล่าให้รีเซ็ตมุมมอง",
   "moduleBakerMap": "แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)",
   "mathBakerLimits": "ยืดแล้ววางซ้อนกัน สีแดงและสีเขียวแสดงพิกัดสุดท้าย ไม่แสดงจุดนอกสี่เหลี่ยมจัตุรัส",
   "catalogTitleBakerWanderingDomainMap": "การส่ง Baker / โดเมนพเนจร",
@@ -2903,7 +2906,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "แฟร็กทัล 1108 แบบ",
+  "homeFractalCountBadge": "แฟร็กทัล 1109 แบบ",
   "catalogAllFractals": "แฟร็กทัลทั้งหมด",
   "catalogCategoriesScrollForward": "หมวดหมู่เพิ่มเติม",
   "catalogCategoriesScrollBack": "หมวดหมู่ก่อนหน้า",
@@ -3119,7 +3122,7 @@
   "exportResolutionCustom": "กำหนดเอง",
   "settingsColorTheme": "ธีมสี",
   "settingsColorThemeSubtitle": "เลือกระดับการตัดกันของสีและรูปแบบพื้นผิว",
-  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1108 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
+  "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1109 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
   "settingsSourceCode": "ซอร์สโค้ด",
   "settingsSourceCodeSubtitle": "ดู Fractal Forge บน GitHub ↗",
   "settingsSourceCodeOpenFailed": "เปิดซอร์สโค้ดไม่ได้",

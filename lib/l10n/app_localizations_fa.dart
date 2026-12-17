@@ -1768,6 +1768,16 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'فراکتال ستاره‌گون';
 
   @override
+  String get moduleMengerSection => 'برش اسفنج منگر چهاربعدی';
+
+  @override
+  String get paramMengerSlice => 'برش k';
+
+  @override
+  String get mathMengerSection =>
+      'در هر سطح حداکثر یک رقم در مبنای سه می‌تواند ۱ باشد. گوشه‌ها همیشه می‌مانند. اگر نما خالی است آن را بازنشانی کنید.';
+
+  @override
   String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
 
   @override
@@ -6704,7 +6714,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۰۸ فراکتال';
+  String get homeFractalCountBadge => '۱۱۰۹ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7117,7 +7127,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۰۸ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۰۹ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';

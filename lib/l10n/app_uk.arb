@@ -646,6 +646,9 @@
   "catalogTitleArnouxRauzyFractal": "Фрактал Arnoux-Rauzy",
   "catalogTitleAstralSigilLoom": "Верстат астральних знаків",
   "catalogTitleAstroidFractal": "Фрактал астроїди",
+  "moduleMengerSection": "Переріз чотиривимірної губки Менгера",
+  "paramMengerSlice": "Переріз k",
+  "mathMengerSection": "На кожному рівні не більше однієї трійкової цифри може дорівнювати 1. Кути завжди залишаються. Якщо нічого не видно, скиньте вигляд.",
   "moduleBakerMap": "Відображення пекаря (одиничний квадрат)",
   "mathBakerLimits": "Розтягування й укладання шарами. Червоний і зелений показують кінцеві координати. Точки поза квадратом не відображаються.",
   "catalogTitleBakerWanderingDomainMap": "Відображення пекаря / блукаючої області",
@@ -2906,7 +2909,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1108 фракталів",
+  "homeFractalCountBadge": "1109 фракталів",
   "catalogAllFractals": "Усі фрактали",
   "catalogCategoriesScrollForward": "Інші категорії",
   "catalogCategoriesScrollBack": "Попередні категорії",
@@ -3122,7 +3125,7 @@
   "exportResolutionCustom": "Власна",
   "settingsColorTheme": "Колірна тема",
   "settingsColorThemeSubtitle": "Виберіть контрастність і стиль поверхонь.",
-  "settingsAboutBlurb": "Досліджуйте 1108 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
+  "settingsAboutBlurb": "Досліджуйте 1109 готових фракталів із прискоренням на ГП, глибоким збільшенням і побудовою в реальному часі.",
   "settingsSourceCode": "Вихідний код",
   "settingsSourceCodeSubtitle": "Переглянути Fractal Forge на GitHub ↗",
   "settingsSourceCodeOpenFailed": "Не вдалося відкрити вихідний код.",

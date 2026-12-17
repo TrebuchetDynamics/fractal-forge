@@ -22,6 +22,11 @@ void main() {
       expect(threeply.module.shaderAsset,
           'shaders/strange_attractors/threeply_gpu.frag');
 
+      final section = catalog.byCatalogId('core.menger_4d_slice');
+      expect(section.category, 'IFS and geometric constructions');
+      expect(section.module.shaderAsset,
+          'shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag');
+
       final baker = catalog.byCatalogId('core.baker_map');
       expect(baker.category, 'Maps, flows and attractors');
       expect(baker.module.shaderAsset, 'shaders/strange_attractors/baker_map_gpu.frag');

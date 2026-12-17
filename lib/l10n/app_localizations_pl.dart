@@ -1773,6 +1773,16 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroidy';
 
   @override
+  String get moduleMengerSection => 'Przekrój gąbki Mengera 4D';
+
+  @override
+  String get paramMengerSlice => 'Przekrój k';
+
+  @override
+  String get mathMengerSection =>
+      'Na każdym poziomie najwyżej jedna cyfra trójkowa może być równa 1. Narożniki zawsze pozostają. Jeśli nic nie widać, zresetuj widok.';
+
+  @override
   String get moduleBakerMap => 'Odwzorowanie piekarza (kwadrat jednostkowy)';
 
   @override
@@ -6832,7 +6842,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fraktali';
+  String get homeFractalCountBadge => '1109 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7254,7 +7264,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1108 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1109 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';

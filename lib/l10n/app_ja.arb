@@ -682,6 +682,9 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy フラクタル",
   "catalogTitleAstralSigilLoom": "星の紋章を織る機",
   "catalogTitleAstroidFractal": "アステロイド曲線のフラクタル",
+  "moduleMengerSection": "4次元メンガースポンジの断面",
+  "paramMengerSlice": "断面 k",
+  "mathMengerSection": "各段階で3進数の桁が1になる軸は最大1つです。どの断面にも角が残ります。空に見えたら表示をリセットしてください。",
   "moduleBakerMap": "パン屋の写像（単位正方形）",
   "mathBakerLimits": "引き伸ばして重ねます。赤と緑は最終座標を表します。正方形の外の点は表示しません。",
   "catalogTitleBakerWanderingDomainMap": "Baker 写像／遊走領域をもつ写像",
@@ -2990,7 +2993,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1108 種類のフラクタル",
+  "homeFractalCountBadge": "1109 種類のフラクタル",
   "catalogAllFractals": "すべてのフラクタル",
   "catalogCategoriesScrollForward": "他のカテゴリ",
   "catalogCategoriesScrollBack": "前のカテゴリ",
@@ -3206,7 +3209,7 @@
   "exportResolutionCustom": "カスタム",
   "settingsColorTheme": "配色テーマ",
   "settingsColorThemeSubtitle": "コントラストと背景のスタイルを選びます。",
-  "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1108 種類のフラクタルを探索できます。",
+  "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。",
   "settingsSourceCode": "ソースコード",
   "settingsSourceCodeSubtitle": "GitHub で Fractal Forge を見る ↗",
   "settingsSourceCodeOpenFailed": "ソースコードを開けません。",

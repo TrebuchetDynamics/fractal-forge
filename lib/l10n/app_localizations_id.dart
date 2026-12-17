@@ -1764,6 +1764,16 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fraktal astroid';
 
   @override
+  String get moduleMengerSection => 'Irisan Spons Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Irisan k';
+
+  @override
+  String get mathMengerSection =>
+      'Di setiap tingkat, paling banyak satu digit basis tiga boleh bernilai 1. Sudut selalu tersisa. Atur ulang tampilan jika kosong.';
+
+  @override
   String get moduleBakerMap => 'Pemetaan pembuat roti (persegi satuan)';
 
   @override
@@ -6724,7 +6734,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 fraktal';
+  String get homeFractalCountBadge => '1109 fraktal';
 
   @override
   String get catalogAllFractals => 'Semua fraktal';
@@ -7132,7 +7142,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Jelajahi 1108 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
+      'Jelajahi 1109 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.';
 
   @override
   String get settingsSourceCode => 'Kode sumber';

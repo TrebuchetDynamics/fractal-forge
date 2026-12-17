@@ -301,6 +301,7 @@ void main() {
       bakerMapTask,
       threeplyTask,
       lazySusanTask,
+      mengerSectionTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

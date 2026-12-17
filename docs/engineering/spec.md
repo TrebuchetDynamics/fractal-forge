@@ -26,6 +26,16 @@ variation. CPU Precision and the legacy sinusoidal CPU approximation cannot
 render it. On CPU the viewer reports unavailability instead of providing a
 capture; use a working GPU or choose another variation.
 
+The 4D Menger sponge section (`menger_4d_slice`) uses [0,1)⁴. At each
+level it keeps a child if at most one of the four ternary digits is 1.
+This convention retains 48 of 81 children. The slider stores integer
+`sliceIndex` k at slot 16. Its coordinate w = (k + ½)/81 has 81 positions
+from k = 0 through 80. Depth uses the iterations slot, from 1 through 4.
+The orthographic ray crosses voxel faces in order, including simultaneous
+edge crossings, with at most 80 internal faces per axis. All w slices
+retain the corners. A ray through a hole or outside the cube misses, so
+reset the camera if a zoomed view appears empty.
+
 Baker’s map (`baker_map`) is a discrete real map, separate from the complex
 `baker_wandering_domain`. The shortest viewport side spans one unit at zoom 1,
 centred on (0.5, 0.5), with y increasing upwards. Clip outside [0,1)² to black

@@ -631,6 +631,15 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## 4D Menger sponge section
+
+Run `flutter test --no-pub test/modules/menger_4d_slice_test.dart`.
+Check 20, 8 and 20 occupied first-level cells at w = 1/6, 1/2 and 5/6.
+Compare transparent axis views of all nine depth-two sections with the
+projections of 2,304 enumerated cells. Check both cube faces and exact
+thirds, a rotated depth-four view, reset and pixel equality after preset
+storage and PNG export. Hardware performance requires separate testing.
+
 ## Unit-square baker’s map
 
 Run `flutter test --no-pub test/modules/baker_map_test.dart`. The offscreen

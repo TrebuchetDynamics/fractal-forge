@@ -243,6 +243,13 @@ class FractalMathematics {
       qualification = 'Finite walk on a bounded grid';
       relationship = 'Turn-rule variants of one ant';
     }
+    // Third-party: menger-sponge, see THIRD_PARTY_NOTICES.md
+    if (module.id == 'menger_4d_slice') {
+      family = 'IFS and geometric constructions';
+      algebra = 'Discrete';
+      method = 'Discrete';
+      qualification = _english.mathMengerSection;
+    }
     if (module.id == 'baker_map') {
       algebra = 'Real';
       method = 'Discrete';
@@ -368,6 +375,11 @@ class FractalMathematics {
       return raw;
     }
 
+    if (_module.id == 'menger_4d_slice') {
+      final k = bounded('sliceIndex').round();
+      return display('(x,y,z,w) ∈ [0,1)⁴, w = ($k + ½)/81, '
+          'N = ${bounded('iterations').round()}');
+    }
     if (_module.id == 'baker_map') {
       return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '
           'N = ${bounded('steps').round()}');

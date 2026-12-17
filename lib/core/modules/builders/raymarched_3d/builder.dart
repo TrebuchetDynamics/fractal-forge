@@ -96,6 +96,8 @@ class Raymarched3DConfig {
 /// Builds a [FractalModule] from a declarative [Raymarched3DConfig].
 FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
   final sculpturalBulb = config.id == 'mandelbulb';
+  // A finite voxel grid determines its own traversal bound and extent.
+  final voxels = config.id == 'menger_4d_slice';
   final parameters = [
     if (config.exposePower)
       FractalParameter(
@@ -107,17 +109,30 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
         step: 0.1,
         defaultValue: config.defaultPower,
       ),
-    CommonFractalParams.iterations(
-      defaultValue: config.defaultIterations,
-      min: config.minIterations,
-      max: config.maxIterations,
-    ),
-    CommonFractalParams.raySteps(defaultValue: config.defaultSteps),
-    CommonFractalParams.bailout(
-      defaultValue: config.defaultBailout,
-      min: 1.0,
-      max: 8.0,
-    ),
+    if (voxels)
+      FractalParameter(
+        id: 'iterations',
+        label: (l10n) => l10n.catalogParamDepth,
+        type: FractalParamType.integer,
+        min: config.minIterations,
+        max: config.maxIterations,
+        step: 1,
+        defaultValue: config.defaultIterations,
+      )
+    else
+      CommonFractalParams.iterations(
+        defaultValue: config.defaultIterations,
+        min: config.minIterations,
+        max: config.maxIterations,
+      ),
+    if (!voxels)
+      CommonFractalParams.raySteps(defaultValue: config.defaultSteps),
+    if (!voxels)
+      CommonFractalParams.bailout(
+        defaultValue: config.defaultBailout,
+        min: 1.0,
+        max: 8.0,
+      ),
     if (sculpturalBulb)
       mandelbulbColorScheme(defaultValue: config.defaultColorScheme.toDouble())
     else
@@ -143,8 +158,8 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
   final defaultParams = <String, Object>{
     if (config.exposePower) 'power': config.defaultPower,
     'iterations': config.defaultIterations,
-    'steps': config.defaultSteps,
-    'bailout': config.defaultBailout,
+    if (!voxels) 'steps': config.defaultSteps,
+    if (!voxels) 'bailout': config.defaultBailout,
     'colorScheme': config.defaultColorScheme,
     if (config.maxFractalType > 0 || config.defaultFractalType != 0)
       'fractalType': config.defaultFractalType,
@@ -198,8 +213,11 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
       setRaymarched3DParameterUniforms(
         setFloat: shader.setFloat,
         power: readDouble(state.params, 'power', config.defaultPower),
-        iterations:
-            readDouble(state.params, 'iterations', config.defaultIterations),
+        iterations: readDouble(
+          state.params,
+          'iterations',
+          config.defaultIterations,
+        ),
         steps: readDouble(state.params, 'steps', config.defaultSteps),
         bailout: readDouble(state.params, 'bailout', config.defaultBailout),
         colorScheme: readDouble(

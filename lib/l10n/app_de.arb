@@ -739,6 +739,9 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy-Fraktal",
   "catalogTitleAstralSigilLoom": "Webstuhl der Sternensiegel",
   "catalogTitleAstroidFractal": "Astroidenfraktal",
+  "moduleMengerSection": "Schnitt durch den 4D-Menger-Schwamm",
+  "paramMengerSlice": "Schnitt k",
+  "mathMengerSection": "Pro Stufe darf höchstens eine Ternärziffer 1 sein. Die Ecken bleiben erhalten. Bei leerer Ansicht die Kamera zurücksetzen.",
   "moduleBakerMap": "Bäckerabbildung (Einheitsquadrat)",
   "mathBakerLimits": "Strecken und Stapeln. Rot und Grün zeigen die Endkoordinaten. Punkte außerhalb des Quadrats werden ausgeblendet.",
   "catalogTitleBakerWanderingDomainMap": "Bäckerabbildung / wanderndes Gebiet",
@@ -3085,7 +3088,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1108 Fraktale",
+  "homeFractalCountBadge": "1109 Fraktale",
   "catalogAllFractals": "Alle Fraktale",
   "catalogCategoriesScrollForward": "Weitere Kategorien",
   "catalogCategoriesScrollBack": "Vorige Kategorien",
@@ -3305,7 +3308,7 @@
   "exportResolutionCustom": "Benutzerdefiniert",
   "settingsColorTheme": "Farbstil",
   "settingsColorThemeSubtitle": "Kontrast und Oberflächenstil wählen.",
-  "settingsAboutBlurb": "1108 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.",
+  "settingsAboutBlurb": "1109 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.",
   "settingsSourceCode": "Quellcode",
   "settingsSourceCodeSubtitle": "Fractal Forge auf GitHub ansehen ↗",
   "settingsSourceCodeOpenFailed": "Quellcode konnte nicht geöffnet werden.",

@@ -461,6 +461,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/l10n/catalog_labels.dart',
   ]));
   applyTransition(lazySusan);
+  final mengerSection = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-769.json')
+      .readAsStringSync()) as Map;
+  expect(mengerSection.keys, unorderedEquals([
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(mengerSection);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

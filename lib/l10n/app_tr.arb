@@ -664,6 +664,9 @@
   "catalogTitleArnouxRauzyFractal": "Arnoux-Rauzy fraktalı",
   "catalogTitleAstralSigilLoom": "Yıldız mührü tezgâhı",
   "catalogTitleAstroidFractal": "Astroit fraktalı",
+  "moduleMengerSection": "4B Menger süngeri kesiti",
+  "paramMengerSlice": "Kesit k",
+  "mathMengerSection": "Her düzeyde üç tabanındaki en fazla bir rakam 1 olabilir. Köşeler her zaman kalır. Görünüm boşsa sıfırlayın.",
   "moduleBakerMap": "Fırıncı dönüşümü (birim kare)",
   "mathBakerLimits": "Germe ve üst üste koyma. Kırmızı ve yeşil son koordinatları gösterir. Karenin dışındaki noktalar gösterilmez.",
   "catalogTitleBakerWanderingDomainMap": "Fırıncı / Gezinen bölge dönüşümü",
@@ -2929,7 +2932,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1108 fraktal",
+  "homeFractalCountBadge": "1109 fraktal",
   "catalogAllFractals": "Tüm fraktallar",
   "catalogCategoriesScrollForward": "Diğer kategoriler",
   "catalogCategoriesScrollBack": "Önceki kategoriler",
@@ -3145,7 +3148,7 @@
   "exportResolutionCustom": "Özel",
   "settingsColorTheme": "Renk teması",
   "settingsColorThemeSubtitle": "Kontrast ve yüzey stilini seçin.",
-  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1108 fraktalı GPU hızlandırmasıyla keşfedin.",
+  "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1109 fraktalı GPU hızlandırmasıyla keşfedin.",
   "settingsSourceCode": "Kaynak kodu",
   "settingsSourceCodeSubtitle": "Fractal Forge projesini GitHub’da görüntüle ↗",
   "settingsSourceCodeOpenFailed": "Kaynak kodu açılamadı.",

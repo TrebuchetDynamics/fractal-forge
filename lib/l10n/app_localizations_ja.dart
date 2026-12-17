@@ -1761,6 +1761,16 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'アステロイド曲線のフラクタル';
 
   @override
+  String get moduleMengerSection => '4次元メンガースポンジの断面';
+
+  @override
+  String get paramMengerSlice => '断面 k';
+
+  @override
+  String get mathMengerSection =>
+      '各段階で3進数の桁が1になる軸は最大1つです。どの断面にも角が残ります。空に見えたら表示をリセットしてください。';
+
+  @override
   String get moduleBakerMap => 'パン屋の写像（単位正方形）';
 
   @override
@@ -6527,7 +6537,7 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 種類のフラクタル';
+  String get homeFractalCountBadge => '1109 種類のフラクタル';
 
   @override
   String get catalogAllFractals => 'すべてのフラクタル';
@@ -6912,7 +6922,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1108 種類のフラクタルを探索できます。';
+      'GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1109 種類のフラクタルを探索できます。';
 
   @override
   String get settingsSourceCode => 'ソースコード';

@@ -1761,6 +1761,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogTitleAstroidFractal => '星形線碎形';
 
   @override
+  String get moduleMengerSection => '四維門格海綿截面';
+
+  @override
+  String get paramMengerSlice => '截面 k';
+
+  @override
+  String get mathMengerSection => '每一層最多只有一個軸的三進位數字能是 1。每個截面都保留角落。若畫面空白，請重設視圖。';
+
+  @override
   String get moduleBakerMap => '麵包師映射（單位正方形）';
 
   @override
@@ -6497,7 +6506,7 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 個碎形';
+  String get homeFractalCountBadge => '1109 個碎形';
 
   @override
   String get catalogAllFractals => '所有碎形';
@@ -6880,7 +6889,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsColorThemeSubtitle => '選擇對比度與介面風格。';
 
   @override
-  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1108 個碎形。';
+  String get settingsAboutBlurb => '透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1109 個碎形。';
 
   @override
   String get settingsSourceCode => '原始碼';

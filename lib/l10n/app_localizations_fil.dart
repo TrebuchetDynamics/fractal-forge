@@ -1777,6 +1777,16 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Fractal na astroid';
 
   @override
+  String get moduleMengerSection => 'Seksiyon ng 4D Menger Sponge';
+
+  @override
+  String get paramMengerSlice => 'Hiwa k';
+
+  @override
+  String get mathMengerSection =>
+      'Sa bawat antas, isang digit lang sa base 3 ang puwedeng maging 1. Laging natitira ang mga sulok. I-reset ang tanaw kung walang makita.';
+
+  @override
   String get moduleBakerMap => 'Mapa ng panadero (yunit na parisukat)';
 
   @override
@@ -6846,7 +6856,7 @@ class AppLocalizationsFil extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1108 na fractal';
+  String get homeFractalCountBadge => '1109 na fractal';
 
   @override
   String get catalogAllFractals => 'Lahat ng fractal';
@@ -7260,7 +7270,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Tuklasin ang 1108 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
+      'Tuklasin ang 1109 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.';
 
   @override
   String get settingsSourceCode => 'Pinagmulang code';
