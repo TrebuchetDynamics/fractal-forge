@@ -249,6 +249,16 @@ void main() {
         final rows = module.parameters.singleWhere((p) => p.id == 'iterations');
         expect((rows.min, rows.max, rows.defaultValue), (1, 160, 160));
       }
+      if (module.id == 'fibonacci_word') {
+        // #835 frames the whole curve. Classic keeps the captured view, so
+        // only the pan and the zoom leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, 0.8),
+            reason: 'Fibonacci Word default framing');
+        view
+          ..['panX'] = 0.2
+          ..['zoom'] = 0.4;
+      }
       return jsonEncode({
         'id': module.id,
         'name': module.displayName(l10n),
