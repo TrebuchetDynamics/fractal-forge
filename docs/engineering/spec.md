@@ -46,8 +46,9 @@ escape-time precision fallback. Site `i` in row zero is
 `fract(sin(i * 17.17) * 43758.5453)` for `i = 0…255`, evaluated once in Dart
 per isolate. For `f(x) = r x (1 − x)` and coupling `c`, write
 `(1 − c) f(x[i]) + c (f(x[i−1]) + f(x[i+1])) / 2` to the other buffer, indexing
-modulo 256. Swap only after a complete row. Cache one scalar history keyed by
-seed row, `r` (0–4, default 3.9), `coupling` (0–1, default 0.18) and
+modulo 256. Swap only after a complete row. Cache up to two scalar histories (one
+per Compare pane) keyed by seed row, `r` (0–4, default 3.9),
+`coupling` (0–1, default 0.18) and
 `iterations` (1–160, default 160). Old Default and Classic IDs and the camera
 survive; clamp larger saved budgets and retain but hide the inert bailout.
 The former triplet preview and single CPU sample were approximations, not

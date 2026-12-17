@@ -59,6 +59,17 @@ void main() {
     }
   });
 
+  test('compare panes retain both grids across palette and camera changes', () {
+    final left = LatticeFrame(const {'r': 3.7}, 0, 0, 1);
+    final right = LatticeFrame(const {'r': 3.8}, 0, 0, 1);
+    expect(left.grid, isNot(same(right.grid)));
+    expect(
+      LatticeFrame(const {'r': 3.7, 'colorScheme': 3}, 0, 0, 1).grid,
+      same(left.grid),
+    );
+    expect(LatticeFrame(const {'r': 3.8}, .1, 0, 2).grid, same(right.grid));
+  });
+
   test('site hash, seam and tiled CPU requests use the selected state', () {
     const params = {'r': 3.45, 'coupling': .8, 'colorScheme': 12};
     final frame = LatticeFrame(params, -.63, .03, 1.2, iterations: 38);

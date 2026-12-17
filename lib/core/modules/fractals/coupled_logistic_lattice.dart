@@ -34,9 +34,11 @@ final class CoupledLogisticGrid {
     (i) => (math.sin(i * 17.17) * 43758.5453) % 1,
     growable: false,
   );
-  static ((List<double>, double, double, int), CoupledLogisticGrid)? _last;
+  static final _cache =
+      <(List<double>, double, double, int), CoupledLogisticGrid>{};
 
-  /// Single-entry cache per isolate. Camera and palette are not dynamics.
+  /// Keep both Compare panes hot. Otherwise every divider drag evicts the
+  /// other grid, retiring both image owners even when no pixels changed.
   static CoupledLogisticGrid forParams(
     Map<String, Object> params, {
     int? iterations,
@@ -48,15 +50,16 @@ final class CoupledLogisticGrid {
       160,
     );
     final key = (_seed, r, coupling, steps);
-    final last = _last;
-    if (last != null && last.$1 == key) return last.$2;
-    final grid = CoupledLogisticGrid.simulate(
-      _seed,
-      r: r,
-      coupling: coupling,
-      steps: steps,
-    );
-    _last = (key, grid);
+    final grid =
+        _cache.remove(key) ??
+        CoupledLogisticGrid.simulate(
+          _seed,
+          r: r,
+          coupling: coupling,
+          steps: steps,
+        );
+    if (_cache.length == 2) _cache.remove(_cache.keys.first);
+    _cache[key] = grid;
     return grid;
   }
 
