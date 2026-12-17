@@ -5589,6 +5589,12 @@ abstract class AppLocalizations {
   /// **'Hénon–Heiles Escape Basins'**
   String get catalogTitleHenonHeilesEscapeBasins;
 
+  /// Short name of the Threeply map in Explore and the viewer title.
+  ///
+  /// In en, this message translates to:
+  /// **'Threeply Map'**
+  String get catalogTitleThreeplyMap;
+
   /// No description provided for @catalogTitleHenonMap.
   ///
   /// In en, this message translates to:
@@ -12614,7 +12620,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeFractalCountBadge.
   ///
   /// In en, this message translates to:
-  /// **'1106 fractals'**
+  /// **'1107 fractals'**
   String get homeFractalCountBadge;
 
   /// No description provided for @catalogAllFractals.
@@ -13280,7 +13286,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutBlurb.
   ///
   /// In en, this message translates to:
-  /// **'GPU-accelerated exploration of 1106 production fractals, with deep zoom and real-time rendering.'**
+  /// **'GPU-accelerated exploration of 1107 production fractals, with deep zoom and real-time rendering.'**
   String get settingsAboutBlurb;
 
   /// No description provided for @settingsSourceCode.
@@ -14813,6 +14819,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{equation}; regularized division'**
   String mathRegularizedRule(String equation);
+
+  /// Viewer formula details: explain how pixel colors measure a finite orbit. Preserve the seed coordinates.
+  ///
+  /// In en, this message translates to:
+  /// **'{equations}; Radians. From (0.1, 0), skip 50 steps. Color each pixel by its distance to the nearest remaining orbit point, not by visit count.'**
+  String mathThreeplyRule(String equations);
 
   /// Formula disclosure. Preserve all mathematical notation and technical parameters.
   ///

@@ -1,3 +1,4 @@
+// Third-party: par-threeply, see THIRD_PARTY_NOTICES.md
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart';
@@ -156,6 +157,11 @@ class FractalMathematics {
             'Unverified effective update: relaxation uniform is not bound';
       }
       relationship = 'Related root-finding methods; not aliases';
+    } else if (file == 'threeply_gpu.frag') {
+      algebra = 'Real';
+      view = '2D view';
+      method = 'Orbit-trap coloring';
+      qualification = 'Source-reviewed recurrence';
     } else if (file == 'henon_gpu.frag') {
       family = 'Maps, flows and attractors';
       algebra = 'Real';
@@ -430,6 +436,11 @@ class FractalMathematics {
       case 'householder_gpu.frag':
         return display(l10n.mathRegularizedRule(
             'z(n+1) = z - ${bounded('relaxation', 1)}*(u + 0.5*(f\'\'/f\')*u^2); u = f/f\'; f(z) = z^3 - 1'));
+      case 'threeply_gpu.frag':
+        return display(l10n.mathThreeplyRule(
+            'x′ = y − sign(x) |sin(x) cos(b) + c − x sin(a+b+c)|; '
+            'y′ = a − x; sign(0) = 0; '
+            'a = ${bounded('a')}, b = ${bounded('b')}, c = ${bounded('c')}'));
       case 'henon_gpu.frag':
         return display(l10n.mathHenonRule(
             'x(n+1) = 1 - 1.4*x(n)^2 + y(n); y(n+1) = 0.3*x(n)'));
@@ -457,6 +468,7 @@ class FractalMathematics {
         'shaders/root_finding/halley_gpu.frag',
         'shaders/root_finding/householder_gpu.frag',
         'shaders/strange_attractors/henon_gpu.frag',
+        'shaders/strange_attractors/threeply_gpu.frag',
         'shaders/3d_and_hypercomplex/hypercomplex_escape_time/quaternion_julia_2d_gpu.frag',
         'shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag',
         'shaders/ifs_and_geometric/ammann_beenker_gpu.frag',

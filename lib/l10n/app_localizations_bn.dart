@@ -2797,6 +2797,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogTitleHenonHeilesEscapeBasins => 'Hénon–Heiles মুক্তি অঞ্চল';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply ম্যাপ';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon ম্যাপ';
 
   @override
@@ -6712,7 +6715,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১০৬টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১০৭টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7122,7 +7125,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১০৬টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১০৭টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
@@ -7985,6 +7988,11 @@ class AppLocalizationsBn extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; নিয়মিতকৃত ভাগ';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; রেডিয়ানে। (0.1, 0) থেকে প্রথম ৫০ ধাপ বাদ দিন। প্রতিটি পিক্সেলের রং নির্ভর করে কক্ষপথের বাকি বিন্দুগুলোর মধ্যে নিকটতমটির দূরত্বের ওপর, কতবার সেখানে যাওয়া হয়েছে তার ওপর নয়।';
   }
 
   @override

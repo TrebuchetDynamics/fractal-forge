@@ -912,6 +912,7 @@
   "catalogTitleHeartFractal": "Fractal de corazón",
   "catalogTitleHeartJulia": "Julia de corazón",
   "catalogTitleHenonHeilesEscapeBasins": "Cuencas de escape de Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Mapa de Threeply",
   "catalogTitleHenonMap": "Mapa de Hénon",
   "catalogTitleHermanRingToralBandFatou": "Anillo de Herman y banda toroidal de Fatou",
   "catalogTitleHermiteFractal": "Fractal de Hermite",
@@ -2316,7 +2317,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 fractales",
+  "homeFractalCountBadge": "1107 fractales",
 
   "catalogAllFractals": "Todos los fractales",
   "catalogCategoriesScrollForward": "Más categorías",
@@ -2461,7 +2462,7 @@
   "exportResolutionCustom": "Personalizada",
   "settingsColorTheme": "Tema de color",
   "settingsColorThemeSubtitle": "Elige un estilo de contraste y superficie.",
-  "settingsAboutBlurb": "Exploración acelerada por GPU de 1106 fractales de producción, con zoom profundo y renderizado en tiempo real.",
+  "settingsAboutBlurb": "Exploración acelerada por GPU de 1107 fractales de producción, con zoom profundo y renderizado en tiempo real.",
   "settingsSourceCode": "Código fuente",
   "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub ↗",
   "settingsSourceCodeOpenFailed": "No se pudo abrir el código fuente.",
@@ -2743,6 +2744,7 @@
   "mathNewtonRule": "{equation}; división regularizada; el color no demuestra convergencia",
   "mathUnboundFormula": "Fórmula efectiva no verificada del shader {equation}; la relajación no está vinculada",
   "mathRegularizedRule": "{equation}; división regularizada",
+  "mathThreeplyRule": "{equations}; Radianes. Desde (0.1, 0), se omiten 50 pasos. El color de cada píxel indica la distancia al punto más cercano de la órbita restante, no el número de visitas.",
   "mathHenonRule": "{equations}; estado inicial = 4*pixel; vista de escape o acotación",
   "mathQuaternionRule": "{equation}; cuaternión; {initial}",
   "mathStartingConfiguration": "Configuración inicial",

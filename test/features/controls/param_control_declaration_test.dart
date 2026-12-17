@@ -102,22 +102,22 @@ void main() {
       expect(colourOwners, {'number_wall'});
     });
 
-    test('only Mandelbrot hides a bailout editor without removing its value',
-        () {
+    test('Mandelbrot and Threeply keep bailout values without editors', () {
       final hidden = {
         for (final module in registry.modules)
           for (final parameter in module.parameters)
             if (!parameter.showInControls) '${module.id}.${parameter.id}',
       };
-      expect(hidden, {'mandelbrot.bailout'});
+      expect(hidden, {'mandelbrot.bailout', 'threeply.bailout'});
 
-      final mandelbrot = registry.byId('mandelbrot');
-      final bailout =
-          mandelbrot.parameters.singleWhere((p) => p.id == 'bailout');
-      expect(bailout.min, 2.0);
-      expect(bailout.max, 8.0);
-      expect(bailout.defaultValue, 4.0);
-      expect(mandelbrot.defaultPreset.params['bailout'], 4.0);
+      for (final id in ['mandelbrot', 'threeply']) {
+        final module = registry.byId(id);
+        final bailout = module.parameters.singleWhere((p) => p.id == 'bailout');
+        expect(bailout.min, 2.0);
+        expect(bailout.max, 8.0);
+        expect(bailout.defaultValue, 4.0);
+        expect(module.defaultPreset.params['bailout'], 4.0);
+      }
     });
 
     test('Canvas modules can replace shared effect controls', () {

@@ -2832,6 +2832,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Baseny ucieczki Hénona–Heilesa';
 
   @override
+  String get catalogTitleThreeplyMap => 'Odwzorowanie Threeply';
+
+  @override
   String get catalogTitleHenonMap => 'Odwzorowanie Hénona';
 
   @override
@@ -6815,7 +6818,7 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 fraktali';
+  String get homeFractalCountBadge => '1107 fraktali';
 
   @override
   String get catalogAllFractals => 'Wszystkie fraktale';
@@ -7237,7 +7240,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Odkrywaj 1106 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
+      'Odkrywaj 1107 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.';
 
   @override
   String get settingsSourceCode => 'Kod źródłowy';
@@ -8114,6 +8117,11 @@ class AppLocalizationsPl extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; dzielenie z regularyzacją';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; W radianach. Od (0.1, 0) pomijamy 50 kroków. Kolor piksela wskazuje odległość do najbliższego z pozostałych punktów orbity, a nie liczbę odwiedzin.';
   }
 
   @override

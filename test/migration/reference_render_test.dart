@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:flutter_fractals/core/modules/module_registry.dart';
@@ -5,6 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'support/reference_capture.dart';
 import 'support/baseline_inventory.dart';
+import 'support/visual_presentation_evolution.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -23,6 +25,17 @@ void main() {
           'max_channel_delta': 4,
           'mean_absolute_channel_delta': 0.75,
         });
+  });
+
+  test('Threeply candidate binds the compiled shader on this backend', () async {
+    final module = ModuleRegistry().byId('threeply');
+    final stage = readVisualStages().singleWhere((s) => s['task'] == threeplyTask);
+    final artifact = (stage['compiled_artifacts'] as List).single as Map;
+    expect(artifact['asset'], module.shaderAsset);
+    expect(artifact['backend_sha256'], objectHash(capture.backend));
+    expect(artifact['compiled_sha256'], referenceHash(
+        File('build/unit_test_assets/${module.shaderAsset}').readAsBytesSync()));
+    validateRgba(await drawReference(module, module.defaultPreset));
   });
 
   // Independent tests give each real rasterization its own bounded deadline.

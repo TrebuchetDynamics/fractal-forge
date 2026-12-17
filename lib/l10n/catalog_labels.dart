@@ -466,6 +466,7 @@ final _moduleNames = <String, String Function(AppLocalizations)>{
   'benesi': (l10n) => l10n.catalogTitleBenesiFractal,
   'schottky_limit_set': (l10n) => l10n.catalogTitleSchottkyLimitSet,
   'f0203_h_non_map': (l10n) => l10n.catalogTitleHenonMap,
+  'threeply': (l10n) => l10n.catalogTitleThreeplyMap,
   'henon': (l10n) => l10n.catalogTitleHenonMap,
   'f0204_tinkerbell_map': (l10n) => l10n.catalogTitleTinkerbellMap,
   'tinkerbell': (l10n) => l10n.catalogTitleTinkerbellMap,

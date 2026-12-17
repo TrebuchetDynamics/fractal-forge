@@ -2790,6 +2790,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'Hénon–Heiles पलायन क्षेत्र';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply प्रतिचित्र';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon प्रतिचित्र';
 
   @override
@@ -6693,7 +6696,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 फ्रैक्टल';
+  String get homeFractalCountBadge => '1107 फ्रैक्टल';
 
   @override
   String get catalogAllFractals => 'सभी फ्रैक्टल';
@@ -7103,7 +7106,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU की मदद से ऐप में उपलब्ध 1106 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
+      'GPU की मदद से ऐप में उपलब्ध 1107 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।';
 
   @override
   String get settingsSourceCode => 'स्रोत कोड';
@@ -7968,6 +7971,11 @@ class AppLocalizationsHi extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; नियमितीकृत भाग';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; रेडियन में। (0.1, 0) से पहले 50 चरण छोड़ें। हर पिक्सेल का रंग कक्षा के बचे हुए सबसे नज़दीकी बिंदु की दूरी दिखाता है, वहाँ पहुँचने की संख्या नहीं।';
   }
 
   @override

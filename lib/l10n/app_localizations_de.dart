@@ -2814,6 +2814,9 @@ class AppLocalizationsDe extends AppLocalizations {
       'Hénon–Heiles-Fluchtgebiete';
 
   @override
+  String get catalogTitleThreeplyMap => 'Threeply-Abbildung';
+
+  @override
   String get catalogTitleHenonMap => 'Hénon-Abbildung';
 
   @override
@@ -6758,7 +6761,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1106 Fraktale';
+  String get homeFractalCountBadge => '1107 Fraktale';
 
   @override
   String get catalogAllFractals => 'Alle Fraktale';
@@ -7170,7 +7173,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      '1106 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
+      '1107 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.';
 
   @override
   String get settingsSourceCode => 'Quellcode';
@@ -8047,6 +8050,11 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String mathRegularizedRule(String equation) {
     return '$equation; regularisierte Division';
+  }
+
+  @override
+  String mathThreeplyRule(String equations) {
+    return '$equations; Bogenmaß. Ab (0.1, 0) entfallen die ersten 50 Schritte. Die Pixelfarbe zeigt den Abstand zum nächsten verbleibenden Bahnpunkt, nicht die Anzahl der Besuche.';
   }
 
   @override

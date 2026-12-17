@@ -56,6 +56,7 @@ const _addedAfterCapture = {
   'uniform_spanning_tree', // Finite geometry on Canvas.
   'double_dimer', // Finite geometry on Canvas.
   'feedback_loop',
+  'threeply',
 };
 
 void main() {

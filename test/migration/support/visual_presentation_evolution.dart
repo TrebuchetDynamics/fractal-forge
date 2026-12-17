@@ -1678,7 +1678,26 @@ const _treeView =
 const doubleDimerTask = 'DOUBLE-DIMER-677';
 const _dimerView =
     'lib/features/renderer/widgets/renderer/double_dimer_view.dart';
+const threeplyTask = 'THREEPLY-763';
+const _threeplyShader = 'shaders/strange_attractors/threeply_gpu.frag';
 const _catalogAdditionPolicies = {
+  threeplyTask: {
+    'added_module_ids': ['threeply'],
+    'added_paths': [_threeplyShader],
+    'changed_paths': [
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart',
+      'lib/core/modules/fractal_mathematics.dart',
+      'lib/l10n/app_localizations.dart',
+      'lib/l10n/app_localizations_en.dart',
+      'lib/l10n/app_localizations_es.dart',
+      ..._languageBindings,
+      'lib/l10n/catalog_labels.dart',
+      'pubspec.yaml',
+      'test/migration/reference_render_test.dart',
+      'test/migration/support/visual_presentation_evolution.dart',
+    ],
+  },
   sleTraceTask: {
     'added_module_ids': ['sle_trace'],
     'added_paths': [
@@ -2579,12 +2598,16 @@ void validateVisualStage(Map stage,
   if (sierpinskiTriangleFraming) {
     visualRequire(artifacts.length == 1, 'Sierpinski Triangle compiled shader');
   }
+  if (stage['task'] == threeplyTask) {
+    visualRequire(artifacts.length == 1, 'Threeply compiled shader');
+  }
   for (final artifact in artifacts) {
     final asset = artifact['asset'];
     visualRequire(
         ((stage['task'] == visualSurfaceTask &&
                     _surfacePaths.contains(asset) &&
                     (asset as String).endsWith('.frag')) ||
+                (stage['task'] == threeplyTask && asset == _threeplyShader) ||
                 (sierpinskiTriangleFraming &&
                     asset == _sierpinskiTriangleShader)) &&
             _equal.equals(artifact.keys.toSet(), {
@@ -2991,6 +3014,21 @@ void validateVisualSourceChain(
                   record['after']['pubspec.yaml'],
           'Ambient audio changes only the toolchain minimums and synth dependency');
     }
+    const threeplyRegistration = '    - $_threeplyShader\n';
+    for (final stage in ordered.where((s) => s['task'] == threeplyTask)) {
+      final record = stage['binding_maps'][name] as Map;
+      final before = pubspecAt(stage['base_revision']);
+      const anchor = '    - shaders/strange_attractors/hopalong_gpu.frag\n';
+      final after = before
+          .replaceFirst(anchor, '$anchor$threeplyRegistration')
+          .replaceFirst('1,092 fractal entries', '1,093 fractal entries');
+      visualRequire(
+          sha256.convert(utf8.encode(before)).toString() ==
+                  record['before']['pubspec.yaml'] &&
+              sha256.convert(utf8.encode(after)).toString() ==
+                  record['after']['pubspec.yaml'],
+          'Threeply adds only its shader registration and visible count');
+    }
     // After #96, the pre-retirement bytes are the historical witness for
     // the fixture insertion, even when a test verifies just a chain prefix.
     // Undo the exact later registrations and dependency edits for that witness.
@@ -3005,6 +3043,8 @@ void validateVisualSourceChain(
         .replaceFirst(smokeInputsRegistration, '')
         .replaceFirst(noticesRegistration, '');
     pubspec = pubspec
+        .replaceFirst(threeplyRegistration, '')
+        .replaceFirst('1,093 fractal entries', '1,092 fractal entries')
         .replaceFirst('1,092 fractal entries', art5Count)
         .replaceFirst(art5Count, chaosCount)
         .replaceFirst(chaosRegistration, '')

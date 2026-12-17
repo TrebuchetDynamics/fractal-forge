@@ -1019,6 +1019,7 @@
   "catalogTitleHeartFractal": "Fractal trái tim",
   "catalogTitleHeartJulia": "Julia trái tim",
   "catalogTitleHenonHeilesEscapeBasins": "Miền thoát Hénon–Heiles",
+  "catalogTitleThreeplyMap": "Ánh xạ Threeply",
   "catalogTitleHenonMap": "Ánh xạ Hénon",
   "catalogTitleHermanRingToralBandFatou": "Vành Herman / miền Fatou dạng dải xuyến",
   "catalogTitleHermiteFractal": "Fractal Hermite",
@@ -2922,7 +2923,7 @@
       "type": {}
     }
   },
-  "homeFractalCountBadge": "1106 mẫu fractal",
+  "homeFractalCountBadge": "1107 mẫu fractal",
   "catalogAllFractals": "Tất cả fractal",
   "catalogCategoriesScrollForward": "Thêm danh mục",
   "catalogCategoriesScrollBack": "Các danh mục trước",
@@ -3138,7 +3139,7 @@
   "exportResolutionCustom": "Tùy chỉnh",
   "settingsColorTheme": "Giao diện màu",
   "settingsColorThemeSubtitle": "Chọn độ tương phản và kiểu bề mặt.",
-  "settingsAboutBlurb": "Khám phá 1106 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
+  "settingsAboutBlurb": "Khám phá 1107 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
   "settingsSourceCode": "Mã nguồn",
   "settingsSourceCodeSubtitle": "Xem Fractal Forge trên GitHub ↗",
   "settingsSourceCodeOpenFailed": "Không mở được mã nguồn.",
@@ -3724,6 +3725,7 @@
       }
     }
   },
+  "mathThreeplyRule": "{equations}; Đơn vị radian. Từ (0.1, 0), bỏ qua 50 bước đầu. Màu mỗi điểm ảnh thể hiện khoảng cách đến điểm gần nhất còn lại trên quỹ đạo, không phải số lần đi qua.",
   "mathHenonRule": "{equations}; trạng thái ban đầu = 4*pixel; hiển thị sự thoát và tính bị chặn",
   "@mathHenonRule": {
     "description": "Formula disclosure. Preserve all mathematical notation and technical parameters.",

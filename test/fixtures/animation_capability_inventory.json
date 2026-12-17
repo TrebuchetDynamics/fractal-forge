@@ -5375,6 +5375,11 @@
     "capability": "static"
   },
   {
+    "id": "threeply",
+    "shaderAsset": "shaders/strange_attractors/threeply_gpu.frag",
+    "capability": "static"
+  },
+  {
     "id": "tinkerbell",
     "shaderAsset": "shaders/strange_attractors/tinkerbell_gpu.frag",
     "capability": "static"

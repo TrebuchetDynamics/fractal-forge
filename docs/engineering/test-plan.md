@@ -613,6 +613,21 @@ The final combined canonical check passed 46 selected shader, mathematics, publi
 
 The isolated focused module/metadata/catalog/shader run passed 292 cases with six existing skips; actual production FragmentProgram readback matched 9,223 margin-stable oracle samples, including 738 near-boundary samples. Academic coverage tests passed three cases. Linux debug build and SkSL/GLES/GLES3/Vulkan shader compilation passed. These are candidate-native/compiler checks, not a full common integration gate or hardware GPU qualification. Chrome attempts stalled before tests started and remain unverified. `MILNOR_PREVIEW_DIR` optionally saves actual 960×720 shader PNGs and replay states. CPU precision, physical-device behavior and complete export journeys remain unsupported or unqualified as stated; no publication follows from these checks.
 
+## Threeply signed orbit
+
+Run `flutter test --no-pub test/modules/threeply_test.dart` and the migration
+suite. Check ten double-precision steps from (0.1, 0), (−0.1, 0) and (0, 0.25)
+against independent scalar values within 1e−8. Compare alpha at asymmetric
+128×96 pixel centers with distances to steps 51–70; this tests the compiled
+shader separately from the double calculation. The 256×256 candidate readback
+also verifies the compiled bytes and tester backend, not hardware precision.
+
+In Explore, correct a misspelled search after “No fractals match your search.”
+Open **Threeply Map**, check three colored loops, then change `b` in Controls.
+Reset parameters and compare with the opening frame. Replay the saved preset
+and export PNG. Require changed RGB on edit and identical decoded pixels for
+reset, replay and the frozen export at the same size on the same backend.
+
 ## Buddhabrot Full GPU budgets
 
 ```sh
