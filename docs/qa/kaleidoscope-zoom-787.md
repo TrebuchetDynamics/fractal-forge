@@ -33,12 +33,16 @@ All 36 images were fully opaque. Repeats were pixel-identical within each build,
 
 ## Reproduction
 
-Use the pinned Flutter 3.47.9 SDK and locked dependencies. Run twice at baseline `a47e88322` and twice with this change, choosing a fresh output directory each time. The Linux profile runs used Impeller OpenGL ES under Xvfb, Mesa 25.2.8 llvmpipe with LLVM 20.1.2. The audit excludes warm-up and screenshot readback. The p95 describes this small sample.
+Use the pinned Flutter 3.47.9 SDK and locked dependencies. Run twice at baseline `a47e88322` and twice at `8fadeb16a` to isolate the painter change, choosing a fresh output directory each time. The Linux profile runs used Impeller OpenGL ES under Xvfb, Mesa 25.2.8 llvmpipe with LLVM 20.1.2. The audit excludes warm-up and screenshot readback. The p95 describes this small sample.
 
 ```sh
-flutter build linux --profile --no-pub --target=integration_test/catalog/linux_fractal_audit.dart
-modules=julia,mandelbrot,tricorn,kaleidoscope_basic,kaleidoscope_crystal,kaleidoscope_flower,kaleidoscope_fractal,kaleidoscope_geometric,kaleidoscope_jewel,kaleidoscope_mandala,kaleidoscope_nebula,kaleidoscope_rays,kaleidoscope_ring,kaleidoscope_rosette,kaleidoscope_snowflake,kaleidoscope_spiral,kaleidoscope_star,kaleidoscope_wave
-LIBGL_ALWAYS_SOFTWARE=1 xvfb-run -a -s '-screen 0 1280x1024x24' dbus-run-session -- \
-  /usr/bin/python3 scripts/audit-linux-fractals.py --skip-build --size 320 \
-  --frames 25 --only "$modules" --output "$(mktemp -d)/audit"
+(
+  set -e
+  timeout 900 flutter build linux --profile --no-pub --target=integration_test/catalog/linux_fractal_audit.dart
+  modules=julia,mandelbrot,tricorn,kaleidoscope_basic,kaleidoscope_crystal,kaleidoscope_flower,kaleidoscope_fractal,kaleidoscope_geometric,kaleidoscope_jewel,kaleidoscope_mandala,kaleidoscope_nebula,kaleidoscope_rays,kaleidoscope_ring,kaleidoscope_rosette,kaleidoscope_snowflake,kaleidoscope_spiral,kaleidoscope_star,kaleidoscope_wave
+  output=$(mktemp -d)
+  LIBGL_ALWAYS_SOFTWARE=1 timeout 900 xvfb-run -a -s '-screen 0 1280x1024x24' dbus-run-session -- \
+    /usr/bin/python3 scripts/audit-linux-fractals.py --skip-build --size 320 \
+    --frames 25 --only "$modules" --output "$output/audit"
+)
 ```
