@@ -1427,6 +1427,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/escape_time_family/families/buddhabrot/buddhabrot_full_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('RENDER-AUDIT-NEAR-BLACK-776', [
+    'lib/features/renderer/diagnostics/render_audit_metrics.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

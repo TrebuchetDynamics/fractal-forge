@@ -94,8 +94,10 @@ void main() {
             : (auditFast ? 96 : _stagedSmokeThumbSize));
     final registry = ModuleRegistry();
     final entries = _selectEntries(
+      // Audit what a player can open: hidden legacy identities redirect to
+      // another module, whose shader an isolated batch does not bundle.
       CatalogRepository.fromRegistry(registry)
-          .entries
+          .exploreEntries
           .where((entry) => !_isDiagnosticModule(entry.module))
           .toList(growable: false),
       env,
@@ -279,6 +281,9 @@ void main() {
                     height: thumbSize.toDouble(),
                     child: FractalRenderer(
                       gesturesEnabled: false,
+                      // Epicycles runs its own ticker, so the export capture
+                      // one frame later would differ from the thumbnail.
+                      animationEnabled: module.id != 'epicycles',
                       renderSnapshotSink: renderSnapshotSink,
                     ),
                   ),

@@ -294,3 +294,21 @@ def test_complete_diagnostics_merge_and_preserve_shell_strict_failure(audit, pro
         assert merged["mathOracleSummary"]["evaluated"] == count
         assert snapshot(chunks) == before
         assert not (root / "flutter-invoked").exists()
+
+
+def test_shaderless_entries_add_no_empty_shader_asset(tmp_path):
+    # Canvas-drawn modules have no shader; an empty asset breaks pubspec.yaml.
+    catalog = tmp_path / "catalog.json"
+    catalog.write_text(json.dumps({"selectedEntries": [
+        {"moduleId": "tesseract", "catalogId": "core.tesseract", "shaderAsset": ""},
+        {"moduleId": "mandelbox", "catalogId": "core.mandelbox",
+         "shaderAsset": "shaders/mandelbox.frag"},
+    ]}))
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts/research/doctor/catalog_audit_assets_for_ids.py"),
+         str(catalog), "tesseract,mandelbox"],
+        capture_output=True, text=True, check=True,
+    )
+    assets = result.stdout.strip().split(",")
+    assert "" not in assets
+    assert assets[-1] == "shaders/mandelbox.frag"
