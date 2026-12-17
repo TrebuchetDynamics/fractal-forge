@@ -181,6 +181,23 @@ void main() {
         await tester.pumpAndSettle();
         expect(await pixels(), adjusted);
         expect(painted(), same(orbit));
+
+        // Switching from controls to a horizontal drag must not snap the pitch.
+        final sliders = find.byType(Slider);
+        final pitch = tester.widget<Slider>(sliders.first);
+        pitch.onChanged!(pitch.max);
+        await tester.pumpAndSettle();
+        final tilt = controller.view.rotation.x;
+        await tester.drag(surface, const Offset(55, 0));
+        await tester.pumpAndSettle();
+        expect(controller.view.rotation.x, closeTo(tilt, 1e-12));
+        expect(painted(), same(orbit));
+
+        // At +180 the slider must stay at the end the user just selected.
+        final roll = tester.widget<Slider>(sliders.last);
+        roll.onChanged!(roll.max);
+        await tester.pumpAndSettle();
+        expect(tester.widget<Slider>(sliders.last).value, roll.max);
       },
     );
   }

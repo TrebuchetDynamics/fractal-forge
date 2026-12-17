@@ -5076,7 +5076,7 @@
         "lib/features/catalog/data/catalog_favorites_store.dart": "392a89c6f0da51194d6ab165c0adeb2305dec830d550ed74e6150b3f4dc86ac6",
         "lib/features/catalog/data/catalog_repository.dart": "8a90540712466ab34a08e9c8136a3247e691fd82e193b91c74626707496f684f",
         "lib/features/catalog/data/performance_fractal_catalog.dart": "bb17e4a2092a4f5e765e9eb47da042424909c5c9e5bfe43e23dcca5a2638c613",
-        "lib/features/controls/module_control_sections.dart": "5f1e9363a611e34b2a4175eaedd570280c0567d24f8778b42a89cf1d823fcc2a",
+        "lib/features/controls/module_control_sections.dart": "59c112edbe78d4b959f317338b8f6ab15187aab960e03aa31145451ae99a2193",
         "lib/features/controls/param_control_plan.dart": "68b28c12a1db756ebfdeecef05c3905fd2762deb37812cbc31fe6fa438f58a27",
         "lib/features/controls/widgets/langton_ant_rule_control.dart": "1c66046ec0148bfba782ba0b6a33b28958febd5eb35d15163f849c5f6bac8a7b",
         "lib/features/controls/widgets/number_wall_prime_control.dart": "5e80c0a1f3c4b953471a751453d96f5afe1484f590299b6d425621f73df7bf56",
@@ -11402,7 +11402,7 @@
       }
     }
   },
-  "candidate_identity": "c6c2701d45433230547498d4f31f34130654bf42de61deee505c0a58ae49f572",
+  "candidate_identity": "41454da326b5c498bae75a696347a58a06fa97d19570d8830d404fe1fdc4fa30",
   "changed_paths": [
     "lib/core/controllers/fractal_controller.dart",
     "lib/core/models/attractor_trajectory_settings.dart",

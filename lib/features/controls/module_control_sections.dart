@@ -2,9 +2,9 @@ import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/features/controls/widgets/number_wall_style_controls.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
-import 'package:flutter_fractals/features/controls/widgets/number_wall_style_controls.dart';
 
 /// Extra control sections keyed by module id.
 ///
@@ -22,6 +22,15 @@ Widget _trajectoryCamera(BuildContext context) {
   final controller = context.watch<FractalController>();
   final rotation = controller.view.rotation;
   final l10n = AppLocalizations.of(context)!;
+  // Match the shared 3D drag/fling tilt bound. Yaw and roll wrap freely.
+  const maxTilt = 67.5;
+  double degrees(int axis) {
+    final angle = rotation[axis];
+    if (axis == 0) return (angle * 180 / math.pi).clamp(-maxTilt, maxTilt);
+    // Keep both endpoints selectable, including positive half-turns.
+    return math.atan2(math.sin(angle), math.cos(angle)) * 180 / math.pi;
+  }
+
   return Column(
     children: [
       for (final (axis, plane) in const ['YZ', 'XZ', 'XY'].indexed)
@@ -32,11 +41,12 @@ Widget _trajectoryCamera(BuildContext context) {
               Expanded(
                 flex: 2,
                 child: Slider(
-                  min: -180,
-                  max: 180,
-                  divisions: 360,
-                  value: (rotation[axis] * 180 / math.pi + 180) % 360 - 180,
-                  semanticFormatterCallback: (v) => '${v.round()}°',
+                  min: axis == 0 ? -maxTilt : -180,
+                  max: axis == 0 ? maxTilt : 180,
+                  divisions: axis == 0 ? 270 : 360,
+                  value: degrees(axis),
+                  semanticFormatterCallback: (v) =>
+                      '${v.toStringAsFixed(axis == 0 ? 1 : 0)}°',
                   onChanged: controller.rotationLocked
                       ? null
                       : (degrees) {
