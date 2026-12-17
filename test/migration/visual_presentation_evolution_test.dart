@@ -581,7 +581,7 @@ void main() {
     (
       'DEFAULT-VIEW-FRAMING-779 binds only its sources and exact default views',
       defaultViewFraming779Task,
-      'IFS-SET-FIGURES-777',
+      'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
   ]) {

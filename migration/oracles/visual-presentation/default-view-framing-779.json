@@ -1,5 +1,5 @@
 {
-  "base_revision": "1b6b78761ef8e78d8b4d6bbac7528484a2a1b921",
+  "base_revision": "158787d9673df8754809dce6d5824a124c789af9",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -200,7 +200,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -502,7 +502,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -940,7 +940,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -1242,7 +1242,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -1682,7 +1682,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -1984,7 +1984,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -2422,7 +2422,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -2724,7 +2724,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -3167,7 +3167,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "a06512616aaea90e1a8ea35a9dfc36daf07016ca5004dc961e2d943671b04789",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "1106772f1b062e1016d86beb801cb9fa5af7972476f8d96d49e3709a38932a06"
+        "test/migration/support/visual_presentation_evolution.dart": "71e9d523d9e3b7e399c3095bb585164833b4caf051914b3c0bc070e32c57e43d"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3370,7 +3370,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "6ab8e8e777068aeb7b9bf0eb5e20432b4cb2cd1dad76d48e53575f96a6d0c752",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ed2cf82efaa3a7c5a94f29c758954f92cdc3b71cf31d66bc96d9d32f464e455f"
+        "test/migration/support/visual_presentation_evolution.dart": "89d9e8a5b1fbb629d82f9e92822e72a6680c0b8f138a6b0b79f743bbf2a9544a"
       }
     },
     "parameters": {
@@ -3572,7 +3572,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -3874,7 +3874,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -4312,7 +4312,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -4614,7 +4614,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -5244,7 +5244,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "a06512616aaea90e1a8ea35a9dfc36daf07016ca5004dc961e2d943671b04789",
-        "test/migration/support/visual_presentation_evolution.dart": "1106772f1b062e1016d86beb801cb9fa5af7972476f8d96d49e3709a38932a06"
+        "test/migration/support/visual_presentation_evolution.dart": "71e9d523d9e3b7e399c3095bb585164833b4caf051914b3c0bc070e32c57e43d"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5634,7 +5634,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "6ab8e8e777068aeb7b9bf0eb5e20432b4cb2cd1dad76d48e53575f96a6d0c752",
-        "test/migration/support/visual_presentation_evolution.dart": "ed2cf82efaa3a7c5a94f29c758954f92cdc3b71cf31d66bc96d9d32f464e455f"
+        "test/migration/support/visual_presentation_evolution.dart": "89d9e8a5b1fbb629d82f9e92822e72a6680c0b8f138a6b0b79f743bbf2a9544a"
       }
     },
     "precision-replay": {
@@ -5836,7 +5836,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "a06512616aaea90e1a8ea35a9dfc36daf07016ca5004dc961e2d943671b04789",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "1106772f1b062e1016d86beb801cb9fa5af7972476f8d96d49e3709a38932a06"
+        "test/migration/support/visual_presentation_evolution.dart": "71e9d523d9e3b7e399c3095bb585164833b4caf051914b3c0bc070e32c57e43d"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -6036,7 +6036,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "6ab8e8e777068aeb7b9bf0eb5e20432b4cb2cd1dad76d48e53575f96a6d0c752",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ed2cf82efaa3a7c5a94f29c758954f92cdc3b71cf31d66bc96d9d32f464e455f"
+        "test/migration/support/visual_presentation_evolution.dart": "89d9e8a5b1fbb629d82f9e92822e72a6680c0b8f138a6b0b79f743bbf2a9544a"
       }
     },
     "presets": {
@@ -6238,7 +6238,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -6540,7 +6540,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -6978,7 +6978,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -7280,7 +7280,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -7724,7 +7724,7 @@
         "test/migration/support/provenance_transition.dart": "a06512616aaea90e1a8ea35a9dfc36daf07016ca5004dc961e2d943671b04789",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "1106772f1b062e1016d86beb801cb9fa5af7972476f8d96d49e3709a38932a06"
+        "test/migration/support/visual_presentation_evolution.dart": "71e9d523d9e3b7e399c3095bb585164833b4caf051914b3c0bc070e32c57e43d"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7928,7 +7928,7 @@
         "test/migration/support/provenance_transition.dart": "6ab8e8e777068aeb7b9bf0eb5e20432b4cb2cd1dad76d48e53575f96a6d0c752",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ed2cf82efaa3a7c5a94f29c758954f92cdc3b71cf31d66bc96d9d32f464e455f"
+        "test/migration/support/visual_presentation_evolution.dart": "89d9e8a5b1fbb629d82f9e92822e72a6680c0b8f138a6b0b79f743bbf2a9544a"
       }
     },
     "reference": {
@@ -8200,7 +8200,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -8502,7 +8502,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -8743,7 +8743,7 @@
         "test/migration/support/provenance_transition.dart": "a06512616aaea90e1a8ea35a9dfc36daf07016ca5004dc961e2d943671b04789",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "1106772f1b062e1016d86beb801cb9fa5af7972476f8d96d49e3709a38932a06",
+        "test/migration/support/visual_presentation_evolution.dart": "71e9d523d9e3b7e399c3095bb585164833b4caf051914b3c0bc070e32c57e43d",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -9015,7 +9015,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -9317,7 +9317,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -9558,7 +9558,7 @@
         "test/migration/support/provenance_transition.dart": "6ab8e8e777068aeb7b9bf0eb5e20432b4cb2cd1dad76d48e53575f96a6d0c752",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "ed2cf82efaa3a7c5a94f29c758954f92cdc3b71cf31d66bc96d9d32f464e455f",
+        "test/migration/support/visual_presentation_evolution.dart": "89d9e8a5b1fbb629d82f9e92822e72a6680c0b8f138a6b0b79f743bbf2a9544a",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -9762,7 +9762,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -10064,7 +10064,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -10502,7 +10502,7 @@
         "shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag": "155f032b4405b0833596e01ff6a538abed59afbe4f3d2cadc967339fc3897e01",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hartverdrahtet_gpu.frag": "7738570babb6a9fb837055e6972d9486560c72089e3963e4c54a2af942dabbc1",
         "shaders/3d_and_hypercomplex/raymarched_volumes/hourglassbrot_3d_gpu.frag": "d8101bd16760dae812b02c005ab8d7d47fef46e3f8252a629e86c3966ea26669",
-        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "aa3f077f1d8b60d2821d3fdeeee261469065e0b1c3bc1212d482784d313bec36",
+        "shaders/3d_and_hypercomplex/raymarched_volumes/hydrogen_orbital_gpu.frag": "933be51f2152180be02f4e8ba366ae8c8448edfd9ecae3b462b3b2b12c3f0cdd",
         "shaders/3d_and_hypercomplex/raymarched_volumes/imordial_brot_gpu.frag": "1a07c976423c113102707644d96c02d626213b0e8257cef75bfaf04bad8320be",
         "shaders/3d_and_hypercomplex/raymarched_volumes/juliabulb_3d_gpu.frag": "012cc68ed4323797dfd6d100d05b66550bfeb817fef10c4cd9648fb757dadce6",
         "shaders/3d_and_hypercomplex/raymarched_volumes/luminous_fold_lattice_gpu.frag": "6588dbc28f07bb60ca61a11551123241e833ca082462204b03330b4a7d88bdc5",
@@ -10804,7 +10804,7 @@
         "shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag": "659c16e511c976ef168c3ca87e4a34e45f76a32887812867e45412e566bfa61d",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag": "3d4db8598e7f759d690ff37729dd65f99c05c86829ea5da8c41e615850825795",
         "shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag": "854f8ab94e21d037e12b83005750295445c6350ef5a61e7adcba0198817771f2",
-        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "83bec62d29ffd33f52d370e53a12bf9c5f0d07a73bf7f8fdec2f76993981b5f1",
+        "shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag": "a00bd81ad0dd5d3a00dc734a3abe2bb94a3cd1a8b32222b52dfbba727ad25037",
         "shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag": "ab94d5b47cfabc4589d0fc253e3d074a99518ed4b2894eaa53ce5c9f4375d184",
         "shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag": "6e0fd286fb50ca39fa104d8be852719bfb7a6864d54d9d4cb190c9c64ca87bbc",
         "shaders/ifs_and_geometric/raymarched_3d/tortoise_toroidal_fractal_gpu.frag": "ba8a535fea960f8c66ca460887923b2b263f2af3462fe3abed2837a0510b7ea9",
@@ -11244,7 +11244,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "a06512616aaea90e1a8ea35a9dfc36daf07016ca5004dc961e2d943671b04789",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "1106772f1b062e1016d86beb801cb9fa5af7972476f8d96d49e3709a38932a06"
+        "test/migration/support/visual_presentation_evolution.dart": "71e9d523d9e3b7e399c3095bb585164833b4caf051914b3c0bc070e32c57e43d"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -11444,11 +11444,11 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "6ab8e8e777068aeb7b9bf0eb5e20432b4cb2cd1dad76d48e53575f96a6d0c752",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ed2cf82efaa3a7c5a94f29c758954f92cdc3b71cf31d66bc96d9d32f464e455f"
+        "test/migration/support/visual_presentation_evolution.dart": "89d9e8a5b1fbb629d82f9e92822e72a6680c0b8f138a6b0b79f743bbf2a9544a"
       }
     }
   },
-  "candidate_identity": "00606fa72938b158c829f6050223ebfd0bbc4d918462817d93d98a98087b5e21",
+  "candidate_identity": "080e8caa8b842fc9baa7899d07fd3b50d446ff6ed2150a11ac9a71c0b2f8a2dd",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {
