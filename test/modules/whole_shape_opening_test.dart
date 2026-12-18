@@ -180,6 +180,7 @@ void main() {
   _checkOpening(
     id: 'magnet1_julia',
     name: 'Magnet I Julia',
+    expectedParams: const {'iterations': 200, 'bailout': 10.0},
     sizes: const [Size.square(480), Size(1024, 720)],
     historicalUrl:
         'https://fractal.trebuchetdynamics.com/view?t=magnet1_julia&z=0.9605882&x=-0.478431&y=-0.170196&p.colorScheme=0',
