@@ -65,8 +65,14 @@ fn begin(s: &mut Session, command: &Command, guard: RequestGuard) -> RequestToke
 }
 
 fn randomize(s: &mut Session, seed: i64, guard: RequestGuard) -> Option<RequestToken> {
-    s.begin_number_wall_randomization(1, s.snapshot().revision(), seed, guard, 100_000)
-        .unwrap()
+    s.begin_number_wall(
+        1,
+        s.snapshot().revision(),
+        &Command::RandomizeNumberWall(seed),
+        guard,
+        100_000,
+    )
+    .unwrap()
 }
 
 fn finish(s: &mut Session, token: RequestToken) -> Status {
@@ -143,7 +149,10 @@ fn assert_state(s: &Snapshot, expected: &Value) {
 
 #[test]
 fn wall_oracle_success_publishes_single_undo_and_retains_current_view() {
-    for case in oracle()["numberWalls"].as_array().unwrap() {
+    let oracle = oracle();
+    let cases = oracle["numberWalls"].as_array().unwrap();
+    assert_eq!(cases.len(), 15);
+    for case in cases {
         let expected = &case["expected"];
         let mut s = Session::new(catalog(), 1, "number_wall").unwrap();
         let token = begin(
@@ -345,6 +354,14 @@ fn ordered_unsuccessful_oracle_never_replaces_prior_undo() {
                 1,
                 before.revision(),
                 &[Command::Transparent(true), deferred]
+            ),
+            Err(SessionError::DeferredOperation)
+        );
+        assert_eq!(
+            s.apply_batch(
+                1,
+                before.revision(),
+                &[Command::Transparent(true), Command::RandomizeNumberWall(-1)]
             ),
             Err(SessionError::DeferredOperation)
         );

@@ -110,9 +110,10 @@ The existing trajectory/u64 Linux and Android-x64 smoke targets are compile-only
 checks. Neither their native assertions nor new Dart timeline calls are executed
 by compilation. Root Web builds do not qualify Rust WASM or browser behavior.
 
-Staged scheduled wall randomization remains unavailable. The bridge does not expose
-the diagnostic core randomization begin/drain as a scheduled operation. Non-skipped
-Dart morph, unsupported module branches, installed app behavior, external tick
+[Seeded wall randomization](RUST-M2-WORK-BRIDGE.md#seeded-number-wall-randomization)
+now runs through the bounded diagnostic service, with one undo frame published
+only on certification. There is no synchronous drain. Non-skipped Dart morph,
+unsupported module branches, installed app behavior, external tick
 scheduling and hardware timing remain unqualified. The original exact-value,
 last-good, replay, native installation and M2 migration gates remain in force.
 No device execution, owner switch, flag enablement or full-M2 claim is included.

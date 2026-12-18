@@ -32,6 +32,38 @@ The executor lock covers admission, selection and the empty/pump-flag transition
 Neither that lock nor the policy lock is held while waiting for the Session mutex
 or doing mathematical work. Empty exit and admission therefore cannot lose a wake.
 
+## Seeded Number Wall randomization
+
+Pass `StateCommand::randomize_number_wall(seed: i64)` (Dart:
+`StateCommand.randomizeNumberWall(seed: ...)`) to `submit_number_wall` or
+`replace_number_wall`. The first worker turn delegates to the existing staged
+core randomizer. Neither manual begin method accepts this command; an immediate
+batch containing it fails atomically with `DeferredOperation`.
+
+Only `VerifiedPrime` publishes the new frame and saves the previously committed
+frame for one undo. Without a committed active wall, a ticket can finish without
+certification or a revision change. Undo keeps the current camera and transparency;
+cancelling a completed ticket cannot roll back its publication.
+
+The [core oracle tests](../../rust/crates/fractal-core/tests/session_randomization.rs)
+exercise the typed command. The [counted service tests](../../rust/crates/fractal-bridge/tests/state_work_executor.rs)
+compare public ticket snapshots with direct staged core results for the same 15
+cases: signed seed masking, retained modulus 97 or picks from 2, 3, 5, 7, 11 and
+13, exact parameters including colors, and grid contents. This is diagnostic
+transport coverage, not a change to Flutter's session owner.
+
+For this command, two FRB 2.13.0 generations agreed on all five files. The locked
+Web preview rebuild matched the checked-in pair byte for byte (`web_preview_build_ok`).
+Playwright 1.59.1 `rust-engine-web.spec.mjs` on Chromium passed once with zero skips
+or browser errors: the isolated explorer loaded both files, reported Rust engine
+`0.1.0` and reached the Mandelbrot mini-copy. This checks existing browser behavior,
+not scheduled wall calls from Dart.
+
+| Web output | SHA-256 |
+| --- | --- |
+| `fractal_bridge.js` (unchanged) | `76ceab561296c93be61390d6ed4ad960f777289fe1b142bea67af940561e9cfa` |
+| `fractal_bridge_bg.wasm` | `9222de27e711a0212adbc32f4d297d77f24948f4676f85b8b8c2c04ca23ef382` |
+
 ## Ownership, status and failure
 
 `StateSession` now shares its **same** `Mutex<Option<Session>>` through an Arc.
@@ -64,6 +96,8 @@ subscriptions are weak and pruned on admission; completed frames retain the
 existing core cache and last-good semantics.
 
 ## Verification and generated inputs
+
+The inventory and checks below record the original service implementation.
 
 The counted-submission tests in
 [`state_work_executor.rs`](../../rust/crates/fractal-bridge/tests/state_work_executor.rs)

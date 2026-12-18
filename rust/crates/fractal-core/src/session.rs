@@ -92,6 +92,8 @@ pub enum Command {
     },
     /// Exact text, never a schema-normalized or externally certified prime.
     NumberWallPrime(String),
+    /// Staged against the last committed wall, never an immediate edit.
+    RandomizeNumberWall(i64),
     ResetParams,
     ResetView,
     ResetSession,
@@ -673,7 +675,7 @@ fn apply_command(
             state.transparent_background = false;
             state.effects.rotation_locked = false;
         }
-        Command::NumberWallPrime(_) => {
+        Command::NumberWallPrime(_) | Command::RandomizeNumberWall(_) => {
             return Err(SessionError::DeferredOperation);
         }
         Command::Unsupported { operation } => {
