@@ -347,6 +347,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == mandelboxFramingTask ||
           s['task'] == foldedSpaceTask ||
           s['task'] == deltoidFramingTask ||
+          s['task'] == phoenixJuliaFramingTask ||
           s['task'] == mandelbulbFramingTask ||
           s['task'] == sierpinskiTriangleFramingTask ||
           s['task'] == reliefPaletteNamesTask ||

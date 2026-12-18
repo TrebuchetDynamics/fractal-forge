@@ -268,6 +268,16 @@ void main() {
           ..['panX'] = 0.2
           ..['zoom'] = 0.4;
       }
+      if (module.id == 'phoenix_julia') {
+        // #808 frames both lobes. Classic keeps the captured unit view, so
+        // only the pan and the zoom leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.08, 0.0, 0.29),
+            reason: 'Phoenix Julia default framing');
+        view
+          ..['panX'] = 0.0
+          ..['zoom'] = 1.0;
+      }
       if (module.id == 'sierpinski_pentagon') {
         // #836 centres the default view. Classic keeps the captured view, so
         // only these three fields leave the captured identity.

@@ -608,6 +608,12 @@ void main() {
       'TENT-MAP-ORBIT-DIAGRAM-837',
       deltoidFramingPaths,
     ),
+    (
+      'PHOENIX-JULIA-FRAMING-808 binds only its sources and exact default view',
+      phoenixJuliaFramingTask,
+      'MULTIJULIA-FRAMING-809',
+      phoenixJuliaFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

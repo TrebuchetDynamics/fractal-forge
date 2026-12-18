@@ -318,6 +318,7 @@ void main() {
       sierpinskiPentagonFramingTask,
       tentMapFramingTask,
       deltoidFramingTask,
+      phoenixJuliaFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
