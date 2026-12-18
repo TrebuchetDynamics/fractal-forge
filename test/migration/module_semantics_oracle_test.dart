@@ -621,6 +621,56 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(magnetTwoJulia);
+  final inverseFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-800.json')
+      .readAsStringSync()) as Map;
+  expect(inverseFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    self,
+  ]));
+  applyTransition(inverseFifth);
+  final fibonacciWordFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-835.json')
+      .readAsStringSync()) as Map;
+  expect(fibonacciWordFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(fibonacciWordFraming);
+  final magnetOneJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-801.json')
+      .readAsStringSync()) as Map;
+  expect(magnetOneJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(magnetOneJulia);
+  final secZSquared = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-796.json')
+      .readAsStringSync()) as Map;
+  expect(secZSquared.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(secZSquared);
+  final sierpinskiPentagonFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-836.json')
+      .readAsStringSync()) as Map;
+  expect(sierpinskiPentagonFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(sierpinskiPentagonFraming);
+  final tentMapFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-837.json')
+      .readAsStringSync()) as Map;
+  expect(tentMapFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+    self,
+  ]));
+  applyTransition(tentMapFraming);
   final deltoidFraming = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-798.json')
       .readAsStringSync()) as Map;

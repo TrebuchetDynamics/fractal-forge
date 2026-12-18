@@ -22,11 +22,17 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
     expect(params['iterations'], 160.0);
     params['iterations'] = 204.0;
   }
+  final view = preset.toJson()['view'] as Map<String, Object?>;
+  // #789 reframed this named preset. Keep the pre-refactor hash intact.
+  if (preset.moduleId == 'mandelbox' && preset.id == 'mandelbox-folded-space') {
+    expect(view['zoom'], 0.14, reason: 'Folded Space framing');
+    view['zoom'] = 0.55;
+  }
   return {
     'id': preset.id,
     'name': preset.name,
     'params': params,
-    'view': preset.toJson()['view'],
+    'view': view,
   };
 }
 
@@ -251,6 +257,37 @@ void main() {
         expect(module.hidesEffectControls, isTrue);
         final rows = module.parameters.singleWhere((p) => p.id == 'iterations');
         expect((rows.min, rows.max, rows.defaultValue), (1, 160, 160));
+      }
+      if (module.id == 'fibonacci_word') {
+        // #835 frames the whole curve. Classic keeps the captured view, so
+        // only the pan and the zoom leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, 0.8),
+            reason: 'Fibonacci Word default framing');
+        view
+          ..['panX'] = 0.2
+          ..['zoom'] = 0.4;
+      }
+      if (module.id == 'sierpinski_pentagon') {
+        // #836 centres the default view. Classic keeps the captured view, so
+        // only these three fields leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, 0.8),
+            reason: 'Sierpinski Pentagon default framing');
+        view
+          ..['panX'] = -0.6058823529411765
+          ..['panY'] = 0.14352941176470588
+          ..['zoom'] = 0.7594117647058823;
+      }
+      if (module.id == 'tent_map') {
+        // #837 frames the orbit diagram above the toolbar. Classic keeps the
+        // captured view, so only these two fields leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (1.0, 0.56, 0.75),
+            reason: 'Tent Map default framing');
+        view
+          ..['panY'] = 0.5
+          ..['zoom'] = 0.8158823529411765;
       }
       return jsonEncode({
         'id': module.id,

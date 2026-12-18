@@ -69,7 +69,10 @@ class FractalController extends ChangeNotifier {
     'celtic_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
     // Conjugation preserves magnitude. For the default c, 1.1^6 - |c| > 1.1.
     'tricorn_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
+    'magnet1_julia': Rect.fromLTRB(-4.5, -4.4, 2.2, 4.4),
     'magnet2_julia': Rect.fromLTRB(-9.8, -9.4, 5.1, 9.7),
+    // sec(0²) + c = 1 + c. With bailout 4 the set lies in |1 + c| ≤ 4.
+    'f0513_sec_z_c': Rect.fromLTRB(-5, -4, 3, 4),
   };
 
   /// Plane bounds for framing a whole set, when defined for [moduleId].
@@ -625,6 +628,8 @@ class FractalController extends ChangeNotifier {
       return _module.defaultPreset.view;
     }
     if (viewport != null && !viewport.isEmpty && viewport.isFinite) {
+      final preset = _module.defaultPreset.view;
+      if (preset.openingZoom != null) return preset.resolveOpening();
       final bounds = _wholeShapeBounds[_module.id];
       if (bounds != null) return fitPlaneBounds(bounds, viewport);
       if (_module.dimension == FractalDimension.threeD) {
@@ -1143,6 +1148,7 @@ class FractalController extends ChangeNotifier {
   }
 
   FractalViewState _normalizedViewForSnapshot(FractalViewState view) {
+    view = view.resolveOpening();
     // Recognize legacy shader-space coordinates within the old intended
     // frame. Those ranges are disjoint from today's bounded local pan.
     double localPan(double saved, double origin) {
