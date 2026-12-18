@@ -342,6 +342,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == defaultViewFraming779Task ||
           s['task'] == magnetTypeOneFramingTask ||
           s['task'] == burningSixJuliaTask ||
+          s['task'] == multirotPlanesFramingTask ||
           s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == fibonacciWordFramingTask ||
           s['task'] == sierpinskiPentagonFramingTask ||

@@ -47,6 +47,10 @@ final List<EscapeTimeConfig> _batch32PlanarSliceCatalog = [
     angleA: 20,
     angleB: 70,
     description: 'Rotated slice in the multirot convention.',
+    // Fit all three cuts around the same axis so switching planes keeps
+    // the scale stable and a centered 2× zoom still reaches the boundary.
+    centerY: -0.12,
+    zoom: 0.3,
     mode: 1,
     presets: const [
       ('slice_multirot_planes-p0', 'Plane 20/70', 20.0, 70.0),
@@ -76,6 +80,7 @@ EscapeTimeConfig _sliceEntry({
   double offsetReal = 0,
   double offsetImag = 0,
   double mode = 0,
+  double centerY = 0,
   double zoom = 0.9,
   List<(String, String, double, double)> presets = const [],
 }) {
@@ -88,7 +93,7 @@ EscapeTimeConfig _sliceEntry({
     defaultBailout: 6,
     defaultColorScheme: 1,
     defaultCenterX: 0,
-    defaultCenterY: 0,
+    defaultCenterY: centerY,
     defaultZoom: zoom,
     maxIterations: 400,
     category: 'Complex Dynamics',
@@ -118,7 +123,7 @@ EscapeTimeConfig _sliceEntry({
             'sliceMode': mode,
           },
           view: FractalViewState(
-            pan: Vector2.zero(),
+            pan: Vector2(0, centerY),
             zoom: zoom,
             rotation: Vector3.zero(),
           ),

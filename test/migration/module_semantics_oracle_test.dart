@@ -736,6 +736,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(burningSixJulia);
+  final multirotPlanesFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-816.json')
+      .readAsStringSync()) as Map;
+  expect(multirotPlanesFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_32_planar_slices.dart',
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(multirotPlanesFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

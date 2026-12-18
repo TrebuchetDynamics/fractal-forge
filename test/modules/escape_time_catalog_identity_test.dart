@@ -36,6 +36,13 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
     view['panX'] = 1.0;
     view['zoom'] = 1.2;
   }
+  if (preset.moduleId == 'slice_multirot_planes') {
+    // #816 changes only the camera shared by Default, Classic and the cuts.
+    expect((view['panY'], view['zoom']), (-0.12, 0.3));
+    view
+      ..['panY'] = 0.0
+      ..['zoom'] = 0.9;
+  }
   return {
     'id': preset.id,
     'name': preset.name,

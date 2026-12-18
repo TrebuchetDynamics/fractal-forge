@@ -626,6 +626,12 @@ void main() {
       'MAGNET-TYPE-1-FRAMING-814',
       burningSixJuliaPaths,
     ),
+    (
+      'MULTIROT-PLANES-FRAMING-816 binds only the intended preset changes',
+      multirotPlanesFramingTask,
+      'BURNING-SHIP-SIX-JULIA-815',
+      multirotPlanesFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
