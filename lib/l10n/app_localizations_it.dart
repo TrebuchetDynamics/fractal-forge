@@ -1782,11 +1782,37 @@ class AppLocalizationsIt extends AppLocalizations {
   String get catalogTitleAstroidFractal => 'Frattale ad astroide';
 
   @override
+  String get moduleDla3d => 'Aggregazione limitata dalla diffusione 3D';
+
+  @override
+  String get dlaSites => 'Siti';
+
+  @override
+  String get dlaBudget => 'Limite di passi';
+
+  @override
+  String get dlaTruncated => 'Limite di passi raggiunto';
+
+  @override
+  String get mathDla3d =>
+      'Le particelle si muovono a caso e aderiscono alle facce vicine su un reticolo finito.';
+
+  @override
   String get moduleCubicQuaternionJulia => 'Julia cubico a quaternioni';
 
   @override
   String get mathCubicQuaternionLimits =>
       'Risoluzione limitata. I dettagli più sottili di un passo del raggio possono sfuggire.';
+
+  @override
+  String get moduleMengerSection => 'Sezione della spugna di Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Sezione k';
+
+  @override
+  String get mathMengerSection =>
+      'A ogni livello al massimo una cifra ternaria può valere 1. Gli angoli restano sempre. Se la vista è vuota, reimpostala.';
 
   @override
   String get moduleBakerMap => 'Mappa del fornaio (quadrato unitario)';
@@ -6856,7 +6882,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1111 frattali';
+  String get homeFractalCountBadge => '1113 frattali';
 
   @override
   String get catalogAllFractals => 'Tutti i frattali';
@@ -7273,7 +7299,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Esplora 1111 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
+      'Esplora 1113 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
 
   @override
   String get settingsSourceCode => 'Codice sorgente';

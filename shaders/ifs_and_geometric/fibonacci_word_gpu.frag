@@ -46,52 +46,70 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
-// O(log n): bit = floor((n+1)*phi) - floor(n*phi)
-float fibWordBit(float n) {
-  float phi = 1.61803398875;
-  return mod(floor((n + 1.0) * phi) - floor(n * phi), 2.0);
+
+// The curve is a prefix of one infinite path, so every count of segments
+// keeps the same place and scale: 610 segments span 69 x 29 unit steps.
+const int MAX_SEGMENTS = 610;
+const float PHI = 1.6180339887;
+const vec2 FIGURE_CENTRE = vec2(34.5, -14.5);
+const float FIGURE_UNIT = 1.2 / 69.0;
+
+// Digit n (n from 1) of the infinite Fibonacci word 0100101001001...
+float fibWordDigit(float n) {
+  return 2.0 + floor(n * PHI) - floor((n + 1.0) * PHI);
 }
 
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
   vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-
-  float yBands = 64.0;
-  vec2 q = p * vec2(42.0, yBands);
-  float band = floor(q.y + 0.5);
-  float x = q.x + 90.0;
+  float zoom = max(0.000001, uZoom);
+  vec2 p = uv / zoom + uCenter;
+  // Screen y points down; the path starts at the upper left and goes down.
+  vec2 q = vec2(p.x, -p.y) / FIGURE_UNIT + FIGURE_CENTRE;
+  // One pixel in unit steps.
+  float px = 1.0 / (max(1.0, scale) * zoom * FIGURE_UNIT);
 
   int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int n = int(clamp(float(target) * 1.4, 40.0, 380.0));
+  int segments = int(clamp(4.0 * float(target), 34.0, float(MAX_SEGMENTS)));
 
-  float nearest = 1e9;
-  float acc = 0.0;
-
-  for (int i = 0; i < 380; i++) {
-    if (i >= n) break;
-    float bit = fibWordBit(float(i));
-    acc += (bit > 0.5) ? 1.0 : -1.0;
-
-    vec2 c = vec2(float(i), acc * 0.65);
-    float d = length(vec2(x, band) - c);
-    nearest = min(nearest, d);
+  // Odd-even drawing rule: draw one unit segment for each digit. After a
+  // digit 0, turn left when its position is even and right when it is odd.
+  vec2 pos = vec2(0.0);
+  vec2 dir = vec2(1.0, 0.0);
+  float even = 0.0;
+  float dist = 1e9;
+  float nearest = 0.0;
+  for (int i = 0; i < MAX_SEGMENTS; i++) {
+    if (i >= segments) break;
+    float n = float(i + 1);
+    vec2 d = q - pos;
+    float along = clamp(dot(d, dir), 0.0, 1.0);
+    float segmentDist = length(d - along * dir);
+    if (segmentDist < dist) {
+      dist = segmentDist;
+      nearest = n;
+    }
+    pos += dir;
+    if (fibWordDigit(n) < 0.5) {
+      dir = even > 0.5 ? vec2(-dir.y, dir.x) : vec2(dir.y, -dir.x);
+    }
+    even = 1.0 - even;
   }
 
-  // Draw the symbolic orbit as a readable ribbon instead of sub-pixel dots.
-  // The visual catalog smoke test samples the central viewport; a broader glow
-  // makes the Fibonacci word structure measurable without changing uniforms.
-  float thickness = mix(1.2, 0.65, clamp(uBailout / 8.0, 0.0, 1.0));
-  float line = exp(-3.5 * nearest * nearest / max(0.01, thickness));
-
-  float cell = fibWordBit(floor(max(0.0, x)));
-  float backgroundWeave = 0.035 * (0.5 + 0.5 * sin(0.9 * x + 1.7 * band + 3.14159 * cell));
-  line = max(line, backgroundWeave);
-
-  float t = fract((band * 0.037 + x * 0.003) + 0.3 * line + uTime * 0.00008);
+  // Line half-width in unit steps, at least one pixel, with a soft edge.
+  float halfWidth = max(0.32, px);
+  float line = 1.0 - smoothstep(halfWidth - px, halfWidth + px, dist);
+  if (line <= 0.0) {
+    fragColor = uTransparentBg > 0.5
+        ? vec4(0.0)
+        : vec4(linearToSRGB(vec3(0.012, 0.014, 0.022)), 1.0);
+    return;
+  }
+  // Colour runs along the path, from its first segment to its last.
+  float t = fract(0.85 * nearest / float(MAX_SEGMENTS) + 0.08 + uTime * 0.00008);
   vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= 0.15 + line;
-
-  fragColor = vec4(linearToSRGB(color), 1.0);
+  fragColor = uTransparentBg > 0.5
+      ? vec4(linearToSRGB(color) * line, line)
+      : vec4(linearToSRGB(mix(vec3(0.012, 0.014, 0.022), color, line)), 1.0);
 }

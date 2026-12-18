@@ -49,51 +49,51 @@ void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
   vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
+  float zoom = max(0.000001, uZoom);
 
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p = p * 2.0 + 0.5;
+  // The figure fills the unit square: at zoom 1 it spans the shorter screen side.
+  vec2 p = uv / zoom + uCenter + 0.5;
 
   int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int depth = int(clamp(float(target / 15 + 1), 1.0, 18.0));
+  // Stop subdividing when a cell would be smaller than three pixels, so the
+  // figure keeps visible area. Zooming in reveals the deeper levels.
+  float px = 1.0 / (max(1.0, scale) * zoom);
+  float fit = floor(log(1.0 / (3.0 * px)) / log(3.0));
+  float depthF = clamp(min(float(target / 15 + 1), fit), 1.0, 18.0);
+  int depth = int(depthF);
 
-  vec2 q = p;
-  float keep = 1.0;
-  float level = 0.0;
-  float edge = 1e9;
-
-  for (int i = 0; i < 18; i++) {
-    if (i >= depth) break;
-
-    vec2 f = fract(q);
-    vec2 d = abs(f - 0.5);
-    edge = min(edge, min(abs(d.x - 1.0 / 6.0), abs(d.y - 1.0 / 6.0)) / pow(3.0, float(i)));
-
-    bool removedX = (f.x > 1.0 / 3.0 && f.x < 2.0 / 3.0);
-    bool removedY = (f.y > 1.0 / 3.0 && f.y < 2.0 / 3.0);
-    if (removedX || removedY) {
-      keep = 0.0;
-      level = float(i) / float(depth);
-      break;
+  bool inside = p.x >= 0.0 && p.x <= 1.0 && p.y >= 0.0 && p.y <= 1.0;
+  float survived = 0.0;
+  vec2 c = p;
+  if (inside) {
+    for (int i = 0; i < 18; i++) {
+      if (i >= depth) break;
+      // Split the cell into a 3x3 grid; d is the sub-cell index (0, 1 or 2).
+      vec2 t3 = c * 3.0;
+      vec2 d = min(floor(t3), vec2(2.0));
+      // Cantor dust keeps the four corner cells.
+      if (d.x == 1.0 || d.y == 1.0) break;
+      survived += 1.0;
+      c = t3 - d;
     }
-
-    q *= 3.0;
-    level = float(i + 1) / float(depth);
   }
 
-  if (keep < 0.5) {
+  // Draw the last three approximations: the deepest one bright, the two
+  // before it dimmer, so the sparse dust keeps its context. Everything
+  // removed earlier is backdrop.
+  if (!inside || survived < max(depthF - 2.0, 1.0)) {
     if (uTransparentBg > 0.5) {
       fragColor = vec4(0.0);
     } else {
-      float bgT = fract(0.18 * sin(17.0 * p.x + 11.0 * p.y) + 0.16 * length(p));
-      vec3 bg = getPaletteColor(bgT, int(uColorScheme)) * 0.24;
-      fragColor = vec4(linearToSRGB(bg), 1.0);
+      // Plain backdrop: the figure is the only structure in the frame.
+      fragColor = vec4(linearToSRGB(vec3(0.012, 0.014, 0.022)), 1.0);
     }
     return;
   }
 
-  float t = fract(level + 0.28 * exp(-24.0 * edge) + uTime * 0.0001);
-  vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= 0.5 + 0.9 * smoothstep(0.2, 0.0, edge);
-
+  float full = step(depthF, survived);
+  float t = fract(0.11 * survived + 0.30 * full + 0.07 * (c.x + c.y) + uTime * 0.0001);
+  float dim = survived >= depthF - 1.0 ? 0.40 : 0.16;
+  vec3 color = getPaletteColor(t, int(uColorScheme)) * mix(dim, 1.0, full);
   fragColor = vec4(linearToSRGB(color), 1.0);
 }
