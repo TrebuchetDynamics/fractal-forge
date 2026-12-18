@@ -54,7 +54,8 @@ void main() {
   vec2 uv = (fragCoord - 0.5*uResolution) / max(1.0, scale);
 
   int schemeInt = int(uColorScheme);
-  vec2 z   = uv / max(0.000001, uZoom) + uCenter;
+  vec2 initial = uv / max(0.000001, uZoom) + uCenter;
+  vec2 z   = initial;
   vec2 c   = vec2(0.80, 0.40);
   vec2 der = vec2(1.0, 0.0);
 
@@ -81,9 +82,9 @@ void main() {
   }
 
   if (it >= target) {
-    float phase = atan(uv.y + uCenter.y, uv.x + uCenter.x) / 6.28318530718 + 0.5;
-    float disks = smoothstep(0.26, 0.52, abs(sin(18.0 * length(uv + uCenter) + 10.0 * phase)));
-    float canals = smoothstep(0.30, 0.56, abs(sin(16.0 * (uv.y + uCenter.y) + 6.0 * tanh(uv.x + uCenter.x))));
+    float phase = atan(initial.y, initial.x) / 6.28318530718 + 0.5;
+    float disks = smoothstep(0.26, 0.52, abs(sin(18.0 * length(initial) + 10.0 * phase)));
+    float canals = smoothstep(0.30, 0.56, abs(sin(16.0 * initial.y + 6.0 * tanh(initial.x))));
     float tBound = fract(phase + 0.22 * disks + 0.12 * canals + uTime * 0.0001);
     vec3 col = palette(tBound, schemeInt) * (0.48 + 0.52 * max(disks, canals));
     fragColor = vec4(linearToSRGB(col), uTransparentBg > 0.5 ? 0.9 : 1.0);

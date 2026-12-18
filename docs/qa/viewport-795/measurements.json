@@ -1,0 +1,125 @@
+{
+  "issue": 795,
+  "module": "celtic_power5_julia",
+  "baseline": "e83dbea0b70b683753049bad8a6654e3fa0cc5b4",
+  "candidate": "863b061c81795a281bafbc43b339df7552290e3f",
+  "renderer": "Linux flutter_tester, pinned Flutter 3.47.9, module fragment shader, opaque, time 0",
+  "params": {
+    "bailout": 4.0,
+    "colorScheme": 0,
+    "iterations": 200,
+    "juliaImag": 0.38,
+    "juliaRe": -0.46,
+    "power": 5.0
+  },
+  "historical_link": "https://fractal.trebuchetdynamics.com/view?t=celtic_power5_julia&z=1.362941&x=-0.376471&y=-0.107451&p.colorScheme=0",
+  "near_black": "max(red, green, blue) <= 8 of 255",
+  "captures": [
+    {
+      "size": "480x480",
+      "revision": "baseline",
+      "view": "fresh",
+      "near_black_pixels": 230400,
+      "total_pixels": 230400
+    },
+    {
+      "size": "480x480",
+      "revision": "candidate",
+      "view": "link",
+      "near_black_pixels": 230400,
+      "total_pixels": 230400,
+      "file": "link-480x480.png",
+      "sha256": "fbc00f32525d24ce56053f998e3b321b49eb7e01274205f75337c73296096a86"
+    },
+    {
+      "size": "480x480",
+      "revision": "candidate",
+      "view": "fresh",
+      "near_black_pixels": 157402,
+      "total_pixels": 230400,
+      "file": "fresh-480x480.png",
+      "sha256": "5728be5bec06291fd7a79748cb7c7bd77ca09b79a3e94ae5172b7c0c950f0f9d"
+    },
+    {
+      "size": "600x600",
+      "revision": "baseline",
+      "view": "fresh",
+      "near_black_pixels": 360000,
+      "total_pixels": 360000
+    },
+    {
+      "size": "600x600",
+      "revision": "candidate",
+      "view": "link",
+      "near_black_pixels": 360000,
+      "total_pixels": 360000,
+      "file": "link-600x600.png",
+      "sha256": "fee6c0f15ea32795b6ed90562f756727776c63d1062b6f3de00a25f358cc5143"
+    },
+    {
+      "size": "600x600",
+      "revision": "candidate",
+      "view": "fresh",
+      "near_black_pixels": 245928,
+      "total_pixels": 360000,
+      "file": "fresh-600x600.png",
+      "sha256": "17b9a686807f3ac1e476e282dad30c0d744b9140537822d87ece0adffe918fbc"
+    },
+    {
+      "size": "800x480",
+      "revision": "baseline",
+      "view": "fresh",
+      "near_black_pixels": 379586,
+      "total_pixels": 384000
+    },
+    {
+      "size": "800x480",
+      "revision": "candidate",
+      "view": "link",
+      "near_black_pixels": 379586,
+      "total_pixels": 384000,
+      "file": "link-800x480.png",
+      "sha256": "fc685c5bf0b44bd6122d547cb5f04df4fd6282b624c9ee2551e990400011c8ec"
+    },
+    {
+      "size": "800x480",
+      "revision": "candidate",
+      "view": "fresh",
+      "near_black_pixels": 157402,
+      "total_pixels": 384000,
+      "file": "fresh-800x480.png",
+      "sha256": "fa6f10abb0d812da7dc9f5cd835860ea7805962fbbe9b2551e1b0cd311ab8b3d"
+    }
+  ],
+  "linux_release": {
+    "renderer": "Impeller OpenGL ES, Mesa software, Xvfb",
+    "size": "480x480",
+    "minimum_interval_seconds": 0.45,
+    "captures": [
+      {
+        "revision": "before",
+        "sample": 2,
+        "file": "linux-before-early.png",
+        "sha256": "3b52af3dd4ef19aad3b627862742374352c6f1645e40e57ef99f2867e5aa40c4"
+      },
+      {
+        "revision": "before",
+        "sample": 32,
+        "file": "linux-before-settled.png",
+        "sha256": "9702dda1bcb99469e0f395df0318f6fa97c38e48bb3978692ec39c145e37e37b"
+      },
+      {
+        "revision": "after",
+        "sample": 2,
+        "file": "linux-after-early.png",
+        "sha256": "6cabfc4b35cb43893776bc5389f4037a01e24789b82a603a3fe20e67993ed7e1"
+      },
+      {
+        "revision": "after",
+        "sample": 32,
+        "file": "linux-after-settled.png",
+        "sha256": "6cabfc4b35cb43893776bc5389f4037a01e24789b82a603a3fe20e67993ed7e1"
+      }
+    ]
+  }
+}

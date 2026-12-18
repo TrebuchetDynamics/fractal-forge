@@ -64,8 +64,19 @@ final List<EscapeTimeConfig> _lyapunovCatalog = [
     name: 'Tent Map',
     shaderAsset: 'shaders/lyapunov_and_stability/tent_map_gpu.frag',
     defaultIterations: 220,
+    // Frame the slopes 0 to 2 above the toolbar. Classic keeps the view
+    // from before.
     defaultCenterX: 1.0,
-    defaultCenterY: 0.5,
+    defaultCenterY: 0.56,
+    defaultZoom: 0.75,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'tent_map',
+      name: 'Tent Map',
+      shaderAsset: 'shaders/lyapunov_and_stability/tent_map_gpu.frag',
+      defaultIterations: 220,
+      defaultCenterX: 1.0,
+      defaultCenterY: 0.5,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'hopalong',

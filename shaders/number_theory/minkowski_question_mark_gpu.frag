@@ -73,8 +73,8 @@ void main() {
   float scalePix = max(1.0, min(uResolution.x, uResolution.y));
   vec2 uv = (fragCoord - 0.5 * uResolution) / scalePix;
   int mode = int(clamp(floor(uMode + 0.5), 0.0, 2.0));
-  // x in [0,1], y in [0,1] — our own little window (offset by uCenter/zoom).
-  vec2 p = uv + vec2(0.5 + uCenter.x, 0.5 + uCenter.y);
+  // Scale screen offsets before translating into the unit square.
+  vec2 p = uv / max(uZoom, 1e-9) + vec2(0.5 + uCenter.x, 0.5 + uCenter.y);
   p = clamp(p, 0.0, 1.0);
   float x = p.x;
   float y = p.y;
