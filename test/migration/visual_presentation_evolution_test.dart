@@ -590,6 +590,12 @@ void main() {
       'MIX-FLAT-DEFAULTS-788',
       fibonacciWordFramingPaths,
     ),
+    (
+      'SIERPINSKI-PENTAGON-FRAMING-836 binds only its sources and exact default view',
+      sierpinskiPentagonFramingTask,
+      'SEC-OPENING-796',
+      sierpinskiPentagonFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
