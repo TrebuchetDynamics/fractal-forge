@@ -227,8 +227,18 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
     name: 'Fibonacci Word Fractal',
     shaderAsset: 'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
     defaultIterations: 160,
-    defaultCenterX: 0.2,
-    defaultZoom: 0.4,
+    // Frame the whole curve. Classic keeps the view from before.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.8,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'fibonacci_word',
+      name: 'Fibonacci Word Fractal',
+      shaderAsset: 'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
+      defaultIterations: 160,
+      defaultCenterX: 0.2,
+      defaultZoom: 0.4,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'rauzy_fractal',
@@ -364,6 +374,17 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
     name: 'Sierpinski Pentagon',
     shaderAsset: 'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
     defaultIterations: 140,
+    // Frame the whole figure. Classic keeps the view that the id-derived
+    // auto-defaults gave before.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.8,
+    classicPreset: buildEscapeTimeModule(const EscapeTimeConfig(
+      id: 'sierpinski_pentagon',
+      name: 'Sierpinski Pentagon',
+      shaderAsset: 'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
+      defaultIterations: 140,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'hexaflake',
