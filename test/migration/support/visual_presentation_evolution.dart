@@ -1575,6 +1575,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/trigonometric_and_transcendental/hyperbolic/cosh_julia_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('PERCOLATION-CARPET-ZOOM-804', [
+    'shaders/cellular_and_stochastic/mandelbrot_percolation_carpet_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
