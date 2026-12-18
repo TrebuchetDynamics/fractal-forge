@@ -1603,6 +1603,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/levy_c_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('TERDRAGON-812', [
+    'shaders/ifs_and_geometric/terdragon_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
