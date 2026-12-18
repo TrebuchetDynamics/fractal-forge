@@ -172,6 +172,25 @@ integration_test/            # Integration tests
 
 ## Coding Standards
 
+### New mathematical algorithms
+
+**Implement every new mathematical domain algorithm in Rust from the start,**
+even inside an existing module or file. This applies [ADR 0005](docs/adr/0005-rust-owns-all-mathematical-domain-logic.md)
+to new work now, as approved in [#887](https://github.com/TrebuchetDynamics/fractal-forge/issues/887).
+
+- **New solver:** Put a new attractor integrator and other reusable math in the
+  platform-independent `fractal-core`. Keep GPU, UI and bridge dependencies out of the core.
+- **Existing code:** Fix a shipped Dart integrator or shader in place. Migrate
+  existing paths incrementally and require parity tests to pass before switching owners.
+- **Presentation:** A palette or preset that reuses existing math needs no new
+  algorithm. Flutter still owns UI layout, labels, formatting, input capture and platform integration.
+- **Rendering:** Build new GPU pipelines and other rendering infrastructure in
+  Rust with `wgpu` outside `fractal-core`. GPU kernels can use shader code.
+
+Keep one runtime owner per computation. Call new Rust computations from Flutter
+through the existing bridge rather than duplicating them in Dart. When the Rust
+core or bridge changes, [refresh and commit the Web bridge](#building-the-web-bridge).
+
 ### Dart Style
 
 - Follow [Effective Dart](https://dart.dev/guides/language/effective-dart) guidelines
@@ -406,6 +425,9 @@ from a paper, a palette, an image), follow
 [Third-party content and attribution](docs/engineering/third-party-content.md)
 first, and add its row to [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) in the same
 pull request.
+
+Before adding a shader, check the [rule for new mathematical algorithms](#new-mathematical-algorithms).
+The steps below cover shader integration, not where to implement new domain math.
 
 A typical shader-backed addition should stay focused:
 
