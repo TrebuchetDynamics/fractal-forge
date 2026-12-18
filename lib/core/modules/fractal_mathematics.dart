@@ -435,6 +435,10 @@ class FractalMathematics {
     final trajectory = OrbitTrajectorySettings.defaultsForOrNull(_module.id);
     if (trajectory != null) {
       final equations = switch (trajectory.system) {
+        AttractorSystem.chen =>
+          'dx/dt = 35(y-x), dy/dt = -7x-xz+28y, dz/dt = xy-3z',
+        AttractorSystem.dadras =>
+          'dx/dt = y-3x+2.7yz, dy/dt = 1.7y-xz+z, dz/dt = 2xy-9z',
         AttractorSystem.thomas =>
           'dx/dt = sin(y)-0.208186x; dy/dt = sin(z)-0.208186y; dz/dt = sin(x)-0.208186z',
         AttractorSystem.fourWing =>

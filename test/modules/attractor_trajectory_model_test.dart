@@ -38,17 +38,20 @@ void main() {
   test('RK4 converges against a half-step over the same short horizon', () {
     const seed = OrbitPoint(0.1, 0.2, 0.3);
     for (final system in AttractorSystem.values) {
+      // Keep the one-unit horizon and the same error limit for every
+      // system. The faster Chen field uses its 0.002 production step.
+      final count = system == AttractorSystem.chen ? 500 : 100;
       final standard = AttractorTrajectoryModel.integrate(
         system: system,
         initial: seed,
-        dt: 0.01,
-        steps: 100,
+        dt: 1 / count,
+        steps: count,
       );
       final halfStep = AttractorTrajectoryModel.integrate(
         system: system,
         initial: seed,
-        dt: 0.005,
-        steps: 200,
+        dt: 0.5 / count,
+        steps: 2 * count,
       );
       expect((standard - halfStep).length, lessThan(1e-4), reason: '$system');
     }

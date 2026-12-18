@@ -1,3 +1,4 @@
+// Third-party: pythagoras-tree, iq-cosine-palette, see THIRD_PARTY_NOTICES.md
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
@@ -22,8 +23,6 @@ vec3 linearToSRGB(vec3 lin) {
   return mix(hi, lo, vec3(cutoff));
 }
 
-const int MAX_ITERS = 500;
-
 vec3 iqPalette(float t, vec3 a, vec3 b, vec3 c, vec3 d) {
   return a + b * cos(6.28318 * (c * t + d));
 }
@@ -46,66 +45,54 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
-float sdBox(vec2 p, vec2 b) {
-  vec2 d = abs(p) - b;
-  return length(max(d, 0.0)) + min(max(d.x, d.y), 0.0);
+// Work in trunk units, with the trunk base centered at (0, 0).
+// The two hypotenuse legs are the child bases. Their vectors are
+// (1/2, ±1/2), so inverting the rotation and scaling needs only sums.
+vec2 rightChild(vec2 p) {
+  return vec2(p.x - p.y + 1.0, p.x + p.y - 1.5);
 }
 
-mat2 rot(float a) {
-  float c = cos(a), s = sin(a);
-  return mat2(c, -s, s, c);
+void squareAt(vec2 p, float pixels, float level, inout vec2 hit) {
+  float d = (max(abs(p.x), abs(p.y - 0.5)) - 0.5) * pixels;
+  if (d < hit.x) hit = vec2(d, level);
+}
+
+// The last four generations fit within their respective half planes.
+// Higher in the tree the crowns overlap, so visit both sides explicitly.
+void crown(vec2 p, float pixels, int levels, inout vec2 hit) {
+  for (int i = 0; i <= 4; i++) {
+    if (i + 2 > levels) break;
+    squareAt(p, pixels, float(i + 2), hit);
+    p = rightChild(vec2(abs(p.x), p.y));
+    pixels *= 0.70710678;
+  }
+}
+
+void branch(vec2 p, float pixels, int levels, inout vec2 hit) {
+  squareAt(p, pixels * 0.70710678, 1.0, hit);
+  crown(rightChild(p), pixels * 0.5, levels, hit);
+  crown(rightChild(vec2(-p.x, p.y)), pixels * 0.5, levels, hit);
 }
 
 void main() {
-  vec2 fragCoord = FlutterFragCoord().xy;
-  float scale = min(uResolution.x, uResolution.y);
-  vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
+  float scale = max(1.0, min(uResolution.x, uResolution.y));
+  float zoom = max(0.000001, uZoom);
+  vec2 uv = (FlutterFragCoord().xy - 0.5 * uResolution) / scale;
+  vec2 p = (uv / zoom + uCenter) / 0.4;
+  // At order six the 127 squares span y = 0 to 3.625 trunk lengths.
+  p.y = 1.8125 - p.y;
+  float pixels = scale * zoom * 0.4;
+  int levels = int(clamp(uIterations / 30.0, 2.0, 6.0));
+  vec2 hit = vec2(1e9, 0.0);
+  squareAt(p, pixels, 0.0, hit);
+  branch(rightChild(p), pixels, levels, hit);
+  branch(rightChild(vec2(-p.x, p.y)), pixels, levels, hit);
 
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p *= 2.2;
-  p.y += 0.7;
-
-  int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-
-  vec2 q = p;
-  float trap = 1e9;
-  float depth = 0.0;
-
-  for (int i = 0; i < MAX_ITERS; i++) {
-    if (i >= target) break;
-
-    float dSquare = abs(sdBox(q - vec2(0.0, 0.5), vec2(0.5)));
-    trap = min(trap, dSquare / pow(1.41421356, float(i) * 0.9));
-
-    if (q.y < 0.0) {
-      q = vec2(q.x, -q.y);
-    }
-
-    if (q.x < 0.0) {
-      q -= vec2(-0.5, 1.0);
-      q = rot(0.78539816339) * q;
-      q *= 1.41421356;
-      depth += 1.0;
-    } else {
-      q -= vec2(0.5, 1.0);
-      q = rot(-0.78539816339) * q;
-      q *= 1.41421356;
-      depth += 1.0;
-    }
-
-    if (length(q) > max(2.0, uBailout) * 10.0) break;
-  }
-
-  float edge = exp(-28.0 * trap);
-  if (edge < 0.02) {
-    fragColor = (uTransparentBg > 0.5) ? vec4(0.0) : vec4(0.0, 0.0, 0.0, 1.0);
-    return;
-  }
-
-  float t = fract(depth / float(target) + 0.3 * edge + uTime * 0.0001);
+  float coverage = 1.0 - smoothstep(-0.6, 0.6, hit.x);
+  float t = hit.y / 10.0 + uTime * 0.0001;
   vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= mix(vec3(0.45, 0.30, 0.18), vec3(0.35, 0.85, 0.45), clamp(depth / float(target), 0.0, 1.0));
-  color *= 0.8 + 0.6 * edge;
-
-  fragColor = vec4(linearToSRGB(color), 1.0);
+  float border = smoothstep(-1.6, -0.5, hit.x);
+  color = mix(color * 0.78, vec3(1.0), 0.45 * border);
+  fragColor = vec4(linearToSRGB(color) * coverage,
+                   uTransparentBg > 0.5 ? coverage : 1.0);
 }

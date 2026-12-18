@@ -120,6 +120,8 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
     defaultParams[p.id] = p.defaultValue;
   }
 
+  final trajectory = OrbitTrajectorySettings.defaultsForOrNull(config.id);
+  final hasClassicMap = trajectory?.hasClassicMap ?? false;
   final defaultPreset = catalogPreset(
     id: '${config.id}-default',
     moduleId: config.id,
@@ -127,9 +129,9 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
     params: defaultParams,
     view: FractalViewState(
       pan: Vector2(defaults.centerX, defaults.centerY),
-      zoom: defaults.zoom,
+      zoom: hasClassicMap ? 1.0 : defaults.zoom,
       rotation: Vector3.zero(),
-      trajectory: OrbitTrajectorySettings.defaultsForOrNull(config.id),
+      trajectory: trajectory,
     ),
   );
 
@@ -145,7 +147,16 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
       moduleId: config.id,
       defaultPreset: defaultPreset,
       extraPresets: config.extraPresets,
-      classicPreset: config.classicPreset,
+      classicPreset: hasClassicMap
+          ? defaultPreset.copyWith(
+              id: '${config.id}-classic',
+              name: 'Classic',
+              view: defaultPreset.view.copyWith(
+                zoom: defaults.zoom,
+                clearTrajectory: true,
+              ),
+            )
+          : config.classicPreset,
     ),
     setUniforms: (shader, state, size, time) {
       set2DFrameUniforms(

@@ -47,6 +47,8 @@ const _view = native.StateView(
 // FRB spells Lorenz2d as lorenz2D; Dart's model uses lorenz2d.
 // Explicit exhaustive mappings make codegen naming changes compile-time failures.
 native.StateAttractorSystem _system(AttractorSystem system) => switch (system) {
+      AttractorSystem.chen || AttractorSystem.dadras =>
+        throw UnsupportedError('Chen and Dadras trajectories are Dart-only'),
       AttractorSystem.lorenz3d || AttractorSystem.rossler3d =>
         throw UnsupportedError('Rotatable trajectories are Dart-only'),
       AttractorSystem.thomas => native.StateAttractorSystem.thomas,

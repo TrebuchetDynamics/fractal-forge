@@ -138,7 +138,7 @@ class DeepLinkData {
           deepZoom: deepZoom,
         ).copyWith(
           rotation: Vector3(rotX ?? 0.0, rotY ?? 0.0, rotZ ?? 0.0),
-          trajectory: trajectory ?? OrbitTrajectorySettings.defaultsForOrNull(type),
+          trajectory: trajectory ?? OrbitTrajectorySettings.implicitLinkSettings(type),
         ) {
     loop = DeepLinkCodec._decodeLoop(loopPayload, this);
   }
@@ -731,6 +731,13 @@ class DeepLinkCodec {
       return null;
     }
 
+    // A camera-less link opens the map. Explicit cameras and loop bases
+    // retain their absolute coordinates, including the old unit view.
+    final openInverseFifth = type == 'f0105_inverse_multibrot_d_5' &&
+        query[_loopPayloadName] == null &&
+        query['dx'] == null &&
+        query['dy'] == null &&
+        _loopCameraFields.values.every((field) => query[field.name] == null);
     final deepZoom = double.tryParse(query['dz'] ?? '');
     return DeepLinkData(
       type: type,
@@ -744,7 +751,9 @@ class DeepLinkCodec {
           : null,
       loopPayload: query[_loopPayloadName],
       trajectory: _decodeTrajectory(query[_trajectoryPayloadName], type),
-      zoom: _zoomParam.parse(query),
+      zoom: openInverseFifth
+          ? _modulesById[type]?.defaultPreset.view.openingZoom
+          : _zoomParam.parse(query),
       x: _xParam.parse(query),
       y: _yParam.parse(query),
       rotX: _rotXParam.parse(query),
@@ -801,13 +810,19 @@ class DeepLinkCodec {
 
     _addViewStateQueryParams(
       queryParams,
-      view,
+      view.resolveOpening(),
       includeDefaults: includeDefaults,
     );
+    // Do not turn an explicitly saved unit camera into an opening link.
+    if (moduleId == 'f0105_inverse_multibrot_d_5' &&
+        queryParams.length == 1 &&
+        view.zoom == 1) {
+      queryParams['zoom'] = '1';
+    }
     final trajectory = view.trajectory;
     if (trajectory != null &&
         trajectory.isCompatibleWith(moduleId) &&
-        trajectory != OrbitTrajectorySettings.defaultsForOrNull(moduleId)) {
+        trajectory != OrbitTrajectorySettings.implicitLinkSettings(moduleId)) {
       queryParams[_trajectoryPayloadName] = _encodeTrajectory(trajectory);
     }
 

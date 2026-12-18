@@ -3,7 +3,7 @@ import 'dart:math' as math;
 import 'package:flutter/foundation.dart';
 
 /// The bounded continuous systems with an approved trajectory presentation.
-enum AttractorSystem { thomas, fourWing, lorenz2d, lorenz3d, rossler3d }
+enum AttractorSystem { thomas, fourWing, lorenz2d, lorenz3d, rossler3d, chen, dadras }
 
 /// Projection from the three-dimensional trajectory to the visible plane.
 enum OrbitProjection { xz, thomasOblique, camera }
@@ -84,6 +84,20 @@ class OrbitTrajectorySettings {
 
   static OrbitTrajectorySettings? defaultsForOrNull(String moduleId) {
     return switch (moduleId) {
+      // Both pairs use the same x-z projection and (1,1,1) seed. Discard
+      // 5,000 steps and retain 20,000. Chen needs the finer step to resolve
+      // its faster field. The old shader maps remain explicit Classic views.
+      'chen' || 'f0053_chen_attractor' => OrbitTrajectorySettings(
+          system: AttractorSystem.chen,
+          seed: const OrbitPoint(1, 1, 1),
+          stepSize: 0.002,
+          projection: OrbitProjection.xz,
+        ),
+      'dadras' || 'f0061_dadras_attractor' => OrbitTrajectorySettings(
+          system: AttractorSystem.dadras,
+          seed: const OrbitPoint(1, 1, 1),
+          projection: OrbitProjection.xz,
+        ),
       'thomas_attractor' => OrbitTrajectorySettings(
           system: AttractorSystem.thomas,
           projection: OrbitProjection.thomasOblique,
@@ -108,6 +122,15 @@ class OrbitTrajectorySettings {
         ),
       _ => null,
     };
+  }
+
+  bool get hasClassicMap =>
+      system == AttractorSystem.chen || system == AttractorSystem.dadras;
+
+  /// A link without an orbit predates these modules' projected views.
+  static OrbitTrajectorySettings? implicitLinkSettings(String moduleId) {
+    final settings = defaultsForOrNull(moduleId);
+    return settings != null && settings.hasClassicMap ? null : settings;
   }
 
   void _validate() {

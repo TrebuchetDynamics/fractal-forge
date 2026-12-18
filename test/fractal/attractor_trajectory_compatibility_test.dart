@@ -162,7 +162,7 @@ void main() {
     expect(normalized.trajectory, isNull);
   });
 
-  test('only the five exact module defaults opt into trajectory rendering',
+  test('only the nine exact module defaults opt into trajectory rendering',
       () {
     final registry = ModuleRegistry();
     final trajectoryIds = {
@@ -172,9 +172,11 @@ void main() {
 
     expect(
       trajectoryIds,
-      containsAll({'thomas_attractor', 'four_wing', 'lorenz_2d', 'lorenz_3d', 'rossler_3d'}),
+      unorderedEquals({
+        'thomas_attractor', 'four_wing', 'lorenz_2d', 'lorenz_3d', 'rossler_3d',
+        'chen', 'dadras', 'f0053_chen_attractor', 'f0061_dadras_attractor',
+      }),
     );
-    expect(trajectoryIds, hasLength(5));
     for (final id in trajectoryIds) {
       expect(registry.byId(id).defaultPreset.view.zoom, 1.0, reason: id);
     }

@@ -313,6 +313,17 @@ void main() {
       ifsSetFramingTask,
       defaultViewFraming779Task,
       lifeLikeB000ExploreTask,
+      foldedSpaceTask,
+      fibonacciWordFramingTask,
+      sierpinskiPentagonFramingTask,
+      tentMapFramingTask,
+      deltoidFramingTask,
+      phoenixJuliaFramingTask,
+      magnetTypeOneFramingTask,
+      burningSixJuliaTask,
+      multirotPlanesFramingTask,
+      chebyshevJuliaBandsTask,
+      chenDadrasTrajectoriesTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

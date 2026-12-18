@@ -584,12 +584,80 @@ void main() {
       'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
+    (
+      'FIBONACCI-WORD-FRAMING-835 binds only its sources and exact default view',
+      fibonacciWordFramingTask,
+      'MIX-FLAT-DEFAULTS-788',
+      fibonacciWordFramingPaths,
+    ),
+    (
+      'SIERPINSKI-PENTAGON-FRAMING-836 binds only its sources and exact default view',
+      sierpinskiPentagonFramingTask,
+      'SEC-OPENING-796',
+      sierpinskiPentagonFramingPaths,
+    ),
+    (
+      'TENT-MAP-FRAMING-837 binds only its sources and exact default view',
+      tentMapFramingTask,
+      'SIERPINSKI-PENTAGON-FIGURE-836',
+      tentMapFramingPaths,
+    ),
+    (
+      'Deltoid framing binds only its sources and exact default view',
+      deltoidFramingTask,
+      'TENT-MAP-ORBIT-DIAGRAM-837',
+      deltoidFramingPaths,
+    ),
+    (
+      'PHOENIX-JULIA-FRAMING-808 binds only its sources and exact default view',
+      phoenixJuliaFramingTask,
+      'MULTIJULIA-FRAMING-809',
+      phoenixJuliaFramingPaths,
+    ),
+    (
+      'MAGNET-TYPE-1-FRAMING-814 binds only the intended preset changes',
+      magnetTypeOneFramingTask,
+      'BUFFALO-SIX-FRAMING-813',
+      magnetTypeOneFramingPaths,
+    ),
+    (
+      'BURNING-SHIP-SIX-JULIA-815 binds only the opening view and palette',
+      burningSixJuliaTask,
+      'MAGNET-TYPE-1-FRAMING-814',
+      burningSixJuliaPaths,
+    ),
+    (
+      'MULTIROT-PLANES-FRAMING-816 binds only the intended preset changes',
+      multirotPlanesFramingTask,
+      'BURNING-SHIP-SIX-JULIA-815',
+      multirotPlanesFramingPaths,
+    ),
+    (
+      'CHEBYSHEV-JULIA-BANDS-839 binds only the new view, Ocean defaults and Classic label',
+      chebyshevJuliaBandsTask,
+      'MULTIROT-PLANES-FRAMING-816',
+      chebyshevJuliaBandsPaths,
+    ),
+    (
+      'CHEN-DADRAS-TRAJECTORIES-840 binds only the four approved defaults and equations',
+      chenDadrasTrajectoriesTask,
+      'CHEBYSHEV-JULIA-BANDS-839',
+      chenDadrasTrajectoriesPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
       final stage = stages.singleWhere((s) => s['task'] == task);
       expect(stages[stages.indexOf(stage) - 1]['task'], prior);
-      expect(stage['compiled_artifacts'], isEmpty);
+      if (task == chebyshevJuliaBandsTask) {
+        final artifact = (stage['compiled_artifacts'] as List).single as Map;
+        expect(artifact['asset'], chebyshevShader);
+        final missing = copy(stage)..['compiled_artifacts'] = [];
+        seal(missing);
+        expect(() => validateVisualStage(missing), throwsStateError);
+      } else {
+        expect(stage['compiled_artifacts'], isEmpty);
+      }
       final changed = <String>{};
       for (final record in (stage['binding_maps'] as Map).values) {
         final before = record['before'] as Map;
