@@ -46,46 +46,60 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
+// Steps that the orbit runs before it is drawn, and the longest drawn orbit.
+const int WARMUP = 64;
+const int MAX_ORBIT = 1000;
+
+// One step of the tent map with slope mu.
+float tentStep(float x, float mu) {
+  return mu * min(x, 1.0 - x);
+}
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
   vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
+  float zoom = max(0.000001, uZoom);
+  vec2 p = uv / zoom + uCenter;
 
-  // (mu, x0) plane for tent map x' = mu * min(x, 1-x).
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  float mu = clamp(p.x, 0.0, 2.0);
-  float x = clamp(p.y, 1e-9, 1.0 - 1e-9);
+  // Orbit diagram: the slope mu runs from 0 to 2 along x, and the orbit
+  // value runs from 0 at the bottom to 1 at the top.
+  float mu = p.x;
+  float y = 1.0 - p.y;
+  float px = 1.0 / (max(1.0, scale) * zoom);
+  float sigma = 2.0 * px;
 
+  vec3 backdrop = vec3(0.012, 0.014, 0.022);
+  bool inRange = mu >= 0.0 && mu <= 2.0 && y >= -3.0 * sigma && y <= 1.0 + 3.0 * sigma;
+  float hits = 0.0;
   int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-
-  const int warmup = 64;
-  for (int i = 0; i < warmup; i++) {
-    x = mu * min(x, 1.0 - x);
-    x = clamp(x, 1e-9, 1.0 - 1e-9);
+  int orbit = 2 * target;
+  if (inRange) {
+    // The orbit of the critical point 0.5 visits the whole attractor.
+    float x = 0.5;
+    for (int i = 0; i < WARMUP; i++) {
+      x = tentStep(x, mu);
+    }
+    for (int i = 0; i < MAX_ORBIT; i++) {
+      if (i >= orbit) break;
+      x = tentStep(x, mu);
+      float d = (x - y) / sigma;
+      hits += exp(-0.5 * d * d);
+    }
   }
 
-  float sum = 0.0;
-  float varAcc = 0.0;
-  float prev = x;
-
-  for (int i = 0; i < MAX_ITERS; i++) {
-    if (i >= target) break;
-    x = mu * min(x, 1.0 - x);
-    x = clamp(x, 1e-9, 1.0 - 1e-9);
-    sum += x;
-    varAcc += abs(x - prev);
-    prev = x;
+  // Orbit density for each unit of height: 1 when the orbit fills 0..1.
+  float density = hits / (float(orbit) * sigma * 2.5066283);
+  float light = 1.0 - exp(-1.4 * density);
+  if (!inRange || light < 0.02) {
+    fragColor = uTransparentBg > 0.5
+        ? vec4(0.0)
+        : vec4(linearToSRGB(backdrop), 1.0);
+    return;
   }
-
-  float mean = sum / float(target);
-  float variation = clamp(varAcc / float(target), 0.0, 1.0);
-
-  // Tent map Lyapunov is log(mu) almost everywhere when mu>0.
-  float lyap = log(max(mu, 1e-9));
-  float chaos = smoothstep(0.0, 0.4, lyap) * variation;
-  float t = fract(0.60 * mean + 0.40 * chaos + 0.00006 * uTime);
-
+  float t = fract(0.32 * mu + 0.18 * y + 0.10 + 0.00006 * uTime);
   vec3 color = getPaletteColor(t, int(uColorScheme));
-  float alpha = (uTransparentBg > 0.5 && mu < 0.15) ? 0.0 : 1.0;
-  fragColor = vec4(linearToSRGB(color), alpha);
+  fragColor = uTransparentBg > 0.5
+      ? vec4(linearToSRGB(color) * light, light)
+      : vec4(linearToSRGB(mix(backdrop, color, light)), 1.0);
 }

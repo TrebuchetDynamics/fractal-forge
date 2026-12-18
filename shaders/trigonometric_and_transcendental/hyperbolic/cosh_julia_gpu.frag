@@ -49,7 +49,8 @@ void main() {
   vec2 uv = (fragCoord - 0.5*uResolution) / max(1.0, scale);
 
   int schemeInt = int(uColorScheme);
-  vec2 z   = uv / max(0.000001, uZoom) + uCenter;
+  vec2 initial = uv / max(0.000001, uZoom) + uCenter;
+  vec2 z   = initial;
   vec2 c   = vec2(0.55, 0.40);
   vec2 der = vec2(1.0, 0.0);
 
@@ -74,9 +75,9 @@ void main() {
   }
 
   if (it >= target) {
-    float phase = atan(uv.y + uCenter.y, uv.x + uCenter.x) / 6.28318530718 + 0.5;
-    float lenses = smoothstep(0.26, 0.52, abs(sin(14.0 * cosh(clamp(uv.x + uCenter.x, -1.4, 1.4)) - 10.0 * (uv.y + uCenter.y))));
-    float bands = smoothstep(0.30, 0.56, abs(sin(16.0 * (uv.x + uCenter.x) + 8.0 * phase)));
+    float phase = atan(initial.y, initial.x) / 6.28318530718 + 0.5;
+    float lenses = smoothstep(0.26, 0.52, abs(sin(14.0 * cosh(clamp(initial.x, -1.4, 1.4)) - 10.0 * initial.y)));
+    float bands = smoothstep(0.30, 0.56, abs(sin(16.0 * initial.x + 8.0 * phase)));
     float tBound = fract(phase + 0.22 * lenses + 0.12 * bands + uTime * 0.0001);
     vec3 col = palette(tBound, schemeInt) * (0.48 + 0.52 * max(lenses, bands));
     fragColor = vec4(linearToSRGB(col), uTransparentBg > 0.5 ? 0.9 : 1.0);
