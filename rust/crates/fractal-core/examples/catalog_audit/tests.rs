@@ -89,6 +89,8 @@ fn no_default_asset_means_absent_gpu_not_a_fabricated_ceiling() {
 
 // Project the checked envelopes rather than maintaining a parallel catalog.
 // These structural tests exercise the model *after* the CLI custody check.
+const EFFECT: &str = "shaders/runtime/ink_sparkle.frag";
+
 fn projection() -> Value {
     use std::{fs, path::Path, sync::OnceLock};
     static SAMPLE: OnceLock<Value> = OnceLock::new();
@@ -101,7 +103,7 @@ fn projection() -> Value {
             let mut doc:Value=serde_json::from_slice(&fs::read(root.join(format!("{kind}.json"))).unwrap()).unwrap();
             let records=doc["payload"]["records"].as_array_mut().unwrap();
             if kind=="shader-contracts"{
-                records.retain(|r|r["asset"]==alternate || r["module_ids"].as_array().unwrap().contains(&json!("julia")));
+                records.retain(|r|r["asset"]==alternate || r["asset"]==EFFECT || r["module_ids"].as_array().unwrap().contains(&json!("julia")));
                 for r in records {r["module_ids"].as_array_mut().unwrap().retain(|v|ids.contains(&v.as_str().unwrap()));}
             }else{
                 let key=if kind=="modules"{"id"}else{"module_id"};
@@ -125,7 +127,7 @@ fn projection() -> Value {
         }
         let provenance=&docs["modules"]["provenance"];
         let coverage=json!({"schema":1,"files_sha256":{},"sources":provenance["sources"],
-            "source_set_sha256":provenance["source_set_sha256"],"rows":rows,"auxiliary_assets":[alternate],
+            "source_set_sha256":provenance["source_set_sha256"],"rows":rows,"auxiliary_assets":[alternate, EFFECT],
             "precision_routes":routes,"renamed_ids":{},"m0":{"count":2,"added":[],"removed":[]}});
         docs["coverage"]=coverage;
         docs["coverage_sha256"]=json!("projection");
@@ -196,6 +198,26 @@ fn named_failures_for_broken_joins_nulls_and_associations() {
         ),
         ("/coverage/rows/1/catalog/0/order", json!(7), "julia"),
         (
+            "/coverage/rows/1/algorithm",
+            json!({"kind":"dart","source":"lib/core/modules/module_registry.dart"}),
+            "julia",
+        ),
+        (
+            "/capabilities/payload/records/1/precision_samples/0/zoom",
+            json!(100000.0),
+            "julia",
+        ),
+        (
+            "/shader-contracts/payload/records/0/dart_setter_abi/reason",
+            Value::Null,
+            "shader-contracts",
+        ),
+        (
+            "/shader-contracts/payload/family_float_slots",
+            Value::Null,
+            "family_float_slots",
+        ),
+        (
             "/capabilities/payload/records/1/precision_default_power",
             Value::Null,
             "julia",
@@ -216,6 +238,22 @@ fn named_failures_for_broken_joins_nulls_and_associations() {
 }
 
 #[test]
+fn unused_contract_is_not_necessarily_a_precision_alternate() {
+    let mut doc = projection();
+    // This is a real auxiliary shader, but not the perturbation module's asset.
+    let sample = &mut doc["capabilities"]["payload"]["records"][1]["precision_samples"][2];
+    assert_eq!(sample["path"], "gpuPerturbation");
+    sample["shader_asset"] = json!(EFFECT);
+    let error = Inventory::parse(&serde_json::to_vec(&doc).unwrap())
+        .err()
+        .unwrap();
+    assert!(
+        error.contains("invalid precision asset") && error.contains(EFFECT),
+        "{error}"
+    );
+}
+
+#[test]
 fn exact_text_and_number_tokens_are_not_normalized() {
     let text: ParameterValue = serde_json::from_str(r#""9007199254740993123456789""#).unwrap();
     assert_eq!(
@@ -231,13 +269,12 @@ fn exact_text_and_number_tokens_are_not_normalized() {
 
 #[test]
 fn preflight_rejects_missing_stale_and_rehashed_replacements() {
-    use std::{fs, path::Path, process::Command};
+    use std::{fs, path::Path};
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
     let dir = std::env::temp_dir().join(format!("catalog-audit-{}", std::process::id()));
     fs::create_dir(&dir).unwrap();
     let reject = |message: &str| {
-        let result = Command::new("/usr/bin/python3")
-            .arg("-I")
+        let result = super::python()
             .arg(root.join("scripts/migration/check_catalog_inputs.py"))
             .arg(&dir)
             .output()
@@ -273,8 +310,18 @@ fn preflight_rejects_missing_stale_and_rehashed_replacements() {
             json!({"schema":1,"kind":"modules","payload":{"records":changed}}).to_string(),
         )
         .unwrap();
-        let output=Command::new("/usr/bin/python3").current_dir(&dir).args(["-I","-c",
-            "import pathlib,hashlib,json; print(json.dumps({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in pathlib.Path().glob('*.json') if p.name!='coverage.json'}))"]).output().unwrap();
+        let output = super::python()
+            .current_dir(&dir)
+            .args([
+                "-c",
+                r#"
+import hashlib, json, pathlib
+print(json.dumps({p.name: hashlib.sha256(p.read_bytes()).hexdigest()
+                  for p in pathlib.Path().glob('*.json') if p.name != 'coverage.json'}))
+"#,
+            ])
+            .output()
+            .unwrap();
         assert!(output.status.success());
         let hashes: Value = serde_json::from_slice(&output.stdout).unwrap();
         fs::write(

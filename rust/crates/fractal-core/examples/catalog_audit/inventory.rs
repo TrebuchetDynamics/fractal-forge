@@ -216,9 +216,25 @@ pub struct Capabilities {
 impl Capabilities {
     pub fn validate_gpu(&self, asset: &str) -> Result<()> {
         let gpu = !asset.is_empty();
+        // baseline_inventory.dart exports this ordered probe grid, not just
+        // seven interchangeable observations. Compare without float conversion.
+        let zooms = [
+            "1.0",
+            "100000.0",
+            "5000000.0",
+            "10000000.0",
+            "1000000000.0",
+            "1000000000000.0",
+            "1e+30",
+        ];
+        let expected = if gpu { &zooms[..] } else { &[] };
         if self.gpu_ceiling_zoom.is_some() != gpu
             || self.precision_default_power.is_some() != gpu
-            || self.precision_samples.len() != if gpu { 7 } else { 0 }
+            || self
+                .precision_samples
+                .iter()
+                .map(|s| s.zoom.as_str())
+                .ne(expected.iter().copied())
         {
             return Err("inconsistent GPU ceiling, power or precision samples".into());
         }
@@ -310,6 +326,23 @@ impl Inventory {
         let mut parameters: ById<Parameters> = join(parameters, &modules)?;
         let mut presets = join(presets, &modules)?;
         let mut capabilities = join(capabilities, &modules)?;
+        let layouts = contracts
+            .payload
+            .metadata
+            .get("family_float_slots")
+            .and_then(Value::as_object)
+            .filter(|m| !m.is_empty())
+            .ok_or("shader-contracts: missing family_float_slots")?;
+        for (family, slots) in layouts {
+            if !slots
+                .as_object()
+                .is_some_and(|m| !m.is_empty() && m.values().all(Value::is_u64))
+            {
+                return Err(format!(
+                    "shader-contracts: invalid family_float_slots for {family}"
+                ));
+            }
+        }
         let contracts: BTreeMap<String, Contract> =
             index("shader-contracts", "asset", contracts.payload.records)?;
         let mut rows: ById<Value> = index("coverage", "id", std::mem::take(&mut coverage.rows))?;
@@ -424,21 +457,40 @@ impl Inventory {
                 return Err(format!("invalid renamed ID: {}", id.as_str()));
             }
         }
+        // Join both ways: dropping the alias and changing hidden_reason must
+        // not turn an existing degree preset into a separate identity.
+        let mut degrees = BTreeMap::new();
+        for (target, entry) in &entries {
+            for (key, preset) in &entry.presets {
+                if key.role == Role::BuiltIn
+                    && let Some(id) = key.id.strip_suffix("-degree")
+                    && degrees
+                        .insert(id, (target, preset.params.get("power")))
+                        .is_some()
+                {
+                    return Err(format!("{id}: duplicate saved alias target"));
+                }
+            }
+        }
         for (id, entry) in &entries {
+            let degree = degrees.remove(id.as_str());
             if let Some(alias) = &entry.evidence.alias {
-                let degree = format!("{}-degree", id.as_str());
-                let matches_degree = entries.get(&alias.target).is_some_and(|target| {
-                    target.presets.iter().any(|(key,preset)| {
-                        key.role == Role::BuiltIn && key.id == degree
-                            && matches!(preset.params.get("power"), Some(ParameterValue::Number(n)) if *n == alias.power)
-                    })
-                });
-                if !matches_degree
-                    || !matches!(alias.view_transform.as_str(), "identity" | "flip_pan_y")
+                // burningShipDegreeView reflects only the legacy power4–7 shaders.
+                let flip = matches!(
+                    id.as_str().strip_prefix("burning_ship_power"),
+                    Some("4" | "5" | "6" | "7")
+                );
+                if !matches!(degree, Some((target, Some(ParameterValue::Number(n)))) if target == &alias.target && n == &alias.power)
+                    || alias.view_transform != if flip { "flip_pan_y" } else { "identity" }
                 {
                     return Err(format!("{}: invalid saved alias", id.as_str()));
                 }
+            } else if degree.is_some() {
+                return Err(format!("{}: missing saved alias", id.as_str()));
             }
+        }
+        if let Some(id) = degrees.keys().next() {
+            return Err(format!("{id}: orphan degree preset"));
         }
         Ok(Self {
             coverage_sha256,
@@ -474,17 +526,32 @@ impl Entry {
         let default = self.presets.values().next().ok_or("missing default")?;
         let id = default.module_id.as_str();
         let route = &e.renderer;
+        // Match the producer's dispatch, not just any existing source with a
+        // plausible extension. The coupled lattice uses a shorter file stem.
+        let stem = if id == "coupled_logistic_map_lattice" {
+            "coupled_logistic_lattice"
+        } else {
+            id
+        };
+        let exact = format!("lib/features/renderer/widgets/renderer/{id}_exact_renderer.dart");
+        let trajectory = default.view.metadata.get("trajectory");
         let valid = match route.kind.as_str() {
-            "shader" => !asset.is_empty() && route.source == *asset,
-            "trajectory" => route.source.ends_with("/attractor_trajectory_canvas.dart"),
-            "exact" => route
-                .source
-                .ends_with(&format!("/{id}_exact_renderer.dart")),
-            "view" => asset.is_empty() && route.source.ends_with("_view.dart"),
+            "shader" => {
+                !asset.is_empty()
+                    && route.source == *asset
+                    && !coverage.sources.contains_key(&exact)
+            }
+            "trajectory" => {
+                route.source
+                    == "lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart"
+            }
+            "exact" => route.source == exact,
+            "view" => asset.is_empty() && route.source.ends_with(&format!("/{stem}_view.dart")),
             _ => false,
         };
         if !valid
-            || (route.kind == "trajectory") != default.view.metadata.contains_key("trajectory")
+            || (route.kind == "trajectory") != trajectory.is_some()
+            || trajectory.is_some_and(|t| !t.is_object())
             || !coverage.sources.contains_key(&route.source)
             || (asset.is_empty() && !e.shader_users.is_empty())
         {
@@ -492,11 +559,20 @@ impl Entry {
         }
         let bound = match &e.algorithm {
             Algorithm::Rust { source } => {
-                source == &format!("rust/crates/fractal-core/src/{id}.rs")
+                route.kind == "view"
+                    && source == &format!("rust/crates/fractal-core/src/{id}.rs")
                     && coverage.sources.contains_key(source)
             }
             Algorithm::Dart { source } => {
-                source.ends_with(".dart") && coverage.sources.contains_key(source)
+                coverage.sources.contains_key(source)
+                    && match route.kind.as_str() {
+                        "trajectory" => source == "lib/core/modules/attractor_trajectory.dart",
+                        "exact" => source == &format!("lib/core/models/{id}_model.dart"),
+                        "view" => ["", "_model", "_frame"].iter().any(|suffix| {
+                            source == &format!("lib/core/modules/fractals/{stem}{suffix}.dart")
+                        }),
+                        _ => false,
+                    }
             }
             Algorithm::Shader { source } => route.kind == "shader" && source == asset,
             Algorithm::Unknown { reason } => !reason.trim().is_empty(),
@@ -518,7 +594,9 @@ impl Entry {
             for (key, value) in &preset.params {
                 // Some 3D variants carry a fixed selector, not an editable control.
                 if !params.get(key).map_or(
-                    key == "fractalType" && matches!(value, ParameterValue::Number(_)),
+                    key == "fractalType"
+                        && matches!(d.dimension, Dimension::ThreeD)
+                        && matches!(value, ParameterValue::Number(_)),
                     |p| p.accepts(value),
                 ) {
                     return Err(format!("preset {}: invalid parameter {key}", preset.id));
@@ -536,19 +614,25 @@ impl Entry {
             }
         }
         for sample in &self.capabilities.precision_samples {
-            let path = match sample.path {
-                PrecisionPath::Cpu => "cpu",
-                PrecisionPath::GpuFloat => "gpuFloat",
-                PrecisionPath::GpuDoubleFloat => "gpuDoubleFloat",
-                PrecisionPath::GpuPerturbation => "gpuPerturbation",
+            // RendererPlanModuleResolver selects dedicated assets for the two
+            // extended GPU paths. An arbitrary unused contract is not evidence.
+            let (path, expected) = match sample.path {
+                PrecisionPath::Cpu => ("cpu", None),
+                PrecisionPath::GpuFloat => ("gpuFloat", Some(asset.as_str())),
+                PrecisionPath::GpuDoubleFloat => (
+                    "gpuDoubleFloat",
+                    Some("shaders/legacy/precision/mandelbrot_df2.frag"),
+                ),
+                PrecisionPath::GpuPerturbation => (
+                    "gpuPerturbation",
+                    Some("shaders/escape_time_family/core/escape_time_perturb_gpu.frag"),
+                ),
             };
-            let valid = match (&sample.path, &sample.shader_asset) {
-                (PrecisionPath::Cpu, None) => true,
-                (PrecisionPath::Cpu, Some(_)) | (_, None) => false,
-                (PrecisionPath::GpuFloat, Some(s)) => s == asset,
-                (_, Some(s)) => contracts.get(s).is_some_and(|c| c.module_ids.is_empty()),
-            };
-            if !valid {
+            if sample.shader_asset.as_deref() != expected
+                || expected.is_some_and(|s| {
+                    s != asset && contracts.get(s).is_none_or(|c| !c.module_ids.is_empty())
+                })
+            {
                 return Err(format!(
                     "shader-contracts: invalid precision asset {:?} for {path}",
                     sample.shader_asset
@@ -572,9 +656,11 @@ impl Contract {
                 .any(|p| !coverage.sources.contains_key(p))
             || abi["status"] != "unresolved"
             || abi["shader_source_path"] != asset
-            || !abi["source_path"]
-                .as_str()
-                .is_some_and(|s| coverage.sources.contains_key(s))
+            || abi["reason"].as_str().is_none_or(|s| s.trim().is_empty())
+            || abi["source_path"] != "lib/core/modules/module_registry.dart"
+            || !coverage
+                .sources
+                .contains_key("lib/core/modules/module_registry.dart")
             || self.status
                 != if resolved {
                     "declarations_resolved"

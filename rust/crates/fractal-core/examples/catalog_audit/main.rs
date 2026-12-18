@@ -12,22 +12,37 @@ use std::{
     sync::Arc,
 };
 
+fn python() -> Command {
+    let mut command = Command::new("/usr/bin/timeout");
+    command.args(["60", "/usr/bin/python3", "-I"]);
+    command
+}
+
 fn run() -> Result<String, String> {
     let args: Vec<_> = env::args_os().skip(1).collect();
     let [directory] = args.as_slice() else {
         return Err("usage: catalog_audit <external-inventory-directory>".into());
     };
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
-    let checked = Command::new("/usr/bin/python3")
-        .arg("-I")
+    let checked = python()
         .arg(root.join("scripts/migration/check_catalog_inputs.py"))
         .arg(directory)
         .output()
         .map_err(|e| format!("catalog preflight: {e}"))?;
+    let repair = |error: &str| {
+        format!(
+            "{error}; regenerate all six files from this checkout in a fresh external directory"
+        )
+    };
     if !checked.status.success() {
-        return Err(String::from_utf8_lossy(&checked.stderr).trim().to_owned());
+        let error = String::from_utf8_lossy(&checked.stderr);
+        return Err(match checked.status.code() {
+            Some(124) => "catalog preflight timed out after 60 seconds".into(),
+            Some(1) => repair(error.trim()),
+            _ => format!("preflight {}: {}", checked.status, error.trim()),
+        });
     }
-    let live = inventory::Inventory::parse(&checked.stdout)?;
+    let live = inventory::Inventory::parse(&checked.stdout).map_err(|e| repair(&e))?;
     let read = |name: &str| {
         fs::read_to_string(root.join(format!("migration/baseline/{name}.json")))
             .map_err(|e| format!("frozen {name}: {e}"))

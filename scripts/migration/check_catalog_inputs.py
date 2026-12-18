@@ -43,12 +43,17 @@ def check_set(record, label):
 
 
 def check_pairs(records, reviewed, asset, label):
-    pairs = [(r.get('id'), r.get(asset)) for r in records]
-    if pairs != reviewed:
-        for actual, expected in zip(pairs, reviewed):
-            if actual != expected:
-                raise ValueError(f'{label}: {actual} != reviewed fixture {expected}')
-        raise ValueError(f'{label}: reviewed fixture mismatch: {pairs[len(reviewed):] or reviewed[len(pairs):]}')
+    if not isinstance(records, list):
+        raise ValueError(f'{label}: expected a list of records')
+    for i, row in enumerate(records):
+        if not isinstance(row, dict):
+            raise ValueError(f'{label} record {i}: expected an object')
+        actual = (row.get('id'), row.get(asset))
+        expected = reviewed[i] if i < len(reviewed) else None
+        if actual != expected:
+            raise ValueError(f'{label} record {i}: {actual} != reviewed fixture {expected}')
+    if len(records) < len(reviewed):
+        raise ValueError(f'{label}: missing reviewed fixture entry {reviewed[len(records)]}')
 
 
 def decode(raw, name):
@@ -87,6 +92,16 @@ def check(directory):
             check_set(provenance, kind)
             if provenance['hash_algorithm'] != 'sha256':
                 raise ValueError('modules: invalid hash_algorithm')
+            if provenance['flutter_version'] != read(ROOT, 'fdroid/flutter.version').decode().strip():
+                raise ValueError('modules: flutter_version differs from checkout pin')
+            for name in ('test/migration/support/baseline_inventory.dart', 'pubspec.yaml',
+                         'pubspec.lock', 'fdroid/flutter.version', 'lib/core/modules/module_registry.dart',
+                         'lib/core/modules/builders/uniform_layout.dart', 'lib/core/modules/burning_ship_degrees.dart',
+                         'lib/features/catalog/data/catalog_repository.dart',
+                         'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+                         'lib/features/renderer/policy/precision_ladder_policy.dart'):
+                if name not in provenance['sources']:
+                    raise ValueError(f'modules: missing source: {name}')
             for name, expected in provenance['sources'].items():
                 if sources.get(name) != expected:
                     raise ValueError(f'modules: unbound source {name}')
@@ -94,8 +109,9 @@ def check(directory):
             raise ValueError(f'{kind}: inconsistent provenance')
 
     for name in (FIXTURE, BASELINE, 'test/migration/support/all_fractal_inventory.dart',
-                 'test/migration/support/baseline_inventory.dart', 'lib/core/modules/module_registry.dart',
-                 'lib/features/renderer/widgets/renderer/fractal_renderer.dart', 'pubspec.yaml'):
+                 'test/helpers/production_catalog.dart', 'lib/core/services/storage/preset_store.dart',
+                 'research/worlds-largest-fractal-catalog/tool/generate_live_registry_ledger.dart',
+                 'lib/features/renderer/widgets/renderer/fractal_renderer.dart', 'lib/features/home/home_screen.dart'):
         if name not in sources:
             raise ValueError(f'missing source: {name}')
     for name, expected in sources.items():
