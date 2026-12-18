@@ -1798,6 +1798,16 @@ class AppLocalizationsTh extends AppLocalizations {
       'ความละเอียดมีจำกัด รายละเอียดที่บางกว่าหนึ่งก้าวของรังสีอาจหายไป';
 
   @override
+  String get moduleMengerSection => 'หน้าตัดฟองน้ำเมงเกอร์ 4 มิติ';
+
+  @override
+  String get paramMengerSlice => 'หน้าตัด k';
+
+  @override
+  String get mathMengerSection =>
+      'ในแต่ละระดับ ตัวเลขฐานสามเป็น 1 ได้ไม่เกินหนึ่งแกน มุมยังคงอยู่ทุกหน้าตัด หากดูว่างเปล่าให้รีเซ็ตมุมมอง';
+
+  @override
   String get moduleBakerMap => 'แผนที่คนทำขนมปัง (จัตุรัสหนึ่งหน่วย)';
 
   @override
@@ -6714,7 +6724,7 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => 'แฟร็กทัล 1112 แบบ';
+  String get homeFractalCountBadge => 'แฟร็กทัล 1113 แบบ';
 
   @override
   String get catalogAllFractals => 'แฟร็กทัลทั้งหมด';
@@ -7117,7 +7127,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'สำรวจแฟร็กทัลพร้อมใช้ 1112 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
+      'สำรวจแฟร็กทัลพร้อมใช้ 1113 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที';
 
   @override
   String get settingsSourceCode => 'ซอร์สโค้ด';

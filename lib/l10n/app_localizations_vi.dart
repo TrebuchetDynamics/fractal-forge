@@ -1800,6 +1800,16 @@ class AppLocalizationsVi extends AppLocalizations {
       'Độ phân giải hữu hạn. Chi tiết mỏng hơn một bước tia có thể bị bỏ sót.';
 
   @override
+  String get moduleMengerSection => 'Mặt cắt bọt biển Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Lát cắt k';
+
+  @override
+  String get mathMengerSection =>
+      'Ở mỗi cấp, tối đa một chữ số cơ số ba được phép bằng 1. Các góc luôn được giữ lại. Nếu không thấy gì, hãy đặt lại góc nhìn.';
+
+  @override
   String get moduleBakerMap => 'Ánh xạ thợ làm bánh (hình vuông đơn vị)';
 
   @override
@@ -6744,7 +6754,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 mẫu fractal';
+  String get homeFractalCountBadge => '1113 mẫu fractal';
 
   @override
   String get catalogAllFractals => 'Tất cả fractal';
@@ -7150,7 +7160,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Khám phá 1112 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
+      'Khám phá 1113 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.';
 
   @override
   String get settingsSourceCode => 'Mã nguồn';

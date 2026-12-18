@@ -686,6 +686,17 @@ rises from 0.39% to 5.15% to 33.99% for 256 samples. If you see “No fractals
 match your search.”, clear the query and search for `recurrence`. This checks
 the diagnostic, not hardware performance or OS file delivery.
 
+## 4D Menger sponge section
+
+Run `flutter test --no-pub test/modules/menger_4d_slice_test.dart`.
+Check 20, 8 and 20 occupied first-level cells at w = 1/6, 1/2 and 5/6.
+Compare transparent axis views of all nine depth-two sections with the
+projections of 2,304 enumerated cells. Check both cube faces and exact
+thirds after a quarter turn, an oblique ray hitting the far layer, and a
+rotated depth-four view. Check parameter and camera resets and pixel equality
+with the live iteration budget, preset storage and PNG export. Hardware
+performance requires separate testing.
+
 ## Unit-square baker’s map
 
 Run `flutter test --no-pub test/modules/baker_map_test.dart`. The offscreen

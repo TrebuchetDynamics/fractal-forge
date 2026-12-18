@@ -1805,6 +1805,16 @@ class AppLocalizationsIt extends AppLocalizations {
       'Risoluzione limitata. I dettagli più sottili di un passo del raggio possono sfuggire.';
 
   @override
+  String get moduleMengerSection => 'Sezione della spugna di Menger 4D';
+
+  @override
+  String get paramMengerSlice => 'Sezione k';
+
+  @override
+  String get mathMengerSection =>
+      'A ogni livello al massimo una cifra ternaria può valere 1. Gli angoli restano sempre. Se la vista è vuota, reimpostala.';
+
+  @override
   String get moduleBakerMap => 'Mappa del fornaio (quadrato unitario)';
 
   @override
@@ -6872,7 +6882,7 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 frattali';
+  String get homeFractalCountBadge => '1113 frattali';
 
   @override
   String get catalogAllFractals => 'Tutti i frattali';
@@ -7289,7 +7299,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Esplora 1112 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
+      'Esplora 1113 frattali disponibili con accelerazione GPU, zoom profondo e rendering in tempo reale.';
 
   @override
   String get settingsSourceCode => 'Codice sorgente';

@@ -308,6 +308,14 @@ void main() {
       trajectoryCameraTask,
       lyapunovTask,
       dla3dTask,
+      mengerSectionTask,
+      ifsCurveFramingTask,
+      ifsSetFramingTask,
+      defaultViewFraming779Task,
+      lifeLikeB000ExploreTask,
+      foldedSpaceTask,
+      fibonacciWordFramingTask,
+      sierpinskiPentagonFramingTask,
       tentMapFramingTask,
     ];
     final maintenanceTasks = [

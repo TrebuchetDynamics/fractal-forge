@@ -465,6 +465,7 @@ flutter:
     - shaders/escape_time_family/geometry_and_ifs/fractal_flame_gpu.frag
     - shaders/cellular_and_stochastic/dielectric_breakdown_gpu.frag
     - shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag
+    - shaders/ifs_and_geometric/raymarched_3d/menger_4d_slice_gpu.frag
     - shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag
     - shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag
     - shaders/ifs_and_geometric/raymarched_3d/implicit_affine_fractal_surface_gpu.frag

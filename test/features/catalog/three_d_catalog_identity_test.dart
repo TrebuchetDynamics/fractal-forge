@@ -22,6 +22,7 @@ void main() {
       'coral_growth_3d',
       'f0597_sierpinski_carpet_3d_menger_cross',
       'kifs_menger',
+      'menger_4d_slice',
       'kifs_sierpinski_tetra',
       'kifs_koch_fold',
       'kifs_snowflake_fold',

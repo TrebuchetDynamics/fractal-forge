@@ -1,0 +1,1 @@
+Explora diagramas de recurrencia de Hénon y gira las trayectorias de Lorenz y Rössler en 3D. Varios fractales ahora muestran la figura completa al abrirse. También puedes restaurar la barra de herramientas sin perder tu vista. Esta versión amplía las traducciones y estrena el ícono Aurora.

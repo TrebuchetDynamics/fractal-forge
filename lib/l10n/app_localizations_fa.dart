@@ -1801,6 +1801,16 @@ class AppLocalizationsFa extends AppLocalizations {
       'وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.';
 
   @override
+  String get moduleMengerSection => 'برش اسفنج منگر چهاربعدی';
+
+  @override
+  String get paramMengerSlice => 'برش k';
+
+  @override
+  String get mathMengerSection =>
+      'در هر سطح حداکثر یک رقم در مبنای سه می‌تواند ۱ باشد. گوشه‌ها همیشه می‌مانند. اگر نما خالی است آن را بازنشانی کنید.';
+
+  @override
   String get moduleBakerMap => 'نگاشت نانوا (مربع واحد)';
 
   @override
@@ -6737,7 +6747,7 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '۱۱۱۲ فراکتال';
+  String get homeFractalCountBadge => '۱۱۱۳ فراکتال';
 
   @override
   String get catalogAllFractals => 'همهٔ فراکتال‌ها';
@@ -7150,7 +7160,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'کاوش در ۱۱۱۲ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
+      'کاوش در ۱۱۱۳ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.';
 
   @override
   String get settingsSourceCode => 'کد منبع';

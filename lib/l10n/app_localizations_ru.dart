@@ -1805,6 +1805,16 @@ class AppLocalizationsRu extends AppLocalizations {
       'Разрешение ограничено. Детали тоньше одного шага луча могут исчезать.';
 
   @override
+  String get moduleMengerSection => 'Сечение четырёхмерной губки Менгера';
+
+  @override
+  String get paramMengerSlice => 'Сечение k';
+
+  @override
+  String get mathMengerSection =>
+      'На каждом уровне не более одной троичной цифры может быть равна 1. Углы всегда остаются. Если ничего не видно, сбросьте вид.';
+
+  @override
   String get moduleBakerMap => 'Отображение пекаря (единичный квадрат)';
 
   @override
@@ -6866,7 +6876,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '1112 фракталов';
+  String get homeFractalCountBadge => '1113 фракталов';
 
   @override
   String get catalogAllFractals => 'Все фракталы';
@@ -7287,7 +7297,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'Исследуйте 1112 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
+      'Исследуйте 1113 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.';
 
   @override
   String get settingsSourceCode => 'Исходный код';

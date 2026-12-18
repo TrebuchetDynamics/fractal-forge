@@ -268,6 +268,13 @@ class FractalMathematics {
       view = '3D volume';
       qualification = _english.mathCubicQuaternionLimits;
     }
+    // Third-party: menger-sponge, see THIRD_PARTY_NOTICES.md
+    if (module.id == 'menger_4d_slice') {
+      family = 'IFS and geometric constructions';
+      algebra = 'Discrete';
+      method = 'Discrete';
+      qualification = _english.mathMengerSection;
+    }
     if (module.id == 'baker_map') {
       algebra = 'Real';
       method = 'Discrete';
@@ -414,6 +421,11 @@ class FractalMathematics {
       final c = [for (var i = 0; i < 4; i++) bounded('c$i')].join(', ');
       return display('q₀ = (x, y, z, ${bounded('sliceW')}), qₙ₊₁ = qₙ³ + c, '
           'c = ($c), |q| > 4, N = ${bounded('iterations').round()}');
+    }
+    if (_module.id == 'menger_4d_slice') {
+      final k = bounded('sliceIndex').round();
+      return display('(x,y,z,w) ∈ [0,1)⁴, w = ($k + ½)/81, '
+          'N = ${bounded('depth').round()}');
     }
     if (_module.id == 'baker_map') {
       return display('[0,1)²; b = floor(2x); B(x,y) = (2x − b, (y + b)/2); '

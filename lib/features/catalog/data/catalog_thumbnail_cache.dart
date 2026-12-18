@@ -8,7 +8,6 @@ import 'package:path_provider/path_provider.dart';
 
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
-import 'package:flutter_fractals/core/modules/builders/uniform_layout.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
 
@@ -72,37 +71,14 @@ class CatalogThumbnailCache {
     return null;
   }
 
-  /// Only the offscreen thumbnail controller uses the pre-framing render.
-  static FractalModule moduleForRender(FractalModule module) {
-    if (module.id != 'sierpinski_triangle') return module;
-    return FractalModule(
-      id: module.id,
-      displayName: module.displayName,
-      dimension: module.dimension,
-      horizontalOrbitSign: module.horizontalOrbitSign,
-      animationCapability: module.animationCapability,
-      hidesEffectControls: module.hidesEffectControls,
-      shaderAsset: module.shaderAsset,
-      parameters: module.parameters,
-      defaultPreset: module.defaultPreset.copyWith(view: _recipeView(module)),
-      builtInPresets: module.builtInPresets,
-      setUniforms: (shader, state, size, time) {
-        module.setUniforms(shader, state, size, time);
-        // Sierpinski's private opaque legacy-thumbnail value. The registered
-        // viewer module continues to pass only 0 (opaque) or 1 (transparent).
-        shader.setFloat(EscapeTimeUniformSlots.transparentBackground, -1.0);
-      },
-    );
-  }
-
-  // Keep the original cache recipe when the viewer alone is reframed.
+  // Only the fern retains the original thumbnail framing. The triangle uses
+  // its viewer default so cached Classic crops no longer match.
   static FractalViewState _recipeView(FractalModule module) =>
-      switch (module.id) {
-        'barnsley_fern' || 'sierpinski_triangle' => module.builtInPresets
-            .firstWhere((preset) => preset.id == '${module.id}-classic')
-            .view,
-        _ => module.defaultPreset.view,
-      };
+      module.id == 'barnsley_fern'
+          ? module.builtInPresets
+              .firstWhere((preset) => preset.id == 'barnsley_fern-classic')
+              .view
+          : module.defaultPreset.view;
 
   /// Bump when thumbnail rendering changes (resolution, caps, palette logic)
   /// so existing on-disk artifacts are keyed apart instead of served stale.

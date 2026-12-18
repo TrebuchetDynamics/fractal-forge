@@ -1800,6 +1800,16 @@ class AppLocalizationsBn extends AppLocalizations {
       'সীমিত রেজোলিউশনে রশ্মির এক ধাপের চেয়ে সরু অংশ বাদ পড়তে পারে।';
 
   @override
+  String get moduleMengerSection => 'মেঙ্গার স্পঞ্জের ৪ডি ছেদ';
+
+  @override
+  String get paramMengerSlice => 'ছেদ k';
+
+  @override
+  String get mathMengerSection =>
+      'প্রতি ধাপে সর্বোচ্চ একটি ত্রিমিক অঙ্ক মাঝেরটি হতে পারে। কোণগুলি সব সময় থাকে। ফাঁকা দেখালে দৃশ্য রিসেট করুন।';
+
+  @override
   String get moduleBakerMap => 'বেকারের ম্যাপ (একক বর্গ)';
 
   @override
@@ -6761,7 +6771,7 @@ class AppLocalizationsBn extends AppLocalizations {
   }
 
   @override
-  String get homeFractalCountBadge => '১১১২টি ফ্র্যাক্টাল';
+  String get homeFractalCountBadge => '১১১৩টি ফ্র্যাক্টাল';
 
   @override
   String get catalogAllFractals => 'সব ফ্র্যাক্টাল';
@@ -7171,7 +7181,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get settingsAboutBlurb =>
-      'GPU-এর সহায়তায় ১১১২টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
+      'GPU-এর সহায়তায় ১১১৩টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।';
 
   @override
   String get settingsSourceCode => 'সোর্স কোড';
