@@ -108,7 +108,17 @@ def check(directory):
         elif doc['provenance'] != provenance:
             raise ValueError(f'{kind}: inconsistent provenance')
 
+    # Fixed inputs added by buildAllFractalInventory, beyond the five
+    # envelopes. The Rust join checks the row-dependent renderer/owner paths.
     for name in (FIXTURE, BASELINE, 'test/migration/support/all_fractal_inventory.dart',
+                 'test/migration/all_fractal_inventory_test.dart',
+                 'test/migration/support/provenance_transition.dart',
+                 'test/migration/support/visual_presentation_evolution.dart',
+                 'lib/core/controllers/fractal_controller.dart',
+                 'lib/core/modules/fractals/number_wall_frame.dart',
+                 'lib/features/number_walls/number_wall_presentation.dart',
+                 'packages/fractal_engine_bridge/lib/fractal_engine_bridge.dart',
+                 'rust/crates/fractal-bridge/src/api.rs', 'rust/Cargo.lock',
                  'test/helpers/production_catalog.dart', 'lib/core/services/storage/preset_store.dart',
                  'research/worlds-largest-fractal-catalog/tool/generate_live_registry_ledger.dart',
                  'lib/features/renderer/widgets/renderer/fractal_renderer.dart', 'lib/features/home/home_screen.dart'):

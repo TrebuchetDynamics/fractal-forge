@@ -72,6 +72,29 @@ fn reject_wrong_module_role_order_or_duplicate_within_role() {
 }
 
 #[test]
+fn trajectory_nulls_are_invalid_in_both_roles() {
+    let path = std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("../../../migration/baseline/presets.json");
+    let doc: Value = serde_json::from_slice(&std::fs::read(path).unwrap()).unwrap();
+    let thomas = doc["payload"]["records"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|r| r["module_id"] == "thomas_attractor")
+        .unwrap();
+    for path in [
+        "/default/view/trajectory/system",
+        "/built_in/0/view/trajectory/seed/1",
+        "/built_in/0/view/trajectory",
+    ] {
+        let mut record = thomas.clone();
+        *record.pointer_mut(path).unwrap() = Value::Null;
+        let error = index_presets(serde_json::from_value(record).unwrap()).unwrap_err();
+        assert!(error.contains("thomas_attractor: invalid trajectory"));
+    }
+}
+
+#[test]
 fn no_default_asset_means_absent_gpu_not_a_fabricated_ceiling() {
     let raw = json!({"module_id":"tesseract","native_cpu":false,"curated_cpu":false,
         "gpu_ceiling_zoom":null,"precision_default_power":null,"precision_samples":[],

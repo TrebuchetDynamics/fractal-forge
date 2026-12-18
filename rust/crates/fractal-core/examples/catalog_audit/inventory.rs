@@ -165,6 +165,22 @@ pub struct PresetKey {
 
 type Presets = BTreeMap<PresetKey, Preset>;
 
+// View stores trajectory as opaque metadata. Check the live settings shape
+// without narrowing systems to the three supported by the frozen Rust reader
+// or reserializing the original numbers through floating point.
+fn valid_trajectory(t: &Value) -> bool {
+    t["version"] == 1
+        && t["integrator"] == "rk4"
+        && t["system"].as_str().is_some_and(|s| !s.is_empty())
+        && t["projection"].as_str().is_some_and(|s| !s.is_empty())
+        && t["burnInSteps"].is_u64()
+        && t["retainedSteps"].is_u64()
+        && t["stepSize"].is_number()
+        && t["seed"]
+            .as_array()
+            .is_some_and(|seed| seed.len() == 3 && seed.iter().all(Value::is_number))
+}
+
 pub fn index_presets(record: ModulePresets) -> Result<Presets> {
     let mut presets = BTreeMap::new();
     let mut built_ids = BTreeSet::new();
@@ -186,6 +202,15 @@ pub fn index_presets(record: ModulePresets) -> Result<Presets> {
         if !valid || preset.id.is_empty() || preset.module_id != record.module_id {
             return Err(format!(
                 "{}: invalid {role:?} preset {position}: {}",
+                record.module_id.as_str(),
+                preset.id
+            ));
+        }
+        if let Some(trajectory) = preset.view.metadata.get("trajectory")
+            && !valid_trajectory(trajectory)
+        {
+            return Err(format!(
+                "{}: invalid trajectory in {role:?} preset {position}: {}",
                 record.module_id.as_str(),
                 preset.id
             ));
@@ -551,7 +576,6 @@ impl Entry {
         };
         if !valid
             || (route.kind == "trajectory") != trajectory.is_some()
-            || trajectory.is_some_and(|t| !t.is_object())
             || !coverage.sources.contains_key(&route.source)
             || (asset.is_empty() && !e.shader_users.is_empty())
         {
