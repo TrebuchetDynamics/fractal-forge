@@ -1,0 +1,22 @@
+{
+  "lib/core/models/attractor_trajectory_settings.dart": {
+    "after": "81b4b35117fff26ad66bd00e418917c0240a92269905b5a6c4fd14c1b847a6cd",
+    "before": "08f1713125363ad393aaf697cfd6b7906575ac148951e941498c7521d6f955ee"
+  },
+  "lib/core/modules/builders/escape_time/builder.dart": {
+    "after": "b542c599449774dc6ff80e4a93b8c2e2be712b224247e18c142af3f908e60764",
+    "before": "ced83d7732c6138ca7fbb63b6c9a20aea2f4e9f221950f949f48611c4a1db949"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart": {
+    "after": "1acce11cd9b235cc35b4cfca16cd92babdc175bd653131e9654e15a10c8cbd34",
+    "before": "a85b361b3ca4b6de21c3c853ca8c5817396d442129cca26086fcfd9f3ccbb7d1"
+  },
+  "lib/core/modules/fractal_mathematics.dart": {
+    "after": "f9ef8d506ecbcfe66b8f29c445201f1daf2369c27f48b183fe3d8c005b7a9cc0",
+    "before": "2cdeaafad3bd63189ce1d5c7e8f24d5fe04fd297fdc47e21443d012bdef1b6f6"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "8fe48d43a0c1fbac7152c45fec00aedd4c0b67d1fadeba86064cf818728d30ad",
+    "before": "28581f6b71116bd6d0b77c01eb1f43c0849d2f4651f709f113454b030f22e4cd"
+  }
+}

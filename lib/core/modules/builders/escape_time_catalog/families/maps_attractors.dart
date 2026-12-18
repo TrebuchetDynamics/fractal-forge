@@ -493,6 +493,11 @@ final List<EscapeTimeConfig> _mapsAttractorsCatalog = [
     id: 'bouali',
     name: 'Bouali Attractor',
     shaderAsset: 'shaders/strange_attractors/bouali_gpu.frag',
+    // Freeze the original native Classic framing: web integer multiplication
+    // can round the automatic camera hash differently.
+    defaultCenterX: -0.4725490196078432,
+    defaultCenterY: 0.039999999999999994,
+    defaultZoom: 1.1829411764705884,
     defaultIterations: 260,
     defaultBailout: 16.0,
   ),
