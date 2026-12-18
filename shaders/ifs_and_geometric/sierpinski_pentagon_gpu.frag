@@ -46,75 +46,76 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
+// A regular pentagon with circumradius 1 and a vertex on the +y axis.
+bool inPentagon(vec2 z) {
+  vec2 a = vec2(abs(z.x), z.y);
+  float e1 = dot(a, vec2(0.58778525, 0.80901699));
+  float e2 = dot(a, vec2(0.95105652, -0.30901699));
+  return max(max(e1, e2), -z.y) <= 0.80901699;
+}
+
 vec2 pentagonVertex(int i) {
   float a = (float(i) / 5.0) * 6.28318530718 + PI * 0.5;
   return vec2(cos(a), sin(a));
-}
-
-float sdRegularPentagon(vec2 p, float r) {
-  float d = -1e9;
-  for (int i = 0; i < 5; i++) {
-    vec2 a = pentagonVertex(i);
-    int nextIndex = (i + 1) - ((i + 1) / 5) * 5;
-    vec2 b = pentagonVertex(nextIndex);
-    vec2 edge = b - a;
-    vec2 n = normalize(vec2(-edge.y, edge.x));
-    d = max(d, dot(p / r - a, n));
-  }
-  return d * r;
 }
 
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
   vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
+  float zoom = max(0.000001, uZoom);
 
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p *= 1.9;
+  // Screen y points down; the pentagon is drawn with a vertex up, centred on
+  // its bounding box.
+  vec2 p = (uv / zoom + uCenter) * 2.2;
+  vec2 z = vec2(p.x, 0.0955 - p.y);
 
   int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int depth = int(clamp(float(target / 18 + 1), 1.0, 16.0));
+  // Stop subdividing when a cell would be smaller than three pixels, so the
+  // figure keeps visible area. Zooming in reveals the deeper levels.
+  float px = 2.2 / (max(1.0, scale) * zoom);
+  float fit = floor(log(1.9 / (3.0 * px)) / log(2.618034));
+  float depthF = clamp(min(float(target / 18 + 1), fit), 1.0, 16.0);
+  int depth = int(depthF);
 
-  float keep = 1.0;
-  float score = 0.0;
-  float trap = 1e9;
-  vec2 z = p;
-
-  for (int i = 0; i < 16; i++) {
-    if (i >= depth) break;
-
-    float minDist = 1e9;
-    vec2 nearest = vec2(0.0);
-    for (int k = 0; k < 5; k++) {
-      vec2 v = pentagonVertex(k);
-      float d = length(z - v);
-      if (d < minDist) {
-        minDist = d;
-        nearest = v;
+  // Five copies, each the parent scaled by R = 1 / (1 + golden ratio) and
+  // fixed at one vertex v: f(z) = R * z + (1 - R) * v. The inverse is
+  // z = 2.618034 * z - 1.618034 * v. There is no copy in the middle.
+  bool inside = inPentagon(z);
+  float survived = 0.0;
+  float address = 0.0;
+  if (inside) {
+    for (int i = 0; i < 16; i++) {
+      if (i >= depth) break;
+      vec2 w = z;
+      bool found = false;
+      for (int k = 0; k < 5; k++) {
+        if (found) break;
+        w = 2.618034 * z - 1.618034 * pentagonVertex(k);
+        found = inPentagon(w);
+        if (found) address = address * 0.5 + float(k) / 5.0;
       }
+      if (!found) break;
+      survived += 1.0;
+      z = w;
     }
-
-    trap = min(trap, minDist / pow(2.618, float(i)));
-    z = (z - nearest) * 2.618;
-
-    float inside = step(sdRegularPentagon(z, 1.0), 0.0);
-    if (inside < 0.5) {
-      keep = 0.0;
-      score = float(i) / float(depth);
-      break;
-    }
-
-    score = float(i + 1) / float(depth);
   }
 
-  float edge = exp(-12.0 * trap);
-  float pentagonField = 0.5 + 0.5 * cos(18.0 * sdRegularPentagon(p, 1.0));
-  float brightness = keep > 0.5
-      ? 0.55 + 0.85 * smoothstep(0.22, 0.0, trap)
-      : 0.08 + 0.55 * edge + 0.12 * pentagonField;
+  // Draw the last two approximations: the deepest one bright, the one
+  // before it dim. Everything removed earlier is backdrop.
+  if (!inside || survived < max(depthF - 1.0, 1.0)) {
+    if (uTransparentBg > 0.5) {
+      fragColor = vec4(0.0);
+    } else {
+      // Plain backdrop: the figure is the only structure in the frame.
+      fragColor = vec4(linearToSRGB(vec3(0.012, 0.014, 0.022)), 1.0);
+    }
+    return;
+  }
 
-  float t = fract(score + 0.35 * edge + 0.06 * pentagonField + uTime * 0.0001);
-  vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= brightness;
+  // Colour by the copy that holds the pixel, so the five arms differ.
+  float full = step(depthF, survived);
+  float t = fract(0.55 * address + 0.10 * length(z) + 0.12 + uTime * 0.0001);
+  vec3 color = getPaletteColor(t, int(uColorScheme)) * mix(0.40, 1.0, full);
   fragColor = vec4(linearToSRGB(color), 1.0);
 }
