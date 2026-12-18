@@ -1,3 +1,4 @@
+// Third-party: bouali-p0, see THIRD_PARTY_NOTICES.md
 // Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
 import 'dart:collection';
 import 'dart:math' as math;
@@ -83,7 +84,8 @@ class AttractorTrajectoryModel {
     OrbitProjection projection,
   ) {
     return switch (projection) {
-      OrbitProjection.camera => ProjectedOrbitPoint(point.x, point.y),
+      OrbitProjection.camera || OrbitProjection.xy =>
+        ProjectedOrbitPoint(point.x, point.y),
       OrbitProjection.xz => ProjectedOrbitPoint(point.x, point.z),
       OrbitProjection.thomasOblique => ProjectedOrbitPoint(
           (point.x - point.y) / math.sqrt(2),
@@ -162,6 +164,12 @@ class AttractorTrajectoryModel {
           p.y - 3 * p.x + 2.7 * p.y * p.z,
           1.7 * p.y - p.x * p.z + p.z,
           2 * p.x * p.y - 9 * p.z,
+        ),
+      // Bouali P0, not the per-pixel field in the Classic shader.
+      AttractorSystem.bouali => OrbitPoint(
+          p.x * (4 - p.y) + 0.3 * p.z,
+          p.y * (p.x * p.x - 1),
+          -p.x * (1.5 - p.z) - 0.05 * p.z,
         ),
       AttractorSystem.thomas => OrbitPoint(
           math.sin(p.y) - 0.208186 * p.x,

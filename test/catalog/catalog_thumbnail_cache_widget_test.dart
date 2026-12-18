@@ -2,6 +2,9 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
+import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_thumbnail_cache.dart';
 import 'package:flutter_fractals/features/catalog/fractal_catalog_screen.dart';
@@ -114,6 +117,81 @@ void main() {
 
   tearDown(() {
     CatalogThumbnailCache.clearForTesting();
+  });
+
+  testWidgets('Bouali ignores both pre-trajectory grid images on Explore', (
+    tester,
+  ) async {
+    // Native grid keys recorded at d5d40a143, before the camera change.
+    const oldKeys = {
+      'core.f0077_bouali_attractor': 'core.f0077_bouali_attractor-3p7akw',
+      'core.bouali': 'core.bouali-6tzesd',
+    };
+    CatalogRuntimeThumbnailCache.clearForTesting();
+    addTearDown(CatalogRuntimeThumbnailCache.clearForTesting);
+    final registry = ModuleRegistry();
+    SharedPreferences.setMockInitialValues({'catalog_browse_query': 'Bouali'});
+    for (final key in oldKeys.values) {
+      await CatalogThumbnailCache.store(key, kTinyPng);
+    }
+    await pumpCatalog(tester, registry);
+    await tester.pump(const Duration(milliseconds: 300));
+    for (final id in oldKeys.keys) {
+      expect(find.byKey(Key('catalogModuleCard_$id')), findsOneWidget);
+      expect(find.byKey(Key('catalogCachedThumbnail_$id')), findsNothing);
+    }
+    // The catalog suppresses live renderers in ordinary widget tests.
+    // Exercise capture and remount with --dart-define=FORCE_RUNTIME_CATALOG_THUMBNAILS=true.
+    if (const bool.fromEnvironment('FORCE_RUNTIME_CATALOG_THUMBNAILS')) {
+      final signatures = {
+        for (final id in oldKeys.keys)
+          id: CatalogThumbnailCache.renderSignatureForModule(
+            id,
+            registry.byId(id.substring(5)),
+            layout: CatalogThumbnailLayout.gridPortrait,
+          ),
+      };
+      final seen = <String>{};
+      for (var i = 0; i < 60; i++) {
+        for (final id in oldKeys.keys) {
+          final renderer = find.descendant(
+            of: find.byKey(Key('catalogRuntimeThumbnail_$id')),
+            matching: find.byType(FractalRenderer),
+          );
+          if (renderer.evaluate().isEmpty) continue;
+          final c = tester.element(renderer).read<FractalController>();
+          expect(c.params['iterations'], 40);
+          expect(c.view.trajectory!.retainedSteps, 20000);
+          expect(c.view.zoom, 1);
+          seen.add(id);
+        }
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        if (signatures.values.every(
+          (s) => CatalogThumbnailCache.inMemory(s) != null,
+        ))
+          break;
+      }
+      expect(seen, oldKeys.keys.toSet());
+      await tester.pumpWidget(const SizedBox.shrink());
+      await pumpCatalog(tester, registry);
+      await tester.pump(const Duration(milliseconds: 300));
+      for (final id in oldKeys.keys) {
+        final tile = tester.widget<Image>(
+          find.byKey(Key('catalogCachedThumbnail_$id')),
+        );
+        final memory = (tile.image as ResizeImage).imageProvider as MemoryImage;
+        expect(
+          memory.bytes,
+          same(CatalogThumbnailCache.inMemory(signatures[id]!)),
+        );
+        expect(memory.bytes, isNot(equals(kTinyPng)));
+      }
+    }
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump(const Duration(seconds: 3));
   });
 
   testWidgets('every visible tile serves cached pixels on a warm cache',

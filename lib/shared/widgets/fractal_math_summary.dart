@@ -258,6 +258,8 @@ class FractalMathSummary extends StatelessWidget {
       l10n,
       params ?? module.defaultPreset.params,
     );
+    // Bouali's disclosed P0 equations describe the default, not Classic.
+    final showCurrentRule = module.id != 'bouali' && module.id != 'f0077_bouali_attractor';
     final qualification = mathematicalLabel(context, math.qualification);
     final style = AppTypography.labelSmall.copyWith(
       color: AppColors.textSecondary,
@@ -281,6 +283,7 @@ class FractalMathSummary extends StatelessWidget {
       final colors = Theme.of(context).colorScheme;
       final readableStyle = style.copyWith(color: colors.onSurface);
       return _MathDisclosure(
+        showCurrentRule: showCurrentRule,
         formula: formula.text,
         qualification: qualification,
         // A formula can itself be the warning (unknown source or unbound
@@ -315,7 +318,7 @@ class FractalMathSummary extends StatelessWidget {
             style: style,
           ),
           const SizedBox(height: AppSpacing.xs),
-          Text(
+          if (showCurrentRule) Text(
             l10n.mathCurrentRule,
             style:
                 AppTypography.labelSmall.copyWith(color: AppColors.textPrimary),
@@ -347,12 +350,14 @@ class _MathDisclosure extends StatefulWidget {
     required this.formula,
     required this.qualification,
     required this.details,
+    this.showCurrentRule = true,
     this.abbreviateFormula = true,
   });
 
   final String formula;
   final String qualification;
   final List<Widget> details;
+  final bool showCurrentRule;
   final bool abbreviateFormula;
 
   @override
@@ -376,7 +381,8 @@ class _MathDisclosureState extends State<_MathDisclosure> {
           crossAxisAlignment: CrossAxisAlignment.start,
           mainAxisSize: MainAxisSize.min,
           children: [
-            Text(AppLocalizations.of(context)!.mathCurrentRule, style: style),
+            if (widget.showCurrentRule)
+              Text(AppLocalizations.of(context)!.mathCurrentRule, style: style),
             Text(widget.formula,
                 textDirection: TextDirection.ltr,
                 key: const Key('currentMathematicalFormula'),

@@ -1,12 +1,13 @@
+// Third-party: bouali-p0, see THIRD_PARTY_NOTICES.md
 import 'dart:math' as math;
 
 import 'package:flutter/foundation.dart';
 
 /// The bounded continuous systems with an approved trajectory presentation.
-enum AttractorSystem { thomas, fourWing, lorenz2d, lorenz3d, rossler3d, chen, dadras }
+enum AttractorSystem { thomas, fourWing, lorenz2d, lorenz3d, rossler3d, chen, dadras, bouali }
 
 /// Projection from the three-dimensional trajectory to the visible plane.
-enum OrbitProjection { xz, thomasOblique, camera }
+enum OrbitProjection { xz, thomasOblique, camera, xy }
 
 @immutable
 class OrbitPoint {
@@ -98,6 +99,11 @@ class OrbitTrajectorySettings {
           seed: const OrbitPoint(1, 1, 1),
           projection: OrbitProjection.xz,
         ),
+      'bouali' || 'f0077_bouali_attractor' => OrbitTrajectorySettings(
+          system: AttractorSystem.bouali,
+          seed: const OrbitPoint(1, 1, 1),
+          projection: OrbitProjection.xy,
+        ),
       'thomas_attractor' => OrbitTrajectorySettings(
           system: AttractorSystem.thomas,
           projection: OrbitProjection.thomasOblique,
@@ -125,7 +131,9 @@ class OrbitTrajectorySettings {
   }
 
   bool get hasClassicMap =>
-      system == AttractorSystem.chen || system == AttractorSystem.dadras;
+      system == AttractorSystem.chen ||
+      system == AttractorSystem.dadras ||
+      system == AttractorSystem.bouali;
 
   /// A link without an orbit predates these modules' projected views.
   static OrbitTrajectorySettings? implicitLinkSettings(String moduleId) {

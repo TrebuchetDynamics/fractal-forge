@@ -128,7 +128,7 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
     name: 'Default',
     params: defaultParams,
     view: FractalViewState(
-      pan: Vector2(defaults.centerX, defaults.centerY),
+      pan: hasClassicMap ? Vector2.zero() : Vector2(defaults.centerX, defaults.centerY),
       zoom: hasClassicMap ? 1.0 : defaults.zoom,
       rotation: Vector3.zero(),
       trajectory: trajectory,
@@ -152,6 +152,7 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
               id: '${config.id}-classic',
               name: 'Classic',
               view: defaultPreset.view.copyWith(
+                pan: Vector2(defaults.centerX, defaults.centerY),
                 zoom: defaults.zoom,
                 clearTrajectory: true,
               ),
@@ -255,8 +256,10 @@ _EscapeTimeDefaults _resolveEscapeTimeDefaults(EscapeTimeConfig config) {
     final usesBaseIterations = config.defaultIterations == 120;
     final usesBaseCenter =
         config.defaultCenterX == null && config.defaultCenterY == null;
+    // Resolve the pre-trajectory camera for Classic, including Bouali's
+    // generated zoom. Only the projected preset replaces it with unit zoom.
     final usesBaseZoom = config.defaultZoom == 1.0 &&
-        OrbitTrajectorySettings.defaultsForOrNull(config.id) == null;
+        OrbitTrajectorySettings.implicitLinkSettings(config.id) == null;
 
     if (usesBaseIterations) {
       effectiveIterations = autoDefaults.iterations;

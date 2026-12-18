@@ -1,10 +1,16 @@
+import 'dart:math' as math;
 import 'dart:ui';
 
+import 'package:flutter/gestures.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/attractor_trajectory.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';
+
+import '../helpers/fractal_controller_widget_harness.dart';
 
 void main() {
   const size = Size(400, 300);
@@ -68,6 +74,80 @@ void main() {
       ),
     );
   });
+
+  testWidgets(
+    'Bouali follows a scroll sample through 1x, 4x, 16x, pan and Reset',
+    (tester) async {
+      final h = FractalControllerWidgetHarness();
+      addTearDown(h.dispose);
+      final c = h.controller
+        ..selectModule(h.registry.byId('bouali'), animate: false);
+      await tester.pumpWidget(
+        h.wrapScaffold(
+          Center(
+            child: SizedBox.fromSize(
+              size: size,
+              child: FractalRenderer(
+                animationEnabled: false,
+                showRendererIndicator: false,
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final surface = find.byKey(const Key('attractorTrajectoryRendered'));
+      final origin = tester.getTopLeft(surface);
+      AttractorTrajectoryPainter painter() =>
+          tester.widget<CustomPaint>(surface).painter!
+              as AttractorTrajectoryPainter;
+      final cached = painter().trajectory;
+      // Each contour is one sampled segment. Inspect the actual paths emitted
+      // to Canvas rather than a second implementation of the projection.
+      Iterable<PathMetric> segments() {
+        final canvas = _PathRecordingCanvas();
+        expect(painter().trajectory, same(cached));
+        painter().paint(canvas, size);
+        return canvas.paths.expand((path) => path.computeMetrics());
+      }
+
+      Offset start(PathMetric m) => m.getTangentForOffset(0)!.position;
+      final (index, segment) = segments().indexed.firstWhere((entry) {
+        final m = entry.$2;
+        return start(m).dx > 210 &&
+            start(m).dy < 110 &&
+            m.length > .5 &&
+            m.length < 3;
+      });
+      final anchor = start(segment);
+      final length = segment.length;
+      for (final zoom in [4, 16]) {
+        await tester.sendEventToBinding(
+          PointerScrollEvent(
+            position: origin + anchor,
+            scrollDelta: Offset(0, -1000 * math.log(4)),
+          ),
+        );
+        await tester.pump();
+        expect(c.view.zoom, closeTo(zoom, 1e-6));
+        final scaled = segments().elementAt(index);
+        expect((start(scaled) - anchor).distance, lessThanOrEqualTo(1));
+        expect(scaled.length, closeTo(length * zoom, 1));
+        expect(
+          size.contains(scaled.getTangentForOffset(scaled.length)!.position),
+          isTrue,
+        );
+      }
+      c.updatePan(c.view.pan + Vector2(10 / (size.shortestSide * 16), 0));
+      await tester.pump();
+      expect(start(segments().elementAt(index)).dx, closeTo(anchor.dx - 10, 1));
+      c.resetView(viewport: size);
+      await tester.pump();
+      final reset = segments().elementAt(index);
+      expect((start(reset) - anchor).distance, lessThanOrEqualTo(1));
+      expect(reset.length, closeTo(length, 1e-4));
+    },
+  );
 
   test('the default trajectory is centered and fits at 84 percent', () {
     final bounds = paintBounds(initial);
