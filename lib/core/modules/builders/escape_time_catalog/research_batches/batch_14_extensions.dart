@@ -599,6 +599,19 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/burning_ship/julia_sets/burning_ship_power6_julia_gpu.frag',
     defaultIterations: 200,
+    // Keep the six lobes in view through 2× zoom. Relief brings out
+    // the boundary where adjacent points escape within very few iterations.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.2,
+    defaultColorScheme: 52,
+    classicPreset: buildEscapeTimeModule(EscapeTimeConfig(
+      id: 'burning_ship_power6_julia',
+      name: 'Burning Ship⁶ Julia',
+      shaderAsset:
+          'shaders/escape_time_family/families/burning_ship/julia_sets/burning_ship_power6_julia_gpu.frag',
+      defaultIterations: 200,
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'buffalo_power6_julia',
