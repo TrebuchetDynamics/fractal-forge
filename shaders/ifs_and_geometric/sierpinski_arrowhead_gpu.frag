@@ -1,3 +1,4 @@
+// Third-party: mathworld-sierpinski-arrowhead, iq-cosine-palette, see THIRD_PARTY_NOTICES.md
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
@@ -22,8 +23,6 @@ vec3 linearToSRGB(vec3 lin) {
   return mix(hi, lo, vec3(cutoff));
 }
 
-const int MAX_ITERS = 500;
-
 vec3 iqPalette(float t, vec3 a, vec3 b, vec3 c, vec3 d) { return a + b * cos(6.28318 * (c * t + d)); }
 vec3 getPaletteColor(float t, int s) {
   t = fract(t);
@@ -39,40 +38,54 @@ vec3 getPaletteColor(float t, int s) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
-mat2 rot(float a) { float c = cos(a), s = sin(a); return mat2(c, -s, s, c); }
+// The first and last corners are the endpoints. The third is the apex.
+// At each scale the path crosses the three half-size corner triangles,
+// joining them at the midpoints of the two sloping sides.
+float arrowheadDistance(vec2 p, int depth) {
+  vec2 a = vec2(-0.5, 0.433012702);
+  vec2 b = vec2( 0.5, 0.433012702);
+  vec2 c = vec2( 0.0,-0.433012702);
+  for (int i = 0; i < 6; i++) {
+    if (i >= depth) break;
+    vec2 ab = (a + b) * 0.5;
+    vec2 ac = (a + c) * 0.5;
+    vec2 bc = (b + c) * 0.5;
+    float da = dot(p - a, p - a);
+    float db = dot(p - b, p - b);
+    float dc = dot(p - c, p - c);
+    if (dc <= min(da, db)) {
+      a = ac;
+      b = bc;
+    } else if (da < db) {
+      b = ac;
+      c = ab;
+    } else {
+      a = bc;
+      c = ab;
+    }
+  }
+
+  // Round caps on the finite leaf segment, including both endpoints.
+  vec2 edge = b - a;
+  float along = clamp(dot(p - a, edge) / dot(edge, edge), 0.0, 1.0);
+  return length(p - a - along * edge);
+}
 
 void main() {
-  vec2 fc = FlutterFragCoord().xy;
-  float scale = min(uResolution.x, uResolution.y);
-  vec2 p = (fc - 0.5 * uResolution) / max(1.0, scale);
-  p = p / max(0.000001, uZoom) + uCenter;
-  p *= 2.8;
+  float scale = max(1.0, min(uResolution.x, uResolution.y));
+  float zoom = max(0.000001, uZoom);
+  vec2 p = (FlutterFragCoord().xy - 0.5 * uResolution) / (scale * zoom) + uCenter;
+  // Anchor the triangle to the catalog camera without changing stored views.
+  vec2 local = (p - vec2(-0.4274509804, -0.0807843137)) / 0.96;
 
-  int depth = int(clamp(2.0 + 0.08 * uIterations, 2.0, 24.0));
-  float best = 1e9;
-  float level = 0.0;
-
-  vec2 z = p;
-  for (int i = 0; i < 24; i++) {
-    if (i >= depth) break;
-    z *= 2.0;
-    z.x = abs(z.x);
-    z -= vec2(0.5, 0.28867513459);
-    z *= rot((mod(float(i), 2.0) < 0.5) ? 1.0471975512 : -1.0471975512);
-
-    float d = abs(z.y);
-    best = min(best, d / exp2(float(i)));
-    if (d == best) level = float(i);
-  }
-
-  float line = exp(-220.0 * best);
-  if (line < 0.01 && uTransparentBg > 0.5) {
-    fragColor = vec4(0.0);
-    return;
-  }
-
-  float t = fract(level / max(float(depth), 1.0) + 0.2 * line + uTime * 0.0001);
-  vec3 col = getPaletteColor(t, int(uColorScheme));
-  col *= mix(0.25, 1.2, line);
-  fragColor = vec4(linearToSRGB(col), (uTransparentBg > 0.5) ? line : 1.0);
+  // Keep the original iteration mapping up to six refinements. At 180
+  // iterations the uncapped order 16 needs 43,046,721 segments. Order six
+  // gives 729 steps, each 1/64 of a side (~9 px at 720), well resolved by
+  // highp floats. A fragment follows just one branch, with no segment buffer.
+  int depth = int(clamp(2.0 + 0.08 * uIterations, 2.0, 6.0));
+  float distancePx = arrowheadDistance(local, depth) * (0.96 * scale * zoom);
+  float coverage = 1.0 - smoothstep(0.8, 1.8, distancePx);
+  float t = fract(0.45 - 0.65 * local.y + 0.2 * coverage + uTime * 0.0001);
+  vec3 color = linearToSRGB(getPaletteColor(t, int(uColorScheme)));
+  fragColor = vec4(color * coverage, uTransparentBg > 0.5 ? coverage : 1.0);
 }

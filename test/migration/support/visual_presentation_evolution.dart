@@ -1486,6 +1486,95 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/raymarched_3d/kifs_snowflake_fold_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-779', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('CELTIC-POWER7-FRAME-785', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('CELTIC-POWER5-FRAME-784', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('HEART-JULIA-FRAME-786', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('KALEIDOSCOPE-FILL-787', [
+    'lib/features/renderer/widgets/canvas/fractal_canvas.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('KICKED-HARPER-CONTRAST-788', [
+    'shaders/lyapunov_and_stability/kicked_harper_map_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('CELTIC-SIX-JULIA-790', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('TRICORN-SIX-JULIA-792', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MAGNET-II-JULIA-FIT-793', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('ARROWHEAD-797', [
+    'shaders/ifs_and_geometric/sierpinski_arrowhead_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('INVERSE-FIFTH-FRAMING-800', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    'lib/core/services/platform/deep_link_codec.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('PYTHAGOREAN-TREE-799', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'shaders/ifs_and_geometric/pythagorean_tree_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-788', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('FIBONACCI-WORD-CURVE-835', [
+    'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MAGNET-ONE-JULIA-801', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('COSINE-JULIA-ZOOM-802', [
+    'shaders/trigonometric_and_transcendental/elementary_trig/cosine_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('SEC-OPENING-796', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('SIERPINSKI-PENTAGON-FIGURE-836', [
+    'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('TENT-MAP-ORBIT-DIAGRAM-837', [
+    'shaders/lyapunov_and_stability/tent_map_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('SECANT-SETTLED-ORBITS-838', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('COSH-JULIA-ZOOM-803', [
+    'shaders/trigonometric_and_transcendental/hyperbolic/cosh_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('PERCOLATION-CARPET-ZOOM-804', [
     'shaders/cellular_and_stochastic/mandelbrot_percolation_carpet_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
@@ -1581,6 +1670,46 @@ const ifsSetFramingPaths = [
 // Hexaflake, Pentaflake and Sierpinski Tetrahedron; no named presets.
 const _ifsSetFramingDeltaHash =
     '666be149173745e50bddfc75a6a7c52834299d414a1f993f43a203979915ea36';
+const defaultViewFraming779Task = 'DEFAULT-VIEW-FRAMING-779';
+const defaultViewFraming779Paths = [
+  'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+  'lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom fields of Astroid, Celtic 5 Julia, sec(z^2)+c,
+// Magnet II Julia and Transcendental Sin; no named presets.
+const _defaultViewFraming779DeltaHash =
+    'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
+const fibonacciWordFramingTask = 'FIBONACCI-WORD-FRAMING-835';
+const fibonacciWordFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan x and zoom of Fibonacci Word Fractal; no named presets.
+const _fibonacciWordFramingDeltaHash =
+    'ae27aeb47ea53b42caafdd418e9b9b95b66b9959b837bd1711627c36b44fee48';
+const sierpinskiPentagonFramingTask = 'SIERPINSKI-PENTAGON-FRAMING-836';
+const sierpinskiPentagonFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom of Sierpinski Pentagon; no named presets.
+const _sierpinskiPentagonFramingDeltaHash =
+    '618c2f42e71bda0cd6f5a778158a4dbafcbbca9f15337864e56bfa9f74ccaf08';
+const tentMapFramingTask = 'TENT-MAP-FRAMING-837';
+const tentMapFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan y and zoom of Tent Map; no named presets.
+const _tentMapFramingDeltaHash =
+    '202c0aca92196ff806eb980fb8c59bc72c37825ef5d8fff196047be1141e6ad7';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -1591,6 +1720,18 @@ const mandelboxFramingPaths = [
 // Only Mandelbox default zoom and X/Y rotation; no named presets.
 const _mandelboxFramingDeltaHash =
     'e5fd0f3e3a828bd895ee7f95fd2d35473049d55f7e47da13bc7ad32d759548c2';
+const foldedSpaceTask = 'MANDELBOX-FOLDED-SPACE-789';
+const _foldedSpaceDeltaHash =
+    '55e0611adc5d6c421dcabb1ffa7a444d4d59bba09f638fc1cac0930ab0980e1b';
+const deltoidFramingTask = 'DELTOID-FRAMING-798';
+const deltoidFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+const _deltoidFramingDeltaHash =
+    '3333c39e5b4c07e161bfd8a5a41a599d84290bcfe05ca651442cdc7861c85598';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
 const _mandelbulbFramingDeltaHash =
@@ -1606,6 +1747,12 @@ const reliefPaletteNamesTask = 'RELIEF-PALETTE-NAMES-419';
 // parameter inventory and interpolation schema snapshots.
 const _reliefPaletteNamesDeltaHash =
     '01fc446ae5c5a63693d9b2101840d01791167f8b6b28eeecfdb21fd20326eda7';
+const lifeLikeB000ExploreTask = 'LIFE-LIKE-B000-EXPLORE-781';
+const _lifeLikeB000ExplorePaths = [
+  'lib/features/catalog/data/catalog_repository.dart',
+  'pubspec.yaml',
+  ..._maintenanceHelpers,
+];
 const catalogStartHereTask = 'CATALOG-START-HERE-203';
 const _catalogStartHerePaths = [
   'lib/features/catalog/data/catalog_repository.dart',
@@ -2448,7 +2595,16 @@ void validateVisualStage(Map stage,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
         ifsCurveFramingTask => ifsCurveFramingPaths,
         ifsSetFramingTask => ifsSetFramingPaths,
+        defaultViewFraming779Task => defaultViewFraming779Paths,
+        fibonacciWordFramingTask => fibonacciWordFramingPaths,
+        sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
+        tentMapFramingTask => tentMapFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
+        foldedSpaceTask => const [
+            'lib/core/modules/fractals/mandelbox_module.dart',
+            ..._maintenanceHelpers,
+          ],
+        deltoidFramingTask => deltoidFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
             ..._maintenanceHelpers,
@@ -2465,6 +2621,7 @@ void validateVisualStage(Map stage,
             'lib/l10n/app_localizations_es.dart',
             ..._maintenanceHelpers,
           ],
+        lifeLikeB000ExploreTask => _lifeLikeB000ExplorePaths,
         catalogStartHereTask => _catalogStartHerePaths,
         escapeTimeUniformDefaultsTask => const [
             'lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart',
@@ -2613,7 +2770,8 @@ void validateVisualStage(Map stage,
       'stage identity');
   final maintenance = maintenancePolicy != null;
   final editRandomize = stage['task'] == editRandomizeTask;
-  final catalogVisibility = stage['task'] == catalogStartHereTask;
+  final catalogVisibility = stage['task'] == catalogStartHereTask ||
+      stage['task'] == lifeLikeB000ExploreTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
@@ -2621,7 +2779,13 @@ void validateVisualStage(Map stage,
   final catalogDefaultFraming = stage['task'] == catalogDefaultFramingTask;
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
+  final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
+  final fibonacciWordFraming = stage['task'] == fibonacciWordFramingTask;
+  final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
+  final tentMapFraming = stage['task'] == tentMapFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
+  final foldedSpace = stage['task'] == foldedSpaceTask;
+  final deltoidFraming = stage['task'] == deltoidFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
       stage['task'] == sierpinskiTriangleFramingTask;
@@ -2756,7 +2920,13 @@ void validateVisualStage(Map stage,
         catalogDefaultFraming ||
         ifsCurveFraming ||
         ifsSetFraming ||
+        defaultViewFraming779 ||
+        fibonacciWordFraming ||
+        sierpinskiPentagonFraming ||
+        tentMapFraming ||
         mandelboxFraming ||
+        foldedSpace ||
+        deltoidFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
         reliefPaletteNames ||
@@ -2888,9 +3058,27 @@ void validateVisualStage(Map stage,
   } else if (ifsSetFraming) {
     visualRequire(visualHash(deltas) == _ifsSetFramingDeltaHash,
         'unapproved IFS-SET-FRAMING-777 semantic deltas');
+  } else if (defaultViewFraming779) {
+    visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
+        'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
+  } else if (fibonacciWordFraming) {
+    visualRequire(visualHash(deltas) == _fibonacciWordFramingDeltaHash,
+        'unapproved FIBONACCI-WORD-FRAMING-835 semantic deltas');
+  } else if (sierpinskiPentagonFraming) {
+    visualRequire(visualHash(deltas) == _sierpinskiPentagonFramingDeltaHash,
+        'unapproved SIERPINSKI-PENTAGON-FRAMING-836 semantic deltas');
+  } else if (tentMapFraming) {
+    visualRequire(visualHash(deltas) == _tentMapFramingDeltaHash,
+        'unapproved TENT-MAP-FRAMING-837 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
+  } else if (foldedSpace) {
+    visualRequire(visualHash(deltas) == _foldedSpaceDeltaHash,
+        'unapproved Folded Space preset change');
+  } else if (deltoidFraming) {
+    visualRequire(visualHash(deltas) == _deltoidFramingDeltaHash,
+        'unapproved Deltoid default framing change');
   } else if (mandelbulbFraming) {
     visualRequire(visualHash(deltas) == _mandelbulbFramingDeltaHash,
         'unapproved Mandelbulb framing semantic deltas');
@@ -3709,17 +3897,20 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
   final index = int.tryParse(path[2]);
   if (index == null || index < 0 || index >= records.length) return false;
   final record = records[index] as Map;
-  if (task == catalogStartHereTask) {
+  if (task == catalogStartHereTask || task == lifeLikeB000ExploreTask) {
+    final moduleId = task == catalogStartHereTask
+        ? 'f1143_anti_buddhabrot'
+        : 'life_like_b000_s000';
     final catalog = record['catalog'];
     return name == 'modules' &&
-        record['id'] == 'f1143_anti_buddhabrot' &&
+        record['id'] == moduleId &&
         path.length == 6 &&
         path[3] == 'catalog' &&
         path[4] == '0' &&
         path[5] == 'hidden_from_explore' &&
         catalog is List &&
         catalog.isNotEmpty &&
-        catalog.first['id'] == 'core.f1143_anti_buddhabrot' &&
+        catalog.first['id'] == 'core.$moduleId' &&
         delta['before'] == false &&
         delta['after'] == true;
   }
@@ -3732,6 +3923,24 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         path[3] == 'default' &&
         path[4] == 'view' &&
         ['zoom', 'rotX', 'rotY'].contains(path[5]);
+  }
+  if (task == foldedSpaceTask) {
+    return name == 'presets' &&
+        id == 'mandelbox' &&
+        path.length == 7 &&
+        path[3] == 'built_in' &&
+        path[4] == '0' &&
+        record['built_in'][0]['id'] == 'mandelbox-folded-space' &&
+        path[5] == 'view' &&
+        path[6] == 'zoom';
+  }
+  if (task == deltoidFramingTask) {
+    return name == 'presets' &&
+        id == 'deltoid' &&
+        path.length == 6 &&
+        path[3] == 'default' &&
+        path[4] == 'view' &&
+        ['panX', 'panY', 'zoom'].contains(path[5]);
   }
   if (task == mandelbulbFramingTask) {
     return name == 'presets' &&
@@ -4093,6 +4302,10 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == catalogDefaultFramingTask ||
               stage['task'] == ifsCurveFramingTask ||
               stage['task'] == ifsSetFramingTask ||
+              stage['task'] == defaultViewFraming779Task ||
+              stage['task'] == fibonacciWordFramingTask ||
+              stage['task'] == sierpinskiPentagonFramingTask ||
+              stage['task'] == tentMapFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
