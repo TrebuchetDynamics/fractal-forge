@@ -1,7 +1,7 @@
 {
   "lib/core/controllers/fractal_controller.dart": {
-    "after": "b170162fa9e7c7354c4c860ab8523dcfe07339fad4cdbb84028f07c75e167757",
-    "before": "055e68bfa2e399b4b6de8a5c8d4f41f067a793d2991ab7d0f07fdec1729c556c"
+    "after": "287a5ab0f0b7cef9dc6048b0a785b2ec9411a1487d789d26aecaea5d747a4ef7",
+    "before": "b8c61d8335e0d0cdf53f48e2be3b0493f39d023ddc231a3044c14dd578fe3bee"
   },
   "lib/core/models/attractor_trajectory_settings.dart": {
     "after": "08f1713125363ad393aaf697cfd6b7906575ac148951e941498c7521d6f955ee",
@@ -20,7 +20,7 @@
     "before": "8c37a5197ffac9b3182043dca1c77fb9ec9a0ff26c30fa19bb11787eba9b513b"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "e6e8c8a99f5dcf7a01c4a5906e1d79f4629e878e8abb818c0d96a85bbfdf1503",
-    "before": "92a7b377929986d48d7e874c2c9565b0d30c3838bfd19983152e32eb71279c80"
+    "after": "28581f6b71116bd6d0b77c01eb1f43c0849d2f4651f709f113454b030f22e4cd",
+    "before": "8a2cfff797677d2a1484c51b85a1b167dd179fa941db1e6da9770a88bb1485d7"
   }
 }

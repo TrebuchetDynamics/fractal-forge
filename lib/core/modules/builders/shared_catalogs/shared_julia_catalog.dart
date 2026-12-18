@@ -132,6 +132,8 @@ const List<SharedJuliaCatalogEntry> sharedJuliaCatalogEntries = [
   SharedJuliaCatalogEntry(
       id: 'f0166_chebyshev_julia',
       name: "Chebyshev Julia",
+      defaultZoom: 0.22,
+      defaultColorScheme: 1,
       cReal: -2.0,
       cImag: 0.0),
   SharedJuliaCatalogEntry(
@@ -291,6 +293,7 @@ List<FractalModule> buildSharedJuliaCatalogModules() =>
         .toList(growable: false);
 
 FractalModule _buildSharedJuliaModule(SharedJuliaCatalogEntry entry) {
+  final chebyshev = entry.id == 'f0166_chebyshev_julia';
   final parameters = [
     CommonFractalParams.iterations(
       defaultValue: entry.defaultIterations,
@@ -343,7 +346,16 @@ FractalModule _buildSharedJuliaModule(SharedJuliaCatalogEntry entry) {
     shaderAsset: 'shaders/escape_time_family/core/julia_gpu.frag',
     parameters: parameters,
     defaultPreset: defaultPreset,
-    builtInPresets: [defaultPreset],
+    builtInPresets: [
+      if (chebyshev)
+        defaultPreset.copyWith(
+          name: 'Classic',
+          params: {...defaultPreset.params, 'colorScheme': 0},
+          view: defaultPreset.view.copyWith(zoom: 1.25),
+        )
+      else
+        defaultPreset,
+    ],
     setUniforms: (shader, state, size, time) {
       set2DFrameUniforms(
         setFloat: shader.setFloat,
@@ -358,11 +370,11 @@ FractalModule _buildSharedJuliaModule(SharedJuliaCatalogEntry entry) {
             state.params, 'iterations', entry.defaultIterations.toDouble()),
       );
       shader.setFloat(7, readDouble(state.params, 'bailout', 4.0));
-      shader.setFloat(
-        8,
-        readDouble(
-            state.params, 'colorScheme', entry.defaultColorScheme.toDouble()),
-      );
+      final scheme = readDouble(
+          state.params, 'colorScheme', entry.defaultColorScheme.toDouble());
+      // Private shader code 65 selects the short Ocean cycle. Stored palettes
+      // stay in 0–63 and Classic uses the original Fire mapping.
+      shader.setFloat(8, chebyshev && scheme == 1 ? 65.0 : scheme);
       shader.setFloat(9, readDouble(state.params, 'juliaCReal', entry.cReal));
       shader.setFloat(10, readDouble(state.params, 'juliaCImag', entry.cImag));
       shader.setFloat(11, state.transparentBackground ? 1.0 : 0.0);

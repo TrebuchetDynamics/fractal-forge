@@ -1,0 +1,1 @@
+Explore Hénon recurrence plots and rotate Lorenz and Rössler trajectories in 3D. Several fractals now open with the full shape in view, and the viewer toolbar can be restored without losing your place. This update also expands translations and introduces the Aurora app icon.

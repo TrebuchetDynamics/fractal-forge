@@ -1502,6 +1502,115 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/controllers/fractal_controller.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('KALEIDOSCOPE-FILL-787', [
+    'lib/features/renderer/widgets/canvas/fractal_canvas.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('KICKED-HARPER-CONTRAST-788', [
+    'shaders/lyapunov_and_stability/kicked_harper_map_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('CELTIC-SIX-JULIA-790', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('TRICORN-SIX-JULIA-792', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MAGNET-II-JULIA-FIT-793', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('ARROWHEAD-797', [
+    'shaders/ifs_and_geometric/sierpinski_arrowhead_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('INVERSE-FIFTH-FRAMING-800', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    'lib/core/services/platform/deep_link_codec.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('PYTHAGOREAN-TREE-799', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'shaders/ifs_and_geometric/pythagorean_tree_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-788', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('FIBONACCI-WORD-CURVE-835', [
+    'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MAGNET-ONE-JULIA-801', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('COSINE-JULIA-ZOOM-802', [
+    'shaders/trigonometric_and_transcendental/elementary_trig/cosine_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('SEC-OPENING-796', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('SIERPINSKI-PENTAGON-FIGURE-836', [
+    'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('TENT-MAP-ORBIT-DIAGRAM-837', [
+    'shaders/lyapunov_and_stability/tent_map_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('SECANT-SETTLED-ORBITS-838', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('COSH-JULIA-ZOOM-803', [
+    'shaders/trigonometric_and_transcendental/hyperbolic/cosh_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('PERCOLATION-CARPET-ZOOM-804', [
+    'shaders/cellular_and_stochastic/mandelbrot_percolation_carpet_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MINKOWSKI-ZOOM-805', [
+    'shaders/number_theory/minkowski_question_mark_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('TANH-JULIA-ZOOM-806', [
+    'shaders/trigonometric_and_transcendental/hyperbolic/tanh_julia_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('DRUID-FRAMING-807', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MULTIJULIA-FRAMING-809', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('BASILICA-FRAMING-810', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('LEVY-C-CURVE-811', [
+    'shaders/ifs_and_geometric/levy_c_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('TERDRAGON-812', [
+    'shaders/ifs_and_geometric/terdragon_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('BUFFALO-SIX-FRAMING-813', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1606,6 +1715,65 @@ const defaultViewFraming779Paths = [
 // Magnet II Julia and Transcendental Sin; no named presets.
 const _defaultViewFraming779DeltaHash =
     'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
+const fibonacciWordFramingTask = 'FIBONACCI-WORD-FRAMING-835';
+const fibonacciWordFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan x and zoom of Fibonacci Word Fractal; no named presets.
+const _fibonacciWordFramingDeltaHash =
+    'ae27aeb47ea53b42caafdd418e9b9b95b66b9959b837bd1711627c36b44fee48';
+const sierpinskiPentagonFramingTask = 'SIERPINSKI-PENTAGON-FRAMING-836';
+const sierpinskiPentagonFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan and zoom of Sierpinski Pentagon; no named presets.
+const _sierpinskiPentagonFramingDeltaHash =
+    '618c2f42e71bda0cd6f5a778158a4dbafcbbca9f15337864e56bfa9f74ccaf08';
+const tentMapFramingTask = 'TENT-MAP-FRAMING-837';
+const tentMapFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan y and zoom of Tent Map; no named presets.
+const _tentMapFramingDeltaHash =
+    '202c0aca92196ff806eb980fb8c59bc72c37825ef5d8fff196047be1141e6ad7';
+const magnetTypeOneFramingTask = 'MAGNET-TYPE-1-FRAMING-814';
+const magnetTypeOneFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  ..._maintenanceHelpers,
+];
+const _magnetTypeOneFramingDeltaHash =
+    '9435576e7b7b2138211bca7dfd502be69f1bb99c07f310f18739c2d7bc3d7883';
+const burningSixJuliaTask = 'BURNING-SHIP-SIX-JULIA-815';
+const burningSixJuliaPaths = [
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+  ..._maintenanceHelpers,
+];
+const _burningSixJuliaDeltaHash =
+    '0e4d4c02748c7f2a48deab91ab5633d93c89631bc26ae524af37c329f9e8f238';
+const multirotPlanesFramingTask = 'MULTIROT-PLANES-FRAMING-816';
+const multirotPlanesFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_32_planar_slices.dart',
+  'lib/core/controllers/fractal_controller.dart',
+  ..._maintenanceHelpers,
+];
+const _multirotPlanesFramingDeltaHash =
+    '60945fe2f0293267ebbbee34ded2947cdeced6816c25212962a93b11ca30bf7f';
+const chebyshevJuliaBandsTask = 'CHEBYSHEV-JULIA-BANDS-839';
+const chebyshevShader = 'shaders/escape_time_family/core/julia_gpu.frag';
+const chebyshevJuliaBandsPaths = [
+  'lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart',
+  'lib/core/controllers/fractal_controller.dart',
+  chebyshevShader,
+  ..._maintenanceHelpers,
+];
+const _chebyshevJuliaBandsDeltaHash =
+    'b7075316ff96665c874ce59a3cf3dd5503e01a70b54f9f12e2f534cd33de5ce3';
 const chenDadrasTrajectoriesTask = 'CHEN-DADRAS-TRAJECTORIES-840';
 const chenDadrasTrajectoriesPaths = [
   'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart',
@@ -1632,6 +1800,28 @@ const mandelboxFramingPaths = [
 // Only Mandelbox default zoom and X/Y rotation; no named presets.
 const _mandelboxFramingDeltaHash =
     'e5fd0f3e3a828bd895ee7f95fd2d35473049d55f7e47da13bc7ad32d759548c2';
+const foldedSpaceTask = 'MANDELBOX-FOLDED-SPACE-789';
+const _foldedSpaceDeltaHash =
+    '55e0611adc5d6c421dcabb1ffa7a444d4d59bba09f638fc1cac0930ab0980e1b';
+const deltoidFramingTask = 'DELTOID-FRAMING-798';
+const deltoidFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+const _deltoidFramingDeltaHash =
+    '3333c39e5b4c07e161bfd8a5a41a599d84290bcfe05ca651442cdc7861c85598';
+const phoenixJuliaFramingTask = 'PHOENIX-JULIA-FRAMING-808';
+const phoenixJuliaFramingPaths = [
+  'lib/core/controllers/fractal_controller.dart',
+  'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+  'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+const _phoenixJuliaFramingDeltaHash =
+    '98994fbaf83b27e9ebc7a84aff995597a60e3ffa1898b0ce963172f97511970d';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
 const _mandelbulbFramingDeltaHash =
@@ -2496,8 +2686,21 @@ void validateVisualStage(Map stage,
         ifsCurveFramingTask => ifsCurveFramingPaths,
         ifsSetFramingTask => ifsSetFramingPaths,
         defaultViewFraming779Task => defaultViewFraming779Paths,
+        fibonacciWordFramingTask => fibonacciWordFramingPaths,
+        sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
+        tentMapFramingTask => tentMapFramingPaths,
+        magnetTypeOneFramingTask => magnetTypeOneFramingPaths,
+        burningSixJuliaTask => burningSixJuliaPaths,
+        multirotPlanesFramingTask => multirotPlanesFramingPaths,
+        chebyshevJuliaBandsTask => chebyshevJuliaBandsPaths,
         chenDadrasTrajectoriesTask => chenDadrasTrajectoriesPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
+        foldedSpaceTask => const [
+            'lib/core/modules/fractals/mandelbox_module.dart',
+            ..._maintenanceHelpers,
+          ],
+        deltoidFramingTask => deltoidFramingPaths,
+        phoenixJuliaFramingTask => phoenixJuliaFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
             ..._maintenanceHelpers,
@@ -2673,8 +2876,18 @@ void validateVisualStage(Map stage,
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
   final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
+  final fibonacciWordFraming = stage['task'] == fibonacciWordFramingTask;
+  final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
+  final tentMapFraming = stage['task'] == tentMapFramingTask;
+  final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
+  final burningSixJulia = stage['task'] == burningSixJuliaTask;
+  final multirotPlanesFraming = stage['task'] == multirotPlanesFramingTask;
+  final chebyshevJuliaBands = stage['task'] == chebyshevJuliaBandsTask;
   final chenDadrasTrajectories = stage['task'] == chenDadrasTrajectoriesTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
+  final foldedSpace = stage['task'] == foldedSpaceTask;
+  final deltoidFraming = stage['task'] == deltoidFramingTask;
+  final phoenixJuliaFraming = stage['task'] == phoenixJuliaFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
       stage['task'] == sierpinskiTriangleFramingTask;
@@ -2810,8 +3023,18 @@ void validateVisualStage(Map stage,
         ifsCurveFraming ||
         ifsSetFraming ||
         defaultViewFraming779 ||
+        fibonacciWordFraming ||
+        sierpinskiPentagonFraming ||
+        tentMapFraming ||
+        magnetTypeOneFraming ||
+        burningSixJulia ||
+        multirotPlanesFraming ||
+        chebyshevJuliaBands ||
         chenDadrasTrajectories ||
         mandelboxFraming ||
+        foldedSpace ||
+        deltoidFraming ||
+        phoenixJuliaFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
         reliefPaletteNames ||
@@ -2946,12 +3169,42 @@ void validateVisualStage(Map stage,
   } else if (defaultViewFraming779) {
     visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
         'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
+  } else if (fibonacciWordFraming) {
+    visualRequire(visualHash(deltas) == _fibonacciWordFramingDeltaHash,
+        'unapproved FIBONACCI-WORD-FRAMING-835 semantic deltas');
+  } else if (sierpinskiPentagonFraming) {
+    visualRequire(visualHash(deltas) == _sierpinskiPentagonFramingDeltaHash,
+        'unapproved SIERPINSKI-PENTAGON-FRAMING-836 semantic deltas');
+  } else if (tentMapFraming) {
+    visualRequire(visualHash(deltas) == _tentMapFramingDeltaHash,
+        'unapproved TENT-MAP-FRAMING-837 semantic deltas');
+  } else if (magnetTypeOneFraming) {
+    visualRequire(visualHash(deltas) == _magnetTypeOneFramingDeltaHash,
+        'unapproved MAGNET-TYPE-1-FRAMING-814 semantic deltas');
+  } else if (burningSixJulia) {
+    visualRequire(visualHash(deltas) == _burningSixJuliaDeltaHash,
+        'unapproved BURNING-SHIP-SIX-JULIA-815 semantic deltas');
+  } else if (multirotPlanesFraming) {
+    visualRequire(visualHash(deltas) == _multirotPlanesFramingDeltaHash,
+        'unapproved MULTIROT-PLANES-FRAMING-816 semantic deltas');
+  } else if (chebyshevJuliaBands) {
+    visualRequire(visualHash(deltas) == _chebyshevJuliaBandsDeltaHash,
+        'unapproved CHEBYSHEV-JULIA-BANDS-839 semantic deltas');
   } else if (chenDadrasTrajectories) {
     visualRequire(visualHash(deltas) == _chenDadrasTrajectoriesDeltaHash,
         'unapproved CHEN-DADRAS-TRAJECTORIES-840 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
+  } else if (foldedSpace) {
+    visualRequire(visualHash(deltas) == _foldedSpaceDeltaHash,
+        'unapproved Folded Space preset change');
+  } else if (deltoidFraming) {
+    visualRequire(visualHash(deltas) == _deltoidFramingDeltaHash,
+        'unapproved Deltoid default framing change');
+  } else if (phoenixJuliaFraming) {
+    visualRequire(visualHash(deltas) == _phoenixJuliaFramingDeltaHash,
+        'unapproved Phoenix Julia default framing change');
   } else if (mandelbulbFraming) {
     visualRequire(visualHash(deltas) == _mandelbulbFramingDeltaHash,
         'unapproved Mandelbulb framing semantic deltas');
@@ -3010,6 +3263,10 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (chebyshevJuliaBands) {
+    visualRequire(artifacts.length == 1 && artifacts.single['asset'] == chebyshevShader,
+        'Chebyshev Julia compiled shader');
+  }
   if (lyapunov) {
     visualRequire(artifacts.length == 1, 'Lyapunov compiled shader');
   }
@@ -3036,6 +3293,7 @@ void validateVisualStage(Map stage,
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (chebyshevJuliaBands && asset == chebyshevShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
                 (lazySusan && asset == _flameShader) ||
@@ -3797,6 +4055,32 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         path[4] == 'view' &&
         ['zoom', 'rotX', 'rotY'].contains(path[5]);
   }
+  if (task == foldedSpaceTask) {
+    return name == 'presets' &&
+        id == 'mandelbox' &&
+        path.length == 7 &&
+        path[3] == 'built_in' &&
+        path[4] == '0' &&
+        record['built_in'][0]['id'] == 'mandelbox-folded-space' &&
+        path[5] == 'view' &&
+        path[6] == 'zoom';
+  }
+  if (task == deltoidFramingTask) {
+    return name == 'presets' &&
+        id == 'deltoid' &&
+        path.length == 6 &&
+        path[3] == 'default' &&
+        path[4] == 'view' &&
+        ['panX', 'panY', 'zoom'].contains(path[5]);
+  }
+  if (task == phoenixJuliaFramingTask) {
+    return name == 'presets' &&
+        id == 'phoenix_julia' &&
+        path.length == 6 &&
+        path[3] == 'default' &&
+        path[4] == 'view' &&
+        ['panX', 'panY', 'zoom'].contains(path[5]);
+  }
   if (task == mandelbulbFramingTask) {
     return name == 'presets' &&
         id == 'mandelbulb' &&
@@ -4158,6 +4442,13 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == ifsCurveFramingTask ||
               stage['task'] == ifsSetFramingTask ||
               stage['task'] == defaultViewFraming779Task ||
+              stage['task'] == fibonacciWordFramingTask ||
+              stage['task'] == sierpinskiPentagonFramingTask ||
+              stage['task'] == tentMapFramingTask ||
+              stage['task'] == magnetTypeOneFramingTask ||
+              stage['task'] == burningSixJuliaTask ||
+              stage['task'] == multirotPlanesFramingTask ||
+              stage['task'] == chebyshevJuliaBandsTask ||
               stage['task'] == chenDadrasTrajectoriesTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
