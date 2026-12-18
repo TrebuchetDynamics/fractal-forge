@@ -1587,6 +1587,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/trigonometric_and_transcendental/hyperbolic/tanh_julia_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DRUID-FRAMING-807', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
