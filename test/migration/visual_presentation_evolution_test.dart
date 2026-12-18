@@ -585,9 +585,45 @@ void main() {
       defaultViewFraming779Paths,
     ),
     (
+      'FIBONACCI-WORD-FRAMING-835 binds only its sources and exact default view',
+      fibonacciWordFramingTask,
+      'MIX-FLAT-DEFAULTS-788',
+      fibonacciWordFramingPaths,
+    ),
+    (
+      'SIERPINSKI-PENTAGON-FRAMING-836 binds only its sources and exact default view',
+      sierpinskiPentagonFramingTask,
+      'SEC-OPENING-796',
+      sierpinskiPentagonFramingPaths,
+    ),
+    (
+      'TENT-MAP-FRAMING-837 binds only its sources and exact default view',
+      tentMapFramingTask,
+      'SIERPINSKI-PENTAGON-FIGURE-836',
+      tentMapFramingPaths,
+    ),
+    (
+      'Deltoid framing binds only its sources and exact default view',
+      deltoidFramingTask,
+      'TENT-MAP-ORBIT-DIAGRAM-837',
+      deltoidFramingPaths,
+    ),
+    (
+      'PHOENIX-JULIA-FRAMING-808 binds only its sources and exact default view',
+      phoenixJuliaFramingTask,
+      'MULTIJULIA-FRAMING-809',
+      phoenixJuliaFramingPaths,
+    ),
+    (
+      'MAGNET-TYPE-1-FRAMING-814 binds only the intended preset changes',
+      magnetTypeOneFramingTask,
+      'BUFFALO-SIX-FRAMING-813',
+      magnetTypeOneFramingPaths,
+    ),
+    (
       'BURNING-SHIP-SIX-JULIA-815 binds only the opening view and palette',
       burningSixJuliaTask,
-      'CELTIC-POWER7-FRAME-785',
+      'MAGNET-TYPE-1-FRAMING-814',
       burningSixJuliaPaths,
     ),
   ]) {
