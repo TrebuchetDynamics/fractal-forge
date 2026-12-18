@@ -114,6 +114,13 @@ Verification: run from the execution checkout root with the pinned isolated/prov
 
 <!-- MANUAL: -->
 
+## New mathematical algorithms
+
+You must implement every new mathematical domain algorithm in Rust, even in an
+existing file. Keep reusable math in `fractal-core` and new rendering infrastructure
+in Rust with `wgpu` outside the core. Fix existing Dart or shader paths in place;
+require parity tests before switching owners. Follow the [contributor rule and examples](CONTRIBUTING.md#new-mathematical-algorithms).
+
 ## Standing release defaults
 
 The owner confirmed these defaults on 2026-10-29. An explicit release request authorizes production publication of every qualified platform, including a partial subset when other platforms fail or are unavailable. **Do not ask for another approval just because only some platforms qualify.** Prepare and verify first, then publish the qualified subset automatically.
