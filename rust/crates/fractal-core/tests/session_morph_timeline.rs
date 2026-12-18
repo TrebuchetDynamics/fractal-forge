@@ -226,3 +226,165 @@ fn independent_parameter_generations_seeded_targets_and_atomic_rejection() {
     assert_eq!(tick(&mut s, morph), replaced);
     assert_ne!(replaced.morph_timeline_token(), Some(morph));
 }
+
+// Rows are [module, previous, active, progress], in controller read order.
+#[derive(Debug, PartialEq, serde::Deserialize)]
+struct Sample {
+    module: String,
+    previous: Option<String>,
+    active: bool,
+    progress: f64,
+}
+
+impl Sample {
+    fn agrees(&self, state: &Snapshot) -> bool {
+        let progress = state.morph_progress();
+        self.module == state.module_id()
+            && self.previous.as_deref() == state.previous_module_id()
+            && self.active == state.is_morphing()
+            && self.active == state.morph_timeline_token().is_some()
+            && (self.progress == progress
+                || (progress > 0.0
+                    && progress < 1.0
+                    && self.progress > 0.0
+                    && self.progress < 1.0
+                    && (self.progress - progress).abs() <= 1e-12))
+    }
+}
+
+#[derive(serde::Deserialize)]
+struct Trace {
+    binding: String,
+    automated: bool,
+    period_ms: u64,
+    callbacks: usize,
+    disposed_timer_active: bool,
+    samples: Vec<Sample>,
+    notifications: Vec<Vec<Sample>>,
+    lifecycle: std::collections::BTreeMap<String, Sample>,
+}
+
+fn controller_trace() -> Trace {
+    serde_json::from_str(include_str!(
+        "../../../../docs/qa/rust-m2-session-stage-d/morph/trace.json"
+    ))
+    .unwrap()
+}
+
+fn accepted_tick(s: &mut Session, token: MorphTimelineToken) -> Snapshot {
+    let before = s.snapshot().revision();
+    let state = tick(s, token);
+    assert_eq!(state.revision(), before + 1);
+    state
+}
+
+#[test]
+fn every_detached_tick_matches_the_running_controller() {
+    let trace = controller_trace();
+    assert_eq!(trace.binding, "WidgetsFlutterBinding");
+    assert!(!trace.automated);
+    assert_eq!(trace.period_ms, 16);
+    assert_eq!(trace.callbacks, 36);
+    assert_eq!(trace.samples.len(), 37);
+    assert_eq!(trace.notifications.len(), 37);
+    let mut s = session();
+    let mut state = apply(&mut s, &[select("julia", false)]);
+    let token = state.morph_timeline_token().unwrap();
+    for (step, sample) in trace.samples.iter().enumerate() {
+        if step != 0 {
+            state = accepted_tick(&mut s, token);
+        }
+        assert!(
+            sample.agrees(&state),
+            "controller step {step}: {sample:?}, Rust progress {}",
+            state.morph_progress()
+        );
+        let notices = &trace.notifications[step];
+        assert_eq!(notices.len(), if step == 36 { 2 } else { 1 });
+        assert_eq!(notices.last(), Some(sample));
+    }
+    let terminal = &trace.notifications[36][0];
+    assert_eq!(terminal.module, "julia");
+    assert_eq!(terminal.previous.as_deref(), Some("mandelbrot"));
+    assert!(terminal.active);
+    assert_eq!(terminal.progress, 1.0);
+}
+
+#[test]
+fn controller_continuations_replacement_and_independent_parameters() {
+    let trace = controller_trace();
+    assert!(!trace.disposed_timer_active);
+    let events = trace.lifecycle;
+    let check = |event: &str, state: &Snapshot| {
+        assert!(
+            events[event].agrees(state),
+            "controller event {event}: {:?}, Rust progress {}",
+            events[event],
+            state.morph_progress()
+        );
+    };
+    let mut s = session();
+    let disabled = |s: &mut Session, id| {
+        s.apply_batch_with_module_animation(7, s.snapshot().revision(), &[select(id, false)], false)
+            .unwrap()
+    };
+    disabled(&mut s, "julia");
+    check("sameIdle", &apply(&mut s, &[select("julia", false)]));
+    check("disabledIdle", &disabled(&mut s, "mandelbrot"));
+    let old = apply(&mut s, &[select("julia", false)])
+        .morph_timeline_token()
+        .unwrap();
+    check("firstTick", &accepted_tick(&mut s, old));
+    let same = apply(&mut s, &[select("julia", false)]);
+    check("sameActive", &same);
+    let params = s
+        .start_seeded_param_timeline(7, same.revision(), 42)
+        .unwrap();
+    let partial = s
+        .tick_param_timeline(7, s.snapshot().revision(), params)
+        .unwrap();
+    check("parameterTick", &partial);
+    let continued = accepted_tick(&mut s, old);
+    check("continued", &continued);
+    assert_eq!(continued.params(), partial.params());
+    let replaced = apply(&mut s, &[select("mandelbrot", false)]);
+    check("replaced", &replaced);
+    let new = replaced.morph_timeline_token().unwrap();
+    assert_ne!(new, old);
+    assert_eq!(tick(&mut s, old), replaced);
+    assert_eq!(
+        s.tick_param_timeline(7, replaced.revision(), params)
+            .unwrap(),
+        replaced
+    );
+    check("obsolete", &s.snapshot());
+    check("replacementTick", &accepted_tick(&mut s, new));
+    check("disabledActive", &disabled(&mut s, "julia"));
+    check("afterDisabled", &accepted_tick(&mut s, new));
+    check("reset", &apply(&mut s, &[Command::ResetSession]));
+    check("afterReset", &accepted_tick(&mut s, new));
+    // Dart disposal cancels delivery, not a publication of settled state.
+    let cancelled = s
+        .cancel_morph_timeline(7, s.snapshot().revision(), new)
+        .unwrap();
+    assert_eq!(tick(&mut s, new), cancelled);
+}
+
+#[test]
+fn rejects_altered_controller_progress_including_near_endpoints() {
+    let mut trace = controller_trace();
+    let mut s = session();
+    let mut state = apply(&mut s, &[select("julia", false)]);
+    let token = state.morph_timeline_token().unwrap();
+    for (step, sample) in trace.samples.iter_mut().enumerate() {
+        if step != 0 {
+            state = tick(&mut s, token);
+        }
+        sample.progress += match step {
+            0 => 1e-13,
+            36 => -1e-13,
+            _ => 2e-12,
+        };
+        assert!(!sample.agrees(&state), "altered step {step}");
+    }
+}
