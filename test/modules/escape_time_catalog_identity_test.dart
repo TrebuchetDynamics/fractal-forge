@@ -22,11 +22,17 @@ Map<String, Object?> _presetIdentity(FractalPreset preset) {
     expect(params['iterations'], 160.0);
     params['iterations'] = 204.0;
   }
+  final view = preset.toJson()['view'] as Map<String, Object?>;
+  // #789 reframed this named preset. Keep the pre-refactor hash intact.
+  if (preset.moduleId == 'mandelbox' && preset.id == 'mandelbox-folded-space') {
+    expect(view['zoom'], 0.14, reason: 'Folded Space framing');
+    view['zoom'] = 0.55;
+  }
   return {
     'id': preset.id,
     'name': preset.name,
     'params': params,
-    'view': preset.toJson()['view'],
+    'view': view,
   };
 }
 
@@ -242,6 +248,16 @@ void main() {
         expect(module.hidesEffectControls, isTrue);
         final rows = module.parameters.singleWhere((p) => p.id == 'iterations');
         expect((rows.min, rows.max, rows.defaultValue), (1, 160, 160));
+      }
+      if (module.id == 'fibonacci_word') {
+        // #835 frames the whole curve. Classic keeps the captured view, so
+        // only the pan and the zoom leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (0.0, 0.0, 0.8),
+            reason: 'Fibonacci Word default framing');
+        view
+          ..['panX'] = 0.2
+          ..['zoom'] = 0.4;
       }
       return jsonEncode({
         'id': module.id,

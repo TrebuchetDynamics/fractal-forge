@@ -597,6 +597,48 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(celticSixJulia);
+  final foldedSpace = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-789.json')
+      .readAsStringSync()) as Map;
+  expect(foldedSpace.keys, unorderedEquals([
+    'lib/core/modules/fractals/mandelbox_module.dart',
+    self,
+  ]));
+  applyTransition(foldedSpace);
+  final tricornSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-792.json')
+      .readAsStringSync()) as Map;
+  expect(tricornSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(tricornSixJulia);
+  final magnetTwoJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-793.json')
+      .readAsStringSync()) as Map;
+  expect(magnetTwoJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(magnetTwoJulia);
+  final inverseFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-800.json')
+      .readAsStringSync()) as Map;
+  expect(inverseFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    self,
+  ]));
+  applyTransition(inverseFifth);
+  final fibonacciWordFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-835.json')
+      .readAsStringSync()) as Map;
+  expect(fibonacciWordFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(fibonacciWordFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

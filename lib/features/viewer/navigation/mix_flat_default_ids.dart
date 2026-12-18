@@ -77,7 +77,6 @@ const mixFlatDefaultIds = <String>{
   'perp_celtic_cubic',
   'perron_tree',
   'phoenix_julia',
-  'pythagorean_tree',
   'rule90_linear_ca',
   'secant_mandelbrot',
   'sierpinski_arrowhead',

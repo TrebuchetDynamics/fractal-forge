@@ -67,6 +67,9 @@ class FractalController extends ChangeNotifier {
     'heart_julia': Rect.fromLTRB(-1.33, -0.92, 1.1, 0.92),
     // Folding preserves magnitude. For the default c, 1.1^6 - |c| > 1.1.
     'celtic_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
+    // Conjugation preserves magnitude. For the default c, 1.1^6 - |c| > 1.1.
+    'tricorn_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
+    'magnet2_julia': Rect.fromLTRB(-9.8, -9.4, 5.1, 9.7),
   };
 
   /// Plane bounds for framing a whole set, when defined for [moduleId].
@@ -622,6 +625,8 @@ class FractalController extends ChangeNotifier {
       return _module.defaultPreset.view;
     }
     if (viewport != null && !viewport.isEmpty && viewport.isFinite) {
+      final preset = _module.defaultPreset.view;
+      if (preset.openingZoom != null) return preset.resolveOpening();
       final bounds = _wholeShapeBounds[_module.id];
       if (bounds != null) return fitPlaneBounds(bounds, viewport);
       if (_module.dimension == FractalDimension.threeD) {
@@ -1140,6 +1145,7 @@ class FractalController extends ChangeNotifier {
   }
 
   FractalViewState _normalizedViewForSnapshot(FractalViewState view) {
+    view = view.resolveOpening();
     // Recognize legacy shader-space coordinates within the old intended
     // frame. Those ranges are disjoint from today's bounded local pan.
     double localPan(double saved, double origin) {

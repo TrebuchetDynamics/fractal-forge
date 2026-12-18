@@ -1514,6 +1514,38 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/controllers/fractal_controller.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('TRICORN-SIX-JULIA-792', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MAGNET-II-JULIA-FIT-793', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('ARROWHEAD-797', [
+    'shaders/ifs_and_geometric/sierpinski_arrowhead_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('INVERSE-FIFTH-FRAMING-800', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    'lib/core/services/platform/deep_link_codec.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('PYTHAGOREAN-TREE-799', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'shaders/ifs_and_geometric/pythagorean_tree_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('MIX-FLAT-DEFAULTS-788', [
+    'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
+  MaintenanceStage('FIBONACCI-WORD-CURVE-835', [
+    'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('SECANT-SETTLED-ORBITS-838', [
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag',
@@ -1623,6 +1655,15 @@ const defaultViewFraming779Paths = [
 // Magnet II Julia and Transcendental Sin; no named presets.
 const _defaultViewFraming779DeltaHash =
     'bca9630a2a616a68def078efa6fdac56cafbbf4e144bafb4a3e7890a4384d156';
+const fibonacciWordFramingTask = 'FIBONACCI-WORD-FRAMING-835';
+const fibonacciWordFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan x and zoom of Fibonacci Word Fractal; no named presets.
+const _fibonacciWordFramingDeltaHash =
+    'ae27aeb47ea53b42caafdd418e9b9b95b66b9959b837bd1711627c36b44fee48';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -1633,6 +1674,9 @@ const mandelboxFramingPaths = [
 // Only Mandelbox default zoom and X/Y rotation; no named presets.
 const _mandelboxFramingDeltaHash =
     'e5fd0f3e3a828bd895ee7f95fd2d35473049d55f7e47da13bc7ad32d759548c2';
+const foldedSpaceTask = 'MANDELBOX-FOLDED-SPACE-789';
+const _foldedSpaceDeltaHash =
+    '55e0611adc5d6c421dcabb1ffa7a444d4d59bba09f638fc1cac0930ab0980e1b';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
 const _mandelbulbFramingDeltaHash =
@@ -2497,7 +2541,12 @@ void validateVisualStage(Map stage,
         ifsCurveFramingTask => ifsCurveFramingPaths,
         ifsSetFramingTask => ifsSetFramingPaths,
         defaultViewFraming779Task => defaultViewFraming779Paths,
+        fibonacciWordFramingTask => fibonacciWordFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
+        foldedSpaceTask => const [
+            'lib/core/modules/fractals/mandelbox_module.dart',
+            ..._maintenanceHelpers,
+          ],
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
             ..._maintenanceHelpers,
@@ -2673,7 +2722,9 @@ void validateVisualStage(Map stage,
   final ifsCurveFraming = stage['task'] == ifsCurveFramingTask;
   final ifsSetFraming = stage['task'] == ifsSetFramingTask;
   final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
+  final fibonacciWordFraming = stage['task'] == fibonacciWordFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
+  final foldedSpace = stage['task'] == foldedSpaceTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
       stage['task'] == sierpinskiTriangleFramingTask;
@@ -2809,7 +2860,9 @@ void validateVisualStage(Map stage,
         ifsCurveFraming ||
         ifsSetFraming ||
         defaultViewFraming779 ||
+        fibonacciWordFraming ||
         mandelboxFraming ||
+        foldedSpace ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
         reliefPaletteNames ||
@@ -2944,9 +2997,15 @@ void validateVisualStage(Map stage,
   } else if (defaultViewFraming779) {
     visualRequire(visualHash(deltas) == _defaultViewFraming779DeltaHash,
         'unapproved DEFAULT-VIEW-FRAMING-779 semantic deltas');
+  } else if (fibonacciWordFraming) {
+    visualRequire(visualHash(deltas) == _fibonacciWordFramingDeltaHash,
+        'unapproved FIBONACCI-WORD-FRAMING-835 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
+  } else if (foldedSpace) {
+    visualRequire(visualHash(deltas) == _foldedSpaceDeltaHash,
+        'unapproved Folded Space preset change');
   } else if (mandelbulbFraming) {
     visualRequire(visualHash(deltas) == _mandelbulbFramingDeltaHash,
         'unapproved Mandelbulb framing semantic deltas');
@@ -3792,6 +3851,16 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         path[4] == 'view' &&
         ['zoom', 'rotX', 'rotY'].contains(path[5]);
   }
+  if (task == foldedSpaceTask) {
+    return name == 'presets' &&
+        id == 'mandelbox' &&
+        path.length == 7 &&
+        path[3] == 'built_in' &&
+        path[4] == '0' &&
+        record['built_in'][0]['id'] == 'mandelbox-folded-space' &&
+        path[5] == 'view' &&
+        path[6] == 'zoom';
+  }
   if (task == mandelbulbFramingTask) {
     return name == 'presets' &&
         id == 'mandelbulb' &&
@@ -4153,6 +4222,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == ifsCurveFramingTask ||
               stage['task'] == ifsSetFramingTask ||
               stage['task'] == defaultViewFraming779Task ||
+              stage['task'] == fibonacciWordFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

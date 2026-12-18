@@ -137,6 +137,13 @@ class FractalViewState {
   /// Supported GPU views use [deepAnchor] above the legacy `1e12` ceiling.
   final double zoom;
 
+  /// Optional framing of a built-in unit camera, never a saved coordinate.
+  /// Resolve it before navigation so gestures and saves use absolute zoom.
+  final double? openingZoom;
+
+  FractalViewState resolveOpening() =>
+      openingZoom == null ? this : copyWith(zoom: openingZoom);
+
   /// Only deep navigation needs grid metadata. Shallow anchored snapshots
   /// retain their original serialized form.
   bool get isDeepZoom =>
@@ -165,6 +172,7 @@ class FractalViewState {
   FractalViewState({
     required Vector2 pan,
     required this.zoom,
+    this.openingZoom,
     required Vector3 rotation,
     this.trajectory,
     this.deepAnchor,
@@ -178,6 +186,7 @@ class FractalViewState {
   FractalViewState.initial()
       : _pan = Vector2.zero(),
         zoom = 1.0,
+        openingZoom = null,
         trajectory = null,
         deepAnchor = null,
         _rotation = Vector3.zero();
@@ -232,6 +241,14 @@ class FractalViewState {
     return FractalViewState(
       pan: pan ?? _pan,
       zoom: zoom ?? this.zoom,
+      // Snapshot copies retain the framing; explicit cameras are absolute.
+      openingZoom: pan == null &&
+              zoom == null &&
+              rotation == null &&
+              deepAnchor == null &&
+              trajectory == null
+          ? openingZoom
+          : null,
       rotation: rotation ?? _rotation,
       trajectory: clearTrajectory ? null : trajectory ?? this.trajectory,
       deepAnchor: clearDeepAnchor ? null : deepAnchor ?? this.deepAnchor,

@@ -13,7 +13,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/viewer_test_app.dart';
 
-const _id = 'celtic_power6_julia';
+const _id = 'tricorn_power6_julia';
 
 Future<void> _checkFrame(FractalController controller, Size size) async {
   final module = controller.module;
@@ -76,7 +76,7 @@ void main() {
     const Size.square(600),
     const Size(800, 480),
   ]) {
-    testWidgets('Celtic⁶ Julia fits when opened from Explore at $size', (
+    testWidgets('Tricorn⁶ Julia fits when opened from Explore at $size', (
       tester,
     ) async {
       SharedPreferences.setMockInitialValues({});
@@ -105,7 +105,7 @@ void main() {
       await tester.pumpAndSettle();
       await tester.enterText(
         find.byKey(const Key('catalogSearchField')),
-        'Celtic⁶ Julia',
+        'Tricorn⁶ Julia',
       );
       await tester.pump(const Duration(milliseconds: 350));
       await tester.pumpAndSettle();
@@ -120,13 +120,13 @@ void main() {
       expect(controller.params['iterations'], 200);
       expect(controller.params['power'], 6.0);
       final link = DeepLinkService.parseIncomingLink(
-        'https://fractal.trebuchetdynamics.com/view?t=celtic_power6_julia&z=1.320588&x=-0.523529&y=0.152941&p.colorScheme=0',
+        'https://fractal.trebuchetdynamics.com/view?t=tricorn_power6_julia&z=1.260588&x=-0.466667&y=0.168627&p.colorScheme=0',
       )!;
       expect(link.type, _id);
       final saved = link.toViewState();
       expect(
         [saved.pan.x, saved.pan.y, saved.zoom],
-        [-0.523529, 0.152941, 1.320588],
+        [-0.466667, 0.168627, 1.260588],
       );
       await tester.runAsync(() => _checkFrame(controller, size));
       expect(controller.view.zoom, lessThan(saved.zoom));
@@ -134,6 +134,7 @@ void main() {
         module: controller.registry.byId(link.type),
         params: link.toParams(),
         view: saved,
+        animateModule: false,
       );
       expect(restored, isTrue);
       expect(controller.view.zoom, saved.zoom);

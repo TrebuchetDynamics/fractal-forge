@@ -111,3 +111,26 @@ meet the limits of ≤0.85 / ≥15 / ≤0.85 and retain their previous views as 
 The last two are reference captures, not passes. [#838](https://github.com/TrebuchetDynamics/fractal-forge/issues/838)
 tracks colouring the bounded orbits of Secant Julia, and [#839](https://github.com/TrebuchetDynamics/fractal-forge/issues/839)
 tracks exterior contrast around the real segment of Chebyshev Julia without changing z² − 2.
+
+### Magnet II Julia in square and wide windows (#793)
+
+Linux x86_64, Flutter 3.47.9 profile, Impeller OpenGL ES on Mesa 25.2.8
+llvmpipe under Xvfb. Each fresh window opened Magnet II Julia from Explore.
+The viewer's renderer boundary was captured without controls at time zero,
+then compared with the merged #779 preset (3, 0.3, 0.2) and the
+[historical link](https://fractal.trebuchetdynamics.com/view?t=magnet2_julia&z=0.6958824&x=-0.468627&y=0.011765&p.colorScheme=0).
+All three used 200 iterations, bailout 10 and colour scheme 0. Near black
+means red, green and blue are each at most 8 out of 255.
+
+| Window | Historical link | #779 preset | Fresh Explore |
+| --- | ---: | ---: | ---: |
+| 480×480 | 230,385 (99.993%) | 151,705 (65.844%) | 116,945 (50.757%) |
+| 600×600 | 359,977 (99.994%) | 237,014 (65.837%) | 182,719 (50.755%) |
+| 800×480 | 383,804 (99.949%) | 228,397 (59.478%) | 116,946 (30.455%) |
+
+The #779 preset reveals a curl but cuts off the dark figure at the top,
+bottom and left in all three windows. Explore now fits both lobes and their
+inward curls against the pink field. No near-black pixels touch an edge.
+The separate Flutter tester captures show the same framing at
+480×480, 600×600
+and 800×480.
