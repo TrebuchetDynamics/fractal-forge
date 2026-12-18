@@ -632,12 +632,26 @@ void main() {
       'BURNING-SHIP-SIX-JULIA-815',
       multirotPlanesFramingPaths,
     ),
+    (
+      'CHEBYSHEV-JULIA-BANDS-839 binds only the new view, Ocean defaults and Classic label',
+      chebyshevJuliaBandsTask,
+      'MULTIROT-PLANES-FRAMING-816',
+      chebyshevJuliaBandsPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
       final stage = stages.singleWhere((s) => s['task'] == task);
       expect(stages[stages.indexOf(stage) - 1]['task'], prior);
-      expect(stage['compiled_artifacts'], isEmpty);
+      if (task == chebyshevJuliaBandsTask) {
+        final artifact = (stage['compiled_artifacts'] as List).single as Map;
+        expect(artifact['asset'], chebyshevShader);
+        final missing = copy(stage)..['compiled_artifacts'] = [];
+        seal(missing);
+        expect(() => validateVisualStage(missing), throwsStateError);
+      } else {
+        expect(stage['compiled_artifacts'], isEmpty);
+      }
       final changed = <String>{};
       for (final record in (stage['binding_maps'] as Map).values) {
         final before = record['before'] as Map;

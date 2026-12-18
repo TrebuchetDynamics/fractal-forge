@@ -1764,6 +1764,16 @@ const multirotPlanesFramingPaths = [
 ];
 const _multirotPlanesFramingDeltaHash =
     '60945fe2f0293267ebbbee34ded2947cdeced6816c25212962a93b11ca30bf7f';
+const chebyshevJuliaBandsTask = 'CHEBYSHEV-JULIA-BANDS-839';
+const chebyshevShader = 'shaders/escape_time_family/core/julia_gpu.frag';
+const chebyshevJuliaBandsPaths = [
+  'lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart',
+  'lib/core/controllers/fractal_controller.dart',
+  chebyshevShader,
+  ..._maintenanceHelpers,
+];
+const _chebyshevJuliaBandsDeltaHash =
+    'b7075316ff96665c874ce59a3cf3dd5503e01a70b54f9f12e2f534cd33de5ce3';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2666,6 +2676,7 @@ void validateVisualStage(Map stage,
         magnetTypeOneFramingTask => magnetTypeOneFramingPaths,
         burningSixJuliaTask => burningSixJuliaPaths,
         multirotPlanesFramingTask => multirotPlanesFramingPaths,
+        chebyshevJuliaBandsTask => chebyshevJuliaBandsPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2854,6 +2865,7 @@ void validateVisualStage(Map stage,
   final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
   final burningSixJulia = stage['task'] == burningSixJuliaTask;
   final multirotPlanesFraming = stage['task'] == multirotPlanesFramingTask;
+  final chebyshevJuliaBands = stage['task'] == chebyshevJuliaBandsTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final deltoidFraming = stage['task'] == deltoidFramingTask;
@@ -2999,6 +3011,7 @@ void validateVisualStage(Map stage,
         magnetTypeOneFraming ||
         burningSixJulia ||
         multirotPlanesFraming ||
+        chebyshevJuliaBands ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -3155,6 +3168,9 @@ void validateVisualStage(Map stage,
   } else if (multirotPlanesFraming) {
     visualRequire(visualHash(deltas) == _multirotPlanesFramingDeltaHash,
         'unapproved MULTIROT-PLANES-FRAMING-816 semantic deltas');
+  } else if (chebyshevJuliaBands) {
+    visualRequire(visualHash(deltas) == _chebyshevJuliaBandsDeltaHash,
+        'unapproved CHEBYSHEV-JULIA-BANDS-839 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -3225,6 +3241,10 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (chebyshevJuliaBands) {
+    visualRequire(artifacts.length == 1 && artifacts.single['asset'] == chebyshevShader,
+        'Chebyshev Julia compiled shader');
+  }
   if (lyapunov) {
     visualRequire(artifacts.length == 1, 'Lyapunov compiled shader');
   }
@@ -3251,6 +3271,7 @@ void validateVisualStage(Map stage,
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (chebyshevJuliaBands && asset == chebyshevShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
                 (lazySusan && asset == _flameShader) ||
@@ -4405,6 +4426,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == magnetTypeOneFramingTask ||
               stage['task'] == burningSixJuliaTask ||
               stage['task'] == multirotPlanesFramingTask ||
+              stage['task'] == chebyshevJuliaBandsTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

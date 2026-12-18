@@ -630,6 +630,8 @@ class FractalController extends ChangeNotifier {
     if (_module.id == 'phoenix_julia') return _module.defaultPreset.view;
     // The three Multirot cuts share one camera calibrated to the short side.
     if (_module.id == 'slice_multirot_planes') return _module.defaultPreset.view;
+    // The Chebyshev segment spans [-2, 2] in short-side coordinates.
+    if (_module.id == 'f0166_chebyshev_julia') return _module.defaultPreset.view;
     // These Canvas projections already fit the shortest viewport side.
     if (_module.dimension == FractalDimension.threeD &&
         (_module.id == 'dla_3d' || _module.defaultPreset.view.trajectory != null)) {

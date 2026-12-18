@@ -322,6 +322,7 @@ void main() {
       magnetTypeOneFramingTask,
       burningSixJuliaTask,
       multirotPlanesFramingTask,
+      chebyshevJuliaBandsTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

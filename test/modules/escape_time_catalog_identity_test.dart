@@ -151,13 +151,18 @@ void main() {
         'mandelbrot': 1,
         'julia': 0,
         'burning_ship': 1,
+        'f0166_chebyshev_julia': 0,
         'burning_ship_power6_julia': 0,
       };
       final previous = previousOpeningPalettes[module.id];
       if (previous != null) {
         // Only the opening palette changes, not the captured identity.
         final params = defaultPreset['params'] as Map<String, Object>;
-        final scheme = module.id == 'burning_ship_power6_julia' ? 52 : 19;
+        final scheme = const {
+              'burning_ship_power6_julia': 52,
+              'f0166_chebyshev_julia': 1,
+            }[module.id] ??
+            19;
         expect(params['colorScheme'], scheme);
         final palette =
             module.parameters.singleWhere((p) => p.id == 'colorScheme');
@@ -212,6 +217,15 @@ void main() {
           ..['panX'] = -0.7941176470588236
           ..['panY'] = 0.08078431372549018
           ..['zoom'] = 0.7947058823529412;
+      }
+      final builtIns = module.builtInPresets.map(_presetIdentity).toList();
+      if (module.id == 'f0166_chebyshev_julia') {
+        // #839 retains the previous preset ID and values as Classic.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect(view['zoom'], 0.22);
+        view['zoom'] = 1.25;
+        expect(builtIns.single['name'], 'Classic');
+        builtIns.single['name'] = 'Default';
       }
       // #779 and #815 pin the new views in focused tests.
       // Reconstruct only the three changed fields from the retained Classic,
@@ -348,7 +362,7 @@ void main() {
             },
         ],
         'defaultPreset': defaultPreset,
-        'builtInPresets': module.builtInPresets.map(_presetIdentity).toList(),
+        'builtInPresets': builtIns,
       });
     }).join('\n');
 
