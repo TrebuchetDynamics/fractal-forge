@@ -103,6 +103,7 @@ Future<void> _checkFrame(FractalController controller, Size size) async {
 void _checkOpening({
   required String id,
   required String name,
+  required Map<String, num> expectedParams,
   required String historicalUrl,
   required List<double> historicalCamera,
   List<Size> sizes = const [Size.square(480), Size.square(600), Size(800, 480)],
@@ -144,11 +145,8 @@ void _checkOpening({
       expect(opened, isTrue);
       expect(controller.module.id, id);
       expect(controller.params['colorScheme'], 0);
-      expect(controller.params['iterations'], 200);
-      if (id == 'celtic_power6_julia') {
-        expect(controller.params['power'], 6.0);
-      } else {
-        expect(controller.params['bailout'], 10.0);
+      for (final entry in expectedParams.entries) {
+        expect(controller.params[entry.key], entry.value, reason: entry.key);
       }
       final link = DeepLinkService.parseIncomingLink(historicalUrl)!;
       expect(link.type, id);
@@ -182,6 +180,7 @@ void main() {
   _checkOpening(
     id: 'magnet1_julia',
     name: 'Magnet I Julia',
+    expectedParams: const {'iterations': 200, 'bailout': 10.0},
     sizes: const [Size.square(480), Size(1024, 720)],
     historicalUrl:
         'https://fractal.trebuchetdynamics.com/view?t=magnet1_julia&z=0.9605882&x=-0.478431&y=-0.170196&p.colorScheme=0',
@@ -209,6 +208,7 @@ void main() {
   _checkOpening(
     id: 'celtic_power6_julia',
     name: 'Celtic⁶ Julia',
+    expectedParams: const {'iterations': 200, 'power': 6.0},
     historicalUrl:
         'https://fractal.trebuchetdynamics.com/view?t=celtic_power6_julia&z=1.320588&x=-0.523529&y=0.152941&p.colorScheme=0',
     historicalCamera: [-0.523529, 0.152941, 1.320588],
@@ -216,8 +216,17 @@ void main() {
   _checkOpening(
     id: 'magnet2_julia',
     name: 'Magnet II Julia',
+    expectedParams: const {'iterations': 200, 'bailout': 10.0},
     historicalUrl:
         'https://fractal.trebuchetdynamics.com/view?t=magnet2_julia&z=0.6958824&x=-0.468627&y=0.011765&p.colorScheme=0',
     historicalCamera: [-0.468627, 0.011765, 0.6958824],
+  );
+  _checkOpening(
+    id: 'f0513_sec_z_c',
+    name: 'sec(z²)+c',
+    expectedParams: const {'iterations': 140, 'bailout': 4.0},
+    historicalUrl:
+        'https://fractal.trebuchetdynamics.com/view?t=f0513_sec_z_c&z=1.384118&x=-0.762745&y=0.181176&p.colorScheme=0',
+    historicalCamera: [-0.762745, 0.181176, 1.384118],
   );
 }

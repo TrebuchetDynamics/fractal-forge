@@ -71,6 +71,8 @@ class FractalController extends ChangeNotifier {
     'tricorn_power6_julia': Rect.fromLTRB(-1.1, -1.1, 1.1, 1.1),
     'magnet1_julia': Rect.fromLTRB(-4.5, -4.4, 2.2, 4.4),
     'magnet2_julia': Rect.fromLTRB(-9.8, -9.4, 5.1, 9.7),
+    // sec(0²) + c = 1 + c. With bailout 4 the set lies in |1 + c| ≤ 4.
+    'f0513_sec_z_c': Rect.fromLTRB(-5, -4, 3, 4),
   };
 
   /// Plane bounds for framing a whole set, when defined for [moduleId].

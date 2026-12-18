@@ -1554,6 +1554,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/trigonometric_and_transcendental/elementary_trig/cosine_julia_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('SEC-OPENING-796', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
