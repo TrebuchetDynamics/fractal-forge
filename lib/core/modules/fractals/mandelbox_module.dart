@@ -78,7 +78,7 @@ FractalModule buildMandelboxModule() {
     parameters: parameters,
     defaultPreset: defaultPreset,
     builtInPresets: [
-      // Folded Space — original material and framing
+      // Folded Space — leave room for the rotated corners.
       defaultPreset.copyWith(
         id: 'mandelbox-folded-space',
         name: 'Folded Space',
@@ -91,7 +91,7 @@ FractalModule buildMandelboxModule() {
         },
         view: FractalViewState(
           pan: Vector2.zero(),
-          zoom: 0.55,
+          zoom: 0.14,
           rotation: Vector3(0.3, -0.4, 0.0),
         ),
       ),

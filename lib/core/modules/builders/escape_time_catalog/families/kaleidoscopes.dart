@@ -1392,6 +1392,23 @@ final List<EscapeTimeConfig> _kaleidoscopesCatalog = [
     name: 'Phoenix Julia',
     shaderAsset: 'shaders/escape_time_family/core/phoenix_gpu.frag',
     defaultIterations: 180,
+    defaultCenterX: 0.08,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.29,
+    // Keep both historical Classic IDs at the original camera.
+    classicPreset: catalogPreset(
+      id: 'phoenix_julia-classic',
+      moduleId: 'phoenix_julia',
+      name: 'Classic',
+      params: {
+        'iterations': 180.0,
+        'bailout': 4.0,
+        'colorScheme': 0,
+        'juliaCReal': -0.8,
+        'juliaCImag': 0.156,
+      },
+      view: FractalViewState.initial(),
+    ),
     extraParams: [
       FractalParameter(
         id: 'juliaCReal',

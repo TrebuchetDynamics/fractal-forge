@@ -22,8 +22,6 @@ vec3 linearToSRGB(vec3 lin) {
   return mix(hi, lo, vec3(cutoff));
 }
 
-const int MAX_ITERS = 500;
-const float PI = 3.14159265359;
 
 vec3 iqPalette(float t, vec3 a, vec3 b, vec3 c, vec3 d) {
   return a + b * cos(6.28318 * (c * t + d));
@@ -47,50 +45,66 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
-mat2 rot(float a) {
-  float c = cos(a), s = sin(a);
-  return mat2(c, -s, s, c);
+// In each local frame the endpoints are (-.5, 0) and (.5, 0). Replace
+// their chord with the two legs through (0, .5). Both legs must be
+// considered near a fold, where the two subcurves can overlap.
+float curveDistance(vec2 q, float span, int depth) {
+  float nearest = 1.6;
+  int node = 1;
+  int level = 0;
+  bool returning = false;
+  // At depth ten there are at most 1024 leaves and 1023 internal
+  // nodes, visited once on entry and once on return from the right.
+  for (int visit = 0; visit < 3070; visit++) {
+    if (!returning) {
+      // These bounds contain the chord and close under both child maps.
+      // Include the stroke radius to retain round caps at the joins.
+      float pad = nearest / span;
+      float x = abs(q.x);
+      if (x <= 1.0 + pad && q.y >= -0.25 - pad && q.y <= 1.0 + pad &&
+          q.y + x <= 1.5 + 1.415 * pad && q.y - x >= -1.0 - 1.415 * pad) {
+        if (level < depth) {
+          // Enter the left leg in its own rotated coordinate frame.
+          q = vec2(q.x + q.y, q.y - q.x - 0.5);
+          span *= 0.7071067812;
+          node *= 2;
+          level++;
+          continue;
+        }
+        nearest = min(nearest, span * length(vec2(max(x - 0.5, 0.0), q.y)));
+        if (nearest <= 0.8) break;
+      }
+    }
+    if (node == 1) break;
+    int parent = node / 2;
+    if (node == 2 * parent) {
+      // Move directly from the left leg to its right sibling.
+      q = vec2(-q.y - 0.5, q.x - 0.5);
+      node++;
+      returning = false;
+    } else {
+      // Undo the right leg transform. The parent is now complete.
+      q = 0.5 * vec2(q.x + q.y + 0.5, q.y - q.x + 0.5);
+      span *= 1.4142135624;
+      node = parent;
+      level--;
+      returning = true;
+    }
+  }
+  return nearest;
 }
 
 void main() {
-  vec2 fragCoord = FlutterFragCoord().xy;
-  float scale = min(uResolution.x, uResolution.y);
-  vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
-
-  vec2 p = uv / max(0.000001, uZoom) + uCenter;
-  p *= 2.2;
-
-  int target = int(clamp(uIterations, 1.0, float(MAX_ITERS)));
-  int depth = int(clamp(float(target / 16 + 1), 1.0, 18.0));
-
-  vec2 q = p;
-  float trap = 1e9;
-  float foldCount = 0.0;
-
-  for (int i = 0; i < 18; i++) {
-    if (i >= depth) break;
-
-    q *= 1.41421356;
-
-    if (q.x + q.y > 0.0) {
-      q = rot(-PI * 0.25) * q - vec2(0.7, 0.0);
-      foldCount += 1.0;
-    } else {
-      q = rot(PI * 0.25) * q + vec2(0.7, 0.0);
-    }
-
-    float d = abs(q.y) / pow(1.41421356, float(i + 1));
-    trap = min(trap, d);
-  }
-
-  float edge = exp(-40.0 * trap);
-  if (edge < 0.02) {
-    fragColor = (uTransparentBg > 0.5) ? vec4(0.0) : vec4(0.0, 0.0, 0.0, 1.0);
-    return;
-  }
-
-  float t = fract(foldCount / max(float(depth), 1.0) + 0.4 * edge + uTime * 0.0001);
-  vec3 color = getPaletteColor(t, int(uColorScheme));
-  color *= 0.5 + 0.9 * edge;
-  fragColor = vec4(linearToSRGB(color), 1.0);
+  float scale = max(1.0, min(uResolution.x, uResolution.y));
+  float zoom = max(0.000001, uZoom);
+  vec2 p = (FlutterFragCoord().xy - 0.5 * uResolution) / (scale * zoom) + uCenter;
+  // Center the curve's [-1,1] by [-.25,1] envelope at the existing camera.
+  vec2 q = (p - vec2(-0.649019608, -0.135686275)) / 0.28;
+  q.y = 0.375 - q.y;
+  int depth = int(clamp(floor(uIterations / 16.0) + 1.0, 1.0, 10.0));
+  float distancePx = curveDistance(q, 0.28 * scale * zoom, depth);
+  float coverage = 1.0 - smoothstep(0.8, 1.6, distancePx);
+  float t = fract(0.45 + 0.35 * q.x + 0.2 * q.y + uTime * 0.0001);
+  vec3 color = linearToSRGB(getPaletteColor(t, int(uColorScheme)));
+  fragColor = vec4(color * coverage, uTransparentBg > 0.5 ? coverage : 1.0);
 }
