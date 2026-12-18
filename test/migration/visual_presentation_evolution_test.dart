@@ -584,6 +584,36 @@ void main() {
       'DIM-3D-DEFAULTS-780',
       defaultViewFraming779Paths,
     ),
+    (
+      'FIBONACCI-WORD-FRAMING-835 binds only its sources and exact default view',
+      fibonacciWordFramingTask,
+      'MIX-FLAT-DEFAULTS-788',
+      fibonacciWordFramingPaths,
+    ),
+    (
+      'SIERPINSKI-PENTAGON-FRAMING-836 binds only its sources and exact default view',
+      sierpinskiPentagonFramingTask,
+      'SEC-OPENING-796',
+      sierpinskiPentagonFramingPaths,
+    ),
+    (
+      'TENT-MAP-FRAMING-837 binds only its sources and exact default view',
+      tentMapFramingTask,
+      'SIERPINSKI-PENTAGON-FIGURE-836',
+      tentMapFramingPaths,
+    ),
+    (
+      'Deltoid framing binds only its sources and exact default view',
+      deltoidFramingTask,
+      'TENT-MAP-ORBIT-DIAGRAM-837',
+      deltoidFramingPaths,
+    ),
+    (
+      'PHOENIX-JULIA-FRAMING-808 binds only its sources and exact default view',
+      phoenixJuliaFramingTask,
+      'MULTIJULIA-FRAMING-809',
+      phoenixJuliaFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

@@ -71,7 +71,8 @@ void main() {
   vec2 uv = (fragCoord - 0.5 * uResolution) / max(1.0, scale);
 
   int schemeInt = int(uColorScheme);
-  vec2 z   = uv / max(0.000001, uZoom) + uCenter;
+  vec2 initial = uv / max(0.000001, uZoom) + uCenter;
+  vec2 z   = initial;
   vec2 c   = vec2(-0.70176, -0.3842);
   // Julia-style: der = dz/dz₀, initial dz₀/dz₀ = 1
   vec2 der = vec2(1.0, 0.0);
@@ -92,7 +93,7 @@ void main() {
 
   if (it >= target) {
     float phase = atan(z.y, z.x) / 6.28318530718 + 0.5;
-    float bands = smoothstep(0.36, 0.50, abs(sin(8.0 * z.x - 11.0 * z.y + 15.0 * uv.y)));
+    float bands = smoothstep(0.36, 0.50, abs(sin(8.0 * z.x - 11.0 * z.y + 15.0 * initial.y)));
     float tBound = fract(phase + 0.18 * bands + 0.09 * length(z) + uTime * 0.0001);
     vec3 col = palette(tBound, schemeInt) * (0.62 + 0.38 * bands);
     fragColor = vec4(linearToSRGB(col), uTransparentBg > 0.5 ? 0.9 : 1.0);
