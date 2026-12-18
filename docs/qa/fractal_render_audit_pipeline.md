@@ -2,6 +2,8 @@
 
 Use the GPU thumbnail integration test as the catalog-wide render-health pipeline. It renders every non-diagnostic catalog entry that a player can open in Explore by default (hidden legacy identities, such as the Burning Ship degree copies, are not selected), records load/render/capture timings, captures a PNG, writes objective image metrics, and runs cheap CPU/reference math oracles where stable known points exist.
 
+Keep QA capture images local. Git ignores new PNG files directly in `docs/qa/` and in per-issue folders below it, that is, folders with a name that ends in a hyphen and an issue number of three or four digits. Describe each capture in the pull request so readers can verify the result without an image. Include the viewer size, renderer, visible shapes and any measurements used to judge the change.
+
 ## Run
 
 ```bash
@@ -71,44 +73,44 @@ Use `blackPixelRatio`, render `verdict`, and `mathVerdict` to prioritize broken 
 
 ## Checking the four default figures
 
-With `CATALOG_THUMB_TRANSPARENT_BG=true`, `renderMetrics[].nonTransparentRatio` measures figure coverage for these shaders. Coverage alone cannot identify a curve. Compare the shape against these 1280×720 Linux viewer captures:
+With `CATALOG_THUMB_TRANSPARENT_BG=true`, `renderMetrics[].nonTransparentRatio` measures figure coverage for these shaders. Coverage alone cannot identify a curve. Compare the shape with these observations from the 1280×720 Linux viewer.
 
-- [Hilbert Curve](ifs-curves-778/hilbert_curve.png) fills a square with a continuous path of nested right-angle turns.
-- [Peano Curve](ifs-curves-778/peano_curve.png) snakes through nine square regions in alternating directions.
-- [Dragon Curve](ifs-curves-778/dragon_curve.png) folds a rounded line into two lobes, from pink on the left to orange on the right.
-- [Rauzy Fractal](ifs-curves-778/rauzy_fractal.png) shows the three parts of the tile as adjoining groups of pink, blue and green discs.
+- Hilbert Curve fills a square with a continuous path of nested right-angle turns.
+- Peano Curve snakes through nine square regions in alternating directions.
+- Dragon Curve folds a rounded line into two lobes, from pink on the left to orange on the right.
+- Rauzy Fractal shows the three parts of the tile as adjoining groups of pink, blue and green discs.
 
 ## IFS default views (#777)
 
-The links show the 1280×720 Linux app after opening each entry from Explore. Coverage is `nonTransparentRatio` from separate 96×96 transparent audits under Xvfb, before and after the shader and framing changes. The baseline used the same audit switch with the original shaders and views. All six opaque defaults passed. The transparent audit flags coverage below 0.05 as `transparent`; the target for these sets is 0.03–0.85.
+The descriptions record what appeared in the 1280×720 Linux app after opening each entry from Explore. Coverage is `nonTransparentRatio` from separate 96×96 transparent audits under Xvfb, before and after the shader and framing changes. The baseline used the same audit switch with the original shaders and views. All six opaque defaults passed. The transparent audit flags coverage below 0.05 as `transparent`; the target for these sets is 0.03–0.85.
 
-| Default capture | Before | After | Visible figure |
+| Entry | Before | After | Visible figure |
 | --- | ---: | ---: | --- |
-| [Cantor Dust](ifs-777/cantor_dust.png) | 0.0001 | 0.0694 | Four square clusters repeat in the corners of each larger square. |
-| [Vicsek Fractal](ifs-777/vicsek_fractal.png) | 0.0101 | 0.0563 | Five smaller X shapes form a larger X. |
-| [Greek Cross Fractal](ifs-777/greek_cross_fractal.png) | 0.0087 | 0.0569 | An upright plus sign branches into smaller crosses along each arm. |
-| [Hexaflake](ifs-777/hexaflake.png) | 0.0489 | 0.0868 | Six hexagonal clusters surround a seventh at the centre. |
-| [Pentaflake](ifs-777/pentaflake.png) | 0.0043 | 0.1046 | Five pentagonal clusters surround an inverted central one. |
-| [Sierpinski Tetrahedron](ifs-777/sierpinski_tetrahedron.png) | 0.0000 | 0.0678 | Four coloured copies overlap inside the triangular projection. |
+| Cantor Dust | 0.0001 | 0.0694 | Four square clusters repeat in the corners of each larger square. |
+| Vicsek Fractal | 0.0101 | 0.0563 | Five smaller X shapes form a larger X. |
+| Greek Cross Fractal | 0.0087 | 0.0569 | An upright plus sign branches into smaller crosses along each arm. |
+| Hexaflake | 0.0489 | 0.0868 | Six hexagonal clusters surround a seventh at the centre. |
+| Pentaflake | 0.0043 | 0.1046 | Five pentagonal clusters surround an inverted central one. |
+| Sierpinski Tetrahedron | 0.0000 | 0.0678 | Four coloured copies overlap inside the triangular projection. |
 
 ## Five reframed defaults and two rendering follow-ups (#779)
 
-The links show the 1280×720 Linux viewer opened from Explore, with no edits.
+The descriptions record the 1280×720 Linux viewer opened from Explore, with no edits.
 The numbers are from the separate 96×96 module-default audit, in the order
 `blackPixelRatio` / `luminanceStdDev` / `dominantColorRatio`. The first five
 meet the limits of ≤0.85 / ≥15 / ≤0.85 and retain their previous views as Classic.
 
-| Default capture | Pan x, pan y, zoom | Audit | Visible figure |
+| Entry | Pan x, pan y, zoom | Audit | Visible figure |
 | --- | --- | --- | --- |
-| [Magnet II Julia](default-views-779/magnet2_julia.png) | 3, 0.3, 0.2 | 0.6745 / 51.72 / 0.6745 | Pink bands curl into a pale blue hook against a black field. |
-| [sec(z²)+c](default-views-779/f0513_sec_z_c.png) | 1, 0, 0.2 | 0.7485 / 54.11 / 0.7485 | Chains of pink discs and branching cyan speckles cross a black arc. |
-| [Celtic⁵ Julia](default-views-779/celtic_power5_julia.png) | 0, 0, 0.45 | 0.6414 / 62.65 / 0.6414 | Five scalloped black lobes form a centred silhouette on pink. |
-| [Transcendental Sin](default-views-779/transcendental_sin.png) | 0, 0, 0.3 | 0.4913 / 50.53 / 0.4913 | Two black lobes meet at the centre, with multicoloured arcs above and below. |
-| [Astroid](default-views-779/astroid.png) | −0.5, 0, 0.2 | 0.4440 / 69.95 / 0.4440 | A rounded black shape comes to a point on the left inside a pink halo. |
-| [Secant Julia](default-views-779/secant_julia.png) | Unchanged | 0.9755 / 16.92 / 0.9755 | A few pink discs stand out against the black bounded orbits. |
-| [Chebyshev Julia](default-views-779/f0166_chebyshev_julia.png) | Unchanged | 0.0000 / 13.72 / 0.4089 | A faint horizontal line crosses a nearly uniform pink field. |
+| Magnet II Julia | 3, 0.3, 0.2 | 0.6745 / 51.72 / 0.6745 | Pink bands curl into a pale blue hook against a black field. |
+| sec(z²)+c | 1, 0, 0.2 | 0.7485 / 54.11 / 0.7485 | Chains of pink discs and branching cyan speckles cross a black arc. |
+| Celtic⁵ Julia | 0, 0, 0.45 | 0.6414 / 62.65 / 0.6414 | Five scalloped black lobes form a centred silhouette on pink. |
+| Transcendental Sin | 0, 0, 0.3 | 0.4913 / 50.53 / 0.4913 | Two black lobes meet at the centre, with multicoloured arcs above and below. |
+| Astroid | −0.5, 0, 0.2 | 0.4440 / 69.95 / 0.4440 | A rounded black shape comes to a point on the left inside a pink halo. |
+| Secant Julia | Unchanged | 0.9755 / 16.92 / 0.9755 | A few pink discs stand out against the black bounded orbits. |
+| Chebyshev Julia | Unchanged | 0.0000 / 13.72 / 0.4089 | A faint horizontal line crosses a nearly uniform pink field. |
 
-The last two are reference captures, not passes. [#838](https://github.com/TrebuchetDynamics/fractal-forge/issues/838)
+The last two entries document unresolved rendering issues at the time of the audit. [#838](https://github.com/TrebuchetDynamics/fractal-forge/issues/838)
 tracks colouring the bounded orbits of Secant Julia, and [#839](https://github.com/TrebuchetDynamics/fractal-forge/issues/839)
 tracks exterior contrast around the real segment of Chebyshev Julia without changing z² − 2.
 

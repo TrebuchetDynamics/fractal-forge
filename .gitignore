@@ -123,6 +123,14 @@ reports/**
 # But keep canonical and seeds checked in
 !research/canonical/
 !research/seeds/
+
+# QA capture images: directly in docs/qa and in per-issue folders (name ends
+# in -<issue number>). Describe each capture in text in the pull request; do
+# not commit the image. The two images tracked directly in docs/qa stay.
+/docs/qa/*.png
+/docs/qa/*-[0-9][0-9][0-9]/**/*.png
+/docs/qa/*-[0-9][0-9][0-9][0-9]/**/*.png
+
 # Generated store listing screenshot output; curated listing docs stay tracked
 !docs/store_listing/screenshots/
 docs/store_listing/screenshots/*
