@@ -639,6 +639,46 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(fibonacciWordFraming);
+  final magnetOneJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-801.json')
+      .readAsStringSync()) as Map;
+  expect(magnetOneJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(magnetOneJulia);
+  final secZSquared = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-796.json')
+      .readAsStringSync()) as Map;
+  expect(secZSquared.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(secZSquared);
+  final sierpinskiPentagonFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-836.json')
+      .readAsStringSync()) as Map;
+  expect(sierpinskiPentagonFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(sierpinskiPentagonFraming);
+  final tentMapFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-837.json')
+      .readAsStringSync()) as Map;
+  expect(tentMapFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+    self,
+  ]));
+  applyTransition(tentMapFraming);
+  final deltoidFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-798.json')
+      .readAsStringSync()) as Map;
+  expect(deltoidFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    self,
+  ]));
+  applyTransition(deltoidFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

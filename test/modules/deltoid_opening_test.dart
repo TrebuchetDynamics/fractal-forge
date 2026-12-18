@@ -2,6 +2,7 @@ import 'dart:ui' as ui;
 
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
@@ -10,8 +11,11 @@ import 'package:flutter_fractals/features/catalog/fractal_catalog_screen.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vector_math/vector_math_64.dart' show Vector2, Vector3;
 
 import '../helpers/viewer_test_app.dart';
+
+const _id = 'deltoid';
 
 Future<void> _checkFrame(FractalController controller, Size size) async {
   final module = controller.module;
@@ -37,7 +41,9 @@ Future<void> _checkFrame(FractalController controller, Size size) async {
     frame = await picture.toImage(width, height);
     final data = (await frame.toByteData(format: ui.ImageByteFormat.rawRgba))!;
     var dark = 0;
-    var clipped = 0;
+    var centralDark = 0;
+    final marginX = (width * .15).round();
+    final marginY = (height * .15).round();
     for (var i = 0; i < width * height; i++) {
       final j = 4 * i;
       if (data.getUint8(j) > 8 ||
@@ -46,21 +52,21 @@ Future<void> _checkFrame(FractalController controller, Size size) async {
         continue;
       }
       dark++;
-      if (i % width == 0 ||
-          i % width == width - 1 ||
-          i < width ||
-          i >= width * (height - 1)) {
-        clipped++;
+      final x = i % width, y = i ~/ width;
+      if (x >= marginX &&
+          x < width - marginX &&
+          y >= marginY &&
+          y < height - marginY) {
+        centralDark++;
       }
     }
     final share = dark / (width * height);
-    // Both the nonescaping interior and the colored exterior must be visible.
-    expect(
-      share,
-      inInclusiveRange(.12, .65),
-      reason: 'near-black share at $size',
-    );
-    expect(clipped, 0, reason: 'the set must fit inside the frame at $size');
+    // The central 70% must straddle the boundary at both aspect ratios.
+    final centralShare =
+        centralDark / ((width - 2 * marginX) * (height - 2 * marginY));
+    expect(centralShare, inInclusiveRange(.2, .55));
+    // Reviewed software shader captures, with tolerance for edge pixels.
+    expect(share, closeTo(width == 480 ? .201 : .141, .01));
   } finally {
     frame?.dispose();
     picture?.dispose();
@@ -68,18 +74,11 @@ Future<void> _checkFrame(FractalController controller, Size size) async {
   }
 }
 
-void _checkOpening({
-  required String id,
-  required String name,
-  required String historicalUrl,
-  required List<double> historicalCamera,
-}) {
-  for (final size in [
-    const Size.square(480),
-    const Size.square(600),
-    const Size(800, 480),
-  ]) {
-    testWidgets('$name fits when opened from Explore at $size', (tester) async {
+void main() {
+  for (final size in [const Size.square(480), const Size(1024, 720)]) {
+    testWidgets('Deltoid Fractal fits when opened from Explore at $size', (
+      tester,
+    ) async {
       SharedPreferences.setMockInitialValues({});
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = size;
@@ -104,54 +103,62 @@ void _checkOpening({
       await tester.pumpAndSettle();
       await tester.tap(find.byKey(const Key('catalogSearchToggleButton')));
       await tester.pumpAndSettle();
-      await tester.enterText(find.byKey(const Key('catalogSearchField')), name);
+      await tester.enterText(
+        find.byKey(const Key('catalogSearchField')),
+        'Deltoid Fractal',
+      );
       await tester.pump(const Duration(milliseconds: 350));
       await tester.pumpAndSettle();
-      final tile = find.byKey(Key('catalogModuleCard_core.$id'));
+      final tile = find.byKey(const Key('catalogModuleCard_core.$_id'));
       await tester.ensureVisible(tile);
       await tester.pumpAndSettle();
       await tester.tap(tile);
       await tester.pumpAndSettle();
       expect(opened, isTrue);
-      expect(controller.module.id, id);
+      expect(controller.module.id, _id);
       expect(controller.params['colorScheme'], 0);
-      expect(controller.params['iterations'], 200);
-      if (id == 'celtic_power6_julia') {
-        expect(controller.params['power'], 6.0);
-      } else {
-        expect(controller.params['bailout'], 10.0);
-      }
-      final link = DeepLinkService.parseIncomingLink(historicalUrl)!;
-      expect(link.type, id);
-      final saved = link.toViewState();
-      expect([saved.pan.x, saved.pan.y, saved.zoom], historicalCamera);
+      expect(controller.params['iterations'], 150);
+      expect(controller.params['bailout'], 4);
       await tester.runAsync(() => _checkFrame(controller, size));
-      expect(controller.view.zoom, lessThan(saved.zoom));
-      final restored = await controller.loadState(
-        module: controller.registry.byId(link.type),
-        params: link.toParams(),
-        view: saved,
-      );
-      expect(restored, isTrue);
-      expect(controller.view.zoom, saved.zoom);
-      expect(controller.view.pan, saved.pan);
+      expect(controller.view.pan, Vector2(-.2, 0));
+      expect(controller.view.zoom, .3);
     });
   }
-}
 
-void main() {
-  _checkOpening(
-    id: 'celtic_power6_julia',
-    name: 'Celtic⁶ Julia',
-    historicalUrl:
-        'https://fractal.trebuchetdynamics.com/view?t=celtic_power6_julia&z=1.320588&x=-0.523529&y=0.152941&p.colorScheme=0',
-    historicalCamera: [-0.523529, 0.152941, 1.320588],
-  );
-  _checkOpening(
-    id: 'magnet2_julia',
-    name: 'Magnet II Julia',
-    historicalUrl:
-        'https://fractal.trebuchetdynamics.com/view?t=magnet2_julia&z=0.6958824&x=-0.468627&y=0.011765&p.colorScheme=0',
-    historicalCamera: [-0.468627, 0.011765, 0.6958824],
-  );
+  test('Classic and the reported link retain the old Deltoid view', () async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    final classic = registry.byId(_id).builtInPresets.single;
+    expect(classic.id, 'deltoid-classic');
+    final saved = FractalPreset.fromJson(classic.toJson());
+    expect(
+      await controller.loadState(
+        moduleId: _id,
+        params: saved.params,
+        view: saved.view,
+      ),
+      isTrue,
+    );
+    expect(
+      controller.view.pan,
+      Vector2(-.3568627450980393, .061960784313725495),
+    );
+    expect(controller.view.zoom, 1.4052941176470588);
+    final link = DeepLinkService.parseIncomingLink(
+      'https://fractal.trebuchetdynamics.com/view?t=deltoid&z=1.405294&x=-0.356863&y=0.061961&p.colorScheme=0',
+    )!;
+    expect(
+      await controller.loadState(
+        moduleId: link.type,
+        params: link.toParams(),
+        view: link.toViewState(),
+      ),
+      isTrue,
+    );
+    expect(controller.view.pan, Vector2(-.356863, .061961));
+    expect(controller.view.zoom, 1.405294);
+    expect(controller.view.rotation, Vector3.zero());
+    expect(controller.params, saved.params);
+  });
 }

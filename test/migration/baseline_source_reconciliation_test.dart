@@ -315,6 +315,9 @@ void main() {
       lifeLikeB000ExploreTask,
       foldedSpaceTask,
       fibonacciWordFramingTask,
+      sierpinskiPentagonFramingTask,
+      tentMapFramingTask,
+      deltoidFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
