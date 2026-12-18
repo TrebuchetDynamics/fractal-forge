@@ -772,6 +772,7 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
   expect(boualiTrajectory.keys, unorderedEquals([
     'lib/core/models/attractor_trajectory_settings.dart',
     'lib/core/modules/builders/escape_time/builder.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart',
     'lib/core/modules/fractal_mathematics.dart',
     self,
   ]));

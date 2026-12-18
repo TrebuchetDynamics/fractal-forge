@@ -1,9 +1,11 @@
 import 'dart:typed_data';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
+import 'package:image/image.dart' as img;
 import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_thumbnail_cache.dart';
@@ -83,13 +85,20 @@ final Uint8List kTinyPng = Uint8List.fromList(<int>[
   0x82,
 ]);
 
-Future<void> pumpCatalog(WidgetTester tester, ModuleRegistry registry) async {
+Future<void> pumpCatalog(
+  WidgetTester tester,
+  ModuleRegistry registry, {
+  bool runtimeOnly = false,
+}) async {
   await tester.pumpWidget(
     await viewerTestApp(
       registry: registry,
       home: const Scaffold(body: FractalCatalogScreen()),
     ),
   );
+  // Supply the known absence of bundled images before the filtered grid
+  // mounts. Browser widget tests may not resolve the asset manifest.
+  if (runtimeOnly) CatalogRuntimeThumbnailCache.setManifestForTesting({});
   await tester.pump();
   await tester.pump(const Duration(milliseconds: 100));
 }
@@ -134,7 +143,7 @@ void main() {
     for (final key in oldKeys.values) {
       await CatalogThumbnailCache.store(key, kTinyPng);
     }
-    await pumpCatalog(tester, registry);
+    await pumpCatalog(tester, registry, runtimeOnly: true);
     await tester.pump(const Duration(milliseconds: 300));
     for (final id in oldKeys.keys) {
       expect(find.byKey(Key('catalogModuleCard_$id')), findsOneWidget);
@@ -151,6 +160,7 @@ void main() {
             layout: CatalogThumbnailLayout.gridPortrait,
           ),
       };
+      final rendered = find.byKey(const Key('attractorTrajectoryRendered'));
       final seen = <String>{};
       for (var i = 0; i < 60; i++) {
         for (final id in oldKeys.keys) {
@@ -160,7 +170,7 @@ void main() {
           );
           if (renderer.evaluate().isEmpty) continue;
           final c = tester.element(renderer).read<FractalController>();
-          expect(c.params['iterations'], 40);
+          expect(c.params['iterations'], kIsWeb ? 24 : 40);
           expect(c.view.trajectory!.retainedSteps, 20000);
           expect(c.view.zoom, 1);
           seen.add(id);
@@ -169,16 +179,31 @@ void main() {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)),
         );
-        if (signatures.values.every(
-          (s) => CatalogThumbnailCache.inMemory(s) != null,
-        ))
+        // Web keeps live renderers instead of reading back PNGs.
+        if (kIsWeb
+            ? rendered.evaluate().length == oldKeys.length
+            : signatures.values.every(
+                (s) => CatalogThumbnailCache.inMemory(s) != null,
+              )) {
           break;
+        }
       }
       expect(seen, oldKeys.keys.toSet());
+      if (kIsWeb) expect(rendered, findsNWidgets(oldKeys.length));
       await tester.pumpWidget(const SizedBox.shrink());
-      await pumpCatalog(tester, registry);
+      await pumpCatalog(tester, registry, runtimeOnly: true);
       await tester.pump(const Duration(milliseconds: 300));
       for (final id in oldKeys.keys) {
+        if (kIsWeb) {
+          expect(
+            find.descendant(
+              of: find.byKey(Key('catalogRuntimeThumbnail_$id')),
+              matching: rendered,
+            ),
+            findsOneWidget,
+          );
+          continue;
+        }
         final tile = tester.widget<Image>(
           find.byKey(Key('catalogCachedThumbnail_$id')),
         );
@@ -187,7 +212,18 @@ void main() {
           memory.bytes,
           same(CatalogThumbnailCache.inMemory(signatures[id]!)),
         );
-        expect(memory.bytes, isNot(equals(kTinyPng)));
+        // Neither the loading spinner nor a full-frame Classic field should
+        // have been captured on the cold pass and reused here.
+        final png = img.decodePng(memory.bytes)!;
+        var top = png.height, bottom = -1;
+        for (final pixel in png) {
+          if (pixel.r <= 24 && pixel.g <= 24 && pixel.b <= 24) continue;
+          if (pixel.y < top) top = pixel.y;
+          if (pixel.y > bottom) bottom = pixel.y;
+        }
+        expect(bottom - top, greaterThan(png.height * .5));
+        expect(top, greaterThanOrEqualTo(png.height * .03));
+        expect(bottom, lessThan(png.height * .97));
       }
     }
     await tester.pumpWidget(const SizedBox.shrink());

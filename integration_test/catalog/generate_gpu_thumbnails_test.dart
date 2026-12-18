@@ -296,7 +296,11 @@ void main() {
               supportedLocales: AppLocalizations.supportedLocales,
               home: ChangeNotifierProvider.value(
                 value: controller,
-                child: bouali ? Center(child: preview) : preview,
+                // Keep the capture boundary at the requested resolution even
+                // when a launch still is larger than the Linux window.
+                child: bouali
+                    ? FittedBox(fit: BoxFit.scaleDown, child: preview)
+                    : preview,
               ),
             ),
           );
