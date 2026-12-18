@@ -1,6 +1,7 @@
 // GENERATED — reviewed exact strange-attractor renderer promotions.
 // Source: existing-app strange-attractor leads with exact local shader support.
 
+import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/builders/built_in_preset_contract.dart';
 import 'package:flutter_fractals/core/modules/builders/uniform_layout.dart';
@@ -243,6 +244,7 @@ List<FractalModule> buildSharedExactAttractorCatalogModules() =>
 FractalModule _buildSharedExactAttractorModule(
   SharedExactAttractorCatalogEntry entry,
 ) {
+  final trajectory = OrbitTrajectorySettings.defaultsForOrNull(entry.id);
   final defaultPreset = catalogPreset(
     id: '${entry.id}-default',
     moduleId: entry.id,
@@ -254,7 +256,8 @@ FractalModule _buildSharedExactAttractorModule(
     },
     view: FractalViewState(
       pan: Vector2.zero(),
-      zoom: 0.65,
+      zoom: trajectory == null ? 0.65 : 1.0,
+      trajectory: trajectory,
       rotation: Vector3.zero(),
     ),
   );
@@ -270,7 +273,15 @@ FractalModule _buildSharedExactAttractorModule(
       CommonFractalParams.colorScheme64(defaultValue: 0),
     ],
     defaultPreset: defaultPreset,
-    builtInPresets: [defaultPreset],
+    builtInPresets: [
+      if (trajectory == null)
+        defaultPreset
+      else
+        defaultPreset.copyWith(
+          name: 'Classic',
+          view: defaultPreset.view.copyWith(zoom: 0.65, clearTrajectory: true),
+        ),
+    ],
     setUniforms: (shader, state, size, time) {
       set2DFrameUniforms(
         setFloat: shader.setFloat,

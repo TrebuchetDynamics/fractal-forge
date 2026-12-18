@@ -323,6 +323,7 @@ void main() {
       burningSixJuliaTask,
       multirotPlanesFramingTask,
       chebyshevJuliaBandsTask,
+      chenDadrasTrajectoriesTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

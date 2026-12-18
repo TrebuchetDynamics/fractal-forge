@@ -412,8 +412,11 @@ class _TrajectoryPathCache {
     final bounds = trajectory.bounds;
     final rangeX = math.max(1e-12, bounds.maxX - bounds.minX);
     final rangeY = math.max(1e-12, bounds.maxY - bounds.minY);
+    // Leave room below the Chen and Dadras scrolls for the viewer toolbar.
+    // Use the same fit in the thumbnail, live canvas and frozen export.
+    final fit = trajectory.settings.hasClassicMap ? 0.72 : 0.84;
     final scale =
-        math.min(size.width * 0.84 / rangeX, size.height * 0.84 / rangeY) *
+        math.min(size.width * fit / rangeX, size.height * fit / rangeY) *
         view.zoom;
     final centerX = (bounds.minX + bounds.maxX) / 2;
     final centerY = (bounds.minY + bounds.maxY) / 2;

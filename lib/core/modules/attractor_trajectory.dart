@@ -152,6 +152,17 @@ class AttractorTrajectoryModel {
 
   static OrbitPoint _derivative(AttractorSystem system, OrbitPoint p) {
     return switch (system) {
+      // Same fields and coefficients as chen_gpu.frag and dadras_gpu.frag.
+      AttractorSystem.chen => OrbitPoint(
+          35 * (p.y - p.x),
+          -7 * p.x - p.x * p.z + 28 * p.y,
+          p.x * p.y - 3 * p.z,
+        ),
+      AttractorSystem.dadras => OrbitPoint(
+          p.y - 3 * p.x + 2.7 * p.y * p.z,
+          1.7 * p.y - p.x * p.z + p.z,
+          2 * p.x * p.y - 9 * p.z,
+        ),
       AttractorSystem.thomas => OrbitPoint(
           math.sin(p.y) - 0.208186 * p.x,
           math.sin(p.z) - 0.208186 * p.y,

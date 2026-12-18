@@ -638,6 +638,12 @@ void main() {
       'MULTIROT-PLANES-FRAMING-816',
       chebyshevJuliaBandsPaths,
     ),
+    (
+      'CHEN-DADRAS-TRAJECTORIES-840 binds only the four approved defaults and equations',
+      chenDadrasTrajectoriesTask,
+      'CHEBYSHEV-JULIA-BANDS-839',
+      chenDadrasTrajectoriesPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

@@ -1774,6 +1774,22 @@ const chebyshevJuliaBandsPaths = [
 ];
 const _chebyshevJuliaBandsDeltaHash =
     'b7075316ff96665c874ce59a3cf3dd5503e01a70b54f9f12e2f534cd33de5ce3';
+const chenDadrasTrajectoriesTask = 'CHEN-DADRAS-TRAJECTORIES-840';
+const chenDadrasTrajectoriesPaths = [
+  'lib/features/renderer/widgets/canvas/attractor_trajectory_canvas.dart',
+  'lib/core/modules/builders/escape_time/builder.dart',
+  'lib/core/controllers/fractal_controller.dart',
+  'lib/core/models/attractor_trajectory_settings.dart',
+  'lib/core/modules/attractor_trajectory.dart',
+  'lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart',
+  'lib/core/modules/fractal_mathematics.dart',
+  'lib/core/services/platform/deep_link_codec.dart',
+  'lib/features/viewer/export/viewer_export_actions.dart',
+
+  ..._maintenanceHelpers,
+];
+const _chenDadrasTrajectoriesDeltaHash =
+    'cfc4c90b9c412b72a4d9ea0bc499448a090da28010596d95619e01ea8ee81269';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2677,6 +2693,7 @@ void validateVisualStage(Map stage,
         burningSixJuliaTask => burningSixJuliaPaths,
         multirotPlanesFramingTask => multirotPlanesFramingPaths,
         chebyshevJuliaBandsTask => chebyshevJuliaBandsPaths,
+        chenDadrasTrajectoriesTask => chenDadrasTrajectoriesPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2866,6 +2883,7 @@ void validateVisualStage(Map stage,
   final burningSixJulia = stage['task'] == burningSixJuliaTask;
   final multirotPlanesFraming = stage['task'] == multirotPlanesFramingTask;
   final chebyshevJuliaBands = stage['task'] == chebyshevJuliaBandsTask;
+  final chenDadrasTrajectories = stage['task'] == chenDadrasTrajectoriesTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final deltoidFraming = stage['task'] == deltoidFramingTask;
@@ -3012,6 +3030,7 @@ void validateVisualStage(Map stage,
         burningSixJulia ||
         multirotPlanesFraming ||
         chebyshevJuliaBands ||
+        chenDadrasTrajectories ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -3171,6 +3190,9 @@ void validateVisualStage(Map stage,
   } else if (chebyshevJuliaBands) {
     visualRequire(visualHash(deltas) == _chebyshevJuliaBandsDeltaHash,
         'unapproved CHEBYSHEV-JULIA-BANDS-839 semantic deltas');
+  } else if (chenDadrasTrajectories) {
+    visualRequire(visualHash(deltas) == _chenDadrasTrajectoriesDeltaHash,
+        'unapproved CHEN-DADRAS-TRAJECTORIES-840 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4427,6 +4449,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == burningSixJuliaTask ||
               stage['task'] == multirotPlanesFramingTask ||
               stage['task'] == chebyshevJuliaBandsTask ||
+              stage['task'] == chenDadrasTrajectoriesTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
