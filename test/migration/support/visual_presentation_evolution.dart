@@ -1749,6 +1749,13 @@ const magnetTypeOneFramingPaths = [
 ];
 const _magnetTypeOneFramingDeltaHash =
     '9435576e7b7b2138211bca7dfd502be69f1bb99c07f310f18739c2d7bc3d7883';
+const burningSixJuliaTask = 'BURNING-SHIP-SIX-JULIA-815';
+const burningSixJuliaPaths = [
+  'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+  ..._maintenanceHelpers,
+];
+const _burningSixJuliaDeltaHash =
+    '0e4d4c02748c7f2a48deab91ab5633d93c89631bc26ae524af37c329f9e8f238';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2649,6 +2656,7 @@ void validateVisualStage(Map stage,
         sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
         tentMapFramingTask => tentMapFramingPaths,
         magnetTypeOneFramingTask => magnetTypeOneFramingPaths,
+        burningSixJuliaTask => burningSixJuliaPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2835,6 +2843,7 @@ void validateVisualStage(Map stage,
   final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
   final tentMapFraming = stage['task'] == tentMapFramingTask;
   final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
+  final burningSixJulia = stage['task'] == burningSixJuliaTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final deltoidFraming = stage['task'] == deltoidFramingTask;
@@ -2978,6 +2987,7 @@ void validateVisualStage(Map stage,
         sierpinskiPentagonFraming ||
         tentMapFraming ||
         magnetTypeOneFraming ||
+        burningSixJulia ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -3128,6 +3138,9 @@ void validateVisualStage(Map stage,
   } else if (magnetTypeOneFraming) {
     visualRequire(visualHash(deltas) == _magnetTypeOneFramingDeltaHash,
         'unapproved MAGNET-TYPE-1-FRAMING-814 semantic deltas');
+  } else if (burningSixJulia) {
+    visualRequire(visualHash(deltas) == _burningSixJuliaDeltaHash,
+        'unapproved BURNING-SHIP-SIX-JULIA-815 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4376,6 +4389,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == sierpinskiPentagonFramingTask ||
               stage['task'] == tentMapFramingTask ||
               stage['task'] == magnetTypeOneFramingTask ||
+              stage['task'] == burningSixJuliaTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

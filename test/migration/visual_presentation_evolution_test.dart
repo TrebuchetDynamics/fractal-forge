@@ -620,6 +620,12 @@ void main() {
       'BUFFALO-SIX-FRAMING-813',
       magnetTypeOneFramingPaths,
     ),
+    (
+      'BURNING-SHIP-SIX-JULIA-815 binds only the opening view and palette',
+      burningSixJuliaTask,
+      'MAGNET-TYPE-1-FRAMING-814',
+      burningSixJuliaPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

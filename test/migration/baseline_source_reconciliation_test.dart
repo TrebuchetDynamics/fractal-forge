@@ -320,6 +320,7 @@ void main() {
       deltoidFramingTask,
       phoenixJuliaFramingTask,
       magnetTypeOneFramingTask,
+      burningSixJuliaTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
