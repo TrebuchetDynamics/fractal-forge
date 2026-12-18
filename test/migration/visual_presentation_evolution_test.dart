@@ -614,6 +614,12 @@ void main() {
       'MULTIJULIA-FRAMING-809',
       phoenixJuliaFramingPaths,
     ),
+    (
+      'MAGNET-TYPE-1-FRAMING-814 binds only the intended preset changes',
+      magnetTypeOneFramingTask,
+      'BUFFALO-SIX-FRAMING-813',
+      magnetTypeOneFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

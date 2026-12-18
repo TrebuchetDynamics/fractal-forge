@@ -56,6 +56,16 @@ final List<EscapeTimeConfig> _newEscapeTimeFractalsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/newton_and_orthogonal/magnet_maps/magnet1_gpu.frag',
     defaultIterations: 100,
+    // The first curated view also supplies the opening camera.
+    // Keep the earlier close-up available as Classic.
+    classicPreset: catalogPreset(
+      id: 'magnet_type_1-classic',
+      moduleId: 'magnet_type_1',
+      name: 'Classic',
+      params: {'iterations': 150.0, 'bailout': 4.0, 'colorScheme': 0},
+      view: FractalViewState(
+          pan: Vector2(1.0, 0.0), zoom: 1.2, rotation: Vector3.zero()),
+    ),
     extraPresets: [
       catalogPreset(
         id: 'magnet1-relief',
@@ -63,7 +73,7 @@ final List<EscapeTimeConfig> _newEscapeTimeFractalsCatalog = [
         name: 'Magnet Relief',
         params: {'iterations': 150, 'bailout': 4.0, 'colorScheme': 52},
         view: FractalViewState(
-            pan: Vector2(1.0, 0.0), zoom: 1.2, rotation: Vector3.zero()),
+            pan: Vector2(1.3, 0.0), zoom: 0.2, rotation: Vector3.zero()),
       ),
     ],
   ),

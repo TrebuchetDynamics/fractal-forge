@@ -720,6 +720,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(buffaloSixFraming);
+  final magnetTypeOneFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-814.json')
+      .readAsStringSync()) as Map;
+  expect(magnetTypeOneFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    self,
+  ]));
+  applyTransition(magnetTypeOneFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

@@ -319,6 +319,7 @@ void main() {
       tentMapFramingTask,
       deltoidFramingTask,
       phoenixJuliaFramingTask,
+      magnetTypeOneFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

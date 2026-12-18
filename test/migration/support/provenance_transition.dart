@@ -340,6 +340,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == ifsCurveFramingTask ||
           s['task'] == ifsSetFramingTask ||
           s['task'] == defaultViewFraming779Task ||
+          s['task'] == magnetTypeOneFramingTask ||
           s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == fibonacciWordFramingTask ||
           s['task'] == sierpinskiPentagonFramingTask ||

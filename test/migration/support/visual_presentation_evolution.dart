@@ -1742,6 +1742,13 @@ const tentMapFramingPaths = [
 // Only the default pan y and zoom of Tent Map; no named presets.
 const _tentMapFramingDeltaHash =
     '202c0aca92196ff806eb980fb8c59bc72c37825ef5d8fff196047be1141e6ad7';
+const magnetTypeOneFramingTask = 'MAGNET-TYPE-1-FRAMING-814';
+const magnetTypeOneFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  ..._maintenanceHelpers,
+];
+const _magnetTypeOneFramingDeltaHash =
+    '9435576e7b7b2138211bca7dfd502be69f1bb99c07f310f18739c2d7bc3d7883';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2641,6 +2648,7 @@ void validateVisualStage(Map stage,
         fibonacciWordFramingTask => fibonacciWordFramingPaths,
         sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
         tentMapFramingTask => tentMapFramingPaths,
+        magnetTypeOneFramingTask => magnetTypeOneFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2826,6 +2834,7 @@ void validateVisualStage(Map stage,
   final fibonacciWordFraming = stage['task'] == fibonacciWordFramingTask;
   final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
   final tentMapFraming = stage['task'] == tentMapFramingTask;
+  final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final deltoidFraming = stage['task'] == deltoidFramingTask;
@@ -2968,6 +2977,7 @@ void validateVisualStage(Map stage,
         fibonacciWordFraming ||
         sierpinskiPentagonFraming ||
         tentMapFraming ||
+        magnetTypeOneFraming ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -3115,6 +3125,9 @@ void validateVisualStage(Map stage,
   } else if (tentMapFraming) {
     visualRequire(visualHash(deltas) == _tentMapFramingDeltaHash,
         'unapproved TENT-MAP-FRAMING-837 semantic deltas');
+  } else if (magnetTypeOneFraming) {
+    visualRequire(visualHash(deltas) == _magnetTypeOneFramingDeltaHash,
+        'unapproved MAGNET-TYPE-1-FRAMING-814 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4362,6 +4375,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == fibonacciWordFramingTask ||
               stage['task'] == sierpinskiPentagonFramingTask ||
               stage['task'] == tentMapFramingTask ||
+              stage['task'] == magnetTypeOneFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
