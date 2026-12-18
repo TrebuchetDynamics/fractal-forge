@@ -1579,6 +1579,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/cellular_and_stochastic/mandelbrot_percolation_carpet_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('MINKOWSKI-ZOOM-805', [
+    'shaders/number_theory/minkowski_question_mark_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
