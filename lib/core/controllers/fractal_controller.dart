@@ -65,6 +65,7 @@ class FractalController extends ChangeNotifier {
     'multijulia5': Rect.fromLTRB(-1.8, -1.8, 1.8, 1.8),
     'multijulia11': Rect.fromLTRB(-1.8, -1.8, 1.8, 1.8),
     'f0146_basilica_julia': Rect.fromLTRB(-1.62, -1.62, 1.62, 1.62),
+    'buffalo_power6': Rect.fromLTRB(-1.63, -1.62, 1.17, 1.18),
     'mandelbrot': Rect.fromLTRB(-2.5, -1.25, 1, 1.25),
     'celtic_power5': Rect.fromLTRB(-1.2, -1.1, 0.64, 1.1),
     'celtic_power7': Rect.fromLTRB(-1.15, -1.13, 0.71, 1.13),
