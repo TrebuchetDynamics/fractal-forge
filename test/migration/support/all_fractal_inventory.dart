@@ -6,6 +6,8 @@ import 'dart:io';
 import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter_fractals/core/modules/burning_ship_degrees.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/core/services/storage/preset_store.dart'
+    show legacyModuleIdAliases;
 import 'package:flutter_fractals/features/catalog/data/catalog_family.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
 
@@ -103,6 +105,8 @@ Map? _alias(FractalModule module) {
 /// * schema, files_sha256 (filename -> canonical byte digest), sources (relative
 ///   input path -> SHA-256, including envelope provenance), source_set_sha256
 ///   (SHA-256 of canonical sources), m0 {count, added, removed} (sorted IDs).
+/// * renamed_ids (legacy storage/link ID -> {target, view_transform}). These
+///   IDs are not registry rows, catalog search aliases or degree conversions.
 /// * auxiliary_assets (sorted contracts with no default users), precision_routes
 ///   (policy path -> sample count; not default shader users or runtime proof).
 /// * rows sorted by id: registry_order (nullable), catalog (unchanged ordered
@@ -196,6 +200,8 @@ buildAllFractalInventory(
     'test/migration/support/provenance_transition.dart',
     'test/migration/support/visual_presentation_evolution.dart',
     'lib/core/controllers/fractal_controller.dart',
+    'lib/core/services/storage/preset_store.dart',
+    'lib/features/home/home_screen.dart',
     '$_widgets/renderer/fractal_renderer.dart',
     '$_models/number_wall_frame.dart',
     'lib/features/number_walls/number_wall_presentation.dart',
@@ -222,6 +228,12 @@ buildAllFractalInventory(
         'count': frozen.length,
         'added': ids.difference(frozen).toList()..sort(),
         'removed': frozen.difference(ids).toList()..sort(),
+      },
+      'renamed_ids': {
+        for (final entry in legacyModuleIdAliases.entries)
+          if (ids.contains(entry.key))
+            for (final oldId in entry.value)
+              oldId: {'target': entry.key, 'view_transform': 'identity'},
       },
       'auxiliary_assets': users.keys
           .where((asset) => users[asset]!.isEmpty)

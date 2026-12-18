@@ -85,6 +85,16 @@ void main() {
       });
       expect(coverage['m0']['added'], hasLength(72));
       expect(coverage['m0']['removed'], isEmpty);
+      // A saved preset keeps its original slot; a link opens the renamed
+      // module with the same view. Neither creates another registry identity.
+      expect(coverage['renamed_ids'], {
+        'neta_order16': {
+          'target': 'ostrowski_squared_16',
+          'view_transform': 'identity',
+        },
+      });
+      expect(ids, contains('ostrowski_squared_16'));
+      expect(ids, isNot(contains('neta_order16')));
 
       final sources = coverage['sources'] as Map;
       const widgets = 'lib/features/renderer/widgets';
@@ -92,6 +102,8 @@ void main() {
       final router = File(routerPath).readAsStringSync();
       final bindings = <String>{
         routerPath,
+        'lib/core/services/storage/preset_store.dart',
+        'lib/features/home/home_screen.dart',
         animationFixture,
         'test/migration/support/all_fractal_inventory.dart',
         'test/migration/support/baseline_inventory.dart',
