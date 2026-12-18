@@ -565,6 +565,153 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(lifeLikeExplore);
+  final celticSeventh = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-785.json')
+      .readAsStringSync()) as Map;
+  expect(celticSeventh.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSeventh);
+  final celticFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-784.json')
+      .readAsStringSync()) as Map;
+  expect(celticFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticFifth);
+  final heartJuliaFrame = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-786.json')
+      .readAsStringSync()) as Map;
+  expect(heartJuliaFrame.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(heartJuliaFrame);
+  final celticSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-790.json')
+      .readAsStringSync()) as Map;
+  expect(celticSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(celticSixJulia);
+  final foldedSpace = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-789.json')
+      .readAsStringSync()) as Map;
+  expect(foldedSpace.keys, unorderedEquals([
+    'lib/core/modules/fractals/mandelbox_module.dart',
+    self,
+  ]));
+  applyTransition(foldedSpace);
+  final tricornSixJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-792.json')
+      .readAsStringSync()) as Map;
+  expect(tricornSixJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(tricornSixJulia);
+  final magnetTwoJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-793.json')
+      .readAsStringSync()) as Map;
+  expect(magnetTwoJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(magnetTwoJulia);
+  final inverseFifth = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-800.json')
+      .readAsStringSync()) as Map;
+  expect(inverseFifth.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/fractal_view_state.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_multibrot_catalog.dart',
+    self,
+  ]));
+  applyTransition(inverseFifth);
+  final fibonacciWordFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-835.json')
+      .readAsStringSync()) as Map;
+  expect(fibonacciWordFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(fibonacciWordFraming);
+  final magnetOneJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-801.json')
+      .readAsStringSync()) as Map;
+  expect(magnetOneJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(magnetOneJulia);
+  final secZSquared = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-796.json')
+      .readAsStringSync()) as Map;
+  expect(secZSquared.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(secZSquared);
+  final sierpinskiPentagonFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-836.json')
+      .readAsStringSync()) as Map;
+  expect(sierpinskiPentagonFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    self,
+  ]));
+  applyTransition(sierpinskiPentagonFraming);
+  final tentMapFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-837.json')
+      .readAsStringSync()) as Map;
+  expect(tentMapFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+    self,
+  ]));
+  applyTransition(tentMapFraming);
+  final deltoidFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-798.json')
+      .readAsStringSync()) as Map;
+  expect(deltoidFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    self,
+  ]));
+  applyTransition(deltoidFraming);
+  final druidFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-807.json')
+      .readAsStringSync()) as Map;
+  expect(druidFraming.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(druidFraming);
+  final multijuliaFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-809.json')
+      .readAsStringSync()) as Map;
+  expect(multijuliaFraming.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(multijuliaFraming);
+  final phoenixJuliaFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-808.json')
+      .readAsStringSync()) as Map;
+  expect(phoenixJuliaFraming.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'test/migration/module_semantics_oracle_test.dart',
+  ]));
+  applyTransition(phoenixJuliaFraming);
+  final basilicaFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-810.json')
+      .readAsStringSync()) as Map;
+  expect(basilicaFraming.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(basilicaFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
