@@ -1546,6 +1546,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/fibonacci_word_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('MAGNET-ONE-JULIA-801', [
+    'lib/core/controllers/fractal_controller.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
   MaintenanceStage('COSINE-JULIA-ZOOM-802', [
     'shaders/trigonometric_and_transcendental/elementary_trig/cosine_julia_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
