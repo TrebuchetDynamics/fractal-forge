@@ -21,7 +21,12 @@ case "${1:-}" in
 esac
 
 if [[ $mode != --build-only && -z ${DISPLAY:-} && -z ${WAYLAND_DISPLAY:-} ]]; then
-  fail "Run from a Linux desktop terminal or use ./run.sh --build-only."
+  # A tmux or SSH shell has no display; the desktop session gives its display to systemd.
+  while IFS='=' read -r name value; do
+    case $name in DISPLAY|WAYLAND_DISPLAY|XAUTHORITY) [[ -z $value ]] || export "$name=$value" ;; esac
+  done < <(systemctl --user show-environment 2>/dev/null || true)
+  [[ -n ${DISPLAY:-} || -n ${WAYLAND_DISPLAY:-} ]] ||
+    fail "Run from a Linux desktop terminal or use ./run.sh --build-only."
 fi
 
 flutter_version=$(<fdroid/flutter.version)

@@ -20,6 +20,11 @@ else
   if [[ $1 == pub ]]; then exit "${PUB_RESULT:-0}"; fi
 fi
 SH
+  cat > bin/systemctl <<'SH'
+#!/bin/bash
+[[ "$*" == "--user show-environment" ]] || exit 12
+printf '%s\n' "HOME=/fixture" ${SESSION_ENV:-}
+SH
   cat > bin/cargo <<'SH'
 #!/bin/bash
 [[ -f rust-toolchain.toml ]] || exit 11
@@ -63,6 +68,37 @@ SH
   run ./run.sh --build-only
   [ "$status" -eq 0 ]
   [ "$(tail -1 "$LOG")" = 'flutter build linux --release --no-pub' ]
+}
+
+@test "a shell without a display uses the display of the desktop session" {
+  unset DISPLAY XAUTHORITY
+  cat > bin/flutter <<'SH'
+#!/bin/bash
+if [[ $1 == --version ]]; then
+  echo '{"frameworkVersion":"3.4.5"}'
+else
+  echo "flutter $* display=${DISPLAY-} wayland=${WAYLAND_DISPLAY-} xauthority=${XAUTHORITY-}" >> "$LOG"
+fi
+SH
+  export SESSION_ENV='DISPLAY=:7 WAYLAND_DISPLAY=wayland-7 XAUTHORITY=/fixture/xauth'
+  run ./run.sh
+  [ "$status" -eq 0 ]
+  [ "$(tail -1 "$LOG")" = 'flutter run -d linux --release --no-pub display=:7 wayland=wayland-7 xauthority=/fixture/xauth' ]
+}
+
+@test "a display in the shell is not replaced by the display of the desktop session" {
+  cat > bin/flutter <<'SH'
+#!/bin/bash
+if [[ $1 == --version ]]; then
+  echo '{"frameworkVersion":"3.4.5"}'
+else
+  echo "flutter $* display=${DISPLAY-} wayland=${WAYLAND_DISPLAY-}" >> "$LOG"
+fi
+SH
+  export SESSION_ENV='DISPLAY=:7 WAYLAND_DISPLAY=wayland-7'
+  run ./run.sh
+  [ "$status" -eq 0 ]
+  [ "$(tail -1 "$LOG")" = 'flutter run -d linux --release --no-pub display=:1 wayland=' ]
 }
 
 @test "failed dependency preparation never opens a stale app" {

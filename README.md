@@ -118,7 +118,7 @@ The 22 choices are English, Español, Português (Brasil), हिन्दी, B
 
 ### Linux
 
-Install the [Linux desktop tools](https://docs.flutter.dev/platform-integration/linux/setup), [Flutter 3.47.9](fdroid/flutter.version) with its bundled Dart SDK and the [Rust toolchain](docs/engineering/development/DEVELOPMENT.md#rust-core-for-linux-android-windows-and-macos). Run `./run.sh` from the project folder in a desktop terminal.
+Install the [Linux desktop tools](https://docs.flutter.dev/platform-integration/linux/setup), [Flutter 3.47.9](fdroid/flutter.version) with its bundled Dart SDK and the [Rust toolchain](docs/engineering/development/DEVELOPMENT.md#rust-core-for-linux-android-windows-and-macos). Run `./run.sh` from the project folder. In a terminal that has no display (tmux or SSH), the launcher uses the display of your desktop session.
 
 The launcher prepares locked dependencies, builds the release app and opens it. The first run can take several minutes and may download dependencies. Use `./run.sh --debug` for hot reload or `./run.sh --build-only` to build without opening a window.
 
