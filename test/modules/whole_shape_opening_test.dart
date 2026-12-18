@@ -87,9 +87,11 @@ Future<void> _checkFrame(FractalController controller, Size size) async {
       }
     }
     // Both the nonescaping interior and the colored exterior must be visible.
+    // #860 colours the settled orbits of the secant shader, so sec(z²)+c
+    // keeps only its poles and unsettled orbits near black (0.048 to 0.081).
     expect(
       share,
-      inInclusiveRange(.12, .65),
+      inInclusiveRange(module.id == 'f0513_sec_z_c' ? .03 : .12, .65),
       reason: 'near-black share at $size',
     );
     expect(clipped, 0, reason: 'the set must fit inside the frame at $size');
