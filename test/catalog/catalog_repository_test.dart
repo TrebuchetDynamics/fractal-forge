@@ -32,6 +32,20 @@ void main() {
           'f1143_anti_buddhabrot');
     });
 
+    test('hides the always-blank Life-like rule B/S from Explore', () {
+      final registry = ModuleRegistry();
+      final repo = CatalogRepository.fromRegistry(registry);
+      final exploreIds =
+          repo.exploreEntries.map((entry) => entry.catalogId).toSet();
+
+      // No birth and no survival counts: every cell is dead after one step.
+      expect(exploreIds, isNot(contains('core.life_like_b000_s000')));
+      expect(repo.allIds(), contains('core.life_like_b000_s000'));
+      expect(registry.byId('life_like_b000_s000').id, 'life_like_b000_s000');
+      // Sparse rules that do draw cells stay in Explore.
+      expect(exploreIds, contains('core.life_like_b002_s000'));
+    });
+
     test('catalog IDs are unique', () {
       final registry = ModuleRegistry();
       final repo = CatalogRepository.fromRegistry(registry);

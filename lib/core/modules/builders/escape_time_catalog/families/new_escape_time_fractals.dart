@@ -158,6 +158,21 @@ final List<EscapeTimeConfig> _newEscapeTimeFractalsCatalog = [
     name: 'Deltoid Fractal',
     shaderAsset: 'shaders/escape_time_family/polynomial_maps/deltoid_gpu.frag',
     defaultIterations: 150,
+    defaultCenterX: -0.2,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.3,
+    // Keep the previous ID-derived camera available through Classic.
+    classicPreset: catalogPreset(
+      id: 'deltoid-classic',
+      moduleId: 'deltoid',
+      name: 'Classic',
+      params: {'iterations': 150.0, 'bailout': 4.0, 'colorScheme': 0},
+      view: FractalViewState(
+        pan: Vector2(-0.3568627450980393, 0.061960784313725495),
+        zoom: 1.4052941176470588,
+        rotation: Vector3.zero(),
+      ),
+    ),
   ),
   EscapeTimeConfig(
     id: 'eisenstein',
