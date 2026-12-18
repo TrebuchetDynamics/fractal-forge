@@ -493,6 +493,56 @@ void main() {
       expect(controller.view.zoom, 8);
     });
 
+    testWidgets('Deltoid keeps explicit link and saved session settings',
+        (tester) async {
+      final links = await platformLinks();
+      final store = await ViewerSessionStore.create();
+      await tester.pumpWidget(linkedApp(links, store));
+      await tester.pumpAndSettle();
+      await deliverLink(
+        tester,
+        't=deltoid&x=0.125&y=-0.25&z=2.5&rx=0.1&ry=0.2&rz=0.3'
+        '&iterations=225&bailout=6&colorScheme=3'
+        '&transparent=true&rotationLocked=true'
+        '&glowEnabled=true&glowSigma=2&glowIntensity=0.6'
+        '&kaleidoscopeEnabled=true&kaleidoscopeSectors=6'
+        '&kaleidoscopeMirror=false&kaleidoscopeRotation=0.5'
+        '&kaleidoscopeMirrorMode=1',
+      );
+
+      void expectExplicitView() {
+        final controller = tester
+            .element(find.byType(FractalViewerScreen))
+            .read<FractalController>();
+        expect(controller.module.id, 'deltoid');
+        final view = controller.view;
+        expect((view.pan.x, view.pan.y, view.zoom), (.125, -.25, 2.5));
+        final rotation = view.rotation;
+        expect((rotation.x, rotation.y, rotation.z), (.1, .2, .3));
+        expect(controller.params,
+            {'iterations': 225, 'bailout': 6, 'colorScheme': 3});
+        expect(controller.transparentBackground, isTrue);
+        expect(controller.rotationLocked, isTrue);
+        expect(controller.glowEnabled, isTrue);
+        expect(controller.glowSigma, 2);
+        expect(controller.glowIntensity, .6);
+        expect(controller.kaleidoscopeEnabled, isTrue);
+        expect(controller.kaleidoscopeSectors, 6);
+        expect(controller.kaleidoscopeMirror, isFalse);
+        expect(controller.kaleidoscopeRotation, .5);
+        expect(controller.kaleidoscopeMirrorMode, 1);
+      }
+
+      expectExplicitView();
+      final interrupted = store.load()!;
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pumpAndSettle();
+      await store.save(interrupted);
+      await tester.pumpWidget(linkedApp(links, store));
+      await tester.pumpAndSettle();
+      expectExplicitView();
+    });
+
     testWidgets('a second link resets all omitted visual settings',
         (tester) async {
       final links = await platformLinks();
