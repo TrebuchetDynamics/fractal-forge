@@ -156,6 +156,15 @@ void main() {
           ..['panX'] = 0.0
           ..['panY'] = 0.2
           ..['zoom'] = 0.7241176470588235;
+      } else if (module.id == 'deltoid') {
+        // Only the default camera changed. Compare Classic as captured.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (-0.2, 0.0, 0.3),
+            reason: 'Deltoid default framing');
+        view
+          ..['panX'] = -0.3568627450980393
+          ..['panY'] = 0.061960784313725495
+          ..['zoom'] = 1.4052941176470588;
       } else if (module.id == 'mandelbox') {
         // #346 changes only the default camera. Retain the historical hash.
         final view = defaultPreset['view'] as Map<String, Object?>;

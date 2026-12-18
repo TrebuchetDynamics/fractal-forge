@@ -602,6 +602,12 @@ void main() {
       'SIERPINSKI-PENTAGON-FIGURE-836',
       tentMapFramingPaths,
     ),
+    (
+      'Deltoid framing binds only its sources and exact default view',
+      deltoidFramingTask,
+      'TENT-MAP-ORBIT-DIAGRAM-837',
+      deltoidFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

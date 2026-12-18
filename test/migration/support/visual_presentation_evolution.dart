@@ -1710,6 +1710,15 @@ const _mandelboxFramingDeltaHash =
 const foldedSpaceTask = 'MANDELBOX-FOLDED-SPACE-789';
 const _foldedSpaceDeltaHash =
     '55e0611adc5d6c421dcabb1ffa7a444d4d59bba09f638fc1cac0930ab0980e1b';
+const deltoidFramingTask = 'DELTOID-FRAMING-798';
+const deltoidFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+  'lib/features/viewer/navigation/mix_flat_default_ids.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+const _deltoidFramingDeltaHash =
+    '3333c39e5b4c07e161bfd8a5a41a599d84290bcfe05ca651442cdc7861c85598';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
 const _mandelbulbFramingDeltaHash =
@@ -2582,6 +2591,7 @@ void validateVisualStage(Map stage,
             'lib/core/modules/fractals/mandelbox_module.dart',
             ..._maintenanceHelpers,
           ],
+        deltoidFramingTask => deltoidFramingPaths,
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
             ..._maintenanceHelpers,
@@ -2762,6 +2772,7 @@ void validateVisualStage(Map stage,
   final tentMapFraming = stage['task'] == tentMapFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
+  final deltoidFraming = stage['task'] == deltoidFramingTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
       stage['task'] == sierpinskiTriangleFramingTask;
@@ -2902,6 +2913,7 @@ void validateVisualStage(Map stage,
         tentMapFraming ||
         mandelboxFraming ||
         foldedSpace ||
+        deltoidFraming ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
         reliefPaletteNames ||
@@ -3051,6 +3063,9 @@ void validateVisualStage(Map stage,
   } else if (foldedSpace) {
     visualRequire(visualHash(deltas) == _foldedSpaceDeltaHash,
         'unapproved Folded Space preset change');
+  } else if (deltoidFraming) {
+    visualRequire(visualHash(deltas) == _deltoidFramingDeltaHash,
+        'unapproved Deltoid default framing change');
   } else if (mandelbulbFraming) {
     visualRequire(visualHash(deltas) == _mandelbulbFramingDeltaHash,
         'unapproved Mandelbulb framing semantic deltas');
@@ -3905,6 +3920,14 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         record['built_in'][0]['id'] == 'mandelbox-folded-space' &&
         path[5] == 'view' &&
         path[6] == 'zoom';
+  }
+  if (task == deltoidFramingTask) {
+    return name == 'presets' &&
+        id == 'deltoid' &&
+        path.length == 6 &&
+        path[3] == 'default' &&
+        path[4] == 'view' &&
+        ['panX', 'panY', 'zoom'].contains(path[5]);
   }
   if (task == mandelbulbFramingTask) {
     return name == 'presets' &&

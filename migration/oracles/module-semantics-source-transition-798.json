@@ -1,0 +1,10 @@
+{
+  "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart": {
+    "after": "4cc3d4a5e4c9b890426b559d559e9c8a4382e7d933f6aa4f0ad3e2d6c3260d00",
+    "before": "e2c88816bc024b5ebe76af55112e166e2f24722f49fc95d5efe3071bf8135db9"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "7fde2cab4062aec73ee54e68a50fd1a956e5f268b52283434582c1e1fe979b48",
+    "before": "8a4f564a12a0c55c7b350de21095b7d03825acd2a6f6f64c353225d4cf8ebd15"
+  }
+}
