@@ -644,6 +644,12 @@ void main() {
       'CHEBYSHEV-JULIA-BANDS-839',
       chenDadrasTrajectoriesPaths,
     ),
+    (
+      'BOUALI-TRAJECTORY-886 binds only the two P0 defaults and equations',
+      boualiTrajectoryTask,
+      'SECANT-MANDELBROT-BANDS-860',
+      boualiTrajectoryPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

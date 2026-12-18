@@ -229,12 +229,18 @@ void main() {
       }
       if (const {
         'chen', 'dadras', 'f0053_chen_attractor', 'f0061_dadras_attractor',
+        'bouali', 'f0077_bouali_attractor',
       }.contains(module.id)) {
-        // #840 keeps the original cameras under their existing preset IDs.
+        // #840 and #886 keep the original cameras under their existing preset IDs.
         final view = defaultPreset['view'] as Map<String, Object?>;
         expect(view['zoom'], 1.0);
         expect(view.remove('trajectory'), isNotNull);
-        view['zoom'] = (builtIns.single['view'] as Map)['zoom'];
+        final classic = builtIns.single['view'] as Map;
+        view['zoom'] = classic['zoom'];
+        if (module.id == 'bouali') {
+          view['panX'] = classic['panX'];
+          view['panY'] = classic['panY'];
+        }
         expect(builtIns.single['name'], 'Classic');
         if (module.id.startsWith('f00')) builtIns.single['name'] = 'Default';
       }

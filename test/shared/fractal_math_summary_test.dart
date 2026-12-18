@@ -120,6 +120,49 @@ void main() {
   );
 
   for (final locale in const [Locale('en'), Locale('es')]) {
+    testWidgets(
+      'Bouali describes P0 as the default, not the Classic field ($locale)',
+      (tester) async {
+        final spanish = locale.languageCode == 'es';
+        for (final id in ['bouali', 'f0077_bouali_attractor']) {
+          await tester.pumpWidget(
+            harness.wrapScaffold(
+              FractalMathSummary(module: harness.registry.byId(id)),
+              locale: locale,
+            ),
+          );
+          final text = tester
+              .widget<Text>(find.byKey(const Key('currentMathematicalFormula')))
+              .data!;
+          expect(
+            text,
+            startsWith(spanish ? 'Predeterminado (P0)' : 'Default (P0)'),
+          );
+          expect(
+            text,
+            contains(
+              'dx/dt = x(4-y)+0.3z, dy/dt = y(x²-1), dz/dt = -x(1.5-z)-0.05z',
+            ),
+          );
+          expect(text, contains(spanish ? 'proyección=xy' : 'projection=xy'));
+          expect(
+            text,
+            contains(spanish ? 'aproximación finita' : 'finite RK4'),
+          );
+          expect(
+            find.textContaining(spanish ? 'Vista 2D' : '2D view'),
+            findsOneWidget,
+          );
+          expect(
+            find.text(
+              spanish ? 'Regla / fórmula actual' : 'Current rule / formula',
+            ),
+            findsNothing,
+          );
+        }
+      },
+    );
+
     testWidgets('translated rules retain signs, bounds and proof limits ($locale)',
         (tester) async {
       final spanish = locale.languageCode == 'es';

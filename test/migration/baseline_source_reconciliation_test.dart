@@ -324,6 +324,7 @@ void main() {
       multirotPlanesFramingTask,
       chebyshevJuliaBandsTask,
       chenDadrasTrajectoriesTask,
+      boualiTrajectoryTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
