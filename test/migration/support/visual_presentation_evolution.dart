@@ -1562,6 +1562,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('TENT-MAP-ORBIT-DIAGRAM-837', [
+    'shaders/lyapunov_and_stability/tent_map_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -1684,6 +1688,15 @@ const sierpinskiPentagonFramingPaths = [
 // Only the default pan and zoom of Sierpinski Pentagon; no named presets.
 const _sierpinskiPentagonFramingDeltaHash =
     '618c2f42e71bda0cd6f5a778158a4dbafcbbca9f15337864e56bfa9f74ccaf08';
+const tentMapFramingTask = 'TENT-MAP-FRAMING-837';
+const tentMapFramingPaths = [
+  'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the default pan y and zoom of Tent Map; no named presets.
+const _tentMapFramingDeltaHash =
+    '202c0aca92196ff806eb980fb8c59bc72c37825ef5d8fff196047be1141e6ad7';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2563,6 +2576,7 @@ void validateVisualStage(Map stage,
         defaultViewFraming779Task => defaultViewFraming779Paths,
         fibonacciWordFramingTask => fibonacciWordFramingPaths,
         sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
+        tentMapFramingTask => tentMapFramingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2745,6 +2759,7 @@ void validateVisualStage(Map stage,
   final defaultViewFraming779 = stage['task'] == defaultViewFraming779Task;
   final fibonacciWordFraming = stage['task'] == fibonacciWordFramingTask;
   final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
+  final tentMapFraming = stage['task'] == tentMapFramingTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
@@ -2884,6 +2899,7 @@ void validateVisualStage(Map stage,
         defaultViewFraming779 ||
         fibonacciWordFraming ||
         sierpinskiPentagonFraming ||
+        tentMapFraming ||
         mandelboxFraming ||
         foldedSpace ||
         mandelbulbFraming ||
@@ -3026,6 +3042,9 @@ void validateVisualStage(Map stage,
   } else if (sierpinskiPentagonFraming) {
     visualRequire(visualHash(deltas) == _sierpinskiPentagonFramingDeltaHash,
         'unapproved SIERPINSKI-PENTAGON-FRAMING-836 semantic deltas');
+  } else if (tentMapFraming) {
+    visualRequire(visualHash(deltas) == _tentMapFramingDeltaHash,
+        'unapproved TENT-MAP-FRAMING-837 semantic deltas');
   } else if (mandelboxFraming) {
     visualRequire(visualHash(deltas) == _mandelboxFramingDeltaHash,
         'unapproved Mandelbox framing semantic deltas');
@@ -4250,6 +4269,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == defaultViewFraming779Task ||
               stage['task'] == fibonacciWordFramingTask ||
               stage['task'] == sierpinskiPentagonFramingTask ||
+              stage['task'] == tentMapFramingTask ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

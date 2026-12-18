@@ -596,6 +596,12 @@ void main() {
       'SEC-OPENING-796',
       sierpinskiPentagonFramingPaths,
     ),
+    (
+      'TENT-MAP-FRAMING-837 binds only its sources and exact default view',
+      tentMapFramingTask,
+      'SIERPINSKI-PENTAGON-FIGURE-836',
+      tentMapFramingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;

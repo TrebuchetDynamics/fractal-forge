@@ -663,6 +663,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(sierpinskiPentagonFraming);
+  final tentMapFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-837.json')
+      .readAsStringSync()) as Map;
+  expect(tentMapFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+    self,
+  ]));
+  applyTransition(tentMapFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

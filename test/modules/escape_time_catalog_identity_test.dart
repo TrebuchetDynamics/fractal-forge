@@ -270,6 +270,16 @@ void main() {
           ..['panY'] = 0.14352941176470588
           ..['zoom'] = 0.7594117647058823;
       }
+      if (module.id == 'tent_map') {
+        // #837 frames the orbit diagram above the toolbar. Classic keeps the
+        // captured view, so only these two fields leave the captured identity.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (1.0, 0.56, 0.75),
+            reason: 'Tent Map default framing');
+        view
+          ..['panY'] = 0.5
+          ..['zoom'] = 0.8158823529411765;
+      }
       return jsonEncode({
         'id': module.id,
         'name': module.displayName(l10n),

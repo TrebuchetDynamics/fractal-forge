@@ -316,6 +316,7 @@ void main() {
       foldedSpaceTask,
       fibonacciWordFramingTask,
       sierpinskiPentagonFramingTask,
+      tentMapFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
