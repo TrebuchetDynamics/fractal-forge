@@ -1,3 +1,4 @@
+// Third-party: bouali-p0, see THIRD_PARTY_NOTICES.md
 // Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
 // Third-party: dla-3d, see THIRD_PARTY_NOTICES.md
 // Third-party: rotatable-attractors, see THIRD_PARTY_NOTICES.md
@@ -70,6 +71,7 @@ class FractalMathematics {
       algebra = 'Real';
       view = switch (trajectory.projection) {
         OrbitProjection.camera => _english.mathProjectionCamera,
+        OrbitProjection.xy => _english.mathView2d,
         OrbitProjection.xz => 'Finite 3D orbit projected to x-z',
         OrbitProjection.thomasOblique =>
           'Finite 3D orbit projected to an orthonormal oblique plane',
@@ -435,6 +437,8 @@ class FractalMathematics {
     final trajectory = OrbitTrajectorySettings.defaultsForOrNull(_module.id);
     if (trajectory != null) {
       final equations = switch (trajectory.system) {
+        AttractorSystem.bouali =>
+          '${l10n.presetDefault} (P0): dx/dt = x(4-y)+0.3z, dy/dt = y(x²-1), dz/dt = -x(1.5-z)-0.05z',
         AttractorSystem.chen =>
           'dx/dt = 35(y-x), dy/dt = -7x-xz+28y, dz/dt = xy-3z',
         AttractorSystem.dadras =>

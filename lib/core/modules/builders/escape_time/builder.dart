@@ -128,7 +128,9 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
     name: 'Default',
     params: defaultParams,
     view: FractalViewState(
-      pan: Vector2(defaults.centerX, defaults.centerY),
+      pan: hasClassicMap
+          ? Vector2.zero()
+          : Vector2(defaults.centerX, defaults.centerY),
       zoom: hasClassicMap ? 1.0 : defaults.zoom,
       rotation: Vector3.zero(),
       trajectory: trajectory,
@@ -152,6 +154,7 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
               id: '${config.id}-classic',
               name: 'Classic',
               view: defaultPreset.view.copyWith(
+                pan: Vector2(defaults.centerX, defaults.centerY),
                 zoom: defaults.zoom,
                 clearTrajectory: true,
               ),

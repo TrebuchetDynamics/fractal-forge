@@ -345,6 +345,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == multirotPlanesFramingTask ||
           s['task'] == chebyshevJuliaBandsTask ||
           s['task'] == chenDadrasTrajectoriesTask ||
+          s['task'] == boualiTrajectoryTask ||
           s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == fibonacciWordFramingTask ||
           s['task'] == sierpinskiPentagonFramingTask ||

@@ -43,6 +43,7 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vector_math/vector_math_64.dart';
 
+import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
@@ -267,6 +268,24 @@ void main() {
           cachedOrbitTimings.addAll(timings);
         }
 
+        // The route imposes the window size. Let the Bouali path paint at
+        // thumbnail resolution instead of downsampling away thin passes.
+        final bouali = controller.view.trajectory?.system == AttractorSystem.bouali;
+        final preview = RepaintBoundary(
+          key: repaintKey,
+          child: SizedBox(
+            width: thumbSize.toDouble(),
+            height: thumbSize.toDouble(),
+            child: FractalRenderer(
+              gesturesEnabled: false,
+              showRendererIndicator: !bouali,
+              // Epicycles runs its own ticker, so the export capture
+              // one frame later would differ from the thumbnail.
+              animationEnabled: module.id != 'epicycles',
+              renderSnapshotSink: renderSnapshotSink,
+            ),
+          ),
+        );
         WidgetsBinding.instance.addTimingsCallback(timingsCallback);
         final renderWarmupStopwatch = Stopwatch()..start();
         try {
@@ -277,26 +296,24 @@ void main() {
               supportedLocales: AppLocalizations.supportedLocales,
               home: ChangeNotifierProvider.value(
                 value: controller,
-                child: RepaintBoundary(
-                  key: repaintKey,
-                  child: SizedBox(
-                    width: thumbSize.toDouble(),
-                    height: thumbSize.toDouble(),
-                    child: FractalRenderer(
-                      gesturesEnabled: false,
-                      // Epicycles runs its own ticker, so the export capture
-                      // one frame later would differ from the thumbnail.
-                      animationEnabled: module.id != 'epicycles',
-                      renderSnapshotSink: renderSnapshotSink,
-                    ),
-                  ),
-                ),
+                // Keep the capture boundary at the requested resolution even
+                // when a launch still is larger than the Linux window.
+                child: bouali
+                    ? FittedBox(fit: BoxFit.scaleDown, child: preview)
+                    : preview,
               ),
             ),
           );
 
-          // Wait for the exact grid instead of capturing its loading surface.
-          if (exactAnt || growth) {
+          // Wait for geometry instead of capturing the loading surface.
+          if (bouali) {
+            final orbit = find.byKey(const Key('attractorTrajectoryRendered'));
+            for (var frame = 0; frame < 120 && orbit.evaluate().isEmpty; frame++) {
+              await tester.pump(const Duration(milliseconds: 16));
+            }
+            expect(orbit, findsOneWidget);
+            expect(tester.getSize(orbit), Size.square(thumbSize.toDouble()));
+          } else if (exactAnt || growth) {
             final grid = find.byWidgetPredicate(
               (widget) =>
                   widget is CustomPaint &&

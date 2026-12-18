@@ -766,6 +766,17 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(chenDadrasTrajectories);
+  final boualiTrajectory = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-886.json')
+      .readAsStringSync()) as Map;
+  expect(boualiTrajectory.keys, unorderedEquals([
+    'lib/core/models/attractor_trajectory_settings.dart',
+    'lib/core/modules/builders/escape_time/builder.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/maps_attractors.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    self,
+  ]));
+  applyTransition(boualiTrajectory);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

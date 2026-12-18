@@ -162,7 +162,7 @@ void main() {
     expect(normalized.trajectory, isNull);
   });
 
-  test('only the nine exact module defaults opt into trajectory rendering',
+  test('only the eleven exact module defaults opt into trajectory rendering',
       () {
     final registry = ModuleRegistry();
     final trajectoryIds = {
@@ -175,6 +175,7 @@ void main() {
       unorderedEquals({
         'thomas_attractor', 'four_wing', 'lorenz_2d', 'lorenz_3d', 'rossler_3d',
         'chen', 'dadras', 'f0053_chen_attractor', 'f0061_dadras_attractor',
+        'bouali', 'f0077_bouali_attractor',
       }),
     );
     for (final id in trajectoryIds) {
