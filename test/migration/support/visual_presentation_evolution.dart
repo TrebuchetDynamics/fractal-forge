@@ -1616,7 +1616,7 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
-  MaintenanceStage('MIX-ELIGIBILITY-908', [
+  MaintenanceStage('MIX-FLAT-DEFAULTS-MAIN-CI', [
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
