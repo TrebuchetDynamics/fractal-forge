@@ -61,6 +61,18 @@ void main() {
       expect(varied.reason, ViewerRandomFractalCandidateReason.eligible);
     });
 
+    test('Mix includes the reframed Magnet I and Multirot defaults', () {
+      final candidates = viewerRandomFractalCandidates(
+        ModuleRegistry(),
+        currentModuleId: 'mandelbrot',
+      );
+
+      expect(
+        candidates.map((module) => module.id),
+        containsAll(['magnet_type_1', 'slice_multirot_planes']),
+      );
+    });
+
     test('keeps real catalog ids containing diag eligible', () {
       final decision = ViewerRandomFractalCandidate.fromModule(
         _module(id: 'farey_diagram'),

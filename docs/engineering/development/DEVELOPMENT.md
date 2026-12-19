@@ -58,6 +58,8 @@ flutter doctor
 
 ### Rust core for Linux, Android, Windows and macOS
 
+Before implementing new math, follow the [Rust ownership rule](../../../CONTRIBUTING.md#new-mathematical-algorithms).
+
 Linux, Android, x64 Windows and macOS builds include the Rust core by default,
 including Play and F-Droid builds on Android. Install the Rust toolchain pinned in
 [`rust/rust-toolchain.toml`](../../../rust/rust-toolchain.toml) (1.95.0) and
@@ -75,10 +77,19 @@ rustup target add --toolchain 1.95.0 aarch64-apple-darwin x86_64-apple-darwin
 The native build runs Cargo offline. Use the same `CARGO_HOME` for fetching and
 building, or point it at the pinned crate cache from the
 [common offline setup](../../../AGENTS.md#common-offline-integration-gate).
-For a development build without Rust, pass `--dart-define=RUST_CORE=false`
-to `flutter build` or `flutter run`. The Android Rust build uses the Linux
-x86-64 NDK toolchain. macOS builds use Xcode and CocoaPods to build and
-statically link the Rust bridge. Web and iOS do not build or load the Rust core.
+The Android Rust build uses the Linux x86-64 NDK toolchain. macOS and iOS use
+Xcode and CocoaPods to build and statically link the Rust bridge. For iOS, add
+`aarch64-apple-ios` to the pinned toolchain for devices, or both
+`aarch64-apple-ios-sim` and `x86_64-apple-ios` for the simulator.
+
+Web and iOS are also eligible to load the bridge by default. To opt out of
+loading it, pass `--dart-define=RUST_CORE=false` to `flutter build` or `flutter run`.
+Loading the bridge does not transfer rendering or full session ownership to Rust.
+
+A plain `flutter build web` copies the checked-in JS/WASM pair from `web/pkg/`.
+Preview and release scripts rebuild it from source and check for a match. See
+[Building the Web bridge](../../../CONTRIBUTING.md#building-the-web-bridge) for
+refresh instructions and the cross-origin isolation headers required for threaded calls.
 
 On x64 Windows, run these commands from the repository root in PowerShell
 with the Visual Studio C++ desktop tools installed:
