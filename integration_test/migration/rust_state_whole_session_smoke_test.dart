@@ -1,4 +1,5 @@
 // Diagnostic fixture: qualification requires source-bound official native runs.
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -11,6 +12,9 @@ import 'package:flutter_fractals/core/services/engine/rust_state_session_backend
 import 'package:flutter_test/flutter_test.dart';
 import 'package:fractal_engine_bridge/fractal_engine_bridge.dart' as n;
 import 'package:integration_test/integration_test.dart';
+
+import '../../test/migration/support/morph_trace.dart';
+import 'stage_d_inputs.dart';
 
 // Calculated from actual run_state_session_smoke.py --session projections.
 const _projectedHashes = {
@@ -55,7 +59,8 @@ Future<SessionWorkRead> _terminal(
     last = await adapter.poll().timeout(const Duration(seconds: 5),
         onTimeout: () => throw StateError(
             '$operation poll stalled: ${adapter.checkpoint?.data}'));
-    _accepted(last);
+    expect(last.admission, SessionAdmission.accepted,
+        reason: '$operation poll: ${last.error}');
     final work = last.work!;
     if (work.phase == StateWorkPhase.finished ||
         work.phase == StateWorkPhase.cancelled) {
@@ -80,6 +85,258 @@ StateView _camera(double zoom,
         double rotZ = 0}) =>
     StateView(
         zoom: zoom, panX: panX, panY: panY, rotX: rotX, rotY: rotY, rotZ: rotZ);
+
+// A logical callback is one actual delivery, not Timer.tick (which can jump).
+// Only the consumer touches the adapter; a slow reply cannot pause the clock.
+Future<void> _timedMorph(RustStateSessionAdapter adapter) async {
+  const count = 36;
+  expect(morphSamples, hasLength(count + 1));
+  expect(morphPeriod, const Duration(milliseconds: 16));
+  final start = adapter.checkpoint!;
+  var token = adapter.morphToken;
+  var callbacks = 0;
+  var accepted = 0;
+  var busy = 0;
+
+  void check(int step) {
+    final expected = morphSamples[step];
+    final state = adapter.checkpoint!;
+    final data = state.data;
+    final label = 'Stage D morph $step/$count';
+    expect(state.sessionId, start.sessionId, reason: label);
+    expect(state.revision, start.revision + BigInt.from(step), reason: label);
+    expect(data['moduleId'], expected.moduleId, reason: label);
+    expect(data['previousModuleId'], expected.previousModuleId, reason: label);
+    expect(data['isMorphing'], expected.isMorphing, reason: label);
+    expect(adapter.morphToken != null, expected.isMorphing, reason: label);
+    expect(
+      data['morphProgress'],
+      step == 0 || step == count
+          ? expected.progress
+          : closeTo(expected.progress, 1e-12),
+      reason: label,
+    );
+    // ignore: avoid_print
+    print(
+      '$label revision=${state.revision} ${data['previousModuleId']} -> '
+      '${data['moduleId']} active=${data['isMorphing']} progress=${data['morphProgress']}',
+    );
+  }
+
+  check(0);
+  final queue = StreamController<int>();
+  final timer = Timer.periodic(morphPeriod, (timer) {
+    queue.add(++callbacks);
+    if (callbacks == count) timer.cancel();
+  });
+  try {
+    await for (final step in queue.stream.timeout(const Duration(seconds: 5))) {
+      final label = 'Stage D morph callback $step';
+      expect(step, accepted + 1, reason: label);
+      // Exercise Busy once without mutating the session: there is no ticket.
+      final contention = step == 1 ? adapter.poll() : null;
+      final waiting = Stopwatch()..start();
+      while (true) {
+        // Each publication detaches a fresh token. Never retarget queued work
+        // to a replacement generation or submit after disposal.
+        if (token == null || !identical(adapter.morphToken, token)) {
+          fail('$label: morph replaced or disposed');
+        }
+        final result = await adapter
+            .apply(SessionAction.tickMorph(token))
+            .timeout(
+              const Duration(seconds: 5),
+              onTimeout: () =>
+                  throw StateError('$label: unknown commit, not retrying'),
+            );
+        if (result.admission != SessionAdmission.busy) {
+          expect(
+            result.admission,
+            SessionAdmission.accepted,
+            reason: '$label: ${result.error}',
+          );
+          token = result.reply!.morphToken;
+          break;
+        }
+        busy++;
+        if (waiting.elapsed > const Duration(seconds: 5)) {
+          fail('$label: stuck Busy');
+        }
+        await Future<void>.delayed(const Duration(milliseconds: 1));
+      }
+      if (contention != null) {
+        expect((await contention).admission, SessionAdmission.rejected);
+        expect(busy, greaterThan(0), reason: label);
+      }
+      check(++accepted);
+      if (accepted == count) break;
+    }
+  } finally {
+    timer.cancel();
+    await queue.close();
+    // ignore: avoid_print
+    print(
+      'Stage D morph period=${morphPeriod.inMilliseconds}ms '
+      'callbacks=$callbacks accepted=$accepted busy=$busy',
+    );
+  }
+  expect(callbacks, count);
+  expect(accepted, count);
+}
+
+SessionValue _wallValue(Object value) => switch (value) {
+  int n => SessionValue.number('$n'),
+  bool b => SessionValue.boolean(b),
+  String s => SessionValue.text(s),
+  _ => throw ArgumentError.value(value),
+};
+
+void _checkWall(
+  SessionCheckpoint state,
+  String label,
+  WallState expected, {
+  required bool canUndo,
+  bool pending = false,
+  StateNumberWallStatus? status = StateNumberWallStatus.verifiedPrime,
+}) {
+  final data = state.data;
+  expect(data['moduleId'], 'number_wall', reason: label);
+  expect(data['numberWallPending'], pending, reason: label);
+  expect(data['numberWallStatus'], status, reason: label);
+  expect(data['canUndoNumberWallRandomization'], canUndo, reason: label);
+  expect(data['view'], expected.view, reason: label);
+  expect(data['transparentBackground'], expected.transparent, reason: label);
+  final frame = data['numberWallFrame'] as Map;
+  for (final owner in [data, frame]) {
+    final params = (owner['params'] as Map).cast<String, SessionValue>();
+    expect(params.keys, unorderedEquals(expected.params.keys), reason: label);
+    for (final entry in expected.params.entries) {
+      final actual = params[entry.key]!;
+      final value = _wallValue(entry.value);
+      expect(
+        (actual.kind, actual.value),
+        (value.kind, value.value),
+        reason: '$label ${entry.key}',
+      );
+    }
+  }
+  expect(
+    {
+      'cells': frame['values'],
+      'columnStart': frame['columnStart'],
+      'columns': frame['columnCount'],
+      'prime': frame['modulus'],
+      'rows': frame['rowCount'],
+      'sequence': (frame['sequence'] as n.StateNumberWallSequence).name,
+      'support': {'start': frame['supportStart'], 'end': frame['supportEnd']},
+    },
+    expected.grid,
+    reason: label,
+  );
+  // ignore: avoid_print
+  print(
+    'Stage D $label revision=${state.revision} status=$status '
+    'pending=$pending prime=${frame['modulus']} undo=$canUndo '
+    'zoom=${expected.view.zoom} transparent=${expected.transparent} '
+    'gridSha256=${sha256.convert(utf8.encode(jsonEncode(frame['values'])))}',
+  );
+}
+
+Future<void> _scheduledWalls(RustStateSessionAdapter adapter) async {
+  final seeded = SessionWork.wall(SessionCommand.randomizeNumberWall(wallSeed));
+  Future<void> certified(String label, SessionWork work) async {
+    final result = await adapter.schedule(work);
+    expect(
+      result.admission,
+      SessionAdmission.accepted,
+      reason: '$label: ${result.error}',
+    );
+    final terminal = await _terminal(adapter, label);
+    expect(
+      terminal.verifiedPrime,
+      isTrue,
+      reason: '$label: ${terminal.phase} ${terminal.wallStatus}',
+    );
+  }
+
+  for (final optIn in [false, true]) {
+    final id = 'number_wall/$optIn/$wallSeed';
+    final before = wallState(optIn);
+    await certified(
+      '$id load',
+      SessionWork.wall(
+        SessionCommand.load(
+          moduleId: 'number_wall',
+          params: before.params.map(
+            (key, value) => MapEntry(key, _wallValue(value)),
+          ),
+          view: before.view,
+          transparent: before.transparent,
+        ),
+      ),
+    );
+    _checkWall(adapter.checkpoint!, '$id before', before, canUndo: false);
+    await certified('$id randomize', seeded);
+    _checkWall(
+      adapter.checkpoint!,
+      '$id randomized',
+      wallState(optIn, randomized: true),
+      canUndo: true,
+    );
+    final edited = wallState(optIn, randomized: true, edited: true);
+    _accepted(
+      await adapter.apply(
+        SessionAction.commands([
+          SessionCommand.view(edited.view, adaptive: false),
+          SessionCommand.transparent(edited.transparent),
+        ]),
+      ),
+    );
+    _checkWall(adapter.checkpoint!, '$id edited', edited, canUndo: true);
+    final revision = adapter.checkpoint!.revision;
+    final restored = wallState(optIn, edited: true);
+    for (final step in ['afterUndo', 'afterSecondUndo']) {
+      _accepted(await adapter.apply(SessionAction.undoWall()));
+      expect(
+        adapter.checkpoint!.revision,
+        revision + BigInt.one,
+        reason: '$id $step',
+      );
+      _checkWall(adapter.checkpoint!, '$id $step', restored, canUndo: false);
+    }
+  }
+
+  // Revocation may race admission or terminal publication. Reject even a
+  // detached read already in flight; reconcile from the session, not the ticket.
+  final retained = adapter.checkpoint!;
+  _accepted(await adapter.schedule(seeded));
+  final scheduled = adapter.checkpoint;
+  final stale = adapter.poll();
+  adapter.cancelWork();
+  expect((await stale).admission, SessionAdmission.rejected);
+  expect(adapter.checkpoint, same(scheduled));
+  expect((await adapter.poll()).admission, SessionAdmission.rejected);
+  _accepted(await adapter.refresh());
+  final refreshed = adapter.checkpoint!;
+  final delta = refreshed.revision - retained.revision;
+  final status = refreshed.data['numberWallStatus'] as StateNumberWallStatus?;
+  // No admission, begin only, or begin plus a terminal publication.
+  final committed = switch ((delta.toInt(), status)) {
+    (0, StateNumberWallStatus.verifiedPrime) ||
+    (1, null) ||
+    (2, StateNumberWallStatus.cancelled) => false,
+    (2, StateNumberWallStatus.verifiedPrime) => true,
+    _ => fail('Stage D cancel refresh: delta=$delta status=$status'),
+  };
+  _checkWall(
+    refreshed,
+    'cancel refresh delta=$delta',
+    wallState(true, randomized: committed, edited: true),
+    canUndo: committed,
+    pending: delta == BigInt.one,
+    status: status,
+  );
+}
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -198,6 +455,13 @@ void main() {
       await apply(SessionAction.tickMorph(adapter.morphToken!));
     }
     expect(adapter.checkpoint!.data['isMorphing'], isFalse);
+
+    // Start the captured transition at rest, with no parameter ticks in flight.
+    expect(adapter.checkpoint!.data['moduleId'], 'mandelbrot');
+    await commands([SessionCommand.selectModule('julia', resetView: false)],
+        animate: true);
+    await _timedMorph(adapter);
+
     await commands([
       SessionCommand.load(
           moduleId: 'julia',
@@ -448,6 +712,8 @@ void main() {
     // Cancellation revokes the ticket, not a revision already committed by begin.
     // Reconcile under the Session mutex before submitting the next mutation.
     _accepted(await adapter.refresh());
+
+    await _scheduledWalls(adapter);
 
     // Keep the module's typed default camera; legacy reset clears trajectory.
     await commands(
