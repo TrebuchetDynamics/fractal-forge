@@ -28,7 +28,7 @@ pub struct Coverage {
     schema: u32,
     pub files_sha256: BTreeMap<String, String>,
     pub source_set_sha256: String,
-    sources: BTreeMap<String, String>,
+    pub sources: BTreeMap<String, String>,
     pub m0: Value,
     pub renamed_ids: ById<Rename>,
     pub auxiliary_assets: Vec<String>,
@@ -116,14 +116,14 @@ pub struct Parameter {
     pub id: String,
     order: usize,
     #[serde(rename = "type")]
-    kind: String,
+    pub kind: String,
     pub default: ParameterValue,
     label_en: String,
     #[serde(deserialize_with = "Option::deserialize")]
     control: Option<String>,
     resolved_control: String,
-    min: Number,
-    max: Number,
+    pub min: Number,
+    pub max: Number,
     step: Number,
     options: Vec<ParameterOption>,
 }
@@ -274,12 +274,12 @@ pub struct Contract {
     declared_in_pubspec: bool,
     includes: Vec<String>,
     pub dart_setter_abi: Value,
-    float_slots: Vec<Value>,
-    samplers: Vec<Value>,
+    pub float_slots: Vec<Value>,
+    pub samplers: Vec<Value>,
     #[serde(deserialize_with = "Option::deserialize")]
-    float_slot_count: Option<u64>,
+    pub float_slot_count: Option<u64>,
     #[serde(deserialize_with = "Option::deserialize")]
-    sampler_count: Option<u64>,
+    pub sampler_count: Option<u64>,
     unresolved: Vec<String>,
 }
 
@@ -296,6 +296,7 @@ pub struct Inventory {
     pub coverage: Coverage,
     pub entries: ById<Entry>,
     pub contracts: BTreeMap<String, Contract>,
+    pub escape_slots: Option<Value>,
 }
 
 // Decode records individually so even a type error names its source identity.
@@ -455,8 +456,12 @@ impl Inventory {
                 auxiliary.push(asset.clone());
             }
             if contract.module_ids != ids || !contract.valid(asset, &coverage) {
+                let user = ids
+                    .first()
+                    .or_else(|| contract.module_ids.first())
+                    .map_or("auxiliary", ModuleId::as_str);
                 return Err(format!(
-                    "shader-contracts: invalid association or declarations: {asset}"
+                    "shader-contracts: {user}: invalid association or declarations: {asset}"
                 ));
             }
             for id in ids {
@@ -521,6 +526,7 @@ impl Inventory {
             coverage_sha256,
             coverage,
             entries,
+            escape_slots: layouts.get("EscapeTimeUniformSlots").cloned(),
             contracts,
         })
     }

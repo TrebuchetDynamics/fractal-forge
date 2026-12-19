@@ -1,5 +1,6 @@
 //! Offline developer audit. No live registry, rendering or Session changes.
 mod inventory;
+mod probes;
 mod report;
 #[cfg(test)]
 mod tests;
@@ -7,8 +8,9 @@ mod tests;
 use fractal_core::catalog_baseline::CatalogBaseline;
 use std::{
     env, fs,
+    io::Write,
     path::Path,
-    process::{Command, ExitCode},
+    process::{Command, ExitCode, Stdio},
     sync::Arc,
 };
 
@@ -18,10 +20,38 @@ fn python() -> Command {
     command
 }
 
+// Digest exactly the bytes written by the default CLI, including its final LF.
+fn report_digest(report: &str) -> Result<String, String> {
+    let mut child = python()
+        .args([
+            "-c",
+            "import hashlib, sys; print(hashlib.sha256(sys.stdin.buffer.read()).hexdigest())",
+        ])
+        .stdin(Stdio::piped())
+        .stdout(Stdio::piped())
+        .spawn()
+        .map_err(|e| e.to_string())?;
+    let mut input = child.stdin.take().ok_or("missing digest pipe")?;
+    let sent = writeln!(input, "{report}");
+    drop(input);
+    let output = child.wait_with_output().map_err(|e| e.to_string())?;
+    if !output.status.success() {
+        return Err(format!("report digest: {}", output.status));
+    }
+    sent.map_err(|e| e.to_string())?;
+    Ok(String::from_utf8_lossy(&output.stdout).trim().to_owned())
+}
+
 fn run() -> Result<String, String> {
     let args: Vec<_> = env::args_os().skip(1).collect();
-    let [directory] = args.as_slice() else {
-        return Err("usage: catalog_audit <external-inventory-directory>".into());
+    let (directory, family_probes) = match args.as_slice() {
+        [dir] => (dir, false),
+        [dir, flag] if flag == "--family-probes" => (dir, true),
+        _ => {
+            return Err(
+                "usage: catalog_audit <external-inventory-directory> [--family-probes]".into(),
+            );
+        }
     };
     let root = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../..");
     let checked = python()
@@ -54,8 +84,15 @@ fn run() -> Result<String, String> {
         &read("capabilities")?,
     )
     .map_err(|e| format!("frozen catalog: {e}"))?;
-    let report = report::build(&live, Arc::new(frozen))?;
-    serde_json::to_string(&report).map_err(|e| e.to_string())
+    let frozen = Arc::new(frozen);
+    let report = report::build(&live, Arc::clone(&frozen))?;
+    let output = serde_json::to_string(&report).map_err(|e| e.to_string())?;
+    if !family_probes {
+        return Ok(output);
+    }
+    let probes =
+        probes::build(&live, &frozen, &report, &report_digest(&output)?).map_err(|e| repair(&e))?;
+    serde_json::to_string(&probes).map_err(|e| e.to_string())
 }
 
 fn main() -> ExitCode {
