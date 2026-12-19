@@ -25,8 +25,9 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 1. Under **Start here**, open **Julia**.
 2. Right-click the image (on touch, press and hold). Choose **Open Presets**, then **Coral Reef** under **Built-in**.
-3. In **Tools**, click the gear beside **Next palette**. Choose **Fire**, then close the panel.
-4. Choose **Tools** → **Controls**. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
+3. Hold **Color** to open the palette picker. A quick press picks a random palette. If you don’t see **Color**, open **Tools** and click the gear beside **Next palette**. Choose **Fire**, then close the panel.
+4. Hold **Edit** to open **Controls**, or choose **Tools** → **Controls**. A quick press of **Edit** shuffles the parameters. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
+5. If your preview offers image export, open **Tools** → **Save & share** → **Export**. If **PNG** isn’t selected, choose **Customize** and set **Format** to **PNG**. Choose **Save image** to download your edited view.
 
 <p align="center">
   <img src="assets/readme/julia-fire-001.webp" width="49%" alt="At 0.01, broad turquoise and gold spirals fill opposite corners of a pink field.">
@@ -68,7 +69,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 *Default* is the opening view. For named presets, right-click the canvas or press and hold it, then choose **Open Presets**. [See all 50 views in the gallery](docs/gallery.md).
 
-**Keep a view.** Save a preset to revisit the settings or export a PNG to share the image.
+**Keep a view.** Save a preset to revisit the settings. On Web, open the **Save & share** menu and choose **Export**. With **PNG** selected, use **Save image** to download the file. The final **Save & share** button is disabled on Web. If your preview doesn’t offer downloads, use an installed build.
 
 **Zoom deeper.** On supported fractals, **Extended GPU preview** uses double-float arithmetic or perturbation to preserve detail as you zoom. **CPU Precision** takes longer to redraw the view at higher precision.
 
@@ -94,7 +95,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 | --- | --- | --- |
 | Android | [Google Play][play], [F-Droid][fdroid] or [signed APKs][releases] | For manual APK installs, choose `arm64-v8a` for most phones. |
 | Linux | [Release archive][releases] | x64 with GPU drivers. |
-| Web | [Browser preview][web] | Requires WebGL 2.0. Use an installed build for export, sharing, CPU precision and deep zoom. |
+| Web | [Browser preview][web] | Requires WebGL 2.0. Web previews with image export support PNG downloads. Use an installed build for sharing, CPU precision and deep zoom. |
 | macOS, Windows | [Build from source](CONTRIBUTING.md#development-setup) | Native build tools and GPU drivers required. |
 | iOS | [Build in Xcode](https://docs.flutter.dev/platform-integration/ios/setup) | Mac and signing required for device installs. |
 
@@ -106,7 +107,7 @@ With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and
 
 - Hold **Edit** to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
 - Hold **Play** to open **Camera looper**. Set **A** and **B** at different views, then press **Play** to travel between them.
-- Hold **Save** to open **Save & share** when quick save is enabled. Choose **Save image** for a PNG.
+- Hold **Save** to open **Save & share** when quick save is enabled. Choose **Export** → **Save image** with **PNG** selected.
 
 ### Change the language
 
@@ -148,6 +149,8 @@ Read the [privacy policy](https://fractal.trebuchetdynamics.com/privacy-policy) 
 ## Contributing
 
 See the [contributor guide](CONTRIBUTING.md) and [documentation](docs/README.md) to improve a preset, check a formula or fix an accessibility issue.
+
+Flutter still handles the app shell and production rendering. The existing Rust bridge supports diagnostic sessions. Write new mathematical algorithms in Rust. The [migration plan](docs/planning/refactor-plan.md#flutter-shell-and-rust-engine-migration) describes how existing math will move to Rust in stages. GPUI is a goal under evaluation, not the current UI.
 
 ## License and credits
 
