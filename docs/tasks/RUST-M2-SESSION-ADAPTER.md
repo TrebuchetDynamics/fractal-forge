@@ -95,9 +95,14 @@ final result = await adapter.schedule(
 
 Dart forwards the seed unchanged to `StateCommand.randomizeNumberWall` and passes
 `maxTrialDivisions` from `SessionWork.wall` (default 10000). Rust owns seed
-handling and wall generation. Scheduling again borrows the preceding ticket for
-replacement. Busy does not submit anything; a rejected replacement leaves the
-adapter's previous ticket available to poll.
+handling and wall generation. To replace **active** work, schedule again; the
+adapter borrows the preceding ticket. Busy does not submit anything; a rejected
+replacement leaves the adapter's previous ticket available to poll.
+
+After reading a terminal result, call `adapter.cancelWork()` to release the ticket
+before scheduling another request. The executor removes completed entries, so
+trying to replace one returns `Stale ticket`. If completion races replacement,
+poll the retained ticket, release it and refresh before submitting new work.
 
 A Finished phase is not prime certification. Inspect `wallStatus` or
 `SessionWorkRead.verifiedPrime`; composite, invalid and unverified terminal results

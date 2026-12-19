@@ -324,7 +324,8 @@ void main() {
         enabled: true,
         loader: () async => backend,
       ))!;
-      final first = backend.ticket;
+      final first = backend.ticket
+        ..value = const SessionWorkRead(StateWorkPhase.queued);
       SessionWork wall(int seed) => SessionWork.wall(
             SessionCommand.randomizeNumberWall(seed),
             maxTrialDivisions: 37,
@@ -344,16 +345,19 @@ void main() {
       );
       expect(backend.scheduled, hasLength(2));
       expect(adapter.checkpoint, same(lastGood));
-      backend.pendingSchedule!.completeError(StateError('StaleRevision'));
+      backend.pendingSchedule!.completeError(StateError('replacement refused'));
       final rejected = await replacing;
       expect(rejected.admission, SessionAdmission.rejected);
-      expect(rejected.error.toString(), contains('StaleRevision'));
+      expect(rejected.error.toString(), contains('replacement refused'));
       expect(adapter.checkpoint, same(lastGood));
       expect(first.closes, 0);
-      expect((await adapter.poll()).admission, SessionAdmission.accepted);
+      final retained = await adapter.poll();
+      expect(retained.admission, SessionAdmission.accepted);
+      expect(retained.work!.phase, StateWorkPhase.queued);
 
+      // Begin advances the revision while the ticket is still replaceable.
       backend.pendingSchedule = null;
-      backend.response = SessionReply(snapshot(revision + 2, session: id));
+      backend.response = SessionReply(snapshot(revision + 1, session: id));
       expect((await adapter.refresh()).admission, SessionAdmission.accepted);
       backend.ticket = FakeTicket();
       expect(
@@ -369,7 +373,7 @@ void main() {
         expect(work.command!.data['seed'], seed);
         expect(work.maxTrialDivisions, 37);
         expect(owner, BigInt.from(id));
-        expect(expected, BigInt.from(index == 2 ? revision + 2 : revision));
+        expect(expected, BigInt.from(index == 2 ? revision + 1 : revision));
       }
       expect(backend.calls, isEmpty);
       await adapter.dispose();
@@ -410,6 +414,9 @@ void main() {
     backend.ticket.value = SessionWorkRead(StateWorkPhase.finished,
         wallStatus: StateNumberWallStatus.verifiedPrime, reply: randomized);
     expect((await adapter.poll()).work!.verifiedPrime, isTrue);
+    // The executor removes terminal entries. Release rather than replace them.
+    adapter.cancelWork();
+    expect(backend.ticket.closes, 1);
     grid.single.clear();
     final data = adapter.checkpoint!.data;
     final frame = data['numberWallFrame'] as Map;
@@ -430,10 +437,13 @@ void main() {
         ..value = SessionWorkRead(StateWorkPhase.finished, wallStatus: status);
       expect(
           (await adapter.schedule(work)).admission, SessionAdmission.accepted);
+      expect(backend.replaced, isNull);
       final read = (await adapter.poll()).work!;
       expect(read.wallStatus, status);
       expect(read.verifiedPrime, isFalse);
       expect(adapter.checkpoint!.data, same(data));
+      adapter.cancelWork();
+      expect(backend.ticket.closes, 1);
     }
     final token = FakeToken();
     backend.ticket = FakeTicket()
@@ -442,6 +452,7 @@ void main() {
           error: 'work error',
           reply: SessionReply(snapshot(3), morphToken: token));
     expect((await adapter.schedule(work)).admission, SessionAdmission.accepted);
+    expect(backend.replaced, isNull);
     final lastGood = adapter.checkpoint;
     expect(backend.ticket.value.verifiedPrime, isFalse);
     final failed = await adapter.poll();
@@ -449,6 +460,7 @@ void main() {
     expect(failed.error, 'work error');
     expect(adapter.checkpoint, same(lastGood));
     expect(token.closes, 1);
+    adapter.cancelWork();
 
     backend.response = randomized;
     expect((await adapter.refresh()).admission, SessionAdmission.accepted);
@@ -462,6 +474,7 @@ void main() {
     final restored = adapter.checkpoint!.data['numberWallFrame'] as Map;
     expect(restored['values'], original);
     await adapter.dispose();
+    expect(backend.ticket.closes, 1);
     expect(token.closes, 1);
   });
 
