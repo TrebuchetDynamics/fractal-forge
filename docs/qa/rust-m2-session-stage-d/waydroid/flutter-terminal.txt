@@ -1,0 +1,81 @@
+✓ Built build/app/outputs/flutter-apk/app-debug.apk
+Installing build/app/outputs/flutter-apk/app-debug.apk...          352ms
+00:00 +0: real whole Session transport, independent timelines and scheduled work
+Loaded Rust SO: <installed-app>/lib/x86_64/libfractal_bridge.so sha256=2150ffeb7853a6beb6ef1c6f7b3f4426661682caabe4d4aaea5fbc1de41a930b rendering=false
+Stage D morph 0/36 revision=46 mandelbrot -> julia active=true progress=0.0
+Stage D morph 1/36 revision=47 mandelbrot -> julia active=true progress=0.08103995198902614
+Stage D morph 2/36 revision=48 mandelbrot -> julia active=true progress=0.15757887517146785
+Stage D morph 3/36 revision=49 mandelbrot -> julia active=true progress=0.22974537037037046
+Stage D morph 4/36 revision=50 mandelbrot -> julia active=true progress=0.2976680384087792
+Stage D morph 5/36 revision=51 mandelbrot -> julia active=true progress=0.3614754801097392
+Stage D morph 6/36 revision=52 mandelbrot -> julia active=true progress=0.42129629629629617
+Stage D morph 7/36 revision=53 mandelbrot -> julia active=true progress=0.4772590877914952
+Stage D morph 8/36 revision=54 mandelbrot -> julia active=true progress=0.5294924554183813
+Stage D morph 9/36 revision=55 mandelbrot -> julia active=true progress=0.578125
+Stage D morph 10/36 revision=56 mandelbrot -> julia active=true progress=0.6232853223593964
+Stage D morph 11/36 revision=57 mandelbrot -> julia active=true progress=0.6651020233196159
+Stage D morph 12/36 revision=58 mandelbrot -> julia active=true progress=0.7037037037037036
+Stage D morph 13/36 revision=59 mandelbrot -> julia active=true progress=0.7392189643347051
+Stage D morph 14/36 revision=60 mandelbrot -> julia active=true progress=0.7717764060356652
+Stage D morph 15/36 revision=61 mandelbrot -> julia active=true progress=0.8015046296296298
+Stage D morph 16/36 revision=62 mandelbrot -> julia active=true progress=0.8285322359396433
+Stage D morph 17/36 revision=63 mandelbrot -> julia active=true progress=0.8529878257887518
+Stage D morph 18/36 revision=64 mandelbrot -> julia active=true progress=0.875
+Stage D morph 19/36 revision=65 mandelbrot -> julia active=true progress=0.8946973593964335
+Stage D morph 20/36 revision=66 mandelbrot -> julia active=true progress=0.9122085048010974
+Stage D morph 21/36 revision=67 mandelbrot -> julia active=true progress=0.9276620370370371
+Stage D morph 22/36 revision=68 mandelbrot -> julia active=true progress=0.9411865569272977
+Stage D morph 23/36 revision=69 mandelbrot -> julia active=true progress=0.9529106652949245
+Stage D morph 24/36 revision=70 mandelbrot -> julia active=true progress=0.9629629629629629
+Stage D morph 25/36 revision=71 mandelbrot -> julia active=true progress=0.9714720507544582
+Stage D morph 26/36 revision=72 mandelbrot -> julia active=true progress=0.9785665294924554
+Stage D morph 27/36 revision=73 mandelbrot -> julia active=true progress=0.984375
+Stage D morph 28/36 revision=74 mandelbrot -> julia active=true progress=0.9890260631001372
+Stage D morph 29/36 revision=75 mandelbrot -> julia active=true progress=0.9926483196159123
+Stage D morph 30/36 revision=76 mandelbrot -> julia active=true progress=0.9953703703703703
+Stage D morph 31/36 revision=77 mandelbrot -> julia active=true progress=0.9973208161865569
+Stage D morph 32/36 revision=78 mandelbrot -> julia active=true progress=0.9986282578875172
+Stage D morph 33/36 revision=79 mandelbrot -> julia active=true progress=0.9994212962962963
+Stage D morph 34/36 revision=80 mandelbrot -> julia active=true progress=0.9998285322359396
+Stage D morph 35/36 revision=81 mandelbrot -> julia active=true progress=0.9999785665294925
+Stage D morph 36/36 revision=82 null -> julia active=false progress=1.0
+Stage D morph period=16ms callbacks=36 accepted=36 busy=1
+Stage C mandelbulb/session selectModule accepted: module=mandelbulb zoom=1.0 pan=(0.0, 0.0) rotation=(0.3, -0.4, 0.0) params={steps: 120, colorScheme: 0, power: 8.0, bailout: 2.0, iterations: 50, fractalType: 0}
+Stage C mandelbulb/session drag accepted: module=mandelbulb zoom=10.0 pan=(0.0, 0.0) rotation=(-0.6544984694978736, -1.413716694115407, 0.0) params={colorScheme: 0, power: 8.0, bailout: 2.0, steps: 120, iterations: 50, fractalType: 0}
+Stage C mandelbulb/session wheel accepted: module=mandelbulb zoom=12.214027581601698 pan=(0.003776442644208712, -0.0022658655865252265) rotation=(-0.6544984694978736, -1.413716694115407, 0.0) params={fractalType: 0, bailout: 2.0, iterations: 50, power: 8.0, steps: 120, colorScheme: 0}
+Stage C mandelbulb/session randomize seed=1 accepted: module=mandelbulb zoom=2.0 pan=(0.0, 0.0) rotation=(0.0, 0.0, 0.0) params={bailout: 7.4, colorScheme: 3, power: 7.8, steps: 173, fractalType: 1, iterations: 100}
+Stage C mandelbulb/session resetSession accepted: module=mandelbulb zoom=1.0 pan=(0.0, 0.0) rotation=(0.3, -0.4, 0.0) params={colorScheme: 0, fractalType: 0, iterations: 50, power: 8.0, steps: 120, bailout: 2.0}
+Stage C quaternion_julia_3d/session selectModule accepted: module=quaternion_julia_3d zoom=1.0 pan=(0.0, 0.0) rotation=(0.3, -0.4, 0.0) params={bailout: 4.0, colorScheme: 0, steps: 120, c0: -0.2, variant: 0, c1: 0.8, c3: 0.0, iterations: 14, power: 2.0, c2: 0.0}
+Stage C quaternion_julia_3d/session drag accepted: module=quaternion_julia_3d zoom=10.0 pan=(0.0, 0.0) rotation=(-0.6544984694978736, 1.413716694115407, 0.0) params={c2: 0.0, variant: 0, c3: 0.0, bailout: 4.0, power: 2.0, colorScheme: 0, c1: 0.8, steps: 120, iterations: 14, c0: -0.2}
+Stage C quaternion_julia_3d/session wheel accepted: module=quaternion_julia_3d zoom=12.214027581601698 pan=(0.003776442644208712, -0.0022658655865252265) rotation=(-0.6544984694978736, 1.413716694115407, 0.0) params={c0: -0.2, variant: 0, bailout: 4.0, iterations: 14, c2: 0.0, c3: 0.0, colorScheme: 0, power: 2.0, steps: 120, c1: 0.8}
+Stage C quaternion_julia_3d/session randomize seed=1 accepted: module=quaternion_julia_3d zoom=2.0 pan=(0.0, 0.0) rotation=(0.0, 0.0, 0.0) params={iterations: 14, c1: -0.44, c2: 0.51, bailout: 7.4, power: 2.4, variant: 2, c3: -0.39, colorScheme: 3, steps: 173, c0: 0.12}
+Stage C quaternion_julia_3d/session resetSession accepted: module=quaternion_julia_3d zoom=1.0 pan=(0.0, 0.0) rotation=(0.0, 0.0, 0.0) params={c1: 0.8, iterations: 14, colorScheme: 0, c3: 0.0, variant: 0, bailout: 4.0, c0: -0.2, power: 2.0, steps: 120, c2: 0.0}
+Stage C gaussian_prime_lattice/session selectModule accepted: module=gaussian_prime_lattice zoom=1.4511764705882353 pan=(0.0, 0.0) rotation=(0.0, 0.0, 0.0) params={mode: 0.0, scale: 30.0, bailout: 4.0, colorScheme: 2, iterations: 64}
+Stage C gaussian_prime_lattice/session drag accepted: module=gaussian_prime_lattice zoom=10.0 pan=(-0.056249999999999994, -0.020833333333333332) rotation=(0.0, 0.0, 0.0) params={bailout: 4.0, scale: 30.0, colorScheme: 2, mode: 0.0, iterations: 64}
+Stage C gaussian_prime_lattice/session wheel accepted: module=gaussian_prime_lattice zoom=12.214027581601698 pan=(-0.05247355735579128, -0.02309919891985856) rotation=(0.0, 0.0, 0.0) params={scale: 30.0, colorScheme: 2, mode: 0.0, bailout: 4.0, iterations: 80}
+Stage C gaussian_prime_lattice/session Explore left (handled) accepted: module=gaussian_prime_lattice zoom=10.0 pan=(-4.898587196589413e-18, 0.08) rotation=(0.0, 0.0, 1.5707963267948966) params={colorScheme: 2, iterations: 80, mode: 0.0, scale: 30.0, bailout: 4.0}
+Stage C gaussian_prime_lattice/session randomize seed=1 accepted: module=gaussian_prime_lattice zoom=2.0 pan=(0.0, 0.0) rotation=(0.0, 0.0, 0.0) params={mode: 0.0, scale: 29.0, bailout: 3.9, iterations: 22, colorScheme: 3}
+Stage C gaussian_prime_lattice/session resetSession accepted: module=gaussian_prime_lattice zoom=1.0 pan=(0.0, 0.0) rotation=(0.0, 0.0, 0.0) params={colorScheme: 2, bailout: 4.0, scale: 30.0, iterations: 64, mode: 0.0}
+Stage C burning_ship/session selectModule accepted: module=burning_ship zoom=0.35 pan=(-0.5, 0.0) rotation=(0.0, 0.0, 0.0) params={colorScheme: 0, iterations: 300, bailout: 4.0, power: 2.0}
+Stage C burning_ship/session drag accepted: module=burning_ship zoom=10.0 pan=(-0.056249999999999994, -0.020833333333333332) rotation=(0.0, 0.0, 0.0) params={iterations: 300, colorScheme: 0, power: 2.0, bailout: 4.0}
+Stage C burning_ship/session wheel accepted: module=burning_ship zoom=12.214027581601698 pan=(-0.05247355735579128, -0.02309919891985856) rotation=(0.0, 0.0, 0.0) params={colorScheme: 0, power: 2.0, bailout: 4.0, iterations: 332}
+Stage C burning_ship/session randomize seed=1 accepted: module=burning_ship zoom=2.0 pan=(0.0, 0.0) rotation=(0.0, 0.0, 0.0) params={iterations: 438, colorScheme: 3, power: 5.5, bailout: 3.9}
+Stage C burning_ship/session resetSession accepted: module=burning_ship zoom=0.35 pan=(-0.5, 0.0) rotation=(0.0, 0.0, 0.0) params={iterations: 300, bailout: 4.0, power: 2.0, colorScheme: 0}
+Stage C burning_ship/alias/burning_ship_power4 selectModule accepted: module=burning_ship zoom=0.8335294117647059 pan=(-0.4882352941176471, -0.06666666666666665) rotation=(0.0, 0.0, 0.0) params={bailout: 4.0, iterations: 200, power: 4.0, colorScheme: 0}
+Stage C burning_ship/alias/burning_ship_power4 loadState accepted: module=burning_ship zoom=3.0 pan=(0.25, -0.375) rotation=(0.1, -0.2, 0.3) params={power: 4.0, bailout: 4.0, colorScheme: 19, iterations: 200}
+Stage D number_wall/false/42 before revision=124 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=false zoom=1.0 transparent=false gridSha256=4fa0979f16c2d0faca100385656fc23169fa55989d598816d96a9234317f748a
+Stage D number_wall/false/42 randomized revision=126 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=true zoom=1.0 transparent=false gridSha256=eb735157ea4aced268b778d93a4649bdbfb4af777a168fff579cb4d028874f6f
+Stage D number_wall/false/42 edited revision=127 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=true zoom=3.0 transparent=true gridSha256=eb735157ea4aced268b778d93a4649bdbfb4af777a168fff579cb4d028874f6f
+Stage D number_wall/false/42 afterUndo revision=128 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=false zoom=3.0 transparent=true gridSha256=4fa0979f16c2d0faca100385656fc23169fa55989d598816d96a9234317f748a
+Stage D number_wall/false/42 afterSecondUndo revision=128 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=false zoom=3.0 transparent=true gridSha256=4fa0979f16c2d0faca100385656fc23169fa55989d598816d96a9234317f748a
+Stage D number_wall/true/42 before revision=130 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=false zoom=1.0 transparent=false gridSha256=4fa0979f16c2d0faca100385656fc23169fa55989d598816d96a9234317f748a
+Stage D number_wall/true/42 randomized revision=132 status=StateNumberWallStatus.verifiedPrime pending=false prime=5 undo=true zoom=1.0 transparent=false gridSha256=c7a1c863b610e3e1724645719b78f751557f6beb443b5d796f88743d7e77d82c
+Stage D number_wall/true/42 edited revision=133 status=StateNumberWallStatus.verifiedPrime pending=false prime=5 undo=true zoom=3.0 transparent=true gridSha256=c7a1c863b610e3e1724645719b78f751557f6beb443b5d796f88743d7e77d82c
+Stage D number_wall/true/42 afterUndo revision=134 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=false zoom=3.0 transparent=true gridSha256=4fa0979f16c2d0faca100385656fc23169fa55989d598816d96a9234317f748a
+Stage D number_wall/true/42 afterSecondUndo revision=134 status=StateNumberWallStatus.verifiedPrime pending=false prime=97 undo=false zoom=3.0 transparent=true gridSha256=4fa0979f16c2d0faca100385656fc23169fa55989d598816d96a9234317f748a
+Stage D cancel refresh delta=1 revision=135 status=null pending=true prime=97 undo=false zoom=3.0 transparent=true gridSha256=4fa0979f16c2d0faca100385656fc23169fa55989d598816d96a9234317f748a
+00:06 +1: (tearDownAll)
+00:06 +1: All tests passed!
+
+Flutter exit=0
+Supervisor exit=0
