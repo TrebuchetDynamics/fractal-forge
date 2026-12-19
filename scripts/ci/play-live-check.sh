@@ -88,10 +88,13 @@ if [[ -z "$INPUT" ]]; then
 fi
 [[ -f "$INPUT" ]] || die "observation file not found: $INPUT"
 
-result="$(python3 - "$INPUT" "$EXPECTED_VERSION" "$EXPECTED_DATE" "$MIN_AVAILABLE" "$ALLOW_PENDING" "$REQUIRE_REVIEW" <<'PY'
+result="$(python3 - "$SCRIPT_DIR/.." "$INPUT" "$EXPECTED_VERSION" "$EXPECTED_DATE" "$MIN_AVAILABLE" "$ALLOW_PENDING" "$REQUIRE_REVIEW" <<'PY'
 import json, sys
 
-path, expected_version, expected_date, min_available, allow_pending, require_review = sys.argv[1:7]
+sys.path.insert(0, sys.argv[1])
+from release_version import build_number
+
+path, expected_version, expected_date, min_available, allow_pending, require_review = sys.argv[2:8]
 with open(path, encoding="utf-8") as handle:
     observed = json.load(handle)
 
@@ -111,8 +114,8 @@ if status != "completed":
     reasons.append(f"track status is {status!r}, expected 'completed'")
 
 if expected_version:
-    expected_code = expected_version.rsplit(".", 1)[-1]
-    version_on_track = expected_version in codes or expected_code in codes
+    expected_code = str(build_number(expected_version))
+    version_on_track = expected_code in codes
     checks["version_code"] = {
         "passed": version_on_track,
         "expected": expected_version,

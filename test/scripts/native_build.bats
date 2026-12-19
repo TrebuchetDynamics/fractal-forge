@@ -5,6 +5,7 @@
   cd "$BATS_TEST_TMPDIR/project"
   mkdir -p scripts/ci fdroid .ci-flutter/bin bin build/windows/x64/runner/Release release-artifacts
   cp "$BATS_TEST_DIRNAME/../../scripts/ci/native-build.sh" scripts/ci/
+  cp "$BATS_TEST_DIRNAME/../../scripts/release_version.py" scripts/
   printf 'test-version\n' > fdroid/flutter.version
   touch build/windows/x64/runner/Release/fractal_forge.exe
 
@@ -38,7 +39,7 @@ EOF_7Z
 
   export PATH="$PWD/bin:$PATH"
   export RELEASE_LOCAL_STAGE=1 RELEASE_COMMIT=0123456789abcdef0123456789abcdef01234567
-  export RELEASE_VERSION=1.2.3 RELEASE_BUILD_NUMBER=3 RELEASE_ARTIFACT_DIR=release-artifacts
+  export RELEASE_VERSION=1.2.3 RELEASE_BUILD_NUMBER=142 RELEASE_ARTIFACT_DIR=release-artifacts
   archive="$RELEASE_ARTIFACT_DIR/fractal-forge-windows-x64.zip"
   printf 'stale' > "$archive"
   printf 'stale provenance\n' > "$archive.provenance"
@@ -48,6 +49,6 @@ EOF_7Z
   [ "$status" -eq 0 ] || { printf 'Packaging exited %s: %s\n' "$status" "$output"; return 1; }
   [ "$(cat "$archive")" = fresh ]
   checksum="$(sha256sum "$archive")"
-  [ "$(cat "$archive.provenance")" = "$(printf 'version=1.2.3\nbuild_number=3\ncommit=%s\nsha256=%s\n' \
+  [ "$(cat "$archive.provenance")" = "$(printf 'version=1.2.3\nbuild_number=142\ncommit=%s\nsha256=%s\n' \
     "$RELEASE_COMMIT" "${checksum%% *}")" ]
 }

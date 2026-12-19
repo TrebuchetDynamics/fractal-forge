@@ -7,7 +7,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 ///
 /// `test/screens/app_version_test.dart` reads pubspec.yaml and fails if the two
 /// disagree, so a version bump that forgets this constant does not ship.
-const String kAppVersion = '1.1.0+38';
+const String kAppVersion = '1.2.0+139';
 
 /// Returns the metadata embedded in the installed package.
 ///

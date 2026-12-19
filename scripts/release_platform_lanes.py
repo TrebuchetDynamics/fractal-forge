@@ -21,6 +21,9 @@ from urllib.parse import quote, urlsplit
 from urllib.request import urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from release_version import build_number
+
 LANES = ("android_play", "fdroid", "web", "linux", "windows", "macos", "ios")
 REQUIRED_CHECKS = {
     "android_play": ("signed_artifacts", "android_device_journey"),
@@ -1474,15 +1477,19 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--best-effort", action="store_true", required=True)
     modes = parser.add_mutually_exclusive_group(required=True)
-    modes.add_argument("--prepare", metavar="X.Y.BUILD")
-    modes.add_argument("--publish", metavar="X.Y.BUILD")
+    modes.add_argument("--prepare", metavar="X.Y.Z")
+    modes.add_argument("--publish", metavar="X.Y.Z")
     parser.add_argument("--build-number", required=True)
     parser.add_argument("--artifact-dir", type=Path, default=Path(os.environ.get("RELEASE_ARTIFACT_DIR", "release-artifacts")))
     parser.add_argument("--campaign-file", type=Path, default=Path(os.environ.get("RELEASE_CAMPAIGN_FILE", "release-artifacts/campaign.json")))
     args = parser.parse_args(argv)
     version = args.prepare or args.publish
-    if not re.fullmatch(r"[0-9]+\.[0-9]+\.[1-9][0-9]*", version) or version.rsplit(".", 1)[-1] != args.build_number:
-        parser.error("version must be numeric X.Y.BUILD and BUILD must match --build-number")
+    try:
+        expected = build_number(version)
+    except ValueError as error:
+        parser.error(str(error))
+    if str(expected) != args.build_number:
+        parser.error(f"{version} requires --build-number={expected}")
     artifact_dir, campaign_path = args.artifact_dir.resolve(), args.campaign_file.resolve()
     if args.prepare:
         result = prepare(version, args.build_number, artifact_dir, campaign_path)

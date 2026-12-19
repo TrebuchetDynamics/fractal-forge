@@ -108,10 +108,10 @@ PINNED_BUILD_NUMBER="$(awk -F= '$1=="versionCode" {print $2}' "$PLAY_IDENTITY_FI
 VERSION="${VERSION:-$PINNED_FILE_VERSION}"
 BUILD_NUMBER="${BUILD_NUMBER:-$PINNED_BUILD_NUMBER}"
 
-[[ "$VERSION" =~ ^[0-9]+\.[0-9]+\.[1-9][0-9]*$ ]] || die "invalid --version: $VERSION"
 [[ "$BUILD_NUMBER" =~ ^[1-9][0-9]*$ ]] || die "invalid --build-number: $BUILD_NUMBER"
-[[ "${VERSION##*.}" == "$BUILD_NUMBER" ]] ||
-  die "version $VERSION does not end in build number $BUILD_NUMBER"
+expected_build="$(python3 "$ROOT/scripts/release_version.py" "$VERSION")" || die "invalid --version: $VERSION"
+[[ "$expected_build" == "$BUILD_NUMBER" ]] ||
+  die "version $VERSION requires build number $expected_build"
 [[ "$VERSION" == "$PINNED_FILE_VERSION" && "$BUILD_NUMBER" == "$PINNED_BUILD_NUMBER" ]] ||
   die "requested $VERSION/$BUILD_NUMBER does not match $PLAY_IDENTITY_FILE ($PINNED_FILE_VERSION/$PINNED_BUILD_NUMBER); commit the release preparation first"
 
@@ -298,7 +298,7 @@ RECEIPT="$ARTIFACT_DIR/play-publication-receipt.json"
 log "building and uploading the signed AAB (this is the only publishing step)"
 if ! PLAY_TRACK="$TRACK" PLAY_RELEASE_STATUS="$RELEASE_STATUS" PLAY_RECEIPT_PATH="$RECEIPT" \
     scripts/build-upload-playstore.sh \
-      --build-number="$BUILD_NUMBER" \
+      --build-name="$VERSION" --build-number="$BUILD_NUMBER" \
       --expected-version "$VERSION" --expected-build-number "$BUILD_NUMBER"; then
   publication_unknown "build/upload failed; an edit may already be committed"
 fi

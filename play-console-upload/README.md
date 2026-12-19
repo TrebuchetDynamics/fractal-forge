@@ -14,7 +14,7 @@ matching `.sha256` checksum file.
 Version is auto-managed by the script:
 
 - build number is auto-managed from `pubspec.yaml` `+N` and `play-console-upload/LAST_BUILD_NUMBER.txt`
-- version name defaults to `<pubspec major>.<pubspec minor>.<build number>`, e.g. `1.1.0+38` with build `58` builds as `1.1.58`
+- the [release version rules](../docs/engineering/release/PIPELINE.md#identity-rules) map build `139` to `1.2.0` and build `140` to `1.2.1`
 - pass `--build-name x.y.z` to override
 - run `scripts/build-play-console.sh --print-version --skip-pub-get` to preview the computed values without building
 

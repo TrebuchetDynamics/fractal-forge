@@ -316,6 +316,7 @@ void main() {
   for (final entry in const {
     'VISIBLE-CATALOG-COUNT-634': 'visible catalog count',
     'AURORA-APP-ICON': 'Aurora icon',
+    'RELEASE-1-2-0': 'release 1.2.0',
   }.entries) {
     final label = entry.value;
     test('$label rejects a resealed manifest change', () {

@@ -326,7 +326,7 @@ verify_privacy_policy() {
 # Resolve the exact Android release identity from immutable published tags, not
 # LAST_BUILD_NUMBER.txt (which records the last local script run and advances
 # during artifact preparation). Normally this selects the next numeric
-# vMAJOR.MINOR.BUILD tag. An explicitly confirmed higher build number may skip a
+# vMAJOR.MINOR.PATCH tag. An explicitly confirmed higher build number may skip a
 # consumed but untagged Play version; reusing or moving behind a tag is rejected.
 resolve_upcoming_android_version() {
   if [[ "${GITLAB_CI:-}" == true ]]; then
@@ -347,19 +347,21 @@ resolve_upcoming_android_version() {
   if [[ -n "$latest_tag" ]]; then
     [[ "$latest_tag" =~ ^v${major}\.${minor}\.([0-9]+)$ ]] ||
       die "Latest release tag does not match numeric version policy: $latest_tag"
-    latest_build="$((10#${BASH_REMATCH[1]}))"
+    latest_build="$(python3 scripts/release_version.py "${latest_tag#v}")" || die "Invalid tag: $latest_tag"
   else
-    latest_build="0"
+    # No tag yet. Start at the series base (or 1 for legacy releases).
+    first_build="$(python3 scripts/release_version.py --first "$major.$minor")" || die "Invalid series"
+    latest_build=$((first_build - 1))
   fi
 
   requested_build="${PUBLISH_BUILD_NUMBER:-$((latest_build + 1))}"
   [[ "$requested_build" =~ ^[0-9]+$ ]] ||
     die "Confirmed build number must be numeric"
   ((10#$requested_build > latest_build)) ||
-    die "Confirmed build number $requested_build must be newer than $latest_tag"
+    die "Confirmed build number $requested_build must be newer than ${latest_tag:-build $latest_build}"
 
   RESOLVED_ANDROID_BUILD_NUMBER="$((10#$requested_build))"
-  RESOLVED_ANDROID_VERSION="${major}.${minor}.${RESOLVED_ANDROID_BUILD_NUMBER}"
+  RESOLVED_ANDROID_VERSION="$(python3 scripts/release_version.py "$major.$minor" "$RESOLVED_ANDROID_BUILD_NUMBER")" || die "Invalid Android release identity"
   RESOLVED_RELEASE_VERSION="$RESOLVED_ANDROID_VERSION"
 }
 
