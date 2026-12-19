@@ -1,0 +1,22 @@
+{
+  "linux_architecture": "x86_64",
+  "rustc": "rustc 1.95.0 (59807616e 2026-04-14)",
+  "app_process_group": 2383099,
+  "mapped_so": "build/linux/x64/debug/bundle/lib/libfractal_bridge.so",
+  "mapped_so_sha256": "683a65591f6da0ac76ef3578bebefcaac8b472d067af0918650eba824c8d121f",
+  "rust_rendering": false,
+  "LIBGL_ALWAYS_SOFTWARE": "1",
+  "glx_vendor": "Mesa",
+  "glx_renderer": "llvmpipe (LLVM 20.1.2, 256 bits)",
+  "glx_version": "4.5 (Compatibility Profile) Mesa 25.2.8-0ubuntu0.24.04.5",
+  "glx_accelerated": "no",
+  "artifact_sha256": {
+    "build/linux/x64/debug/bundle/flutter_fractals": "daa842bf18c3a3bf16995176e35fcd2b92d78b471f877cd60cc71c121429c85e",
+    "build/linux/x64/debug/bundle/data/flutter_assets/kernel_blob.bin": "c87fa589feb106283c83b0491f3cd9f3cdf1e56a1ca02bdc774748c31398d1e6",
+    "build/linux/x64/debug/bundle/lib/libfractal_bridge.so": "683a65591f6da0ac76ef3578bebefcaac8b472d067af0918650eba824c8d121f",
+    "build/linux/x64/debug/plugins/fractal_engine_bridge/rust-target/debug/libfractal_bridge.so": "683a65591f6da0ac76ef3578bebefcaac8b472d067af0918650eba824c8d121f",
+    "build/linux/x64/debug/CMakeCache.txt": "0a6f2555d206b123e4d430c934a2c105de557884af73ac0a92ee1df74981f5e7",
+    "build/linux/x64/debug/build.ninja": "65668a9ef1133d78387bd0563bdc66c3252057cf20d089c8147e2355500f94e7",
+    "linux/flutter/ephemeral/generated_config.cmake": "f4d81796c67eaf734fe6299ad10bb8c6e3ca327c393e4e61e794aaf6c41a1cac"
+  }
+}
