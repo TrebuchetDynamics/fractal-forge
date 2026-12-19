@@ -9,9 +9,10 @@ and ADRs [0005](../adr/0005-rust-owns-all-mathematical-domain-logic.md) and
 [0006](../adr/0006-native-demonstration-performance-is-target-specific.md).
 
 Source: `lib/core/controllers/fractal_controller.dart`, `selectModule`,
-`_startMorphTransition` and `_commitLoadedState`. This is source-derived core
-numerical evidence, **not differential proof of a non-skipped Dart morph**.
-The controller's `_isTest` branch skips morph timers in automated tests.
+`_startMorphTransition` and `_commitLoadedState`. The original core checks
+below are source-derived. The [Stage D differential](../qa/rust-m2-session-stage-d/morph/README.md)
+adds an independent, non-skipped controller trace without changing the controller
+or the automated-test binding contract.
 
 ## Owned behavior
 
@@ -43,7 +44,7 @@ The controller's `_isTest` branch skips morph timers in automated tests.
   consume a callback or cancel/replace parameter ownership. Ordinary seeded
   targets and parameter ticks leave morph ownership independent.
 
-## Verification
+## Original core verification
 
 Pinned setup: Flutter 3.47.9 (matches `fdroid/flutter.version`), Dart 3.13.7,
 Rust 1.95.0, existing isolated caches under the absolute Git common directory.
@@ -59,17 +60,32 @@ Rust 1.95.0, existing isolated caches under the absolute Git common directory.
 | `flutter test --no-pub test/migration/param_interpolation_oracle_test.dart test/fractal/fractal_controller_behavior_test.dart` | Pass: seven unchanged tests. Interpolation oracle remains interpolation evidence only. |
 | `git diff --exit-code -- lib migration packages rust/crates/fractal-bridge rust/Cargo.lock pubspec.lock && git diff --check` | Pass: protected source/oracle/transport/lock paths unchanged; whitespace clean. |
 
+## Stage D callback comparison (#891)
+
+The [plain Flutter test](../../test/migration/morph_differential_test.dart) uses
+`WidgetsFlutterBinding` before any test binding. A widget or integration binding
+would make `_isTest` true even with `FLUTTER_TEST=false`. A test zone delivers
+only the controller's own periodic callbacks. The [retained trace](../qa/rust-m2-session-stage-d/morph/trace.json)
+separates listener notifications from selection and 36 post-callback reads.
+On callback 36 the first notification is still active at 1; only the second,
+settled state is compared to Rust. The Rust test checks exact endpoints, IDs,
+flags and one revision per accepted tick. Its 1e-12 absolute bound applies only
+to intermediate differential progress; the exact cubic test remains intact.
+
+The [receipt](../qa/rust-m2-session-stage-d/morph/README.md) records the
+replacement, continuation, parameter isolation and cancellation cases, native
+fixture readback, negative checks, commands and qualification limits.
+
 ## Reuse and remaining qualification
 
 Reused Session snapshots, atomic candidates, identity/revision checks, terminal
 reservations, seeded targets and parameter interpolation. The only adjacent owner
 change is deferred wall publication's preservation of current morph metadata.
 No clock, scheduler, new dependency, module admission, app animation switch,
-production test override or captured Dart oracle was added.
+production test override or captured Dart oracle was added by the original core work.
 
 Haptics remain Flutter presentation. The source schedules 36 callbacks at integer
 16-ms intervals; this is not a measured 600-ms duration. Unsupported selection
-branches (including Burning Ship aliases), non-skipped Dart morph differential
-proof, native/app morph presentation and hardware/performance qualification
-remain pending. Offline tests do not qualify those paths or enable app routing.
-The full merged-tree check belongs to the runner gate, not this worker receipt.
+branches (including Burning Ship aliases), external scheduling, native/app morph
+presentation and hardware/performance qualification remain outside this proof.
+Offline tests do not qualify those paths or enable app routing.
