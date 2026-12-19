@@ -1620,6 +1620,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/mix_flat_default_ids.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('RELEASE-1-2-0', [
+    'pubspec.yaml',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -2968,6 +2972,15 @@ void validateVisualStage(Map stage,
                   '9ea5df61b6147af6520b9160ee75a929ba6e08adf444ea024af6ee484a461f5f',
           'visible catalog count manifest');
     }
+    if (stage['task'] == 'RELEASE-1-2-0' &&
+        before.containsKey('pubspec.yaml')) {
+      visualRequire(
+          before['pubspec.yaml'] ==
+                  '488182e10747fd41ec8f3249b34180ab4dbb43baaa8594c266f252addbfed343' &&
+              after['pubspec.yaml'] ==
+                  '419cecaa658597b3e6f4f7eefa666ef348c63d618ad8d3749ddf1a774dc6d02f',
+          'release 1.2.0 manifest');
+    }
     if (stage['task'] == 'AURORA-APP-ICON' &&
         before.containsKey('pubspec.yaml')) {
       visualRequire(
@@ -3847,6 +3860,7 @@ void validateVisualSourceChain(
         '    - migration/baseline/reference-renders/smoke-inputs.json\n';
     var pubspec = File('pubspec.yaml')
         .readAsStringSync()
+        .replaceFirst('version: 1.2.0+139\n', 'version: 1.1.0+38\n')
         .replaceFirst('adaptive_icon_background: "#df359c"',
             'adaptive_icon_background: "#f300d3"')
         .replaceFirst(audioEnvironment, oldAudioEnvironment)
