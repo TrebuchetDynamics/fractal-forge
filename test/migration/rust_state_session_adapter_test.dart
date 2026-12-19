@@ -28,7 +28,8 @@ class FakeBackend implements RustStateSessionBackend {
   Completer<SessionReply>? pending;
   final calls = <SessionAction>[];
   final owners = <(BigInt, BigInt)>[];
-  int closes = 0, schedules = 0;
+  final scheduled = <(SessionWork, BigInt, BigInt)>[];
+  int closes = 0;
   Object? error;
   SessionReply? response;
   SessionTicket? replaced;
@@ -49,7 +50,7 @@ class FakeBackend implements RustStateSessionBackend {
   @override
   Future<SessionTicket> schedule(SessionWork work, BigInt id, BigInt revision,
       {SessionTicket? replace}) async {
-    schedules++;
+    scheduled.add((work, id, revision));
     replaced = replace;
     return pendingSchedule == null ? ticket : await pendingSchedule!.future;
   }
@@ -309,34 +310,194 @@ void main() {
     adapter.cancelWork();
     await adapter.dispose();
     expect(backend.ticket.closes, 1);
-    expect(backend.schedules, 2);
+    expect(backend.scheduled, hasLength(2));
     expect(backend.calls, isEmpty);
+  });
+
+  test(
+    'seeded wall replacements borrow the current ticket and exact revision',
+    () async {
+      const id = 9007199254740993, revision = 9007199254740995;
+      final backend = FakeBackend()
+        ..response = SessionReply(snapshot(revision, session: id));
+      final adapter = (await RustStateSessionAdapter.create(
+        enabled: true,
+        loader: () async => backend,
+      ))!;
+      final first = backend.ticket;
+      SessionWork wall(int seed) => SessionWork.wall(
+            SessionCommand.randomizeNumberWall(seed),
+            maxTrialDivisions: 37,
+          );
+      expect(
+        (await adapter.schedule(wall(-1))).admission,
+        SessionAdmission.accepted,
+      );
+      expect(backend.replaced, isNull);
+      final lastGood = adapter.checkpoint;
+      backend.pendingSchedule = Completer<SessionTicket>();
+      final replacing = adapter.schedule(wall(42));
+      expect(backend.replaced, same(first));
+      expect(
+        (await adapter.schedule(wall(2147483648))).admission,
+        SessionAdmission.busy,
+      );
+      expect(backend.scheduled, hasLength(2));
+      expect(adapter.checkpoint, same(lastGood));
+      backend.pendingSchedule!.completeError(StateError('StaleRevision'));
+      final rejected = await replacing;
+      expect(rejected.admission, SessionAdmission.rejected);
+      expect(rejected.error.toString(), contains('StaleRevision'));
+      expect(adapter.checkpoint, same(lastGood));
+      expect(first.closes, 0);
+      expect((await adapter.poll()).admission, SessionAdmission.accepted);
+
+      backend.pendingSchedule = null;
+      backend.response = SessionReply(snapshot(revision + 2, session: id));
+      expect((await adapter.refresh()).admission, SessionAdmission.accepted);
+      backend.ticket = FakeTicket();
+      expect(
+        (await adapter.schedule(wall(2147483648))).admission,
+        SessionAdmission.accepted,
+      );
+      expect(backend.replaced, same(first));
+      expect(first.closes, 1);
+      expect(backend.scheduled, hasLength(3));
+      for (final (index, seed) in [-1, 42, 2147483648].indexed) {
+        final (work, owner, expected) = backend.scheduled[index];
+        expect(work.command!.kind, SessionCommandKind.randomizeNumberWall);
+        expect(work.command!.data['seed'], seed);
+        expect(work.maxTrialDivisions, 37);
+        expect(owner, BigInt.from(id));
+        expect(expected, BigInt.from(index == 2 ? revision + 2 : revision));
+      }
+      expect(backend.calls, isEmpty);
+      await adapter.dispose();
+      expect([first.closes, backend.ticket.closes], [1, 1]);
+    },
+  );
+
+  test('seeded wall reads distinguish certification and retain prior undo',
+      () async {
+    SessionReply wall(int revision, String prime, List<List<String>> grid,
+        {bool canUndo = false}) {
+      final params = {'prime': SessionValue.text(prime)};
+      return SessionReply(SessionCheckpoint(
+          sessionId: BigInt.one,
+          revision: BigInt.from(revision),
+          trajectoryGeneration: BigInt.zero,
+          data: {
+            'moduleId': 'number_wall',
+            'params': params,
+            'numberWallFrame': {'params': params, 'values': grid},
+            'numberWallStatus': StateNumberWallStatus.verifiedPrime,
+            'canUndoNumberWallRandomization': canUndo,
+          }));
+    }
+
+    final original = [
+      ['1', '6']
+    ];
+    final backend = FakeBackend()..response = wall(0, '7', original);
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    final work = SessionWork.wall(SessionCommand.randomizeNumberWall(42));
+    final grid = [
+      ['1', '12']
+    ];
+    final randomized = wall(2, '13', grid, canUndo: true);
+    expect((await adapter.schedule(work)).admission, SessionAdmission.accepted);
+    backend.ticket.value = SessionWorkRead(StateWorkPhase.finished,
+        wallStatus: StateNumberWallStatus.verifiedPrime, reply: randomized);
+    expect((await adapter.poll()).work!.verifiedPrime, isTrue);
+    grid.single.clear();
+    final data = adapter.checkpoint!.data;
+    final frame = data['numberWallFrame'] as Map;
+    for (final source in [data, frame]) {
+      final params = source['params'] as Map;
+      final prime = params['prime'] as SessionValue;
+      expect(prime.kind, SessionValueKind.text);
+      expect(prime.value, '13');
+      expect(params.clear, throwsUnsupportedError);
+    }
+    expect(frame['values'], [
+      ['1', '12']
+    ]);
+    expect(data['canUndoNumberWallRandomization'], isTrue);
+
+    for (final status in [StateNumberWallStatus.composite, null]) {
+      backend.ticket = FakeTicket()
+        ..value = SessionWorkRead(StateWorkPhase.finished, wallStatus: status);
+      expect(
+          (await adapter.schedule(work)).admission, SessionAdmission.accepted);
+      final read = (await adapter.poll()).work!;
+      expect(read.wallStatus, status);
+      expect(read.verifiedPrime, isFalse);
+      expect(adapter.checkpoint!.data, same(data));
+    }
+    final token = FakeToken();
+    backend.ticket = FakeTicket()
+      ..value = SessionWorkRead(StateWorkPhase.finished,
+          wallStatus: StateNumberWallStatus.verifiedPrime,
+          error: 'work error',
+          reply: SessionReply(snapshot(3), morphToken: token));
+    expect((await adapter.schedule(work)).admission, SessionAdmission.accepted);
+    final lastGood = adapter.checkpoint;
+    expect(backend.ticket.value.verifiedPrime, isFalse);
+    final failed = await adapter.poll();
+    expect(failed.admission, SessionAdmission.rejected);
+    expect(failed.error, 'work error');
+    expect(adapter.checkpoint, same(lastGood));
+    expect(token.closes, 1);
+
+    backend.response = randomized;
+    expect((await adapter.refresh()).admission, SessionAdmission.accepted);
+    expect(adapter.checkpoint!.data['canUndoNumberWallRandomization'], isTrue);
+    backend.response = wall(3, '7', original);
+    expect((await adapter.apply(SessionAction.undoWall())).admission,
+        SessionAdmission.accepted);
+    expect(backend.calls.single.kind, SessionActionKind.undoWall);
+    expect(backend.owners.single, (BigInt.one, BigInt.two));
+    expect(adapter.checkpoint!.data['canUndoNumberWallRandomization'], isFalse);
+    final restored = adapter.checkpoint!.data['numberWallFrame'] as Map;
+    expect(restored['values'], original);
+    await adapter.dispose();
+    expect(token.closes, 1);
   });
 
   test('cancel reconciles committed wall revision before the next mutation',
       () async {
-    for (final beginBeforeCancel in [true, false]) {
+    for (final (command, beginBeforeCancel) in [
+      (SessionCommand.numberWallPrime('101'), true),
+      (SessionCommand.numberWallPrime('101'), false),
+      (SessionCommand.randomizeNumberWall(-1), true),
+      (SessionCommand.randomizeNumberWall(-1), false),
+    ]) {
       final backend = CancellationBackend();
       final adapter = (await RustStateSessionAdapter.create(
           enabled: true, loader: () async => backend))!;
       addTearDown(adapter.dispose);
-      expect(
-          (await adapter.schedule(
-                  SessionWork.wall(SessionCommand.numberWallPrime('101'))))
-              .admission,
+      expect((await adapter.schedule(SessionWork.wall(command))).admission,
           SessionAdmission.accepted);
       final lastGood = adapter.checkpoint!;
       if (beginBeforeCancel) backend.beginWallWork();
+      backend.ticket.pending = Completer<SessionWorkRead>();
+      final delayed = adapter.poll();
       adapter.cancelWork();
       if (!beginBeforeCancel) backend.beginWallWork();
+      final token = FakeToken();
+      backend.ticket.pending!.complete(SessionWorkRead(StateWorkPhase.finished,
+          wallStatus: StateNumberWallStatus.verifiedPrime,
+          reply: SessionReply(snapshot(2), paramToken: token)));
+      expect((await delayed).admission, SessionAdmission.rejected);
+      expect(token.closes, 1);
       final authoritative = beginBeforeCancel ? BigInt.one : BigInt.zero;
       expect(BigInt.from(backend.authoritativeRevision), authoritative);
       expect(lastGood.revision, BigInt.zero);
       expect((await adapter.poll()).admission, SessionAdmission.rejected);
       expect(adapter.checkpoint, same(lastGood));
-      final action = SessionAction.commands([
-        SessionCommand.selectModule('thomas_attractor', resetView: false)
-      ]);
+      final action = SessionAction.commands(
+          [SessionCommand.selectModule('thomas_attractor', resetView: false)]);
       if (beginBeforeCancel) {
         final stale = await adapter.apply(action);
         expect(stale.admission, SessionAdmission.rejected);
@@ -350,7 +511,8 @@ void main() {
       expect((await adapter.refresh()).admission, SessionAdmission.accepted);
       expect(adapter.checkpoint!.revision, authoritative);
       expect(backend.admitted, isEmpty);
-      expect((await adapter.apply(action)).admission, SessionAdmission.accepted);
+      expect(
+          (await adapter.apply(action)).admission, SessionAdmission.accepted);
       expect(backend.owners.last, (BigInt.one, authoritative));
       expect(backend.admitted, [action]);
       expect(backend.calls.length, beginBeforeCancel ? 2 : 1);
@@ -358,6 +520,7 @@ void main() {
       await adapter.dispose();
       await adapter.dispose();
       expect(backend.ticket.closes, 1);
+      expect(token.closes, 1);
       expect(backend.closes, 1);
     }
   });
@@ -385,11 +548,17 @@ void main() {
   test(
       'cancelled generation and post-close delayed ticket results never publish',
       () async {
-    for (final dispose in [false, true]) {
+    for (final (work, dispose) in [
+      (const SessionWork.trajectory(), false),
+      (const SessionWork.trajectory(), true),
+      (SessionWork.wall(SessionCommand.randomizeNumberWall(42)), true),
+    ]) {
       final backend = FakeBackend();
       final adapter = (await RustStateSessionAdapter.create(
           enabled: true, loader: () async => backend))!;
-      await adapter.schedule(const SessionWork.trajectory());
+      expect(
+          (await adapter.schedule(work)).admission, SessionAdmission.accepted);
+      final lastGood = adapter.checkpoint;
       backend.ticket.pending = Completer<SessionWorkRead>();
       final poll = adapter.poll();
       if (dispose) {
@@ -402,6 +571,7 @@ void main() {
           reply: SessionReply(snapshot(7), morphToken: token)));
       expect((await poll).admission,
           dispose ? SessionAdmission.closed : SessionAdmission.rejected);
+      expect(adapter.checkpoint, same(lastGood));
       expect(adapter.checkpoint!.revision, BigInt.zero);
       expect(token.closes, 1);
       await adapter.dispose();
