@@ -90,6 +90,15 @@ impl Session {
         guard: RequestGuard,
         max_trial_divisions: u32,
     ) -> Result<Option<RequestToken>, SessionError> {
+        if let Command::RandomizeNumberWall(seed) = command {
+            return self.begin_number_wall_randomization(
+                session_id,
+                expected_revision,
+                *seed,
+                guard,
+                max_trial_divisions,
+            );
+        }
         self.begin_number_wall_request(
             session_id,
             expected_revision,
@@ -196,7 +205,9 @@ impl Session {
         let revision = expected_revision
             .checked_add(1)
             .ok_or(SessionError::RevisionOverflow)?;
-        let request = self.pending.take().expect("current request");
+        let Some(request) = self.pending.take() else {
+            return Ok(RequestProgress::Finished(NumberWallPrimeStatus::Cancelled));
+        };
         if let Some(frame) = result.frame() {
             let mut target = request.target;
             // The load does not own the concurrent morph timer.

@@ -128,10 +128,9 @@ impl Session {
             .checked_add(1)
             .ok_or(SessionError::RevisionOverflow)?;
         let mut candidate = self.state.clone();
-        let previous = candidate
-            .number_wall_randomize_undo
-            .take()
-            .expect("available undo");
+        let Some(previous) = candidate.number_wall_randomize_undo.take() else {
+            return Ok(false);
+        };
         number_wall::cancel_state(&mut candidate);
         candidate.params = previous.params().clone();
         candidate.number_wall_frame = Some(previous);
