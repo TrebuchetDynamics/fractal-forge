@@ -25,6 +25,24 @@ launcher produced identical [comparison records](comparison.txt) (lines after
 rather than mixing runs. A flipped bit in maze edit slot 7 was rejected before
 any frame upload.
 
+The [#900 verification commands](https://github.com/TrebuchetDynamics/fractal-forge/issues/900)
+on the catalog revision above passed: inventory 2/2, `catalog_audit` example
+12/12, focused Flutter tests 12/12 and focused analysis clean. Two short
+cold-build attempts timed out before tests ran; the counts are from the
+completed serial runs. The full
+`scripts/ci/offline-gate.sh --python-bin /usr/bin/python3 --json` passed all
+eight stages with private `TMPDIR`, including the Mix audit (Flutter 5,587
+passed, 11 skipped; Python 836 passed, 1 skipped; Bats 49 passed). An earlier
+run without private `TMPDIR` was interrupted after the oracle export refused
+shared storage; it is not counted as a pass.
+
+Review on `99dd503dda4889e5fdb277138dc468ec881a7b28` with the stricter
+preflight reproduced all 776 records in both direct and launcher runs. Even with the
+probe's report digest updated, substituting `julia` for `life_like_b000_s000`
+in the hidden group or changing Julia's default real component in the report
+failed before any upload (exit 1 each). The review rechecked the comparison,
+contract tests and focused analysis, not the full offline gate.
+
 ## Reading the receipt
 
 - `file`, `report`, `probes`: SHA-256 of the exact input bytes. `sources`:

@@ -18,10 +18,22 @@ void checkFamilyLinks(Map links, Map report, Map probes, String reportDigest) {
 }
 
 /// Report groups contain sorted, distinct IDs, not just a cardinality.
-void checkFamilyGroup(String name, Map group, Iterable<String> expected) {
-  final ids = expected.toList()..sort();
-  _require('$name.count', group['count'], ids.length);
-  _require('$name.ids', group['ids'], ids);
+void checkFamilyGroups(
+  String name,
+  Map groups,
+  Map<String, Iterable<String>> expected,
+) {
+  _require(
+    '$name groups',
+    groups.keys.toList()..sort(),
+    expected.keys.toList()..sort(),
+  );
+  for (final entry in expected.entries) {
+    final key = entry.key;
+    final ids = entry.value.toList()..sort();
+    _require('$name.$key.count', groups[key]['count'], ids.length);
+    _require('$name.$key.ids', groups[key]['ids'], ids);
+  }
 }
 
 // Check the source expectation even for slots that cannot affect these pixels.

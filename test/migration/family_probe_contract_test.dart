@@ -26,9 +26,18 @@ void main() {
   });
 
   test('asset and scope membership cannot be replaced at equal count', () {
-    void check(List<String> ids) =>
-        checkFamilyGroup('asset', {'count': 2, 'ids': ids}, ['a', 'b']);
+    void check(List<String> ids, {String group = 'hidden'}) =>
+        checkFamilyGroups(
+          'scopes',
+          {
+            group: {'count': 2, 'ids': ids},
+          },
+          {
+            'hidden': ['a', 'b'],
+          },
+        );
     check(['a', 'b']);
+    expect(() => check(['a', 'b'], group: 'public'), throwsStateError);
     expect(() => check(['a', 'c']), throwsStateError);
     expect(() => check(['a', 'a']), throwsStateError);
   });

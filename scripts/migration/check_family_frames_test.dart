@@ -131,12 +131,20 @@ Map<String, _Frame> _frames(CatalogRepository catalog) {
 
 // Reconcile the complete fixture, not just the 109 pilot rows. Each remaining
 // ID belongs to one default-asset group in #887 review order.
-void _checkGroups(Map report, Map coverage, Map<String, _Frame> frames) {
+void _checkGroups(
+  Map report,
+  Map coverage,
+  Map capabilities,
+  Map<String, _Frame> frames,
+) {
   final reviewed =
       jsonDecode(File(animationFixture).readAsStringSync()) as List;
   final rows = (report['rows'] as List).cast<Map>();
   final assets = <String, List<String>>{};
+  final custom = <String, List<String>>{};
+  final alternates = <String, List<String>>{};
   final ids = <String>{};
+  final added = (coverage['m0']['added'] as List).cast<String>().toSet();
   expect(rows, hasLength(reviewed.length));
   for (final (i, row) in rows.indexed) {
     final id = row['id'] as String;
@@ -146,6 +154,31 @@ void _checkGroups(Map report, Map coverage, Map<String, _Frame> frames) {
     expect({for (final key in live.keys) key: row[key]}, live, reason: id);
     expect(ids.add(id), isTrue, reason: id);
     (assets[asset] ??= []).add(id);
+    final renderer = live['renderer'];
+    if (renderer['kind'] != 'shader') {
+      (custom[renderer['source']] ??= []).add(id);
+    }
+    final paths = <String>{
+      for (final sample in capabilities[id]['precision_samples'])
+        if (sample['shader_asset'] case final String path when path != asset)
+          path,
+    };
+    expect(
+      row['precision_alternate_assets'],
+      unorderedEquals(paths),
+      reason: id,
+    );
+    for (final path in paths) {
+      (alternates[path] ??= []).add(id);
+    }
+    // Only reconcile the report's diagnostic results, never admit a Session.
+    expect(
+      row['diagnostic_session'],
+      added.contains(id)
+          ? 'unprobed'
+          : isIn(['admitted', 'unsupported_module']),
+      reason: id,
+    );
     final pilot = frames['$id:default'];
     expect(row['comparison'], {
       'group': pilot?.input['layout_key'] ?? 'outside_pilot',
@@ -160,35 +193,59 @@ void _checkGroups(Map report, Map coverage, Map<String, _Frame> frames) {
   final scopes = report['scopes'];
   final blank = assets.remove('')!;
   final defaults = report['default_assets'] as Map;
-  expect(defaults.keys, unorderedEquals(assets.keys));
-  for (final asset in assets.keys) {
-    checkFamilyGroup(asset, defaults[asset], assets[asset]!);
-  }
-  checkFamilyGroup('all', scopes['all'], ids);
-  for (final tag in ['diagnostic', 'non_fractal']) {
-    checkFamilyGroup(tag, scopes[tag], [
-      for (final row in rows)
-        if (row[tag]) row['id'] as String,
-    ]);
-  }
-  for (final group in ['shared_asset', 'singleton_asset']) {
-    checkFamilyGroup(group, scopes[group], [
-      for (final users in assets.values)
-        if ((users.length > 1) == (group == 'shared_asset')) ...users,
-    ]);
-  }
-  checkFamilyGroup('shaderless', scopes['shaderless'], blank);
-  checkFamilyGroup('qualified_ports', scopes['qualified_ports'], []);
+  checkFamilyGroups('default_assets', defaults, assets);
+  checkFamilyGroups('custom_paths', report['custom_paths'], custom);
+  checkFamilyGroups(
+    'precision_alternate_assets',
+    report['precision_alternate_assets'],
+    alternates,
+  );
+  expect(report['default_asset_count'], assets.length);
+  expect(
+    report['shared_asset_count'],
+    assets.values.where((users) => users.length > 1).length,
+  );
+  Iterable<String> matching(bool Function(Map) include) =>
+      rows.where(include).map((row) => row['id'] as String);
+  checkFamilyGroups('scopes', scopes, {
+    'all': ids,
+    'registered': matching((r) => r['registry_order'] != null),
+    for (final tag in [
+      'diagnostic',
+      'non_fractal',
+      'performance',
+      'production_fractal',
+      'explore',
+      'public',
+    ])
+      tag: matching((r) => r[tag]),
+    'hidden': matching((r) => !r['explore']),
+    'saved_alias': matching((r) => r['alias'] != null),
+    'retained': ids.difference(added),
+    'added': added,
+    'removed': (coverage['m0']['removed'] as List).cast<String>(),
+    'shaderless': blank,
+    'shared_asset': matching((r) => r['shader_users'].length > 1),
+    'singleton_asset': matching((r) => r['shader_users'].length == 1),
+    'custom': custom.values.expand((users) => users),
+    'rust_algorithm': matching((r) => r['algorithm']['kind'] == 'rs'),
+    'session_admitted': matching((r) => r['diagnostic_session'] == 'admitted'),
+    'session_unsupported': matching(
+      (r) => r['diagnostic_session'] == 'unsupported_module',
+    ),
+    'session_unprobed': added,
+    'qualified_ports': [],
+    'julia': assets[_julia]!,
+    'cellular_bs': assets[_maze]!,
+    'outside_pilot': ids.where((id) => !frames.containsKey('$id:default')),
+  });
   for (final asset in [_julia, _maze]) {
-    final group = asset == _julia ? 'julia' : 'cellular_bs';
     final members = assets.remove(asset)!;
     expect(members, hasLength(asset == _julia ? 52 : 57));
-    checkFamilyGroup(group, scopes[group], members);
     expect(defaults[asset]['declarations'], 'declarations_resolved');
     _emit('shader $asset ${coverage['sources'][asset]} ids=${members.length}');
   }
   final remaining = [...assets.values.expand((group) => group), ...blank];
-  checkFamilyGroup('outside_pilot', scopes['outside_pilot'], remaining);
   expect(
     remaining,
     unorderedEquals(ids.where((id) => !frames.containsKey('$id:default'))),
@@ -266,6 +323,16 @@ Map<String, Map> _preflight(
   _emit('sources ${coverage['source_set_sha256']}');
   _emit('report ${_digest(reportBytes)}');
   _emit('probes ${_digest(probeBytes)}');
+  for (final key in [
+    'm0',
+    'renamed_ids',
+    'auxiliary_assets',
+    'precision_routes',
+  ]) {
+    expect(report[key], coverage[key], reason: key);
+  }
+  expect(report['registry_order'], registry.modules.map((m) => m.id));
+  expect(report['catalog_order'], catalog.entries.map((e) => e.catalogId));
   expect(report['inventory_complete'], true);
   expect(report['migration_complete'], false);
   expect(probes['evidence'], 'M0_source_expectations');
@@ -280,6 +347,32 @@ Map<String, Map> _preflight(
   };
   final parameters = records('parameters');
   final capabilities = records('capabilities');
+  final presets = records('presets');
+  // The producer can hash a report with an incorrect join. Check the inputs
+  // in the report itself, including the role of same-ID presets.
+  for (final row in report['rows']) {
+    final id = row['id'] as String;
+    expect(row['parameter_defaults'], {
+      for (final p in parameters[id]['parameters']) p['id']: p['default'],
+    }, reason: id);
+    expect(
+      row['capabilities'],
+      {...capabilities[id] as Map}..remove('module_id'),
+      reason: id,
+    );
+    expect(row['presets'], [
+      for (final p in [presets[id]['default'], ...presets[id]['built_in']])
+        {
+          'key': {
+            'module_id': id,
+            'id': p['id'],
+            'position': p['order'] ?? 0,
+            'role': p['order'] == null ? 'default' : 'built_in',
+          },
+          'preset': p,
+        },
+    ], reason: id);
+  }
   for (final id in pilots) {
     expect(variants[id], {
       'parameters': parameters[id]['parameters'],
@@ -292,7 +385,7 @@ Map<String, Map> _preflight(
     frames.map((id, f) => MapEntry(id, f.input)),
     (probes['cases'] as List).cast<Map>(),
   );
-  _checkGroups(report, coverage, frames);
+  _checkGroups(report, coverage, capabilities, frames);
   return packets;
 }
 
