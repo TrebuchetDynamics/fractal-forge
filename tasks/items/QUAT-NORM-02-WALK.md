@@ -6,4 +6,4 @@ status = "done"
 goal = "QUAT-NORM-001"
 +++
 
-- Archived: [todo.archive.md](../../todo.archive.md)
+- Archived: [todo.archive.md](../todo.archive.md)

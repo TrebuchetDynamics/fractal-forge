@@ -30,7 +30,7 @@ _Avoid_: True random thumbnail colors, one-off palette shuffle, unreviewable vis
 
 ### Historical music terminology
 
-Fourier Music was removed. The four music terms below and music-related example dialogue are retained design history, not available controls. The silent Camera looper is separate; use the [current Fourier/uncertainty guide](docs/research/fractal-uncertainty-and-fourier-mode.md) for implemented tools.
+Fourier Music was removed. The four music terms below and music-related example dialogue are retained design history, not available controls. The silent Camera looper is separate; use the [current Fourier/uncertainty guide](research/fractal-uncertainty-and-fourier-mode.md) for implemented tools.
 
 <details><summary>Retained music design vocabulary</summary>
 

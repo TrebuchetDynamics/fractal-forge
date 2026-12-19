@@ -143,7 +143,7 @@ The production app works offline without an account. It has no ads, tracking, re
 
 Enable high contrast, reduce motion or enlarge touch targets. Screen-reader labels identify viewer controls and report parameter values. In **Number Walls**, focus the grid and use the arrow keys to hear the row, column, modulus and residue. The [accessibility audit](docs/qa/accessibility_audit.md) records a partial TalkBack test on Android.
 
-Read the [privacy policy](https://fractal.trebuchetdynamics.com/privacy-policy) or [report a vulnerability privately](SECURITY.md).
+Read the [privacy policy](https://fractal.trebuchetdynamics.com/privacy-policy) or [report a vulnerability privately](.github/SECURITY.md).
 
 ## Contributing
 

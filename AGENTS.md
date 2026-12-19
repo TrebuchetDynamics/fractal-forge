@@ -6,7 +6,7 @@
 
 Start with the [current product contract](PRD.md) and [work queue and history](docs/README.md#queues-and-history): GitHub Issues and Orbi are the only execution queue and delivery path; task items, goals, and the archive are historical records.
 
-Generated directory inventories in nested `AGENTS.md` files and the historical `AI_RULES.md` are snapshots, not current catalog counts, API examples or SDK pins. Keep applicable manual safety instructions; resolve volatile details through the [toolchain pin](fdroid/flutter.version), [manifest](pubspec.yaml), actual source and [documentation roles](docs/README.md#artifact-roles-and-evidence-boundaries).
+Generated directory inventories in nested `AGENTS.md` files and the historical [AI_RULES.md](docs/engineering/development/AI_RULES.md) are snapshots, not current catalog counts, API examples or SDK pins. Keep applicable manual safety instructions; resolve volatile details through the [toolchain pin](fdroid/flutter.version), [manifest](pubspec.yaml), actual source and [documentation roles](docs/README.md#artifact-roles-and-evidence-boundaries).
 
 ## Third-party content and attribution
 
@@ -30,7 +30,7 @@ Shadertoy shader and the clean-room steps are in
 | [PRD.md](PRD.md) | Current product contract |
 | [docs/README.md](docs/README.md) | Documentation index and GitHub Issues/Orbi workflow |
 | [tasks/items/](tasks/items/) and [tasks/goals/](tasks/goals/) | Historical task and goal records, not an execution queue |
-| [todo.archive.md](todo.archive.md) | Historical task bodies and provenance, not current eligibility |
+| [tasks/todo.archive.md](tasks/todo.archive.md) | Historical task bodies and provenance, not current eligibility |
 | `docs/engineering/performance/PERFORMANCE.md` | Performance optimization notes |
 | `docs/engineering/performance/SHADER_OPTIMIZATIONS.md` | GPU shader optimization strategies |
 

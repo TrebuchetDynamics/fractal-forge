@@ -1,8 +1,8 @@
 # Flutter Fractal Forge — Execution TODO
 
-> **Historical retained snapshot, not an execution queue or current readiness.** Counts, pending boxes, SDK examples and literal `TODO.md` links below preserve the older planning record. Use the [workflow queue owners](docs/README.md#queues-and-history), [current product contract](PRD.md) and [toolchain pin](fdroid/flutter.version); this contextual note changes no task state, order, ownership or acceptance.
+> **Historical retained snapshot, not an execution queue or current readiness.** Counts, pending boxes, SDK examples and literal `TODO.md` links below preserve the older planning record. Use the [workflow queue owners](../README.md#queues-and-history), [current product contract](../../PRD.md) and [toolchain pin](../../fdroid/flutter.version); this contextual note changes no task state, order, ownership or acceptance.
 
-[Backlog history](todo.archive.md). Scope authority is resolved; see [the accepted release contract](PRD.md#active-release-contract).
+[Backlog history](../../tasks/todo.archive.md). Scope authority is resolved; see [the accepted release contract](../../PRD.md#active-release-contract).
 
 > **Last comprehensive update:** 2026-08-25 recursive-object 3D expansion. Catalog counts below are reconciled to the current integrity test.
 >
@@ -10,7 +10,7 @@
 
 ## Now
 
-Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 → CAT-QUALITY-02**. Primary focus: `VIEW-UI-001`. Preserve existing Gaussian work and active ownership; OpenAI-math additions remain Proposed. Pilot success: attractive defaults, useful controls and matching PNG export without hunting for good settings; mathematical honesty and accessibility remain mandatory. This is planning priority, not new implementation or scheduling authority. See [the recorded decision](PRD.md#quality-first-planning-priority).
+Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 → CAT-QUALITY-02**. Primary focus: `VIEW-UI-001`. Preserve existing Gaussian work and active ownership; OpenAI-math additions remain Proposed. Pilot success: attractive defaults, useful controls and matching PNG export without hunting for good settings; mathematical honesty and accessibility remain mandatory. This is planning priority, not new implementation or scheduling authority. See [the recorded decision](../../PRD.md#quality-first-planning-priority).
 
 ## Next
 
@@ -20,7 +20,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Status: open
   - Section: Next.
   - Payoff: explore real sequence-dependent walls, not disconnected thumbnail artwork.
-  - Sources: [Accepted outcome and decided design](docs/engineering/spec.md#number-walls-and-modular-windows), [owner scope](PRD.md#number-walls-catalog-category), `lib/core/modules/fractal_module.dart`, `lib/core/models/fractal_parameter.dart`, `lib/core/modules/fractal_mathematics.dart`, `lib/features/catalog/data/catalog_repository.dart`, `lib/features/catalog/widgets/catalog_widgets.dart`, `lib/features/renderer/widgets/renderer/fractal_renderer.dart`. [Replay validation boundary](docs/engineering/spec.md#number-walls-replay-validation-boundary). [Accepted task-only loopback exception](docs/engineering/spec.md#number-walls-widget-test-loopback-exception).
+  - Sources: [Accepted outcome and decided design](../engineering/spec.md#number-walls-and-modular-windows), [owner scope](../../PRD.md#number-walls-catalog-category), `lib/core/modules/fractal_module.dart`, `lib/core/models/fractal_parameter.dart`, `lib/core/modules/fractal_mathematics.dart`, `lib/features/catalog/data/catalog_repository.dart`, `lib/features/catalog/widgets/catalog_widgets.dart`, `lib/features/renderer/widgets/renderer/fractal_renderer.dart`. [Replay validation boundary](../engineering/spec.md#number-walls-replay-validation-boundary). [Accepted task-only loopback exception](../engineering/spec.md#number-walls-widget-test-loopback-exception).
   - Graph evidence: Fresh 14-file catalog graph, 538 nodes/756 edges, confirms CatalogRepository/CatalogEntry and runtime-thumbnail/controller seams; query truncated, renderer/export unindexed. Direct source inspection owns the required integration details; see spec.
   - Touches: lib/core/controllers/params/fractal_param_randomizer.dart, lib/core/controllers/params/fractal_param_value_normalizer.dart, lib/core/models/fractal_parameter.dart, lib/core/modules/fractals/number_wall_module.dart, lib/core/modules/module_registry.dart, lib/features/catalog/data/catalog_repository.dart, lib/features/controls/fractal_controls.dart, lib/features/controls/param_control_plan.dart, lib/features/renderer/widgets/renderer/fractal_renderer.dart, lib/features/renderer/widgets/renderer/number_wall_exact_renderer.dart, lib/features/viewer/chrome/fractal_controls_hud.dart, lib/l10n/app_en.arb, lib/l10n/app_es.arb, lib/l10n/app_localizations.dart, lib/l10n/app_localizations_en.dart, lib/l10n/app_localizations_es.dart, lib/shared/widgets/fractal_math_summary.dart, pubspec.yaml, shaders/number_theory/number_wall_gpu.frag, test/catalog/catalog_id_integrity_test.dart, test/number_walls/number_wall_catalog_test.dart, test/number_walls/number_wall_state_test.dart
   - Scope: Register one `number_wall` / `core.number_wall` identity and localized Number Walls category; six source choices/presets, typed custom-prime Apply and bounded grid/origin controls. Route exact-grid renderer and genuine sampler shader through viewer/thumbnail paths, with exact Canvas fallback and explicit backend semantics. Add canonical decimal-string parameter/editor/normalizer/persistence handling, preserving existing modules and saved data. No dummy shaders or general catalog rebuild.
@@ -37,7 +37,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Status: open
   - Section: Next.
   - Payoff: attractive configurable artwork with reproducible settings and matching PNG output.
-  - Sources: [Accepted outcome and decided design](docs/engineering/spec.md#number-walls-and-modular-windows), [owner scope](PRD.md#number-walls-catalog-category), `lib/features/viewer/export/viewer_export_session.dart`, `lib/features/renderer/models/fractal_render_snapshot.dart`, `lib/core/services/rendering/palette/palette_shader_adapter.dart`, `lib/core/services/export/export_service.dart`, `test/export/viewer_export_session_test.dart`.
+  - Sources: [Accepted outcome and decided design](../engineering/spec.md#number-walls-and-modular-windows), [owner scope](../../PRD.md#number-walls-catalog-category), `lib/features/viewer/export/viewer_export_session.dart`, `lib/features/renderer/models/fractal_render_snapshot.dart`, `lib/core/services/rendering/palette/palette_shader_adapter.dart`, `lib/core/services/export/export_service.dart`, `test/export/viewer_export_session_test.dart`.
   - Touches: lib/features/number_walls/, lib/features/renderer/, lib/features/viewer/export/, lib/core/services/export/, lib/core/services/rendering/palette/, lib/features/controls/, lib/l10n/, shaders/number_theory/number_wall_gpu.frag, test/number_walls/, test/export/
   - Scope: Add binary-zero and binned-residue palette modes, foreground/zero/background colours, optional grid, manual reproducible randomizer/undo and exact-grid offscreen PNG integration. Reuse existing palette/editor/export UI and save services; prime arithmetic never moves into shader floats. Randomizing modulus is explicit opt-in and uses verified quick-pick primes, not the typed custom prime by default. No autoplay or new continuous animation framework.
   - Acceptance: Zero mask survives all styling and large-prime residue binning; colour-only changes do not recompute determinants. Randomization creates valid materialized settings, can be undone/replayed and does not create composite moduli or silently replace a typed prime. Export freezes the complete committed grid/style/viewport; other output dimensions rerasterize identical cells, not a new sequence/prime/depth. Decoded PNGs match same-state viewer cells and chosen background/alpha rules; no unrelated escape-time fallback. Cancellation, navigation and stale jobs preserve ownership. Unsupported auxiliary animation/effect tools are disclosed/disabled only for this module; ordinary modules keep their behavior.
@@ -51,7 +51,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Status: open
   - Section: Next.
   - Payoff: verify useful defaults, exact parity and saved/exported artwork beyond widget fixtures.
-  - Sources: [Accepted outcome and decided design](docs/engineering/spec.md#number-walls-and-modular-windows), [verification owner](docs/engineering/test-plan.md#number-wall-verification), `integration_test/flows/user_flows_test.dart`, `test/playwright/`.
+  - Sources: [Accepted outcome and decided design](../engineering/spec.md#number-walls-and-modular-windows), [verification owner](../engineering/test-plan.md#number-wall-verification), `integration_test/flows/user_flows_test.dart`, `test/playwright/`.
   - Touches: integration_test/flows/number_wall_journey_test.dart, test/playwright/number-wall-journey.spec.mjs, docs/engineering/test-plan.md
   - Scope: Exercise catalog -> six sources -> custom prime -> style/randomize/undo -> save/reopen -> PNG with real Linux rendering and browser. Record default/worst-budget computation, cancellation responsiveness, bounded memory and actual screenshots. No new formulas, release or device acceptance.
   - Acceptance: Native/browser cell matrices agree for identical inputs, PNGs decode at requested dimensions with matching cells, gallery/card/inspector labels stay honest, defaults visibly show documented windows rather than placeholders. Capture EN/ES/narrow/high-contrast/text-scale states and classify clipping/visual defects. Large/unverified prime and worst zero-window jobs remain cancellable with no stale commit. Retain actual timings/environment, not promised unlimited zoom or fabricated performance scores. Widget-font/renderer substitutions are not live qualification. Include an actual replay/import case on native and browser proving an invalid or unfinished modulus cannot replace the committed grid, followed by a valid outside-quick-pick replay and matching PNG.
@@ -65,7 +65,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Status: open
   - Section: Next.
   - Payoff: prove actual device viewing, cancellation, accessible controls and gallery output.
-  - Sources: [Accepted outcome and decided design](docs/engineering/spec.md#number-walls-and-modular-windows), [verification owner](docs/engineering/test-plan.md#number-wall-verification), `integration_test/flows/user_flows_test.dart`.
+  - Sources: [Accepted outcome and decided design](../engineering/spec.md#number-walls-and-modular-windows), [verification owner](../engineering/test-plan.md#number-wall-verification), `integration_test/flows/user_flows_test.dart`.
   - Touches: integration_test/flows/number_wall_journey_test.dart, docs/engineering/test-plan.md
   - Scope: Reuse the composed Number Walls journey on a named installed Android device; verify keyboard/TalkBack focus for prime Apply, sequence/style/randomizer and cell inspector, interruption/backgrounding and actual saved PNG/gallery visibility. No binary upload, rollout or store publication.
   - Acceptance: Device/certificate/build/backend identity and exact test results are retained. Custom prime entry and long decimal labels do not overflow; settings/export survive allowed lifecycle events without stale updates. Gallery PNG decodes with matching cells and dimensions. TalkBack navigation and enlarged text/high-contrast controls work. Missing hardware remains NOT_CHECKED and cannot close parent acceptance or block independent offline implementation.
@@ -78,7 +78,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: REL-JOURNEY-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted policy](PRD.md#independent-platform-release-policy), [implementation contract](docs/engineering/spec.md#independent-platform-release-orchestration), [lane map](docs/engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign), [verification](docs/engineering/test-plan.md#independent-platform-release-verification).
+  - Sources: [Accepted policy](../../PRD.md#independent-platform-release-policy), [implementation contract](../engineering/spec.md#independent-platform-release-orchestration), [lane map](../engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign), [verification](../engineering/test-plan.md#independent-platform-release-verification).
   - Touches: release-artifacts/, docs/engineering/release/, docs/engineering/test-plan.md, scripts/release_platform_lanes.py, test/scripts/test_release_platform_lanes.py, test/playwright/smoke-session-conflict.spec.mjs, integration_test/flows/user_flows_test.dart
   - Scope: Repair the two evidenced web qualification blockers within the listed lane verifier and saved-data browser test: exclude archive directory entries from the manifest file inventory and establish valid saved-data browser evidence. Then run the implemented prepare-only mode on one immutable reviewed source/SDK/lock/version candidate. Attempt Android/Play, F-Droid, web, Linux, Windows, macOS and iOS on available authorized native hosts. Reuse existing REL-JOURNEY-* tasks/live follow-ups and actual evidence without changing their verdicts. No other lane redesign, publisher calls, tags, pushes, uploads, website deployment, paid capacity, GitLab execution or schedules.
   - Acceptance: Every lane records actual build/check/artifact proof or its exact error/unavailability with logs. Verify source/version/certificate/contents/hashes and mapped journey/signing/reproducibility requirements before marking ready. The Linux lane must include the accepted native image-creation journey (`flutter test integration_test/flows/user_flows_test.dart -d linux --dart-define=FORCE_GPU_RENDER=true --reporter expanded`) and report its full journey verdict separately from the retained-image human review; a successful Linux build or unrelated artifact check alone is not Linux journey qualification. Missing host/device/signing/access is skipped-unavailable, not a pass. Shared failures stop affected lanes. Retain unresolved live/human gates; unsigned Apple archives are not production-ready. All-skipped is explicit failure and admits no publication. Use existing stage timeouts and the documented configurable 15-minute unavailable-host queue deadline.
@@ -91,7 +91,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: APP-QUALITY-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted bounded plan](docs/engineering/spec.md#mcp-assisted-app-quality), [owner outcome](PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](docs/engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](docs/engineering/runbook.md#official-dart-flutter-mcp-workflow).
+  - Sources: [Accepted bounded plan](../engineering/spec.md#mcp-assisted-app-quality), [owner outcome](../../PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](../engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](../engineering/runbook.md#official-dart-flutter-mcp-workflow).
   - Touches: docs/engineering/runbook.md, docs/engineering/test-plan.md
   - Scope: Use the pinned SDK-bundled MCP with an existing native client or the already installed Python MCP SDK, following the runbook. Register only the task checkout root, inspect relevant symbols and analyze scoped paths without automatic fixes. Record a capability baseline for Home/catalog/viewer/settings/export and exact runtime availability. No persistent host/profile configuration, installs, new bridge, application dependency or SDK mutation.
   - Acceptance: Real initialize/list_tools/roots plus scoped symbol/analysis calls succeed and clean up in a bounded session. Record actual tools, SDK/server/client and checkout. Diagnostics remain truthful even if pre-existing failures are found. Record runtime attachment/screenshots only on an explicitly owned authorized target; otherwise mark them NOT_RUN and carry the target/port limitation to final qualification, not as a new owner approval for known code fixes. Existing native client is preferred; ephemeral SDK-client fallback is a supported temporary inspection route, not a production integration. Before APP-002-e0 changes code, record an immutable baseline revision/owned inputs and representative UI state/viewport/locale manifest in the existing test-plan owner. Capture real baseline pixels when an owned target is available; otherwise retain a replayable baseline and mark images NOT_RUN.
@@ -104,7 +104,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: APP-QUALITY-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted bounded plan](docs/engineering/spec.md#mcp-assisted-app-quality), [owner outcome](PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](docs/engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](docs/engineering/runbook.md#official-dart-flutter-mcp-workflow).
+  - Sources: [Accepted bounded plan](../engineering/spec.md#mcp-assisted-app-quality), [owner outcome](../../PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](../engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](../engineering/runbook.md#official-dart-flutter-mcp-workflow).
   - Touches: lib/features/home/home_screen.dart, lib/features/catalog/fractal_catalog_screen.dart, lib/l10n/, test/screens/home_screen_widget_test.dart, test/fractal/fractal_catalog_screen_widget_test.dart, test/fractal/fractal_viewer_screen_widget_test.dart, test/services/deep_link_service_test.dart, test/a11y/screens/home_screen_a11y_test.dart
   - Scope: Implement the accepted Home-owned viewer route and embedded-catalog opening callback, preserving standalone catalog behavior and launch options. Reuse the active unobstructed viewer for repeated links. Apply the existing accessibility duration helper on forward/reverse Home/catalog transitions. Add only localized busy feedback for a link arriving behind a blocking route; do not alter the shared controller or dismiss that route.
   - Acceptance: Focused RED/GREEN composed regressions deliver repeated platform links after Home and embedded-catalog entry: one viewer route, latest valid state, one Back to preserved catalog/filter/scroll, correct catalog family, no duplicate active-session listeners and existing explicit-link precedence. Busy modal/settings/export leaves controller/in-flight work untouched; retry after dismissal works. Route completion clears ownership safely and navigation works again after reopening. Both OS and in-app reduced motion remove push/pop motion independently; normal transitions and standalone catalog still work. Preserve IDs, saved-state schema, presets and exports.
@@ -117,7 +117,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: APP-QUALITY-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted bounded plan](docs/engineering/spec.md#mcp-assisted-app-quality), [owner outcome](PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](docs/engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](docs/engineering/runbook.md#official-dart-flutter-mcp-workflow).
+  - Sources: [Accepted bounded plan](../engineering/spec.md#mcp-assisted-app-quality), [owner outcome](../../PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](../engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](../engineering/runbook.md#official-dart-flutter-mcp-workflow).
   - Touches: lib/features/auto_explore/auto_explore_service.dart, lib/features/viewer/fractal_viewer_screen.dart, lib/features/viewer/export/, test/features/auto_explore/auto_explore_service_test.dart, test/fractal/fractal_viewer_screen_widget_test.dart, test/export/viewer_export_session_test.dart
   - Scope: Compose app-visibility suspension with existing auto-explore cancellation and export pause ownership. Planner call: foreground return remains paused until explicit visible user Resume. Guard export completion and other resume paths against hidden/disposed state without a general lifecycle framework. Preserve view, configured mode/speed and manual pause/correction behavior.
   - Acceptance: Controlled-clock service and real viewer tests show no zoom/view writes or controller notifications while hidden, no automatic resume merely on foreground, explicit visible Resume works, and an export finishing hidden cannot resurrect motion or future resume intent. Manually paused/corrected behavior and export snapshots remain correct; disposal leaves no pending timer. Do not change formulas, unrelated map jobs or saved-state schema.
@@ -130,7 +130,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: APP-QUALITY-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted bounded plan](docs/engineering/spec.md#mcp-assisted-app-quality), [owner outcome](PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](docs/engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](docs/engineering/runbook.md#official-dart-flutter-mcp-workflow).
+  - Sources: [Accepted bounded plan](../engineering/spec.md#mcp-assisted-app-quality), [owner outcome](../../PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](../engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](../engineering/runbook.md#official-dart-flutter-mcp-workflow).
   - Touches: lib/features/settings/settings_screen.dart, lib/features/export/export_options_sheet.dart, lib/l10n/, test/screens/settings_screen_a11y_test.dart, test/export/export_options_sheet_widget_test.dart, test/features/export/custom_export_dimensions_test.dart
   - Scope: Use existing EN/ES localization at UI boundaries for theme names/descriptions and actual export resolution labels. Give each theme option a single accessible activation/focus node and selected state. Preserve enum/persistence values, custom export dimensions/validation, existing typography/theme/chip/sheet patterns and export data. No theme redesign or unused video UI work.
   - Acceptance: Spanish theme sheet contains localized titles/descriptions and one selected action node per option; EN copy remains coherent. Keyboard activation changes the theme once and reopening preserves selection. Both actual export-sheet locales show localized resolution choices with unchanged selected resolution/dimensions, submission and invalid-custom-size rejection. Existing narrow/large-text/high-contrast guards pass; no duplicate semantic action stops or storage-key changes.
@@ -143,7 +143,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: APP-QUALITY-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted bounded plan](docs/engineering/spec.md#mcp-assisted-app-quality), [owner outcome](PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](docs/engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](docs/engineering/runbook.md#official-dart-flutter-mcp-workflow).
+  - Sources: [Accepted bounded plan](../engineering/spec.md#mcp-assisted-app-quality), [owner outcome](../../PRD.md#mcp-assisted-architecture-and-ui-improvement), [verification](../engineering/test-plan.md#mcp-assisted-app-quality-verification), [MCP workflow](../engineering/runbook.md#official-dart-flutter-mcp-workflow).
   - Touches: docs/engineering/test-plan.md, docs/engineering/runbook.md, test/screens/, test/a11y/, test/fractal/, test/export/, integration_test/flows/, test/playwright/web-image-creation-journey.spec.mjs
   - Scope: Close the bounded first batch with existing whole-app regression and real runtime/UI evidence for Home/catalog/viewer/settings/export. Add only missing composed fixtures, not an equivalent new testing framework or speculative app features. Use explicit source/tool/backend/viewport/locale bindings and existing available-host journeys. Record broader findings as proposed follow-ups in the existing queue without expanding this batch.
   - Acceptance: All changed-path regressions and full offline guards pass on integrated code. Distinct EN/ES, small/desktop, large-text/high-contrast/reduced-motion states preserve reachability, focus, catalog/session state and export dimensions; real matched screenshots support any visual claim. On an owned compatible available debug target, MCP runtime/widget inspection and actual navigation are exercised. Existing Linux/browser edited 2D/3D PNG journeys pass where available, with matching source/artifacts. Missing target/port setup or mandatory runtime checks remain explicit pending qualification, never a pass; do not close this task without its required available-target runtime evidence. Existing physical Android/human/platform gates are not waived or certified by this task. Paired comparisons must use APP-001-47’s pinned pre-change baseline and matching state/backend. If initial pixels were unavailable, replay that baseline on an authorized target; do not compare different states or synthesize before-images.
@@ -156,7 +156,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: SINE-WARP-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted implementation](docs/engineering/spec.md#recursive-sine-warped-sphere), [source study and finite design](research/recursive-sine-sphere.md), [owner outcome](PRD.md#recursive-sine-warped-sphere), [verification](docs/engineering/test-plan.md#recursive-sine-warped-sphere-verification). [Intersection oracle](docs/engineering/spec.md#sine-sphere-intersection-oracle).
+  - Sources: [Accepted implementation](../engineering/spec.md#recursive-sine-warped-sphere), [source study and finite design](../../research/recursive-sine-sphere.md), [owner outcome](../../PRD.md#recursive-sine-warped-sphere), [verification](../engineering/test-plan.md#recursive-sine-warped-sphere-verification). [Intersection oracle](../engineering/spec.md#sine-sphere-intersection-oracle).
   - Touches: lib/core/models/recursive_sine_sphere_model.dart, lib/core/modules/, lib/l10n/, shaders/3d_and_hypercomplex/raymarched_volumes/recursive_sine_sphere_gpu.frag, pubspec.yaml, docs/catalog/, test/modules/, test/catalog/, shaders/3d_and_hypercomplex/raymarched_volumes/recursive_sine_sphere_kernel.glsl, test/shaders/, README.md, docs/planning/visual-audit-inventory.json, docs/play-store-localized-listings.json, research/academic/coverage.json, test/features/catalog/three_d_catalog_identity_test.dart, test/fixtures/animation_capability_inventory.json, test/screens/settings_screen_a11y_test.dart, web/landing.html
   - Scope: Implement the exact finite cyclic map and independent scalar reference, dedicated module/shader, existing camera prefix, bounded controls, source/math metadata, EN/ES labels and one stable catalog identity per the accepted study. No arbitrary implicit shapes, framework, dependencies or changes to existing formulas/IDs. The explicitly listed derivative catalog counts, labels and admission inventories may change only to keep this one new identity consistent; no store/website publication or other content redesign.
   - Acceptance: Independent fixtures reproduce simultaneous cyclic updates and scaled composition; depth 0 or strength 0 is the correct sphere, nonzero phase is deterministic, nonfinite/out-of-range inputs are handled visibly under existing validation, and field/normal/ray loops remain finite and bounded. Derive the Lipschitz/enclosure bounds and use conservative stepping plus residual/bracket-based convergence, not a fictitious SDF. Register recursive_sine_sphere and its shader with correct declared uniforms, persisted params, optional animation/frozen export time and metadata admission. No misleading power/bailout control, fake CPU fallback, hidden depth substitution or other ID changes. Actual shader compilation and focused tests pass; real capture qualification remains the dependent task. Independent analytic sphere hit/miss and selected independently bracketed warped-ray fixtures verify nearest intersection and residual, not only scalar fields. Classify tangent/unresolved cases and declare precision/tolerances. Any test-only hit/depth output must execute the same production intersection kernel, not a second marcher or public debug control.
@@ -169,7 +169,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: SINE-WARP-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted implementation](docs/engineering/spec.md#recursive-sine-warped-sphere), [source study and finite design](research/recursive-sine-sphere.md), [owner outcome](PRD.md#recursive-sine-warped-sphere), [verification](docs/engineering/test-plan.md#recursive-sine-warped-sphere-verification).
+  - Sources: [Accepted implementation](../engineering/spec.md#recursive-sine-warped-sphere), [source study and finite design](../../research/recursive-sine-sphere.md), [owner outcome](../../PRD.md#recursive-sine-warped-sphere), [verification](../engineering/test-plan.md#recursive-sine-warped-sphere-verification).
   - Touches: integration_test/rendering/recursive_sine_sphere_test.dart, test/modules/recursive_sine_sphere_test.dart, lib/core/modules/fractals/recursive_sine_sphere_module.dart, docs/engineering/test-plan.md, docs/planning/, shaders/3d_and_hypercomplex/raymarched_volumes/recursive_sine_sphere_kernel.glsl, test/shaders/
   - Scope: Add the scoped actual renderer journey for the implemented identity. Qualify baseline/default/higher-detail settings, camera pan/rotation, controls, saved restoration and same-state PNG/transparency on available supported targets. Tune default framing/presets within the decided math and bounds from actual captures; do not redesign the surface, replace source math, silently reduce detail or use the source video as app artwork.
   - Acceptance: Named-backend real captures show the ordinary sphere control, nonblank framed warped default and visibly finer detail without unexplained holes/non-convergent pixels. Report default/max timings and convergence limitations rather than inventing FPS thresholds. Changing/restoring phase, depth, strength, radius, camera and palette yields the same requested geometry and corresponding decoded PNG; animation-off/reduced-motion freezes time and export matches its frozen state. Existing catalog, saved-state and export guards pass. Record Linux/browser/device outcomes independently; unavailable physical/human checks remain pending, never certified by numerical tests or screenshots alone. Compare selected actual production-renderer hit/silhouette/depth samples with the independent sphere/warped-ray oracle at declared precision/tolerances. Viewer/export agreement alone cannot satisfy this requirement.
@@ -182,7 +182,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: ACAD-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted gap-closure contract](docs/engineering/spec.md#decision-ready-academic-review-package), [verification](docs/engineering/test-plan.md#plan-gap-completion-checks).
+  - Sources: [Accepted gap-closure contract](../engineering/spec.md#decision-ready-academic-review-package), [verification](../engineering/test-plan.md#plan-gap-completion-checks).
   - Touches: research/academic/reviews/, scripts/research/academic/, test/research/test_academic_review_package.py, research/academic/README.md
   - Scope: Produce the bounded metadata-only source/rights shortlist already requested by the owner, using the existing pilot and any reviewed identity aliases. Where reviewed aliases are absent, propose evidence-backed current-identity mappings explicitly marked unreviewed, with original labels and ambiguity retained; do not populate the reviewed-alias file. At most 12 actual pilot identities and 12 proposed papers; preserve raw run identity/queues. Verify bibliographic facts from existing material and public metadata/landing pages, not article content acquisition. No new broad search campaign, full text/PDF/OCR, provider install, screening self-approval or accepted mathematical claims.
   - Acceptance: A concise review brief and machine-readable companion under research/academic/reviews/ bind proposed paper IDs to retained pilot records and identities to existing reviewed aliases or clearly separate proposed/unreviewed mappings. Raw labels, proposed canonical IDs, mapping evidence and unresolved ambiguity are preserved. The empty reviewed-alias source is a supported input case, never an invented approval. Authors, stable identifiers, year, exact version/source links, equation relevance and rights evidence are verified or explicitly missing. Present a genuinely bibliographically verified subset for owner identity/inclusion/acquisition decisions; a pending identity mapping does not make a paper approved or acquisition-ready. Missing family coverage stays a gap; planned Number Walls is not counted implemented. All actual identity-approval/actor/claim fields remain pending, distinct from recommendations. Programmatic uniqueness/membership/count checks and original-input hashes pass. ACAD-03 remains human-gated after this task. Equation relevance is a proposed/unreviewed screening rationale from existing notes or metadata, not a source-checked mathematical claim or permission to read new full text.
@@ -196,7 +196,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: REL-JOURNEY-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted gap-closure contract](docs/engineering/spec.md#native-export-commit-boundary), [verification](docs/engineering/test-plan.md#plan-gap-completion-checks).
+  - Sources: [Accepted gap-closure contract](../engineering/spec.md#native-export-commit-boundary), [verification](../engineering/test-plan.md#plan-gap-completion-checks).
   - Touches: lib/core/services/export/export_service.dart, lib/core/services/export/batch_export_service.dart, test/export/export_service_test.dart, test/export/batch_export_service_test.dart, docs/engineering/test-plan.md
   - Scope: Use one small same-directory staging/commit primitive in the existing export services for native single images, batch items and contact sheets. Preserve validated names/directories, existing APIs/metadata/encoded bytes/size policy and separate MediaStore behavior. Add a minimal injected write/commit seam for deterministic tests rather than real full-disk tests. No general persistence framework, preference-save changes, resumable exports, startup cleanup sweep, web download changes or live service operations.
   - Acceptance: For native single-image, batch-item and contact-sheet outputs, a partial stage write, commit/replace failure, cancellation before commit or destination collision leaves no partial completed filename, preserves any prior destination byte-for-byte, and cleans only this attempt’s stage. Commit only by a same-directory operation whose replacement semantics are supported and safe; never delete the destination first, and fail closed without changing it when safe replacement is unavailable. The successful commit is the cancellation boundary: complete committed outputs may remain and are reported truthfully, never premature item-success. Deterministic tests exercise each failure mode separately in all three output paths, plus successful retry and recreated-service behavior; abandoned stages are never treated as completed exports and unrelated files are never deleted. Successful retry yields expected decodable bytes; existing cancellation/metadata/filename guards pass. A mirror/gallery failure does not erase or falsely qualify an already committed local file.
@@ -209,7 +209,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: LOOPER-RANDOM-001
   - Status: open
   - Section: Next.
-  - Sources: [Accepted scope and planner defaults](docs/engineering/spec.md#optional-randomized-camera-looper-points), [owner outcome](PRD.md#optional-looper-point-randomizer), [verification](docs/engineering/test-plan.md#optional-looper-randomizer-verification).
+  - Sources: [Accepted scope and planner defaults](../engineering/spec.md#optional-randomized-camera-looper-points), [owner outcome](../../PRD.md#optional-looper-point-randomizer), [verification](../engineering/test-plan.md#optional-looper-randomizer-verification).
   - Touches: lib/features/looper/, lib/features/viewer/dialogs/viewer_dialogs.dart, lib/features/viewer/export/viewer_export_actions.dart, lib/l10n/, test/features/looper/, test/services/looper_controller_test.dart, test/a11y/screens/looper_sheet_a11y_test.dart, test/fractal/fractal_viewer_screen_widget_test.dart, docs/engineering/test-plan.md
   - Scope: Add explicit camera-only dice actions for individual A/B/existing optional points and Add random point, reusing the existing list, immutable snapshot/plan, camera bounds and GIF path. Implement the spec's bounded injectable sampler without mutating the viewer to obtain a candidate. Manual controls remain the default; no arbitrary point cap, parameter randomization, seed UI, automatic motion, storage schema, new dependency or release/publication work.
   - Acceptance: A can be randomized from empty; B requires A; optional points are appended only explicitly after A/B. Replacing one point preserves all others, order, params, duration, module and live viewer. Seeded samples meet declared camera/bounds contracts; trajectory-backed views/plans are explicitly unavailable to randomization without modifying their metadata or manual controls. Check that guard in UI and controller commands; invalid/disabled/no-change cases remain truthful and safe. A valid edit stops preview without restarting it. New actions are disabled during export and cannot mutate a captured in-flight plan. Preview/GIF use exactly the stored generated states, without further RNG; existing reset/cancel/save/share/GIF guards pass. EN/ES point-specific semantics, keyboard access and 48px targets work without overflow at 320/360 widths and text scales 1/2/3. Composed sheet-to-preview-to-decoded-GIF regression passes as well as manual-only behavior.
@@ -222,7 +222,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: FIB-PRIME-001
   - Status: open
   - Section: Next.
-  - Sources: [Owner outcome](PRD.md#fibonacci-prime-degree-julia-fractal), [decided contract](docs/engineering/spec.md#fibonacci-prime-degree-julia), [checks](docs/engineering/test-plan.md#fibonacci-prime-degree-julia-verification), [retained research](research/fibonacci-prime-degree-julia.md).
+  - Sources: [Owner outcome](../../PRD.md#fibonacci-prime-degree-julia-fractal), [decided contract](../engineering/spec.md#fibonacci-prime-degree-julia), [checks](../engineering/test-plan.md#fibonacci-prime-degree-julia-verification), [retained research](../../research/fibonacci-prime-degree-julia.md).
   - Touches: lib/core/models/fibonacci_complex_model.dart, test/models/fibonacci_complex_model_test.dart
   - Scope: Implement the small family-owned immutable orbit/status model for H_c(z,w)=(zw+c,z), diagonal initial state, simultaneous old-state updates, k=0..N indexing, safe both-component escape region and exact finite prime-degree metadata through F47. No UI, shader, generic complex framework or runtime prime search.
   - Acceptance: The new model test independently verifies polynomial degrees for nonzero c, all prime-degree steps/F4 exception/F19 counterexample, c=0 reference points away from precision ambiguity, three-cycle, one-large collapse and both-large growth. Invalid/nonfinite, cap reached and escaped outcomes remain distinct and finite; color cannot alter them. No conjecture proof or rigorous floating-pixel certification claim.
@@ -235,7 +235,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: FIB-PRIME-001
   - Status: open
   - Section: Next.
-  - Sources: [Owner outcome](PRD.md#fibonacci-prime-degree-julia-fractal), [decided contract](docs/engineering/spec.md#fibonacci-prime-degree-julia), [checks](docs/engineering/test-plan.md#fibonacci-prime-degree-julia-verification), [retained research](research/fibonacci-prime-degree-julia.md).
+  - Sources: [Owner outcome](../../PRD.md#fibonacci-prime-degree-julia-fractal), [decided contract](../engineering/spec.md#fibonacci-prime-degree-julia), [checks](../engineering/test-plan.md#fibonacci-prime-degree-julia-verification), [retained research](../../research/fibonacci-prime-degree-julia.md).
   - Touches: lib/core/modules/builders/fibonacci_complex_module.dart, lib/core/modules/module_registry.dart, lib/features/renderer/cpu/cpu_formulas.dart, lib/features/renderer/cpu/cpu_fractal_renderer.dart, shaders/escape_time_family/polynomial_maps/fibonacci_complex_julia_gpu.frag, pubspec.yaml, lib/l10n/, lib/shared/widgets/fractal_math_summary.dart, lib/features/viewer/export/viewer_export_actions.dart, lib/core/services/export/, test/modules/fibonacci_complex_test.dart, test/cpu/fibonacci_complex_cpu_test.dart, test/export/fibonacci_complex_export_test.dart, test/catalog/catalog_id_integrity_test.dart, test/fixtures/animation_capability_inventory.json, docs/planning/visual-audit-inventory.json, research/academic/coverage.json, README.md, web/landing.html, docs/play-store-localized-listings.json, test/screens/settings_screen_a11y_test.dart, docs/engineering/test-plan.md, CHANGELOG.md
   - Scope: Register exactly fibonacci_complex_julia with a family-specific builder reusing existing interfaces, one actual shader and genuine CPU adapter consuming FIB-PRIME-01. N 1..45, fixed finite c controls, diagonal slice, always-on prime-degree colors, status legend, time-static metadata and preserved camera/export snapshots. Recompute coupled counts from the actual integrated registry; do not assume the unlanded composed-quadratic candidate is present. Large Touches are coupled registration/generated/count/export obligations of one vertical module, not permission for a renderer redesign.
   - Acceptance: Module/shader/full-frame CPU tests show correct c/N/bailout/view bindings, update/prime indexing and finite distinct numerical-uncertainty output at supported zoom extremes; actual draw/PNG decoding and opaque RGB/reference checks cover nonzero c. Export regression freezes edited state and refuses CPU-only transparent export visibly before file commit unless a valid GPU path can honor it; no fake alpha parity. Unique catalog identity, static capability, accurate accessible EN/ES legend, counts/inventories, old-ID preservation and the unchanged full offline gate pass. Select a useful real-rendered nonzero-c preset from the spec candidates; a compile pass or c=0 circle alone is insufficient.
@@ -248,7 +248,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **ICON-ZJ-02 — Replace app and store icon assets with the approved app capture.**
   - Goal: VIS-003
-  - Sources: [Accepted outcome and planner decisions](docs/engineering/spec.md#app-derived-zig-zag-julia-icon), `pubspec.yaml`, `assets/fractal-forge-icon-source.json`, `docs/store_listing/assets.json`, `scripts/play_store_listing.py`, `lib/features/home/home_screen.dart`.
+  - Sources: [Accepted outcome and planner decisions](../engineering/spec.md#app-derived-zig-zag-julia-icon), `pubspec.yaml`, `assets/fractal-forge-icon-source.json`, `docs/store_listing/assets.json`, `scripts/play_store_listing.py`, `lib/features/home/home_screen.dart`.
   - Status: open
   - Scope: After existing owner sign-off, install the staged source/derivatives at existing asset paths; retain raw capture/state under `assets/icon/zig_zag_julia/`; update the existing provenance manifest, alternate raster alias and configured generated launcher/favicon resources. Narrowly support fully opaque RGBA icons in the listing validator with regressions; keep other image groups RGB. Update affected store docs/test-plan/changelog to actual implementation. Latest direct owner authority additionally permits icon-only Play API publication after approving B. No listing text/video, screenshots, feature graphic, release track, binary upload, version bump, package rename, new platform support or dependency changes.
   - Acceptance: Approved composition and source hashes match every delivered derivative; master/foreground 1024px, Play 512px opaque sRGB 32-bit PNG at most 1024 KB, in-app mark 64px. Existing configured platform icon resources and Android adaptive XML/padding/background are coherent; no active raster alias retains old artwork. Icon-only opaque-RGBA validation passes and transparent/wrong-size/oversize icons fail; existing RGB campaign fixtures and strict RGB non-icon validation remain valid. HomeScreen logo renders without asset errors. Generated files and Android proof/device review match the approved candidate, without claiming publication.
@@ -266,7 +266,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: ACAD-001
   - Status: open
   - Section: Needs decision.
-  - Sources: [Accepted academic research outcome](PRD.md#academic-research-library), [accepted integration contract](docs/engineering/spec.md#academic-source-to-renderer-evidence), [library rollout/coverage contract](research/academic/README.md), [verification owner](docs/engineering/test-plan.md#academic-evidence-verification), `docs/planning/visual-audit-inventory.json`, `research/fractals-library/data/fractal_manifest.json`.
+  - Sources: [Accepted academic research outcome](../../PRD.md#academic-research-library), [accepted integration contract](../engineering/spec.md#academic-source-to-renderer-evidence), [library rollout/coverage contract](../../research/academic/README.md), [verification owner](../engineering/test-plan.md#academic-evidence-verification), `docs/planning/visual-audit-inventory.json`, `research/fractals-library/data/fractal_manifest.json`.
   - Touches: research/academic/, TODO.md, goals.json
   - Scope: After the pilot establishes the contract, progress family by family over the generated identity inventory, at most 25 unresolved identities per execution batch. Reuse reviewed family evidence only with effective-formula/parameter relationship checks. Preserve original namespaces and distinguish published identities, parameter variants, reference-only definitions and planned entries. Continue the same task/evidence ledger without inventing one task per paper or resetting consumed run budgets.
   - Acceptance: Every scoped current ID is assessed or explicitly remains in the counted unresolved set; union totals reconcile exactly with no silent denominator shrink. Actual source availability, human approvals, formula comparison, numerical and visual evidence are separate. Batches retain reproducible manifests and exact continuation; source gaps/conflicts produce bounded correction/access items, not fabricated citations. Full task/goal completion requires all promised assessments, not merely creating coverage rows; a no-source result never becomes mathematically verified. Newly added modules enter the same inventory without rewriting historic snapshots.
@@ -279,7 +279,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **CAT-QUALITY-03 — Decide curated discovery with the complete catalog still accessible.**
   - Goal: CAT-QUALITY-001. Payoff: improve the first experience while preserving mathematical and visual variety.
-  - Sources: [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), [accepted outcome](PRD.md#catalog-quality-and-variety), `docs/planning/visual-audit-inventory.json`, `lib/features/catalog/data/catalog_repository.dart`, `lib/core/modules/fractal_mathematics.dart`.
+  - Sources: [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), [accepted outcome](../../PRD.md#catalog-quality-and-variety), `docs/planning/visual-audit-inventory.json`, `lib/features/catalog/data/catalog_repository.dart`, `lib/core/modules/fractal_mathematics.dart`.
   - Graph evidence: Fresh partial 38-file code-only Graphify scan: CatalogRepository (`catalog_repository.dart:15,20,57`), CatalogEntry (`catalog_entry.dart:12,30`), FractalMathematics (`fractal_mathematics.dart:11,45`) and LaunchVisualMetrics (`launch_visual_metrics.dart:9`). Extracted nodes are source-corroborated; five self-loops/duplicate-label warnings and truncated queries remain. Shaders/viewer/export/docs semantics are not indexed. See the quality plan for queries and receipt path.
   - Scope: Proposed: small curated collection using existing cards/filters and source-reviewed family/group metadata; full catalog/search/favorites remain accessible. Record adopt/revise/defer before product UI work. No destructive deduplication, renaming, certification badge or remote ranking service.
   - Acceptance: Owner records the discovery/promotion decision. If adopted, bind exact representative IDs and honest qualifications to pilot evidence, preserve full supported ID availability and state, EN/ES, keyboard/screen-reader access and restored search/filter behavior. Proposed layout is not counted as implemented.
@@ -289,7 +289,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Owner decision: 2026-10-16 — Keep curated discovery undecided until the quality pilot provides concrete examples. Retain Needs decision, CAT-QUALITY-02 dependency and current complete-catalog access; no curated UI implementation is accepted by this answer.
   - Next action: Bring concrete pilot results and representative catalog examples before requesting the adopt/revise/defer decision.
 
-- [ ] **MEDIA-002 — Select launch hero stills.** Scope: choose 6–8 from the captured Featured Launch Set plus separate 3D/tiling candidates (`mandelbulb` and `spectre_monotile` or `hat_monotile`); no source asset publication. Acceptance: record the selected module IDs and artifact paths, covering 2D escape-time, Newton, IFS, attractor, tiling, and one 3D example as required by the runbook. Dependency: candidate output from MEDIA-001 and supplemental high-resolution captures must exist. Blocker: selection is taste-based and requires product-owner judgment; owner not recorded. See [`docs/planning/LAUNCH_MEDIA.md`](docs/planning/LAUNCH_MEDIA.md).
+- [ ] **MEDIA-002 — Select launch hero stills.** Scope: choose 6–8 from the captured Featured Launch Set plus separate 3D/tiling candidates (`mandelbulb` and `spectre_monotile` or `hat_monotile`); no source asset publication. Acceptance: record the selected module IDs and artifact paths, covering 2D escape-time, Newton, IFS, attractor, tiling, and one 3D example as required by the runbook. Dependency: candidate output from MEDIA-001 and supplemental high-resolution captures must exist. Blocker: selection is taste-based and requires product-owner judgment; owner not recorded. See [`docs/planning/LAUNCH_MEDIA.md`](LAUNCH_MEDIA.md).
   - Goal: MEDIA-002. Payoff: choose representative launch imagery without publishing assets.
   - Sources: `docs/planning/LAUNCH_MEDIA.md` and MEDIA-001 evidence above.
   - Dependencies: MEDIA-001 (existing verified launch captures). Supplemental 3D/tiling captures and owner selection remain acceptance prerequisites; no new capture task is invented.
@@ -302,7 +302,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 - [ ] **VIS-003 — App icon visual sign-off.** Scope: inspect the existing adaptive launcher and store artwork in representative device masks; do not treat missing files as the issue or redesign without approval. Acceptance: product owner records accept/request-change and any exact crop/design correction. Blocker: visual acceptance criteria/approval are owner-controlled; inputs and dimensions were checked, but visual acceptance is not claimed. Ownership: owner decision required.
   - Goal: VIS-003. Payoff: obtain an explicit artwork acceptance decision.
   - Sources: `docs/store_listing/ASSET_SPECS.md` and the Slice D input checks in `docs/planning/visual-fidelity-audit-next.md`.
-  - Target clarification: The owner now requests an app-derived Zig-Zag Julia replacement; see [the prospective branding override](docs/engineering/spec.md#app-derived-zig-zag-julia-icon). Review staged ICON-ZJ-01 candidates and record their exact hashes/crop corrections plus representative Android device/mask observations from the disposable preview build (retain APK hash); no canonical integration is needed to obtain that preview. Historical SVG input checks are not approval of the replacement; original owner-controlled acceptance remains unchanged. ICON-ZJ-02 waits for this sign-off.
+  - Target clarification: The owner now requests an app-derived Zig-Zag Julia replacement; see [the prospective branding override](../engineering/spec.md#app-derived-zig-zag-julia-icon). Review staged ICON-ZJ-01 candidates and record their exact hashes/crop corrections plus representative Android device/mask observations from the disposable preview build (retain APK hash); no canonical integration is needed to obtain that preview. Historical SVG input checks are not approval of the replacement; original owner-controlled acceptance remains unchanged. ICON-ZJ-02 waits for this sign-off.
   - Owner approval: B/open-spiral composition was selected, followed by explicit instruction to apply it in the app and Play Store. No further design-choice interview is needed. Remaining live qualification is actual installed Android launcher presentation; no device is attached and that check is not claimed.
   - Checks: Planned owner review of ICON-ZJ-01 proof at native icon sizes, actual Android launcher presentation and the recorded capture/provenance; save explicit accept/request-change with exact candidate hashes. No execution or publication from this review task.
   - Dependencies: none.
@@ -314,7 +314,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **OAI-VIS-01-IFS — Decide a self-similar measure overlap explorer.**
   - Goal: OAI-VIS-001. Payoff: add a distinct experience only if it meets the catalog quality bar.
-  - Sources: [Pinned shortlist and papers](docs/planning/visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), OpenAI commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, existing module/inventory overlap inspection.
+  - Sources: [Pinned shortlist and papers](visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), OpenAI commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, existing module/inventory overlap inspection.
   - Graph evidence: partial seven-file Graphify scan; CatalogRepository:15, ModuleRegistry:64, FractalMathematics:11 are source-correlated. Truncated query/duplicate-label warning; source corroborates declarative entries and shader model. Proof/viewer/export semantics unindexed.
   - Scope: Proposed candidate decision, not implementation. Exact affine-composition entropy versus branch entropy; measure versus attractor; reuse Cantor/IFS where truthful. Preserve existing IDs/state; no shaders, dependencies, migration, renderer rewrite, dispatch or schedule.
   - Acceptance: record select/revise/defer with exact finite model, distinctness, compatibility approach, approximation labels, resource caps and discriminating correctness/render/export checks. Choose at most one initial prototype; do not claim theorem verification from a finite image or source README.
@@ -326,7 +326,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **OAI-VIS-02-SLE — Decide a seeded SLE curve explorer.**
   - Goal: OAI-VIS-001. Payoff: add a distinct experience only if it meets the catalog quality bar.
-  - Sources: [Pinned shortlist and papers](docs/planning/visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), OpenAI commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, existing module/inventory overlap inspection.
+  - Sources: [Pinned shortlist and papers](visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), OpenAI commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, existing module/inventory overlap inspection.
   - Graph evidence: partial seven-file Graphify scan; CatalogRepository:15, ModuleRegistry:64, FractalMathematics:11 are source-correlated. Truncated query/duplicate-label warning; source corroborates declarative entries and shader model. Proof/viewer/export semantics unindexed.
   - Scope: Proposed candidate decision, not implementation. Reviewed Loewner numerical scheme, deterministic Brownian seed and bounded refinement; do not label random walks SLE. Preserve existing IDs/state; no shaders, dependencies, migration, renderer rewrite, dispatch or schedule.
   - Acceptance: record select/revise/defer with exact finite model, distinctness, compatibility approach, approximation labels, resource caps and discriminating correctness/render/export checks. Choose at most one initial prototype; do not claim theorem verification from a finite image or source README.
@@ -338,7 +338,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **OAI-VIS-03-VORONOI — Decide a finite Poisson–Voronoi crossing explorer.**
   - Goal: OAI-VIS-001. Payoff: add a distinct experience only if it meets the catalog quality bar.
-  - Sources: [Pinned shortlist and papers](docs/planning/visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), OpenAI commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, existing module/inventory overlap inspection.
+  - Sources: [Pinned shortlist and papers](visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), OpenAI commit `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, existing module/inventory overlap inspection.
   - Graph evidence: partial seven-file Graphify scan; CatalogRepository:15, ModuleRegistry:64, FractalMathematics:11 are source-correlated. Truncated query/duplicate-label warning; source corroborates declarative entries and shader model. Proof/viewer/export semantics unindexed.
   - Scope: Proposed candidate decision, not implementation. Explicit finite geometry/adjacency, monotone occupancy and crossing fixtures; preserve percolation and Voronoi crackle identities. Preserve existing IDs/state; no shaders, dependencies, migration, renderer rewrite, dispatch or schedule.
   - Acceptance: record select/revise/defer with exact finite model, distinctness, compatibility approach, approximation labels, resource caps and discriminating correctness/render/export checks. Choose at most one initial prototype; do not claim theorem verification from a finite image or source README.
@@ -350,7 +350,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **OAI-VIS-04-UST — Decide uniform spanning tree and loop-erased path explorer.**
   - Goal: OAI-VIS-001. Payoff: broaden mathematically distinct experiences without a quantity-driven catalog expansion.
-  - Sources: [Candidate plan](docs/planning/visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](docs/planning/visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 231 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
+  - Sources: [Candidate plan](visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 231 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
   - Graph evidence: four-file partial code-only scan; ModuleRegistry:64, FractalMathematics:11, CatalogRepository:15 corroborated in source; truncated query and duplicate-label warning, complete model/shader semantics unindexed.
   - Scope: Proposed finite-model candidate choice only. Seeded branching trees, a highlighted unique path and animated loop erasure on a capped finite grid. Wilson sampling is an established finite uniform-spanning-tree approach; the paper concerns the free spanning forest on infinite graphs, not a new finite algorithm. No explicit spanning-tree/loop-erased ID matched the recorded inventory. Maze CA, brownian_tree_dla and levy_brownian_paths exist, but neither maze rules nor diffusion-limited aggregation is a uniform spanning tree. Do not substitute DLA or relabel an existing identity. No new IDs, dependencies, shaders, saved-state migrations, dispatch or schedule during planning.
   - Acceptance: owner records select/revise/defer and exact finite model, sampler/boundary conditions, resource caps, uncertainty disclosures and compatibility contract; choose at most one initial prototype across the shortlist. No finite output is proof of the continuum/infinite theorem.
@@ -362,7 +362,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **OAI-VIS-05-DIMER — Decide double-dimer nested-loop explorer.**
   - Goal: OAI-VIS-001. Payoff: broaden mathematically distinct experiences without a quantity-driven catalog expansion.
-  - Sources: [Candidate plan](docs/planning/visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](docs/planning/visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 226 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
+  - Sources: [Candidate plan](visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 226 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
   - Graph evidence: four-file partial code-only scan; ModuleRegistry:64, FractalMathematics:11, CatalogRepository:15 corroborated in source; truncated query and duplicate-label warning, complete model/shader semantics unindexed.
   - Scope: Proposed finite-model candidate choice only. Draw two independent perfect matchings of a bounded bipartite lattice, then their superposition: doubled edges and closed loops. Color by loop identity/nesting and retain the two matchings for inspection. The cited paper proves a half-plane Temperleyan scaling limit; generic finite rectangles are not automatically that law. No dimer ID matched the inventory. Related to SLE/CLE but distinct finite perfect-matching model; keep it one entry, not one catalog item per loop color. No new IDs, dependencies, shaders, saved-state migrations, dispatch or schedule during planning.
   - Acceptance: owner records select/revise/defer and exact finite model, sampler/boundary conditions, resource caps, uncertainty disclosures and compatibility contract; choose at most one initial prototype across the shortlist. No finite output is proof of the continuum/infinite theorem.
@@ -374,7 +374,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **OAI-VIS-06-HEIGHT — Decide six-vertex height and contour explorer.**
   - Goal: OAI-VIS-001. Payoff: broaden mathematically distinct experiences without a quantity-driven catalog expansion.
-  - Sources: [Candidate plan](docs/planning/visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](docs/planning/visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 225 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
+  - Sources: [Candidate plan](visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 225 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
   - Graph evidence: four-file partial code-only scan; ModuleRegistry:64, FractalMathematics:11, CatalogRepository:15 corroborated in source; truncated query and duplicate-label warning, complete model/shader semantics unindexed.
   - Scope: Proposed finite-model candidate choice only. Show lattice arrows, a finite discrete height map and contour bands for the ice model. Enforce two arrows in and two out at every interior vertex; display a=b=1 and c weight, boundary conditions and sector. Result 232 supplies a related triangular-Lipschitz-height variant, grouped here rather than booked separately. No six_vertex/height/gaussian_free ID matched. Ordinary procedural noise is not a Gaussian free field or an ice-model sampler. Similar colors do not establish equivalent mathematical identity. No new IDs, dependencies, shaders, saved-state migrations, dispatch or schedule during planning.
   - Acceptance: owner records select/revise/defer and exact finite model, sampler/boundary conditions, resource caps, uncertainty disclosures and compatibility contract; choose at most one initial prototype across the shortlist. No finite output is proof of the continuum/infinite theorem.
@@ -386,7 +386,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] **OAI-VIS-07-FK — Decide fortuin–Kasteleyn cluster and interface explorer.**
   - Goal: OAI-VIS-001. Payoff: broaden mathematically distinct experiences without a quantity-driven catalog expansion.
-  - Sources: [Candidate plan](docs/planning/visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](docs/planning/visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 223 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
+  - Sources: [Candidate plan](visual-fidelity-audit-next.md#openai-mathematics-visual-candidate-shortlist), [Expanded shortlist](visual-fidelity-audit-next.md#expanded-candidates--additional-source-backed-proposals), [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), pinned OpenAI result 223 at `fd4aeeb2ee4fc729c18d98444fed42fd0529eeeb`, current inventory overlap receipt.
   - Graph evidence: four-file partial code-only scan; ModuleRegistry:64, FractalMathematics:11, CatalogRepository:15 corroborated in source; truncated query and duplicate-label warning, complete model/shader semantics unindexed.
   - Scope: Proposed finite-model candidate choice only. Finite square-lattice random-cluster configurations with visible bond probability p, cluster weight q, clusters, boundary wiring and exploration interface. The finite law weights configurations by p^open*(1-p)^closed*q^clusters; it is not independent percolation when q differs from one. Treat q=1 and q=2 as configurations of one family. Existing percolation is not this finite random-cluster law; coordinate with OAI-VIS-03-VORONOI and preserve its ID. It also relates to OAI-VIS-02-SLE but finite lattice connectivity is a different model. Reuse a future common model only if justified by real callers, not a speculative graph framework. No new IDs, dependencies, shaders, saved-state migrations, dispatch or schedule during planning.
   - Acceptance: owner records select/revise/defer and exact finite model, sampler/boundary conditions, resource caps, uncertainty disclosures and compatibility contract; choose at most one initial prototype across the shortlist. No finite output is proof of the continuum/infinite theorem.
@@ -398,7 +398,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] VIEW-UI-01-LIVE — Live checks for VIEW-UI-01
   Goal: VIEW-UI-001
-  Sources: [Existing goal contract](docs/engineering/spec.md#viewer-chrome-footprint-and-action-consistency); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../engineering/spec.md#viewer-chrome-footprint-and-action-consistency); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for VIEW-UI-01 left pending.
   Acceptance: Each check passes on the real target:
   - Physical-device screen-reader/TalkBack/VoiceOver and device-rotation qualification.
@@ -411,7 +411,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] VIEW-UI-02-LIVE — Live checks for VIEW-UI-02
   Goal: VIEW-UI-001
-  Sources: [Existing goal contract](docs/engineering/spec.md#viewer-chrome-footprint-and-action-consistency); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../engineering/spec.md#viewer-chrome-footprint-and-action-consistency); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for VIEW-UI-02 left pending.
   Acceptance: Each check passes on the real target:
   - Same-state native screenshots, production typography validation, and physical-device/screen-reader acceptance remain outstanding. Flutter 3.44.6 qualification was not run; this environment provides Flutter 3.44.2.
@@ -423,7 +423,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] GAUSS-MOAT-02-WALK-LIVE — Live checks for GAUSS-MOAT-02-WALK
   Goal: GAUSS-MOAT-001
-  Sources: [Existing goal contract](PRD.md#gaussian-moat-walking-visualization); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../../PRD.md#gaussian-moat-walking-visualization); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for GAUSS-MOAT-02-WALK left pending.
   Acceptance: Each check passes on the real target:
   - Physical-device visual, accessibility, and performance qualification.
@@ -435,7 +435,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] QUAT-NORM-01-SLICE-LIVE — Live checks for QUAT-NORM-01-SLICE
   Goal: QUAT-NORM-001
-  Sources: [Existing goal contract](PRD.md#prime-norm-quaternion-companion); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../../PRD.md#prime-norm-quaternion-companion); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for QUAT-NORM-01-SLICE left pending.
   Acceptance: Each check passes on the real target:
   - Human review and device/visual qualification of responsive layout, screen-reader/list selection, and rendered quaternion points remain pending; offline mathematical and regression tests do not qualify device behavior.
@@ -447,7 +447,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] REL-JOURNEY-02-LINUX-LIVE — Live checks for REL-JOURNEY-02-LINUX
   Goal: REL-JOURNEY-001
-  Sources: [Existing goal contract](PRD.md#active-release-contract); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../../PRD.md#active-release-contract); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for REL-JOURNEY-02-LINUX left pending.
   Acceptance: Each check passes on the real target:
   - Human visual review of exported image composition/readability; the integration test deletes its temporary PNGs after numerical checks.
@@ -461,7 +461,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: ACAD-001
   - Status: open
   - Section: Needs decision.
-  - Sources: [Accepted academic research outcome](PRD.md#academic-research-library), [accepted integration contract](docs/engineering/spec.md#academic-source-to-renderer-evidence), [source review and rights contract](research/academic/README.md), [verification owner](docs/engineering/test-plan.md#academic-evidence-verification), `lib/core/modules/fractal_mathematics.dart`, `lib/shared/widgets/fractal_math_summary.dart`.
+  - Sources: [Accepted academic research outcome](../../PRD.md#academic-research-library), [accepted integration contract](../engineering/spec.md#academic-source-to-renderer-evidence), [source review and rights contract](../../research/academic/README.md), [verification owner](../engineering/test-plan.md#academic-evidence-verification), `lib/core/modules/fractal_mathematics.dart`, `lib/shared/widgets/fractal_math_summary.dart`.
   - Touches: research/academic/reviews/, research/academic/mappings/, research/academic/families/, research/academic/coverage.json, test/research/, test/modules/
   - Scope: After attributable human decisions, acquire only the approved legal source subset and draft/verify exact source-span-to-effective-renderer dossiers for at most 12 pilot identities. Compare algebra, initialization, recurrence/rules, parameter clamps/uniform bindings, termination, numerical approximations and independent fixtures. Reuse existing Number Walls sources and CAT-QUALITY evidence; do not rewrite their plans or pretend planned renderers exist. Feynman outputs, if separately authorized, remain untrusted draft notes until checked; no installation or remote experiments implied.
   - Acceptance: Each included claim has actual source/version/page/equation evidence and a separate source/implementation/numerical verdict. Unsupported/contradicted/inaccessible entries stay qualified or open; no abstract-only certification or fabricated oracle. Record actual reviewers and distinguish draft extraction from human-accepted extraction/final claims. Reproducible testable mathematical mismatches become bounded tasks under their existing owners, without automatic formula changes. Store only licensed/approved redistributable metadata and brief excerpts in Git; private PDFs/OCR stay ignored with rights/hash manifests.
@@ -486,7 +486,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] REL-JOURNEY-03-ANDROID-LIVE — Live checks for REL-JOURNEY-03-ANDROID
   Goal: REL-JOURNEY-001
-  Sources: [Existing goal contract](PRD.md#active-release-contract); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../../PRD.md#active-release-contract); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for REL-JOURNEY-03-ANDROID left pending.
   Acceptance: Each check passes on the real target:
   - Connect a named Android device and run the shared edited Mandelbrot/Mandelbulb image-creation journey.
@@ -500,7 +500,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] ACAD-01-LIVE — Live checks for ACAD-01
   Goal: ACAD-001
-  Sources: [Existing goal contract](PRD.md#academic-research-library); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../../PRD.md#academic-research-library); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for ACAD-01 left pending.
   Acceptance: Each check passes on the real target:
   - Human adjudication of title-collision suggestions and identity aliases remains pending; unresolved identities intentionally stay coverage gaps.
@@ -520,7 +520,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] CAT-QUALITY-01-LIVE — Live checks for CAT-QUALITY-01
   Goal: CAT-QUALITY-001
-  Sources: [Existing goal contract](PRD.md#catalog-quality-and-variety); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../../PRD.md#catalog-quality-and-variety); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for CAT-QUALITY-01 left pending.
   Acceptance: Each check passes on the real target:
   - Physical-device and human visual acceptance are not performed here. Repaired after-state comparisons, control exercise, named-target performance measurement, and edited-state PNG equivalence remain explicitly NOT_CHECKED for follow-up qualification; no artifacts or passes were fabricated.
@@ -530,7 +530,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] ACAD-02-LIVE — Live checks for ACAD-02
   Goal: ACAD-001
-  Sources: [Existing goal contract](PRD.md#academic-research-library); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing goal contract](../../PRD.md#academic-research-library); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for ACAD-02 left pending.
   Acceptance: Each check passes on the real target:
   - Network pilot searches were not rerun during this retry; historical pilot artifacts are preserved. Retry arXiv failures when provider availability/rate limits permit; failures are not zero-hit evidence.
@@ -541,7 +541,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] VIS-006-LIVE — Live checks for VIS-006
   Goal: VIS-006
-  Sources: [Existing accepted visual scope](docs/planning/visual-fidelity-audit-next.md#accepted-focus); `todo.archive.md` retains the original capture contract/evidence.
+  Sources: [Existing accepted visual scope](visual-fidelity-audit-next.md#accepted-focus); `todo.archive.md` retains the original capture contract/evidence.
   Scope: Run the live checks the offline work for VIS-006 left pending.
   Acceptance: Each check passes on the real target:
   - Optional human visual sign-off; local Linux GPU capture and contact-sheet inspection completed.
@@ -551,7 +551,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] QUAT-NORM-02-WALK-LIVE — Live checks for QUAT-NORM-02-WALK
   Goal: QUAT-NORM-001
-  Sources: [Existing accepted companion contract](PRD.md#prime-norm-quaternion-companion); `todo.archive.md` retains the original offline task and evidence.
+  Sources: [Existing accepted companion contract](../../PRD.md#prime-norm-quaternion-companion); `todo.archive.md` retains the original offline task and evidence.
   Scope: Run the live checks the offline work for QUAT-NORM-02-WALK left pending.
   Acceptance: Each check passes on the real target:
   - Physical-device gesture/accessibility/native export qualification remains unrun.
@@ -563,7 +563,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: REL-JOURNEY-001
   - Status: open
   - Section: Needs decision.
-  - Sources: [Accepted policy](PRD.md#independent-platform-release-policy), [implementation contract](docs/engineering/spec.md#independent-platform-release-orchestration), [lane map](docs/engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign), [verification](docs/engineering/test-plan.md#independent-platform-release-verification).
+  - Sources: [Accepted policy](../../PRD.md#independent-platform-release-policy), [implementation contract](../engineering/spec.md#independent-platform-release-orchestration), [lane map](../engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign), [verification](../engineering/test-plan.md#independent-platform-release-verification).
   - Touches: release-artifacts/, fdroid/version.properties, fastlane/metadata/android/, CHANGELOG.md, docs/engineering/release/
   - Scope: After explicit scoped production authority and the verified prepare report, publish only its immutable eligible subset; skip lane-local errors and continue independent eligible lanes. Defaults: GitHub published/non-prerelease, Play production/completed, existing Cloudflare production project. No GitLab action, new destination, internal/test release or broader credential authority. Retain Apple/F-Droid external acceptance limits.
   - Acceptance: Read back every successful external effect at its exact release asset/deployment/store target with matching candidate/artifact identity. Report complete/partial/failure and every omitted or publication-unknown lane explicitly. Reconcile ambiguous writes before retry. Never rebuild/swap qualified artifacts, force tags, publish empty releases or label unsigned Apple/maintainer-pending F-Droid output production-delivered. No survivors/failed common validation means no publication. Preserve supported halt/higher-version replacement recovery limits.
@@ -574,7 +574,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] CAT-QUALITY-02-LIVE — Live checks for CAT-QUALITY-02
   - Goal: CAT-QUALITY-001
-  - Sources: [Quality plan](docs/planning/visual-fidelity-audit-next.md#quality-without-losing-variety), [accepted outcome](PRD.md#catalog-quality-and-variety); original offline contract retained under CAT-QUALITY-02 in `todo.archive.md`.
+  - Sources: [Quality plan](visual-fidelity-audit-next.md#quality-without-losing-variety), [accepted outcome](../../PRD.md#catalog-quality-and-variety); original offline contract retained under CAT-QUALITY-02 in `todo.archive.md`.
   - Touches: docs/planning/visual-fidelity-audit-next.md
   - Ownership: Await authorized live-target access and human review; this metadata repair grants neither.
   Scope: Run the live checks the offline work for CAT-QUALITY-02 left pending.
@@ -587,7 +587,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] QUAT-NORM-03-QUALIFY-LIVE — Live checks for QUAT-NORM-03-QUALIFY
   - Goal: QUAT-NORM-001
-  - Sources: [Accepted companion](PRD.md#prime-norm-quaternion-companion), [accepted slice design](docs/engineering/spec.md#prime-norm-quaternion-companion); parent qualification contract retained in `todo.archive.md`.
+  - Sources: [Accepted companion](../../PRD.md#prime-norm-quaternion-companion), [accepted slice design](../engineering/spec.md#prime-norm-quaternion-companion); parent qualification contract retained in `todo.archive.md`.
   - Touches: docs/engineering/test-plan.md
   - Ownership: Await authorized live targets and human review; metadata repair grants neither.
   Scope: Run the live checks the offline work for QUAT-NORM-03-QUALIFY left pending.
@@ -599,7 +599,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] VIS-006-BATCH-20-LIVE — Live checks for VIS-006-BATCH-20
   - Goal: VIS-006
-  - Sources: [Accepted visual scope](docs/planning/visual-fidelity-audit-next.md#accepted-focus), [visual inventory](docs/planning/visual-audit-inventory.json); parent capture contract retained in `todo.archive.md`.
+  - Sources: [Accepted visual scope](visual-fidelity-audit-next.md#accepted-focus), [visual inventory](visual-audit-inventory.json); parent capture contract retained in `todo.archive.md`.
   - Touches: docs/planning/visual-fidelity-audit-next.md
   - Ownership: Await human visual review; metadata repair is not acceptance.
   Scope: Run the live checks the offline work for VIS-006-BATCH-20 left pending.
@@ -611,7 +611,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] GAUSS-MOAT-04-GROWTH-LIVE — Live checks for GAUSS-MOAT-04-GROWTH
   - Goal: GAUSS-MOAT-001
-  - Sources: [Accepted growth plan](docs/engineering/spec.md#gaussian-moat-walking-visualization), [growth details](docs/engineering/spec.md#bounded-radius-growth-and-visual-direction); parent contract retained in `todo.archive.md`.
+  - Sources: [Accepted growth plan](../engineering/spec.md#gaussian-moat-walking-visualization), [growth details](../engineering/spec.md#bounded-radius-growth-and-visual-direction); parent contract retained in `todo.archive.md`.
   - Touches: docs/engineering/test-plan.md
   - Ownership: Await authorized live targets and human review; metadata repair grants neither.
   Scope: Run the live checks the offline work for GAUSS-MOAT-04-GROWTH left pending.
@@ -623,7 +623,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] GAUSS-MOAT-03-QUALIFY-LIVE — Live checks for GAUSS-MOAT-03-QUALIFY
   - Goal: GAUSS-MOAT-001
-  - Sources: [Accepted scope](PRD.md#gaussian-moat-walking-visualization), [bounded design](docs/engineering/spec.md#gaussian-moat-walking-visualization); parent qualification contract retained in `todo.archive.md`.
+  - Sources: [Accepted scope](../../PRD.md#gaussian-moat-walking-visualization), [bounded design](../engineering/spec.md#gaussian-moat-walking-visualization); parent qualification contract retained in `todo.archive.md`.
   - Touches: docs/engineering/test-plan.md
   - Ownership: Await authorized live targets and human review; metadata repair grants neither.
   Scope: Run the live checks the offline work for GAUSS-MOAT-03-QUALIFY left pending.
@@ -637,7 +637,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 - [ ] RELEASE-001-23-LIVE — Live checks for RELEASE-001-23
   - Goal: REL-JOURNEY-001
-  - Sources: [Accepted policy](PRD.md#independent-platform-release-policy), [implementation contract](docs/engineering/spec.md#independent-platform-release-orchestration), [lane map](docs/engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign); parent contract retained in `todo.archive.md`.
+  - Sources: [Accepted policy](../../PRD.md#independent-platform-release-policy), [implementation contract](../engineering/spec.md#independent-platform-release-orchestration), [lane map](../engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign); parent contract retained in `todo.archive.md`.
   - Touches: docs/engineering/test-plan.md
   - Ownership: Await authorized targets and separately scoped live-operation approval; metadata repair grants neither.
   Scope: Run the live checks the offline work for RELEASE-001-23 left pending.
@@ -654,7 +654,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: FIB-PRIME-001
   - Status: open
   - Section: Needs decision.
-  - Sources: [Owner outcome](PRD.md#fibonacci-prime-degree-julia-fractal), [decided contract](docs/engineering/spec.md#fibonacci-prime-degree-julia), [checks](docs/engineering/test-plan.md#fibonacci-prime-degree-julia-verification), [retained research](research/fibonacci-prime-degree-julia.md).
+  - Sources: [Owner outcome](../../PRD.md#fibonacci-prime-degree-julia-fractal), [decided contract](../engineering/spec.md#fibonacci-prime-degree-julia), [checks](../engineering/test-plan.md#fibonacci-prime-degree-julia-verification), [retained research](../../research/fibonacci-prime-degree-julia.md).
   - Touches: integration_test/flows/fibonacci_complex_journey_test.dart, test/playwright/web-image-creation-journey.spec.mjs, docs/engineering/test-plan.md
   - Scope: Run real catalog -> edit c/N/view -> save/reopen -> PNG journeys on named available Linux, browser and installed Android targets after implementation. Check actual accessible legend/default usefulness and decoded outputs; platform results remain separate. Needs target/access, not a new mathematical or product-design decision.
   - Acceptance: Each selected target records build/backend/device identity, actual journey result and same-state PNG readback with EN/ES/narrow/large-text/high-contrast coverage. GPU transparency and refused unsupported CPU transparency are truthful. Missing targets remain explicitly unavailable and cannot qualify the feature; offline implementation is not blocked by absent device access. No deployment, store upload or broader release inferred.
@@ -668,7 +668,7 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
   - Goal: BESICOVITCH-VIZ-001
   - Status: open
   - Section: Needs decision.
-  - Sources: [Research and shader feasibility](research/besicovitch-shader.md#shader-feasibility).
+  - Sources: [Research and shader feasibility](../../research/besicovitch-shader.md#shader-feasibility).
   - Touches: lib/core/models/perron_tree_model.dart, lib/core/modules/, shaders/ifs_and_geometric/perron_tree_gpu.frag, pubspec.yaml, test/models/perron_tree_model_test.dart, test/modules/perron_tree_test.dart, docs/engineering/test-plan.md
   - Scope: Proposed one finite geometric visualization: published translated-triangle construction, independent CPU geometry checks, three rotated equilateral fans, bounded fragment coverage and optional luminous styling. Initial proposed depth cap 5 shares 32 horizontal-offset floats and tests at most 96 triangles per pixel. These are design budgets, not measured performance. Reuse existing 2D camera and captured export state; no unrelated escape-time controls or new dependency/framework.
   - Acceptance: Validate the translation schedule, original unit-segment orientation intervals, complete unoriented direction coverage by three fans and valid finite area bounds without relying on pixel samples or unreviewed applet captions. Actual Flutter shader draw/decoded PNGs stay finite, show the derived model and separate geometric coverage from glow; record real backend/timings before claiming interactive performance. Label finite approximation/inspired variants honestly, distinguish needle direction sampling from continuous rotation, and preserve frozen-state export/static reduced-motion behavior.
@@ -839,7 +839,7 @@ Older 370-count planning rows are retired.
 
 ## Launch Visual Audit Handoff
 
-Canonical plan: [`docs/planning/visual-fidelity-audit-next.md`](docs/planning/visual-fidelity-audit-next.md). The thumbnail decision is resolved: 320×320 launch-set thumbnail media outputs, no static catalog thumbnail bundle; 256×256 staged smoke is allowed. High-resolution hero stills remain a separate configurable output.
+Canonical plan: [`docs/planning/visual-fidelity-audit-next.md`](visual-fidelity-audit-next.md). The thumbnail decision is resolved: 320×320 launch-set thumbnail media outputs, no static catalog thumbnail bundle; 256×256 staged smoke is allowed. High-resolution hero stills remain a separate configurable output.
 
 ### Now
 
@@ -853,7 +853,7 @@ None: the current Featured Launch Set Chromium smoke and 320×320 GPU capture ga
 
 ## Documentation scope questions
 
-Framework research (2026-10-17): [Kotlin Multiplatform versus Flutter assessment](research/kotlin-multiplatform-assessment.md). Recommendation: retain Flutter for the current Android/web/Linux product; direct Android integration and shared Kotlin logic are potential KMP advantages, but shader portability, saved-state compatibility and web qualification make a full rewrite unproven. Open decision: whether a measured framework limitation warrants a bounded comparison experiment. No migration, experiment, new dependencies, implementation or scheduling is authorized; preserve the existing task order and focus.
+Framework research (2026-10-17): [Kotlin Multiplatform versus Flutter assessment](../../research/kotlin-multiplatform-assessment.md). Recommendation: retain Flutter for the current Android/web/Linux product; direct Android integration and shared Kotlin logic are potential KMP advantages, but shader portability, saved-state compatibility and web qualification make a full rewrite unproven. Open decision: whether a measured framework limitation warrants a bounded comparison experiment. No migration, experiment, new dependencies, implementation or scheduling is authorized; preserve the existing task order and focus.
 
 ### Blocked / Needs decision
 
@@ -999,7 +999,7 @@ float smoothVal = float(it) - log2(log2(max(1e-12, finalMag2))) + 4.0;
 3. `shaders/legacy/escape_time/burning_ship.frag`
 4. Applicable files under `shaders/escape_time_family/`
 
-See [`docs/engineering/performance/SHADER_OPTIMIZATIONS.md`](docs/engineering/performance/SHADER_OPTIMIZATIONS.md) for current coverage limits and checks.
+See [`docs/engineering/performance/SHADER_OPTIMIZATIONS.md`](../engineering/performance/SHADER_OPTIMIZATIONS.md) for current coverage limits and checks.
 
 ### P1-4: Arbitrary Precision for Extreme Zoom (CPU)
 

@@ -451,7 +451,7 @@ All five live checklist outcomes remain **NOT_CHECKED** in this attempt. No Numb
 
 ## Academic evidence verification
 
-Planned, not executed: ACAD-01 adds offline schema/import/coverage checks; ACAD-02 produces actual ResearchForge metadata manifests and failure/screening queues; ACAD-03 requires real human approval before legal acquisition and accepted source-span/renderer review; ACAD-04 continues bounded all-identity assessment; ACAD-05 prevents unsupported/stale claim promotion at existing metadata/admission seams. Proposed task commands and dependencies are retained in the [Autowork task records](../../tasks/items/), [historical task archive](../../todo.archive.md) and [library README](../../research/academic/README.md).
+Planned, not executed: ACAD-01 adds offline schema/import/coverage checks; ACAD-02 produces actual ResearchForge metadata manifests and failure/screening queues; ACAD-03 requires real human approval before legal acquisition and accepted source-span/renderer review; ACAD-04 continues bounded all-identity assessment; ACAD-05 prevents unsupported/stale claim promotion at existing metadata/admission seams. Proposed task commands and dependencies are retained in the [Autowork task records](../../tasks/items/), [historical task archive](../../tasks/todo.archive.md) and [library README](../../research/academic/README.md).
 
 This planning pass inspected current sources and ran only the existing read-only strict catalog doctor: 1,619 rows, 0 errors, 0 warnings. Registry inspection found 376 implemented-flag rows with 6 nonempty reference fields; this is not a live app catalog count or academic verification score. Source provenance/rights, page/equation checks, effective Dart/GLSL/CPU relationships, numerical tests, native/browser/device rendering and release qualification remain separate.
 
@@ -1027,7 +1027,7 @@ Build the local smoke target with overlays enabled:
   PLAYWRIGHT_PORT="${PLAYWRIGHT_PORT:-$(timeout 5s python3 -c 'import socket; s=socket.socket(); s.bind(("127.0.0.1", 0)); print(s.getsockname()[1]); s.close()')}"
   UI_OVERLAY_CAPTURE_DIR="$TMPDIR/browser" PLAYWRIGHT_PORT="$PLAYWRIGHT_PORT" \
     timeout --kill-after=10s 900s npx --no-install playwright test \
-    --config=playwright.overlays.config.mjs --project=chromium --workers=1
+    --config=test/playwright/playwright.overlays.config.mjs --project=chromium --workers=1
 )
 ```
 
