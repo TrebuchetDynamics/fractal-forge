@@ -82,11 +82,40 @@ invalidates an awaited poll and closes its ticket without admitting another
 mutation. Replacement uses the existing service ticket as its replacement operand.
 There is no begin/advance/drain path in this backend. Ordinary batch/timeline APIs
 retain Rust's deferred-operation refusal for expensive wall inputs: use scheduled
-wall ingress instead. Scheduled wall randomization is still pending.
+wall ingress instead.
+
+With `number_wall` active and a committed frame, submit a caller-supplied signed
+seed through the same service:
+
+```dart
+final result = await adapter.schedule(
+  SessionWork.wall(SessionCommand.randomizeNumberWall(seed)),
+);
+```
+
+Dart forwards the seed unchanged to `StateCommand.randomizeNumberWall` and passes
+`maxTrialDivisions` from `SessionWork.wall` (default 10000). Rust owns seed
+handling and wall generation. To replace **active** work, schedule again; the
+adapter borrows the preceding ticket. Busy does not submit anything; a rejected
+replacement leaves the adapter's previous ticket available to poll.
+
+After reading a terminal result, call `adapter.cancelWork()` to release the ticket
+before scheduling another request. The executor removes completed entries, so
+trying to replace one returns `Stale ticket`. If completion races replacement,
+poll the retained ticket, release it and refresh before submitting new work.
 
 A Finished phase is not prime certification. Inspect `wallStatus` or
 `SessionWorkRead.verifiedPrime`; composite, invalid and unverified terminal results
 are not prime success. Failed/error ticket replies do not replace last-good state.
+After a verified result, inspect the detached `params`, `numberWallFrame` and
+`canUndoNumberWallRandomization` in `adapter.checkpoint!.data`. Only successful
+randomization installs a new undo. Use `await adapter.apply(SessionAction.undoWall())`
+to request restoration from the same Session.
+
+`cancelWork()` prevents late reads from publishing but cannot roll back a begin
+that already committed. Let the outstanding call settle, then require an accepted
+`await adapter.refresh()` before the next mutation, including undo. Otherwise the
+old revision can yield `StaleRevision`. There is no automatic retry.
 
 External diagnostic bypasses remain available: direct `StateSession.applyBatch`,
 `beginNumberWall`/`advanceNumberWall`/`cancelNumberWall`, their async variants,
@@ -117,6 +146,16 @@ or retain the original Session. No switch, restore or saved-format migration occ
 
 ## Verification and remaining proof
 
+The seeded command tests exercise the public adapter against a detached backend,
+not native transport. They check signed seeds, trial budget, exact ownership and
+revision, replacement, Busy and rejection, terminal status, detached data, undo,
+and late reads across cancellation and disposal. The Linux (#892) and designated
+Waydroid (#893) fixtures still need to prove generated command forwarding,
+service results and undo against actual native Session state on each target.
+Web builds check compilation only.
+
+### Original adapter evidence (before seeded work)
+
 This retry reuses the task-scoped adapter, backend and eight detached test cases
 from candidate `92493bdc8c38f589b027a66976b847db283dc0be`. Inspection found no
 required implementation change against baseline
@@ -143,7 +182,7 @@ Native forwarding assertions are unexecuted here. The root Web builds do not mak
 this unused adapter a production consumer. Full check: runner gate.
 
 The [remaining proof](RUST-PLAN-10.md#remaining-proof-and-continuation) stays intact:
-full module admission, scheduled wall randomization, lossless capture/external
+full module admission, native proof of scheduled wall randomization, lossless capture/external
 ticks, snapshot-only legacy rendering, production consumers, quiesced rollback,
 native fixture execution and platform/browser/hardware/performance qualification
 remain pending. Original replay, exact-value, last-good and default-off gates are
