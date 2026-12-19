@@ -12,6 +12,7 @@ analyzer:
     - opensource/repos/**
     - opensource/par-fractal/**
     - build/**
+    - release-artifacts/**
     - android/**
     - ios/**
     - web/**

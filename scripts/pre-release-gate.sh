@@ -196,7 +196,9 @@ package_is_present() {
 
 adb_gate() {
   local label="$1" status=0; shift
-  run_gate "$label" adb -s "$DEVICE" "$@" || status=$?
+  local -a bound=()
+  if [[ "$1" == install ]]; then bound=(timeout --verbose --kill-after=5s 180s); fi
+  run_gate "$label" "${bound[@]}" adb -s "$DEVICE" "$@" || status=$?
   [[ "$status" -ne 0 ]] || return 0
 
   check_adb_connection "$label"

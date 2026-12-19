@@ -9,6 +9,7 @@ fail() { printf 'Waydroid: %s\n' "$*" >&2; exit 1; }
 # Normal agent runs never prompt for a password or modify sudoers.
 case $#:${1-} in
   0:) ;;
+  1:--probe) ;; # Report an already connected session without starting services.
   1:--setup)
     # Run only this fixed installer with privilege, never the full script.
     sudo -- /bin/sh -eu <<'INSTALL_RULE'
@@ -36,30 +37,36 @@ fi
 visudo -c >/dev/null
 INSTALL_RULE
     ;;
-  *) fail 'usage: waydroid-ready.sh [--setup]' ;;
+  *) fail 'usage: waydroid-ready.sh [--setup|--probe]' ;;
 esac
-
-if ! systemctl is-active --quiet waydroid-container.service; then
-  sudo -n /usr/bin/systemctl start waydroid-container.service ||
-    fail 'container start failed; inspect systemctl status waydroid-container.service'
-fi
 
 # kit-waydroid.service is the only display/session owner (wayland-kit socket);
 # it starts Weston and the session. Never start waydroid-headless-* beside it.
-systemctl --user start kit-waydroid.service
+if [[ ${1-} != --probe ]]; then
+  if ! systemctl is-active --quiet waydroid-container.service; then
+    sudo -n /usr/bin/systemctl start waydroid-container.service ||
+      fail 'container start failed; inspect systemctl status waydroid-container.service'
+  fi
+  systemctl --user start kit-waydroid.service
+fi
 
 ip=
 for ((i=0; i<15; i++)); do
   status=$(timeout 3 waydroid status) || fail 'waydroid status failed'
   ip=$(awk '/^IP address:/ {print $3}' <<<"$status")
   [[ $ip =~ ^([0-9]{1,3}\.){3}[0-9]{1,3}$ ]] && break
+  [[ ${1-} != --probe ]] || fail 'no running session with an IPv4 address'
   ip=
   sleep 1
 done
 [[ -n $ip ]] || fail 'no IPv4 address reported by the designated session'
 
 serial="$ip:5555"
-timeout 10 waydroid adb connect
+if [[ ${1-} != --probe ]]; then
+  timeout 10 waydroid adb connect
+  # A fresh session can report a connection before ADB sees its transport.
+  timeout 15 adb -s "$serial" wait-for-device || true
+fi
 state=$(timeout 5 adb -s "$serial" get-state) ||
   fail "ADB get-state failed for $serial; do not reset or switch devices"
 [[ $state == device ]] || fail "ADB state for $serial: $state"
@@ -69,6 +76,11 @@ model=$(timeout 5 adb -s "$serial" shell getprop ro.product.model | tr -d '\r')
 for ((i=0; i<20; i++)); do
   boot=$(timeout 5 adb -s "$serial" shell getprop sys.boot_completed | tr -d '\r')
   if [[ $boot == 1 ]]; then
+    # dex2oat32 can hang during installation once Android PIDs exceed 65535.
+    pid=$(timeout 5 adb -s "$serial" shell cat /proc/sys/kernel/ns_last_pid | tr -d '\r')
+    if [[ $pid =~ ^[0-9]+$ ]] && (( pid > 65535 )); then
+      fail "Android PID $pid exceeds the 32-bit compiler limit. After checking for other users, run systemctl --user restart kit-waydroid.service and retry."
+    fi
     printf 'Ready: %s (%s), boot completed\n' "$serial" "$model"
     exit 0
   fi

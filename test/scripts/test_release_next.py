@@ -175,6 +175,134 @@ class ReleaseNextPlanTest(unittest.TestCase):
                 self.assertEqual(translated, (spanish / f"{path.stem[:-1]}.txt").read_text(), path.name)
 
 
+class UnattendedReleaseTest(unittest.TestCase):
+    def test_no_arguments_prepares_once_and_reports_pending_propagation(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (root / "fdroid").mkdir()
+        (root / release_next.MARKER).write_text(MARKER.format(n=128))
+        runner = FakeRunner(marker=128, tags=(128,))
+        phases = []
+
+        def commands(args, **kwargs):
+            if "scripts/release_platform_lanes.py" not in args:
+                return runner(args, **kwargs)
+            mode = args[3].split("=")[0][2:]
+            phases.append(mode)
+            self.assertEqual(args[3:5], [f"--{mode}=1.1.129", "--build-number=129"])
+            campaign = Path(args[-1].split("=", 1)[1])
+            campaign.write_text(json.dumps({
+                "mode": f"best-effort-{mode}", "status": "partial",
+                "shared_checks": SharedGateTest.PASSED,
+                "lanes": {"android_play": {"status": "verified", "publication":
+                          "published" if mode == "publish" else "not-attempted"}},
+            }))
+            return subprocess.CompletedProcess(args, 0)
+
+        def checks(args, **kwargs):
+            if args[0] == "scripts/ci/offline-gate.sh":
+                phases.append("offline")
+                for name in ("PLAY_SERVICE_ACCOUNT_JSON", "FLUTTER_BIN", "ANDROID_DEVICE", "ANDROID_DISPOSABLE_DEVICE"):
+                    self.assertNotIn(name, kwargs["env"])
+                return subprocess.CompletedProcess(args, 0)
+            self.assertEqual(args[0], "scripts/ci/play-live-check.sh")
+            phases.append("storefront")
+            Path(args[-1]).write_text(json.dumps(
+                {"checks": {"propagation": {"passed": False}}, "reasons": ["US pending"]}))
+            return subprocess.CompletedProcess(args, 1)
+
+        release = release_next.Release(run=commands, play_status=lambda: {"latestVersionCode": 128})
+        with (patch.multiple(release_next, ROOT=root, Release=lambda: release,
+                             local_defaults=lambda: [], lane_blockers=lambda: []),
+              patch.dict(release_next.os.environ, FLUTTER_BIN="/pinned/flutter",
+                         ANDROID_DEVICE="fixture", ANDROID_DISPOSABLE_DEVICE="fixture"),
+              patch.object(subprocess, "run", side_effect=checks),
+              patch.object(release_next, "distribute", return_value={"github": {"status": "published"}})):
+            self.assertEqual(release_next.main([]), 0)
+        self.assertEqual(phases, ["offline", "prepare", "publish", "storefront"])
+        summary = json.loads((root / "release-artifacts/release-1.1.129/summary.json").read_text())
+        self.assertEqual(summary["storefront"]["status"], "pending")
+        self.assertEqual(summary["commit"], "c" * 40)
+        self.assertEqual(summary["lanes"]["android_play"]["publication"], "published")
+
+    def test_pinned_environment_ignores_ambient_flutter_and_finds_web_tools(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            cache = root / "cache"
+            (root / "fdroid").mkdir()
+            (root / "fdroid/flutter.version").write_text("3.47.9\n")
+            (root / "rust").mkdir()
+            (root / "rust/rust-toolchain.toml").write_text('channel = "1.95.0"\n')
+            for name in ["flutter-3.47.9/bin/flutter", "pub-cache/marker", "playwright-browsers/marker",
+                         "release/cargo-1.95.0/registry/marker", "release/cargo-1.95.0/bin/wasm-bindgen",
+                         "release/rustup-1.95.0/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo"]:
+                path = cache / name
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.touch(mode=0o755)
+            env = {"AUTOWORK_CACHE": str(cache), "PATH": "/ambient"}
+            release_next.configure_toolchain(root, env)
+            self.assertEqual(env["FLUTTER_ROOT"], str(cache / "flutter-3.47.9"))
+            self.assertEqual(env["PUB_CACHE"], str(cache / "pub-cache"))
+            self.assertEqual(env["CARGO_HOME"], str(cache / "release/cargo-1.95.0"))
+            self.assertEqual(env["PLAYWRIGHT_BROWSERS_PATH"], str(cache / "playwright-browsers"))
+            self.assertEqual(env["PATH"].split(":")[0], str(cache / "flutter-3.47.9/bin"))
+            (cache / "flutter-3.47.9/bin/flutter").unlink()
+            with self.assertRaisesRegex(RuntimeError, "flutter-3.47.9"):
+                release_next.configure_toolchain(root, env)
+
+    def test_only_designated_waydroid_is_automatically_selected(self):
+        with patch.object(subprocess, "run") as run:
+            run.return_value = subprocess.CompletedProcess([], 0,
+                "Ready: 192.168.240.55:5555 (WayDroid x86_64 Device), boot completed\n", "")
+            env = {}
+            release_next.select_waydroid(env, dry_run=True)
+            self.assertEqual(env["ANDROID_DEVICE"], "192.168.240.55:5555")
+            self.assertEqual(env["ANDROID_DISPOSABLE_DEVICE"], env["ANDROID_DEVICE"])
+            self.assertIn("--probe", run.call_args.args[0])
+            run.reset_mock()
+            explicit = {"ANDROID_DEVICE": "other"}
+            release_next.select_waydroid(explicit, dry_run=False)
+            run.assert_not_called()
+            self.assertNotIn("ANDROID_DISPOSABLE_DEVICE", explicit)
+            run.return_value = subprocess.CompletedProcess([], 0, "Ready: phone (Pixel), boot completed", "")
+            env = {}
+            release_next.select_waydroid(env, dry_run=True)
+            self.assertFalse(env)
+
+    def test_interrupted_prepare_cannot_reuse_stale_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            first = release_next.attempt_directory(Path(tmp), "1.2.1")
+            (first / "campaign.json").write_text('{"status":"partial"}')
+            retry = release_next.attempt_directory(Path(tmp), "1.2.1")
+            self.assertNotEqual(first, retry)
+            self.assertFalse((retry / "campaign.json").exists())
+            self.assertTrue((first / "campaign.json").is_file())
+
+    def test_retry_uses_prepared_notes_in_both_languages(self):
+        release, runner = ReleaseNextPlanTest().release(play=127, marker=128)
+        def read(args, **kwargs):
+            if args[:2] == ["git", "show"] and "changelogs" in args[-1]:
+                text = "Zoom mejorado" if "es-ES" in args[-1] else "Better zoom"
+                return subprocess.CompletedProcess(args, 0, text + "\n", "")
+            return runner(args, **kwargs)
+        release.run = read
+        plan = release.plan()
+        self.assertEqual((plan.notes, plan.notes_es), ("Better zoom", "Zoom mejorado"))
+
+    def test_retry_rejects_a_tag_bound_to_different_source_before_publication(self):
+        release, runner = ReleaseNextPlanTest().release(marker=128, tags=(128,))
+
+        def read(args, **kwargs):
+            if args == ["git", "tag", "--list", "v1.1.128"]:
+                return subprocess.CompletedProcess(args, 0, "v1.1.128", "")
+            if args == ["git", "rev-parse", "refs/tags/v1.1.128^{commit}"]:
+                return subprocess.CompletedProcess(args, 0, "a" * 40, "")
+            return runner(args, **kwargs)
+
+        release.run = read
+        with self.assertRaisesRegex(RuntimeError, "different commit"):
+            release.plan("1.1.128")
+
+
 class DotenvTest(unittest.TestCase):
     def test_loads_keys_without_overriding_the_shell(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -387,6 +515,21 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
 
     def assert_restored(self):
         self.assertEqual(self.runner.calls[-2:], [self.detach, self.restore])
+
+    def test_no_publication_after_failed_preparation(self):
+        self.lanes.side_effect = None
+        self.lanes.return_value = {"status": "failed", "shared_checks": dict(SharedGateTest.PASSED)}
+        self.assertEqual(self.run_release(), 1)
+        self.lanes.assert_called_once()
+        self.distribute.assert_not_called()
+
+    def test_unknown_publication_is_visible_to_automation(self):
+        self.lanes.side_effect = None
+        self.lanes.return_value = {"status": "partial", "shared_checks": dict(SharedGateTest.PASSED),
+            "lanes": {"web": {"status": "verified", "publication": "publication-unknown"}}}
+        self.assertEqual(self.run_release(), 1)
+        self.distribute.assert_called_once()
+        self.assertTrue(any(release_next.ROOT.glob("release-artifacts/*/summary.json")))
 
     def test_restores_branch_after_release(self):
         self.assertEqual(self.run_release(), 0)

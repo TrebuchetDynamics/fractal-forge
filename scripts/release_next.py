@@ -8,13 +8,13 @@ failure:
             both remote tags and Play, or pick the next patch
 2. prep     open and merge a PR with the version marker and store changelogs
             (skipped when origin/main already carries the identity)
-3. prepare  ``release_platform_lanes.py --prepare``: build and verify each lane
+3. prepare  run locked host checks and build and verify each lane
 4. publish  ``release_platform_lanes.py --publish``: publish verified lanes once
             (Play, Cloudflare web, Linux to the GitHub release)
 5. fdroid    build and sign the F-Droid reference APKs at the recipe path
 6. github    tag and release with every artifact and the store notes
 7. mr        update the fdroiddata MR recipe and comment (never a new MR)
-8. report   print where everything went and why anything was skipped
+8. report   check storefront propagation, print results and save summary.json
 
 Preparation and publication stay two separately verified phases; this script
 only stops chaining them by hand. An ambiguous remote write is never retried.
@@ -28,6 +28,7 @@ import re
 import stat
 import subprocess
 import sys
+import tempfile
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Callable
@@ -47,7 +48,9 @@ Runner = Callable[..., subprocess.CompletedProcess]
 
 
 def _run(args: list[str], *, input: str | None = None, check: bool = True) -> subprocess.CompletedProcess:
-    return subprocess.run(args, cwd=ROOT, input=input, text=True, capture_output=True, check=check)
+    progress = args[:2] == [sys.executable, "scripts/release_platform_lanes.py"]
+    return subprocess.run(args, cwd=ROOT, input=input, text=True, stdout=subprocess.PIPE,
+                          stderr=None if progress else subprocess.PIPE, check=check)
 
 
 def spanish_summary(notes: str) -> str:
@@ -175,6 +178,14 @@ class Release:
             build = max(sources.values()) + 1
             version = version_name(marker_name.rsplit(".", 1)[0], build)
         needs_prep = marker_name != version
+        if not needs_prep:
+            tag = f"v{version}"
+            if self.git("tag", "--list", tag) and self.git("rev-parse", f"refs/tags/{tag}^{{commit}}") != base:
+                raise RuntimeError(f"{tag} points to a different commit than origin/main; refusing publication")
+            # A retry must keep the same store and GitHub copy.
+            notes = notes or self.git("show", f"{base}:{CHANGELOGS}/{build}.txt")
+            if notes_es is None:
+                notes_es = self.git("show", f"{base}:{SPANISH_CHANGELOGS}/{build}.txt")
         return Plan(version, build, base, needs_prep, notes or self.release_notes(), sources,
                     finishes_prepared=finishes_prepared, notes_es=notes_es)
 
@@ -243,13 +254,28 @@ class Release:
 
     def lanes(self, mode: str, plan: Plan, artifact_dir: Path) -> dict:
         campaign = artifact_dir / "campaign.json"
+        if mode == "prepare":
+            from release_platform_lanes import _lane_environment
+            # The campaign runs analyze and host tests itself with per-stage receipts.
+            print("Running locked dependency preparation, Cargo, Python and Bats checks", flush=True)
+            environment = _lane_environment("common")
+            # Offline tests supply their own flutter/adb doubles through PATH.
+            for key in ("ANDROID_DEVICE", "ANDROID_DISPOSABLE_DEVICE", "FLUTTER_BIN"):
+                environment.pop(key, None)
+            with (artifact_dir / "offline-gate.json").open("w") as summary:
+                subprocess.run(["scripts/ci/offline-gate.sh", "--python-bin", "/usr/bin/python3",
+                                "--skip-analyze", "--skip-tests", "--json"], cwd=ROOT, check=True,
+                               env=environment, stdout=summary)
+        print(f"Release {mode} · {plan.version} · {campaign}", flush=True)
         result = self.run([sys.executable, "scripts/release_platform_lanes.py", "--best-effort",
                            f"--{mode}={plan.version}", f"--build-number={plan.build}",
                            f"--artifact-dir={artifact_dir}", f"--campaign-file={campaign}"], check=False)
-        sys.stderr.write(result.stderr)
-        if result.returncode not in (0,) and not campaign.exists():
-            raise RuntimeError(f"lane {mode} failed before writing a campaign (exit {result.returncode})")
-        return json.loads(campaign.read_text())
+        if not campaign.exists():
+            raise RuntimeError(f"lane {mode} produced no campaign (exit {result.returncode})")
+        record = json.loads(campaign.read_text())
+        if record.get("mode") != f"best-effort-{mode}" or (result.returncode and record.get("status") != "failed"):
+            raise RuntimeError(f"lane {mode} did not finish (exit {result.returncode}); inspect {campaign}")
+        return record
 
 
 def load_dotenv(path: Path, environ: dict = os.environ) -> list[str]:
@@ -290,16 +316,69 @@ def _free_port_base() -> str | None:
     return None
 
 
+def configure_toolchain(root: Path, environ: dict) -> None:
+    """Bind the existing provisioned caches before probing tools or planning a release."""
+    if not environ.get("AUTOWORK_CACHE"):
+        git_dir = subprocess.check_output(["git", "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                                          cwd=root, text=True).strip()
+        environ["AUTOWORK_CACHE"] = str(Path(git_dir) / "autowork-execution/cache")
+    cache = Path(environ["AUTOWORK_CACHE"])
+    flutter = (root / "fdroid/flutter.version").read_text().strip()
+    pin = re.search(r'^channel\s*=\s*"([^"]+)"', (root / "rust/rust-toolchain.toml").read_text(), re.M)
+    if not pin:
+        raise RuntimeError("missing Rust release pin in rust/rust-toolchain.toml")
+    rust = pin[1]
+    # Release hosts can provision the extra WebAssembly target without changing the offline cache.
+    tools = cache / "release" if (cache / "release" / f"rustup-{rust}").is_dir() else cache
+    defaults = {"FLUTTER_ROOT": cache / f"flutter-{flutter}", "PUB_CACHE": cache / "pub-cache",
+                "CARGO_HOME": tools / f"cargo-{rust}", "RUSTUP_HOME": tools / f"rustup-{rust}",
+                "PLAYWRIGHT_BROWSERS_PATH": cache / "playwright-browsers",
+                "FDROID_BIN": cache / "release/fdroid"}
+    for key, path in defaults.items():
+        if key not in ("PLAYWRIGHT_BROWSERS_PATH", "FDROID_BIN") or path.exists():
+            environ.setdefault(key, str(path))
+    sdk = Path(environ["FLUTTER_ROOT"]) / "bin"
+    cargo = Path(environ["CARGO_HOME"])
+    rust_bin = Path(environ["RUSTUP_HOME"]) / f"toolchains/{rust}-x86_64-unknown-linux-gnu/bin"
+    for path in (sdk / "flutter", rust_bin / "cargo", cargo / "registry", Path(environ["PUB_CACHE"])):
+        if not os.access(path, os.X_OK):
+            raise RuntimeError(f"missing provisioned release prerequisite: {path}")
+    environ["PATH"] = os.pathsep.join([str(sdk), str(rust_bin), str(cargo / "bin"),
+                                       "/usr/bin", environ.get("PATH", "")])
+
+
+def select_waydroid(environ: dict, *, dry_run: bool) -> None:
+    """Only the designated session can supply both device identifiers automatically."""
+    if "ANDROID_DEVICE" in environ or "ANDROID_DISPOSABLE_DEVICE" in environ:
+        return
+    command = ["bash", "scripts/waydroid-ready.sh"]
+    if dry_run:
+        command.append("--probe")
+    try:
+        from release_platform_lanes import _lane_environment
+        result = subprocess.run(command, cwd=ROOT, capture_output=True, text=True, timeout=120,
+                                env=_lane_environment("common"))
+    except (OSError, subprocess.TimeoutExpired) as error:
+        print(f"Waydroid unavailable: {error}", file=sys.stderr)
+        return
+    ready = re.search(r"^Ready: ([0-9.]+:5555) \(WayDroid x86_64 Device\), boot completed$",
+                      result.stdout, re.M)
+    if result.returncode or not ready:
+        print(f"Waydroid unavailable: {result.stderr.strip() or 'readiness not confirmed'}", file=sys.stderr)
+        return
+    environ["ANDROID_DEVICE"] = environ["ANDROID_DISPOSABLE_DEVICE"] = ready[1]
+    print(f"Designated Waydroid test target: {ready[1]}", flush=True)
+
+
 def local_defaults(root: Path = ROOT, environ: dict = os.environ, which: Callable = None) -> list[str]:
     """Fill the lane variables that this checkout and machine already determine.
 
-    Only unset variables are filled, and only from a file or tool that exists.
-    The device is not derived: ANDROID_DEVICE and ANDROID_DISPOSABLE_DEVICE are
-    the owner's statement that a device may lose its data, so they come from
-    the shell or .env. Returns the keys set (never values).
+    Returns the keys set (never values). Device selection is separate.
     """
     import base64
     import shutil
+    if sys.platform == "linux" and (root / "fdroid/flutter.version").is_file():
+        configure_toolchain(root, environ)
     which = which or shutil.which
     found: dict[str, str] = {}
     node24 = None
@@ -325,9 +404,9 @@ def local_defaults(root: Path = ROOT, environ: dict = os.environ, which: Callabl
         if base:
             found["AUTOWORK_PORT_BASE"] = base
     # Playwright 1.59.1 hangs under Node 26 (the 1.1.132 browser journey ran into its
-    # 30-minute limit); Node 24 passes. Prefer an installed Node 24 when PATH has a newer one.
+    # 30-minute limit); prefer Node 24 over both newer and older system versions.
     major = _node_major(which("node"))
-    if major is not None and major > 24:
+    if major is not None and major != 24:
         nvm = Path(environ.get("NVM_DIR") or Path.home() / ".nvm") / "versions/node"
         candidates = sorted(nvm.glob("v24.*/bin/node"), key=lambda path: [int(n) for n in path.parts[-3][1:].split(".")])
         if candidates:
@@ -355,9 +434,7 @@ def _node_major(node: str | None) -> int | None:
     return int(match.group(1)) if match else None
 
 
-def lane_blockers(environ: dict = os.environ) -> list[str]:
-    """Why a lane that this machine can build would be skipped, before anything is written."""
-    # Check the shared scratch directory before host probes (adb can start a daemon).
+def scratch_error(environ: dict) -> str | None:
     tmpdir = environ.get("TMPDIR")
     try:
         mode = Path(tmpdir).stat().st_mode if tmpdir else 0
@@ -365,7 +442,14 @@ def lane_blockers(environ: dict = os.environ) -> list[str]:
         mode = 0
     if not stat.S_ISDIR(mode) or stat.S_IMODE(mode) != 0o700:
         path = "(unset)" if tmpdir is None else "(empty)" if not tmpdir else repr(tmpdir)
-        return [f"TMPDIR {path}: select an existing directory with mode 0700 (chmod 700)"]
+        return f"TMPDIR {path}: select an existing directory with mode 0700 (chmod 700)"
+    return None
+
+
+def lane_blockers(environ: dict = os.environ) -> list[str]:
+    """Check the shared scratch directory before host probes (adb can start a daemon)."""
+    if problem := scratch_error(environ):
+        return [problem]
 
     import release_platform_lanes as lanes
 
@@ -405,6 +489,36 @@ def report(campaign: dict) -> str:
     return "\n".join([*header, *rows])
 
 
+def attempt_directory(root: Path, version: str) -> Path:
+    path = root / "release-artifacts" / f"release-{version}"
+    try:
+        path.mkdir(mode=0o700, parents=True)
+        return path
+    except FileExistsError:
+        # Keep old paths valid for the provenance and readback records.
+        return Path(tempfile.mkdtemp(prefix=path.name + "-", dir=path.parent))
+
+
+def storefront_status(version: str, artifact_dir: Path) -> dict:
+    """Observe propagation independently of the confirmed Play upload."""
+    from release_platform_lanes import _lane_environment
+    path = artifact_dir / "play-live-check.json"
+    try:
+        result = subprocess.run(["scripts/ci/play-live-check.sh", "--expected-version", version,
+                                 "--output", str(path)], cwd=ROOT, env=_lane_environment("play"),
+                                capture_output=True, timeout=180)
+        if result.returncode in (0, 1) and path.is_file():
+            data = json.loads(path.read_text())
+            failed = {key for key, check in data["checks"].items() if not check["passed"]}
+            if result.returncode == 0 and not failed and data["checks"]["propagation"]["passed"]:
+                return {"status": "visible", "reason": "sampled storefronts match"}
+            status = "pending" if failed == {"propagation"} else "unknown"
+            return {"status": status, "reason": " ".join(data["reasons"])}
+    except (OSError, subprocess.TimeoutExpired, ValueError, KeyError, TypeError, AttributeError):
+        pass
+    return {"status": "unknown", "reason": f"run scripts/ci/play-live-check.sh --expected-version {version}"}
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
@@ -420,6 +534,12 @@ def main(argv: list[str] | None = None) -> int:
     filled = local_defaults()
     if filled:
         print(f"set from this checkout and machine: {', '.join(sorted(filled))}", flush=True)
+    release = Release()
+    if not scratch_error(os.environ):
+        if not args.dry_run and release.git("status", "--porcelain"):
+            raise RuntimeError("working tree is dirty; release from a clean checkout")
+        if (ROOT / "scripts/waydroid-ready.sh").is_file():
+            select_waydroid(os.environ, dry_run=args.dry_run)
     blockers = lane_blockers()
     for blocker in blockers:
         print(f"would be skipped: {blocker}", flush=True)
@@ -433,7 +553,6 @@ def main(argv: list[str] | None = None) -> int:
     if blockers and not args.dry_run and not args.allow_skipped_lanes:
         print("release: fix the lines above, or pass --allow-skipped-lanes; nothing was written", file=sys.stderr)
         return 1
-    release = Release()
     notes = args.notes_file.read_text().strip() if args.notes_file else None
     if notes and len(notes) > PLAY_NOTES_LIMIT:
         parser.error(f"notes are {len(notes)} characters; the store limit is {PLAY_NOTES_LIMIT}")
@@ -441,7 +560,7 @@ def main(argv: list[str] | None = None) -> int:
     plan = release.plan(args.version, notes, notes_es=notes_es)
     print(plan.describe(), flush=True)
     if args.dry_run:
-        print("dry run: nothing was written", flush=True)
+        print("dry run: no release PR, build or publication", flush=True)
         return 0
     try:
         start_branch = release.git("symbolic-ref", "--quiet", "HEAD").removeprefix("refs/heads/")
@@ -453,18 +572,34 @@ def main(argv: list[str] | None = None) -> int:
     try:
         commit = release.open_and_merge_prep(plan) if plan.needs_prep else plan.base_commit
         release.checkout_release_commit(commit)
-        artifact_dir = ROOT / "release-artifacts" / f"release-{plan.version}"
-        artifact_dir.mkdir(parents=True, exist_ok=True)
-        release.lanes("prepare", plan, artifact_dir)
+        artifact_dir = attempt_directory(ROOT, plan.version)
+        campaign = release.lanes("prepare", plan, artifact_dir)
+        blocker = shared_gate_blocker(campaign)
+        if blocker or campaign.get("status") not in ("complete", "partial"):
+            print(report(campaign), flush=True)
+            print(f"Publication stopped: {blocker or 'no qualified lanes'}", flush=True)
+            return 1
         campaign = release.lanes("publish", plan, artifact_dir)
         print(report(campaign), flush=True)
-        blocker = shared_gate_blocker(campaign)
-        if blocker:
-            print(f"release-wide steps not run: {blocker}; nothing release-wide was published", flush=True)
+        if shared_gate_blocker(campaign):
             return 1
+        print("Building signed F-Droid references and verifying GitHub downloads", flush=True)
         steps = distribute(plan, commit, campaign, artifact_dir)
         print(report_steps(steps), flush=True)
-        lanes_ok = campaign.get("status") in ("complete", "partial")
+        lanes = campaign.get("lanes", {})
+        summary = {"version": plan.version, "build": plan.build, "commit": commit,
+                   "campaign": "campaign.json", "status": campaign["status"], "steps": steps,
+                   "lanes": {name: {key: row.get(key) for key in ("status", "publication", "reason",
+                                                                  "publication_reason")}
+                             for name, row in lanes.items()}}
+        if lanes.get("android_play", {}).get("publication") == "published":
+            store = summary["storefront"] = storefront_status(plan.version, artifact_dir)
+            print(f"Play storefronts: {store['status']} · {store['reason']}", flush=True)
+        summary_path = artifact_dir / "summary.json"
+        summary_path.write_text(json.dumps(summary, indent=2) + "\n")
+        print(f"Release summary: {summary_path}", flush=True)
+        lanes_ok = campaign.get("status") in ("complete", "partial") and not any(
+            row.get("publication") == "publication-unknown" for row in lanes.values())
         return 0 if lanes_ok and all(s["status"] in ("published", "skipped") for s in steps.values()) else 1
     finally:
         if start_branch is not None:

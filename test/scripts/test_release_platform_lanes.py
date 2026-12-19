@@ -834,6 +834,40 @@ class ReleasePlatformLanesTest(unittest.TestCase):
         self.assertEqual(result["publication"], "published")
         self.assertEqual((len(writes), len(reads)), (1, 2))
 
+    def test_web_header_mismatches_survive_the_post_deploy_readback(self):
+        identity = {"version": "1.2.0", "build_number": "139", "commit": "a" * 40}
+        headers = b"/*\n  Cross-Origin-Opener-Policy: same-origin\n"
+        files = {"index.html": b"page", "image.png": b"image", "_headers": headers}
+        manifest = {**identity, "files": {k: hashlib.sha256(v).hexdigest() for k, v in files.items()}}
+        files["release-identity.json"] = json.dumps(manifest).encode()
+        deployment = {"Environment": "Production", "Branch": "main", "Source": "aaaaaaa",
+                      "Deployment": "https://fixture.pages.dev"}
+
+        def response(url, path, **kwargs):
+            body = files["index.html" if kwargs.get("document") else url.rsplit("/", 1)[-1]]
+            return body, {"cross-origin-opener-policy": "same-origin"} if "fixture.pages.dev" in url else {}
+
+        with tempfile.TemporaryDirectory() as tmp:
+            archive = Path(tmp) / "web.tar.gz"
+            with tarfile.open(archive, "w:gz") as bundle:
+                for name, body in files.items():
+                    member = tarfile.TarInfo(f"web/{name}")
+                    member.size = len(body)
+                    bundle.addfile(member, io.BytesIO(body))
+            lane = {"identity": identity, "status": "verified",
+                    "artifacts": [{"path": str(archive), "sha256": "f" * 64}]}
+            publisher = mock.Mock(return_value={"project": "fixture"})
+            with (mock.patch.object(LANES, "_web_response", side_effect=response),
+                  mock.patch.object(LANES.subprocess, "run", side_effect=[
+                      subprocess.CompletedProcess([], 0, "[]"),
+                      subprocess.CompletedProcess([], 0, json.dumps([deployment]))])):
+                result = LANES.publish_once(lane, publisher, LANES._web_readback)
+            publisher.assert_called_once()
+            self.assertEqual(result["publication"], "publication-unknown")
+            self.assertIn("image.png (cross-origin-opener-policy)", result["publication_reason"])
+            self.assertIn("index.html (cross-origin-opener-policy)", result["publication_reason"])
+            self.assertTrue(result["readback"]["conflict"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -9,10 +9,34 @@ because it describes the scripts as they exist.
 
 Owner update (2026-12-02): GitLab is no longer a release destination or a CI executor. `./release.sh` does not push the GitLab mirror and does not create a GitLab release; `.gitlab-ci.yml`, `scripts/gitlab_release.py` and the `--gitlab-ci` option are removed. The only GitLab contact that remains is F-Droid's own `fdroiddata` merge request (!46920), which F-Droid hosts on GitLab. This supersedes the GitLab part of the 2026-11-29 update.
 
-Owner update (2026-11-29): `./release.sh` with no arguments releases the next patch everywhere in one
-run (`scripts/release_next.py`): plan, prep PR, lanes prepare, lanes publish,
-F-Droid references, GitHub release, and the fdroiddata MR update. Preview with
-`./release.sh --dry-run`; finish a partial release with `--version X.Y.Z`.
+## Release from the provisioned Linux host
+
+Run **`./release.sh`** from a clean checkout to publish the next patch.
+Use `./release.sh --dry-run` to preview the identity, readiness and store
+notes without starting Waydroid or publishing. Planning fetches Git refs
+and checks live Play inventory. No version arithmetic or shell exports are
+needed on the configured host.
+
+The launcher selects the pinned tools, checks the designated Waydroid
+session, prepares the release PR and qualifies its merged commit. It runs
+locked dependency preparation, Cargo, Python and Bats through the offline
+gate. The campaign runs Flutter analysis and host tests once and records
+their separate results. Progress goes to the terminal as stages finish.
+Only verified lanes proceed to publication.
+
+The printed path under `release-artifacts/` identifies this attempt.
+`summary.json` records publication outcomes and storefront visibility,
+`campaign.json` contains the platform evidence, and `offline-gate.json`
+links to the host logs. Earlier attempts retain their original paths.
+Windows and Apple targets still require native hosts.
+
+For a known partial release use `./release.sh --version X.Y.Z` after
+checking the receipts. This keeps the committed English and Spanish notes.
+An unknown publication exits nonzero. Reconcile the remote result before
+retrying. Web response mismatches include the affected URLs and headers.
+When Play has confirmed the upload but storefront visibility is pending,
+check again with `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
+Pending propagation never triggers another upload.
 
 ## Entry points
 
@@ -96,6 +120,22 @@ mutation/crash-window tests before a claim of safe automatic retry.
 ## Prerequisites
 
 Locations only; never commit or echo secret contents.
+
+The launcher defaults to `autowork-execution/cache` under the Git common
+directory. Set `AUTOWORK_CACHE` to override it. A host with a separate
+WebAssembly toolchain can provide `release/rustup-1.95.0` and
+`release/cargo-1.95.0` under that cache, plus the Rust-capable F-Droid
+adapter at `release/fdroid`. Existing environment settings take precedence.
+The launcher installs nothing. The manual setup below is for individual
+phase commands and troubleshooting.
+
+If neither device variable is set, the launcher uses
+[`scripts/waydroid-ready.sh`](../../../scripts/waydroid-ready.sh) to verify
+the designated serial, model and boot state before setting both variables.
+The gate can reinstall the app and erase its test data. A partial explicit
+device selection is never completed automatically. If the Android process
+ID exceeds 65535, coordinate with other device users before restarting
+the existing session with `systemctl --user restart kit-waydroid.service`.
 
 | Variable / tool | Value or location | Needed by |
 | --- | --- | --- |
@@ -233,7 +273,8 @@ consumed-code check.
 
 ## Release ritual
 
-1. Decide the version code from `scripts/ci/play-status.sh`, not from memory.
+1. The root launcher selects the next build from the marker, remote tags and
+   `scripts/ci/play-status.sh`.
 2. The prep PR from `./release.sh` updates `fdroid/version.properties` and writes
    `fastlane/metadata/android/<locale>/changelogs/<build>.txt` for `en-US` and `es-ES`.
    Each locale gets identical copies for F-Droid codes `<build>1`, `<build>2` and `<build>3`.
@@ -242,13 +283,16 @@ consumed-code check.
    Use `--notes-file-es PATH` for a full Spanish translation (up to 498 characters
    plus a newline). The English override remains `--notes-file PATH`.
    Finishing an already prepared version keeps its committed changelogs.
-3. `scripts/release-play.sh --dry-run --play-status-json <status.json>` to see the
+For a separate Play-only release and a manually maintained historical record
+use the following steps.
+
+1. Run `scripts/release-play.sh --dry-run --play-status-json <status.json>` to see the
    plan and the version-code verdict without touching anything.
-4. Run the real pipeline; keep the artifact directory.
-5. Copy `PLAY_RECORD_STUB.md` into a `PLAY_<version>.md` record, fill in the
+2. Run the Play-only pipeline and keep the artifact directory.
+3. Copy `PLAY_RECORD_STUB.md` into a `PLAY_<version>.md` record, fill in the
    prose, and commit it together with any release-identity change.
-6. Update the "Current release status" pointer in [MULTIPLATFORM.md](MULTIPLATFORM.md).
-7. Push. Then run `scripts/ci/play-observe.sh` and `scripts/ci/play-live-check.sh`,
+4. Update the "Current release status" pointer in [MULTIPLATFORM.md](MULTIPLATFORM.md).
+5. Push. Then run `scripts/ci/play-observe.sh` and `scripts/ci/play-live-check.sh`,
    and attach both JSON files to the record. See [OBSERVABILITY.md](OBSERVABILITY.md);
    review and per-device availability stay separate observations.
 

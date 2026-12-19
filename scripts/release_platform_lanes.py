@@ -50,6 +50,7 @@ def _write_stage_log(log_dir: Path | None, name: str, command: list[str] | str |
                      elapsed_seconds: float | None = None) -> Path | None:
     if log_dir is None:
         return None
+    print(f"[release] {name}: {status}", file=sys.stderr, flush=True)
     log_dir.mkdir(parents=True, exist_ok=True)
     path = log_dir / f"{name}.json"
     path.write_text(json.dumps({
@@ -1070,6 +1071,7 @@ def _web_readback(lane: dict[str, Any], publication: Any) -> dict[str, Any] | No
     if not isinstance(url, str) or not url.startswith("https://") or any(char.isspace() for char in url):
         return _web_unknown(f"matching deployment has no usable URL: {url!r}")
     origins = list(dict.fromkeys((url.rstrip("/"), "https://fractal.trebuchetdynamics.com")))
+    header_errors = []
     with tempfile.TemporaryDirectory(prefix="release-web-readback-") as directory:
         header_path = Path(directory) / "response.headers"
         for origin in origins:
@@ -1107,8 +1109,12 @@ def _web_readback(lane: dict[str, Any], publication: Any) -> dict[str, Any] | No
                     else:
                         matches = actual.strip().lower() == expected_value.strip().lower()
                     if not matches:
-                        return {"found": False, "conflict": True,
-                                "publication_reason": f"deployed header differs from qualified configuration at {origin}: {relative} ({name})"}
+                        header_errors.append(f"{origin}{route} ({name})")
+    if header_errors:
+        return {"found": False, "conflict": True,
+                "publication_reason": "deployed header differs from qualified configuration: "
+                                      + ", ".join(header_errors[:10]),
+                "header_errors": header_errors}
     return {"found": True, "deployment_id": matching[0].get("id", matching[0].get("Id")), "url": url,
             "identity_sha256": hashlib.sha256(json.dumps(expected, sort_keys=True, separators=(",", ":")).encode()).hexdigest(),
             "verified_file_count": len(files) - len(controls), "verified_control_files": controls,
@@ -1185,8 +1191,9 @@ def publish_once(record: dict[str, Any], publisher: Callable[..., Any], readback
         error = error or caught
     if isinstance(observed, dict) and observed.get("found") is True:
         return {"publication": "published", "publication_id": result, "readback": observed}
-    return {"publication": "publication-unknown", "publication_id": result,
-            "publication_reason": str(error or "remote readback did not confirm exact publication")}
+    reason = observed.get("publication_reason") if isinstance(observed, dict) else None
+    return {"publication": "publication-unknown", "publication_id": result, "readback": observed,
+            "publication_reason": str(reason or error or "remote readback did not confirm exact publication")}
 
 
 def run_campaign(identity: dict[str, str], builders: dict[str, Any], publishers: dict[str, tuple[Any, Any]],
@@ -1330,6 +1337,7 @@ def prepare(version: str, build_number: str, artifact_dir: Path, campaign_path: 
                        stage_logs=[str(log_path)] if log_path else [])
             continue
         try:
+            print(f"[release] preparing {lane}", file=sys.stderr, flush=True)
             candidate = _produce_lane(lane, identity, artifact_dir, stage_log_dir)
             row.update(candidate)
             row["candidate_verdict"] = "passed"
@@ -1464,6 +1472,7 @@ def publish(version: str, build_number: str, artifact_dir: Path, campaign_path: 
         if unavailable or adapter is None:
             row.update(publication="skipped-unavailable", publication_reason=unavailable or "no supported publisher for this lane")
             continue
+        print(f"[release] publishing and verifying {lane}", file=sys.stderr, flush=True)
         row.update(publish_once(envelope, adapter[0], adapter[1]))
         writes += 1
     campaign["mode"] = "best-effort-publish"
