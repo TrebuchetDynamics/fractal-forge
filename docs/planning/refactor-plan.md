@@ -494,8 +494,8 @@ catalog semantics, parameter validation, mathematical state/camera, presets,
 precision/capabilities, CPU/deep zoom/perturbation, GPU rendering, scheduling,
 cancellation, export pixels/PNG and renderer diagnostics. Flutter retains widgets,
 navigation, l10n/accessibility, physical input capture, storage transport, file
-selection, MediaStore, share and wallpaper APIs. GPUI/CLI reuse is an architectural
-benefit, not a second app or repository in this project.
+selection, MediaStore, share and wallpaper APIs. The original brief treated GPUI/CLI
+reuse as an architectural benefit, not a second app or repository.
 
 Invariant for every task: preserve IDs, saved data, mathematical claims, observable
 controls, renderer honesty and the existing working Flutter path. No silent fallback
@@ -505,6 +505,74 @@ publication, host changes or GPUI implementation. Anti-goals: copied frames thro
 Dart on the interactive GPU path, renaming IDs, precision loss and regressions hidden
 by weaker tests. The supplied 60/120 Hz outcome is a qualification target, not a
 measurement made in this planning session.
+
+### Owner amendment: Rust UI goal and replacement criteria
+
+**2026-12-17 (Monterrey) · [Parent #887](https://github.com/TrebuchetDynamics/fractal-forge/issues/887).**
+Aim for GPUI on Linux, Windows, macOS, Web, Android and iOS in this repository.
+This expands [#386](https://github.com/TrebuchetDynamics/fractal-forge/issues/386)
+to allow planning a measured UI comparison. It does not authorize a rewrite,
+guarantee a port or change the current product. Closing #386 did not complete
+`RUST-ENGINE-001`.
+
+**Today, Flutter owns the working shell, production sessions and rendering.**
+The `RUST_CORE` probe now defaults on (`RUST_CORE=false` opts out, #572–576).
+This supersedes the earlier default-off instructions for the probe alone.
+Rust sessions are diagnostic only. Production session, CPU, GPU and export
+switches stay off until each route qualifies.
+
+1. **Move domain logic first.** Move sessions, state, camera transforms and all
+   domain mathematics into portable Rust under [ADR 0005](../adr/0005-rust-owns-all-mathematical-domain-logic.md).
+   Keep one state owner per session. Keep `fractal-core` free of unsafe code,
+   FFI, platform APIs, UI and GPU dependencies.
+2. **Separate rendering.** Put Rust/wgpu behind the engine boundary. Present
+   interactive GPU frames on native surfaces without passing pixels through Dart.
+3. **Isolate the experiments.** Only after the shared renderer and native surfaces
+   work, plan GPUI, Makepad and Slint prototypes with separate toolchains and the
+   same engine revision. Recheck upstream Android support and maintenance first.
+   For each target that cannot build, record the exact blocker and remaining port work.
+4. **Compare with Flutter on Linux and Android.** Use identical Mandelbrot and
+   Mandelbulb views, quality, viewport, pinch/pan trace and PNG export. Report
+   frame intervals, stalls, input-to-present latency, peak memory, correctness,
+   recovery after backgrounding and surface loss, accessibility, localization and
+   F-Droid reproducibility. Mark missing measurements **unmeasured** per target.
+   Use the designated Waydroid instance for function and lifecycle only, never
+   for hardware timing.
+5. **Choose per platform.** Prefer GPUI where it qualifies. Evaluate Makepad
+   first as an alternative, then Slint. Keep Flutter where a candidate fails or
+   lacks proof. The owner can use the results to decide later whether to
+   maintain an Android port. There is no commitment to do so.
+6. **Switch incrementally.** On each platform, first verify runtime behavior,
+   input, accessibility, all supported languages, saved data, deep links, export,
+   platform integrations, packaging and rollback without state loss. Qualify
+   browser/WebAssembly behavior separately from native builds.
+7. **Audit before retirement.** The engine audit below leaves the Flutter shell
+   in place. Retire Flutter and Dart only when a final audit verifies full
+   feature parity and recovery on every supported target.
+
+**Interactive performance gates, not results.** Apply [ADR 0006](../adr/0006-native-demonstration-performance-is-target-specific.md)
+and the [RUST-PLAN-02 protocol](../tasks/RUST-PLAN-02.md#predeclared-native-measurement-protocol)
+from #386. Before each run declare hardware, GPU, refresh rate, OS/driver,
+source revision, build flags, backend, view parameters, viewport/DPR and input
+trace. After 5 s warmup, observe compositor presentations for 30 s. Match input,
+render and present timestamps by revision, not Flutter animation FPS. At 60 Hz
+require p95 frame interval ≤ 1000/60 ms, maximum stall ≤ 100 ms and p95
+input-to-present latency ≤ 50 ms. An optional, separate 120 Hz run on compatible
+hardware requires p95 frame interval ≤ 1000/120 ms. These limits exclude CPU
+precision refinement and export.
+
+**Safeguards from #386 still apply.** Preserve module IDs, exact values, legacy
+saved formats, controls, localized semantic labels and roles, announcements and
+text status for busy, cancelled, fallback, precision and error states. Use typed
+engine errors, never panics or unchecked indexing. Review licenses and record
+new dependencies in `THIRD_PARTY_NOTICES.md`. Keep `migration/baseline` and
+`migration/oracles` immutable.
+
+Stop and ask the owner if evidence conflicts, a fixture looks wrong,
+a gate fails twice for non-flaky reasons, or scope, permissions, licenses,
+compatibility or mathematical claims would change. Escalate hardware needs and
+waivers too. Use only GitHub Issues and Orbi for later batches. Stop for owner
+review after RUST-PLAN-21.
 
 ### Visual-richness presentation tranche
 
@@ -676,7 +744,7 @@ card expands them from implementation evidence; it may not drop or weaken them.
 | Phase 12, export/PNG | M12: same engine and pinned snapshot for viewport and 4K/8K export; bounded memory/tiles/cancel, exact dimensions/crop/color/alpha/error semantics and PNG readback; Flutter saves/shares/platform actions only. |
 | Phase 13, presets/persistence | M13: legacy fixtures → versioned Rust semantics → unchanged Flutter storage transport; saved/history/import/deep-link round trips, exact primes and rejection behavior remain compatible. |
 | Phase 14, Web | M14A: Rust WASM core with legacy renderer; M14B: Rust WebGPU renderer and export/download; separate browser capabilities and loss/fallback checks. Native migration does not wait for Web, but final retirement cannot strand Web. |
-| Flags, module routing, performance rules and final CI | Cross-cutting all gates: RUST_CORE/CPU/GPU/EXPORT default off until qualified, module/backend routing with compatible flag combinations, safe rollback without state loss. Coarse FFI, revision/session checks, latest-state scheduling, bounded threads and long-lived GPU resources. Preserve common offline checks; add Rust/analytic/shader/differential lanes and separately qualified Linux/Android/Web journeys. |
+| Flags, module routing, performance rules and final CI | Cross-cutting all gates: only the RUST_CORE probe defaults on (see [owner amendment](#owner-amendment-rust-ui-goal-and-replacement-criteria)); production session/CPU/GPU/export default off until qualified, module/backend routing with compatible flag combinations, safe rollback without state loss. Coarse FFI, revision/session checks, latest-state scheduling, bounded threads and long-lived GPU resources. Preserve common offline checks; add Rust/analytic/shader/differential lanes and separately qualified Linux/Android/Web journeys. |
 | Final 100% Rust DoD | All gates plus full catalog Rust-owned, PNG/diagnostics included, no Dart fractal formulas, backend decisions, uniform math or fractal rendering. Flutter UI/platform/accessibility remain. Audit dependencies/imports and actual runtime routing, not file extensions alone. |
 
 ### First executable frontier and checks
@@ -1316,8 +1384,20 @@ are proposed/unrun in this planning pass.
 
 Execution evidence: the [RUST-CORE-01 aggregate inspection](../qa/rust-core-01/README.md)
 binds the passing Linux and Waydroid smokes, retained M0 comparisons and offline
-checks to the same tested source. The [owner review hold](../../BLOCKERS.md#rust-core-01-closed--owner-review-required)
-remains active.
+checks to the same tested source.
+
+**Owner review resolved, 2026-12-10.** After reviewing those receipts, the owner
+[answered the hold](../../BLOCKERS.md#rust-core-01-closed--owner-review-required)
+in [#391](https://github.com/TrebuchetDynamics/fractal-forge/issues/391): continue
+with Stage C module semantics planning (RUST-PLAN-12), subject to separate batch
+approval. No gate was waived. The subsequent [Linux](../qa/rust-m2-session-stage-c/linux/README.md)
+and [Waydroid](../qa/rust-m2-session-stage-c/waydroid/README.md) fixtures each
+recorded 23 accepted Stage C steps with `rendering=false`. These diagnostics do
+not prove production routing or rendering. See the [remaining proof map](../tasks/RUST-PLAN-11.md#remaining-proof-and-continuation)
+and [owner amendment](#owner-amendment-rust-ui-goal-and-replacement-criteria) for
+the outstanding gates.
+
+**Original delivery expectations (historical):**
 
 Expected delivery remains two implementation changes and one aggregate evidence
 closeout, with independent review and required merged/full gates, separate from

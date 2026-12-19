@@ -222,6 +222,9 @@ The repository's privacy policy states that fractal processing is local. Do not 
 
 ## Planned Rust engine boundary
 
+<!-- Third-party: par-fractal-bindings, see THIRD_PARTY_NOTICES.md -->
+<!-- Third-party: webgpu-fractal-resize, see THIRD_PARTY_NOTICES.md -->
+
 The owner requested a staged Flutter-shell/Rust-engine migration. Its accepted
 planning scope, engineering decisions, complete milestone map and first task batch
 are in [the migration plan](../planning/refactor-plan.md#flutter-shell-and-rust-engine-migration).
@@ -250,6 +253,181 @@ Flutter/Dart, Android, GPUI, bridge or wgpu dependency. The retained three-crate
 foundation remains in Git history. Existing StateSession/camera transport is
 preserved, but this bootstrap adds no camera commands or viewer state ownership.
 Registry migration and GPU work remain outside this task.
+
+### Choosing a rendering family for each ID
+
+[RUST-PLAN-14 in #887](https://github.com/TrebuchetDynamics/fractal-forge/issues/887)
+applies to **every registered identity**, not just Explore cards. This is offline
+M0 comparison work alongside Stage D. Keep the `RUST_CORE` probe defaults below;
+production Rust Session, CPU, GPU and export routes stay disabled until qualified.
+New domain algorithms start in portable Rust; existing Dart and shader paths
+can receive fixes in place.
+
+**Today**, derive the inventory from the live [module registry](../../lib/core/modules/module_registry.dart)
+after builder merges and duplicate resolution, then join the [catalog](../../lib/features/catalog/data/catalog_repository.dart)
+including its performance overrides and hidden entries. A module ID identifies a
+runtime definition; a namespaced catalog ID identifies a card even when hidden.
+An alias resolves old input; a preset supplies values and a view. None of these
+is a kernel selector. `FractalController` owns the viewer. The diagnostic Rust
+[Session](../../rust/crates/fractal-core/src/session.rs) admits only explicit cases.
+Lookup does not imply admission; accepting a command does not render it; selecting
+a backend or even producing pixels does not verify the output.
+
+**Target ownership** (one authority at each handover):
+
+| Contract | Owner and invariant |
+| --- | --- |
+| Descriptors and registry order | At M3 the validated `fractal-core` catalog replaces Dart authoring after read-only parity. Preserve both ID namespaces, aliases, precedence, order, visibility by build, capabilities, provenance and presentation keys. |
+| Values and presets | Core validates typed defaults, edits and versioned replay, preserving exact integers, decimal strings and invalid-input behavior. Never round a prime through a float. |
+| Input and snapshot | Core applies ordered inputs and camera transforms before coalescing renders. Commit one immutable snapshot keyed by engine, session and monotonic `u64` revision; reject stale work and retain the last good state. |
+| Formula and variant | Core defines the family's computation. A variant supplies exact constants, initial conditions and explicit overrides, not a second copy of the algorithm. |
+| Bindings | Core derives a versioned layout per family: ordered float slots, conversions and transparency, plus a **separate** sampler map. The renderer implements it in shader code outside core. |
+| CPU and GPU eligibility | Core precision policy checks the actual formula, power, depth, history and target capabilities. The renderer selects only supported implementations; GPU support implies neither a CPU formula nor extra precision. |
+| Execution | `fractal-render` (M6) shares off-UI jobs, bounded tiles and buffers, cancellation and diagnostics. From M8 share long-lived wgpu device, queue, pipelines and caches, not a service per ID. |
+| Viewport and export | Preview, interaction and PNG use the same snapshot and precision decision for a revision. Document quality, resolution and crop differences. Pin export through readback even as the viewport advances. |
+| Flutter or qualified GPUI shell | Capture input, host surfaces, present frames, format and localize values, expose accessible controls, announcements and text status, and handle platform I/O. Keep widgets in the shell and [controls declarative](../adr/0004-control-surfaces-get-controls-from-declarations.md). Reuse `fractal-bridge` for coarse transport, never interactive GPU pixels through Dart. |
+
+Share a kernel only if the computation (including seed, update order, stopping
+rule and classification) is equivalent under the variant inputs **and** the
+binding contract matches. A common asset can branch on a mode or receive different
+values from different setters. A matching name, category or path proves neither
+condition. Reuse the math but version a distinct layout when packing differs:
+each layout costs a separate mapping, pipeline compatibility check and setter/image
+tests. Start a new family for a different algorithm; use a specialized adapter
+for stateful history, exact computation or a dedicated view that cannot be
+expressed as that kernel's inputs. Share scheduling, not an unrelated formula.
+
+#### Four decisions from the current paths
+
+- **Saved Burning Ship degree.** For `/view?t=burning_ship_power4&y=-0.8`,
+  [Home](../../lib/features/home/home_screen.dart) resolves the hidden module;
+  `core.burning_ship_power4` still resolves independently of Explore.
+  [Controller loadState](../../lib/core/controllers/fractal_controller.dart) applies
+  the [degree mapping](../../lib/core/modules/burning_ship_degrees.dart): with no
+  overrides, use `burning_ship`, power 4, scheme 0 and pan Y `+0.8` so the
+  mathematical center stays at Y `-0.8`. Only legacy fixed powers 4–7 flip Y.
+  Rust Session already handles this alias; Flutter still renders the unified
+  module. Preserve the old lookup, override precedence and degree preset when
+  porting the [power kernel](../../shaders/escape_time_family/families/burning_ship/parameter_plane/burning_ship_gpu.frag); prove the
+  center and rendered replay, not just the normalized ID.
+- **Chebyshev Julia** (`f0166_chebyshev_julia`). The [Julia setter](../../lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart)
+  sends editable `c = (−2, 0)` by default to [quadratic Julia](../../shaders/escape_time_family/core/julia_gpu.frag).
+  Keep that family, but preserve zoom 0.22 and translate stored scheme 1 to
+  private slot-8 value 65 only for this variant. Classic uses zoom 1.25 and
+  scheme 0. Never save 65. Direct Session load returns `SessionError::UnsupportedModule`;
+  keep the Flutter route until this ID qualifies, not a substitution of `julia`.
+- **Life-like** `life_like_b008_s000` means B3/S. The [rule setter](../../lib/core/modules/builders/shared_catalogs/shared_life_like_catalog.dart)
+  passes masks 8 and 0 to [Maze](../../shaders/cellular_and_stochastic/maze_ca_gpu.frag).
+  Preserve editable nine-bit masks and the procedural neighborhood test, not a
+  claim of successive simulated generations. **Reject Julia's layout** even
+  though both have twelve floats: slots 9–11 are transparency, birth, survival
+  here but real `c`, imaginary `c`, transparency there. Keep the Flutter setter
+  until the separate Rust B/S family proves mask decisions and alpha for this ID.
+- **Dedicated view.** `coupled_logistic_map_lattice` has no shader. The
+  [Canvas view](../../lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart)
+  and frozen PNG use the [lattice history](#coupled-logistic-lattice). Port the
+  seeded 256-site synchronous rows to core and sample them through a dedicated
+  raster adapter. Verify row values and export mapping; camera and palette edits
+  must not advance the simulation. Retain Canvas rather than a pointwise fallback.
+
+#### Evidence before switching or retiring a route
+
+Follow the [remaining proof map](../tasks/RUST-PLAN-02.md#remaining-proof-map)
+and [Session gates](../tasks/RUST-PLAN-11.md#remaining-proof-and-continuation)
+in order. At M0 use one offline Rust comparison program to check derived inputs
+against actual Flutter setters on the same shader (52 Julia and 57 cellular
+examples); keep unresolved setters unverified.
+Preserve original baselines, oracles, replays, captures and installed M1 evidence.
+
+1. **M2:** After whole-session fixtures, owner review and Stage C module semantics,
+   require Stage D scheduled wall randomization, cancellation, successful-only undo,
+   non-skipped morph differential and matching Linux and Waydroid receipts. Record
+   clock, presentation and haptic gaps. E proves real input and app consumers,
+   including busy/error recovery; F lets the legacy renderer read only accepted
+   snapshots; G proves lossless whole-session switch and rollback including pending
+   work. No mirrored controller. Unmigrated sessions stay Dart-owned.
+2. **M3–M7:** Qualify the live registry, actual bindings, precision boundaries and
+   hysteresis, supported CPU tiles, then deep coordinates, reference orbits,
+   double-float and perturbation. Reuse comparison code only where proved.
+3. **M8–M9:** Prove pinch → Rust camera → wgpu/Vulkan → compositor on Linux external
+   texture and Android surface, first Mandelbrot then edited Mandelbulb with depth.
+   Exercise latest-frame delivery, fences, resize, orientation, loss, resume and
+   cleanup. Use the [predeclared hardware protocol](../tasks/RUST-PLAN-02.md#predeclared-native-measurement-protocol):
+   after 5 s warmup, measure 30 s of compositor presents. At 60 Hz require p95
+   interval ≤ 1000/60 ms, maximum stall ≤ 100 ms and p95 input-to-present ≤ 50 ms.
+   Test optional 120 Hz separately (p95 ≤ 1000/120 ms). Waydroid proves function
+   only. Report missing timing as unmeasured.
+4. **M10:** Reconcile public groups (the #887 snapshot: complex dynamics 466,
+   maps/flows/attractors 257, IFS/geometry 99, cellular/growth 101,
+   3D/hypercomplex 76, roots 48, other 51). These are not implementation families.
+   Start with eligible Julia and B/S variants, then other shared kernels, then
+   outliers. Include escape-time and perturbation, root methods, discrete and
+   integrated trajectories, flames, stochastic and number systems, fields,
+   volumes, singleton paths and custom views. WGSL becomes canonical only for a
+   qualified family.
+5. **M11–M14:** Retire legacy rendering only with Rust backend and viewport
+   ownership and a qualified replacement for every required ID on that target.
+   Prove bounded, cancellable 4K/8K PNG dimensions, crop, color, alpha, error and
+   readback (M12); round-trip saved data, history, imports and deep links including
+   exact primes and invalid input (M13). Qualify Web separately in real browsers:
+   WASM core with legacy rendering (M14A), then WebGPU, loss, fallback, export and
+   download (M14B). A JS build is not execution. From cold cache, block engine
+   resources and verify the HTML landing page and links work without requesting
+   the runtime. Separately enter the explorer from that page and a saved link;
+   check the restored view, editing, accessible navigation and PNG download.
+   Record browser, build, capabilities and fallback. Keep the Flutter explorer
+   available through qualification and rollback testing.
+
+**For each ID and target**, record the source revision, descriptor, variant,
+layout version, route and evidence or explicit unsupported/unverified gap. Test
+defaults, presets, edits, legacy links, precision neighbors, cancellation and
+recovery. Compare actual slots and samplers, exact classifications where defined,
+and real source-bound frames including alpha against tolerances declared per
+family before testing. No compile, diagnostic trace or representative pass
+qualifies another ID. On a gap disclose the limitation and keep the last qualified
+route. Recompute against the live catalog after every wave, including arrivals,
+aliases and hidden IDs. Audit the additional visualizations/effects (11 in #887)
+and separate diagnostics (7). Do not count research-only or withheld Legalize/FOTD
+entries, upstream projects or unused B/S combinations. No historical total or
+file count closes the audit.
+
+**Final audit:** Require all gates, no missing IDs or unexplained changes, working
+rollback and independent [auxiliary proofs](../tasks/RUST-PLAN-02.md#auxiliary-mathematical-domains-retained)
+for Fourier/image analysis, Cantor masks and norms, RK4, exact Number Walls,
+Gaussian walks, quaternion prime norms and every other mathematical owner. Check
+imports, dependencies and real routes for remaining Dart math, binding calculations,
+backend decisions, rendering or PNG encoding. Engine parity alone does not retire
+Flutter. After native surfaces work, compare isolated GPUI, Makepad and Slint
+against Flutter on Linux and Android with identical engine revision, Mandelbrot
+and Mandelbulb views, quality, viewport, pinch/pan trace and PNG export. Record
+frame intervals, input-to-present latency, stalls, peak memory, correctness,
+lifecycle, accessibility, languages and F-Droid reproducibility. Prefer GPUI only
+where qualified; verify Android support rather than assuming a port. Keep Flutter
+until each supported target (Linux, Windows, macOS, Android, iOS and Web) proves
+feature parity, platform integration, packaging and recovery.
+
+#### Reference comparisons, not implementation inputs
+
+Following [ADR 0001](../adr/0001-reference-corpus-provenance-boundary.md), these
+are source observations from clean local HEADs, **not** updates to the dated
+[directory pins](../../opensource/REPOSITORIES.md). Repository MIT texts were
+read; check file-specific terms before any use. No code, assets or wire values
+imported. Neither project was built or comparatively rendered. Both experiments
+are **unverified and unmeasured**; Forge checks need no upstream checkout.
+
+- **Par Fractal** ([MIT, Par Fractal Contributors](https://github.com/paulrobello/par-fractal/blob/7641b8670d8075f20add34cac11628ff48f88217/LICENSE)).
+  At `7641b8670d8075f20add34cac11628ff48f88217`, [type metadata](https://github.com/paulrobello/par-fractal/blob/7641b8670d8075f20add34cac11628ff48f88217/src/fractal/types.rs)
+  and [parameter model](https://github.com/paulrobello/par-fractal/blob/7641b8670d8075f20add34cac11628ff48f88217/src/fractal/mod.rs)
+  connect several scene types to numeric GPU selectors. For M3/M4, reorder
+  declarations and replay the same saved Chebyshev Julia link. Require identical
+  string ID, values and variant under an independently versioned binding. An
+  ordinal that retargets the link fails, as would treating slot 9 as universal.
+- **WebGPU Fractal** ([MIT, Tuukka Haapasalo](https://github.com/thaapasa/webgpu-fractal/blob/d2cf4eca77f511469fe98a1d20fd715327815a2f/LICENSE)).
+  At `d2cf4eca77f511469fe98a1d20fd715327815a2f`, the [surface renderer](https://github.com/thaapasa/webgpu-fractal/blob/d2cf4eca77f511469fe98a1d20fd715327815a2f/src/renderer/WebGPURenderer.ts)
+  sizes the canvas separately from the [post-processing pipeline's intermediate resources](https://github.com/thaapasa/webgpu-fractal/blob/d2cf4eca77f511469fe98a1d20fd715327815a2f/src/renderer/postprocess/PostProcessingPipeline.ts).
+  For M14 hold the view at 640×360 CSS pixels and switch DPR from 1 to 2.
+  Require targets of exactly 640×360 then 1280×720 with unchanged mathematical
+  center. Reject a late old-size frame even if its session revision matches.
 
 ### Isolated Rust workspace foundation
 
