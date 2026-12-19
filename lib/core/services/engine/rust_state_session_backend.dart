@@ -108,6 +108,7 @@ enum SessionCommandKind {
   rotationLocked,
   transparent,
   numberWallPrime,
+  randomizeNumberWall,
   fluidModeEnabled,
   fluidStrength,
   glowEnabled,
@@ -172,6 +173,11 @@ class SessionCommand {
       : this._(SessionCommandKind.transparent, {'value': value});
   SessionCommand.numberWallPrime(String value)
       : this._(SessionCommandKind.numberWallPrime, {'value': value});
+
+  /// Randomize a committed wall via [SessionWork.wall] with the signed [seed].
+  SessionCommand.randomizeNumberWall(int seed)
+      : this._(SessionCommandKind.randomizeNumberWall, {'seed': seed});
+
   SessionCommand.fluidModeEnabled(bool value)
       : this._(SessionCommandKind.fluidModeEnabled, {'value': value});
   SessionCommand.fluidStrength(double value)

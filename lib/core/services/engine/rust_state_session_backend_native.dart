@@ -426,6 +426,8 @@ n.StateCommand _command(SessionCommand command, _Scope scope) {
       n.StateCommand.transparent(value: get('value')),
     SessionCommandKind.numberWallPrime =>
       n.StateCommand.numberWallPrime(value: get('value')),
+    SessionCommandKind.randomizeNumberWall =>
+      n.StateCommand.randomizeNumberWall(seed: get('seed')),
     SessionCommandKind.fluidModeEnabled =>
       n.StateCommand.fluidModeEnabled(value: get('value')),
     SessionCommandKind.fluidStrength =>
