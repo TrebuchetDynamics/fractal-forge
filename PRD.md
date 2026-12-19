@@ -4,7 +4,7 @@
 
 Fractal Forge is a Flutter application for exploring mathematical systems, tuning views, and exporting images. The owner selected the current README/backlog as the active scope baseline on 2026-10-11. The accepted release contract below adds the shared Android/web/Linux journey. Older conflicting requirements remain historical or deferred until explicitly reaccepted.
 
-Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) and Orbi as the sole [execution queue and delivery path](docs/README.md#queues-and-history). [Task items](tasks/items/), [goals](tasks/goals/), the [task archive](todo.archive.md), and the [historical readiness snapshot](docs/planning/PRD.md) preserve dated evidence, not current eligibility. Older `TODO.md` / `goals.json` mentions below name former queue files, not instructions to recreate them.
+Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) and Orbi as the sole [execution queue and delivery path](docs/README.md#queues-and-history). [Task items](tasks/items/), [goals](tasks/goals/), the [task archive](tasks/todo.archive.md), and the [historical readiness snapshot](docs/planning/PRD.md) preserve dated evidence, not current eligibility. Older `TODO.md` / `goals.json` mentions below name former queue files, not instructions to recreate them.
 
 ## Active release contract
 
@@ -470,7 +470,7 @@ Later status clarification (2026-11-20): this dated list is not a current releas
 
 ### Open question: active product scope
 
-**Resolved 2026-10-11:** the owner chose the current backlog/README as the active baseline. Conflicting older requirements remain historical or deferred. See [Active release contract](#active-release-contract), resolved `BLK-20261005-004` in `BLOCKERS.md`, and `DOC-PRD-001` in the [historical task archive](todo.archive.md).
+**Resolved 2026-10-11:** the owner chose the current backlog/README as the active baseline. Conflicting older requirements remain historical or deferred. See [Active release contract](#active-release-contract), resolved `BLK-20261005-004` in [BLOCKERS.md](docs/planning/BLOCKERS.md), and `DOC-PRD-001` in the [historical task archive](tasks/todo.archive.md).
 
 ## Number walls catalog category
 

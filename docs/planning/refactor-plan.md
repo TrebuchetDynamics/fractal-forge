@@ -1387,7 +1387,7 @@ binds the passing Linux and Waydroid smokes, retained M0 comparisons and offline
 checks to the same tested source.
 
 **Owner review resolved, 2026-12-10.** After reviewing those receipts, the owner
-[answered the hold](../../BLOCKERS.md#rust-core-01-closed--owner-review-required)
+[answered the hold](BLOCKERS.md#rust-core-01-closed--owner-review-required)
 in [#391](https://github.com/TrebuchetDynamics/fractal-forge/issues/391): continue
 with Stage C module semantics planning (RUST-PLAN-12), subject to separate batch
 approval. No gate was waived. The subsequent [Linux](../qa/rust-m2-session-stage-c/linux/README.md)

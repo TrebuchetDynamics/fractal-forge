@@ -12,9 +12,9 @@ Review true module defaults, runtime catalog previews, and first viewer renders.
 
 ## Evidence checked
 
-Historical `TODO.md` evidence references below name the former backlog. For present status and ownership use [GitHub Issues/Orbi](../README.md#queues-and-history); retained completed bodies are in the [task archive](../../todo.archive.md). This navigation correction does not refresh the recorded audit results.
+Historical `TODO.md` evidence references below name the former backlog. For present status and ownership use [GitHub Issues/Orbi](../README.md#queues-and-history); retained completed bodies are in the [task archive](../../tasks/todo.archive.md). This navigation correction does not refresh the recorded audit results.
 
-- `CONTEXT.md`: defines Featured Launch Set, Trust-Breaking First-Impression Defect, Visual Fidelity Audit, Seeded Thumbnail Palette.
+- [CONTEXT.md](../CONTEXT.md): defines Featured Launch Set, Trust-Breaking First-Impression Defect, Visual Fidelity Audit, Seeded Thumbnail Palette.
 - `TODO.md`: app icon visual sign-off and the full visual playtest audit remain open; catalog thumbnail improvements and continuous auto-zoom are marked complete.
 - `docs/planning/PRD.md`: current policy keeps catalog thumbnails runtime-rendered, with no static catalog PNGs in the bundle. The 320×320 Launch Thumbnail Standard applies to launch-set thumbnail media outputs; 256×256 remains valid for staged smoke output.
 - `integration_test/catalog/generate_gpu_thumbnails_test.dart`: stages 256×256 smoke output by default, can capture launch media at `LAUNCH_MEDIA_SIZE`, and has a separate opt-in catalog-asset write path (`UPDATE_CATALOG_THUMBS=true`) that is not the current shipping policy.
@@ -110,7 +110,7 @@ Validation target met: `LAUNCH_MEDIA_SIZE=320 ./scripts/capture-launch-media.sh`
 
 ### Slice C — Audit report schema
 
-Status: implemented as **Launch Visual Metrics** in `CONTEXT.md` and `lib/features/catalog/data/launch_visual_metrics.dart`; generated reports now include `launchVisualMetrics` for Featured Launch Set entries only.
+Status: implemented as **Launch Visual Metrics** in [CONTEXT.md](../CONTEXT.md) and `lib/features/catalog/data/launch_visual_metrics.dart`; generated reports now include `launchVisualMetrics` for Featured Launch Set entries only.
 
 Metrics included:
 

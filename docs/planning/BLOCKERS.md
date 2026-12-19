@@ -9,7 +9,7 @@ This file contains only hard blockers that require user action.
 **These are external evidence requirements, not new owner-approval requests.**
 The existing deploy-fdroid grant and designated Waydroid consent remain valid.
 Internal gate timeouts and premature historical task closure are engineering work
-tracked through GitHub Issues and Orbi, not user actions. The [deployment blocker table](docs/engineering/release/FDROID.md#deployment-blockers-and-recovery--2026-11-10)
+tracked through GitHub Issues and Orbi, not user actions. The [deployment blocker table](../engineering/release/FDROID.md#deployment-blockers-and-recovery--2026-11-10)
 owns the full evidence, affected task IDs, next actions and success criteria.
 
 - **FDROID-003-29b7a403 — Adreno retest:** The original reviewer or an already-authorized comparable Adreno 610 target must supply a retest bound to the final reviewed APK/source/hash and saved scenarios. Fresh MR discussion readback still contains only the historical v1.1.104 crash. First complete the required Android gate and provide a safe, bound artifact, then post/read back one request in the existing thread. No physical phone is required instead of Waydroid. Release leases while waiting.
@@ -22,11 +22,11 @@ remaining qualification in GitHub Issues; the old receipts do not prove deployme
 
 ### Historical triage of retained runner notices
 
-NUM-WALL-02 had its 2026-10-19 task-only loopback decision. At this handoff, APP-001-47, SINEWARP-001-aa and ACAD-007-f8 still needed technical integration/qualification after the ACAD-008-74 setup repair; EXPORT-001-f3 had a failed-check/report-consistency issue. These were not new scope approvals or requests for owner decisions. See [the handoff limits](docs/engineering/runbook.md#queue-and-retained-check-handoff).
+NUM-WALL-02 had its 2026-10-19 task-only loopback decision. At this handoff, APP-001-47, SINEWARP-001-aa and ACAD-007-f8 still needed technical integration/qualification after the ACAD-008-74 setup repair; EXPORT-001-f3 had a failed-check/report-consistency issue. These were not new scope approvals or requests for owner decisions. See [the handoff limits](../engineering/runbook.md#queue-and-retained-check-handoff).
 
 **2026-11-10 source-bound check reconciliation:** The accessibility notice and
 `RUST-CORE-BOOTSTRAP` scope hold had a bounded
-[comparison-repair contract](docs/tasks/source-bound-review-gates.md#scoped-reconciliation--2026-11-10)
+[comparison-repair contract](../tasks/source-bound-review-gates.md#scoped-reconciliation--2026-11-10)
 in the retained task records. No new owner answer was required for those named
 harness changes. Retained fixtures and the clock-only guard remain immutable;
 that reconciliation did not establish implementation, full-gate results, or live
@@ -70,9 +70,9 @@ qualification.
 
 ### RUST-CORE-01 closed — owner review required
 
-The [aggregate inspection](docs/qa/rust-core-01/README.md) records passing
-[Linux](docs/qa/rust-core-01/linux/run.json) and
-[Waydroid](docs/qa/rust-core-01/waydroid/run.json) smokes and the offline checks.
+The [aggregate inspection](../qa/rust-core-01/README.md) records passing
+[Linux](../qa/rust-core-01/linux/run.json) and
+[Waydroid](../qa/rust-core-01/waydroid/run.json) smokes and the offline checks.
 No successor stage starts before the owner's answer.
 
 **Owner question:** After reviewing the RUST-CORE-01 receipts, should the migration
@@ -83,7 +83,7 @@ stay paused or continue under a separately approved successor scope?
 ### Q-RUST-PLAN-11 — Planning stopped
 
 - Goal: RUST-ENGINE-001 remains unmet. RUST-PLAN-11 reached round 10 of 10; no successor planning task is saved.
-- Remaining proof: The [final proof map](docs/tasks/RUST-PLAN-11.md#remaining-proof-and-continuation) retains unsupported module semantics, scheduled wall randomization/non-skipped morph, lossless production consumers, snapshot-only legacy rendering, whole-session quiescence/rollback and M3-M14/auxiliary/final qualification. Existing native compilation does not prove installed assertions or app/browser/hardware qualification. Open RUST-CORE-01 remains unchanged.
+- Remaining proof: The [final proof map](../tasks/RUST-PLAN-11.md#remaining-proof-and-continuation) retains unsupported module semantics, scheduled wall randomization/non-skipped morph, lossless production consumers, snapshot-only legacy rendering, whole-session quiescence/rollback and M3-M14/auxiliary/final qualification. Existing native compilation does not prove installed assertions or app/browser/hardware qualification. Open RUST-CORE-01 remains unchanged.
 - Independent work: RUST-M2-LINUX-SESSION and RUST-M2-WAYDROID-SESSION can execute the existing inert whole-session fixture under their original gates and standing target consent. Neither waits for this continuation decision.
 - Question: After those fixture executions, whether/how should RUST-ENGINE-001 continue beyond planning round 10 of 10 for the remaining proof, without waiving any existing gate?
 - Resume condition: Record explicit continuation direction in RUST-MIGRATION-CONTINUE (owner-owned, Needs decision). This is the planning-limit stop, not a request to reapprove routine engineering, the designated Waydroid target or technical recovery.
