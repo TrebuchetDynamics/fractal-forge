@@ -159,6 +159,10 @@ abstract class StateCommand implements RustOpaqueInterface {
   static StateCommand param({required String id, required StateValue value}) =>
       RustLib.instance.api.crateApiStateCommandParam(id: id, value: value);
 
+  /// Submit or replace through StateWorkService to randomize a committed wall.
+  static StateCommand randomizeNumberWall({required PlatformInt64 seed}) =>
+      RustLib.instance.api.crateApiStateCommandRandomizeNumberWall(seed: seed);
+
   static StateCommand resetParams() =>
       RustLib.instance.api.crateApiStateCommandResetParams();
 

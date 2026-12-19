@@ -510,6 +510,14 @@ impl StateCommand {
         }
     }
 
+    /// Submit or replace through StateWorkService to randomize a committed wall.
+    #[frb(sync)]
+    pub fn randomize_number_wall(seed: i64) -> Self {
+        Self {
+            inner: Command::RandomizeNumberWall(seed),
+        }
+    }
+
     #[frb(sync)]
     pub fn select_module(
         module_id: String,
@@ -1933,6 +1941,9 @@ impl StateSession {
             .lock()
             .map_err(|_| "Rust state session lock poisoned")?;
         let session = guard.as_mut().ok_or("Rust state session is closed")?;
+        if matches!(command.inner, Command::RandomizeNumberWall(_)) {
+            return Err("Number Wall randomization requires StateWorkService".into());
+        }
         session
             .begin_number_wall(
                 session_id,
