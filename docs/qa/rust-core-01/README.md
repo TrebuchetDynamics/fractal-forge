@@ -7,7 +7,7 @@ The Linux and Waydroid smokes passed on the same clean checkout, with
 version `0.1.0`, a stable neutral snapshot at revision `0`, isolated handles,
 and disposal. Each viewer case also held a native handle across repeated,
 identical revision-`0` snapshots and captured the Flutter viewer before creation,
-with the handle live, and after shutdown. The [owner review hold](../../../BLOCKERS.md#rust-core-01-closed--owner-review-required)
+with the handle live, and after shutdown. The [owner review hold](../../planning/BLOCKERS.md#rust-core-01-closed--owner-review-required)
 remains in force; these receipts authorize no successor stage.
 
 ## Linux

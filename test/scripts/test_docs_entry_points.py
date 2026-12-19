@@ -19,10 +19,14 @@ def links(content):
 @pytest.mark.parametrize("path,content", [
     ("docs/README.md", text("docs/README.md")),
     ("README.md", text("README.md")),
+    ("docs/CONTEXT.md", text("docs/CONTEXT.md")),
+    ("docs/engineering/UI_GUIDELINES.md", text("docs/engineering/UI_GUIDELINES.md")),
+    ("docs/planning/BLOCKERS.md", text("docs/planning/BLOCKERS.md")),
+    ("docs/planning/CHECKLIST.md", text("docs/planning/CHECKLIST.md").split("## Now", 1)[0]),
     ("AGENTS.md", text("AGENTS.md").split("## Subdirectories", 1)[0]),
     ("docs/planning/PRD.md", text("docs/planning/PRD.md").split("### 1.1", 1)[0]),
     ("docs/planning/PIPELINE_STATE.md", text("docs/planning/PIPELINE_STATE.md").split("## 1.", 1)[0]),
-    ("todo.archive.md", text("todo.archive.md").split("## Repository interview", 1)[0]),
+    ("tasks/todo.archive.md", text("tasks/todo.archive.md").split("## Repository interview", 1)[0]),
     ("research/fibonacci-prime-degree-julia.md", text("research/fibonacci-prime-degree-julia.md").splitlines()[2]),
 ], ids=lambda value: value.splitlines()[0] if "\n" in value else value)
 def test_entry_point_relative_links_exist(path, content):
@@ -46,7 +50,7 @@ def test_queue_owners_are_distinct_and_reachable():
     index = text("docs/README.md").split("## Queues and history", 1)[1]
     assert f"({ISSUES})" in index and "Orbi" in index
     assert "(../tasks/items/)" in index and "(../tasks/goals/)" in index
-    assert "(../todo.archive.md)" in index and "not an execution queue" in index
+    assert "(../tasks/todo.archive.md)" in index and "not an execution queue" in index
     assert "Autowork is retired" in index
     assert "(docs/README.md)" in text("README.md")
     for path in ("CONTRIBUTING.md", "AGENTS.md", "PRD.md"):
@@ -70,9 +74,9 @@ def test_archived_task_navigation_uses_case_sensitive_relative_path():
     assert stubs, "No archive navigation found"
     for path in stubs:
         content = path.read_text()
-        assert "- Archived: [todo.archive.md](../../todo.archive.md)" in content, path
+        assert "- Archived: [todo.archive.md](../todo.archive.md)" in content, path
         assert "TODO.archive.md" not in content, path
-        assert (path.parent / "../../todo.archive.md").is_file(), path
+        assert (path.parent / "../todo.archive.md").is_file(), path
 
 
 def test_retired_queue_files_are_not_recreated_or_linked():
@@ -84,8 +88,8 @@ def test_retired_queue_files_are_not_recreated_or_linked():
                  "docs/qa/PLAYTESTING_QA_GUIDE.md"):
         assert not any(re.search(r"(?:^|/)(?:TODO\.md|goals\.json)(?:#|$)", link)
                        for link in links(text(path))), path
-    preamble = text("todo.archive.md").split("## Repository interview", 1)[0]
-    assert "historical" in preamble.lower() and "(docs/README.md#queues-and-history)" in preamble
+    preamble = text("tasks/todo.archive.md").split("## Repository interview", 1)[0]
+    assert "historical" in preamble.lower() and "(../docs/README.md#queues-and-history)" in preamble
     assert "not actionable current navigation" in preamble
 
 
@@ -97,11 +101,11 @@ def test_document_roles_contextualize_retained_payloads_and_generated_guides():
     assert 'not current instructions' in index
     assert 'external urls' in index.lower()
     assert 'generated directory inventories' in text('AGENTS.md').lower()
-    assert 'retained snapshot' in text('CHECKLIST.md').split('## Now', 1)[0]
+    assert 'retained snapshot' in text('docs/planning/CHECKLIST.md').split('## Now', 1)[0]
 
 
 @pytest.mark.parametrize('path,owner', [
-    ('AI_RULES.md', 'AGENTS.md'),
+    ('docs/engineering/development/AI_RULES.md', '../../../AGENTS.md'),
     ('docs/engineering/development/CLAUDE.md', '../../../AGENTS.md'),
     ('docs/engineering/development/DEPENDENCY_MODERNIZATION.md', '../../../pubspec.lock'),
     ('docs/engineering/rendering/AR_ARCHITECTURE_FULL_REPORT.md', '../../../PRD.md#active-release-contract'),
@@ -149,7 +153,7 @@ def test_current_readme_and_glossary_do_not_endorse_removed_or_planned_only_ux()
     readme = text('README.md')
     assert 'are planned work, not shipped controls' not in readme
     assert 'one selected parameter' in readme
-    context = text('CONTEXT.md')
+    context = text('docs/CONTEXT.md')
     assert 'Historical music terminology' in context
     assert 'Fourier Music was removed' in context
     landing = text('web/landing.html')

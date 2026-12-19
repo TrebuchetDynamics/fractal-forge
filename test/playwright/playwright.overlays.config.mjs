@@ -4,7 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig, devices } from 'playwright/test';
 
-const root = fs.realpathSync(fileURLToPath(new URL('.', import.meta.url)));
+const root = fs.realpathSync(fileURLToPath(new URL('../../', import.meta.url)));
 const requested = process.env.UI_OVERLAY_CAPTURE_DIR;
 if (!requested || !path.isAbsolute(requested)) {
   throw new Error('UI_OVERLAY_CAPTURE_DIR must be an absolute private directory outside the checkout');
@@ -49,7 +49,7 @@ process.env.PLAYWRIGHT_OVERLAY_AUDIT = '1';
 const baseURL = `http://127.0.0.1:${port}`;
 
 export default defineConfig({
-  testDir: './test/playwright',
+  testDir: '.',
   testMatch: 'ui-overlays-responsive.spec.mjs',
   timeout: 120_000,
   globalTimeout: 890_000,

@@ -6,4 +6,4 @@ status = "done"
 goal = "GOAL-MEDIA-002"
 +++
 
-- Archived: [todo.archive.md](../../todo.archive.md)
+- Archived: [todo.archive.md](../todo.archive.md)

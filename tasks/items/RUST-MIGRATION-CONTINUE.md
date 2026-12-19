@@ -26,7 +26,7 @@ exclusions = ["No implementation, automatic successor plan, qualification/waiver
 
 ## Owner direction — 2026-12-06
 
-The owner's answer to [Q-RUST-PLAN-11](../../BLOCKERS.md#q-rust-plan-11--planning-stopped) is recorded in [GitHub epic #386](https://github.com/TrebuchetDynamics/fractal-forge/issues/386):
+The owner's answer to [Q-RUST-PLAN-11](../../docs/planning/BLOCKERS.md#q-rust-plan-11--planning-stopped) is recorded in [GitHub epic #386](https://github.com/TrebuchetDynamics/fractal-forge/issues/386):
 
 1. RUST-ENGINE-001 continues beyond planning round 10 of 10.
 2. The architecture stays as accepted in ADR 0005: Flutter shell plus Rust engine. No full-Rust UI rewrite, no GPUI app and no second repository.
