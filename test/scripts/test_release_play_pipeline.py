@@ -25,7 +25,7 @@ def make_project(tmp_path, *, build_number=121, version="1.1.121", gate_exit=0):
     (project / "android").mkdir()
     (project / "play-console-upload").mkdir()
 
-    for name in ("release-play.sh",):
+    for name in ("release-play.sh", "release_version.py"):
         (project / "scripts" / name).write_bytes((ROOT / "scripts" / name).read_bytes())
         (project / "scripts" / name).chmod(0o755)
 
@@ -327,3 +327,16 @@ def test_ambiguous_upload_is_unknown_not_a_prepublication_refusal(tmp_path):
     assert "DO NOT upload again" in result.stderr
     assert calls.read_text().splitlines() == ["upload commit-response-lost"]
     assert "publication confirmed" not in result.stderr
+
+
+def test_minor_release_dry_run_preserves_play_code_guard(tmp_path):
+    project, env, calls = make_project(tmp_path, version="1.2.0", build_number=139)
+    (project / "pubspec.yaml").write_text("name: fixture\nversion: 1.2.0+139\n")
+    status = status_file(tmp_path, [138])
+    result = release(project, env, "--dry-run", "--allow-dirty", "--play-status-json", str(status))
+    assert result.returncode == 0, result.stderr
+    status = status_file(tmp_path, [139])
+    result = release(project, env, "--dry-run", "--allow-dirty", "--play-status-json", str(status))
+    assert result.returncode != 0
+    assert "already consumed" in result.stderr
+    assert not calls.read_text()

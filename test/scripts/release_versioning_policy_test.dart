@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('release version names follow major.minor.buildNumber', () {
+  test('release version names follow the series mapping and build checks', () {
     final buildScript =
         File('scripts/build-play-console.sh').readAsStringSync();
     final releaseScript = File('scripts/release.sh').readAsStringSync();
@@ -13,6 +13,8 @@ void main() {
         File('android/app/build.gradle.kts').readAsStringSync();
 
     expect(buildScript, contains('version_name_from_build_number'));
+    expect(buildScript, contains('release_version.py'));
+    expect(releaseScript, contains('release_version.py'));
     expect(buildScript, contains('1.1.0+38 and build number 58 => 1.1.58'));
     expect(buildScript, contains('--print-version'));
     expect(buildScript, contains(r'versionName=$USED_VERSION_NAME'));

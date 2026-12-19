@@ -17,7 +17,7 @@ set -euo pipefail
 #   --print-version    Print computed versionName/buildNumber and exit before build
 #   --help             Show help
 #
-# Default versionName is <pubspec major>.<pubspec minor>.<build-number> unless --build-name is passed.
+# The default versionName follows release_version.py unless --build-name is passed.
 #
 # Any unknown argument is forwarded to:
 #   flutter build appbundle --release
@@ -56,7 +56,8 @@ Options:
 
 Version behavior:
   - If --build-name is provided, that value is used.
-  - Otherwise, versionName is <pubspec major>.<pubspec minor>.<build-number>.
+  - Otherwise, release_version.py maps the build number to the public version.
+    For 1.2, build 139 gives 1.2.0 and build 140 gives 1.2.1.
     Example: pubspec 1.1.0+38 and build number 58 => 1.1.58.
 
 Build number behavior:
@@ -119,7 +120,7 @@ version_name_from_build_number() {
   local version="$1"
   local build_number="$2"
   if [[ "$version" =~ ^([0-9]+)\.([0-9]+)(\.[0-9]+)?$ ]]; then
-    echo "${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.$build_number"
+    python3 "$SCRIPT_DIR/release_version.py" "${BASH_REMATCH[1]}.${BASH_REMATCH[2]}" "$build_number"
   else
     echo "$version"
   fi

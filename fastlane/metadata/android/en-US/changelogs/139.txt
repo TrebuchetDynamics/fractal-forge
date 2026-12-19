@@ -1,0 +1,1 @@
+Explore the twin spirals of the Bouali attractor and see more of the Chen and Dadras attractors when they open. Several Julia sets now open with their boundaries in view. Zoom stays centered in more fractals, and the Lévy C curve and Terdragon have clearer, connected edges.

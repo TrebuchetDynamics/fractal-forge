@@ -55,6 +55,17 @@ class ReleasePlatformLanesTest(unittest.TestCase):
         self.assertIn('["test", "--no-pub", "--concurrency=4"]', source)
         self.assertIn("timeout=SHARED_CHECK_SECONDS[check]", source)
 
+    def test_minor_release_requires_the_mapped_build_before_any_lane_runs(self):
+        with mock.patch.object(LANES, "prepare") as prepare:
+            args = ["--best-effort", "--prepare=1.2.0"]
+            for invalid in ("0", "138", "140", "0139"):
+                with self.subTest(build=invalid), self.assertRaises(SystemExit):
+                    LANES.main([*args, "--build-number", invalid])
+            prepare.assert_not_called()
+            prepare.return_value = {"status": "complete", "lanes": {}}
+            self.assertEqual(LANES.main([*args, "--build-number", "139"]), 0)
+            self.assertEqual(prepare.call_args.args[:2], ("1.2.0", "139"))
+
     def test_cli_prepare_records_all_lanes_and_stops_after_common_gate_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)

@@ -476,5 +476,27 @@ class SharedGateTest(unittest.TestCase):
         self.assertIn("return 1", source[gate:call])
 
 
+def test_new_series_preserves_build_numbers_across_tags_and_retries():
+    release, runner = ReleaseNextPlanTest().release(play=138, marker=138, tags=(138,))
+    plan = release.plan(version="1.2.0")
+    assert (plan.version, plan.build) == ("1.2.0", 139)
+
+    def prepared(args, **kwargs):
+        if args[:2] == ["git", "show"]:
+            return subprocess.CompletedProcess(args, 0, "versionName=1.2.0\nversionCode=139\n", "")
+        result = runner(args, **kwargs)
+        if args[:3] == ["git", "ls-remote", "--tags"] and tagged:
+            result.stdout += f"\n{'b' * 40}\trefs/tags/v1.2.0"
+        return result
+
+    tagged = False
+    release.run = prepared
+    assert release.plan().finishes_prepared
+    tagged = True
+    plan = release.plan()
+    assert (plan.version, plan.build, plan.sources["tag"]) == ("1.2.1", 140, 139)
+    assert release.plan("1.2.0").build == 139
+
+
 if __name__ == "__main__":
     unittest.main()

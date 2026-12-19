@@ -15,10 +15,11 @@ setup() {
 
   cp "$BATS_TEST_DIRNAME/../../scripts/build-play-console.sh" \
     "$PROJECT_UNDER_TEST/scripts/build-play-console.sh"
+  cp "$BATS_TEST_DIRNAME/../../scripts/release_version.py" "$PROJECT_UNDER_TEST/scripts/"
 
   cat > "$PROJECT_UNDER_TEST/pubspec.yaml" <<'YAML'
 name: fake_fractal_forge
-version: 1.2.3+38
+version: 1.1.3+38
 YAML
 
   cat > "$PROJECT_UNDER_TEST/android/key.properties" <<'EOF_KEY'
@@ -196,4 +197,12 @@ EOF_WRONG_FLUTTER
   [ "${flutter_calls[0]}" = 'clean' ]
   [ "${flutter_calls[1]}" = 'pub get --enforce-lockfile' ]
   [[ "${flutter_calls[2]}" == 'build appbundle --release '* ]]
+}
+
+@test "the 1.2 series maps Play build 139 to patch zero" {
+  printf 'version: 1.2.0+139\n' > "$PROJECT_UNDER_TEST/pubspec.yaml"
+  run run_script --print-version --build-number 139
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"versionName=1.2.0"* ]]
+  [[ "$output" == *"buildNumber=139"* ]]
 }

@@ -34,6 +34,8 @@ from typing import Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
+from release_version import build_number, version_name
+
 REPO = os.environ.get("GITHUB_RELEASE_REPO", "TrebuchetDynamics/fractal-forge")
 CHANGELOGS = "fastlane/metadata/android/en-US/changelogs"
 SPANISH_CHANGELOGS = "fastlane/metadata/android/es-ES/changelogs"
@@ -124,14 +126,14 @@ class Release:
         for line in out.splitlines():
             match = re.search(r"refs/tags/v(\d+)\.(\d+)\.(\d+)$", line)
             if match:
-                builds.append(int(match.group(3)))
+                builds.append(build_number(".".join(match.groups())))
         return builds
 
     def marker_on_main(self) -> tuple[str, int]:
         text = self.git("show", f"origin/main:{MARKER}")
         values = dict(line.split("=", 1) for line in text.splitlines() if "=" in line and not line.startswith("#"))
         name, code = values["versionName"], int(values["versionCode"])
-        if name.rsplit(".", 1)[-1] != str(code):
+        if build_number(name) != code:
             raise RuntimeError(f"{MARKER} on origin/main is inconsistent: {name} vs {code}")
         return name, code
 
@@ -164,14 +166,14 @@ class Release:
         sources = {"tag": max(tags, default=0), "marker": marker_code, "play": play}
         finishes_prepared = not version and marker_code > max(sources["tag"], play)
         if version:
-            if not re.fullmatch(r"\d+\.\d+\.[1-9]\d*", version):
-                raise ValueError("--version must be X.Y.Z")
-            build = int(version.rsplit(".", 1)[1])
+            build = build_number(version)
+            if version != marker_name and build <= max(sources.values()):
+                raise ValueError(f"{version} must use a newer build than {max(sources.values())}")
         elif finishes_prepared:
             version, build = marker_name, marker_code
         else:
             build = max(sources.values()) + 1
-            version = f"{marker_name.rsplit('.', 1)[0]}.{build}"
+            version = version_name(marker_name.rsplit(".", 1)[0], build)
         needs_prep = marker_name != version
         return Plan(version, build, base, needs_prep, notes or self.release_notes(), sources,
                     finishes_prepared=finishes_prepared, notes_es=notes_es)

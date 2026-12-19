@@ -137,3 +137,15 @@ def test_required_review_fails_in_review_and_rejected(tmp_path):
         code, result, _ = run(tmp_path, doc, "--require-review", "approved")
         assert code == 1, state
         assert result["checks"]["review"]["passed"] is False
+
+
+def test_minor_release_matches_build_code_not_patch(tmp_path):
+    doc = observation()
+    doc["expected_version"] = "1.2.0"
+    codes = doc["official"]["track"]["releases"][0]["versionCodes"]
+    codes[:] = ["139"]
+    code, result, err = run(tmp_path, doc)
+    assert code == 0, err
+    assert result["checks"]["version_code"]["expected_code"] == "139"
+    codes[:] = ["0"]
+    assert run(tmp_path, doc)[0] != 0

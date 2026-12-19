@@ -3,8 +3,8 @@ set -euo pipefail
 platform="${1:?platform required}"
 if [[ "${RELEASE_LOCAL_STAGE:-}" == 1 ]]; then
   [[ "${RELEASE_COMMIT:-}" == "$(git rev-parse HEAD)" &&
-     "${RELEASE_VERSION:-}" =~ ^[0-9]+\.[0-9]+\.[1-9][0-9]*$ &&
-     "${RELEASE_BUILD_NUMBER:-}" == "${RELEASE_VERSION##*.}" ]] || {
+     "${RELEASE_BUILD_NUMBER:-}" =~ ^[1-9][0-9]*$ &&
+     "$RELEASE_BUILD_NUMBER" == "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../release_version.py" "${RELEASE_VERSION:-}")" ]] || {
     echo 'Local release identity mismatch' >&2; exit 1;
   }
 else

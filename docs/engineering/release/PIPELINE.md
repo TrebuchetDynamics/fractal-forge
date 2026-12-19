@@ -80,9 +80,11 @@ mutation/crash-window tests before a claim of safe automatic retry.
 
 - `fdroid/version.properties` is the committed release identity (`versionName`,
   `versionCode`). Commit it before releasing; the pipeline refuses a mismatch.
-- `versionName` is `<pubspec major>.<minor>.<build number>` and the build number
-  equals the Play `versionCode`. `pubspec.yaml` keeps its own `+N`, which the
-  Play builder overrides.
+- The public version uses the major and minor from `pubspec.yaml`. The
+  [version resolver](../../../scripts/release_version.py) maps each patch to
+  a Play build number. Releases through 1.1 used the patch directly. The 1.2
+  series starts at build 139, so 1.2.0 uses 139 and 1.2.1 uses 140. Keep the
+  base fixed for retries and tag lookups. A gap in codes also skips patches.
 - Version codes are one-way. The pipeline refuses a code that already appears in
   the Play bundle history or on the track, and refuses one that is not newer than
   the latest consumed code. Gaps are allowed and are printed (`gap N`).

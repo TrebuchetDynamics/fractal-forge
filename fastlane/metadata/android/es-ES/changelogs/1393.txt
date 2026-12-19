@@ -1,0 +1,1 @@
+Explora las dos espirales del atractor de Bouali y ve más de los atractores de Chen y Dadras al abrirlos. Varios conjuntos de Julia ahora muestran sus bordes desde el inicio. El zoom se mantiene centrado en más fractales y los trazos de la curva C de Lévy y del dragón ternario se ven más claros y continuos.
