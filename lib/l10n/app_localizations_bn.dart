@@ -1796,6 +1796,13 @@ class AppLocalizationsBn extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'ঘন কোয়াটার্নিয়ন জুলিয়া';
 
   @override
+  String get mathRayMarching => 'ধাপে ধাপে রশ্মি অনুসরণ';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'রশ্মি অনুসরণের প্রতিটি ধাপে পুনরাবৃত্তির একটি নির্দিষ্ট ঊর্ধ্বসীমা রেখে দূরত্ব অনুমান করা হয়।';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'সীমিত রেজোলিউশনে রশ্মির এক ধাপের চেয়ে সরু অংশ বাদ পড়তে পারে।';
 

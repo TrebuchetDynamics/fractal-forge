@@ -249,6 +249,33 @@ void main() {
       }
     }
 
+    testWidgets('Mandelbulb formula and limits fit at 3x text', (tester) async {
+      await expectNoOverflow(
+        () async {
+          await _pumpCatalog(tester,
+              query: 'Mandelbulb', textScale: 3.0, size: const Size(320, 568));
+          final details =
+              find.byKey(const Key('catalogMathDetails_core.mandelbulb'));
+          await tester.scrollUntilVisible(
+            details,
+            200,
+            scrollable: find.byWidgetPredicate((widget) =>
+                widget is Scrollable &&
+                widget.axisDirection == AxisDirection.down),
+          );
+          await tester.pumpAndSettle();
+          await tester.tap(details);
+          await tester.pumpAndSettle();
+          expect(find.textContaining('k = 8.0'), findsOneWidget);
+          final limits = find.textContaining('distance estimate');
+          await tester.ensureVisible(limits);
+          await tester.pumpAndSettle();
+          expect(limits.hitTestable(), findsOneWidget);
+        },
+        reason: 'Mandelbulb rule and scrollable limits at 3.0x',
+      );
+    });
+
     testWidgets('reviewed formulas and variant headings fit at large text size',
         (tester) async {
       await expectNoOverflow(

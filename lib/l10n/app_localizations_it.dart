@@ -1801,6 +1801,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia cubico a quaternioni';
 
   @override
+  String get mathRayMarching => 'Avanzamento del raggio a passi';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Il raggio avanza in base a una stima della distanza con un limite fisso di iterazioni.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Risoluzione limitata. I dettagli più sottili di un passo del raggio possono sfuggire.';
 

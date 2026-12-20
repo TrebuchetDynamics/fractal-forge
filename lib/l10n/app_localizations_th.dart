@@ -1794,6 +1794,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'เซตจูเลียควอเทอร์เนียนกำลังสาม';
 
   @override
+  String get mathRayMarching => 'การเดินรังสีทีละขั้น';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'การเดินรังสีใช้ค่าประมาณระยะทางโดยจำกัดจำนวนรอบการคำนวณไว้คงที่';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'ความละเอียดมีจำกัด รายละเอียดที่บางกว่าหนึ่งก้าวของรังสีอาจหายไป';
 

@@ -1794,6 +1794,13 @@ class AppLocalizationsUr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'مکعب کواترنیئن جولیا';
 
   @override
+  String get mathRayMarching => 'شعاع کی مرحلہ وار پیش قدمی';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'شعاع کو مرحلہ وار آگے بڑھانے کے لیے تکرار کی ایک مقررہ بالائی حد کے ساتھ فاصلے کا تخمینہ لگایا جاتا ہے۔';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'ریزولوشن محدود ہے۔ شعاع کے ایک قدم سے پتلی تفصیلات نظر نہیں آ سکتیں۔';
 

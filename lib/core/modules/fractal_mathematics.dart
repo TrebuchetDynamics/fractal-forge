@@ -1,3 +1,11 @@
+// Third-party: white-nylander-polar-power, see THIRD_PARTY_NOTICES.md
+// Third-party: mandelbox, see THIRD_PARTY_NOTICES.md
+// Third-party: vicsek-three-dimensional, see THIRD_PARTY_NOTICES.md
+// Third-party: jerusalem-cube-construction, see THIRD_PARTY_NOTICES.md
+// Third-party: tsuiki-layered-ifs, see THIRD_PARTY_NOTICES.md
+// Third-party: cantor-dust, see THIRD_PARTY_NOTICES.md
+// Third-party: sierpinski-octahedron, see THIRD_PARTY_NOTICES.md
+// Third-party: menger-cross, see THIRD_PARTY_NOTICES.md
 // Third-party: bouali-p0, see THIRD_PARTY_NOTICES.md
 // Third-party: lyapunov-slices, see THIRD_PARTY_NOTICES.md
 // Third-party: dla-3d, see THIRD_PARTY_NOTICES.md
@@ -178,6 +186,11 @@ class FractalMathematics {
       view = 'Escape/boundedness of initial conditions, not orbit density';
       method = 'Escape-time';
       qualification = 'Source-reviewed recurrence';
+    } else if (reviewedRayMarchedShaders.contains(shader)) {
+      algebra = file == 'quaternion_julia_3d_gpu.frag' ? 'Quaternion' : 'Real';
+      view = '3D implicit surface';
+      method = _english.mathRayMarching;
+      qualification = _english.mathRayMarchingLimits;
     } else if (file == 'quaternion_julia_2d_gpu.frag') {
       family = 'Complex dynamics';
       algebra = 'Quaternion';
@@ -465,6 +478,68 @@ class FractalMathematics {
       ));
     }
     switch (file) {
+      case 'mandelbulb.frag':
+      case 'mandelbox_3d_gpu.frag':
+        final legacy = file == 'mandelbulb.frag';
+        final iterations =
+            bounded('iterations').toInt().clamp(1, legacy ? 50 : 20);
+        final steps =
+            bounded(legacy ? 'steps' : 'maxSteps').toInt().clamp(10, 150);
+        final limits = 'N = $iterations; ${l10n.catalogParamRaySteps} ≤ $steps'
+            '${legacy ? '; ${l10n.paramBailout} = ${bounded('bailout')}' : ''}';
+        if (legacy && bounded('fractalType').toInt() == 0) {
+          return display('${l10n.fractalTypeMandelbulb}: z₀ = p; k = ${bounded('power')}; '
+              'z = (x,y,w); r = ‖z‖; θ = acos(clamp(w/max(r, 1e−10), −1, 1)); '
+              'φ = atan2(y,x); '
+              'z′ = r^k (sin(kθ) cos(kφ), sin(kθ) sin(kφ), cos(kθ)) + p; $limits');
+        }
+        // Both shaders fold each axis once and use the same squared radii.
+        final limit = legacy ? 1.0 : bounded('foldLimit');
+        final scale = legacy ? 2.0 : bounded('scale');
+        return display('${l10n.fractalTypeMandelbox}: z₀ = p; L = $limit; s = $scale; '
+            'b = 2 clamp(z, −L, L) − z; '
+            'z′ = s b / clamp(‖b‖², 0.25, 1) + p; $limits');
+      case 'quaternion_julia_3d_gpu.frag':
+        final variant = bounded('variant').toInt();
+        const presets = [
+          '(-0.2, 0.6, 0.2, 0.2)',
+          '(-0.4, 0.4, -0.3, 0.1)',
+          '(0.3, -0.5, 0.1, -0.2)',
+          '(-0.1, 0.3, -0.4, 0.4)',
+        ];
+        final c = variant < 0
+            ? '(${[for (var i = 0; i < 4; i++) bounded('c$i')].join(', ')})'
+            : '${bounded('power') / 2} × ${presets[variant]}';
+        return display('q₀ = (x, y, z, ${bounded('sliceW')}); q′ = q² + c; c = $c; '
+            'N = ${bounded('iterations').toInt()}; ${l10n.paramBailout} = ${bounded('bailout')}; '
+            '${l10n.catalogParamRaySteps} ≤ ${bounded('steps').toInt().clamp(10, 150)}');
+      case 'kifs_menger_gpu.frag':
+        final cross = value('fractalType').toInt() == 1;
+        final iterations =
+            bounded('iterations').toInt().clamp(1, cross ? 20 : 8);
+        final fold = 's = ${bounded('power')}; a = s sort↓(abs(p)) − (s−1); '
+            'p′ = (a.x, a.y, a.z + 2[a.z < −1])';
+        final distance = cross
+            ? 'd₀ = max(abs(p₀)) − 1; u = abs(pₙ); '
+                'dₙ = min(dₙ₋₁, max(max(u), 0.35 − median(u))/s^n)'
+            : 'dₙ = boxSDF(pₙ)/s^n; n = min({i ≥ 1 : dᵢ > 0} ∪ {N})';
+        return display('$fold; $distance; N = $iterations; '
+            '${l10n.catalogParamRaySteps} ≤ ${bounded('steps').toInt().clamp(10, 150)}');
+      case 'polyhedral_ifs_3d_gpu.frag':
+        final type = value('fractalType').toInt();
+        final (maps, children, ceiling) = switch (type) {
+          1 => ('r = √2 − 1; (s,v) ∈ {(r, (±1,±1,±1)), (r², perm(0,±1,±1))}', 20, 9),
+          2 => ('s = 1/2; v ∈ {±e₁, ±e₂, ±e₃}', 6, 12),
+          3 => ('s = 1/3; v = (±1,±1,±1)', 8, 10),
+          _ => ('s = 1/3; v ∈ {0, ±e₁, ±e₂, ±e₃}', 7, 12),
+        };
+        final distance = type == 2 ? '|‖q‖₁ − 1|/√3' : 'boxSDF(q)';
+        final depth = bounded('iterations').toInt().clamp(1, ceiling);
+        final steps = bounded('steps').toInt().clamp(20, 160);
+        return display('$maps; q = (p − (1−s)v)/s; D(q) = $distance; '
+            'p′ = q[argmin(s D(q))]; d = |D(p_N)| ∏sᵢ; N = $depth; '
+            '${l10n.catalogParamRaySteps} ≤ ${steps.clamp(0, 13200 ~/ (depth * children))}; '
+            '${l10n.paramBailout} = ${bounded('bailout').clamp(3.0, 8.0)}');
       case 'recursive_sine_sphere_gpu.frag':
         final phase = values['animate'] == true ? 'phi+0.0002*t' : 'phi';
         return display('C(x,y,z)=(y,z,x); q(0)=p; q(n+1)=q(n)+a*2^-n*sin(2^n*C(q(n))+phase(t)), 0<=n<N; |q(N)|-R=0; N=${bounded('depth').toInt()}, a=${bounded('strength')}, R=${bounded('radius')}, phi=${bounded('phase')}; phase(t)=$phase');
@@ -552,7 +627,16 @@ class FractalMathematics {
     }
   }
 
+  static const reviewedRayMarchedShaders = {
+    'shaders/legacy/raymarched_3d/mandelbulb.frag',
+    'shaders/3d_and_hypercomplex/raymarched_volumes/mandelbox_3d_gpu.frag',
+    'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag',
+    'shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag',
+    'shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag',
+  };
+
   static String _reviewedFile(String shader) => const {
+        ...reviewedRayMarchedShaders,
         'shaders/3d_and_hypercomplex/raymarched_volumes/recursive_sine_sphere_gpu.frag',
         'shaders/legacy/escape_time/mandel_step_smooth.frag',
         'shaders/escape_time_family/core/julia_gpu.frag',

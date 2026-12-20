@@ -1864,6 +1864,20 @@ const boualiTrajectoryPaths = [
 ];
 const _boualiTrajectoryDeltaHash =
     '946e8208cfea024ef84ac01ddf0d6fd10b9c3e33bafcb8c7981e60696ea211bb';
+const gallery3dFormulasTask = 'GALLERY-3D-FORMULAS-944';
+const gallery3dFormulasPaths = [
+  'lib/core/modules/fractal_mathematics.dart',
+  'lib/features/viewer/chrome/fractal_controls_hud.dart',
+  'lib/features/viewer/overlays/viewer_hud.dart',
+  'lib/shared/widgets/fractal_math_summary.dart',
+  'lib/l10n/app_localizations.dart',
+  'lib/l10n/app_localizations_en.dart',
+  'lib/l10n/app_localizations_es.dart',
+  ..._languageBindings,
+  ..._maintenanceHelpers,
+];
+const _gallery3dFormulasDeltaHash =
+    '58aa691da16769b975baba1a6af8b04b1e3cd47f0b19feb2138ea8d1fe41e35a';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2769,6 +2783,7 @@ void validateVisualStage(Map stage,
         chebyshevJuliaBandsTask => chebyshevJuliaBandsPaths,
         chenDadrasTrajectoriesTask => chenDadrasTrajectoriesPaths,
         boualiTrajectoryTask => boualiTrajectoryPaths,
+        gallery3dFormulasTask => gallery3dFormulasPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2959,6 +2974,7 @@ void validateVisualStage(Map stage,
   final multirotPlanesFraming = stage['task'] == multirotPlanesFramingTask;
   final chebyshevJuliaBands = stage['task'] == chebyshevJuliaBandsTask;
   final boualiTrajectory = stage['task'] == boualiTrajectoryTask;
+  final gallery3dFormulas = stage['task'] == gallery3dFormulasTask;
   final chenDadrasTrajectories = stage['task'] == chenDadrasTrajectoriesTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
@@ -3117,6 +3133,7 @@ void validateVisualStage(Map stage,
         chebyshevJuliaBands ||
         chenDadrasTrajectories ||
         boualiTrajectory ||
+        gallery3dFormulas ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -3276,6 +3293,9 @@ void validateVisualStage(Map stage,
   } else if (chebyshevJuliaBands) {
     visualRequire(visualHash(deltas) == _chebyshevJuliaBandsDeltaHash,
         'unapproved CHEBYSHEV-JULIA-BANDS-839 semantic deltas');
+  } else if (gallery3dFormulas) {
+    visualRequire(visualHash(deltas) == _gallery3dFormulasDeltaHash,
+        'unapproved GALLERY-3D-FORMULAS-944 semantic deltas');
   } else if (boualiTrajectory) {
     visualRequire(visualHash(deltas) == _boualiTrajectoryDeltaHash,
         'unapproved BOUALI-TRAJECTORY-886 semantic deltas');
@@ -4541,6 +4561,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == chebyshevJuliaBandsTask ||
               stage['task'] == chenDadrasTrajectoriesTask ||
               stage['task'] == boualiTrajectoryTask ||
+              (stage['task'] == gallery3dFormulasTask && name == 'capabilities') ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

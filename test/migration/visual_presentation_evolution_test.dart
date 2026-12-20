@@ -651,6 +651,12 @@ void main() {
       'SECANT-MANDELBROT-BANDS-860',
       boualiTrajectoryPaths,
     ),
+    (
+      'GALLERY-3D-FORMULAS-944 binds only nine mathematics disclosures',
+      gallery3dFormulasTask,
+      'CONTROLS-ALIGNMENT-932',
+      gallery3dFormulasPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
@@ -676,9 +682,15 @@ void main() {
       expect(changed, paths.toSet());
 
       final tampered = copy(stage);
-      final delta = (tampered['semantic_deltas']['presets'] as List).first;
-      delta['path'] =
-          (delta['path'] as String).replaceFirst('/default/', '/built_in/0/');
+      if (task == gallery3dFormulasTask) {
+        final deltas = tampered['semantic_deltas']['capabilities'] as List;
+        expect(deltas, hasLength(9));
+        deltas.first['after']['default_formula'] = 'unapproved';
+      } else {
+        final delta = (tampered['semantic_deltas']['presets'] as List).first;
+        delta['path'] =
+            (delta['path'] as String).replaceFirst('/default/', '/built_in/0/');
+      }
       seal(tampered);
       expect(() => validateVisualStage(tampered), throwsStateError);
 

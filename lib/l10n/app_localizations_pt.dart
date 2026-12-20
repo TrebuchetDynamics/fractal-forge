@@ -1801,6 +1801,13 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia cúbico de quatérnios';
 
   @override
+  String get mathRayMarching => 'Avanço do raio em etapas';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'O avanço do raio usa uma estimativa de distância com um limite fixo de iterações.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'A resolução é limitada. Detalhes mais finos que um passo do raio podem desaparecer.';
 
@@ -9171,4 +9178,11 @@ class AppLocalizationsPt extends AppLocalizations {
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get mathRayMarching => 'Avanço do raio em etapas';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'O avanço do raio usa uma estimativa de distância com um limite fixo de iterações.';
 }

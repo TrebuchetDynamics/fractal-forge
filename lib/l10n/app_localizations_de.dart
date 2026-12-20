@@ -1798,6 +1798,13 @@ class AppLocalizationsDe extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kubische Quaternionen-Julia-Menge';
 
   @override
+  String get mathRayMarching => 'Schrittweise Strahlverfolgung';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Die schrittweise Strahlverfolgung nutzt eine Abstandsschätzung mit einer festen Obergrenze für die Iterationszahl.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Die Auflösung ist begrenzt. Details unterhalb einer Strahlschrittweite können fehlen.';
 

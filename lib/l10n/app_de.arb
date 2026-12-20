@@ -749,6 +749,8 @@
   "dlaTruncated": "Schrittlimit erreicht",
   "mathDla3d": "Zufällig wandernde Teilchen haften an benachbarten Würfelflächen im begrenzten Gitter.",
   "moduleCubicQuaternionJulia": "Kubische Quaternionen-Julia-Menge",
+  "mathRayMarching": "Schrittweise Strahlverfolgung",
+  "mathRayMarchingLimits": "Die schrittweise Strahlverfolgung nutzt eine Abstandsschätzung mit einer festen Obergrenze für die Iterationszahl.",
   "mathCubicQuaternionLimits": "Die Auflösung ist begrenzt. Details unterhalb einer Strahlschrittweite können fehlen.",
   "moduleMengerSection": "Schnitt durch den 4D-Menger-Schwamm",
   "paramMengerSlice": "Schnitt k",

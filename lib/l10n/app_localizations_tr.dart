@@ -1797,6 +1797,13 @@ class AppLocalizationsTr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kübik Kuaterniyon Julia';
 
   @override
+  String get mathRayMarching => 'Adımlı ışın izleme';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Adımlı ışın izlemede sabit bir yineleme sınırıyla mesafe tahmini yapılır.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Çözünürlük sınırlıdır. Bir ışın adımından ince ayrıntılar kaybolabilir.';
 

@@ -632,6 +632,8 @@
   "dlaTruncated": "Limite di passi raggiunto",
   "mathDla3d": "Le particelle si muovono a caso e aderiscono alle facce vicine su un reticolo finito.",
   "moduleCubicQuaternionJulia": "Julia cubico a quaternioni",
+  "mathRayMarching": "Avanzamento del raggio a passi",
+  "mathRayMarchingLimits": "Il raggio avanza in base a una stima della distanza con un limite fisso di iterazioni.",
   "mathCubicQuaternionLimits": "Risoluzione limitata. I dettagli più sottili di un passo del raggio possono sfuggire.",
   "moduleMengerSection": "Sezione della spugna di Menger 4D",
   "paramMengerSlice": "Sezione k",

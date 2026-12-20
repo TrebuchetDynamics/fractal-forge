@@ -1788,6 +1788,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '3차 사원수 줄리아 집합';
 
   @override
+  String get mathRayMarching => '레이 마칭';
+
+  @override
+  String get mathRayMarchingLimits => '레이 마칭은 반복 횟수의 상한을 고정하고 거리를 추정합니다.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       '해상도가 제한되어 광선 한 단계보다 얇은 부분은 보이지 않을 수 있습니다.';
 

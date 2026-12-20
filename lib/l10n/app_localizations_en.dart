@@ -1795,6 +1795,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Cubic Quaternion Julia';
 
   @override
+  String get mathRayMarching => 'Ray marching';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Ray marching uses a distance estimate with a fixed iteration limit.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Finite resolution. Ray samples can miss details thinner than one step.';
 

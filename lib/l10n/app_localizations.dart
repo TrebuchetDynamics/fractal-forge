@@ -3693,6 +3693,18 @@ abstract class AppLocalizations {
   /// **'Cubic Quaternion Julia'**
   String get moduleCubicQuaternionJulia;
 
+  /// Short method label in Formula and limits for 3D surfaces sampled along a ray.
+  ///
+  /// In en, this message translates to:
+  /// **'Ray marching'**
+  String get mathRayMarching;
+
+  /// Formula and limits: explain why the 3D surface is approximate. Keep this readable at large text sizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Ray marching uses a distance estimate with a fixed iteration limit.'**
+  String get mathRayMarchingLimits;
+
   /// No description provided for @mathCubicQuaternionLimits.
   ///
   /// In en, this message translates to:

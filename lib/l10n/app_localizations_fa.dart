@@ -1797,6 +1797,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
 
   @override
+  String get mathRayMarching => 'پیشروی گام‌به‌گام پرتو';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'پیشروی گام‌به‌گام پرتو از تخمین فاصله با سقف ثابت تعداد تکرارها استفاده می‌کند.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.';
 

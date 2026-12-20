@@ -1,3 +1,5 @@
 {
-  "@@locale": "pt_BR"
+  "@@locale": "pt_BR",
+  "mathRayMarching": "Avanço do raio em etapas",
+  "mathRayMarchingLimits": "O avanço do raio usa uma estimativa de distância com um limite fixo de iterações."
 }

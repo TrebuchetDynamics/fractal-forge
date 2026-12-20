@@ -691,6 +691,8 @@
   "dlaTruncated": "移動回数の上限に到達",
   "mathDla3d": "有限格子上でランダムに動く粒子が隣の面に付着します。",
   "moduleCubicQuaternionJulia": "3次四元数ジュリア集合",
+  "mathRayMarching": "レイマーチング",
+  "mathRayMarchingLimits": "レイマーチングでは、反復回数に一定の上限を設けて距離を推定します。",
   "mathCubicQuaternionLimits": "解像度には限りがあります。レイの刻み幅より細い部分は表示されないことがあります。",
   "moduleMengerSection": "4次元メンガースポンジの断面",
   "paramMengerSlice": "断面 k",

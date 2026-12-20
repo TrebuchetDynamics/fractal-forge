@@ -618,6 +618,8 @@
   "dlaTruncated": "Naabot ang limitasyon",
   "mathDla3d": "Ang mga partikulong gumagalaw nang sapalaran ay dumidikit sa katabing mukha sa isang limitadong sala-sala.",
   "moduleCubicQuaternionJulia": "Kubikong Quaternion Julia",
+  "mathRayMarching": "Hakbang-hakbang na pagsubaybay sa sinag",
+  "mathRayMarchingLimits": "Sa bawat hakbang ng sinag, tinatantiya ang distansiya gamit ang takdang limitasyon sa bilang ng mga pag-ulit.",
   "mathCubicQuaternionLimits": "Limitado ang resolusyon. Maaaring mawala ang detalyeng mas manipis sa isang hakbang ng sinag.",
   "moduleMengerSection": "Seksiyon ng 4D Menger Sponge",
   "paramMengerSlice": "Hiwa k",

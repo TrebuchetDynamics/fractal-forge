@@ -667,6 +667,8 @@
   "dlaTruncated": "সীমায় থেমেছে",
   "mathDla3d": "সসীম জালে এলোমেলোভাবে চলা কণা পাশের তলে লেগে যায়।",
   "moduleCubicQuaternionJulia": "ঘন কোয়াটার্নিয়ন জুলিয়া",
+  "mathRayMarching": "ধাপে ধাপে রশ্মি অনুসরণ",
+  "mathRayMarchingLimits": "রশ্মি অনুসরণের প্রতিটি ধাপে পুনরাবৃত্তির একটি নির্দিষ্ট ঊর্ধ্বসীমা রেখে দূরত্ব অনুমান করা হয়।",
   "mathCubicQuaternionLimits": "সীমিত রেজোলিউশনে রশ্মির এক ধাপের চেয়ে সরু অংশ বাদ পড়তে পারে।",
   "moduleMengerSection": "মেঙ্গার স্পঞ্জের ৪ডি ছেদ",
   "paramMengerSlice": "ছেদ k",
