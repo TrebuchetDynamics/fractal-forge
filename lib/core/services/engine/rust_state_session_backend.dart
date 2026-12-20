@@ -7,6 +7,8 @@ export 'package:fractal_engine_bridge/fractal_engine_bridge.dart'
         StateFocus,
         StateKey,
         StateKeyPhase,
+        StateInteraction,
+        StateKeyDisposition,
         StatePointerKind,
         StatePointerPhase,
         StateViewport,
@@ -273,11 +275,15 @@ class SessionAction {
       : kind = SessionActionKind.commands,
         commands = List.unmodifiable(commands),
         events = const [],
+        viewerKeysEnabled = true,
         viewport = null,
         seed = null,
         target = const {},
         token = null;
-  SessionAction.physical(List<SessionEvent> events, {this.viewport})
+
+  /// Ordered raw input. Pass `viewerKeysEnabled: false` for Walk.
+  SessionAction.physical(List<SessionEvent> events,
+      {this.viewport, this.viewerKeysEnabled = true})
       : kind = SessionActionKind.physical,
         events = List.unmodifiable(events),
         commands = const [],
@@ -306,12 +312,16 @@ class SessionAction {
         commands = const [],
         events = const [],
         animate = false,
+        viewerKeysEnabled = true,
         viewport = null;
   final SessionActionKind kind;
   final List<SessionCommand> commands;
   final List<SessionEvent> events;
   final bool animate;
   final StateViewport? viewport;
+
+  /// Whether Rust may handle ordinary viewer shortcuts in this batch.
+  final bool viewerKeysEnabled;
   final int? seed;
   final Map<String, SessionValue> target;
   final SessionToken? token;
@@ -322,6 +332,20 @@ abstract interface class SessionOwnedHandle {
 }
 
 abstract interface class SessionToken implements SessionOwnedHandle {}
+
+/// A definite physical refusal: no event in the batch committed.
+class PhysicalRejected implements Exception {
+  const PhysicalRejected(this.reason);
+  final String reason;
+
+  @override
+  String toString() => reason;
+}
+
+/// Rust cannot recover this owner/base/input tuple at the current revision.
+class PhysicalConflict implements Exception {
+  const PhysicalConflict();
+}
 
 class SessionReply {
   SessionReply(this.checkpoint,

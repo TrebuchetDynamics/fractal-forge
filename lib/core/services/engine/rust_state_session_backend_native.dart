@@ -82,15 +82,28 @@ class _NativeBackend implements RustStateSessionBackend {
               commands: action.commands.map((c) => _command(c, scope)).toList(),
               animate: action.animate));
         case SessionActionKind.physical:
-          final result = scope.own(await session.applyPhysicalAsync(
+          final attempt = scope.own(await session.submitPhysicalAsync(
               sessionId: sessionId,
               expectedRevision: revision,
               viewport: action.viewport,
+              viewerKeysEnabled: action.viewerKeysEnabled,
               events: action.events.map((e) => _event(e, scope)).toList()));
-          return _detach(result.snapshot(),
-              physicalGeneration: result.generation(),
-              interactions: result.interactions(),
-              keys: result.keys());
+          switch (attempt.status()) {
+            case n.StatePhysicalStatus.rejected:
+              throw PhysicalRejected(attempt.rejectionReason()!);
+            case n.StatePhysicalStatus.conflict:
+              throw const PhysicalConflict();
+            case n.StatePhysicalStatus.applied:
+            case n.StatePhysicalStatus.recovered:
+              final result = scope.own(attempt.result()!);
+              final generation = result.generation();
+              final interactions = result.interactions();
+              final keys = result.keys();
+              return _detach(result.snapshot(),
+                  physicalGeneration: generation,
+                  interactions: interactions,
+                  keys: keys);
+          }
         case SessionActionKind.randomize:
           return _detach(await session.randomizeParams(
               sessionId: sessionId,
