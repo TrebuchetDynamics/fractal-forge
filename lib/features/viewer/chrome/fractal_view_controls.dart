@@ -529,9 +529,8 @@ class FractalViewControls extends StatelessWidget {
                                       .onSurfaceVariant,
                                   letterSpacing: 0.3))),
                 );
-            // Keep long labels inside the short viewport without capping scale.
-            final compactLabelStyle = tiny && media.textScaler.scale(12) > 24
-                ? Theme.of(context).textTheme.labelSmall
+            final compactLabels = tiny && media.textScaler.scale(12) > 24
+                ? Theme.of(context).textTheme
                 : null;
             Widget rowFor(ViewerTool tool) {
               final presentation = resolveViewerTool(tool, toolContext);
@@ -564,7 +563,7 @@ class FractalViewControls extends StatelessWidget {
                             ? presentation.hint
                             : null,
                         labelStyle: tool == ViewerTool.saveShareOptions
-                            ? compactLabelStyle
+                            ? compactLabels?.labelSmall?.copyWith(height: 1.1)
                             : null,
                         toggled: toggled,
                         row: true,
@@ -652,7 +651,10 @@ class FractalViewControls extends StatelessWidget {
                         toolKey: const ValueKey('viewerAmbientSoundButton'),
                         icon: Icons.volume_up_outlined,
                         label: l10n.ambientSound,
-                        labelStyle: compactLabelStyle,
+                        // Fit three lines in short viewports at 3x without
+                        // shrinking the title relative to the other toggles.
+                        labelStyle:
+                            compactLabels?.labelMedium?.copyWith(height: 1),
                         row: true,
                         dense: short,
                         sortOrder: rowOrder++,
@@ -987,7 +989,8 @@ class _ViewerToolState extends State<_ViewerTool> {
     final caption = Text(widget.label,
         textAlign: widget.row ? TextAlign.start : TextAlign.center,
         style: labelStyle.copyWith(
-            color: foreground, height: widget.dense ? 1.1 : null));
+            color: foreground,
+            height: widget.dense && widget.labelStyle == null ? 1.1 : null));
     // Row icons belong to the label, not a second floating-button surface.
     // Keep the shared input/semantics layer without painting its circle.
     final visual = Padding(
