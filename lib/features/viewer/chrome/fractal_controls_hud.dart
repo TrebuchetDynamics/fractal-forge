@@ -468,6 +468,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
               style: TextButton.styleFrom(
                 minimumSize:
                     Size.square(ControlsHudMetrics.of(context).touchTarget),
+                padding: const EdgeInsetsDirectional.fromSTEB(0, 12, 16, 12),
                 alignment: AlignmentDirectional.centerStart,
               ),
               onPressed: () => setState(() {
@@ -781,30 +782,65 @@ class _ActionButtonsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    return Wrap(
-      spacing: 8,
-      runSpacing: 8,
-      children: [
-        _HudActionButton(
-          icon: Icons.center_focus_strong_rounded,
-          label: l10n.hudResetViewLabel,
-          tooltip: l10n.hudResetViewLabel,
-          onPressed: onResetView,
-        ),
-        _HudActionButton(
-          icon: Icons.settings_backup_restore_rounded,
-          label: l10n.hudResetParamsLabel,
-          tooltip: l10n.hudResetParamsLabel,
-          onPressed: onResetParams,
-        ),
-        _HudActionButton(
-          icon: Icons.shuffle_rounded,
-          label: l10n.randomize,
-          tooltip: l10n.hudRandomizeTooltip,
-          onPressed: onRandomize,
-          isPrimary: true,
-        ),
-      ],
+    const gap = 8.0;
+    final actions = [
+      _HudActionButton(
+        icon: Icons.center_focus_strong_rounded,
+        label: l10n.hudResetViewLabel,
+        tooltip: l10n.hudResetViewLabel,
+        onPressed: onResetView,
+      ),
+      _HudActionButton(
+        icon: Icons.settings_backup_restore_rounded,
+        label: l10n.hudResetParamsLabel,
+        tooltip: l10n.hudResetParamsLabel,
+        onPressed: onResetParams,
+      ),
+      _HudActionButton(
+        icon: Icons.shuffle_rounded,
+        label: l10n.randomize,
+        tooltip: l10n.hudRandomizeTooltip,
+        onPressed: onRandomize,
+        isPrimary: true,
+      ),
+    ];
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        final third = (constraints.maxWidth - 2 * gap) / 3;
+        final half = (constraints.maxWidth - gap) / 2;
+        final padding = _HudActionButton.padding.horizontal;
+        const iconWidth = _HudActionButton.iconSize + _HudActionButton.iconGap;
+        var width = third;
+        final painter = TextPainter(
+          textDirection: Directionality.of(context),
+          textScaler: MediaQuery.textScalerOf(context),
+          locale: Localizations.localeOf(context),
+        );
+        for (final action in actions) {
+          painter.text = TextSpan(
+            text: action.label,
+            style: _HudActionButton.labelStyle,
+          );
+          painter.layout();
+          // In two columns the icon can wrap above the label, but a word
+          // must still fit between the button's horizontal insets.
+          if (painter.minIntrinsicWidth + padding > half) {
+            width = constraints.maxWidth;
+            break;
+          }
+          if (painter.maxIntrinsicWidth + padding + iconWidth > third) {
+            width = half;
+          }
+        }
+        painter.dispose();
+        return Wrap(
+          spacing: gap,
+          runSpacing: gap,
+          children: [
+            for (final action in actions) SizedBox(width: width, child: action),
+          ],
+        );
+      },
     );
   }
 }
@@ -869,13 +905,13 @@ class _HudToggleRow extends StatelessWidget {
     return Material(
       type: MaterialType.transparency,
       child: SwitchListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 4),
+        contentPadding: const EdgeInsetsDirectional.only(end: 4),
         dense: true,
         minTileHeight: target,
         title: Text(label,
             style: TextStyle(
               color: colors.onSurface,
-              fontSize: 14,
+              fontSize: 13,
               fontWeight: FontWeight.w500,
             )),
         value: value,
@@ -894,6 +930,15 @@ class _HudToggleRow extends StatelessWidget {
 
 /// Action button for the HUD (compact, horizontal).
 class _HudActionButton extends StatelessWidget {
+  static const padding = EdgeInsets.symmetric(horizontal: 10, vertical: 8);
+  static const iconSize = 18.0;
+  static const iconGap = 8.0;
+  static const labelStyle = TextStyle(
+    fontFamily: AppTypography.bodyFont,
+    fontSize: 13,
+    fontWeight: FontWeight.w600,
+  );
+
   final IconData icon;
   final String label;
   final String tooltip;
@@ -913,14 +958,11 @@ class _HudActionButton extends StatelessWidget {
     final colors = Theme.of(context).colorScheme;
     final style = FilledButton.styleFrom(
       minimumSize: Size.square(ControlsHudMetrics.of(context).touchTarget),
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+      padding: padding,
       foregroundColor: isPrimary ? colors.onPrimary : colors.onSurfaceVariant,
       backgroundColor: isPrimary ? colors.primary : colors.surfaceContainerHigh,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
-      textStyle: const TextStyle(
-          fontFamily: AppTypography.bodyFont,
-          fontSize: 13,
-          fontWeight: FontWeight.w600),
+      textStyle: labelStyle,
     );
     return Tooltip(
       message: tooltip,
@@ -930,10 +972,10 @@ class _HudActionButton extends StatelessWidget {
         child: Wrap(
           alignment: WrapAlignment.center,
           crossAxisAlignment: WrapCrossAlignment.center,
-          spacing: 8,
+          spacing: iconGap,
           runSpacing: 4,
           children: [
-            Icon(icon, size: 18),
+            Icon(icon, size: iconSize),
             Text(label, semanticsLabel: tooltip, textAlign: TextAlign.center),
           ],
         ),

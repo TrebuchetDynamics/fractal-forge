@@ -47,6 +47,80 @@ void main() {
     await (FontLoader(AppTypography.bodyFont)..addFont(Future.value(bytes)))
         .load();
   });
+
+  testWidgets('Controls rows share one left edge and one label size', (
+    tester,
+  ) async {
+    final harness = FractalControllerWidgetHarness();
+    addTearDown(harness.dispose);
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(375, 667);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.view.resetPhysicalSize);
+
+    for (final id in ['mandelbrot', 'mandelbulb']) {
+      harness.controller.selectModule(harness.registry.byId(id));
+      await tester.pumpWidget(
+        harness.wrapScaffold(const FractalControlsHud(), theme: AppTheme.dark),
+      );
+      await tester.pumpAndSettle();
+      final left = tester.getTopLeft(find.text('Current rule / formula')).dx;
+      expect(left, closeTo(10, 1));
+      for (final label in [
+        'Iterations',
+        if (id == 'mandelbulb') ...['Bailout', 'Power', 'Steps', 'Variant'],
+        'Kaleidoscope',
+      ]) {
+        final text = find.text(label);
+        expect(
+          tester.getTopLeft(text).dx,
+          closeTo(left, 1),
+          reason: '$id $label',
+        );
+        final style = tester
+            .widget<RichText>(
+              find.descendant(of: text, matching: find.byType(RichText)),
+            )
+            .text
+            .style!;
+        expect(style.fontSize, 13, reason: '$id $label');
+        expect(style.fontWeight, FontWeight.w500, reason: '$id $label');
+      }
+      final actions = find.byType(FilledButton);
+      expect(actions, findsNWidgets(3));
+      expect(
+        find.descendant(of: actions.last, matching: find.text('Randomize')),
+        findsOneWidget,
+      );
+      final width = tester.getSize(actions.first).width;
+      expect(tester.getTopLeft(actions.at(1)).dy,
+          tester.getTopLeft(actions.first).dy);
+      expect(tester.getTopLeft(actions.last).dy,
+          greaterThan(tester.getTopLeft(actions.first).dy));
+      for (final action in [actions.at(1), actions.last]) {
+        expect(tester.getSize(action).width, closeTo(width, 1));
+      }
+    }
+  });
+
+  testWidgets('Controls actions share a row when all labels fit',
+      (tester) async {
+    final harness = FractalControllerWidgetHarness();
+    addTearDown(harness.dispose);
+    await tester.pumpWidget(harness.wrapScaffold(
+      const FractalControlsHud(),
+      theme: AppTheme.dark,
+    ));
+    await tester.pumpAndSettle();
+    final actions = find.byType(FilledButton);
+    final first = tester.getRect(actions.first);
+    for (final action in [actions.at(1), actions.last]) {
+      final rect = tester.getRect(action);
+      expect(rect.width, closeTo(first.width, 1));
+      expect(rect.top, first.top);
+    }
+  });
+
   for (final language in ['en', 'es']) {
     for (final width in [320.0, 360.0, 390.0]) {
       for (final scale in [1.0, 2.0, 3.0]) {
@@ -102,6 +176,10 @@ void main() {
               final buttonFinder = find.widgetWithText(FilledButton, label);
               final size = tester.getSize(buttonFinder);
               expect(size.width, greaterThanOrEqualTo(48));
+              if (scale == 3) {
+                expect(size.width, closeTo(width - 20, 1),
+                    reason: 'Large labels need the full body width');
+              }
               expect(size.height, greaterThanOrEqualTo(48));
               final rect = tester.getRect(textFinder);
               expect(rect.left, greaterThanOrEqualTo(0));
