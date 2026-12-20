@@ -314,6 +314,36 @@ void main() {
     }
   });
 
+  for (final size in const [Size(320, 568), Size(667, 375)]) {
+    for (final scale in [1.0, 2.0]) {
+      testWidgets('Tools fits Ambient sound at $size x$scale', (tester) async {
+        SharedPreferences.setMockInitialValues({});
+        final settings = await RendererSettingsService.create();
+        addTearDown(settings.dispose);
+        await _pumpToolbar(tester,
+            viewport: size, textScale: scale, settings: settings);
+        await _openMore(tester);
+        final ambient = _tool('viewerAmbientSoundButton');
+        await tester.ensureVisible(ambient);
+        await tester.pumpAndSettle();
+        expect(ambient.hitTestable(), findsOneWidget);
+        expect(tester.takeException(), isNull);
+      });
+    }
+  }
+
+  testWidgets('export locks access to Ambient sound in Tools', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    await _pumpToolbar(tester,
+        viewport: const Size(375, 667), settings: settings, isExporting: true);
+    await _openMore(tester);
+    expect(find.byType(BottomSheet), findsNothing);
+    expect(_tool('viewerAmbientSoundButton'), findsNothing);
+    expect(settings.ambientSoundEnabled, isFalse);
+  });
+
   for (final size in const [Size(390, 844), Size(360, 780), Size(1200, 800)]) {
     testWidgets('Edit uses compact paired settings at $size', (tester) async {
       final captureDir = Platform.environment['UI_CAPTURE_DIR'];

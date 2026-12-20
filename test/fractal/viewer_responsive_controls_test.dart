@@ -21,6 +21,7 @@ const _requiredTools = [
   ValueKey('viewerRandomOptionsAction'),
   ValueKey('viewerAutoExploreButton'),
   ValueKey('viewerAutoExploreButtonOptions'),
+  ValueKey('viewerAmbientSoundButton'),
   ValueKey('viewerColorCycleButton'),
   ValueKey('viewerColorCycleButtonOptions'),
   ValueKey('viewerKaleidoscopeFab'),

@@ -108,6 +108,49 @@ void main() {
     expect(engine.volumes, isEmpty);
   });
 
+  testWidgets('Ambient sound matches the Kaleidoscope toggle row', (
+    tester,
+  ) async {
+    final (settings, _) = await _openViewer(tester, _FakeEngine());
+    await _openTools(tester);
+    final ambient = find.text('Ambient sound');
+    final effect = find.text('Kaleidoscope');
+    final ambientStyle = tester.widget<Text>(ambient).style;
+    final effectStyle = tester.widget<Text>(effect).style!;
+    expect(ambientStyle?.fontSize, effectStyle.fontSize);
+    expect(ambientStyle?.fontWeight, effectStyle.fontWeight);
+    expect(
+      tester.getTopLeft(ambient).dx,
+      closeTo(tester.getTopLeft(effect).dx, 1),
+    );
+
+    Finder iconIn(Finder title, IconData icon) => find.descendant(
+      of: find.ancestor(of: title, matching: find.byType(Row)).first,
+      matching: find.byIcon(icon),
+    );
+    expect(
+      tester.widget<Icon>(iconIn(ambient, Icons.volume_up_outlined)).color,
+      tester.widget<Icon>(iconIn(effect, Icons.filter_vintage_rounded)).color,
+    );
+    for (final title in [ambient, effect]) {
+      final toggle = iconIn(title, Icons.toggle_off_outlined);
+      expect(
+        tester.getRect(toggle).left,
+        greaterThanOrEqualTo(tester.getRect(title).right),
+      );
+    }
+
+    await tester.tap(_toggle);
+    await tester.pumpAndSettle();
+    expect(settings.ambientSoundEnabled, isTrue);
+    expect(iconIn(ambient, Icons.toggle_on_outlined), findsOneWidget);
+    await tester.tap(_toggle);
+    await tester.pumpAndSettle();
+    expect(settings.ambientSoundEnabled, isFalse);
+    expect(iconIn(ambient, Icons.toggle_off_outlined), findsOneWidget);
+    await tester.pump(oneSecond);
+  });
+
   testWidgets(
     'Tools fades in; depth glides; export and lifecycle mute the drone',
     (tester) async {
@@ -285,7 +328,7 @@ void main() {
     },
   );
 
-  testWidgets('a failed device start rolls back the switch and permits retry', (
+  testWidgets('a failed device start rolls back the toggle and permits retry', (
     tester,
   ) async {
     final pending = Completer<void>();
@@ -317,7 +360,7 @@ void main() {
     ('en', 'Ambient sound'),
     ('es', 'Sonido ambiental'),
   ]) {
-    testWidgets('Tools switch is named and reachable in $language', (
+    testWidgets('Tools toggle is named once and reachable in $language', (
       tester,
     ) async {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -336,6 +379,7 @@ void main() {
       expect(size.width, greaterThanOrEqualTo(48));
       expect(size.height, greaterThanOrEqualTo(48));
       final semantics = find.bySemanticsLabel(label);
+      expect(semantics, findsOneWidget);
       expect(
         tester
             .getSemantics(semantics)

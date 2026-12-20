@@ -529,6 +529,10 @@ class FractalViewControls extends StatelessWidget {
                                       .onSurfaceVariant,
                                   letterSpacing: 0.3))),
                 );
+            // Keep long labels inside the short viewport without capping scale.
+            final compactLabelStyle = tiny && media.textScaler.scale(12) > 24
+                ? Theme.of(context).textTheme.labelSmall
+                : null;
             Widget rowFor(ViewerTool tool) {
               final presentation = resolveViewerTool(tool, toolContext);
               final order = rowOrder++;
@@ -559,18 +563,9 @@ class FractalViewControls extends StatelessWidget {
                                 !commands.motion.fourierAvailable
                             ? presentation.hint
                             : null,
-                        // Keep the full Save & share label inside the short
-                        // viewport at large text scales, without capping scale.
-                        labelStyle: tool == ViewerTool.saveShareOptions &&
-                                tiny &&
-                                media.textScaler.scale(12) > 24
-                            ? Theme.of(context).textTheme.labelSmall
+                        labelStyle: tool == ViewerTool.saveShareOptions
+                            ? compactLabelStyle
                             : null,
-                        trailingIcon: switch (toggled) {
-                          true => Icons.toggle_on_outlined,
-                          false => Icons.toggle_off_outlined,
-                          null => null,
-                        },
                         toggled: toggled,
                         row: true,
                         dense: short,
@@ -651,18 +646,22 @@ class FractalViewControls extends StatelessWidget {
                     ],
                   ],
                   if (showAmbient)
-                    FocusTraversalOrder(
-                      order: NumericFocusOrder(rowOrder++),
-                      child: Material(
-                        type: MaterialType.transparency,
-                        child: SwitchListTile(
-                          key: const ValueKey('viewerAmbientSoundButton'),
-                          secondary: const Icon(Icons.volume_up_outlined),
-                          title: Text(l10n.ambientSound),
-                          value: settings.ambientSoundEnabled,
-                          onChanged:
-                              isExporting ? null : settings.setAmbientSoundEnabled,
-                        ),
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 2),
+                      child: _ViewerTool(
+                        toolKey: const ValueKey('viewerAmbientSoundButton'),
+                        icon: Icons.volume_up_outlined,
+                        label: l10n.ambientSound,
+                        labelStyle: compactLabelStyle,
+                        row: true,
+                        dense: short,
+                        sortOrder: rowOrder++,
+                        selected: settings.ambientSoundEnabled,
+                        toggled: settings.ambientSoundEnabled,
+                        onPressed: isExporting
+                            ? null
+                            : () => settings.setAmbientSoundEnabled(
+                                !settings.ambientSoundEnabled),
                       ),
                     ),
                 ],
@@ -978,6 +977,11 @@ class _ViewerToolState extends State<_ViewerTool> {
         : widget.selected == true
             ? colors.onSecondaryContainer
             : colors.onSurface;
+    final trailingIcon = switch (widget.toggled) {
+      true => Icons.toggle_on_outlined,
+      false => Icons.toggle_off_outlined,
+      null => widget.trailingIcon,
+    };
     final labelStyle =
         widget.labelStyle ?? Theme.of(context).textTheme.labelMedium!;
     final caption = Text(widget.label,
@@ -1032,8 +1036,8 @@ class _ViewerToolState extends State<_ViewerTool> {
                             ],
                           ),
                   ),
-                  if (widget.trailingIcon != null)
-                    Icon(widget.trailingIcon,
+                  if (trailingIcon != null)
+                    Icon(trailingIcon,
                         size: 20,
                         color: disabled && widget.description != null
                             ? foreground.withValues(alpha: 0.38)
