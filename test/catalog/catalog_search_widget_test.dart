@@ -1199,9 +1199,9 @@ void main() {
     tester.state<ScrollableState>(scrollable).position.jumpTo(2000);
     await tester.pump();
 
-    // The only mask is the category rail's scroll affordance; no thumbnail
+    // Only the collection and category rails have scroll cues; no thumbnail
     // gains a shader layer during recycling.
-    expect(find.byType(ShaderMask), findsOneWidget);
+    expect(find.byType(ShaderMask), findsNWidgets(2));
     expect(
         find.descendant(
             of: find.byType(ShaderMask),

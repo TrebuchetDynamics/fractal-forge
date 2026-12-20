@@ -216,6 +216,25 @@ void main() {
       }
     }
 
+    testWidgets('collection row shows a scroll cue at large text',
+        (tester) async {
+      final scroll = find.byKey(const Key('catalogCollectionAndDimensionScroll'));
+      final recent = find.byKey(const Key('catalogCategoryChip_recent'));
+      for (final size in const [Size(411, 891), Size(360, 640)]) {
+        await _pumpCatalog(tester, size: size, textScale: 2.0);
+        expect(find.ancestor(of: scroll, matching: find.byType(ShaderMask)),
+            findsOneWidget, reason: '$size');
+
+        final viewport = tester.getRect(scroll);
+        expect(tester.getRect(recent).right, greaterThan(viewport.right));
+        await tester.drag(scroll, const Offset(-500, 0));
+        await tester.pumpAndSettle();
+        final chip = tester.getRect(recent);
+        expect(chip.intersect(viewport), chip, reason: '$size');
+        await tester.pumpWidget(const SizedBox.shrink());
+      }
+    });
+
     // The repo's layout sweep in test/layout covers 375/428/768 at up to 2.0x.
     // The narrow widths and 3.0x below are where the sheets and the HUD broke,
     // so the catalogue is held to them too.

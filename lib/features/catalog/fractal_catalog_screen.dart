@@ -956,36 +956,38 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
             Row(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
-                    key: const Key('catalogCollectionAndDimensionScroll'),
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      children: [
-                        _DimChip(
-                          chipKey: const Key('catalogCollectionChip_explore'),
-                          label: l10n.tabExplore,
-                          count: _catalog!.exploreEntries.length,
-                          selected: _selectedCollection == null,
-                          onTap: () => _setSelectedCollection(null),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        _DimChip(
-                          chipKey: const Key('catalogCategoryChip_favorites'),
-                          label: _categoryDisplayLabel(_favoritesCategory),
-                          count: _favoriteCatalogIds.length,
-                          selected: _selectedCollection == _favoritesCategory,
-                          onTap: () =>
-                              _setSelectedCollection(_favoritesCategory),
-                        ),
-                        const SizedBox(width: AppSpacing.sm),
-                        _DimChip(
-                          chipKey: const Key('catalogCategoryChip_recent'),
-                          label: _categoryDisplayLabel(_recentCategory),
-                          count: _recentCatalogIds.length,
-                          selected: _selectedCollection == _recentCategory,
-                          onTap: () => _setSelectedCollection(_recentCategory),
-                        ),
-                      ],
+                  child: _ScrollEdgeFade(
+                    child: SingleChildScrollView(
+                      key: const Key('catalogCollectionAndDimensionScroll'),
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          _DimChip(
+                            chipKey: const Key('catalogCollectionChip_explore'),
+                            label: l10n.tabExplore,
+                            count: _catalog!.exploreEntries.length,
+                            selected: _selectedCollection == null,
+                            onTap: () => _setSelectedCollection(null),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          _DimChip(
+                            chipKey: const Key('catalogCategoryChip_favorites'),
+                            label: _categoryDisplayLabel(_favoritesCategory),
+                            count: _favoriteCatalogIds.length,
+                            selected: _selectedCollection == _favoritesCategory,
+                            onTap: () =>
+                                _setSelectedCollection(_favoritesCategory),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          _DimChip(
+                            chipKey: const Key('catalogCategoryChip_recent'),
+                            label: _categoryDisplayLabel(_recentCategory),
+                            count: _recentCatalogIds.length,
+                            selected: _selectedCollection == _recentCategory,
+                            onTap: () => _setSelectedCollection(_recentCategory),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
