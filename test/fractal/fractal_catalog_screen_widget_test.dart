@@ -77,7 +77,7 @@ void main() {
         accessibility: accessibility,
         rendererSettings: rendererSettings,
         locale: locale,
-        theme: theme,
+        theme: theme ?? AppTheme.dark,
         textScale: textScale,
         extraProviders: [Provider.value(value: presetStore)],
         home: Scaffold(

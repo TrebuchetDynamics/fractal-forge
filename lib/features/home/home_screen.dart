@@ -566,6 +566,10 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
 
   @override
   Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final accent = theme.textButtonTheme.style?.foregroundColor?.resolve({}) ??
+        colors.primary;
     final minimumControlSize =
         context.watch<AccessibilityService>().largeTargetsEnabled
             ? const Size.square(56)
@@ -579,13 +583,13 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
             // Shimmer sweeps left-to-right across the bottom border only.
             final sweep = _shimmerAnim.value;
             return Container(
-              color: AppColors.surface.withValues(alpha: 0.85),
+              color: theme.appBarTheme.backgroundColor ?? colors.surface,
               foregroundDecoration: BoxDecoration(
                 border: Border(
                   bottom: BorderSide(
                     color: Color.lerp(
-                      AppColors.border.withValues(alpha: 0.3),
-                      AppColors.primaryLight.withValues(alpha: 0.55),
+                      colors.outlineVariant.withValues(alpha: 0.3),
+                      accent.withValues(alpha: 0.55),
                       // Bell-curve brightness: peak at sweep == 0.5
                       (1.0 - (sweep - 0.5).abs() * 2.0).clamp(0.0, 1.0),
                     )!,
@@ -623,7 +627,7 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
                                   borderRadius: BorderRadius.circular(8),
                                   boxShadow: [
                                     BoxShadow(
-                                      color: AppColors.primary.withValues(
+                                      color: colors.primary.withValues(
                                         alpha: 0.3,
                                       ),
                                       blurRadius: 8,
@@ -640,12 +644,12 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
                                     fit: BoxFit.cover,
                                     errorBuilder: (context, error, stackTrace) {
                                       return Container(
-                                        color: AppColors.primary.withValues(
+                                        color: colors.primary.withValues(
                                           alpha: 0.2,
                                         ),
-                                        child: const Icon(
+                                        child: Icon(
                                           Icons.blur_circular,
-                                          color: AppColors.primary,
+                                          color: colors.primary,
                                           size: 24,
                                         ),
                                       );
@@ -660,6 +664,7 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
                                   child: Text(
                                     widget.title,
                                     style: AppTypography.titleLarge.copyWith(
+                                      color: colors.onSurface,
                                       fontWeight: FontWeight.w700,
                                       letterSpacing: 0.5,
                                     ),
@@ -688,12 +693,12 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
                                         vertical: 3,
                                       ),
                                       decoration: BoxDecoration(
-                                        color: AppColors.primary.withValues(
+                                        color: colors.primary.withValues(
                                           alpha: 0.12,
                                         ),
                                         borderRadius: BorderRadius.circular(20),
                                         border: Border.all(
-                                          color: AppColors.primary.withValues(
+                                          color: colors.primary.withValues(
                                             alpha: 0.28,
                                           ),
                                           width: 1,
@@ -701,8 +706,9 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
                                       ),
                                       child: Text(
                                         l10n.homeFractalCountBadge,
-                                        style: AppTypography.labelSmall.copyWith(
-                                          color: AppColors.primaryLight,
+                                        style:
+                                            AppTypography.labelSmall.copyWith(
+                                          color: accent,
                                           fontWeight: FontWeight.w600,
                                           fontSize: 10,
                                           letterSpacing: 0.2,
@@ -720,10 +726,10 @@ class _PremiumAppBarState extends State<_PremiumAppBar>
                                       style: IconButton.styleFrom(
                                         minimumSize: minimumControlSize,
                                         foregroundColor: toolbar.isSearchVisible
-                                            ? AppColors.primary
-                                            : AppColors.textSecondary,
+                                            ? colors.primary
+                                            : colors.onSurfaceVariant,
                                         backgroundColor: toolbar.isSearchVisible
-                                            ? AppColors.primary.withValues(
+                                            ? colors.primary.withValues(
                                                 alpha: 0.16,
                                               )
                                             : Colors.transparent,

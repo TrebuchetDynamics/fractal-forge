@@ -688,6 +688,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final criteria = _currentFilterCriteria;
     final catalog = _catalog!;
     // Favorites keeps its existing variant grouping in every layout.
@@ -764,7 +765,9 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
         filterResult,
       ),
       child: DecoratedBox(
-        decoration: const BoxDecoration(gradient: AppColors.cosmicGradient),
+        decoration: theme.usesCosmicBackground
+            ? const BoxDecoration(gradient: AppColors.cosmicGradient)
+            : BoxDecoration(color: theme.scaffoldBackgroundColor),
         child: CustomScrollView(
           controller: _scrollController,
           slivers: [
@@ -915,12 +918,14 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     AppLocalizations l10n,
     CatalogFilterResult filterResult,
   ) {
+    final theme = Theme.of(context);
     return DecoratedBox(
       key: _filterBarKey,
       decoration: BoxDecoration(
-        color: AppColors.background,
+        color: theme.scaffoldBackgroundColor,
         border: Border(
-          bottom: BorderSide(color: AppColors.border.withValues(alpha: 0.6)),
+          bottom: BorderSide(
+              color: theme.colorScheme.outlineVariant.withValues(alpha: 0.6)),
         ),
       ),
       child: Column(
@@ -1001,6 +1006,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
 
   Widget _buildDimensionMenu(AppLocalizations l10n, CatalogFilterResult result,
       {required bool compact}) {
+    final colors = Theme.of(context).colorScheme;
     // At phone widths the text menu crowds the three collection tabs. Keep the
     // same menu and tooltip, but present it as a single 48-pixel icon there.
     final compactMenu = compact;
@@ -1052,8 +1058,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
                 // The default disabled colour (38 % opacity) is below 4.5:1.
                 style: selectable(filter)
                     ? null
-                    : TextStyle(
-                        color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    : TextStyle(color: colors.onSurfaceVariant),
               ),
             ),
         ],
@@ -1068,15 +1073,15 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
             hint: l10n.catalogDimensionFilterHint,
             excludeSemantics: true,
             child: compactMenu
-                ? const Center(
+                ? Center(
                     child: Icon(Icons.layers_outlined,
-                        size: 20, color: AppColors.textSecondary),
+                        size: 20, color: colors.onSurfaceVariant),
                   )
                 : Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
-                      const Icon(Icons.layers_outlined,
-                          size: 16, color: AppColors.textSecondary),
+                      Icon(Icons.layers_outlined,
+                          size: 16, color: colors.onSurfaceVariant),
                       const SizedBox(width: 4),
                       Flexible(
                         child: Text(
@@ -1085,12 +1090,12 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
                               : label(_dimensionFilter),
                           maxLines: 1,
                           overflow: TextOverflow.ellipsis,
-                          style:
-                              AppTypography.labelSmall.copyWith(fontSize: 12),
+                          style: AppTypography.labelSmall.copyWith(
+                              fontSize: 12, color: colors.onSurfaceVariant),
                         ),
                       ),
-                      const Icon(Icons.expand_more_rounded,
-                          size: 16, color: AppColors.textSecondary),
+                      Icon(Icons.expand_more_rounded,
+                          size: 16, color: colors.onSurfaceVariant),
                     ],
                   ),
           ),
@@ -1155,6 +1160,8 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
   }
 
   Widget _buildCompactSearchField(AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     return Semantics(
       label: l10n.catalogSearchByNameFormulaOrFamily,
       child: ConstrainedBox(
@@ -1172,19 +1179,19 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
             autocorrect: false,
             enableSuggestions: false,
             onSubmitted: _onSearchSubmitted,
-            style:
-                AppTypography.bodyMedium.copyWith(color: AppColors.textPrimary),
+            style: AppTypography.bodyMedium.copyWith(color: colors.onSurface),
             decoration: InputDecoration(
               isDense: true,
               filled: true,
-              fillColor: AppColors.surfaceVariant,
+              fillColor: theme.inputDecorationTheme.fillColor,
               hintText: l10n.catalogNameFormulaOrFamily,
               hintStyle: AppTypography.bodyMedium
-                  .copyWith(color: AppColors.textSecondary),
+                  .copyWith(color: colors.onSurfaceVariant),
               prefixIcon: Icon(
                 Icons.search_rounded,
-                color:
-                    _isSearchFocused ? AppColors.primary : AppColors.textMuted,
+                color: _isSearchFocused
+                    ? colors.primary
+                    : theme.inputDecorationTheme.prefixIconColor,
               ),
               // No suffix widget for an empty field: an empty one still changes
               // the field's layout (catalog golden images).
@@ -1196,20 +1203,18 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
                       icon: const Icon(Icons.close_rounded, size: 20),
                       onPressed: _clearSearchInput,
                     ),
-              // Keep the resting outline distinct from both the dark bar
-              // and the purple focus outline (>3:1 against each).
+              // Use the full foreground contrast for the resting outline.
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppSpacing.inputRadius),
-                borderSide: const BorderSide(color: AppColors.textPrimary),
+                borderSide: BorderSide(color: colors.onSurface),
               ),
               enabledBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppSpacing.inputRadius),
-                borderSide: const BorderSide(color: AppColors.textPrimary),
+                borderSide: BorderSide(color: colors.onSurface),
               ),
               focusedBorder: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(AppSpacing.inputRadius),
-                borderSide:
-                    const BorderSide(color: AppColors.primary, width: 2),
+                borderSide: BorderSide(color: colors.primary, width: 2),
               ),
               contentPadding: const EdgeInsets.symmetric(
                 horizontal: 12,
