@@ -1665,6 +1665,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_view_controls.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('TOOLS-DENSE-ROWS-937', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
