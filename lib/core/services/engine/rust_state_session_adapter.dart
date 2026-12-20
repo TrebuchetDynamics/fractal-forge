@@ -189,9 +189,9 @@ class RustStateSessionAdapter {
         !_isU64(next.revision) ||
         !_isU64(next.trajectoryGeneration) ||
         (frame != null && frame is! Map<String, Object?>) ||
-        !_effectsFit(pending.action, reply) ||
         generation == null ||
         !_isU64(generation) ||
+        !_effectsFit(pending.action, reply) ||
         (next.data.containsKey('physicalGeneration') &&
             next.data['physicalGeneration'] != generation)) {
       _releaseReply(reply);
@@ -203,26 +203,68 @@ class RustStateSessionAdapter {
     return SessionResult(SessionAdmission.accepted, reply: reply);
   }
 
-  // Check the shape of detached effects, not Rust's hidden recognizer state.
-  // Already disposed input can legitimately produce no effects at all.
+  // Match the two ordered vectors without predicting gesture recognition.
   bool _effectsFit(SessionAction action, SessionReply reply) {
-    if (reply.keys.isEmpty && reply.interactions.isEmpty) return true;
-    final inputs = action.events
-        .where((event) => !event.consumed)
-        .map((event) => event.kind)
-        .takeWhile((kind) => kind != SessionInputKind.disposeInput);
-    final corrections = reply.interactions
-        .where((i) => i == StateInteraction.correction)
-        .length;
-    return reply.keys.length ==
-            inputs.where((i) => i == SessionInputKind.key).length &&
-        (action.viewerKeysEnabled ||
-            !reply.keys.contains(StateKeyDisposition.handled)) &&
-        corrections ==
-            inputs.where((i) => i == SessionInputKind.wheel).length &&
-        (corrections == reply.interactions.length ||
-            inputs.contains(SessionInputKind.pointer) ||
-            inputs.contains(SessionInputKind.pump));
+    // Only previously disposed input can suppress *all* wheel/key results.
+    // Disposal advances both revision and generation; later ignored events
+    // leave that generation unchanged.
+    final before = _checkpoint!;
+    final previous = before.data['physicalGeneration'];
+    if (reply.keys.isEmpty &&
+        reply.interactions.isEmpty &&
+        before.revision != BigInt.zero &&
+        reply.physicalGeneration != BigInt.zero &&
+        (previous == null || previous == reply.physicalGeneration)) return true;
+
+    var key = 0, interaction = 0;
+    bool take(StateInteraction value) {
+      if (interaction == reply.interactions.length ||
+          reply.interactions[interaction] != value) return false;
+      interaction++;
+      return true;
+    }
+
+    StateFocus? focus;
+    for (final event in action.events) {
+      if (event.consumed) continue;
+      if (event.kind == SessionInputKind.disposeInput) break;
+      switch (event.kind) {
+        case SessionInputKind.focus:
+          focus = event.data['focus'] as StateFocus;
+        case SessionInputKind.key:
+          if (key == reply.keys.length) return false;
+          final disposition = reply.keys[key++];
+          final shortcut = action.viewerKeysEnabled &&
+              event.data['phase'] == StateKeyPhase.down &&
+              event.data['key'] != StateKey.unknown;
+          // Focus is unknown until an unconsumed focus event in this batch.
+          final valid = switch (focus) {
+            null => shortcut || disposition != StateKeyDisposition.handled,
+            StateFocus.control =>
+              disposition == StateKeyDisposition.controlHandled,
+            StateFocus.canvas when shortcut =>
+              disposition == StateKeyDisposition.handled,
+            _ => disposition == StateKeyDisposition.ignored,
+          };
+          if (!valid) return false;
+        case SessionInputKind.wheel:
+          if (!take(StateInteraction.correction)) return false;
+        case SessionInputKind.pump:
+          take(StateInteraction.end);
+        case SessionInputKind.pointer:
+          // An up may start both a tap and a gesture on remaining pointers.
+          final phase = event.data['phase'];
+          if (phase != StatePointerPhase.down && take(StateInteraction.start)) {
+            if (phase == StatePointerPhase.up) take(StateInteraction.start);
+          } else if (phase != StatePointerPhase.move) {
+            take(StateInteraction.end);
+          }
+        case SessionInputKind.wall:
+        case SessionInputKind.disposeInput:
+          break;
+      }
+    }
+    return key == reply.keys.length && interaction == reply.interactions.length;
   }
 
   Future<SessionResult> refresh() => _admit(() async {

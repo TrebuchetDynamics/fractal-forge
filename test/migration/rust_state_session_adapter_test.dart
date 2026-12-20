@@ -334,6 +334,76 @@ void main() {
     expect(owned.closes, 1);
   });
 
+  test('missing or misordered physical effects keep the receipt recoverable',
+      () async {
+    final backend = FakeBackend();
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    addTearDown(adapter.dispose);
+    final before = adapter.checkpoint;
+    SessionEvent event(int sequence, SessionInput input) => SessionEvent(
+        sequence: BigInt.from(sequence), consumed: false, input: input);
+    final action = SessionAction.physical([
+      ...wheelAndKey().events,
+      event(43, SessionInput.key(StateKey.right, StateKeyPhase.up)),
+      event(44, SessionInput.pump(generation: BigInt.zero, deltaUs: 1)),
+      event(45, SessionInput.focus(StateFocus.control)),
+      event(46, SessionInput.key(StateKey.left, StateKeyPhase.down))
+    ]);
+    const keys = [
+      StateKeyDisposition.handled,
+      StateKeyDisposition.ignored,
+      StateKeyDisposition.controlHandled
+    ];
+    const correction = StateInteraction.correction;
+    for (final reply in [
+      SessionReply(snapshot(1), physicalGeneration: BigInt.zero),
+      SessionReply(snapshot(1),
+          physicalGeneration: BigInt.zero,
+          keys: [keys[1], keys[0], keys[2]],
+          interactions: [correction]),
+      SessionReply(snapshot(1),
+          physicalGeneration: BigInt.zero,
+          keys: [keys[0], keys[1], StateKeyDisposition.handled],
+          interactions: [correction]),
+      SessionReply(snapshot(1),
+          physicalGeneration: BigInt.zero,
+          keys: keys,
+          interactions: [StateInteraction.end, correction]),
+      SessionReply(snapshot(1),
+          physicalGeneration: BigInt.zero,
+          keys: keys,
+          interactions: [correction, StateInteraction.start])
+    ]) {
+      backend.response = reply;
+      final result = await (backend.calls.isEmpty
+          ? adapter.apply(action)
+          : adapter.recoverPhysical());
+      expect(result.admission, SessionAdmission.unresolved);
+      expect(result.reply, isNull);
+      expect(adapter.checkpoint, same(before));
+      expect(adapter.pendingPhysical, same(action));
+    }
+    backend.response = SessionReply(snapshot(1),
+        physicalGeneration: BigInt.zero,
+        keys: keys,
+        interactions: [correction]);
+    expect(
+        (await adapter.recoverPhysical()).admission, SessionAdmission.accepted);
+
+    // Disposed input still advances revisions but emits no further effects.
+    backend.response =
+        SessionReply(snapshot(2), physicalGeneration: BigInt.one);
+    final dispose =
+        SessionAction.physical([event(47, SessionInput.disposeInput())]);
+    expect((await adapter.apply(dispose)).admission, SessionAdmission.accepted);
+    backend.response =
+        SessionReply(snapshot(3), physicalGeneration: BigInt.one);
+    final ignored = SessionAction.physical(
+        [event(48, SessionInput.key(StateKey.right, StateKeyPhase.down))]);
+    expect((await adapter.apply(ignored)).admission, SessionAdmission.accepted);
+  });
+
   test('physical u64 bounds and batch cap are enforced before dispatch',
       () async {
     final max = (BigInt.one << 64) - BigInt.one;

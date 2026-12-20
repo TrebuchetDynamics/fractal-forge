@@ -59,7 +59,9 @@ from the first submission:
 
 - `accepted`: consume the detached keys, interactions and generation once. Both
   Applied and Recovered require the original owner, exactly base + 1, a valid
-  physical generation and the frame checks below.
+  physical generation and the frame checks below. The adapter checks the order
+  and shape of effects against the batch without reconstructing Rust's hidden
+  input state. For example, a key-up cannot produce a handled viewer shortcut.
 - `rejected` with `PhysicalRejected`: nothing committed. For example, correct
   `Physical(InvalidInput)` on event 42 and submit **both** 41 and 42 again.
 - `unresolved`: transport, detachment or validation failed, or Rust reported a
