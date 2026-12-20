@@ -109,6 +109,59 @@ class _ToolbarStore extends InMemorySharedPreferencesStore {
 }
 
 void main() {
+  testWidgets('Settings keeps on/off rows together and About last',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(720, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await _pumpScreen(tester, initialPreferences: {
+      'ambient_sound_enabled': true,
+    });
+
+    const entries = [
+      'Language',
+      'Accessibility',
+      'Controls',
+      'Color Theme',
+      'Formula Lab',
+      'Ambient sound',
+      'Ambient sound volume',
+      'Debug mode',
+      'Exploration time reminder',
+      'Reminder interval',
+      'About',
+    ];
+    for (var i = 1; i < entries.length; i++) {
+      expect(
+        tester.getTopLeft(find.text(entries[i])).dy,
+        greaterThan(tester.getTopLeft(find.text(entries[i - 1])).dy),
+        reason: '${entries[i]} should follow ${entries[i - 1]}',
+      );
+    }
+  });
+
+  testWidgets('Tab reaches Ambient sound before Debug and About after interval',
+      (tester) async {
+    await tester.binding.setSurfaceSize(const Size(720, 1400));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    await _pumpScreen(tester);
+    Focus.of(tester.element(find.text('Formula Lab'))).requestFocus();
+    await tester.pumpAndSettle();
+
+    for (final target in [
+      find.text('Ambient sound'),
+      find.text('Debug mode'),
+      find.text('Exploration time reminder'),
+      find.descendant(
+          of: find.byType(DropdownButton<int>), matching: find.byType(Icon)),
+      find.text('About'),
+    ]) {
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pumpAndSettle();
+      expect(Focus.of(tester.element(target)).hasFocus, isTrue,
+          reason: 'Expected Tab to focus $target');
+    }
+  });
+
   testWidgets('High Contrast colors the Settings cards and icons',
       (tester) async {
     final theme = AppTheme.highContrast;

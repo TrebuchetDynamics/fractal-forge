@@ -120,6 +120,32 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ),
                     const SizedBox(height: AppSpacing.md),
                     Consumer<RendererSettingsService>(
+                      builder: (context, settings, _) => Column(
+                        children: [
+                          SwitchListTile(
+                            key: const Key('settingsAmbientSoundSwitch'),
+                            secondary: const Icon(Icons.volume_up_outlined),
+                            title: Text(l10n.ambientSound),
+                            value: settings.ambientSoundEnabled,
+                            onChanged: settings.setAmbientSoundEnabled,
+                          ),
+                          if (settings.ambientSoundEnabled)
+                            ListTile(
+                              title: Text(l10n.ambientSoundVolume),
+                              subtitle: Slider(
+                                key: const Key('settingsAmbientSoundVolume'),
+                                value: settings.ambientSoundVolume,
+                                divisions: 20,
+                                semanticFormatterCallback: (value) =>
+                                    l10n.ambientSoundVolumePercent(
+                                        (value * 100).round()),
+                                onChanged: settings.setAmbientSoundVolume,
+                              ),
+                            ),
+                        ],
+                      ),
+                    ),
+                    Consumer<RendererSettingsService>(
                       builder: (context, settings, _) => SwitchListTile(
                         key: const Key('settingsDebugModeSwitch'),
                         secondary: const Icon(Icons.bug_report_outlined),
@@ -176,33 +202,6 @@ class _SettingsScreenState extends State<SettingsScreen> {
                       onTap: () {
                         _showAboutDialog(context);
                       },
-                    ),
-                    const SizedBox(height: AppSpacing.md),
-                    Consumer<RendererSettingsService>(
-                      builder: (context, settings, _) => Column(
-                        children: [
-                          SwitchListTile(
-                            key: const Key('settingsAmbientSoundSwitch'),
-                            secondary: const Icon(Icons.volume_up_outlined),
-                            title: Text(l10n.ambientSound),
-                            value: settings.ambientSoundEnabled,
-                            onChanged: settings.setAmbientSoundEnabled,
-                          ),
-                          if (settings.ambientSoundEnabled)
-                            ListTile(
-                              title: Text(l10n.ambientSoundVolume),
-                              subtitle: Slider(
-                                key: const Key('settingsAmbientSoundVolume'),
-                                value: settings.ambientSoundVolume,
-                                divisions: 20,
-                                semanticFormatterCallback: (value) =>
-                                    l10n.ambientSoundVolumePercent(
-                                        (value * 100).round()),
-                                onChanged: settings.setAmbientSoundVolume,
-                              ),
-                            ),
-                        ],
-                      ),
                     ),
                   ]),
                 ),
