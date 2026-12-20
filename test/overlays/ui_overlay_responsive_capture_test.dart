@@ -159,7 +159,7 @@ void main() {
     expect(vertical, isNotEmpty);
     expect(vertical,
         everyElement(predicate((dynamic extent) => extent['viewport'] > 0)));
-    expect(result.measurements!['semantics'], contains('mandelbrot @ 0.3x'));
+    expect(result.measurements!['semantics'], contains('Mandelbrot @ 0.3x'));
   });
 
   testWidgets('resolved theme styles use loaded fonts, not Ahem fallback',

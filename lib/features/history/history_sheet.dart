@@ -673,6 +673,16 @@ class _EmptyState extends StatelessWidget {
   }
 }
 
+String _moduleName(BuildContext context, String moduleId) {
+  final registry = context.read<FractalController>().registry;
+  final module = registry.modules.where((m) => m.id == moduleId).firstOrNull;
+  return module?.displayName(AppLocalizations.of(context)!) ?? moduleId;
+}
+
+// Only unnamed labels start with the stored ID. Keep the model's zoom format.
+String _entryLabel(HistoryEntry entry, String moduleName) =>
+    entry.name ?? entry.displayLabel.replaceFirst(entry.moduleId, moduleName);
+
 /// History entry list tile.
 class _HistoryEntryTile extends StatelessWidget {
   final HistoryEntry entry;
@@ -739,7 +749,7 @@ class _HistoryEntryTile extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        entry.displayLabel,
+                        _entryLabel(entry, _moduleName(context, entry.moduleId)),
                         style: AppTypography.titleMedium.copyWith(
                           color: isCurrent
                               ? AppColors.primary
@@ -833,8 +843,9 @@ class _FavoriteEntryTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final dateFormat =
-        DateFormat.yMMMd(Localizations.localeOf(context).languageCode);
+    final moduleName = _moduleName(context, entry.moduleId);
+    final date = DateFormat.yMMMd(Localizations.localeOf(context).languageCode)
+        .format(entry.visitedAt);
 
     return Container(
       margin: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -872,18 +883,13 @@ class _FavoriteEntryTile extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Builder(
-                        builder: (context) {
-                          final l10n = AppLocalizations.of(context)!;
-                          return Text(
-                            entry.name ?? l10n.historyUnnamed,
-                            style: AppTypography.titleMedium,
-                          );
-                        },
+                      Text(
+                        _entryLabel(entry, moduleName),
+                        style: AppTypography.titleMedium,
                       ),
                       const SizedBox(height: 2),
                       Text(
-                        '${entry.moduleId} • ${dateFormat.format(entry.visitedAt)}',
+                        entry.name == null ? date : '$moduleName • $date',
                         style: AppTypography.bodySmall,
                       ),
                     ],
