@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:image/image.dart' as img;
 
@@ -136,14 +137,19 @@ void main() {
     final row = rows
         .singleWhere((r) => r['id'] == 'history-populated--baseline--375x667');
     final result = await captureOverlayRow(tester, row);
-    expect(result.errors, isEmpty);
+    expect(result.failures, isEmpty);
     final measurements = result.measurements!;
     final title = measurements['title'] as List;
-    final action = (measurements['actions'] as List)
-            .singleWhere((action) => action['name'] == 'Save favorite')['rect']
-        as List;
-    expect(title[1], lessThan(action[3]),
-        reason: 'Measure the header beside Save favorite, not the History tab');
+    final l10n = lookupAppLocalizations(const Locale('en'));
+    final action = (measurements['actions'] as List).singleWhere(
+      (action) => action['name'] == l10n.saveAsFavorite,
+    )['rect'] as List;
+    expect(
+      title[1],
+      lessThan(action[3]),
+      reason:
+          'Measure the header above the favorite action, not the History tab',
+    );
     expect(measurements['semantics'], contains('Jan 1 00:00'));
   });
 
@@ -153,7 +159,12 @@ void main() {
     final row = rows
         .singleWhere((r) => r['id'] == 'history-populated--stress--667x375');
     final result = await captureOverlayRow(tester, row);
-    expect(result.errors, isEmpty);
+    expect(result.failures, isEmpty);
+    final l10n = lookupAppLocalizations(const Locale('es'));
+    expect(
+      (result.measurements!['actions'] as List).map((a) => a['name']),
+      unorderedEquals(['Close', l10n.saveAsFavorite]),
+    );
     final extents = result.measurements!['scroll_extents'] as List;
     final vertical = extents.where((extent) => extent['axis'] == 'vertical');
     expect(vertical, isNotEmpty);
@@ -161,6 +172,16 @@ void main() {
         everyElement(predicate((dynamic extent) => extent['viewport'] > 0)));
     expect(result.measurements!['semantics'], contains('Mandelbrot @ 0.3x'));
   });
+
+  for (final row in rows.where(
+    (r) => r['state'] == 'theme-selector' && r['category'] == 'stress',
+  )) {
+    testWidgets('Settings opens ${row['id']}', (tester) async {
+      await loadOverlayCaptureFonts(tester);
+      final result = await captureOverlayRow(tester, row);
+      expect(result.failures, isEmpty);
+    });
+  }
 
   testWidgets('resolved theme styles use loaded fonts, not Ahem fallback',
       (tester) async {
