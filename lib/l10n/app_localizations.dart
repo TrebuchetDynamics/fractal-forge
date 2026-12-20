@@ -3693,6 +3693,18 @@ abstract class AppLocalizations {
   /// **'Cubic Quaternion Julia'**
   String get moduleCubicQuaternionJulia;
 
+  /// Formula and limits: each pixel seeds a finite map iteration, not the whole attractor. Keep short for the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Each pixel starts a finite orbit. The image does not show the full attractor.'**
+  String get mathPixelOrbitLimits;
+
+  /// Formula and limits: explain the finite 3D sample and its 2D projection. Keep short for the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'The image projects six short numerical trajectories onto a plane.'**
+  String get mathAizawaLimits;
+
   /// Short method label in Formula and limits for 3D surfaces sampled along a ray.
   ///
   /// In en, this message translates to:

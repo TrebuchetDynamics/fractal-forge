@@ -1796,6 +1796,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia quaternion bậc ba';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Mỗi điểm ảnh là điểm đầu của một quỹ đạo hữu hạn. Hình ảnh không thể hiện toàn bộ tập hút.';
+
+  @override
+  String get mathAizawaLimits =>
+      'Hình ảnh chiếu sáu quỹ đạo ngắn tính bằng phương pháp số lên một mặt phẳng.';
+
+  @override
   String get mathRayMarching => 'Dò tia theo từng bước';
 
   @override

@@ -1797,6 +1797,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'هر پیکسل آغاز یک مدار با تعداد گام‌های محدود است. تصویر کل جاذب را نشان نمی‌دهد.';
+
+  @override
+  String get mathAizawaLimits =>
+      'تصویر، شش مسیر کوتاه را که به روش عددی محاسبه شده‌اند روی یک صفحه تصویر می‌کند.';
+
+  @override
   String get mathRayMarching => 'پیشروی گام‌به‌گام پرتو';
 
   @override

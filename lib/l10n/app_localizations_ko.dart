@@ -1788,6 +1788,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '3차 사원수 줄리아 집합';
 
   @override
+  String get mathPixelOrbitLimits =>
+      '각 픽셀에서 시작해 궤도를 유한한 횟수만큼 계산합니다. 끌개 전체를 그린 것은 아닙니다.';
+
+  @override
+  String get mathAizawaLimits => '수치 계산으로 구한 짧은 궤적 여섯 개를 평면에 투영합니다.';
+
+  @override
   String get mathRayMarching => '레이 마칭';
 
   @override

@@ -1796,6 +1796,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'घन क्वाटरनियन जूलिया';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'हर पिक्सेल से सीमित चरणों वाली कक्षा शुरू होती है। चित्र पूरा आकर्षक नहीं दिखाता।';
+
+  @override
+  String get mathAizawaLimits =>
+      'चित्र में संख्यात्मक गणना से मिले छह छोटे पथों को एक समतल पर प्रक्षेपित किया गया है।';
+
+  @override
   String get mathRayMarching => 'किरण को चरणों में आगे बढ़ाना';
 
   @override

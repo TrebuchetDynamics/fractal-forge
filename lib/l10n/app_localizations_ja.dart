@@ -1788,6 +1788,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '3次四元数ジュリア集合';
 
   @override
+  String get mathPixelOrbitLimits =>
+      '各ピクセルを始点に有限回だけ軌道を計算します。アトラクター全体を描いたものではありません。';
+
+  @override
+  String get mathAizawaLimits => '数値計算で求めた6本の短い軌道を平面に投影します。';
+
+  @override
   String get mathRayMarching => 'レイマーチング';
 
   @override

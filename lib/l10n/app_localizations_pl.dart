@@ -1803,6 +1803,14 @@ class AppLocalizationsPl extends AppLocalizations {
       'Sześcienny zbiór Julii kwaternionów';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Każdy piksel rozpoczyna skończoną orbitę. Obraz nie przedstawia całego atraktora.';
+
+  @override
+  String get mathAizawaLimits =>
+      'Obraz przedstawia rzut sześciu krótkich trajektorii obliczonych numerycznie na płaszczyznę.';
+
+  @override
   String get mathRayMarching => 'Śledzenie promienia krokami';
 
   @override

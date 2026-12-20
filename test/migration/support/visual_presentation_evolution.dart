@@ -1878,6 +1878,19 @@ const gallery3dFormulasPaths = [
 ];
 const _gallery3dFormulasDeltaHash =
     '58aa691da16769b975baba1a6af8b04b1e3cd47f0b19feb2138ea8d1fe41e35a';
+const galleryAttractorsTask = 'GALLERY-ATTRACTORS-FORMULAS-945';
+const galleryAttractorsPaths = [
+  'lib/core/modules/fractal_mathematics.dart',
+  'lib/features/viewer/chrome/fractal_controls_hud.dart',
+  'lib/shared/widgets/fractal_math_summary.dart',
+  'lib/l10n/app_localizations.dart',
+  'lib/l10n/app_localizations_en.dart',
+  'lib/l10n/app_localizations_es.dart',
+  ..._languageBindings,
+  ..._maintenanceHelpers,
+];
+const _galleryAttractorsDeltaHash =
+    'bf66b9dfd354f8100fd9a42834a6b97d622a8277c609a4d0f0056a33da9a4880';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2784,6 +2797,7 @@ void validateVisualStage(Map stage,
         chenDadrasTrajectoriesTask => chenDadrasTrajectoriesPaths,
         boualiTrajectoryTask => boualiTrajectoryPaths,
         gallery3dFormulasTask => gallery3dFormulasPaths,
+        galleryAttractorsTask => galleryAttractorsPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2975,6 +2989,7 @@ void validateVisualStage(Map stage,
   final chebyshevJuliaBands = stage['task'] == chebyshevJuliaBandsTask;
   final boualiTrajectory = stage['task'] == boualiTrajectoryTask;
   final gallery3dFormulas = stage['task'] == gallery3dFormulasTask;
+  final galleryAttractors = stage['task'] == galleryAttractorsTask;
   final chenDadrasTrajectories = stage['task'] == chenDadrasTrajectoriesTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
@@ -3134,6 +3149,7 @@ void validateVisualStage(Map stage,
         chenDadrasTrajectories ||
         boualiTrajectory ||
         gallery3dFormulas ||
+        galleryAttractors ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -3293,6 +3309,9 @@ void validateVisualStage(Map stage,
   } else if (chebyshevJuliaBands) {
     visualRequire(visualHash(deltas) == _chebyshevJuliaBandsDeltaHash,
         'unapproved CHEBYSHEV-JULIA-BANDS-839 semantic deltas');
+  } else if (galleryAttractors) {
+    visualRequire(visualHash(deltas) == _galleryAttractorsDeltaHash,
+        'unapproved GALLERY-ATTRACTORS-FORMULAS-945 semantic deltas');
   } else if (gallery3dFormulas) {
     visualRequire(visualHash(deltas) == _gallery3dFormulasDeltaHash,
         'unapproved GALLERY-3D-FORMULAS-944 semantic deltas');
@@ -4562,6 +4581,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == chenDadrasTrajectoriesTask ||
               stage['task'] == boualiTrajectoryTask ||
               (stage['task'] == gallery3dFormulasTask && name == 'capabilities') ||
+              (stage['task'] == galleryAttractorsTask && name == 'capabilities') ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

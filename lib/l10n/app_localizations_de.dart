@@ -1798,6 +1798,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kubische Quaternionen-Julia-Menge';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Jedes Pixel startet eine endliche Bahn. Das Bild zeigt nicht den gesamten Attraktor.';
+
+  @override
+  String get mathAizawaLimits =>
+      'Das Bild projiziert sechs kurze, numerisch berechnete Bahnen auf eine Ebene.';
+
+  @override
   String get mathRayMarching => 'Schrittweise Strahlverfolgung';
 
   @override

@@ -1,5 +1,7 @@
 {
   "@@locale": "pt_BR",
+  "mathPixelOrbitLimits": "Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.",
+  "mathAizawaLimits": "A imagem projeta seis trajetórias numéricas curtas em um plano.",
   "mathRayMarching": "Avanço do raio em etapas",
   "mathRayMarchingLimits": "O avanço do raio usa uma estimativa de distância com um limite fixo de iterações."
 }

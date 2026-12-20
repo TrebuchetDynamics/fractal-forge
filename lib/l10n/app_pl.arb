@@ -661,6 +661,8 @@
   "dlaTruncated": "Osiągnięto limit kroków",
   "mathDla3d": "Cząstki poruszają się losowo i przylegają do sąsiednich ścian na skończonej siatce.",
   "moduleCubicQuaternionJulia": "Sześcienny zbiór Julii kwaternionów",
+  "mathPixelOrbitLimits": "Każdy piksel rozpoczyna skończoną orbitę. Obraz nie przedstawia całego atraktora.",
+  "mathAizawaLimits": "Obraz przedstawia rzut sześciu krótkich trajektorii obliczonych numerycznie na płaszczyznę.",
   "mathRayMarching": "Śledzenie promienia krokami",
   "mathRayMarchingLimits": "Przy śledzeniu promienia krokami odległość szacuje się ze stałym limitem iteracji.",
   "mathCubicQuaternionLimits": "Rozdzielczość jest ograniczona. Szczegóły cieńsze niż jeden krok promienia mogą zniknąć.",

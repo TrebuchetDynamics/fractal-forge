@@ -1801,6 +1801,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia cúbico de quatérnios';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.';
+
+  @override
+  String get mathAizawaLimits =>
+      'A imagem projeta seis trajetórias numéricas curtas em um plano.';
+
+  @override
   String get mathRayMarching => 'Avanço do raio em etapas';
 
   @override
@@ -9178,6 +9186,14 @@ class AppLocalizationsPt extends AppLocalizations {
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get mathPixelOrbitLimits =>
+      'Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.';
+
+  @override
+  String get mathAizawaLimits =>
+      'A imagem projeta seis trajetórias numéricas curtas em um plano.';
 
   @override
   String get mathRayMarching => 'Avanço do raio em etapas';

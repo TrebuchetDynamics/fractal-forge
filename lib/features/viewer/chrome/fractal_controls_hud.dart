@@ -25,9 +25,10 @@ import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 Map<String, Object> viewerFormulaParams(FractalController controller) {
   final params = controller.params;
   final iterations = params['iterations'];
+  final shader = controller.module.shaderAsset;
   if (iterations is! num ||
-      !FractalMathematics.reviewedRayMarchedShaders
-          .contains(controller.module.shaderAsset)) {
+      (shader != FractalMathematics.aizawaShader &&
+          !FractalMathematics.reviewedRayMarchedShaders.contains(shader))) {
     return params;
   }
   return {

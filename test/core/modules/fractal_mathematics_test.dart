@@ -11,6 +11,75 @@ void main() {
   FractalMathematics math(String id) =>
       repo.byCatalogId('core.$id').mathematics;
 
+  test(
+    'gallery attractors entries and shared shaders show the renderer’s rule',
+    () {
+      const counts = {
+        'clifford': 34,
+        'gumowski_mira': 18,
+        'aizawa': 2,
+        'hopalong': 14,
+      };
+      for (final item in counts.entries) {
+        final shader = 'shaders/strange_attractors/${item.key}_gpu.frag';
+        expect(registry.byId(item.key).shaderAsset, shader);
+        final modules = registry.modules.where((m) => m.shaderAsset == shader);
+        expect(modules, hasLength(item.value), reason: shader);
+        for (final module in modules) {
+          final entry = repo.byCatalogId('core.${module.id}');
+          final result = entry.mathematics.describeFormula(
+            AppLocalizationsEn(),
+            module.defaultPreset.params,
+          );
+          expect(
+            result.warning,
+            isFalse,
+            reason: '${module.id}: ${result.text}',
+          );
+          expect(entry.mathematics.algebra, 'Real');
+          expect(entry.mathematics.qualification, isNot('Unverified identity'));
+        }
+      }
+    },
+  );
+
+  test('gallery attractors rules follow live coefficients and RK4 steps', () {
+    for (final (id, key, replacement, before, after) in [
+      ('clifford', 'a', -1.7, 'a = -1.4', 'a = -1.7'),
+      ('gumowski_mira', 'mu', -0.35, 'μ = 0.008', 'μ = -0.35'),
+      ('hopalong', 'c', 5.25, 'c = 7.5', 'c = 5.25'),
+      ('aizawa', 'iterations', 32, 'N = 48', 'N = 32'),
+    ]) {
+      final entry = repo.byCatalogId('core.$id');
+      final params = entry.module.defaultPreset.params;
+      expect(entry.mathematics.formula(params), contains(before));
+      final changed = entry.mathematics.formula({...params, key: replacement});
+      expect(changed, contains(after));
+      expect(changed, isNot(contains(before)));
+    }
+    final clifford = math('clifford').formula({});
+    expect(clifford, contains('sin(a·y) + c·cos(a·x)'));
+    expect(clifford, contains('sin(b·x) + d·cos(b·y)'));
+    expect(clifford, contains('b = 1.6, c = 1.0, d = 0.7'));
+    final mira = math('gumowski_mira').formula({'yScale': 0.125});
+    expect(mira, contains('s = 0.125'));
+    expect(mira, contains('4·pixel'));
+    expect(mira, contains('y′ = −x + F(x′)'));
+    final hopalong = math('hopalong').formula({});
+    expect(hopalong, contains('sign(0) = 1'));
+    expect(hopalong, contains('a = 2.0, b = 1.0'));
+    final aizawa = math('aizawa').formula({'iterations': 5});
+    expect(aizawa, contains('dt = 0.008; N = 10'));
+    expect(aizawa, contains('0.1zx³'));
+  });
+
+  test('gallery attractors with fixed uniforms ignore stray coefficients', () {
+    final clifford = math('f0208_clifford_attractor').formula({'a': 2});
+    expect(clifford, contains('a = -1.4, b = 1.6, c = 1.0, d = 0.7'));
+    final mira = math('f0218_gumowski_mira_map').formula({'mu': 1});
+    expect(mira, contains('μ = 0.008, s = 0.05'));
+  });
+
   test('gallery 3d entries and shared shaders show the renderer’s rule', () {
     const ids = {
       'mandelbulb',

@@ -596,6 +596,8 @@
   "dlaTruncated": "Límite de pasos alcanzado",
   "mathDla3d": "Las partículas se mueven al azar y se adhieren a caras vecinas en una malla finita.",
   "moduleCubicQuaternionJulia": "Julia cuaterniónico cúbico",
+  "mathPixelOrbitLimits": "Cada píxel inicia una órbita finita. La imagen no muestra el atractor completo.",
+  "mathAizawaLimits": "La imagen proyecta seis trayectorias numéricas cortas sobre un plano.",
   "mathRayMarching": "Avance por pasos a lo largo del rayo",
   "mathRayMarchingLimits": "El avance a lo largo del rayo usa una estimación de la distancia con un límite fijo de iteraciones.",
   "mathCubicQuaternionLimits": "La resolución es limitada. El muestreo puede omitir detalles más finos que un paso del rayo.",

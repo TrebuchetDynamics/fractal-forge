@@ -1801,6 +1801,14 @@ class AppLocalizationsRu extends AppLocalizations {
       'Кубическое множество Жюлиа на кватернионах';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Из каждого пикселя начинается конечная орбита. Изображение не показывает весь аттрактор.';
+
+  @override
+  String get mathAizawaLimits =>
+      'На плоскость проецируются шесть коротких траекторий, рассчитанных численно.';
+
+  @override
   String get mathRayMarching => 'Пошаговое продвижение луча';
 
   @override

@@ -1797,6 +1797,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kübik Kuaterniyon Julia';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Her piksel sonlu bir yörünge başlatır. Görüntü çekicinin tamamını göstermez.';
+
+  @override
+  String get mathAizawaLimits =>
+      'Görüntü, sayısal olarak hesaplanan altı kısa yörüngenin düzleme izdüşümünü gösterir.';
+
+  @override
   String get mathRayMarching => 'Adımlı ışın izleme';
 
   @override

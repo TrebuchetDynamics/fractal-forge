@@ -1,3 +1,7 @@
+// Third-party: clifford, see THIRD_PARTY_NOTICES.md
+// Third-party: gumowski-mira, see THIRD_PARTY_NOTICES.md
+// Third-party: hopalong, see THIRD_PARTY_NOTICES.md
+// Third-party: aizawa, see THIRD_PARTY_NOTICES.md
 // Third-party: white-nylander-polar-power, see THIRD_PARTY_NOTICES.md
 // Third-party: mandelbox, see THIRD_PARTY_NOTICES.md
 // Third-party: vicsek-three-dimensional, see THIRD_PARTY_NOTICES.md
@@ -175,6 +179,18 @@ class FractalMathematics {
             'Unverified effective update: relaxation uniform is not bound';
       }
       relationship = 'Related root-finding methods; not aliases';
+    } else if (file == 'clifford_gpu.frag' ||
+        file == 'gumowski_mira_gpu.frag' ||
+        file == 'hopalong_gpu.frag') {
+      algebra = 'Real';
+      view = 'Dynamical plane';
+      method = file == 'hopalong_gpu.frag' ? 'Orbit-trap coloring' : 'Escape-time';
+      qualification = _english.mathPixelOrbitLimits;
+    } else if (file == 'aizawa_gpu.frag') {
+      algebra = 'Real';
+      view = '2D view';
+      method = 'Fixed-step RK4 trajectory';
+      qualification = _english.mathAizawaLimits;
     } else if (file == 'threeply_gpu.frag') {
       algebra = 'Real';
       view = '2D view';
@@ -610,6 +626,29 @@ class FractalMathematics {
       case 'householder_gpu.frag':
         return display(l10n.mathRegularizedRule(
             'z(n+1) = z - ${bounded('relaxation', 1)}*(u + 0.5*(f\'\'/f\')*u^2); u = f/f\'; f(z) = z^3 - 1'));
+      case 'clifford_gpu.frag':
+        // The shared exact-attractor builder binds constants, not controls.
+        final coefficients = _module.defaultPreset.params.containsKey('a')
+            ? 'a = ${bounded('a')}, b = ${bounded('b')}, c = ${bounded('c')}, d = ${bounded('d')}'
+            : 'a = -1.4, b = 1.6, c = 1.0, d = 0.7';
+        return display('x′ = sin(a·y) + c·cos(a·x); y′ = sin(b·x) + d·cos(b·y); '
+            '$coefficients; (x₀, y₀) = pixel; ${l10n.paramBailout} = ${bounded('bailout')}');
+      case 'gumowski_mira_gpu.frag':
+        final coefficients = _module.defaultPreset.params.containsKey('mu')
+            ? 'μ = ${bounded('mu')}, s = ${bounded('yScale')}'
+            : 'μ = 0.008, s = 0.05';
+        return display('F(x) = μx + 2(1−μ)x²/(1+x²); '
+            'x′ = y − 0.496(1−s·y²)y + F(x); y′ = −x + F(x′); '
+            '$coefficients; (x₀, y₀) = 4·pixel; ${l10n.paramBailout} = ${bounded('bailout')}');
+      case 'hopalong_gpu.frag':
+        return display('x′ = y − sign(x)·√|b·x − c|; y′ = a − x; sign(0) = 1; '
+            'a = ${bounded('a')}, b = ${bounded('b')}, c = ${bounded('c')}; '
+            '(x₀, y₀) = pixel; ${l10n.paramBailout} = ${bounded('bailout')}');
+      case 'aizawa_gpu.frag':
+        final steps = value('iterations').toInt().clamp(10, 48);
+        return display('dx/dt = (z−0.7)x − 3.5y; dy/dt = 3.5x + (z−0.7)y; '
+            'dz/dt = 0.6 + 0.95z − z³/3 − (x²+y²)(1+0.25z) + 0.1zx³; '
+            'RK4: dt = 0.008; N = $steps');
       case 'threeply_gpu.frag':
         return display(l10n.mathThreeplyRule(
             'x′ = y − sign(x) |sin(x) cos(b) + c − x sin(a+b+c)|; '
@@ -626,6 +665,9 @@ class FractalMathematics {
         return display(l10n.mathUnverifiedFormula, warning: true);
     }
   }
+
+  /// The viewer scales the RK4 step budget with zoom before the shader cap.
+  static const aizawaShader = 'shaders/strange_attractors/aizawa_gpu.frag';
 
   static const reviewedRayMarchedShaders = {
     'shaders/legacy/raymarched_3d/mandelbulb.frag',
@@ -650,6 +692,10 @@ class FractalMathematics {
         'shaders/root_finding/newton_z3_gpu.frag',
         'shaders/root_finding/halley_gpu.frag',
         'shaders/root_finding/householder_gpu.frag',
+        'shaders/strange_attractors/clifford_gpu.frag',
+        'shaders/strange_attractors/gumowski_mira_gpu.frag',
+        'shaders/strange_attractors/hopalong_gpu.frag',
+        aizawaShader,
         'shaders/strange_attractors/henon_gpu.frag',
         'shaders/strange_attractors/threeply_gpu.frag',
         'shaders/3d_and_hypercomplex/hypercomplex_escape_time/quaternion_julia_2d_gpu.frag',

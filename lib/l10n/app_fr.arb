@@ -640,6 +640,8 @@
   "dlaTruncated": "Limite de pas atteinte",
   "mathDla3d": "Les particules en marche aléatoire se fixent aux faces voisines sur un réseau fini.",
   "moduleCubicQuaternionJulia": "Julia cubique en quaternions",
+  "mathPixelOrbitLimits": "Chaque pixel est le départ d’une orbite finie. L’image ne trace pas l’attracteur entier.",
+  "mathAizawaLimits": "L’image projette six courtes trajectoires calculées numériquement sur un plan.",
   "mathRayMarching": "Parcours du rayon par pas",
   "mathRayMarchingLimits": "Le parcours du rayon utilise une estimation de la distance avec un nombre maximal fixe d’itérations.",
   "mathCubicQuaternionLimits": "La résolution est limitée. Les détails plus fins qu’un pas du rayon peuvent disparaître.",
