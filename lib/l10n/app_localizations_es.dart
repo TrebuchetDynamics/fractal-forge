@@ -6690,12 +6690,12 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String looperPointRandomized(Object label) {
-    return 'Punto de cámara $label aleatorizado. Previsualización detenida.';
+    return 'Fotograma clave $label: posición, zoom y parámetros aleatorizados. Previsualización detenida.';
   }
 
   @override
   String looperPointUnchanged(Object label) {
-    return 'Punto de cámara $label sin cambios: no disponible, no válido o en sus límites.';
+    return 'Fotograma clave $label sin cambios: no disponible, no válido o en sus límites.';
   }
 
   @override
@@ -6703,7 +6703,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get looperRandomUnavailableTrajectory =>
-      'Los puntos de cámara aleatorios no están disponibles con ajustes de trayectoria activos.';
+      'Los fotogramas clave aleatorios no están disponibles con ajustes de trayectoria activos.';
 
   @override
   String looperUpdatePoint(Object label) {

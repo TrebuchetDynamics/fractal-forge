@@ -698,28 +698,10 @@ class FractalController extends ChangeNotifier {
       return;
     }
     cancelNumberWallRequest();
-    (String, Object)? alternative;
-    for (final param in _module.parameters) {
-      final value = _alternateRandomValue(param);
-      if (value != null) {
-        alternative = (param.id, value);
-        break;
-      }
-    }
-    if (alternative == null) {
+    final target = randomFractalParams(_module.parameters, _params, source);
+    if (target == null) {
       _randomizeBuiltInPreset(source);
       return;
-    }
-    final target = {
-      for (final param in _module.parameters)
-        param.id: _preserveOnRandomize(param)
-            ? (_params[param.id] ?? param.defaultValue)
-            : randomFractalParamValue(param, source),
-    };
-    // A draw can land back on the current state (for example, a rounded
-    // Julia seed). Use a known alternative rather than retry indefinitely.
-    if (mapEquals(target, _params)) {
-      target[alternative.$1] = alternative.$2;
     }
     if (!animate) {
       cancelParamAnimation();
@@ -741,7 +723,7 @@ class FractalController extends ChangeNotifier {
 
     final preserved = {
       for (final param in _module.parameters)
-        if (_preserveOnRandomize(param))
+        if (preserveOnRandomize(param))
           param.id: _params[param.id] ?? param.defaultValue,
     };
     final candidates = <(Map<String, Object>, FractalViewState)>[];
@@ -827,34 +809,6 @@ class FractalController extends ChangeNotifier {
     return true;
   }
 
-  bool _preserveOnRandomize(FractalParameter param) =>
-      param.preserveOnRandomize ||
-      param.id == 'colorScheme' ||
-      param.id == 'colorCycleSpeed' ||
-      param.id == 'iterations' ||
-      param.id == 'bailout';
-
-  Object? _alternateRandomValue(FractalParameter param) {
-    if (_preserveOnRandomize(param)) return null;
-    final current = _params[param.id];
-    if (param.type == FractalParamType.enumeration) {
-      if (param.options.isEmpty) return null;
-      final first = param.options.first.value;
-      for (final option in param.options.skip(1)) {
-        if (option.value != first) {
-          return current == first ? option.value : first;
-        }
-      }
-      return null;
-    }
-    // Numeric draws are monotone after rounding and normalization. Compare
-    // the actual outputs: even a nonzero range can snap to one value.
-    final low = randomFractalParamValue(param, _RandomEndpoint.low);
-    final high = randomFractalParamValue(param, _RandomEndpoint.high);
-    if (low == high) return null;
-    return current == low ? high : low;
-  }
-
   /// Identity of the latest parameter animation, cleared on cancellation.
   Object? get paramAnimation => _paramLerpTimer;
 
@@ -920,7 +874,7 @@ class FractalController extends ChangeNotifier {
   ) {
     // The target keeps the current value and can pick up adaptive iterations
     // when the user zooms during the animation.
-    if (_preserveOnRandomize(param)) return target;
+    if (preserveOnRandomize(param)) return target;
     if (param.type == FractalParamType.boolean ||
         param.type == FractalParamType.enumeration) {
       return from;
@@ -1464,20 +1418,4 @@ class FractalController extends ChangeNotifier {
     notifyListeners();
     _logChange('stateChange', 'loadState', 'Loaded state for ${_module.id}');
   }
-}
-
-/// Exercises the edges of the existing draw and normalization rules without
-/// consuming the caller's random stream.
-enum _RandomEndpoint implements Random {
-  low,
-  high;
-
-  @override
-  bool nextBool() => this == high;
-
-  @override
-  double nextDouble() => this == low ? 0.0 : 0.9999999999999999;
-
-  @override
-  int nextInt(int max) => this == low ? 0 : max - 1;
 }

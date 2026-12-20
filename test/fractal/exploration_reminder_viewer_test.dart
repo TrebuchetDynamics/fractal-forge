@@ -3,6 +3,7 @@ import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore_service.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
+import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -110,7 +111,7 @@ void main() {
     final export = find.byKey(const ValueKey('looperExportGifButton'));
     await tester.ensureVisible(export);
     await tester.pump();
-    expect(tester.widget<OutlinedButton>(export).onPressed, isNotNull);
+    expect(tester.widget<AppActionButton>(export).onPressed, isNotNull);
     expect(export.hitTestable(), findsOneWidget);
 
     await tester.pump(thirtyMinutes);

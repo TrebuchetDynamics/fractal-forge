@@ -1,5 +1,7 @@
 import 'dart:math';
 
+import 'package:flutter/foundation.dart' show mapEquals;
+
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/controllers/params/fractal_param_value_normalizer.dart';
 
@@ -118,4 +120,78 @@ final class FractalParamStepSnapPlan {
 /// binary floating-point display noise.
 double roundFractalParamValueToStep(double value, double step) {
   return FractalParamStepSnapPlan.fromValue(value: value, step: step).value;
+}
+
+/// Draws a new parameter map as a quick press on Edit would, without changing
+/// [current]. Returns null when no parameter varies; only Edit switches presets.
+Map<String, Object>? randomFractalParams(
+  List<FractalParameter> parameters,
+  Map<String, Object> current,
+  Random source,
+) {
+  (String, Object)? alternative;
+  for (final param in parameters) {
+    final value = _alternateRandomValue(param, current[param.id]);
+    if (value != null) {
+      alternative = (param.id, value);
+      break;
+    }
+  }
+  if (alternative == null) return null;
+  final target = {
+    for (final param in parameters)
+      param.id: preserveOnRandomize(param)
+          ? (current[param.id] ?? param.defaultValue)
+          : randomFractalParamValue(param, source),
+  };
+// A draw can land back on the current state (for example, a rounded
+// Julia seed). Use a known alternative rather than retry indefinitely.
+  if (mapEquals(target, current)) {
+    target[alternative.$1] = alternative.$2;
+  }
+  return target;
+}
+
+/// Whether Edit keeps this setting during draws, preset changes and animation.
+bool preserveOnRandomize(FractalParameter param) =>
+    param.preserveOnRandomize ||
+    param.id == 'colorScheme' ||
+    param.id == 'colorCycleSpeed' ||
+    param.id == 'iterations' ||
+    param.id == 'bailout';
+
+Object? _alternateRandomValue(FractalParameter param, Object? current) {
+  if (preserveOnRandomize(param)) return null;
+  if (param.type == FractalParamType.enumeration) {
+    if (param.options.isEmpty) return null;
+    final first = param.options.first.value;
+    for (final option in param.options.skip(1)) {
+      if (option.value != first) {
+        return current == first ? option.value : first;
+      }
+    }
+    return null;
+  }
+  // Numeric draws are monotone after rounding and normalization. Compare
+  // the actual outputs: even a nonzero range can snap to one value.
+  final low = randomFractalParamValue(param, _RandomEndpoint.low);
+  final high = randomFractalParamValue(param, _RandomEndpoint.high);
+  if (low == high) return null;
+  return current == low ? high : low;
+}
+
+/// Exercises the edges of the existing draw and normalization rules without
+/// consuming the caller's random stream.
+enum _RandomEndpoint implements Random {
+  low,
+  high;
+
+  @override
+  bool nextBool() => this == high;
+
+  @override
+  double nextDouble() => this == low ? 0.0 : 0.9999999999999999;
+
+  @override
+  int nextInt(int max) => this == low ? 0 : max - 1;
 }

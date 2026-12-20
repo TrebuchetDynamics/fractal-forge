@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/core/controllers/params/fractal_param_randomizer.dart';
 import 'package:flutter_fractals/core/controllers/params/fractal_param_value_normalizer.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
@@ -467,6 +468,9 @@ class LooperController extends ChangeNotifier {
     final sampled = sampleLooperCamera(
         module: controller.module, anchor: anchor.view, random: random);
     if (sampled == null) return false;
+    final params = randomFractalParams(
+          controller.module.parameters, anchor.params, random) ??
+        anchor.params;
     final before = anchor.pose;
     final after = LooperPose.fromView(sampled);
     if (before.x == after.x &&
@@ -474,11 +478,12 @@ class LooperController extends ChangeNotifier {
         before.z == after.z &&
         before.rotationX == after.rotationX &&
         before.rotationY == after.rotationY &&
-        before.rotationZ == after.rotationZ) return false;
+        before.rotationZ == after.rotationZ &&
+        mapEquals(params, anchor.params)) return false;
 
     // Commit once. Rejected/no-change samples never stop an active preview.
     _stopPreviewForEdit();
-    _savePoint(index, LooperPoint(view: sampled, params: anchor.params));
+    _savePoint(index, LooperPoint(view: sampled, params: params));
     return true;
   }
 
@@ -501,7 +506,7 @@ class LooperController extends ChangeNotifier {
   void removePoint(int index) {
     if (index < 0 || index >= _points.length) return;
     _points.removeAt(index);
-    if (isPlaying && hasIdenticalKeyframes) _stopPreviewForEdit();
+    if (isPlaying && (!canLoop || hasIdenticalKeyframes)) _stopPreviewForEdit();
     notifyListeners();
   }
 

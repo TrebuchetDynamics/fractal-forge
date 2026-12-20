@@ -10,6 +10,7 @@ import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/looper/looper_controller.dart';
 import 'package:flutter_fractals/features/looper/looper_sheet.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 
@@ -98,13 +99,66 @@ void main() {
       await pumpAccessibilityTestFrames(tester);
     }
 
+    testWidgets('summaries distinguish nearby positions at maximum zoom',
+        (tester) async {
+      fractal.updateZoom(1e12);
+      looper.setAFromCurrent();
+      final view = fractal.view;
+      fractal.updateView(view.copyWith(pan: view.pan.clone()..x += 0.5e-12));
+      looper.setBFromCurrent();
+      await pumpSheet(tester);
+      final summaries = tester.widgetList<Text>(find.textContaining('x\u00a0'));
+      expect(summaries.map((text) => text.data).toSet(), hasLength(2));
+    });
+
+    testWidgets('each keyframe has its own row of named actions',
+        (tester) async {
+      await pumpSheet(tester, points: 4, size: const Size(411, 891));
+      for (final label in ['A', 'B', 'C', 'D']) {
+        final badge = find.text(label);
+        final row = find.ancestor(of: badge, matching: find.byType(Row)).last;
+        for (final tooltip in [
+          'Update $label',
+          'Randomize $label',
+          'Remove keyframe $label',
+        ]) {
+          final action = find.byTooltip(tooltip);
+          expect(
+            find.descendant(of: row, matching: action),
+            findsOneWidget,
+            reason: tooltip,
+          );
+          expect(tester.getCenter(action).dy, tester.getCenter(badge).dy);
+          expect(tester.getSize(action), const Size(48, 48));
+        }
+        expect(tester.getSemantics(badge).label, contains('$label\nx\u00a0'));
+      }
+    });
+
+    for (final size in const [Size(411, 891), Size(320, 568)]) {
+      testWidgets('seven keyframes keep both actions visible on $size', (
+        tester,
+      ) async {
+        await pumpSheet(tester, points: 7, size: size);
+        expect(find.text('G'), findsOneWidget);
+        for (final key in ['looperPreviewButton', 'looperExportGifButton']) {
+          final action = find.byKey(ValueKey(key));
+          final rect = tester.getRect(action);
+          expect(rect.intersect(Offset.zero & size), rect);
+          expect(action.hitTestable(), findsOneWidget);
+          expect(rect.height, greaterThanOrEqualTo(48));
+        }
+      });
+    }
+
     testWidgets('every control is named exactly once', (tester) async {
       final handle = tester.ensureSemantics();
       await pumpSheet(tester, points: 4);
       final root = semanticsRoot(tester);
 
-      expect(operableControlNames(root),
-          containsAll(['Set A', 'Preview', 'Export GIF']),
+      final names = operableControlNames(root);
+      expect(names.toSet(), hasLength(names.length));
+      expect(names, containsAll(['Update A', 'Preview', 'Export GIF']),
           reason:
               'the audit must cover the sheet and its enabled loop actions');
       expect(findUnnamedControls(root).map((c) => '$c').toList(), isEmpty);
@@ -155,7 +209,7 @@ void main() {
       final close = find.byTooltip('Close');
       final closePosition = tester.getTopLeft(close);
       final export = find.byKey(const ValueKey('looperExportGifButton'));
-      expect(export.hitTestable(), findsNothing);
+      expect(export.hitTestable(), findsOneWidget);
       final actions = [
         close,
         find.widgetWithText(ChoiceChip, 'A/B loop'),
@@ -171,8 +225,10 @@ void main() {
           'ExportGif',
         ])
           find.byKey(ValueKey('looper${name}Button')),
+        find.byTooltip('Remove keyframe A'),
+        find.byTooltip('Remove keyframe B'),
         for (final point in ['C', 'D']) ...[
-          find.widgetWithText(InputChip, 'Update $point'),
+          find.byTooltip('Update $point'),
           find.byTooltip('Remove keyframe $point'),
         ],
         for (final index in [2, 3])
@@ -187,7 +243,6 @@ void main() {
         await tester.sendKeyEvent(LogicalKeyboardKey.tab);
         await tester.pumpAndSettle();
         final focused = FocusManager.instance.primaryFocus!.context! as Element;
-        // Use the closest match: a Remove button is inside its Update chip.
         var action = actionElements[focused];
         focused.visitAncestorElements((ancestor) {
           action ??= actionElements[ancestor];
@@ -229,8 +284,8 @@ void main() {
             findsOneWidget);
         expect(tester.widget<Semantics>(status).properties.liveRegion, isTrue);
         expect(tester.getSemantics(status).label, identicalHint);
-        expect(tester.widget<FilledButton>(preview).onPressed, isNull);
-        expect(tester.widget<OutlinedButton>(exportGif).onPressed, isNull);
+        expect(tester.widget<AppActionButton>(preview).onPressed, isNull);
+        expect(tester.widget<AppActionButton>(exportGif).onPressed, isNull);
 
         fractal.updateZoom(1.5);
         await tester.pump();
@@ -241,8 +296,8 @@ void main() {
         expect(find.descendant(of: status, matching: find.text(readyHint)),
             findsOneWidget);
         expect(tester.getSemantics(status).label, readyHint);
-        expect(tester.widget<FilledButton>(preview).onPressed, isNotNull);
-        expect(tester.widget<OutlinedButton>(exportGif).onPressed, isNotNull);
+        expect(tester.widget<AppActionButton>(preview).onPressed, isNotNull);
+        expect(tester.widget<AppActionButton>(exportGif).onPressed, isNotNull);
 
         handle.dispose();
         await disposeAccessibilityTestWidget(tester);
@@ -269,7 +324,7 @@ void main() {
       await tester.pump();
       expect(looper.hasIdenticalKeyframes, isTrue);
       expect(looper.isPlaying, isFalse);
-      expect(tester.widget<FilledButton>(preview).onPressed, isNull);
+      expect(tester.widget<AppActionButton>(preview).onPressed, isNull);
 
       await disposeAccessibilityTestWidget(tester);
     });
@@ -300,6 +355,10 @@ void main() {
       expect(find.byKey(const ValueKey('looperSetAButton')), findsOneWidget);
       final bAction = find.byKey(const ValueKey('looperRandomizeBButton'));
       expect(tester.widget<IconButton>(bAction).onPressed, isNotNull);
+      expect(
+          find.textContaining('position, zoom and parameters'), findsOneWidget);
+      await tester.ensureVisible(bAction);
+      await tester.pump();
       await tester.tap(bAction);
       await tester.pump();
       expect(looper.points, hasLength(2));
@@ -324,7 +383,7 @@ void main() {
       await disposeAccessibilityTestWidget(tester);
     });
 
-    // Each keyframe chip carries a delete affordance. Unnamed they all announce
+    // Each keyframe row carries a delete affordance. Unnamed they all announce
     // the bare word "Delete", so a screen reader hears the same name once per
     // keyframe with no way to tell which one it is about to remove.
     testWidgets('each keyframe delete names its keyframe', (tester) async {
@@ -346,7 +405,7 @@ void main() {
     // bounding either side, so it ran off the right edge from a 1.3x text scale
     // upward: 31px at 1.3x on a 360-wide screen, 547px at 3.0x on a 320-wide
     // one. Point count does not affect it, but it is varied here because the
-    // chip Wrap above only exists once keyframes are set.
+    // additional actions only exist once keyframes are set.
     for (final locale in const [Locale('en'), Locale('es')]) {
       for (final points in const [0, 4]) {
         for (final scale in const [1.0, 1.3, 2.0, 3.0]) {
@@ -402,6 +461,14 @@ void main() {
                 await tester.pump();
                 await tester.sendKeyEvent(LogicalKeyboardKey.enter);
                 await tester.pump();
+                await tester.pump(const Duration(milliseconds: 350));
+                for (final key in [
+                  'looperPreviewButton',
+                  'looperExportGifButton'
+                ]) {
+                  expect(
+                      find.byKey(ValueKey(key)).hitTestable(), findsOneWidget);
+                }
                 expect(looper.points[2], isNot(same(prior[2])));
                 for (final i in [0, 1, 3]) {
                   expect(looper.points[i], same(prior[i]));
@@ -491,7 +558,7 @@ void main() {
       expect(add.onPressed, isNull);
       expect(
           tester
-              .widget<OutlinedButton>(
+              .widget<IconButton>(
                   find.byKey(const ValueKey('looperSetAButton')))
               .onPressed,
           isNotNull);
@@ -530,15 +597,51 @@ void main() {
       });
     }
 
+    testWidgets(
+      'empty keyframes have localized capture and randomize actions',
+      (tester) async {
+        await pumpSheet(tester, locale: const Locale('es'));
+        for (final label in ['A', 'B']) {
+          final set = find.text('Fijar $label');
+          final die = find.byTooltip('Aleatorizar $label');
+          expect(
+            tester.getCenter(set).dy,
+            closeTo(tester.getCenter(die).dy, 1),
+          );
+          expect(find.text('Set $label'), findsNothing);
+        }
+      },
+    );
+
+    testWidgets('removing A stops a preview that no longer has two points', (
+      tester,
+    ) async {
+      await pumpSheet(tester, points: 2);
+      await tester.tap(find.text('Preview'));
+      await tester.pump();
+      expect(looper.isPlaying, isTrue);
+      await tester.tap(find.byTooltip('Remove keyframe A'));
+      await tester.pump();
+      expect(looper.isPlaying, isFalse);
+      expect(find.text('Set B'), findsOneWidget);
+    });
+
     testWidgets('its copy localizes', (tester) async {
       await pumpSheet(tester, locale: const Locale('es'), points: 4);
 
       expect(find.text('Bucle de cámara'), findsOneWidget);
-      expect(find.text('Fijar A'), findsOneWidget);
+      expect(find.byTooltip('Actualizar A'), findsOneWidget);
       expect(find.text('Duración'), findsOneWidget);
       expect(find.text('Exportar GIF'), findsOneWidget);
       expect(find.text('Previsualizar'), findsOneWidget);
-      expect(find.text('Actualizar C'), findsOneWidget);
+      expect(find.byTooltip('Actualizar C'), findsOneWidget);
+      expect(find.byTooltip('Eliminar el fotograma clave D'), findsOneWidget);
+      expect(find.text('Añadir punto aleatorio'), findsOneWidget);
+      expect(
+        find.textContaining(RegExp(r'^x\u00a0.* · y\u00a0.* · .*×$')),
+        findsNWidgets(4),
+      );
+      expect(find.byTooltip('Update C'), findsNothing);
       expect(
         find.text(
           '4 fotogramas clave listos. Previsualiza el bucle o expórtalo.',
@@ -552,7 +655,7 @@ void main() {
         'Duration',
         'Export GIF',
         'Preview',
-        'Update C',
+        'Add random point',
       ]) {
         expect(find.text(english), findsNothing, reason: english);
       }

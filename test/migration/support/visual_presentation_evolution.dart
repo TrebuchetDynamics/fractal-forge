@@ -1624,6 +1624,17 @@ const maintenanceStages = <MaintenanceStage>[
     'pubspec.yaml',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('LOOPER-KEYFRAMES-926', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    'lib/features/looper/looper_camera_sampler.dart',
+    'lib/features/looper/looper_controller.dart',
+    'lib/features/looper/looper_sheet.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

@@ -12446,13 +12446,13 @@ abstract class AppLocalizations {
   /// No description provided for @looperPointRandomized.
   ///
   /// In en, this message translates to:
-  /// **'Camera point {label} randomized. Preview is stopped.'**
+  /// **'Keyframe {label}: randomized position, zoom and parameters. Preview is stopped.'**
   String looperPointRandomized(Object label);
 
   /// No description provided for @looperPointUnchanged.
   ///
   /// In en, this message translates to:
-  /// **'Camera point {label} unchanged: unavailable, invalid, or at its bounds.'**
+  /// **'Keyframe {label} unchanged: unavailable, invalid, or at its bounds.'**
   String looperPointUnchanged(Object label);
 
   /// No description provided for @looperAddRandomPoint.
@@ -12464,7 +12464,7 @@ abstract class AppLocalizations {
   /// No description provided for @looperRandomUnavailableTrajectory.
   ///
   /// In en, this message translates to:
-  /// **'Random camera points are unavailable while trajectory settings are active.'**
+  /// **'Random keyframes are unavailable while trajectory settings are active.'**
   String get looperRandomUnavailableTrajectory;
 
   /// No description provided for @looperUpdatePoint.
