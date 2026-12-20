@@ -29,7 +29,7 @@ class FakeBackend implements RustStateSessionBackend {
   final calls = <SessionAction>[];
   final owners = <(BigInt, BigInt)>[];
   final scheduled = <(SessionWork, BigInt, BigInt)>[];
-  int closes = 0;
+  int closes = 0, reads = 0;
   Object? error;
   SessionReply? response;
   SessionTicket? replaced;
@@ -46,7 +46,11 @@ class FakeBackend implements RustStateSessionBackend {
   }
 
   @override
-  Future<SessionReply> read() async => response ?? SessionReply(snapshot(0));
+  Future<SessionReply> read() async {
+    reads++;
+    return response ?? SessionReply(snapshot(0));
+  }
+
   @override
   Future<SessionTicket> schedule(SessionWork work, BigInt id, BigInt revision,
       {SessionTicket? replace}) async {
@@ -90,13 +94,16 @@ class CancellationBackend extends FakeBackend {
 }
 
 class FakeTicket implements SessionTicket {
-  int closes = 0;
+  int closes = 0, reads = 0;
   Completer<SessionWorkRead>? pending;
   SessionWorkRead value = const SessionWorkRead(StateWorkPhase.finished,
       wallStatus: StateNumberWallStatus.composite);
   @override
-  Future<SessionWorkRead> read() async =>
-      pending == null ? value : await pending!.future;
+  Future<SessionWorkRead> read() async {
+    reads++;
+    return pending == null ? value : await pending!.future;
+  }
+
   @override
   void close() {
     closes++;
@@ -111,7 +118,380 @@ class FakeToken implements SessionToken {
   }
 }
 
+SessionAction wheelAndKey({bool invalidSecond = false}) =>
+    SessionAction.physical([
+      SessionEvent(
+          sequence: BigInt.from(41),
+          sourceUs: -9223372036854775808,
+          consumed: false,
+          input: SessionInput.wheel(localX: 200, localY: 90, dy: -200)),
+      SessionEvent(
+          sequence: BigInt.from(42),
+          consumed: false,
+          input: invalidSecond
+              ? SessionInput.wheel(localX: double.nan, localY: 0, dy: 1)
+              : SessionInput.key(StateKey.right, StateKeyPhase.down))
+    ], viewport: const StateViewport(width: 300, height: 240));
+
 void main() {
+  test('busy_then_lost_reply', () async {
+    final backend = FakeBackend()..pending = Completer<SessionReply>();
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    addTearDown(adapter.dispose);
+    final first =
+        adapter.apply(SessionAction.commands([SessionCommand.resetView()]));
+    final action = wheelAndKey();
+    expect((await adapter.apply(action)).admission, SessionAdmission.busy);
+    expect(backend.calls.single.kind, SessionActionKind.commands);
+    backend.pending!.complete(SessionReply(snapshot(7)));
+    expect((await first).admission, SessionAdmission.accepted);
+    final before = adapter.checkpoint;
+    backend.pending = Completer<SessionReply>();
+    final submission = adapter.apply(action);
+    expect(backend.calls.last, same(action));
+    expect(action.events.map((event) => event.sequence),
+        [BigInt.from(41), BigInt.from(42)]);
+    final committed = SessionReply(snapshot(8),
+        physicalGeneration: BigInt.parse('9007199254740993'),
+        keys: [StateKeyDisposition.handled],
+        interactions: [StateInteraction.correction]);
+    backend.response = committed;
+    backend.pending!.completeError(StateError('reply lost'));
+    final lost = await submission;
+    expect(lost.admission, SessionAdmission.unresolved);
+    expect(lost.reply, isNull);
+    expect(adapter.checkpoint, same(before));
+    expect(adapter.pendingPhysical, same(action));
+    expect(action.viewerKeysEnabled, isTrue);
+    expect(action.events.clear, throwsUnsupportedError);
+    backend.pending = null;
+    final recovered = await adapter.recoverPhysical();
+    expect(recovered.admission, SessionAdmission.accepted);
+    expect(adapter.checkpoint!.revision, before!.revision + BigInt.one);
+    expect(recovered.reply!.keys, committed.keys);
+    expect(recovered.reply!.interactions, committed.interactions);
+    expect(recovered.reply!.physicalGeneration, committed.physicalGeneration);
+    expect(adapter.pendingPhysical, isNull);
+    final again = await adapter.recoverPhysical();
+    expect(again.admission, SessionAdmission.rejected);
+    expect(again.reply, isNull);
+    expect(backend.calls.skip(1), [action, action]);
+    expect(backend.owners.skip(1),
+        List.filled(2, (before.sessionId, before.revision)));
+  });
+
+  test('failure before delivery and failed recovery retain Walk routing',
+      () async {
+    final backend = FakeBackend()..error = StateError('Physical(InvalidInput)');
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    addTearDown(adapter.dispose);
+    final events = wheelAndKey().events.toList();
+    final walk = SessionAction.physical(events,
+        viewerKeysEnabled: false,
+        viewport: const StateViewport(width: 300, height: 240));
+    events.clear();
+    final before = adapter.checkpoint;
+    expect((await adapter.apply(walk)).admission, SessionAdmission.unresolved);
+    backend.error = StateError('Conflict');
+    expect((await adapter.recoverPhysical()).admission,
+        SessionAdmission.unresolved);
+    expect(adapter.checkpoint, same(before));
+    backend.error = null;
+    backend.response = SessionReply(snapshot(1),
+        physicalGeneration: BigInt.zero,
+        keys: [StateKeyDisposition.ignored],
+        interactions: [StateInteraction.correction]);
+    final result = await adapter.recoverPhysical();
+    expect(result.admission, SessionAdmission.accepted);
+    expect(result.reply!.keys, [StateKeyDisposition.ignored]);
+    expect(backend.calls, [walk, walk, walk]);
+    expect(backend.calls.last.viewerKeysEnabled, isFalse);
+    expect(backend.calls.last.events, hasLength(2));
+    expect(backend.owners, List.filled(3, (BigInt.one, BigInt.zero)));
+  });
+
+  test('rejected_or_conflicting_input', () async {
+    final backend = FakeBackend()
+      ..error = const PhysicalRejected('Physical(InvalidInput)');
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    final before = adapter.checkpoint;
+    final bad = wheelAndKey(invalidSecond: true);
+    final rejected = await adapter.apply(bad);
+    expect(rejected.admission, SessionAdmission.rejected);
+    expect(rejected.error, same(backend.error));
+    expect(adapter.pendingPhysical, isNull);
+    expect(adapter.checkpoint, same(before));
+    final corrected = wheelAndKey();
+    backend.error = null;
+    backend.response = SessionReply(snapshot(1),
+        physicalGeneration: BigInt.zero,
+        keys: [StateKeyDisposition.handled],
+        interactions: [StateInteraction.correction]);
+    expect(
+        (await adapter.apply(corrected)).admission, SessionAdmission.accepted);
+    expect(backend.calls, [bad, corrected]);
+    expect(backend.owners, List.filled(2, (BigInt.one, BigInt.zero)));
+
+    final lastGood = adapter.checkpoint;
+    final next = SessionAction.physical([
+      SessionEvent(
+          sequence: BigInt.from(43),
+          consumed: false,
+          input: SessionInput.wall(1))
+    ]);
+    backend.error = StateError('lost');
+    expect((await adapter.apply(next)).admission, SessionAdmission.unresolved);
+    // An unrelated advance invalidated Rust's last receipt.
+    backend.error = const PhysicalConflict();
+    final conflict = await adapter.recoverPhysical();
+    expect(conflict.admission, SessionAdmission.unresolved);
+    expect(conflict.error, isA<PhysicalConflict>());
+    backend.error = null;
+    backend.response = SessionReply(snapshot(3));
+    expect((await adapter.recoverPhysical()).admission,
+        SessionAdmission.unresolved);
+    expect((await adapter.refresh()).admission, SessionAdmission.unresolved);
+    expect(adapter.pendingPhysical, same(next));
+    expect(adapter.checkpoint, same(lastGood));
+    expect(backend.calls.skip(2), [next, next]);
+    expect(backend.owners.skip(2), List.filled(2, (BigInt.one, BigInt.one)));
+    await adapter.dispose();
+    expect(adapter.pendingPhysical, isNull);
+  });
+
+  test('invalid physical successes never publish effects or replace owners',
+      () async {
+    final owned = FakeToken();
+    final backend = FakeBackend()
+      ..response = SessionReply(snapshot(0), paramToken: owned);
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    final before = adapter.checkpoint;
+    final action = wheelAndKey();
+    SessionCheckpoint malformed(Map<String, Object?> data) => SessionCheckpoint(
+        sessionId: BigInt.one,
+        revision: BigInt.one,
+        trajectoryGeneration: BigInt.zero,
+        data: data);
+    for (final (checkpoint, generation) in [
+      (snapshot(1, session: 2), BigInt.one),
+      (snapshot(0), BigInt.one),
+      (snapshot(2), BigInt.one),
+      (
+        malformed({
+          'trajectoryFrame': {
+            'sessionId': BigInt.one,
+            'settingsGeneration': BigInt.one
+          }
+        }),
+        BigInt.one
+      ),
+      (malformed({'trajectoryFrame': 'not a frame'}), BigInt.one),
+      (malformed({'physicalGeneration': BigInt.two}), BigInt.one),
+      (snapshot(1), null),
+      (snapshot(1), -BigInt.one),
+      (snapshot(1), BigInt.one << 64)
+    ]) {
+      final late = FakeToken();
+      backend.response = SessionReply(checkpoint,
+          physicalGeneration: generation,
+          paramToken: owned,
+          morphToken: late,
+          keys: [StateKeyDisposition.handled],
+          interactions: [StateInteraction.correction]);
+      final result = await (backend.calls.isEmpty
+          ? adapter.apply(action)
+          : adapter.recoverPhysical());
+      expect(result.admission, SessionAdmission.unresolved);
+      expect(result.reply, isNull);
+      expect(adapter.checkpoint, same(before));
+      expect(adapter.pendingPhysical, same(action));
+      expect([owned.closes, late.closes], [0, 1]);
+    }
+    for (final reply in [
+      SessionReply(snapshot(1),
+          physicalGeneration: BigInt.zero,
+          keys: [StateKeyDisposition.handled, StateKeyDisposition.handled]),
+      SessionReply(snapshot(1), physicalGeneration: BigInt.zero, interactions: [
+        StateInteraction.correction,
+        StateInteraction.correction
+      ]),
+    ]) {
+      backend.response = reply;
+      final invalid = await adapter.recoverPhysical();
+      expect(invalid.admission, SessionAdmission.unresolved);
+      expect(invalid.reply, isNull);
+      expect(adapter.checkpoint, same(before));
+    }
+    backend.error = const PhysicalRejected('Physical(InvalidInput)');
+    expect(
+        (await adapter.recoverPhysical()).admission, SessionAdmission.rejected);
+    expect(adapter.pendingPhysical, isNull);
+    await adapter.dispose();
+    expect(owned.closes, 1);
+  });
+
+  test('physical u64 bounds and batch cap are enforced before dispatch',
+      () async {
+    final max = (BigInt.one << 64) - BigInt.one;
+    SessionEvent pointer(BigInt sequence, BigInt id, BigInt buttons) =>
+        SessionEvent(
+            sequence: sequence,
+            consumed: true,
+            input: SessionInput.pointer(
+                id: id,
+                buttons: buttons,
+                localX: -0.0,
+                localY: 0,
+                phase: StatePointerPhase.down,
+                kind: StatePointerKind.mouse));
+    SessionEvent pump(BigInt generation) => SessionEvent(
+        sequence: max,
+        consumed: false,
+        input: SessionInput.pump(generation: generation, deltaUs: 0));
+    Future<void> check(BigInt id, BigInt base, List<SessionEvent> events,
+        {bool valid = false}) async {
+      final backend = FakeBackend()
+        ..response = SessionReply(SessionCheckpoint(
+            sessionId: id,
+            revision: base,
+            trajectoryGeneration: BigInt.zero,
+            data: {}));
+      final adapter = (await RustStateSessionAdapter.create(
+          enabled: true, loader: () async => backend))!;
+      // Even u64::MAX is transported; Rust owns checked revision overflow.
+      if (base == max) {
+        backend.error = const PhysicalRejected('RevisionOverflow');
+      } else {
+        backend.response = SessionReply(
+            SessionCheckpoint(
+                sessionId: id,
+                revision: base + BigInt.one,
+                trajectoryGeneration: BigInt.zero,
+                data: {}),
+            physicalGeneration: max);
+      }
+      final action = SessionAction.physical(events);
+      final result = await adapter.apply(action);
+      if (valid && base != max) {
+        expect(result.admission, SessionAdmission.accepted);
+        expect(result.reply!.physicalGeneration, max);
+      } else {
+        expect(result.admission, SessionAdmission.rejected);
+        expect(result.error, isA<PhysicalRejected>());
+      }
+      expect(adapter.pendingPhysical, isNull);
+      expect(backend.owners, valid ? [(id, base)] : isEmpty);
+      if (valid) expect(backend.calls.single.events, orderedEquals(events));
+      await adapter.dispose();
+    }
+
+    final zero = BigInt.zero;
+    for (final bad in [-BigInt.one, (BigInt.one << 64) + BigInt.from(41)]) {
+      await check(bad, zero, [pump(zero)]);
+      await check(zero, bad, [pump(zero)]);
+      for (final event in [
+        pointer(bad, zero, zero),
+        pointer(zero, bad, zero),
+        pointer(zero, zero, bad),
+        pump(bad)
+      ]) {
+        await check(zero, zero, [event]);
+      }
+    }
+    for (final value in [zero, max]) {
+      await check(value, value, [pointer(value, value, value), pump(value)],
+          valid: true);
+    }
+    final events =
+        List.generate(65, (i) => pointer(BigInt.from(i), zero, zero));
+    await check(zero, zero, events);
+    await check(zero, zero, events.sublist(0, 64), valid: true);
+  });
+
+  test('empty physical reads do not create recoverable input', () async {
+    final backend = FakeBackend();
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    addTearDown(adapter.dispose);
+    final empty = SessionAction.physical([]);
+    backend.response = SessionReply(snapshot(0));
+    expect((await adapter.apply(empty)).admission, SessionAdmission.accepted);
+    backend.error = StateError('lost');
+    expect((await adapter.apply(empty)).admission, SessionAdmission.rejected);
+    expect(
+        (await adapter.recoverPhysical()).admission, SessionAdmission.rejected);
+    expect(backend.calls, [empty, empty]);
+  });
+
+  test('dispose_during_recovery', () async {
+    final param = FakeToken(), morph = FakeToken(), late = FakeToken();
+    final backend = FakeBackend()
+      ..response =
+          SessionReply(snapshot(0), paramToken: param, morphToken: morph);
+    final adapter = (await RustStateSessionAdapter.create(
+        enabled: true, loader: () async => backend))!;
+    const work = SessionWork.trajectory();
+    expect((await adapter.schedule(work)).admission, SessionAdmission.accepted);
+    final before = adapter.checkpoint;
+    final action = wheelAndKey();
+    backend.error = StateError('lost');
+    expect(
+        (await adapter.apply(action)).admission, SessionAdmission.unresolved);
+    Future<void> blocked(SessionAdmission expected) async {
+      expect((await adapter.apply(wheelAndKey())).admission, expected);
+      expect((await adapter.apply(SessionAction.commands([]))).admission,
+          expected);
+      expect((await adapter.schedule(work)).admission, expected);
+      expect((await adapter.poll()).admission, expected);
+      expect((await adapter.refresh()).admission, expected);
+    }
+
+    await blocked(SessionAdmission.unresolved);
+    backend.pending = Completer<SessionReply>();
+    final recovery = adapter.recoverPhysical();
+    await blocked(SessionAdmission.busy);
+    expect((await adapter.recoverPhysical()).admission, SessionAdmission.busy);
+    expect(backend.calls, [action, action]);
+    expect(backend.scheduled, hasLength(1));
+    expect(backend.reads, 1);
+    expect(backend.ticket.reads, 0);
+    expect([param.closes, morph.closes, backend.ticket.closes], [0, 0, 0]);
+    adapter.cancelWork();
+    expect(backend.ticket.closes, 1);
+    await adapter.dispose();
+    backend.pending!.complete(SessionReply(snapshot(1),
+        paramToken: param,
+        morphToken: late,
+        physicalGeneration: BigInt.zero,
+        keys: [StateKeyDisposition.handled],
+        interactions: [StateInteraction.correction]));
+    final closed = await recovery;
+    expect(closed.admission, SessionAdmission.closed);
+    expect(closed.reply, isNull);
+    expect(adapter.checkpoint, same(before));
+    expect(adapter.pendingPhysical, isNull);
+    expect(
+        (await adapter.recoverPhysical()).admission, SessionAdmission.closed);
+    await adapter.dispose();
+    expect([
+      param.closes,
+      morph.closes,
+      late.closes,
+      backend.ticket.closes,
+      backend.closes
+    ], [
+      1,
+      1,
+      1,
+      1,
+      1
+    ]);
+  });
+
   test('default-off and Web refusal do not load a backend', () async {
     var loads = 0;
     Future<RustStateSessionBackend> load() async {
@@ -186,7 +566,10 @@ void main() {
         consumed: false,
         input: SessionInput.pump(
             generation: BigInt.parse('9007199254740993'), deltaUs: 123));
-    await adapter.apply(SessionAction.physical([event]));
+    backend.response = SessionReply(snapshot(2),
+        physicalGeneration: BigInt.parse('9007199254740993'));
+    expect((await adapter.apply(SessionAction.physical([event]))).admission,
+        SessionAdmission.accepted);
     expect(backend.calls.last.events.single, same(event));
     final token = FakeToken();
     await adapter.apply(SessionAction.tickParams(token));

@@ -43,13 +43,38 @@ the service alive until all borrowing adapters have closed.
 
 ## Ordered admission and reads
 
-`apply`, `refresh`, `schedule` and `poll` share one admission slot. A second call
-returns `SessionAdmission.busy` before any backend call. There is no hidden queue,
-retry, input coalescing or input consumption on Busy. Callers must retain raw
-incremental events and retry them in their original order. This awaitable seam is
-not lossless production gesture capture. Other rejections do not promise that a
-native mutation was never committed: a transport/detachment failure can occur after
-commit. Read/reconcile before deciding whether to retry those inputs.
+`apply`, `recoverPhysical`, `refresh`, `schedule` and `poll` share one admission
+slot. While a call is running, another returns `SessionAdmission.busy` without
+dispatch. The caller still owns **all** unaccepted increments. Keep them in order
+and submit them when capacity returns. There is no queue, coalescing or automatic
+retry. This diagnostic seam is not production gesture capture.
+
+Use `SessionAction.physical(events, viewport: viewport)` for Explore. Pass
+`viewerKeysEnabled: false` for Walk. Before dispatch the adapter rejects more than
+64 events or any session ID, revision, sequence, pointer ID, buttons or pump
+generation outside 0 through 2⁶⁴−1. Empty input remains a read, not a pending batch.
+For nonempty input the adapter retains one immutable action and its original owner
+and revision, using [Rust's receipt guard](RUST-M2-PHYSICAL-BRIDGE.md#recovering-one-missing-reply-921)
+from the first submission:
+
+- `accepted`: consume the detached keys, interactions and generation once. Both
+  Applied and Recovered require the original owner, exactly base + 1, a valid
+  physical generation and the frame checks below.
+- `rejected` with `PhysicalRejected`: nothing committed. For example, correct
+  `Physical(InvalidInput)` on event 42 and submit **both** 41 and 42 again.
+- `unresolved`: transport, detachment or validation failed, or Rust reported a
+  conflict. No effects are returned. `checkpoint` stays last-good and
+  `pendingPhysical` exposes the retained action. Further admissions cannot pass
+  it, including `refresh`: a snapshot cannot restore the original effect vectors.
+  Call `await adapter.recoverPhysical()` to submit only the same tuple. Another
+  lost reply leaves it pending. A typed `PhysicalConflict` is permanent: even
+  recovery returns unresolved without dispatch. Inspect the action before disposal;
+  never rebase it onto a newer snapshot.
+
+Idle recovery with no pending input returns `rejected`. `cancelWork()` remains
+available; disposal clears pending input and late replies return `closed`.
+Nonphysical errors retain their previous semantics: rejection need not prove that
+a mutation never committed. Reconcile before deciding whether to retry.
 
 Typed `SessionCommand` constructors cover editor params, module selection,
 preset/load/view, effects, transparency and unsupported-operation rejection.
