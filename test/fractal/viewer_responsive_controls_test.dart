@@ -21,6 +21,7 @@ const _requiredTools = [
   ValueKey('viewerRandomOptionsAction'),
   ValueKey('viewerAutoExploreButton'),
   ValueKey('viewerAutoExploreButtonOptions'),
+  ValueKey('viewerAmbientSoundButton'),
   ValueKey('viewerColorCycleButton'),
   ValueKey('viewerColorCycleButtonOptions'),
   ValueKey('viewerKaleidoscopeFab'),
@@ -465,6 +466,13 @@ void main() {
           final kaleidoscope = tester.widget<FloatingActionButtonWidget>(
               find.byKey(const ValueKey('viewerKaleidoscopeFab')));
           final labels = AppLocalizations.of(tester.element(sheet))!;
+          TextStyle titleStyle(String label) => tester
+              .widget<Text>(find.descendant(of: sheet, matching: find.text(label)))
+              .style!;
+          final ambientStyle = titleStyle(labels.ambientSound);
+          final effectStyle = titleStyle(labels.hudKaleidoscope);
+          expect(ambientStyle.fontSize, effectStyle.fontSize);
+          expect(ambientStyle.fontWeight, effectStyle.fontWeight);
           expect(kaleidoscope.tooltip, labels.hudKaleidoscope);
           expect(kaleidoscope.toggled, large);
           final effectRow = find
