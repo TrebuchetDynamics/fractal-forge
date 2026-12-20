@@ -13,10 +13,31 @@ import 'package:flutter_fractals/features/controls/widgets/number_wall_prime_con
 import 'package:flutter_fractals/features/controls/widgets/langton_ant_rule_control.dart';
 import 'package:flutter_fractals/features/controls/widgets/number_wall_style_controls.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/modules/fractal_mathematics.dart';
+import 'package:flutter_fractals/features/renderer/policy/precision_ladder_policy.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
+
+/// The live GPU scales the iteration uniform before the shader applies its
+/// own ceiling. Keep the catalog preset and the editable control unchanged.
+Map<String, Object> viewerFormulaParams(FractalController controller) {
+  final params = controller.params;
+  final iterations = params['iterations'];
+  if (iterations is! num ||
+      !FractalMathematics.reviewedRayMarchedShaders
+          .contains(controller.module.shaderAsset)) {
+    return params;
+  }
+  return {
+    ...params,
+    'iterations': const PrecisionLadderPolicy().scaledGpuIterations(
+      baseIterations: iterations.toInt(),
+      zoom: controller.view.zoom,
+    ),
+  };
+}
 
 /// Height arithmetic shared by the HUD and the hosts that position it.
 ///
@@ -294,7 +315,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                             color: Theme.of(context).colorScheme.onSurface))),
               FractalMathSummary(
                 module: controller.module,
-                params: controller.params,
+                params: viewerFormulaParams(controller),
                 collapsible: true,
               ),
               ...hudParameters.map((param) {

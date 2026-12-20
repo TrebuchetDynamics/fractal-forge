@@ -1,6 +1,6 @@
 {
   "lib/core/modules/fractal_mathematics.dart": {
-    "after": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+    "after": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
     "before": "f9ef8d506ecbcfe66b8f29c445201f1daf2369c27f48b183fe3d8c005b7a9cc0"
   },
   "lib/l10n/app_localizations.dart": {

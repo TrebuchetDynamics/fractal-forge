@@ -15,6 +15,21 @@ void main() {
   });
   tearDown(() => harness.dispose());
 
+  testWidgets('gallery 3d HUD follows the GPU depth and ray budget on zoom',
+      (tester) async {
+    final controller = harness.controller;
+    controller.selectModule(harness.registry.byId('jerusalem_cube_3d'),
+        animate: false);
+    await tester.pumpWidget(harness.wrapScaffold(const FractalControlsHud()));
+    await tester.pumpAndSettle();
+    final formula = find.byKey(const Key('currentMathematicalFormula'));
+    expect(tester.widget<Text>(formula).data, contains('N = 6; Ray Steps ≤ 110'));
+    controller.updateZoom(10);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(formula).data, contains('N = 8; Ray Steps ≤ 82'));
+    expect(controller.params['iterations'], 6);
+  });
+
   testWidgets('all catalog math labels have a Spanish presentation', (
     tester,
   ) async {

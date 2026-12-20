@@ -186,13 +186,7 @@ class FractalMathematics {
       view = 'Escape/boundedness of initial conditions, not orbit density';
       method = 'Escape-time';
       qualification = 'Source-reviewed recurrence';
-    } else if (const {
-      'mandelbulb.frag',
-      'mandelbox_3d_gpu.frag',
-      'quaternion_julia_3d_gpu.frag',
-      'kifs_menger_gpu.frag',
-      'polyhedral_ifs_3d_gpu.frag',
-    }.contains(file)) {
+    } else if (reviewedRayMarchedShaders.contains(shader)) {
       algebra = file == 'quaternion_julia_3d_gpu.frag' ? 'Quaternion' : 'Real';
       view = '3D implicit surface';
       method = _english.mathRayMarching;
@@ -633,12 +627,16 @@ class FractalMathematics {
     }
   }
 
+  static const reviewedRayMarchedShaders = {
+    'shaders/legacy/raymarched_3d/mandelbulb.frag',
+    'shaders/3d_and_hypercomplex/raymarched_volumes/mandelbox_3d_gpu.frag',
+    'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag',
+    'shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag',
+    'shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag',
+  };
+
   static String _reviewedFile(String shader) => const {
-        'shaders/legacy/raymarched_3d/mandelbulb.frag',
-        'shaders/3d_and_hypercomplex/raymarched_volumes/mandelbox_3d_gpu.frag',
-        'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag',
-        'shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag',
-        'shaders/ifs_and_geometric/raymarched_3d/polyhedral_ifs_3d_gpu.frag',
+        ...reviewedRayMarchedShaders,
         'shaders/3d_and_hypercomplex/raymarched_volumes/recursive_sine_sphere_gpu.frag',
         'shaders/legacy/escape_time/mandel_step_smooth.frag',
         'shaders/escape_time_family/core/julia_gpu.frag',

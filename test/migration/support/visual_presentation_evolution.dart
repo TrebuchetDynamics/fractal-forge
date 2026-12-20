@@ -1867,6 +1867,8 @@ const _boualiTrajectoryDeltaHash =
 const gallery3dFormulasTask = 'GALLERY-3D-FORMULAS-944';
 const gallery3dFormulasPaths = [
   'lib/core/modules/fractal_mathematics.dart',
+  'lib/features/viewer/chrome/fractal_controls_hud.dart',
+  'lib/features/viewer/overlays/viewer_hud.dart',
   'lib/shared/widgets/fractal_math_summary.dart',
   'lib/l10n/app_localizations.dart',
   'lib/l10n/app_localizations_en.dart',

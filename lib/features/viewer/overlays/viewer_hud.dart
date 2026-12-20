@@ -114,7 +114,7 @@ Widget _viewerBuildViewerTitleChip(
             module: entry.module,
             category: entry.category,
             catalogId: entry.catalogId,
-            params: controller.params,
+            params: viewerFormulaParams(controller),
           );
         },
         child: Semantics(

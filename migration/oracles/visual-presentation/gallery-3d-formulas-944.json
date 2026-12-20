@@ -91,7 +91,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -1573,7 +1573,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -3064,7 +3064,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -3167,7 +3167,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "95c3dab22bc907b5988448c3df705c8187b913dc21801a11142371a3cac166de",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "f02a8d94f42adaba9d0aa6e422802d63b0d571e3025055d5bce35a20a5e83740"
+        "test/migration/support/visual_presentation_evolution.dart": "d740a28e751abcc83ec91a379136593e9c32e20fe59e71c6ea2d579d03a079a2"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3463,7 +3463,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -4978,7 +4978,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -5172,7 +5172,7 @@
         "lib/features/viewer/actions/viewer_effects_controller.dart": "b3e229e513ebe429fab70ce2af5239eb3015945da2796ce18ca4798db12756a8",
         "lib/features/viewer/actions/viewer_session_tracker.dart": "989c937539f37b9c97d5f89b6a4ad03997f01cb56042ee0205ee1c87056d6377",
         "lib/features/viewer/calm_quick_palettes.dart": "fb67f569dbc5fa6ab0a2005d30a72f2c01de998a204660ca398c9ed8d7acc78a",
-        "lib/features/viewer/chrome/fractal_controls_hud.dart": "e688216b9e33e0a7ca3efd190f190a0636808a5eff5ab18c5662aeb761d7f729",
+        "lib/features/viewer/chrome/fractal_controls_hud.dart": "1d977dda6daab37e210fbdda512b5f0e4bbebd21503ed041da8850f128e59b27",
         "lib/features/viewer/chrome/fractal_view_controls.dart": "27e2e5f9c75823e720e91eae939ef4f6da1f359ad5d02f5301e36043b8ee1def",
         "lib/features/viewer/chrome/viewer_chrome_layout.dart": "221856545739818176d73a84289f8bf31dd6c4e1ab03fe8d9cab9de8480644b7",
         "lib/features/viewer/chrome/viewer_overlay_flow.dart": "62f2d99f9c103b7cf8b1a3d8e8c9caa1cd0cd22f1d880274f5d285919500e64b",
@@ -5198,7 +5198,7 @@
         "lib/features/viewer/navigation/viewer_history.dart": "66b7f8ba5915c4cacc9673e7335c5b2669ea9db21618cf3ce9df9bef42f529b6",
         "lib/features/viewer/navigation/viewer_interactions.dart": "d7d84d94e612f9d142a193c9cf83232c663b40a2928c7143847e0953677715da",
         "lib/features/viewer/overlays/auto_pilot_alignment_overlay.dart": "eb629eb39024882dc040094f07cd37f41a847b2b2260c243f078f9bee37225de",
-        "lib/features/viewer/overlays/viewer_hud.dart": "5d9e664fdbf0221415e8a3a8ac71c2de3d8c7dc63c75166104450c8df5774fec",
+        "lib/features/viewer/overlays/viewer_hud.dart": "ad021bd242fbb3e49f0bdfcf0a172a69cc65b2b3fb5e14a05399887f91d43695",
         "lib/features/viewer/prime_norm_quaternion_slice.dart": "53b77dcee8f181b068ab763d10965ab84adcf7c91736dd2fdcf54e1c6924b53a",
         "lib/features/viewer/rendering/compare_renderer.dart": "dc51ec27d1ea22b86044c1f567e5978795df1cad28d385e22d20471e39516f55",
         "lib/features/viewer/rendering/cpu_fallback_pane.dart": "09e573d93f2321a27e72cfc800aa94ca4fd42335d238f4614921e352afcad902",
@@ -5244,7 +5244,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "95c3dab22bc907b5988448c3df705c8187b913dc21801a11142371a3cac166de",
-        "test/migration/support/visual_presentation_evolution.dart": "f02a8d94f42adaba9d0aa6e422802d63b0d571e3025055d5bce35a20a5e83740"
+        "test/migration/support/visual_presentation_evolution.dart": "d740a28e751abcc83ec91a379136593e9c32e20fe59e71c6ea2d579d03a079a2"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5734,7 +5734,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -5836,7 +5836,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "95c3dab22bc907b5988448c3df705c8187b913dc21801a11142371a3cac166de",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "f02a8d94f42adaba9d0aa6e422802d63b0d571e3025055d5bce35a20a5e83740"
+        "test/migration/support/visual_presentation_evolution.dart": "d740a28e751abcc83ec91a379136593e9c32e20fe59e71c6ea2d579d03a079a2"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -6129,7 +6129,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -7620,7 +7620,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -7724,7 +7724,7 @@
         "test/migration/support/provenance_transition.dart": "95c3dab22bc907b5988448c3df705c8187b913dc21801a11142371a3cac166de",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "f02a8d94f42adaba9d0aa6e422802d63b0d571e3025055d5bce35a20a5e83740"
+        "test/migration/support/visual_presentation_evolution.dart": "d740a28e751abcc83ec91a379136593e9c32e20fe59e71c6ea2d579d03a079a2"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -8028,7 +8028,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -8743,7 +8743,7 @@
         "test/migration/support/provenance_transition.dart": "95c3dab22bc907b5988448c3df705c8187b913dc21801a11142371a3cac166de",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "f02a8d94f42adaba9d0aa6e422802d63b0d571e3025055d5bce35a20a5e83740",
+        "test/migration/support/visual_presentation_evolution.dart": "d740a28e751abcc83ec91a379136593e9c32e20fe59e71c6ea2d579d03a079a2",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -9653,7 +9653,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -11142,7 +11142,7 @@
         "lib/core/modules/burning_ship_degrees.dart": "e7319677552d8f53aec908f5cd95ed0a657a4b9f589ddc46ded9020fdd270ba6",
         "lib/core/modules/common_params.dart": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345",
         "lib/core/modules/escape_time_perturb_module.dart": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
-        "lib/core/modules/fractal_mathematics.dart": "bdfecbbad8a915ca063260e0dc8aff7279f29318cf2bbbbad528921353172849",
+        "lib/core/modules/fractal_mathematics.dart": "443307b2926978ed5d1de4dd46714fc329ac736cddf09bc37101533a66d8cd45",
         "lib/core/modules/fractal_module.dart": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682",
         "lib/core/modules/fractals/baker_map_module.dart": "3d1a60e972606bb55e1db7990e01fac22f27a28743b091ffd65a9d41f01d05af",
         "lib/core/modules/fractals/coupled_logistic_lattice.dart": "957e0794a57858fc6b20cc9f09260235ef09a4ec8716ae9b0f5e8fca6126d6dc",
@@ -11244,7 +11244,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "95c3dab22bc907b5988448c3df705c8187b913dc21801a11142371a3cac166de",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "f02a8d94f42adaba9d0aa6e422802d63b0d571e3025055d5bce35a20a5e83740"
+        "test/migration/support/visual_presentation_evolution.dart": "d740a28e751abcc83ec91a379136593e9c32e20fe59e71c6ea2d579d03a079a2"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -11448,7 +11448,7 @@
       }
     }
   },
-  "candidate_identity": "5089c8ab24f8645a2689ea0c943d466f9345bc16b7983b930cb1556fa27f262f",
+  "candidate_identity": "32354a66f6061e3286e832d235144156f68810c10612d9e3766331d90e35a8a8",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {
