@@ -26,6 +26,8 @@ The [module registry](../lib/core/modules/module_registry.dart) contains 1113 pr
 
 Regenerate the README and package description counts with `flutter test --no-pub --dart-define=UPDATE_CATALOG_COUNTS=true test/modules/readme_catalog_claims_test.dart`. Without the flag, the [catalog checks](../test/modules/readme_catalog_claims_test.dart) report stale counts without changing files.
 
+Regenerate the [gallery](gallery.md) links from the named presets with `flutter test --no-pub --dart-define=UPDATE_GALLERY_LINKS=true test/docs/gallery_links_test.dart`.
+
 Trace the [Julia module](../lib/core/modules/fractals/julia_module.dart) to its [GLSL shader](../shaders/escape_time_family/core/julia_gpu.frag). For GPU previews, native CPU precision and export support, see the [rendering interface](engineering/spec.md#rendering-interface), [backend matrix](engineering/rendering/renderer_backend_matrix.md) and [formula coverage](engineering/rendering/formula_coverage_limitation.md).
 
 ## Math tools
