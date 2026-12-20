@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/features/auto_explore/auto_explore.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -421,6 +422,114 @@ void main() {
       findsOneWidget,
     );
     expect(find.byKey(const Key('viewerTitleChip')), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  final sheet = find.byType(BottomSheet);
+  Iterable<FloatingActionButtonWidget> toolButtons(WidgetTester tester) {
+    final buttons = tester.widgetList<FloatingActionButtonWidget>(
+        find.descendant(
+            of: sheet, matching: find.byType(FloatingActionButtonWidget)));
+    expect(buttons.map((button) => button.key), containsAll(_requiredTools));
+    return buttons;
+  }
+
+  // The transparent input layer also has an icon. Check the painted row.
+  Finder toolVisual(Key key) {
+    final row =
+        find.ancestor(of: find.byKey(key), matching: find.byType(Stack)).first;
+    return find.descendant(of: row, matching: find.byType(IgnorePointer)).last;
+  }
+
+  Iterable<Finder> sections(WidgetTester tester) {
+    final labels = AppLocalizations.of(tester.element(sheet))!;
+    return [
+      labels.viewerActionSectionExploreAnimate,
+      labels.viewerActionSectionVisualEffects,
+      labels.viewerActionSectionViewReport,
+    ].map((label) => find.descendant(of: sheet, matching: find.text(label)));
+  }
+
+  for (final scale in [1.3, 2.0]) {
+    testWidgets('Tools keeps icons at 411 px and ${scale}x text',
+        (tester) async {
+      Future<List<double>> leftEdges(double textScale) async {
+        await open(tester,
+            size: const Size(411, 891), more: true, scale: textScale);
+        final edges = <double>[];
+        for (final button in toolButtons(tester)) {
+          final icon = find.descendant(
+              of: toolVisual(button.key!), matching: find.byIcon(button.icon));
+          expect(icon, findsOneWidget, reason: '${button.key} at $textScale');
+          edges.add(tester.getTopLeft(icon).dx);
+        }
+        for (final label in sections(tester)) {
+          edges.add(tester.getTopLeft(label).dx);
+        }
+        return edges;
+      }
+
+      final baseline = await leftEdges(1);
+      await tester.pumpWidget(const SizedBox.shrink());
+      final enlarged = await leftEdges(scale);
+      expect(enlarged, orderedEquals(baseline.map((x) => closeTo(x, 1))));
+      expect(tester.takeException(), isNull);
+    });
+  }
+
+  testWidgets('Tools compact layout lines up', (tester) async {
+    await open(tester, size: const Size(320, 568), more: true, scale: 3);
+    const controls = ValueKey('viewerEditParametersAction');
+    const explore = ValueKey('viewerAutoExploreButton');
+    final edge = tester.getTopLeft(find.byKey(controls)).dx;
+    for (final section in sections(tester)) {
+      expect(tester.getTopLeft(section).dx, closeTo(edge, 1));
+    }
+    for (final button in toolButtons(tester)) {
+      final key = button.key!;
+      final first = find
+          .descendant(
+              of: toolVisual(key),
+              matching: key == explore
+                  ? find.byIcon(Icons.explore_rounded)
+                  : find.byType(Text))
+          .first;
+      final inset = tester.getTopLeft(first).dx - edge;
+      if (key == controls) {
+        expect(inset, greaterThanOrEqualTo(8));
+      } else {
+        expect(
+            inset, closeTo(button.icon == Icons.settings_outlined ? 16 : 0, 1),
+            reason: '$key');
+      }
+    }
+    expect(find.byIcon(Icons.check_box_outline_blank), findsNothing);
+    final service =
+        tester.element(find.byKey(explore)).read<AutoExploreService>();
+    service.start();
+    await tester.pump();
+    expect(
+        find.descendant(
+            of: toolVisual(explore),
+            matching: find.byIcon(Icons.pause_rounded)),
+        findsOneWidget);
+    expect(find.byIcon(Icons.check_box_outlined), findsNothing);
+    service.stop();
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('Tools actions fit at 667x375 and 2.0x text', (tester) async {
+    await open(tester, size: const Size(667, 375), more: true, scale: 2);
+    final viewport =
+        tester.getRect(find.byKey(const ValueKey('viewerShortMoreViewport')));
+    for (final button in toolButtons(tester)) {
+      final action = find.byKey(button.key!);
+      await reveal(tester, action);
+      final bounds = tester.getRect(action);
+      expect(bounds.intersect(viewport.inflate(.01)), bounds,
+          reason: '${button.key}');
+    }
     expect(tester.takeException(), isNull);
   });
 

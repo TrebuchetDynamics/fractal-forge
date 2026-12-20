@@ -457,10 +457,11 @@ class FractalViewControls extends StatelessWidget {
                   media.systemGestureInsets.bottom) +
               media.viewInsets.bottom,
         );
-        // Use concise, contextual captions in tiny viewports; complete action
-        // names and state remain in tooltips/semantics. Never shrink text.
+        // Compact only for tiny heights or fewer than 200 logical pixels
+        // of sheet width per unit of text scale. Never shrink text.
         final tiny = constraints.maxHeight - insets.bottom < 240;
-        final short = tiny || media.textScaler.scale(14) > 14;
+        final textScale = media.textScaler.scale(14) / 14;
+        final short = tiny || constraints.maxWidth < 200 * textScale;
         return ChangeNotifierProvider<AutoExploreService?>.value(
           value: explore,
           child: StatefulBuilder(builder: (context, updateSheet) {
@@ -516,7 +517,8 @@ class FractalViewControls extends StatelessWidget {
 
             var rowOrder = 0.0;
             Widget section(String label) => Padding(
-                  padding: const EdgeInsets.fromLTRB(12, 20, 12, 6),
+                  padding: EdgeInsets.fromLTRB(
+                      short ? 0 : 12, 20, short ? 0 : 12, 6),
                   child: Semantics(
                       header: true,
                       child: Text(label,
@@ -737,9 +739,8 @@ class FractalViewControls extends StatelessWidget {
                           ),
                           const Divider(height: 1),
                           Padding(
-                              // Large text keeps the narrow gutter: a
-                              // wider one wraps captions past a short
-                              // viewport.
+                              // Keep compact captions wide enough to fit a
+                              // short viewport.
                               padding: EdgeInsets.fromLTRB(
                                   short ? 8 : 16, 12, short ? 8 : 16, 16),
                               child: content),
@@ -994,28 +995,20 @@ class _ViewerToolState extends State<_ViewerTool> {
     // Row icons belong to the label, not a second floating-button surface.
     // Keep the shared input/semantics layer without painting its circle.
     final visual = Padding(
-      padding: EdgeInsets.symmetric(
-          horizontal: widget.row && !widget.dense ? 12 : 0,
-          vertical: widget.dense ? 0 : 8),
+      padding: widget.dense
+          ? EdgeInsetsDirectional.only(start: widget.primary ? 8 : 0)
+          : EdgeInsets.symmetric(horizontal: widget.row ? 12 : 0, vertical: 8),
       child: !widget.showLabel
           ? Icon(widget.icon, size: 22, color: foreground)
           : widget.row
               ? Row(children: [
-                  // A dense row is text-only so a 3x label keeps the space it
-                  // needs inside a short viewport.
+                  // Compact rows keep only icons that convey state.
                   if (!widget.dense) ...[
                     Icon(widget.icon, size: 22, color: foreground),
                     const SizedBox(width: 12),
-                  ],
-                  if (widget.dense &&
-                      widget.toggled == null &&
+                  ] else if (widget.toggled == null &&
                       widget.selected != null) ...[
-                    Icon(
-                        widget.selected!
-                            ? Icons.check_box_outlined
-                            : Icons.check_box_outline_blank,
-                        size: 20,
-                        color: foreground),
+                    Icon(widget.icon, size: 20, color: foreground),
                     const SizedBox(width: 4),
                   ],
                   Expanded(
