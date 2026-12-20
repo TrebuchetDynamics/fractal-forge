@@ -401,3 +401,263 @@ fn rejected_batches_and_abandoned_pumps_are_atomic_and_detached() {
     assert_eq!(result.keys(), expected.keys());
     assert_eq!(result.interactions(), retained_interactions);
 }
+
+fn wheel_and_key(dy: f64) -> Vec<StatePhysicalEvent> {
+    vec![
+        StatePhysicalEvent::new(
+            41,
+            Some(i64::MIN),
+            false,
+            StatePhysicalInput::wheel(200.0, 90.0, dy),
+        ),
+        e(
+            42,
+            StatePhysicalInput::key(StateKey::Right, StateKeyPhase::Down),
+        ),
+    ]
+}
+
+#[test]
+fn lost_reply() {
+    use StatePhysicalStatus::*;
+    let s = session();
+    let before = s.snapshot().unwrap();
+    let id = before.session_id();
+    let base = before.revision();
+    let viewport = Some(StateViewport {
+        width: 300.0,
+        height: 240.0,
+    });
+    let submit = || {
+        s.submit_physical_async(id, base, viewport.clone(), true, wheel_and_key(-200.0))
+            .unwrap()
+    };
+    let first = submit();
+    assert_eq!(first.status(), Applied);
+    assert_eq!(first.rejection_reason(), None);
+    let result = first.result().unwrap();
+    assert_eq!(result.snapshot().revision(), base + 1);
+    assert_eq!(result.interactions(), [StateInteraction::Correction]);
+    assert_eq!(result.keys(), [StateKeyDisposition::Handled]);
+    assert_eq!(
+        s.apply_physical_async(id, base, viewport.clone(), wheel_and_key(-200.0))
+            .unwrap_err(),
+        "StaleRevision"
+    );
+    let retry = submit();
+    assert_eq!(retry.status(), Recovered);
+    assert_eq!(retry.result().unwrap(), result);
+    assert_eq!(s.snapshot().unwrap().revision(), base + 1);
+    assert_eq!(s.physical_generation().unwrap(), result.generation());
+
+    let walk = || {
+        s.submit_physical_async(
+            id,
+            base + 1,
+            viewport.clone(),
+            false,
+            vec![
+                e(
+                    43,
+                    StatePhysicalInput::key(StateKey::Left, StateKeyPhase::Down),
+                ),
+                e(44, StatePhysicalInput::focus(StateFocus::Control)),
+                e(
+                    45,
+                    StatePhysicalInput::key(StateKey::Left, StateKeyPhase::Down),
+                ),
+                pointer(46, 1, 100.0, StatePointerPhase::Down, 16000),
+                pointer(47, 1, 150.0, StatePointerPhase::Move, 32000),
+                e(48, StatePhysicalInput::wheel(200.0, 90.0, 1.0)),
+            ],
+        )
+        .unwrap()
+    };
+    let walked = walk().result().unwrap();
+    assert_eq!(
+        walked.keys(),
+        [
+            StateKeyDisposition::Ignored,
+            StateKeyDisposition::ControlHandled
+        ]
+    );
+    assert_eq!(
+        walked.interactions(),
+        [StateInteraction::Start, StateInteraction::Correction]
+    );
+    assert_ne!(walked.generation(), result.generation());
+    assert_eq!(walk().result().unwrap(), walked);
+
+    let consumed = || {
+        s.submit_physical_async(
+            id,
+            base + 2,
+            None,
+            false,
+            vec![StatePhysicalEvent::new(
+                u64::MAX,
+                Some(i64::MAX),
+                true,
+                StatePhysicalInput::wheel(-0.0, 0.0, f64::NAN),
+            )],
+        )
+        .unwrap()
+    };
+    let accepted = consumed();
+    assert_eq!(accepted.status(), Applied);
+    let silent = accepted.result().unwrap();
+    assert!(silent.interactions().is_empty() && silent.keys().is_empty());
+    assert_eq!(silent.snapshot().revision(), base + 3);
+    let again = consumed();
+    assert_eq!(again.status(), Recovered);
+    assert_eq!(again.result().unwrap(), silent);
+    s.shutdown().unwrap();
+    assert_eq!(
+        s.submit_physical_async(id, base, None, true, wheel_and_key(-200.0))
+            .unwrap_err(),
+        "Rust state session is closed"
+    );
+    let retained = retry.result().unwrap();
+    assert_eq!(retained.snapshot().revision(), base + 1);
+    assert_eq!(retained.generation(), result.generation());
+    assert_eq!(retained.interactions(), result.interactions());
+    assert_eq!(retained.keys(), result.keys());
+}
+
+#[test]
+fn receipt_conflicts() {
+    use StatePhysicalStatus::*;
+    let s = session();
+    let snap = s.snapshot().unwrap();
+    let id = snap.session_id();
+    let base = snap.revision();
+    let submit = || {
+        s.submit_physical_async(id, base, None, true, wheel_and_key(-200.0))
+            .unwrap()
+    };
+    let barrier = std::sync::Barrier::new(2);
+    let race = || {
+        barrier.wait();
+        submit()
+    };
+    let (a, b) = std::thread::scope(|scope| {
+        let worker = scope.spawn(race);
+        (race(), worker.join().unwrap())
+    });
+    assert!(matches!(
+        (a.status(), b.status()),
+        (Applied, Recovered) | (Recovered, Applied)
+    ));
+    assert_eq!(a.result().unwrap(), b.result().unwrap());
+    assert_eq!(s.snapshot().unwrap().revision(), base + 1);
+
+    for (owner, revision, viewport, enabled, events) in [
+        (id + 1, base, None, true, wheel_and_key(-200.0)),
+        (id, base, None, false, wheel_and_key(-200.0)),
+        (
+            id,
+            base,
+            Some(StateViewport {
+                width: 300.0,
+                height: 240.0,
+            }),
+            true,
+            wheel_and_key(-200.0),
+        ),
+        (id, base, None, true, wheel_and_key(-199.0)),
+        (id, base, None, true, vec![]),
+        (id, base + 2, None, true, wheel_and_key(-200.0)),
+    ] {
+        let conflict = s
+            .submit_physical_async(owner, revision, viewport, enabled, events)
+            .unwrap();
+        assert_eq!(conflict.status(), Conflict);
+        assert!(conflict.result().is_none() && conflict.rejection_reason().is_none());
+    }
+    assert_eq!(submit().result().unwrap(), a.result().unwrap());
+    let advanced = s
+        .apply_batch(id, base + 1, vec![StateCommand::zoom(5.0)])
+        .unwrap();
+    assert_eq!(submit().status(), Conflict);
+    assert_eq!(s.snapshot().unwrap().revision(), advanced.revision());
+    assert_eq!(s.snapshot().unwrap().view().zoom, 5.0);
+}
+
+#[test]
+fn atomic_rejection() {
+    use StatePhysicalStatus::*;
+    let s = session();
+    let snap = s.snapshot().unwrap();
+    let id = snap.session_id();
+    let base = snap.revision();
+    let generation = s.physical_generation().unwrap();
+    let prior = || {
+        s.submit_physical_async(
+            id,
+            base,
+            None,
+            true,
+            vec![e(
+                40,
+                StatePhysicalInput::key(StateKey::Left, StateKeyPhase::Down),
+            )],
+        )
+        .unwrap()
+    };
+    let original = prior().result().unwrap();
+    let submit = |events| {
+        s.submit_physical_async(id, base + 1, None, true, events)
+            .unwrap()
+    };
+    let empty = submit(vec![]);
+    assert_eq!(empty.status(), Applied);
+    let read = empty.result().unwrap();
+    assert_eq!(read.snapshot().revision(), base + 1);
+    assert!(read.interactions().is_empty() && read.keys().is_empty());
+    let many = |n: u64| {
+        (41..41 + n)
+            .map(|seq| e(seq, StatePhysicalInput::wall(0)))
+            .collect::<Vec<_>>()
+    };
+    for (owner, revision) in [(id + 1, base + 1), (id, base)] {
+        assert_eq!(
+            s.submit_physical_async(owner, revision, None, true, many(65))
+                .unwrap()
+                .status(),
+            Conflict
+        );
+    }
+    let pump = |seq, us| e(seq, StatePhysicalInput::pump(generation, us));
+    for (events, reason) in [
+        (
+            vec![
+                e(41, StatePhysicalInput::wheel(200.0, 90.0, -200.0)),
+                e(42, StatePhysicalInput::wheel(f64::NAN, 0.0, 1.0)),
+            ],
+            "Physical(InvalidInput)",
+        ),
+        (
+            vec![pump(41, 1), pump(42, i64::MAX)],
+            "Physical(TimeOverflow)",
+        ),
+        (many(65), "PhysicalBatchTooLarge"),
+    ] {
+        let rejection = submit(events);
+        assert_eq!(rejection.status(), Rejected);
+        assert_eq!(rejection.rejection_reason().as_deref(), Some(reason));
+        assert!(rejection.result().is_none());
+        assert_eq!(s.snapshot().unwrap().revision(), base + 1);
+        assert_eq!(s.physical_generation().unwrap(), generation);
+        let recovered = prior();
+        assert_eq!(recovered.status(), Recovered);
+        assert_eq!(recovered.result().unwrap(), original);
+    }
+    // The whole pump clock and sequence range are still available.
+    let mut corrected = wheel_and_key(-200.0);
+    corrected.extend((43..104).map(|seq| e(seq, StatePhysicalInput::wall(0))));
+    corrected.push(pump(104, i64::MAX));
+    assert_eq!(submit(corrected.clone()).status(), Applied);
+    assert_eq!(submit(corrected).status(), Recovered);
+    assert_eq!(prior().status(), Conflict);
+    assert_eq!(s.snapshot().unwrap().revision(), base + 2);
+}
