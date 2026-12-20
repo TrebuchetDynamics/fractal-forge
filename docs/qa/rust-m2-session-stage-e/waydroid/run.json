@@ -1,0 +1,165 @@
+{
+  "run_id": "609eb062",
+  "tested_commit": "dc165262af23a159177cd91e7dde52cb01ac2efc",
+  "linux_tested_commit": "d5a3dd239f6fe47bc464d937bde2a9dd164e86a7",
+  "sources": {
+    "fixture_sha256": "7233e8674f8a352c9e989c88f119cb3a0b9fbc105793f00b73e8cb3f376e4068",
+    "linux_key_files": 46,
+    "linux_key_manifest_sha256": "c8bc08e6ae446a5db340a52d2d499af13ab1b2f46266882bc23d1f8af2448ef6",
+    "linux_inventory_reproduced_sha256": "72aa156abbc6752407e7432380b1cf12cd8e1da40922bf9c24ba3ec1f295e042",
+    "current_linux_scope_sha256": "fe4955568ec94c9ac27c9a5f7a92d2d671a3a132f4538de63818709634dac6e5",
+    "changed_since_linux_in_shared_scope": [
+      "lib/features/catalog/fractal_catalog_screen.dart",
+      "lib/features/catalog/widgets/catalog_widgets.dart",
+      "lib/features/home/home_screen.dart",
+      "lib/features/settings/settings_screen.dart",
+      "test/a11y/screens/catalog_screen_a11y_test.dart",
+      "test/catalog/catalog_search_widget_test.dart",
+      "test/fractal/fractal_catalog_screen_widget_test.dart",
+      "test/golden/goldens/catalog_phone_high_contrast.png",
+      "test/golden/goldens/catalog_tablet_high_contrast.png",
+      "test/screens/settings_screen_a11y_test.dart"
+    ],
+    "android_inventory_paths": 2680,
+    "before_sha256": "25e3a72f080a399d25e252ff56ece2dd5ac360a377a626d5681069628f0aa4ad",
+    "after_sha256": "25e3a72f080a399d25e252ff56ece2dd5ac360a377a626d5681069628f0aa4ad",
+    "candidate_sha256": "25e3a72f080a399d25e252ff56ece2dd5ac360a377a626d5681069628f0aa4ad",
+    "generated_inputs_sha256": {
+      "android/app/src/main/java/io/flutter/plugins/GeneratedPluginRegistrant.java": "38fb4973ff8c859b085db2082c140c87464da59eb09e705ada7e26581e9dbc44",
+      "android/gradle/wrapper/gradle-wrapper.jar": "16caeaf66d57a0d1d2087fef6a97efa62de8da69afa5b908f40db35afc4342da",
+      "android/gradlew": "ec56c02543666d92d9ac5ae7fcc48f88ce4de0deb8b7f9b39928ca46f68c1b2b",
+      "android/gradlew.bat": "c13c6e91b9a517783976de213d46398c661ea9e17651376d7301e839eaedcc62"
+    }
+  },
+  "command": "timeout --kill-after=10s 1260 env RUSTC=$AUTOWORK_CACHE/rustup-1.95.0/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc /usr/bin/python3 scripts/migration/run_state_session_smoke.py --session -- timeout --kill-after=10s 1200 flutter test --no-pub --no-uninstall integration_test/migration/rust_state_whole_session_smoke_test.dart -d 192.168.240.112:5555 --dart-define=RUST_CORE=true --reporter expanded --dds-port=25900",
+  "started_utc": "2026-12-20T13:23:07.468224+00:00",
+  "ended_utc": "2026-12-20T13:33:19.195617+00:00",
+  "flutter_exit": 0,
+  "supervisor_exit": 0,
+  "test_bodies": 1,
+  "skips": 0,
+  "terminal_sha256": "01fb6252f33dfe6f90e4835cc0b143ebebb1dd7c4f5134cc2c27d83287f085ff",
+  "stage_e_results_sha256": "61ce6db69a5022b7cb6e5be4204c8c9c40e7da5a9a7cef74daf3c6521ad5a787",
+  "stage_d_linux_reference_sha256": "8aa3ce46a64f8acb781cf5def64d405dde903a890e227309fa6b0de1fd39fca0",
+  "defines": {
+    "launcher_bytes": 21404,
+    "gradle_and_assemble_bytes": 21829,
+    "limit_bytes": 32768,
+    "encoded_sha256": "ab08f31f89f02452b9aa2276d071c41c62e9c8e35fe3098fa8fa7a2cc9eeaab4",
+    "scalar_defines": {
+      "RUST_CORE": "true",
+      "FLUTTER_BUILD_NAME": "1.2.0",
+      "FLUTTER_BUILD_NUMBER": "139",
+      "FLUTTER_VERSION": "3.47.9",
+      "FLUTTER_CHANNEL": "[user-branch]",
+      "FLUTTER_GIT_URL": "https://github.com/flutter/flutter.git",
+      "FLUTTER_FRAMEWORK_REVISION": "c197ca5199",
+      "FLUTTER_ENGINE_REVISION": "89c39edfdf",
+      "FLUTTER_DART_VERSION": "3.13.7",
+      "INTEGRATION_TEST_SHOULD_REPORT_RESULTS_TO_NATIVE": "false"
+    },
+    "projections": {
+      "STATE_SESSION_MODULES": {
+        "original_path": "migration/baseline/modules.json",
+        "original_sha256": "571fb9c2c6ae14572485574c4ca382de2a55eeb6a32e5958869a671d2fbd62d3",
+        "decoded_sha256": "3d99b11df39cdc3e2b3f9346070c2e0085bfd94c093b7c82c05becf1928ef718",
+        "decoded_bytes": 12927,
+        "records": 27
+      },
+      "STATE_SESSION_PARAMETERS": {
+        "original_path": "migration/baseline/parameters.json",
+        "original_sha256": "5c8dff3eef955aed9d46f203136dea42b0b070d9bda2966fa4938fac1a6d9517",
+        "decoded_sha256": "8b70a4573020cd546a40c348883cec0227b4df3c2fd6f2af51c15b90e72b573e",
+        "decoded_bytes": 90524,
+        "records": 27
+      },
+      "STATE_SESSION_PRESETS": {
+        "original_path": "migration/baseline/presets.json",
+        "original_sha256": "318a6c336b2f4310d4fef0d5b7ae09f8a2bff5597471eac742757b088c6b381e",
+        "decoded_sha256": "9681fb15074f41b7db79981240da8b6bd233f581315e62ede3224c1be49a2066",
+        "decoded_bytes": 34429,
+        "records": 27
+      },
+      "STATE_SESSION_CAPABILITIES": {
+        "original_path": "migration/baseline/capabilities.json",
+        "original_sha256": "5f6e0c69a46faf5ebfa627757a9fc29b7124624b038ada4ca21241fe240261aa",
+        "decoded_sha256": "6b0c7a398744451ed1e94e3b8f4dcca42869dd91db5023f86df3c6dc91b87061",
+        "decoded_bytes": 52100,
+        "records": 27
+      }
+    }
+  },
+  "artifacts": {
+    "built_apk": "build/app/outputs/flutter-apk/app-debug.apk",
+    "apk_bytes": 62366000,
+    "built_sha256": "8f6a01593452f43ee901da09da94290f990e7cd9af68ab752cf2e7a7c252d065",
+    "installed_sha256": "8f6a01593452f43ee901da09da94290f990e7cd9af68ab752cf2e7a7c252d065",
+    "packaged_so": "lib/x86_64/libfractal_bridge.so",
+    "so_bytes": 6518096,
+    "packaged_sha256": "f775234323972de009954847c02751aa7b4e29d68b93678718c3978f94fa8e79",
+    "mapped_sha256": "f775234323972de009954847c02751aa7b4e29d68b93678718c3978f94fa8e79",
+    "rendering": false
+  },
+  "device": {
+    "ANDROID_DEVICE": "192.168.240.112:5555",
+    "ANDROID_DISPOSABLE_DEVICE": "192.168.240.112:5555",
+    "app": "com.trebuchetdynamics.fractal.forge",
+    "backend": {
+      "ro.build.version.release": "13",
+      "ro.product.cpu.abilist": "x86_64,x86,arm64-v8a,armeabi-v7a,armeabi",
+      "ro.hardware.egl": "mesa",
+      "ro.hardware.vulkan": "radeon",
+      "GLES": "GLES: AMD, AMD Radeon Graphics (radeonsi, navi21, ACO, DRM 3.64, 7.0.0-44-generic), OpenGL ES 3.2 Mesa 26.0.5"
+    },
+    "ready_fields": [
+      "get-state",
+      "ro.product.model",
+      "sys.boot_completed"
+    ],
+    "before": {
+      "ready": [
+        "device",
+        "WayDroid x86_64 Device",
+        "1"
+      ],
+      "forwards": [],
+      "app_running": true,
+      "test_processes": 0,
+      "installed_apk_sha256": "733ee279446927574190fec36bfae2db1fbeaffb1501424d3707c5baef29e84a"
+    },
+    "bound_block": [
+      25900,
+      25999
+    ],
+    "helper_relative_to_git_common_dir": "autowork-execution/slot-data/RUST-M2-WAYDROID-TRAJECTORY-U64/attempt-2/evidence/adb-reserved-port.py",
+    "helper_sha256": "3853c1d82cb067d8133925b44f3fe4136b0586c06bad85d6f6bc7c8bbbedcd58",
+    "forward": [
+      "-s",
+      "192.168.240.112:5555",
+      "forward",
+      "tcp:25901",
+      "tcp:45903"
+    ],
+    "forward_exit": 0,
+    "observed_listeners": [
+      "tcp 0100007F:25901"
+    ],
+    "observed_test_process_count": 4,
+    "observed_app_process_count": 1,
+    "removed": [
+      "192.168.240.112:5555 tcp:25901 tcp:45903"
+    ],
+    "after": {
+      "ready": [
+        "device",
+        "WayDroid x86_64 Device",
+        "1"
+      ],
+      "forwards": [],
+      "listeners": [],
+      "app_running": false,
+      "test_processes": 0,
+      "installed_apk_sha256": "8f6a01593452f43ee901da09da94290f990e7cd9af68ab752cf2e7a7c252d065"
+    }
+  }
+}
