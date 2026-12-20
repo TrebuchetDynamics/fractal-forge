@@ -13400,7 +13400,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsSourceCodeSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'View Fractal Forge on GitHub ↗'**
+  /// **'View Fractal Forge on GitHub'**
   String get settingsSourceCodeSubtitle;
 
   /// No description provided for @settingsSourceCodeOpenFailed.

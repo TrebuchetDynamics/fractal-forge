@@ -6959,7 +6959,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsSourceCode => 'ソースコード';
 
   @override
-  String get settingsSourceCodeSubtitle => 'GitHub で Fractal Forge を見る ↗';
+  String get settingsSourceCodeSubtitle => 'GitHub で Fractal Forge を見る';
 
   @override
   String get settingsSourceCodeOpenFailed => 'ソースコードを開けません。';

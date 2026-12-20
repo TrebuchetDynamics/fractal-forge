@@ -3134,7 +3134,7 @@
   "settingsColorThemeSubtitle": "Выберите контрастность и оформление фона.",
   "settingsAboutBlurb": "Исследуйте 1113 готовых фракталов с ускорением на GPU, глубоким увеличением и отрисовкой в реальном времени.",
   "settingsSourceCode": "Исходный код",
-  "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub ↗",
+  "settingsSourceCodeSubtitle": "Открыть Fractal Forge на GitHub",
   "settingsSourceCodeOpenFailed": "Не удалось открыть исходный код.",
   "settingsLicencesAndCredits": "Лицензии и авторы",
   "settingsLicencesLoadFailed": "Не удалось загрузить лицензии и сведения об авторах. Повторите попытку.",

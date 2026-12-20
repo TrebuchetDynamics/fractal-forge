@@ -7181,7 +7181,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsSourceCode => 'Kode sumber';
 
   @override
-  String get settingsSourceCodeSubtitle => 'Lihat Fractal Forge di GitHub ↗';
+  String get settingsSourceCodeSubtitle => 'Lihat Fractal Forge di GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed => 'Kode sumber tidak dapat dibuka.';

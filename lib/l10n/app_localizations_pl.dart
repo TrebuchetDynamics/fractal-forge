@@ -7305,7 +7305,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get settingsSourceCodeSubtitle =>
-      'Zobacz Fractal Forge w serwisie GitHub ↗';
+      'Zobacz Fractal Forge w serwisie GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed =>

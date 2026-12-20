@@ -3149,7 +3149,7 @@
   "settingsColorThemeSubtitle": "বৈপরীত্য ও পৃষ্ঠের ধরন বাছুন।",
   "settingsAboutBlurb": "GPU-এর সহায়তায় ১১১৩টি ব্যবহারের জন্য প্রস্তুত ফ্র্যাক্টাল ঘুরে দেখুন। গভীর জুম করলে সঙ্গে সঙ্গেই ছবি আঁকা হয়।",
   "settingsSourceCode": "সোর্স কোড",
-  "settingsSourceCodeSubtitle": "GitHub-এ Fractal Forge দেখুন ↗",
+  "settingsSourceCodeSubtitle": "GitHub-এ Fractal Forge দেখুন",
   "settingsSourceCodeOpenFailed": "সোর্স কোড খোলা যাচ্ছে না।",
   "settingsLicencesAndCredits": "লাইসেন্স ও কৃতজ্ঞতা",
   "settingsLicencesLoadFailed": "লাইসেন্স ও কৃতজ্ঞতা লোড করা যায়নি। আবার চেষ্টা করুন।",

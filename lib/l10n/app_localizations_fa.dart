@@ -7166,7 +7166,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get settingsSourceCode => 'کد منبع';
 
   @override
-  String get settingsSourceCodeSubtitle => 'مشاهدهٔ Fractal Forge در GitHub ↗';
+  String get settingsSourceCodeSubtitle => 'مشاهدهٔ Fractal Forge در GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed => 'کد منبع باز نشد.';
