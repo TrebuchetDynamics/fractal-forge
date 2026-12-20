@@ -200,10 +200,18 @@ List<String> validateOverlayMatrix(Map<String, dynamic> manifest) {
   return errors;
 }
 
-List<String> requiredOverlayActions(String state) => switch (state) {
+/// The manifest lists baseline English actions; captures use the row's locale.
+List<String> requiredOverlayActions(
+  String state, {
+  Locale locale = const Locale('en'),
+}) =>
+    switch (state) {
       'batch-selection' => ['Cancel'],
       'preset-rename' || 'favorite-rename' => ['Cancel', 'Save'],
-      'history-empty' || 'history-populated' => ['Save favorite'],
+      'history-empty' || 'history-populated' => [
+          'Close',
+          lookupAppLocalizations(locale).saveAsFavorite,
+        ],
       'export-progress' => ['Cancel'],
       'text-editor' => ['Close', 'Cancel', 'Apply'],
       'report-notes' => ['Close', 'Cancel', 'Save'],
@@ -317,7 +325,10 @@ class OverlayCaptureResult {
     if (actions is! List || actions.isEmpty) {
       failures.add('actions: NOT_RUN');
     } else {
-      final required = requiredOverlayActions(row['state'] as String);
+      final required = requiredOverlayActions(
+        row['state'] as String,
+        locale: Locale(inputs['locale'] as String),
+      );
       if (actions.length != required.length ||
           !required.every(
               (name) => actions.where((a) => a['name'] == name).length == 1)) {
@@ -836,12 +847,11 @@ Future<OverlayCaptureResult> captureOverlayRow(
         await tester.pump();
         await _activate(tester, find.byKey(launcherKey));
       } else if (settings) {
-        await _activate(
-          tester,
-          state == 'theme-selector'
-              ? _key('settingsThemeTile')
-              : find.text(l10n.settingsAbout),
-        );
+        final tile = state == 'theme-selector'
+            ? _key('settingsThemeTile')
+            : find.text(l10n.settingsAbout);
+        await tester.scrollUntilVisible(tile, 150);
+        await _activate(tester, tile);
       } else if (state == 'gpu-report') {
         await _activate(tester,
             find.widgetWithText(OutlinedButton, l10n.cpuFallbackReport));
@@ -1095,7 +1105,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
         actions.add(('Save', _button(l10n.buttonSave)));
       }
       if (state.startsWith('history-')) {
-        actions.add(('Save favorite', find.byTooltip(l10n.saveAsFavorite)));
+        actions.add((l10n.saveAsFavorite, find.byTooltip(l10n.saveAsFavorite)));
       }
       if (state == 'share-preview' || state == 'share-fallback') {
         actions.add(('Copy (not invoked)', _button(l10n.shareViewLinkCopy)));

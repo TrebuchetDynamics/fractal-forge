@@ -162,7 +162,8 @@
         "exclusion_reason": "HistorySheet has no established shipping launcher"
       },
       "required_actions": [
-        "Save favorite"
+        "Close",
+        "Save as favorite"
       ]
     },
     {
@@ -178,7 +179,8 @@
         "exclusion_reason": "HistorySheet has no established shipping launcher"
       },
       "required_actions": [
-        "Save favorite"
+        "Close",
+        "Save as favorite"
       ]
     },
     {
