@@ -661,6 +661,8 @@
   "dlaTruncated": "Osiągnięto limit kroków",
   "mathDla3d": "Cząstki poruszają się losowo i przylegają do sąsiednich ścian na skończonej siatce.",
   "moduleCubicQuaternionJulia": "Sześcienny zbiór Julii kwaternionów",
+  "mathRayMarching": "Śledzenie promienia krokami",
+  "mathRayMarchingLimits": "Przy śledzeniu promienia krokami odległość szacuje się ze stałym limitem iteracji.",
   "mathCubicQuaternionLimits": "Rozdzielczość jest ograniczona. Szczegóły cieńsze niż jeden krok promienia mogą zniknąć.",
   "moduleMengerSection": "Przekrój gąbki Mengera 4D",
   "paramMengerSlice": "Przekrój k",

@@ -640,6 +640,8 @@
   "dlaTruncated": "Limite de pas atteinte",
   "mathDla3d": "Les particules en marche aléatoire se fixent aux faces voisines sur un réseau fini.",
   "moduleCubicQuaternionJulia": "Julia cubique en quaternions",
+  "mathRayMarching": "Parcours du rayon par pas",
+  "mathRayMarchingLimits": "Le parcours du rayon utilise une estimation de la distance avec un nombre maximal fixe d’itérations.",
   "mathCubicQuaternionLimits": "La résolution est limitée. Les détails plus fins qu’un pas du rayon peuvent disparaître.",
   "moduleMengerSection": "Section de l’éponge de Menger 4D",
   "paramMengerSlice": "Coupe k",

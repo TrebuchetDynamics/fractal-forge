@@ -1793,6 +1793,13 @@ class AppLocalizationsId extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia Kuaternion Kubik';
 
   @override
+  String get mathRayMarching => 'Penelusuran sinar bertahap';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Penelusuran sinar bertahap menggunakan perkiraan jarak dengan batas iterasi tetap.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Resolusi terbatas. Detail yang lebih tipis dari satu langkah sinar dapat terlewat.';
 

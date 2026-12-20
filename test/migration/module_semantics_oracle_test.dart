@@ -791,6 +791,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(aboutSourceCode.keys, unorderedEquals(languages.keys));
   applyTransition(aboutSourceCode);
+  final gallery3dFormulas = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-944.json')
+      .readAsStringSync()) as Map;
+  expect(gallery3dFormulas.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(gallery3dFormulas);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

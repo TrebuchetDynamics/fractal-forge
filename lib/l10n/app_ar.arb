@@ -593,6 +593,8 @@
   "dlaTruncated": "بلوغ حد الخطوات",
   "mathDla3d": "تلتصق الجسيمات السائرة عشوائيًا عند وجه مجاور على شبكة محدودة.",
   "moduleCubicQuaternionJulia": "جوليا تكعيبية بالرباعيات",
+  "mathRayMarching": "تتبّع الأشعة بخطوات",
+  "mathRayMarchingLimits": "يعتمد تتبّع الأشعة بخطوات على تقدير للمسافة مع حدّ ثابت لعدد التكرارات.",
   "mathCubicQuaternionLimits": "أخذ عينات بدقة محدودة. قد تختفي التفاصيل الأرفع من خطوة الشعاع.",
   "moduleMengerSection": "مقطع إسفنجة منغر رباعية الأبعاد",
   "paramMengerSlice": "المقطع k",

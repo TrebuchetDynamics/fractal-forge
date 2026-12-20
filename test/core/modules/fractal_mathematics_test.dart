@@ -2,6 +2,7 @@ import 'package:flutter_fractals/core/modules/builders/escape_time_builder.dart'
 import 'package:flutter_fractals/core/modules/fractal_mathematics.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
+import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -9,6 +10,126 @@ void main() {
   final repo = CatalogRepository.fromRegistry(registry);
   FractalMathematics math(String id) =>
       repo.byCatalogId('core.$id').mathematics;
+
+  test('gallery 3d entries and shared shaders show the renderer’s rule', () {
+    const ids = {
+      'mandelbulb',
+      'mandelbox',
+      'quaternion_julia_3d',
+      'kifs_menger',
+      'jerusalem_cube_3d',
+      'f0597_sierpinski_carpet_3d_menger_cross',
+      'sierpinski_octahedron_3d',
+      'vicsek_3d',
+      'cantor_dust_3d',
+    };
+    final shaders = ids.map((id) => registry.byId(id).shaderAsset).toSet();
+    expect(shaders, hasLength(5));
+    expect(
+      registry.modules
+          .where((m) => shaders.contains(m.shaderAsset))
+          .map((m) => m.id),
+      unorderedEquals(ids),
+    );
+    for (final id in ids) {
+      final entry = repo.byCatalogId('core.$id');
+      final result = entry.mathematics.describeFormula(
+        AppLocalizationsEn(),
+        entry.module.defaultPreset.params,
+      );
+      expect(result.warning, isFalse, reason: '$id: ${result.text}');
+      final math = entry.mathematics;
+      expect(math.algebra, id == 'quaternion_julia_3d' ? 'Quaternion' : 'Real');
+      expect(math.view, '3D implicit surface');
+      expect(math.method, 'Ray marching');
+      expect(math.qualification, contains('distance estimate'));
+      expect(math.qualification, contains('iteration limit'));
+      final count = entry.module.defaultPreset.params['iterations'] as num;
+      expect(result.text, contains('N = ${count.toInt()};'));
+    }
+  });
+
+  test('gallery 3d Mandelbulb switches between polar power and box folds', () {
+    final bulb = math('mandelbulb');
+    final classic = bulb.formula({});
+    expect(classic, contains('r^k'));
+    expect(classic, contains('sin(kθ) cos(kφ)'));
+    expect(classic, contains('k = 8.0'));
+    expect(bulb.formula({'power': 7.5}), contains('k = 7.5'));
+    final box = bulb.formula({
+      'fractalType': 1,
+      'iterations': 100,
+      'bailout': 5,
+    });
+    expect(box, isNot(classic));
+    expect(box, contains('Mandelbox'));
+    expect(box, contains('2 clamp(z, −L, L) − z'));
+    expect(box, contains('s = 2.0'));
+    expect(box, contains('N = 50'));
+    expect(box, contains('Bailout = 5.0'));
+    expect(box, isNot(contains('r^k')));
+  });
+
+  test('gallery 3d Mandelbox uses both folds and the shader ceiling', () {
+    final box = math(
+      'mandelbox',
+    ).formula({'scale': 1.8, 'foldLimit': 0.7, 'iterations': 30});
+    expect(box, contains('L = 0.7'));
+    expect(box, contains('s = 1.8'));
+    expect(box, contains('clamp(‖b‖², 0.25, 1)'));
+    expect(box, contains('N = 20'));
+  });
+
+  test('gallery 3d quaternion Julia scales presets but not custom c', () {
+    final julia = math('quaternion_julia_3d');
+    expect(julia.formula({}), contains('(-0.2, 0.6, 0.2, 0.2)'));
+    for (final preset in {
+      1: '(-0.4, 0.4, -0.3, 0.1)',
+      2: '(0.3, -0.5, 0.1, -0.2)',
+      3: '(-0.1, 0.3, -0.4, 0.4)',
+    }.entries) {
+      expect(
+        julia.formula({'variant': preset.key, 'power': 3}),
+        contains('1.5 × ${preset.value}'),
+      );
+    }
+    final custom = julia.formula({
+      'variant': -1,
+      'power': 4,
+      'c2': 0.3,
+      'sliceW': -0.5,
+    });
+    expect(custom, contains('q₀ = (x, y, z, -0.5)'));
+    expect(custom, contains('q′ = q² + c'));
+    expect(custom, contains('c = (-0.2, 0.8, 0.3, 0.0)'));
+  });
+
+  test(
+    'gallery 3d KIFS and polyhedral rules follow scale, depth and selector',
+    () {
+      final sponge = math('kifs_menger');
+      expect(sponge.formula({'power': 2.5}), contains('s = 2.5'));
+      expect(sponge.formula({}), contains('boxSDF'));
+      expect(sponge.formula({'fractalType': 1}), contains('0.35'));
+      expect(
+        math('f0597_sierpinski_carpet_3d_menger_cross').formula({}),
+        contains('0.35'),
+      );
+      final cube = math('jerusalem_cube_3d');
+      expect(cube.formula({'iterations': 8}), contains('N = 8'));
+      expect(cube.formula({}), contains('√2 − 1'));
+      expect(cube.formula({}), contains('r²'));
+      for (final variant in {
+        0: 'vicsek_3d',
+        2: 'sierpinski_octahedron_3d',
+        3: 'cantor_dust_3d',
+      }.entries) {
+        final rule = cube.formula({'fractalType': variant.key});
+        expect(rule, isNot(cube.formula({})));
+        expect(rule, math(variant.value).formula({'iterations': 6}));
+      }
+    },
+  );
 
   test('semantic source classification overrides renderer builder defaults',
       () {

@@ -50,6 +50,9 @@ String mathematicalLabel(BuildContext context, String value) {
     'Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus' => l10n.mathMilnorLimits,
     'Translated-triangle union' => l10n.mathTriangleUnion,
     'Finite approximation; not a zero-area set or continuous needle motion' => l10n.mathPerronLimits,
+    'Ray marching' => l10n.mathRayMarching,
+    'Ray marching uses a distance estimate with a fixed iteration limit.' =>
+      l10n.mathRayMarchingLimits,
     '3D implicit surface' => l10n.mathImplicitSurface,
     'Conservative level-set intersection' => l10n.mathLevelSetIntersection,
     'Finite sine-warped sphere; not an SDF or an infinite fractal' => l10n.mathSineSphereLimits,

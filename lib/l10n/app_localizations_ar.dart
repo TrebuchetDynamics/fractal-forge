@@ -1793,6 +1793,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'جوليا تكعيبية بالرباعيات';
 
   @override
+  String get mathRayMarching => 'تتبّع الأشعة بخطوات';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'يعتمد تتبّع الأشعة بخطوات على تقدير للمسافة مع حدّ ثابت لعدد التكرارات.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'أخذ عينات بدقة محدودة. قد تختفي التفاصيل الأرفع من خطوة الشعاع.';
 

@@ -673,6 +673,8 @@
   "dlaTruncated": "Đã đạt giới hạn bước",
   "mathDla3d": "Các hạt chuyển động ngẫu nhiên bám vào mặt kề trên lưới hữu hạn.",
   "moduleCubicQuaternionJulia": "Julia quaternion bậc ba",
+  "mathRayMarching": "Dò tia theo từng bước",
+  "mathRayMarchingLimits": "Phương pháp dò tia theo từng bước dùng khoảng cách ước tính với giới hạn số lần lặp cố định.",
   "mathCubicQuaternionLimits": "Độ phân giải hữu hạn. Chi tiết mỏng hơn một bước tia có thể bị bỏ sót.",
   "moduleMengerSection": "Mặt cắt bọt biển Menger 4D",
   "paramMengerSlice": "Lát cắt k",

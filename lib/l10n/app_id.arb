@@ -642,6 +642,8 @@
   "dlaTruncated": "Batas langkah tercapai",
   "mathDla3d": "Partikel yang bergerak acak menempel pada sisi tetangga dalam kisi terbatas.",
   "moduleCubicQuaternionJulia": "Julia Kuaternion Kubik",
+  "mathRayMarching": "Penelusuran sinar bertahap",
+  "mathRayMarchingLimits": "Penelusuran sinar bertahap menggunakan perkiraan jarak dengan batas iterasi tetap.",
   "mathCubicQuaternionLimits": "Resolusi terbatas. Detail yang lebih tipis dari satu langkah sinar dapat terlewat.",
   "moduleMengerSection": "Irisan Spons Menger 4D",
   "paramMengerSlice": "Irisan k",

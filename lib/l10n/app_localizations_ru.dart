@@ -1801,6 +1801,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Кубическое множество Жюлиа на кватернионах';
 
   @override
+  String get mathRayMarching => 'Пошаговое продвижение луча';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'При пошаговом продвижении луча расстояние оценивается с фиксированным пределом числа итераций.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Разрешение ограничено. Детали тоньше одного шага луча могут исчезать.';
 

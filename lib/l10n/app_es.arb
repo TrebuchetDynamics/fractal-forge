@@ -596,6 +596,8 @@
   "dlaTruncated": "Límite de pasos alcanzado",
   "mathDla3d": "Las partículas se mueven al azar y se adhieren a caras vecinas en una malla finita.",
   "moduleCubicQuaternionJulia": "Julia cuaterniónico cúbico",
+  "mathRayMarching": "Avance por pasos a lo largo del rayo",
+  "mathRayMarchingLimits": "El avance a lo largo del rayo usa una estimación de la distancia con un límite fijo de iteraciones.",
   "mathCubicQuaternionLimits": "La resolución es limitada. El muestreo puede omitir detalles más finos que un paso del rayo.",
   "moduleMengerSection": "Sección de la esponja de Menger 4D",
   "paramMengerSlice": "Corte k",

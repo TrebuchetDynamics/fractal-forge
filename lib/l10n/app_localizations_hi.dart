@@ -1796,6 +1796,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'घन क्वाटरनियन जूलिया';
 
   @override
+  String get mathRayMarching => 'किरण को चरणों में आगे बढ़ाना';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'किरण को आगे बढ़ाने के लिए पुनरावृत्तियों की तय अधिकतम संख्या के साथ दूरी का अनुमान लगाया जाता है।';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'रिज़ॉल्यूशन सीमित है। किरण के एक चरण से पतले विवरण छूट सकते हैं।';
 

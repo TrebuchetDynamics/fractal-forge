@@ -1806,6 +1806,13 @@ class AppLocalizationsFil extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kubikong Quaternion Julia';
 
   @override
+  String get mathRayMarching => 'Hakbang-hakbang na pagsubaybay sa sinag';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Sa bawat hakbang ng sinag, tinatantiya ang distansiya gamit ang takdang limitasyon sa bilang ng mga pag-ulit.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Limitado ang resolusyon. Maaaring mawala ang detalyeng mas manipis sa isang hakbang ng sinag.';
 

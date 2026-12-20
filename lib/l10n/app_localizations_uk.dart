@@ -1797,6 +1797,13 @@ class AppLocalizationsUk extends AppLocalizations {
       'Кубічна множина Жуліа на кватерніонах';
 
   @override
+  String get mathRayMarching => 'Покрокове просування променя';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Під час покрокового просування променя відстань оцінюють із фіксованим обмеженням кількості ітерацій.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Роздільність обмежена. Деталі, тонші за один крок променя, можуть зникати.';
 

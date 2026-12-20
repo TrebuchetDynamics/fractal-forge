@@ -315,8 +315,11 @@ test(
       name: 'Mandelbulb',
       moduleId: 'mandelbulb',
       dimension: '3D',
-      formula: 'Unverified formula: this renderer has not been mathematically reviewed',
-      qualification: /Unverified identity/,
+      formula: 'Mandelbulb: z₀ = p; k = 8; z = (x,y,w); r = ‖z‖; ' +
+        'θ = acos(clamp(w/max(r, 1e−10), −1, 1)); φ = atan2(y,x); ' +
+        'z′ = r^k (sin(kθ) cos(kφ), sin(kθ) sin(kφ), cos(kθ)) + p; ' +
+        'N = 50; Ray Steps ≤ 120; Bailout = 2',
+      qualification: /Ray marching uses a distance estimate with a fixed iteration limit\./,
     },
   ];
   for (const [index, example] of examples.entries()) {

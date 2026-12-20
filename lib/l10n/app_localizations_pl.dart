@@ -1803,6 +1803,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Sześcienny zbiór Julii kwaternionów';
 
   @override
+  String get mathRayMarching => 'Śledzenie promienia krokami';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Przy śledzeniu promienia krokami odległość szacuje się ze stałym limitem iteracji.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Rozdzielczość jest ograniczona. Szczegóły cieńsze niż jeden krok promienia mogą zniknąć.';
 

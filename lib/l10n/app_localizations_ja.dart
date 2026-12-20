@@ -1788,6 +1788,12 @@ class AppLocalizationsJa extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '3次四元数ジュリア集合';
 
   @override
+  String get mathRayMarching => 'レイマーチング';
+
+  @override
+  String get mathRayMarchingLimits => 'レイマーチングでは、反復回数に一定の上限を設けて距離を推定します。';
+
+  @override
   String get mathCubicQuaternionLimits =>
       '解像度には限りがあります。レイの刻み幅より細い部分は表示されないことがあります。';
 

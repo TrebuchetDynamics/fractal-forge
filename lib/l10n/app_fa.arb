@@ -595,6 +595,8 @@
   "dlaTruncated": "به حد حرکت رسید",
   "mathDla3d": "ذرات با حرکت تصادفی روی شبکه محدود به وجه همسایه می‌چسبند.",
   "moduleCubicQuaternionJulia": "جولیای کواترنیونی درجه سه",
+  "mathRayMarching": "پیشروی گام‌به‌گام پرتو",
+  "mathRayMarchingLimits": "پیشروی گام‌به‌گام پرتو از تخمین فاصله با سقف ثابت تعداد تکرارها استفاده می‌کند.",
   "mathCubicQuaternionLimits": "وضوح محدود است. جزئیات باریک‌تر از یک گام پرتو ممکن است دیده نشوند.",
   "moduleMengerSection": "برش اسفنج منگر چهاربعدی",
   "paramMengerSlice": "برش k",

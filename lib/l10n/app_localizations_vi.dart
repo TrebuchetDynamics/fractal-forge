@@ -1796,6 +1796,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia quaternion bậc ba';
 
   @override
+  String get mathRayMarching => 'Dò tia theo từng bước';
+
+  @override
+  String get mathRayMarchingLimits =>
+      'Phương pháp dò tia theo từng bước dùng khoảng cách ước tính với giới hạn số lần lặp cố định.';
+
+  @override
   String get mathCubicQuaternionLimits =>
       'Độ phân giải hữu hạn. Chi tiết mỏng hơn một bước tia có thể bị bỏ sót.';
 
