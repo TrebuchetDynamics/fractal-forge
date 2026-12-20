@@ -13,10 +13,11 @@ use fractal_core::{
     number_wall_frame::NumberWallFrame,
     number_wall_grid::NumberWallSequence,
     number_wall_prime::NumberWallPrimeStatus,
+    physical_events::{Interaction, KeyDisposition},
     session::{
-        CameraInput, Command, MorphTimelineToken, ParamTimelineToken, RequestGuard,
-        RequestProgress, RequestToken, Session, Snapshot, TrajectoryCache, TrajectoryFrame,
-        TrajectoryProgress,
+        CameraInput, Command, MorphTimelineToken, ParamTimelineToken, PhysicalRouting,
+        RequestGuard, RequestProgress, RequestToken, Session, SessionError, Snapshot,
+        TrajectoryCache, TrajectoryFrame, TrajectoryProgress,
     },
 };
 
@@ -1409,7 +1410,7 @@ impl StatePhysicalEvent {
 
 /// Detached publication. Raw candidate updates are deliberately not exported:
 /// the snapshot is the sole camera result, never a second shell camera owner.
-#[derive(Debug, Clone)]
+#[derive(Debug, Clone, PartialEq)]
 #[frb(opaque)]
 pub struct StatePhysicalResult {
     snapshot: Snapshot,
@@ -1435,6 +1436,72 @@ impl StatePhysicalResult {
     #[frb(sync)]
     pub fn keys(&self) -> Vec<StateKeyDisposition> {
         self.keys.clone()
+    }
+}
+
+fn physical_result(
+    snapshot: Snapshot,
+    generation: u64,
+    interactions: Vec<Interaction>,
+    keys: Vec<KeyDisposition>,
+) -> StatePhysicalResult {
+    StatePhysicalResult {
+        snapshot,
+        generation,
+        interactions: interactions
+            .into_iter()
+            .map(|i| match i {
+                Interaction::Start => StateInteraction::Start,
+                Interaction::End => StateInteraction::End,
+                Interaction::Correction => StateInteraction::Correction,
+            })
+            .collect(),
+        keys: keys
+            .into_iter()
+            .map(|k| match k {
+                KeyDisposition::Handled => StateKeyDisposition::Handled,
+                KeyDisposition::ControlHandled => StateKeyDisposition::ControlHandled,
+                KeyDisposition::Ignored => StateKeyDisposition::Ignored,
+            })
+            .collect(),
+    }
+}
+
+/// Outcome of a recoverable physical submission on a live session.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum StatePhysicalStatus {
+    Applied,
+    Recovered,
+    Rejected,
+    Conflict,
+}
+
+/// Detached response, independent of later publications and session shutdown.
+#[derive(Debug)]
+#[frb(opaque)]
+pub struct StatePhysicalAttempt {
+    status: StatePhysicalStatus,
+    result: Option<StatePhysicalResult>,
+    rejection_reason: Option<String>,
+}
+
+impl StatePhysicalAttempt {
+    /// Whether this call applied, recovered, rejected or conflicted.
+    #[frb(sync)]
+    pub fn status(&self) -> StatePhysicalStatus {
+        self.status
+    }
+
+    /// Present only for Applied and Recovered.
+    #[frb(sync)]
+    pub fn result(&self) -> Option<StatePhysicalResult> {
+        self.result.clone()
+    }
+
+    /// Core validation error only for Rejected.
+    #[frb(sync)]
+    pub fn rejection_reason(&self) -> Option<String> {
+        self.rejection_reason.clone()
     }
 }
 
@@ -1537,7 +1604,6 @@ impl StateSession {
         viewport: Option<StateViewport>,
         events: Vec<StatePhysicalEvent>,
     ) -> Result<StatePhysicalResult, String> {
-        use fractal_core::physical_events::{Interaction, KeyDisposition};
         let mut guard = self
             .inner
             .lock()
@@ -1552,29 +1618,61 @@ impl StateSession {
                 &events,
             )
             .map_err(|e| e.to_string())?;
-        Ok(StatePhysicalResult {
-            snapshot: result.snapshot,
-            generation: session.physical_generation(),
-            interactions: result
-                .output
-                .interactions
-                .into_iter()
-                .map(|i| match i {
-                    Interaction::Start => StateInteraction::Start,
-                    Interaction::End => StateInteraction::End,
-                    Interaction::Correction => StateInteraction::Correction,
-                })
-                .collect(),
-            keys: result
-                .output
-                .keys
-                .into_iter()
-                .map(|k| match k {
-                    KeyDisposition::Handled => StateKeyDisposition::Handled,
-                    KeyDisposition::ControlHandled => StateKeyDisposition::ControlHandled,
-                    KeyDisposition::Ignored => StateKeyDisposition::Ignored,
-                })
-                .collect(),
+        Ok(physical_result(
+            result.snapshot,
+            session.physical_generation(),
+            result.output.interactions,
+            result.output.keys,
+        ))
+    }
+
+    /// Submit up to 64 raw events or recover an identical, still-current reply.
+    /// Retry with the original base and inputs. Transport and lock errors are not rejections.
+    pub fn submit_physical_async(
+        &self,
+        session_id: u64,
+        expected_revision: u64,
+        viewport: Option<StateViewport>,
+        viewer_keys_enabled: bool,
+        events: Vec<StatePhysicalEvent>,
+    ) -> Result<StatePhysicalAttempt, String> {
+        let mut guard = self
+            .inner
+            .lock()
+            .map_err(|_| "Rust state session lock poisoned")?;
+        let session = guard.as_mut().ok_or("Rust state session is closed")?;
+        let events: Vec<_> = events.into_iter().map(|e| e.inner).collect();
+        let attempt = session.submit_physical(
+            session_id,
+            expected_revision,
+            viewport.map(|v| [v.width, v.height]),
+            PhysicalRouting {
+                viewer_keys_enabled,
+            },
+            &events,
+        );
+        use StatePhysicalStatus::*;
+        Ok(match attempt {
+            Ok(reply) => StatePhysicalAttempt {
+                status: if reply.recovered { Recovered } else { Applied },
+                result: Some(physical_result(
+                    reply.snapshot,
+                    reply.generation,
+                    reply.interactions,
+                    reply.keys,
+                )),
+                rejection_reason: None,
+            },
+            Err(SessionError::WrongSession | SessionError::StaleRevision) => StatePhysicalAttempt {
+                status: Conflict,
+                result: None,
+                rejection_reason: None,
+            },
+            Err(error) => StatePhysicalAttempt {
+                status: Rejected,
+                result: None,
+                rejection_reason: Some(error.to_string()),
+            },
         })
     }
 

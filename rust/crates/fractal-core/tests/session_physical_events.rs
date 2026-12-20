@@ -640,3 +640,80 @@ fn rejected_transactions_preserve_hidden_anchors_and_detached_snapshots() {
     );
     assert_eq!(result.output.updates.len(), 3);
 }
+
+#[test]
+fn receipt_matches_raw_bits_even_when_the_reducer_ignores_them() {
+    let mut session = Session::new(catalog(), u64::MAX, "mandelbrot").unwrap();
+    let routing = PhysicalRouting {
+        viewer_keys_enabled: false,
+    };
+    let nan = f64::from_bits(0x7ff8_0000_0000_0001);
+    let pointer = |id, x| PhysicalInput::Pointer {
+        id,
+        local: [x, nan],
+        phase: PointerPhase::Down,
+        kind: PointerKind::Stylus,
+        buttons: u64::MAX,
+    };
+    let wheel = |dy| PhysicalInput::Wheel {
+        local: [0.0, -0.0],
+        dy,
+    };
+    let raw = |sequence, input| PhysicalEvent {
+        sequence,
+        source_us: Some(i64::MIN),
+        consumed: true,
+        input,
+    };
+    let first = raw(10, pointer(u64::MAX, -0.0));
+    let second = raw(12, wheel(nan));
+    let events = [first.clone(), second.clone()];
+    let viewport = Some([-0.0, 240.0]);
+    let accepted = session
+        .submit_physical(u64::MAX, 0, viewport, routing, &events)
+        .unwrap();
+    assert!(!accepted.recovered);
+    for changed in [
+        PhysicalEvent {
+            sequence: 11,
+            ..first.clone()
+        },
+        PhysicalEvent {
+            source_us: None,
+            ..first.clone()
+        },
+        PhysicalEvent {
+            consumed: false,
+            ..first.clone()
+        },
+        raw(10, pointer(u64::MAX - 1, -0.0)),
+        raw(10, pointer(u64::MAX, 0.0)),
+        raw(10, PhysicalInput::Wall(0)),
+    ] {
+        assert_eq!(
+            session
+                .submit_physical(u64::MAX, 0, viewport, routing, &[changed, second.clone()])
+                .unwrap_err(),
+            SessionError::StaleRevision
+        );
+    }
+    let other_nan = raw(12, wheel(f64::from_bits(nan.to_bits() + 1)));
+    assert_eq!(
+        session
+            .submit_physical(u64::MAX, 0, viewport, routing, &[first, other_nan])
+            .unwrap_err(),
+        SessionError::StaleRevision
+    );
+    assert_eq!(
+        session
+            .submit_physical(u64::MAX, 0, Some([0.0, 240.0]), routing, &events)
+            .unwrap_err(),
+        SessionError::StaleRevision
+    );
+    let recovered = session
+        .submit_physical(u64::MAX, 0, viewport, routing, &events)
+        .unwrap();
+    assert!(recovered.recovered);
+    assert_eq!(recovered.snapshot, accepted.snapshot);
+    assert_eq!(session.snapshot(), accepted.snapshot);
+}

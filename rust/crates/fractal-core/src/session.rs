@@ -10,7 +10,7 @@ mod param_timeline;
 pub use param_timeline::ParamTimelineToken;
 #[path = "session_physical_events.rs"]
 mod physical_events;
-pub use physical_events::{PhysicalRouting, PhysicalTransaction};
+pub use physical_events::{PhysicalRouting, PhysicalSubmission, PhysicalTransaction};
 #[path = "session_morph_timeline.rs"]
 mod morph_timeline;
 pub use morph_timeline::MorphTimelineToken;
@@ -115,6 +115,7 @@ pub enum SessionError {
     InvalidParameterTarget(String),
     Randomization(crate::param_randomization::RandomizationError),
     Physical(crate::physical_events::PhysicalError),
+    PhysicalBatchTooLarge,
 }
 
 impl fmt::Display for SessionError {
@@ -182,6 +183,7 @@ pub struct Session {
     trajectory_request: Option<trajectory_jobs::PendingTrajectory>,
     trajectory_cache: TrajectoryCache,
     physical: crate::physical_events::PhysicalState,
+    physical_receipt: Option<physical_events::PhysicalReceipt>,
 }
 
 impl Session {
@@ -233,6 +235,7 @@ impl Session {
             trajectory_request: None,
             trajectory_cache,
             physical: crate::physical_events::PhysicalState::default(),
+            physical_receipt: None,
         })
     }
 

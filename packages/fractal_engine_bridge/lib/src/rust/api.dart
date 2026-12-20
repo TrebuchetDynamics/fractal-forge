@@ -6,8 +6,8 @@
 import 'frb_generated.dart';
 import 'package:flutter_rust_bridge/flutter_rust_bridge_for_generated.dart';
 
-// These functions are ignored because they are not marked as `pub`: `advance_number_wall_impl`, `allocate_session_id`, `begin_number_wall_impl`, `cancel_number_wall_impl`, `cancel_scheduled`, `core_params`, `into_core`, `shutdown_impl`, `snapshot_impl`, `trajectory_status`
-// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `drop`, `drop`, `drop`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
+// These functions are ignored because they are not marked as `pub`: `advance_number_wall_impl`, `allocate_session_id`, `begin_number_wall_impl`, `cancel_number_wall_impl`, `cancel_scheduled`, `core_params`, `into_core`, `physical_result`, `shutdown_impl`, `snapshot_impl`, `trajectory_status`
+// These function are ignored because they are on traits that is not defined in current crate (put an empty `#[frb]` on it to unignore): `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `assert_fields_are_eq`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `clone`, `drop`, `drop`, `drop`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `eq`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `fmt`, `from`, `from`
 // These functions are ignored (category: IgnoreBecauseExplicitAttribute): `default`, `default`, `with_submitter`
 
 /// Solves for the nucleus of the specified period, if Newton converges.
@@ -273,6 +273,18 @@ abstract class StateParamTimelineStart implements RustOpaqueInterface {
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<StateParamTimelineToken>>
 abstract class StateParamTimelineToken implements RustOpaqueInterface {}
 
+// Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<StatePhysicalAttempt>>
+abstract class StatePhysicalAttempt implements RustOpaqueInterface {
+  /// Core validation error only for Rejected.
+  String? rejectionReason();
+
+  /// Present only for Applied and Recovered.
+  StatePhysicalResult? result();
+
+  /// Whether this call applied, recovered, rejected or conflicted.
+  StatePhysicalStatus status();
+}
+
 // Rust type: RustOpaqueMoi<flutter_rust_bridge::for_generated::RustAutoOpaqueInner<StatePhysicalEvent>>
 abstract class StatePhysicalEvent implements RustOpaqueInterface {
   factory StatePhysicalEvent(
@@ -472,6 +484,15 @@ abstract class StateSession implements RustOpaqueInterface {
       {required BigInt sessionId,
       required BigInt expectedRevision,
       required PlatformInt64 seed});
+
+  /// Submit up to 64 raw events or recover an identical, still-current reply.
+  /// Retry with the original base and inputs. Transport and lock errors are not rejections.
+  Future<StatePhysicalAttempt> submitPhysicalAsync(
+      {required BigInt sessionId,
+      required BigInt expectedRevision,
+      StateViewport? viewport,
+      required bool viewerKeysEnabled,
+      required List<StatePhysicalEvent> events});
 
   Future<StateSnapshot> tickMorphTimeline(
       {required BigInt sessionId,
@@ -1026,6 +1047,15 @@ class StateOrbitPoint {
 enum StateOrbitProjection {
   xz,
   thomasOblique,
+  ;
+}
+
+/// Outcome of a recoverable physical submission on a live session.
+enum StatePhysicalStatus {
+  applied,
+  recovered,
+  rejected,
+  conflict,
   ;
 }
 

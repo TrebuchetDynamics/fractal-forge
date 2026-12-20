@@ -40,14 +40,58 @@ publish visible state or hidden pointer/time/generation changes. Empty batches d
 not increment revision; each accepted nonempty batch publishes once. Abandoned
 pump generations still consume sequence and publish the original no-op revision.
 
+## Recovering one missing reply (#921)
+
+Use `StateSession::submit_physical_async(session_id, expected_revision, viewport,
+viewer_keys_enabled, events)` **from the first attempt**. Dart receives a
+`Future<StatePhysicalAttempt>` from `submitPhysicalAsync`. Keep the original
+base and raw inputs until the reply arrives. A missing reply is not a rejection:
+resubmit the same values, even if the original may still be running. The existing
+Session mutex serializes both attempts. Strict `apply_physical_async` still rejects
+stale revisions and does not create a receipt.
+
+Read `status()` before using `result()` or `rejectionReason()`:
+
+- `Applied`: at the current base, core calls `apply_physical_routed` once. Pass
+  `viewerKeysEnabled: false` for Walk. Empty input only reads the current state;
+  it neither publishes nor replaces the receipt.
+- `Recovered`: the original base and the last nonempty submission match, and the
+  session is still at that commit. Both successes return the same detached result
+  format. Session keeps only the raw request, base and committed revisions,
+  generation and ordered interactions/keys, not a second camera or snapshot.
+- `Conflict`: wrong session, or a noncurrent base without an exact current receipt.
+  Reconcile with the live snapshot; do not rebase and replay gesture deltas. Any
+  intervening publication prevents recovery. Matching includes event order, sequence,
+  optional source time, consumption, variant and all payload fields, viewport and
+  viewer-key routing. Floats match by bits, including signed zero and consumed NaNs.
+- `Rejected`: at the current base only, `rejectionReason()` gives the core error.
+  For example, correct `Physical(InvalidInput)` on event 42 and resubmit 41–42 at
+  the same base. More than 64 raw events gives `PhysicalBatchTooLarge`; no prefix
+  is applied. Neither failure status returns a result or changes the prior receipt.
+
+Transport, poisoned-lock and closed-session errors remain errors, not statuses.
+Retained results are usable after shutdown.
+
 ## Verification and limits
 
+The `lost_reply`, `receipt_conflicts` and `atomic_rejection` tests in
 [`state_physical.rs`](../../rust/crates/fractal-bridge/tests/state_physical.rs)
-contains two public-seam tests. The first maps bounded supported raw inputs from
+exercise the public submission path, including concurrent duplicates, Walk,
+consumed-only events, overflow, size limits and shutdown. The
+[core tests](../../rust/crates/fractal-core/tests/session_physical_events.rs)
+check bitwise identity even for ignored inputs. A Linux Dart VM smoke through the
+generated bindings and debug library observed `Physical(InvalidInput)` at revision
+0, then `Applied`, a routing `Conflict` and `Recovered` at revision 1, with
+`Correction` and `Handled` still readable after shutdown. This is not a production
+route switch or browser execution.
+
+### Original strict transport checks
+
+The strict public-seam tests map bounded supported raw inputs from
 [the frozen oracle](../../migration/oracles/physical-events.json): wheel focal zoom
-and double-interruption drag/pump camera checkpoints, with `1e-8` tolerance. It also
-checks exact ordered interaction/key results, every key/phase, focus, consumed
-routing and one revision per batch. The second checks active-animation rollback
+and double-interruption drag/pump camera checkpoints, with `1e-8` tolerance. They
+check exact ordered interaction/key results, every key/phase, focus, consumed
+routing and one revision per batch. They also check active-animation rollback
 for mixed invalid/sequence/overflow batches, foreign/stale owners, abandoned pumps,
 empty publication, optional viewport/source time, full-width pointer/buttons/
 sequence and signed-time inputs, disposal and retained getters after shutdown.
