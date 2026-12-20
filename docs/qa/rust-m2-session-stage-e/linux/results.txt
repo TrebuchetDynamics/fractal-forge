@@ -1,0 +1,40 @@
+Stage E 41/42 busy -> unresolved -> recovered -> rejected delta=1 generation=0 zoom=0.3946238980527815 pan=(-0.58,0.0) interactions=[StateInteraction.correction] keys=[StateKeyDisposition.handled]
+Stage E 41/42 Physical(InvalidInput) delta=0 corrected delta=1 matches control; consumed delta=1 unchanged view, no effects
+Stage E params step=0 relativeRevision=0 params={"bailout":4.0,"colorScheme":17,"iterations":350}
+Stage E params step=1 relativeRevision=1 params={"bailout":3.9918960048010974,"colorScheme":17,"iterations":357}
+Stage E params step=2 relativeRevision=2 params={"bailout":3.9842421124828533,"colorScheme":17,"iterations":364}
+Stage E params step=3 relativeRevision=3 params={"bailout":3.977025462962963,"colorScheme":17,"iterations":370}
+Stage E params step=4 relativeRevision=4 params={"bailout":3.970233196159122,"colorScheme":17,"iterations":376}
+Stage E params step=5 relativeRevision=5 params={"bailout":3.963852451989026,"colorScheme":17,"iterations":382}
+Stage E params step=6 relativeRevision=6 params={"bailout":3.95787037037037,"colorScheme":17,"iterations":387}
+Stage E params step=7 relativeRevision=7 params={"bailout":3.9522740912208505,"colorScheme":17,"iterations":392}
+Stage E params step=8 relativeRevision=8 params={"bailout":3.9470507544581617,"colorScheme":17,"iterations":397}
+Stage E params step=9 relativeRevision=9 params={"bailout":3.9421874999999997,"colorScheme":17,"iterations":401}
+Stage E params step=10 relativeRevision=10 params={"bailout":3.9376714677640603,"colorScheme":17,"iterations":405}
+Stage E params step=11 relativeRevision=11 params={"bailout":3.9334897976680385,"colorScheme":17,"iterations":409}
+Stage E params step=12 relativeRevision=12 params={"bailout":3.9296296296296296,"colorScheme":17,"iterations":412}
+Stage E params step=13 relativeRevision=13 params={"bailout":3.9260781035665295,"colorScheme":17,"iterations":415}
+Stage E params step=14 relativeRevision=14 params={"bailout":3.9228223593964335,"colorScheme":17,"iterations":418}
+Stage E params step=15 relativeRevision=15 params={"bailout":3.9198495370370368,"colorScheme":17,"iterations":421}
+Stage E params step=16 relativeRevision=16 params={"bailout":3.9171467764060357,"colorScheme":17,"iterations":423}
+Stage E params step=17 relativeRevision=17 params={"bailout":3.9147012174211246,"colorScheme":17,"iterations":425}
+Stage E params step=18 relativeRevision=18 params={"bailout":3.9125,"colorScheme":17,"iterations":427}
+Stage E params step=19 relativeRevision=19 params={"bailout":3.9105302640603568,"colorScheme":17,"iterations":429}
+Stage E params step=20 relativeRevision=20 params={"bailout":3.9087791495198903,"colorScheme":17,"iterations":430}
+Stage E params step=21 relativeRevision=21 params={"bailout":3.907233796296296,"colorScheme":17,"iterations":432}
+Stage E params step=22 relativeRevision=22 params={"bailout":3.90588134430727,"colorScheme":17,"iterations":433}
+Stage E params step=23 relativeRevision=23 params={"bailout":3.9047089334705074,"colorScheme":17,"iterations":434}
+Stage E params step=24 relativeRevision=24 params={"bailout":3.9037037037037035,"colorScheme":17,"iterations":435}
+Stage E params step=25 relativeRevision=25 params={"bailout":3.902852794924554,"colorScheme":17,"iterations":435}
+Stage E params step=26 relativeRevision=26 params={"bailout":3.9021433470507545,"colorScheme":17,"iterations":436}
+Stage E params step=27 relativeRevision=27 params={"bailout":3.9015625,"colorScheme":17,"iterations":437}
+Stage E params step=28 relativeRevision=28 params={"bailout":3.901097393689986,"colorScheme":17,"iterations":437}
+Stage E params step=29 relativeRevision=29 params={"bailout":3.9007351680384086,"colorScheme":17,"iterations":437}
+Stage E params step=30 relativeRevision=30 params={"bailout":3.900462962962963,"colorScheme":17,"iterations":438}
+Stage E params step=31 relativeRevision=31 params={"bailout":3.9002679183813442,"colorScheme":17,"iterations":438}
+Stage E params step=32 relativeRevision=32 params={"bailout":3.900137174211248,"colorScheme":17,"iterations":438}
+Stage E params step=33 relativeRevision=33 params={"bailout":3.9000578703703703,"colorScheme":17,"iterations":438}
+Stage E params step=34 relativeRevision=34 params={"bailout":3.9000171467764058,"colorScheme":17,"iterations":438}
+Stage E params step=35 relativeRevision=35 params={"bailout":3.900002143347051,"colorScheme":17,"iterations":438}
+Stage E params step=36 relativeRevision=36 params={"bailout":3.9,"colorScheme":17,"iterations":438}
+Stage E params callbacks=36 accepted=36 busy=0 completed=unchanged

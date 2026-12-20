@@ -1,0 +1,148 @@
+{
+  "revision": "7df67694f4b9c7e6ff300fe6d3d1ff24a4a422c3",
+  "sha256": {
+    "integration_test/migration/rust_state_whole_session_smoke_test.dart": "7233e8674f8a352c9e989c88f119cb3a0b9fbc105793f00b73e8cb3f376e4068",
+    "test_driver/integration_test.dart": "51382a5b3b178c6454a9d04eeb0cbb3d207b3c43117ecfd6e38a6ef058029343",
+    "scripts/run-native-integration.sh": "800063486a4fdbfb1b683837273479b70fcb9cd107e844dda7315618d6e66a54"
+  },
+  "sdk": {
+    "frameworkVersion": "3.47.9",
+    "channel": "[user-branch]",
+    "repositoryUrl": "https://github.com/flutter/flutter.git",
+    "frameworkRevision": "c197ca5199e9ee5661e865596c9c07294dfab51c",
+    "frameworkCommitDate": "2026-10-29 10:10:20 -0400",
+    "engineRevision": "89c39edfdfae2949f6806e4a315c0c08522238b7",
+    "engineCommitDate": "2026-10-27 19:51:20.000Z",
+    "engineContentHash": "9e025265bef30b838c0c1b68cad19decf97048f2",
+    "engineBuildDate": "2026-10-27 14:22:45.983",
+    "dartSdkVersion": "3.13.7",
+    "devToolsVersion": "2.60.0",
+    "flutterVersion": "3.47.9"
+  },
+  "command": [
+    "xvfb-run",
+    "-a",
+    "-s",
+    "-screen 0 1280x800x24 -nolisten tcp",
+    "$FLUTTER_ROOT/bin/flutter",
+    "drive",
+    "-d",
+    "linux",
+    "--debug",
+    "--no-pub",
+    "--no-dds",
+    "--no-devtools",
+    "--no-publish-port",
+    "--no-keep-app-running",
+    "--device-vmservice-port=42000",
+    "--host-vmservice-port=42000",
+    "--driver=test_driver/integration_test.dart",
+    "--target=integration_test/migration/rust_state_whole_session_smoke_test.dart",
+    "--dart-define=INTEGRATION_TEST_SHOULD_REPORT_RESULTS_TO_NATIVE=false",
+    "--dart-define=RUST_CORE=true",
+    "--dart-define=STATE_SESSION_MODULES=<base64(zlib(projection))>",
+    "--dart-define=STATE_SESSION_PARAMETERS=<base64(zlib(projection))>",
+    "--dart-define=STATE_SESSION_PRESETS=<base64(zlib(projection))>",
+    "--dart-define=STATE_SESSION_CAPABILITIES=<base64(zlib(projection))>"
+  ],
+  "port_range": [
+    42000,
+    42099
+  ],
+  "listeners": [
+    [
+      "tcp",
+      "0100007F",
+      42000
+    ]
+  ],
+  "protocol_success": true,
+  "reason": "driver exited",
+  "cleanup": {
+    "remaining_pids": []
+  },
+  "exit_code": 0,
+  "run_id": "e2ca95d0",
+  "input_tree": "8505b4138fdb3101029adaf60d03329862ad91b1",
+  "execution_sources": {
+    "file_count": 2641,
+    "before_sha256": "72aa156abbc6752407e7432380b1cf12cd8e1da40922bf9c24ba3ec1f295e042",
+    "after_sha256": "72aa156abbc6752407e7432380b1cf12cd8e1da40922bf9c24ba3ec1f295e042",
+    "candidate_sha256": "72aa156abbc6752407e7432380b1cf12cd8e1da40922bf9c24ba3ec1f295e042"
+  },
+  "terminal_response": {
+    "allTestsPassed": true
+  },
+  "tests": {
+    "bodies": 1,
+    "skipped": 0,
+    "driver_final_count_including_teardown": 2,
+    "stage_c_steps": 23,
+    "stage_d_morph_samples": 37,
+    "stage_e_parameter_samples": 37,
+    "stage_e_results_sha256": "61ce6db69a5022b7cb6e5be4204c8c9c40e7da5a9a7cef74daf3c6521ad5a787"
+  },
+  "artifacts_sha256": {
+    "build/linux/x64/debug/bundle/lib/libfractal_bridge.so": "3c5021d8f74c932712493222aac84a7bf0518418a6c9d4e5e3055fdf7a282a0a",
+    "build/linux/x64/debug/bundle/flutter_fractals": "5a3976733ab3bcd6bd020671aebd444d9ab81679474696968cb389e31e1ccf3b",
+    "build/linux/x64/debug/bundle/data/flutter_assets/kernel_blob.bin": "a48f6440ced95d96fbba0bdca1b0f9fd056dada807a0a95a10ab17e21506296e",
+    "build/linux/x64/debug/plugins/fractal_engine_bridge/rust-target/debug/libfractal_bridge.so": "3c5021d8f74c932712493222aac84a7bf0518418a6c9d4e5e3055fdf7a282a0a",
+    "build/linux/x64/debug/CMakeCache.txt": "390dcdee4c293e885ae1d395e28f1bc823c1853c061fb3d45fc0d0d03d8e57fc",
+    "build/linux/x64/debug/build.ninja": "a2ffdd0aee56920f272eeab2ffaa32e550296a34ec8fcb30f916479c98daefa7",
+    "linux/flutter/ephemeral/generated_config.cmake": "8bab292540a0ee59fa1e7f4433d02a57553c3d3f733d1771854d4ce8f2c3fbca"
+  },
+  "mapped_library": {
+    "path": "build/linux/x64/debug/bundle/lib/libfractal_bridge.so",
+    "sha256": "3c5021d8f74c932712493222aac84a7bf0518418a6c9d4e5e3055fdf7a282a0a",
+    "rendering": false
+  },
+  "defines": {
+    "launcher_bytes": 21404,
+    "cmake_bytes": 21829,
+    "limit_bytes": 32768,
+    "cmake_sha256": "3f8d25d0c50c3916510c3c098847a74a0f29f19f63f2bdc4a7e9384699785351",
+    "scalar_defines": {
+      "INTEGRATION_TEST_SHOULD_REPORT_RESULTS_TO_NATIVE": "false",
+      "RUST_CORE": "true",
+      "FLUTTER_BUILD_NAME": "1.2.0",
+      "FLUTTER_BUILD_NUMBER": "139",
+      "FLUTTER_VERSION": "3.47.9",
+      "FLUTTER_CHANNEL": "[user-branch]",
+      "FLUTTER_GIT_URL": "https://github.com/flutter/flutter.git",
+      "FLUTTER_FRAMEWORK_REVISION": "c197ca5199",
+      "FLUTTER_ENGINE_REVISION": "89c39edfdf",
+      "FLUTTER_DART_VERSION": "3.13.7"
+    },
+    "projections": {
+      "STATE_SESSION_MODULES": {
+        "original_path": "migration/baseline/modules.json",
+        "original_sha256": "571fb9c2c6ae14572485574c4ca382de2a55eeb6a32e5958869a671d2fbd62d3",
+        "decoded_sha256": "3d99b11df39cdc3e2b3f9346070c2e0085bfd94c093b7c82c05becf1928ef718",
+        "decoded_bytes": 12927,
+        "records": 27
+      },
+      "STATE_SESSION_PARAMETERS": {
+        "original_path": "migration/baseline/parameters.json",
+        "original_sha256": "5c8dff3eef955aed9d46f203136dea42b0b070d9bda2966fa4938fac1a6d9517",
+        "decoded_sha256": "8b70a4573020cd546a40c348883cec0227b4df3c2fd6f2af51c15b90e72b573e",
+        "decoded_bytes": 90524,
+        "records": 27
+      },
+      "STATE_SESSION_PRESETS": {
+        "original_path": "migration/baseline/presets.json",
+        "original_sha256": "318a6c336b2f4310d4fef0d5b7ae09f8a2bff5597471eac742757b088c6b381e",
+        "decoded_sha256": "9681fb15074f41b7db79981240da8b6bd233f581315e62ede3224c1be49a2066",
+        "decoded_bytes": 34429,
+        "records": 27
+      },
+      "STATE_SESSION_CAPABILITIES": {
+        "original_path": "migration/baseline/capabilities.json",
+        "original_sha256": "5f6e0c69a46faf5ebfa627757a9fc29b7124624b038ada4ca21241fe240261aa",
+        "decoded_sha256": "6b0c7a398744451ed1e94e3b8f4dcca42869dd91db5023f86df3c6dc91b87061",
+        "decoded_bytes": 52100,
+        "records": 27
+      }
+    }
+  },
+  "tested_source_commit": "d5a3dd239f6fe47bc464d937bde2a9dd164e86a7"
+}
