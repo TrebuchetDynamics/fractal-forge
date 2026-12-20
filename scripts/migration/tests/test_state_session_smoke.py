@@ -74,8 +74,10 @@ def test_session_stage_c_projection_and_oracle():
         assert len(ids) == 27
         assert set(ids) == modules | aliases
     oracle = smoke.ROOT / "migration/oracles/module-semantics.json"
+    # Only source_bindings changed since 0874d6c3d6. Pin the retained bytes here;
+    # module_semantics_oracle_test.dart verifies subsequent source transitions.
     assert hashlib.sha256(oracle.read_bytes()).hexdigest() == (
-        "b0af0a5a50194ffa74b0b4ed545756dbc4ee1d1a9f0d8eeb63d2c2b1fd7efa16"
+        "36bf31dc986221525c9bef7c380503ecefbc1faec2def803a4181f2b2f52bb8a"
     )
 
 
