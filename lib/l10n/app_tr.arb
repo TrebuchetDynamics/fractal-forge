@@ -3160,7 +3160,7 @@
   "settingsColorThemeSubtitle": "Kontrast ve yüzey stilini seçin.",
   "settingsAboutBlurb": "Derin yakınlaştırma ve gerçek zamanlı çizimle kullanıma hazır 1113 fraktalı GPU hızlandırmasıyla keşfedin.",
   "settingsSourceCode": "Kaynak kodu",
-  "settingsSourceCodeSubtitle": "Fractal Forge projesini GitHub’da görüntüle ↗",
+  "settingsSourceCodeSubtitle": "Fractal Forge projesini GitHub’da görüntüle",
   "settingsSourceCodeOpenFailed": "Kaynak kodu açılamadı.",
   "settingsLicencesAndCredits": "Lisanslar ve katkıda bulunanlar",
   "settingsLicencesLoadFailed": "Lisanslar ve katkıda bulunanlar yüklenemedi. Lütfen yeniden deneyin.",

@@ -3221,7 +3221,7 @@
   "settingsColorThemeSubtitle": "コントラストと背景のスタイルを選びます。",
   "settingsAboutBlurb": "GPU による高速なリアルタイム描画と高倍率ズームで、正式収録の 1113 種類のフラクタルを探索できます。",
   "settingsSourceCode": "ソースコード",
-  "settingsSourceCodeSubtitle": "GitHub で Fractal Forge を見る ↗",
+  "settingsSourceCodeSubtitle": "GitHub で Fractal Forge を見る",
   "settingsSourceCodeOpenFailed": "ソースコードを開けません。",
   "settingsLicencesAndCredits": "ライセンスとクレジット",
   "settingsLicencesLoadFailed": "ライセンスとクレジットを読み込めません。もう一度お試しください。",

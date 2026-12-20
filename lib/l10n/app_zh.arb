@@ -3134,7 +3134,7 @@
   "settingsColorThemeSubtitle": "選擇對比度與介面風格。",
   "settingsAboutBlurb": "透過 GPU 加速、深度縮放與即時算繪，探索正式版收錄的 1113 個碎形。",
   "settingsSourceCode": "原始碼",
-  "settingsSourceCodeSubtitle": "在 GitHub 上查看 Fractal Forge ↗",
+  "settingsSourceCodeSubtitle": "在 GitHub 上查看 Fractal Forge",
   "settingsSourceCodeOpenFailed": "無法開啟原始碼。",
   "settingsLicencesAndCredits": "授權條款與致謝",
   "settingsLicencesLoadFailed": "無法載入授權條款與致謝，請重試。",

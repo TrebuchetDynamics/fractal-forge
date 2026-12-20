@@ -7171,7 +7171,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get settingsSourceCode => 'ماخذ کوڈ';
 
   @override
-  String get settingsSourceCodeSubtitle => 'GitHub پر Fractal Forge دیکھیں ↗';
+  String get settingsSourceCodeSubtitle => 'GitHub پر Fractal Forge دیکھیں';
 
   @override
   String get settingsSourceCodeOpenFailed => 'ماخذ کوڈ نہیں کھل سکا۔';

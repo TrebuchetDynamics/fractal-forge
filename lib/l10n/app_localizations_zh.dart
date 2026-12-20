@@ -6925,7 +6925,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsSourceCode => '原始碼';
 
   @override
-  String get settingsSourceCodeSubtitle => '在 GitHub 上查看 Fractal Forge ↗';
+  String get settingsSourceCodeSubtitle => '在 GitHub 上查看 Fractal Forge';
 
   @override
   String get settingsSourceCodeOpenFailed => '無法開啟原始碼。';

@@ -7169,7 +7169,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get settingsSourceCode => 'स्रोत कोड';
 
   @override
-  String get settingsSourceCodeSubtitle => 'GitHub पर Fractal Forge देखें ↗';
+  String get settingsSourceCodeSubtitle => 'GitHub पर Fractal Forge देखें';
 
   @override
   String get settingsSourceCodeOpenFailed => 'स्रोत कोड नहीं खुल सका।';

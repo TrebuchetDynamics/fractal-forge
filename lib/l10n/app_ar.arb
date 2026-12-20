@@ -2297,7 +2297,7 @@
   "settingsColorThemeSubtitle": "اختر التباين ونمط الأسطح.",
   "settingsAboutBlurb": "استكشف 1113 كسيريات جاهزة بتسريع من معالج الرسوميات، مع تكبير عميق ورسم فوري.",
   "settingsSourceCode": "الشيفرة المصدرية",
-  "settingsSourceCodeSubtitle": "عرض Fractal Forge على GitHub ↗",
+  "settingsSourceCodeSubtitle": "عرض Fractal Forge على GitHub",
   "settingsSourceCodeOpenFailed": "تعذّر فتح الشيفرة المصدرية.",
   "settingsLicencesAndCredits": "التراخيص والشكر والتقدير",
   "settingsLicencesLoadFailed": "تعذّر تحميل التراخيص والشكر والتقدير. يُرجى إعادة المحاولة.",

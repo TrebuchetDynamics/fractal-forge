@@ -7166,7 +7166,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsSourceCode => 'Mã nguồn';
 
   @override
-  String get settingsSourceCodeSubtitle => 'Xem Fractal Forge trên GitHub ↗';
+  String get settingsSourceCodeSubtitle => 'Xem Fractal Forge trên GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed => 'Không mở được mã nguồn.';

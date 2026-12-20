@@ -2984,7 +2984,7 @@
   "settingsColorThemeSubtitle": "Escolha o contraste e o estilo das superfícies.",
   "settingsAboutBlurb": "Explore 1113 fractais disponíveis no app com aceleração por GPU, zoom profundo e renderização em tempo real.",
   "settingsSourceCode": "Código-fonte",
-  "settingsSourceCodeSubtitle": "Ver o Fractal Forge no GitHub ↗",
+  "settingsSourceCodeSubtitle": "Ver o Fractal Forge no GitHub",
   "settingsSourceCodeOpenFailed": "Não foi possível abrir o código-fonte.",
   "settingsLicencesAndCredits": "Licenças e créditos",
   "settingsLicencesLoadFailed": "Não foi possível carregar as licenças e os créditos. Tente novamente.",
