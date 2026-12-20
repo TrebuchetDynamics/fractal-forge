@@ -25,6 +25,8 @@ import '../helpers/ui_overlay_capture_harness.dart'
 Future<void> _pumpSheet(
   WidgetTester tester, {
   double textScale = 1.0,
+  Locale locale = const Locale('en'),
+  List<HistoryEntry> favorites = const [],
   FractalController? controllerOverride,
   void Function(HistoryProvider)? onReady,
 }) async {
@@ -32,7 +34,9 @@ Future<void> _pumpSheet(
   final registry = ModuleRegistry();
   final controller = controllerOverride ?? FractalController(registry);
   addTearDown(controller.dispose);
-  final provider = HistoryProvider(store: await HistoryStore.create());
+  final store = await HistoryStore.create();
+  if (favorites.isNotEmpty) await store.saveFavorites(favorites);
+  final provider = HistoryProvider(store: store);
   addTearDown(provider.dispose);
 
   await tester.pumpWidget(
@@ -44,7 +48,7 @@ Future<void> _pumpSheet(
       ],
       child: MaterialApp(
         theme: AppTheme.dark,
-        locale: const Locale('en'),
+        locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
@@ -184,6 +188,60 @@ class _ControlledReplayController extends FractalController {
 
 void main() {
   group('HistorySheet accessibility', () {
+    for (final language in ['en', 'es']) {
+      testWidgets('localized entry text and semantics in $language',
+          (tester) async {
+        await _pumpSheet(
+          tester,
+          locale: Locale(language),
+          favorites: [
+            HistoryEntry.fromState(
+              moduleId: 'burning_ship',
+              view: FractalViewState.initial().copyWith(zoom: 12.4),
+              params: const {},
+            ),
+          ],
+        );
+
+        void expectLabel(String label) {
+          expect(find.text(label), findsOneWidget);
+          expect(
+            find.bySemanticsLabel(RegExp(RegExp.escape(label))),
+            findsOneWidget,
+          );
+        }
+
+        expectLabel('Mandelbrot @ 0.3x');
+        expect(find.textContaining('mandelbrot @'), findsNothing);
+        await tester.tap(
+          find.text(language == 'es' ? 'Favoritos' : 'Favorites'),
+        );
+        await tester.pumpAndSettle();
+        expectLabel('Favourite One');
+        expect(find.textContaining('Mandelbrot • '), findsOneWidget);
+        expectLabel(
+          language == 'es' ? 'Barco ardiente @ 12x' : 'Burning Ship @ 12x',
+        );
+        expect(find.textContaining('burning_ship'), findsNothing);
+      });
+    }
+
+    testWidgets('missing module keeps its stored ID and zoom', (tester) async {
+      await _pumpSheet(
+        tester,
+        onReady: (history) {
+          history.recordLocation(
+            moduleId: 'removed_module',
+            view: FractalViewState.initial().copyWith(zoom: 1.5),
+            params: const {},
+            immediate: true,
+          );
+        },
+      );
+      expect(tester.takeException(), isNull);
+      expect(find.text('removed_module @ 1.5x'), findsOneWidget);
+    });
+
     testWidgets(
         'real sheet handlers commit Back Forward entry and favorite only on acceptance',
         (tester) async {
@@ -216,7 +274,7 @@ void main() {
       await tester.pumpAndSettle();
       expect(history.currentPosition, 2);
       controller.gate = Completer<void>();
-      await tester.tap(find.text(first.displayLabel).last);
+      await tester.tap(find.text('Mandelbrot @ 8.0x'));
       await tester.pump();
       expect(history.currentPosition, 2);
       controller.gate!.complete();
@@ -271,7 +329,7 @@ void main() {
         await tester.tap(action == 'back'
             ? find.byTooltip('Go back')
             : find.text(action == 'entry'
-                ? invalid.displayLabel
+                ? 'Number Walls @ 8.0x'
                 : 'Invalid composite'));
         await tester.pump();
         expect(history.currentEntry, same(committed));
@@ -428,7 +486,7 @@ void main() {
 
       // Header and tabs may initially fill a short viewport, but they must
       // scroll away so the recorded location can be reached without resizing.
-      final entry = find.text('mandelbrot @ 0.3x');
+      final entry = find.text('Mandelbrot @ 0.3x');
       for (var attempt = 0;
           attempt < 10 && entry.hitTestable().evaluate().isEmpty;
           attempt++) {
