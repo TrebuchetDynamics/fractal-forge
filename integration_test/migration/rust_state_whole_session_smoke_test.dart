@@ -15,6 +15,8 @@ import 'package:integration_test/integration_test.dart';
 
 import '../../test/migration/support/morph_trace.dart';
 import 'stage_d_inputs.dart';
+import 'stage_e_parameter_clock.dart';
+import 'stage_e_recovery.dart';
 
 // Calculated from actual run_state_session_smoke.py --session projections.
 const _projectedHashes = {
@@ -363,16 +365,14 @@ void main() {
         'Loaded Rust SO: $library sha256=${sha256.convert(File(library).readAsBytesSync())} rendering=${engine.rendering}');
     final service = n.StateWorkService();
     addTearDown(service.dispose);
-    final adapter = (await RustStateSessionAdapter.create(
-        enabled: true,
-        loader: () async => createRustStateSessionBackend(
-            service: service,
-            modules: inputs['modules']!,
-            parameters: inputs['parameters']!,
-            presets: inputs['presets']!,
-            capabilities: inputs['capabilities']!,
-            moduleId: 'mandelbrot')))!;
-    addTearDown(adapter.dispose);
+    RustStateSessionBackend backend() => createRustStateSessionBackend(
+        service: service,
+        modules: inputs['modules']!,
+        parameters: inputs['parameters']!,
+        presets: inputs['presets']!,
+        capabilities: inputs['capabilities']!,
+        moduleId: 'mandelbrot');
+    final adapter = await openDiagnosticSession(backend());
     final id = adapter.checkpoint!.sessionId;
     expect(id, isA<BigInt>());
     expect(adapter.checkpoint!.revision, BigInt.zero);
@@ -739,6 +739,9 @@ void main() {
     expect(loaded.data['view'], _view);
     expect(retainedWall.data['numberWallFrame'], isNotNull);
     expect(frame['points'], isNotEmpty);
+
+    await runPhysicalRecovery(backend);
+    await runParameterClock(await openDiagnosticSession(backend()));
 
     // Reuse existing fixed native u64 fixture outputs, not lossy double inputs.
     final source = n.StateSession(
