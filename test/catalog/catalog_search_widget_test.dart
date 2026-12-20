@@ -68,6 +68,7 @@ void main() {
           ),
         ],
         child: MaterialApp(
+          theme: AppTheme.dark,
           locale: locale,
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,

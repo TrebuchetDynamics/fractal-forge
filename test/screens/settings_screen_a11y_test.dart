@@ -109,6 +109,22 @@ class _ToolbarStore extends InMemorySharedPreferencesStore {
 }
 
 void main() {
+  testWidgets('High Contrast colors the Settings cards and icons',
+      (tester) async {
+    final theme = AppTheme.highContrast;
+    await _pumpScreen(tester, theme: theme);
+    final tile = find.descendant(
+      of: _themeTile,
+      matching: find.byType(Material),
+    );
+    expect(
+      tester.widget<Material>(tile).color,
+      theme.colorScheme.surfaceContainerHigh,
+    );
+    final icon = tester.widget<Icon>(find.byIcon(Icons.palette_outlined));
+    expect(icon.color, theme.colorScheme.primary);
+  });
+
   group('Controls settings', () {
     final reversed = ViewerToolLayout.rail.reversed.map((e) => e.name).toList();
     final restore = find.widgetWithText(TextButton, 'Restore toolbar');

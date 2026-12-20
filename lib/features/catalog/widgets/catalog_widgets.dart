@@ -1,5 +1,18 @@
 part of '../fractal_catalog_screen.dart';
 
+// Only Dark has the cosmic backdrop and its matching artwork frames.
+// These decorative colors don't have equivalents in ColorScheme.
+extension _CatalogTheme on ThemeData {
+  bool get usesCosmicBackground =>
+      scaffoldBackgroundColor == AppColors.background;
+
+  Color get catalogBorder =>
+      usesCosmicBackground ? AppColors.borderLight : colorScheme.outlineVariant;
+
+  Color get artworkControlSurface =>
+      usesCosmicBackground ? const Color(0xE6101018) : colorScheme.surface;
+}
+
 // ---------------------------------------------------------------------------
 // Shared section header with colored left border and count badge
 // ---------------------------------------------------------------------------
@@ -20,10 +33,12 @@ class _SectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final badgeLabel = '$count';
     final badgeStyle = AppTypography.labelSmall.copyWith(
-      // primaryLight, not primary, for text on a surface (UI_GUIDELINES.md).
-      color: AppColors.primaryLight,
+      // Use the text-button accent for readable text on a tinted surface.
+      color: theme.textButtonTheme.style?.foregroundColor?.resolve({}) ??
+          theme.colorScheme.primary,
       fontSize: 12,
       fontWeight: FontWeight.w600,
     );
@@ -59,7 +74,7 @@ class _SectionHeader extends StatelessWidget {
       canRequestFocus: false,
       borderRadius: BorderRadius.circular(8),
       onTap: toggle,
-      child: _buildRow(badgeLabel, badgeStyle),
+      child: _buildRow(theme.colorScheme, badgeLabel, badgeStyle),
     );
     final header = Semantics(
       header: true,
@@ -85,7 +100,8 @@ class _SectionHeader extends StatelessWidget {
     );
   }
 
-  Widget _buildRow(String badgeLabel, TextStyle badgeStyle) {
+  Widget _buildRow(
+      ColorScheme colors, String badgeLabel, TextStyle badgeStyle) {
     return ConstrainedBox(
       constraints: const BoxConstraints(minHeight: 48),
       child: Padding(
@@ -101,7 +117,7 @@ class _SectionHeader extends StatelessWidget {
                 width: 3,
                 height: 20,
                 decoration: BoxDecoration(
-                  color: AppColors.primary,
+                  color: colors.primary,
                   borderRadius: BorderRadius.circular(2),
                 ),
               ),
@@ -111,7 +127,7 @@ class _SectionHeader extends StatelessWidget {
               child: Text(
                 title,
                 style: AppTypography.bodyMedium.copyWith(
-                  color: AppColors.textPrimary,
+                  color: colors.onSurface,
                   fontWeight: FontWeight.w600,
                   letterSpacing: 0.2,
                 ),
@@ -123,7 +139,7 @@ class _SectionHeader extends StatelessWidget {
                     ? Icons.chevron_right_rounded
                     : Icons.keyboard_arrow_down_rounded,
                 size: 18,
-                color: AppColors.textSecondary,
+                color: colors.onSurfaceVariant,
               ),
             ),
             const SizedBox(width: AppSpacing.xs),
@@ -132,7 +148,7 @@ class _SectionHeader extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                 decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.12),
+                  color: colors.primary.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(10),
                 ),
                 child: Text(badgeLabel, style: badgeStyle),
@@ -283,6 +299,7 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
     required String label,
     required VoidCallback onTap,
   }) {
+    final colors = Theme.of(context).colorScheme;
     return IconButton(
       key: key,
       tooltip: label,
@@ -290,8 +307,8 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
       style: IconButton.styleFrom(
         minimumSize: const Size.square(48),
         shape: const CircleBorder(),
-        backgroundColor: AppColors.surface.withValues(alpha: 0.96),
-        side: BorderSide(color: AppColors.border.withValues(alpha: 0.7)),
+        backgroundColor: colors.surface.withValues(alpha: 0.96),
+        side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.7)),
       ),
       icon: Icon(icon, size: 20),
     );
@@ -479,7 +496,9 @@ class _FocusableTapRegionState extends State<_FocusableTapRegion> {
         foregroundDecoration: BoxDecoration(
           borderRadius: widget.borderRadius,
           border: Border.all(
-              color: _isFocused ? AppColors.primary : Colors.transparent,
+              color: _isFocused
+                  ? Theme.of(context).colorScheme.primary
+                  : Colors.transparent,
               width: 2),
         ),
         child: widget.child,
@@ -505,6 +524,7 @@ class _SimpleIconButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return Semantics(
       button: true,
       selected: isActive,
@@ -522,14 +542,14 @@ class _SimpleIconButton extends StatelessWidget {
             alignment: Alignment.center,
             decoration: BoxDecoration(
               color: isActive
-                  ? AppColors.primary.withValues(alpha: 0.2)
+                  ? colors.primary.withValues(alpha: 0.2)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(
               icon,
               size: 22,
-              color: isActive ? AppColors.primary : AppColors.textSecondary,
+              color: isActive ? colors.primary : colors.onSurfaceVariant,
             ),
           ),
         ),
@@ -559,6 +579,7 @@ class _DimChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     final borderWidth = selected ? 1.5 : 1.0;
     return Semantics(
       button: true,
@@ -584,11 +605,11 @@ class _DimChip extends StatelessWidget {
             ),
             decoration: BoxDecoration(
               color: selected
-                  ? AppColors.primary.withValues(alpha: 0.16)
+                  ? colors.primary.withValues(alpha: 0.16)
                   : Colors.transparent,
               borderRadius: BorderRadius.circular(12),
               border: Border.all(
-                color: selected ? AppColors.primary : Colors.transparent,
+                color: selected ? colors.primary : Colors.transparent,
                 width: borderWidth,
               ),
             ),
@@ -600,9 +621,8 @@ class _DimChip extends StatelessWidget {
                   maxLines: 1,
                   softWrap: false,
                   style: AppTypography.labelSmall.copyWith(
-                    color: selected
-                        ? AppColors.textPrimary
-                        : AppColors.textSecondary,
+                    color:
+                        selected ? colors.onSurface : colors.onSurfaceVariant,
                     fontSize: 12,
                     fontWeight: selected ? FontWeight.w600 : FontWeight.w500,
                     letterSpacing: 0.1,
@@ -676,6 +696,8 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
     final name = widget.entry.module.displayName(widget.l10n);
     final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
         (context.read<AccessibilityService?>()?.reducedMotionEnabled ?? false);
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final highlighted = _isHovered || _isPressed;
     final thumbnailLayout = widget.miniatures
         ? CatalogThumbnailLayout.square
@@ -706,13 +728,13 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
             child: AnimatedContainer(
               duration: reduceMotion ? Duration.zero : AppAnimations.fast,
               decoration: BoxDecoration(
-                color:
-                    highlighted ? AppColors.surfaceElevated : AppColors.surface,
+                color: highlighted
+                    ? colors.surfaceContainerHighest
+                    : colors.surface,
                 borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
                 border: Border.all(
                   width: _catalogGridBorderWidth,
-                  color:
-                      highlighted ? AppColors.primary : AppColors.borderLight,
+                  color: highlighted ? colors.primary : theme.catalogBorder,
                 ),
               ),
               clipBehavior: Clip.antiAlias,
@@ -824,7 +846,7 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
                               maxLines: 2,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.textPrimary,
+                                color: colors.onSurface,
                                 fontSize: 13,
                                 height: 1.25,
                                 fontWeight: FontWeight.w600,
@@ -836,7 +858,7 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
                               maxLines: 1,
                               overflow: TextOverflow.ellipsis,
                               style: AppTypography.labelSmall.copyWith(
-                                color: AppColors.textSecondary,
+                                color: colors.onSurfaceVariant,
                                 fontSize: 11,
                                 height: 1.4,
                               ),
@@ -886,7 +908,7 @@ class _CatalogMathDetailsButton extends StatelessWidget {
         width: 32,
         height: 32,
         decoration: BoxDecoration(
-          color: const Color(0xE6101018),
+          color: Theme.of(context).artworkControlSurface,
           borderRadius: BorderRadius.circular(10),
         ),
         child: const Icon(Icons.info_outline_rounded,
@@ -918,6 +940,7 @@ class _CatalogFavoriteButton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
     final label =
         isFavorite ? l10n.viewerRemoveFromFavorites : l10n.viewerAddToFavorites;
     return Semantics(
@@ -942,14 +965,21 @@ class _CatalogFavoriteButton extends StatelessWidget {
           width: 32,
           height: 32,
           decoration: BoxDecoration(
-            color: const Color(0xE6101018),
+            color: theme.artworkControlSurface,
             borderRadius: BorderRadius.circular(10),
-            border: Border.all(color: Colors.white24),
+            border: Border.all(
+                color: theme.usesCosmicBackground
+                    ? Colors.white24
+                    : theme.colorScheme.outlineVariant),
           ),
           child: Icon(
             isFavorite ? Icons.star_rounded : Icons.star_border_rounded,
             size: 18,
-            color: isFavorite ? const Color(0xFFFFD166) : Colors.white,
+            color: isFavorite
+                ? (theme.usesCosmicBackground
+                    ? const Color(0xFFFFD166)
+                    : theme.colorScheme.primary)
+                : Colors.white,
           ),
         ),
       ),
@@ -976,6 +1006,7 @@ class _EmptyState extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final colors = Theme.of(context).colorScheme;
     return FadeIn(
       child: Center(
         child: Padding(
@@ -986,20 +1017,22 @@ class _EmptyState extends StatelessWidget {
               Container(
                 padding: const EdgeInsets.all(AppSpacing.xl),
                 decoration: BoxDecoration(
-                  color: AppColors.surfaceVariant.withValues(alpha: 0.5),
+                  color: colors.surfaceContainerHigh.withValues(alpha: 0.5),
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
                   icon,
                   size: 36,
-                  color: AppColors.textMuted,
+                  color:
+                      Theme.of(context).listTileTheme.iconColor ??
+                          colors.onSurfaceVariant,
                 ),
               ),
               const SizedBox(height: AppSpacing.lg),
               Text(
                 message,
                 style: AppTypography.bodyLarge
-                    .copyWith(color: AppColors.textSecondary),
+                    .copyWith(color: colors.onSurfaceVariant),
                 textAlign: TextAlign.center,
               ),
               if (suggestion case final text?) ...[
@@ -1007,7 +1040,7 @@ class _EmptyState extends StatelessWidget {
                 Text(
                   text,
                   style: AppTypography.bodyLarge
-                      .copyWith(color: AppColors.textSecondary),
+                      .copyWith(color: colors.onSurfaceVariant),
                   textAlign: TextAlign.center,
                 ),
               ],
@@ -1128,7 +1161,7 @@ class _ModuleCardState extends State<_ModuleCard>
   Widget _buildTitle(String name) {
     const maxLines = 2;
     final style = AppTypography.titleMedium.copyWith(
-      color: AppColors.textPrimary,
+      color: Theme.of(context).colorScheme.onSurface,
       fontWeight: FontWeight.w700,
     );
     return LayoutBuilder(builder: (context, constraints) {
@@ -1164,22 +1197,24 @@ class _ModuleCardState extends State<_ModuleCard>
 
   Widget _buildCardContent(String name, String metadata,
       {required bool reduceMotion}) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final highlighted = _isHovered || _isPressed;
     final duration = reduceMotion ? Duration.zero : AppAnimations.fast;
     return AnimatedContainer(
       duration: duration,
       decoration: BoxDecoration(
-        color: highlighted ? AppColors.surfaceElevated : AppColors.surface,
+        color: highlighted ? colors.surfaceContainerHighest : colors.surface,
         borderRadius: BorderRadius.circular(AppSpacing.cardRadius),
         border: Border.all(
           color: highlighted
-              ? AppColors.primary.withValues(alpha: 0.45)
-              : AppColors.borderLight.withValues(alpha: 0.36),
+              ? colors.primary.withValues(alpha: 0.45)
+              : theme.catalogBorder.withValues(alpha: 0.36),
         ),
         boxShadow: highlighted
             ? [
                 BoxShadow(
-                  color: AppColors.primary.withValues(alpha: 0.1),
+                  color: colors.primary.withValues(alpha: 0.1),
                   blurRadius: 16,
                   offset: const Offset(0, 4),
                 ),
@@ -1216,7 +1251,8 @@ class _ModuleCardState extends State<_ModuleCard>
                       const SizedBox(height: 4),
                       Text(
                         '$metadata / ${catalogCategory(widget.l10n, widget.entry.category)}',
-                        style: AppTypography.bodySmall,
+                        style: AppTypography.bodySmall
+                            .copyWith(color: colors.onSurfaceVariant),
                       ),
                       const SizedBox(height: 4),
                       FractalMathSummary(
@@ -1237,15 +1273,17 @@ class _ModuleCardState extends State<_ModuleCard>
                   padding: const EdgeInsets.all(8),
                   decoration: BoxDecoration(
                     color: highlighted
-                        ? AppColors.primary.withValues(alpha: 0.2)
-                        : AppColors.surfaceVariant,
+                        ? colors.primary.withValues(alpha: 0.2)
+                        : colors.surfaceContainerHigh,
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: Icon(
                     Icons.arrow_forward_rounded,
                     size: 18,
-                    color:
-                        highlighted ? AppColors.primary : AppColors.textMuted,
+                    color: highlighted
+                        ? colors.primary
+                        : theme.listTileTheme.iconColor ??
+                            colors.onSurfaceVariant,
                   ),
                 ),
               ],
@@ -1298,8 +1336,9 @@ class _PreviewThumbnail extends StatefulWidget {
   );
   static const _badgeInset = 4.0;
   static const _badgePadding = EdgeInsets.symmetric(horizontal: 4, vertical: 2);
-  static final _gridBadgeStyle =
-      AppTypography.bodySmall.copyWith(color: AppColors.textPrimary);
+  static TextStyle _gridBadgeStyle(BuildContext context) =>
+      AppTypography.bodySmall
+          .copyWith(color: Theme.of(context).colorScheme.onSurface);
 
   // A positioned badge cannot grow the sliver cell during layout. Measure
   // the same wrapped label once for the grid, so it clears the top controls.
@@ -1310,7 +1349,7 @@ class _PreviewThumbnail extends StatefulWidget {
   ) {
     final frame = (_catalogGridBorderWidth + _badgeInset) * 2;
     final defaultStyle = DefaultTextStyle.of(context);
-    final style = defaultStyle.style.merge(_gridBadgeStyle);
+    final style = defaultStyle.style.merge(_gridBadgeStyle(context));
     final painter = TextPainter(
       text: TextSpan(
         text: l10n.catalogApproximatePreviewShort,
@@ -1699,7 +1738,7 @@ class _PreviewThumbnailState extends State<_PreviewThumbnail>
                       padding: _PreviewThumbnail._badgePadding,
                       decoration: BoxDecoration(
                         color: gridBadge
-                            ? AppColors.background
+                            ? Theme.of(context).scaffoldBackgroundColor
                             : Colors.black.withValues(alpha: 0.6),
                         borderRadius: BorderRadius.circular(4),
                       ),
@@ -1709,7 +1748,7 @@ class _PreviewThumbnailState extends State<_PreviewThumbnail>
                             : l10n.catalogListPreviewApproximate,
                         textAlign: TextAlign.center,
                         style: gridBadge
-                            ? _PreviewThumbnail._gridBadgeStyle
+                            ? _PreviewThumbnail._gridBadgeStyle(context)
                             : AppTypography.labelSmall.copyWith(
                                 color: Colors.white70,
                                 fontSize: 9,
