@@ -6566,12 +6566,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String looperPointRandomized(Object label) {
-    return 'Camera point $label randomized. Preview is stopped.';
+    return 'Keyframe $label: randomized position, zoom and parameters. Preview is stopped.';
   }
 
   @override
   String looperPointUnchanged(Object label) {
-    return 'Camera point $label unchanged: unavailable, invalid, or at its bounds.';
+    return 'Keyframe $label unchanged: unavailable, invalid, or at its bounds.';
   }
 
   @override
@@ -6579,7 +6579,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get looperRandomUnavailableTrajectory =>
-      'Random camera points are unavailable while trajectory settings are active.';
+      'Random keyframes are unavailable while trajectory settings are active.';
 
   @override
   String looperUpdatePoint(Object label) {

@@ -777,6 +777,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(boualiTrajectory);
+  final looper = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-926.json')
+      .readAsStringSync()) as Map;
+  expect(looper.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    ...editTooltip.keys,
+  ]));
+  applyTransition(looper);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

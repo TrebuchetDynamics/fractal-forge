@@ -4,6 +4,7 @@ import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/looper/looper_controller.dart';
 import 'package:flutter_fractals/features/looper/looper_sheet.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -41,14 +42,14 @@ void main() {
     final preview = find.byKey(const ValueKey('looperPreviewButton'));
     final l10n = AppLocalizations.of(tester.element(export))!;
     expect(find.text(l10n.looperSeamlessCpuPrecision), findsOneWidget);
-    expect(tester.widget<OutlinedButton>(export).onPressed, isNull);
-    expect(tester.widget<FilledButton>(preview).onPressed, isNull);
+    expect(tester.widget<AppActionButton>(export).onPressed, isNull);
+    expect(tester.widget<AppActionButton>(preview).onPressed, isNull);
 
     fractal.updateZoom(120);
     looper.setBFromCurrent();
     await tester.pumpAndSettle();
     expect(find.text(l10n.looperSeamlessCpuPrecision), findsNothing);
-    expect(tester.widget<OutlinedButton>(export).onPressed, isNotNull);
+    expect(tester.widget<AppActionButton>(export).onPressed, isNotNull);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 
@@ -97,7 +98,7 @@ void main() {
         final suggestion =
             find.byKey(const ValueKey('looperSuggestMiniCopyButton'));
         bool exportEnabled() =>
-            tester.widget<OutlinedButton>(export).onPressed != null;
+            tester.widget<AppActionButton>(export).onPressed != null;
         final l10n = AppLocalizations.of(tester.element(export))!;
         expect(find.bySemanticsLabel(kind), findsOneWidget);
         await tester.tap(find.text(kind));

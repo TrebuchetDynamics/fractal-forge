@@ -124,11 +124,81 @@ void main() {
     fractal.dispose();
   });
 
-  test('seeded camera randomization replaces only the chosen point', () {
-    final fractal = FractalController(ModuleRegistry());
+  for (final id in ['julia', 'mandelbulb']) {
+    test('seeded $id randomization moves the camera and matches Edit', () {
+      final registry = ModuleRegistry();
+      final fractal = FractalController(registry)
+        ..selectModule(registry.byId(id), animate: false);
+      final looper = LooperController(controller: fractal);
+      addTearDown(() {
+        looper.dispose();
+        fractal.dispose();
+      });
+      final is3D = id == 'mandelbulb';
+      final view = FractalViewState(
+        pan: Vector2(0.4, -0.3),
+        zoom: is3D ? 3 : 1,
+        rotation: Vector3(0.2, -0.4, 0.6),
+      );
+      fractal.updateView(view);
+      if (!is3D) {
+        fractal
+          ..updateParam('iterations', 197)
+          ..updateParam('bailout', 7.5)
+          ..updateParam('colorScheme', 3);
+      }
+      looper.setAFromCurrent();
+      final anchor = looper.points.single;
+      final seed = is3D ? 19 : 42;
+      expect(looper.randomizePoint(0, random: math.Random(seed)), isTrue);
+      final point = looper.points.single;
+      final camera = point.view;
+      void changed(double delta, double max) {
+        expect(delta.abs(), greaterThan(0));
+        expect(delta.abs(), lessThanOrEqualTo(max));
+      }
+
+      changed(camera.pan.x - view.pan.x, 0.5 / view.zoom);
+      changed(camera.pan.y - view.pan.y, 0.5 / view.zoom);
+      expect(camera.zoom, isNot(view.zoom));
+      expect(camera.zoom / view.zoom, inInclusiveRange(0.5, 2.0));
+      if (is3D) {
+        changed(camera.rotation.x - view.rotation.x, math.pi / 6);
+        changed(camera.rotation.y - view.rotation.y, math.pi / 6);
+        expect(camera.rotation.z, view.rotation.z);
+      } else {
+        expect(camera.rotation, view.rotation);
+      }
+      expect(point.params, isNot(anchor.params));
+      expect(fractal.params, anchor.params);
+      expect(fractal.view.pan, anchor.view.pan);
+      expect(fractal.view.zoom, anchor.view.zoom);
+      for (final key in [
+        'colorScheme',
+        'colorCycleSpeed',
+        'iterations',
+        'bailout',
+      ]) {
+        expect(point.params[key], anchor.params[key], reason: key);
+      }
+      final editRandom = math.Random(seed);
+      for (var i = 0; i < (is3D ? 5 : 3); i++) {
+        editRandom.nextDouble();
+      }
+      fractal.randomizeParams(animate: false, random: editRandom);
+      expect(point.params, fractal.params);
+    });
+  }
+
+  test('seeded randomization replaces only the chosen point', () {
+    final registry = ModuleRegistry();
+    final fractal = FractalController(registry)
+      ..selectModule(registry.byId('epicycles'), animate: false)
+      ..updateParam('path', 2);
     final looper = LooperController(controller: fractal);
     fractal.updateView(_view(x: 0, y: 0, zoom: 1));
     looper.setAFromCurrent();
+    fractal.updateParam('path', 1);
     fractal.updateView(_view(x: 1, y: 1, zoom: 2));
     looper.setBFromCurrent();
     fractal.updateView(_view(x: 2, y: 2, zoom: 3));
@@ -142,9 +212,6 @@ void main() {
     looper.play();
     expect(looper.randomizePoint(0, random: math.Random(42)), isTrue);
 
-    expect(looper.points[0].view.zoom, inInclusiveRange(0.8, 1.25));
-    expect(looper.points[0].view.pan.x.abs(), lessThanOrEqualTo(0.15));
-    expect(looper.points[0].view.pan.y.abs(), lessThanOrEqualTo(0.15));
     expect(looper.points[1], same(priorB));
     expect(looper.points[2], same(priorC));
     expect(fractal.view.pan.x, 2);
@@ -152,37 +219,27 @@ void main() {
     expect(looper.points[0].view.zoom, isNot(1));
     expect(looper.isPlaying, isFalse);
     expect(looper.duration, duration);
-    expect(looper.points[0].params, originalParams);
+    expect(looper.points[0].params, isNot(originalParams));
+    expect(looper.points[0].params['path'], 2);
+    expect(fractal.params['path'], 1);
+    expect(frozen.points[0].params, originalParams);
     expect(frozen.points[0].view.zoom, 1);
 
     looper.dispose();
     fractal.dispose();
   });
 
-  test('seeded 3D randomization preserves pan and roll within angle bounds',
-      () {
+  test('a parameter-only change counts when the camera is unchanged', () {
     final registry = ModuleRegistry();
-    final fractal = FractalController(registry);
-    fractal.selectModule(registry.byId('mandelbulb'), animate: false);
-    fractal.updateView(FractalViewState(
-      pan: Vector2(0.4, -0.3),
-      zoom: 3,
-      rotation: Vector3(0.2, -0.4, 0.6),
-    ));
-    final looper = LooperController(controller: fractal);
-    looper.setAFromCurrent();
-    expect(looper.randomizePoint(0, random: math.Random(19)), isTrue);
-
-    final randomized = looper.points.single.view;
-    expect(randomized.pan.x, 0.4);
-    expect(randomized.pan.y, -0.3);
-    expect(randomized.rotation.z, 0.6);
-    expect(
-        (randomized.rotation.x - 0.2).abs(), lessThanOrEqualTo(math.pi / 12));
-    expect(
-        (randomized.rotation.y + 0.4).abs(), lessThanOrEqualTo(math.pi / 12));
-    expect(randomized.zoom / 3, inInclusiveRange(0.8, 1.25));
-
+    final fractal = FractalController(registry)
+      ..selectModule(registry.byId('julia'), animate: false);
+    final looper = LooperController(controller: fractal)..setAFromCurrent();
+    final before = looper.points.single;
+    expect(looper.randomizePoint(0, random: _ConstantRandom(0.5)), isTrue);
+    final after = looper.points.single;
+    expect(after.view.pan, before.view.pan);
+    expect(after.view.zoom, before.view.zoom);
+    expect(after.params, isNot(before.params));
     looper.dispose();
     fractal.dispose();
   });
@@ -249,6 +306,12 @@ void main() {
       () {
     final registry = ModuleRegistry();
     final cantor = registry.byId('cantor_set');
+    final wide = sampleLooperCamera(
+        module: cantor,
+        anchor: _view(x: 0, y: 0, zoom: 0.5),
+        random: _ConstantRandom(0))!;
+    expect(wide.zoom, 0.25);
+    expect(wide.pan, Vector2(-0.75, -0.75));
     final clipped = sampleLooperCamera(
         module: cantor,
         anchor: _view(x: -3, y: -3, zoom: 0.2),
@@ -261,7 +324,7 @@ void main() {
         anchor: _view(x: 0, y: 0, zoom: 1e12),
         random: _ConstantRandom(0.999999))!;
     expect(deep.zoom, 1e12);
-    expect(deep.pan.x.abs(), lessThanOrEqualTo(0.15 / 1e12));
+    expect(deep.pan.x.abs(), lessThanOrEqualTo(looperMaxPanJitter / 1e12));
     final seedA = sampleLooperCamera(
         module: cantor, anchor: clipped, random: math.Random(42))!;
     final seedB = sampleLooperCamera(
@@ -336,9 +399,9 @@ class _ConstantRandom implements math.Random {
   }
 
   @override
-  bool nextBool() => throw UnimplementedError();
+  bool nextBool() => nextDouble() >= 0.5;
   @override
-  int nextInt(int max) => throw UnimplementedError();
+  int nextInt(int max) => (nextDouble() * max).floor();
 }
 
 FractalViewState _view({

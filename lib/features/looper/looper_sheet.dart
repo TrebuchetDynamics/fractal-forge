@@ -1,9 +1,12 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/looper/looper_controller.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart'
     show AppSheetScaffold;
+import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 
 class LooperSheet extends StatelessWidget {
   final LooperController controller;
@@ -37,6 +40,10 @@ class LooperSheet extends StatelessWidget {
             ? controller.addRandomPoint()
             : controller.randomizePoint(index));
     (feedbackMessenger ?? ScaffoldMessenger.of(context)).showSnackBar(SnackBar(
+      // Leave the pinned actions usable immediately after a roll.
+      behavior: SnackBarBehavior.floating,
+      margin: EdgeInsets.fromLTRB(AppSpacing.md, 0, AppSpacing.md,
+          MediaQuery.sizeOf(context).height / 2),
       content: Text(changed
           ? l10n.looperPointRandomized(label)
           : l10n.looperPointUnchanged(label)),
@@ -49,6 +56,9 @@ class LooperSheet extends StatelessWidget {
     return AnimatedBuilder(
       animation: Listenable.merge([controller, controller.controller]),
       builder: (context, _) {
+        final points = controller.points;
+        final canRandomize = !isExporting && controller.canRandomizePoints;
+        final largeText = MediaQuery.textScalerOf(context).scale(14) > 18;
         final seconds = controller.duration.inSeconds;
         final secondsLabel = l10n.looperSeconds(seconds);
         final seamless = controller.kind == LooperKind.seamlessZoom;
@@ -56,7 +66,7 @@ class LooperSheet extends StatelessWidget {
             l10n.looperCrossfadeValue(controller.crossfadePercent);
         final identicalKeyframes = controller.hasIdenticalKeyframes;
         final loopReady = controller.canLoop && !identicalKeyframes;
-        final (statusText, statusIcon) = switch (controller.points.length) {
+        final (statusText, statusIcon) = switch (points.length) {
           0 => (l10n.looperSetStartHint, Icons.looks_one_outlined),
           1 => (l10n.looperSetEndHint, Icons.looks_two_outlined),
           _ when seamless && !controller.supportsSeamlessZoom => (
@@ -80,13 +90,14 @@ class LooperSheet extends StatelessWidget {
               Icons.check_circle_rounded
             ),
         };
-        return AppSheetScaffold(
+        final sheet = AppSheetScaffold(
           inline: true,
           icon: Icons.loop_rounded,
           title: l10n.looperTitle,
-          subtitle: l10n.looperSubtitle,
+          subtitle: largeText ? null : l10n.looperSubtitle,
           onClose: onClose,
-          bodyPadding: const EdgeInsets.all(AppSpacing.md),
+          bodyPadding: const EdgeInsets.symmetric(
+              horizontal: AppSpacing.md, vertical: AppSpacing.xs),
           body: Column(
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -119,39 +130,28 @@ class LooperSheet extends StatelessWidget {
                 key: const ValueKey('looperWorkflowStatus'),
                 container: true,
                 liveRegion: true,
-                child: Container(
-                  width: double.infinity,
-                  padding: const EdgeInsets.all(AppSpacing.md),
-                  decoration: BoxDecoration(
-                    color: AppColors.surfaceVariant.withValues(alpha: 0.72),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(
-                      color: AppColors.border.withValues(alpha: 0.7),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Icon(
+                      statusIcon,
+                      size: 20,
+                      color: loopReady
+                          ? AppColors.success
+                          : AppColors.primaryLight,
                     ),
-                  ),
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Icon(
-                        statusIcon,
-                        color: loopReady
-                            ? AppColors.success
-                            : AppColors.primaryLight,
-                      ),
-                      const SizedBox(width: AppSpacing.sm),
-                      Expanded(
-                        child: Text(
-                          statusText,
-                          style: AppTypography.bodySmall.copyWith(
-                            color: AppColors.textSecondary,
-                          ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: Text(
+                        statusText,
+                        style: AppTypography.bodySmall.copyWith(
+                          color: AppColors.textSecondary,
                         ),
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
               if (controller.hasTrajectoryPoints)
                 Padding(
                   padding: const EdgeInsets.only(bottom: AppSpacing.sm),
@@ -162,110 +162,55 @@ class LooperSheet extends StatelessWidget {
                     ),
                   ),
                 ),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                crossAxisAlignment: WrapCrossAlignment.center,
-                children: [
-                  OutlinedButton.icon(
-                    key: const ValueKey('looperSetAButton'),
-                    onPressed: controller.setAFromCurrent,
-                    icon: Icon(controller.a == null
-                        ? Icons.looks_one_outlined
-                        : Icons.check_circle_rounded),
-                    label: Text(l10n.looperSetA),
-                  ),
-                  IconButton(
-                    key: const ValueKey('looperRandomizeAButton'),
-                    tooltip: l10n.looperRandomizePoint('A'),
-                    constraints:
-                        const BoxConstraints(minWidth: 48, minHeight: 48),
-                    onPressed: isExporting || !controller.canRandomizePoints
-                        ? null
-                        : () => _randomize(context, 0),
-                    icon: const Icon(Icons.casino_outlined),
-                  ),
-                  OutlinedButton.icon(
-                    key: const ValueKey('looperSetBButton'),
-                    onPressed: controller.a == null
-                        ? null
-                        : controller.setBFromCurrent,
-                    icon: Icon(controller.b == null
-                        ? Icons.looks_two_outlined
-                        : Icons.check_circle_rounded),
-                    label: Text(l10n.looperSetB),
-                  ),
-                  IconButton(
-                    key: const ValueKey('looperRandomizeBButton'),
-                    tooltip: l10n.looperRandomizePoint('B'),
-                    constraints:
-                        const BoxConstraints(minWidth: 48, minHeight: 48),
-                    onPressed: isExporting ||
-                            controller.a == null ||
-                            !controller.canRandomizePoints
-                        ? null
-                        : () => _randomize(context, 1),
-                    icon: const Icon(Icons.casino_outlined),
-                  ),
-                ],
-              ),
               const SizedBox(height: AppSpacing.sm),
-              if (!seamless)
-                Wrap(
-                  spacing: AppSpacing.sm,
-                  runSpacing: AppSpacing.sm,
-                  children: [
-                    for (var i = 2; i < controller.points.length; i++)
-                      InputChip(
-                        label: Text(l10n.looperUpdatePoint(
-                            LooperController.labelForIndex(i))),
-                        // Without this every delete affordance announces
-                        // itself as the bare word "Delete", so a screen
-                        // reader hears the same name once per keyframe with
-                        // nothing to tell them apart.
-                        deleteButtonTooltipMessage: l10n.looperRemovePoint(
-                            LooperController.labelForIndex(i)),
-                        onPressed: () => controller.setPointFromCurrent(i),
-                        onDeleted: () => controller.removePoint(i),
-                      ),
-                    for (var i = 2; i < controller.points.length; i++)
-                      IconButton(
-                        key: ValueKey('looperRandomizePoint$i'),
-                        tooltip: l10n.looperRandomizePoint(
-                            LooperController.labelForIndex(i)),
-                        constraints:
-                            const BoxConstraints(minWidth: 48, minHeight: 48),
-                        onPressed: isExporting || !controller.canRandomizePoints
-                            ? null
-                            : () => _randomize(context, i),
-                        icon: const Icon(Icons.casino_outlined),
-                      ),
-                    if (controller.points.length >= 2)
-                      ActionChip(
-                        key: const ValueKey('looperAddPointButton'),
-                        avatar: const Icon(Icons.add_rounded),
-                        label: Text(l10n.looperAddPoint(
-                            LooperController.labelForIndex(
-                                controller.points.length))),
-                        onPressed: controller.addPointFromCurrent,
-                      ),
-                  ],
+              for (var i = 0;
+                  i < (seamless ? 2 : math.max(2, points.length));
+                  i++)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                  child: _KeyframeRow(
+                    index: i,
+                    point: i < points.length ? points[i] : null,
+                    onCapture: i <= points.length
+                        ? () => controller.setPointFromCurrent(i)
+                        : null,
+                    onRandomize: canRandomize && i <= points.length
+                        ? () => _randomize(context, i)
+                        : null,
+                    onRemove: () => controller.removePoint(i),
+                  ),
                 ),
               if (!seamless && controller.canLoop)
-                SizedBox(
-                  width: double.infinity,
-                  child: OutlinedButton.icon(
-                    key: const ValueKey('looperAddRandomPointButton'),
-                    style: OutlinedButton.styleFrom(
-                      minimumSize: const Size(48, 48),
+                Row(
+                  children: [
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('looperAddPointButton'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                        ),
+                        icon: const Icon(Icons.add_rounded),
+                        label: Text(l10n.looperAddPoint(
+                            LooperController.labelForIndex(points.length))),
+                        onPressed: controller.addPointFromCurrent,
+                      ),
                     ),
-                    icon: const Icon(Icons.casino_outlined),
-                    label: Text(l10n.looperAddRandomPoint),
-                    onPressed: isExporting || !controller.canRandomizePoints
-                        ? null
-                        : () => _randomize(context, controller.points.length,
-                            append: true),
-                  ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Expanded(
+                      child: OutlinedButton.icon(
+                        key: const ValueKey('looperAddRandomPointButton'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size(48, 48),
+                        ),
+                        icon: const Icon(Icons.casino_outlined),
+                        label: Text(l10n.looperAddRandomPoint),
+                        onPressed: canRandomize
+                            ? () =>
+                                _randomize(context, points.length, append: true)
+                            : null,
+                      ),
+                    ),
+                  ],
                 ),
               if (seamless) ...[
                 if (onSuggestMiniCopy != null &&
@@ -322,12 +267,14 @@ class LooperSheet extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(width: AppSpacing.sm),
-                    Flexible(
+                    Expanded(
                       child: Text(
-                        l10n.looperDurationValue(seconds),
+                        secondsLabel,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         textAlign: TextAlign.end,
+                        style: const TextStyle(
+                            fontFeatures: [FontFeature.tabularFigures()]),
                       ),
                     ),
                   ],
@@ -354,36 +301,190 @@ class LooperSheet extends StatelessWidget {
                   ),
                 ),
               ),
-              const SizedBox(height: AppSpacing.sm),
-              SizedBox(
-                width: double.infinity,
-                child: FilledButton.tonalIcon(
-                  key: const ValueKey('looperPreviewButton'),
-                  onPressed: loopReady ? controller.togglePreview : null,
-                  icon: Icon(controller.isPlaying
-                      ? Icons.stop_rounded
-                      : Icons.play_arrow_rounded),
-                  label: Text(controller.isPlaying
-                      ? l10n.looperStop
-                      : l10n.looperPreview),
-                ),
-              ),
-              const SizedBox(height: AppSpacing.sm),
-              SizedBox(
-                width: double.infinity,
-                child: OutlinedButton.icon(
-                  key: const ValueKey('looperExportGifButton'),
-                  onPressed: loopReady && !isExporting ? onExportGif : null,
-                  icon: const Icon(Icons.gif_box_rounded),
-                  label: Text(l10n.looperExportGif),
-                ),
-              ),
             ],
           ),
+          // The fixed header and footer must leave a scrollable row even at
+          // 4x. Only the pinned labels are capped; the editor scales normally.
+          actions: MediaQuery.withClampedTextScaling(
+            maxScaleFactor: 2,
+            child: AppSheetActions(
+              pinned: true,
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+              stackBelow: MediaQuery.textScalerOf(context).scale(240),
+              actions: [
+                AppActionButton(
+                  key: const ValueKey('looperPreviewButton'),
+                  emphasis: AppActionEmphasis.secondary,
+                  icon: largeText
+                      ? null
+                      : controller.isPlaying
+                          ? Icons.stop_rounded
+                          : Icons.play_arrow_rounded,
+                  label: controller.isPlaying
+                      ? l10n.looperStop
+                      : l10n.looperPreview,
+                  onPressed: loopReady ? controller.togglePreview : null,
+                ),
+                AppActionButton(
+                  key: const ValueKey('looperExportGifButton'),
+                  icon: largeText ? null : Icons.gif_box_rounded,
+                  label: l10n.looperExportGif,
+                  onPressed: loopReady && !isExporting ? onExportGif : null,
+                ),
+              ],
+            ),
+          ),
         );
+        // Scrolling changes the rows' positions relative to the pinned footer.
+        // Traverse in source order so Tab reaches each control exactly once.
+        return FocusTraversalGroup(
+            policy: WidgetOrderTraversalPolicy(), child: sheet);
       },
     );
   }
+}
+
+class _KeyframeRow extends StatelessWidget {
+  final int index;
+  final LooperPoint? point;
+  final VoidCallback? onCapture;
+  final VoidCallback? onRandomize;
+  final VoidCallback onRemove;
+
+  const _KeyframeRow({
+    required this.index,
+    required this.point,
+    required this.onCapture,
+    required this.onRandomize,
+    required this.onRemove,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final label = LooperController.labelForIndex(index);
+    final pose = point?.pose;
+    final captureKey = ValueKey(switch (index) {
+      0 => 'looperSetAButton',
+      1 => 'looperSetBButton',
+      _ => 'looperUpdatePoint$index',
+    });
+    const target = BoxConstraints(minWidth: 48, minHeight: 48);
+    const captureIcon = Icon(Icons.center_focus_strong_outlined);
+    final badge = _KeyframeBadge(label: label, filled: pose != null);
+    return Row(
+      children: [
+        if (pose == null) ...[
+          badge,
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: OutlinedButton.icon(
+              key: captureKey,
+              style: OutlinedButton.styleFrom(
+                  minimumSize: const Size(48, 48),
+                  alignment: AlignmentDirectional.centerStart),
+              onPressed: onCapture,
+              icon: captureIcon,
+              label: Text(index == 0 ? l10n.looperSetA : l10n.looperSetB),
+            ),
+          ),
+        ] else ...[
+          Expanded(
+            child: MergeSemantics(
+              child: Row(
+                children: [
+                  badge,
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      _summary(pose),
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.textSecondary,
+                        fontFeatures: const [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+          IconButton(
+            key: captureKey,
+            tooltip: l10n.looperUpdatePoint(label),
+            constraints: target,
+            onPressed: onCapture,
+            icon: captureIcon,
+          ),
+        ],
+        IconButton(
+          key: ValueKey(switch (index) {
+            0 => 'looperRandomizeAButton',
+            1 => 'looperRandomizeBButton',
+            _ => 'looperRandomizePoint$index',
+          }),
+          tooltip: l10n.looperRandomizePoint(label),
+          constraints: target,
+          onPressed: onRandomize,
+          icon: const Icon(Icons.casino_outlined),
+        ),
+        if (pose != null)
+          IconButton(
+            tooltip: l10n.looperRemovePoint(label),
+            constraints: target,
+            onPressed: onRemove,
+            icon: const Icon(Icons.close_rounded),
+          ),
+      ],
+    );
+  }
+
+  /// Symbols and numbers only, so it needs no translation. Non-breaking
+  /// spaces keep each label with its value when the text wraps.
+  static String _summary(LooperPose pose) =>
+      'x\u00a0${_coordinate(pose.x, pose.z)} · '
+      'y\u00a0${_coordinate(pose.y, pose.z)} · '
+      '${pose.z.toStringAsPrecision(3)}×';
+
+  /// Enough decimals to tell deep-zoom keyframes apart, even at 1e12×.
+  static String _coordinate(double value, double zoom) {
+    final decimals =
+        zoom > 1 ? ((math.log(zoom) / math.ln10).ceil() + 3).clamp(3, 15) : 3;
+    return value.toStringAsFixed(decimals);
+  }
+}
+
+/// The keyframe letter. An empty slot's letter is decorative: its Set button
+/// already names it.
+class _KeyframeBadge extends StatelessWidget {
+  final String label;
+  final bool filled;
+
+  const _KeyframeBadge({required this.label, required this.filled});
+
+  @override
+  Widget build(BuildContext context) => ExcludeSemantics(
+        excluding: !filled,
+        child: Container(
+          constraints: const BoxConstraints(minWidth: 28, minHeight: 28),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.xs),
+          alignment: Alignment.center,
+          decoration: BoxDecoration(
+            color: filled ? AppColors.primary : Colors.transparent,
+            borderRadius: const BorderRadius.all(Radius.circular(8)),
+            border: Border.all(
+              color: filled ? AppColors.primary : AppColors.border,
+            ),
+          ),
+          child: Text(
+            label,
+            style: AppTypography.labelLarge.copyWith(
+              color: filled ? Colors.white : AppColors.textSecondary,
+              fontWeight: FontWeight.w700,
+            ),
+          ),
+        ),
+      );
 }
 
 class _SimilarityHint extends StatefulWidget {
