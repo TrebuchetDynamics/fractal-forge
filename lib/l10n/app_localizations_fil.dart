@@ -7310,7 +7310,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get settingsSourceCodeSubtitle =>
-      'Tingnan ang Fractal Forge sa GitHub ↗';
+      'Tingnan ang Fractal Forge sa GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed =>

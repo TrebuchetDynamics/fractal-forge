@@ -3321,7 +3321,7 @@
   "settingsColorThemeSubtitle": "Kontrast und Oberflächenstil wählen.",
   "settingsAboutBlurb": "1113 Fraktale mit GPU-Beschleunigung, tiefem Zoom und Echtzeitdarstellung erkunden.",
   "settingsSourceCode": "Quellcode",
-  "settingsSourceCodeSubtitle": "Fractal Forge auf GitHub ansehen ↗",
+  "settingsSourceCodeSubtitle": "Fractal Forge auf GitHub ansehen",
   "settingsSourceCodeOpenFailed": "Quellcode konnte nicht geöffnet werden.",
   "settingsLicencesAndCredits": "Lizenzen und Mitwirkende",
   "settingsLicencesLoadFailed": "Lizenzen und Mitwirkende konnten nicht geladen werden. Versuche es erneut.",

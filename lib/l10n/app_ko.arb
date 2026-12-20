@@ -3242,7 +3242,7 @@
   "settingsColorThemeSubtitle": "대비와 배경 스타일을 선택하세요.",
   "settingsAboutBlurb": "GPU 가속으로 앱에 탑재된 프랙탈 1,113개를 실시간으로 렌더링하고 깊이 확대하며 탐색하세요.",
   "settingsSourceCode": "소스 코드",
-  "settingsSourceCodeSubtitle": "GitHub에서 Fractal Forge 보기 ↗",
+  "settingsSourceCodeSubtitle": "GitHub에서 Fractal Forge 보기",
   "settingsSourceCodeOpenFailed": "소스 코드를 열 수 없습니다.",
   "settingsLicencesAndCredits": "라이선스 및 제작 참여자",
   "settingsLicencesLoadFailed": "라이선스 및 제작 참여자 정보를 불러올 수 없습니다. 다시 시도하세요.",

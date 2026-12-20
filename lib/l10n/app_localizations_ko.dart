@@ -6972,7 +6972,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsSourceCode => '소스 코드';
 
   @override
-  String get settingsSourceCodeSubtitle => 'GitHub에서 Fractal Forge 보기 ↗';
+  String get settingsSourceCodeSubtitle => 'GitHub에서 Fractal Forge 보기';
 
   @override
   String get settingsSourceCodeOpenFailed => '소스 코드를 열 수 없습니다.';

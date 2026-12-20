@@ -2481,7 +2481,7 @@
   "settingsColorThemeSubtitle": "Elige un estilo de contraste y superficie.",
   "settingsAboutBlurb": "Exploración acelerada por GPU de 1113 fractales de producción, con zoom profundo y renderizado en tiempo real.",
   "settingsSourceCode": "Código fuente",
-  "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub ↗",
+  "settingsSourceCodeSubtitle": "Ver Fractal Forge en GitHub",
   "settingsSourceCodeOpenFailed": "No se pudo abrir el código fuente.",
   "settingsLicencesAndCredits": "Licencias y créditos",
   "settingsLicencesLoadFailed": "No se pudieron cargar las licencias y los créditos. Inténtalo de nuevo.",

@@ -2840,7 +2840,7 @@
   "settingsColorThemeSubtitle": "تضاد رنگی و سبک سطوح را انتخاب کنید.",
   "settingsAboutBlurb": "کاوش در ۱۱۱۳ فراکتال آماده با شتاب‌دهی گرافیکی، بزرگ‌نمایی عمیق و پردازش آنی تصویر.",
   "settingsSourceCode": "کد منبع",
-  "settingsSourceCodeSubtitle": "مشاهدهٔ Fractal Forge در GitHub ↗",
+  "settingsSourceCodeSubtitle": "مشاهدهٔ Fractal Forge در GitHub",
   "settingsSourceCodeOpenFailed": "کد منبع باز نشد.",
   "settingsLicencesAndCredits": "مجوزها و قدردانی‌ها",
   "settingsLicencesLoadFailed": "مجوزها و قدردانی‌ها بارگیری نشدند. دوباره تلاش کنید.",

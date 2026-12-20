@@ -7133,7 +7133,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsSourceCode => 'ซอร์สโค้ด';
 
   @override
-  String get settingsSourceCodeSubtitle => 'ดู Fractal Forge บน GitHub ↗';
+  String get settingsSourceCodeSubtitle => 'ดู Fractal Forge บน GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed => 'เปิดซอร์สโค้ดไม่ได้';

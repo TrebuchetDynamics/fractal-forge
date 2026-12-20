@@ -7187,7 +7187,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get settingsSourceCode => 'সোর্স কোড';
 
   @override
-  String get settingsSourceCodeSubtitle => 'GitHub-এ Fractal Forge দেখুন ↗';
+  String get settingsSourceCodeSubtitle => 'GitHub-এ Fractal Forge দেখুন';
 
   @override
   String get settingsSourceCodeOpenFailed => 'সোর্স কোড খোলা যাচ্ছে না।';

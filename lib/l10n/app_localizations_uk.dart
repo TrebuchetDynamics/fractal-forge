@@ -7286,7 +7286,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get settingsSourceCodeSubtitle =>
-      'Переглянути Fractal Forge на GitHub ↗';
+      'Переглянути Fractal Forge на GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed =>

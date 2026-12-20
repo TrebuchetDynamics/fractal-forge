@@ -786,6 +786,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...editTooltip.keys,
   ]));
   applyTransition(looper);
+  final aboutSourceCode = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-934.json')
+      .readAsStringSync()) as Map;
+  expect(aboutSourceCode.keys, unorderedEquals(languages.keys));
+  applyTransition(aboutSourceCode);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

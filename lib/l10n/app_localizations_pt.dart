@@ -7278,7 +7278,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get settingsSourceCode => 'Código-fonte';
 
   @override
-  String get settingsSourceCodeSubtitle => 'Ver o Fractal Forge no GitHub ↗';
+  String get settingsSourceCodeSubtitle => 'Ver o Fractal Forge no GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed =>

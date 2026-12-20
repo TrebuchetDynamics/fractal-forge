@@ -1003,7 +1003,11 @@ void main() {
       expect(find.textContaining('$production production fractals'),
           findsOneWidget);
       expect(find.text('Source code'), findsOneWidget);
-      expect(find.text('View Fractal Forge on GitHub ↗'), findsOneWidget);
+      expect(find.text('View Fractal Forge on GitHub'), findsOneWidget);
+      final sourceCode = tester.widget<ListTile>(
+        find.widgetWithText(ListTile, 'Source code'),
+      );
+      expect((sourceCode.trailing as Icon).icon, Icons.open_in_new_rounded);
     });
 
     testWidgets('language selector names the active choice and each option',
@@ -1127,7 +1131,7 @@ void main() {
       await tester.tap(find.text('Acerca de').hitTestable().first);
       await tester.pumpAndSettle();
       expect(find.text('Código fuente'), findsOneWidget);
-      expect(find.text('Ver Fractal Forge en GitHub ↗'), findsOneWidget);
+      expect(find.text('Ver Fractal Forge en GitHub'), findsOneWidget);
       expect(find.text('Source code'), findsNothing);
     });
   });

@@ -3149,7 +3149,7 @@
   "settingsColorThemeSubtitle": "Wybierz kontrast i styl powierzchni.",
   "settingsAboutBlurb": "Odkrywaj 1113 gotowych fraktali z akceleracją GPU, dużym powiększeniem i renderowaniem w czasie rzeczywistym.",
   "settingsSourceCode": "Kod źródłowy",
-  "settingsSourceCodeSubtitle": "Zobacz Fractal Forge w serwisie GitHub ↗",
+  "settingsSourceCodeSubtitle": "Zobacz Fractal Forge w serwisie GitHub",
   "settingsSourceCodeOpenFailed": "Nie udało się otworzyć kodu źródłowego.",
   "settingsLicencesAndCredits": "Licencje i twórcy",
   "settingsLicencesLoadFailed": "Nie udało się wczytać licencji i listy twórców. Spróbuj ponownie.",

@@ -7215,7 +7215,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsSourceCode => 'الشيفرة المصدرية';
 
   @override
-  String get settingsSourceCodeSubtitle => 'عرض Fractal Forge على GitHub ↗';
+  String get settingsSourceCodeSubtitle => 'عرض Fractal Forge على GitHub';
 
   @override
   String get settingsSourceCodeOpenFailed => 'تعذّر فتح الشيفرة المصدرية.';

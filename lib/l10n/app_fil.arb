@@ -2405,7 +2405,7 @@
   "settingsColorThemeSubtitle": "Pumili ng contrast at estilo ng ibabaw.",
   "settingsAboutBlurb": "Tuklasin ang 1113 na fractal na handa nang gamitin. Pinapabilis ng GPU ang paggalugad, na may malalim na zoom at agarang pagbuo ng larawan.",
   "settingsSourceCode": "Pinagmulang code",
-  "settingsSourceCodeSubtitle": "Tingnan ang Fractal Forge sa GitHub ↗",
+  "settingsSourceCodeSubtitle": "Tingnan ang Fractal Forge sa GitHub",
   "settingsSourceCodeOpenFailed": "Hindi mabuksan ang pinagmulang code.",
   "settingsLicencesAndCredits": "Mga lisensiya at pagkilala",
   "settingsLicencesLoadFailed": "Hindi ma-load ang mga lisensiya at pagkilala. Subukan ulit.",

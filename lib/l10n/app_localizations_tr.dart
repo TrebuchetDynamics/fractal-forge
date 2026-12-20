@@ -7199,7 +7199,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsSourceCodeSubtitle =>
-      'Fractal Forge projesini GitHub’da görüntüle ↗';
+      'Fractal Forge projesini GitHub’da görüntüle';
 
   @override
   String get settingsSourceCodeOpenFailed => 'Kaynak kodu açılamadı.';

@@ -3134,7 +3134,7 @@
   "settingsColorThemeSubtitle": "เลือกระดับการตัดกันของสีและรูปแบบพื้นผิว",
   "settingsAboutBlurb": "สำรวจแฟร็กทัลพร้อมใช้ 1113 แบบด้วยการเร่งความเร็วด้วย GPU ซูมลึกและแสดงผลได้ทันที",
   "settingsSourceCode": "ซอร์สโค้ด",
-  "settingsSourceCodeSubtitle": "ดู Fractal Forge บน GitHub ↗",
+  "settingsSourceCodeSubtitle": "ดู Fractal Forge บน GitHub",
   "settingsSourceCodeOpenFailed": "เปิดซอร์สโค้ดไม่ได้",
   "settingsLicencesAndCredits": "สัญญาอนุญาตและเครดิต",
   "settingsLicencesLoadFailed": "โหลดสัญญาอนุญาตและเครดิตไม่ได้ โปรดลองอีกครั้ง",

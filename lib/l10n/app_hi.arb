@@ -3275,7 +3275,7 @@
   "settingsColorThemeSubtitle": "कंट्रास्ट और सतह की शैली चुनें।",
   "settingsAboutBlurb": "GPU की मदद से ऐप में उपलब्ध 1113 फ्रैक्टल तेज़ी से खोजें। गहराई तक ज़ूम करें और चित्र बनते ही देखें।",
   "settingsSourceCode": "स्रोत कोड",
-  "settingsSourceCodeSubtitle": "GitHub पर Fractal Forge देखें ↗",
+  "settingsSourceCodeSubtitle": "GitHub पर Fractal Forge देखें",
   "settingsSourceCodeOpenFailed": "स्रोत कोड नहीं खुल सका।",
   "settingsLicencesAndCredits": "लाइसेंस और श्रेय",
   "settingsLicencesLoadFailed": "लाइसेंस और श्रेय लोड नहीं हो सके। कृपया फिर कोशिश करें।",

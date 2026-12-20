@@ -3158,7 +3158,7 @@
   "settingsColorThemeSubtitle": "Chọn độ tương phản và kiểu bề mặt.",
   "settingsAboutBlurb": "Khám phá 1113 fractal trong ứng dụng với khả năng tăng tốc bằng GPU, phóng sâu và kết xuất theo thời gian thực.",
   "settingsSourceCode": "Mã nguồn",
-  "settingsSourceCodeSubtitle": "Xem Fractal Forge trên GitHub ↗",
+  "settingsSourceCodeSubtitle": "Xem Fractal Forge trên GitHub",
   "settingsSourceCodeOpenFailed": "Không mở được mã nguồn.",
   "settingsLicencesAndCredits": "Giấy phép và ghi công",
   "settingsLicencesLoadFailed": "Không tải được giấy phép và thông tin ghi công. Hãy thử lại.",

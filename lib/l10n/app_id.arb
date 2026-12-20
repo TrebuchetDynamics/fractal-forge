@@ -2445,7 +2445,7 @@
   "settingsColorThemeSubtitle": "Pilih kontras dan gaya permukaan.",
   "settingsAboutBlurb": "Jelajahi 1113 fraktal siap pakai dengan akselerasi GPU, zoom mendalam, dan perenderan waktu nyata.",
   "settingsSourceCode": "Kode sumber",
-  "settingsSourceCodeSubtitle": "Lihat Fractal Forge di GitHub ↗",
+  "settingsSourceCodeSubtitle": "Lihat Fractal Forge di GitHub",
   "settingsSourceCodeOpenFailed": "Kode sumber tidak dapat dibuka.",
   "settingsLicencesAndCredits": "Lisensi dan kredit",
   "settingsLicencesLoadFailed": "Lisensi dan kredit tidak dapat dimuat. Coba lagi.",
