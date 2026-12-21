@@ -158,7 +158,8 @@ render_build_block() {
     versionCode: $version_code
     commit: $COMMIT
     sudo:
-      - timeout 600 apt-get install -y rustup
+      - timeout 600 apt-get update
+      - timeout 600 apt-get install -y rustup gcc libc6-dev
     output: build/app/outputs/flutter-apk/app-$abi-release.apk
     binary: 
       https://github.com/TrebuchetDynamics/fractal-forge/releases/download/v%v/fractal-forge-android-$abi-v%v.apk

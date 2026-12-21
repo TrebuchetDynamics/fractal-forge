@@ -77,8 +77,12 @@ from ruamel.yaml import YAML
 
 recipe = YAML(typ='safe').load(Path(sys.argv[1]).read_text())
 version = tomllib.loads(Path(sys.argv[2]).read_text())["toolchain"]["channel"]
+assert len(recipe['Builds']) == 3
 for build in recipe['Builds']:
-    assert 'timeout 600 apt-get install -y rustup' in build['sudo']
+    assert build['sudo'] == [
+        'timeout 600 apt-get update',
+        'timeout 600 apt-get install -y rustup gcc libc6-dev',
+    ]
     install = next(line for line in build['prebuild'] if 'rustup toolchain install ' in line)
     assert f'install {version} ' in install
     assert all(target in install for target in (
