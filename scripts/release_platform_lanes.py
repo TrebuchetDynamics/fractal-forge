@@ -1165,6 +1165,14 @@ def publisher_adapters() -> dict[str, tuple[Callable[..., Any], Callable[..., An
             "linux": github, "windows": github, "macos": github}
 
 
+def _command_details(error: Exception | None) -> str:
+    if not isinstance(error, subprocess.CalledProcessError):
+        return ""
+    output = (error.stderr or "").rstrip() or (error.stdout or "").rstrip()
+    tail = "\n".join(output.splitlines()[-20:])[-2000:]
+    return f"\n{tail}" if tail else ""
+
+
 def publish_once(record: dict[str, Any], publisher: Callable[..., Any], readback: Callable[..., Any]) -> dict[str, Any]:
     if record.get("status") != "verified" or not record.get("artifacts"):
         raise ValueError("publisher requires a verified nonempty lane")
@@ -1192,8 +1200,9 @@ def publish_once(record: dict[str, Any], publisher: Callable[..., Any], readback
     if isinstance(observed, dict) and observed.get("found") is True:
         return {"publication": "published", "publication_id": result, "readback": observed}
     reason = observed.get("publication_reason") if isinstance(observed, dict) else None
+    reason = reason or error or "remote readback did not confirm exact publication"
     return {"publication": "publication-unknown", "publication_id": result, "readback": observed,
-            "publication_reason": str(reason or error or "remote readback did not confirm exact publication")}
+            "publication_reason": f"{reason}{_command_details(error)}"}
 
 
 def run_campaign(identity: dict[str, str], builders: dict[str, Any], publishers: dict[str, tuple[Any, Any]],

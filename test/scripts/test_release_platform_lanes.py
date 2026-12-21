@@ -818,6 +818,39 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "missing or linked artifact"):
                 LANES.verify_lane_candidate("web", identity, base)
 
+    def test_unconfirmed_play_upload_keeps_consumed_version_error(self):
+        record = {"status": "verified", "artifacts": [{"path": "bundle.aab"}]}
+        publisher = mock.Mock(side_effect=subprocess.CalledProcessError(
+            1, ["bash", "scripts/build-upload-playstore.sh"], output="upload started",
+            stderr="[build-upload-playstore] ERROR: version code 140 is already consumed on Play\n"))
+        readback = mock.Mock(return_value={"found": False})
+
+        result = LANES.publish_once(record, publisher, readback)
+
+        self.assertEqual(result["publication"], "publication-unknown")
+        self.assertIn("version code 140 is already consumed on Play", result["publication_reason"])
+        self.assertNotIn("upload started", result["publication_reason"])
+        publisher.assert_called_once_with(record)
+        self.assertEqual(readback.call_count, 2)
+
+    def test_failed_upload_keeps_only_the_last_20_stderr_lines(self):
+        lines = [f"diagnostic {i}" for i in range(5000)]
+        publisher = mock.Mock(side_effect=subprocess.CalledProcessError(
+            1, ["upload"], stderr="\n".join(lines) + "\n"))
+        result = LANES.publish_once({"status": "verified", "artifacts": [{}]}, publisher,
+                                    lambda *_: {"found": False})
+        reason = result["publication_reason"]
+        self.assertEqual(reason.count("diagnostic "), 20)
+        self.assertTrue(reason.endswith("\n".join(lines[-20:])))
+
+    def test_failed_upload_without_stderr_keeps_last_2000_stdout_characters(self):
+        publisher = mock.Mock(side_effect=subprocess.CalledProcessError(
+            1, ["upload"], stderr="", output="discard" + "x" * 1997 + "end\n"))
+        result = LANES.publish_once({"status": "verified", "artifacts": [{}]}, publisher,
+                                    lambda *_: {"found": False})
+        self.assertTrue(result["publication_reason"].endswith("x" * 1997 + "end"))
+        self.assertNotIn("discard", result["publication_reason"])
+
     def test_ambiguous_write_is_read_back_once_and_never_retried(self):
         record = {"status": "verified", "artifacts": [{"path": "bundle.zip", "sha256": "x"}]}
         writes, reads = [], []

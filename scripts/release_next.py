@@ -276,10 +276,13 @@ class Release:
             # Offline tests supply their own flutter/adb doubles through PATH.
             for key in ("ANDROID_DEVICE", "ANDROID_DISPOSABLE_DEVICE", "FLUTTER_BIN"):
                 environment.pop(key, None)
-            with (artifact_dir / "offline-gate.json").open("w") as summary:
-                subprocess.run(["scripts/ci/offline-gate.sh", "--python-bin", "/usr/bin/python3",
-                                "--skip-analyze", "--skip-tests", "--json"], cwd=ROOT, check=True,
-                               env=environment, stdout=summary)
+            # Six one-hour stages plus ten minutes for setup outside the stage timeouts.
+            gate = subprocess.run(["timeout", "--verbose", "--kill-after=10s", "22200s",
+                                   "scripts/ci/offline-gate.sh", "--python-bin", "/usr/bin/python3",
+                                   "--skip-analyze", "--skip-tests", "--json"], cwd=ROOT,
+                                  env=environment, text=True, errors="replace", capture_output=True)
+            (artifact_dir / "offline-gate.json").write_text(gate.stdout or "")
+            gate.check_returncode()
         print(f"Release {mode} · {plan.version} · {campaign}", flush=True)
         result = self.run([sys.executable, "scripts/release_platform_lanes.py", "--best-effort",
                            f"--{mode}={plan.version}", f"--build-number={plan.build}",
@@ -727,9 +730,21 @@ def report_steps(steps: dict[str, dict]) -> str:
                                               for name, row in steps.items())])
 
 
-if __name__ == "__main__":
+def _command_details(error: Exception) -> str:
+    if not isinstance(error, subprocess.CalledProcessError):
+        return ""
+    output = (error.stderr or "").rstrip() or (error.stdout or "").rstrip()
+    tail = "\n".join(output.splitlines()[-20:])[-2000:]
+    return f"\n{tail}" if tail else ""
+
+
+def run(argv: list[str] | None = None) -> int:
     try:
-        raise SystemExit(main())
+        return main(argv)
     except (OSError, RuntimeError, ValueError, subprocess.CalledProcessError) as error:
-        print(f"release: {error}", file=sys.stderr)
-        raise SystemExit(1)
+        print(f"release: {error}{_command_details(error)}", file=sys.stderr)
+        return 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(run())
