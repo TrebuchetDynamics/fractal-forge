@@ -8,6 +8,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -610,16 +611,24 @@ class FdroidDistributionTest(unittest.TestCase):
             refs = root / 'fdroid-references'
             recipe = root / f'fdroid-metadata/fdroiddata/metadata/{APP}.yml'
 
+            self.image_started = False
+
             def run(args, **kwargs):
                 if args[1] == 'scripts/build-fdroid-references.sh':
                     refs.mkdir()
                     for abi, code in zip(('armeabi-v7a', 'arm64-v8a', 'x86_64'), CODES):
-                        (refs / f'fractal-forge-android-{abi}-v{plan.version}.apk').write_text(code)
+                        apk = refs / f'fractal-forge-android-{abi}-v{plan.version}.apk'
+                        if fault == 'host-path' and abi == 'x86_64':
+                            with zipfile.ZipFile(apk, 'w', zipfile.ZIP_DEFLATED) as archive:
+                                archive.writestr('lib/x86_64/libapp.so', b'/fixture/home/someone/x.rs')
+                        else:
+                            apk.write_text(code)
                     return subprocess.CompletedProcess(args, 0, '', '')
                 self.assertIn(args[1], ('scripts/build-fdroid.sh', 'scripts/ci/fdroid-build-check.sh'))
                 if args[1] == 'scripts/build-fdroid.sh':
                     self.assertIn('--metadata-only', args)
                 else:
+                    self.image_started = True
                     self.assertIn(f'--commit={HEAD}', args)
                     self.assertIn(f'--recipe={recipe}', args)
                     self.assertIn(f'--references={refs}', args)
@@ -630,7 +639,8 @@ class FdroidDistributionTest(unittest.TestCase):
                                                         stderr=b'last diagnostic')
                 return subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True, timeout=10)
 
-            with (patch('release_platform_lanes.publish_once', return_value={'publication': 'published'}) as publish,
+            with (patch('release_platform_lanes.host_paths', return_value=['/fixture/home/someone']),
+                  patch('release_platform_lanes.publish_once', return_value={'publication': 'published'}) as publish,
                   patch('release_distribute.set_github_notes'), patch('release_fdroid_mr.FdroidMr') as mr):
                 mr.return_value.update.return_value = {}
                 steps = release_next.distribute(plan, HEAD, campaign, root, run=run)
@@ -647,7 +657,20 @@ class FdroidDistributionTest(unittest.TestCase):
                 self.assertEqual(mr.return_value.update.call_args.args[3], recipe.read_text())
                 self.assertEqual(recipe.read_text().count('    binary:'), 3)
             if not log_error:
-                self.log = json.loads((root / 'logs/fdroid-image-build.json').read_text())
+                stage = 'fdroid-references-host-path-scan' if fault == 'host-path' else 'fdroid-image-build'
+                self.log = json.loads((root / f'logs/{stage}.json').read_text())
+
+    def test_reference_apk_with_host_path_is_not_published(self):
+        self.distribute('host-path')
+        self.assertEqual(self.refs['status'], 'failed')
+        self.assertFalse(self.image_started)
+        self.assertIn('lib/x86_64/libapp.so', self.refs['reason'])
+        self.assertIn(self.refs['reason'], self.output)
+        self.assertNotIn('/fixture/home/someone', self.refs['reason'])
+        self.assertEqual(self.log['status'], 'failed')
+        self.assertNotIn('/fixture/home/someone', json.dumps(self.log))
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.mr['status'], 'skipped')
 
     def test_log_write_error_does_not_abort_distribution_or_hide_timeout(self):
         with patch('sys.stderr', new_callable=StringIO) as messages:

@@ -15,6 +15,7 @@ import sys
 import tarfile
 import tempfile
 import time
+import zipfile
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import quote, urlsplit
@@ -351,6 +352,79 @@ def verify_artifact_receipts(lane: str, identity: dict[str, str], artifact_dir: 
     return receipts
 
 
+def host_paths() -> list[str]:
+    # The launcher changes to the checkout; PWD can retain a symlink lost in ROOT.
+    checkout = Path(os.environ.get("PWD") or ROOT)
+    if checkout.resolve() != ROOT:
+        checkout = ROOT
+    folders = (Path.home(), checkout)
+    return sorted({str(path) for folder in folders if folder.is_absolute()
+                   for path in (folder, folder.resolve()) if path != Path("/")})
+
+
+def scan_host_paths(artifact: Path, paths: list[str]) -> list[str]:
+    """Return matching member names, or the artifact name for a non-archive."""
+    prefixes = [os.fsencode(path + "/") for path in paths]
+
+    def matches(data: bytes) -> bool:
+        return any(prefix in data for prefix in prefixes)
+
+    if artifact.suffix in (".aab", ".apk"):
+        try:
+            archive = zipfile.ZipFile(artifact)
+        except zipfile.BadZipFile:
+            pass
+        else:
+            with archive:
+                return [member.filename for member in archive.infolist()
+                        if not member.is_dir() and matches(archive.read(member))]
+    elif artifact.name.endswith(".tar.gz"):
+        try:
+            bundle = tarfile.open(artifact, "r:gz")
+        except (tarfile.ReadError, EOFError):
+            pass
+        else:
+            with bundle:
+                return [member.name for member in bundle
+                        if member.isfile() and matches(bundle.extractfile(member).read())]
+    return [artifact.name] if matches(artifact.read_bytes()) else []
+
+
+class HostPathScanError(RuntimeError):
+    pass
+
+
+def check_host_paths(lane: str, artifacts: list[Path], log_dir: Path) -> Path | None:
+    started = time.monotonic()
+    paths = sorted(host_paths(), key=len, reverse=True)
+    hits = []
+    reason = None
+    for artifact in artifacts:
+        try:
+            members = scan_host_paths(artifact, paths)
+        except (OSError, EOFError, tarfile.TarError, zipfile.BadZipFile, RuntimeError) as error:
+            reason = f"host-path-scan: cannot read {artifact.name} ({type(error).__name__})"
+            break
+        for name in members:
+            # An archive member name can itself include a private directory.
+            for path in paths:
+                name = name.replace(path, "<host>")
+            hits.append(f"{artifact.name}:{name}" if name != artifact.name else name)
+    if hits and not reason:
+        unit = "member" if len(hits) == 1 else "members"
+        reason = f"host path found in {len(hits)} {unit}: {', '.join(hits[:5])}"
+    try:
+        log = _write_stage_log(log_dir, f"{lane}-host-path-scan", "scan for release host paths",
+                               status="failed" if reason else "passed", returncode=1 if reason else 0,
+                               stdout="\n".join(hits), reason=reason, elapsed_seconds=time.monotonic() - started)
+    except OSError:
+        print(f"[release] cannot write {lane}-host-path-scan log", file=sys.stderr)
+        log = None
+    if reason:
+        raise HostPathScanError(reason)
+    return log
+
+
 _DEVICE_GATE_RUNS: dict[tuple, subprocess.CompletedProcess] = {}
 
 
@@ -398,6 +472,10 @@ def _produce_lane(lane: str, identity: dict[str, str], artifact_dir: Path,
                                    returncode=0 if artifacts else 1, stdout=artifact_output)
     if artifact_log:
         logs.append(str(artifact_log))
+    if artifacts and lane in ("android_play", "linux", "web"):
+        scan_log = check_host_paths(lane, [Path(item["path"]) for item in artifacts], log_dir)
+        if scan_log:
+            logs.append(str(scan_log))
     checks = {name: {"check": name, "verdict": "unknown", **identity} for name in REQUIRED_CHECKS[lane]}
     if lane == "android_play":
         try:
@@ -1371,7 +1449,8 @@ def prepare(version: str, build_number: str, artifact_dir: Path, campaign_path: 
             row.update(status="skipped-unavailable", stage="builder", reason=str(error) or error.__class__.__name__)
             row["stage_logs"] = [str(path) for path in sorted(stage_log_dir.glob(f"{lane}-*.json"))]
         except Exception as error:
-            row.update(status="skipped-failed", stage="builder", reason=str(error) or error.__class__.__name__)
+            stage = "host-path-scan" if isinstance(error, HostPathScanError) else "builder"
+            row.update(status="skipped-failed", stage=stage, reason=str(error) or error.__class__.__name__)
             row["stage_logs"] = [str(path) for path in sorted(stage_log_dir.glob(f"{lane}-*.json"))]
     qualified = [row for row in lanes.values() if row.get("status") == "verified"]
     campaign = {"schemaVersion": 1, "mode": "best-effort-prepare", "identity": identity,

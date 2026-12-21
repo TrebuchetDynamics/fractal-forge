@@ -227,6 +227,7 @@ authorized `android/key.properties` is available to the Android builder.
 | `Flutter X does not match pinned Y` | Wrong SDK on `PATH` | Select the SDK named by `fdroid/flutter.version` |
 | `pubspec.lock or rust/Cargo.lock changed during …` | Dependency metadata drift | Stop and investigate; preserve the committed locks, do not publish |
 | `Terminal soak evidence collection failed` | The Android device gate failed | Inspect `android_play-device-gate.json` and `final-device-gate/`, fix the collector and repeat qualification |
+| `host-path-scan` failed | A Play, Linux, web or signed F-Droid reference file contains the release host's home or checkout path | Inspect `<lane>-host-path-scan.json` for affected files. Remove the embedded paths from the build, rebuild and repeat qualification. |
 | `prepared campaign has no verified artifact subset` | No lane qualified for publication | Inspect `campaign.json` and the failed stage logs; fix and prepare again |
 | `publication-unknown` | Exact publication could not be confirmed | Reconcile the remote release against the verified AAB before retrying |
 | `did not complete` in the combined device suite | the runner lost a test, no crash/ANR in logcat | rerun the same invocation once; keep both results and record the flake |

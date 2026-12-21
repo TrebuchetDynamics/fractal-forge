@@ -852,7 +852,12 @@ def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
     elif meta.returncode or not bundle.is_file() or not recipe_path.is_file():
         steps["fdroid-references"] = {"status": "failed", "reason": "recipe rendering failed: " + meta.stderr[-300:]}
     else:
-        steps["fdroid-references"] = _check_fdroid_image(sh, campaign, plan.build, commit, recipe_path, refs_dir)
+        try:
+            lanes.check_host_paths("fdroid-references", refs, Path(campaign["stage_log_directory"]))
+        except lanes.HostPathScanError as error:
+            steps["fdroid-references"] = {"status": "failed", "reason": str(error)}
+        else:
+            steps["fdroid-references"] = _check_fdroid_image(sh, campaign, plan.build, commit, recipe_path, refs_dir)
 
     files = [*_verified_paths(campaign, "linux"), *_verified_paths(campaign, "web")]
     if steps["fdroid-references"]["status"] == "published":

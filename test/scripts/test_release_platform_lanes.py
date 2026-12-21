@@ -12,6 +12,7 @@ import sys
 import tarfile
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
@@ -255,7 +256,9 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             self.assertNotIn(str(stale_gate_log), campaign["shared_stage_logs"])
             self.assertNotEqual(campaign["stage_log_directory"], str(stale_gate_log.parent))
             lane_logs = campaign["lanes"]["web"]["stage_logs"]
-            self.assertTrue(lane_logs)
+            scan = Path(campaign["stage_log_directory"]) / "web-host-path-scan.json"
+            self.assertIn(str(scan), lane_logs)
+            self.assertEqual(json.loads(scan.read_text())["status"], "passed")
             self.assertTrue(all(Path(path).parent == Path(campaign["stage_log_directory"])
                                 for path in lane_logs))
 
@@ -592,6 +595,79 @@ class ReleasePlatformLanesTest(unittest.TestCase):
                     else:
                         self.assertEqual(run.call_count, 1)
 
+    def test_artifact_with_host_path_fails_the_lane(self):
+        identity = {"version": "1.1.108", "build_number": "108", "commit": "a" * 40}
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        artifact = root / "fractal-forge-linux-x64-v1.1.108.tar.gz"
+        content = b"\x00/fixture/home/someone/x.rs\xff"
+        with tarfile.open(artifact, "w:gz") as archive:
+            for index in range(6):
+                member = tarfile.TarInfo(f"bundle/lib/lib{index}.so")
+                member.size = len(content)
+                archive.addfile(member, io.BytesIO(content))
+        Path(f"{artifact}.provenance").write_text(
+            "".join(f"{key}={value}\n" for key, value in identity.items()) + f"sha256={LANES.sha256_file(artifact)}\n")
+        with (
+            mock.patch.object(LANES, "frozen_identity", return_value=identity),
+            mock.patch.object(LANES, "common_gate"),
+            mock.patch.object(LANES, "_host_unavailable", side_effect=lambda lane: None if lane == "linux" else "fixture"),
+            mock.patch.object(LANES, "host_paths", return_value=["/fixture/home/someone"]),
+            mock.patch.object(LANES, "_native_protocol_receipt", return_value={}),
+            mock.patch.object(LANES, "_generate_subset_evidence", return_value=None),
+            mock.patch.object(LANES.subprocess, "run", return_value=subprocess.CompletedProcess([], 0, "", "")) as run,
+        ):
+            campaign = LANES.prepare("1.1.108", "108", root, root / "campaign.json")
+        lane = campaign["lanes"]["linux"]
+        self.assertEqual(lane["status"], "skipped-failed")
+        self.assertEqual(lane["stage"], "host-path-scan")
+        self.assertIn("6 member", lane["reason"])
+        self.assertIn("bundle/lib/lib0.so", lane["reason"])
+        self.assertNotIn("lib5.so", lane["reason"])
+        self.assertNotIn("/fixture/home/someone", lane["reason"])
+        self.assertEqual(campaign["verified_artifacts"], [])
+        run.assert_called_once()  # builder only, no native journey
+        log = Path(campaign["stage_log_directory"]) / "linux-host-path-scan.json"
+        self.assertIn(str(log), lane["stage_logs"])
+        self.assertEqual(json.loads(log.read_text())["reason"], lane["reason"])
+        self.assertNotIn("/fixture/home/someone", log.read_text())
+
+    def test_host_paths_include_logical_and_resolved_folders_but_not_root(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        home, checkout = root / "home", root / "checkout"
+        home.symlink_to(root / "user")
+        checkout.symlink_to(root / "repo")
+        with (mock.patch.object(LANES, "ROOT", checkout.resolve()),
+              mock.patch.dict(os.environ, HOME=str(home), PWD=str(checkout))):
+            self.assertCountEqual(LANES.host_paths(), [str(home), str(home.resolve()),
+                                                       str(checkout), str(checkout.resolve())])
+            for value in ("/", ""):
+                with mock.patch.dict(os.environ, HOME=value):
+                    self.assertCountEqual(LANES.host_paths(), [str(checkout), str(checkout.resolve())])
+
+    def test_host_path_scan_matches_only_directory_prefixes_in_file_bytes(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        paths = ["/home/someone"]
+        artifact = root / "app.aab"
+        with zipfile.ZipFile(artifact, "w", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("canvaskit.js", b"/home/web_user")
+            archive.writestr("libapp.so", b"package:flutter_fractals/features/home/home_screen.dart")
+            archive.writestr("other", b"/home/someone-else/x")
+        self.assertEqual(LANES.scan_host_paths(artifact, paths), [])
+        with zipfile.ZipFile(artifact, "a", zipfile.ZIP_DEFLATED) as archive:
+            archive.writestr("/home/someone/libapp.so.sym", b"\x00/home/someone/x\xff/home/someone/y")
+        self.assertEqual(LANES.scan_host_paths(artifact, paths), ["/home/someone/libapp.so.sym"])
+        with mock.patch.object(LANES, "host_paths", return_value=paths), self.assertRaises(LANES.HostPathScanError) as error:
+            LANES.check_host_paths("android_play", [artifact], root)
+        self.assertIn("libapp.so.sym", str(error.exception))
+        self.assertNotIn(paths[0], str(error.exception))
+        self.assertNotIn(paths[0], (root / "android_play-host-path-scan.json").read_text())
+        for name in ("raw.apk", "raw.tar.gz"):
+            raw = root / name
+            raw.write_bytes(b"\xff/home/someone/x\x00")
+            self.assertEqual(LANES.scan_host_paths(raw, paths), [name])
+        with self.assertRaises(FileNotFoundError):
+            LANES.scan_host_paths(root / "missing.apk", paths)
+
     def test_linux_native_qualification_rejects_exit_zero_without_protocol_proof(self):
         identity = {"version": "1.1.108", "build_number": "108", "commit": "a" * 40}
         artifact = {"name": "linux.tar.gz", "path": "/sandbox/linux.tar.gz", "sha256": "f" * 64}
@@ -624,12 +700,14 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             mock.patch.dict(LANES._DEVICE_GATE_RUNS, clear=True),
             mock.patch.object(LANES, "_host_unavailable", return_value=None),
             mock.patch.object(LANES, "verify_artifact_receipts", return_value=[artifact]),
+            mock.patch.object(LANES, "scan_host_paths", return_value=[]) as scan,
             mock.patch.object(LANES, "_android_certificate_check", return_value={"verdict": "passed"}),
             mock.patch.object(LANES.subprocess, "run", side_effect=run),
         ):
             play = LANES._produce_lane("android_play", identity, Path(directory))
             fdroid = LANES._produce_lane("fdroid", identity, Path(directory))
             reused = json.loads((Path(directory) / "stage-logs/fdroid-device-gate.json").read_text())
+        scan.assert_called_once()  # Play only; unsigned F-Droid artifacts are not published.
         gates = [command for command in commands if "scripts/pre-release-gate.sh" in command]
         self.assertEqual(len(gates), 1)
         self.assertEqual(play["checks"]["android_device_journey"]["verdict"], "passed")
