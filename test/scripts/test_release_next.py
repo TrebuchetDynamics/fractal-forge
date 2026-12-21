@@ -452,6 +452,19 @@ class LocalDefaultsTest(unittest.TestCase):
         self.assertEqual(environ["PATH"], f"{root}/nvm/versions/node/v24.19.0/bin:/usr/bin")
         self.assertIn("PATH (Node 24)", filled)
 
+    def test_missing_fdroid_image_or_podman_blocks_references(self):
+        from test_fdroid_build_check import IMAGE
+
+        with (tempfile.TemporaryDirectory() as tmp,
+              patch("release_platform_lanes._host_unavailable", return_value=None)):
+            environ = {"TMPDIR": tmp, "PATH": tmp}
+            self.assertIn("fdroid references: podman is missing from PATH", release_next.lane_blockers(environ))
+            podman = Path(tmp) / "podman"
+            podman.write_text(f'#!/bin/sh\n[ "$*" = "--remote=false image exists {IMAGE}" ] || exit 125\nexit 1\n')
+            podman.chmod(0o755)
+            self.assertTrue(any(line.startswith("fdroid references:") and f"podman pull {IMAGE}" in line
+                                for line in release_next.lane_blockers(environ)))
+
     def test_web_lane_needs_rustup_and_wasm_bindgen_on_PATH(self):
         """web lane needs rustup and wasm-bindgen on PATH"""
         for missing in ("rustup", "wasm-bindgen", None):
@@ -461,6 +474,8 @@ class LocalDefaultsTest(unittest.TestCase):
                 tools.mkdir()
                 (tools / "node").write_text("#!/bin/sh\necho v24.19.0\n")
                 (tools / "node").chmod(0o755)
+                (tools / "podman").write_text("#!/bin/sh\nexit 0\n")
+                (tools / "podman").chmod(0o755)
                 for tool in ("flutter", "rustup", "wasm-bindgen"):
                     if tool != missing:
                         (tools / tool).touch(mode=0o755)
@@ -568,6 +583,89 @@ class ReleaseNextPrepTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             release.open_and_merge_prep(self.plan)
         self.assertFalse(any(c[:2] == ["git", "push"] for c in runner.calls))
+
+
+class FdroidDistributionTest(unittest.TestCase):
+    def distribute(self, fault=''):
+        from test_fdroid_build_check import APP, CODES, HEAD, MARKER, check_environment
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            env = check_environment(root, fault)
+            plan = release_next.Plan(MARKER['versionName'], int(MARKER['versionCode']), HEAD, False, 'Notes')
+            linux = root / 'linux.zip'
+            linux.write_text('verified')
+            campaign = {'stage_log_directory': str(root / 'logs'), 'lanes': {
+                'linux': {'status': 'verified', 'artifacts': [{'path': str(linux)}]},
+                'fdroid': {'status': 'verified'},
+            }}
+            refs = root / 'fdroid-references'
+            recipe = root / f'fdroid-metadata/fdroiddata/metadata/{APP}.yml'
+
+            def run(args, **kwargs):
+                if args[1] == 'scripts/build-fdroid-references.sh':
+                    refs.mkdir()
+                    for abi, code in zip(('armeabi-v7a', 'arm64-v8a', 'x86_64'), CODES):
+                        (refs / f'fractal-forge-android-{abi}-v{plan.version}.apk').write_text(code)
+                    return subprocess.CompletedProcess(args, 0, '', '')
+                self.assertIn(args[1], ('scripts/build-fdroid.sh', 'scripts/ci/fdroid-build-check.sh'))
+                if args[1] == 'scripts/build-fdroid.sh':
+                    self.assertIn('--metadata-only', args)
+                else:
+                    self.assertIn(f'--commit={HEAD}', args)
+                    self.assertIn(f'--recipe={recipe}', args)
+                    self.assertIn(f'--references={refs}', args)
+                    self.assertEqual(kwargs['timeout'], 90 * 60)
+                    if fault == 'timeout':
+                        raise subprocess.TimeoutExpired(args, kwargs['timeout'],
+                                                        output=f'Building {APP}:{CODES[1]}'.encode(),
+                                                        stderr=b'last diagnostic')
+                return subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True, timeout=10)
+
+            with (patch('release_platform_lanes.publish_once', return_value={'publication': 'published'}) as publish,
+                  patch('release_distribute.set_github_notes'), patch('release_fdroid_mr.FdroidMr') as mr):
+                mr.return_value.update.return_value = {}
+                steps = release_next.distribute(plan, HEAD, campaign, root, run=run)
+            self.files = [a['name'] for a in publish.call_args.args[0]['artifacts']]
+            self.refs = steps['fdroid-references']
+            self.mr = steps['fdroid-mr']
+            self.code = CODES[1]
+            _, self.output = release_next.report(campaign, steps, plan=plan, commit=HEAD,
+                                                 elapsed_seconds=1, records=root / 'summary.json')
+            if fault:
+                mr.assert_not_called()
+            else:
+                self.assertNotIn('binary:', json.loads((root / 'inputs').read_text())[f'metadata/{APP}.yml'])
+                self.assertEqual(mr.return_value.update.call_args.args[3], recipe.read_text())
+                self.assertEqual(recipe.read_text().count('    binary:'), 3)
+            self.log = json.loads((root / 'logs/fdroid-image-build.json').read_text())
+
+    def test_image_build_failure_stops_fdroid_references(self):
+        for fault in ('failed', 'mismatch', 'timeout', 'uncached'):
+            with self.subTest(fault=fault):
+                self.distribute(fault)
+                self.assertEqual(self.refs['status'], 'failed')
+                self.assertIn(self.code, self.refs['reason'])
+                self.assertIn('podman pull' if fault == 'uncached' else 'last diagnostic', self.refs['reason'])
+                if fault == 'timeout':
+                    self.assertIn('timed out', self.refs['reason'])
+                    self.assertIn(f'Building com.trebuchetdynamics.fractal.forge:{self.code}', self.refs['reason'])
+                elif fault != 'uncached':
+                    self.assertIn(f'{self.code}: failed', self.refs['reason'])
+                self.assertIn(self.code, self.output)
+                self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+                self.assertEqual(self.mr['status'], 'skipped')
+                self.assertEqual(self.log['status'], 'failed')
+                self.assertGreaterEqual(self.log['elapsed_seconds'], 0)
+
+    def test_image_build_allows_signed_references_and_original_bundle(self):
+        self.distribute()
+        self.assertEqual(self.refs['status'], 'published')
+        self.assertEqual(self.log['status'], 'passed')
+        self.assertGreaterEqual(self.log['elapsed_seconds'], 0)
+        self.assertEqual(sum(name.endswith('.apk') for name in self.files), 3)
+        self.assertTrue(any(name.endswith('.tar.gz') for name in self.files))
+        self.assertEqual(self.mr['status'], 'published')
 
 
 class ReleaseResultTest(unittest.TestCase):

@@ -24,6 +24,14 @@ gate. The campaign runs Flutter analysis and host tests once and records
 their separate results. Progress goes to the terminal as stages finish.
 Only verified lanes proceed to publication.
 
+Before uploading the F-Droid files, the launcher rebuilds all three APKs in
+[the pinned build image](FDROID_CONTAINER.md#check-all-three-apks-in-the-f-droid-build-image)
+and compares them with the local signed references. The [1.2.1 check](FDROID_CONTAINER.md#121-build-and-signed-reference-comparison--2026-12-21)
+took **42 minutes 18 seconds** including setup and cleanup. Allow up to
+**90 minutes** for this step, including margin for slower downloads and builds.
+A failure withholds the APKs and recipe bundle and skips the fdroiddata update;
+other verified files still go to GitHub.
+
 ### Read the result table
 
 The header shows the version, build, commit, elapsed time and overall result.
@@ -168,6 +176,7 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 | `AUTOWORK_PORT_BASE` | current 100-port block with a base in `1024..65436`; see the [runbook's port allocation](../runbook.md#owned-linux-runtime-with-reserved-ports) | native/browser lanes of the campaign (not Play) |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_PROPERTIES_FILE` | keystore and properties pair | campaign Android lane |
 | `FDROID_BIN` | `$PWD/scripts/ci/fdroid-container.sh` | F-Droid lane |
+| Rootless `podman`, `apksigcopier` | Cache the [build image](FDROID_CONTAINER.md#check-all-three-apks-in-the-f-droid-build-image) separately from the scanner. Run the `podman pull` command printed by preflight before releasing; the launcher never pulls. | F-Droid references |
 | Rust WebAssembly target, `rust-src`, `rustup` and `wasm-bindgen` (from `wasm-bindgen-cli`) on `PATH` | [Pinned web bridge tools and locked caches](../../../CONTRIBUTING.md#building-the-web-bridge) | web build |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_PAGES_PROJECT` | `./.env` or CI secret store | web lane |
 | `GH_TOKEN` or authenticated `gh` | `gh auth status` | GitHub release lane |
@@ -222,6 +231,7 @@ authorized `android/key.properties` is available to the Android builder.
 | `did not complete` in the combined device suite | the runner lost a test, no crash/ANR in logcat | rerun the same invocation once; keep both results and record the flake |
 | `Android signing credentials unavailable` | campaign Android env incomplete | export the keystore pair |
 | `F-Droid CLI unavailable` | `FDROID_BIN` unset | point it at the cached container adapter |
+| `fdroid-image-build` failed or timed out | The image could not reproduce all three signed references | Check the version code and log tail in `summary.json`, then `fdroid-image-build.json` in the campaign's `stage_log_directory`. Correct the image, recipe or reference problem before [retrying](#finish-a-partial-release). |
 | `required native host unavailable: darwin\|windows` | no such host exists here | record skipped-unavailable; do not substitute |
 
 Waydroid transport: use `waydroid adb connect`; a raw `adb connect` can fail with

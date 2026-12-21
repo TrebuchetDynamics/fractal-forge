@@ -11,7 +11,7 @@ failure:
 3. prepare  run locked host checks and build and verify each lane
 4. publish  ``release_platform_lanes.py --publish``: publish verified lanes once
             (Play, Cloudflare web, Linux to the GitHub release)
-5. fdroid    build and sign the F-Droid reference APKs at the recipe path
+5. fdroid    build and sign the references and reproduce them in F-Droid's image
 6. github    tag and release with every artifact and the store notes
 7. mr        update the fdroiddata MR recipe and comment (never a new MR)
 8. report   check storefront propagation, print results and save summary.json
@@ -47,6 +47,7 @@ SPANISH_CHANGELOGS = "fastlane/metadata/android/es-ES/changelogs"
 MARKER = "fdroid/version.properties"
 PLAY_NOTES_LIMIT = 500
 ABI_SUFFIXES = ("1", "2", "3")
+FDROID_BUILD_CHECK = "scripts/ci/fdroid-build-check.sh"
 
 Runner = Callable[..., subprocess.CompletedProcess]
 
@@ -521,6 +522,17 @@ def lane_blockers(environ: dict = os.environ) -> list[str]:
             blockers.append(f"web: {tool} is missing from PATH; required by scripts/build-rust-web.sh")
     if not (Path(environ.get("FLUTTER_ROOT", "")) / "bin/flutter").is_file():
         blockers.append("fdroid references: FLUTTER_ROOT is not the pinned Flutter SDK")
+    podman = shutil.which("podman", path=environ.get("PATH", ""))
+    if not podman:
+        blockers.append("fdroid references: podman is missing from PATH")
+    else:
+        try:
+            probe = subprocess.run(["bash", FDROID_BUILD_CHECK, f"--check-image={podman}"], cwd=ROOT,
+                                   capture_output=True, text=True, timeout=75)
+            if probe.returncode:
+                blockers.append(f"fdroid references: {probe.stderr.strip()}")
+        except (OSError, subprocess.TimeoutExpired) as error:
+            blockers.append(f"fdroid references: cannot check local Podman image: {error}")
     return blockers
 
 
@@ -771,6 +783,42 @@ def _verified_paths(campaign: dict, lane: str) -> list[Path]:
     return [Path(a["path"]) for a in row.get("artifacts", [])]
 
 
+def _check_fdroid_image(sh: Runner, campaign: dict, build: int, commit: str, recipe: Path, refs: Path) -> dict:
+    from release_platform_lanes import _write_stage_log
+
+    command = ["bash", FDROID_BUILD_CHECK, f"--commit={commit}", f"--recipe={recipe}", f"--references={refs}"]
+    started = time.monotonic()
+    try:
+        result = sh(command, timeout=90 * 60)
+        code, stdout, stderr = result.returncode, result.stdout, result.stderr
+        failure = f"exited {code}" if code else None
+    except subprocess.TimeoutExpired as error:
+        # TimeoutExpired can carry partial bytes even when subprocess.run uses text=True.
+        code = None
+        stdout = error.stdout or ""
+        stderr = error.stderr or ""
+        if isinstance(stdout, bytes):
+            stdout = stdout.decode(errors="replace")
+        if isinstance(stderr, bytes):
+            stderr = stderr.decode(errors="replace")
+        failure = f"timed out after {error.timeout} seconds"
+    if failure:
+        # Keep ABI verdicts even when a long Gradle log pushes them out of the tail.
+        lines = (stderr or stdout).splitlines()
+        verdicts = [line for line in lines if re.match(r"^\d+: failed", line)]
+        if code is None:
+            verdicts += [line for line in stdout.splitlines() if line.startswith("Building ")][-1:]
+        affected = "; ".join(verdicts) or ", ".join(f"{build}{suffix}" for suffix in ABI_SUFFIXES)
+        tail = "\n".join(line for line in lines[-6:] if line not in verdicts)[-1200:]
+        reason = f"fdroid-image-build {failure}: {affected}\n{tail}"
+    else:
+        reason = "built, signed and reproduced in the F-Droid build image"
+    _write_stage_log(Path(campaign["stage_log_directory"]), "fdroid-image-build", command,
+                     status="failed" if failure else "passed", returncode=code, stdout=stdout, stderr=stderr,
+                     reason=reason, elapsed_seconds=time.monotonic() - started)
+    return {"status": "failed" if failure else "published", "reason": reason}
+
+
 def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
                run: Runner | None = None) -> dict[str, dict]:
     """F-Droid references, GitHub and the fdroiddata MR, each recorded separately."""
@@ -778,7 +826,7 @@ def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
     import release_fdroid_mr
     import release_platform_lanes as lanes
 
-    sh = run or (lambda args, **kw: subprocess.run(args, cwd=ROOT, text=True, capture_output=True, **kw))
+    sh = run or (lambda args, **kw: subprocess.run(args, cwd=ROOT, text=True, errors="replace", capture_output=True, **kw))
     identity = {"version": plan.version, "build_number": str(plan.build), "commit": commit}
     steps: dict[str, dict] = {}
     refs_dir, meta_dir = artifact_dir / "fdroid-references", artifact_dir / "fdroid-metadata"
@@ -790,12 +838,13 @@ def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
     meta = sh(["bash", "scripts/build-fdroid.sh", f"--version={plan.version}", f"--build-number={plan.build}",
                f"--commit={commit}", "--metadata-only", f"--output-dir={meta_dir}"])
     bundle = meta_dir / f"fractal-forge-fdroiddata-v{plan.version}.tar.gz"
+    recipe_path = meta_dir / "fdroiddata" / release_fdroid_mr.RECIPE_PATH
     if build.returncode or not all(p.is_file() for p in refs):
         steps["fdroid-references"] = {"status": "failed", "reason": (build.stderr or build.stdout)[-400:]}
-    elif meta.returncode or not bundle.is_file():
+    elif meta.returncode or not bundle.is_file() or not recipe_path.is_file():
         steps["fdroid-references"] = {"status": "failed", "reason": "recipe rendering failed: " + meta.stderr[-300:]}
     else:
-        steps["fdroid-references"] = {"status": "published", "reason": "built, signed and signature-checked"}
+        steps["fdroid-references"] = _check_fdroid_image(sh, campaign, plan.build, commit, recipe_path, refs_dir)
 
     files = [*_verified_paths(campaign, "linux"), *_verified_paths(campaign, "web")]
     if steps["fdroid-references"]["status"] == "published":

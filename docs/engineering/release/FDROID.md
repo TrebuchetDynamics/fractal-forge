@@ -57,7 +57,9 @@ The [multi-lane campaign](PIPELINE.md#multi-lane-campaign) assesses F-Droid inde
 5. deletes build output, builds all three a second time, and requires byte-for-byte equality;
 6. creates a deterministic fdroiddata metadata archive bound to the full release commit and the upstream reference-binary URLs.
 
-The launcher builds reference APKs with `scripts/build-fdroid-references.sh` at the recipe path `/tmp/fractal-forge-reproducible`, signs them (v2 only, `--alignment-preserved`), checks them with `apksigcopier compare`, attaches them to the GitHub release, then updates !46920 in place via `scripts/release_fdroid_mr.py`. Handoff does not establish official catalog acceptance.
+The launcher builds reference APKs with `scripts/build-fdroid-references.sh` at the recipe path `/tmp/fractal-forge-reproducible`, signs them (v2 only, `--alignment-preserved`) and checks them with `apksigcopier compare`.
+
+Before upload, `scripts/ci/fdroid-build-check.sh --commit=SHA --recipe=FILE --references=DIR` rebuilds all three APKs in [F-Droid's build image](FDROID_CONTAINER.md#check-all-three-apks-in-the-f-droid-build-image). Only the work copy omits the three `binary:` URLs because the references are not public yet. The host runs `apksigcopier compare <signed reference> --unsigned <image APK>` for each ABI. Only if all three pass does the launcher attach the signed APKs and original recipe bundle to the GitHub release and then update the fdroiddata merge request via `scripts/release_fdroid_mr.py`. This checks our recipe, not F-Droid's own copy, and does not establish catalog acceptance.
 
 The `fdroid/` subdirectory of the [attempt directory](PIPELINE.md#evidence) contains:
 
