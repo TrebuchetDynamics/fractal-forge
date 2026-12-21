@@ -7,12 +7,13 @@ command -v rustc >/dev/null || {
   echo 'Rust core requires rustc on PATH (see rust/rust-toolchain.toml).' >&2
   exit 1
 }
-sysroot="$(rustc --print sysroot)"
-commit="$(rustc -vV | awk '/^commit-hash:/ {print $2}')"
-[[ -n "$sysroot" && -n "$commit" ]] || {
-  echo 'Cannot determine rustc sysroot and commit-hash for release path remapping.' >&2
+# A rustup shim can wait for a toolchain download before Cargo's offline fetch.
+if ! sysroot="$(timeout 15 rustc --print sysroot)" ||
+   ! commit="$(timeout 15 rustc -vV | awk '/^commit-hash:/ {print $2}')" ||
+   [[ -z "$sysroot" || -z "$commit" ]]; then
+  echo 'Cannot determine rustc sysroot and commit-hash. Check that the toolchain in rust/rust-toolchain.toml is installed and on PATH.' >&2
   exit 1
-}
+fi
 
 # Cargo prefers encoded flags. Preserve their argument boundaries, including spaces.
 if [[ ! -v CARGO_ENCODED_RUSTFLAGS ]]; then
