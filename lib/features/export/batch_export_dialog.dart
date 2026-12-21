@@ -37,6 +37,8 @@ String batchExportStatus(BatchExportStatus status, AppLocalizations l10n) =>
           status.boundedCompletedItems, status.plannedItems),
     };
 
+enum _BatchPhase { exporting, restoring, finished }
+
 enum _BatchFailure { unsupported, storage, busy, export, restore }
 
 class BatchExportDialog extends StatefulWidget {
@@ -69,7 +71,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
   ExportService get _exportService =>
       widget.exportService ?? const ExportService();
 
-  bool _running = true;
+  _BatchPhase _phase = _BatchPhase.exporting;
   bool _cancelled = false;
   double _progress = 0;
   String Function(AppLocalizations)? _status = (l10n) =>
@@ -91,7 +93,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
   Future<void> _run() async {
     if (kIsWeb) {
       setState(() {
-        _running = false;
+        _phase = _BatchPhase.finished;
         _error = _BatchFailure.unsupported;
         _status = null;
       });
@@ -277,6 +279,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
       });
     } finally {
       // Keep ownership until the original state commits, even on cancellation.
+      if (mounted) setState(() => _phase = _BatchPhase.restoring);
       bool restored;
       try {
         restored = await restore();
@@ -290,14 +293,15 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
             // Keep the partial count, but never report Done on rejection.
             if (failed == 0) _status = null;
           }
-          _running = false;
+          _phase = _BatchPhase.finished;
         });
       }
     }
   }
 
   void _cancelOrClose() {
-    if (!_running) {
+    if (_phase == _BatchPhase.restoring) return;
+    if (_phase == _BatchPhase.finished) {
       Navigator.of(context).pop();
       return;
     }
@@ -313,8 +317,9 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    final finished = _phase == _BatchPhase.finished;
     return PopScope(
-      canPop: !_running,
+      canPop: finished,
       onPopInvokedWithResult: (didPop, _) {
         if (!didPop) _cancelOrClose();
       },
@@ -326,8 +331,14 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
               AppBottomSheetHeader(
                 icon: Icons.collections_rounded,
                 title: l10n.batchExportTitle,
-                subtitle: _running ? l10n.batchExportCancel : l10n.actionClose,
-                onClose: _cancelOrClose,
+                subtitle: switch (_phase) {
+                  _BatchPhase.exporting => l10n.batchExportCancel,
+                  _BatchPhase.restoring => null,
+                  _BatchPhase.finished => l10n.actionClose,
+                },
+                onClose: _phase == _BatchPhase.restoring
+                    ? null
+                    : _cancelOrClose,
               ),
               const Divider(height: 1, color: AppColors.divider),
               // Everything below the header scrolls as one body.
@@ -357,7 +368,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                             ),
                             const SizedBox(height: AppSpacing.sm),
                             LinearProgressIndicator(
-                              value: _running ? _progress.clamp(0.0, 1.0) : 1.0,
+                              value: finished ? 1.0 : _progress.clamp(0.0, 1.0),
                               backgroundColor: AppColors.surfaceVariant,
                               color: AppColors.primary,
                               minHeight: 6,
@@ -411,9 +422,9 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                               child: _error != null || _cancelled
                                   ? const SizedBox.shrink()
                                   : Text(
-                                      _running
-                                          ? l10n.batchExportPreparing
-                                          : l10n.batchExportDone,
+                                      finished
+                                          ? l10n.batchExportDone
+                                          : l10n.batchExportPreparing,
                                       textAlign: TextAlign.center,
                                       style: AppTypography.bodyMedium.copyWith(
                                         color: AppColors.textSecondary,
@@ -444,7 +455,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                                 },
                               ),
                             ),
-                      if (!_running && _outDir != null)
+                      if (finished && _outDir != null)
                         Padding(
                           padding: const EdgeInsets.fromLTRB(
                             AppSpacing.lg,

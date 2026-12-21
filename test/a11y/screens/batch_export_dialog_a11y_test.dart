@@ -156,9 +156,12 @@ class _FakeBatchExportService implements BatchExportService {
   final bool throwError;
   final File? contactSheet;
   final int galleryCopyFailures;
+  int cancelCalls = 0;
 
   @override
-  void cancelActiveExport() {}
+  void cancelActiveExport() {
+    cancelCalls++;
+  }
 
   @override
   Future<BatchExportResult> exportPresets({
@@ -213,6 +216,7 @@ class _FakeBatchExportService implements BatchExportService {
 class _BlockingCancelledBatchExportService implements BatchExportService {
   final Completer<void> started = Completer<void>();
   final Completer<void> cancelled = Completer<void>();
+  int cancelCalls = 0;
 
   @override
   Future<BatchExportResult> exportPresets({
@@ -238,6 +242,7 @@ class _BlockingCancelledBatchExportService implements BatchExportService {
 
   @override
   void cancelActiveExport() {
+    cancelCalls++;
     if (!cancelled.isCompleted) cancelled.complete();
   }
 
@@ -513,16 +518,19 @@ void main() {
       fractal.dispose();
       final deferred = _DeferredBatchController(registry);
       fractal = deferred;
-      deferred.releasePreset.complete();
-      await pumpDialog(tester,
-          batchExportService: _FakeBatchExportService(directory: dir));
+      final service = _FakeBatchExportService(directory: dir);
+      await pumpDialog(tester, batchExportService: service);
       expect(deferred.restoring, isTrue);
+      await tester.binding.handlePopRoute();
+      expect(service.cancelCalls, 0);
       deferred.releaseRestore.completeError(StateError('Restore failed'));
       await tester.pump();
       await tester.pump();
       expect(find.textContaining('Could not restore the original view.'),
           findsOneWidget);
       expect(find.textContaining('Restore failed'), findsNothing);
+      expect(find.text('Done'), findsNothing);
+      expect(find.text('Close'), findsOneWidget);
       final popScope = find.byWidgetPredicate((widget) => widget is PopScope);
       expect(tester.widget<PopScope>(popScope).canPop, isTrue);
       expect(tester.takeException(), isNull);
@@ -679,8 +687,11 @@ void main() {
       });
     }
 
-    testWidgets('directory failure shows the error and Back closes the dialog',
-        (tester) async {
+    Future<void> openBatch(
+      WidgetTester tester, {
+      ExportService exportService = const _FakeExportService(),
+      BatchExportService? batchExportService,
+    }) async {
       await tester.pumpWidget(MultiProvider(
         providers: [
           ChangeNotifierProvider.value(value: fractal),
@@ -689,6 +700,7 @@ void main() {
         child: MaterialApp(
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
+          theme: ThemeData(splashFactory: NoSplash.splashFactory),
           home: Builder(
               builder: (context) => TextButton(
                     onPressed: () => showDialog<void>(
@@ -696,7 +708,8 @@ void main() {
                       barrierDismissible: false,
                       builder: (_) => BatchExportDialog(
                         boundaryKey: GlobalKey(),
-                        exportService: _ThrowingDirectoryExportService(),
+                        exportService: exportService,
+                        batchExportService: batchExportService,
                       ),
                     ),
                     child: const Text('Open batch'),
@@ -705,6 +718,11 @@ void main() {
       ));
       await tester.tap(find.text('Open batch'));
       await tester.pumpAndSettle();
+    }
+
+    testWidgets('directory failure shows the error and Back closes the dialog',
+        (tester) async {
+      await openBatch(tester, exportService: _ThrowingDirectoryExportService());
       expect(find.textContaining('Export failed'), findsOneWidget);
       expect(find.textContaining('Check free space and write permissions'),
           findsOneWidget);
@@ -714,6 +732,84 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byType(BatchExportDialog), findsNothing);
       expect(find.text('Open batch'), findsOneWidget);
+    });
+
+    for (final back in [true, false]) {
+      testWidgets(
+        '${back ? 'Back' : 'Header'} preserves completion during restore',
+        (tester) async {
+          fractal.dispose();
+          final deferred = _DeferredBatchController(registry);
+          fractal = deferred;
+          final service = _FakeBatchExportService(
+            directory: dir,
+            itemCount: 2,
+            galleryCopyFailures: back ? 0 : 2,
+            onAppliedPreset: (_) {},
+          );
+          await openBatch(tester, batchExportService: service);
+          final header = find.byType(AppBottomSheetHeader);
+          final cancel = tester.widget<AppBottomSheetHeader>(header).onClose!;
+          deferred.releasePreset.complete();
+          await tester.pumpAndSettle();
+          expect(deferred.restoring, isTrue);
+          final status = find.text(
+            back
+                ? 'Done'
+                : 'Done. 2 images not copied to the gallery (saved in the app folder only).',
+          );
+          expect(status, findsOneWidget);
+
+          if (back) {
+            await tester.binding.handlePopRoute();
+          } else {
+            // A header callback from the exporting frame can still arrive.
+            cancel();
+          }
+          await tester.pumpAndSettle();
+          expect(service.cancelCalls, 0);
+          expect(status, findsOneWidget);
+          expect(find.text('Cancelling…'), findsNothing);
+          expect(tester.widget<AppBottomSheetHeader>(header).onClose, isNull);
+          final popScope = find.byWidgetPredicate(
+            (widget) => widget is PopScope,
+          );
+          expect(tester.widget<PopScope>(popScope).canPop, isFalse);
+
+          deferred.releaseRestore.complete();
+          await tester.pumpAndSettle();
+          expect(status, findsOneWidget);
+          expect(find.text('Close'), findsOneWidget);
+          await tester.tap(find.byIcon(Icons.close_rounded));
+          await tester.pumpAndSettle();
+          expect(find.byType(BatchExportDialog), findsNothing);
+          expect(service.cancelCalls, 0);
+        },
+      );
+    }
+
+    testWidgets('active Cancel reaches the service only once across restore', (
+      tester,
+    ) async {
+      fractal.dispose();
+      final deferred = _DeferredBatchController(registry);
+      fractal = deferred;
+      final service = _BlockingCancelledBatchExportService();
+      await openBatch(tester, batchExportService: service);
+      await tester.tap(find.byIcon(Icons.close_rounded));
+      await tester.pumpAndSettle();
+      expect(service.cancelCalls, 1);
+      expect(deferred.restoring, isTrue);
+      expect(find.text('Cancelled'), findsOneWidget);
+
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(service.cancelCalls, 1);
+      expect(find.text('Cancelled'), findsOneWidget);
+      deferred.releaseRestore.complete();
+      await tester.pumpAndSettle();
+      expect(find.text('Cancelled'), findsOneWidget);
+      expect(find.text('Close'), findsOneWidget);
     });
 
     // With the services built inline the dialog never got past awaiting a

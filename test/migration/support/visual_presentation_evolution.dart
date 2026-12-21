@@ -1682,6 +1682,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/export/batch_export_dialog.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('BATCH-LATE-CANCEL-992', [
+    'lib/features/export/batch_export_dialog.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
