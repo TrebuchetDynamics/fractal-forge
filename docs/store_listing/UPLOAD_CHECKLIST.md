@@ -4,11 +4,11 @@
 
 Use the [current Play upload checklist](PLAY_UPLOAD_CHECKLIST.md#current-operational-route)
 and [pipeline](../engineering/release/PIPELINE.md), not the first-upload snapshot below.
-Play-only binary releases use `scripts/release-play.sh --device "$ANDROID_DEVICE" --disposable-device "$ANDROID_DISPOSABLE_DEVICE"`,
-defaulting to **production/completed**. Internal testing/draft requires an explicit
-nonproduction request and override; it is not the default first step.
-Bare `./release.sh` selects deferred GitLab. Independent lanes require explicit
-`--best-effort` on both prepare and publish, with the same frozen campaign.
+Run `./release.sh` for binary releases. Its Play lane uses the shared and device
+checks, uploads the verified bundle and confirms it by readback. Play defaults
+to **production/completed**. Internal testing or draft output requires an explicit
+override and does not change production publishing for other qualified lanes.
+The formerly deferred GitLab dispatcher has been removed.
 
 The current checklist links the [pinned SDK/provisioned offline setup](../../AGENTS.md#common-offline-integration-gate)
 and distinguishes local checks from device/browser and release qualification.

@@ -46,63 +46,46 @@ Pending propagation never triggers another upload.
 
 | Goal | Command |
 | --- | --- |
-| Release the current `main` to Play production | `scripts/release-play.sh --device <id> --disposable-device <id>` |
-| See what Play serves right now | `scripts/ci/play-status.sh --pretty` |
+| Release the next patch to all qualified destinations, including Google Play | `./release.sh` |
+| Inspect Play track and bundle inventory | `scripts/ci/play-status.sh --pretty` |
 | Run only the shared offline gate | [Provisioned common offline command](../../../AGENTS.md#common-offline-integration-gate), ending in `scripts/ci/offline-gate.sh --python-bin /usr/bin/python3 --json` |
 | Run only the Android device gate | `scripts/pre-release-gate.sh --device <id> --disposable-device <id>` |
 | Prepare every independent lane | `./release.sh --best-effort --prepare=X.Y.Z --build-number=N` |
 | Publish those prepared lanes | `./release.sh --best-effort --publish=X.Y.Z --build-number=N` using the same frozen campaign/artifact paths |
 
-`scripts/release-play.sh` is the Play-only path. It is *fail-closed*: no gate, no
-upload; a failed readback never triggers a second upload. The lane campaign is
-the multi-platform path and keeps its own per-lane evidence contract. Both campaign invocations require `--best-effort`; optionally set the same `--artifact-dir` and `--campaign-file` on both. The bare root `./release.sh` runs the full one-command release (`scripts/release_next.py`). It is not a Play-only shortcut. The older GitLab dispatch (deferred until 2026-12-02) is removed. Play defaults to production/completed; internal testing/draft requires an explicit nonproduction request and override.
+Google Play publication goes through the `android_play` lane of `./release.sh`.
+On Linux the no-argument launcher holds `<git-common-dir>/release.lock` across
+linked checkouts. The separate `--best-effort` phases bypass that lock; never
+run them alongside a release. Use the same version, build, `--artifact-dir`
+and `--campaign-file` for both phases. The formerly deferred GitLab dispatcher
+has been removed.
 
-## Play pipeline stages
+## Play lane stages
 
-`scripts/release-play.sh` runs these stages in this order. Each row states what
-the stage actually proves and what it does not.
+Play defaults to production/completed. Internal testing or draft publication
+requires an explicit nonproduction request and override.
 
-| Stage | Command it runs | Proves | Does not prove |
-| --- | --- | --- | --- |
-| 1. Identity preflight | git/`fdroid/version.properties`/`pubspec.yaml` checks | the requested version matches the committed identity, the tree is clean, and an existing tag does not point elsewhere | that the version code is free on Play |
-| 2. Play preflight | `scripts/ci/play-status.sh` (or `--play-status-json`) | the version code is unused and newer than the latest consumed code | that Google accepted anything |
-| 3. Shared offline gate | `scripts/ci/offline-gate.sh` | pinned SDK, unchanged `pubspec.lock` and `rust/Cargo.lock`, cargo fmt, warning-denying clippy and locked/offline Rust tests, analyzer, Flutter host tests, Python tests, Bats tests | device, browser, GPU, store or review behaviour |
-| 4. Device gate | `scripts/pre-release-gate.sh --skip-host` | install/journey/rendering/accessibility/performance/restoration/offline/soak on the designated target | physical-device or hardware-GPU qualification |
-| 5. Build + upload | `scripts/build-upload-playstore.sh` | a signed AAB with the expected version code/hash was uploaded to the requested track and the edit committed | review outcome or storefront propagation |
-| 6. Readback + evidence | `scripts/ci/play-readback.sh`, then evidence files | a fresh edit reports the exact version code, hash, track and status | end-user availability |
-
-Stage 3 and 4 can be skipped only by explicit flag, and a skip is written into
-the evidence file as `skipped`. Skipping is a recorded gap, never an implicit
-pass.
+| Stage | What happens |
+| --- | --- |
+| Plan | The launcher checks the release marker, remote tags and Play inventory, then prepares or resumes the release commit. |
+| Shared gates | `scripts/ci/offline-gate.sh` runs locked dependency preparation, Cargo fmt, clippy and offline tests, Python and Bats. The campaign checks source integrity and privacy policy and runs Flutter analysis and host tests once for all lanes. |
+| Build and verify | The Android builder produces a signed AAB and ABI APKs. The lane checks artifact provenance, sizes, hashes and the pinned upload certificate. |
+| Device gate | `scripts/pre-release-gate.sh --skip-host` runs the Android journeys, restoration, offline checks and soak. Play and F-Droid reuse the same result for the same commit and device command during preparation. The gate installs its own test build, not the AAB. |
+| Admit verified lanes | Preparation records the qualified subset and its evidence manifest. Publication rechecks the frozen identity, receipts, artifacts and manifest. A failed device gate excludes Play without blocking independent qualified lanes. |
+| Publish and confirm | `scripts/ci/play-readback.sh` checks for the exact release first. Only confirmed absence allows `scripts/build-upload-playstore.sh --prebuilt-aab` to upload the verified AAB without rebuilding. The lane checks Play again after the attempt, even if the uploader reports an error. |
 
 ### Publication states and retry boundaries
 
 Qualification, publication, review and storefront propagation are separate states.
-The wrapper does not infer one state from another.
 
 | From | Event and guard | Result | Recovery |
 | --- | --- | --- | --- |
-| Prepared | Identity matches and version code is unused | Run qualification gates | A gate failure stops before upload |
-| Gates completed | Requested gates passed, or an explicit skip remains recorded as a gap | Attempt upload and commit once | A lost response can mean publication is unknown |
-| Publication unknown | Uploader or readback fails after a write may have occurred | Exit 1, no automatic reupload | Reconcile exact remote version/hash before any retry |
-| Awaiting readback | Fresh response has the requested track, status, code and hash | Publication confirmed | Storefront and review remain unobserved |
-| Any readback | Missing track identity or malformed resource | Unknown, not confirmed absence | Stop; do not authorize a publisher from this result |
+| Verified | Initial readback matches track, status, version code and AAB SHA-256 | `published` without another write | Retain the readback |
+| Verified | Initial readback confirms the code is absent from the track and bundle inventory | Attempt one upload and commit | Check the fresh readback before retrying |
+| Any readback | Conflicting identity, malformed response or unavailable remote state | `publication-unknown`; no further write | Reconcile the remote code, track, status and hash against the campaign |
+| Awaiting readback | Fresh response matches the exact release | `published` | Review and storefront availability remain separate |
+| Awaiting readback | No exact match after a possible write | `publication-unknown`; no automatic reupload | Check the receipt and Play inventory before any retry |
 | Publication confirmed | Run the separate observer/checker | Report observed review and propagation states | Pending propagation never triggers another upload |
-
-Successful evidence records `state.publication=confirmed`. Review, storefront
-propagation and end-user availability remain `not_observed` until separate
-observations exist. A confirmed API operation is not an end-user availability
-claim. An upload error exits 1, not the exit-2 prepublication-refusal state.
-
-The wrapper has no automatic resume or cross-process publication lock. It does
-not make the standalone uploader safe to retry after an ambiguous remote write.
-Serialize publishers and retain receipts. This map covers the Play wrapper and
-readback, not every campaign or listing mutation. The scoped review also found
-unresolved uploader boundaries: no expected artifact-hash precondition, mutable
-listing inputs after validation, conflicting legacy/localized title inputs, and
-no durable intermediate upload/commit journal. These are source-supported risks,
-not observed failures in the 124 publication. They need separate uploader
-mutation/crash-window tests before a claim of safe automatic retry.
 
 ## Identity rules
 
@@ -113,13 +96,11 @@ mutation/crash-window tests before a claim of safe automatic retry.
   a Play build number. Releases through 1.1 used the patch directly. The 1.2
   series starts at build 139, so 1.2.0 uses 139 and 1.2.1 uses 140. Keep the
   base fixed for retries and tag lookups. A gap in codes also skips patches.
-- Version codes are one-way. The pipeline refuses a code that already appears in
-  the Play bundle history or on the track, and refuses one that is not newer than
-  the latest consumed code. Gaps are allowed and are printed (`gap N`).
-- If `v<version>` already exists, it must point at `HEAD`; the pipeline will not
-  move a published tag.
-- A consumed untagged version can be confirmed explicitly with the release
-  version policy checks used by `test/scripts/release_version_resolver.bats`.
+- For a new patch the launcher picks one above the highest build in the marker,
+  remote tags and Play inventory. If the marker is already ahead of both tags
+  and Play, it finishes that prepared version instead.
+- For a partial release, follow the [tagged retry rules](#release-from-the-provisioned-linux-host).
+  Never move a published tag or reuse a consumed code for a different bundle.
 
 ## Prerequisites
 
@@ -145,7 +126,7 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 | --- | --- | --- |
 | `FLUTTER_ROOT`, `PUB_CACHE` | `$AUTOWORK_CACHE/flutter-3.47.9`, `$AUTOWORK_CACHE/pub-cache`; SDK must match [`fdroid/flutter.version`](../../../fdroid/flutter.version) | offline gate, builders |
 | `CARGO_HOME`, `RUSTUP_HOME` | `$AUTOWORK_CACHE/cargo-1.95.0`, `$AUTOWORK_CACHE/rustup-1.95.0`; existing Rust 1.95.0 toolchain on `PATH` | Cargo stages of the offline gate |
-| `TMPDIR` | existing scratch base outside the checkout; Play wrapper creates a private child | offline gate, campaign builder |
+| `TMPDIR` | existing private directory outside the checkout, mode `0700` | offline gate, campaign builder |
 | `PLAY_SERVICE_ACCOUNT_JSON` | `play-console-upload/play-service-account.json` (gitignored) | status, upload, readback |
 | `PLAY_TRACK` / `PLAY_RELEASE_STATUS` | `production` / `completed` | upload defaults; override only for an explicitly requested nonproduction release |
 | `ANDROID_DEVICE` / `ANDROID_DISPOSABLE_DEVICE` | current serial, e.g. `192.168.240.112:5555` | device gate (both must match) |
@@ -158,9 +139,11 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 | `GH_TOKEN` or authenticated `gh` | `gh auth status` | GitHub release lane |
 | Node 24 + `wrangler`, `java`, `curl`, `openssl`, `/usr/bin/python3` | host tools | publishers, gates |
 
-A missing prerequisite is reported as a refusal (Play pipeline) or a lane skip
-(campaign). A lane marked `skipped-unavailable` means the invocation did not
-supply the prerequisite, not that the repository lacks a tool.
+`PLAY_TRACK` and `PLAY_RELEASE_STATUS` change only the Play lane; other qualified
+lanes in the same run still publish to production.
+
+A lane marked `skipped-unavailable` lacks a prerequisite for that invocation.
+Check its recorded reason before retrying.
 
 Use the [common offline setup](../../../AGENTS.md#common-offline-integration-gate) and its version/Python-import probes before release commands. Its cache defaults to the absolute Git common directory, not a guessed home SDK path. The following environment is process-local; run it in the same subshell as the selected authorized command. Missing provisioned tools/cache is a refusal: install nothing, change no pin and do not fall back to ambient tools.
 
@@ -191,15 +174,13 @@ Node/wrangler) is in the campaign section of [MULTIPLATFORM.md](MULTIPLATFORM.md
 
 | Signature | Meaning | Action |
 | --- | --- | --- |
-| `version code N is already consumed on Play` | that code was uploaded before | bump `fdroid/version.properties`, commit, rerun |
-| `build number N is not newer than the latest consumed version code M` | descending identity | choose a code above `M` |
-| `requested … does not match fdroid/version.properties` | identity not prepared/committed | commit the release preparation first |
-| `working tree is dirty` | uncommitted changes | commit, or pass `--allow-dirty` and accept a recorded warning |
-| `Flutter X does not match pinned Y` | wrong SDK on `PATH` | select the SDK named by `fdroid/flutter.version` |
-| `pubspec.lock or rust/Cargo.lock changed during …` | dependency metadata drift | stop and investigate; preserve the committed locks, do not publish |
-| `shared offline gate failed; nothing was published` | host gate red | read `gates/offline-gate.json`, fix, rerun |
-| `device gate failed; nothing was published` | device gate red | read `gates/device-gate.log`; do not retry the upload |
-| `DO NOT upload again` | upload committed but readback unconfirmed | run `scripts/ci/play-status.sh --pretty`, reconcile version/hash, then decide |
+| `Another release is running in this repository.` | A linked checkout holds the release lock | Wait for it to finish; do not bypass the lock |
+| `working tree is dirty` | Uncommitted changes | Release from a clean checkout |
+| `Flutter X does not match pinned Y` | Wrong SDK on `PATH` | Select the SDK named by `fdroid/flutter.version` |
+| `pubspec.lock or rust/Cargo.lock changed during …` | Dependency metadata drift | Stop and investigate; preserve the committed locks, do not publish |
+| `Terminal soak evidence collection failed` | The Android device gate failed | Inspect `android_play-device-gate.json` and `final-device-gate/`, fix the collector and repeat qualification |
+| `prepared campaign has no verified artifact subset` | No lane qualified for publication | Inspect `campaign.json` and the failed stage logs; fix and prepare again |
+| `publication-unknown` | Exact publication could not be confirmed | Reconcile the remote release against the verified AAB before retrying |
 | `did not complete` in the combined device suite | the runner lost a test, no crash/ANR in logcat | rerun the same invocation once; keep both results and record the flake |
 | `Android signing credentials unavailable` | campaign Android env incomplete | export the keystore pair |
 | `F-Droid CLI unavailable` | `FDROID_BIN` unset | point it at the cached container adapter |
@@ -211,29 +192,22 @@ Waydroid transport: use `waydroid adb connect`; a raw `adb connect` can fail wit
 
 ## Evidence
 
-The pipeline writes everything under `release-artifacts/play-<version>/`
-(gitignored):
+Keep the attempt directory printed by `./release.sh` under `release-artifacts/`.
+Use `campaign.json` → `lanes.android_play` for the qualification checks,
+artifact paths and hashes, publication result and readback. The available
+files depend on how far the run got:
 
-```
-release-play-evidence.json     machine summary: identity, gates, artifact, Play readback
-PLAY_RECORD_STUB.md            the observed facts for the committed record
-play-publication-receipt.json  Play edit id, track, status, AAB hash
-play-readback.json             independent readback verdict
-fractal-forge-…-build<N>-…aab  the published artifact (+ .sha256)
-gates/offline/                 per-stage logs + offline-gate.json
-gates/device/                  device gate log and screenshots
-```
+| Path | Evidence |
+| --- | --- |
+| `offline-gate.json` | Host check results and log location |
+| `stage-logs/` | Per-stage reports, including `android_play-device-gate.json` under the campaign's `stage_log_directory` |
+| `final-device-gate/` | Device logs, screenshots and soak samples |
+| `evidence/release-manifest.json` | Verified subset of campaign artifacts |
+| `play-publication-receipt.json` | Edit ID, track, status and AAB hash when the uploader completes |
+| `summary.json` | Lane outcomes and storefront check for a published Play release |
 
-The wrapper creates gate logs in a private scratch directory **outside the
-checkout**, even when the artifact archive uses its checkout-local default.
-The logged `gate evidence dir`, evidence JSON `gate_evidence_dir`, and record
-stub identify that directory. Child tests use the same private `TMPDIR`.
-The `gates/` tree above is in that external directory, not the artifact archive.
-Retain both directories before temporary-directory cleanup.
-
-Only the publication record is committed, at
-`docs/engineering/release/PLAY_<version>.md`. Artifacts and receipts stay
-ignored; they are evidence for a human, not repository content.
+Keep artifacts and receipts out of Git. A matching readback can confirm an
+existing release without creating a new upload receipt.
 
 ## Publication record contract
 
@@ -249,9 +223,6 @@ A record must state the observed facts, not the intention:
 - any flake or aborted attempt that preceded the passing run;
 - limits: review status, storefront propagation, end-user availability, and
   which other lanes were untouched.
-
-`PLAY_RECORD_STUB.md` gives the facts; the prose, changelog and limits are still
-written by hand.
 
 ## Multi-lane campaign
 
@@ -269,12 +240,6 @@ missing metadata or licenses fail evidence generation. Keep the same package
 cache and checkout-local resolution used by the offline gate. Do not copy
 licenses into the ambient cache or omit dependencies to bypass this check.
 
-Play is the one lane with a dedicated single-command wrapper because it is the
-only lane whose destination is configured locally end to end. The wrapper does
-not replace the campaign; a campaign run still validates and publishes its own
-Play lane, and mixing the two on the same version code will be refused by the
-consumed-code check.
-
 ## Release ritual
 
 1. The root launcher selects the next build from the marker, remote tags and
@@ -287,18 +252,10 @@ consumed-code check.
    Use `--notes-file-es PATH` for a full Spanish translation (up to 498 characters
    plus a newline). The English override remains `--notes-file PATH`.
    Finishing an already prepared version keeps its committed changelogs.
-For a separate Play-only release and a manually maintained historical record
-use the following steps.
-
-1. Run `scripts/release-play.sh --dry-run --play-status-json <status.json>` to see the
-   plan and the version-code verdict without touching anything.
-2. Run the Play-only pipeline and keep the artifact directory.
-3. Copy `PLAY_RECORD_STUB.md` into a `PLAY_<version>.md` record, fill in the
-   prose, and commit it together with any release-identity change.
-4. Update the "Current release status" pointer in [MULTIPLATFORM.md](MULTIPLATFORM.md).
-5. Push. Then run `scripts/ci/play-observe.sh` and `scripts/ci/play-live-check.sh`,
-   and attach both JSON files to the record. See [OBSERVABILITY.md](OBSERVABILITY.md);
-   review and per-device availability stay separate observations.
+3. After qualification and publication, inspect `campaign.json` and `summary.json`
+   in the printed attempt directory. Record any omitted lanes and their reasons.
+4. For Play, compare the verified AAB hash with the readback. Follow
+   [OBSERVABILITY.md](OBSERVABILITY.md) for separate review and storefront checks.
 
 ## Observing the live release
 

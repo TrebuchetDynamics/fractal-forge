@@ -5,7 +5,7 @@
 Status: Accepted
 
 The command-level pipeline (stage order, prerequisites, evidence layout, failure
-signatures and the Play wrapper) is described in [PIPELINE.md](PIPELINE.md).
+signatures and the Play lane) is described in [PIPELINE.md](PIPELINE.md).
 
 ### Standing production publication default
 
@@ -15,7 +15,9 @@ Play defaults to production/completed, GitHub releases to published/non-prerelea
 
 Owner update (2026-12-02): GitLab is no longer a release destination or a CI executor. `./release.sh` does not push the GitLab mirror and does not create a GitLab release; `.gitlab-ci.yml`, `scripts/gitlab_release.py` and the `--gitlab-ci` option are removed. The only GitLab contact that remains is F-Droid's own `fdroiddata` merge request (!46920), which F-Droid hosts on GitLab. This supersedes the GitLab part of the 2026-11-29 update.
 
-The 2026-10-17 owner request supersedes the all-or-nothing publication policy below: attempt every platform, skip a platform-specific error, and continue qualified independent lanes. See [the accepted policy](../../../PRD.md#independent-platform-release-policy). For Play-only publication use `scripts/release-play.sh --device "$ANDROID_DEVICE" --disposable-device "$ANDROID_DISPOSABLE_DEVICE"`, not the root dispatcher. The independent-lane route is `./release.sh --best-effort --prepare=X.Y.Z --build-number=N`; it bypasses GitLab and writes `release-artifacts/campaign.json` without publishing. For an explicit release request, proceed after campaign verification without another owner prompt. `./release.sh --best-effort --publish=X.Y.Z --build-number=N` revalidates the frozen identity, exact mapped qualification receipts, evidence manifest, and artifact provenance before lane-scoped publication. Missing or unknown qualification remains a lane skip, never an implicit pass. Keep the same frozen version/build, artifact directory and campaign file on both invocations; `X.Y.Z` and `N` are placeholders, not a selected identity. The no-argument release command now runs `scripts/release_next.py`, which chains these two phases and the release-wide steps. The deferred GitLab CI dispatcher `scripts/gitlab_release.py` is reachable only with an explicit `--gitlab-ci`.
+The 2026-10-17 owner request supersedes the all-or-nothing publication policy below: attempt every platform, skip a platform-specific error, and continue qualified independent lanes. See [the accepted policy](../../../PRD.md#independent-platform-release-policy). Run `./release.sh` to prepare and publish the qualified lanes. The Play lane uses the shared checks and Android device gate, uploads the verified AAB without rebuilding and confirms the release by readback.
+
+For separate phases, `./release.sh --best-effort --prepare=X.Y.Z --build-number=N` writes `release-artifacts/campaign.json` without publishing. For an explicit release request, proceed after campaign verification without another owner prompt. `./release.sh --best-effort --publish=X.Y.Z --build-number=N` revalidates the frozen identity, exact mapped qualification receipts, evidence manifest, and artifact provenance before lane-scoped publication. Missing or unknown qualification remains a lane skip, never an implicit pass. Keep the same frozen version/build, artifact directory and campaign file on both invocations; `X.Y.Z` and `N` are placeholders, not a selected identity.
 
 Owner update (2026-11-29): GitLab login, mirror pushes and GitLab release publication are resumed through `./release.sh`; GitLab CI dispatch stays deferred. The historical section below still describes the CI route only. The best-effort launcher uses local/native builders and evidence tools; it removes `GITLAB_CI` from child environments and never fabricates CI/device evidence. Owner update (2026-11-29): Linux qualifies when the official native journey and export validation pass with a protocol receipt bound to the frozen revision; the tarball is then published to the GitHub and GitLab releases. Windows, macOS and iOS remain unknown until platform-specific journey/export receipts are available, and therefore cannot be published.
 
@@ -51,8 +53,7 @@ Preparation and publication remain separate invocations, not separate approval r
 
 The campaign reads credentials and host details from the process environment,
 and a missing variable is reported as a lane skip. The canonical prerequisite
-table, the exact exports, the per-lane failure signatures and the single-command
-Play wrapper are maintained in [PIPELINE.md](PIPELINE.md#prerequisites); the
+table, the exact exports and the per-lane failure signatures are maintained in [PIPELINE.md](PIPELINE.md#prerequisites); the
 history of the first observed failures is in the
 [1.1.119 execution record](ALL_PLATFORMS_1.1.119.md#local-campaign-execution-environment).
 

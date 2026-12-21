@@ -146,7 +146,7 @@ def gate(tmp_path):
 
     def run(*args, fail_gate=None, android_device=None, restored_ui=None,
             complete_soak=False, terminal_failure=None, terminal_jank=None,
-            through_release=False, scratch_base=None, adb_failure=None, through_lanes=False,
+            adb_failure=None, through_lanes=False,
             blocked_gate_log=False, stall_combined_suite=False):
         run_env = env.copy()
         if stall_combined_suite:
@@ -155,9 +155,6 @@ def gate(tmp_path):
             (tmp_path / "evidence/gate.log").mkdir(parents=True)
         if adb_failure:
             run_env["ADB_FAILURE"] = adb_failure
-        if scratch_base is not None:
-            scratch_base.mkdir()
-            run_env["TMPDIR"] = str(scratch_base)
         if complete_soak:
             subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
             run_env.update(BASH_ENV=str(clock), SOAK_DONE=str(tmp_path / "soak-done"),
@@ -176,6 +173,11 @@ def gate(tmp_path):
             from test_release_qualification_safety import ARTIFACT, IDENTITY, LANES
 
             (tmp_path / "scripts/release.sh").write_text("exit 0\n")
+            (tmp_path / "android").mkdir()
+            certificate = "A" * 40
+            (tmp_path / "android/play-upload-cert-sha1.txt").write_text(certificate)
+            signed = LANES._passed_check("signed_artifacts", IDENTITY, [ARTIFACT], "fixture")
+            signed["certificate_sha1"] = certificate
             run_env.update(ANDROID_DEVICE=DEVICE, ANDROID_DISPOSABLE_DEVICE=DEVICE)
             with mock.patch.dict(os.environ, run_env, clear=True), \
                  mock.patch.object(LANES, "ROOT", tmp_path), \
@@ -184,22 +186,11 @@ def gate(tmp_path):
                  mock.patch.object(LANES, "_host_unavailable",
                                    side_effect=lambda lane: None if lane == "android_play" else "fixture"), \
                  mock.patch.object(LANES, "verify_artifact_receipts", return_value=[ARTIFACT]), \
-                 mock.patch.object(LANES, "_android_certificate_check", return_value={"verdict": "passed"}):
+                 mock.patch.object(LANES, "_android_certificate_check", return_value=signed):
                 result = LANES.main(["--best-effort", f"--prepare={IDENTITY['version']}",
                                      f"--build-number={IDENTITY['build_number']}",
                                      "--artifact-dir", str(tmp_path / "artifacts"),
                                      "--campaign-file", str(tmp_path / "campaign.json")])
-        elif through_release:
-            from test_release_play_pipeline import make_project, release, status_file
-
-            lane = tmp_path / "lane"
-            lane.mkdir()
-            project, lane_env, _ = make_project(lane)
-            for script in ("pre-release-gate.sh", "verify-restored-viewer.py"):
-                (project / "scripts" / script).write_bytes((tmp_path / "scripts" / script).read_bytes())
-            lane_env.update(run_env)
-            result = release(project, lane_env, "--allow-dirty", *args,
-                             status=status_file(lane, [], uploaded=[]))
         else:
             result = subprocess.run(
                 ["bash", str(tmp_path / "scripts/pre-release-gate.sh"),
@@ -495,32 +486,34 @@ def test_terminal_snapshot_completes_real_soak_parser(gate):
 
 @pytest.mark.parametrize("metric", ["meminfo", "gfxinfo", "battery", "thermalservice"])
 @pytest.mark.parametrize("failure", ["exit", "marker"])
-@pytest.mark.parametrize("external_scratch", [False, True])
-def test_terminal_collector_failure_blocks_real_release_upload(
-        gate, metric, failure, external_scratch, tmp_path):
-    result, calls, installed = gate("--device", DEVICE, "--disposable-device", DEVICE,
-                                    complete_soak=True, terminal_failure=f"{metric}:{failure}",
-                                    through_release=True,
-                                    scratch_base=tmp_path / "ambient-scratch" if external_scratch else None)
-    assert result.returncode != 0
-    assert "Terminal soak evidence collection failed" in result.stdout + result.stderr
-    assert "completed successfully" not in result.stdout
-    lane_calls = (installed.parent / "lane/calls.log").read_text()
-    assert "offline-gate" in lane_calls
-    assert "upload" not in lane_calls
-    assert "readback" not in lane_calls
+def test_terminal_collector_failure_blocks_real_release_upload(gate, metric, failure, tmp_path):
+    from test_release_qualification_safety import IDENTITY, LANES
+
+    result, calls, _ = gate(complete_soak=True, terminal_failure=f"{metric}:{failure}",
+                            through_lanes=True)
+    assert result == 1
+    campaign_path = tmp_path / "campaign.json"
+    campaign = json.loads(campaign_path.read_text())
+    lane = campaign["lanes"]["android_play"]
+    assert lane["status"] == "skipped-failed"
+    assert "android_device_journey" in lane["reason"]
+    journey = lane["checks"]["android_device_journey"]
+    assert journey["verdict"] == "failed"
+    stage = json.loads(Path(journey["stage_log"]).read_text())
+    assert "Terminal soak evidence collection failed" in stage["stderr"]
+    assert "completed successfully" not in stage["stdout"]
+
     # An earlier mature success must never mask a failed terminal collector.
-    frames_calls = [call for call in calls if call[-1:] == ["framestats"]]
-    assert len(frames_calls) == 2
-    # Follow the wrapper's reported path: ambient TMPDIR can place evidence
-    # outside the lane fixture, just as it does in the real offline pipeline.
-    evidence = re.search(r"^\[release-play\] gate evidence dir: (.+)$", result.stderr, re.M)
-    assert evidence is not None, result.stderr
-    evidence_dir = Path(evidence.group(1))
-    if external_scratch:
-        assert evidence_dir.is_relative_to(tmp_path / "ambient-scratch")
-    raw_frames = (evidence_dir / "device/soak-frames.log").read_text()
+    assert sum(call[-1:] == ["framestats"] for call in calls) == 2
+    artifacts = tmp_path / "artifacts"
+    raw_frames = (artifacts / "final-device-gate/soak-frames.log").read_text()
     assert "Total frames rendered: 20\nJanky frames: 0 (0.00%)" in raw_frames
+
+    with mock.patch.object(LANES, "frozen_identity", return_value=IDENTITY), \
+         mock.patch.object(LANES, "publisher_adapters") as adapters:
+        with pytest.raises(ValueError, match="prepared campaign has no verified artifact subset"):
+            LANES.publish(IDENTITY["version"], IDENTITY["build_number"], artifacts, campaign_path)
+        adapters.assert_not_called()
 
 
 def test_terminal_jank_cannot_fall_back_to_earlier_mature_success(gate):

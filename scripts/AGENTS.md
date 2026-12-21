@@ -29,13 +29,14 @@ signatures are documented in
 [docs/engineering/release/PIPELINE.md](../docs/engineering/release/PIPELINE.md).
 Operational entry points:
 
-- `release-play.sh` — one-command Play release (preflight, gates, upload, readback,
-  evidence). Fail-closed: no gate, no upload; a failed readback never re-uploads.
+- `./release.sh` (repository root) — releases all qualified lanes. The Play lane
+  reuses the shared and Android device gates, uploads the verified AAB only
+  after confirming absence, and checks the result with `ci/play-readback.sh`.
 - `ci/offline-gate.sh` — the shared lane-agnostic gate (pinned SDK, lockfile,
   analyzer, host tests, Python, Bats) with a JSON summary.
 - `ci/play-status.sh` — read-only Play track/bundle state; never uploads.
-- `ci/play-api.sh` — sourceable Play API/token helpers used by the two above and
-  by `ci/play-readback.sh`.
+- `ci/play-api.sh` — sourceable Play API/token helpers used by `ci/play-status.sh`
+  and `ci/play-readback.sh`.
 
 <!-- karpathy-guidelines:start -->
 ## Karpathy-Inspired Agent Guardrails
