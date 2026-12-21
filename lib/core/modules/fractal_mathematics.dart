@@ -1,3 +1,11 @@
+// Third-party: sierpinski-carpet, see THIRD_PARTY_NOTICES.md
+// Third-party: sierpinski-pentagon, see THIRD_PARTY_NOTICES.md
+// Third-party: barnsley-piecewise, see THIRD_PARTY_NOTICES.md
+// Third-party: levy-tapestry, see THIRD_PARTY_NOTICES.md
+// Third-party: fractal-canopy, see THIRD_PARTY_NOTICES.md
+// Third-party: steiner-chain, see THIRD_PARTY_NOTICES.md
+// Third-party: penrose-tiling, see THIRD_PARTY_NOTICES.md
+// Third-party: ammann-beenker, see THIRD_PARTY_NOTICES.md
 // Third-party: wolfram-rule-30, see THIRD_PARTY_NOTICES.md
 // Third-party: wolfram-linear-rules, see THIRD_PARTY_NOTICES.md
 // Third-party: abelian-sandpile, see THIRD_PARTY_NOTICES.md
@@ -255,8 +263,24 @@ class FractalMathematics {
     } else if (const {'ammann_beenker_gpu.frag', 'penrose_tiling_gpu.frag'}
         .contains(file)) {
       family = 'Tilings, substitutions and L-systems';
+      algebra = 'Real';
+      view = '2D view';
+      method = 'Tiling-inspired visualization';
       qualification = 'Tiling-inspired; exact substitution tiling unverified';
       relationship = 'Related aperiodic tilings; not aliases';
+    } else if (reviewedGeometryShaders.contains(shader)) {
+      algebra = 'Real';
+      view = '2D view';
+      method = switch (file) {
+        'barnsley_fern_gpu.frag' || 'levy_tapestry_gpu.frag' => 'Orbit-trap coloring',
+        'steiner_chain_gpu.frag' => 'Packing-inspired construction',
+        _ => 'Procedural rule visualization',
+      };
+      qualification = switch (file) {
+        'barnsley_fern_gpu.frag' => _english.mathOrbitSample,
+        'steiner_chain_gpu.frag' => _english.mathSeparatedCircles,
+        _ => _english.mathFiniteConstruction,
+      };
     } else if (const {
       'apollonian_gasket_gpu.frag',
       'apollonian_sphere_packing_gpu.frag'
@@ -532,8 +556,55 @@ class FractalMathematics {
             : trajectory.projection.name,
       ));
     }
+    String budget([int minimum = 1]) =>
+        '${l10n.paramIterations} N = ${value('iterations').toInt().clamp(minimum, 500)}';
     late final cellularSteps = value('iterations').clamp(1, 500).toInt();
+    late final bailout = '${l10n.paramBailout} B = ${value('bailout')}';
     switch (file) {
+      case 'sierpinski_carpet_gpu.frag':
+        return display('${budget()}; q₀ = 1.5p; q′ = 3q; '
+            'min(0 ≤ i < N) ‖fract(qᵢ + 0.5) − 0.5‖∞ < 1/6');
+      case 'sierpinski_pentagon_gpu.frag':
+        return display('${budget()}; v = (cos θ, sin θ), θ = π/2 + 2πk/5, k = 0…4; '
+            'P = conv{v}; z ∈ P → z′ = 2.618034z − 1.618034v ∈ P; '
+            '${l10n.catalogParamDepth} D = clamp(min(1 + floor(N/18), floor(log(1.9/(3px))/log(2.618034))),1,16); '
+            'z₀…zₙ ∈ P, n ∈ {max(1,D−1), D}');
+      case 'barnsley_fern_gpu.frag':
+        return display('${budget()}; q₀ = (0,0); r = fract(43758.5453 sin(12.9898n)); '
+            '(x,y) = qₙ₋₁; qₙ = '
+            '(0, 0.16y) [r < 0.01], '
+            '(0.85x + 0.04y, −0.04x + 0.85y + 1.6) [0.01 ≤ r < 0.86], '
+            '(0.2x − 0.26y, 0.23x + 0.22y + 1.6) [0.86 ≤ r < 0.93], '
+            '(−0.15x + 0.28y, 0.26x + 0.24y + 0.44) [r ≥ 0.93]; '
+            'd = min(10 ≤ n ≤ N) ‖(1,0.65) ⊙ (qₙ − p)‖');
+      case 'levy_tapestry_gpu.frag':
+        return display('${budget()}; $bailout; ${l10n.catalogParamDepth} D = min(64, 2 + floor(N/8)); '
+            'q = (x,y); q₀ ∈ {p, p+(0.45,−0.12), p+(−0.35,0.26), 0.93R(90°)p}; '
+            's = 2[x+y > 0] − 1; q′ = √2 (R(−45°s)q − (0.8s,0)); '
+            'dᵢ = |yᵢ|/(√2)^i, i = 1…D; '
+            'ρ = min(1.2 max(2,B), mean(0.18 Σ exp(−55dᵢ) + exp(−38 min dᵢ)))');
+      case 'fractal_canopy_gpu.frag':
+        return display('${budget(8)}; $bailout; '
+            '${l10n.catalogParamDepth} D = min(7, floor(4 + 0.06N)); p₀ = (0,−1); θ₀ = π/2; '
+            'p′ = p + 0.75·0.73^d (cos θ, sin θ); '
+            'θ′ = θ ± (0.32 + 0.46 clamp((B−2)/6,0,1)); '
+            'w = 0.03·0.73^d, 0 ≤ d < D');
+      case 'steiner_chain_gpu.frag':
+        return display('${budget(12)}; $bailout; '
+            'n = min(32, 4 + floor(0.08N)); r = 0.55 sin(π/n)/(1 + sin(π/n)); '
+            'θ = 2πk/n, k = 0…n−1; c = (1−r)(cos θ, sin θ); '
+            '‖p‖ = 1 ∨ ‖p−c‖ = r; '
+            'q₀ = p; qᵢ = 1.015qᵢ₋₁ / (0.0001 < L < 1 ? L² : 1); L = ‖qᵢ₋₁‖; '
+            'i = 1…min({N} ∪ {j ≥ 1 : ‖qⱼ‖ > 8 max(3,B)})');
+      case 'penrose_tiling_gpu.frag':
+        return display('${budget()}; ${l10n.catalogParamDepth} D = min(18, 2 + floor(N/24)); '
+            'p = 5u; θ = 2πk/5, k = 0…4; φ ≈ 1.618034; '
+            'g = minₖ |fract(φ p·(cos θ, sin θ)) − 0.5|; exp(−28gD/6) ≥ 0.08');
+      case 'ammann_beenker_gpu.frag':
+        return display('${l10n.paramIterations} N = ${value('iterations').toInt()}; K = clamp(floor(4 + 0.03N),4,16); '
+            'p = 4u; θ = πk/8, 0 ≤ k < K; '
+            'g = minₖ |fract((1+√2) p·(cos θ, sin θ) + 0.5 sin(k + 0.00003t)) − 0.5|; '
+            'V = max(exp(−95g), 0.15 exp(−0.35‖p‖²))');
       case 'mandelbulb.frag':
       case 'mandelbox_3d_gpu.frag':
         final legacy = file == 'mandelbulb.frag';
@@ -768,6 +839,18 @@ class FractalMathematics {
   /// The viewer scales the RK4 step budget with zoom before the shader cap.
   static const aizawaShader = 'shaders/strange_attractors/aizawa_gpu.frag';
 
+  /// Geometry and tiling rules that use the live GPU iteration budget.
+  static const reviewedGeometryShaders = {
+    'shaders/ifs_and_geometric/sierpinski_carpet_gpu.frag',
+    'shaders/ifs_and_geometric/sierpinski_pentagon_gpu.frag',
+    'shaders/ifs_and_geometric/barnsley_fern_gpu.frag',
+    'shaders/ifs_and_geometric/levy_tapestry_gpu.frag',
+    'shaders/ifs_and_geometric/fractal_canopy_gpu.frag',
+    'shaders/ifs_and_geometric/steiner_chain_gpu.frag',
+    'shaders/ifs_and_geometric/penrose_tiling_gpu.frag',
+    'shaders/ifs_and_geometric/ammann_beenker_gpu.frag',
+  };
+
   /// Cellular rules whose viewer formulas describe the GPU grid.
   static const reviewedCellularShaders = {
     'shaders/cellular_and_stochastic/wolfram_rule30_gpu.frag',
@@ -813,8 +896,7 @@ class FractalMathematics {
         'shaders/strange_attractors/threeply_gpu.frag',
         'shaders/3d_and_hypercomplex/hypercomplex_escape_time/quaternion_julia_2d_gpu.frag',
         'shaders/3d_and_hypercomplex/hypercomplex_escape_time/hypercomplex_newton_gpu.frag',
-        'shaders/ifs_and_geometric/ammann_beenker_gpu.frag',
-        'shaders/ifs_and_geometric/penrose_tiling_gpu.frag',
+        ...reviewedGeometryShaders,
         'shaders/ifs_and_geometric/apollonian_gasket_gpu.frag',
         'shaders/3d_and_hypercomplex/raymarched_volumes/apollonian_sphere_packing_gpu.frag',
         ...reviewedCellularShaders,

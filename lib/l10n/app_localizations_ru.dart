@@ -1801,6 +1801,18 @@ class AppLocalizationsRu extends AppLocalizations {
       'Кубическое множество Жюлиа на кватернионах';
 
   @override
+  String get mathFiniteConstruction =>
+      'Конечное построение, а не бесконечный фрактал.';
+
+  @override
+  String get mathOrbitSample =>
+      'Показана лишь конечная выборка точек одной орбиты.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Соседние окружности разделены промежутком и не касаются друг друга.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Из каждого пикселя начинается конечная орбита. Изображение не показывает весь аттрактор.';
 

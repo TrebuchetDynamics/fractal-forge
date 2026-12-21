@@ -1,5 +1,8 @@
 {
   "@@locale": "pt_BR",
+  "mathFiniteConstruction": "Construção finita, não um fractal infinito.",
+  "mathOrbitSample": "Apenas uma amostra finita de uma única órbita é exibida.",
+  "mathSeparatedCircles": "Os círculos vizinhos estão separados, não são tangentes.",
   "mathPixelOrbitLimits": "Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.",
   "mathSteffensen": "Método de Steffensen",
   "mathElementaryLimits": "Somente as regras 90 e 150 usam fórmulas fechadas. As demais usam texturas.",

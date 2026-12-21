@@ -1793,6 +1793,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'جوليا تكعيبية بالرباعيات';
 
   @override
+  String get mathFiniteConstruction => 'بناء محدود، وليس كسيرًا لانهائيًا.';
+
+  @override
+  String get mathOrbitSample => 'تُعرض عينة محدودة فقط من مدار واحد.';
+
+  @override
+  String get mathSeparatedCircles => 'الدوائر المتجاورة منفصلة وليست متماسة.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'يبدأ من كل بكسل مدار محدود الخطوات. لا تعرض الصورة الجاذب بأكمله.';
 

@@ -1798,6 +1798,18 @@ class AppLocalizationsDe extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kubische Quaternionen-Julia-Menge';
 
   @override
+  String get mathFiniteConstruction =>
+      'Endliche Konstruktion, kein unendliches Fraktal.';
+
+  @override
+  String get mathOrbitSample =>
+      'Nur eine endliche Stichprobe einer einzigen Bahn wird gezeigt.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Benachbarte Kreise haben Abstand und berühren sich nicht.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Jedes Pixel startet eine endliche Bahn. Das Bild zeigt nicht den gesamten Attraktor.';
 

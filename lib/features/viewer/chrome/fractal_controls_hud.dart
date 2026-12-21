@@ -30,9 +30,10 @@ Map<String, Object> viewerFormulaParams(FractalController controller) {
   final params = controller.params;
   final iterations = params['iterations'];
   final shader = controller.module.shaderAsset;
-  final cellular = FractalMathematics.reviewedCellularShaders.contains(shader);
+  final useGpuCap = FractalMathematics.reviewedCellularShaders.contains(shader) ||
+      FractalMathematics.reviewedGeometryShaders.contains(shader);
   if (iterations is! num ||
-      (!cellular &&
+      (!useGpuCap &&
           shader != FractalMathematics.aizawaShader &&
           !FractalMathematics.reviewedRayMarchedShaders.contains(shader))) {
     return params;
@@ -43,7 +44,7 @@ Map<String, Object> viewerFormulaParams(FractalController controller) {
   );
   return {
     ...params,
-    'iterations': cellular
+    'iterations': useGpuCap
         ? GpuIterationPolicy.effectiveGpuIterations(
             scaledIterations: scaled,
             isWeb: kIsWeb,

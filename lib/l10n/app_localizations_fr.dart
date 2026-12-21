@@ -1804,6 +1804,18 @@ class AppLocalizationsFr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia cubique en quaternions';
 
   @override
+  String get mathFiniteConstruction =>
+      'Construction finie, pas une fractale infinie.';
+
+  @override
+  String get mathOrbitSample =>
+      'Seul un échantillon fini d’une seule orbite est affiché.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Les cercles voisins sont séparés, pas tangents.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Chaque pixel est le départ d’une orbite finie. L’image ne trace pas l’attracteur entier.';
 

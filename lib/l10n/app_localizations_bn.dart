@@ -1796,6 +1796,16 @@ class AppLocalizationsBn extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'ঘন কোয়াটার্নিয়ন জুলিয়া';
 
   @override
+  String get mathFiniteConstruction => 'সসীম নির্মাণ, অসীম ফ্র্যাক্টাল নয়।';
+
+  @override
+  String get mathOrbitSample => 'শুধু একটি কক্ষপথের সসীম নমুনা দেখানো হয়েছে।';
+
+  @override
+  String get mathSeparatedCircles =>
+      'পাশাপাশি বৃত্তগুলো আলাদা, পরস্পরকে স্পর্শ করে না।';
+
+  @override
   String get mathPixelOrbitLimits =>
       'প্রতিটি পিক্সেল থেকে সীমিত ধাপের একটি কক্ষপথ শুরু হয়। ছবিতে পুরো আকর্ষক দেখানো হয় না।';
 

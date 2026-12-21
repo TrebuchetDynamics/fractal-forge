@@ -1797,6 +1797,18 @@ class AppLocalizationsFa extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'جولیای کواترنیونی درجه سه';
 
   @override
+  String get mathFiniteConstruction =>
+      'ساختی متناهی است، نه فراکتالی نامتناهی.';
+
+  @override
+  String get mathOrbitSample =>
+      'فقط نمونه‌ای متناهی از یک مدار نمایش داده می‌شود.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'دایره‌های مجاور از هم جدا هستند و بر هم مماس نیستند.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'هر پیکسل آغاز یک مدار با تعداد گام‌های محدود است. تصویر کل جاذب را نشان نمی‌دهد.';
 

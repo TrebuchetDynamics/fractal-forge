@@ -1806,6 +1806,18 @@ class AppLocalizationsFil extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kubikong Quaternion Julia';
 
   @override
+  String get mathFiniteConstruction =>
+      'May hangganan ang pagbuo, hindi ito fraktal na walang hanggan.';
+
+  @override
+  String get mathOrbitSample =>
+      'Limitadong sampol lang ng iisang orbita ang ipinapakita.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Magkahiwalay ang magkatabing bilog at hindi nagdidikit.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Sa bawat pixel nagsisimula ang isang orbit na may limitadong bilang ng hakbang. Hindi ipinapakita ang buong attractor.';
 
