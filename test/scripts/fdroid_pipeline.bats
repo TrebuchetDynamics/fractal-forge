@@ -244,6 +244,7 @@ if [[ "${1:-}" == "pub" && "${2:-}" == "get" ]]; then
   exit 0
 fi
 if [[ "${1:-}" == "build" && "${2:-}" == "apk" ]]; then
+  [[ "$FDROID_BUILD" == 1 && " $* " == *" --split-per-abi "* ]] || exit 65
   mkdir -p build/app/outputs/flutter-apk
   for abi in armeabi-v7a arm64-v8a x86_64; do
     printf 'deterministic unsigned %s apk fixture\n' "$abi" > "build/app/outputs/flutter-apk/app-$abi-release.apk"
@@ -297,32 +298,35 @@ SH
   done
 }
 
-@test "Gradle assigns monotonic version codes to ABI split outputs" {
-  gradle="$REPO_ROOT/android/app/build.gradle.kts"
-  grep -Fq 'import com.android.build.gradle.internal.api.ApkVariantOutputImpl' "$gradle"
-  grep -Fq '"armeabi-v7a" to 1' "$gradle"
-  grep -Fq '"arm64-v8a" to 2' "$gradle"
-  grep -Fq '"x86_64" to 3' "$gradle"
-  grep -Fq 'versionCodeOverride = variant.versionCode * 10 + abiVersionCode' "$gradle"
+@test "Gradle configures unsigned F-Droid splits and single-ABI signed device builds" {
+  # Evaluate the real variants without compiling, signing or resolving app dependencies.
+  # Use the cached wrapper distribution directly: gradlew can download even with --offline.
+  src="$REPO_ROOT/android"
+  dist="$(sed -n 's|^distributionUrl=.*/\(gradle-.*\)\.zip$|\1|p' "$src/gradle/wrapper/gradle-wrapper.properties")"
+  gradle=("${GRADLE_USER_HOME:-$HOME/.gradle}/wrapper/dists/$dist"/*/gradle-*/bin/gradle)
+  [[ -x "${gradle[0]}" ]] || { echo "Missing offline Gradle distribution: $dist"; return 1; }
+  cd "$BATS_TEST_TMPDIR"
+  mkdir -p android/app android/gradle/wrapper
+  cp "$REPO_ROOT/pubspec.yaml" .
+  cp "$src"/{*.gradle.kts,gradle.properties} android/
+  cp "$src/gradle/wrapper/gradle-wrapper.properties" android/gradle/wrapper/
+  cp "$src/app/"{build.gradle.kts,proguard-rules.pro} android/app/
+  # A fresh checkout has no android/local.properties. Use the release host SDK.
+  printf 'sdk.dir=%s\nflutter.sdk=%s\nflutter.versionCode=142\n' \
+    "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}}" "$FLUTTER_ROOT" > android/local.properties
+  check=(timeout 120 "${gradle[0]}" --offline --no-daemon -q -p android
+         -I "$BATS_TEST_DIRNAME/android_packaging.gradle" :app:checkPackaging)
+  FDROID_BUILD=1 "${check[@]}" -Psplit-per-abi=true
+  # Isolate the app's own filter: Flutter otherwise pre-populates all three ABIs.
+  FDROID_BUILD=0 "${check[@]}" -Pdisable-abi-filtering=true -Prelease-abi=x86_64 -Ptarget-platform=android-x64
 }
 
-@test "release APK configuration removes F-Droid binary scanner blockers" {
-  gradle="$REPO_ROOT/android/app/build.gradle.kts"
-  proguard="$REPO_ROOT/android/app/proguard-rules.pro"
-  grep -Fq 'includeInApk = false' "$gradle"
-  grep -Fq 'includeInBundle = false' "$gradle"
-  ! grep -Fqx -- '-keep class io.flutter.** { *; }' "$proguard"
+@test "release ProGuard rules exclude the blanket Flutter keep rule" {
+  ! grep -Fqx -- '-keep class io.flutter.** { *; }' "$REPO_ROOT/android/app/proguard-rules.pro"
 }
 
-@test "release APKs use the reproducible split build path" {
-  grep -Fq -- '--split-per-abi' "$REPO_ROOT/scripts/release.sh"
-  grep -Fq 'repro_root=/tmp/fractal-forge-reproducible' "$REPO_ROOT/scripts/release.sh"
-}
-
-@test "release scripts perform reproducible source builds and official scans" {
+@test "the release SDK pin and read-only workflow inventory are current" {
   [ "$(cat "$REPO_ROOT/fdroid/flutter.version")" = 3.47.9 ]
-  grep -Fq 'scanner --exit-code' "$REPO_ROOT/scripts/ci/fdroid-scan.sh"
-  grep -Fq 'base_code * 10 + 3' "$REPO_ROOT/scripts/ci/fdroid-scan.sh"
   # Only nonpublishing checks are authorized on GitHub: the pull request
   # check and the isolated Rust check. Neither may read a secret.
   [ "$(ls -A "$REPO_ROOT/.github/workflows" | tr '\n' ' ')" = "flutter.yml rust.yml " ]
