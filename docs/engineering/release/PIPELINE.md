@@ -31,7 +31,11 @@ links to the host logs. Earlier attempts retain their original paths.
 Windows and Apple targets still require native hosts.
 
 For a known partial release use `./release.sh --version X.Y.Z` after
-checking the receipts. This keeps the committed English and Spanish notes.
+checking the receipts. If `vX.Y.Z` exists, the run uses the tagged commit
+and its English and Spanish store notes, even after later merges to `main`.
+The tag must be in the history of `origin/main`, and both commits must carry
+the same version and build number in `fdroid/version.properties`. You can
+finish the release this way until a newer version is prepared on `main`.
 An unknown publication exits nonzero. Reconcile the remote result before
 retrying. Web response mismatches include the affected URLs and headers.
 When Play has confirmed the upload but storefront visibility is pending,
