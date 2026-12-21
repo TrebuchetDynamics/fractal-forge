@@ -10,7 +10,7 @@ base="$(sed -n 's/^versionCode=//p' "$marker")"
 fail() { echo "F-Droid build check: $*" >&2; exit 1; }
 
 if [[ $# == 0 ]]; then
-  commit="$(git -C "$project" rev-parse --verify "refs/tags/v$version^{commit}" 2>/dev/null)" ||
+  commit="$(timeout -k 10 60 git -C "$project" rev-parse --verify "refs/tags/v$version^{commit}" 2>/dev/null)" ||
     fail "missing tag v$version; supply --commit=SHA"
 elif [[ $# == 1 && $1 == --commit=* ]]; then
   commit="${1#--commit=}"
@@ -18,24 +18,27 @@ else
   fail 'usage: scripts/ci/fdroid-build-check.sh [--commit=SHA]'
 fi
 
-[[ "$(podman --remote=false info --format '{{.Host.Security.Rootless}}')" == true ]] ||
-  fail 'local rootless Podman is required'
+rootless=$(timeout -k 10 60 podman --remote=false info --format '{{.Host.Security.Rootless}}') ||
+  fail "cannot query local Podman (exit $?)"
+[[ $rootless == true ]] || fail 'local rootless Podman is required'
 echo "Build image: $image"
-podman --remote=false image exists "$image" || {
+timeout -k 10 60 podman --remote=false image exists "$image" || {
+  status=$?
+  [[ $status == 1 ]] || fail "check local Podman image storage (exit $status)"
   echo "podman pull $image" >&2
   exit 1
 }
 
 root="$(mktemp -d "${TMPDIR:-/tmp}/fdroid-build.XXXXXXXX")"
-trap 'podman --remote=false unshare rm -rf -- "$root"' EXIT
+trap 'timeout -k 10 120 podman --remote=false unshare rm -rf -- "$root" || fail "cleanup failed: $root"' EXIT
 root="$(realpath -- "$root")"
 [[ $root != *:* ]] || fail 'use a TMPDIR without a colon'
-"$project/scripts/build-fdroid.sh" --metadata-only --output-dir="$root" \
+timeout --verbose -k 10 60 "$project/scripts/build-fdroid.sh" --metadata-only --output-dir="$root" \
   --version="$version" --build-number="$base" --commit="$commit"
 codes=("${base}1" "${base}2" "${base}3")
 work="$root/fdroiddata"
 upstream="$root/upstream"
-timeout 600 git clone --depth=1 https://gitlab.com/fdroid/fdroiddata.git "$upstream"
+timeout --verbose -k 10 600 git clone --depth=1 https://gitlab.com/fdroid/fdroiddata.git "$upstream"
 mkdir "$work/srclibs" "$work/config"
 for file in "$upstream"/srclibs/flutter.yml "$upstream"/config/{categories.yml,category_*.png}; do
   [[ -f $file && ! -L $file && ! -L ${file%/*} ]] || fail "expected regular public input: $file"
@@ -104,7 +107,9 @@ BUILD
 )
 
 failed=0
-podman --remote=false run --rm --pull=never --http-proxy=false --network=bridge \
+# Podman's container timer does not cover a blocked client at startup or teardown.
+timeout --foreground --verbose -k 30 14700 podman --remote=false run --rm \
+  --pull=never --http-proxy=false --network=bridge \
   --timeout=14400 --volume "$work:/check:rw" --user=0 --entrypoint=/bin/bash \
   "$image" -c "$job" build-check "$app" "${codes[@]}" || {
     echo "Podman exited with status $?; build check failed" >&2

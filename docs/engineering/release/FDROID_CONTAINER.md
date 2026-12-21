@@ -126,6 +126,9 @@ trees stay in the disposable container. Cleanup uses `podman unshare` so it
 can remove files owned by subordinate UIDs.
 
 The four-hour limit covers setup and all three builds in one container.
+GNU `timeout` also bounds the host commands: one minute each for tag lookup,
+Podman checks and recipe generation, ten minutes for the public clone, four
+hours and five minutes for the Podman client, and two minutes for cleanup.
 Podman runs locally (`--remote=false`, `--pull=never`) with bridge networking
 and `--http-proxy=false`. Unlike the scanner, this job needs package upgrades,
 `sudo` and room for Gradle processes. It follows F-Droid's current

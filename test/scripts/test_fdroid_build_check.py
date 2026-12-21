@@ -51,7 +51,7 @@ fault = os.environ['FAULT']
 if args == ['info', '--format', '{{.Host.Security.Rootless}}']:
     print('false' if fault == 'rootful' else 'true')
 elif args[:2] == ['image', 'exists']:
-    sys.exit(int(fault == 'uncached'))
+    sys.exit(125 if fault == 'storage_error' else int(fault == 'uncached'))
 elif args[0] == 'run':
     mount = Path(args[args.index('--volume') + 1].split(':')[0])
     files = {str(p.relative_to(mount)): p.read_text() for p in mount.rglob('*') if p.is_file()}
@@ -130,13 +130,16 @@ def test_rejects_failed_build_missing_proof_or_runtime_error(tmp_path, fault):
         assert f'{CODES[2]}: accepted' in result.stdout
 
 
-@pytest.mark.parametrize('fault', ['uncached', 'rootful', 'missing_tag'])
+@pytest.mark.parametrize('fault', ['uncached', 'storage_error', 'rootful', 'missing_tag'])
 def test_prerequisites_stop_before_run(tmp_path, fault):
     result, calls = invoke(tmp_path, fault)
     assert result.returncode != 0
     assert not any('run' in call or 'pull' in call for call in calls)
     if fault == 'uncached':
         assert f'podman pull {IMAGE}' in result.stdout.splitlines()
+    elif fault == 'storage_error':
+        assert 'podman pull' not in result.stdout
+        assert 'storage' in result.stdout and '125' in result.stdout
     elif fault == 'missing_tag':
         assert f"v{MARKER['versionName']}" in result.stdout and '--commit' in result.stdout
     else:
