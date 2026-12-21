@@ -1796,6 +1796,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia quaternion bậc ba';
 
   @override
+  String get mathFiniteConstruction =>
+      'Cấu trúc hữu hạn, không phải phân dạng vô hạn.';
+
+  @override
+  String get mathOrbitSample =>
+      'Chỉ hiển thị một mẫu hữu hạn từ một quỹ đạo duy nhất.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Các đường tròn kề nhau cách nhau, không tiếp xúc.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Mỗi điểm ảnh là điểm đầu của một quỹ đạo hữu hạn. Hình ảnh không thể hiện toàn bộ tập hút.';
 

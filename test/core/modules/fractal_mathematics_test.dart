@@ -11,6 +11,103 @@ void main() {
   FractalMathematics math(String id) =>
       repo.byCatalogId('core.$id').mathematics;
 
+  const geometry = {
+    'sierpinski_carpet',
+    'sierpinski_pentagon',
+    'barnsley_fern',
+    'levy_tapestry',
+    'fractal_canopy',
+    'steiner_chain',
+    'penrose_tiling',
+    'ammann_beenker',
+  };
+
+  test('gallery geometry entries show the renderer’s rule', () {
+    final shaders = geometry.map((id) => registry.byId(id).shaderAsset).toSet();
+    expect(shaders, hasLength(8));
+    expect(
+      registry.modules
+          .where((m) => shaders.contains(m.shaderAsset))
+          .map((m) => m.id),
+      unorderedEquals(geometry),
+    );
+    final rules = <String>{};
+    for (final id in geometry) {
+      final entry = repo.byCatalogId('core.$id');
+      final result = entry.mathematics.describeFormula(
+        AppLocalizationsEn(),
+        entry.module.defaultPreset.params,
+      );
+      expect(result.warning, isFalse, reason: '$id: ${result.text}');
+      expect(entry.mathematics.qualification, isNot('Unverified identity'));
+      expect(entry.mathematics.algebra, 'Real');
+      expect(entry.mathematics.method, isNot('Unverified'));
+      rules.add(result.text);
+    }
+    expect(rules, hasLength(8));
+  });
+
+  test('gallery geometry rules follow shader budgets and bailout', () {
+    for (final id in geometry) {
+      final m = math(id);
+      expect(m.formula({'iterations': 73}), contains('N = 73;'), reason: id);
+    }
+    for (final id in ['levy_tapestry', 'fractal_canopy', 'steiner_chain']) {
+      expect(math(id).formula({'bailout': 5.25}), contains('B = 5.25;'));
+    }
+    expect(
+      math('sierpinski_carpet').formula({'iterations': 600}),
+      contains('N = 500;'),
+    );
+    expect(
+      math('fractal_canopy').formula({'iterations': 4}),
+      contains('N = 8;'),
+    );
+    expect(
+      math('steiner_chain').formula({'iterations': 5}),
+      contains('N = 12;'),
+    );
+  });
+
+  test('gallery geometry distinguishes finite constructions and samples', () {
+    expect(
+      math('sierpinski_carpet').formula({}),
+      contains('‖fract(qᵢ + 0.5) − 0.5‖∞ < 1/6'),
+    );
+    final pentagon = math('sierpinski_pentagon').formula({});
+    expect(pentagon, contains('2.618034z − 1.618034v'));
+    expect(pentagon, contains('floor(N/18)'));
+    final fern = math('barnsley_fern');
+    expect(fern.qualification, contains('finite sample'));
+    expect(fern.formula({}), contains('0.85x + 0.04y'));
+    expect(fern.formula({}), contains('10 ≤ n ≤ N'));
+    final levy = math('levy_tapestry').formula({});
+    expect(levy, contains('floor(N/8)'));
+    expect(levy, contains('1.2 max(2,B)'));
+    final canopy = math('fractal_canopy').formula({});
+    expect(canopy, contains('0.73'));
+    expect(canopy, contains('clamp((B−2)/6,0,1)'));
+    final chain = math('steiner_chain');
+    expect(chain.qualification, contains('not tangent'));
+    expect(chain.formula({}), contains('0.55 sin(π/n)'));
+  });
+
+  test('gallery tilings are projected stripes, not verified substitutions', () {
+    for (final id in ['penrose_tiling', 'ammann_beenker']) {
+      expect(
+        math(id).qualification,
+        'Tiling-inspired; exact substitution tiling unverified',
+      );
+    }
+    final penrose = math('penrose_tiling').formula({});
+    expect(penrose, contains('2πk/5'));
+    expect(penrose, contains('floor(N/24)'));
+    final ammann = math('ammann_beenker').formula({});
+    expect(ammann, contains('πk/8'));
+    expect(ammann, contains('0.03N'));
+    expect(ammann, contains('sin(k + 0.00003t)'));
+  });
+
   test(
     'gallery cellular entries and shared shaders show the renderer’s rule',
     () {

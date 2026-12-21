@@ -1794,6 +1794,17 @@ class AppLocalizationsUr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'مکعب کواترنیئن جولیا';
 
   @override
+  String get mathFiniteConstruction =>
+      'یہ محدود تعمیر ہے، لامتناہی فریکٹل نہیں۔';
+
+  @override
+  String get mathOrbitSample => 'صرف ایک مدار کا محدود نمونہ دکھایا گیا ہے۔';
+
+  @override
+  String get mathSeparatedCircles =>
+      'پڑوسی دائرے الگ ہیں اور ایک دوسرے کو نہیں چھوتے۔';
+
+  @override
   String get mathPixelOrbitLimits =>
       'ہر پکسل سے محدود مراحل والا مدار شروع ہوتا ہے۔ تصویر پورا جاذب نہیں دکھاتی۔';
 

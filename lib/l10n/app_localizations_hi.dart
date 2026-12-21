@@ -1796,6 +1796,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'घन क्वाटरनियन जूलिया';
 
   @override
+  String get mathFiniteConstruction => 'सीमित रचना है, अनंत फ्रैक्टल नहीं।';
+
+  @override
+  String get mathOrbitSample => 'केवल एक कक्षा का सीमित नमूना दिखाया गया है।';
+
+  @override
+  String get mathSeparatedCircles =>
+      'पड़ोसी वृत्त अलग हैं, एक-दूसरे को नहीं छूते।';
+
+  @override
   String get mathPixelOrbitLimits =>
       'हर पिक्सेल से सीमित चरणों वाली कक्षा शुरू होती है। चित्र पूरा आकर्षक नहीं दिखाता।';
 

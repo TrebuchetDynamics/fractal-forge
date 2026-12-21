@@ -1788,6 +1788,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '3차 사원수 줄리아 집합';
 
   @override
+  String get mathFiniteConstruction => '유한한 단계로 구성되며 무한 프랙털이 아닙니다.';
+
+  @override
+  String get mathOrbitSample => '하나의 궤도에서 유한한 수의 점만 표시합니다.';
+
+  @override
+  String get mathSeparatedCircles => '이웃한 원은 떨어져 있으며 서로 접하지 않습니다.';
+
+  @override
   String get mathPixelOrbitLimits =>
       '각 픽셀에서 시작해 궤도를 유한한 횟수만큼 계산합니다. 끌개 전체를 그린 것은 아닙니다.';
 

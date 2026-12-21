@@ -3693,6 +3693,24 @@ abstract class AppLocalizations {
   /// **'Cubic Quaternion Julia'**
   String get moduleCubicQuaternionJulia;
 
+  /// Formula and limits: the geometric shader stops after finitely many steps. Keep short for the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite construction, not an infinite fractal.'**
+  String get mathFiniteConstruction;
+
+  /// Formula and limits: the fern draws points from a single finite orbit. Keep short for the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a finite sample of one orbit is shown.'**
+  String get mathOrbitSample;
+
+  /// Formula and limits: the smaller circles in the Steiner pattern do not touch each other. Keep short for the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Neighboring circles are separated, not tangent.'**
+  String get mathSeparatedCircles;
+
   /// Formula and limits: each pixel seeds a finite map iteration, not the whole attractor. Keep short for the viewer.
   ///
   /// In en, this message translates to:

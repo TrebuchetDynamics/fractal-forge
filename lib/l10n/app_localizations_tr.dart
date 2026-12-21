@@ -1797,6 +1797,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Kübik Kuaterniyon Julia';
 
   @override
+  String get mathFiniteConstruction =>
+      'Sonlu bir yapı, sonsuz bir fraktal değil.';
+
+  @override
+  String get mathOrbitSample =>
+      'Tek bir yörüngeden yalnızca sonlu bir örneklem gösterilir.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Komşu çemberler ayrıdır, birbirine teğet değildir.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Her piksel sonlu bir yörünge başlatır. Görüntü çekicinin tamamını göstermez.';
 

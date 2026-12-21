@@ -1793,6 +1793,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia Kuaternion Kubik';
 
   @override
+  String get mathFiniteConstruction =>
+      'Konstruksi berhingga, bukan fraktal tak berhingga.';
+
+  @override
+  String get mathOrbitSample =>
+      'Hanya sampel berhingga dari satu orbit yang ditampilkan.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Lingkaran yang bersebelahan terpisah, tidak bersinggungan.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Setiap piksel memulai orbit berhingga. Gambar tidak menunjukkan seluruh atraktor.';
 

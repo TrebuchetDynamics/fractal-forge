@@ -1788,6 +1788,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '3次四元数ジュリア集合';
 
   @override
+  String get mathFiniteConstruction => '有限回の構成であり、無限のフラクタルではありません。';
+
+  @override
+  String get mathOrbitSample => '単一の軌道から有限個の点だけを表示します。';
+
+  @override
+  String get mathSeparatedCircles => '隣り合う円は離れており、接していません。';
+
+  @override
   String get mathPixelOrbitLimits =>
       '各ピクセルを始点に有限回だけ軌道を計算します。アトラクター全体を描いたものではありません。';
 

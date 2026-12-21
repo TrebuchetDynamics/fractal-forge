@@ -100,8 +100,8 @@ void main() {
           ? 'Teselados aperiódicos relacionados; no son alias'
           : 'Related aperiodic tilings; not aliases';
       final family = spanish
-          ? 'Teselados, sustituciones y sistemas L · No verificado · Vista 2D · No verificado'
-          : 'Tilings, substitutions and L-systems · Unverified · 2D view · Unverified';
+          ? 'Teselados, sustituciones y sistemas L · Real · Vista 2D · Visualización inspirada en teselados'
+          : 'Tilings, substitutions and L-systems · Real · 2D view · Tiling-inspired visualization';
       expect(find.text(qualification), findsNothing);
       expect(find.text(relationship), findsNothing);
       await tester.tap(find.text(details));
@@ -110,6 +110,24 @@ void main() {
       expect(find.text(relationship), findsOneWidget);
       expect(find.text(family), findsOneWidget);
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('unreviewed packing retains its fallback facets ($language)',
+        (tester) async {
+      await tester.pumpWidget(wrap(
+        FractalMathSummary(
+          module: harness.registry.byId('apollonian_gasket'),
+          collapsible: true,
+        ),
+        language,
+      ));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text(details));
+      await tester.pumpAndSettle();
+      final family = spanish
+          ? 'IFS y construcciones geométricas · No verificado · Vista 2D · No verificado'
+          : 'IFS and geometric constructions · Unverified · 2D view · Unverified';
+      expect(find.text(family), findsOneWidget);
     });
 
     testWidgets(
