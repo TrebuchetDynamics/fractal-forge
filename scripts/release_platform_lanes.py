@@ -16,6 +16,7 @@ import tarfile
 import tempfile
 import time
 import zipfile
+import zlib
 from pathlib import Path
 from typing import Any, Callable
 from urllib.parse import quote, urlsplit
@@ -402,7 +403,7 @@ def check_host_paths(lane: str, artifacts: list[Path], log_dir: Path) -> Path | 
     for artifact in artifacts:
         try:
             members = scan_host_paths(artifact, paths)
-        except (OSError, EOFError, tarfile.TarError, zipfile.BadZipFile, RuntimeError) as error:
+        except (OSError, EOFError, tarfile.TarError, zipfile.BadZipFile, zlib.error, RuntimeError) as error:
             reason = f"host-path-scan: cannot read {artifact.name} ({type(error).__name__})"
             break
         for name in members:

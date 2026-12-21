@@ -618,9 +618,15 @@ class FdroidDistributionTest(unittest.TestCase):
                     refs.mkdir()
                     for abi, code in zip(('armeabi-v7a', 'arm64-v8a', 'x86_64'), CODES):
                         apk = refs / f'fractal-forge-android-{abi}-v{plan.version}.apk'
-                        if fault == 'host-path' and abi == 'x86_64':
+                        if fault in ('host-path', 'corrupt-member') and abi == 'x86_64':
+                            member = 'lib/x86_64/libapp.so'
                             with zipfile.ZipFile(apk, 'w', zipfile.ZIP_DEFLATED) as archive:
-                                archive.writestr('lib/x86_64/libapp.so', b'/fixture/home/someone/x.rs')
+                                archive.writestr(member, b'/fixture/home/someone/x.rs')
+                            if fault == 'corrupt-member':
+                                # Damage the first deflate block, leaving the ZIP directory readable.
+                                data = bytearray(apk.read_bytes())
+                                data[data.index(member.encode()) + len(member)] = 0xff
+                                apk.write_bytes(data)
                         else:
                             apk.write_text(code)
                     return subprocess.CompletedProcess(args, 0, '', '')
@@ -657,7 +663,7 @@ class FdroidDistributionTest(unittest.TestCase):
                 self.assertEqual(mr.return_value.update.call_args.args[3], recipe.read_text())
                 self.assertEqual(recipe.read_text().count('    binary:'), 3)
             if not log_error:
-                stage = 'fdroid-references-host-path-scan' if fault == 'host-path' else 'fdroid-image-build'
+                stage = 'fdroid-image-build' if self.image_started else 'fdroid-references-host-path-scan'
                 self.log = json.loads((root / f'logs/{stage}.json').read_text())
 
     def test_reference_apk_with_host_path_is_not_published(self):
@@ -671,6 +677,14 @@ class FdroidDistributionTest(unittest.TestCase):
         self.assertNotIn('/fixture/home/someone', json.dumps(self.log))
         self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
         self.assertEqual(self.mr['status'], 'skipped')
+
+    def test_unreadable_reference_member_does_not_abort_other_destinations(self):
+        self.distribute('corrupt-member')
+        self.assertEqual(self.refs['status'], 'failed')
+        self.assertFalse(self.image_started)
+        self.assertIn('host-path-scan: cannot read fractal-forge-android-x86_64', self.refs['reason'])
+        self.assertEqual(self.log['status'], 'failed')
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
 
     def test_log_write_error_does_not_abort_distribution_or_hide_timeout(self):
         with patch('sys.stderr', new_callable=StringIO) as messages:
