@@ -1798,6 +1798,13 @@ class AppLocalizationsTh extends AppLocalizations {
       'แต่ละพิกเซลเป็นจุดเริ่มต้นของวงโคจรที่มีจำนวนขั้นจำกัด ภาพนี้ไม่ได้แสดงตัวดึงดูดทั้งหมด';
 
   @override
+  String get mathSteffensen => 'วิธีของสเตฟเฟนเซน';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'ประมาณค่าฟังก์ชันซีตาด้วยจำนวนพจน์จำกัด สีไม่ใช่หลักฐานว่าลู่เข้า';
+
+  @override
   String get mathAizawaLimits =>
       'ภาพนี้ฉายเส้นทางสั้น ๆ หกเส้นที่คำนวณด้วยวิธีเชิงตัวเลขลงบนระนาบ';
 

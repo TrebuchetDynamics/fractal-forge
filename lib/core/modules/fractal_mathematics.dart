@@ -1,3 +1,7 @@
+// Third-party: newton-method, see THIRD_PARTY_NOTICES.md
+// Third-party: steffensen-method, see THIRD_PARTY_NOTICES.md
+// Third-party: dirichlet-eta-zeta, see THIRD_PARTY_NOTICES.md
+// Third-party: quadratic-mandelbrot-julia, see THIRD_PARTY_NOTICES.md
 // Third-party: clifford, see THIRD_PARTY_NOTICES.md
 // Third-party: gumowski-mira, see THIRD_PARTY_NOTICES.md
 // Third-party: hopalong, see THIRD_PARTY_NOTICES.md
@@ -158,6 +162,28 @@ class FractalMathematics {
           : 'Escape-time';
       qualification =
           'Source-reviewed recurrence; numerical regularization may apply';
+    } else if (file == 'mandel_julia_dual_gpu.frag') {
+      view = 'Escape/boundedness view';
+      method = 'Escape-time';
+      qualification =
+          'Source-reviewed recurrence; named starting configuration';
+    } else if (file == 'zeta_newton_gpu.frag') {
+      algebra = 'Complex';
+      view = 'Root basins';
+      method = 'Newton';
+      qualification = _english.mathZetaNewtonLimits;
+    } else if (const {
+      'newton_z4_gpu.frag',
+      'newton_z5_gpu.frag',
+      'steffensen_z3_gpu.frag',
+    }.contains(file)) {
+      algebra = 'Complex';
+      view = 'Nearest-root basin coloring';
+      method = file == 'steffensen_z3_gpu.frag'
+          ? _english.mathSteffensen
+          : 'Newton';
+      qualification =
+          'Source-reviewed update; color does not prove convergence';
     } else if (const {
       'newton_z3_gpu.frag',
       'halley_gpu.frag',
@@ -559,6 +585,11 @@ class FractalMathematics {
       case 'recursive_sine_sphere_gpu.frag':
         final phase = values['animate'] == true ? 'phi+0.0002*t' : 'phi';
         return display('C(x,y,z)=(y,z,x); q(0)=p; q(n+1)=q(n)+a*2^-n*sin(2^n*C(q(n))+phase(t)), 0<=n<N; |q(N)|-R=0; N=${bounded('depth').toInt()}, a=${bounded('strength')}, R=${bounded('radius')}, phi=${bounded('phase')}; phase(t)=$phase');
+      case 'mandel_julia_dual_gpu.frag':
+        return display('z(n+1) = z(n)^2 + c; '
+            '${l10n.moduleMandelbrot}: z(0) = 0, c = pixel; '
+            '${l10n.moduleJulia}: z(0) = pixel, '
+            'c = (${value('juliaCReal')}, ${value('juliaCImag')})');
       case 'julia_gpu.frag':
         return display('z(n+1) = z(n)^2 + c; c = (${value('juliaCReal')}, ${value('juliaCImag')}); z(0) = pixel');
       case 'phoenix_gpu.frag':
@@ -613,9 +644,26 @@ class FractalMathematics {
       case 'maze_ca_gpu.frag':
         return display(l10n.mathLifeRule(lifeLikeRuleName(
             bounded('birthMask'), bounded('survivalMask'))));
+      case 'steffensen_z3_gpu.frag':
+        return display('f(z) = z^3 - 1; w = z + f(z); '
+            'z(n+1) = z - f(z)/(w^2 + w*z + z^2); z(0) = pixel; '
+            '|z|^2 ≤ max(B^2, 64); B = ${bounded('bailout')}');
+      case 'zeta_newton_gpu.frag':
+        final terms = bounded('terms').toInt();
+        return display(l10n.mathRegularizedRule(
+            "s(n+1) = s - ζ_N(s)/ζ_N'(s); s(0) = pixel + 16i; "
+            'ζ_N(s) = η_N(s)/(1 - 2^(1-s)); '
+            'η_N(s) = Σ(k=1..N) (-1)^(k-1) k^(-s); N = $terms'));
       case 'newton_z3_gpu.frag':
+      case 'newton_z4_gpu.frag':
+      case 'newton_z5_gpu.frag':
+        final degree = switch (file) {
+          'newton_z4_gpu.frag' => 4,
+          'newton_z5_gpu.frag' => 5,
+          _ => 3,
+        };
         return display(l10n.mathNewtonRule(
-            'z(n+1) = z - ${bounded('relaxation', 1)}*f/f\'; f(z) = z^3 - 1'));
+            'z(n+1) = z - ${bounded('relaxation', 1)}*f/f\'; f(z) = z^$degree - 1'));
       case 'halley_gpu.frag':
         if (!_module.defaultPreset.params.containsKey('relaxation')) {
           return display(l10n.mathUnboundFormula(
@@ -682,6 +730,7 @@ class FractalMathematics {
         'shaders/3d_and_hypercomplex/raymarched_volumes/recursive_sine_sphere_gpu.frag',
         'shaders/legacy/escape_time/mandel_step_smooth.frag',
         'shaders/escape_time_family/core/julia_gpu.frag',
+        'shaders/escape_time_family/core/mandel_julia_dual_gpu.frag',
         'shaders/escape_time_family/core/phoenix_gpu.frag',
         'shaders/escape_time_family/families/multibrot/integer_powers/multibrot3_gpu.frag',
         'shaders/escape_time_family/families/tricorn/parameter_plane/tricorn_gpu.frag',
@@ -690,6 +739,10 @@ class FractalMathematics {
         'shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag',
         'shaders/trigonometric_and_transcendental/elementary_trig/cosine_mandelbrot_gpu.frag',
         'shaders/root_finding/newton_z3_gpu.frag',
+        'shaders/root_finding/newton_z4_gpu.frag',
+        'shaders/root_finding/newton_z5_gpu.frag',
+        'shaders/root_finding/steffensen_z3_gpu.frag',
+        'shaders/root_finding/zeta_newton_gpu.frag',
         'shaders/root_finding/halley_gpu.frag',
         'shaders/root_finding/householder_gpu.frag',
         'shaders/strange_attractors/clifford_gpu.frag',

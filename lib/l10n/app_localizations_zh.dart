@@ -1791,6 +1791,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mathPixelOrbitLimits => '每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。';
 
   @override
+  String get mathSteffensen => '斯特芬森法';
+
+  @override
+  String get mathZetaNewtonLimits => '以有限項近似 ζ 函數；顏色不能證明收斂';
+
+  @override
   String get mathAizawaLimits => '圖像將數值計算得到的六條短軌跡投影到平面上。';
 
   @override
@@ -8733,6 +8739,12 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mathPixelOrbitLimits => '每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。';
+
+  @override
+  String get mathSteffensen => '斯特芬森法';
+
+  @override
+  String get mathZetaNewtonLimits => '以有限項近似 ζ 函數；顏色不能證明收斂';
 
   @override
   String get mathAizawaLimits => '圖像將數值計算得到的六條短軌跡投影到平面上。';

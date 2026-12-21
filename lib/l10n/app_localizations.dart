@@ -3699,6 +3699,18 @@ abstract class AppLocalizations {
   /// **'Each pixel starts a finite orbit. The image does not show the full attractor.'**
   String get mathPixelOrbitLimits;
 
+  /// Short method label for the derivative-free root update in Formula and limits.
+  ///
+  /// In en, this message translates to:
+  /// **'Steffensen’s method'**
+  String get mathSteffensen;
+
+  /// Formula and limits: the Newton shader uses a finite series for zeta. Keep the convergence warning short.
+  ///
+  /// In en, this message translates to:
+  /// **'Finite zeta approximation; color does not prove convergence'**
+  String get mathZetaNewtonLimits;
+
   /// Formula and limits: explain the finite 3D sample and its 2D projection. Keep short for the viewer.
   ///
   /// In en, this message translates to:

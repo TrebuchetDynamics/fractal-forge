@@ -1797,6 +1797,13 @@ class AppLocalizationsId extends AppLocalizations {
       'Setiap piksel memulai orbit berhingga. Gambar tidak menunjukkan seluruh atraktor.';
 
   @override
+  String get mathSteffensen => 'Metode Steffensen';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Hampiran zeta dengan jumlah suku terbatas; warna tidak membuktikan konvergensi';
+
+  @override
   String get mathAizawaLimits =>
       'Gambar memproyeksikan enam lintasan pendek hasil perhitungan numerik ke sebuah bidang.';
 

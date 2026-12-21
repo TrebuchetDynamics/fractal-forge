@@ -633,6 +633,8 @@
   "mathDla3d": "Le particelle si muovono a caso e aderiscono alle facce vicine su un reticolo finito.",
   "moduleCubicQuaternionJulia": "Julia cubico a quaternioni",
   "mathPixelOrbitLimits": "Ogni pixel avvia un’orbita finita. L’immagine non mostra l’intero attrattore.",
+  "mathSteffensen": "Metodo di Steffensen",
+  "mathZetaNewtonLimits": "Approssimazione di zeta con un numero finito di termini; il colore non dimostra la convergenza",
   "mathAizawaLimits": "L’immagine proietta su un piano sei brevi traiettorie calcolate numericamente.",
   "mathRayMarching": "Avanzamento del raggio a passi",
   "mathRayMarchingLimits": "Il raggio avanza in base a una stima della distanza con un limite fisso di iterazioni.",

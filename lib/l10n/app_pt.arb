@@ -653,6 +653,8 @@
   "mathDla3d": "Partículas em movimento aleatório aderem às faces vizinhas em uma rede finita.",
   "moduleCubicQuaternionJulia": "Julia cúbico de quatérnios",
   "mathPixelOrbitLimits": "Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.",
+  "mathSteffensen": "Método de Steffensen",
+  "mathZetaNewtonLimits": "Aproximação de zeta com um número finito de termos; a cor não comprova a convergência",
   "mathAizawaLimits": "A imagem projeta seis trajetórias numéricas curtas em um plano.",
   "mathRayMarching": "Avanço do raio em etapas",
   "mathRayMarchingLimits": "O avanço do raio usa uma estimativa de distância com um limite fixo de iterações.",

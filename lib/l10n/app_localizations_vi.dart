@@ -1800,6 +1800,13 @@ class AppLocalizationsVi extends AppLocalizations {
       'Mỗi điểm ảnh là điểm đầu của một quỹ đạo hữu hạn. Hình ảnh không thể hiện toàn bộ tập hút.';
 
   @override
+  String get mathSteffensen => 'Phương pháp Steffensen';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Xấp xỉ hàm zeta bằng hữu hạn số hạng; màu sắc không chứng minh sự hội tụ';
+
+  @override
   String get mathAizawaLimits =>
       'Hình ảnh chiếu sáu quỹ đạo ngắn tính bằng phương pháp số lên một mặt phẳng.';
 

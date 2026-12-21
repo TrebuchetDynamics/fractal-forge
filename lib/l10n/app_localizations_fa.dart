@@ -1801,6 +1801,13 @@ class AppLocalizationsFa extends AppLocalizations {
       'هر پیکسل آغاز یک مدار با تعداد گام‌های محدود است. تصویر کل جاذب را نشان نمی‌دهد.';
 
   @override
+  String get mathSteffensen => 'روش استفنسن';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'تقریب تابع زتا با تعداد محدودی جمله؛ رنگ همگرایی را ثابت نمی‌کند';
+
+  @override
   String get mathAizawaLimits =>
       'تصویر، شش مسیر کوتاه را که به روش عددی محاسبه شده‌اند روی یک صفحه تصویر می‌کند.';
 

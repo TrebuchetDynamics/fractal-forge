@@ -327,6 +327,7 @@ void main() {
       boualiTrajectoryTask,
       gallery3dFormulasTask,
       galleryAttractorsTask,
+      galleryRootFindingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

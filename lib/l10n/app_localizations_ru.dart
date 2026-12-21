@@ -1805,6 +1805,13 @@ class AppLocalizationsRu extends AppLocalizations {
       'Из каждого пикселя начинается конечная орбита. Изображение не показывает весь аттрактор.';
 
   @override
+  String get mathSteffensen => 'Метод Стеффенсена';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Приближение дзета-функции конечным числом членов ряда; цвет не доказывает сходимость';
+
+  @override
   String get mathAizawaLimits =>
       'На плоскость проецируются шесть коротких траекторий, рассчитанных численно.';
 

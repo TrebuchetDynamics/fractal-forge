@@ -1805,6 +1805,13 @@ class AppLocalizationsPt extends AppLocalizations {
       'Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.';
 
   @override
+  String get mathSteffensen => 'Método de Steffensen';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Aproximação de zeta com um número finito de termos; a cor não comprova a convergência';
+
+  @override
   String get mathAizawaLimits =>
       'A imagem projeta seis trajetórias numéricas curtas em um plano.';
 
@@ -9190,6 +9197,13 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get mathPixelOrbitLimits =>
       'Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.';
+
+  @override
+  String get mathSteffensen => 'Método de Steffensen';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Aproximação de zeta com um número finito de termos; a cor não comprova a convergência';
 
   @override
   String get mathAizawaLimits =>

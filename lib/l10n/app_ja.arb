@@ -692,6 +692,8 @@
   "mathDla3d": "有限格子上でランダムに動く粒子が隣の面に付着します。",
   "moduleCubicQuaternionJulia": "3次四元数ジュリア集合",
   "mathPixelOrbitLimits": "各ピクセルを始点に有限回だけ軌道を計算します。アトラクター全体を描いたものではありません。",
+  "mathSteffensen": "ステフェンセン法",
+  "mathZetaNewtonLimits": "有限個の項を使ったゼータ関数の近似です。色は収束の証明にはなりません",
   "mathAizawaLimits": "数値計算で求めた6本の短い軌道を平面に投影します。",
   "mathRayMarching": "レイマーチング",
   "mathRayMarchingLimits": "レイマーチングでは、反復回数に一定の上限を設けて距離を推定します。",

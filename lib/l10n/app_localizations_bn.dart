@@ -1800,6 +1800,13 @@ class AppLocalizationsBn extends AppLocalizations {
       'প্রতিটি পিক্সেল থেকে সীমিত ধাপের একটি কক্ষপথ শুরু হয়। ছবিতে পুরো আকর্ষক দেখানো হয় না।';
 
   @override
+  String get mathSteffensen => 'স্টেফেনসেনের পদ্ধতি';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'সসীম সংখ্যক পদ দিয়ে জিটা ফাংশনের আনুমানিক মান; রং অভিসরণ প্রমাণ করে না';
+
+  @override
   String get mathAizawaLimits =>
       'ছবিতে সংখ্যাগত গণনায় পাওয়া ছয়টি ছোট গতিপথ একটি সমতলে প্রক্ষেপণ করা হয়েছে।';
 

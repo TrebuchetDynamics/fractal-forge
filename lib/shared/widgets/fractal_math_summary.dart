@@ -120,6 +120,9 @@ String mathematicalLabel(BuildContext context, String value) {
     'Rule-inspired procedural visualization' => l10n.mathInspiredRule,
     'Procedural rule view' => l10n.mathRuleView,
     'Procedural rule visualization' => l10n.mathRuleVisualization,
+    'Steffensen’s method' => l10n.mathSteffensen,
+    'Finite zeta approximation; color does not prove convergence' =>
+      l10n.mathZetaNewtonLimits,
     'Nearest-root basin coloring' => l10n.mathNearestRoot,
     'Escape/boundedness of initial conditions, not orbit density' => l10n.mathInitialConditions,
     '2D time-varying slice of 4D state' => l10n.mathTimeSlice,

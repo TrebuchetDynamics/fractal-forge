@@ -1808,6 +1808,13 @@ class AppLocalizationsFr extends AppLocalizations {
       'Chaque pixel est le départ d’une orbite finie. L’image ne trace pas l’attracteur entier.';
 
   @override
+  String get mathSteffensen => 'Méthode de Steffensen';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Approximation de zêta par un nombre fini de termes ; la couleur ne prouve pas la convergence';
+
+  @override
   String get mathAizawaLimits =>
       'L’image projette six courtes trajectoires calculées numériquement sur un plan.';
 
