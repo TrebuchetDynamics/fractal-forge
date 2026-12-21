@@ -179,6 +179,10 @@ class ReleaseNextPlanTest(unittest.TestCase):
 
 
 class UnattendedReleaseTest(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.object(release_next, "filesystem_space", return_value=(1, Path("/"), 500 * 1024**3)))
+        self.enterContext(patch.dict(release_next.os.environ, RELEASE_MIN_FREE_GB="8"))
+
     def test_failed_offline_gate_prints_stderr_tail_and_saves_json(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         gate = root / "scripts/ci/offline-gate.sh"
@@ -512,6 +516,7 @@ class TmpdirPreflightTest(unittest.TestCase):
             with (patch.dict(release_next.os.environ, {"TMPDIR": tmp, "PATH": tmp}, clear=True),
                   patch.object(release_next, "load_dotenv", return_value=[]),
                   patch.object(release_next, "local_defaults", return_value=[]),
+                  patch.object(release_next, "filesystem_space", return_value=(1, Path("/"), 500 * 1024**3)),
                   patch("release_platform_lanes._host_unavailable",
                         side_effect=AssertionError("host probes must not run")),
                   patch.object(release_next.Release, "plan", side_effect=AssertionError("planning must not run"))):
@@ -571,6 +576,11 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
         self.runner = FakeRunner(branch="operator/work")
         release = release_next.Release(run=self.runner, play_status=lambda: {})
         root = self.enterContext(tempfile.TemporaryDirectory())
+        self.scratch = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.dict(release_next.os.environ, TMPDIR=self.scratch))
+        release_next.os.environ.pop("RELEASE_MIN_FREE_GB", None)
+        self.space = self.enterContext(patch.object(release_next, "filesystem_space",
+                                                    return_value=(1, Path("/"), 500 * 1024**3)))
         self.enterContext(patch.multiple(release_next, ROOT=Path(root), Release=lambda: release,
                                          local_defaults=lambda: [], lane_blockers=lambda: []))
         campaign = {"status": "complete", "shared_checks": dict.fromkeys(release_next.SHARED_CHECKS, "passed")}
@@ -589,6 +599,45 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
 
     def run_release(self):
         return release_next.main(["--version", "1.1.128"])
+
+    @staticmethod
+    def low_tmp_space(path):
+        if path == Path("/tmp"):
+            return 2, Path("/tmp"), int(3.2 * 1024**3)
+        return 1, Path("/"), 500 * 1024**3
+
+    def test_release_stops_when_a_file_system_is_too_full(self):
+        self.space.side_effect = self.low_tmp_space
+        with patch.object(sys, "stdout", new_callable=StringIO) as output:
+            self.assertEqual(release_next.main([]), 1)
+        self.assertRegex(output.getvalue(), r"/tmp.*3\.2 GB.*8 GB")
+        self.assertIn("nothing was written", self.stderr.getvalue())
+        self.assertEqual(self.runner.calls, [])
+
+    def test_dry_run_reports_low_space_before_the_plan(self):
+        self.space.side_effect = self.low_tmp_space
+        with patch.object(sys, "stdout", new_callable=StringIO) as output:
+            self.assertEqual(release_next.main(["--dry-run"]), 0)
+        self.assertRegex(output.getvalue(), r"/tmp.*3\.2 GB.*8 GB")
+        self.assertLess(output.getvalue().index("/tmp"), output.getvalue().index("finishing a prepared version"))
+        self.lanes.assert_not_called()
+
+    def test_minimum_free_space_can_be_overridden(self):
+        self.space.side_effect = self.low_tmp_space
+        release_next.os.environ["RELEASE_MIN_FREE_GB"] = "2"
+        self.assertEqual(release_next.main([]), 0)
+        self.distribute.assert_called_once()
+
+    def test_shared_checkout_and_scratch_report_low_space_once_even_when_skips_allowed(self):
+        self.space.side_effect = lambda path: (self.low_tmp_space(path) if path == Path("/tmp")
+                                              else (1, Path("/data"), 3 * 1024**3))
+        with patch.object(sys, "stdout", new_callable=StringIO) as output:
+            self.assertEqual(release_next.main(["--allow-skipped-lanes"]), 1)
+        self.assertEqual(output.getvalue().count("/data"), 1)
+        self.assertEqual(output.getvalue().count("/tmp"), 1)
+        self.assertEqual({call.args[0] for call in self.space.call_args_list},
+                         {release_next.ROOT, Path(self.scratch), Path("/tmp")})
+        self.assertEqual(self.runner.calls, [])
 
     def test_dry_run_previews_spanish_file_without_publishing(self):
         path = release_next.ROOT / "notes-es.txt"

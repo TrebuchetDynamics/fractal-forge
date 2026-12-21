@@ -54,10 +54,11 @@ Pending propagation never triggers another upload.
 | Publish those prepared lanes | `./release.sh --best-effort --publish=X.Y.Z --build-number=N` using the same frozen campaign/artifact paths |
 
 Google Play publication goes through the `android_play` lane of `./release.sh`.
-On Linux the no-argument launcher holds `<git-common-dir>/release.lock` across
-linked checkouts. The separate `--best-effort` phases bypass that lock; never
-run them alongside a release. Use the same version, build, `--artifact-dir`
-and `--campaign-file` for both phases. The formerly deferred GitLab dispatcher
+On Linux the one-command release and each `--best-effort` invocation hold
+`<git-common-dir>/release.lock` across linked checkouts. The lock is released
+between separate phases. Only isolated tests should set `RELEASE_LOCK_FILE`
+to a temporary path. Use the same version, build, `--artifact-dir` and
+`--campaign-file` for both phases. The formerly deferred GitLab dispatcher
 has been removed.
 
 ## Play lane stages
@@ -113,6 +114,15 @@ WebAssembly toolchain can provide `release/rustup-1.95.0` and
 adapter at `release/fdroid`. Existing environment settings take precedence.
 The launcher installs nothing. The manual setup below is for individual
 phase commands and troubleshooting.
+
+Before planning, the one-command launcher requires **8 GB free** on each
+distinct file system holding the checkout, `TMPDIR` or `/tmp` (for the fixed
+Android reference path `/tmp/fractal-forge-reproducible`). This is a planning
+estimate, not a measured build size. Set `RELEASE_MIN_FREE_GB` to a positive
+number to override it.
+If space is low, the launcher reports each affected mount once and stops.
+Free space there before retrying. `--dry-run` reports the same shortages
+but continues to the plan.
 
 If neither device variable is set, the launcher uses
 [`scripts/waydroid-ready.sh`](../../../scripts/waydroid-ready.sh) to verify

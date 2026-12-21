@@ -23,8 +23,10 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import os
 import re
+import shutil
 import stat
 import subprocess
 import sys
@@ -387,13 +389,16 @@ def select_waydroid(environ: dict, *, dry_run: bool) -> None:
     print(f"Designated Waydroid test target: {ready[1]}", flush=True)
 
 
+def default_scratch() -> Path:
+    return Path.home() / ".cache/fractal-forge-release/tmp"
+
+
 def local_defaults(root: Path = ROOT, environ: dict = os.environ, which: Callable = None) -> list[str]:
     """Fill the lane variables that this checkout and machine already determine.
 
     Returns the keys set (never values). Device selection is separate.
     """
     import base64
-    import shutil
     if sys.platform == "linux" and (root / "fdroid/flutter.version").is_file():
         configure_toolchain(root, environ)
     which = which or shutil.which
@@ -430,7 +435,7 @@ def local_defaults(root: Path = ROOT, environ: dict = os.environ, which: Callabl
             environ["PATH"] = f"{candidates[-1].parent}{os.pathsep}{environ.get('PATH', '')}"
             node24 = "PATH (Node 24)"
     if "TMPDIR" not in environ:
-        scratch = Path.home() / ".cache/fractal-forge-release/tmp"
+        scratch = default_scratch()
         scratch.mkdir(parents=True, exist_ok=True, mode=0o700)
         scratch.chmod(0o700)
         found["TMPDIR"] = str(scratch)
@@ -449,6 +454,33 @@ def _node_major(node: str | None) -> int | None:
         return None
     match = re.match(r"v(\d+)\.", version)
     return int(match.group(1)) if match else None
+
+
+def filesystem_space(path: Path) -> tuple[int, Path, int]:
+    """Return device, mount point and free bytes, even before default scratch exists."""
+    mount = path.resolve()
+    while mount != mount.parent and not mount.is_mount():
+        mount = mount.parent
+    return mount.stat().st_dev, mount, shutil.disk_usage(mount).free
+
+
+def disk_blockers(environ: dict) -> list[str]:
+    try:
+        minimum = float(environ.get("RELEASE_MIN_FREE_GB", "8"))
+    except ValueError:
+        minimum = 0
+    if not math.isfinite(minimum) or minimum <= 0:
+        return ["RELEASE_MIN_FREE_GB must be a positive number"]
+
+    scratch = Path(environ["TMPDIR"]) if "TMPDIR" in environ else default_scratch()
+    seen = set()
+    blockers = []
+    for path in (ROOT, scratch, Path("/tmp")):
+        device, mount, free = filesystem_space(path)
+        if device not in seen and free < minimum * 1024**3:
+            blockers.append(f"{mount}: {free / 1024**3:.1f} GB free; minimum {minimum:g} GB")
+        seen.add(device)
+    return blockers
 
 
 def scratch_error(environ: dict) -> str | None:
@@ -478,7 +510,6 @@ def lane_blockers(environ: dict = os.environ) -> list[str]:
                         "dedicated test device (shell or .env); the device gate may erase its app data")
     if not re.fullmatch(r"[0-9]{4,5}", environ.get("AUTOWORK_PORT_BASE", "")):
         blockers.append("web, linux: AUTOWORK_PORT_BASE has no free block of 100 ports")
-    import shutil
     major = _node_major(shutil.which("node", path=environ.get("PATH")))
     if major is None or major > 24:
         blockers.append(f"web: Node {major or 'is missing'}; the browser journey needs Node 24 or older first on PATH "
@@ -551,6 +582,13 @@ def main(argv: list[str] | None = None) -> int:
     loaded = load_dotenv(ROOT / ".env")
     if loaded:
         print(f"loaded from .env: {', '.join(sorted(loaded))}", flush=True)
+    # Check before local_defaults creates scratch or any host probes or planning run.
+    space_errors = disk_blockers(os.environ)
+    for problem in space_errors:
+        print(f"release: {problem}", flush=True)
+    if space_errors and not args.dry_run:
+        print("release: fix disk space before releasing; nothing was written", file=sys.stderr)
+        return 1
     filled = local_defaults()
     if filled:
         print(f"set from this checkout and machine: {', '.join(sorted(filled))}", flush=True)
