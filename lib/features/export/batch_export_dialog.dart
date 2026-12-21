@@ -157,6 +157,26 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
       final result = await _service.exportPresets(
         boundaryKey: widget.boundaryKey,
         applyPreset: (preset) async {
+          if (initialModule.id == 'number_wall' ||
+              preset.moduleId == 'number_wall') {
+            if (_cancelled) throw const ExportCancelledException();
+            if (controller.module.id != initialModule.id ||
+                !presetBelongsToModule(preset, initialModule.id)) {
+              throw StateError('Number Walls batch lost its selected module');
+            }
+            // A rejected replay leaves the previous certified grid visible.
+            final committed = await controller.loadState(
+              module: initialModule,
+              params: preset.params,
+              view: preset.view,
+              transparentBackground: controller.transparentBackground,
+            );
+            if (_cancelled) throw const ExportCancelledException();
+            if (!committed || controller.module.id != initialModule.id) {
+              throw StateError('Number Walls preset did not commit');
+            }
+            return;
+          }
           if (discrete &&
               controller.module.id != initialModule.id) {
             throw StateError('Discrete batch lost its selected module');
