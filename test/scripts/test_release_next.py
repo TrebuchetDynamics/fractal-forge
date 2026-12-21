@@ -27,6 +27,7 @@ class FakeRunner:
         self.marker, self.tags, self.log, self.pulls, self.merged = marker, tags, log, list(pulls), merged
         self.branch = branch
         self.restore_error = None
+        self.push_error = None
 
     def __call__(self, args, *, input=None, check=True):
         self.calls.append(list(args))
@@ -43,6 +44,8 @@ class FakeRunner:
                     raise subprocess.CalledProcessError(1, args, output="", stderr="")
                 return subprocess.CompletedProcess(args, 1, "", "")
             out = f"refs/heads/{self.branch}\n"
+        elif args[:2] == ["git", "push"] and self.push_error:
+            raise subprocess.CalledProcessError(1, args, stderr=self.push_error)
         elif "switch" in args and args[-1] == self.branch and self.restore_error:
             raise subprocess.CalledProcessError(1, args, stderr=self.restore_error)
         elif args[:2] == ["git", "log"]:
@@ -176,6 +179,23 @@ class ReleaseNextPlanTest(unittest.TestCase):
 
 
 class UnattendedReleaseTest(unittest.TestCase):
+    def test_failed_offline_gate_prints_stderr_tail_and_saves_json(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        gate = root / "scripts/ci/offline-gate.sh"
+        gate.parent.mkdir(parents=True)
+        gate.write_text("#!/bin/sh\necho '{\"verdict\":\"failed\"}'\n"
+                        "printf '\\377\\n' >&2\necho 'dependency resolution failed' >&2\nexit 1\n")
+        gate.chmod(0o700)
+        release = release_next.Release(run=FakeRunner(), play_status=lambda: {})
+        with (patch.multiple(release_next, ROOT=root, Release=lambda: release,
+                             local_defaults=lambda: [], lane_blockers=lambda: []),
+              patch.object(sys, "stderr", new_callable=StringIO) as errors):
+            self.assertEqual(release_next.run([]), 1)
+        self.assertIn("dependency resolution failed", errors.getvalue())
+        self.assertNotIn("verdict", errors.getvalue())
+        summary = root / "release-artifacts/release-1.1.128/offline-gate.json"
+        self.assertEqual(json.loads(summary.read_text()), {"verdict": "failed"})
+
     def test_no_arguments_prepares_once_and_reports_pending_propagation(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (root / "fdroid").mkdir()
@@ -199,7 +219,9 @@ class UnattendedReleaseTest(unittest.TestCase):
             return subprocess.CompletedProcess(args, 0)
 
         def checks(args, **kwargs):
-            if args[0] == "scripts/ci/offline-gate.sh":
+            if "scripts/ci/offline-gate.sh" in args:
+                self.assertEqual(args[:5], ["timeout", "--verbose", "--kill-after=10s", "22200s",
+                                            "scripts/ci/offline-gate.sh"])
                 phases.append("offline")
                 for name in ("PLAY_SERVICE_ACCOUNT_JSON", "FLUTTER_BIN", "ANDROID_DEVICE", "ANDROID_DISPOSABLE_DEVICE"):
                     self.assertNotIn(name, kwargs["env"])
@@ -580,6 +602,24 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
 
     def assert_restored(self):
         self.assertEqual(self.runner.calls[-2:], [self.detach, self.restore])
+
+    def test_refused_git_push_prints_protected_branch_error_and_returns_one(self):
+        marker = release_next.ROOT / release_next.MARKER
+        marker.parent.mkdir()
+        marker.write_text(MARKER.format(n=128))
+        refusal = "remote: error: GH006: Protected branch update failed"
+        self.runner.push_error = "progress\n" * 5000 + refusal + "\n"
+        self.assertEqual(release_next.run(["--version", "1.1.129"]), 1)
+        self.assertIn(refusal, self.stderr.getvalue())
+        self.assertEqual(self.stderr.getvalue().count("progress"), 19)
+        self.lanes.assert_not_called()
+
+    def test_failed_gh_without_stderr_prints_last_2000_stdout_characters(self):
+        error = subprocess.CalledProcessError(1, ["gh", "api"], stderr="", output="discard" + "x" * 2000)
+        with patch.object(release_next, "main", side_effect=error):
+            self.assertEqual(release_next.run([]), 1)
+        self.assertIn("x" * 2000, self.stderr.getvalue())
+        self.assertNotIn("discard", self.stderr.getvalue())
 
     def test_no_publication_after_failed_preparation(self):
         self.lanes.side_effect = None
