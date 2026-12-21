@@ -1673,6 +1673,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_controls_hud.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-RESIZE-987', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

@@ -114,6 +114,47 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  for (final collapse in [true, false]) {
+    testWidgets(
+      'phone slider survives a wide resize with collapse: $collapse',
+      (tester) async {
+        await pumpSelected(tester);
+        final slider = find.byType(Slider);
+        final value = tester.widget<Slider>(slider).value;
+        final chooser = find.byKey(
+          const ValueKey('controlsHudParameterChooser'),
+        );
+
+        tester.view.physicalSize = const Size(900, 667);
+        await tester.pumpAndSettle();
+        expect(chooser, findsNothing);
+        if (collapse) {
+          await tester.tap(find.byTooltip('Collapse'));
+          await tester.pumpAndSettle();
+        }
+
+        tester.view.physicalSize = const Size(375, 667);
+        await tester.pumpAndSettle();
+        if (collapse) {
+          final expand = find.byTooltip('Expand');
+          expect(expand, findsOneWidget);
+          expect(chooser, findsNothing);
+          expect(slider, findsNothing);
+          await tester.tap(expand);
+          await tester.pumpAndSettle();
+        }
+
+        expect(slider, findsOneWidget);
+        expect(find.text('Iterations'), findsOneWidget);
+        expect(tester.widget<Slider>(slider).value, value);
+        await tester.tap(chooser);
+        await tester.pumpAndSettle();
+        expect(slider, findsNothing);
+        expect(find.text('Iterations').hitTestable(), findsOneWidget);
+      },
+    );
+  }
+
   testWidgets('single slider isolates edits and exposes renderer pan and pinch',
       (tester) async {
     // Keep this gesture fixture below the zoom that adapts iterations.

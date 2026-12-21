@@ -219,7 +219,8 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
     // Selection belongs to this viewer, never to saved parameter state. Drop
     // stale IDs immediately so returning to a previous module cannot revive one.
     if (selectedParameter == null) _selectedParameterId = null;
-    final singleSlider = phoneChooser && selectedParameter != null;
+    final singleSlider =
+        !_isCollapsed && phoneChooser && selectedParameter != null;
     Widget header = GestureDetector(
       key: const ValueKey('controlsHudDragHandle'),
       behavior: HitTestBehavior.opaque,
