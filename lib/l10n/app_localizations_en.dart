@@ -1795,6 +1795,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Cubic Quaternion Julia';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Each pixel starts a finite orbit. The image does not show the full attractor.';
+
+  @override
+  String get mathAizawaLimits =>
+      'The image projects six short numerical trajectories onto a plane.';
+
+  @override
   String get mathRayMarching => 'Ray marching';
 
   @override

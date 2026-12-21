@@ -1797,6 +1797,14 @@ class AppLocalizationsUk extends AppLocalizations {
       'Кубічна множина Жуліа на кватерніонах';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'З кожного пікселя починається скінченна орбіта. Зображення не показує весь атрактор.';
+
+  @override
+  String get mathAizawaLimits =>
+      'На площину проєктуються шість коротких траєкторій, обчислених чисельно.';
+
+  @override
   String get mathRayMarching => 'Покрокове просування променя';
 
   @override

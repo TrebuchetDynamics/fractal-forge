@@ -1794,6 +1794,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'เซตจูเลียควอเทอร์เนียนกำลังสาม';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'แต่ละพิกเซลเป็นจุดเริ่มต้นของวงโคจรที่มีจำนวนขั้นจำกัด ภาพนี้ไม่ได้แสดงตัวดึงดูดทั้งหมด';
+
+  @override
+  String get mathAizawaLimits =>
+      'ภาพนี้ฉายเส้นทางสั้น ๆ หกเส้นที่คำนวณด้วยวิธีเชิงตัวเลขลงบนระนาบ';
+
+  @override
   String get mathRayMarching => 'การเดินรังสีทีละขั้น';
 
   @override

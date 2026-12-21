@@ -673,6 +673,8 @@
   "dlaTruncated": "Adım sınırına ulaşıldı",
   "mathDla3d": "Rastgele hareket eden parçacıklar sonlu bir kafeste komşu yüzlere yapışır.",
   "moduleCubicQuaternionJulia": "Kübik Kuaterniyon Julia",
+  "mathPixelOrbitLimits": "Her piksel sonlu bir yörünge başlatır. Görüntü çekicinin tamamını göstermez.",
+  "mathAizawaLimits": "Görüntü, sayısal olarak hesaplanan altı kısa yörüngenin düzleme izdüşümünü gösterir.",
   "mathRayMarching": "Adımlı ışın izleme",
   "mathRayMarchingLimits": "Adımlı ışın izlemede sabit bir yineleme sınırıyla mesafe tahmini yapılır.",
   "mathCubicQuaternionLimits": "Çözünürlük sınırlıdır. Bir ışın adımından ince ayrıntılar kaybolabilir.",

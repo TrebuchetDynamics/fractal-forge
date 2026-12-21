@@ -1793,6 +1793,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'جوليا تكعيبية بالرباعيات';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'يبدأ من كل بكسل مدار محدود الخطوات. لا تعرض الصورة الجاذب بأكمله.';
+
+  @override
+  String get mathAizawaLimits =>
+      'تعرض الصورة إسقاط ستة مسارات قصيرة محسوبة عدديًا على مستوى.';
+
+  @override
   String get mathRayMarching => 'تتبّع الأشعة بخطوات';
 
   @override

@@ -326,6 +326,7 @@ void main() {
       chenDadrasTrajectoriesTask,
       boualiTrajectoryTask,
       gallery3dFormulasTask,
+      galleryAttractorsTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

@@ -1801,6 +1801,14 @@ class AppLocalizationsIt extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia cubico a quaternioni';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Ogni pixel avvia un’orbita finita. L’immagine non mostra l’intero attrattore.';
+
+  @override
+  String get mathAizawaLimits =>
+      'L’immagine proietta su un piano sei brevi traiettorie calcolate numericamente.';
+
+  @override
   String get mathRayMarching => 'Avanzamento del raggio a passi';
 
   @override

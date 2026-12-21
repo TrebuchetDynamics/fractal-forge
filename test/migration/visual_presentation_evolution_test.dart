@@ -657,6 +657,12 @@ void main() {
       'CONTROLS-ALIGNMENT-932',
       gallery3dFormulasPaths,
     ),
+    (
+      'GALLERY-ATTRACTORS-FORMULAS-945 binds only 68 mathematics disclosures',
+      galleryAttractorsTask,
+      gallery3dFormulasTask,
+      galleryAttractorsPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
@@ -682,9 +688,9 @@ void main() {
       expect(changed, paths.toSet());
 
       final tampered = copy(stage);
-      if (task == gallery3dFormulasTask) {
+      if (task == gallery3dFormulasTask || task == galleryAttractorsTask) {
         final deltas = tampered['semantic_deltas']['capabilities'] as List;
-        expect(deltas, hasLength(9));
+        expect(deltas, hasLength(task == gallery3dFormulasTask ? 9 : 68));
         deltas.first['after']['default_formula'] = 'unapproved';
       } else {
         final delta = (tampered['semantic_deltas']['presets'] as List).first;

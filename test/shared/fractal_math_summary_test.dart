@@ -15,6 +15,23 @@ void main() {
   });
   tearDown(() => harness.dispose());
 
+  testWidgets('gallery attractors HUD shows Aizawa steps after GPU zoom scaling',
+      (tester) async {
+    final controller = harness.controller;
+    controller.selectModule(harness.registry.byId('aizawa'), animate: false);
+    // Zoom in before editing: adaptive zoom can raise the base iteration count.
+    controller.updateZoom(10);
+    controller.updateParam('iterations', 20);
+    await tester.pumpWidget(harness.wrapScaffold(const FractalControlsHud()));
+    await tester.pumpAndSettle();
+    final formula = find.byKey(const Key('currentMathematicalFormula'));
+    expect(tester.widget<Text>(formula).data, contains('N = 27'));
+    controller.updateZoom(1);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(formula).data, contains('N = 20'));
+    expect(controller.params['iterations'], 20);
+  });
+
   testWidgets('gallery 3d HUD follows the GPU depth and ray budget on zoom',
       (tester) async {
     final controller = harness.controller;

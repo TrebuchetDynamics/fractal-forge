@@ -1793,6 +1793,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia Kuaternion Kubik';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'Setiap piksel memulai orbit berhingga. Gambar tidak menunjukkan seluruh atraktor.';
+
+  @override
+  String get mathAizawaLimits =>
+      'Gambar memproyeksikan enam lintasan pendek hasil perhitungan numerik ke sebuah bidang.';
+
+  @override
   String get mathRayMarching => 'Penelusuran sinar bertahap';
 
   @override

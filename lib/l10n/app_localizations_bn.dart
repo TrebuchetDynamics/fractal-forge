@@ -1796,6 +1796,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'ঘন কোয়াটার্নিয়ন জুলিয়া';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'প্রতিটি পিক্সেল থেকে সীমিত ধাপের একটি কক্ষপথ শুরু হয়। ছবিতে পুরো আকর্ষক দেখানো হয় না।';
+
+  @override
+  String get mathAizawaLimits =>
+      'ছবিতে সংখ্যাগত গণনায় পাওয়া ছয়টি ছোট গতিপথ একটি সমতলে প্রক্ষেপণ করা হয়েছে।';
+
+  @override
   String get mathRayMarching => 'ধাপে ধাপে রশ্মি অনুসরণ';
 
   @override

@@ -1788,6 +1788,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '三次四元數茱莉亞集';
 
   @override
+  String get mathPixelOrbitLimits => '每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。';
+
+  @override
+  String get mathAizawaLimits => '圖像將數值計算得到的六條短軌跡投影到平面上。';
+
+  @override
   String get mathRayMarching => '光線步進';
 
   @override
@@ -8724,6 +8730,12 @@ class AppLocalizationsZh extends AppLocalizations {
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get mathPixelOrbitLimits => '每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。';
+
+  @override
+  String get mathAizawaLimits => '圖像將數值計算得到的六條短軌跡投影到平面上。';
 
   @override
   String get mathRayMarching => '光線步進';

@@ -1794,6 +1794,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'مکعب کواترنیئن جولیا';
 
   @override
+  String get mathPixelOrbitLimits =>
+      'ہر پکسل سے محدود مراحل والا مدار شروع ہوتا ہے۔ تصویر پورا جاذب نہیں دکھاتی۔';
+
+  @override
+  String get mathAizawaLimits =>
+      'تصویر میں عددی حساب سے حاصل کردہ چھ مختصر راستوں کا ایک مستوی پر اسقاط دکھایا گیا ہے۔';
+
+  @override
   String get mathRayMarching => 'شعاع کی مرحلہ وار پیش قدمی';
 
   @override

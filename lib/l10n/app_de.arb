@@ -749,6 +749,8 @@
   "dlaTruncated": "Schrittlimit erreicht",
   "mathDla3d": "Zufällig wandernde Teilchen haften an benachbarten Würfelflächen im begrenzten Gitter.",
   "moduleCubicQuaternionJulia": "Kubische Quaternionen-Julia-Menge",
+  "mathPixelOrbitLimits": "Jedes Pixel startet eine endliche Bahn. Das Bild zeigt nicht den gesamten Attraktor.",
+  "mathAizawaLimits": "Das Bild projiziert sechs kurze, numerisch berechnete Bahnen auf eine Ebene.",
   "mathRayMarching": "Schrittweise Strahlverfolgung",
   "mathRayMarchingLimits": "Die schrittweise Strahlverfolgung nutzt eine Abstandsschätzung mit einer festen Obergrenze für die Iterationszahl.",
   "mathCubicQuaternionLimits": "Die Auflösung ist begrenzt. Details unterhalb einer Strahlschrittweite können fehlen.",
