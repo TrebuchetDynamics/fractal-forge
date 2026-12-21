@@ -2,7 +2,7 @@
 
 ## Scope
 
-This runbook covers local development and the repository's existing CI/release entry points. Under the [standing release defaults](../../PRD.md#standing-release-defaults), an explicit release request authorizes production publication of the qualified platform subset without a second approval. Preparation and publication remain separate verified invocations, and blocked platforms remain blocked. Website deployment follows the [web procedure](../deployment/WEB_PREVIEW_GITHUB_PAGES.md). Ordinary local development and prepare-only requests do not authorize publication.
+This runbook covers local development and the repository's existing CI/release entry points. Under the [standing release defaults](../../PRD.md#standing-release-defaults), an explicit release request authorizes production publication of the qualified platform subset without a second approval. Blocked platforms remain blocked. Ordinary local development and prepare-only requests do not authorize publication.
 
 ## Prerequisites
 
@@ -39,11 +39,9 @@ physical-device/hardware-GPU proof or general publication authority.
 
 ## CI and release operations
 
-GitLab CI execution is currently deferred by the [owner release policy](../../PRD.md#independent-platform-release-policy); the configured pipeline below is reference material, not permission to dispatch it. Owner update (2026-12-02): GitLab is no longer a release destination or a CI executor. `./release.sh` does not push the GitLab mirror and does not create a GitLab release; `.gitlab-ci.yml`, `scripts/gitlab_release.py` and the `--gitlab-ci` option are removed. The only GitLab contact that remains is F-Droid's own `fdroiddata` merge request (!46920), which F-Droid hosts on GitLab. This supersedes the GitLab part of the 2026-11-29 update. `./release.sh` (no arguments) releases the next patch everywhere else. Use the [release pipeline](release/PIPELINE.md) for the stage order, prerequisites, evidence layout and failure signatures of the supported non-GitLab route, the [independent-platform preparation contract](release/MULTIPLATFORM.md#independent-platform-release-campaign) for lane policy, and keep publication separate. Before blaming a lane, export the documented [local campaign execution environment](release/MULTIPLATFORM.md#local-campaign-execution-environment); `skipped-unavailable` means the invocation omitted a prerequisite, not that the repository lacks the tool.
+The [Flutter workflow](../../.github/workflows/flutter.yml) analyzes each PR and runs changed Flutter tests. Pushes to `main` run the full Flutter suite. Neither event uses secrets or publishes artifacts. Keep secrets out of logs and repository files.
 
-The [Flutter workflow](../../.github/workflows/flutter.yml) analyzes each PR and runs changed Flutter tests. Pushes to `main` run the full Flutter suite. Neither event uses secrets or publishes artifacts. The former `.gitlab-ci.yml` pipeline was removed on 2026-12-02; the rest of this paragraph is historical. Its standard validation ran tracked-artifact checks, script tests, dependency resolution, analysis, and unit/widget tests. Release pipelines run on protected refs when triggered through GitLab’s API or web interface with `RELEASE_MODE=prepare` or `publish`; preflight checks require the applicable secret variables. Keep secrets in the CI secret store; do not copy them into logs or repository files.
-
-Use `./release.sh` for Google Play and the other qualified lanes. After the shared and Android device gates pass, the Play lane uploads the verified bundle and checks the remote result. Play defaults to production/completed; internal or draft publication requires an explicit override. For separate campaign phases, use `./release.sh --best-effort --prepare=X.Y.Z --build-number=N`, then `./release.sh --best-effort --publish=X.Y.Z --build-number=N` after verification of the same frozen campaign. `scripts/release.sh` is a stage worker, not a release entry point. Follow the [pipeline](release/PIPELINE.md) and specific platform checklist. Do not publish, deploy, or change a live release as a diagnostic step.
+For releases, use `./release.sh` as described in the [release procedure](release/PIPELINE.md#release-from-the-provisioned-linux-host), including [prerequisites](release/PIPELINE.md#prerequisites) and [partial release recovery](release/PIPELINE.md#finish-a-partial-release). Do not publish, deploy, or change a live release as a diagnostic step.
 
 ## Diagnosis and recovery limits
 

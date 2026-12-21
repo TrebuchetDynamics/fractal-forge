@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[2]
 PIN = (ROOT / "fdroid/flutter.version").read_text().strip()
 SETUP = (ROOT / "AGENTS.md").read_text()
 RUNBOOK = "docs/engineering/runbook.md"
+PIPELINE = "docs/engineering/release/PIPELINE.md"
 
 
 def section(path, title):
@@ -89,32 +90,37 @@ def test_current_queue_links_resolve_to_task_store():
     assert "authoritative" in handoff.lower()
 
 
-@pytest.mark.parametrize("path", [
-    RUNBOOK,
-    "docs/engineering/release/PIPELINE.md",
-    "docs/engineering/release/MULTIPLATFORM.md",
-    "docs/store_listing/PLAY_UPLOAD_CHECKLIST.md",
-    "docs/store_listing/UPLOAD_CHECKLIST.md",
-])
-def test_current_play_guidance_defaults_to_production(path):
-    current = (ROOT / path).read_text()
-    assert "production/completed" in current
-    assert "GitLab" in current and "deferred" in current
-    assert "explicit" in current  # nonproduction must not become the default
+def test_release_procedure_uses_root_launcher():
+    assert (ROOT / "release.sh").is_file()
+    assert "`./release.sh`" in (ROOT / PIPELINE).read_text()
 
 
-@pytest.mark.parametrize("path", [
+RELEASE_SETUP = [
     RUNBOOK,
-    "docs/engineering/release/PIPELINE.md",
     "docs/engineering/release/MULTIPLATFORM.md",
     "docs/engineering/release/FDROID.md",
+    "docs/store_listing/PLAY_UPLOAD_CHECKLIST.md",
+    "docs/store_listing/UPLOAD_CHECKLIST.md",
+]
+
+
+@pytest.mark.parametrize("path", [PIPELINE, *RELEASE_SETUP])
+def test_release_setup_links_to_common_offline_gate(path):
+    doc = ROOT / path
+    links = re.findall(r"\]\(([^)]*AGENTS\.md)#common-offline-integration-gate\)", doc.read_text())
+    assert any((doc.parent / link).resolve() == ROOT / "AGENTS.md" for link in links), path
+
+
+@pytest.mark.parametrize("path", [
+    *RELEASE_SETUP, "AGENTS.md", "CLAUDE.md", "PRD.md", "scripts/AGENTS.md",
+    "docs/engineering/test-plan.md", "docs/engineering/release/QUALIFICATION_ADAPTER_REPAIR.md",
 ])
-def test_current_independent_lane_recipes_are_explicit_best_effort(path):
-    current = (ROOT / path).read_text()
-    assert "./release.sh --best-effort --prepare=X.Y.Z --build-number=N" in current
-    assert "./release.sh --best-effort --publish=X.Y.Z --build-number=N" in current
-    assert "rust/Cargo.lock" in current and "pubspec.lock" in current
-    assert "clippy" in current
+def test_release_guidance_points_to_root_launcher_and_procedure(path):
+    doc = ROOT / path
+    current = doc.read_text()
+    assert "`./release.sh`" in current
+    links = re.findall(r"\]\(([^)]*PIPELINE\.md)#[^)]+\)", current)
+    assert any((doc.parent / link).resolve() == ROOT / PIPELINE for link in links), path
 
 
 def test_testing_requirements_distinguish_local_and_reserved_port_integration():

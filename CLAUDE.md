@@ -4,6 +4,8 @@ This file applies to the repository root. Read local project docs and manifests 
 
 Follow the root [AGENTS.md](AGENTS.md) and keep behavior consistent between the two instruction files. Use [GitHub Issues and Orbi](docs/README.md#queues-and-history) as the only execution queue and delivery path; task items and goals are historical records.
 
+For an explicit release request, follow the [standing release defaults](AGENTS.md#standing-release-defaults) and the [`./release.sh` procedure](docs/engineering/release/PIPELINE.md#release-from-the-provisioned-linux-host).
+
 <!-- karpathy-guidelines:start -->
 ## Karpathy-Inspired Agent Guardrails
 

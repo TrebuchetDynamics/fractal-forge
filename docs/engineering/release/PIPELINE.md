@@ -1,17 +1,17 @@
 # Release pipeline
 
-Status: current. This is the canonical description of how a release is prepared,
-qualified, published and recorded in this repository. Platform policy lives in
-[MULTIPLATFORM.md](MULTIPLATFORM.md); product-level constraints live in the
-[PRD standing release defaults](../../../PRD.md#standing-release-defaults).
-Where those documents and this one disagree about a command name, this one wins
-because it describes the scripts as they exist.
+This is the release procedure. See the [standing release defaults](../../../PRD.md#standing-release-defaults)
+for publication authority and [platform policy](MULTIPLATFORM.md#independent-platform-release-campaign)
+for the proof each lane requires.
 
-Owner update (2026-12-02): GitLab is no longer a release destination or a CI executor. `./release.sh` does not push the GitLab mirror and does not create a GitLab release; `.gitlab-ci.yml`, `scripts/gitlab_release.py` and the `--gitlab-ci` option are removed. The only GitLab contact that remains is F-Droid's own `fdroiddata` merge request (!46920), which F-Droid hosts on GitLab. This supersedes the GitLab part of the 2026-11-29 update.
+Owner update (2026-12-02): GitLab is neither a release destination nor a CI
+executor. The only GitLab contact is F-Droid's [fdroiddata merge request](FDROID.md#one-time-official-catalog-submission).
 
 ## Release from the provisioned Linux host
 
-Run **`./release.sh`** from a clean checkout to publish the next patch.
+For an explicit release request, run **`./release.sh`** from the root of a
+clean checkout on the [provisioned host](#prerequisites). This publishes the
+next patch to all qualified production destinations, not just Google Play.
 Use `./release.sh --dry-run` to preview the identity, readiness and store
 notes without starting Waydroid or publishing. Planning fetches Git refs
 and checks live Play inventory. No version arithmetic or shell exports are
@@ -24,30 +24,45 @@ gate. The campaign runs Flutter analysis and host tests once and records
 their separate results. Progress goes to the terminal as stages finish.
 Only verified lanes proceed to publication.
 
-The final table shows the version, build, commit, elapsed time and result.
-`complete` means Google Play, GitHub, Linux and the website are published
-and F-Droid is handed over (verified source, signed references and a
-published or skipped fdroiddata update). F-Droid builds from the tag.
-`partial` means some destinations are done; `failed` means none are.
-Missing native hosts are listed together and do not count. The `Records:`
-line points to this attempt's `summary.json` under `release-artifacts/`,
-with the same result and Play storefront visibility. If publication
-`stopped`, it points to `campaign.json` instead. That file records lane
-evidence, not the final verdict, so it can say `partial` even for a
-`complete` release. `offline-gate.json` links to the host logs.
+### Read the result table
 
-Follow the affected row before retrying. An unconfirmed publication exits
-nonzero. For Play, do not upload again: compare the build and hash with
-`scripts/ci/play-status.sh --pretty`. If only storefront visibility is
-pending, check `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
-For GitHub or the website, correct the reported cause, then run
-`./release.sh --version X.Y.Z` to check the destination before writing.
-Web mismatches include the affected URLs and headers. If `vX.Y.Z` exists,
-the run uses the tagged commit and its English and Spanish store notes,
-even after later merges to `main`. The tag must be in the history of
-`origin/main`, and both commits must carry the same version and build
-number in `fdroid/version.properties`. You can finish the release this
-way until a newer version is prepared on `main`.
+The header shows the version, build, commit, elapsed time and overall result.
+Read each destination row for its state and reason. Report every omitted
+platform and why. `Not built on this host` lists unavailable native targets
+separately; they do not count toward the result.
+
+| Result | Meaning |
+| --- | --- |
+| `complete` | All counted rows succeeded: Google Play, GitHub, Linux and the website are published and F-Droid is `handed over`. |
+| `partial` | Some rows succeeded. Check the remaining rows even if the command exited successfully. |
+| `failed` | No counted destination succeeded. |
+| `stopped` | A shared gate blocked publication or no lane qualified. Inspect the campaign and stage logs. |
+
+`handed over` means verified F-Droid source, signed references and a published
+or skipped fdroiddata update. It does not mean catalog acceptance. The
+`Records:` line points to this attempt's [evidence](#evidence): `summary.json`
+for the final result, or `campaign.json` if publication stopped. The campaign
+can say `partial` even when the final result is `complete`.
+
+### Finish a partial release
+
+1. Read the affected row and its logs. For `not confirmed`, reconcile remote
+   state before retrying. An unconfirmed publication exits nonzero.
+2. For Play, **do not upload again**. Compare the build and AAB hash with
+   `scripts/ci/play-status.sh --pretty`. If only storefront visibility is
+   pending, check `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
+   For website mismatches, check the reported URLs and headers.
+3. Preview the original version with `./release.sh --dry-run --version X.Y.Z`.
+   Check the build and commit against the original `summary.json`. If `vX.Y.Z`
+   exists, the launcher uses the tagged commit and store notes even after later
+   merges. The tag must be in `origin/main`'s history and both commits must
+   carry the same version and build number in `fdroid/version.properties`.
+   Without a tag, the launcher uses `origin/main` itself. Stop if the source
+   or build differs from the original attempt. A newer version prepared on
+   `main` rules out this retry.
+4. After resolving the cause, run `./release.sh --version X.Y.Z` with the
+   original version, not the next patch. The launcher checks the destination
+   before writing.
 
 ## Entry points
 
@@ -60,13 +75,13 @@ way until a newer version is prepared on `main`.
 | Prepare every independent lane | `./release.sh --best-effort --prepare=X.Y.Z --build-number=N` |
 | Publish those prepared lanes | `./release.sh --best-effort --publish=X.Y.Z --build-number=N` using the same frozen campaign/artifact paths |
 
-Google Play publication goes through the `android_play` lane of `./release.sh`.
+The `--best-effort` commands run individual campaign phases, not the whole
+release. Replace `X.Y.Z` and `N` with the frozen version and build number.
 On Linux the one-command release and each `--best-effort` invocation hold
 `<git-common-dir>/release.lock` across linked checkouts. The lock is released
 between separate phases. Only isolated tests should set `RELEASE_LOCK_FILE`
 to a temporary path. Use the same version, build, `--artifact-dir` and
-`--campaign-file` for both phases. The formerly deferred GitLab dispatcher
-has been removed.
+`--campaign-file` for both phases.
 
 ## Play lane stages
 
@@ -98,7 +113,7 @@ Qualification, publication, review and storefront propagation are separate state
 ## Identity rules
 
 - `fdroid/version.properties` is the committed release identity (`versionName`,
-  `versionCode`). Commit it before releasing; the pipeline refuses a mismatch.
+  `versionCode`). The preparation PR commits it before qualification.
 - The public version uses the major and minor from `pubspec.yaml`. The
   [version resolver](../../../scripts/release_version.py) maps each patch to
   a Play build number. Releases through 1.1 used the patch directly. The 1.2
@@ -107,7 +122,7 @@ Qualification, publication, review and storefront propagation are separate state
 - For a new patch the launcher picks one above the highest build in the marker,
   remote tags and Play inventory. If the marker is already ahead of both tags
   and Play, it finishes that prepared version instead.
-- For a partial release, follow the [tagged retry rules](#release-from-the-provisioned-linux-host).
+- For a partial release, follow the [tagged retry rules](#finish-a-partial-release).
   Never move a published tag or reuse a consumed code for a different bundle.
 
 ## Prerequisites
@@ -131,7 +146,9 @@ If space is low, the launcher reports each affected mount once and stops.
 Free space there before retrying. `--dry-run` reports the same shortages
 but continues to the plan.
 
-If neither device variable is set, the launcher uses
+Use the [owner-designated Waydroid instance](../testing/waydroid-headless.md#standing-owner-designation-use-this-waydroid-target)
+for Android release tests, not another device. If neither device variable is
+set, the launcher uses
 [`scripts/waydroid-ready.sh`](../../../scripts/waydroid-ready.sh) to verify
 the designated serial, model and boot state before setting both variables.
 The gate can reinstall the app and erase its test data. A partial explicit
@@ -159,8 +176,12 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 `PLAY_TRACK` and `PLAY_RELEASE_STATUS` change only the Play lane; other qualified
 lanes in the same run still publish to production.
 
-A lane marked `skipped-unavailable` lacks a prerequisite for that invocation.
-Check its recorded reason before retrying.
+A lane marked `skipped-unavailable` reports its first missing prerequisite.
+If preflight prints `would be skipped:`, correct the missing input. For an
+unavailable lane-specific input, append `--allow-skipped-lanes` to the same
+command to proceed with the qualified subset. Keep `--version X.Y.Z` on a
+retry or the launcher may select the next patch. Shared requirements such
+as a private `TMPDIR` still block the entire run.
 
 Use the [common offline setup](../../../AGENTS.md#common-offline-integration-gate) and its version/Python-import probes before release commands. Its cache defaults to the absolute Git common directory, not a guessed home SDK path. The following environment is process-local; run it in the same subshell as the selected authorized command. Missing provisioned tools/cache is a refusal: install nothing, change no pin and do not fall back to ambient tools.
 
@@ -176,23 +197,23 @@ test -x "$FLUTTER_ROOT/bin/flutter" && test -d "$PUB_CACHE" &&
 export PATH="$FLUTTER_ROOT/bin:$RUSTUP_HOME/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:$PATH"
 export TMPDIR=/path/outside/checkout
 export PLAY_SERVICE_ACCOUNT_JSON="$PWD/play-console-upload/play-service-account.json"
-export ANDROID_DEVICE=192.168.240.112:5555
-export ANDROID_DISPOSABLE_DEVICE="$ANDROID_DEVICE"
-waydroid adb connect
-adb devices -l
 ```
+
+For manual Android phases, follow the [Waydroid connection and verification steps](../testing/waydroid-headless.md#working-android-test-sequence)
+and set both device variables to the verified current serial.
 
 The offline gate is local host evidence only; omitted later stages after a failure are NOT_RUN. Android's device-changing gate is not an offline substitute. For reserved-port Linux integration use [the native wrapper recipe](../runbook.md#owned-linux-runtime-with-reserved-ports) and its real allocation/protocol/cleanup receipts; local `flutter test integration_test/` does not supply them.
 
-Full multi-lane environment (ports, keystore pair, F-Droid adapter, Cloudflare,
-Node/wrangler) is in the campaign section of [MULTIPLATFORM.md](MULTIPLATFORM.md#local-campaign-execution-environment).
+For manual phases in a fresh worktree, run `flutter pub get --offline --enforce-lockfile`
+there so `.dart_tool/package_config.json` belongs to that checkout. Ensure the
+authorized `android/key.properties` is available to the Android builder.
 
 ## Failure handling
 
 | Signature | Meaning | Action |
 | --- | --- | --- |
 | `Another release is running in this repository.` | A linked checkout holds the release lock | Wait for it to finish; do not bypass the lock |
-| `working tree is dirty` | Uncommitted changes | Release from a clean checkout |
+| `working tree is dirty; release from a clean checkout` | Uncommitted changes | Release from a clean checkout |
 | `Flutter X does not match pinned Y` | Wrong SDK on `PATH` | Select the SDK named by `fdroid/flutter.version` |
 | `pubspec.lock or rust/Cargo.lock changed during …` | Dependency metadata drift | Stop and investigate; preserve the committed locks, do not publish |
 | `Terminal soak evidence collection failed` | The Android device gate failed | Inspect `android_play-device-gate.json` and `final-device-gate/`, fix the collector and repeat qualification |
@@ -209,13 +230,14 @@ Waydroid transport: use `waydroid adb connect`; a raw `adb connect` can fail wit
 
 ## Evidence
 
-Keep the attempt directory printed by `./release.sh` under `release-artifacts/`.
-Use `campaign.json` → `lanes.android_play` for the qualification checks,
-artifact paths and hashes, publication result and readback. The available
-files depend on how far the run got:
+Keep the directory printed by `./release.sh`: `release-artifacts/release-<version>/`.
+If it already exists, the launcher adds a suffix for the new attempt rather
+than overwriting earlier evidence. Paths below are relative to that directory;
+only stages reached by the run can have records.
 
 | Path | Evidence |
 | --- | --- |
+| `campaign.json` | Lane checks, artifact paths and hashes, publication and readback (for Play, see `lanes.android_play`) |
 | `offline-gate.json` | Host check results and log location |
 | `stage-logs/` | Per-stage reports, including `android_play-device-gate.json` under the campaign's `stage_log_directory` |
 | `final-device-gate/` | Device logs, screenshots and soak samples |
@@ -223,12 +245,17 @@ files depend on how far the run got:
 | `play-publication-receipt.json` | Edit ID, track, status and AAB hash when the uploader completes |
 | `summary.json` | Lane outcomes and storefront check for a published Play release |
 
-Keep artifacts and receipts out of Git. A matching readback can confirm an
+Keep artifacts and receipts out of Git. Preserve browser reports referenced
+under `TMPDIR` before cleaning up. A matching readback can confirm an
 existing release without creating a new upload receipt.
 
 ## Publication record contract
 
-A record must state the observed facts, not the intention:
+The record of a release is its [GitHub release](https://github.com/TrebuchetDynamics/fractal-forge/releases)
+and the run's [summary.json](#evidence). `PLAY_1.1.*.md` and
+`ALL_PLATFORMS_1.1.*.md` are historical records through 1.1.127.
+
+Report observed facts, not intentions:
 
 - package, version/build, track and release status, Play edit id, receipt
   timestamp, release source commit, AAB bytes and SHA-256, upload certificate
@@ -276,24 +303,10 @@ licenses into the ambient cache or omit dependencies to bypass this check.
 
 ## Observing the live release
 
-Publication is not the end state. The latest cited receipt is [Play 1.1.125](PLAY_1.1.125.md), production/completed code 125 from `6f63c28b`. At 2026-11-20T05:05:45Z propagation was still pending (12/12 storefronts showed 1.1.124); this is a dated observation, not a live status claim or instruction to reupload. Other lanes were not requalified. Two scripts cover the post-release checks. The following **historical 1.1.121 / 2026-11-06 example** is not the current release identity; use the actual receipt's version/date and private output path for a new authorized observation:
-
-```bash
-# Record track state, review (Console page or inference), propagation and availability.
-scripts/ci/play-observe.sh --expected-version 1.1.121 \
-  --expected-date "Nov 6, 2026" --output release-artifacts/play-1.1.121/play-observe.json
-
-# Apply pass/fail policy to a saved observation (or run the observer first).
-scripts/ci/play-live-check.sh --input release-artifacts/play-1.1.121/play-observe.json \
-  --expected-version 1.1.121 --require-review approved
-```
-
-`play-live-check.sh` exits 0 only when the track is completed, the version is on
-the track, enough storefronts list the app, no probe failed, propagation matches
-and, when requested, the Console review state is `approved` or `published`.
-
-Read [OBSERVABILITY.md](OBSERVABILITY.md) for the observable signals, JSON shape,
-review-session options, exit codes, evidence paths and limits.
+A confirmed Play upload does not prove review, propagation or availability.
+Use [OBSERVABILITY.md](OBSERVABILITY.md) for `scripts/ci/play-observe.sh` and
+`scripts/ci/play-live-check.sh`, including review options and exit codes.
+Use the actual release's version and date, not a historical example.
 
 ## Limits
 
