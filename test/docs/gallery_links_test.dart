@@ -2,6 +2,8 @@ import 'dart:io';
 
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_codec.dart';
+import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
+import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 // English display names are not unique across the catalog.
@@ -65,6 +67,37 @@ final _paragraph = RegExp(
 );
 
 void main() {
+  test('gallery fractals show a reviewed formula', () {
+    final gallery = File('docs/gallery.md').readAsStringSync();
+    final links = [
+      ..._cell.allMatches(gallery),
+      ..._paragraph.allMatches(gallery),
+    ].map((match) => match[5]).nonNulls;
+    expect(links, isNotEmpty);
+    expect(links, hasLength('Open this view'.allMatches(gallery).length));
+
+    final catalog = CatalogRepository.fromRegistry(ModuleRegistry());
+    final l10n = AppLocalizationsEn();
+    for (final href in links) {
+      final uri = Uri.parse(href.replaceAll('&amp;', '&'));
+      final link = DeepLinkCodec.parseUri(uri) ?? fail('Invalid link: $uri');
+      final entry = catalog.entries.singleWhere(
+        (e) => e.module.id == link.type,
+      );
+      // Compact links omit parameters that match their schema defaults.
+      final formula = entry.mathematics.describeFormula(l10n, {
+        for (final param in entry.module.parameters)
+          param.id: param.defaultValue,
+        ...link.toParams(),
+      });
+      expect(
+        formula.warning,
+        isFalse,
+        reason: '${entry.catalogId}: ${formula.text}',
+      );
+    }
+  });
+
   test('links open the preset named in the caption', () {
     final file = File('docs/gallery.md');
     final original = file.readAsStringSync();
