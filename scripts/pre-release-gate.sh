@@ -1,4 +1,21 @@
 #!/usr/bin/env bash
+
+final_janky_percent() {
+  awk -v min_frames="$2" '
+    /Total frames rendered:/ { frames = $4 + 0; next }
+    frames >= min_frames && /Janky frames:.*\([0-9]+([.][0-9]+)?%\)/ {
+      value = $0
+      sub(/^.*Janky frames:.*\(/, "", value)
+      sub(/%.*/, "", value)
+      final = value + 0
+      count++
+    }
+    END { if (count) print final + 0 }
+  ' "$1"
+}
+
+# Sourcing exposes the parser without running host or device commands.
+[[ "${BASH_SOURCE[0]}" == "$0" ]] || return 0
 set -euo pipefail
 
 PROJECT_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
@@ -444,17 +461,7 @@ run_device_soak() {
   }
 
   local final_janky_percent
-  final_janky_percent="$(awk -v min_frames="$MIN_JANKY_FRAME_COUNT" '
-    /Total frames rendered:/ { frames = $4 + 0; next }
-    frames >= min_frames && /Janky frames:.*\([0-9]+([.][0-9]+)?%\)/ {
-      value = $0
-      sub(/^.*Janky frames:.*\(/, "", value)
-      sub(/%.*/, "", value)
-      final = value + 0
-      count++
-    }
-    END { if (count) print final + 0 }
-  ' "$LOG_DIR/soak-frames.log")"
+  final_janky_percent="$(final_janky_percent "$LOG_DIR/soak-frames.log" "$MIN_JANKY_FRAME_COUNT")"
   [[ -n "$final_janky_percent" ]] || {
     echo 'Soak did not produce a mature janky-frame percentage sample.' >&2
     return 1

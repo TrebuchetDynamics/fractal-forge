@@ -1,6 +1,7 @@
 """Play status and publisher auth against a hermetic API double."""
 
 import base64
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -8,6 +9,7 @@ import subprocess
 import textwrap
 
 import pytest
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
 NL = "\n"
@@ -37,6 +39,12 @@ def fake_api(temp):
         "    auth_files[option] = {'path': str(path), 'mode': stat.S_IMODE(path.stat().st_mode),",
         "                          'content': path.read_text()}",
         "call = dict(method=method, url=url, args=args, auth_files=auth_files)",
+        "if '--data-binary' in args:",
+        "    body = Path(args[args.index('--data-binary') + 1][1:])",
+        "    if '/bundles?' in url:",
+        "        call['bundle'] = body.read_text()",
+        "    elif 'uploadType' not in url:",
+        "        call['json'] = json.loads(body.read_bytes())",
         "with open(os.environ['FAKE_CURL_CALLS'], 'a') as calls:",
         "    calls.write(json.dumps(call) + '\\n')",
         "if 'oauth2.googleapis.com/token' in url:",
@@ -46,7 +54,22 @@ def fake_api(temp):
         "elif url.endswith('/edits') and method == 'POST':",
         "    response = {'id': 'draft-edit'}",
         "elif url.endswith('/bundles?uploadType=media'):",
-        "    response = {'versionCode': 119}",
+        "    response = {'versionCode': int(os.environ.get('REMOTE_CODE', '119'))}",
+        "elif url.endswith('/listings'):",
+        "    response = {'listings': [{'language': 'en-US', 'video': 'existing'}]}",
+        "elif url.endswith('/icon?uploadType=media'):",
+        "    response = {'id': 'icon-id'}",
+        "    if not os.getenv('FLAT_ICON'):",
+        "        response = {'image': response}",
+        "elif url.endswith('/icon'):",
+        "    response = {'images': [{'id': os.getenv('READBACK_ICON', 'icon-id')}]}",
+        "elif '/listings/' in url:",
+        "    saved = Path(os.environ['TMPDIR']) / url.split('/')[-1]",
+        "    if method == 'PUT':",
+        "        saved.write_text(json.dumps(call['json']))",
+        "    response = json.loads(saved.read_bytes()) if saved.exists() else {'title': 'old', 'video': 'existing'}",
+        "    if os.getenv('STALE_TITLE'):",
+        "        response['title'] = 'old'",
         "elif '/tracks/production' in url:",
         "    response = {'track': 'production', 'releases': [",
         "        {'name': 'Fractal Forge 1.1.119 (119)', 'versionCodes': ['119'], 'status': 'completed'}]}",
@@ -115,7 +138,7 @@ def read_calls(path):
     return [json.loads(line) for line in path.read_text().splitlines()]
 
 
-def run_upload(temp, environment, *, valid_bundletool=True):
+def run_upload(temp, environment, *, valid_bundletool=True, version="1.1.119", build="119", **options):
     # The uploader binds relative build metadata to its own project root.
     project = temp / "project"
     (project / "scripts/ci").mkdir(parents=True)
@@ -124,7 +147,7 @@ def run_upload(temp, environment, *, valid_bundletool=True):
         (project / relative).write_bytes((ROOT / relative).read_bytes())
     (project / "play-console-upload").mkdir()
     (project / "play-console-upload/LATEST_BUILD_INFO.txt").write_text(
-        "versionName=1.1.119\nbuildNumber=119\n"
+        f"versionName={version}\nbuildNumber={build}\n"
     )
     aab = temp / "app.aab"
     aab.write_bytes(b"test bundle")
@@ -133,10 +156,16 @@ def run_upload(temp, environment, *, valid_bundletool=True):
     for name, script in {
         "java": '''
             [ "$1" = -jar ] && [ "$2" = "$BUNDLETOOL_JAR" ] || exit 99
+            for arg in "$@"; do
+              case "$arg" in --bundle=*) bundle=${arg#--bundle=} ;; esac
+            done
+            [ "$(cat "$bundle")" = 'test bundle' ] || exit 99
             case "$*" in
-              *versionName*) echo 1.1.119 ;;
-              *versionCode*) echo 119 ;;
-              *@package*) echo com.trebuchetdynamics.fractal.forge ;;
+              *validate*) echo changed > "$ORIGINAL_BUNDLE" ;;
+              *versionName*) echo "${BUNDLE_VERSION:-1.1.119}" ;;
+              *versionCode*) echo "${BUNDLE_CODE:-119}" ;;
+              *@package*) echo "${BUNDLE_PACKAGE:-com.trebuchetdynamics.fractal.forge}" ;;
+              *) exit 99 ;;
             esac
         ''',
         "sha256sum": '''
@@ -150,14 +179,17 @@ def run_upload(temp, environment, *, valid_bundletool=True):
         stub = temp / "bin" / name
         stub.write_text("#!/bin/sh\n" + textwrap.dedent(script))
         stub.chmod(0o755)
+    environment = environment.copy()
+    environment.pop("PLAY_TRACK", None)
+    environment.pop("PLAY_RELEASE_STATUS", None)
     return subprocess.run(
         ["bash", str(project / "scripts/build-upload-playstore.sh"), "--prebuilt-aab", str(aab),
          "--expected-version", "1.1.119", "--expected-build-number", "119"],
         cwd=project, text=True, capture_output=True, timeout=30,
-        env={**environment, "BUNDLETOOL_JAR": str(jar), "PLAY_RELEASE_STATUS": "completed",
+        env={**environment, "BUNDLETOOL_JAR": str(jar), "ORIGINAL_BUNDLE": str(aab),
              "PLAY_PACKAGE_NAME": "com.trebuchetdynamics.fractal.forge",
              "PLAY_LISTINGS_JSON": "", "PLAY_LISTING_TITLE": "", "PLAY_LISTING_ICON": "",
-             "PLAY_RECEIPT_PATH": str(temp / "receipt.json")},
+             "PLAY_LISTING_LOCALE": "en-US", "PLAY_RECEIPT_PATH": str(temp / "receipt.json"), **options},
     )
 
 
@@ -208,6 +240,8 @@ def test_upload_rejects_bad_bundletool_download_before_contacting_play(tmp_path)
     assert "[build-upload-playstore] ERROR: bundletool checksum verification failed" in result.stderr
     (download,) = read_calls(trace)
     assert download["url"].startswith("https://github.com/google/bundletool/releases/download/")
+    version, filename = download["url"].split("/")[-2:]
+    assert filename == f"bundletool-all-{version}.jar"
     assert not (tmp_path / "bundletool.jar.download").exists()
     assert not (tmp_path / "receipt.json").exists()
 
@@ -227,16 +261,72 @@ def test_missing_credentials_are_a_setup_refusal(tmp_path):
     assert "unavailable" in result.stderr.lower()
 
 
-def test_readback_keeps_its_read_only_contract_after_the_helper_refactor():
-    source = (ROOT / "scripts/ci/play-readback.sh").read_text(encoding="utf-8")
-    assert '. "$SCRIPT_DIR/play-api.sh"' in source
-    assert "play_discard_edit" in source
-    assert "upload" not in source
-    assert ":commit" not in source
+def test_upload_defaults_to_production_completed_with_verified_snapshot(tmp_path):
+    environment, trace = fake_api(tmp_path)
+    result = run_upload(tmp_path, environment)
+    calls = read_calls(trace)
+    track, = [call for call in calls if call["method"] == "PUT" and "/tracks/" in call["url"]]
+    assert track["url"].endswith("/tracks/production")
+    release, = track["json"]["releases"]
+    assert release["status"] == "completed"
+    assert release["versionCodes"] == ["119"]
+    assert result.returncode == 0, result.stderr
+    # The original changed during validation; only the verified copy may be sent.
+    assert (tmp_path / "app.aab").read_bytes() == b"changed\n"
+    assert [call["bundle"] for call in calls if "bundle" in call] == ["test bundle"]
+    receipt = json.loads((tmp_path / "receipt.json").read_bytes())
+    assert receipt["aabSha256"] == hashlib.sha256(b"test bundle").hexdigest()
 
 
-def test_the_shared_helper_never_publishes():
-    source = (ROOT / "scripts/ci/play-api.sh").read_text(encoding="utf-8")
-    assert "uploadType" not in source
-    assert ":commit" not in source
-    assert "-X DELETE" in source
+@pytest.mark.parametrize("options,error", [
+    ({"version": "1.1.118"}, "build marker version"),
+    ({"build": "118"}, "build marker number"),
+    ({"BUNDLE_VERSION": "1.1.118"}, "AAB version"),
+    ({"BUNDLE_CODE": "118"}, "AAB build"),
+    ({"BUNDLE_PACKAGE": "other.app"}, "AAB package"),
+    ({"REMOTE_CODE": "120"}, "Play versionCode"),
+])
+def test_prebuilt_identity_mismatch_never_commits(tmp_path, options, error):
+    environment, trace = fake_api(tmp_path)
+    result = run_upload(tmp_path, environment, **options)
+    assert result.returncode != 0
+    assert error in result.stderr
+    assert not (tmp_path / "receipt.json").exists()
+    if "REMOTE_CODE" in options:
+        assert read_calls(trace)[-1]["url"].endswith("/bundles?uploadType=media")
+    else:
+        assert not trace.exists()
+
+
+@pytest.mark.parametrize("options", [{}, {"FLAT_ICON": "1"}, {"READBACK_ICON": "other"}, {"STALE_TITLE": "1"}])
+def test_listing_title_and_icon_require_committed_readback(tmp_path, options):
+    environment, trace = fake_api(tmp_path)
+    icon = tmp_path / "approved.png"
+    Image.new("RGB", (512, 512)).save(icon)
+    result = run_upload(tmp_path, environment, PLAY_LISTING_TITLE="New title", PLAY_LISTING_ICON=str(icon),
+                        PLAY_LISTING_ICON_SHA256=hashlib.sha256(icon.read_bytes()).hexdigest(), **options)
+    listing, = [call for call in read_calls(trace) if call["method"] == "PUT" and "/listings/" in call["url"]]
+    assert listing["json"] == {"title": "New title", "video": "existing"}
+    receipt = tmp_path / "receipt.json"
+    if "READBACK_ICON" in options or "STALE_TITLE" in options:
+        assert result.returncode != 0
+        assert not receipt.exists()
+        assert ("icon ID" if "READBACK_ICON" in options else "listing title") in result.stderr
+    else:
+        assert result.returncode == 0, result.stderr
+        assert json.loads(receipt.read_bytes())["listingIconId"] == "icon-id"
+
+
+def test_localized_listings_are_sent_in_the_release_edit(tmp_path):
+    environment, trace = fake_api(tmp_path)
+    locales = {lang: {"title": lang, "shortDescription": "short", "fullDescription": "full"}
+               for lang in ("en-US", "es-ES")}
+    listings = tmp_path / "listings.json"
+    listings.write_text(json.dumps({"packageName": "com.trebuchetdynamics.fractal.forge", "locales": locales}))
+    result = run_upload(tmp_path, environment, PLAY_LISTINGS_JSON=str(listings))
+    assert result.returncode == 0, result.stderr
+    calls = read_calls(trace)
+    committed = next(i for i, call in enumerate(calls) if call["url"].endswith(":commit"))
+    locales["en-US"]["video"] = "existing"
+    assert {call["url"].split("/")[-1]: call["json"] for call in calls[:committed]
+            if call["method"] == "PUT" and "/edits/draft-edit/listings/" in call["url"]} == locales
