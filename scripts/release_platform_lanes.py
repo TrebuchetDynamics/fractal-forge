@@ -50,7 +50,8 @@ def _write_stage_log(log_dir: Path | None, name: str, command: list[str] | str |
                      elapsed_seconds: float | None = None) -> Path | None:
     if log_dir is None:
         return None
-    print(f"[release] {name}: {status}", file=sys.stderr, flush=True)
+    duration = f" ({elapsed_seconds:.0f} s)" if elapsed_seconds is not None else ""
+    print(f"[release] {name}: {status}{duration}", file=sys.stderr, flush=True)
     log_dir.mkdir(parents=True, exist_ok=True)
     path = log_dir / f"{name}.json"
     path.write_text(json.dumps({
@@ -1065,8 +1066,11 @@ def _web_readback(lane: dict[str, Any], publication: Any) -> dict[str, Any] | No
                     and item.get("Source") == commit[:7] and item.get("Environment") == "Production"
                     and item.get("Branch") == "main")]
     if not matching:
-        _web_unknown(f"no deployment matches commit {commit[:12]} with note {expected_note}")
-        return {"found": False}
+        # Absence before the write is expected. Keep a failed publisher's own error.
+        if publication is None or publication == {"write_attempted": True}:
+            return {"found": False}
+        return {"found": False,
+                "publication_reason": f"no deployment matches commit {commit[:12]} with note {expected_note}"}
     url = matching[0].get("url", matching[0].get("Deployment"))
     if not isinstance(url, str) or not url.startswith("https://") or any(char.isspace() for char in url):
         return _web_unknown(f"matching deployment has no usable URL: {url!r}")
