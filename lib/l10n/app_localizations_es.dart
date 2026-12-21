@@ -1812,6 +1812,14 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mathSteffensen => 'Método de Steffensen';
 
   @override
+  String get mathElementaryLimits =>
+      'Solo las reglas 90 y 150 usan fórmulas cerradas. Las demás usan texturas.';
+
+  @override
+  String get mathRuleTexture =>
+      'El sombreador dibuja una textura procedimental, no la evolución de esta regla.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Aproximación de zeta con un número finito de términos; el color no demuestra la convergencia';
 

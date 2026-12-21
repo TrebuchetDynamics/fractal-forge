@@ -1808,6 +1808,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mathSteffensen => 'Метод Стеффенсена';
 
   @override
+  String get mathElementaryLimits =>
+      'Только правила 90 и 150 используют формулы в замкнутом виде. Остальные используют текстуры.';
+
+  @override
+  String get mathRuleTexture =>
+      'Шейдер рисует процедурную текстуру, а не эволюцию по этому правилу.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Приближение дзета-функции конечным числом членов ряда; цвет не доказывает сходимость';
 

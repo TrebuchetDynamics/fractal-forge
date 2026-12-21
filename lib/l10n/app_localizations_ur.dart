@@ -1801,6 +1801,14 @@ class AppLocalizationsUr extends AppLocalizations {
   String get mathSteffensen => 'اسٹیفنسن کا طریقہ';
 
   @override
+  String get mathElementaryLimits =>
+      'صرف اصول 90 اور 150 میں بند صورت کے فارمولے استعمال ہوتے ہیں۔ دیگر تمام اصولوں میں ٹیکسچر استعمال ہوتے ہیں۔';
+
+  @override
+  String get mathRuleTexture =>
+      'شیڈر ایک طریقۂ کار سے تیار کردہ ٹیکسچر بناتا ہے، اس اصول کے تحت ارتقا نہیں دکھاتا۔';
+
+  @override
   String get mathZetaNewtonLimits =>
       'محدود تعداد میں ارکان سے زیٹا کی تخمینی قدر؛ رنگ تقارب کا ثبوت نہیں ہے';
 

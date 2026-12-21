@@ -669,6 +669,12 @@ void main() {
       galleryAttractorsTask,
       galleryRootFindingPaths,
     ),
+    (
+      'GALLERY-CELLULAR-FORMULAS-947 binds only eleven mathematics disclosures',
+      galleryCellularTask,
+      galleryRootFindingTask,
+      galleryCellularPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
@@ -698,6 +704,7 @@ void main() {
         gallery3dFormulasTask: 9,
         galleryAttractorsTask: 68,
         galleryRootFindingTask: 8,
+        galleryCellularTask: 11,
       };
       if (disclosureCounts.containsKey(task)) {
         final deltas = tampered['semantic_deltas']['capabilities'] as List;

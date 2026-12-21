@@ -1,11 +1,13 @@
 import 'dart:math' as math;
 import 'dart:ui' show ImageFilter;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
+import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/features/controls/module_control_sections.dart';
 import 'package:flutter_fractals/features/controls/param_control_plan.dart';
@@ -15,6 +17,8 @@ import 'package:flutter_fractals/features/controls/widgets/number_wall_style_con
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/fractal_mathematics.dart';
 import 'package:flutter_fractals/features/renderer/policy/precision_ladder_policy.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart'
+    show GpuIterationPolicy;
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
@@ -26,17 +30,30 @@ Map<String, Object> viewerFormulaParams(FractalController controller) {
   final params = controller.params;
   final iterations = params['iterations'];
   final shader = controller.module.shaderAsset;
+  final cellular = FractalMathematics.reviewedCellularShaders.contains(shader);
   if (iterations is! num ||
-      (shader != FractalMathematics.aizawaShader &&
+      (!cellular &&
+          shader != FractalMathematics.aizawaShader &&
           !FractalMathematics.reviewedRayMarchedShaders.contains(shader))) {
     return params;
   }
+  final scaled = const PrecisionLadderPolicy().scaledGpuIterations(
+    baseIterations: iterations.toInt(),
+    zoom: controller.view.zoom,
+  );
   return {
     ...params,
-    'iterations': const PrecisionLadderPolicy().scaledGpuIterations(
-      baseIterations: iterations.toInt(),
-      zoom: controller.view.zoom,
-    ),
+    'iterations': cellular
+        ? GpuIterationPolicy.effectiveGpuIterations(
+            scaledIterations: scaled,
+            isWeb: kIsWeb,
+            isMobile: defaultTargetPlatform == TargetPlatform.android ||
+                defaultTargetPlatform == TargetPlatform.iOS,
+            playwrightSmoke: RuntimeModeService.playwrightCatalogSmoke,
+            playwrightSmokeMaxGpuIterations:
+                RuntimeModeService.playwrightCatalogSmokeMaxGpuIterations,
+          )
+        : scaled,
   };
 }
 

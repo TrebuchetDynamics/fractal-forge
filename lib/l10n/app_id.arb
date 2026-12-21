@@ -644,6 +644,8 @@
   "moduleCubicQuaternionJulia": "Julia Kuaternion Kubik",
   "mathPixelOrbitLimits": "Setiap piksel memulai orbit berhingga. Gambar tidak menunjukkan seluruh atraktor.",
   "mathSteffensen": "Metode Steffensen",
+  "mathElementaryLimits": "Hanya aturan 90 dan 150 yang menggunakan rumus bentuk tertutup. Aturan lainnya menggunakan tekstur.",
+  "mathRuleTexture": "Shader menggambar tekstur prosedural, bukan evolusi menurut aturan ini.",
   "mathZetaNewtonLimits": "Hampiran zeta dengan jumlah suku terbatas; warna tidak membuktikan konvergensi",
   "mathAizawaLimits": "Gambar memproyeksikan enam lintasan pendek hasil perhitungan numerik ke sebuah bidang.",
   "mathRayMarching": "Penelusuran sinar bertahap",

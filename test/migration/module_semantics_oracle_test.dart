@@ -815,6 +815,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(galleryRootFinding);
+  final galleryCellular = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-947.json')
+      .readAsStringSync()) as Map;
+  expect(galleryCellular.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(galleryCellular);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

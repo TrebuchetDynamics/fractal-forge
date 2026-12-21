@@ -1803,6 +1803,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get mathSteffensen => 'Phương pháp Steffensen';
 
   @override
+  String get mathElementaryLimits =>
+      'Chỉ quy tắc 90 và 150 dùng công thức dạng đóng. Các quy tắc khác dùng họa tiết.';
+
+  @override
+  String get mathRuleTexture =>
+      'Bộ đổ bóng vẽ họa tiết được tạo bằng thuật toán, không mô phỏng diễn biến theo quy tắc này.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Xấp xỉ hàm zeta bằng hữu hạn số hạng; màu sắc không chứng minh sự hội tụ';
 

@@ -328,6 +328,7 @@ void main() {
       gallery3dFormulasTask,
       galleryAttractorsTask,
       galleryRootFindingTask,
+      galleryCellularTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

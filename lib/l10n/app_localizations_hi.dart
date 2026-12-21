@@ -1803,6 +1803,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mathSteffensen => 'स्टेफ़ेनसेन विधि';
 
   @override
+  String get mathElementaryLimits =>
+      'केवल नियम 90 और 150 में बंद रूप के सूत्र इस्तेमाल होते हैं। बाकी नियमों में टेक्सचर इस्तेमाल होते हैं।';
+
+  @override
+  String get mathRuleTexture =>
+      'शेडर एक प्रक्रियात्मक टेक्सचर बनाता है, इस नियम के अनुसार होने वाला विकास नहीं दिखाता।';
+
+  @override
   String get mathZetaNewtonLimits =>
       'सीमित पदों से ज़ीटा का सन्निकटन; रंग अभिसरण का प्रमाण नहीं है';
 

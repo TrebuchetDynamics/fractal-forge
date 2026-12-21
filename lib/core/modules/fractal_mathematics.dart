@@ -1,3 +1,9 @@
+// Third-party: wolfram-rule-30, see THIRD_PARTY_NOTICES.md
+// Third-party: wolfram-linear-rules, see THIRD_PARTY_NOTICES.md
+// Third-party: abelian-sandpile, see THIRD_PARTY_NOTICES.md
+// Third-party: wireworld, see THIRD_PARTY_NOTICES.md
+// Third-party: cyclic-ca, see THIRD_PARTY_NOTICES.md
+// Third-party: brians-brain, see THIRD_PARTY_NOTICES.md
 // Third-party: newton-method, see THIRD_PARTY_NOTICES.md
 // Third-party: steffensen-method, see THIRD_PARTY_NOTICES.md
 // Third-party: dirichlet-eta-zeta, see THIRD_PARTY_NOTICES.md
@@ -259,6 +265,13 @@ class FractalMathematics {
       qualification = 'Packing-inspired; canonical tangency unverified';
       relationship =
           'Related inversive constructions, different dimension; slice/projection unverified';
+    } else if (reviewedCellularShaders.contains(shader)) {
+      algebra = 'Discrete';
+      view = 'Discrete field';
+      method = 'Procedural rule visualization';
+      qualification = file == 'wolfram_rule30_gpu.frag'
+          ? _english.mathElementaryLimits
+          : 'Rule configuration; procedural visualization, not verified CA evolution';
     } else if (file == 'maze_ca_gpu.frag') {
       family = 'Cellular automata and growth';
       algebra = 'Discrete';
@@ -519,6 +532,7 @@ class FractalMathematics {
             : trajectory.projection.name,
       ));
     }
+    late final cellularSteps = value('iterations').clamp(1, 500).toInt();
     switch (file) {
       case 'mandelbulb.frag':
       case 'mandelbox_3d_gpu.frag':
@@ -641,6 +655,43 @@ class FractalMathematics {
         return display(sine
             ? l10n.mathSineClamp(equation)
             : l10n.mathCosineClamp(equation));
+      case 'wolfram_rule30_gpu.frag':
+        final rule = bounded('rule').round();
+        final label = '${l10n.catalogParamRule} $rule';
+        // Both paths reject odd n+x, even though Rule 150 normally need not.
+        const mask = 'M = [|x| ≤ n]·[(n+x) mod 2 = 0]';
+        if (rule == 90) {
+          return display('$label: s(n,x) = M·C(n, floor((n+x)/2)) mod 2; $mask');
+        }
+        if (rule == 150) {
+          return display('$label: s(n,x) = M·[z^x](z^-1 + 1 + z)^n mod 2; $mask');
+        }
+        return display('$label: ${l10n.mathRuleTexture} '
+            'h = fract(43758.5453·sin(12.9898x + 78.233n + 0.37·$rule)); '
+            's = max([|x| ≤ n]·[h ≥ 0.49 + 0.12·sin(0.11n + $rule)], '
+            '0.7·(1 - smoothstep(0, max(1, 0.08n), |x|)))');
+      case 'sandpile_gpu.frag':
+        return display('N = $cellularSteps; r = length(floor(64p)); '
+            'G = 3·floor(0.7N/(r+1)) + 2·sin(0.35r + 0.03N); '
+            'W = Σ(i=1..N) sin(0.09i + 0.21r)/i; '
+            'h = floor(G + 8W + 256) mod 4');
+      case 'wireworld_gpu.frag':
+        return display('N = $cellularSteps; h = hash21(x,y); '
+            'C = [h > 0.38 ∨ |fract(0.17x + 0.11y) - 0.5| < 0.08]; '
+            'φ = (floor(23h) + clamp(floor(N/6), 1, 80) + 0.07(x+y)) mod 24; '
+            's = C·(1 + [φ ≥ 1] + [φ ≥ 2])');
+      case 'cyclic_ca_gpu.frag':
+        final states = bounded('states').round();
+        return display('${l10n.catalogParamStates} = $states; N = $cellularSteps; '
+            'v(g) = floor($states·hash21(0.37g)); '
+            'K = Σ(q ∈ 3×3(g)) [(v(q) - v(g)) mod $states = 1]; '
+            's = ((v(g) + floor(0.06N) + floor(0.35K)) mod $states)/$states');
+      case 'brian_brain_gpu.frag':
+        // wasDying and born have the same test; wasDying wins the ternary.
+        return display('N = $cellularSteps; k = floor(0.35N + 0.5t); H = hash21; '
+            'a(c,k) = [(H(c+(11.2,-7.7)) ≥ 0.84 ∧ fract(0.19k + H(c)) ≥ 0.5) '
+            '∨ H(c+(k,-1.73k)) ≥ 0.985]; K = Σ(q ∈ N₈(c)) a(q,k-1); '
+            's = 2a(c,k) + [a(c,k) = a(c,k-1) = 0 ∧ K = 2]');
       case 'maze_ca_gpu.frag':
         return display(l10n.mathLifeRule(lifeLikeRuleName(
             bounded('birthMask'), bounded('survivalMask'))));
@@ -717,6 +768,15 @@ class FractalMathematics {
   /// The viewer scales the RK4 step budget with zoom before the shader cap.
   static const aizawaShader = 'shaders/strange_attractors/aizawa_gpu.frag';
 
+  /// Cellular rules whose viewer formulas describe the GPU grid.
+  static const reviewedCellularShaders = {
+    'shaders/cellular_and_stochastic/wolfram_rule30_gpu.frag',
+    'shaders/cellular_and_stochastic/sandpile_gpu.frag',
+    'shaders/cellular_and_stochastic/wireworld_gpu.frag',
+    'shaders/cellular_and_stochastic/cyclic_ca_gpu.frag',
+    'shaders/cellular_and_stochastic/brian_brain_gpu.frag',
+  };
+
   static const reviewedRayMarchedShaders = {
     'shaders/legacy/raymarched_3d/mandelbulb.frag',
     'shaders/3d_and_hypercomplex/raymarched_volumes/mandelbox_3d_gpu.frag',
@@ -757,6 +817,7 @@ class FractalMathematics {
         'shaders/ifs_and_geometric/penrose_tiling_gpu.frag',
         'shaders/ifs_and_geometric/apollonian_gasket_gpu.frag',
         'shaders/3d_and_hypercomplex/raymarched_volumes/apollonian_sphere_packing_gpu.frag',
+        ...reviewedCellularShaders,
         'shaders/cellular_and_stochastic/maze_ca_gpu.frag',
       }.contains(shader)
           ? shader.split('/').last

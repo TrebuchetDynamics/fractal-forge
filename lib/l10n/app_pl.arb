@@ -663,6 +663,8 @@
   "moduleCubicQuaternionJulia": "Sześcienny zbiór Julii kwaternionów",
   "mathPixelOrbitLimits": "Każdy piksel rozpoczyna skończoną orbitę. Obraz nie przedstawia całego atraktora.",
   "mathSteffensen": "Metoda Steffensena",
+  "mathElementaryLimits": "Tylko reguły 90 i 150 korzystają ze wzorów w postaci zamkniętej. Pozostałe używają tekstur.",
+  "mathRuleTexture": "Shader rysuje teksturę proceduralną, a nie ewolucję według tej reguły.",
   "mathZetaNewtonLimits": "Przybliżenie funkcji dzeta za pomocą skończonej liczby wyrazów; kolor nie dowodzi zbieżności",
   "mathAizawaLimits": "Obraz przedstawia rzut sześciu krótkich trajektorii obliczonych numerycznie na płaszczyznę.",
   "mathRayMarching": "Śledzenie promienia krokami",
