@@ -8,6 +8,7 @@ import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/export_options.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/models/number_wall_model.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/export/batch_export_service.dart';
@@ -17,6 +18,7 @@ import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/export/batch_export_dialog.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
+import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -38,6 +40,38 @@ class _FakeExportService extends ExportService {
   Future<bool> chooseLinuxExportDirectory() async => true;
 }
 
+class _WallExportService extends ExportService {
+  _WallExportService(this.directory, this.controller, {this.onCapture});
+
+  final Directory directory;
+  final FractalController controller;
+  final VoidCallback? onCapture;
+  final captures = <(String?, String?, double)>[];
+
+  @override
+  Future<Directory> getExportDirectory() async => directory;
+
+  @override
+  Future<Uint8List> captureWithOptions(
+    GlobalKey boundaryKey, {
+    required ExportOptions options,
+    required double screenWidth,
+    required double screenHeight,
+    double? physicalScreenWidth,
+    double? physicalScreenHeight,
+    void Function(double)? onProgress,
+    ExportCancellationToken? cancellationToken,
+  }) async {
+    captures.add((
+      options.metadata?.title,
+      controller.numberWallGrid?.prime.toString(),
+      controller.view.zoom,
+    ));
+    onCapture?.call();
+    return Uint8List.fromList(_onePixelPng);
+  }
+}
+
 class _ThrowingDirectoryExportService extends ExportService {
   @override
   Future<bool> chooseLinuxExportDirectory() async {
@@ -54,6 +88,7 @@ class _DeferredBatchController extends FractalController {
   final releasePreset = Completer<void>();
   final releaseRestore = Completer<void>();
   bool restoring = false;
+  VoidCallback? afterLoad;
 
   @override
   Future<void> applyPreset(FractalPreset preset) async {
@@ -75,7 +110,7 @@ class _DeferredBatchController extends FractalController {
     restoring = true;
     if (rejectRestore) return false;
     await releaseRestore.future;
-    return super.loadState(
+    final committed = await super.loadState(
       module: module,
       moduleId: moduleId,
       params: params,
@@ -85,6 +120,8 @@ class _DeferredBatchController extends FractalController {
       onCommitted: onCommitted,
       shouldCommit: shouldCommit,
     );
+    afterLoad?.call();
+    return committed;
   }
 }
 
@@ -119,6 +156,9 @@ class _FakeBatchExportService implements BatchExportService {
   final bool throwError;
   final File? contactSheet;
   final int galleryCopyFailures;
+
+  @override
+  void cancelActiveExport() {}
 
   @override
   Future<BatchExportResult> exportPresets({
@@ -273,6 +313,166 @@ void main() {
       ));
       await pumpAccessibilityTestFrames(tester);
     }
+
+    Future<void> pumpWallBatch(
+      WidgetTester tester,
+      _WallExportService export,
+    ) async {
+      await pumpDialog(
+        tester,
+        batchExportService: BatchExportService(
+          exportService: export,
+          // One sheet fits the built-ins and one valid user preset.
+          contactSheetMaxTiles: fractal.module.builtInPresets.length + 1,
+        ),
+      );
+      // Allow real file commits and the contact-sheet isolate between frames.
+      final popScope = find.byWidgetPredicate((widget) => widget is PopScope);
+      for (var i = 0; i < 1500; i++) {
+        if (tester.widget<PopScope>(popScope).canPop) break;
+        await tester.runAsync(
+          () => Future<void>.delayed(const Duration(milliseconds: 10)),
+        );
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+      expect(tester.widget<PopScope>(popScope).canPop, isTrue);
+      expect(tester.takeException(), isNull);
+    }
+
+    testWidgets('Number Walls skips a saved prime that cannot be recertified', (
+      tester,
+    ) async {
+      final module = registry.byId('number_wall');
+      final small = module.defaultPreset.copyWith(
+        id: 'small',
+        name: 'Small prime',
+        isBuiltIn: false,
+        params: {
+          ...module.defaultPreset.params,
+          'prime': '97',
+          'rows': 4,
+          'columns': 16,
+        },
+        view: fractal.view.copyWith(zoom: 7),
+      );
+      await tester.runAsync(() async {
+        await fractal.loadState(
+          module: module,
+          params: small.params,
+          view: small.view,
+        );
+        expect(
+          await fractal.applyNumberWallPrime(
+            '1000000000039',
+            maxTrialDivisions: 600000,
+          ),
+          NumberWallPrimeStatus.verifiedPrime,
+        );
+        await store.saveUserPreset(
+          small.copyWith(
+            id: 'large',
+            name: 'Large prime',
+            params: fractal.params,
+          ),
+        );
+        await store.saveUserPreset(small);
+        await fractal.applyPreset(module.defaultPreset);
+      });
+
+      final export = _WallExportService(dir, fractal);
+      final valid = [...module.builtInPresets, small];
+      await pumpWallBatch(tester, export);
+      expect(export.captures, [
+        for (final preset in valid)
+          (preset.name, preset.params['prime'], preset.view.zoom),
+      ]);
+      expect(
+        find.text('${valid.length} of ${valid.length + 1} exported'),
+        findsOneWidget,
+      );
+      expect(find.text('Large prime'), findsNothing);
+      expect(find.text('Small prime'), findsOneWidget);
+      final batch = dir.listSync().single as Directory;
+      final names = batch.listSync().map((file) => file.uri.pathSegments.last);
+      expect(names, hasLength(valid.length + 1));
+      expect(
+        names.where((name) => name.startsWith('contact_sheet_')),
+        hasLength(1),
+      );
+      expect(names, isNot(contains(endsWith('_large_prime.png'))));
+      expect(names, contains(endsWith('_small_prime.png')));
+      await disposeAccessibilityTestWidget(tester);
+    });
+
+    for (final beforeLoad in [true, false]) {
+      testWidgets(
+        'Number Walls rejects ownership loss ${beforeLoad ? 'before' : 'after'} load',
+        (tester) async {
+          fractal.dispose();
+          final deferred = _DeferredBatchController(registry);
+          fractal = deferred;
+          deferred.releaseRestore.complete();
+          deferred.releasePreset.complete();
+          final wall = registry.byId('number_wall');
+          fractal.selectModule(wall);
+          await pumpAccessibilityTestFrames(tester);
+          expect(fractal.numberWallGrid, isNotNull);
+          void switchModule() {
+            deferred.afterLoad = null;
+            fractal.selectModule(registry.byId('mandelbrot'), animate: false);
+          }
+
+          if (!beforeLoad) deferred.afterLoad = switchModule;
+          final export = _WallExportService(
+            dir,
+            fractal,
+            onCapture: beforeLoad ? switchModule : null,
+          );
+          await pumpWallBatch(tester, export);
+          if (beforeLoad) {
+            expect(export.captures.single.$1, wall.builtInPresets.first.name);
+            expect(
+              find.text('1 of ${wall.builtInPresets.length} exported'),
+              findsOneWidget,
+            );
+          } else {
+            expect(export.captures, isEmpty);
+            expect(find.textContaining('Export failed'), findsOneWidget);
+          }
+          await disposeAccessibilityTestWidget(tester);
+        },
+      );
+    }
+
+    testWidgets('Number Walls cancellation during apply is not a failed item', (
+      tester,
+    ) async {
+      fractal.selectModule(registry.byId('number_wall'));
+      await pumpAccessibilityTestFrames(tester);
+      expect(fractal.numberWallGrid, isNotNull);
+      void cancelOnLoad() {
+        if (!fractal.numberWallPending) return;
+        fractal.removeListener(cancelOnLoad);
+        tester
+            .widget<AppBottomSheetHeader>(find.byType(AppBottomSheetHeader))
+            .onClose!();
+        fractal.cancelNumberWallRequest();
+      }
+
+      fractal.addListener(cancelOnLoad);
+      final captured = <FractalPreset>[];
+      await pumpDialog(
+        tester,
+        batchExportService: _FakeBatchExportService(
+          directory: dir,
+          onAppliedPreset: captured.add,
+        ),
+      );
+      expect(captured, isEmpty);
+      expect(find.text('Cancelled'), findsOneWidget);
+      expect(find.textContaining('Export failed'), findsNothing);
+      expect(tester.takeException(), isNull);
+    });
 
     testWidgets(
         'batch awaits preset application and restoration before closing',
