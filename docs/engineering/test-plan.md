@@ -2,16 +2,13 @@
 
 ## Production release defaults
 
-The release dispatcher, shell publisher and CI configuration default to Play
-`production`/`completed`; GitHub creation defaults to a published release.
-`test/scripts/test_release_worker.py` covers the production defaults of the shell
-publisher and the release worker's device and Play stages. (The GitLab dispatch
-tests were removed with the dispatcher on 2026-12-02.)
-`test/scripts/test_generate_release_evidence.py` retains the artifact/device gates.
-Run `python3 -m unittest discover -s test/scripts -p 'test_*.py'` and
-`env -u GITLAB_CI bats test/scripts/*.bats` for offline verification.
-These checks make no live publication and do not qualify installed-device behavior.
-GitLab execution remains deferred under the [current owner policy](../../PRD.md#independent-platform-release-policy). The [independent-platform route](release/MULTIPLATFORM.md#independent-platform-release-campaign) preserves lane-local qualification and production defaults; the older GitLab resumption note is historical, not authorization to dispatch or publish.
+`test/scripts/test_release_worker.py` checks the shell publisher's Play
+`production`/`completed` defaults, build worker arguments and web archive layout.
+`test/scripts/test_release_platform_lanes.py` covers the independent lanes,
+including published GitHub releases. `test/scripts/test_generate_release_evidence.py`
+checks artifact evidence. Run `python3 -m pytest test/scripts -q` and
+`bats test/scripts/*.bats` for offline verification. These checks make no live
+publication and do not qualify installed-device behavior.
 
 ## Common offline gate
 
@@ -203,11 +200,6 @@ during unmount emits no exception. The reproduced failure is fixed by invalidati
 the render job before cancelling the worker in `CpuFractalRenderer.dispose`.
 Focused candidate verification passed all 28 tests and five repeated contrast
 cases on Flutter 3.44.6; full host qualification is recorded separately.
-
-Historical (the file was reduced to `test/scripts/test_release_worker.py` on 2026-12-02, when the GitLab dispatcher was removed): the release-dispatch regressions in `test/scripts/test_gitlab_release.py` covered
-Play-only target/track/commit binding and the retained protected-ref, build and
-evidence barriers. The focused 16-test suite passed locally during preparation;
-this verifies dispatch/configuration fixtures, not a completed CI or store release.
 
 Run from the repository root with the Flutter SDK and dependencies available:
 
