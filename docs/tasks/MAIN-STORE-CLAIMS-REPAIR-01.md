@@ -7,7 +7,7 @@ store campaign commits `920ac23a` and `404f3bc3` and their merges `6c6ecdec`
 and `72b498df`. Last green: `56e7369d444c91d1ce932482e2a4f75268813104`.
 Read the original bundle in place; do not copy it into a worktree or commit:
 
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/72b498df4fc38988471f808f21018c229fd8e7d8`
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/72b498df4fc38988471f808f21018c229fd8e7d8`
 
 - `main_check.json`: red, `TEST_FAILURE`, exactly the two cases below;
   `flaky=[]`, `flaky_history={}`, `repair_pending=[]`.
@@ -93,7 +93,7 @@ is not full-gate, goal, device, browser or publication qualification.
 
 The newly reported bundle is the worker's failing-before baseline:
 
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/d9a76106fda0f22a467a100e40fe8a60ca43beb7`
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/d9a76106fda0f22a467a100e40fe8a60ca43beb7`
 
 All five bundle files were inspected in place, without copying them. The JSON
 records red / `TEST_FAILURE`, the same two named claims cases, the same last

@@ -5,7 +5,7 @@
 The retained logging-policy review is integration
 `72b572baa72bc6da0b2d129cb5012b769cbdc6a8`, candidate
 `af094297a235ceaade3ba1f2416c38a685cd9fe6`. Read in place under
-`/home/xel/.local/state/pi-autowork/481371330a53e93e/`:
+`$HOME/.local/state/pi-autowork/481371330a53e93e/`:
 
 - `review-findings/RUST-M1-BRIDGE.json` and
   `full-check/tree-a83b2819ac878ba3219841d187766a22ca4f31bd.json/.log`:
@@ -115,7 +115,7 @@ Inspected in place; no runtime records or candidate patches were applied:
   (candidate `f0138eca0e4cabc06ab3eb0a6542559c39fc4bca`) and
   `attempt-2/report.json` (candidate
   `f996c1c48ae357ada055eba1e07d60b5d13a35b2`).
-- Runner state `/home/xel/.local/state/pi-autowork/481371330a53e93e/`:
+- Runner state `$HOME/.local/state/pi-autowork/481371330a53e93e/`:
   `review-findings/RUST-M1-BRIDGE.json`,
   `full-check/RUST-M1-BRIDGE-merged.log`, and
   `full-check/tree-b46cfb7c095d68704b30c808950459563aa28d97.json`
@@ -132,7 +132,7 @@ Inspected in place; no runtime records or candidate patches were applied:
   `d919ab7eb6ad10b5939c81092b6f1657ba84642109ca677684184ccf30c55451`.
   Local read-only inspection confirms FRB 2.11.1 and build_cli_annotations 2.1.1
   exist in `.git/autowork-execution/cache/pub-cache/hosted/pub.dev/`, while
-  `/home/xel/.pub-cache/hosted/pub.dev/` contains no FRB package.
+  `$HOME/.pub-cache/hosted/pub.dev/` contains no FRB package.
   This is setup evidence, not a passing merged-tree gate.
 
 Sources: [accepted migration plan](../planning/refactor-plan.md#flutter-shell-and-rust-engine-migration),

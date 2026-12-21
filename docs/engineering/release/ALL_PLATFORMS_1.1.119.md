@@ -75,7 +75,7 @@ Values are names and locations, not secret contents; never commit or echo them.
 
 | Variable / tool | Value or location | Notes |
 | --- | --- | --- |
-| `FLUTTER_ROOT` | `/home/xel/flutter` | Must select the provisioned SDK matching `fdroid/flutter.version` (currently 3.47.9); the builder rejects a mismatched or missing SDK |
+| `FLUTTER_ROOT` | `$HOME/flutter` | Must select the provisioned SDK matching `fdroid/flutter.version` (currently 3.47.9); the builder rejects a mismatched or missing SDK |
 | `TMPDIR` | an existing task-private scratch directory outside the repository | The builder rejects a missing or in-repository `TMPDIR` |
 | `AUTOWORK_PORT_BASE` | a current 100-port allocation in `1024..65436` | Required for native/browser qualification; no default range is authorized |
 | `ANDROID_KEYSTORE_BASE64` | `base64 -w0 ~/.android-upload-keys/flutter-fractal-forge/upload-keystore.jks` | Existing authorized upload keystore |
@@ -99,7 +99,7 @@ Exact invocation, from a clean `main` checkout:
 
 ```bash
 set -a; . ./.env; set +a
-export FLUTTER_ROOT=/home/xel/flutter
+export FLUTTER_ROOT=$HOME/flutter
 export TMPDIR="$PWD/.git/autowork-execution/release-scratch"
 export AUTOWORK_PORT_BASE=20000            # replace with a current allocation
 export ANDROID_KEYSTORE_BASE64="$(base64 -w0 ~/.android-upload-keys/flutter-fractal-forge/upload-keystore.jks)"

@@ -7,7 +7,7 @@ Main is red at checked revision `c64405086b64f3b3cfe9ea814de7a29138fa32d5`
 revision is `b6b46f88fd148dbfa3d852db36379a8d1a742c9a`.
 
 The evidence bundle read in place
-(`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/c64405086b64f3b3cfe9ea814de7a29138fa32d5`)
+(`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/c64405086b64f3b3cfe9ea814de7a29138fa32d5`)
 records `state=red`, `result_class=TEST_FAILURE`, `flaky=[]`,
 `flaky_history={}`, `repair_pending=[]`, `main-check.exit` 1 and an empty
 `main-check-reruns.log`. The five failures are:

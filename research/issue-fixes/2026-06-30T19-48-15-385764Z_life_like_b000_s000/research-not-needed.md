@@ -11,7 +11,7 @@ Fix evidence:
 Validation:
 
 ```sh
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/life_like_b0_s0_visibility_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/life_like_b0_s0_visibility_test.dart
 git diff --check
 ```
 

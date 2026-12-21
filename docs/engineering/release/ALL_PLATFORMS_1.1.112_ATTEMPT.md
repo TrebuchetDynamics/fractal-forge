@@ -43,7 +43,7 @@ installation, uninstall, reset, profile change or device test occurred.
   candidate and reconcile live consumed identities again; 112 is not a lease.
 - Flutter **3.44.6**, framework `ee80f08bbf97172ec030b8751ceab557177a34a6`,
   Dart **3.12.2**. `AUTOWORK_CACHE` was absent; actual existing provisioned paths
-  `/home/xel/tools/flutter-3.44.6` and `/home/xel/.pub-cache` were selected with
+  `$HOME/tools/flutter-3.44.6` and `$HOME/.pub-cache` were selected with
   pinned Flutter and `/usr/bin` first on process-local PATH.
 - Lockfile SHA-256 before and after checks/builds:
   `22b29dbd8f71276012a54b9bdc62ba88408f967a86b34075986c17e1c4506ec3`.

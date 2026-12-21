@@ -24,7 +24,7 @@
     "-a",
     "-s",
     "-screen 0 1280x800x24 -nolisten tcp",
-    "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/cache/flutter-3.44.6/bin/flutter",
+    "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/cache/flutter-3.44.6/bin/flutter",
     "drive",
     "-d",
     "linux",

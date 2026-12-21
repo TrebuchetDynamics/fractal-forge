@@ -12,7 +12,7 @@ Validation:
 
 ```sh
 find shaders -type d -exec mkdir -p build/unit_test_assets/{} \;
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/rule150_shader_contract_test.dart test/modules/rule90_detail_test.dart test/academic_expansion_linear_ca_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/rule150_shader_contract_test.dart test/modules/rule90_detail_test.dart test/academic_expansion_linear_ca_test.dart
 git diff --check
 ```
 

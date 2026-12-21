@@ -15,36 +15,36 @@
   "applications": [
     {
       "pid": 3681756,
-      "exe": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/flutter_fractals",
+      "exe": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/flutter_fractals",
       "environment": {
         "XAUTHORITY": "/var/tmp/aw-1000-48137133-1/native-integration-zamqcap6/xvfb-run.ZyIpF6/Xauthority",
         "TMPDIR": "/var/tmp/aw-1000-48137133-1/native-integration-zamqcap6",
-        "PUB_CACHE": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/cache/pub-cache",
+        "PUB_CACHE": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/cache/pub-cache",
         "DISPLAY": ":99",
-        "FLUTTER_ROOT": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/cache/flutter-3.44.6"
+        "FLUTTER_ROOT": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/cache/flutter-3.44.6"
       },
       "mapped_files": {
-        "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/data/flutter_assets/kernel_blob.bin": {
+        "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/data/flutter_assets/kernel_blob.bin": {
           "sha256": "8743be66eccfe2d37b6219c103ee1a1d71c7ed1052c165944266c91fe75db6a1",
           "bytes": 82558592
         },
-        "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/data/icudtl.dat": {
+        "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/data/icudtl.dat": {
           "sha256": "998367809a821d595928089c197b3f7959f0420f81f79d4d0daee53378492ed5",
           "bytes": 862304
         },
-        "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/flutter_fractals": {
+        "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/flutter_fractals": {
           "sha256": "73a93a6225f7ef3e0e6c718e79858f0e27a6d3f42b16db72b81fec9e061892b5",
           "bytes": 54728
         },
-        "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/lib/libfile_selector_linux_plugin.so": {
+        "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/lib/libfile_selector_linux_plugin.so": {
           "sha256": "1a2f97a1eb0cd7a7036eac1600a73df37863dba8232fde78f39276b9a10b7cba",
           "bytes": 103056
         },
-        "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/lib/libflutter_linux_gtk.so": {
+        "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/lib/libflutter_linux_gtk.so": {
           "sha256": "ab3f069dfbc060ae9a4961d96f0b709daf182c372f6eb45e566faa2175ed5887",
           "bytes": 42058064
         },
-        "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/lib/liburl_launcher_linux_plugin.so": {
+        "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/build/linux/x64/debug/bundle/lib/liburl_launcher_linux_plugin.so": {
           "sha256": "35e420192d1d58bb79782d0061f9dff949a7f10e11d327e71c476f22d38b17a9",
           "bytes": 76856
         },

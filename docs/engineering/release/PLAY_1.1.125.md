@@ -31,7 +31,7 @@ Full output is `../pipeline.log`; gate logs are
 The AAB, receipts, complete successful gate logs/pipeline output and all four
 failed-attempt gate logs/pipeline outputs were copied to private persistent local
 storage before cleanup:
-`/home/xel/.local/state/fractal-forge/releases/play-1.1.125/source-6f63c28b/`.
+`$HOME/.local/state/fractal-forge/releases/play-1.1.125/source-6f63c28b/`.
 The archived AAB hash was verified again. This local archive is not a public
 artifact download or remote Git publication.
 

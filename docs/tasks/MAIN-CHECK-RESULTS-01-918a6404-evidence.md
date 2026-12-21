@@ -5,7 +5,7 @@
 Checked revision: `918a640406e01a8265f4f73ea71b2cb595959b22`.
 Last green recorded by metadata: `c026454f2cc3926665b55f68b997f7bb932a8fe4`.
 Evidence directory:
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/918a640406e01a8265f4f73ea71b2cb595959b22`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/918a640406e01a8265f4f73ea71b2cb595959b22`.
 
 All five files were read in place, not copied or modified:
 `main_check.json`, `main-check.log`, `main-check.exit`,

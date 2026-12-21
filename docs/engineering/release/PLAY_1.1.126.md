@@ -10,4 +10,4 @@ The first preflight stopped before testing: Waydroid reported an unknown IP and 
 
 At 00:56:32Z all 12 storefront probes still showed 125. The observer completed; the live checker did not confirm propagation or Google review approval. No reupload is needed. No other platform was published.
 
-Private artifact, publication receipt, readback, observation and live-check results: `/home/xel/play-126-resume.4uqyWfgW/artifacts/`. Gate evidence: `scratch/release-play-1.1.126-1mSsWd/gates/` under the same private root.
+Private artifact, publication receipt, readback, observation and live-check results: `$HOME/play-126-resume.4uqyWfgW/artifacts/`. Gate evidence: `scratch/release-play-1.1.126-1mSsWd/gates/` under the same private root.
