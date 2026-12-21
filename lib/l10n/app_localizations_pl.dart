@@ -1803,6 +1803,18 @@ class AppLocalizationsPl extends AppLocalizations {
       'Sześcienny zbiór Julii kwaternionów';
 
   @override
+  String get mathFiniteConstruction =>
+      'Konstrukcja skończona, nie nieskończony fraktal.';
+
+  @override
+  String get mathOrbitSample =>
+      'Pokazano tylko skończoną próbkę jednej orbity.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Sąsiednie okręgi są rozdzielone, a nie styczne.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Każdy piksel rozpoczyna skończoną orbitę. Obraz nie przedstawia całego atraktora.';
 

@@ -50,6 +50,9 @@ String mathematicalLabel(BuildContext context, String value) {
     'Inspired; not an exotic sphere. Not escaped within N is not proven boundedness; orbit of 0 only, not complete connectedness locus' => l10n.mathMilnorLimits,
     'Translated-triangle union' => l10n.mathTriangleUnion,
     'Finite approximation; not a zero-area set or continuous needle motion' => l10n.mathPerronLimits,
+    'Finite construction, not an infinite fractal.' => l10n.mathFiniteConstruction,
+    'Only a finite sample of one orbit is shown.' => l10n.mathOrbitSample,
+    'Neighboring circles are separated, not tangent.' => l10n.mathSeparatedCircles,
     'Each pixel starts a finite orbit. The image does not show the full attractor.' =>
       l10n.mathPixelOrbitLimits,
     'The image projects six short numerical trajectories onto a plane.' =>

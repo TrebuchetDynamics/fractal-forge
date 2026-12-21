@@ -15,6 +15,22 @@ void main() {
   });
   tearDown(() => harness.dispose());
 
+  testWidgets('gallery geometry HUD follows the zoomed and capped GPU budget',
+      (tester) async {
+    final controller = harness.controller;
+    controller.selectModule(harness.registry.byId('penrose_tiling'), animate: false);
+    controller.updateZoom(10);
+    controller.updateParam('iterations', 20);
+    await tester.pumpWidget(harness.wrapScaffold(const FractalControlsHud()));
+    await tester.pumpAndSettle();
+    final formula = find.byKey(const Key('currentMathematicalFormula'));
+    expect(tester.widget<Text>(formula).data, contains('N = 27;'));
+    controller.updateParam('iterations', 200);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(formula).data, contains('N = 160;'));
+    expect(controller.params['iterations'], 200);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   testWidgets('gallery cellular HUD follows the zoomed and capped GPU budget',
       (tester) async {
     final controller = harness.controller;
@@ -375,6 +391,17 @@ void main() {
         findsOneWidget);
     expect(find.textContaining('Teselados, sustituciones y sistemas L'),
         findsOneWidget);
+    expect(find.textContaining('πk/8'), findsOneWidget);
+    expect(find.textContaining('Fórmula no verificada'), findsNothing);
+  });
+
+  testWidgets('Spanish summary keeps the unreviewed packing warning',
+      (tester) async {
+    await tester.pumpWidget(harness.wrapScaffold(
+      FractalMathSummary(module: harness.registry.byId('apollonian_gasket')),
+      locale: const Locale('es'),
+    ));
+    await tester.pumpAndSettle();
     expect(
         find.textContaining(
             'este renderizador no se ha revisado matemáticamente'),

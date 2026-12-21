@@ -1788,6 +1788,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get moduleCubicQuaternionJulia => '三次四元數茱莉亞集';
 
   @override
+  String get mathFiniteConstruction => '有限次構造，並非無限碎形。';
+
+  @override
+  String get mathOrbitSample => '僅顯示單一軌道上有限個取樣點。';
+
+  @override
+  String get mathSeparatedCircles => '相鄰的圓彼此分離，並不相切。';
+
+  @override
   String get mathPixelOrbitLimits => '每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。';
 
   @override
@@ -8742,6 +8751,15 @@ class AppLocalizationsZh extends AppLocalizations {
 /// The translations for Chinese, using the Han script (`zh_Hant`).
 class AppLocalizationsZhHant extends AppLocalizationsZh {
   AppLocalizationsZhHant() : super('zh_Hant');
+
+  @override
+  String get mathFiniteConstruction => '有限次構造，並非無限碎形。';
+
+  @override
+  String get mathOrbitSample => '僅顯示單一軌道上有限個取樣點。';
+
+  @override
+  String get mathSeparatedCircles => '相鄰的圓彼此分離，並不相切。';
 
   @override
   String get mathPixelOrbitLimits => '每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。';

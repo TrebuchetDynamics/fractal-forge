@@ -1797,6 +1797,18 @@ class AppLocalizationsUk extends AppLocalizations {
       'Кубічна множина Жуліа на кватерніонах';
 
   @override
+  String get mathFiniteConstruction =>
+      'Скінченна побудова, а не нескінченний фрактал.';
+
+  @override
+  String get mathOrbitSample =>
+      'Показано лише скінченну вибірку точок однієї орбіти.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Сусідні кола розділені проміжком і не дотикаються.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'З кожного пікселя починається скінченна орбіта. Зображення не показує весь атрактор.';
 

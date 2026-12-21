@@ -1801,6 +1801,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'Julia cúbico de quatérnios';
 
   @override
+  String get mathFiniteConstruction =>
+      'Construção finita, não um fractal infinito.';
+
+  @override
+  String get mathOrbitSample =>
+      'Apenas uma amostra finita de uma única órbita é exibida.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Os círculos vizinhos estão separados, não são tangentes.';
+
+  @override
   String get mathPixelOrbitLimits =>
       'Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.';
 
@@ -9201,6 +9213,18 @@ class AppLocalizationsPt extends AppLocalizations {
 /// The translations for Portuguese, as used in Brazil (`pt_BR`).
 class AppLocalizationsPtBr extends AppLocalizationsPt {
   AppLocalizationsPtBr() : super('pt_BR');
+
+  @override
+  String get mathFiniteConstruction =>
+      'Construção finita, não um fractal infinito.';
+
+  @override
+  String get mathOrbitSample =>
+      'Apenas uma amostra finita de uma única órbita é exibida.';
+
+  @override
+  String get mathSeparatedCircles =>
+      'Os círculos vizinhos estão separados, não são tangentes.';
 
   @override
   String get mathPixelOrbitLimits =>

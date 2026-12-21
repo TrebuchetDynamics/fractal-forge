@@ -1794,6 +1794,17 @@ class AppLocalizationsTh extends AppLocalizations {
   String get moduleCubicQuaternionJulia => 'เซตจูเลียควอเทอร์เนียนกำลังสาม';
 
   @override
+  String get mathFiniteConstruction =>
+      'การสร้างมีจำนวนขั้นจำกัด ไม่ใช่แฟร็กทัลอนันต์';
+
+  @override
+  String get mathOrbitSample => 'แสดงเพียงตัวอย่างจำนวนจำกัดจากวงโคจรเดียว';
+
+  @override
+  String get mathSeparatedCircles =>
+      'วงกลมที่อยู่ติดกันมีช่องว่างและไม่สัมผัสกัน';
+
+  @override
   String get mathPixelOrbitLimits =>
       'แต่ละพิกเซลเป็นจุดเริ่มต้นของวงโคจรที่มีจำนวนขั้นจำกัด ภาพนี้ไม่ได้แสดงตัวดึงดูดทั้งหมด';
 

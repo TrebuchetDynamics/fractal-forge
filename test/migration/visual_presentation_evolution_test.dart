@@ -675,6 +675,12 @@ void main() {
       galleryRootFindingTask,
       galleryCellularPaths,
     ),
+    (
+      'GALLERY-GEOMETRY-FORMULAS-948 binds only eight mathematics disclosures',
+      galleryGeometryTask,
+      galleryCellularTask,
+      galleryGeometryPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
@@ -705,6 +711,7 @@ void main() {
         galleryAttractorsTask: 68,
         galleryRootFindingTask: 8,
         galleryCellularTask: 11,
+        galleryGeometryTask: 8,
       };
       if (disclosureCounts.containsKey(task)) {
         final deltas = tampered['semantic_deltas']['capabilities'] as List;
