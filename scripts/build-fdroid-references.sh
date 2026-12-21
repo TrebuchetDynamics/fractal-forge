@@ -78,6 +78,15 @@ for abi in "${abi_list[@]}"; do
     "$FLUTTER" config --no-analytics >/dev/null
     "$FLUTTER" pub get --enforce-lockfile >/dev/null
     rm -rf .pub-cache                       # recipe scandelete, applied before the build step
+    # Match the recipe even when the release toolchain includes rust-src.
+    if [[ $COMMIT == 5a031d3da587be03f201d927538d4d89bb7a0af4 ]]; then
+      rustSrc="$(sed -n 's/^RUST_SRC_121=//p' "$ROOT/scripts/build-fdroid.sh")"
+      [[ -n $rustSrc ]] || die "missing 1.2.1 Rust source path"
+    else
+      rustSrc=/rustc/$(rustc -vV | awk '/^commit-hash/ {print $2}')
+    fi
+    sysroot="$(rustc --print sysroot)"
+    export RUSTFLAGS="--remap-path-prefix=$sysroot/lib/rustlib/src/rust=$rustSrc"
     FDROID_BUILD=1 "$FLUTTER" build apk --release --split-per-abi --target-platform="$platform" \
       --build-name="$VERSION" --build-number="$BUILD_NUMBER" >/dev/null
   )

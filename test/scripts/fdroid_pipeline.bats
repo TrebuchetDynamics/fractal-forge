@@ -85,6 +85,7 @@ for build in recipe['Builds']:
     ]
     install = next(line for line in build['prebuild'] if 'rustup toolchain install ' in line)
     assert f'install {version} ' in install
+    assert '--component rust-src' in install
     assert all(target in install for target in (
         'armv7-linux-androideabi', 'aarch64-linux-android', 'x86_64-linux-android',
     ))
@@ -93,6 +94,11 @@ for build in recipe['Builds']:
     steps = build['build']
     apk = next(step for step in steps if 'flutter build apk' in step)
     assert steps.index('rm -rf "$CARGO_HOME/registry/src"') < steps.index(fetch) < steps.index(apk)
+    remap = 'export RUSTFLAGS="--remap-path-prefix=$(rustc --print sysroot)/lib/rustlib/src/rust=$rustSrc"'
+    assert steps.index(fetch) < steps.index(remap) < steps.index(apk)
+    if build['commit'] != '5a031d3da587be03f201d927538d4d89bb7a0af4':
+        assert any(step.startswith('rustSrc=/rustc/') for step in steps)
+        assert 'run-63B9kB0Z' not in str(steps)
     cache = 'export CARGO_HOME="$(pwd)/.cargo-cache"'
     assert cache in build['prebuild'] and cache in build['build']
     assert '.cargo-cache' in build['scandelete']

@@ -147,6 +147,14 @@ Repo: https://github.com/TrebuchetDynamics/fractal-forge.git
 Builds:
 EOF
 
+# rust-src makes rustc embed local standard-library paths. Reproduce the
+# published 1.2.1 path as text only; use rustc's virtual path for new builds.
+RUST_SRC_121=/home/xel/.cache/fractal-forge-release/run-63B9kB0Z/rustup-1.95.0/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust
+rust_src="/rustc/\$(rustc -vV | awk '/^commit-hash/ {print \$2}')"
+if [[ $COMMIT == 5a031d3da587be03f201d927538d4d89bb7a0af4 ]]; then
+  rust_src=$RUST_SRC_121
+fi
+
 render_build_block() {
   local abi="$1"
   local target="$2"
@@ -187,7 +195,7 @@ render_build_block() {
       - export CARGO_HOME="\$(pwd)/.cargo-cache"
       - export TAR_OPTIONS=--no-same-owner
       - timeout 600 rustup toolchain install $RUST_VERSION --profile minimal --component rustfmt --component clippy
-        --target armv7-linux-androideabi,aarch64-linux-android,x86_64-linux-android
+        --component rust-src --target armv7-linux-androideabi,aarch64-linux-android,x86_64-linux-android
       - cargoBin=\$(timeout 30 rustup which --toolchain $RUST_VERSION cargo)
       - export PATH="\${cargoBin%/*}:\$PATH"
       - (cd rust && timeout 600 cargo fetch --locked)
@@ -214,6 +222,8 @@ render_build_block() {
       # Restore the locked dependencies before Gradle invokes offline Cargo.
       - rm -rf "\$CARGO_HOME/registry/src"
       - (cd rust && timeout 600 cargo fetch --locked)
+      - rustSrc=$rust_src
+      - export RUSTFLAGS="--remap-path-prefix=\$(rustc --print sysroot)/lib/rustlib/src/rust=\$rustSrc"
       - \$\$flutter\$\$/bin/flutter build apk --release --split-per-abi --target-platform="$target"
         --build-name=\$\$VERSION\$\$ --build-number=\$(( \$\$VERCODE\$\$ / 10 ))
       - popd
