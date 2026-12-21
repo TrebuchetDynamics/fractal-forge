@@ -4,21 +4,20 @@
 
 For listing-only copy/images, use the [store listing guide](README.md); listing
 publication does not release or qualify a binary. For a binary release, follow
-the [Play pipeline](../engineering/release/PIPELINE.md):
+the [release pipeline](../engineering/release/PIPELINE.md) from the repository root:
 
 ```sh
-scripts/release-play.sh --device "$ANDROID_DEVICE" --disposable-device "$ANDROID_DISPOSABLE_DEVICE"
+./release.sh
 ```
 
-This is the Play-only route, defaulting to **production/completed**. Internal
-testing or draft output requires an explicit nonproduction request and override
-(`--track internal --release-status draft`); it is not the recommended/default
-first step for a production release. An explicit release request authorizes the
-qualified subset without another approval, but does not waive any gate.
-Bare `./release.sh`, even with `--target play`, selects deferred GitLab; use
-`./release.sh --best-effort --prepare=X.Y.Z --build-number=N` and a separate
-`./release.sh --best-effort --publish=X.Y.Z --build-number=N` only for an
-independent-lane campaign, with the same frozen campaign/artifact paths.
+This releases all qualified lanes, not just Google Play. The Play lane uses
+**production/completed** by default. After the shared checks and Android device
+gate pass, it checks Play for an existing release, uploads the verified AAB only
+if absent, and confirms the track, status, version code and hash by readback.
+
+Internal testing or draft output requires an explicit nonproduction request.
+`PLAY_TRACK` and `PLAY_RELEASE_STATUS` affect only Play, not the other production
+lanes. The formerly deferred GitLab dispatcher has been removed.
 
 Select the SDK pinned by [`fdroid/flutter.version`](../../fdroid/flutter.version)
 (3.47.9 at this revision) and the provisioned cache using the

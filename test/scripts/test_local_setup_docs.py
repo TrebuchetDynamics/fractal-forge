@@ -96,9 +96,8 @@ def test_current_queue_links_resolve_to_task_store():
     "docs/store_listing/PLAY_UPLOAD_CHECKLIST.md",
     "docs/store_listing/UPLOAD_CHECKLIST.md",
 ])
-def test_current_play_guidance_selects_play_wrapper_and_production(path):
+def test_current_play_guidance_defaults_to_production(path):
     current = (ROOT / path).read_text()
-    assert "scripts/release-play.sh" in current
     assert "production/completed" in current
     assert "GitLab" in current and "deferred" in current
     assert "explicit" in current  # nonproduction must not become the default
