@@ -1807,6 +1807,13 @@ class AppLocalizationsPl extends AppLocalizations {
       'Każdy piksel rozpoczyna skończoną orbitę. Obraz nie przedstawia całego atraktora.';
 
   @override
+  String get mathSteffensen => 'Metoda Steffensena';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Przybliżenie funkcji dzeta za pomocą skończonej liczby wyrazów; kolor nie dowodzi zbieżności';
+
+  @override
   String get mathAizawaLimits =>
       'Obraz przedstawia rzut sześciu krótkich trajektorii obliczonych numerycznie na płaszczyznę.';
 

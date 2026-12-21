@@ -1797,6 +1797,13 @@ class AppLocalizationsAr extends AppLocalizations {
       'يبدأ من كل بكسل مدار محدود الخطوات. لا تعرض الصورة الجاذب بأكمله.';
 
   @override
+  String get mathSteffensen => 'طريقة ستيفنسن';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'تقريب لدالة زيتا بعدد محدود من الحدود؛ اللون لا يثبت التقارب';
+
+  @override
   String get mathAizawaLimits =>
       'تعرض الصورة إسقاط ستة مسارات قصيرة محسوبة عدديًا على مستوى.';
 

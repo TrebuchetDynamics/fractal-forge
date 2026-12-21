@@ -11,6 +11,98 @@ void main() {
   FractalMathematics math(String id) =>
       repo.byCatalogId('core.$id').mathematics;
 
+  test('gallery root-finding and linked views show the renderer’s rule', () {
+    const ids = {
+      'newton_z4',
+      'newton_z4_nova',
+      'newton_z5',
+      'newton_z5_nova',
+      'steffensen_z3',
+      'zeta_newton',
+      'julia_dual',
+      'mandel_julia_dual',
+    };
+    final shaders = ids.map((id) => registry.byId(id).shaderAsset).toSet();
+    expect(shaders, hasLength(5));
+    expect(
+      registry.modules
+          .where((m) => shaders.contains(m.shaderAsset))
+          .map((m) => m.id),
+      unorderedEquals(ids),
+    );
+    for (final id in ids) {
+      final entry = repo.byCatalogId('core.$id');
+      final result = entry.mathematics.describeFormula(
+        AppLocalizationsEn(),
+        entry.module.defaultPreset.params,
+      );
+      expect(result.warning, isFalse, reason: '$id: ${result.text}');
+      expect(entry.mathematics.algebra, 'Complex');
+      expect(entry.mathematics.qualification, isNot('Unverified identity'));
+    }
+  });
+
+  test('gallery root-finding distinguishes degrees and follows relaxation', () {
+    final cubic = math('newton_z3');
+    final rules = {cubic.formula({})};
+    for (final degree in [4, 5]) {
+      for (final suffix in ['', '_nova']) {
+        final entry = repo.byCatalogId('core.newton_z$degree$suffix');
+        final params = entry.module.defaultPreset.params;
+        final m = entry.mathematics;
+        final rule = m.formula(params);
+        expect(rule, contains("${params['relaxation']}*f/f'"));
+        expect(rule, contains('f(z) = z^$degree - 1'));
+        expect(m.qualification, cubic.qualification);
+        expect(
+          m.formula({...params, 'relaxation': 1.35}),
+          contains("1.35*f/f'"),
+        );
+        rules.add(rule);
+      }
+    }
+    expect(rules, hasLength(3));
+    expect(
+      math('newton_z6').describeFormula(AppLocalizationsEn(), {}).warning,
+      isTrue,
+    );
+  });
+
+  test('gallery root-finding shows Steffensen and finite zeta updates', () {
+    final steffensen = math('steffensen_z3');
+    expect(steffensen.qualification, math('newton_z3').qualification);
+    final rule = steffensen.formula({});
+    expect(rule, contains('f(z) = z^3 - 1; w = z + f(z)'));
+    expect(rule, contains('z - f(z)/(w^2 + w*z + z^2)'));
+    expect(rule, contains('max(B^2, 64); B = 8.0'));
+    expect(steffensen.formula({'bailout': 5.5}), contains('B = 5.5'));
+
+    final zeta = math('zeta_newton');
+    expect(zeta.qualification, contains('Finite'));
+    final approximation = zeta.formula({});
+    expect(approximation, contains('N = 28'));
+    expect(approximation, contains('(-1)^(k-1) k^(-s)'));
+    expect(approximation, contains('η_N(s)/(1 - 2^(1-s))'));
+    expect(approximation, contains("s - ζ_N(s)/ζ_N'(s)"));
+    expect(approximation, contains('s(0) = pixel + 16i'));
+    expect(zeta.formula({'terms': 16.9}), contains('N = 16'));
+    expect(zeta.formula({'terms': 64}), contains('N = 48'));
+  });
+
+  test(
+    'gallery root-finding companion links both planes to the Julia seed',
+    () {
+      for (final id in ['julia_dual', 'mandel_julia_dual']) {
+        final dual = math(id);
+        expect(dual.formula({}), contains('c = (-0.7269, 0.1889)'));
+        final rule = dual.formula({'juliaCReal': -0.25, 'juliaCImag': 0.625});
+        expect(rule, contains('z(n+1) = z(n)^2 + c'));
+        expect(rule, contains('Mandelbrot: z(0) = 0, c = pixel'));
+        expect(rule, contains('Julia: z(0) = pixel, c = (-0.25, 0.625)'));
+      }
+    },
+  );
+
   test(
     'gallery attractors entries and shared shaders show the renderer’s rule',
     () {

@@ -1800,6 +1800,13 @@ class AppLocalizationsHi extends AppLocalizations {
       'हर पिक्सेल से सीमित चरणों वाली कक्षा शुरू होती है। चित्र पूरा आकर्षक नहीं दिखाता।';
 
   @override
+  String get mathSteffensen => 'स्टेफ़ेनसेन विधि';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'सीमित पदों से ज़ीटा का सन्निकटन; रंग अभिसरण का प्रमाण नहीं है';
+
+  @override
   String get mathAizawaLimits =>
       'चित्र में संख्यात्मक गणना से मिले छह छोटे पथों को एक समतल पर प्रक्षेपित किया गया है।';
 

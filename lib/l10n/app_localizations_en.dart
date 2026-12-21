@@ -1799,6 +1799,13 @@ class AppLocalizationsEn extends AppLocalizations {
       'Each pixel starts a finite orbit. The image does not show the full attractor.';
 
   @override
+  String get mathSteffensen => 'Steffensen’s method';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Finite zeta approximation; color does not prove convergence';
+
+  @override
   String get mathAizawaLimits =>
       'The image projects six short numerical trajectories onto a plane.';
 

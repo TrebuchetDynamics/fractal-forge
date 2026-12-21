@@ -1792,6 +1792,12 @@ class AppLocalizationsKo extends AppLocalizations {
       '각 픽셀에서 시작해 궤도를 유한한 횟수만큼 계산합니다. 끌개 전체를 그린 것은 아닙니다.';
 
   @override
+  String get mathSteffensen => '스테펜센 방법';
+
+  @override
+  String get mathZetaNewtonLimits => '유한 개의 항으로 제타 함수를 근사합니다. 색은 수렴을 증명하지 않습니다';
+
+  @override
   String get mathAizawaLimits => '수치 계산으로 구한 짧은 궤적 여섯 개를 평면에 투영합니다.';
 
   @override

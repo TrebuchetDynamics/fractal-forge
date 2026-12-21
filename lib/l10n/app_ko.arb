@@ -707,6 +707,8 @@
   "mathDla3d": "유한한 격자에서 무작위로 움직이는 입자가 이웃 면에 달라붙습니다.",
   "moduleCubicQuaternionJulia": "3차 사원수 줄리아 집합",
   "mathPixelOrbitLimits": "각 픽셀에서 시작해 궤도를 유한한 횟수만큼 계산합니다. 끌개 전체를 그린 것은 아닙니다.",
+  "mathSteffensen": "스테펜센 방법",
+  "mathZetaNewtonLimits": "유한 개의 항으로 제타 함수를 근사합니다. 색은 수렴을 증명하지 않습니다",
   "mathAizawaLimits": "수치 계산으로 구한 짧은 궤적 여섯 개를 평면에 투영합니다.",
   "mathRayMarching": "레이 마칭",
   "mathRayMarchingLimits": "레이 마칭은 반복 횟수의 상한을 고정하고 거리를 추정합니다.",

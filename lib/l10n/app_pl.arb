@@ -662,6 +662,8 @@
   "mathDla3d": "Cząstki poruszają się losowo i przylegają do sąsiednich ścian na skończonej siatce.",
   "moduleCubicQuaternionJulia": "Sześcienny zbiór Julii kwaternionów",
   "mathPixelOrbitLimits": "Każdy piksel rozpoczyna skończoną orbitę. Obraz nie przedstawia całego atraktora.",
+  "mathSteffensen": "Metoda Steffensena",
+  "mathZetaNewtonLimits": "Przybliżenie funkcji dzeta za pomocą skończonej liczby wyrazów; kolor nie dowodzi zbieżności",
   "mathAizawaLimits": "Obraz przedstawia rzut sześciu krótkich trajektorii obliczonych numerycznie na płaszczyznę.",
   "mathRayMarching": "Śledzenie promienia krokami",
   "mathRayMarchingLimits": "Przy śledzeniu promienia krokami odległość szacuje się ze stałym limitem iteracji.",

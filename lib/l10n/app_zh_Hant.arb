@@ -1,6 +1,8 @@
 {
   "@@locale": "zh_Hant",
   "mathPixelOrbitLimits": "每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。",
+  "mathSteffensen": "斯特芬森法",
+  "mathZetaNewtonLimits": "以有限項近似 ζ 函數；顏色不能證明收斂",
   "mathAizawaLimits": "圖像將數值計算得到的六條短軌跡投影到平面上。",
   "mathRayMarching": "光線步進",
   "mathRayMarchingLimits": "光線步進使用固定的迭代次數上限來估算距離。"

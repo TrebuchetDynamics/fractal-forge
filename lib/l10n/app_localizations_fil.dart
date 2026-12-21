@@ -1810,6 +1810,13 @@ class AppLocalizationsFil extends AppLocalizations {
       'Sa bawat pixel nagsisimula ang isang orbit na may limitadong bilang ng hakbang. Hindi ipinapakita ang buong attractor.';
 
   @override
+  String get mathSteffensen => 'Paraan ni Steffensen';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Pagtatantiya ng zeta gamit ang limitadong bilang ng termino; hindi patunay ng convergence ang kulay';
+
+  @override
   String get mathAizawaLimits =>
       'Ipinapakita sa isang patag na ibabaw ang proyeksiyon ng anim na maiikling landas na kinalkula sa paraang numerikal.';
 

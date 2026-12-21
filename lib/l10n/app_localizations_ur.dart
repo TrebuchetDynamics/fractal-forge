@@ -1798,6 +1798,13 @@ class AppLocalizationsUr extends AppLocalizations {
       'ہر پکسل سے محدود مراحل والا مدار شروع ہوتا ہے۔ تصویر پورا جاذب نہیں دکھاتی۔';
 
   @override
+  String get mathSteffensen => 'اسٹیفنسن کا طریقہ';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'محدود تعداد میں ارکان سے زیٹا کی تخمینی قدر؛ رنگ تقارب کا ثبوت نہیں ہے';
+
+  @override
   String get mathAizawaLimits =>
       'تصویر میں عددی حساب سے حاصل کردہ چھ مختصر راستوں کا ایک مستوی پر اسقاط دکھایا گیا ہے۔';
 

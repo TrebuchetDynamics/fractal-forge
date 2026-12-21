@@ -1801,6 +1801,13 @@ class AppLocalizationsTr extends AppLocalizations {
       'Her piksel sonlu bir yörünge başlatır. Görüntü çekicinin tamamını göstermez.';
 
   @override
+  String get mathSteffensen => 'Steffensen yöntemi';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Sonlu sayıda terimle zeta yaklaşımı; renk yakınsamayı kanıtlamaz';
+
+  @override
   String get mathAizawaLimits =>
       'Görüntü, sayısal olarak hesaplanan altı kısa yörüngenin düzleme izdüşümünü gösterir.';
 

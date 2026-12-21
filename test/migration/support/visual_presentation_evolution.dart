@@ -1891,6 +1891,18 @@ const galleryAttractorsPaths = [
 ];
 const _galleryAttractorsDeltaHash =
     'bf66b9dfd354f8100fd9a42834a6b97d622a8277c609a4d0f0056a33da9a4880';
+const galleryRootFindingTask = 'GALLERY-ROOT-FINDING-FORMULAS-946';
+const galleryRootFindingPaths = [
+  'lib/core/modules/fractal_mathematics.dart',
+  'lib/shared/widgets/fractal_math_summary.dart',
+  'lib/l10n/app_localizations.dart',
+  'lib/l10n/app_localizations_en.dart',
+  'lib/l10n/app_localizations_es.dart',
+  ..._languageBindings,
+  ..._maintenanceHelpers,
+];
+const _galleryRootFindingDeltaHash =
+    'c76812da16c68e206a6eb1a2e0e9e71eed270d1c3fb82908fb51bdeb0c2fa261';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2798,6 +2810,7 @@ void validateVisualStage(Map stage,
         boualiTrajectoryTask => boualiTrajectoryPaths,
         gallery3dFormulasTask => gallery3dFormulasPaths,
         galleryAttractorsTask => galleryAttractorsPaths,
+        galleryRootFindingTask => galleryRootFindingPaths,
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -2990,6 +3003,7 @@ void validateVisualStage(Map stage,
   final boualiTrajectory = stage['task'] == boualiTrajectoryTask;
   final gallery3dFormulas = stage['task'] == gallery3dFormulasTask;
   final galleryAttractors = stage['task'] == galleryAttractorsTask;
+  final galleryRootFinding = stage['task'] == galleryRootFindingTask;
   final chenDadrasTrajectories = stage['task'] == chenDadrasTrajectoriesTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
@@ -3150,6 +3164,7 @@ void validateVisualStage(Map stage,
         boualiTrajectory ||
         gallery3dFormulas ||
         galleryAttractors ||
+        galleryRootFinding ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -3312,6 +3327,9 @@ void validateVisualStage(Map stage,
   } else if (galleryAttractors) {
     visualRequire(visualHash(deltas) == _galleryAttractorsDeltaHash,
         'unapproved GALLERY-ATTRACTORS-FORMULAS-945 semantic deltas');
+  } else if (galleryRootFinding) {
+    visualRequire(visualHash(deltas) == _galleryRootFindingDeltaHash,
+        'unapproved GALLERY-ROOT-FINDING-FORMULAS-946 semantic deltas');
   } else if (gallery3dFormulas) {
     visualRequire(visualHash(deltas) == _gallery3dFormulasDeltaHash,
         'unapproved GALLERY-3D-FORMULAS-944 semantic deltas');
@@ -4582,6 +4600,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == boualiTrajectoryTask ||
               (stage['task'] == gallery3dFormulasTask && name == 'capabilities') ||
               (stage['task'] == galleryAttractorsTask && name == 'capabilities') ||
+              (stage['task'] == galleryRootFindingTask && name == 'capabilities') ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

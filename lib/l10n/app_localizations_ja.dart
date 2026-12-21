@@ -1792,6 +1792,12 @@ class AppLocalizationsJa extends AppLocalizations {
       '各ピクセルを始点に有限回だけ軌道を計算します。アトラクター全体を描いたものではありません。';
 
   @override
+  String get mathSteffensen => 'ステフェンセン法';
+
+  @override
+  String get mathZetaNewtonLimits => '有限個の項を使ったゼータ関数の近似です。色は収束の証明にはなりません';
+
+  @override
   String get mathAizawaLimits => '数値計算で求めた6本の短い軌道を平面に投影します。';
 
   @override

@@ -643,6 +643,8 @@
   "mathDla3d": "Partikel yang bergerak acak menempel pada sisi tetangga dalam kisi terbatas.",
   "moduleCubicQuaternionJulia": "Julia Kuaternion Kubik",
   "mathPixelOrbitLimits": "Setiap piksel memulai orbit berhingga. Gambar tidak menunjukkan seluruh atraktor.",
+  "mathSteffensen": "Metode Steffensen",
+  "mathZetaNewtonLimits": "Hampiran zeta dengan jumlah suku terbatas; warna tidak membuktikan konvergensi",
   "mathAizawaLimits": "Gambar memproyeksikan enam lintasan pendek hasil perhitungan numerik ke sebuah bidang.",
   "mathRayMarching": "Penelusuran sinar bertahap",
   "mathRayMarchingLimits": "Penelusuran sinar bertahap menggunakan perkiraan jarak dengan batas iterasi tetap.",

@@ -619,6 +619,8 @@
   "mathDla3d": "Ang mga partikulong gumagalaw nang sapalaran ay dumidikit sa katabing mukha sa isang limitadong sala-sala.",
   "moduleCubicQuaternionJulia": "Kubikong Quaternion Julia",
   "mathPixelOrbitLimits": "Sa bawat pixel nagsisimula ang isang orbit na may limitadong bilang ng hakbang. Hindi ipinapakita ang buong attractor.",
+  "mathSteffensen": "Paraan ni Steffensen",
+  "mathZetaNewtonLimits": "Pagtatantiya ng zeta gamit ang limitadong bilang ng termino; hindi patunay ng convergence ang kulay",
   "mathAizawaLimits": "Ipinapakita sa isang patag na ibabaw ang proyeksiyon ng anim na maiikling landas na kinalkula sa paraang numerikal.",
   "mathRayMarching": "Hakbang-hakbang na pagsubaybay sa sinag",
   "mathRayMarchingLimits": "Sa bawat hakbang ng sinag, tinatantiya ang distansiya gamit ang takdang limitasyon sa bilang ng mga pag-ulit.",

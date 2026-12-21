@@ -663,6 +663,12 @@ void main() {
       gallery3dFormulasTask,
       galleryAttractorsPaths,
     ),
+    (
+      'GALLERY-ROOT-FINDING-FORMULAS-946 binds only eight mathematics disclosures',
+      galleryRootFindingTask,
+      galleryAttractorsTask,
+      galleryRootFindingPaths,
+    ),
   ]) {
     test(title, () {
       final stages = _orderedVisualStages;
@@ -688,9 +694,14 @@ void main() {
       expect(changed, paths.toSet());
 
       final tampered = copy(stage);
-      if (task == gallery3dFormulasTask || task == galleryAttractorsTask) {
+      const disclosureCounts = {
+        gallery3dFormulasTask: 9,
+        galleryAttractorsTask: 68,
+        galleryRootFindingTask: 8,
+      };
+      if (disclosureCounts.containsKey(task)) {
         final deltas = tampered['semantic_deltas']['capabilities'] as List;
-        expect(deltas, hasLength(task == gallery3dFormulasTask ? 9 : 68));
+        expect(deltas, hasLength(disclosureCounts[task]!));
         deltas.first['after']['default_formula'] = 'unapproved';
       } else {
         final delta = (tampered['semantic_deltas']['presets'] as List).first;

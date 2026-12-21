@@ -1802,6 +1802,13 @@ class AppLocalizationsDe extends AppLocalizations {
       'Jedes Pixel startet eine endliche Bahn. Das Bild zeigt nicht den gesamten Attraktor.';
 
   @override
+  String get mathSteffensen => 'Steffensen-Verfahren';
+
+  @override
+  String get mathZetaNewtonLimits =>
+      'Näherung der Zetafunktion mit endlich vielen Termen; die Farbe belegt keine Konvergenz';
+
+  @override
   String get mathAizawaLimits =>
       'Das Bild projiziert sechs kurze, numerisch berechnete Bahnen auf eine Ebene.';
 
