@@ -424,6 +424,29 @@ class LocalDefaultsTest(unittest.TestCase):
         self.assertEqual(environ["PATH"], f"{root}/nvm/versions/node/v24.19.0/bin:/usr/bin")
         self.assertIn("PATH (Node 24)", filled)
 
+    def test_web_lane_needs_rustup_and_wasm_bindgen_on_PATH(self):
+        """web lane needs rustup and wasm-bindgen on PATH"""
+        for missing in ("rustup", "wasm-bindgen", None):
+            with (self.subTest(missing=missing), tempfile.TemporaryDirectory() as tmp,
+                  patch("release_platform_lanes._host_unavailable", return_value=None)):
+                tools = Path(tmp) / "bin"
+                tools.mkdir()
+                (tools / "node").write_text("#!/bin/sh\necho v24.19.0\n")
+                (tools / "node").chmod(0o755)
+                for tool in ("flutter", "rustup", "wasm-bindgen"):
+                    if tool != missing:
+                        (tools / tool).touch(mode=0o755)
+                environ = {"TMPDIR": tmp, "PATH": str(tools), "FLUTTER_ROOT": tmp, "AUTOWORK_PORT_BASE": "41000",
+                           "ANDROID_DEVICE": "fake", "ANDROID_DISPOSABLE_DEVICE": "fake"}
+                blockers = release_next.lane_blockers(environ)
+                if missing is None:
+                    self.assertEqual(blockers, [])
+                else:
+                    self.assertEqual(len(blockers), 1)
+                    self.assertTrue(blockers[0].startswith("web:"))
+                    self.assertIn(missing, blockers[0])
+                    self.assertIn("scripts/build-rust-web.sh", blockers[0])
+
     def test_an_empty_machine_sets_nothing_and_the_release_stops_before_any_write(self):
         with tempfile.TemporaryDirectory() as tmp:
             environ = {"TMPDIR": tmp, "AUTOWORK_PORT_BASE": "41000"}
@@ -461,8 +484,10 @@ class TmpdirPreflightTest(unittest.TestCase):
 
     def test_stops_before_host_probes_and_planning_even_with_allow_skipped_lanes(self):
         with tempfile.TemporaryDirectory() as tmp:
+            for tool in ("rustup", "wasm-bindgen"):
+                (Path(tmp) / tool).touch(mode=0o755)
             Path(tmp).chmod(0o755)
-            with (patch.dict(release_next.os.environ, {"TMPDIR": tmp, "PATH": ""}, clear=True),
+            with (patch.dict(release_next.os.environ, {"TMPDIR": tmp, "PATH": tmp}, clear=True),
                   patch.object(release_next, "load_dotenv", return_value=[]),
                   patch.object(release_next, "local_defaults", return_value=[]),
                   patch("release_platform_lanes._host_unavailable",
