@@ -9,7 +9,7 @@ Total frames rendered: 150
 Janky frames: 9 (6.00%)
 EOF
 
-  run bash -euc 'source "$1"; final_janky_percent "$2" 10' _ \
+  run timeout 10 bash -euc 'source "$1"; final_janky_percent "$2" 10' _ \
     "$BATS_TEST_DIRNAME/../../scripts/pre-release-gate.sh" "$frames_file"
 
   [ "$status" -eq 0 ]

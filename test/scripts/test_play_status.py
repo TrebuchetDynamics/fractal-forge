@@ -47,11 +47,15 @@ def fake_api(temp):
         "        call['json'] = json.loads(body.read_bytes())",
         "with open(os.environ['FAKE_CURL_CALLS'], 'a') as calls:",
         "    calls.write(json.dumps(call) + '\\n')",
+        "committed = Path(os.environ['TMPDIR']) / 'committed'",
         "if 'oauth2.googleapis.com/token' in url:",
         "    if os.environ.get('FAKE_OAUTH_REJECT') == '1':",
         "        sys.exit(22)",
         "    response = {'access_token': 'test-token'}",
         "elif url.endswith('/edits') and method == 'POST':",
+        "    response = {'id': 'verify-edit' if committed.exists() else 'draft-edit'}",
+        "elif url.endswith('/edits/draft-edit:commit') and method == 'POST':",
+        "    committed.touch()",
         "    response = {'id': 'draft-edit'}",
         "elif url.endswith('/bundles?uploadType=media'):",
         "    response = {'versionCode': int(os.environ.get('REMOTE_CODE', '119'))}",
@@ -62,13 +66,14 @@ def fake_api(temp):
         "    if not os.getenv('FLAT_ICON'):",
         "        response = {'image': response}",
         "elif url.endswith('/icon'):",
-        "    response = {'images': [{'id': os.getenv('READBACK_ICON', 'icon-id')}]}",
+        "    icon_id = os.getenv('READBACK_ICON', 'icon-id') if '/verify-edit/' in url else 'icon-id'",
+        "    response = {'images': [{'id': icon_id}]}",
         "elif '/listings/' in url:",
         "    saved = Path(os.environ['TMPDIR']) / url.split('/')[-1]",
         "    if method == 'PUT':",
         "        saved.write_text(json.dumps(call['json']))",
         "    response = json.loads(saved.read_bytes()) if saved.exists() else {'title': 'old', 'video': 'existing'}",
-        "    if os.getenv('STALE_TITLE'):",
+        "    if '/verify-edit/' in url and os.getenv('STALE_TITLE'):",
         "        response['title'] = 'old'",
         "elif '/tracks/production' in url:",
         "    response = {'track': 'production', 'releases': [",
@@ -293,7 +298,9 @@ def test_prebuilt_identity_mismatch_never_commits(tmp_path, options, error):
     assert error in result.stderr
     assert not (tmp_path / "receipt.json").exists()
     if "REMOTE_CODE" in options:
-        assert read_calls(trace)[-1]["url"].endswith("/bundles?uploadType=media")
+        calls = read_calls(trace)
+        assert any(call["url"].endswith("/bundles?uploadType=media") for call in calls)
+        assert not any(call["url"].endswith(":commit") for call in calls)
     else:
         assert not trace.exists()
 

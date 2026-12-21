@@ -20,7 +20,7 @@ setup() {
 }
 
 resolve() {
-  run bash -euc '
+  run timeout 10 bash -eu -o pipefail -c '
     cd "$1"
     source "$2/scripts/release.sh"
     PUBLISH_BUILD_NUMBER="$3"

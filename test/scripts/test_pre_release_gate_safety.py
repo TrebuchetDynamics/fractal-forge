@@ -98,8 +98,9 @@ def gate(tmp_path):
                 print("TOTAL PSS:", os.environ.get("LAST_PSS" if terminal else "FIRST_PSS", "100000"))
             elif args[:3] == ["shell", "dumpsys", "gfxinfo"]:
                 frames = 20 if terminal or os.environ.get("TERMINAL_FAILURE") or os.environ.get("TERMINAL_JANK") else 4
-                if terminal:
-                    frames = int(os.environ.get("LAST_FRAMES", frames))
+                if "LAST_FRAMES" in os.environ:
+                    # Only the terminal sample can satisfy the maturity boundary.
+                    frames = int(os.environ["LAST_FRAMES"]) if terminal else 4
                 jank = os.environ.get("TERMINAL_JANK", "0.00") if terminal else "0.00"
                 janky_frames = int(frames * float(jank) / 100)
                 print(f"Total frames rendered: {frames}\\nJanky frames: {janky_frames} ({jank}%)")

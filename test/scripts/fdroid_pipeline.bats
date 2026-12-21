@@ -311,8 +311,9 @@ SH
   cp "$src"/{*.gradle.kts,gradle.properties} android/
   cp "$src/gradle/wrapper/gradle-wrapper.properties" android/gradle/wrapper/
   cp "$src/app/"{build.gradle.kts,proguard-rules.pro} android/app/
-  sed -n '/^sdk.dir=/p' "$src/local.properties" > android/local.properties
-  printf 'flutter.sdk=%s\nflutter.versionCode=142\n' "$FLUTTER_ROOT" >> android/local.properties
+  # A fresh checkout has no android/local.properties. Use the release host SDK.
+  printf 'sdk.dir=%s\nflutter.sdk=%s\nflutter.versionCode=142\n' \
+    "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}}" "$FLUTTER_ROOT" > android/local.properties
   check=(timeout 120 "${gradle[0]}" --offline --no-daemon -q -p android
          -I "$BATS_TEST_DIRNAME/android_packaging.gradle" :app:checkPackaging)
   FDROID_BUILD=1 "${check[@]}" -Psplit-per-abi=true
