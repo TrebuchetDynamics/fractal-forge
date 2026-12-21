@@ -1813,6 +1813,14 @@ class AppLocalizationsFil extends AppLocalizations {
   String get mathSteffensen => 'Paraan ni Steffensen';
 
   @override
+  String get mathElementaryLimits =>
+      'Tanging mga tuntuning 90 at 150 ang gumagamit ng saradong pormula. Tekstura ang gamit ng iba.';
+
+  @override
+  String get mathRuleTexture =>
+      'Gumuguhit ang shader ng teksturang nilikha sa pamamagitan ng algorithm, hindi ng ebolusyon ayon sa tuntuning ito.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Pagtatantiya ng zeta gamit ang limitadong bilang ng termino; hindi patunay ng convergence ang kulay';
 

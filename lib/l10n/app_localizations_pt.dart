@@ -1808,6 +1808,14 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mathSteffensen => 'Método de Steffensen';
 
   @override
+  String get mathElementaryLimits =>
+      'Somente as regras 90 e 150 usam fórmulas fechadas. As demais usam texturas.';
+
+  @override
+  String get mathRuleTexture =>
+      'O shader desenha uma textura procedural, não a evolução segundo esta regra.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Aproximação de zeta com um número finito de termos; a cor não comprova a convergência';
 
@@ -9200,6 +9208,14 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mathSteffensen => 'Método de Steffensen';
+
+  @override
+  String get mathElementaryLimits =>
+      'Somente as regras 90 e 150 usam fórmulas fechadas. As demais usam texturas.';
+
+  @override
+  String get mathRuleTexture =>
+      'O shader desenha uma textura procedural, não a evolução segundo esta regra.';
 
   @override
   String get mathZetaNewtonLimits =>

@@ -1800,6 +1800,14 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mathSteffensen => 'طريقة ستيفنسن';
 
   @override
+  String get mathElementaryLimits =>
+      'تستخدم القاعدتان 90 و150 فقط صيغًا مغلقة. وتستخدم سائر القواعد أنسجة.';
+
+  @override
+  String get mathRuleTexture =>
+      'يرسم المظلّل نسيجًا إجرائيًا، لا تطوّر هذه القاعدة.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'تقريب لدالة زيتا بعدد محدود من الحدود؛ اللون لا يثبت التقارب';
 

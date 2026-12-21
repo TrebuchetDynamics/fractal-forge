@@ -598,6 +598,8 @@
   "moduleCubicQuaternionJulia": "Julia cuaterniónico cúbico",
   "mathPixelOrbitLimits": "Cada píxel inicia una órbita finita. La imagen no muestra el atractor completo.",
   "mathSteffensen": "Método de Steffensen",
+  "mathElementaryLimits": "Solo las reglas 90 y 150 usan fórmulas cerradas. Las demás usan texturas.",
+  "mathRuleTexture": "El sombreador dibuja una textura procedimental, no la evolución de esta regla.",
   "mathZetaNewtonLimits": "Aproximación de zeta con un número finito de términos; el color no demuestra la convergencia",
   "mathAizawaLimits": "La imagen proyecta seis trayectorias numéricas cortas sobre un plano.",
   "mathRayMarching": "Avance por pasos a lo largo del rayo",

@@ -3705,6 +3705,18 @@ abstract class AppLocalizations {
   /// **'Steffensen’s method'**
   String get mathSteffensen;
 
+  /// Formula and limits: distinguish the two closed-form elementary rules from textures. Keep short for the viewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Only rules 90 and 150 use closed forms. All other rules use textures.'**
+  String get mathElementaryLimits;
+
+  /// Formula and limits: after the selected rule number, explain that the shader draws a texture instead of evolving cells. Keep short.
+  ///
+  /// In en, this message translates to:
+  /// **'The shader draws a procedural texture, not the evolution of this rule.'**
+  String get mathRuleTexture;
+
   /// Formula and limits: the Newton shader uses a finite series for zeta. Keep the convergence warning short.
   ///
   /// In en, this message translates to:

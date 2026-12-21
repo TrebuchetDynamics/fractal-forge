@@ -634,6 +634,8 @@
   "moduleCubicQuaternionJulia": "Julia cubico a quaternioni",
   "mathPixelOrbitLimits": "Ogni pixel avvia un’orbita finita. L’immagine non mostra l’intero attrattore.",
   "mathSteffensen": "Metodo di Steffensen",
+  "mathElementaryLimits": "Solo le regole 90 e 150 usano formule chiuse. Tutte le altre usano texture.",
+  "mathRuleTexture": "Lo shader disegna una texture procedurale, non l’evoluzione secondo questa regola.",
   "mathZetaNewtonLimits": "Approssimazione di zeta con un numero finito di termini; il colore non dimostra la convergenza",
   "mathAizawaLimits": "L’immagine proietta su un piano sei brevi traiettorie calcolate numericamente.",
   "mathRayMarching": "Avanzamento del raggio a passi",

@@ -693,6 +693,8 @@
   "moduleCubicQuaternionJulia": "3次四元数ジュリア集合",
   "mathPixelOrbitLimits": "各ピクセルを始点に有限回だけ軌道を計算します。アトラクター全体を描いたものではありません。",
   "mathSteffensen": "ステフェンセン法",
+  "mathElementaryLimits": "閉形式の式を使うのはルール 90 と 150 だけです。他のルールではテクスチャを使います。",
+  "mathRuleTexture": "シェーダーが描くのは手続き的に生成したテクスチャであり、このルールに従う時間発展ではありません。",
   "mathZetaNewtonLimits": "有限個の項を使ったゼータ関数の近似です。色は収束の証明にはなりません",
   "mathAizawaLimits": "数値計算で求めた6本の短い軌道を平面に投影します。",
   "mathRayMarching": "レイマーチング",

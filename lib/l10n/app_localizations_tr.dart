@@ -1804,6 +1804,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mathSteffensen => 'Steffensen yöntemi';
 
   @override
+  String get mathElementaryLimits =>
+      'Yalnızca 90 ve 150 numaralı kurallar kapalı biçimli formüller kullanır. Diğer kurallar doku kullanır.';
+
+  @override
+  String get mathRuleTexture =>
+      'Gölgelendirici bu kurala göre evrimi değil, işlemsel bir doku çizer.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Sonlu sayıda terimle zeta yaklaşımı; renk yakınsamayı kanıtlamaz';
 

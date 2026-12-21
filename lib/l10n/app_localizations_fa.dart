@@ -1804,6 +1804,14 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mathSteffensen => 'روش استفنسن';
 
   @override
+  String get mathElementaryLimits =>
+      'فقط قواعد 90 و 150 از فرمول بسته استفاده می‌کنند. سایر قواعد از بافت استفاده می‌کنند.';
+
+  @override
+  String get mathRuleTexture =>
+      'سایه‌زن یک بافت رویه‌ای رسم می‌کند، نه تحول طبق این قاعده را.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'تقریب تابع زتا با تعداد محدودی جمله؛ رنگ همگرایی را ثابت نمی‌کند';
 

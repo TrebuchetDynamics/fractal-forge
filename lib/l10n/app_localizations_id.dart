@@ -1800,6 +1800,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get mathSteffensen => 'Metode Steffensen';
 
   @override
+  String get mathElementaryLimits =>
+      'Hanya aturan 90 dan 150 yang menggunakan rumus bentuk tertutup. Aturan lainnya menggunakan tekstur.';
+
+  @override
+  String get mathRuleTexture =>
+      'Shader menggambar tekstur prosedural, bukan evolusi menurut aturan ini.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Hampiran zeta dengan jumlah suku terbatas; warna tidak membuktikan konvergensi';
 

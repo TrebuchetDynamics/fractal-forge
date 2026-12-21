@@ -15,6 +15,22 @@ void main() {
   });
   tearDown(() => harness.dispose());
 
+  testWidgets('gallery cellular HUD follows the zoomed and capped GPU budget',
+      (tester) async {
+    final controller = harness.controller;
+    controller.selectModule(harness.registry.byId('cyclic_ca'), animate: false);
+    controller.updateZoom(10);
+    controller.updateParam('iterations', 20);
+    await tester.pumpWidget(harness.wrapScaffold(const FractalControlsHud()));
+    await tester.pumpAndSettle();
+    final formula = find.byKey(const Key('currentMathematicalFormula'));
+    expect(tester.widget<Text>(formula).data, contains('N = 27;'));
+    controller.updateParam('iterations', 200);
+    await tester.pumpAndSettle();
+    expect(tester.widget<Text>(formula).data, contains('N = 160;'));
+    expect(controller.params['iterations'], 200);
+  }, variant: TargetPlatformVariant.only(TargetPlatform.android));
+
   testWidgets('gallery attractors HUD shows Aizawa steps after GPU zoom scaling',
       (tester) async {
     final controller = harness.controller;

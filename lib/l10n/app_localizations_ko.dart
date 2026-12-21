@@ -1795,6 +1795,14 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mathSteffensen => '스테펜센 방법';
 
   @override
+  String get mathElementaryLimits =>
+      '규칙 90과 150만 닫힌 형식의 수식을 사용합니다. 나머지 규칙은 텍스처를 사용합니다.';
+
+  @override
+  String get mathRuleTexture =>
+      '셰이더는 절차적으로 생성한 텍스처를 그리며 이 규칙에 따른 변화를 계산하지 않습니다.';
+
+  @override
   String get mathZetaNewtonLimits => '유한 개의 항으로 제타 함수를 근사합니다. 색은 수렴을 증명하지 않습니다';
 
   @override
