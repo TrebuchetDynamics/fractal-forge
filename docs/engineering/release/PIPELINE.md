@@ -52,13 +52,17 @@ can say `partial` even when the final result is `complete`.
    `scripts/ci/play-status.sh --pretty`. If only storefront visibility is
    pending, check `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
    For website mismatches, check the reported URLs and headers.
-3. After resolving the cause, run `./release.sh --version X.Y.Z` with the
+3. Preview the original version with `./release.sh --dry-run --version X.Y.Z`.
+   Check the build and commit against the original `summary.json`. If `vX.Y.Z`
+   exists, the launcher uses the tagged commit and store notes even after later
+   merges. The tag must be in `origin/main`'s history and both commits must
+   carry the same version and build number in `fdroid/version.properties`.
+   Without a tag, the launcher uses `origin/main` itself. Stop if the source
+   or build differs from the original attempt. A newer version prepared on
+   `main` rules out this retry.
+4. After resolving the cause, run `./release.sh --version X.Y.Z` with the
    original version, not the next patch. The launcher checks the destination
-   before writing. If `vX.Y.Z` exists, it uses the tagged commit and store
-   notes even after later merges. That commit must be in `origin/main`'s
-   history and both commits must carry the same version and build number in
-   `fdroid/version.properties`. This retry is available only until a newer
-   version is prepared on `main`.
+   before writing.
 
 ## Entry points
 
@@ -173,9 +177,11 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 lanes in the same run still publish to production.
 
 A lane marked `skipped-unavailable` reports its first missing prerequisite.
-If preflight prints `would be skipped:`, correct the missing input or use
-`./release.sh --allow-skipped-lanes` to proceed with the qualified subset
-when that input is unavailable. This does not waive shared or lane checks.
+If preflight prints `would be skipped:`, correct the missing input. For an
+unavailable lane-specific input, append `--allow-skipped-lanes` to the same
+command to proceed with the qualified subset. Keep `--version X.Y.Z` on a
+retry or the launcher may select the next patch. Shared requirements such
+as a private `TMPDIR` still block the entire run.
 
 Use the [common offline setup](../../../AGENTS.md#common-offline-integration-gate) and its version/Python-import probes before release commands. Its cache defaults to the absolute Git common directory, not a guessed home SDK path. The following environment is process-local; run it in the same subshell as the selected authorized command. Missing provisioned tools/cache is a refusal: install nothing, change no pin and do not fall back to ambient tools.
 
