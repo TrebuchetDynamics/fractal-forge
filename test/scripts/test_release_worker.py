@@ -136,6 +136,8 @@ pwd > build/linux/x64/release/bundle/app
         self.assertFalse(repro.exists())
 
     def test_linux_build_failure_removes_clone(self):
+        # Cleanup must still resolve the same path after changing directories.
+        self.env['RELEASE_TEST_REPRO_PARENT'] = '.'
         self.stub('bin/flutter', 'echo "fixture Linux build failed" >&2; exit 42')
         result = self.run_worker('bash', 'scripts/release.sh', 'linux',
                                  '--prepare=1.2.3+142', '--build-number=142')
@@ -201,7 +203,12 @@ mkdir -p build/linux/x64/release/bundle
 
     def test_android_default_clone_path_matches_the_reproducible_build(self):
         self.android_tools()
-        # Observe the destination without touching it: no removal, clone or checkout.
+        # Keep the default clone destination observable without taking the
+        # host's release lock. Bash opens the file before calling flock.
+        worker = self.root / 'scripts/release.sh'
+        script = worker.read_text()
+        self.assertIn('"$repro_root.lock"', script)
+        worker.write_text(script.replace('"$repro_root.lock"', '"$TMPDIR/fixture.lock"'))
         self.stub('bin/rm', 'exit 0\n')
         self.stub('bin/git', '''case "$1" in
     tag) ;;

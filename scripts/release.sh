@@ -290,7 +290,8 @@ build_and_verify_android_apks() {
   rm -rf "$preflight_evidence"
 }
 
-stage_linux() {
+# Keep the worker's EXIT cleanup in the original directory even on failure.
+stage_linux() (
   log "=== linux: build + package release bundle ==="
   need tar
   need git
@@ -320,7 +321,7 @@ stage_linux() {
   sha256sum "$archive" | tee "$archive.sha256"
   write_artifact_provenance "$archive" "$version" "$build_number" "$commit"
   log "linux stage complete: $archive"
-}
+)
 
 stage_web_build() {
   need tar
