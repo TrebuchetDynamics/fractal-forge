@@ -31,7 +31,9 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 from dataclasses import dataclass, field
+from datetime import timedelta
 from pathlib import Path
 from typing import Callable
 
@@ -522,22 +524,88 @@ def lane_blockers(environ: dict = os.environ) -> list[str]:
     return blockers
 
 
-def report(campaign: dict) -> str:
-    header = [f"campaign status: {campaign.get('status')}"]
-    checks = campaign.get("shared_checks")
-    if checks:
-        header.append("shared checks: " + ", ".join(f"{name}={checks.get(name, 'missing')}" for name in SHARED_CHECKS))
-    shared_reason = None
+def report(campaign: dict, steps: dict | None, *, plan: Plan, commit: str, elapsed_seconds: float,
+           records: Path, storefront: dict | None = None) -> tuple[str, str]:
+    """Return the destination verdict and the final block. No steps means publication stopped."""
+    lanes = campaign.get("lanes", {})
+    stopped = steps is None
+    steps = steps or {}
+    logs = campaign.get("stage_log_directory")
+    names = {"android_play": "Google Play", "github": "GitHub", "linux": "Linux", "web": "Website",
+             "fdroid": "F-Droid", "windows": "Windows", "macos": "macOS", "ios": "iOS"}
+    unavailable = [key for key in names if (lanes.get(key, {}).get("reason") or "").startswith(
+        "required native host unavailable")]
+    shared = next((row.get("reason") for row in lanes.values() if row.get("stage") == "shared-gate"), None)
     rows = []
-    for lane, row in sorted(campaign.get("lanes", {}).items()):
-        reason = row.get("publication_reason") or row.get("reason") or ""
-        if row.get("stage") == "shared-gate":
-            shared_reason = shared_reason or reason
-            reason = "shared gate"
-        rows.append(f"  {lane:13s} {row.get('status', '?'):20s} {row.get('publication', '?'):22s} {reason}")
-    if shared_reason:
-        header.append(f"shared gate: {shared_reason}")
-    return "\n".join([*header, *rows])
+    done = 0
+    for key in ("android_play", "github", "linux", "web", "fdroid"):
+        if key in unavailable:
+            continue
+        lane = lanes.get(key, {})
+        publication = lane.get("publication")
+        detail = lane.get("publication_reason") or lane.get("reason") or ""
+        if key == "github":
+            github = steps.get("github", {})
+            publication, detail = github.get("status"), github.get("reason") or ""
+        # F-Droid builds from the tag; its lane is never an APK upload.
+        if stopped or key == "fdroid":
+            publication = None
+            detail = "" if shared else lane.get("reason") or ""
+
+        state = "not attempted"
+        if lane.get("status") == "skipped-failed" and not shared:
+            state = "failed"
+            if logs:
+                detail += f"; see {logs}"
+        elif key == "fdroid" and not stopped and lane.get("status") == "verified":
+            refs, mr = steps.get("fdroid-references", {}), steps.get("fdroid-mr", {})
+            if refs.get("status") != "published":
+                state, detail = "failed", refs.get("reason") or "signed reference APKs missing"
+            elif mr.get("status") not in ("published", "skipped"):
+                state, detail = "failed", mr.get("reason") or "fdroiddata update missing"
+            else:
+                done += 1
+                state = "handed over"
+                detail = ("signed reference APKs are on the GitHub release; F-Droid builds from the tag"
+                          if steps.get("github", {}).get("status") == "published" else
+                          "signed reference APKs ready; GitHub release not confirmed")
+        elif publication == "published":
+            done += 1
+            state = "published"
+            if key == "android_play":
+                detail = "production track"
+                if storefront:
+                    detail += f"; storefronts {storefront['status']}: {storefront['reason']}"
+            elif key == "github":
+                detail = f"https://github.com/{REPO}/releases/tag/v{plan.version}" + (f"; {detail}" if detail else "")
+            elif key == "linux":
+                detail = "on the GitHub release"
+            elif key == "web":
+                detail = "https://fractal.trebuchetdynamics.com"
+        elif publication == "publication-unknown":
+            state = "not confirmed"
+            if key == "android_play":
+                detail += " Do not upload again. Run scripts/ci/play-status.sh --pretty and compare the build and the hash."
+            else:
+                detail += (f" Next: correct the cause, then run ./release.sh --version {plan.version} "
+                           "(it reads the destination before it writes).")
+        elif publication == "failed":
+            state = "failed"
+        detail = " ".join(detail.strip().splitlines())
+        rows.append(f"  {names[key]:11}  {state:13}  {detail}".rstrip())
+
+    status = "complete" if done == len(rows) else "partial" if done else "failed"
+    if stopped:
+        status = "stopped"
+    duration = timedelta(seconds=round(elapsed_seconds))
+    lines = [f"Release {plan.version} (build {plan.build}) · {commit[:8]} · {duration} · {status}"]
+    if shared:
+        lines.append(f"Shared gate: {shared}" + (f"; see {logs}" if logs else ""))
+    lines.extend(rows)
+    if unavailable:
+        lines.append("Not built on this host: " + ", ".join(names[key] for key in unavailable) + " (no native host)")
+    lines.append(f"Records: {records}")
+    return status, "\n".join(lines)
 
 
 def attempt_directory(root: Path, version: str) -> Path:
@@ -571,6 +639,7 @@ def storefront_status(version: str, artifact_dir: Path) -> dict:
 
 
 def main(argv: list[str] | None = None) -> int:
+    started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
     parser.add_argument("--version", help="release this X.Y.Z instead of the next patch (to finish a partial release)")
@@ -633,29 +702,33 @@ def main(argv: list[str] | None = None) -> int:
         artifact_dir = attempt_directory(ROOT, plan.version)
         campaign = release.lanes("prepare", plan, artifact_dir)
         blocker = shared_gate_blocker(campaign)
-        if blocker or campaign.get("status") not in ("complete", "partial"):
-            print(report(campaign), flush=True)
-            print(f"Publication stopped: {blocker or 'no qualified lanes'}", flush=True)
-            return 1
-        campaign = release.lanes("publish", plan, artifact_dir)
-        print(report(campaign), flush=True)
-        if shared_gate_blocker(campaign):
+        if not blocker and campaign.get("status") not in ("complete", "partial"):
+            blocker = "no qualified lanes"
+        if not blocker:
+            campaign = release.lanes("publish", plan, artifact_dir)
+            blocker = shared_gate_blocker(campaign)
+        if blocker:
+            print(f"Publication stopped: {blocker}", flush=True)
+            _, block = report(campaign, None, plan=plan, commit=commit, elapsed_seconds=time.monotonic() - started,
+                              records=artifact_dir.relative_to(ROOT) / "campaign.json")
+            print(block, flush=True)
             return 1
         print("Building signed F-Droid references and verifying GitHub downloads", flush=True)
         steps = distribute(plan, commit, campaign, artifact_dir)
-        print(report_steps(steps), flush=True)
         lanes = campaign.get("lanes", {})
         summary = {"version": plan.version, "build": plan.build, "commit": commit,
-                   "campaign": "campaign.json", "status": campaign["status"], "steps": steps,
+                   "campaign": "campaign.json", "steps": steps,
                    "lanes": {name: {key: row.get(key) for key in ("status", "publication", "reason",
                                                                   "publication_reason")}
                              for name, row in lanes.items()}}
         if lanes.get("android_play", {}).get("publication") == "published":
-            store = summary["storefront"] = storefront_status(plan.version, artifact_dir)
-            print(f"Play storefronts: {store['status']} · {store['reason']}", flush=True)
+            summary["storefront"] = storefront_status(plan.version, artifact_dir)
         summary_path = artifact_dir / "summary.json"
+        summary["status"], block = report(campaign, steps, plan=plan, commit=commit,
+                                          elapsed_seconds=time.monotonic() - started,
+                                          records=summary_path.relative_to(ROOT), storefront=summary.get("storefront"))
         summary_path.write_text(json.dumps(summary, indent=2) + "\n")
-        print(f"Release summary: {summary_path}", flush=True)
+        print(block, flush=True)
         lanes_ok = campaign.get("status") in ("complete", "partial") and not any(
             row.get("publication") == "publication-unknown" for row in lanes.values())
         return 0 if lanes_ok and all(s["status"] in ("published", "skipped") for s in steps.values()) else 1
@@ -761,11 +834,6 @@ def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
     except RuntimeError as error:
         steps["fdroid-mr"] = {"status": "failed", "reason": str(error)}
     return steps
-
-
-def report_steps(steps: dict[str, dict]) -> str:
-    return "\n".join(["release-wide steps:", *(f"  {name:18s} {row['status']:22s} {row.get('reason', '')}"
-                                              for name, row in steps.items())])
 
 
 def _command_details(error: Exception) -> str:

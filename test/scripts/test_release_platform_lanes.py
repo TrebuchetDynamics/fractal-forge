@@ -668,6 +668,14 @@ class ReleasePlatformLanesTest(unittest.TestCase):
                 self.assertEqual(log["status"], "timeout")
                 self.assertIn("partial output", log["stdout"])
 
+    def test_stage_progress_includes_elapsed_seconds_only_when_available(self):
+        with (tempfile.TemporaryDirectory() as directory,
+              mock.patch.object(sys, "stderr", new_callable=io.StringIO) as errors):
+            LANES._write_stage_log(Path(directory), "flutter_host_tests", None, status="passed", elapsed_seconds=716.2)
+            LANES._write_stage_log(Path(directory), "source-integrity", None, status="passed")
+        self.assertEqual(errors.getvalue().splitlines(), ["[release] flutter_host_tests: passed (716 s)",
+                                                          "[release] source-integrity: passed"])
+
     def test_release_stage_log_preserves_command_exit_and_complete_output(self):
         with tempfile.TemporaryDirectory() as directory:
             path = LANES._write_stage_log(

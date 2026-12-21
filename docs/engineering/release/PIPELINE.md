@@ -24,23 +24,30 @@ gate. The campaign runs Flutter analysis and host tests once and records
 their separate results. Progress goes to the terminal as stages finish.
 Only verified lanes proceed to publication.
 
-The printed path under `release-artifacts/` identifies this attempt.
-`summary.json` records publication outcomes and storefront visibility,
-`campaign.json` contains the platform evidence, and `offline-gate.json`
-links to the host logs. Earlier attempts retain their original paths.
-Windows and Apple targets still require native hosts.
+The final table shows the version, build, commit, elapsed time and result.
+`complete` means Google Play, GitHub, Linux and the website are published
+and F-Droid is handed over (verified source, signed references and a
+published or skipped fdroiddata update). F-Droid builds from the tag.
+`partial` means some destinations are done; `failed` means none are.
+Missing native hosts are listed together and do not count. The `Records:`
+line points to this attempt's `summary.json` under `release-artifacts/`,
+with the same result and Play storefront visibility. If publication
+`stopped`, it points to `campaign.json` instead. That file records lane
+evidence, not the final verdict, so it can say `partial` even for a
+`complete` release. `offline-gate.json` links to the host logs.
 
-For a known partial release use `./release.sh --version X.Y.Z` after
-checking the receipts. If `vX.Y.Z` exists, the run uses the tagged commit
-and its English and Spanish store notes, even after later merges to `main`.
-The tag must be in the history of `origin/main`, and both commits must carry
-the same version and build number in `fdroid/version.properties`. You can
-finish the release this way until a newer version is prepared on `main`.
-An unknown publication exits nonzero. Reconcile the remote result before
-retrying. Web response mismatches include the affected URLs and headers.
-When Play has confirmed the upload but storefront visibility is pending,
-check again with `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
-Pending propagation never triggers another upload.
+Follow the affected row before retrying. An unconfirmed publication exits
+nonzero. For Play, do not upload again: compare the build and hash with
+`scripts/ci/play-status.sh --pretty`. If only storefront visibility is
+pending, check `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
+For GitHub or the website, correct the reported cause, then run
+`./release.sh --version X.Y.Z` to check the destination before writing.
+Web mismatches include the affected URLs and headers. If `vX.Y.Z` exists,
+the run uses the tagged commit and its English and Spanish store notes,
+even after later merges to `main`. The tag must be in the history of
+`origin/main`, and both commits must carry the same version and build
+number in `fdroid/version.properties`. You can finish the release this
+way until a newer version is prepared on `main`.
 
 ## Entry points
 
