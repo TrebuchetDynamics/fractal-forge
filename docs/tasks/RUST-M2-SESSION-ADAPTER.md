@@ -59,9 +59,15 @@ from the first submission:
 
 - `accepted`: consume the detached keys, interactions and generation once. Both
   Applied and Recovered require the original owner, exactly base + 1, a valid
-  physical generation and the frame checks below. The adapter checks the order
-  and shape of effects against the batch without reconstructing Rust's hidden
-  input state. For example, a key-up cannot produce a handled viewer shortcut.
+  physical generation no lower than the last known physical generation (independent
+  of trajectory generation) and the frame checks below. The adapter checks the
+  order and shape of effects without reconstructing Rust's hidden input state.
+  For example, a key-up cannot produce a handled viewer shortcut.
+  An accepted, unconsumed `disposeInput` allows later wheel and key events to
+  produce no effects at that same generation. A module switch that resets input
+  advances the generation and clears this evidence. Deferred Number Wall work
+  can change the module without resetting input. An unchanged generation alone
+  never excuses missing effects.
 - `rejected` with `PhysicalRejected`: nothing committed. For example, correct
   `Physical(InvalidInput)` on event 42 and submit **both** 41 and 42 again.
 - `unresolved`: transport, detachment or validation failed, or Rust reported a

@@ -38,6 +38,8 @@ class RustStateSessionAdapter {
   bool _busy = false, _closed = false;
   ({SessionAction action, BigInt sessionId, BigInt revision})? _pending;
   PhysicalConflict? _conflict;
+  BigInt _physicalGeneration = BigInt.zero;
+  bool _inputDisposed = false;
 
   int _workGeneration = 0;
   Future<void>? _closing;
@@ -84,6 +86,19 @@ class RustStateSessionAdapter {
         next.trajectoryGeneration < previous.trajectoryGeneration) {
       _releaseReply(reply);
       return false;
+    }
+    // Older backends expose the physical generation only on the reply.
+    final generation =
+        next.data['physicalGeneration'] ?? reply.physicalGeneration;
+    if (generation is BigInt && generation > _physicalGeneration) {
+      _physicalGeneration = generation;
+      _inputDisposed = false;
+    }
+    // Deferred wall work can change modules without resetting input. Only
+    // fall back to module identity when a legacy reply omits the generation.
+    if (generation == null &&
+        next.data['moduleId'] != previous.data['moduleId']) {
+      _inputDisposed = false;
     }
     _checkpoint = next.withHiddenOwners({
       ...next.hiddenOwners,
@@ -191,6 +206,7 @@ class RustStateSessionAdapter {
         (frame != null && frame is! Map<String, Object?>) ||
         generation == null ||
         !_isU64(generation) ||
+        generation < _physicalGeneration ||
         !_effectsFit(pending.action, reply) ||
         (next.data.containsKey('physicalGeneration') &&
             next.data['physicalGeneration'] != generation)) {
@@ -199,22 +215,20 @@ class RustStateSessionAdapter {
     }
     if (!_publish(reply))
       return const SessionResult(SessionAdmission.unresolved);
+    if (pending.action.events.any((event) =>
+        !event.consumed && event.kind == SessionInputKind.disposeInput)) {
+      _inputDisposed = true;
+    }
     _pending = null;
     return SessionResult(SessionAdmission.accepted, reply: reply);
   }
 
   // Match the two ordered vectors without predicting gesture recognition.
   bool _effectsFit(SessionAction action, SessionReply reply) {
-    // Only previously disposed input can suppress *all* wheel/key results.
-    // Disposal advances both revision and generation; later ignored events
-    // leave that generation unchanged.
-    final before = _checkpoint!;
-    final previous = before.data['physicalGeneration'];
-    if (reply.keys.isEmpty &&
-        reply.interactions.isEmpty &&
-        before.revision != BigInt.zero &&
-        reply.physicalGeneration != BigInt.zero &&
-        (previous == null || previous == reply.physicalGeneration)) return true;
+    // A module switch also advances generation, but leaves input live.
+    if (_inputDisposed && reply.physicalGeneration == _physicalGeneration) {
+      return reply.keys.isEmpty && reply.interactions.isEmpty;
+    }
 
     var key = 0, interaction = 0;
     bool take(StateInteraction value) {

@@ -3,13 +3,18 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/services/engine/rust_state_session_adapter.dart';
 
 SessionCheckpoint snapshot(int revision,
-        {int session = 1, int generation = 0}) =>
+        {int session = 1,
+        int generation = 0,
+        String moduleId = 'number_wall',
+        int? physicalGeneration}) =>
     SessionCheckpoint(
         sessionId: BigInt.from(session),
         revision: BigInt.from(revision),
         trajectoryGeneration: BigInt.from(generation),
         data: {
-          'moduleId': 'number_wall',
+          'moduleId': moduleId,
+          if (physicalGeneration != null)
+            'physicalGeneration': BigInt.from(physicalGeneration),
           'params': {'prime': const SessionValue.number('9007199254740993')},
           'transparentBackground': true,
           'effects': {'glowEnabled': true},
@@ -332,6 +337,170 @@ void main() {
     expect(adapter.pendingPhysical, isNull);
     await adapter.dispose();
     expect(owned.closes, 1);
+  });
+
+  group('physical receipts after module selection', () {
+    late FakeBackend backend;
+    late RustStateSessionAdapter adapter;
+
+    setUp(() async {
+      backend = FakeBackend()
+        ..response = SessionReply(snapshot(0, physicalGeneration: 0));
+      adapter = (await RustStateSessionAdapter.create(
+          enabled: true, loader: () async => backend))!;
+      addTearDown(adapter.dispose);
+    });
+
+    Future<void> selectMandelbrot(int revision, int generation) async {
+      backend.response = SessionReply(snapshot(revision,
+          moduleId: 'mandelbrot', physicalGeneration: generation));
+      final result = await adapter.apply(
+          SessionAction.commands([SessionCommand.selectModule('mandelbrot')]));
+      expect(result.admission, SessionAdmission.accepted);
+    }
+
+    SessionReply receipt(int revision, int generation, {bool silent = false}) =>
+        SessionReply(
+            snapshot(revision,
+                moduleId: 'mandelbrot', physicalGeneration: generation),
+            physicalGeneration: BigInt.from(generation),
+            interactions: [if (!silent) StateInteraction.correction],
+            keys: [if (!silent) StateKeyDisposition.handled]);
+
+    for (final (fault, invalid) in [
+      ('missing wheel and key effects', receipt(2, 1, silent: true)),
+      ('backwards physical generation', receipt(2, 0)),
+    ]) {
+      test('$fault: keep input pending until a correct receipt arrives',
+          () async {
+        await selectMandelbrot(1, 1);
+        final before = adapter.checkpoint!;
+        final action = wheelAndKey();
+        backend.response = invalid;
+        for (final submit in [
+          () => adapter.apply(action),
+          adapter.recoverPhysical
+        ]) {
+          final result = await submit();
+          expect(result.admission, SessionAdmission.unresolved);
+          expect(result.reply, isNull);
+          expect(adapter.checkpoint, same(before));
+          expect(adapter.pendingPhysical, same(action));
+          expect(
+              (await adapter.refresh()).admission, SessionAdmission.unresolved);
+          expect(backend.reads, 1);
+        }
+
+        backend.response = receipt(2, 1);
+        final recovered = await adapter.recoverPhysical();
+        expect(recovered.admission, SessionAdmission.accepted);
+        expect(recovered.reply!.physicalGeneration, BigInt.one);
+        expect(recovered.reply!.interactions, [StateInteraction.correction]);
+        expect(recovered.reply!.keys, [StateKeyDisposition.handled]);
+        expect(adapter.checkpoint!.revision, BigInt.two);
+        expect(adapter.pendingPhysical, isNull);
+        expect((await adapter.recoverPhysical()).admission,
+            SessionAdmission.rejected);
+        expect(backend.calls.skip(1), [action, action, action]);
+        expect(backend.owners.skip(1),
+            List.filled(3, (before.sessionId, BigInt.one)));
+      });
+    }
+
+    test('valid first delivery needs no recovery', () async {
+      await selectMandelbrot(1, 1);
+      backend.response = receipt(2, 1);
+      final result = await adapter.apply(wheelAndKey());
+      expect(result.admission, SessionAdmission.accepted);
+      expect(result.reply, same(backend.response));
+      expect(adapter.pendingPhysical, isNull);
+    });
+
+    test('reply-only generation survives a legacy checkpoint', () async {
+      backend.response = SessionReply(
+          snapshot(1, moduleId: 'mandelbrot', generation: 3),
+          physicalGeneration: BigInt.one);
+      await adapter.apply(
+          SessionAction.commands([SessionCommand.selectModule('mandelbrot')]));
+      SessionReply legacy(BigInt generation) =>
+          SessionReply(snapshot(2, moduleId: 'mandelbrot', generation: 3),
+              physicalGeneration: generation,
+              interactions: [StateInteraction.correction],
+              keys: [StateKeyDisposition.handled]);
+      backend.response = legacy(BigInt.zero);
+      expect((await adapter.apply(wheelAndKey())).admission,
+          SessionAdmission.unresolved);
+      backend.response = legacy(BigInt.one);
+      expect((await adapter.recoverPhysical()).admission,
+          SessionAdmission.accepted);
+    });
+
+    test('deferred wall publication without an input reset preserves disposal',
+        () async {
+      await selectMandelbrot(1, 1);
+      backend.response = receipt(2, 2, silent: true);
+      final dispose = SessionAction.physical([
+        SessionEvent(
+            sequence: BigInt.from(40),
+            consumed: false,
+            input: SessionInput.disposeInput())
+      ]);
+      expect(
+          (await adapter.apply(dispose)).admission, SessionAdmission.accepted);
+
+      final wall = SessionWork.wall(SessionCommand.selectModule('number_wall',
+          params: {'prime': const SessionValue.text('101')}));
+      expect(
+          (await adapter.schedule(wall)).admission, SessionAdmission.accepted);
+      backend.ticket.value = SessionWorkRead(StateWorkPhase.finished,
+          reply: SessionReply(snapshot(4, physicalGeneration: 2)));
+      expect((await adapter.poll()).admission, SessionAdmission.accepted);
+      adapter.cancelWork();
+
+      backend.response = SessionReply(snapshot(5, physicalGeneration: 2),
+          physicalGeneration: BigInt.two);
+      expect((await adapter.apply(wheelAndKey())).admission,
+          SessionAdmission.accepted);
+      expect(adapter.pendingPhysical, isNull);
+    });
+
+    test('only unconsumed disposal allows silence until a module reset',
+        () async {
+      Future<SessionResult> disposeInput(int sequence,
+              {bool consumed = false}) =>
+          adapter.apply(SessionAction.physical([
+            SessionEvent(
+                sequence: BigInt.from(sequence),
+                consumed: consumed,
+                input: SessionInput.disposeInput())
+          ]));
+      backend.response = SessionReply(snapshot(1, physicalGeneration: 1),
+          physicalGeneration: BigInt.one);
+      expect((await disposeInput(38)).admission, SessionAdmission.accepted);
+      backend.response = SessionReply(snapshot(2, physicalGeneration: 1),
+          physicalGeneration: BigInt.one);
+      final ignored = SessionAction.physical([
+        SessionEvent(
+            sequence: BigInt.from(39),
+            consumed: false,
+            input: SessionInput.key(StateKey.right, StateKeyPhase.down))
+      ]);
+      expect(
+          (await adapter.apply(ignored)).admission, SessionAdmission.accepted);
+
+      await selectMandelbrot(3, 2);
+      backend.response = receipt(4, 2, silent: true);
+      expect((await disposeInput(40, consumed: true)).admission,
+          SessionAdmission.accepted);
+      backend.response = receipt(5, 2, silent: true);
+      final action = wheelAndKey();
+      expect(
+          (await adapter.apply(action)).admission, SessionAdmission.unresolved);
+      expect(adapter.pendingPhysical, same(action));
+      backend.response = receipt(5, 2);
+      expect((await adapter.recoverPhysical()).admission,
+          SessionAdmission.accepted);
+    });
   });
 
   test('missing or misordered physical effects keep the receipt recoverable',
