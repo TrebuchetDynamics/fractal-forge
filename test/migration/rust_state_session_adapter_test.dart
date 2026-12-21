@@ -435,6 +435,35 @@ void main() {
           SessionAdmission.accepted);
     });
 
+    test('deferred wall publication without an input reset preserves disposal',
+        () async {
+      await selectMandelbrot(1, 1);
+      backend.response = receipt(2, 2, silent: true);
+      final dispose = SessionAction.physical([
+        SessionEvent(
+            sequence: BigInt.from(40),
+            consumed: false,
+            input: SessionInput.disposeInput())
+      ]);
+      expect(
+          (await adapter.apply(dispose)).admission, SessionAdmission.accepted);
+
+      final wall = SessionWork.wall(SessionCommand.selectModule('number_wall',
+          params: {'prime': const SessionValue.text('101')}));
+      expect(
+          (await adapter.schedule(wall)).admission, SessionAdmission.accepted);
+      backend.ticket.value = SessionWorkRead(StateWorkPhase.finished,
+          reply: SessionReply(snapshot(4, physicalGeneration: 2)));
+      expect((await adapter.poll()).admission, SessionAdmission.accepted);
+      adapter.cancelWork();
+
+      backend.response = SessionReply(snapshot(5, physicalGeneration: 2),
+          physicalGeneration: BigInt.two);
+      expect((await adapter.apply(wheelAndKey())).admission,
+          SessionAdmission.accepted);
+      expect(adapter.pendingPhysical, isNull);
+    });
+
     test('only unconsumed disposal allows silence until a module reset',
         () async {
       Future<SessionResult> disposeInput(int sequence,

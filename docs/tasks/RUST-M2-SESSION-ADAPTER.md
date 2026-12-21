@@ -64,8 +64,10 @@ from the first submission:
   order and shape of effects without reconstructing Rust's hidden input state.
   For example, a key-up cannot produce a handled viewer shortcut.
   An accepted, unconsumed `disposeInput` allows later wheel and key events to
-  produce no effects at that same generation. A module change resets input, so
-  an unchanged generation after the switch does not excuse missing effects.
+  produce no effects at that same generation. A module switch that resets input
+  advances the generation and clears this evidence. Deferred Number Wall work
+  can change the module without resetting input. An unchanged generation alone
+  never excuses missing effects.
 - `rejected` with `PhysicalRejected`: nothing committed. For example, correct
   `Physical(InvalidInput)` on event 42 and submit **both** 41 and 42 again.
 - `unresolved`: transport, detachment or validation failed, or Rust reported a

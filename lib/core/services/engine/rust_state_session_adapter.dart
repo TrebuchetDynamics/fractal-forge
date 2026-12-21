@@ -94,7 +94,10 @@ class RustStateSessionAdapter {
       _physicalGeneration = generation;
       _inputDisposed = false;
     }
-    if (next.data['moduleId'] != previous.data['moduleId']) {
+    // Deferred wall work can change modules without resetting input. Only
+    // fall back to module identity when a legacy reply omits the generation.
+    if (generation == null &&
+        next.data['moduleId'] != previous.data['moduleId']) {
       _inputDisposed = false;
     }
     _checkpoint = next.withHiddenOwners({
