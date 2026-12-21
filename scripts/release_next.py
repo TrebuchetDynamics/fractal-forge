@@ -480,6 +480,9 @@ def lane_blockers(environ: dict = os.environ) -> list[str]:
     if major is None or major > 24:
         blockers.append(f"web: Node {major or 'is missing'}; the browser journey needs Node 24 or older first on PATH "
                         "(Playwright 1.59.1 hangs under Node 26)")
+    for tool in ("rustup", "wasm-bindgen"):
+        if not shutil.which(tool, path=environ.get("PATH", "")):
+            blockers.append(f"web: {tool} is missing from PATH; required by scripts/build-rust-web.sh")
     if not (Path(environ.get("FLUTTER_ROOT", "")) / "bin/flutter").is_file():
         blockers.append("fdroid references: FLUTTER_ROOT is not the pinned Flutter SDK")
     return blockers
