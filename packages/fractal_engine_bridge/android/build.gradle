@@ -23,6 +23,7 @@ if (rustEnabled) {
         def rustTask = tasks.register("buildRust${mode.capitalize()}", Exec) {
             def repoRoot = projectDir.canonicalFile.parentFile.parentFile.parentFile
             inputs.file(file('build_rust.sh'))
+            inputs.file(file('../release_rustflags.sh'))
             workingDir file("${repoRoot}/rust")
             inputs.files(fileTree("${repoRoot}/rust") {
                 include 'Cargo.toml', 'Cargo.lock', 'rust-toolchain.toml', 'crates/**/Cargo.toml', 'crates/**/*.rs'

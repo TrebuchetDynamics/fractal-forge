@@ -31,17 +31,19 @@ if(CMAKE_BUILD_TYPE STREQUAL "Debug")
 else()
   set(RUST_PROFILE release)
   set(RUST_PROFILE_ARG --release)
+  set(RUST_FLAGS_SCRIPT "${PLUGIN_ROOT}/release_rustflags.sh")
+  set(RUST_BUILD_PREFIX bash "${RUST_FLAGS_SCRIPT}")
 endif()
 set(RUST_LIBRARY "${RUST_TARGET_DIR}/${RUST_PROFILE}/libfractal_bridge.so")
 file(GLOB_RECURSE RUST_INPUTS CONFIGURE_DEPENDS
   "${REPO_ROOT}/rust/crates/*.rs" "${REPO_ROOT}/rust/crates/*/Cargo.toml")
 add_custom_command(
   OUTPUT "${RUST_LIBRARY}"
-  COMMAND "${CARGO_EXECUTABLE}" build
+  COMMAND ${RUST_BUILD_PREFIX} "${CARGO_EXECUTABLE}" build
     --manifest-path "${REPO_ROOT}/rust/crates/fractal-bridge/Cargo.toml"
     --target-dir "${RUST_TARGET_DIR}" --locked --offline ${RUST_PROFILE_ARG}
   WORKING_DIRECTORY "${REPO_ROOT}/rust"
-  DEPENDS ${RUST_INPUTS} "${REPO_ROOT}/rust/Cargo.toml"
+  DEPENDS ${RUST_INPUTS} ${RUST_FLAGS_SCRIPT} "${REPO_ROOT}/rust/Cargo.toml"
     "${REPO_ROOT}/rust/Cargo.lock" "${REPO_ROOT}/rust/rust-toolchain.toml"
   VERBATIM)
 add_custom_target(fractal_engine_bridge_build ALL DEPENDS "${RUST_LIBRARY}")
