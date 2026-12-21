@@ -3,7 +3,7 @@
 ## Inspection
 
 Bundle read in place, without copying or changing it:
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/9b00361298f37948600be944b0ab87121d14ebc3`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/9b00361298f37948600be944b0ab87121d14ebc3`.
 All five files inspected: `main_check.json`, `main-check.log`, `main-check.exit`, `main-check-reruns.log`, `flaky_history.json`.
 
 Metadata records `broken/INCOMPLETE`, `failures=null`, checked revision

@@ -12,7 +12,7 @@ Validation:
 
 ```sh
 find shaders -type d -exec mkdir -p build/unit_test_assets/{} \;
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/clifford_iteration_cap_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/clifford_iteration_cap_test.dart
 git diff --check
 ```
 

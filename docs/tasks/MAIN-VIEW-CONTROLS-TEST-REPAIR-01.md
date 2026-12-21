@@ -6,7 +6,7 @@ Main check at revision `747d048ae3ddcd0b4b53139fbc50f32fef1b3a2c` (`747d048a fix
 
 `test/fractal/fractal_view_controls_test.dart: toggle rows expose selected semantics and a changed neutral surface`
 
-The bundle `/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/747d048ae3ddcd0b4b53139fbc50f32fef1b3a2c` records `state=red`, `result_class=TEST_FAILURE`, `main-check.exit=1`, empty `main-check-reruns.log` and empty `flaky_history.json`. The failing case throws `Bad state: No element` at the `surface` helper in `test/fractal/fractal_view_controls_test.dart:602`, where the helper filters `Container` decorations for `borderRadius != null`.
+The bundle `$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/747d048ae3ddcd0b4b53139fbc50f32fef1b3a2c` records `state=red`, `result_class=TEST_FAILURE`, `main-check.exit=1`, empty `main-check-reruns.log` and empty `flaky_history.json`. The failing case throws `Bad state: No element` at the `surface` helper in `test/fractal/fractal_view_controls_test.dart:602`, where the helper filters `Container` decorations for `borderRadius != null`.
 
 ## Diagnosis
 

@@ -11,7 +11,7 @@ Fix evidence:
 Validation:
 
 ```sh
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/rule90_detail_test.dart test/academic_expansion_linear_ca_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/rule90_detail_test.dart test/academic_expansion_linear_ca_test.dart
 git diff --check
 ```
 

@@ -21661,7 +21661,7 @@
       {
         "label": "earlier candidate",
         "commit": "647687d357db4552e60b942dc7ebb1f6f94c6e4c",
-        "report_file": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-history/CAT-QUALITY-01/1/slot-data/attempt-1/report.json",
+        "report_file": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-history/CAT-QUALITY-01/1/slot-data/attempt-1/report.json",
         "reported_commit": "647687d357db4552e60b942dc7ebb1f6f94c6e4c",
         "reported_changed_files": [
           "docs/planning/visual-fidelity-audit-next.md",
@@ -21681,7 +21681,7 @@
       {
         "label": "latest candidate",
         "commit": "6da03e38fa37449e354c72dfe035727927c4aa44",
-        "report_file": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-history/CAT-QUALITY-01/1/slot-data/attempt-2/report.json",
+        "report_file": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-history/CAT-QUALITY-01/1/slot-data/attempt-2/report.json",
         "reported_commit": "6da03e38fa37449e354c72dfe035727927c4aa44",
         "reported_changed_files": [
           "docs/planning/visual-fidelity-audit-next.md",

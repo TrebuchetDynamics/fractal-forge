@@ -7,7 +7,7 @@ Main check at revision `96c7f3afc50a63648b96b1f634bcb9a6067a9e34` reported:
 `test/modules/root_finding_formula_test.dart: repaired shaders still compile and render schroeder compiles and draws a non-blank frame`
 
 The bundle
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/96c7f3afc50a63648b96b1f634bcb9a6067a9e34`
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/96c7f3afc50a63648b96b1f634bcb9a6067a9e34`
 records `state=red`, `result_class=TEST_FAILURE`, `main-check.exit=1`, an empty
 `main-check-reruns.log` and `flaky_history.json={}`. `main-check.log` line 880
 reports the case at `02:28` with `Expected: a value greater than <48>` and

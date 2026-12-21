@@ -170,8 +170,8 @@ allowed signer `8d5f69b91dd44476ceaad141f1fa9f6abeccdfa20cd3f7bcdfe709df623878fd
 - Recipe writer: `3853456076f8b5b87927197edaca2512026e415f` in this repository.
 - Recipe YAML SHA-256: `d9de9f4b2356758cd3d5a6cac8b66bf1980a282cd126ede943424977c5808f8c`.
 
-To regenerate the checked file, run this at the **writer** commit with the
-release commit available locally:
+To regenerate the checked file, run this at the **writer** commit (not a
+later one) with the release commit available locally:
 
 ```bash
 out=$(mktemp -d)
@@ -188,9 +188,16 @@ Gradle's offline build. Then F-Droid reported `verification of APK with copied
 signature failed` for 1401 and 1403. Only `lib/<abi>/libfractal_bridge.so`
 differed in each APK. The signed libraries embedded the release toolchain's
 Rust standard-library source path. The recipe installs `rust-src` and remaps
-that path at compile time. The old path is a string for this tag's commit
-only, not a host mount. For new commits the recipe and
-`scripts/build-fdroid-references.sh` both use `/rustc/<compiler commit>`.
+that path at compile time.
+
+**This recipe is retired.** The accepted 1.2.1 recipe had to hold the release
+host's home folder path as text, because the signed 1.2.1 libraries hold it.
+The owner decided on 2026-12-21 to keep that path out of the repository and
+out of F-Droid's public recipe. The writer at later commits no longer renders
+it, so the checksum above cannot be regenerated from `main`, and 1.2.1 is not
+offered to F-Droid. F-Droid stays on its current version until the next
+release. The recipe and `scripts/build-fdroid-references.sh` both use
+`/rustc/<compiler commit>` for every commit.
 
 ## Verification and remaining release gates
 

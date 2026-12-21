@@ -4,7 +4,7 @@
 
 Main check at revision `edd74c9c0236a9490692888bc58e79cce9e66ff4` (`edd74c9c Merge commit 'e856876a...' into pi-autowork/20261027-235818`), last green `0cb3da7ae56943c0d5f02842dadbc3e60ec0e221`, reported `state=red`, `result_class=TEST_FAILURE`, `main-check.exit=1`, empty `main-check-reruns.log` and empty `flaky_history.json`.
 
-Six tests failed in the red bundle `/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/edd74c9c0236a9490692888bc58e79cce9e66ff4`:
+Six tests failed in the red bundle `$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/edd74c9c0236a9490692888bc58e79cce9e66ff4`:
 
 `test/fractal/fractal_viewer_screen_widget_test.dart`
 - `FractalViewerScreen looper GIF caps its longest side at 480 pixels` — `Null check operator used on a null value`, line 2537.

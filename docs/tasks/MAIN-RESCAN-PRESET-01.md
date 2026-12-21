@@ -16,7 +16,7 @@
 ## Retained main result
 
 Read the original bundle in place, without copying it into this checkout:
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/c299663227b2cca63585d07ef6b780a1f0981ff2`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/c299663227b2cca63585d07ef6b780a1f0981ff2`.
 Inspected `main_check.json`, `main-check.log`, `main-check.exit`,
 `main-check-reruns.log` and `flaky_history.json`.
 

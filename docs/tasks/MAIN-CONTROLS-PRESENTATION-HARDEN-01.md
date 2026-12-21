@@ -6,7 +6,7 @@ MAIN reports **red / TEST_FAILURE** on checked revision
 `78df85b885446918321a6475c0c97a43fa3db9c8`; the last recorded green is
 `a7a28c6950b3c2070a627aa81f0216d2ea7c58f7`. The bundle was read in place, not
 copied or changed:
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/78df85b885446918321a6475c0c97a43fa3db9c8/`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/78df85b885446918321a6475c0c97a43fa3db9c8/`.
 
 - `main_check.json`: `state=red`, `result_class=TEST_FAILURE`, one failure
   (`test/fractal/controls_presentation_test.dart: (setUpAll)`), the single commit

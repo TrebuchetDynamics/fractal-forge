@@ -11,7 +11,7 @@ Fix evidence:
 Validation:
 
 ```sh
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/bifurcation_diagram_detail_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/bifurcation_diagram_detail_test.dart
 git diff --check
 ```
 

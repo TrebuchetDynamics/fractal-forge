@@ -11,7 +11,7 @@ all 42 failures at checked revision
 
 Bundle inspected **in place**, not copied or changed:
 
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/c214b37bb6572d852e79ba5f4980a2902daf9e26`
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/c214b37bb6572d852e79ba5f4980a2902daf9e26`
 
 - `main_check.json`: red / TEST_FAILURE; 42 failures, flaky=[],
   flaky_history={}, repair_pending=[].
@@ -84,7 +84,7 @@ slot readback still showed the same reported, unlanded candidate.
 
 Inspected the subsequent bundle in place, without copying or modifying it:
 
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/81db3d938935effa2ce185adb726697ae913c68d`
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/81db3d938935effa2ce185adb726697ae913c68d`
 
 All five files were read: `main_check.json`, failure/terminal sections of
 `main-check.log`, `main-check.exit`, `main-check-reruns.log` and

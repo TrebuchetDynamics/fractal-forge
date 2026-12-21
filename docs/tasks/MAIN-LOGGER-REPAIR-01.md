@@ -6,7 +6,7 @@ MAIN reports **red / TEST_FAILURE** on checked revision
 `6ab8dae423f45cccb7b8cbdf0e117dbe130261fc`; last recorded green is
 `80375294186cf82bbd0bde2542b946e2e323d30e`.
 The original bundle was inspected in place, not copied or changed:
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/6ab8dae423f45cccb7b8cbdf0e117dbe130261fc/`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/6ab8dae423f45cccb7b8cbdf0e117dbe130261fc/`.
 
 - `main_check.json` names three failures in `test/diagnostics/test_logger_test.dart`:
   `TestLogger — file I/O init with customPath creates file at that path`,

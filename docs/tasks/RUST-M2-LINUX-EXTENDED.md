@@ -88,7 +88,7 @@ No SDK, dependency, profile, build rule or lockfile was changed.
 
 - Flutter `3.47.9` matches `fdroid/flutter.version`. Dart is `3.13.7`, framework
   `c197ca5199e9ee5661e865596c9c07294dfab51c`, engine
-  `89c39edfdfae2949f6806e4a315c0c08522238b7`. The SDK resolves to `/home/xel/flutter`.
+  `89c39edfdfae2949f6806e4a315c0c08522238b7`. The SDK resolves to `$HOME/flutter`.
 - Rust `1.95.0` (`59807616e1fa2540724bfbac14d7976d7e4a3860`), Cargo `1.95.0`
   and Rust/Dart/codegen FRB `2.11.1` were verified. The existing `ld.lld` shim
   resolves to the host BFD linker. No tool was installed.
@@ -153,7 +153,7 @@ output, a specific Flutter renderer selection or physical GPU qualification.
 Persistent evidence root, outside disposable scratch and this checkout:
 
 ```text
-/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/RUST-M2-LINUX-EXTENDED/attempt-1/native-evidence
+$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/RUST-M2-LINUX-EXTENDED/attempt-1/native-evidence
 ```
 
 - `extended/driver/` preserves the full `native-integration-_en5vmnd` evidence.

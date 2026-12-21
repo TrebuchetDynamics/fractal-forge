@@ -11,7 +11,7 @@ Fix evidence:
 Validation:
 
 ```sh
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/svensson_iteration_cap_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/svensson_iteration_cap_test.dart
 git diff --check
 ```
 

@@ -13,7 +13,7 @@ current sources and ownership; do not recreate the feature or close the task.
 ### Evidence and remaining finding
 
 Evidence was read in place, not copied. Under runner state
-`/home/xel/.local/state/pi-autowork/481371330a53e93e/`:
+`$HOME/.local/state/pi-autowork/481371330a53e93e/`:
 
 - `review-findings/NUM-WALL-02.json` now names only
   `test/services/test_screenshot_service_test.dart`: **TestScreenshotService —
@@ -110,7 +110,7 @@ named runner state directory:
   integration `1ee63570f9e7f2c074194a8fa6308ea2ba37d037` against base
   `0f41de0f534e5a990c5d9292afda5b81d1012141`. Its reverify verdict for
   `33b775e8cc05f4a4bc3e3242d0612821ae4ae3c6` still names both viewer failures.
-- Runner state `/home/xel/.local/state/pi-autowork/481371330a53e93e/`:
+- Runner state `$HOME/.local/state/pi-autowork/481371330a53e93e/`:
   `review-findings/NUM-WALL-02.json` names all three failures on `1ee63570`;
   `full-check/NUM-WALL-02-merged.log:473–475,7399–7439` contains the assertions
   and stack below. `NUM-WALL-02-merged.reruns.json` and

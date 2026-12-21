@@ -1,7 +1,7 @@
 {
   "config": {
-    "configFile": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/playwright.config.mjs",
-    "rootDir": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/test/playwright",
+    "configFile": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/playwright.config.mjs",
+    "rootDir": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/test/playwright",
     "forbidOnly": false,
     "fullyParallel": false,
     "globalSetup": null,
@@ -24,7 +24,7 @@
         },
         "id": "chromium",
         "name": "chromium",
-        "testDir": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/test/playwright",
+        "testDir": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/test/playwright",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"
@@ -40,7 +40,7 @@
         },
         "id": "firefox",
         "name": "firefox",
-        "testDir": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/test/playwright",
+        "testDir": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAT-LOCAL-01/test/playwright",
         "testIgnore": [],
         "testMatch": [
           "**/*.@(spec|test).?(c|m)[jt]s?(x)"

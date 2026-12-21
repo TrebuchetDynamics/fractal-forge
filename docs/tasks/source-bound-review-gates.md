@@ -23,10 +23,10 @@ provenance failures can be repaired within either unchanged contract.
 
 Paths below are host-local evidence, not files copied into this checkout.
 
-- Execution root: `/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/`.
+- Execution root: `$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/`.
   Read `slot-data/<ID>/attempt-{1,2}/report.json`, `slots/<ID>.json`, and
   the validation receipts/logs below.
-- Review root: `/home/xel/.local/state/pi-autowork/481371330a53e93e/`.
+- Review root: `$HOME/.local/state/pi-autowork/481371330a53e93e/`.
   Read `review-findings/<ID>.json` and `full-check/<ID>-merged.log`.
   These persistent merged logs preserve the failing stage and a truncated list of
   failed tests, unlike the summary-only validation receipts.
