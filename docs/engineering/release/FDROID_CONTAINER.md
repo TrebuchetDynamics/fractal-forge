@@ -118,9 +118,12 @@ scripts/ci/fdroid-build-check.sh --commit="$(git rev-parse HEAD)"  # explicit so
 
 A missing tag is an error unless you provide a full local commit SHA. The
 command renders the recipe with `scripts/build-fdroid.sh --metadata-only` and
-fetches the same public support files as the scan. Use a private `TMPDIR` and
-credential-free Git setup. The only bind mount is a fresh work directory for
-these inputs and per-code logs and results. The checkout, home, host `/tmp`,
+fetches the scan's public support files plus `config/fetch.fsck.skipList`
+from `fdroiddata`. The buildserver's Git configuration needs that list during
+`fetchsrclibs`; without it, Git stops with `fatal: could not open object name
+list: /home/vagrant/fdroiddata/config/fetch.fsck.skipList`. Use a private
+`TMPDIR` and credential-free Git setup. The only bind mount is a fresh work
+directory for these inputs and per-code logs and results. The checkout, home, host `/tmp`,
 credentials and Podman socket are not mounted. Source, Flutter, NDK and build
 trees stay in the disposable container. Cleanup uses `podman unshare` so it
 can remove files owned by subordinate UIDs.
@@ -141,6 +144,53 @@ must pass. On failure, use the reported code and log tail to check the recipe
 or signed reference before retrying. Save the terminal output if you need it;
 the temporary logs are removed on exit. F-Droid's pipeline also has a separate
 `check apk` job, which this command does not run.
+
+## 1.2.1 build and signed-reference comparison — 2026-12-21
+
+`scripts/ci/fdroid-build-check.sh` used the local `v1.2.1` tag
+(`5a031d3da587be03f201d927538d4d89bb7a0af4`, build 140) in rootless Podman.
+It exited **0** after **42 minutes 18 seconds** (09:45:56–10:28:14 UTC),
+including setup and cleanup. The checker rounds each code up to whole minutes.
+
+| Version code | ABI | Built | Accepted | Minutes |
+| --- | --- | --- | --- | ---: |
+| 1401 | armeabi-v7a | yes | yes | 15 |
+| 1402 | arm64-v8a | yes | yes | 18 |
+| 1403 | x86_64 | yes | yes | 9 |
+
+For each code, `fdroid build` logged `compared built binary to supplied
+reference binary successfully` against the published GitHub APK and confirmed
+allowed signer `8d5f69b91dd44476ceaad141f1fa9f6abeccdfa20cd3f7bcdfe709df623878fd`.
+**F-Droid's separate `check apk` job was not run.**
+
+- Cached image: `registry.gitlab.com/fdroid/fdroidserver@sha256:dee12d536b891127ee984a699ce6542486f652b740f9f8ed56a9fa5b9c8a2bf2`
+  (1,590,687,457 bytes, Podman `Size`).
+- `fdroidserver`: `08c94c9e0062da004b841727164a55301127d07b`.
+- `fdroiddata` support files: `408ac5a298a8ccc0675cbcef82a6aae41ae48c76`.
+- Recipe writer: `3853456076f8b5b87927197edaca2512026e415f` in this repository.
+- Recipe YAML SHA-256: `d9de9f4b2356758cd3d5a6cac8b66bf1980a282cd126ede943424977c5808f8c`.
+
+To regenerate the checked file, run this at the **writer** commit with the
+release commit available locally:
+
+```bash
+out=$(mktemp -d)
+scripts/build-fdroid.sh --metadata-only --output-dir="$out" \
+  --version=1.2.1 --build-number=140 \
+  --commit=5a031d3da587be03f201d927538d4d89bb7a0af4
+sha256sum "$out/fdroiddata/metadata/com.trebuchetdynamics.fractal.forge.yml"
+```
+
+The recipe installed `rustup gcc libc6-dev`. Earlier attempts showed two
+additional problems. The scanner removed Cargo's sparse index entry for
+`serde`, so the recipe repeats `cargo fetch --locked` after scanning, before
+Gradle's offline build. Then F-Droid reported `verification of APK with copied
+signature failed` for 1401 and 1403. Only `lib/<abi>/libfractal_bridge.so`
+differed in each APK. The signed libraries embedded the release toolchain's
+Rust standard-library source path. The recipe installs `rust-src` and remaps
+that path at compile time. The old path is a string for this tag's commit
+only, not a host mount. For new commits the recipe and
+`scripts/build-fdroid-references.sh` both use `/rustc/<compiler commit>`.
 
 ## Verification and remaining release gates
 

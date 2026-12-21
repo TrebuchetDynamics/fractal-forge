@@ -31,6 +31,7 @@ case "$1" in
     [[ "$3" == https://gitlab.com/fdroid/fdroiddata.git ]]
     mkdir -p "$4"/{srclibs,config,.git}
     touch "$4"/{srclibs/flutter.yml,config/categories.yml,config/category_test.png,config.yml,.git/config}
+    echo '# upstream fetch exceptions' > "$4/config/fetch.fsck.skipList"
     ;;
   rev-parse)
     [[ "$*" == *"refs/tags/v$VERSION^{commit}"* ]] || exit 2
@@ -104,6 +105,7 @@ def test_only_public_build_inputs_and_three_accepted_codes(tmp_path, fault):
     assert cleanup == ['--remote=false', 'unshare', 'rm', '-rf', '--', str(mount.parent)]
     files = json.loads((tmp_path / 'inputs').read_text())
     recipe = files.pop(f'metadata/{APP}.yml')
+    assert files.pop('config/fetch.fsck.skipList') == '# upstream fetch exceptions\n'
     assert set(files) == {'srclibs/flutter.yml', 'config/categories.yml', 'config/category_test.png'}
     assert recipe.count(f'commit: {HEAD}') == 3
     flag, job, _, app, *codes = run[run.index(IMAGE) + 1:]
