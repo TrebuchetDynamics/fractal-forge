@@ -171,6 +171,21 @@ class WebReleaseReadbackTests(unittest.TestCase):
                 self.assertFalse(result and result.get('found'), result)
                 self.assertTrue(result and result.get('conflict'), result)
 
+    def test_missing_deployment_is_silent_before_write_and_explains_unconfirmed_success(self):
+        self.archive()
+        empty = subprocess.CompletedProcess(['wrangler'], 0, stdout='[]', stderr='')
+        with (mock.patch.object(RELEASE.subprocess, 'run', return_value=empty),
+              mock.patch('sys.stderr', new_callable=io.StringIO) as errors):
+            self.assertFalse(RELEASE._web_readback(self.lane, None)['found'])
+            self.assertEqual(errors.getvalue(), '')
+            result = RELEASE.publish_once(self.lane, lambda _: {'project': 'fixture'}, RELEASE._web_readback)
+            self.assertEqual(result['publication'], 'publication-unknown')
+            self.assertIn('no deployment matches commit', result['publication_reason'])
+            failed = mock.Mock(side_effect=subprocess.CalledProcessError(1, ['wrangler'], stderr='boom'))
+            result = RELEASE.publish_once(self.lane, failed, RELEASE._web_readback)
+            self.assertIn('boom', result['publication_reason'])
+            self.assertNotIn('no deployment matches commit', result['publication_reason'])
+
     def test_confirmed_existing_deployment_does_not_trigger_another_upload(self):
         self.archive()
         with mock.patch.object(RELEASE.subprocess, 'run', side_effect=self.remote):

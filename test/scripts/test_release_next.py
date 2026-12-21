@@ -179,6 +179,10 @@ class ReleaseNextPlanTest(unittest.TestCase):
 
 
 class UnattendedReleaseTest(unittest.TestCase):
+    def setUp(self):
+        self.enterContext(patch.object(release_next, "filesystem_space", return_value=(1, Path("/"), 500 * 1024**3)))
+        self.enterContext(patch.dict(release_next.os.environ, RELEASE_MIN_FREE_GB="8"))
+
     def test_failed_offline_gate_prints_stderr_tail_and_saves_json(self):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         gate = root / "scripts/ci/offline-gate.sh"
@@ -189,6 +193,7 @@ class UnattendedReleaseTest(unittest.TestCase):
         release = release_next.Release(run=FakeRunner(), play_status=lambda: {})
         with (patch.multiple(release_next, ROOT=root, Release=lambda: release,
                              local_defaults=lambda: [], lane_blockers=lambda: []),
+              patch.object(release_next, "distribute"), patch.object(release_next, "storefront_status"),
               patch.object(sys, "stderr", new_callable=StringIO) as errors):
             self.assertEqual(release_next.run([]), 1)
         self.assertIn("dependency resolution failed", errors.getvalue())
@@ -238,6 +243,7 @@ class UnattendedReleaseTest(unittest.TestCase):
               patch.dict(release_next.os.environ, FLUTTER_BIN="/pinned/flutter",
                          ANDROID_DEVICE="fixture", ANDROID_DISPOSABLE_DEVICE="fixture"),
               patch.object(subprocess, "run", side_effect=checks),
+              patch.object(release_next, "storefront_status", wraps=release_next.storefront_status),
               patch.object(release_next, "distribute", return_value={"github": {"status": "published"}})):
             self.assertEqual(release_next.main([]), 0)
         self.assertEqual(phases, ["offline", "prepare", "publish", "storefront"])
@@ -511,7 +517,9 @@ class TmpdirPreflightTest(unittest.TestCase):
             Path(tmp).chmod(0o755)
             with (patch.dict(release_next.os.environ, {"TMPDIR": tmp, "PATH": tmp}, clear=True),
                   patch.object(release_next, "load_dotenv", return_value=[]),
+                  patch.object(release_next, "distribute"), patch.object(release_next, "storefront_status"),
                   patch.object(release_next, "local_defaults", return_value=[]),
+                  patch.object(release_next, "filesystem_space", return_value=(1, Path("/"), 500 * 1024**3)),
                   patch("release_platform_lanes._host_unavailable",
                         side_effect=AssertionError("host probes must not run")),
                   patch.object(release_next.Release, "plan", side_effect=AssertionError("planning must not run"))):
@@ -562,6 +570,135 @@ class ReleaseNextPrepTest(unittest.TestCase):
         self.assertFalse(any(c[:2] == ["git", "push"] for c in runner.calls))
 
 
+class ReleaseResultTest(unittest.TestCase):
+    def setUp(self):
+        self.plan = release_next.Plan("1.2.3", 142, "ea4bd019" + "a" * 32, False, "Release notes")
+        self.lanes = {name: {"status": "verified", "publication": "published"}
+                      for name in ("android_play", "linux", "web")}
+        self.lanes["fdroid"] = {"status": "verified", "publication": "skipped-unavailable",
+                                "publication_reason": "F-Droid has no APK publication API"}
+        for name, host in (("ios", "darwin"), ("macos", "darwin"), ("windows", "windows")):
+            self.lanes[name] = {"status": "skipped-unavailable", "publication": "not-attempted",
+                                "reason": f"required native host unavailable: {host}"}
+        self.campaign = {"status": "partial", "lanes": self.lanes, "shared_checks": dict(SharedGateTest.PASSED),
+                         "stage_log_directory": "stage-logs/ea4bd019-1234"}
+        self.steps = {"github": {"status": "published"}, "fdroid-references": {"status": "published"},
+                      "fdroid-mr": {"status": "skipped"}}
+        self.store = {"status": "pending", "reason": "storefronts still show 1.2.2"}
+
+    def report(self):
+        return release_next.report(self.campaign, self.steps, plan=self.plan, commit=self.plan.base_commit,
+                                   elapsed_seconds=4080, records=Path("release-artifacts/release-1.2.3/summary.json"),
+                                   storefront=self.store)
+
+    def test_complete_for_all_five_destinations_on_this_host(self):
+        status, output = self.report()
+        self.assertEqual(status, "complete")
+        header, *rows, hosts, records = output.splitlines()
+        for part in ("1.2.3", "142", "ea4bd019", "1:08:00", "complete"):
+            self.assertIn(part, header)
+        self.assertEqual([row.strip().split("  ")[0] for row in rows],
+                         ["Google Play", "GitHub", "Linux", "Website", "F-Droid"])
+        self.assertIn("production track", rows[0])
+        self.assertIn(self.store["reason"], rows[0])
+        self.assertIn(f"https://github.com/{release_next.REPO}/releases/tag/v1.2.3", rows[1])
+        self.assertIn("on the GitHub release", rows[2])
+        self.assertIn("handed over", rows[4])
+        self.assertIn("F-Droid builds from the tag", rows[4])
+        self.assertEqual(hosts, "Not built on this host: Windows, macOS, iOS (no native host)")
+        self.assertEqual(records, "Records: release-artifacts/release-1.2.3/summary.json")
+        self.assertNotRegex(output, "skipped-unavailable|not-attempted|darwin")
+
+    def run_main(self, expected_exit):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        release = release_next.Release(run=FakeRunner(), play_status=lambda: {})
+        with (patch.multiple(release_next, ROOT=root, Release=lambda: release, disk_blockers=lambda env: [],
+                             local_defaults=lambda: [], lane_blockers=lambda: []),
+              patch.object(release, "plan", return_value=self.plan),
+              patch.object(release, "lanes", return_value=self.campaign),
+              patch.object(release_next, "distribute", return_value=self.steps) as distribute,
+              patch.object(release_next, "storefront_status", return_value=self.store),
+              patch.object(sys, "stdout", new_callable=StringIO) as output):
+            self.assertEqual(release_next.main(["--version", self.plan.version]), expected_exit)
+        return output.getvalue(), root / "release-artifacts/release-1.2.3/summary.json", distribute
+
+    def test_main_ends_with_one_report_and_saves_its_status(self):
+        output, path, _ = self.run_main(0)
+        self.assertTrue(output.rstrip().endswith("summary.json"))
+        self.assertNotRegex(output, "campaign status:|release-wide steps:|Play storefronts:")
+        self.assertEqual(output.count("Google Play"), 1)
+        self.assertIn("complete", output)
+        self.assertEqual(json.loads(path.read_text())["status"], "complete")
+        self.assertEqual(self.campaign["status"], "partial")
+
+    def test_unconfirmed_website_or_github_has_reason_and_safe_retry(self):
+        mismatch = ("deployed header differs from qualified configuration: "
+                    "https://example.test/a.png (cross-origin-opener-policy)")
+        for name, target, change, reason in (
+            ("Website", self.lanes["web"], {"publication": "publication-unknown", "publication_reason": mismatch}, mismatch),
+            ("GitHub", self.steps["github"], {"status": "publication-unknown", "reason": "tag mismatch"}, "tag mismatch"),
+        ):
+            with self.subTest(name=name), patch.dict(target, change):
+                output, path, _ = self.run_main(1)
+                self.assertEqual(json.loads(path.read_text())["status"], "partial")
+                row = next(line for line in output.splitlines() if line.strip().startswith(name))
+                self.assertIn(reason, row)
+                self.assertIn("Next: correct the cause, then run ./release.sh --version 1.2.3 "
+                              "(it reads the destination before it writes).", row)
+
+    def test_play_unknown_never_suggests_another_upload(self):
+        self.lanes["android_play"].update(publication="publication-unknown", publication_reason="timeout")
+        status, output = self.report()
+        self.assertEqual(status, "partial")
+        self.assertIn("Do not upload again. Run scripts/ci/play-status.sh --pretty and compare the build and the hash.",
+                      output.splitlines()[1])
+
+    def test_failed_and_unavailable_lanes_explain_what_to_fix(self):
+        self.lanes["fdroid"] = {"status": "skipped-failed", "reason": "fdroid scan exited 1"}
+        self.lanes["android_play"] = {"status": "skipped-unavailable", "reason": "no test device"}
+        status, output = self.report()
+        self.assertEqual(status, "partial")
+        self.assertIn("no test device", output.splitlines()[1])
+        self.assertIn("fdroid scan exited 1", output.splitlines()[5])
+        self.assertIn(self.campaign["stage_log_directory"], output.splitlines()[5])
+
+    def test_fdroid_needs_both_steps_and_accepts_a_published_mr(self):
+        self.steps["fdroid-mr"]["status"] = "published"
+        self.assertEqual(self.report()[0], "complete")
+        for step in ("fdroid-references", "fdroid-mr"):
+            with patch.dict(self.steps, {step: {"status": "failed", "reason": "recipe problem"}}):
+                status, output = self.report()
+                self.assertEqual(status, "partial")
+                self.assertIn("recipe problem", output.splitlines()[5])
+
+    def test_unavailable_native_host_is_excluded_even_for_linux(self):
+        self.lanes["linux"] = {"status": "skipped-unavailable", "reason": "required native host unavailable: linux"}
+        status, output = self.report()
+        self.assertEqual(status, "complete")
+        self.assertIn("Not built on this host: Linux, Windows, macOS, iOS", output)
+
+    def test_nothing_done_is_failed(self):
+        for key in ("android_play", "web", "linux"):
+            self.lanes[key]["publication"] = "publication-unknown"
+        self.steps["github"] = {"status": "failed", "reason": "no verified release files"}
+        self.steps["fdroid-references"] = {"status": "failed", "reason": "build failed"}
+        self.assertEqual(self.report()[0], "failed")
+
+    def test_shared_gate_stops_once_with_campaign_record_only(self):
+        reason = "shared flutter_host_tests failed (1): Failing tests: test/viewer_test.dart"
+        self.campaign["shared_checks"]["flutter_host_tests"] = "failed"
+        for lane in self.lanes.values():
+            lane.update(stage="shared-gate", reason=reason, status="skipped-failed", publication="not-attempted")
+        output, path, distribute = self.run_main(1)
+        distribute.assert_not_called()
+        self.assertFalse(path.exists())
+        self.assertEqual(output.count("Publication stopped: shared gate did not pass (flutter_host_tests=failed)"), 1)
+        self.assertEqual(output.count(reason), 1)
+        self.assertRegex(output, r"Release 1\.2\.3 .*stopped")
+        self.assertNotIn("published", output)
+        self.assertTrue(output.rstrip().endswith("campaign.json"))
+
+
 class ReleaseNextCheckoutTest(unittest.TestCase):
     detach = ["git", "switch", "--quiet", "--detach", "b" * 40]
     restore = ["timeout", "--verbose", "--kill-after=5s", "60s", "git", "switch", "--quiet",
@@ -571,6 +708,11 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
         self.runner = FakeRunner(branch="operator/work")
         release = release_next.Release(run=self.runner, play_status=lambda: {})
         root = self.enterContext(tempfile.TemporaryDirectory())
+        self.scratch = self.enterContext(tempfile.TemporaryDirectory())
+        self.enterContext(patch.dict(release_next.os.environ, TMPDIR=self.scratch))
+        release_next.os.environ.pop("RELEASE_MIN_FREE_GB", None)
+        self.space = self.enterContext(patch.object(release_next, "filesystem_space",
+                                                    return_value=(1, Path("/"), 500 * 1024**3)))
         self.enterContext(patch.multiple(release_next, ROOT=Path(root), Release=lambda: release,
                                          local_defaults=lambda: [], lane_blockers=lambda: []))
         campaign = {"status": "complete", "shared_checks": dict.fromkeys(release_next.SHARED_CHECKS, "passed")}
@@ -585,10 +727,50 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
 
         self.lanes = self.enterContext(patch.object(release, "lanes", side_effect=lanes))
         self.distribute = self.enterContext(patch.object(release_next, "distribute", side_effect=distribute))
+        self.enterContext(patch.object(release_next, "storefront_status", return_value={}))
         self.stderr = self.enterContext(patch.object(sys, "stderr", new_callable=StringIO))
 
     def run_release(self):
         return release_next.main(["--version", "1.1.128"])
+
+    @staticmethod
+    def low_tmp_space(path):
+        if path == Path("/tmp"):
+            return 2, Path("/tmp"), int(3.2 * 1024**3)
+        return 1, Path("/"), 500 * 1024**3
+
+    def test_release_stops_when_a_file_system_is_too_full(self):
+        self.space.side_effect = self.low_tmp_space
+        with patch.object(sys, "stdout", new_callable=StringIO) as output:
+            self.assertEqual(release_next.main([]), 1)
+        self.assertRegex(output.getvalue(), r"/tmp.*3\.2 GB.*8 GB")
+        self.assertIn("nothing was written", self.stderr.getvalue())
+        self.assertEqual(self.runner.calls, [])
+
+    def test_dry_run_reports_low_space_before_the_plan(self):
+        self.space.side_effect = self.low_tmp_space
+        with patch.object(sys, "stdout", new_callable=StringIO) as output:
+            self.assertEqual(release_next.main(["--dry-run"]), 0)
+        self.assertRegex(output.getvalue(), r"/tmp.*3\.2 GB.*8 GB")
+        self.assertLess(output.getvalue().index("/tmp"), output.getvalue().index("finishing a prepared version"))
+        self.lanes.assert_not_called()
+
+    def test_minimum_free_space_can_be_overridden(self):
+        self.space.side_effect = self.low_tmp_space
+        release_next.os.environ["RELEASE_MIN_FREE_GB"] = "2"
+        self.assertEqual(release_next.main([]), 0)
+        self.distribute.assert_called_once()
+
+    def test_shared_checkout_and_scratch_report_low_space_once_even_when_skips_allowed(self):
+        self.space.side_effect = lambda path: (self.low_tmp_space(path) if path == Path("/tmp")
+                                              else (1, Path("/data"), 3 * 1024**3))
+        with patch.object(sys, "stdout", new_callable=StringIO) as output:
+            self.assertEqual(release_next.main(["--allow-skipped-lanes"]), 1)
+        self.assertEqual(output.getvalue().count("/data"), 1)
+        self.assertEqual(output.getvalue().count("/tmp"), 1)
+        self.assertEqual({call.args[0] for call in self.space.call_args_list},
+                         {release_next.ROOT, Path(self.scratch), Path("/tmp")})
+        self.assertEqual(self.runner.calls, [])
 
     def test_dry_run_previews_spanish_file_without_publishing(self):
         path = release_next.ROOT / "notes-es.txt"
@@ -698,23 +880,6 @@ class SharedGateTest(unittest.TestCase):
                     "reason": "could not write flutter_host_tests.json"},
         }}
         self.assertIsNotNone(release_next.shared_gate_blocker(campaign))
-
-    def test_report_prints_the_shared_failure_once_above_all_seven_lanes(self):
-        reason = "shared flutter_host_tests failed (1): Failing tests:\n  test/viewer_test.dart: resets zoom"
-        lanes = ("android_play", "fdroid", "web", "linux", "windows", "macos", "ios")
-        checks = dict(self.PASSED, flutter_host_tests="failed")
-        campaign = {"status": "failed", "shared_checks": checks, "lanes": {
-            lane: {"status": "skipped-failed", "publication": "not-attempted",
-                   "stage": "shared-gate", "reason": reason} for lane in lanes
-        }}
-        output = release_next.report(campaign)
-        self.assertEqual(output.count(reason), 1)
-        for check, verdict in checks.items():
-            self.assertIn(f"{check}={verdict}", output)
-        for lane in lanes:
-            row = next(line for line in output.splitlines() if line.lstrip().startswith(lane + " "))
-            self.assertTrue(row.endswith(" shared gate"), row)
-            self.assertLess(output.index(reason), output.index(row))
 
     def test_main_does_not_distribute_when_the_gate_did_not_pass(self):
         source = (ROOT / "scripts/release_next.py").read_text()

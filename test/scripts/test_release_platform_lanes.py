@@ -4,8 +4,11 @@ import importlib.util
 import io
 import json
 import os
+import select
+import shutil
 import socket
 import subprocess
+import sys
 import tarfile
 import tempfile
 import unittest
@@ -66,6 +69,27 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             self.assertEqual(LANES.main([*args, "--build-number", "139"]), 0)
             self.assertEqual(prepare.call_args.args[:2], ("1.2.0", "139"))
 
+    @unittest.skipUnless(sys.platform == "linux", "the launcher locks on Linux")
+    def test_best_effort_takes_the_release_lock(self):
+        with tempfile.TemporaryDirectory() as directory:
+            temp = Path(directory)
+            launcher = shutil.copy(ROOT / "release.sh", temp)
+            (temp / "scripts").mkdir()
+            (temp / "scripts/release_platform_lanes.py").write_text(
+                "import time\nprint('ready', flush=True)\ntime.sleep(5)\n")
+            env = dict(os.environ, RELEASE_LOCK_FILE=str(temp / "release.lock"))
+            command = [launcher, "--best-effort", "--prepare=1.2.3", "--build-number=142"]
+            with subprocess.Popen(command, env=env, stdout=subprocess.PIPE, text=True) as first:
+                try:
+                    self.assertTrue(select.select([first.stdout], [], [], 5)[0])
+                    self.assertEqual(first.stdout.readline(), "ready\n")
+                    second = subprocess.run(command, env=env, capture_output=True, text=True, timeout=10)
+                    self.assertEqual(second.returncode, 1)
+                    self.assertIn("Another release is running in this repository.", second.stderr)
+                finally:
+                    first.terminate()
+                    first.wait(timeout=5)
+
     def test_cli_prepare_records_all_lanes_and_stops_after_common_gate_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)
@@ -79,7 +103,7 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             env.pop("GITLAB_CI", None)
             marker = temp / "gitlab-env"
             env.update(PATH=str(fake_bin) + os.pathsep + env.get("PATH", ""), FLUTTER_BIN=str(flutter),
-                       RELEASE_ARTIFACT_DIR=str(temp / "failed-artifacts"),
+                       RELEASE_LOCK_FILE=str(temp / "release.lock"), RELEASE_ARTIFACT_DIR=str(temp / "failed-artifacts"),
                        RELEASE_CAMPAIGN_FILE=str(campaign_path), FAKE_GITLAB_MARKER=str(marker), GITLAB_CI="true")
             result = subprocess.run(
                 [str(ROOT / "release.sh"), "--best-effort", "--prepare=1.1.108", "--build-number=108"],
@@ -192,6 +216,7 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             env.pop("ANDROID_SDK_ROOT", None)
             env.pop("ANDROID_HOME", None)
             env.update(PATH=str(fake_bin) + os.pathsep + env.get("PATH", ""), FLUTTER_BIN=str(flutter),
+                       RELEASE_LOCK_FILE=str(temp / "release.lock"),
                        RELEASE_ARTIFACT_DIR=str(artifact_dir), RELEASE_CAMPAIGN_FILE=str(campaign_path))
             result = subprocess.run([str(ROOT / "release.sh"), "--best-effort", "--prepare=1.1.108",
                                      "--build-number=108"], cwd=ROOT, env=env, capture_output=True,
@@ -503,6 +528,7 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             env.pop("GITLAB_CI", None)
             env.update(PATH=str(fake_bin) + os.pathsep + env.get("PATH", ""),
                        RELEASE_CAMPAIGN_FILE=str(campaign_path), RELEASE_ARTIFACT_DIR=str(artifact_dir),
+                       RELEASE_LOCK_FILE=str(temp / "release.lock"),
                        CLOUDFLARE_API_TOKEN="sandbox-token", FAKE_CALLS=str(calls), FAKE_COMMIT=identity["commit"],
                        FAKE_SHA=digest, FAKE_STATE=str(state), FAKE_WEB_ROOT=str(web_root))
             result = subprocess.run([str(ROOT / "release.sh"), "--best-effort", "--publish=1.1.108",
@@ -641,6 +667,14 @@ class ReleasePlatformLanesTest(unittest.TestCase):
                 log = json.loads((root / "logs" / f"{stage}.json").read_text())
                 self.assertEqual(log["status"], "timeout")
                 self.assertIn("partial output", log["stdout"])
+
+    def test_stage_progress_includes_elapsed_seconds_only_when_available(self):
+        with (tempfile.TemporaryDirectory() as directory,
+              mock.patch.object(sys, "stderr", new_callable=io.StringIO) as errors):
+            LANES._write_stage_log(Path(directory), "flutter_host_tests", None, status="passed", elapsed_seconds=716.2)
+            LANES._write_stage_log(Path(directory), "source-integrity", None, status="passed")
+        self.assertEqual(errors.getvalue().splitlines(), ["[release] flutter_host_tests: passed (716 s)",
+                                                          "[release] source-integrity: passed"])
 
     def test_release_stage_log_preserves_command_exit_and_complete_output(self):
         with tempfile.TemporaryDirectory() as directory:

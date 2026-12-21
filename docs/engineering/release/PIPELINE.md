@@ -24,23 +24,30 @@ gate. The campaign runs Flutter analysis and host tests once and records
 their separate results. Progress goes to the terminal as stages finish.
 Only verified lanes proceed to publication.
 
-The printed path under `release-artifacts/` identifies this attempt.
-`summary.json` records publication outcomes and storefront visibility,
-`campaign.json` contains the platform evidence, and `offline-gate.json`
-links to the host logs. Earlier attempts retain their original paths.
-Windows and Apple targets still require native hosts.
+The final table shows the version, build, commit, elapsed time and result.
+`complete` means Google Play, GitHub, Linux and the website are published
+and F-Droid is handed over (verified source, signed references and a
+published or skipped fdroiddata update). F-Droid builds from the tag.
+`partial` means some destinations are done; `failed` means none are.
+Missing native hosts are listed together and do not count. The `Records:`
+line points to this attempt's `summary.json` under `release-artifacts/`,
+with the same result and Play storefront visibility. If publication
+`stopped`, it points to `campaign.json` instead. That file records lane
+evidence, not the final verdict, so it can say `partial` even for a
+`complete` release. `offline-gate.json` links to the host logs.
 
-For a known partial release use `./release.sh --version X.Y.Z` after
-checking the receipts. If `vX.Y.Z` exists, the run uses the tagged commit
-and its English and Spanish store notes, even after later merges to `main`.
-The tag must be in the history of `origin/main`, and both commits must carry
-the same version and build number in `fdroid/version.properties`. You can
-finish the release this way until a newer version is prepared on `main`.
-An unknown publication exits nonzero. Reconcile the remote result before
-retrying. Web response mismatches include the affected URLs and headers.
-When Play has confirmed the upload but storefront visibility is pending,
-check again with `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
-Pending propagation never triggers another upload.
+Follow the affected row before retrying. An unconfirmed publication exits
+nonzero. For Play, do not upload again: compare the build and hash with
+`scripts/ci/play-status.sh --pretty`. If only storefront visibility is
+pending, check `scripts/ci/play-live-check.sh --expected-version X.Y.Z`.
+For GitHub or the website, correct the reported cause, then run
+`./release.sh --version X.Y.Z` to check the destination before writing.
+Web mismatches include the affected URLs and headers. If `vX.Y.Z` exists,
+the run uses the tagged commit and its English and Spanish store notes,
+even after later merges to `main`. The tag must be in the history of
+`origin/main`, and both commits must carry the same version and build
+number in `fdroid/version.properties`. You can finish the release this
+way until a newer version is prepared on `main`.
 
 ## Entry points
 
@@ -54,10 +61,11 @@ Pending propagation never triggers another upload.
 | Publish those prepared lanes | `./release.sh --best-effort --publish=X.Y.Z --build-number=N` using the same frozen campaign/artifact paths |
 
 Google Play publication goes through the `android_play` lane of `./release.sh`.
-On Linux the no-argument launcher holds `<git-common-dir>/release.lock` across
-linked checkouts. The separate `--best-effort` phases bypass that lock; never
-run them alongside a release. Use the same version, build, `--artifact-dir`
-and `--campaign-file` for both phases. The formerly deferred GitLab dispatcher
+On Linux the one-command release and each `--best-effort` invocation hold
+`<git-common-dir>/release.lock` across linked checkouts. The lock is released
+between separate phases. Only isolated tests should set `RELEASE_LOCK_FILE`
+to a temporary path. Use the same version, build, `--artifact-dir` and
+`--campaign-file` for both phases. The formerly deferred GitLab dispatcher
 has been removed.
 
 ## Play lane stages
@@ -113,6 +121,15 @@ WebAssembly toolchain can provide `release/rustup-1.95.0` and
 adapter at `release/fdroid`. Existing environment settings take precedence.
 The launcher installs nothing. The manual setup below is for individual
 phase commands and troubleshooting.
+
+Before planning, the one-command launcher requires **8 GB free** on each
+distinct file system holding the checkout, `TMPDIR` or `/tmp` (for the fixed
+Android reference path `/tmp/fractal-forge-reproducible`). This is a planning
+estimate, not a measured build size. Set `RELEASE_MIN_FREE_GB` to a positive
+number to override it.
+If space is low, the launcher reports each affected mount once and stops.
+Free space there before retrying. `--dry-run` reports the same shortages
+but continues to the plan.
 
 If neither device variable is set, the launcher uses
 [`scripts/waydroid-ready.sh`](../../../scripts/waydroid-ready.sh) to verify
