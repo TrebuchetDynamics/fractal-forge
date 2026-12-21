@@ -18,6 +18,9 @@ set -euo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 REPRO_ROOT=/tmp/fractal-forge-reproducible   # must equal the recipe's $repo
+if [[ -n "${RELEASE_TEST_REPRO_PARENT:-}" ]]; then
+  REPRO_ROOT="$RELEASE_TEST_REPRO_PARENT/fractal-forge-reproducible"
+fi
 ABIS="armeabi-v7a,arm64-v8a,x86_64"
 SIGN=1
 for arg in "$@"; do
@@ -65,6 +68,7 @@ for abi in "${abi_list[@]}"; do
   platform="$(target_platform "$abi")"
   echo "[fdroid-refs] $abi: fresh clone at $REPRO_ROOT ($COMMIT)"
   rm -rf "$REPRO_ROOT"
+  trap 'rm -rf -- "$REPRO_ROOT"' EXIT
   git clone --quiet --no-checkout "$ROOT" "$REPRO_ROOT"
   git -C "$REPRO_ROOT" checkout --quiet --detach "$COMMIT"
   (
@@ -82,6 +86,7 @@ for abi in "${abi_list[@]}"; do
   echo "[fdroid-refs] $abi unsigned $(sha256sum "$unsigned" | cut -c1-64)"
 done
 rm -rf "$REPRO_ROOT"
+trap - EXIT
 [[ "$SIGN" == 1 ]] || exit 0
 
 PROPS="${ANDROID_KEY_PROPERTIES_FILE:-$ROOT/android/key.properties}"
