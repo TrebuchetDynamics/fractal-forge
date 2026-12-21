@@ -24,14 +24,11 @@ Shell scripts for development automation, testing, and screenshot generation.
 
 ## Release pipeline
 
-The stage-by-stage pipeline, prerequisites, evidence layout and failure
-signatures are documented in
-[docs/engineering/release/PIPELINE.md](../docs/engineering/release/PIPELINE.md).
-Operational entry points:
+Use `./release.sh` at the repository root for releases; follow the
+[release procedure](../docs/engineering/release/PIPELINE.md#release-from-the-provisioned-linux-host).
 
-- `./release.sh` (repository root) — releases all qualified lanes. The Play lane
-  reuses the shared and Android device gates, uploads the verified AAB only
-  after confirming absence, and checks the result with `ci/play-readback.sh`.
+Supporting scripts:
+
 - `ci/offline-gate.sh` — the shared lane-agnostic gate (pinned SDK, lockfile,
   analyzer, host tests, Python, Bats) with a JSON summary.
 - `ci/play-status.sh` — read-only Play track/bundle state; never uploads.

@@ -1,5 +1,7 @@
 # Release qualification adapter repair — 2026-10-26
 
+This is a repair record; for current releases use `./release.sh` and the [release procedure](PIPELINE.md#release-from-the-provisioned-linux-host).
+
 ## Follow-up unblock repairs — 2026-10-29
 
 The owner requested all remaining release blockers be addressed. These repairs
@@ -18,9 +20,7 @@ assertion or waiving unavailable external requirements.
 - F-Droid scanning mounts only explicit public recipe/support/category inputs,
   not the full upstream checkout. All existing secret-marker, symlink,
   special-file, mount and rootless-runtime restrictions remain in force.
-- Generated F-Droid source and issue links use the canonical GitHub upstream,
-  removing dependence on an excluded project GitLab mirror. The public
-  F-Droid definitions fetch is not a project mirror or CI dispatch.
+- Generated F-Droid source and issue links use the canonical GitHub upstream.
 - F-Droid recipes set `TAR_OPTIONS=--no-same-owner` for SDK extraction inside
   rootless builds. This avoids unmapped archive-owner IDs without changing SDK
   sources, host UID mappings or archive payloads. Non-runtime `docs/qa` evidence
@@ -96,7 +96,7 @@ No full Flutter or hardware/device pass is inferred from these script regression
 
 ## F-Droid tooling and genuine external inputs
 
-The official image already pinned in `.gitlab-ci.yml` was pulled through rootless Podman using anonymous authentication, without host package or profile changes:
+The following official image was pulled through rootless Podman using anonymous authentication, without host package or profile changes:
 
 ```text
 registry.gitlab.com/fdroid/docker-executable-fdroidserver@sha256:2ad114edee50aad92fcc83fe7d801d8922780a021db070ae9f4c49f6f647c037
@@ -104,6 +104,6 @@ registry.gitlab.com/fdroid/docker-executable-fdroidserver@sha256:2ad114edee50aad
 
 An actual no-network, no-mount `podman run --rm --network=none IMAGE --version` exited zero and printed **399ac60**. That is the observed tool identifier, not an invented semantic version. Image availability alone is not a source scan, reproducible build, Android qualification or F-Droid maintainer acceptance. The coordinator honors an explicit executable `FDROID_BIN` so isolated tooling can be selected without a host PATH/profile change.
 
-Windows and Apple build routes are declared in GitLab CI, but the accepted campaign still defers GitLab and has no verified available remote native executor/qualification adapter. Do not confuse configured runner names with actual usable hosts, signed/notarized Apple output or store submission.
+This repair did not establish an available native Windows or Apple executor, platform qualification, signed/notarized Apple output or store submission.
 
 The existing Waydroid instance is already the [owner-designated Android test target](../testing/waydroid-headless.md#standing-owner-designation-use-this-waydroid-target), reaffirmed 2026-10-26; do not request a new designation. Use its documented app-replacement scope, matching gate acknowledgement and exclusive worker access. Still required before all-platform publication: actual source-bound device/gallery/accessibility checks on that target, a legitimate allocated qualification run, hardware-browser smoke and attributable image-review evidence, native Windows/macOS/Xcode execution and Apple signing/store prerequisites, and completed F-Droid scans/reproducibility plus external acceptance where applicable. No code change can supply these observations merely by setting receipt flags. No publisher or device operation was called by this adapter repair.

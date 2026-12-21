@@ -2,39 +2,18 @@
 
 ## Current operational route
 
-For listing-only copy/images, use the [store listing guide](README.md); listing
-publication does not release or qualify a binary. For a binary release, follow
-the [release pipeline](../engineering/release/PIPELINE.md) from the repository root:
+For listing-only copy and images, use the [store listing guide](README.md).
+Listing publication does not release or qualify a binary.
 
-```sh
-./release.sh
-```
+For a binary release, use `./release.sh` as described in the
+[release procedure](../engineering/release/PIPELINE.md#release-from-the-provisioned-linux-host);
+it publishes all qualified lanes, not just Google Play.
+The [common offline gate](../../AGENTS.md#common-offline-integration-gate)
+checks the host build inputs, not store readiness.
 
-This releases all qualified lanes, not just Google Play. The Play lane uses
-**production/completed** by default. After the shared checks and Android device
-gate pass, it checks Play for an existing release, uploads the verified AAB only
-if absent, and confirms the track, status, version code and hash by readback.
-
-Internal testing or draft output requires an explicit nonproduction request.
-`PLAY_TRACK` and `PLAY_RELEASE_STATUS` affect only Play, not the other production
-lanes. The formerly deferred GitLab dispatcher has been removed.
-
-Select the SDK pinned by [`fdroid/flutter.version`](../../fdroid/flutter.version)
-(3.47.9 at this revision) and the provisioned cache using the
-[common offline setup](../../AGENTS.md#common-offline-integration-gate). Its full
-local gate includes Cargo fmt/clippy/locked offline tests, analyzer and
-Flutter/Python/Bats with unchanged `pubspec.lock` and `rust/Cargo.lock`.
-Local checks and listing validation are not Android production-artifact,
-browser, physical-device or cross-platform qualification. Android release tests
-use the [designated Waydroid target](../engineering/testing/waydroid-headless.md);
-Waydroid remains container evidence, not hardware-GPU proof.
-
-The latest cited [Play receipt is 1.1.125/125](../engineering/release/PLAY_1.1.125.md)
-from `6f63c28b`, production/completed. At 2026-11-20T05:05:45Z propagation was still
-pending; do not reupload to address it. Review and end-user availability were
-unconfirmed, and no other lane was requalified. This is a dated receipt, not a
-fresh live status check. For website/policy deployment use the separate
-[web procedure](../deployment/WEB_PREVIEW_GITHUB_PAGES.md), not a Play upload.
+The [release record](../engineering/release/PIPELINE.md#publication-record-contract)
+is the GitHub release and its `summary.json`. `PLAY_1.1.*.md` and
+`ALL_PLATFORMS_1.1.*.md` are historical records through 1.1.127.
 
 ## Before the next listing upload
 
