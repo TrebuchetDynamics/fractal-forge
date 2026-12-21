@@ -101,7 +101,7 @@ class Plan:
     def describe(self) -> str:
         action = "finishing a prepared version" if self.finishes_prepared else "next release"
         lines = [f"{action}: {self.version} (build {self.build})",
-                 f"  from origin/main {self.base_commit[:8]}",
+                 f"  from commit {self.base_commit[:8]}",
                  "  version sources: " + ", ".join(f"{k}={v}" for k, v in self.sources.items()),
                  f"  prep PR: {'needed' if self.needs_prep else 'not needed (origin/main already carries it)'}",
                  f"  store notes ({len(self.notes)} chars): {self.notes}"]
@@ -132,13 +132,10 @@ class Release:
                 builds.append(build_number(".".join(match.groups())))
         return builds
 
-    def marker_on_main(self) -> tuple[str, int]:
-        text = self.git("show", f"origin/main:{MARKER}")
+    def marker_at(self, commit: str) -> tuple[str, int]:
+        text = self.git("show", f"{commit}:{MARKER}")
         values = dict(line.split("=", 1) for line in text.splitlines() if "=" in line and not line.startswith("#"))
-        name, code = values["versionName"], int(values["versionCode"])
-        if build_number(name) != code:
-            raise RuntimeError(f"{MARKER} on origin/main is inconsistent: {name} vs {code}")
-        return name, code
+        return values["versionName"], int(values["versionCode"])
 
     def release_notes(self) -> str:
         """Merged PR titles on main since the last release prep, as one short line."""
@@ -163,7 +160,9 @@ class Release:
     def plan(self, version: str | None = None, notes: str | None = None, notes_es: str | None = None) -> Plan:
         self.git("fetch", "--quiet", "origin", "main", "--tags")
         base = self.git("rev-parse", "origin/main")
-        marker_name, marker_code = self.marker_on_main()
+        marker_name, marker_code = self.marker_at(base)
+        if build_number(marker_name) != marker_code:
+            raise RuntimeError(f"{MARKER} on origin/main is inconsistent: {marker_name} vs {marker_code}")
         tags = self.remote_tag_builds()
         play = int(self.play_status().get("latestVersionCode") or 0)
         sources = {"tag": max(tags, default=0), "marker": marker_code, "play": play}
@@ -178,10 +177,25 @@ class Release:
             build = max(sources.values()) + 1
             version = version_name(marker_name.rsplit(".", 1)[0], build)
         needs_prep = marker_name != version
+        tag = f"v{version}"
+        if not needs_prep and self.git("tag", "--list", tag):
+            tagged = self.git("rev-parse", f"refs/tags/{tag}^{{commit}}")
+            if tagged != base:
+                source = f"{tag} ({tagged}) and origin/main ({base})"
+                if finishes_prepared:
+                    raise RuntimeError(f"{source} differ; refusing publication without --version")
+                try:
+                    self.git("merge-base", "--is-ancestor", tagged, base)
+                except subprocess.CalledProcessError as error:
+                    raise RuntimeError(f"{source}: cannot confirm ancestry; refusing publication") from error
+                try:
+                    identity = self.marker_at(tagged)
+                except (KeyError, ValueError, subprocess.CalledProcessError) as error:
+                    raise RuntimeError(f"{source}: invalid tagged {MARKER}; refusing publication") from error
+                if identity != (version, build):
+                    raise RuntimeError(f"{source}: {MARKER} differs; refusing publication")
+                base = tagged
         if not needs_prep:
-            tag = f"v{version}"
-            if self.git("tag", "--list", tag) and self.git("rev-parse", f"refs/tags/{tag}^{{commit}}") != base:
-                raise RuntimeError(f"{tag} points to a different commit than origin/main; refusing publication")
             # A retry must keep the same store and GitHub copy.
             notes = notes or self.git("show", f"{base}:{CHANGELOGS}/{build}.txt")
             if notes_es is None:

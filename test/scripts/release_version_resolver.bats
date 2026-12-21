@@ -53,18 +53,41 @@ setup() {
   [ "$output" = "1.1.92+92" ]
 }
 
-@test "rejects a confirmed build at or behind the latest tag" {
+tag_release() {
+  printf 'version: 1.2.0+139\n' >"$TEST_REPO/pubspec.yaml"
+  git -C "$TEST_REPO" commit -qam 'start 1.2'
+  git -C "$TEST_REPO" tag v1.2.0
+  git -C "$TEST_REPO" commit --allow-empty -qm 'prepare 1.2.1'
+  git -C "$TEST_REPO" tag -a v1.2.1 -m 'release 1.2.1'
+}
+
+resolve_confirmed() {
   run bash -c '
     set -euo pipefail
     cd "$1"
     die() { echo "$*" >&2; return 1; }
     eval "$2"
-    PUBLISH_BUILD_NUMBER=90
+    PUBLISH_BUILD_NUMBER="$3"
     resolve_upcoming_android_version
-  ' _ "$TEST_REPO" "$resolver"
+    printf "%s+%s" "$RESOLVED_ANDROID_VERSION" "$RESOLVED_ANDROID_BUILD_NUMBER"
+  ' _ "$TEST_REPO" "$resolver" "$1"
+}
 
-  [ "$status" -ne 0 ]
-  [[ "$output" == *"must be newer than v1.1.90"* ]]
+@test "resolver accepts the build number of a tag at HEAD" {
+  tag_release
+  resolve_confirmed 140
+  [ "$status" -eq 0 ]
+  [ "$output" = "1.2.1+140" ]
+}
+
+@test "rejects a confirmed build at or behind the latest tag" {
+  tag_release
+  git -C "$TEST_REPO" commit --allow-empty -qm 'later change'
+  for build in 140 139; do
+    resolve_confirmed "$build"
+    [ "$status" -ne 0 ]
+    [[ "$output" == *"must be newer than v1.2.1"* ]]
+  done
 }
 
 @test "1.2 starts at build 139 and advances once per patch" {

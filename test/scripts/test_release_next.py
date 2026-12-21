@@ -288,18 +288,58 @@ class UnattendedReleaseTest(unittest.TestCase):
         plan = release.plan()
         self.assertEqual((plan.notes, plan.notes_es), ("Better zoom", "Zoom mejorado"))
 
-    def test_retry_rejects_a_tag_bound_to_different_source_before_publication(self):
-        release, runner = ReleaseNextPlanTest().release(marker=128, tags=(128,))
+    def tagged_release(self, tag_commit="a" * 40, ancestor=True,
+                       marker="versionName=1.2.1\nversionCode=140\n"):
+        release, runner = ReleaseNextPlanTest().release(play=139)
+        main = "b" * 40
+        answers = {
+            ("rev-parse", "origin/main"): main,
+            ("show", f"{main}:{release_next.MARKER}"): "versionName=1.2.1\nversionCode=140\n",
+            ("ls-remote", "--tags", "origin", "v*"): f"{tag_commit}\trefs/tags/v1.2.1",
+            ("tag", "--list", "v1.2.1"): "v1.2.1",
+            ("rev-parse", "refs/tags/v1.2.1^{commit}"): tag_commit,
+            ("show", f"{tag_commit}:{release_next.MARKER}"): marker,
+            ("show", f"{tag_commit}:{release_next.CHANGELOGS}/140.txt"): "Tagged notes",
+            ("show", f"{tag_commit}:{release_next.SPANISH_CHANGELOGS}/140.txt"): "Notas originales",
+        }
 
         def read(args, **kwargs):
-            if args == ["git", "tag", "--list", "v1.1.128"]:
-                return subprocess.CompletedProcess(args, 0, "v1.1.128", "")
-            if args == ["git", "rev-parse", "refs/tags/v1.1.128^{commit}"]:
-                return subprocess.CompletedProcess(args, 0, "a" * 40, "")
+            if args == ["git", "merge-base", "--is-ancestor", tag_commit, main] and not ancestor:
+                raise subprocess.CalledProcessError(1, args)
+            if args[0] == "git" and tuple(args[1:]) in answers:
+                return subprocess.CompletedProcess(args, 0, answers[tuple(args[1:])], "")
             return runner(args, **kwargs)
 
         release.run = read
-        with self.assertRaisesRegex(RuntimeError, "different commit"):
+        return release
+
+    def test_explicit_version_finishes_from_the_tagged_commit(self):
+        for commit in ("a" * 40, "b" * 40):
+            with self.subTest(commit=commit):
+                plan = self.tagged_release(tag_commit=commit).plan("1.2.1")
+                self.assertEqual(plan.base_commit, commit)
+                self.assertFalse(plan.needs_prep)
+                self.assertEqual((plan.notes, plan.notes_es), ("Tagged notes", "Notas originales"))
+                self.assertIn(commit[:8], plan.describe())
+                self.assertNotIn("from origin/main", plan.describe())
+
+    def test_retry_rejects_a_tag_bound_to_different_source_before_publication(self):
+        with self.assertRaises(RuntimeError) as caught:
+            self.tagged_release(ancestor=False).plan("1.2.1")
+        for value in ("v1.2.1", "a" * 40, "b" * 40):
+            self.assertIn(value, str(caught.exception))
+
+    def test_retry_rejects_a_tag_with_the_wrong_marker(self):
+        for marker in ("versionName=1.2.0\nversionCode=139", "versionName=1.2.1\nversionCode=139", ""):
+            with self.subTest(marker=marker):
+                with self.assertRaises(RuntimeError) as caught:
+                    self.tagged_release(marker=marker).plan("1.2.1")
+                for value in ("v1.2.1", "a" * 40, "b" * 40):
+                    self.assertIn(value, str(caught.exception))
+
+    def test_retry_rejects_a_version_after_a_newer_marker_is_prepared(self):
+        release, _ = ReleaseNextPlanTest().release(marker=129, tags=(128,))
+        with self.assertRaisesRegex(ValueError, "1.1.128 must use a newer build than 129"):
             release.plan("1.1.128")
 
 
