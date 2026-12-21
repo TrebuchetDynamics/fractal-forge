@@ -276,9 +276,11 @@ class Release:
             # Offline tests supply their own flutter/adb doubles through PATH.
             for key in ("ANDROID_DEVICE", "ANDROID_DISPOSABLE_DEVICE", "FLUTTER_BIN"):
                 environment.pop(key, None)
-            gate = subprocess.run(["scripts/ci/offline-gate.sh", "--python-bin", "/usr/bin/python3",
+            # Six one-hour stages plus ten minutes for setup outside the stage timeouts.
+            gate = subprocess.run(["timeout", "--verbose", "--kill-after=10s", "22200s",
+                                   "scripts/ci/offline-gate.sh", "--python-bin", "/usr/bin/python3",
                                    "--skip-analyze", "--skip-tests", "--json"], cwd=ROOT,
-                                  env=environment, text=True, capture_output=True)
+                                  env=environment, text=True, errors="replace", capture_output=True)
             (artifact_dir / "offline-gate.json").write_text(gate.stdout or "")
             gate.check_returncode()
         print(f"Release {mode} · {plan.version} · {campaign}", flush=True)

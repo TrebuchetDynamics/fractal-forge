@@ -184,7 +184,7 @@ class UnattendedReleaseTest(unittest.TestCase):
         gate = root / "scripts/ci/offline-gate.sh"
         gate.parent.mkdir(parents=True)
         gate.write_text("#!/bin/sh\necho '{\"verdict\":\"failed\"}'\n"
-                        "echo 'dependency resolution failed' >&2\nexit 1\n")
+                        "printf '\\377\\n' >&2\necho 'dependency resolution failed' >&2\nexit 1\n")
         gate.chmod(0o700)
         release = release_next.Release(run=FakeRunner(), play_status=lambda: {})
         with (patch.multiple(release_next, ROOT=root, Release=lambda: release,
@@ -219,7 +219,9 @@ class UnattendedReleaseTest(unittest.TestCase):
             return subprocess.CompletedProcess(args, 0)
 
         def checks(args, **kwargs):
-            if args[0] == "scripts/ci/offline-gate.sh":
+            if "scripts/ci/offline-gate.sh" in args:
+                self.assertEqual(args[:5], ["timeout", "--verbose", "--kill-after=10s", "22200s",
+                                            "scripts/ci/offline-gate.sh"])
                 phases.append("offline")
                 for name in ("PLAY_SERVICE_ACCOUNT_JSON", "FLUTTER_BIN", "ANDROID_DEVICE", "ANDROID_DISPOSABLE_DEVICE"):
                     self.assertNotIn(name, kwargs["env"])
