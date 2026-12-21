@@ -94,12 +94,57 @@ Podman's automatic proxy-environment forwarding is explicitly disabled to avoid
 leaking credential-bearing proxy URLs. Container execution returns the tool's
 exit status (or Podman's own failure/timeout status), without success fallback.
 
+## Check all three APKs in the F-Droid build image
+
+Use `scripts/ci/fdroid-build-check.sh` on the release host, **not** the scan
+adapter. The version and base code come from `fdroid/version.properties` in
+this checkout. Use a checkout with the intended Flutter and Rust pins and
+make sure the source commit and all three signed reference APKs are publicly
+available. The check does not publish anything.
+
+Cache the build image once with local rootless Podman. If it is missing, the
+check stops before starting a container and prints this command; it never pulls:
+
+```bash
+podman pull registry.gitlab.com/fdroid/fdroidserver@sha256:dee12d536b891127ee984a699ce6542486f652b740f9f8ed56a9fa5b9c8a2bf2
+```
+
+From the checkout, run one of:
+
+```bash
+scripts/ci/fdroid-build-check.sh                              # local tag v<version>
+scripts/ci/fdroid-build-check.sh --commit="$(git rev-parse HEAD)"  # explicit source
+```
+
+A missing tag is an error unless you provide a full local commit SHA. The
+command renders the recipe with `scripts/build-fdroid.sh --metadata-only` and
+fetches the same public support files as the scan. Use a private `TMPDIR` and
+credential-free Git setup. The only bind mount is a fresh work directory for
+these inputs and per-code logs and results. The checkout, home, host `/tmp`,
+credentials and Podman socket are not mounted. Source, Flutter, NDK and build
+trees stay in the disposable container. Cleanup uses `podman unshare` so it
+can remove files owned by subordinate UIDs.
+
+The four-hour limit covers setup and all three builds in one container.
+Podman runs locally (`--remote=false`, `--pull=never`) with bridge networking
+and `--http-proxy=false`. Unlike the scanner, this job needs package upgrades,
+`sudo` and room for Gradle processes. It follows F-Droid's current
+`fdroidserver` master, so the image digest alone does not pin the environment.
+The command prints the digest, tool commit and elapsed minutes per code.
+
+An APK is **accepted** only if `fdroid build` exits zero and its own log says
+`compared built binary to supplied reference binary successfully`. All three
+must pass. On failure, use the reported code and log tail to check the recipe
+or signed reference before retrying. Save the terminal output if you need it;
+the temporary logs are removed on exit. F-Droid's pipeline also has a separate
+`check apk` job, which this command does not run.
+
 ## Verification and remaining release gates
 
 Run the isolated subprocess tests without a container or network:
 
 ```bash
-/usr/bin/python3 -m pytest test/scripts/test_fdroid_container_adapter.py -q
+/usr/bin/python3 -m pytest test/scripts/test_fdroid_container_adapter.py test/scripts/test_fdroid_build_check.py -q
 ```
 
 They check the real wrapper's Podman argv, mount/network boundaries, directory
