@@ -24,9 +24,15 @@ class ReleaseWorkerTest(unittest.TestCase):
         self.write('pubspec.yaml', 'version: 1.2.0+139\n')
         self.stub('bin/git', '''case "$*" in
     'rev-parse HEAD') echo "$RELEASE_COMMIT" ;;
-    'tag --list '*) ;;
+    'tag --list '*|'-C '*' checkout '*) ;;
+    'clone '*)
+        [[ "${!#}" == "$RELEASE_TEST_REPRO_PARENT/fractal-forge-reproducible" ]]
+        mkdir -p "${!#}" ;;
     *) exit 99 ;;
 esac
+''')
+        self.stub('bin/rm', '''[[ "$*" != *'/tmp/fractal-forge-reproducible'* ]]
+exec /bin/rm "$@"
 ''')
         for command in ('bin/flutter', 'bin/curl', 'bin/adb', 'scripts/build-play-console.sh',
                         'scripts/build-web-preview.sh', 'scripts/build-fdroid.sh'):
@@ -112,6 +118,33 @@ esac
                 self.assertIn(reason, result.stderr)
                 self.assertFalse((self.root / 'release-artifacts').exists())
 
+    def test_linux_bundle_is_built_in_the_neutral_clone(self):
+        repro = self.root / 'fractal-forge-reproducible'
+        self.env['PUB_CACHE'] = str(self.root / 'package-cache')
+        self.write('build/linux/x64/release/bundle/app', 'stale')
+        self.stub('bin/flutter', '''[[ "$1 $2" == 'build linux' ]]
+[[ "$PUB_CACHE" == "$RELEASE_TEST_REPRO_PARENT/package-cache" ]]
+mkdir -p build/linux/x64/release/bundle
+pwd > build/linux/x64/release/bundle/app
+''')
+        result = self.run_worker('bash', 'scripts/release.sh', 'linux',
+                                 '--prepare=1.2.3+142', '--build-number=142')
+        self.assertEqual(result.returncode, 0, result.stderr)
+        archive = self.root / 'release-artifacts/fractal-forge-linux-x64-v1.2.3.tar.gz'
+        with tarfile.open(archive) as bundle:
+            self.assertEqual(bundle.extractfile('bundle/app').read().decode().strip(), str(repro))
+        self.assertFalse(repro.exists())
+
+    def test_linux_build_failure_removes_clone(self):
+        # Cleanup must still resolve the same path after changing directories.
+        self.env['RELEASE_TEST_REPRO_PARENT'] = '.'
+        self.stub('bin/flutter', 'echo "fixture Linux build failed" >&2; exit 42')
+        result = self.run_worker('bash', 'scripts/release.sh', 'linux',
+                                 '--prepare=1.2.3+142', '--build-number=142')
+        self.assertEqual(result.returncode, 42, result.stderr)
+        self.assertIn('fixture Linux build failed', result.stderr)
+        self.assertFalse((self.root / 'fractal-forge-reproducible').exists())
+
     def test_linux_archive_and_flutter_build_share_the_confirmed_identity(self):
         self.stub('bin/flutter', '''printf '%s\\n' "$@"
 mkdir -p build/linux/x64/release/bundle
@@ -150,6 +183,8 @@ mkdir -p build/linux/x64/release/bundle
         result = self.build_android()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertFalse((self.root / 'upload-attempted').exists())
+        self.assertEqual((self.root / 'play.root').read_text().strip(),
+                         str(self.root / 'fractal-forge-reproducible'))
         artifacts = self.root / 'release-artifacts'
         bundle, signature, splits = (self.root / 'build.calls').read_text().splitlines()
         identity = {'--build-name=1.2.3', '--build-number=142'}
@@ -168,7 +203,12 @@ mkdir -p build/linux/x64/release/bundle
 
     def test_android_default_clone_path_matches_the_reproducible_build(self):
         self.android_tools()
-        # Observe the destination without touching it: no removal, clone or checkout.
+        # Keep the default clone destination observable without taking the
+        # host's release lock. Bash opens the file before calling flock.
+        worker = self.root / 'scripts/release.sh'
+        script = worker.read_text()
+        self.assertIn('"$repro_root.lock"', script)
+        worker.write_text(script.replace('"$repro_root.lock"', '"$TMPDIR/fixture.lock"'))
         self.stub('bin/rm', 'exit 0\n')
         self.stub('bin/git', '''case "$1" in
     tag) ;;

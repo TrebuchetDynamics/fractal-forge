@@ -146,10 +146,11 @@ The launcher installs nothing. The manual setup below is for individual
 phase commands and troubleshooting.
 
 Before planning, the one-command launcher requires **8 GB free** on each
-distinct file system holding the checkout, `TMPDIR` or `/tmp` (for the fixed
-Android reference path `/tmp/fractal-forge-reproducible`). This is a planning
-estimate, not a measured build size. Set `RELEASE_MIN_FREE_GB` to a positive
-number to override it.
+distinct file system holding the checkout, `TMPDIR` or `/tmp`. The Play bundle,
+split APKs, F-Droid references and Linux bundle share the fixed build path
+`/tmp/fractal-forge-reproducible` to keep the checkout path out of artifacts.
+The 8 GB threshold is a planning estimate, not a measured build size. Set
+`RELEASE_MIN_FREE_GB` to a positive number to override it.
 If space is low, the launcher reports each affected mount once and stops.
 Free space there before retrying. `--dry-run` reports the same shortages
 but continues to the plan.

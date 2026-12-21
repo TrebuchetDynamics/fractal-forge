@@ -15,7 +15,10 @@ case "$*" in
   '-C '*' show '*':fdroid/flutter.version') echo fixture ;;
   'clone '*)
     [[ "${!#}" == "$RELEASE_TEST_REPRO_PARENT/fractal-forge-reproducible" ]] || exit 99
-    mkdir -p "${!#}/android" ;;
+    mkdir -p "${!#}/android" "${!#}/scripts"
+    if [[ -f scripts/build-play-console.sh ]]; then
+      cp scripts/build-play-console.sh "${!#}/scripts/"
+    fi ;;
   *) exit 99 ;;
 esac
 SH
@@ -29,6 +32,7 @@ case "$1 $2" in
     [[ "$PWD" == "$RELEASE_TEST_REPRO_PARENT/fractal-forge-reproducible" ]]
     if [[ "${FDROID_BUILD:-}" != 1 ]]; then
       echo "flutter $*" >> "$RELEASE_TEST_REPRO_PARENT/build.calls"
+      [[ "$PUB_CACHE" == "$PWD/.pub-cache" ]]
       grep -qx 'keyAlias=fixture' android/key.properties
     fi
     mkdir -p build/app/outputs/flutter-apk
@@ -52,11 +56,19 @@ setup_android_build() {
   echo ABCD > android/play-upload-cert-sha1.txt
   cat >scripts/build-play-console.sh <<'SH'
 #!/usr/bin/env bash
-echo "bundle $*" >> build.calls
-mkdir -p play-console-upload
-printf 'versionName=1.2.3\nbuildNumber=142\n' > play-console-upload/LATEST_BUILD_INFO.txt
-echo fixture.aab > play-console-upload/LATEST_AAB.txt
-echo signed > fixture.aab
+set -eu
+echo "bundle $*" >> "$RELEASE_TEST_REPRO_PARENT/build.calls"
+cd "$(dirname "$0")/.."
+pwd > "$RELEASE_TEST_REPRO_PARENT/play.root"
+echo "${PUB_CACHE:-}" > "$RELEASE_TEST_REPRO_PARENT/play.cache"
+grep -qx 'keyAlias=fixture' android/key.properties
+if [[ "${BUILD_RESULT:-}" == bundle-fail ]]; then echo 'fixture Play build failed' >&2; exit 42; fi
+out=play-console-upload
+if [[ "$1" == --output-dir ]]; then out="$2"; fi
+mkdir -p "$out"
+printf 'versionName=1.2.3\nbuildNumber=142\n' > "$out/LATEST_BUILD_INFO.txt"
+echo "$out/fixture.aab" > "$out/LATEST_AAB.txt"
+echo signed > "$out/fixture.aab"
 SH
   cat >scripts/ci/bundletool.sh <<'SH'
 ensure_bundletool() { echo fixture.jar; }
