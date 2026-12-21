@@ -133,7 +133,7 @@ and the official protocol still passed. Rendering is not qualified by these runs
 Evidence root, outside disposable scratch and this checkout:
 
 ```text
-/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/RUST-M2-LINUX-TRAJECTORY-U64/attempt-2/native-evidence-current
+$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/RUST-M2-LINUX-TRAJECTORY-U64/attempt-2/native-evidence-current
 ```
 
 Each of `trajectory/` and `u64/` contains:

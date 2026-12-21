@@ -10,7 +10,7 @@ methods, not new product acceptance or execution authority.
 
 Inspection base: `22060074a052641e4cfba0adc880c14e64ef22c3`.
 Read the seven dependency records, their Sources/component notes and actual reports
-in place under `/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
+in place under `$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
 The following are reported checks, not tests rerun in this planning pass.
 
 | Producer | Final report / candidate | Evidence and limits |

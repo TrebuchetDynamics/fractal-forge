@@ -3,7 +3,7 @@
 ## Bundle inspection
 
 Bundle read in place, not copied or modified:
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/1954d05257ecd28ffa0f637fd77134c1f1413087`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/1954d05257ecd28ffa0f637fd77134c1f1413087`.
 All five files inspected: `main_check.json`, `main-check.log`, `main-check.exit`, `main-check-reruns.log`, `flaky_history.json`.
 
 Checked revision is `1954d05257ecd28ffa0f637fd77134c1f1413087`; last green named by metadata is `c026454f2cc3926665b55f68b997f7bb932a8fe4`. Metadata says `broken/INCOMPLETE`, `failures=null`, and the notice reports two crashes with this marker:

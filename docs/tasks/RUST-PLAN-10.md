@@ -10,7 +10,7 @@ acceptance, execution receipts or permission to enable a production route.
 
 Inspection base: `80cbc0176b6bfa6979e55f22096f06c46fad2a03`.
 Read all seven dependency records, their component notes and actual reports in
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
 All seven final candidate commits are ancestors of this base. Reported checks below
 were not rerun during planning.
 

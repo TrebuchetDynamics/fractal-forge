@@ -25,7 +25,7 @@ found. There is no proposal to replay or reason to undo newer verified closures.
 ## Finished evidence and limits
 
 Read the four records, receipts, component notes and actual `attempt-1/report.json`
-files in place under `/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
+files in place under `$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
 Private reports were not copied into this checkout. Results below are **reported
 execution**, not tests rerun during planning. All four records are already
 `coordinator_verified`; their candidate commits are ancestors of this checkout.

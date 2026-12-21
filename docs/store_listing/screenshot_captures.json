@@ -4,7 +4,7 @@
     "phone": [
       {
         "file": "docs/store_listing/screenshots/phone/01-mandelbrot.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/01-mandelbrot.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/01-mandelbrot.png",
         "raw_sha256": "80cc1475e0d793a965ed1de22bc923b141e3e0a6a964de5ea05c07d6bc6956d9",
         "kicker": "FRACTAL FORGE",
         "headline": "Fall into infinite detail",
@@ -20,7 +20,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/phone/02-julia.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/02-julia.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/02-julia.png",
         "raw_sha256": "9a97f2a945b766f6f19ae17c68f32b4874d685e1069a6b7aee3a954a88934fd2",
         "kicker": "1,000+ FRACTALS",
         "headline": "Every constant, a new world",
@@ -36,7 +36,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/phone/03-mandelbulb.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/03-mandelbulb.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/03-mandelbulb.png",
         "raw_sha256": "f1a08a387444e59d6bba3a4286b55ba836505f313eb00c673b21455037fde2ab",
         "kicker": "3D WORLDS",
         "headline": "Rotate a 3D fractal",
@@ -52,7 +52,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/phone/04-catalog.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/04-catalog.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/04-catalog.png",
         "raw_sha256": "3f65a6902213efa47a257179d1e76e739ee8337c0754d35e0da6ce25a405d985",
         "kicker": "FIND YOUR NEXT",
         "headline": "Search 1,000+ fractals",
@@ -68,7 +68,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/phone/05-palette.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/05-palette.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/05-palette.png",
         "raw_sha256": "5e0fb05941ef164b4efc984d7358d4b1fd8ef613d6b16eec328cc7b6a94c5ea0",
         "kicker": "COLOR",
         "headline": "Palettes made yours",
@@ -84,7 +84,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/phone/06-export.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/06-export.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/06-export.png",
         "raw_sha256": "27e68a282154f6421c1ada96e549da32c65b82f1d5c8851190f8444b12793381",
         "kicker": "SAVE & SHARE",
         "headline": "Export 4K or set wallpaper",
@@ -100,7 +100,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/phone/07-looper.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/07-looper.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/phone/07-looper.png",
         "raw_sha256": "6d7cb4ec225e55b3ef263736a8f5568432e92a58e7dce55c8e3fd59b694b08db",
         "kicker": "ANIMATION",
         "headline": "Preview a loop, export a GIF",
@@ -118,7 +118,7 @@
     "tablet": [
       {
         "file": "docs/store_listing/screenshots/tablet/01-catalog.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/04-catalog.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/04-catalog.png",
         "raw_sha256": "074b1e037311d2a2846d1d38ca2dad8472e99de64dce92524644d73bdf5d54a5",
         "kicker": "FIND YOUR NEXT",
         "headline": "Search 1,000+ fractals",
@@ -134,7 +134,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/tablet/02-mandelbrot.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/02-mandelbrot.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/02-mandelbrot.png",
         "raw_sha256": "d24fda8a8ea25ea69b556d8676223c4c9062dd4f5c499be6d5c9ad7852373bac",
         "kicker": "DEEP ZOOM",
         "headline": "Fall into infinite detail",
@@ -150,7 +150,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/tablet/03-mandelbulb.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/03-mandelbulb.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/03-mandelbulb.png",
         "raw_sha256": "f66778ec79624b2714a9b50adad0f13f7bbeecde8b88456907946a5bde9bb583",
         "kicker": "3D WORLDS",
         "headline": "Rotate a 3D fractal",
@@ -166,7 +166,7 @@
       },
       {
         "file": "docs/store_listing/screenshots/tablet/04-julia.png",
-        "raw": "/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/01-julia.png",
+        "raw": "$HOME/git/trebuchet-dynamics/flutter-fractal-forge/release-artifacts/store-listing-captures/20261106/tablet/01-julia.png",
         "raw_sha256": "2afc5c44ae6cc8961af3658fc718a561381f9235ee8a1a6207a38066bb5c22f1",
         "kicker": "1,000+ FRACTALS",
         "headline": "Every constant, a new world",

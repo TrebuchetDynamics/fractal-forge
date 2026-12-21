@@ -96,9 +96,8 @@ for build in recipe['Builds']:
     assert steps.index('rm -rf "$CARGO_HOME/registry/src"') < steps.index(fetch) < steps.index(apk)
     remap = 'export RUSTFLAGS="--remap-path-prefix=$(rustc --print sysroot)/lib/rustlib/src/rust=$rustSrc"'
     assert steps.index(fetch) < steps.index(remap) < steps.index(apk)
-    if build['commit'] != '5a031d3da587be03f201d927538d4d89bb7a0af4':
-        assert any(step.startswith('rustSrc=/rustc/') for step in steps)
-        assert 'run-63B9kB0Z' not in str(steps)
+    assert any(step.startswith('rustSrc=/rustc/') for step in steps)
+    assert '/home/' not in str(build)
     cache = 'export CARGO_HOME="$(pwd)/.cargo-cache"'
     assert cache in build['prebuild'] and cache in build['build']
     assert '.cargo-cache' in build['scandelete']

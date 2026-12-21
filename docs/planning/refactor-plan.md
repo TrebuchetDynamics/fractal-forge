@@ -613,7 +613,7 @@ Inspection baseline: local main `0b1ecfcde8d484950a71ad1dc28729426c4557e9`.
 Seven unrelated dirty test files were present and are outside this plan's writes.
 No Rust workspace or FRB dependency was found in the inspected tracked source.
 The existing Rust 1.95.0 binaries are under
-`/home/xel/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin`; ambient PATH does
+`$HOME/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin`; ambient PATH does
 not expose cargo/rustc. Use a task-local PATH; do not change shell profiles.
 
 - `lib/core/modules/module_registry.dart:81–142` merges declarative/custom modules,

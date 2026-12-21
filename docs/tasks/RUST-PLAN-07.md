@@ -27,7 +27,7 @@ validation errors and are outside this trigger. No code graph was used.
 ## Finished evidence and limits
 
 Read the four task records and actual `attempt-1/report.json` files **in place**
-under `/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
+under `$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
 Private reports are not copied into this checkout. All four closures are already
 `coordinator_verified`, and their candidate commits are ancestors of this checkout.
 These are reported results, not checks rerun during planning.

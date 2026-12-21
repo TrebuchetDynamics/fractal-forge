@@ -147,13 +147,9 @@ Repo: https://github.com/TrebuchetDynamics/fractal-forge.git
 Builds:
 EOF
 
-# rust-src makes rustc embed local standard-library paths. Reproduce the
-# published 1.2.1 path as text only; use rustc's virtual path for new builds.
-RUST_SRC_121=/home/xel/.cache/fractal-forge-release/run-63B9kB0Z/rustup-1.95.0/toolchains/1.95.0-x86_64-unknown-linux-gnu/lib/rustlib/src/rust
+# rust-src makes rustc embed local standard-library paths. Use rustc's virtual
+# path, which is what a toolchain without rust-src writes.
 rust_src="/rustc/\$(rustc -vV | awk '/^commit-hash/ {print \$2}')"
-if [[ $COMMIT == 5a031d3da587be03f201d927538d4d89bb7a0af4 ]]; then
-  rust_src=$RUST_SRC_121
-fi
 
 render_build_block() {
   local abi="$1"
