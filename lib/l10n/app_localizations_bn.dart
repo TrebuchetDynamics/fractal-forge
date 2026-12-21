@@ -1803,6 +1803,14 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mathSteffensen => 'স্টেফেনসেনের পদ্ধতি';
 
   @override
+  String get mathElementaryLimits =>
+      'শুধু 90 ও 150 নম্বর নিয়মে বদ্ধ সূত্র ব্যবহৃত হয়। বাকি সব নিয়মে টেক্সচার ব্যবহৃত হয়।';
+
+  @override
+  String get mathRuleTexture =>
+      'শেডারটি প্রক্রিয়াগতভাবে একটি টেক্সচার আঁকে, এই নিয়মের বিবর্তন দেখায় না।';
+
+  @override
   String get mathZetaNewtonLimits =>
       'সসীম সংখ্যক পদ দিয়ে জিটা ফাংশনের আনুমানিক মান; রং অভিসরণ প্রমাণ করে না';
 

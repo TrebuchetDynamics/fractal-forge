@@ -1801,6 +1801,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mathSteffensen => 'วิธีของสเตฟเฟนเซน';
 
   @override
+  String get mathElementaryLimits =>
+      'เฉพาะกฎ 90 และ 150 เท่านั้นที่ใช้สูตรรูปปิด กฎอื่นทั้งหมดใช้พื้นผิว';
+
+  @override
+  String get mathRuleTexture =>
+      'เชดเดอร์วาดลวดลายพื้นผิวที่สร้างด้วยกระบวนการคำนวณ ไม่ใช่วิวัฒนาการตามกฎนี้';
+
+  @override
   String get mathZetaNewtonLimits =>
       'ประมาณค่าฟังก์ชันซีตาด้วยจำนวนพจน์จำกัด สีไม่ใช่หลักฐานว่าลู่เข้า';
 

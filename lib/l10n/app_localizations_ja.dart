@@ -1795,6 +1795,14 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mathSteffensen => 'ステフェンセン法';
 
   @override
+  String get mathElementaryLimits =>
+      '閉形式の式を使うのはルール 90 と 150 だけです。他のルールではテクスチャを使います。';
+
+  @override
+  String get mathRuleTexture =>
+      'シェーダーが描くのは手続き的に生成したテクスチャであり、このルールに従う時間発展ではありません。';
+
+  @override
   String get mathZetaNewtonLimits => '有限個の項を使ったゼータ関数の近似です。色は収束の証明にはなりません';
 
   @override

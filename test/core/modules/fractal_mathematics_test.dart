@@ -11,6 +11,105 @@ void main() {
   FractalMathematics math(String id) =>
       repo.byCatalogId('core.$id').mathematics;
 
+  test(
+    'gallery cellular entries and shared shaders show the renderer’s rule',
+    () {
+      const ids = {
+        'rule90_linear_ca',
+        'rule150_linear_ca',
+        'wolfram_rule30',
+        'sandpile',
+        'wireworld',
+        'cyclic_ca',
+        'brian_brain',
+        'f1014_wireworld',
+        'f1020_brian_s_brain',
+        'f1021_cyclic_ca_n_4',
+        'f1022_cyclic_ca_n_16',
+      };
+      final shaders = ids.map((id) => registry.byId(id).shaderAsset).toSet();
+      expect(shaders, hasLength(5));
+      expect(
+        registry.modules
+            .where((m) => shaders.contains(m.shaderAsset))
+            .map((m) => m.id),
+        unorderedEquals(ids),
+      );
+      for (final id in ids) {
+        final entry = repo.byCatalogId('core.$id');
+        final result = entry.mathematics.describeFormula(
+          AppLocalizationsEn(),
+          entry.module.defaultPreset.params,
+        );
+        expect(result.warning, isFalse, reason: '$id: ${result.text}');
+        expect(entry.mathematics.algebra, 'Discrete');
+        expect(entry.mathematics.qualification, isNot('Unverified identity'));
+      }
+    },
+  );
+
+  test('gallery cellular formulas follow the live elementary rule', () {
+    final wolfram = math('wolfram_rule30');
+    final rule90 = math('rule90_linear_ca').formula({});
+    final rule150 = math('rule150_linear_ca').formula({});
+    expect(rule90, contains('Rule 90:'));
+    expect(rule90, contains('C(n, floor((n+x)/2)) mod 2'));
+    expect(rule150, contains('Rule 150:'));
+    expect(rule150, contains('[z^x](z^-1 + 1 + z)^n mod 2'));
+    for (final rule in [rule90, rule150]) {
+      expect(rule, contains('[(n+x) mod 2 = 0]'));
+    }
+    expect(wolfram.formula({'rule': 90}), rule90);
+    expect(wolfram.formula({'rule': 149.5}), rule150);
+    expect(wolfram.formula({}), contains('Rule 30:'));
+    for (final id in [
+      'wolfram_rule30',
+      'rule90_linear_ca',
+      'rule150_linear_ca',
+    ]) {
+      for (final rule in [0, 30, 110, 255]) {
+        final text = math(id).formula({'rule': rule});
+        expect(text, contains('Rule $rule:'));
+        expect(text, contains('procedural texture'));
+        expect(text, contains('not the evolution of this rule'));
+      }
+    }
+  });
+
+  test(
+    'gallery cellular patterns disclose their state and iteration limits',
+    () {
+      for (final (id, states) in [
+        ('cyclic_ca', 8),
+        ('f1021_cyclic_ca_n_4', 4),
+        ('f1022_cyclic_ca_n_16', 16),
+      ]) {
+        expect(math(id).formula({}), contains('States = $states;'));
+        final text = math(id).formula({'states': 12.6});
+        expect(text, contains('States = 13;'));
+        expect(text, contains('floor(0.35K)'));
+      }
+      for (final (id, expression) in [
+        ('sandpile', '8W + 256) mod 4'),
+        ('wireworld', 'mod 24'),
+        ('cyclic_ca', 'floor(0.06N)'),
+        ('brian_brain', 'floor(0.35N + 0.5t)'),
+      ]) {
+        final m = math(id);
+        expect(m.qualification, contains('not verified CA evolution'));
+        expect(m.formula({}), contains(expression));
+        expect(m.formula({'iterations': 123}), contains('N = 123;'));
+        expect(m.formula({'iterations': 700}), contains('N = 500;'));
+      }
+      expect(
+        math(
+          'cyclic_cellular_automaton',
+        ).describeFormula(AppLocalizationsEn(), {}).warning,
+        isTrue,
+      );
+    },
+  );
+
   test('gallery root-finding and linked views show the renderer’s rule', () {
     const ids = {
       'newton_z4',

@@ -1805,6 +1805,14 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mathSteffensen => 'Steffensen-Verfahren';
 
   @override
+  String get mathElementaryLimits =>
+      'Nur die Regeln 90 und 150 verwenden geschlossene Formeln. Alle anderen verwenden Texturen.';
+
+  @override
+  String get mathRuleTexture =>
+      'Der Shader zeichnet eine prozedurale Textur, nicht die Entwicklung nach dieser Regel.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Näherung der Zetafunktion mit endlich vielen Termen; die Farbe belegt keine Konvergenz';
 

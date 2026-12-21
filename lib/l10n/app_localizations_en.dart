@@ -1802,6 +1802,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mathSteffensen => 'Steffensen’s method';
 
   @override
+  String get mathElementaryLimits =>
+      'Only rules 90 and 150 use closed forms. All other rules use textures.';
+
+  @override
+  String get mathRuleTexture =>
+      'The shader draws a procedural texture, not the evolution of this rule.';
+
+  @override
   String get mathZetaNewtonLimits =>
       'Finite zeta approximation; color does not prove convergence';
 
