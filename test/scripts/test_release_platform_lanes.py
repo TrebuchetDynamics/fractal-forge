@@ -54,9 +54,6 @@ class ReleasePlatformLanesTest(unittest.TestCase):
         # 2026-12-02: 49 minutes on a GitHub runner; 1800 seconds stopped two releases.
         self.assertGreaterEqual(LANES.SHARED_CHECK_SECONDS["flutter_host_tests"], 5400)
         self.assertEqual(set(LANES.SHARED_CHECK_SECONDS), {"flutter_analyze", "flutter_host_tests"})
-        source = (ROOT / "scripts/release_platform_lanes.py").read_text()
-        self.assertIn('["test", "--no-pub", "--concurrency=4"]', source)
-        self.assertIn("timeout=SHARED_CHECK_SECONDS[check]", source)
 
     def test_minor_release_requires_the_mapped_build_before_any_lane_runs(self):
         with mock.patch.object(LANES, "prepare") as prepare:
@@ -139,8 +136,12 @@ class ReleasePlatformLanesTest(unittest.TestCase):
                       mock.patch.object(LANES, "_git", return_value=identity["commit"]),
                       mock.patch.object(LANES.subprocess, "run", side_effect=[
                           subprocess.CompletedProcess([], 0, "No issues found!", ""), result,
-                      ]), mock.patch.object(LANES, "_host_unavailable") as lane_probe):
+                      ]) as run, mock.patch.object(LANES, "_host_unavailable") as lane_probe):
                     LANES.prepare("1.1.108", "108", Path(directory), campaign_path)
+                analyze, tests = run.call_args_list
+                self.assertEqual(tests.args[0][1:], ["test", "--no-pub", "--concurrency=4"])
+                self.assertEqual(analyze.kwargs["timeout"], LANES.SHARED_CHECK_SECONDS["flutter_analyze"])
+                self.assertEqual(tests.kwargs["timeout"], LANES.SHARED_CHECK_SECONDS["flutter_host_tests"])
                 lane_probe.assert_not_called()
                 campaign = json.loads(campaign_path.read_text())
                 self.assertEqual(campaign["shared_checks"], {
@@ -688,6 +689,21 @@ class ReleasePlatformLanesTest(unittest.TestCase):
         self.assertIn('"status": "passed"', contents)
         self.assertIn("12 passed, 1 skipped", contents)
 
+
+    def test_play_lane_defaults_to_production_completed_for_verified_bundle(self):
+        lane = {"identity": {"version": "1.2.3", "build_number": "142"},
+                "artifact_dir": "/sandbox", "artifacts": [{"name": "app.aab", "path": "/sandbox/app.aab"}]}
+        with mock.patch.dict(os.environ, {"PLAY_SERVICE_ACCOUNT_JSON": "fixture"}, clear=True), \
+             mock.patch.object(LANES.subprocess, "run") as upload:
+            publish, _ = LANES.publisher_adapters()["android_play"]
+            publish(lane)
+        upload.assert_called_once()
+        env = upload.call_args.kwargs["env"]
+        self.assertEqual((env["PLAY_TRACK"], env["PLAY_RELEASE_STATUS"]), ("production", "completed"))
+        args = upload.call_args.args[0]
+        for flag, expected in (("--prebuilt-aab", "/sandbox/app.aab"), ("--expected-version", "1.2.3"),
+                               ("--expected-build-number", "142")):
+            self.assertEqual(args[args.index(flag) + 1], expected)
 
     def test_play_readback_requires_track_and_remote_bundle_hash_using_command_doubles(self):
         with tempfile.TemporaryDirectory() as directory:

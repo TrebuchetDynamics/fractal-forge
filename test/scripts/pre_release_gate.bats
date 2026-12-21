@@ -9,14 +9,8 @@ Total frames rendered: 150
 Janky frames: 9 (6.00%)
 EOF
 
-  run awk -v min_frames=10 '
-    /Total frames rendered:/ { frames = $4 + 0; next }
-    frames >= min_frames && match($0, /Janky frames:.*\(([0-9]+([.][0-9]+)?)%\)/, value) {
-      final = value[1] + 0
-      count++
-    }
-    END { if (count) print final + 0 }
-  ' "$frames_file"
+  run timeout 10 bash -euc 'source "$1"; final_janky_percent "$2" 10' _ \
+    "$BATS_TEST_DIRNAME/../../scripts/pre-release-gate.sh" "$frames_file"
 
   [ "$status" -eq 0 ]
   [ "$output" = "6" ]

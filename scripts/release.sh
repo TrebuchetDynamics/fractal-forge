@@ -1,4 +1,46 @@
 #!/usr/bin/env bash
+
+die() { echo "[release] ERROR: $*" >&2; exit 1; }
+
+# Resolve the exact Android release identity from immutable published tags, not
+# LAST_BUILD_NUMBER.txt (which records the last local script run and advances
+# during artifact preparation). Normally this selects the next numeric
+# vMAJOR.MINOR.PATCH tag. An explicitly confirmed higher build number may skip a
+# consumed but untagged Play version. A retry may reuse the latest tag at HEAD.
+resolve_upcoming_android_version() {
+  local pubspec_version major minor latest_tag latest_build requested_build
+  pubspec_version="$(awk '/^version:[[:space:]]*/ { print $2; exit }' pubspec.yaml)"
+  pubspec_version="${pubspec_version%%+*}"
+  [[ "$pubspec_version" =~ ^([0-9]+)\.([0-9]+)\.[0-9]+$ ]] ||
+    die "Unsupported pubspec version policy: $pubspec_version"
+  major="${BASH_REMATCH[1]}"
+  minor="${BASH_REMATCH[2]}"
+  latest_tag="$(git tag --list "v${major}.${minor}.*" --sort=-version:refname | head -n 1)"
+  if [[ -n "$latest_tag" ]]; then
+    [[ "$latest_tag" =~ ^v${major}\.${minor}\.([0-9]+)$ ]] ||
+      die "Latest release tag does not match numeric version policy: $latest_tag"
+    latest_build="$(python3 scripts/release_version.py "${latest_tag#v}")" || die "Invalid tag: $latest_tag"
+  else
+    # No tag yet. Start at the series base (or 1 for legacy releases).
+    first_build="$(python3 scripts/release_version.py --first "$major.$minor")" || die "Invalid series"
+    latest_build=$((first_build - 1))
+  fi
+
+  requested_build="${PUBLISH_BUILD_NUMBER:-$((latest_build + 1))}"
+  [[ "$requested_build" =~ ^[0-9]+$ ]] ||
+    die "Confirmed build number must be numeric"
+  if ((10#$requested_build <= latest_build)); then
+    ((10#$requested_build == latest_build)) && [[ -n "$latest_tag" ]] &&
+      [[ "$(git tag --list --points-at HEAD "$latest_tag")" == "$latest_tag" ]] ||
+      die "Confirmed build number $requested_build must be newer than ${latest_tag:-build $latest_build}"
+  fi
+
+  RESOLVED_ANDROID_BUILD_NUMBER="$((10#$requested_build))"
+  RESOLVED_ANDROID_VERSION="$(python3 scripts/release_version.py "$major.$minor" "$RESOLVED_ANDROID_BUILD_NUMBER")" || die "Invalid Android release identity"
+}
+
+# Sourcing exposes the resolver without parsing arguments or running a stage.
+[[ "${BASH_SOURCE[0]}" == "$0" ]] || return 0
 set -euo pipefail
 
 # Build worker for scripts/release_platform_lanes.py. The lanes handle publication.
@@ -50,7 +92,6 @@ FLUTTER_BIN="${FLUTTER_BIN:-flutter}"
 ARTIFACT_DIR="${RELEASE_ARTIFACT_DIR:-release-artifacts}"
 
 log() { echo "[release] $*"; }
-die() { echo "[release] ERROR: $*" >&2; exit 1; }
 need() { command -v "$1" >/dev/null 2>&1 || die "$1 not found"; }
 
 android_build_tool() {
@@ -148,43 +189,6 @@ write_artifact_provenance() {
     printf 'commit=%s\n' "$commit"
     printf 'sha256=%s\n' "$(sha256sum "$artifact" | awk '{ print $1 }')"
   } >"$sidecar"
-}
-
-# Resolve the exact Android release identity from immutable published tags, not
-# LAST_BUILD_NUMBER.txt (which records the last local script run and advances
-# during artifact preparation). Normally this selects the next numeric
-# vMAJOR.MINOR.PATCH tag. An explicitly confirmed higher build number may skip a
-# consumed but untagged Play version. A retry may reuse the latest tag at HEAD.
-resolve_upcoming_android_version() {
-  local pubspec_version major minor latest_tag latest_build requested_build
-  pubspec_version="$(awk '/^version:[[:space:]]*/ { print $2; exit }' pubspec.yaml)"
-  pubspec_version="${pubspec_version%%+*}"
-  [[ "$pubspec_version" =~ ^([0-9]+)\.([0-9]+)\.[0-9]+$ ]] ||
-    die "Unsupported pubspec version policy: $pubspec_version"
-  major="${BASH_REMATCH[1]}"
-  minor="${BASH_REMATCH[2]}"
-  latest_tag="$(git tag --list "v${major}.${minor}.*" --sort=-version:refname | head -n 1)"
-  if [[ -n "$latest_tag" ]]; then
-    [[ "$latest_tag" =~ ^v${major}\.${minor}\.([0-9]+)$ ]] ||
-      die "Latest release tag does not match numeric version policy: $latest_tag"
-    latest_build="$(python3 scripts/release_version.py "${latest_tag#v}")" || die "Invalid tag: $latest_tag"
-  else
-    # No tag yet. Start at the series base (or 1 for legacy releases).
-    first_build="$(python3 scripts/release_version.py --first "$major.$minor")" || die "Invalid series"
-    latest_build=$((first_build - 1))
-  fi
-
-  requested_build="${PUBLISH_BUILD_NUMBER:-$((latest_build + 1))}"
-  [[ "$requested_build" =~ ^[0-9]+$ ]] ||
-    die "Confirmed build number must be numeric"
-  if ((10#$requested_build <= latest_build)); then
-    ((10#$requested_build == latest_build)) && [[ -n "$latest_tag" ]] &&
-      [[ "$(git tag --list --points-at HEAD "$latest_tag")" == "$latest_tag" ]] ||
-      die "Confirmed build number $requested_build must be newer than ${latest_tag:-build $latest_build}"
-  fi
-
-  RESOLVED_ANDROID_BUILD_NUMBER="$((10#$requested_build))"
-  RESOLVED_ANDROID_VERSION="$(python3 scripts/release_version.py "$major.$minor" "$RESOLVED_ANDROID_BUILD_NUMBER")" || die "Invalid Android release identity"
 }
 
 if [[ "$stage" == android_build ]]; then

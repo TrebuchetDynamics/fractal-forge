@@ -27,6 +27,9 @@ Shell scripts for development automation, testing, and screenshot generation.
 Use `./release.sh` at the repository root for releases; follow the
 [release procedure](../docs/engineering/release/PIPELINE.md#release-from-the-provisioned-linux-host).
 
+Test release behavior by running the script or a sourceable function with fakes and checking results, never by matching source text or wording.
+Keep data-consistency checks, and put CI-critical cases in pytest because Bats runs only in the offline gate.
+
 Supporting scripts:
 
 - `ci/offline-gate.sh` — the shared lane-agnostic gate (pinned SDK, lockfile,

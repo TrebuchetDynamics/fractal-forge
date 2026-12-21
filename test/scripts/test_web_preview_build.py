@@ -10,6 +10,17 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class WebPreviewBuildTests(unittest.TestCase):
+    def test_deployed_privacy_policy_matches_canonical_release_contract(self):
+        html = (ROOT / "web/privacy-policy.html").read_text(encoding="utf-8")
+        for phrase in (
+            "Effective date: 2026-08-09",
+            "does not include advertising, remote analytics, behavioral tracking, or a remote crash-reporting SDK",
+            "bounded in-memory diagnostic buffer",
+            "https://fractal.trebuchetdynamics.com/view",
+            "repository issue tracker",
+        ):
+            self.assertIn(phrase, html)
+
     def build_fixture(self, directory):
         output = directory / 'custom web output'
         shutil.copytree(ROOT / 'web', output)

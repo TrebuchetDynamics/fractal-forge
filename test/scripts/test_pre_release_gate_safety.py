@@ -60,12 +60,19 @@ def gate(tmp_path):
             ):
                 print("adb: device not found", file=sys.stderr)
                 sys.exit(1)
-            if "SOAK_DONE" in os.environ and pathlib.Path(os.environ["SOAK_DONE"]).exists():
-                failure = os.environ.get("TERMINAL_FAILURE", "").split(":")
+            terminal = "SOAK_DONE" in os.environ and pathlib.Path(os.environ["SOAK_DONE"]).exists()
+            if "SOAK_DONE" in os.environ:
+                failure = os.environ.get("TERMINAL_FAILURE" if terminal else "PERIODIC_FAILURE", "").split(":")
                 if args[:3] == ["shell", "dumpsys", failure[0]]:
                     print("collector returned no required marker")
                     sys.exit(19 if failure[-1] == "exit" else 0)
-            if args == ["get-state"]:
+            monkey = pathlib.Path(os.environ["COMMANDS"] + ".monkey")
+            if args == ["shell", "ps", "-A"] and monkey.exists():
+                print("shell 41 1 com.android.commands.monkey.helper")
+                print("shell 42 1 com.android.commands.monkey")
+            elif args == ["shell", "kill", "-KILL", "42"]:
+                monkey.unlink()
+            elif args == ["get-state"]:
                 print("device")
             elif args == ["shell", "date", "+%m-%d_%H:%M:%S.000"]:
                 print("11-08_00:00:00.000")
@@ -88,10 +95,12 @@ def gate(tmp_path):
             elif args == ["shell", "dumpsys", "activity", "activities"]:
                 print("ResumedActivity: ActivityRecord{123 u0 com.trebuchetdynamics.fractal.forge/.MainActivity t1}")
             elif args[:3] == ["shell", "dumpsys", "meminfo"]:
-                print("TOTAL PSS: 100000")
+                print("TOTAL PSS:", os.environ.get("LAST_PSS" if terminal else "FIRST_PSS", "100000"))
             elif args[:3] == ["shell", "dumpsys", "gfxinfo"]:
-                terminal = pathlib.Path(os.environ["SOAK_DONE"]).exists() if "SOAK_DONE" in os.environ else False
                 frames = 20 if terminal or os.environ.get("TERMINAL_FAILURE") or os.environ.get("TERMINAL_JANK") else 4
+                if "LAST_FRAMES" in os.environ:
+                    # Only the terminal sample can satisfy the maturity boundary.
+                    frames = int(os.environ["LAST_FRAMES"]) if terminal else 4
                 jank = os.environ.get("TERMINAL_JANK", "0.00") if terminal else "0.00"
                 janky_frames = int(frames * float(jank) / 100)
                 print(f"Total frames rendered: {frames}\\nJanky frames: {janky_frames} ({jank}%)")
@@ -122,30 +131,33 @@ def gate(tmp_path):
                     assert time.monotonic() < deadline, "periodic sample never completed"
                     time.sleep(0.01)
                 pathlib.Path(os.environ["SOAK_DONE"]).touch()
-                sys.exit(124)
+                sys.exit(int(os.environ.get("SOAK_STATUS", "124")))
             # No soak evidence: the real gate must reject this fast/empty run.
             sys.exit(0)
         elif name == "sleep" and args == ["60"] and "SOAK_DONE" in os.environ:
             pathlib.Path(os.environ["SOAK_READY"]).touch()
+            deadline = time.monotonic() + 6
             while not pathlib.Path(os.environ["SOAK_DONE"]).exists():
+                assert time.monotonic() < deadline, "timeout double never completed"
                 time.sleep(0.01)
             time.sleep(0.1)
         ''')
     )
     # Advance Bash's clock only when the timeout double has completed.
     clock = tmp_path / "clock.bash"
-    clock.write_text("set -T\ntrap 'if [[ -e \"$SOAK_DONE\" ]]; then SECONDS=300; else SECONDS=0; fi' DEBUG\n")
+    clock.write_text("set -T\ntrap 'if [[ -e \"$SOAK_DONE\" ]]; then SECONDS=${SOAK_ELAPSED:-300}; else SECONDS=0; fi' DEBUG\n")
     double.chmod(0o755)
     for name in ("adb", "flutter", "waydroid", "sleep", "timeout"):
         (bin_dir / name).symlink_to(double)
     env = os.environ.copy()
-    for name in ("ANDROID_DEVICE", "FLUTTER_BIN", "RELEASE_BUILD_NAME", "RELEASE_BUILD_NUMBER"):
+    for name in ("ANDROID_DEVICE", "FLUTTER_BIN", "RELEASE_BUILD_NAME", "RELEASE_BUILD_NUMBER",
+                 "MIN_JANKY_FRAME_COUNT", "MAX_JANKY_FRAME_PERCENT", "MAX_PSS_KB", "MAX_PSS_GROWTH_KB"):
         env.pop(name, None)
     env.update(PATH=f"{bin_dir}:/usr/bin:/bin", COMMANDS=str(commands),
                INSTALLED=str(installed), TEST_DEVICE=DEVICE)
 
     def run(*args, fail_gate=None, android_device=None, restored_ui=None,
-            complete_soak=False, terminal_failure=None, terminal_jank=None,
+            complete_soak=False, terminal_failure=None, terminal_jank=None, soak_env=None,
             adb_failure=None, through_lanes=False,
             blocked_gate_log=False, stall_combined_suite=False):
         run_env = env.copy()
@@ -157,6 +169,7 @@ def gate(tmp_path):
             run_env["ADB_FAILURE"] = adb_failure
         if complete_soak:
             subprocess.run(["git", "init", "-q", str(tmp_path)], check=True)
+            run_env.update(soak_env or {})
             run_env.update(BASH_ENV=str(clock), SOAK_DONE=str(tmp_path / "soak-done"),
                            SOAK_READY=str(tmp_path / "soak-ready"))
         if terminal_failure:
@@ -425,7 +438,10 @@ def test_disposable_route_runs_mandatory_gates_and_rejects_missing_soak(
     assert result.returncode != 0
     assert "Soak ended without the expected wall-clock timeout" in result.stderr
     flutter = [call[1:] for call in calls if call[0] == "flutter"]
-    assert flutter[:2] == [["analyze"], ["test"]]
+    assert calls[:4] == [["flutter", "analyze"], ["flutter", "test"],
+                         ["adb", "connect", DEVICE], ["adb", "-s", DEVICE, "get-state"]]
+    build, = [args for args in flutter if args[:2] == ["build", "apk"]]
+    assert build[build.index("--android-project-arg") + 1] == "release-abi=x86_64"
     offline_test = ["test", "--dart-define=FORCE_GPU_RENDER=true",
                     "integration_test/flows/critical_journey_test.dart", "-d", DEVICE]
     assert [call for call in flutter[2:] if call[0] == "test"] == [
@@ -496,6 +512,7 @@ def test_terminal_collector_failure_blocks_real_release_upload(gate, metric, fai
     campaign = json.loads(campaign_path.read_text())
     lane = campaign["lanes"]["android_play"]
     assert lane["status"] == "skipped-failed"
+    assert lane["stage"] == "qualification"
     assert "android_device_journey" in lane["reason"]
     journey = lane["checks"]["android_device_journey"]
     assert journey["verdict"] == "failed"
@@ -524,3 +541,53 @@ def test_terminal_jank_cannot_fall_back_to_earlier_mature_success(gate):
     raw = (installed.parent / "evidence/soak-frames.log").read_text()
     assert re.findall(r"Janky frames: .*", raw) == [
         "Janky frames: 0 (0.00%)", "Janky frames: 3 (15.00%)"]
+
+
+def test_stale_monkey_and_dialog_cleanup_bracket_device_work_even_on_failure(gate, tmp_path):
+    (tmp_path / "commands.jsonl.monkey").touch()
+    result, calls, _ = gate("--device", DEVICE, "--disposable-device", DEVICE,
+                            fail_gate="critical_journey_test.dart")
+    assert result.returncode == 17, result.stderr
+    shell = ["adb", "-s", DEVICE, "shell"]
+    assert [call[4:] for call in calls if call[:4] == shell and call[4] in ("kill", "pkill")] == [
+        ["kill", "-INT", "42"], ["kill", "-KILL", "42"]]
+    before, restored, cleanup = [i for i, call in enumerate(calls)
+                                 if call == shell + ["am", "broadcast", "-a", "android.intent.action.CLOSE_SYSTEM_DIALOGS"]]
+    integration = [i for i, call in enumerate(calls) if any("integration_test/" in arg for arg in call)]
+    launch = next(i for i, call in enumerate(calls) if call[4:8] == ["am", "start", "-W", "-n"])
+    assert calls.index(shell + ["kill", "-KILL", "42"]) < before < integration[0]
+    assert launch < restored < integration[-1] < cleanup
+    assert shell + ["ps", "-A"] in calls[integration[-1]:cleanup]
+
+
+@pytest.mark.parametrize("samples,error", [
+    ({"SOAK_STATUS": "130"}, "exit 130"),
+    ({"SOAK_STATUS": "143"}, "exit 143"),
+    ({"SOAK_ELAPSED": "299"}, "required 300s"),
+    ({"PERIODIC_FAILURE": "gfxinfo:exit"}, "periodic soak evidence"),
+    ({"LAST_PSS": "invalid"}, "enough TOTAL PSS"),
+    ({"FIRST_PSS": "1,048,577"}, "Peak PSS"),
+    ({"LAST_PSS": "493217"}, "PSS growth"),
+    ({"LAST_FRAMES": "9"}, "mature janky-frame"),
+    ({"FIRST_PSS": "655360", "LAST_PSS": "1,048,576", "LAST_FRAMES": "10", "TERMINAL_JANK": "10.00"}, None),
+], ids=["interrupt", "terminate", "early-timeout", "periodic-failure", "malformed-pss",
+        "peak-pss", "pss-growth", "immature-frames", "inclusive-limits"])
+def test_soak_requires_full_timeout_and_bounded_mature_samples(gate, samples, error):
+    result, _, _ = gate("--device", DEVICE, "--disposable-device", DEVICE, complete_soak=True, soak_env=samples)
+    if error:
+        assert result.returncode != 0
+        assert error in result.stderr
+    else:
+        assert result.returncode == 0, result.stdout + result.stderr
+
+
+def test_pss_parser_error_rejects_even_complete_output(gate, tmp_path):
+    awk = tmp_path / "bin/awk"
+    awk.write_text('''#!/bin/bash
+/usr/bin/awk "$@" || exit $?
+[[ "${!#}" != */soak-memory.log ]] || exit 19
+''')
+    awk.chmod(0o755)
+    result, _, _ = gate("--device", DEVICE, "--disposable-device", DEVICE, complete_soak=True)
+    assert result.returncode != 0
+    assert "Could not parse soak TOTAL PSS" in result.stderr

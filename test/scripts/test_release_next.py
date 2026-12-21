@@ -495,8 +495,14 @@ class LocalDefaultsTest(unittest.TestCase):
             environ = {"TMPDIR": tmp, "AUTOWORK_PORT_BASE": "41000"}
             self.assertEqual(release_next.local_defaults(Path(tmp), environ, lambda name: None), [])
             self.assertTrue(any("ANDROID_DISPOSABLE_DEVICE" in line for line in release_next.lane_blockers(environ)))
-        source = (ROOT / "scripts/release_next.py").read_text()
-        self.assertLess(source.index("blockers = lane_blockers()"), source.index("plan = release.plan("))
+            with (patch.dict(release_next.os.environ, environ, clear=True),
+                  patch.multiple(release_next, ROOT=Path(tmp), disk_blockers=lambda env: [],
+                                 local_defaults=lambda: []),
+                  patch.object(release_next, "Release") as release):
+                release.return_value.git.return_value = ""
+                self.assertEqual(release_next.main([]), 1)
+                release.return_value.plan.assert_not_called()
+                release.return_value.lanes.assert_not_called()
 
 
 class TmpdirPreflightTest(unittest.TestCase):
@@ -915,6 +921,17 @@ class ReleaseNextCheckoutTest(unittest.TestCase):
         self.assertIn("x" * 2000, self.stderr.getvalue())
         self.assertNotIn("discard", self.stderr.getvalue())
 
+    def test_failed_shared_gate_stops_before_publish_or_distribution(self):
+        passed = {"status": "complete", "shared_checks": dict(SharedGateTest.PASSED)}
+        failed = {**passed, "shared_checks": dict(SharedGateTest.PASSED, flutter_host_tests="failed")}
+        for modes, campaigns in [(["prepare"], [failed]), (["prepare", "publish"], [passed, failed])]:
+            with self.subTest(modes=modes):
+                self.lanes.reset_mock()
+                self.lanes.side_effect = campaigns
+                self.assertEqual(self.run_release(), 1)
+                self.assertEqual([call.args[0] for call in self.lanes.call_args_list], modes)
+                self.distribute.assert_not_called()
+
     def test_no_publication_after_failed_preparation(self):
         self.lanes.side_effect = None
         self.lanes.return_value = {"status": "failed", "shared_checks": dict(SharedGateTest.PASSED)}
@@ -992,13 +1009,6 @@ class SharedGateTest(unittest.TestCase):
                     "reason": "could not write flutter_host_tests.json"},
         }}
         self.assertIsNotNone(release_next.shared_gate_blocker(campaign))
-
-    def test_main_does_not_distribute_when_the_gate_did_not_pass(self):
-        source = (ROOT / "scripts/release_next.py").read_text()
-        gate = source.index("blocker = shared_gate_blocker(campaign)")
-        call = source.index("steps = distribute(plan, commit, campaign, artifact_dir)")
-        self.assertLess(gate, call)
-        self.assertIn("return 1", source[gate:call])
 
 
 def test_new_series_preserves_build_numbers_across_tags_and_retries():
