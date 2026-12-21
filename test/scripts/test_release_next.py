@@ -586,7 +586,7 @@ class ReleaseNextPrepTest(unittest.TestCase):
 
 
 class FdroidDistributionTest(unittest.TestCase):
-    def distribute(self, fault=''):
+    def distribute(self, fault='', *, log_error=False):
         from test_fdroid_build_check import APP, CODES, HEAD, MARKER, check_environment
 
         with tempfile.TemporaryDirectory() as tmp:
@@ -599,6 +599,8 @@ class FdroidDistributionTest(unittest.TestCase):
                 'linux': {'status': 'verified', 'artifacts': [{'path': str(linux)}]},
                 'fdroid': {'status': 'verified'},
             }}
+            if log_error:
+                (root / 'logs').touch()  # stage log directory cannot be created
             refs = root / 'fdroid-references'
             recipe = root / f'fdroid-metadata/fdroiddata/metadata/{APP}.yml'
 
@@ -638,7 +640,19 @@ class FdroidDistributionTest(unittest.TestCase):
                 self.assertNotIn('binary:', json.loads((root / 'inputs').read_text())[f'metadata/{APP}.yml'])
                 self.assertEqual(mr.return_value.update.call_args.args[3], recipe.read_text())
                 self.assertEqual(recipe.read_text().count('    binary:'), 3)
-            self.log = json.loads((root / 'logs/fdroid-image-build.json').read_text())
+            if not log_error:
+                self.log = json.loads((root / 'logs/fdroid-image-build.json').read_text())
+
+    def test_log_write_error_does_not_abort_distribution_or_hide_timeout(self):
+        with patch('sys.stderr', new_callable=StringIO) as messages:
+            self.distribute('timeout', log_error=True)
+        self.assertIn('cannot write fdroid-image-build', messages.getvalue())
+        self.assertRegex(self.refs['reason'], r'fdroid-image-build log \(failed, \d+ s\)')
+        self.assertEqual(self.refs['status'], 'failed')
+        self.assertIn('timed out', self.refs['reason'])
+        self.assertIn(self.code, self.output)
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.mr['status'], 'skipped')
 
     def test_image_build_failure_stops_fdroid_references(self):
         for fault in ('failed', 'mismatch', 'timeout', 'uncached'):

@@ -813,9 +813,17 @@ def _check_fdroid_image(sh: Runner, campaign: dict, build: int, commit: str, rec
         reason = f"fdroid-image-build {failure}: {affected}\n{tail}"
     else:
         reason = "built, signed and reproduced in the F-Droid build image"
-    _write_stage_log(Path(campaign["stage_log_directory"]), "fdroid-image-build", command,
-                     status="failed" if failure else "passed", returncode=code, stdout=stdout, stderr=stderr,
-                     reason=reason, elapsed_seconds=time.monotonic() - started)
+    status = "failed" if failure else "passed"
+    elapsed = time.monotonic() - started
+    try:
+        _write_stage_log(Path(campaign["stage_log_directory"]), "fdroid-image-build", command,
+                         status=status, returncode=code, stdout=stdout, stderr=stderr,
+                         reason=reason, elapsed_seconds=elapsed)
+    except OSError as error:
+        # Keep the verdict and timing in summary.json without aborting other destinations.
+        warning = f"cannot write fdroid-image-build log ({status}, {elapsed:.0f} s): {error}"
+        print(f"[release] {warning}", file=sys.stderr)
+        reason += f"\n{warning}"
     return {"status": "failed" if failure else "published", "reason": reason}
 
 
