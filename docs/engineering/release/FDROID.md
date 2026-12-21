@@ -2,7 +2,9 @@
 
 Fractal Forge targets the official F-Droid catalog with reproducible builds. F-Droid builds each Android ABI package from the public source commit, verifies it against the developer-signed reference APK, and publishes the verified developer-signed package.
 
-Current source identity is read from [`fdroid/version.properties`](../../../fdroid/version.properties) (1.1.125/125 at this revision), and the SDK from [`fdroid/flutter.version`](../../../fdroid/flutter.version) (3.47.9). Neither a version marker nor the [Play 125 receipt](PLAY_1.1.125.md) establishes F-Droid distribution qualification. Play publication does not supply signed reference APKs, official reproducibility, Adreno confirmation, maintainer acceptance or catalog readback. The dated blocker records below retain their original candidate identities and unknown outcomes; no fresh catalog status was probed for this documentation update.
+Use `./release.sh` for releases, following the [release procedure](PIPELINE.md#release-from-the-provisioned-linux-host) and its [prerequisites](PIPELINE.md#prerequisites).
+
+Read the release identity from [`fdroid/version.properties`](../../../fdroid/version.properties) and the SDK pin from [`fdroid/flutter.version`](../../../fdroid/flutter.version). Passing the [common offline gate](../../../AGENTS.md#common-offline-integration-gate) or publishing to Play does not supply signed reference APKs, official reproducibility, Adreno confirmation, maintainer acceptance or catalog readback. The dated blocker records below retain their original candidate identities and unknown outcomes; no fresh catalog status was probed for this documentation update.
 
 ## Deployment blockers and recovery — 2026-11-10
 
@@ -46,7 +48,7 @@ release artifacts.
 
 ## Automated release contract
 
-Use the [independent-lane campaign](MULTIPLATFORM.md#independent-platform-release-campaign) with explicit `--best-effort` on both prepare and publish. The F-Droid lane calls `bash scripts/release.sh fdroid --prepare=X.Y.Z --build-number=N`. This build stage does not publish to Play. It:
+The [multi-lane campaign](PIPELINE.md#multi-lane-campaign) assesses F-Droid independently of Play. Its F-Droid build stage:
 
 1. verifies `fdroid/version.properties` matches `X.Y.Z` and the Android version code;
 2. validates the upstream Fastlane listing and version-code changelog;
@@ -55,19 +57,9 @@ Use the [independent-lane campaign](MULTIPLATFORM.md#independent-platform-releas
 5. deletes build output, builds all three a second time, and requires byte-for-byte equality;
 6. creates a deterministic fdroiddata metadata archive bound to the full release commit and the upstream reference-binary URLs.
 
-The legacy GitLab `fdroid` and `fdroid-scan` jobs were removed with `.gitlab-ci.yml` on 2026-12-02. Owner update (2026-11-29): `./release.sh` builds the references with `scripts/build-fdroid-references.sh` at the recipe path `/tmp/fractal-forge-reproducible`, signs them (v2 only, `--alignment-preserved`), checks them with `apksigcopier compare`, attaches them to the GitHub release, then updates !46920 in place via `scripts/release_fdroid_mr.py`.
+The launcher builds reference APKs with `scripts/build-fdroid-references.sh` at the recipe path `/tmp/fractal-forge-reproducible`, signs them (v2 only, `--alignment-preserved`), checks them with `apksigcopier compare`, attaches them to the GitHub release, then updates !46920 in place via `scripts/release_fdroid_mr.py`. Handoff does not establish official catalog acceptance.
 
-Select the pinned provisioned SDK/cache using the [common offline setup](../../../AGENTS.md#common-offline-integration-gate), including Cargo fmt/clippy/locked offline tests, analyzer/Flutter/Python/Bats and both unchanged locks (`pubspec.lock`, `rust/Cargo.lock`). That host gate is not F-Droid distribution qualification. For an authorized independent-lane campaign, use placeholders replaced with one reconciled, frozen candidate identity:
-
-```bash
-./release.sh --best-effort --prepare=X.Y.Z --build-number=N
-# Only after campaign verification, for an explicit release request:
-./release.sh --best-effort --publish=X.Y.Z --build-number=N
-```
-
-Keep the same artifact directory and campaign file on both invocations (defaults: `release-artifacts/` and `release-artifacts/campaign.json`). These commands assess all independent lanes, not F-Droid alone. Missing F-Droid proof remains a lane skip, not a qualification waiver; publishing the eligible campaign subset is not official catalog acceptance.
-
-Outputs are written below `release-artifacts/fdroid/`:
+The `fdroid/` subdirectory of the [attempt directory](PIPELINE.md#evidence) contains:
 
 - `fractal-forge-fdroid-vX.Y.Z-ABI-unsigned.apk` — three verification artifacts; do not distribute them;
 - matching `.provenance` and `.sha256` files for each unsigned ABI APK;
@@ -76,23 +68,20 @@ Outputs are written below `release-artifacts/fdroid/`:
 
 ## Release preparation
 
-Before creating each release tag:
-
-1. Update `fdroid/version.properties` so `versionName=X.Y.Z` and `versionCode=Z` match the repository's release policy.
-2. Check the [generated changelogs](PIPELINE.md#release-ritual) under `fastlane/metadata/android/<locale>/changelogs/`. Keep `Z.txt` at most 500 characters for `en-US` and under 500 including the final newline for `es-ES`. F-Droid looks up each ABI version code separately. For each locale, `scripts/build-fdroid.sh` checks that `Z1.txt`, `Z2.txt` and `Z3.txt` match `Z.txt` byte for byte.
-3. Update the Fastlane title/descriptions when store-facing text changes. The short description must be at most 80 characters and must not end with a period.
-4. Commit these changes before running the release orchestrator. The official metadata uses the full tagged commit, never a branch name.
+1. Check `versionName=X.Y.Z` and `versionCode=N` against the [release identity rules](PIPELINE.md#identity-rules). The base build number `N` is not necessarily the patch number.
+2. Check the [generated changelogs](PIPELINE.md#release-ritual) under `fastlane/metadata/android/<locale>/changelogs/`. Keep `N.txt` at most 500 characters for `en-US` and under 500 including the final newline for `es-ES`. F-Droid looks up each ABI version code separately. For each locale, `scripts/build-fdroid.sh` checks that `N1.txt`, `N2.txt` and `N3.txt` match `N.txt` byte for byte.
+3. Commit any store-facing Fastlane title/description changes before release. The short description must be at most 80 characters and must not end with a period. The official metadata uses the full tagged commit, never a branch name.
 
 The first release eligible for catalog submission is `1.1.97`. `v1.1.93` predates unsigned source-build support, `v1.1.94` was superseded after a clean-checkout scanner failure, `v1.1.95` was superseded when ABI splits and reproducible reference binaries became requirements, and `v1.1.96` was superseded after the catalog binary scan exposed retained unused Play Core references and APK dependency metadata. Earlier tags must not be submitted as the initial F-Droid build.
 
 ## One-time official catalog submission
 
-The existing submission is [fdroiddata !46920](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46920). Update that merge request in place; do not open a duplicate. Its recipe builds from GitHub (`Repo: https://github.com/TrebuchetDynamics/fractal-forge.git`; read from the merge request branch on 2026-12-02), and the source, issue tracker and reference APKs are on GitHub too. F-Droid hosts `fdroiddata` on GitLab, so this merge request is the one GitLab contact that remains; the project's own GitLab mirror is not needed and is no longer updated.
+The existing submission is [fdroiddata !46920](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46920). Update that merge request in place; do not open a duplicate. Its recipe builds from GitHub (`Repo: https://github.com/TrebuchetDynamics/fractal-forge.git`; read from the merge request branch on 2026-12-02), and the source, issue tracker and reference APKs are on GitHub too. F-Droid hosts `fdroiddata` on GitLab.
 
 Official publication requires one human-reviewed fdroiddata merge:
 
-1. Complete and push the first eligible release tag.
-2. Download the `fdroid-source-build-X.Y.Z` workflow artifact or use the local output from the `fdroid` stage.
+1. Verify the eligible release tag and its signed references.
+2. Locate the metadata bundle in the `fdroid/` output above.
 3. Extract `fractal-forge-fdroiddata-vX.Y.Z.tar.gz`.
 4. Copy `fdroiddata/metadata/com.trebuchetdynamics.fractal.forge.yml` into a fork of [fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata).
 5. Run `fdroid readmeta`, `fdroid lint`, `fdroid scanner`, and `fdroid build com.trebuchetdynamics.fractal.forge` using the current F-Droid buildserver image.
@@ -131,7 +120,7 @@ The owner requested F-Droid deployment, then requested this planning-only pass f
 2. Keep existing invariants: Sponge default/max/preset iterations 8, scale range 2.0–5.0, default steps 120, Cathedral steps 150, Cross default/max iterations 12/20 and variant 1. Preserve the existing numerical sample assertions and nonblank/distinct pixel checks. A source-string assertion is not a GPU safety result.
 3. Add a focused installed-app test at `integration_test/flows/kifs_menger_safety_test.dart`. Exercise catalog entry, Cathedral, supported parameter extremes, rotation, pan/zoom, leave/re-enter, and the two working control fractals. Planner acceptance scenario: three cold starts and a 60-second interaction/render soak per default and Cathedral state, at the actual device viewport. Record elapsed time, pixel-health observations, process survival and timestamp-bounded app/GPU logs. These durations/repetitions are new planner choices, not measured results or a universal FPS promise.
 4. Use the designated Waydroid instance for Android release tests under the existing consent and transport contract. Never demand a physical phone instead. Waydroid cannot resolve an Adreno-specific driver claim. Obtain a separate retest from the original reviewer or an already-authorized comparable Adreno 610 target. No new device access or purchase is implied. Without that evidence, retain the hardware-specific blocker.
-5. Use one reviewed immutable release candidate with exact source, SDK, lockfile, version, certificate and ABI identities. Reuse the current build/scanner adapters and existing GitHub reference-binary destination. Do not distribute unsigned verification APKs. Owner update (2026-11-29): GitLab mirroring and releases are resumed separately; GitLab CI stays deferred.
+5. Use one reviewed immutable release candidate with exact source, SDK, lockfile, version, certificate and ABI identities. Reuse the current build/scanner adapters and existing GitHub reference-binary destination. Do not distribute unsigned verification APKs.
 6. Build/scan qualification can proceed while awaiting Adreno feedback once local coverage and Waydroid qualification exist. Final acceptance handoff waits for both. FDROID-004 may update the existing MR's candidate recipe and request maintainer build verification before qualification is complete. It must label that head unqualified and retain every missing gate. This is a verification request, not a qualified submission or catalog publication. Source/artifact changes invalidate the affected evidence. A missing official buildserver, signer, image/cache or network input is a specific qualification blocker, not an excuse to waive a check or install tooling silently.
 7. Do not create a duplicate MR or automatically merge it. Update !46920 in place, report every maintainer response, and distinguish submitted, CI-passed, merged, and publicly indexed. Only F-Droid controls acceptance and catalog publication.
 

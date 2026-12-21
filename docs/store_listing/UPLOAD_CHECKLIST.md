@@ -2,22 +2,18 @@
 
 ## Current operational route
 
-Use the [current Play upload checklist](PLAY_UPLOAD_CHECKLIST.md#current-operational-route)
-and [pipeline](../engineering/release/PIPELINE.md), not the first-upload snapshot below.
-Run `./release.sh` for binary releases. Its Play lane uses the shared and device
-checks, uploads the verified bundle and confirms it by readback. Play defaults
-to **production/completed**. Internal testing or draft output requires an explicit
-override and does not change production publishing for other qualified lanes.
-The formerly deferred GitLab dispatcher has been removed.
+For listing-only changes, use the [current Play checklist](PLAY_UPLOAD_CHECKLIST.md#before-the-next-listing-upload)
+and [store listing guide](README.md), not the first-upload snapshot below.
 
-The current checklist links the [pinned SDK/provisioned offline setup](../../AGENTS.md#common-offline-integration-gate)
-and distinguishes local checks from device/browser and release qualification.
-Listing-only changes follow the [store listing guide](README.md).
-The latest cited [Play 1.1.125/125 receipt](../engineering/release/PLAY_1.1.125.md)
-is production/completed from `6f63c28b`, with propagation still pending at
-2026-11-20T05:05:45Z, not an instruction to reupload. Other lanes were not requalified.
-For website/privacy-policy deployment use the separate
-[web procedure](../deployment/WEB_PREVIEW_GITHUB_PAGES.md), not a Play upload.
+For a binary release, use `./release.sh` as described in the
+[release procedure](../engineering/release/PIPELINE.md#release-from-the-provisioned-linux-host);
+it publishes all qualified lanes, not just Google Play.
+The [common offline gate](../../AGENTS.md#common-offline-integration-gate)
+checks the host build inputs, not store readiness.
+
+The [release record](../engineering/release/PIPELINE.md#publication-record-contract)
+is the GitHub release and its `summary.json`. `PLAY_1.1.*.md` and
+`ALL_PLATFORMS_1.1.*.md` are historical records through 1.1.127.
 
 ## Historical checklist — 2026-02-17
 

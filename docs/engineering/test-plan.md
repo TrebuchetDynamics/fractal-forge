@@ -2,6 +2,8 @@
 
 ## Production release defaults
 
+For a release, use `./release.sh` and the [release procedure](release/PIPELINE.md#release-from-the-provisioned-linux-host).
+
 `test/scripts/test_release_worker.py` checks the shell publisher's Play
 `production`/`completed` defaults, build worker arguments and web archive layout.
 `test/scripts/test_release_platform_lanes.py` covers the independent lanes,
@@ -220,7 +222,7 @@ The `python` job runs for changes to Python files, scripts, research, F-Droid in
 
 On `main`, the `check` job requires the analyzer, all four Flutter shards and each selected job to pass. The separate [Rust workflow](../../.github/workflows/rust.yml) runs only for its configured paths. These workflows do not verify native macOS or iOS builds.
 
-There is no GitLab pipeline: `.gitlab-ci.yml` was removed on 2026-12-02. The optional Linux catalog audit runs separately from the standard validation job. A test's presence is not evidence that it passed; record the exact command, environment, and result for each acceptance claim.
+The optional Linux catalog audit runs separately from the standard validation job. A test's presence is not evidence that it passed; record the exact command, environment, and result for each acceptance claim.
 
 ## Risk-based scenarios
 
@@ -451,9 +453,9 @@ New negative fixtures must cover duplicate titles with different identifiers, pr
 
 ## Independent platform release verification
 
-Planned, NOT_RUN: validate [the accepted lane policy](../../PRD.md#independent-platform-release-policy) using the existing release-script test suites and new focused fault-injection fixtures. Prove that an Android device/signing error, unavailable Windows/Apple host, F-Droid scan error or single publisher failure skips only its lane while an unrelated valid lane reaches its mocked publisher with exact verified artifact identity. Missing credentials must not block unrelated destinations. Common source/commit mismatch, stale/tampered provenance, secret/privacy failure or compatibility failure must stop every affected publication. Test all-skipped, complete, partial, missing lane records and ambiguous-write readback/no-duplicate-retry outcomes. Assert production/completed Play and published non-prerelease GitHub defaults, and no GitLab login/push/dispatch when deferred.
+Planned, NOT_RUN: validate [the accepted lane policy](../../PRD.md#independent-platform-release-policy) using the existing release-script test suites and new focused fault-injection fixtures. Prove that an Android device/signing error, unavailable Windows/Apple host, F-Droid scan error or single publisher failure skips only its lane while an unrelated valid lane reaches its mocked publisher with exact verified artifact identity. Missing credentials must not block unrelated destinations. Common source/commit mismatch, stale/tampered provenance, secret/privacy failure or compatibility failure must stop every affected publication. Test all-skipped, complete, partial, missing lane records and ambiguous-write readback/no-duplicate-retry outcomes. Assert production/completed Play and published non-prerelease GitHub defaults, and no GitLab mirror push or CI dispatch.
 
-Add positive native-host/real-browser/device qualification through existing `REL-JOURNEY-*` tasks rather than calling mock tests release proof. A prepare-only run must record every lane and real artifact validation while issuing zero publisher calls. A later separately authorized production campaign must read back exact GitHub assets, Cloudflare deployment and Play state; unsupported Apple/F-Droid external outcomes remain explicit, never invented successes. Scope-specific failures are not global success, and global validation must not be disabled to permit a partial release. No builds, qualification, uploads or deployments were run by this planning change.
+Add positive native-host/real-browser/device qualification through existing `REL-JOURNEY-*` tasks rather than calling mock tests release proof. A prepare-only run must record every lane and real artifact validation while issuing zero publisher calls. An authorized production campaign must read back exact GitHub assets, Cloudflare deployment and Play state; unsupported Apple/F-Droid external outcomes remain explicit, never invented successes. Scope-specific failures are not global success, and global validation must not be disabled to permit a partial release. No builds, qualification, uploads or deployments were run by this planning change.
 
 ## MCP-assisted app quality verification
 
