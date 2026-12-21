@@ -20,6 +20,7 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:vector_math/vector_math_64.dart' show Vector2, Vector3;
 
 import '../../helpers/overflow_guard.dart';
 import '../semantics/interactive_name_audit.dart';
@@ -49,6 +50,7 @@ class _ThrowingDirectoryExportService extends ExportService {
 class _DeferredBatchController extends FractalController {
   _DeferredBatchController(super.registry);
 
+  bool rejectRestore = false;
   final releasePreset = Completer<void>();
   final releaseRestore = Completer<void>();
   bool restoring = false;
@@ -71,6 +73,7 @@ class _DeferredBatchController extends FractalController {
     bool Function()? shouldCommit,
   }) async {
     restoring = true;
+    if (rejectRestore) return false;
     await releaseRestore.future;
     return super.loadState(
       module: module,
@@ -324,6 +327,122 @@ void main() {
       expect(tester.widget<PopScope>(popScope).canPop, isTrue);
       expect(tester.takeException(), isNull);
     });
+
+    testWidgets(
+      'rejected ordinary restore shows localized recovery and Close',
+      (tester) async {
+        fractal.dispose();
+        fractal = _DeferredBatchController(registry)..rejectRestore = true;
+        await pumpDialog(
+          tester,
+          locale: const Locale('es'),
+          batchExportService: _FakeBatchExportService(directory: dir),
+        );
+        final l10n = AppLocalizations.of(
+          tester.element(find.byType(BatchExportDialog)),
+        )!;
+        expect(
+          find.text(l10n.exportFailed(l10n.batchRestoreFailed)),
+          findsOneWidget,
+        );
+        expect(find.text(l10n.batchExportDone), findsNothing);
+        expect(find.text(l10n.actionClose), findsOneWidget);
+        final popScope = find.byWidgetPredicate((widget) => widget is PopScope);
+        expect(tester.widget<PopScope>(popScope).canPop, isTrue);
+        expect(tester.takeException(), isNull);
+      },
+    );
+
+    testWidgets('a superseded restore leaves the new module and partial count',
+        (tester) async {
+      final wall = registry.byId('number_wall');
+      fractal.selectModule(wall);
+      await pumpAccessibilityTestFrames(tester);
+      final next = registry.byId('mandelbrot');
+      await pumpDialog(tester,
+          batchExportService: _FakeBatchExportService(
+            directory: dir,
+            itemCount: 1,
+            failedItems: wall.builtInPresets.length - 1,
+            onAppliedPreset: (preset) {
+              if (preset == wall.builtInPresets.last) {
+                fractal.selectModule(next, animate: false);
+              }
+            },
+          ));
+      expect(fractal.module, next);
+      expect(find.textContaining('Could not restore the original view.'),
+          findsOneWidget);
+      expect(find.text('1 of ${wall.builtInPresets.length} exported'),
+          findsOneWidget);
+      expect(find.text('Close'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    });
+
+    for (final outcome in ['finish', 'cancel', 'fail']) {
+      testWidgets(
+        'Number Walls restores the Continue-certified grid on $outcome',
+        (tester) async {
+          final wall = registry.byId('number_wall');
+          await tester.runAsync(() async {
+            await fractal.loadState(
+              module: wall,
+              params: {
+                ...wall.defaultPreset.params,
+                'prime': '97',
+                'rows': 4,
+                'columns': 16,
+              },
+              view: wall.defaultPreset.view.copyWith(
+                zoom: 7,
+                pan: Vector2(0.25, -0.5),
+                rotation: Vector3(0, 0, 0.3),
+              ),
+              transparentBackground: true,
+            );
+            await fractal.applyNumberWallPrime(
+              '1000000000039',
+              maxTrialDivisions: 600000,
+            );
+          });
+          final grid = fractal.numberWallGrid!;
+          expect(grid.prime.toString(), '1000000000039');
+          final params = fractal.params;
+          final view = fractal.view;
+          BigInt? lastPrime;
+          await pumpDialog(
+            tester,
+            batchExportService: _FakeBatchExportService(
+              directory: dir,
+              onAppliedPreset: (preset) {
+                if (preset != wall.builtInPresets.last) return;
+                lastPrime = fractal.numberWallGrid!.prime;
+                if (outcome == 'cancel') throw const ExportCancelledException();
+                if (outcome == 'fail') throw StateError('capture failed');
+              },
+            ),
+          );
+          expect(lastPrime, BigInt.two);
+          expect(fractal.numberWallGrid, same(grid));
+          expect(fractal.params, params);
+          expect(fractal.view.zoom, view.zoom);
+          expect(fractal.view.pan, view.pan);
+          expect(fractal.view.rotation, view.rotation);
+          expect(fractal.transparentBackground, isTrue);
+          expect(fractal.numberWallPending, isFalse);
+          expect(find.text('Close'), findsOneWidget);
+          expect(
+            find.textContaining(switch (outcome) {
+              'cancel' => 'Cancelled',
+              'fail' => 'Please try again.',
+              _ => 'Done',
+            }),
+            findsWidgets,
+          );
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
 
     for (final (moduleId, legacyId) in [
       ('burning_ship', 'burning_ship_power4'),

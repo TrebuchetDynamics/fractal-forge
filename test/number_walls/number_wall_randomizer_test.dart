@@ -4,8 +4,7 @@ import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('seeded manual randomization materializes, replays and undoes settings',
-      () async {
+  Future<FractalController> certifiedWall() async {
     final controller = FractalController(ModuleRegistry());
     addTearDown(controller.dispose);
     final module = controller.registry.byId('number_wall');
@@ -22,6 +21,58 @@ void main() {
         await controller.applyNumberWallPrime('1000000000039',
             maxTrialDivisions: 600000),
         NumberWallPrimeStatus.verifiedPrime);
+    return controller;
+  }
+
+  test(
+    'batch restores a Continue-certified wall after committing modulus 2',
+    () async {
+      final controller = await certifiedWall();
+      final restore = controller.captureBatchRestore();
+      final grid = controller.numberWallGrid;
+      final params = controller.params;
+      final view = controller.view;
+      await controller.applyPreset(controller.module.builtInPresets.last);
+      expect(controller.numberWallGrid!.prime, BigInt.two);
+      // The replay payload alone cannot certify the displaced prime.
+      expect(await controller.loadState(params: params, view: view), isFalse);
+      expect(controller.numberWallStatus, NumberWallPrimeStatus.unverified);
+
+      final lateResult = controller.applyNumberWallPrime('97');
+      expect(controller.numberWallPending, isTrue);
+      expect(await restore(), isTrue);
+      expect(controller.numberWallPending, isFalse);
+      expect(await lateResult, NumberWallPrimeStatus.cancelled);
+      expect(controller.numberWallGrid, same(grid));
+      expect(controller.numberWallStatus, NumberWallPrimeStatus.verifiedPrime);
+      expect(controller.params, params);
+      expect(await restore(), isFalse);
+    },
+  );
+
+  test(
+    'a superseded or disposed batch cannot restore over a newer session',
+    () async {
+      final controller = FractalController(ModuleRegistry());
+      final module = controller.registry.byId('number_wall');
+      await controller.loadState(
+        module: module,
+        params: module.defaultPreset.params,
+        view: module.defaultPreset.view,
+      );
+      final superseded = controller.captureBatchRestore();
+      await controller.applyPreset(module.builtInPresets[1]);
+      final latest = controller.captureBatchRestore();
+      expect(await superseded(), isFalse);
+      expect(controller.numberWallGrid!.prime, BigInt.from(3));
+      controller.dispose();
+      expect(await latest(), isFalse);
+    },
+  );
+
+  test('seeded manual randomization materializes, replays and undoes settings',
+      () async {
+    final controller = await certifiedWall();
     final before = Map<String, Object>.from(controller.params);
     final grid = controller.numberWallGrid;
     expect(await controller.randomizeNumberWall(seed: 42), isTrue);

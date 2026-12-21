@@ -1677,6 +1677,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_controls_hud.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('BATCH-RESTORE-991', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/features/export/batch_export_dialog.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

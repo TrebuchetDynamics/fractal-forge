@@ -117,9 +117,8 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
                 ),
               )
             : const BatchExportService());
-    final initialParams = Map<String, Object>.from(controller.params);
-    final initialView = controller.view;
-    final initialTransparent = controller.transparentBackground;
+    final restore = controller.captureBatchRestore();
+    var failed = 0;
 
     try {
       if (!await _exportService.chooseLinuxExportDirectory()) {
@@ -220,7 +219,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
         _outDir = result.directory;
         _contactSheet = result.contactSheet;
         final exported = result.items.length;
-        final failed = result.failedItems;
+        failed = result.failedItems;
         final failures = result.galleryCopyFailures;
         final cancelled = _cancelled;
         _status = (l10n) {
@@ -257,25 +256,22 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
         _status = null;
       });
     } finally {
-      // Number Walls certifies presets and restores its grid asynchronously.
-      // Keep the dialog/export session owned until the original state commits.
+      // Keep ownership until the original state commits, even on cancellation.
+      bool restored;
       try {
-        await controller.loadState(
-          module: initialModule,
-          params: initialParams,
-          view: initialView,
-          transparentBackground: initialTransparent,
-          animateModule: false,
-        );
+        restored = await restore();
       } catch (_) {
-        if (mounted) {
-          setState(() {
+        restored = false;
+      }
+      if (mounted) {
+        setState(() {
+          if (!restored) {
             _error = _BatchFailure.restore;
-            _status = null;
-          });
-        }
-      } finally {
-        if (mounted) setState(() => _running = false);
+            // Keep the partial count, but never report Done on rejection.
+            if (failed == 0) _status = null;
+          }
+          _running = false;
+        });
       }
     }
   }
