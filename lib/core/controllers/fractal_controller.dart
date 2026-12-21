@@ -141,6 +141,7 @@ class FractalController extends ChangeNotifier {
   // Mutable target of the running parameter animation; null when idle.
   Map<String, Object>? _paramLerpTarget;
   double _lastAdaptiveZoom = 1.0;
+  Object? _batchRestoreOwner;
   int _numberWallIngressGeneration = 0;
   NumberWallFrame? _numberWallFrame;
   NumberWallFrame? _numberWallRandomizeUndo;
@@ -796,17 +797,53 @@ class FractalController extends ChangeNotifier {
   bool undoNumberWallRandomization() {
     final previous = _numberWallRandomizeUndo;
     if (_module.id != 'number_wall' || previous == null) return false;
-    cancelNumberWallRequest();
     _numberWallRandomizeUndo = null;
-    _numberWallFrame = previous;
+    return _restoreNumberWallFrame(previous, _view, _transparentBackground);
+  }
+
+  bool _restoreNumberWallFrame(
+      NumberWallFrame frame, FractalViewState view, bool transparentBackground) {
+    cancelParamAnimation();
+    runWithoutNotifications(cancelNumberWallRequest);
+    final generation = _numberWallIngressGeneration;
+    _numberWallFrame = frame;
     _numberWallStatus = NumberWallPrimeStatus.verifiedPrime;
     _commitLoadedState(
         module: _module,
-        params: previous.params,
-        view: _view,
-        transparentBackground: _transparentBackground,
+        params: frame.params,
+        view: view,
+        transparentBackground: transparentBackground,
         animateModule: false);
-    return true;
+    return generation == _numberWallIngressGeneration;
+  }
+
+  /// Captures a one-shot restore for this batch only. A later batch or
+  /// disposal revokes it. Only a committed frame carries prime certification.
+  Future<bool> Function() captureBatchRestore() {
+    final owner = _batchRestoreOwner = Object();
+    final originalModule = _module;
+    final frame = _module.id == 'number_wall' ? _numberWallFrame : null;
+    final originalParams = frame?.params ?? params;
+    final originalView = view;
+    final transparent = _transparentBackground;
+    var consumed = false;
+    bool ownsBatch() => _batchRestoreOwner == owner && _module == originalModule;
+
+    return () async {
+      if (consumed) return false;
+      consumed = true;
+      if (!ownsBatch()) return false;
+      if (frame != null) {
+        return _restoreNumberWallFrame(frame, originalView, transparent);
+      }
+      return loadState(
+        module: originalModule,
+        params: originalParams,
+        view: originalView,
+        transparentBackground: transparent,
+        shouldCommit: ownsBatch,
+      );
+    };
   }
 
   /// Identity of the latest parameter animation, cleared on cancellation.
@@ -1060,6 +1097,7 @@ class FractalController extends ChangeNotifier {
 
   @override
   void dispose() {
+    _batchRestoreOwner = null;
     _numberWallIngressGeneration++;
     _morphTimer?.cancel();
     cancelParamAnimation();

@@ -831,6 +831,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(galleryGeometry);
+  final batchRestore = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-991.json')
+      .readAsStringSync()) as Map;
+  expect(batchRestore.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    self,
+  ]));
+  applyTransition(batchRestore);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
