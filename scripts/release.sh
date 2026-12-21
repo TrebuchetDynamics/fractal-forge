@@ -543,9 +543,7 @@ stage_android_build() {
      "$built_number" == "$RESOLVED_ANDROID_BUILD_NUMBER" ]] ||
     die "Built Android identity '${built_name}+${built_number}' does not match confirmed '${RESOLVED_ANDROID_VERSION}+${RESOLVED_ANDROID_BUILD_NUMBER}'"
 
-  local latest_aab staged_aab target_spec abi abi_code artifact preflight_evidence
-  local repro_root
-  local android_evidence_args=()
+  local latest_aab staged_aab
   latest_aab="$(tr -d '\r\n' < play-console-upload/LATEST_AAB.txt)"
   [[ -f "$latest_aab" ]] || die "Built AAB not found: $latest_aab"
   rm -f "$ARTIFACT_DIR"/fractal-forge-android-v*.aab
@@ -555,11 +553,21 @@ stage_android_build() {
     "$RESOLVED_ANDROID_BUILD_NUMBER"
   write_artifact_provenance "$staged_aab" "$RESOLVED_ANDROID_VERSION" \
     "$RESOLVED_ANDROID_BUILD_NUMBER" "$(git rev-parse HEAD)"
-  android_evidence_args+=(--artifact "$staged_aab")
+  build_and_verify_android_apks "$staged_aab"
+  log "android-build stage complete: $(release_version)"
+}
 
+# Keep the clone's EXIT trap local to this build, independent of stage_github.
+build_and_verify_android_apks() (
+  local repro_root target_spec abi abi_code artifact preflight_evidence
+  local android_evidence_args=(--artifact "$1")
   rm -f "$ARTIFACT_DIR"/fractal-forge-android-*-v*.apk
   repro_root=/tmp/fractal-forge-reproducible
+  if [[ -n "${RELEASE_TEST_REPRO_PARENT:-}" ]]; then
+    repro_root="$RELEASE_TEST_REPRO_PARENT/fractal-forge-reproducible"
+  fi
   rm -rf "$repro_root"
+  trap 'rm -rf -- "$repro_root"' EXIT
   git clone --no-local "$PROJECT_ROOT" "$repro_root"
   git -C "$repro_root" checkout --detach "$(git rev-parse HEAD)"
   cp android/key.properties "$repro_root/android/key.properties"
@@ -585,7 +593,6 @@ stage_android_build() {
       "$RESOLVED_ANDROID_BUILD_NUMBER" "$(git rev-parse HEAD)"
     android_evidence_args+=(--artifact "$artifact")
   done
-  rm -rf "$repro_root"
 
   preflight_evidence="$ARTIFACT_DIR/.android-preflight-evidence"
   rm -rf "$preflight_evidence"
@@ -598,9 +605,7 @@ stage_android_build() {
   "$SCRIPT_DIR/generate_release_evidence.py" \
     --verify "$preflight_evidence/release-manifest.json"
   rm -rf "$preflight_evidence"
-
-  log "android-build stage complete: $(release_version)"
-}
+)
 
 stage_play() {
   log "=== play: verify final evidence, then upload exact AAB ==="
