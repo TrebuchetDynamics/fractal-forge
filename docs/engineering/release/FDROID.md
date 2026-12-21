@@ -46,7 +46,7 @@ release artifacts.
 
 ## Automated release contract
 
-Use the [independent-lane campaign](MULTIPLATFORM.md#independent-platform-release-campaign) with explicit `--best-effort` on both prepare and publish, not bare `./release.sh all`, which selects deferred GitLab. The campaign's F-Droid builder calls the local `scripts/release.sh fdroid --prepare=...` stage worker; this is not a Play publisher. That stage:
+Use the [independent-lane campaign](MULTIPLATFORM.md#independent-platform-release-campaign) with explicit `--best-effort` on both prepare and publish. The F-Droid lane calls `bash scripts/release.sh fdroid --prepare=X.Y.Z --build-number=N`. This build stage does not publish to Play. It:
 
 1. verifies `fdroid/version.properties` matches `X.Y.Z` and the Android version code;
 2. validates the upstream Fastlane listing and version-code changelog;

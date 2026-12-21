@@ -8,41 +8,17 @@ ROOT = Path(__file__).resolve().parents[2]
 class Sprint3ReleaseBlockersTest(unittest.TestCase):
     def test_release_identity_comes_from_pubspec_not_upload_marker(self):
         release = (ROOT / "scripts/release.sh").read_text(encoding="utf-8")
-        release_version = release.split("release_version() {", 1)[1].split("\n}", 1)[0]
+        release_version = release.split("resolve_upcoming_android_version() {", 1)[1].split("\n}", 1)[0]
         self.assertIn("pubspec_version", release_version)
         self.assertNotIn("LATEST_BUILD_INFO", release_version)
 
-    def test_linux_and_windows_builds_are_bound_to_release_identity(self):
+    def test_linux_build_is_bound_to_release_identity(self):
         release = (ROOT / "scripts/release.sh").read_text(encoding="utf-8")
-        linux = release.split("stage_linux() {", 1)[1].split("stage_windows() {", 1)[0]
-        windows = release.split("stage_windows() {", 1)[1].split("stage_evidence() {", 1)[0]
+        linux = release.split("stage_linux() {", 1)[1].split("\n}", 1)[0]
         for marker in ("--build-name", "--build-number", "RELEASE_COMMIT"):
             self.assertIn(marker, linux)
-        self.assertIn('verify_artifact_provenance', windows)
-        self.assertIn('fractal-forge-windows-x64.zip', windows)
+        self.assertIn('write_artifact_provenance', linux)
         self.assertNotIn('gh workflow', release)
-
-    def test_publish_preflight_runs_the_device_release_gate(self):
-        release = (ROOT / "scripts/release.sh").read_text(encoding="utf-8")
-        preflight = release.split("preflight_publish() {", 1)[1].split("\n}", 1)[0]
-        self.assertIn('"$SCRIPT_DIR/pre-release-gate.sh"', preflight)
-        self.assertIn('--build-name="$RESOLVED_ANDROID_VERSION"', preflight)
-        self.assertIn('--build-number="$RESOLVED_ANDROID_BUILD_NUMBER"', preflight)
-
-    def test_non_android_publish_requires_explicit_build_identity(self):
-        release = (ROOT / "scripts/release.sh").read_text(encoding="utf-8")
-        self.assertIn('--build-number=NUMBER', release)
-        self.assertIn('PUBLISH_BUILD_NUMBER="${arg#--build-number=}"', release)
-        self.assertIn('Non-Android publishing requires --build-number=NUMBER', release)
-
-    def test_release_evidence_is_packaged_with_its_relative_layout(self):
-        release = (ROOT / "scripts/release.sh").read_text(encoding="utf-8")
-        evidence = release.split("stage_evidence() {", 1)[1].split("stage_github() {", 1)[0]
-        self.assertIn('fractal-forge-release-evidence-v', release)
-        self.assertIn('write_artifact_provenance', release)
-        self.assertIn('verify_artifact_provenance', release)
-        self.assertIn('artifact-provenance-', release)
-        self.assertIn('tar -czf "$evidence_bundle"', evidence)
 
     def test_soak_requires_timeout_and_full_elapsed_duration(self):
         gate = (ROOT / "scripts/pre-release-gate.sh").read_text(encoding="utf-8")
@@ -74,15 +50,13 @@ class Sprint3ReleaseBlockersTest(unittest.TestCase):
         self.assertLess(host, discovery)
         self.assertLess(discovery, readiness)
 
-    def test_native_gitlab_builds_validate_identity_and_emit_provenance(self):
+    def test_native_builds_validate_identity_and_emit_provenance(self):
         native = (ROOT / "scripts/ci/native-build.sh").read_text()
-        self.assertIn('source scripts/ci/identity.sh', native)
+        self.assertIn('"${RELEASE_COMMIT:-}" == "$(git rev-parse HEAD)"', native)
+        self.assertIn('release_version.py', native)
         self.assertIn('--build-name="$RELEASE_VERSION"', native)
         self.assertIn('--build-number="$RELEASE_BUILD_NUMBER"', native)
         self.assertIn('$archive.provenance', native)
-        identity = (ROOT / "scripts/ci/identity.sh").read_text()
-        self.assertIn('"$RELEASE_COMMIT" == "$CI_COMMIT_SHA"', identity)
-        self.assertIn('"$(git rev-parse HEAD)"', identity)
 
     def test_deployed_privacy_policy_matches_canonical_release_contract(self):
         html = (ROOT / "web/privacy-policy.html").read_text(encoding="utf-8")
@@ -94,8 +68,6 @@ class Sprint3ReleaseBlockersTest(unittest.TestCase):
             "repository issue tracker",
         ):
             self.assertIn(phrase, html)
-        release = (ROOT / "scripts/release.sh").read_text(encoding="utf-8")
-        self.assertIn("verify_privacy_policy", release)
 
 
 if __name__ == "__main__":

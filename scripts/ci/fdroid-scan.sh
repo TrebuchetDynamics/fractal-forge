@@ -1,14 +1,10 @@
 #!/usr/bin/env bash
 set -euo pipefail
-if [[ "${RELEASE_LOCAL_STAGE:-}" == 1 ]]; then
-  [[ "${RELEASE_COMMIT:-}" == "$(git rev-parse HEAD)" &&
-     "${RELEASE_BUILD_NUMBER:-}" =~ ^[1-9][0-9]*$ &&
-     "$RELEASE_BUILD_NUMBER" == "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../release_version.py" "${RELEASE_VERSION:-}")" ]] || {
-    echo 'Local F-Droid scan identity mismatch' >&2; exit 1;
-  }
-else
-  source scripts/ci/identity.sh
-fi
+[[ "${RELEASE_COMMIT:-}" == "$(git rev-parse HEAD)" &&
+   "${RELEASE_BUILD_NUMBER:-}" =~ ^[1-9][0-9]*$ &&
+   "$RELEASE_BUILD_NUMBER" == "$(python3 "$(dirname "${BASH_SOURCE[0]}")/../release_version.py" "${RELEASE_VERSION:-}")" ]] || {
+  echo 'Local F-Droid scan identity mismatch' >&2; exit 1;
+}
 fdroid_bin="${FDROID_BIN:-fdroid}"
 artifact_dir="${RELEASE_ARTIFACT_DIR:-release-artifacts}"
 metadata_source="$artifact_dir/fdroid/fdroiddata/metadata/com.trebuchetdynamics.fractal.forge.yml"

@@ -59,11 +59,10 @@ Legend:
 ### Hosting status
 
 GitHub Pages is not used and is not enabled for this repository; the public
-site is served from Cloudflare Pages and deployed by `scripts/release.sh
-website`. Any `*.github.io` URL for this project is stale.
+site is served from Cloudflare Pages and deployed by the web release lane. Any `*.github.io` URL for this project is stale.
 
 The policy lives at `web/privacy-policy.html`, so the web build copies it into
-`build/web` and the website stage publishes it at:
+the web archive and the web lane publishes it at:
 
 - `https://fractal.trebuchetdynamics.com/privacy-policy`
 

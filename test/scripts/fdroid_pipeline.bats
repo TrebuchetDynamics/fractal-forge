@@ -300,21 +300,13 @@ SH
   ! grep -Fqx -- '-keep class io.flutter.** { *; }' "$proguard"
 }
 
-@test "release orchestrator exposes an official F-Droid source-build stage" {
-  run "$REPO_ROOT/scripts/release.sh" fdroid --dry-run
-
-  [ "$status" -eq 0 ]
-  [[ "$output" == *"fdroid: official catalog source-build readiness"* ]]
-  [[ "$output" == *"DRY RUN: build unsigned reproducible ABI APKs"* ]]
-  [[ "$output" != *"not implemented"* ]]
+@test "release APKs use the reproducible split build path" {
   grep -Fq -- '--split-per-abi' "$REPO_ROOT/scripts/release.sh"
   grep -Fq 'repro_root=/tmp/fractal-forge-reproducible' "$REPO_ROOT/scripts/release.sh"
 }
 
 @test "release scripts perform reproducible source builds and official scans" {
   [ "$(cat "$REPO_ROOT/fdroid/flutter.version")" = 3.47.9 ]
-  grep -Fq 'scripts/build-fdroid.sh' "$REPO_ROOT/scripts/ci/build.sh"
-  grep -Fq -- '--reproducible' "$REPO_ROOT/scripts/ci/build.sh"
   grep -Fq 'scanner --exit-code' "$REPO_ROOT/scripts/ci/fdroid-scan.sh"
   grep -Fq 'base_code * 10 + 3' "$REPO_ROOT/scripts/ci/fdroid-scan.sh"
   # Only nonpublishing checks are authorized on GitHub: the pull request

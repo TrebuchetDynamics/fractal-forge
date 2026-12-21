@@ -15,7 +15,7 @@
 - Flutter app entrypoint: `web/index.html`
 - Landing media: `web/landing-assets/`
 - Build script: `scripts/build-web-preview.sh` (takes the base href as its argument)
-- Deploy stage: `scripts/release.sh website`
+- Deployment: the web lane publishes the verified archive to Cloudflare Pages.
 
 There is no push-triggered deploy. An explicit release request authorizes production deployment of the qualified web artifact. Ordinary pushes, coding, planning and prepare-only requests do not authorize deployment.
 
@@ -58,8 +58,7 @@ This verifies:
 ## Deploy prerequisites
 
 1. `wrangler` installed and on `PATH`.
-2. `CLOUDFLARE_API_TOKEN` set, or `CLOUDFLARE_API_KEY` present in `.env` at the
-   project root, which the website stage falls back to.
+2. `CLOUDFLARE_API_TOKEN` set, or both `CLOUDFLARE_API_KEY` and `CLOUDFLARE_EMAIL` set.
 3. `CLOUDFLARE_PAGES_PROJECT` if the target is not the default
    `flutter-fractal-forge`.
 
@@ -84,13 +83,13 @@ This does not prove full web parity. Export/share, CPU precision fallback, and d
 For an explicit release request, proceed once the prepared artifact, release evidence and pre-deploy hardware smoke pass. Do not ask again because other platforms remain blocked:
 
 1. Push the prepared branch/commit to `main`.
-2. Preview what would happen without publishing:
+2. Preview the next release identity, readiness and store notes without publishing:
 
    ```bash
-   scripts/release.sh website --dry-run
+   ./release.sh --dry-run
    ```
 
-3. Use root `release.sh --best-effort --publish=<version> --build-number=<build>` with the exact prepared artifact directory and campaign file. Follow the [independent-platform release procedure](../engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign). GitLab remains excluded. Bare `scripts/release.sh website` is a dry run, not publication. Do not set `GITLAB_CI=true` locally to bypass the public entry point.
+3. Use `./release.sh --best-effort --publish=<version> --build-number=<build>` with the exact prepared artifact directory and campaign file. Follow the [independent-platform release procedure](../engineering/release/MULTIPLATFORM.md#independent-platform-release-campaign).
 
 4. Wait for deployment and verify remote identity and asset hashes. An ambiguous result requires readback before any retry.
 5. Open the canonical landing URL and smoke test:
@@ -117,7 +116,6 @@ Do not market this as full web parity yet:
 
 If the public preview is bad:
 
-1. Roll back the deployment in the Cloudflare Pages dashboard, or rerun the
-   website stage from a known-good commit.
+1. Roll back the deployment in the Cloudflare Pages dashboard.
 2. Keep the README/social copy pointed at the installable app until the web preview is fixed.
 3. File regressions with the `web-preview` label.

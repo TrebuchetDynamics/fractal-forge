@@ -271,22 +271,16 @@ class ReleaseEvidenceTest(unittest.TestCase):
                 "--select-artifacts requires --required-artifact", result.stderr
             )
 
-    def test_release_pipeline_stages_and_attaches_evidence(self):
+    def test_android_build_and_upload_verify_artifacts(self):
         root = Path(__file__).resolve().parents[2]
         release_script = (root / "scripts" / "release.sh").read_text()
         evidence_script = (
             root / "scripts" / "generate_release_evidence.py"
         ).read_text()
-        self.assertIn("stage_evidence", release_script)
         self.assertIn("generate_release_evidence.py", release_script)
         self.assertIn(
             'ARTIFACT_DIR="$(cd "$ARTIFACT_DIR" && pwd -P)"', release_script
         )
-        self.assertIn('--select-artifacts "$ARTIFACT_DIR"', release_script)
-        self.assertIn('--required-artifact "fractal-forge-windows-x64.zip"', release_script)
-        self.assertIn('if [[ ${#required_artifact_args[@]} -eq 0 ]]', release_script)
-        self.assertIn('[[ ! -L "$evidence_file" ]] ||', release_script)
-        self.assertIn('[[ -n "$artifacts_output" ]]', release_script)
         for target in (
             "armeabi-v7a:1",
             "arm64-v8a:2",
@@ -299,10 +293,7 @@ class ReleaseEvidenceTest(unittest.TestCase):
         )
         android_build_stage = release_script.split(
             "stage_android_build() {", 1
-        )[1].split("stage_play() {", 1)[0]
-        play_stage = release_script.split("stage_play() {", 1)[1].split(
-            "stage_android() {", 1
-        )[0]
+        )[1].split("stage_linux() {", 1)[0]
         self.assertLess(
             android_build_stage.index("build-play-console.sh"),
             android_build_stage.index("build apk --release --split-per-abi"),
@@ -325,26 +316,12 @@ class ReleaseEvidenceTest(unittest.TestCase):
         self.assertIn('"$apksigner" verify --print-certs "$apk"', release_script)
         self.assertIn('native_abis', release_script)
         self.assertIn('Signer #1 certificate SHA-1 digest:', release_script)
-        self.assertIn('--prebuilt-aab "$staged_aab"', play_stage)
-        self.assertIn('--expected-version "$RESOLVED_ANDROID_VERSION"', play_stage)
-        self.assertIn(
-            '--expected-build-number "$RESOLVED_ANDROID_BUILD_NUMBER"', play_stage
-        )
-        github_stage = release_script.split("stage_github() {", 1)[1].split(
-            "stage_website() {", 1
-        )[0]
-        self.assertIn('--snapshot-assets "$manifest"', github_stage)
-        self.assertIn('--snapshot-dir "$snapshot_dir"', github_stage)
         self.assertIn('manifest_bytes = manifest_path.read_bytes()', evidence_script)
         self.assertIn('snapshot_manifest.write_bytes(manifest_bytes)', evidence_script)
         self.assertNotIn(
             'shutil.copyfile(manifest_path, snapshot_evidence / manifest_path.name)',
             evidence_script,
         )
-        self.assertIn('mapfile -t assets', github_stage)
-        self.assertNotIn('assets+=("$ARTIFACT_DIR"/*.aab', github_stage)
-        self.assertIn('--log-dir "$FINAL_DEVICE_EVIDENCE_DIR"', release_script)
-        self.assertIn('device-gate-${evidence_name}', release_script)
         upload_script = (root / "scripts" / "build-upload-playstore.sh").read_text()
         self.assertIn('--prebuilt-aab', upload_script)
         self.assertIn('--expected-version', upload_script)
@@ -363,58 +340,6 @@ class ReleaseEvidenceTest(unittest.TestCase):
         self.assertNotIn('Authorization: Bearer ' + '*' * 3, upload_script)
         self.assertIn('TRACK="${PLAY_TRACK:-production}"', upload_script)
         self.assertIn('RELEASE_STATUS="${PLAY_RELEASE_STATUS:-completed}"', upload_script)
-
-    def test_all_release_can_resume_at_publication_stage_without_repeating_gates(self):
-        root = Path(__file__).resolve().parents[2]
-        script = root / "scripts/release.sh"
-
-        with tempfile.TemporaryDirectory() as temp_dir:
-            fake_wrangler = Path(temp_dir) / "wrangler"
-            fake_wrangler.write_text("#!/usr/bin/env bash\nexit 0\n", encoding="utf-8")
-            fake_wrangler.chmod(0o755)
-            resumed = subprocess.run(
-                ["bash", str(script), "all", "--resume-from=website", "--dry-run"],
-                cwd=root,
-                capture_output=True,
-                text=True,
-                env={**os.environ, "PATH": f"{temp_dir}:{os.environ['PATH']}"},
-            )
-
-        self.assertEqual(resumed.returncode, 0, resumed.stderr)
-        self.assertIn("Resuming release from website: website play", resumed.stdout)
-        self.assertIn("Done: website play", resumed.stdout)
-        self.assertNotIn("mandatory release gates", resumed.stdout)
-        self.assertNotIn("=== android-build", resumed.stdout)
-
-        invalid = subprocess.run(
-            ["bash", str(script), "all", "--resume-from=linux", "--dry-run"],
-            cwd=root,
-            capture_output=True,
-            text=True,
-        )
-        self.assertNotEqual(invalid.returncode, 0)
-        self.assertIn(
-            "--resume-from accepts github, website, or play", invalid.stderr
-        )
-
-    def test_all_builds_and_evidence_before_any_publication(self):
-        root = Path(__file__).resolve().parents[2]
-        release_script = (root / "scripts" / "release.sh").read_text()
-
-        self.assertIn(
-            "all) ALL_SELECTED=1; STAGES+=(android_build fdroid linux windows apple evidence github website play)",
-            release_script,
-        )
-        android_build_stage = release_script.split(
-            "stage_android_build() {", 1
-        )[1].split("stage_play() {", 1)[0]
-        play_stage = release_script.split("stage_play() {", 1)[1].split(
-            "stage_android() {", 1
-        )[0]
-        self.assertNotIn("build-upload-playstore.sh", android_build_stage)
-        self.assertIn("release-manifest.json", play_stage)
-        self.assertIn('generate_release_evidence.py" --verify', play_stage)
-        self.assertIn("build-upload-playstore.sh", play_stage)
 
     def test_generates_and_verifies_bound_release_evidence(self):
         root = Path(__file__).resolve().parents[2]

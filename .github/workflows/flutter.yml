@@ -1,7 +1,7 @@
 name: Flutter checks
 
 # One runner for PRs. Run the full suite after merging to main.
-# It publishes nothing. Releases stay in scripts/release.sh.
+# It publishes nothing. Releases start at ./release.sh.
 on:
   pull_request:
   push:
