@@ -52,8 +52,9 @@ SH
 }
 
 @test "failed reproducible build leaves no signing copy" {
-  unset GITLAB_CI FDROID_BUILD ANDROID_SDK_ROOT
+  unset GITLAB_CI FDROID_BUILD ANDROID_SDK_ROOT BUILD_RESULT
   export RELEASE_LOCAL_STAGE=1 ANDROID_HOME="$PWD/sdk"
+  export RELEASE_ARTIFACT_DIR="$PWD/release-artifacts"
   echo 'version: 1.2.3+142' > pubspec.yaml
   echo 'keyAlias=fixture' > android/key.properties
   echo ABCD > android/play-upload-cert-sha1.txt
