@@ -24,7 +24,7 @@
     "-a",
     "-s",
     "-screen 0 1280x800x24 -nolisten tcp",
-    "/home/xel/flutter/bin/flutter",
+    "$HOME/flutter/bin/flutter",
     "drive",
     "-d",
     "linux",

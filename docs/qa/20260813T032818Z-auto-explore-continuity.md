@@ -18,7 +18,7 @@
 
 - Inactive/non-overlapping control screenshot SHA-256: `1a075da02d399c668bf9789426468d6e2fe7119ae9bbe3ff9f643fc8e577f53e`
 - Active pause-control screenshot SHA-256: `203cf36dcdf643ac80ec3ef613e6ddb760dc4e76819e28ffb37cadb4fdba675d`
-- Screenshots were temporary runtime evidence under `/home/xel/.cache/hermes-tmp/fractal-next-p0/` and are not shipped assets.
+- Screenshots were temporary runtime evidence under `$HOME/.cache/hermes-tmp/fractal-next-p0/` and are not shipped assets.
 
 ## Linux status
 

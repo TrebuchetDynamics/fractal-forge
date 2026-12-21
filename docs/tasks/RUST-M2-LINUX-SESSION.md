@@ -276,7 +276,7 @@ Flutter renderer ownership or performance qualification.
 Private evidence root (full logs include local VM-service details):
 
 ```text
-/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/orbi-TrebuchetDynamics-flutter-fractal-forge-issue-1-653b8192/.orbi/evidence
+$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/orbi-TrebuchetDynamics-flutter-fractal-forge-issue-1-653b8192/.orbi/evidence
 ```
 
 `session/` contains complete `driver/` receipts/logs/protocol outputs, invocation,

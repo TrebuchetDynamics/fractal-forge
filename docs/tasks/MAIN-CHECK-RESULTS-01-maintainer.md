@@ -3,7 +3,7 @@
 ## Evidence read in place
 
 Checked revision: `bf869df33f64107fc3e1424566bfdc6d4c4afffd`; last green named by metadata: `c026454f2cc3926665b55f68b997f7bb932a8fe4`.
-Bundle: `/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/bf869df33f64107fc3e1424566bfdc6d4c4afffd`.
+Bundle: `$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/bf869df33f64107fc3e1424566bfdc6d4c4afffd`.
 Read all five files in place: `main_check.json`, `main-check.log`, `main-check.exit`, `main-check-reruns.log`, `flaky_history.json`. Nothing was copied from the bundle.
 
 The notice reports two crashes, with this crash line:

@@ -11,7 +11,7 @@ Fix evidence:
 Validation:
 
 ```sh
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/greenberg_hastings_wavefront_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/greenberg_hastings_wavefront_test.dart
 git diff --check
 ```
 

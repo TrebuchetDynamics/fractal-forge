@@ -8,7 +8,7 @@ The sole reported commit since green is `393c45ac feat(viewer): add
 Canva-inspired labeled tool buttons`; current checkout `d05b7822` merges it.
 Read the retained bundle **in place**, never copy it into a checkout or commit:
 
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/393c45ac957550b08de291104b877f7c56423414`
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/main-evidence/393c45ac957550b08de291104b877f7c56423414`
 
 All five files were inspected: `main_check.json`, relevant failure and terminal
 sections of `main-check.log`, `main-check.exit`, `main-check-reruns.log`,

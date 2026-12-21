@@ -10,7 +10,7 @@ The goal remains **unmet**. No successor planning task is saved.
 Inspection base: `eeca1ce10d8d8955e1bceb5e6116a307c7c327c7`.
 All four reported final commits below are ancestors of this checkout. The actual
 reports were read in place under the absolute Git common directory:
-`/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
+`$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/`.
 Reported checks were not rerun during planning.
 
 | Producer | Final report / candidate | Result and limit |

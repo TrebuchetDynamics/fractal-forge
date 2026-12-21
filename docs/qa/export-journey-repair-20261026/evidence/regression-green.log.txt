@@ -1,4 +1,4 @@
-00:00 +0: loading /home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/test/fractal/fractal_catalog_screen_widget_test.dart
+00:00 +0: loading $HOME/git/trebuchet-dynamics/flutter-fractal-forge/.worktrees/autowork-QUAL-EXPORT-REPAIR-01/test/fractal/fractal_catalog_screen_widget_test.dart
 00:00 +0: FractalCatalogScreen search helper replaces query after returning from viewer
 [20:25:23.842][info][catalog_thumbnail_performance] session_started {}
 [20:25:25.359][info][lifecycle] FractalViewerScreen initState

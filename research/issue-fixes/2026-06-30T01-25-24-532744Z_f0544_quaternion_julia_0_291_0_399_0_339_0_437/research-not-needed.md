@@ -11,7 +11,7 @@ Fix evidence:
 Validation:
 
 ```sh
-/home/xel/flutter/bin/flutter test --reporter expanded test/features/catalog/shared_quaternion_julia_catalog_test.dart test/features/catalog/shared_quaternion_julia_randomize_bounds_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/features/catalog/shared_quaternion_julia_catalog_test.dart test/features/catalog/shared_quaternion_julia_randomize_bounds_test.dart
 git diff --check
 ```
 

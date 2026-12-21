@@ -11,8 +11,8 @@ Fix evidence:
 Validation:
 
 ```sh
-/home/xel/flutter/bin/flutter test --reporter expanded test/modules/quaternion_julia_3d_rotation_test.dart
-/home/xel/flutter/bin/flutter test --reporter expanded test/shader_3d_diagnostic_test.dart --plain-name 'loads shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag'
+$HOME/flutter/bin/flutter test --reporter expanded test/modules/quaternion_julia_3d_rotation_test.dart
+$HOME/flutter/bin/flutter test --reporter expanded test/shader_3d_diagnostic_test.dart --plain-name 'loads shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_3d_gpu.frag'
 git diff --check
 ```
 

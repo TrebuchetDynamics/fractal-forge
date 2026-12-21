@@ -23,11 +23,11 @@
   "artifacts": {
     "evidence/analyze.log": "7a55a93b04cb4243d0ebac76892b5811bb41a8cea04540c5f041589417a171fb",
     "evidence/driver.log": "2c6e8e0e81ad577fa8f0547fac4686ee1df0f7111f50d0a0fd238812beed6f9f",
-    "evidence/focused.log": "22e919059e0896cf03e902b080260bc11ea5caaf7ae5a69149efdf8336d6851b",
+    "evidence/focused.log": "e416036d8f15113310de5ce7b251b9c61ac80f4a2ee1af3de10240af5cd88775",
     "evidence/paused-growth.png": "202af97b91f0904f2f099cca589c4c62d82ded6b0006e41dc5d517442efda000",
     "evidence/pre-walk.png": "373151a326519e29167852d0f3bd820f1b161c38e0ffd331c03028b9253c514e",
     "evidence/protocol-success.json": "ad168a8b0b2d2f6c5f9fbccb60d55840959482ce54d0ce043c54a8f6eb98d0f4",
-    "evidence/run.json": "fbd037fe76538fc65ca7a34ffa17367853c45e0e2b6ebfe0d38e5cf8bfefb522",
+    "evidence/run.json": "8f5245d867964bd930920962c95b624894e38956cfe78fe75e835e1a1eb62bd3",
     "evidence/state.json": "4e1f2af7f41a55e267bea2d26a4b099af9b55daeafae5218eeab15de72f34abc",
     "evidence/telemetry.json": "eaf8d2c403d362ef366f4b8e7702f4c1faaf3a29fcd10d6ac278225342b73ed5"
   },

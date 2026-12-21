@@ -45,7 +45,7 @@ autowork-run timeout --kill-after=10s 660 bash scripts/run-native-integration.sh
 - Flutter `3.47.9`, framework `c197ca5199e9ee5661e865596c9c07294dfab51c`,
   Dart `3.13.7`, engine `89c39edfdfae2949f6806e4a315c0c08522238b7`.
   The version matched `fdroid/flutter.version`. The provisioned SDK path resolves
-  to `/home/xel/flutter`; no SDK source was changed.
+  to `$HOME/flutter`; no SDK source was changed.
 - Rust `1.95.0` (`59807616e1fa2540724bfbac14d7976d7e4a3860`), Cargo `1.95.0`.
   FRB Rust/Dart/codegen remain pinned to `2.11.1`. Existing caches were reused.
 - `/usr/bin/python3` `3.12.3`: pytest `9.0.2`, Jinja2 `3.1.6`, and callable
@@ -83,7 +83,7 @@ renderer or hardware GPU is exercised.
 Persistent evidence root, outside disposable task scratch:
 
 ```text
-/home/xel/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/RUST-M1-LINUX/attempt-1/native-evidence
+$HOME/git/trebuchet-dynamics/flutter-fractal-forge/.git/autowork-execution/slot-data/RUST-M1-LINUX/attempt-1/native-evidence
 ```
 
 - `final/`: complete `driver.log`, `run.json`, `protocol-success.json` and
