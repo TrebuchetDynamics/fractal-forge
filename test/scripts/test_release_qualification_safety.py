@@ -50,6 +50,7 @@ class QualificationSafetyTest(unittest.TestCase):
                                            "ANDROID_DISPOSABLE_DEVICE": "dedicated-test-target"}), \
              mock.patch.object(LANES, "_host_unavailable", return_value=None), \
              mock.patch.object(LANES, "verify_artifact_receipts", return_value=[ARTIFACT]), \
+             mock.patch.object(LANES, "scan_host_paths", return_value=[]), \
              mock.patch.object(LANES, "_android_certificate_check", return_value={"verdict": "passed"}), \
              mock.patch.object(LANES.subprocess, "run", side_effect=[
                  subprocess.CompletedProcess([], 0, stdout="built", stderr=""),

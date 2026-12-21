@@ -199,6 +199,7 @@ def gate(tmp_path):
                  mock.patch.object(LANES, "_host_unavailable",
                                    side_effect=lambda lane: None if lane == "android_play" else "fixture"), \
                  mock.patch.object(LANES, "verify_artifact_receipts", return_value=[ARTIFACT]), \
+                 mock.patch.object(LANES, "scan_host_paths", return_value=[]), \
                  mock.patch.object(LANES, "_android_certificate_check", return_value=signed):
                 result = LANES.main(["--best-effort", f"--prepare={IDENTITY['version']}",
                                      f"--build-number={IDENTITY['build_number']}",
