@@ -70,8 +70,9 @@ set_target_properties(${BINARY_NAME}
 )
 
 
-# Generated plugin build rules, which manage building the plugins and adding
-# them to the application.
+# Plugins are copied with install(FILES), not relinked. Keep the build tree
+# out of their search paths; the runner already uses $ORIGIN/lib.
+set(CMAKE_SKIP_BUILD_RPATH TRUE)
 include(flutter/generated_plugins.cmake)
 
 

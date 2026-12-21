@@ -202,6 +202,18 @@ fi
 mkdir -p "$ARTIFACT_DIR"
 ARTIFACT_DIR="$(cd "$ARTIFACT_DIR" && pwd -P)"
 
+# Flutter embeds the absolute source path in libapp.so. Share the fixed path
+# and lock with build-fdroid-references.sh, for the lifetime of this worker.
+if [[ "$stage" == android_build || "$stage" == linux ]]; then
+  repro_root="${RELEASE_TEST_REPRO_PARENT:-/tmp}/fractal-forge-reproducible"
+  exec 8>>"$repro_root.lock"
+  flock -n 8 || die "another build is using $repro_root"
+  rm -rf -- "$repro_root"
+  trap 'rm -rf -- "$repro_root"' EXIT
+  git clone --no-local "$PROJECT_ROOT" "$repro_root"
+  git -C "$repro_root" checkout --detach "$(git rev-parse HEAD)"
+fi
+
 stage_android_build() {
   log "=== android-build: build and verify without publication ==="
   need curl
@@ -212,7 +224,9 @@ stage_android_build() {
   need sort
   need unzip
 
-  "$SCRIPT_DIR/build-play-console.sh" \
+  cp android/key.properties "$repro_root/android/key.properties"
+  "$repro_root/scripts/build-play-console.sh" \
+    --output-dir "$PROJECT_ROOT/play-console-upload" \
     --build-name="$RESOLVED_ANDROID_VERSION" \
     --build-number="$RESOLVED_ANDROID_BUILD_NUMBER"
   local built_name built_number
@@ -236,23 +250,13 @@ stage_android_build() {
   log "android-build stage complete: $RESOLVED_ANDROID_VERSION"
 }
 
-# Keep the clone's EXIT trap local to this build.
-build_and_verify_android_apks() (
-  local repro_root target_spec abi abi_code artifact preflight_evidence
+build_and_verify_android_apks() {
+  local target_spec abi abi_code artifact preflight_evidence
   local android_evidence_args=(--artifact "$1")
   rm -f "$ARTIFACT_DIR"/fractal-forge-android-*-v*.apk
-  repro_root=/tmp/fractal-forge-reproducible
-  if [[ -n "${RELEASE_TEST_REPRO_PARENT:-}" ]]; then
-    repro_root="$RELEASE_TEST_REPRO_PARENT/fractal-forge-reproducible"
-  fi
-  rm -rf "$repro_root"
-  trap 'rm -rf -- "$repro_root"' EXIT
-  git clone --no-local "$PROJECT_ROOT" "$repro_root"
-  git -C "$repro_root" checkout --detach "$(git rev-parse HEAD)"
-  cp android/key.properties "$repro_root/android/key.properties"
   (
     cd "$repro_root"
-    export PUB_CACHE="$(pwd)/.pub-cache"
+    export PUB_CACHE="$PWD/.pub-cache"
     "$FLUTTER_BIN" pub get --enforce-lockfile
     "$FLUTTER_BIN" build apk --release --split-per-abi \
         --build-name="$RESOLVED_ANDROID_VERSION" \
@@ -284,7 +288,7 @@ build_and_verify_android_apks() (
   "$SCRIPT_DIR/generate_release_evidence.py" \
     --verify "$preflight_evidence/release-manifest.json"
   rm -rf "$preflight_evidence"
-)
+}
 
 stage_linux() {
   log "=== linux: build + package release bundle ==="
@@ -294,6 +298,7 @@ stage_linux() {
   version="${PREPARE_VERSION%%+*}"
   build_number="$PUBLISH_BUILD_NUMBER"
   commit="$(git rev-parse HEAD)"
+  cd "$repro_root"
   "$FLUTTER_BIN" build linux --release \
     --build-name="$version" \
     --build-number="$build_number" \
@@ -313,8 +318,7 @@ stage_linux() {
 
   tar -czf "$archive" -C "$(dirname "$bundle_dir")" "$(basename "$bundle_dir")"
   sha256sum "$archive" | tee "$archive.sha256"
-  write_artifact_provenance "$archive" "$version" "$build_number" \
-    "$(git rev-parse HEAD)"
+  write_artifact_provenance "$archive" "$version" "$build_number" "$commit"
   log "linux stage complete: $archive"
 }
 
