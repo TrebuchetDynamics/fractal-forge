@@ -210,9 +210,10 @@ render_build_block() {
       - export PATH="\${cargoBin%/*}:\$PATH"
       - export TAR_OPTIONS=--no-same-owner
       - export FDROID_BUILD=1
-      # The scanner can remove extracted registry manifests that lack their
-      # own lockfile. Cargo re-extracts these crates from the locked cache.
+      # scandelete removes both sparse index entries and extracted manifests.
+      # Restore the locked dependencies before Gradle invokes offline Cargo.
       - rm -rf "\$CARGO_HOME/registry/src"
+      - (cd rust && timeout 600 cargo fetch --locked)
       - \$\$flutter\$\$/bin/flutter build apk --release --split-per-abi --target-platform="$target"
         --build-name=\$\$VERSION\$\$ --build-number=\$(( \$\$VERCODE\$\$ / 10 ))
       - popd

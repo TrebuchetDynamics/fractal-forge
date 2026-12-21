@@ -40,7 +40,8 @@ work="$root/fdroiddata"
 upstream="$root/upstream"
 timeout --verbose -k 10 600 git clone --depth=1 https://gitlab.com/fdroid/fdroiddata.git "$upstream"
 mkdir "$work/srclibs" "$work/config"
-for file in "$upstream"/srclibs/flutter.yml "$upstream"/config/{categories.yml,category_*.png}; do
+# The buildserver's hardened Git config reads the fetch skip list during fetchsrclibs.
+for file in "$upstream"/srclibs/flutter.yml "$upstream"/config/{categories.yml,category_*.png,fetch.fsck.skipList}; do
   [[ -f $file && ! -L $file && ! -L ${file%/*} ]] || fail "expected regular public input: $file"
   cp -P -- "$file" "$work/${file#"$upstream"/}"
 done

@@ -88,7 +88,11 @@ for build in recipe['Builds']:
     assert all(target in install for target in (
         'armv7-linux-androideabi', 'aarch64-linux-android', 'x86_64-linux-android',
     ))
-    assert '(cd rust && timeout 600 cargo fetch --locked)' in build['prebuild']
+    fetch = '(cd rust && timeout 600 cargo fetch --locked)'
+    assert fetch in build['prebuild']
+    steps = build['build']
+    apk = next(step for step in steps if 'flutter build apk' in step)
+    assert steps.index('rm -rf "$CARGO_HOME/registry/src"') < steps.index(fetch) < steps.index(apk)
     cache = 'export CARGO_HOME="$(pwd)/.cargo-cache"'
     assert cache in build['prebuild'] and cache in build['build']
     assert '.cargo-cache' in build['scandelete']
