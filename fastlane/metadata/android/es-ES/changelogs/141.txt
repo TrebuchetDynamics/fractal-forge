@@ -1,0 +1,1 @@
+Consulta descripciones más claras de las fórmulas de fractales, autómatas celulares y teselaciones. Las compilaciones de Android usan una ruta de Rust uniforme para facilitar la reproducibilidad en F-Droid.
