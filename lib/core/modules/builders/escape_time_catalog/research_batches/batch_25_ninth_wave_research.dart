@@ -177,6 +177,7 @@ final List<EscapeTimeConfig> _batch25NinthWaveResearchCatalog = [
         max: 0.2,
         step: 0.005,
         defaultValue: 0.05,
+        random: (0.13, 0.2),
       ),
     ],
   ),

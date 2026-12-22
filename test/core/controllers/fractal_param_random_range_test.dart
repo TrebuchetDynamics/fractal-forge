@@ -132,6 +132,24 @@ void main() {
     expect(values, {2, 3});
   });
 
+  test('Edit keeps a setting that changes no pixel', () {
+    for (final id in ['weierstrass_elliptic', 'f0534_weierstrass_elliptic']) {
+      final module = ModuleRegistry().byId(id);
+      final params = <String, Object>{
+        for (final p in module.parameters) p.id: p.defaultValue,
+        ...module.defaultPreset.params,
+      };
+      // g₂ is the only shape setting, so Edit uses its camera rule.
+      for (var seed = 0; seed < 5; seed++) {
+        expect(
+          randomFractalParams(module.parameters, params, Random(seed)),
+          isNull,
+          reason: '$id seed $seed',
+        );
+      }
+    }
+  });
+
   for (final id in [
     'buffalo_cubic',
     'buffalo_power6_julia',
@@ -149,6 +167,9 @@ void main() {
     'coral_growth_3d',
     'quaternion_julia_cubic_3d',
     'recursive_sine_sphere',
+    'weierstrass_function',
+    'rep_tile_explorer',
+    'arnoux_rauzy_fractal',
   ]) {
     test(
       '$id: each random draw is visible and differs from the default',

@@ -47,6 +47,7 @@ const threeDRangeTask = 'VISUAL-RICHNESS-3D-RANGES-1024';
 const artStochasticRangeTask = 'VISUAL-RICHNESS-ART-STOCHASTIC-RANGE-1023';
 const cellularSpiralTask = 'VISUAL-RICHNESS-CELLULAR-SPIRAL-1026';
 const threeDEditDrawsTask = 'VISUAL-RICHNESS-3D-EDIT-DRAWS-1025';
+const curveTilingRangeTask = 'VISUAL-RICHNESS-CURVE-TILING-RANGE-1027';
 const escapeEditTask = 'VISUAL-RICHNESS-ESCAPE-EDIT-1028';
 const _randomRangeDeltaHashes = {
   escapeEditTask:
@@ -63,6 +64,8 @@ const _randomRangeDeltaHashes = {
       '65188219d0f32ad1ddc886ba8b9d908b19367680d270e877d92cb3a2e8435b0d',
   threeDEditDrawsTask:
       '3f31c123ad3a6547a71d487923ff6f48b22e90fa90553a0ba70e61f88ff1f331',
+  curveTilingRangeTask:
+      'f7e6d80fb35038bc392df93b2ce7a2880809c56e3b1770203b6a9e48039b0850',
 };
 const editChoiceGlideTask = 'VISUAL-RICHNESS-EDIT-CHOICE-GLIDE-1020';
 // Choices switch on the first tick; draw-less types keep their value.
@@ -2878,9 +2881,18 @@ void validateVisualStage(Map stage,
             'lib/core/modules/fractals/recursive_sine_sphere_module.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        curveTilingRangeTask => const [
+            'lib/core/modules/builders/escape_time_catalog.dart',
+            'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+            'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_25_ninth_wave_research.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_26_tenth_wave_research.dart',
+            'lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart',
+            'lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         escapeEditTask => const [
             'lib/core/modules/builders/escape_time/builder.dart',
-            'lib/core/modules/builders/escape_time_catalog.dart',
             'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
             'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
             'lib/core/modules/builders/escape_time_catalog/research_batches/batch_24_eighth_wave_research.dart',

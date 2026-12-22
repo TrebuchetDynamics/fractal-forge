@@ -929,12 +929,25 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(threeDEditDraws);
+  final curveTiling = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1027.json')
+      .readAsStringSync()) as Map;
+  expect(curveTiling.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_25_ninth_wave_research.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_26_tenth_wave_research.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart',
+    self,
+  ]));
+  applyTransition(curveTiling);
   final escapeEdit = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1028.json')
       .readAsStringSync()) as Map;
   expect(escapeEdit.keys, unorderedEquals([
     'lib/core/modules/builders/escape_time/builder.dart',
-    'lib/core/modules/builders/escape_time_catalog.dart',
     'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
     'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
     'lib/core/modules/builders/escape_time_catalog/research_batches/batch_24_eighth_wave_research.dart',
