@@ -686,6 +686,41 @@ class ReleasePlatformLanesTest(unittest.TestCase):
             LANES._validate_gate_receipts("linux", identity,
                                          {"checks": checks, "artifacts": [artifact]})
 
+    def test_fdroid_only_device_gate_uses_external_properties_without_unsigned_build_credentials(self):
+        identity = {"version": "1.2.2", "build_number": "141", "commit": "b" * 40}
+        artifact = {"name": "app.apk", "path": "/sandbox/app.apk", "sha256": "f" * 64}
+        signing = {"FDROID_BUILD": "1", "ANDROID_KEY_PROPERTIES_FILE": "/private/android/key.properties",
+                   "ANDROID_KEYSTORE_BASE64": "fixture"}
+        calls = []
+
+        def run(command, **kwargs):
+            calls.append(command)
+            env = kwargs["env"]
+            self.assertNotIn("ANDROID_KEYSTORE_BASE64", env)
+            if "scripts/pre-release-gate.sh" in command:
+                self.assertNotIn("FDROID_BUILD", env)
+                self.assertEqual(env["ANDROID_KEY_PROPERTIES_FILE"], signing["ANDROID_KEY_PROPERTIES_FILE"])
+                return subprocess.CompletedProcess(command, 1, stdout=(
+                    "=== build production-mode device artifact ===\n"
+                    "Release builds require signing properties; debug signing is not allowed for release.\n"), stderr="")
+            self.assertNotIn("ANDROID_KEY_PROPERTIES_FILE", env)
+            return subprocess.CompletedProcess(command, 0, stdout="", stderr="")
+
+        with (
+            tempfile.TemporaryDirectory() as directory,
+            mock.patch.dict(LANES.os.environ, signing),
+            mock.patch.dict(LANES._DEVICE_GATE_RUNS, clear=True),
+            mock.patch.object(LANES, "_host_unavailable", return_value=None),
+            mock.patch.object(LANES, "verify_artifact_receipts", return_value=[artifact]),
+            mock.patch.object(LANES.subprocess, "run", side_effect=run),
+        ):
+            lane = LANES._produce_lane("fdroid", identity, Path(directory))
+        self.assertTrue(any("scripts/ci/fdroid-scan.sh" in command for command in calls))
+        gate = lane["checks"]["android_qualification"]
+        self.assertEqual(gate["verdict"], "failed")
+        self.assertIn("ANDROID_KEY_PROPERTIES_FILE", gate["reason"])
+        self.assertNotIn("/private/", gate["reason"])
+
     def test_play_and_fdroid_lanes_share_one_device_gate_run(self):
         identity = {"version": "1.1.108", "build_number": "108", "commit": "a" * 40}
         artifact = {"name": "app.aab", "path": "/sandbox/app.aab", "sha256": "f" * 64}
