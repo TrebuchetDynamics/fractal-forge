@@ -1038,6 +1038,8 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
     defaultPower: 1.35,
     minPower: 0.65,
     maxPower: 2.2,
+    // Small spreads leave too little coral visible for sparse seeds.
+    randomMinPower: 1.7,
     powerLabel: 'Branch Spread',
     defaultIterations: 18,
     minIterations: 6,

@@ -49,7 +49,6 @@
     "brownian_tree_dla",
     "celtic",
     "chair_tiling",
-    "coral_growth_3d",
     "ducky",
     "f0492_hyperbolic_cosine_mandelbrot",
     "fixed_point_iteration",
@@ -65,8 +64,6 @@
     "magnet_type_1",
     "multijulia11",
     "noor_newton",
-    "quaternion_julia_cubic_3d",
-    "recursive_sine_sphere",
     "steffensen_z5",
     "yinfinite_julia"
   ],

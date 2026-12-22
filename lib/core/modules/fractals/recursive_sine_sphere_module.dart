@@ -45,6 +45,8 @@ FractalModule buildRecursiveSineSphereModule() {
           type: FractalParamType.integer,
           min: 0,
           max: 6,
+          // Deep warps can exhaust a small ray budget before reaching the sphere.
+          randomMax: 4,
           step: 1,
           defaultValue: 3),
       FractalParameter(
@@ -60,6 +62,7 @@ FractalModule buildRecursiveSineSphereModule() {
           label: (l) => l.recursiveSineSphereRadius,
           type: FractalParamType.float,
           min: 0.25,
+          randomMin: 0.8,
           max: 2,
           step: 0.05,
           defaultValue: 1),
@@ -77,6 +80,7 @@ FractalModule buildRecursiveSineSphereModule() {
           type: FractalParamType.integer,
           min: 64,
           max: 512,
+          randomMin: 192,
           step: 16,
           defaultValue: 256),
       CommonFractalParams.colorScheme4(defaultValue: 0),
