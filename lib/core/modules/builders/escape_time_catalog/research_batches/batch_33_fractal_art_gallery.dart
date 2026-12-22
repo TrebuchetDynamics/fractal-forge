@@ -52,6 +52,7 @@ final List<EscapeTimeConfig> _batch33FractalArtGalleryCatalog = [
       ('artSeeds', 'Seeds', 50, 3000, 1, 1200),
       ('artSeedSize', 'Seed Size', 0.1, 1, 0.01, 0.95),
     ],
+    random: _phyllotaxisRandom,
   ),
   _artEntry(
     id: 'art_phyllotaxis_spokes',
@@ -65,6 +66,7 @@ final List<EscapeTimeConfig> _batch33FractalArtGalleryCatalog = [
       ('artSeeds', 'Seeds', 50, 3000, 1, 1500),
       ('artSeedSize', 'Seed Size', 0.1, 1, 0.01, 0.8),
     ],
+    random: _phyllotaxisRandom,
   ),
   _artEntry(
     id: 'art_superformula_bloom',
@@ -308,6 +310,14 @@ final List<EscapeTimeConfig> _batch33FractalArtGalleryCatalog = [
   ),
 ];
 
+/// Random draws for the two phyllotaxis motifs. Small seeds and the angles
+/// near 120, 135 and 150 to 160 degrees give an almost empty picture.
+const _phyllotaxisRandom = {
+  'artDivergence': (136.5, 148.5),
+  'artSeedSize': (0.6, 1.0),
+};
+
+/// [random] narrows Randomize parameters draws by control id.
 EscapeTimeConfig _artEntry({
   required String id,
   required String name,
@@ -315,6 +325,7 @@ EscapeTimeConfig _artEntry({
   required double iterations,
   required double zoom,
   required List<(String, String, double, double, double, double)> controls,
+  Map<String, (double, double)> random = const {},
 }) {
   assert(controls.length <= 3, 'The gallery shader has three control slots.');
   return EscapeTimeConfig(
@@ -338,6 +349,7 @@ EscapeTimeConfig _artEntry({
           max: max,
           step: step,
           defaultValue: value,
+          random: random[paramId],
         ),
     ],
     setCustomTail: (shader, extra, transparency) {

@@ -44,28 +44,20 @@
     "weierstrass_function"
   ],
   "oftenBlank": [
-    "art_phyllotaxis_spokes",
-    "art_vogel_phyllotaxis",
-    "brownian_tree_dla",
     "celtic",
     "chair_tiling",
     "ducky",
     "f0492_hyperbolic_cosine_mandelbrot",
-    "fixed_point_iteration",
     "fractal_canopy",
     "golden_dragon",
     "gosper_curve",
-    "hopalong",
-    "inversion_fold_lattice",
     "kaleidoscope_basic",
     "lambda",
     "levy_brownian_paths",
     "magnet1_julia",
     "magnet_type_1",
     "multijulia11",
-    "noor_newton",
-    "steffensen_z5",
-    "yinfinite_julia"
+    "steffensen_z5"
   ],
   "lowMeanChange": [
     "kifs_koch_fold",
@@ -74,6 +66,9 @@
     "mobius_echo_nest",
     "ternary_cayley_lumen"
   ],
+  "oftenBlankReasons": {
+    "levy_brownian_paths": "At the default view, every tested path mode and jumpiness setting leaves over 97% of the 48×48 pixels in one color bin."
+  },
   "unmeasured": {
     "coupled_logistic_map_lattice": "no fragment shader asset",
     "dla_3d": "no fragment shader asset",

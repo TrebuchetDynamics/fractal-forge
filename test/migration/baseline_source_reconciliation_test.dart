@@ -80,6 +80,14 @@ void main() {
       'coral_growth_3d',
       'quaternion_julia_cubic_3d',
       'recursive_sine_sphere',
+      'art_phyllotaxis_spokes',
+      'art_vogel_phyllotaxis',
+      'brownian_tree_dla',
+      'fixed_point_iteration',
+      'hopalong',
+      'inversion_fold_lattice',
+      'noor_newton',
+      'yinfinite_julia',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -376,6 +384,7 @@ void main() {
       shipTricornRangeTask,
       editChoiceGlideTask,
       threeDRangeTask,
+      artStochasticRangeTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

@@ -92,6 +92,7 @@ final List<EscapeTimeConfig> _lyapunovCatalog = [
         max: 250,
         step: 0.01,
         defaultValue: 2.0,
+        random: (-10, 12),
       ),
       _floatParam(
         id: 'b',

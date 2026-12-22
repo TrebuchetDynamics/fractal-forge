@@ -14,18 +14,18 @@ import 'package:flutter_fractals/core/controllers/params/fractal_param_value_nor
 Object randomFractalParamValue(FractalParameter param, Random random) {
   final lower = param.randomMin ?? param.min;
   final upper = param.randomMax ?? param.max;
+  final hasRandomRange = param.randomMin != null || param.randomMax != null;
   switch (param.type) {
     case FractalParamType.float:
-      final raw = _isJuliaSeedParam(param.id)
+      // A random range replaces the near-default rule of a Julia seed.
+      final raw = _isJuliaSeedParam(param.id) && !hasRandomRange
           ? _randomNearDefault(param, random, radius: 0.35)
           : lower + random.nextDouble() * (upper - lower);
       final snapped = roundFractalParamValueToStep(raw, param.step);
       // Random endpoints need not be multiples of the slider step.
       return normalizeFractalParamValue(
         param,
-        param.randomMin == null && param.randomMax == null
-            ? snapped
-            : snapped.clamp(lower, upper),
+        hasRandomRange ? snapped.clamp(lower, upper) : snapped,
       );
     case FractalParamType.integer:
       final bounds = FractalNumericParamBounds(min: lower, max: upper);
