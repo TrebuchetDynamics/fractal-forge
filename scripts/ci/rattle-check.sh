@@ -13,6 +13,11 @@ refuse() {
   exit 2
 }
 
+fail() {
+  echo "rattle-check: FAIL $*" >&2
+  exit 1
+}
+
 cache=${AUTOWORK_CACHE:-}
 if [[ -z $cache ]] && common=$(git -C "$ROOT" rev-parse --path-format=absolute --git-common-dir 2>/dev/null); then
   cache="$common/autowork-execution/cache"
@@ -29,43 +34,49 @@ top=$(git -C "$RATTLE_HOME" rev-parse --path-format=absolute --show-toplevel 2>/
 head=$(git -C "$RATTLE_HOME" rev-parse HEAD 2>/dev/null) || head=
 [[ $head == "$RATTLE_COMMIT" ]] ||
   refuse "RATTLE_HOME ($RATTLE_HOME) is at ${head:-no commit}, not at $RATTLE_COMMIT"
-[[ -x $RATTLE_HOME/rattle/build/rattle ]] ||
+[[ -f $RATTLE_HOME/rattle/build/rattle && -x $RATTLE_HOME/rattle/build/rattle ]] ||
   refuse "RATTLE_HOME has no executable compiler at $RATTLE_HOME/rattle/build/rattle"
-[[ -x $RATTLE_BAZEL ]] ||
+[[ -f $RATTLE_BAZEL && -x $RATTLE_BAZEL ]] ||
   refuse "RATTLE_BAZEL ($RATTLE_BAZEL) is not executable"
 
 pinned=$(awk -F '"' '/^channel = / { print $2 }' "$ROOT/rust/rust-toolchain.toml")
-if [[ -z $pinned ]] || ! command -v rustc >/dev/null || [[ "$(rustc --version)" != "rustc $pinned "* ]]; then
+if [[ -z $pinned ]] || ! version=$(timeout -k 5 15 rustc --version 2>/dev/null) || [[ $version != "rustc $pinned "* ]]; then
   refuse "expected Rust $pinned on PATH; this script does not install toolchains"
 fi
 
+# Keep overrides relative to the caller, not the Bazel workspace.
+[[ $RATTLE_HOME == /* ]] || RATTLE_HOME=$PWD/$RATTLE_HOME
+[[ $RATTLE_BAZEL == /* ]] || RATTLE_BAZEL=$PWD/$RATTLE_BAZEL
+[[ $RATTLE_BAZEL_ROOT == /* ]] || RATTLE_BAZEL_ROOT=$PWD/$RATTLE_BAZEL_ROOT
+[[ $BAZELISK_HOME == /* ]] || BAZELISK_HOME=$PWD/$BAZELISK_HOME
+
 crate="$ROOT/rust/crates/fractal-core"
 probe=examples/rattle_probe
-startup=(--output_user_root="$RATTLE_BAZEL_ROOT" --output_base="$RATTLE_BAZEL_ROOT/output-base")
+bazel=(timeout --verbose -k 10 600 "$RATTLE_BAZEL"
+       --output_user_root="$RATTLE_BAZEL_ROOT" --output_base="$RATTLE_BAZEL_ROOT/output-base")
 module=(--override_module=rattle="$RATTLE_HOME/rattle" --lockfile_mode=off)
-download=(--repository_disable_download)
-# Only for the first run in a cold Bazel folder.
-[[ ${RATTLE_ALLOW_DOWNLOAD:-} != 1 ]] || download=()
+# Only the first run in a cold Bazel folder needs downloads.
+[[ ${RATTLE_ALLOW_DOWNLOAD:-} == 1 ]] || module+=(--repository_disable_download)
 
 cd "$crate"
 # Rattle's rule fails the build when a proof does not check.
-"$RATTLE_BAZEL" "${startup[@]}" build "${module[@]}" --symlink_prefix=/ "${download[@]}" \
-  //:fractal_core "//$probe:rattle_probe" ||
-  { echo "rattle-check: FAIL the Rattle build or a proof failed" >&2; exit 1; }
+"${bazel[@]}" build "${module[@]}" --symlink_prefix=/ //:fractal_core "//$probe:rattle_probe" ||
+  fail "the Rattle build or a proof failed"
 
-execution_root=$("$RATTLE_BAZEL" "${startup[@]}" info "${module[@]}" execution_root)
-binary=$("$RATTLE_BAZEL" "${startup[@]}" cquery "${module[@]}" --output=files "//$probe:rattle_probe" 2>/dev/null)
-[[ -n $binary && -x $execution_root/$binary ]] ||
-  { echo "rattle-check: FAIL the verified probe was not found" >&2; exit 1; }
+execution_root=$("${bazel[@]}" info "${module[@]}" execution_root) || fail "Bazel info failed"
+binary=$("${bazel[@]}" cquery "${module[@]}" --output=files "//$probe:rattle_probe") ||
+  fail "Bazel cquery failed for the verified probe"
+[[ -n $binary && -x $execution_root/$binary ]] || fail "the verified probe was not found"
 
 work=$(mktemp -d)
 trap 'rm -rf "$work"' EXIT
-"$execution_root/$binary" >"$work/rattle.txt"
-(cd "$ROOT/rust" && cargo run --locked --offline --quiet -p fractal-core --example rattle_probe) >"$work/cargo.txt"
+timeout --verbose -k 5 30 "$execution_root/$binary" >"$work/rattle.txt" || fail "the Rattle probe failed"
+(cd "$ROOT/rust" && timeout --verbose -k 10 300 cargo run --locked --offline --quiet -p fractal-core --example rattle_probe) \
+  >"$work/cargo.txt" || fail "the cargo probe failed"
 
 for name in rattle cargo; do
   cmp "$work/$name.txt" "$crate/$probe/expected.txt" >&2 ||
-    { echo "rattle-check: FAIL the $name probe output differs from $probe/expected.txt" >&2; exit 1; }
+    fail "the $name probe output differs from $probe/expected.txt"
 done
 
 echo "rattle-check: PASS proved=fractal_core probe=identical"

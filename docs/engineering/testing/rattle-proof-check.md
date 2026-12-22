@@ -26,14 +26,25 @@ name it, so cargo does not compile it.
   library.
 - Anything on Android, Windows or the web. Rattle supports x86-64 Linux only.
 
-The proof is only as reliable as the parts that Rattle trusts. The
-[Rattle threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md)
-lists them. Rattle at this commit is a research preview.
+## What the proof trusts
+
+Rattle is a research preview. Its [threat model](https://github.com/anthropics/rattle/blob/3237c1496bb7566637d2bacf51c67d8c984d4e56/rattle/docs/THREAT_MODEL.md)
+assumes the following parts work correctly:
+
+- The front end translates the source and contracts correctly. The proof is
+  about the resulting intermediate representation (MIR), not rustc's output.
+- The MIR semantics, program logic, theorem statements, standard library
+  contracts and models of x86-64 and Linux describe the intended behaviour.
+- AnTT's kernel, elaborator and cache, Rattle's interface to AnTT and the
+  compiler driver check and use the proof correctly.
+- The Rattle executable, its bootstrap and linked AnTT and musl libraries,
+  Bazel, the build rules, their caches and SHA-256 are trustworthy.
 
 ## How to run it
 
-Put the pinned Rust on `PATH` as for `scripts/ci/rust-check.sh`, then run from
-the checkout root:
+Set `AUTOWORK_CACHE`, `RUSTUP_HOME`, `CARGO_HOME` and `PATH` for the pinned
+Rust toolchain as in the [offline gate](../../../AGENTS.md#common-offline-integration-gate),
+then run from the checkout root:
 
 ```sh
 scripts/ci/rattle-check.sh
@@ -46,7 +57,7 @@ folder takes about 20 seconds and needs no network.
 | Exit code | Meaning |
 | --- | --- |
 | 0 | The proofs check and both probe outputs are equal to `expected.txt`. |
-| 1 | The Rattle build or a proof failed, or a probe output differs. |
+| 1 | A build, proof, query or probe failed or timed out, or a probe output differs. |
 | 2 | An input is missing or wrong. Nothing was built. |
 
 The script reads three inputs. Each has a default in the provisioned tool
