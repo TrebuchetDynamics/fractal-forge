@@ -98,6 +98,8 @@ print("$url")
 
   test('exposes required study tags and portable default directory name', () {
     expect(FractalReportService.defaultIssuesSubdirectory, 'fractal-reports');
+    expect(FractalReportService.defaultTags.toSet(),
+        hasLength(FractalReportService.defaultTags.length));
     expect(
       FractalReportService.defaultTags,
       containsAll(const [
@@ -114,6 +116,19 @@ print("$url")
         'Bad thumbnail',
         'Wrong fractal',
         'Missing shader',
+        'App freezes',
+        'App crashes',
+        'Image flickers',
+        'Visual artifacts',
+        'Incorrect colors',
+        'Rotation reversed',
+        'Pan reversed',
+        'Zoom drifts off target',
+        'Controls unresponsive',
+        'Controls overlap',
+        'Export differs from preview',
+        'Shared link opens wrong view',
+        'Other',
       ]),
     );
   });
@@ -138,6 +153,38 @@ print("$url")
     );
 
     expect(file.path, startsWith(dir.path));
+  });
+
+  test('simultaneous saves keep distinct files and their original settings',
+      () async {
+    final dir = Directory.systemTemp.createTempSync('parallel_reports_');
+    addTearDown(() => dir.deleteSync(recursive: true));
+    final service = FractalReportService(issuesDirectory: dir.path);
+    final params = {'iterations': 100};
+    Future<File> save() => service.save(
+          moduleId: 'mandelbrot',
+          moduleName: 'Mandelbrot',
+          tags: const ['Image flickers'],
+          params: params,
+          view: FractalViewState(
+            pan: Vector2.zero(),
+            zoom: 1,
+            rotation: Vector3.zero(),
+          ),
+          shareUrl: 'https://example.com',
+          now: DateTime.utc(2026),
+        );
+
+    final first = save();
+    params['iterations'] = 200;
+    final second = save();
+    params['iterations'] = 300;
+    final files = await Future.wait([first, second]);
+    expect(files.first.path, isNot(files.last.path));
+    expect(
+      files.map((file) => jsonDecode(file.readAsStringSync())['params']),
+      [{'iterations': 100}, {'iterations': 200}],
+    );
   });
 
   test('builds copyable fractal report JSON', () {

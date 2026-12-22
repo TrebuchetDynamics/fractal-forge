@@ -7097,7 +7097,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Pi Bolt로 보고서를 보냅니다. 메모와 보기 설정을 포함한 GitHub 이슈가 공개됩니다.';
 
   @override
-  String get reportPublishing => 'GitHub에 게시 중…';
+  String get reportPublishing => '기기에 저장했습니다. GitHub에 게시 중…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7111,6 +7111,54 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => '보고서 JSON을 복사했습니다.';
+
+  @override
+  String get reportGroupRendering => '이미지 및 성능';
+
+  @override
+  String get reportGroupNavigation => '이동 및 확대';
+
+  @override
+  String get reportGroupControls => '조작 및 설정';
+
+  @override
+  String get reportGroupCatalog => '카탈로그, 내보내기 및 공유';
+
+  @override
+  String get reportTagFreezes => '앱이 멈춤';
+
+  @override
+  String get reportTagCrashes => '앱이 갑자기 종료됨';
+
+  @override
+  String get reportTagFlicker => '이미지가 깜박임';
+
+  @override
+  String get reportTagArtifacts => '불필요한 선이나 블록이 나타남';
+
+  @override
+  String get reportTagColors => '색상이 이상함';
+
+  @override
+  String get reportTagRotationReversed => '회전 방향이 반대임';
+
+  @override
+  String get reportTagPanReversed => '이동 방향이 반대임';
+
+  @override
+  String get reportTagZoomDrift => '확대할 때 중심이 벗어남';
+
+  @override
+  String get reportTagUnresponsive => '조작해도 반응이 없음';
+
+  @override
+  String get reportTagOverlap => '버튼이 겹침';
+
+  @override
+  String get reportTagExportMismatch => '내보낸 이미지가 미리보기와 다름';
+
+  @override
+  String get reportTagLinkMismatch => '공유 링크가 다른 화면을 엶';
 
   @override
   String get reportTagLowPerformance => '성능 저하';

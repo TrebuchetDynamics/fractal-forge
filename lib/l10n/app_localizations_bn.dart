@@ -7317,7 +7317,8 @@ class AppLocalizationsBn extends AppLocalizations {
       'Pi Bolt আপনার প্রতিবেদন পাবে। নোট ও দৃশ্যের সেটিংসসহ GitHub ইস্যুটি সবার জন্য উন্মুক্ত থাকবে।';
 
   @override
-  String get reportPublishing => 'GitHub-এ প্রকাশ করা হচ্ছে…';
+  String get reportPublishing =>
+      'রিপোর্টটি এই ডিভাইসে সংরক্ষিত হয়েছে। GitHub-এ প্রকাশ করা হচ্ছে…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7331,6 +7332,54 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'প্রতিবেদনের JSON কপি হয়েছে';
+
+  @override
+  String get reportGroupRendering => 'ছবি ও কর্মক্ষমতা';
+
+  @override
+  String get reportGroupNavigation => 'নড়াচড়া ও জুম';
+
+  @override
+  String get reportGroupControls => 'নিয়ন্ত্রণ ও সেটিংস';
+
+  @override
+  String get reportGroupCatalog => 'ক্যাটালগ, এক্সপোর্ট ও শেয়ার';
+
+  @override
+  String get reportTagFreezes => 'অ্যাপ আটকে যায়';
+
+  @override
+  String get reportTagCrashes => 'অ্যাপ হঠাৎ বন্ধ হয়ে যায়';
+
+  @override
+  String get reportTagFlicker => 'ছবি ঝিলমিল করে';
+
+  @override
+  String get reportTagArtifacts => 'অপ্রয়োজনীয় রেখা বা ব্লক দেখা যায়';
+
+  @override
+  String get reportTagColors => 'রং ভুল দেখায়';
+
+  @override
+  String get reportTagRotationReversed => 'ছবি উল্টো দিকে ঘোরে';
+
+  @override
+  String get reportTagPanReversed => 'ছবি উল্টো দিকে সরে';
+
+  @override
+  String get reportTagZoomDrift => 'জুমের কেন্দ্র সরে যায়';
+
+  @override
+  String get reportTagUnresponsive => 'নিয়ন্ত্রণগুলো সাড়া দেয় না';
+
+  @override
+  String get reportTagOverlap => 'বোতামগুলো একটির ওপর আরেকটি থাকে';
+
+  @override
+  String get reportTagExportMismatch => 'এক্সপোর্ট করা ছবি প্রিভিউ থেকে আলাদা';
+
+  @override
+  String get reportTagLinkMismatch => 'শেয়ার করা লিংক অন্য দৃশ্য খোলে';
 
   @override
   String get reportTagLowPerformance => 'ধীরগতি';

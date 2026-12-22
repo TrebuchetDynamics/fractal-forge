@@ -208,6 +208,18 @@ void main() {
       expect(find.text(es.reportDialogSave), findsOneWidget);
       expect(find.text(es.buttonCancel), findsOneWidget);
 
+      for (final label in [
+        es.reportGroupRendering,
+        es.reportGroupNavigation,
+        es.reportGroupControls,
+        es.reportGroupCatalog,
+        es.reportTagFlicker,
+        es.reportTagRotationReversed,
+        es.reportTagOverlap,
+        es.reportTagLinkMismatch,
+      ]) {
+        expect(find.text(label), findsOneWidget);
+      }
       for (final tag in FractalReportService.defaultTags) {
         expect(find.text(tag, skipOffstage: false), findsNothing,
             reason: 'the tag "$tag" is showing its raw English value');

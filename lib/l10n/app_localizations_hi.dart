@@ -7299,7 +7299,8 @@ class AppLocalizationsHi extends AppLocalizations {
       'Pi Bolt को आपकी रिपोर्ट मिलेगी। GitHub पर आपके नोट और दृश्य की सेटिंग के साथ रिपोर्ट सार्वजनिक होगी।';
 
   @override
-  String get reportPublishing => 'GitHub पर प्रकाशित हो रहा है…';
+  String get reportPublishing =>
+      'रिपोर्ट इस डिवाइस पर सेव हो गई है। GitHub पर प्रकाशित हो रहा है…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7313,6 +7314,55 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'रिपोर्ट का JSON कॉपी हुआ';
+
+  @override
+  String get reportGroupRendering => 'चित्र और प्रदर्शन';
+
+  @override
+  String get reportGroupNavigation => 'गति और ज़ूम';
+
+  @override
+  String get reportGroupControls => 'नियंत्रण और सेटिंग';
+
+  @override
+  String get reportGroupCatalog => 'कैटलॉग, एक्सपोर्ट और शेयरिंग';
+
+  @override
+  String get reportTagFreezes => 'ऐप अटक जाता है';
+
+  @override
+  String get reportTagCrashes => 'ऐप अचानक बंद हो जाता है';
+
+  @override
+  String get reportTagFlicker => 'चित्र झिलमिलाता है';
+
+  @override
+  String get reportTagArtifacts => 'अनचाही रेखाएँ या ब्लॉक दिखते हैं';
+
+  @override
+  String get reportTagColors => 'रंग गलत दिखते हैं';
+
+  @override
+  String get reportTagRotationReversed => 'चित्र उलटी दिशा में घूमता है';
+
+  @override
+  String get reportTagPanReversed => 'चित्र उलटी दिशा में खिसकता है';
+
+  @override
+  String get reportTagZoomDrift => 'ज़ूम का केंद्र बदल जाता है';
+
+  @override
+  String get reportTagUnresponsive => 'नियंत्रण काम नहीं करते';
+
+  @override
+  String get reportTagOverlap => 'बटन एक दूसरे पर चढ़ जाते हैं';
+
+  @override
+  String get reportTagExportMismatch =>
+      'एक्सपोर्ट किया चित्र प्रीव्यू से अलग है';
+
+  @override
+  String get reportTagLinkMismatch => 'शेयर किया लिंक दूसरा दृश्य खोलता है';
 
   @override
   String get reportTagLowPerformance => 'धीमा प्रदर्शन';

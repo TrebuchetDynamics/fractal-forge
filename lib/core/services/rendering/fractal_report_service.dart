@@ -9,21 +9,47 @@ class FractalReportService {
   static const defaultIssuesSubdirectory = 'fractal-reports';
   static const issuesDirectoryEnv = 'FRACTAL_FORGE_ISSUES_DIR';
 
-  static const defaultTags = [
+  // Stable report values. The viewer translates the labels independently.
+  static const renderingTags = [
     'Low performance',
+    'App freezes',
+    'App crashes',
+    'No image',
+    'Low detail',
+    'Image flickers',
+    'Visual artifacts',
+    'Incorrect colors',
+    'Missing shader',
+  ];
+  static const navigationTags = [
+    'Rotation reversed',
+    'Pan reversed',
+    'Zoom drifts off target',
     'Weak deep zoom',
     'NEEDS DEEP ZOOM IMPLEMENTATION',
-    'Low detail',
-    'No image',
     'Bad initial view',
+  ];
+  static const controlTags = [
+    'Controls unresponsive',
+    'Controls overlap',
     'Bad default params',
     'Needs more Control Params',
     'Randomize breaks',
-    'Remove candidate',
+  ];
+  static const catalogTags = [
     'Bad thumbnail',
     'Wrong fractal',
-    'Missing shader',
+    'Export differs from preview',
+    'Shared link opens wrong view',
+    'Remove candidate',
     'Other',
+  ];
+
+  static const defaultTags = [
+    ...renderingTags,
+    ...navigationTags,
+    ...controlTags,
+    ...catalogTags,
   ];
 
   const FractalReportService({
@@ -98,12 +124,8 @@ class FractalReportService {
     DateTime? now,
   }) async {
     final createdAt = (now ?? DateTime.now()).toUtc();
-    final dir = await _resolveIssuesDirectory();
-    await dir.create(recursive: true);
-
-    final file =
-        File('${dir.path}/${_stamp(createdAt)}_${_safe(moduleId)}.json');
-    await file.writeAsString(buildJson(
+    // Capture the viewer before it can change during asynchronous file I/O.
+    final json = buildJson(
       moduleId: moduleId,
       moduleName: moduleName,
       tags: tags,
@@ -113,8 +135,19 @@ class FractalReportService {
       notes: notes,
       visualState: visualState,
       now: createdAt,
-    ));
-    return file;
+    );
+    final dir = await _resolveIssuesDirectory();
+    await dir.create(recursive: true);
+    final stem = '${dir.path}/${_stamp(createdAt)}_${_safe(moduleId)}';
+    for (var index = 0;; index++) {
+      final file = File(index == 0 ? '$stem.json' : '${stem}_$index.json');
+      try {
+        await file.create(exclusive: true);
+      } on PathExistsException {
+        continue;
+      }
+      return file.writeAsString(json);
+    }
   }
 
   String buildJson({

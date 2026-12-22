@@ -4,7 +4,12 @@ import 'package:flutter_fractals/core/services/rendering/fractal_report_service.
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 
 class ViewerEffectsController {
-  static const defaultReportTags = FractalReportService.defaultTags;
+  static const reportTags = (
+    rendering: FractalReportService.renderingTags,
+    navigation: FractalReportService.navigationTags,
+    controls: FractalReportService.controlTags,
+    catalog: FractalReportService.catalogTags,
+  );
 
   final FractalReportService _reportService;
 

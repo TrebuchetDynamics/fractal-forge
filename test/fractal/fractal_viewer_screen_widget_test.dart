@@ -963,6 +963,7 @@ void main() {
       final viewer = tester.element(find.byType(FractalViewerScreen));
       ScaffoldMessenger.of(viewer).showSnackBar(SnackBar(
         content: const Text(
+            'Gyroid Echo Reliquary\n'
             'https://github.com/TrebuchetDynamics/fractal-forge/issues/1048'),
         action: SnackBarAction(label: 'Copy', onPressed: () {}),
       ));

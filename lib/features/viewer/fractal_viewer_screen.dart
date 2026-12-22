@@ -100,6 +100,7 @@ import 'package:flutter_fractals/features/fourier/services/fourier_boundary_capt
 import 'package:flutter_fractals/features/fourier/services/fourier_offscreen_renderer.dart';
 import 'package:flutter_fractals/features/fourier/widgets/fourier_settings_sheet.dart';
 import 'package:flutter_fractals/features/fourier/widgets/fourier_spectrum_view.dart';
+import 'package:flutter_fractals/features/viewer/actions/report_publication.dart';
 import 'package:flutter_fractals/features/viewer/actions/viewer_effects_controller.dart';
 import 'package:flutter_fractals/features/viewer/export/viewer_export_session.dart';
 import 'package:flutter_fractals/features/viewer/export/fibonacci_complex_export.dart';
@@ -130,6 +131,30 @@ String _reportTagLabel(AppLocalizations l10n, String tag) {
   switch (tag) {
     case 'Low performance':
       return l10n.reportTagLowPerformance;
+    case 'App freezes':
+      return l10n.reportTagFreezes;
+    case 'App crashes':
+      return l10n.reportTagCrashes;
+    case 'Image flickers':
+      return l10n.reportTagFlicker;
+    case 'Visual artifacts':
+      return l10n.reportTagArtifacts;
+    case 'Incorrect colors':
+      return l10n.reportTagColors;
+    case 'Rotation reversed':
+      return l10n.reportTagRotationReversed;
+    case 'Pan reversed':
+      return l10n.reportTagPanReversed;
+    case 'Zoom drifts off target':
+      return l10n.reportTagZoomDrift;
+    case 'Controls unresponsive':
+      return l10n.reportTagUnresponsive;
+    case 'Controls overlap':
+      return l10n.reportTagOverlap;
+    case 'Export differs from preview':
+      return l10n.reportTagExportMismatch;
+    case 'Shared link opens wrong view':
+      return l10n.reportTagLinkMismatch;
     case 'Weak deep zoom':
       return l10n.reportTagWeakDeepZoom;
     case 'NEEDS DEEP ZOOM IMPLEMENTATION':
@@ -2142,9 +2167,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (isNavigationBlocked ||
         _chromeHidden ||
         !(ModalRoute.of(context)?.isCurrent ?? true)) return;
-    const tags = ViewerEffectsController.defaultReportTags;
+    const tags = ViewerEffectsController.reportTags;
     final controller = _activeController(context);
     final l10n = AppLocalizations.of(context)!;
+    final groups = [
+      (l10n.reportGroupRendering, tags.rendering),
+      (l10n.reportGroupNavigation, tags.navigation),
+      (l10n.reportGroupControls, tags.controls),
+      (l10n.reportGroupCatalog, tags.catalog),
+    ];
     final selected = <String>{};
     var notes = '';
     final copyReport = _reportOnWeb ||
@@ -2275,21 +2306,32 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   color: AppColors.textMuted,
                 ),
               ),
-              const SizedBox(height: AppSpacing.md),
-              Wrap(
-                spacing: AppSpacing.sm,
-                runSpacing: AppSpacing.sm,
-                children: [
-                  for (final tag in tags)
-                    _ReportTagChip(
-                      label: _reportTagLabel(l10n, tag),
-                      selected: selected.contains(tag),
-                      onTap: () => setSheetState(() {
-                        if (!copying && !selected.remove(tag)) selected.add(tag);
-                      }),
-                    ),
-                ],
-              ),
+              for (final (heading, symptoms) in groups) ...[
+                const SizedBox(height: AppSpacing.md),
+                Semantics(
+                  header: true,
+                  child: Text(heading, style: AppTypography.labelMedium),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: [
+                    for (final tag in symptoms)
+                      _ReportTagChip(
+                        label: _reportTagLabel(l10n, tag),
+                        selected: selected.contains(tag),
+                        onTap: () {
+                          if (copying) return;
+                          FocusScope.of(context).unfocus();
+                          setSheetState(() {
+                            if (!selected.remove(tag)) selected.add(tag);
+                          });
+                        },
+                      ),
+                  ],
+                ),
+              ],
               if (copyReport) ...[
                 const SizedBox(height: AppSpacing.lg),
                 Text(l10n.reportDialogPreview, style: AppTypography.labelLarge),
@@ -2345,9 +2387,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     final messenger = ScaffoldMessenger.of(context);
     try {
+      final moduleName = controller.module.displayName(l10n);
       final file = await _viewerEffects.saveFractalReport(
         controller: controller,
-        moduleName: controller.module.displayName(l10n),
+        moduleName: moduleName,
         tags: selected.toList(),
         shareUrl: _shareUriFor(controller).toString(),
         notes: notes,
@@ -2360,33 +2403,13 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         return;
       }
 
-      // A retry must reuse the saved payload, timestamp and issue receipt.
-      Future<void> submit() async {
-        if (messenger.mounted) {
-          messenger.showSnackBar(SnackBar(content: Text(l10n.reportPublishing)));
-        }
-        final String url;
-        try {
-          url = await publish(file);
-        } on Exception {
-          if (!messenger.mounted) return;
-          messenger.showSnackBar(SnackBar(
-            content: Text(l10n.reportPublicationUnconfirmed),
-            action: SnackBarAction(label: l10n.actionRetry, onPressed: submit),
-          ));
-          return;
-        }
-        if (!messenger.mounted) return;
-        messenger.showSnackBar(SnackBar(
-          content: Text(url, textDirection: TextDirection.ltr),
-          action: SnackBarAction(
-            label: l10n.actionCopy,
-            onPressed: () => Clipboard.setData(ClipboardData(text: url)),
-          ),
-        ));
-      }
-
-      await submit();
+      publishReportInBackground(
+        messenger: messenger,
+        l10n: l10n,
+        moduleName: moduleName,
+        file: file,
+        publish: publish,
+      );
     } catch (error) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
@@ -4432,14 +4455,15 @@ class _SheetChoicePill extends StatelessWidget {
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              if (selected) ...[
-                const Icon(
-                  Icons.check_rounded,
-                  size: 15,
-                  color: AppColors.primaryLight,
-                ),
-                const SizedBox(width: 5),
-              ],
+              // Keep the chip width stable when a symptom is toggled.
+              Icon(
+                selected
+                    ? Icons.check_box_rounded
+                    : Icons.check_box_outline_blank_rounded,
+                size: 16,
+                color: selected ? AppColors.primaryLight : AppColors.textMuted,
+              ),
+              const SizedBox(width: 6),
               Flexible(
                 child: Text(
                   label,
@@ -4447,7 +4471,7 @@ class _SheetChoicePill extends StatelessWidget {
                     color: selected
                         ? AppColors.textPrimary
                         : AppColors.textSecondary,
-                    fontWeight: selected ? FontWeight.w700 : FontWeight.w600,
+                    fontWeight: FontWeight.w600,
                   ),
                 ),
               ),

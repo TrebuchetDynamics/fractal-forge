@@ -7299,7 +7299,8 @@ class AppLocalizationsFa extends AppLocalizations {
       'گزارش شما به Pi Bolt ارسال می‌شود. گزارش در GitHub همراه با یادداشت‌ها و تنظیمات نما عمومی خواهد بود.';
 
   @override
-  String get reportPublishing => 'در حال انتشار در GitHub…';
+  String get reportPublishing =>
+      'گزارش روی دستگاه ذخیره شد. در حال انتشار در GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7313,6 +7314,54 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'گزارش JSON کپی شد';
+
+  @override
+  String get reportGroupRendering => 'تصویر و عملکرد';
+
+  @override
+  String get reportGroupNavigation => 'حرکت و بزرگ‌نمایی';
+
+  @override
+  String get reportGroupControls => 'کنترل‌ها و تنظیمات';
+
+  @override
+  String get reportGroupCatalog => 'فهرست، خروجی و اشتراک‌گذاری';
+
+  @override
+  String get reportTagFreezes => 'برنامه هنگ می‌کند';
+
+  @override
+  String get reportTagCrashes => 'برنامه ناگهان بسته می‌شود';
+
+  @override
+  String get reportTagFlicker => 'تصویر چشمک می‌زند';
+
+  @override
+  String get reportTagArtifacts => 'خطوط یا بلوک‌های اضافی دیده می‌شوند';
+
+  @override
+  String get reportTagColors => 'رنگ‌ها نادرست هستند';
+
+  @override
+  String get reportTagRotationReversed => 'جهت چرخش برعکس است';
+
+  @override
+  String get reportTagPanReversed => 'جهت جابه‌جایی برعکس است';
+
+  @override
+  String get reportTagZoomDrift => 'مرکز بزرگ‌نمایی جابه‌جا می‌شود';
+
+  @override
+  String get reportTagUnresponsive => 'کنترل‌ها پاسخ نمی‌دهند';
+
+  @override
+  String get reportTagOverlap => 'دکمه‌ها روی هم می‌افتند';
+
+  @override
+  String get reportTagExportMismatch => 'خروجی با پیش‌نمایش فرق دارد';
+
+  @override
+  String get reportTagLinkMismatch => 'پیوند اشتراکی نمای دیگری را باز می‌کند';
 
   @override
   String get reportTagLowPerformance => 'عملکرد ضعیف';
