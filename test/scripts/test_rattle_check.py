@@ -56,6 +56,12 @@ def test_bazel_files_name_no_host_path():
         assert 'local_path_override' not in text, path
 
 
+def test_proof_root_carries_never_panics():
+    root = 'src/rattle_kernel.rt'
+    assert f'root = "{root}"' in (CRATE / 'BUILD.bazel').read_text()
+    assert '#![never_panics]' in (CRATE / root).read_text().splitlines()
+
+
 def test_bazel_files_skip_no_proof():
     for path in BAZEL_FILES:
         text = path.read_text()
