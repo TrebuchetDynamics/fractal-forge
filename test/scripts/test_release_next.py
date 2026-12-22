@@ -666,6 +666,24 @@ class FdroidDistributionTest(unittest.TestCase):
                 stage = 'fdroid-image-build' if self.image_started else 'fdroid-references-host-path-scan'
                 self.log = json.loads((root / f'logs/{stage}.json').read_text())
 
+    def test_unqualified_fdroid_never_builds_or_attaches_references(self):
+        plan = release_next.Plan('1.2.3', 142, 'a' * 40, False, 'Notes')
+        with tempfile.TemporaryDirectory() as tmp, patch('release_platform_lanes.publish_once') as publish:
+            root = Path(tmp)
+            linux = root / 'linux.zip'
+            linux.write_text('verified')
+            publish.return_value = {'publication': 'published'}
+            with patch('release_distribute.set_github_notes'), patch('release_fdroid_mr.FdroidMr') as mr:
+                for status in ('skipped-failed', 'skipped-unavailable', None):
+                    lanes = {'linux': {'status': 'verified', 'artifacts': [{'path': str(linux)}]}}
+                    if status:
+                        lanes['fdroid'] = {'status': status}
+                    steps = release_next.distribute(plan, plan.base_commit, {'lanes': lanes}, root, run=self.fail)
+                    self.assertEqual(steps['fdroid-references']['status'], 'skipped')
+                    self.assertEqual([a['name'] for a in publish.call_args.args[0]['artifacts']],
+                                     ['linux.zip', 'SHA256SUMS'])
+                mr.assert_not_called()
+
     def test_reference_apk_with_host_path_is_not_published(self):
         self.distribute('host-path')
         self.assertEqual(self.refs['status'], 'failed')
@@ -759,7 +777,8 @@ class ReleaseResultTest(unittest.TestCase):
         self.assertIn(f"https://github.com/{release_next.REPO}/releases/tag/v1.2.3", rows[1])
         self.assertIn("on the GitHub release", rows[2])
         self.assertIn("handed over", rows[4])
-        self.assertIn("F-Droid builds from the tag", rows[4])
+        self.assertIn("no recipe submitted", rows[4])
+        self.assertIn("fdroid_status.py --build 142", rows[4])
         self.assertEqual(hosts, "Not built on this host: Windows, macOS, iOS (no native host)")
         self.assertEqual(records, "Records: release-artifacts/release-1.2.3/summary.json")
         self.assertNotRegex(output, "skipped-unavailable|not-attempted|darwin")
@@ -816,6 +835,14 @@ class ReleaseResultTest(unittest.TestCase):
         self.assertIn("no test device", output.splitlines()[1])
         self.assertIn("fdroid scan exited 1", output.splitlines()[5])
         self.assertIn(self.campaign["stage_log_directory"], output.splitlines()[5])
+
+    def test_fdroid_handoff_requires_confirmed_reference_publication(self):
+        for status in ('failed', 'publication-unknown', None):
+            self.steps['github'] = {'status': status}
+            verdict, output = self.report()
+            self.assertEqual(verdict, 'partial')
+            self.assertIn('not confirmed', output.splitlines()[5])
+            self.assertNotIn('handed over', output)
 
     def test_fdroid_needs_both_steps_and_accepts_a_published_mr(self):
         self.steps["fdroid-mr"]["status"] = "published"

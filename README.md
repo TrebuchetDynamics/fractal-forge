@@ -99,6 +99,13 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 | macOS, Windows | [Build from source](CONTRIBUTING.md#development-setup) | Native build tools and GPU drivers required. |
 | iOS | [Build in Xcode](https://docs.flutter.dev/platform-integration/ios/setup) | Mac and signing required for device installs. |
 
+For a manual Android update from this checkout, run `adb devices -l`, then
+`./install.sh --device SERIAL`. This installs the latest stable **GitHub** APK,
+not an F-Droid catalog update. It checks the device ABI, SHA-256, signing
+certificate, package and version before updating in place. To verify without
+installing, run `./install.sh --verify-only arm64-v8a`. Requires Bash, curl,
+jq, sha256sum and Android SDK tools (`adb`, `aapt`, `apksigner`).
+
 ## Controls
 
 Drag to pan in 2D or rotate in 3D. Pinch or scroll to zoom. Double-tap a point to zoom in 2× around it.

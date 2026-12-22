@@ -573,14 +573,16 @@ def report(campaign: dict, steps: dict | None, *, plan: Plan, commit: str, elaps
             refs, mr = steps.get("fdroid-references", {}), steps.get("fdroid-mr", {})
             if refs.get("status") != "published":
                 state, detail = "failed", refs.get("reason") or "signed reference APKs missing"
+            elif steps.get("github", {}).get("status") != "published":
+                state, detail = "not confirmed", "GitHub reference APK publication not confirmed"
             elif mr.get("status") not in ("published", "skipped"):
                 state, detail = "failed", mr.get("reason") or "fdroiddata update missing"
             else:
                 done += 1
                 state = "handed over"
-                detail = ("signed reference APKs are on the GitHub release; F-Droid builds from the tag"
-                          if steps.get("github", {}).get("status") == "published" else
-                          "signed reference APKs ready; GitHub release not confirmed")
+                update = "recipe submitted" if mr.get("status") == "published" else "no recipe submitted; tag discovery only"
+                detail = (f"signed APKs on GitHub; {update}. Catalog not checked. "
+                          f"Run python3 scripts/fdroid_status.py --build {plan.build}")
         elif publication == "published":
             done += 1
             state = "published"
@@ -841,23 +843,26 @@ def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
     abis = ("armeabi-v7a", "arm64-v8a", "x86_64")
     refs = [refs_dir / f"fractal-forge-android-{abi}-v{plan.version}.apk" for abi in abis]
 
-    build = sh(["bash", "scripts/build-fdroid-references.sh", f"--version={plan.version}",
-                f"--build-number={plan.build}", f"--commit={commit}", f"--output-dir={refs_dir}"])
-    meta = sh(["bash", "scripts/build-fdroid.sh", f"--version={plan.version}", f"--build-number={plan.build}",
-               f"--commit={commit}", "--metadata-only", f"--output-dir={meta_dir}"])
-    bundle = meta_dir / f"fractal-forge-fdroiddata-v{plan.version}.tar.gz"
-    recipe_path = meta_dir / "fdroiddata" / release_fdroid_mr.RECIPE_PATH
-    if build.returncode or not all(p.is_file() for p in refs):
-        steps["fdroid-references"] = {"status": "failed", "reason": (build.stderr or build.stdout)[-400:]}
-    elif meta.returncode or not bundle.is_file() or not recipe_path.is_file():
-        steps["fdroid-references"] = {"status": "failed", "reason": "recipe rendering failed: " + meta.stderr[-300:]}
+    if campaign.get("lanes", {}).get("fdroid", {}).get("status") != "verified":
+        steps["fdroid-references"] = {"status": "skipped", "reason": "F-Droid qualification did not pass"}
     else:
-        try:
-            lanes.check_host_paths("fdroid-references", refs, Path(campaign["stage_log_directory"]))
-        except lanes.HostPathScanError as error:
-            steps["fdroid-references"] = {"status": "failed", "reason": str(error)}
+        build = sh(["bash", "scripts/build-fdroid-references.sh", f"--version={plan.version}",
+                    f"--build-number={plan.build}", f"--commit={commit}", f"--output-dir={refs_dir}"])
+        meta = sh(["bash", "scripts/build-fdroid.sh", f"--version={plan.version}", f"--build-number={plan.build}",
+                   f"--commit={commit}", "--metadata-only", f"--output-dir={meta_dir}"])
+        bundle = meta_dir / f"fractal-forge-fdroiddata-v{plan.version}.tar.gz"
+        recipe_path = meta_dir / "fdroiddata" / release_fdroid_mr.RECIPE_PATH
+        if build.returncode or not all(p.is_file() for p in refs):
+            steps["fdroid-references"] = {"status": "failed", "reason": (build.stderr or build.stdout)[-400:]}
+        elif meta.returncode or not bundle.is_file() or not recipe_path.is_file():
+            steps["fdroid-references"] = {"status": "failed", "reason": "recipe rendering failed: " + meta.stderr[-300:]}
         else:
-            steps["fdroid-references"] = _check_fdroid_image(sh, campaign, plan.build, commit, recipe_path, refs_dir)
+            try:
+                lanes.check_host_paths("fdroid-references", refs, Path(campaign["stage_log_directory"]))
+            except lanes.HostPathScanError as error:
+                steps["fdroid-references"] = {"status": "failed", "reason": str(error)}
+            else:
+                steps["fdroid-references"] = _check_fdroid_image(sh, campaign, plan.build, commit, recipe_path, refs_dir)
 
     files = [*_verified_paths(campaign, "linux"), *_verified_paths(campaign, "web")]
     if steps["fdroid-references"]["status"] == "published":
