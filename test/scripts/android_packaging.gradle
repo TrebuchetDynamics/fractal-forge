@@ -1,6 +1,7 @@
 gradle.projectsEvaluated {
     def app = gradle.rootProject.findProject(':app')
     if (!app) return
+    app.tasks.register('checkReleaseSigningInputs')
     app.tasks.register('checkPackaging') {
         doLast {
             def android = app.android
@@ -14,7 +15,10 @@ gradle.projectsEvaluated {
                 def excludes = android.packaging.jniLibs.excludes
                 assert excludes.containsAll(['**/arm64-v8a/**', '**/armeabi-v7a/**'])
                 assert !excludes.contains('**/x86_64/**')
-                assert android.buildTypes.release.signingConfig != null
+                def signing = android.buildTypes.release.signingConfig
+                assert signing.keyAlias == 'device-fixture'
+                assert signing.storeFile == app.rootProject.file('../external/app/fixture.jks')
+                assert signing.storeFile.isFile()
             } else {
                 assert android.buildTypes.release.signingConfig == null
                 def release = android.applicationVariants.find { it.name == 'release' }

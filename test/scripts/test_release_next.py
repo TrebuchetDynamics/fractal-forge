@@ -666,6 +666,77 @@ class FdroidDistributionTest(unittest.TestCase):
                 stage = 'fdroid-image-build' if self.image_started else 'fdroid-references-host-path-scan'
                 self.log = json.loads((root / f'logs/{stage}.json').read_text())
 
+    def test_unqualified_fdroid_never_builds_or_attaches_references(self):
+        plan = release_next.Plan('1.2.3', 142, 'a' * 40, False, 'Notes')
+        with tempfile.TemporaryDirectory() as tmp, patch('release_platform_lanes.publish_once') as publish:
+            root = Path(tmp)
+            linux = root / 'linux.zip'
+            linux.write_text('verified')
+            publish.return_value = {'publication': 'published'}
+            with patch('release_distribute.set_github_notes'), patch('release_fdroid_mr.FdroidMr') as mr:
+                for status in ('skipped-failed', 'skipped-unavailable', None):
+                    lanes = {'linux': {'status': 'verified', 'artifacts': [{'path': str(linux)}]}}
+                    if status:
+                        lanes['fdroid'] = {'status': status}
+                    steps = release_next.distribute(plan, plan.base_commit, {'lanes': lanes}, root, run=self.fail)
+                    self.assertEqual(steps['fdroid-references']['status'], 'skipped')
+                    self.assertEqual([a['name'] for a in publish.call_args.args[0]['artifacts']],
+                                     ['linux.zip', 'SHA256SUMS-partial'])
+                mr.assert_not_called()
+
+    def test_partial_release_can_add_verified_references_without_replacing_assets(self):
+        import release_platform_lanes as lanes
+        import release_distribute as dist
+
+        identity = {'version': '1.2.2', 'commit': 'a' * 40}
+        remote = {}
+
+        def github(command, **kwargs):
+            result = ''
+            if command[:2] == ['git', 'ls-remote']:
+                result = identity['commit'] + '\trefs/tags/v1.2.2\n'
+            elif command[2] == 'view':
+                if not remote:
+                    return subprocess.CompletedProcess(command, 1, '', 'release not found')
+                result = json.dumps({'assets': [{'name': name} for name in remote]})
+            elif command[2] == 'download':
+                (Path(command[-1]) / command[5]).write_bytes(remote[command[5]])
+            else:
+                self.assertIn(command[2], ('create', 'upload'))
+                for name in command[4:]:
+                    if name.startswith('--'):
+                        break
+                    path = Path(name)
+                    self.assertNotIn(path.name, remote)
+                    remote[path.name] = path.read_bytes()
+            return subprocess.CompletedProcess(command, 0, result, '')
+
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(lanes.shutil, 'which', return_value='gh'),
+              patch.object(lanes.subprocess, 'run', side_effect=github)):
+            root = Path(tmp)
+            linux, apk = root / 'linux.zip', root / 'android.apk'
+            linux.write_bytes(b'linux')
+            apk.write_bytes(b'apk')
+            for files in ([linux], [linux, apk]):
+                manifest = dist.write_checksums(files, root / 'SHA256SUMS', partial=apk not in files)
+                record = dist.asset_record(identity, [*files, manifest])
+                result = lanes.publish_once(record, lanes._github_write, lanes._github_readback)
+                self.assertEqual(result['publication'], 'published', result)
+            self.assertIn(b'android.apk', remote['SHA256SUMS'])
+            self.assertNotIn(b'android.apk', remote['SHA256SUMS-partial'])
+
+            # A missing file must not mask a later conflict in the same request.
+            before = remote.copy()
+            web = root / 'web.tar.gz'
+            web.write_bytes(b'new web')
+            linux.write_bytes(b'conflicting rebuild')
+            record = dist.asset_record(identity, [web, linux])
+            with patch.object(lanes, '_github_write', wraps=lanes._github_write) as write:
+                result = lanes.publish_once(record, write, lanes._github_readback)
+                self.assertEqual(result['publication'], 'publication-unknown')
+                write.assert_not_called()
+            self.assertEqual(remote, before)
+
     def test_reference_apk_with_host_path_is_not_published(self):
         self.distribute('host-path')
         self.assertEqual(self.refs['status'], 'failed')
@@ -675,7 +746,7 @@ class FdroidDistributionTest(unittest.TestCase):
         self.assertNotIn('/fixture/home/someone', self.refs['reason'])
         self.assertEqual(self.log['status'], 'failed')
         self.assertNotIn('/fixture/home/someone', json.dumps(self.log))
-        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
         self.assertEqual(self.mr['status'], 'skipped')
 
     def test_unreadable_reference_member_does_not_abort_other_destinations(self):
@@ -684,7 +755,7 @@ class FdroidDistributionTest(unittest.TestCase):
         self.assertFalse(self.image_started)
         self.assertIn('host-path-scan: cannot read fractal-forge-android-x86_64', self.refs['reason'])
         self.assertEqual(self.log['status'], 'failed')
-        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
 
     def test_log_write_error_does_not_abort_distribution_or_hide_timeout(self):
         with patch('sys.stderr', new_callable=StringIO) as messages:
@@ -694,7 +765,7 @@ class FdroidDistributionTest(unittest.TestCase):
         self.assertEqual(self.refs['status'], 'failed')
         self.assertIn('timed out', self.refs['reason'])
         self.assertIn(self.code, self.output)
-        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
         self.assertEqual(self.mr['status'], 'skipped')
 
     def test_image_build_failure_stops_fdroid_references(self):
@@ -710,7 +781,7 @@ class FdroidDistributionTest(unittest.TestCase):
                 elif fault != 'uncached':
                     self.assertIn(f'{self.code}: failed', self.refs['reason'])
                 self.assertIn(self.code, self.output)
-                self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+                self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
                 self.assertEqual(self.mr['status'], 'skipped')
                 self.assertEqual(self.log['status'], 'failed')
                 self.assertGreaterEqual(self.log['elapsed_seconds'], 0)
@@ -759,7 +830,8 @@ class ReleaseResultTest(unittest.TestCase):
         self.assertIn(f"https://github.com/{release_next.REPO}/releases/tag/v1.2.3", rows[1])
         self.assertIn("on the GitHub release", rows[2])
         self.assertIn("handed over", rows[4])
-        self.assertIn("F-Droid builds from the tag", rows[4])
+        self.assertIn("no recipe submitted", rows[4])
+        self.assertIn("fdroid_status.py --build 142", rows[4])
         self.assertEqual(hosts, "Not built on this host: Windows, macOS, iOS (no native host)")
         self.assertEqual(records, "Records: release-artifacts/release-1.2.3/summary.json")
         self.assertNotRegex(output, "skipped-unavailable|not-attempted|darwin")
@@ -816,6 +888,14 @@ class ReleaseResultTest(unittest.TestCase):
         self.assertIn("no test device", output.splitlines()[1])
         self.assertIn("fdroid scan exited 1", output.splitlines()[5])
         self.assertIn(self.campaign["stage_log_directory"], output.splitlines()[5])
+
+    def test_fdroid_handoff_requires_confirmed_reference_publication(self):
+        for status in ('failed', 'publication-unknown', None):
+            self.steps['github'] = {'status': status}
+            verdict, output = self.report()
+            self.assertEqual(verdict, 'partial')
+            self.assertIn('not confirmed', output.splitlines()[5])
+            self.assertNotIn('handed over', output)
 
     def test_fdroid_needs_both_steps_and_accepts_a_published_mr(self):
         self.steps["fdroid-mr"]["status"] = "published"

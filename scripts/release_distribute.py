@@ -42,7 +42,11 @@ def asset_record(identity: dict[str, str], paths: list[Path]) -> dict[str, Any]:
     return {"status": "verified", "identity": identity, "artifacts": artifacts}
 
 
-def write_checksums(paths: list[Path], target: Path) -> Path:
+def write_checksums(paths: list[Path], target: Path, *, partial: bool = False) -> Path:
+    # GitHub assets are immutable here. Reserve SHA256SUMS for the handoff
+    # with signed APKs, so a retry can add it without deleting prior evidence.
+    if partial:
+        target = target.with_name(target.name + "-partial")
     target.write_text("".join(f"{sha256_file(p)}  {p.name}\n" for p in sorted(paths, key=lambda p: p.name)))
     return target
 
