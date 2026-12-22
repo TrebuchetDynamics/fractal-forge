@@ -46,7 +46,6 @@
   "oftenBlank": [
     "celtic",
     "chair_tiling",
-    "coral_growth_3d",
     "ducky",
     "f0492_hyperbolic_cosine_mandelbrot",
     "fractal_canopy",
@@ -58,8 +57,6 @@
     "magnet1_julia",
     "magnet_type_1",
     "multijulia11",
-    "quaternion_julia_cubic_3d",
-    "recursive_sine_sphere",
     "steffensen_z5"
   ],
   "lowMeanChange": [

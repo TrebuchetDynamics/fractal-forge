@@ -43,8 +43,11 @@ const _editGlidePaths = [
 ];
 const randomRangeTask = 'VISUAL-RICHNESS-RANDOM-RANGE-1021';
 const shipTricornRangeTask = 'VISUAL-RICHNESS-SHIP-TRICORN-1022';
+const threeDRangeTask = 'VISUAL-RICHNESS-3D-RANGES-1024';
 const artStochasticRangeTask = 'VISUAL-RICHNESS-ART-STOCHASTIC-RANGE-1023';
 const _randomRangeDeltaHashes = {
+  threeDRangeTask:
+      '97f936105f4cf04f3736dfed63c8c60f0cac1ebffa2f65a5588ac500aafbc28b',
   randomRangeTask:
       '26aca6b04d479cae48471e90453ae7b5856a419ec4eb7222e070b12350c5a341',
   shipTricornRangeTask:
@@ -2850,6 +2853,14 @@ void validateVisualStage(Map stage,
         editRandomizeTask => const [
             'lib/core/controllers/fractal_controller.dart',
             'test/migration/param_interpolation_oracle_test.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
+        threeDRangeTask => const [
+            'lib/core/modules/builders/raymarched_3d/builder.dart',
+            'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+            'lib/core/modules/common_params.dart',
+            'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+            'lib/core/modules/fractals/recursive_sine_sphere_module.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         artStochasticRangeTask => const [

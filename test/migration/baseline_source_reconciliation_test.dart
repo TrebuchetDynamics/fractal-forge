@@ -77,6 +77,9 @@ void main() {
       'f0138_tricorn_z_1_5',
       'f0139_tricorn_z_2_5',
       'mandelbar_power7',
+      'coral_growth_3d',
+      'quaternion_julia_cubic_3d',
+      'recursive_sine_sphere',
       'art_phyllotaxis_spokes',
       'art_vogel_phyllotaxis',
       'brownian_tree_dla',
@@ -380,6 +383,7 @@ void main() {
       randomRangeTask,
       shipTricornRangeTask,
       editChoiceGlideTask,
+      threeDRangeTask,
       artStochasticRangeTask,
     ];
     final maintenanceTasks = [

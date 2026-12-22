@@ -881,6 +881,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(choiceGlide);
+  final threeDRange = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1024.json')
+      .readAsStringSync()) as Map;
+  expect(threeDRange.keys, unorderedEquals([
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/common_params.dart',
+    'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+    'lib/core/modules/fractals/recursive_sine_sphere_module.dart',
+    self,
+  ]));
+  applyTransition(threeDRange);
   final artStochastic = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1023.json')
       .readAsStringSync()) as Map;

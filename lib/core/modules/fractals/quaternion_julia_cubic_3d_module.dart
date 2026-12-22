@@ -36,12 +36,15 @@ FractalModule buildQuaternionJuliaCubic3DModule() {
     shaderAsset:
         'shaders/3d_and_hypercomplex/raymarched_volumes/quaternion_julia_cubic_3d_gpu.frag',
     parameters: [
+      // Outer slices and large combined constants can miss the set entirely.
       FractalParameter(
         id: 'sliceW',
         label: (l10n) => l10n.param4DSlice,
         type: FractalParamType.float,
         min: -1,
         max: 1,
+        randomMin: -0.45,
+        randomMax: 0.45,
         step: 0.01,
         defaultValue: 0.0,
       ),
@@ -50,6 +53,8 @@ FractalModule buildQuaternionJuliaCubic3DModule() {
           id: 'c$i',
           label: 'C$i',
           defaultValue: coordinates[i],
+          randomMin: -0.35,
+          randomMax: 0.35,
         ),
       CommonFractalParams.iterations(defaultValue: 14, min: 4, max: 20),
       CommonFractalParams.raySteps(defaultValue: 160),
