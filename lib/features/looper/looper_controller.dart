@@ -10,7 +10,7 @@ import 'package:flutter_fractals/core/controllers/params/fractal_param_value_nor
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/features/renderer/policy/precision_ladder_policy.dart';
-import 'looper_camera_sampler.dart';
+import 'package:flutter_fractals/core/controllers/input/looper_camera_sampler.dart';
 import 'package:vector_math/vector_math_64.dart';
 
 @immutable

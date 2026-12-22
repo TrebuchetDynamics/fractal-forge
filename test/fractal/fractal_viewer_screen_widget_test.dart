@@ -5371,7 +5371,7 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    testWidgets('preset-only toolbar Edit is undoable before debounce', (
+    testWidgets('preset-only toolbar Edit keeps its hint and is undoable on arrival', (
       tester,
     ) async {
       await tester.pumpWidget(await buildTestWidget());
@@ -5379,7 +5379,11 @@ void main() {
       expect(controller.module.id, 'mandelbrot');
       final start = _cameraBytes(controller.view);
       await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
-      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(controller.isAnimatingParams, isTrue);
+      expect(find.textContaining('Hold Edit for Controls'), findsOneWidget);
+      await tester.pump(const Duration(milliseconds: 440));
+      expect(find.textContaining('Hold Edit for Controls'), findsOneWidget);
       final edited = _cameraBytes(controller.view);
       expect(edited, isNot(start));
       expect(historyProvider.historyCount, 2);

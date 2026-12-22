@@ -4,7 +4,10 @@ import 'dart:math';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter/foundation.dart' show mapEquals;
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/controllers/params/fractal_param_randomizer.dart';
+import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -22,7 +25,6 @@ const _minChange = 0.01;
 const _blankThreshold = 0.97;
 const _minMeanChange = 0.05;
 const _repeated = 2;
-const _minPresets = 2;
 const _baselinePath = 'test/catalog/edit_randomize_audit_baseline.json';
 const _update = 'UPDATE_EDIT_RANDOMIZE_BASELINE';
 const _repair =
@@ -32,6 +34,7 @@ const _repair =
 Future<Uint8List> _render(
   FractalModule module,
   Map<String, Object> params,
+  FractalViewState view,
 ) async {
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   final shader = program.fragmentShader();
@@ -42,7 +45,7 @@ Future<Uint8List> _render(
       shader,
       FractalRenderState(
         params: params,
-        view: module.defaultPreset.view,
+        view: view,
         transparentBackground: false,
       ),
       _size,
@@ -85,22 +88,47 @@ Future<Uint8List> _render(
   );
 }
 
-Future<String> _measure(FractalModule module) async {
+Future<String> _measure(
+  FractalModule module,
+  FractalController controller,
+) async {
   if (module.shaderAsset.isEmpty) return 'unmeasured: no fragment shader asset';
   final params = <String, Object>{
     for (final p in module.parameters) p.id: p.defaultValue,
     ...module.defaultPreset.params,
   };
-  final base = await _render(module, params);
+  final anchor = module.defaultPreset.view;
+  Uint8List? base;
   var small = 0;
   var blank = 0;
   var total = 0.0;
   for (final seed in _seeds) {
-    final target = randomFractalParams(module.parameters, params, Random(seed));
+    final random = Random(seed);
+    var target = randomFractalParams(module.parameters, params, random);
+    var view = anchor;
+    var renderer = module;
     if (target == null) {
-      return module.builtInPresets.length < _minPresets ? 'nothing' : 'preset';
+      // Exercise the actual preset selection and sampler, including legacy
+      // IDs that open as a parameterized module in the viewer.
+      controller.selectModule(module, animate: false);
+      await controller.applyPreset(module.defaultPreset);
+      renderer = controller.module;
+      final before = controller.params;
+      base ??= await _render(renderer, before, controller.view);
+      final revision = controller.viewJumpRevision;
+      controller.randomizeParams(animate: false, random: random);
+      target = controller.params;
+      view = controller.view;
+      if (revision == controller.viewJumpRevision &&
+          mapEquals(before, target)) {
+        return anchor.trajectory != null
+            ? 'nothing: trajectory camera'
+            : 'nothing: no distinct preset or bounded camera';
+      }
+    } else {
+      base ??= await _render(module, params, anchor);
     }
-    final draw = _pixels(base, await _render(module, target));
+    final draw = _pixels(base, await _render(renderer, target, view));
     if (draw.changed < _minChange) small++;
     if (draw.blank) blank++;
     total += draw.changed;
@@ -115,8 +143,6 @@ Future<String> _measure(FractalModule module) async {
 Map<String, Object> _baseline(Map<String, String> measured) {
   final groups = <String, List<String>>{
     for (final name in [
-      'nothing',
-      'preset',
       'neverChanges',
       'oftenUnchanged',
       'oftenBlank',
@@ -124,16 +150,19 @@ Map<String, Object> _baseline(Map<String, String> measured) {
     ])
       name: [],
   };
+  final nothing = <String, String>{};
   final unmeasured = <String, String>{};
   for (final id in measured.keys.toList()..sort()) {
     final result = measured[id]!;
-    if (result.startsWith('unmeasured: ')) {
+    if (result.startsWith('nothing: ')) {
+      nothing[id] = result.substring('nothing: '.length);
+    } else if (result.startsWith('unmeasured: ')) {
       unmeasured[id] = result.substring('unmeasured: '.length);
     } else if (result != 'changes') {
       groups[result]!.add(id);
     }
   }
-  return {...groups, 'unmeasured': unmeasured};
+  return {'nothing': nothing, ...groups, 'unmeasured': unmeasured};
 }
 
 List<String> _differences(
@@ -142,9 +171,9 @@ List<String> _differences(
 ) {
   final expected = <String, String>{};
   for (final entry in baseline.entries) {
-    if (entry.key == 'unmeasured') {
+    if (entry.key == 'unmeasured' || entry.key == 'nothing') {
       (entry.value as Map).forEach(
-        (id, reason) => expected[id] = 'unmeasured: $reason',
+        (id, reason) => expected[id] = '${entry.key}: $reason',
       );
     } else {
       for (final id in entry.value as List) {
@@ -168,36 +197,46 @@ List<String> _differences(
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('a module that is missing from the baseline is reported', () {
-    const measured = {'example': 'nothing'};
+    const measured = {'example': 'nothing: trajectory camera'};
     final baseline = _baseline(measured);
-    (baseline['nothing'] as List).remove('example');
-    expect(_differences(baseline, measured), ['example: changes → nothing']);
+    (baseline['nothing'] as Map).remove('example');
+    expect(_differences(baseline, measured), [
+      'example: changes → nothing: trajectory camera',
+    ]);
   });
 
   test('a module that improved must leave the baseline', () {
     const measured = {'julia': 'changes'};
     final baseline = _baseline(measured);
-    (baseline['nothing'] as List).add('julia');
+    (baseline['nothing'] as Map)['julia'] = 'trajectory camera';
     expect(_differences(baseline, measured), [
-      'julia: improved (nothing → changes)',
+      'julia: improved (nothing: trajectory camera → changes)',
     ]);
   });
 
   test('quick Edit matches the production catalog baseline', () async {
     final stopwatch = Stopwatch()..start();
     final measured = <String, String>{};
-    for (final module in ModuleRegistry().modules) {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    for (final module in registry.modules) {
       if (module.shaderAsset.startsWith('shaders/diagnostic/') ||
           isNonFractalModule(module.id))
         continue;
       try {
-        measured[module.id] = await _measure(module);
+        measured[module.id] = await _measure(module, controller);
       } catch (error) {
         measured[module.id] =
             'unmeasured: ${error.toString().split('\n').first}';
       }
     }
     final actual = _baseline(measured);
+    expect(
+      (actual['nothing'] as Map).length,
+      lessThanOrEqualTo(12),
+      reason: '${actual['nothing']}',
+    );
     final counts = <String, int>{};
     for (final result in measured.values) {
       final name = result.split(':').first;

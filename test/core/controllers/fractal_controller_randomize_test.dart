@@ -56,8 +56,7 @@ void main() {
       var previous = _camera(controller.view);
       for (var i = 0; i < 2; i++) {
         // Restart the same RNG so independent draws would choose the same view.
-        // Include the default animated call used by Edit.
-        controller.randomizeParams(animate: i != 0, random: Random(1));
+        controller.randomizeParams(animate: false, random: Random(1));
         final next = _camera(controller.view);
         expect(presetViews, contains(next));
         expect(next, isNot(previous));
@@ -67,7 +66,95 @@ void main() {
     },
   );
 
-  test('a default-only module with one preset keeps its edited state', () {
+  testWidgets(
+    'Edit moves to a new place when a module has no shape parameter',
+    (tester) async {
+      final triangle = registry.byId('sierpinski_triangle');
+      controller.selectModule(triangle, animate: false);
+      controller.updateParam('colorScheme', 17);
+      controller.updateParam('iterations', 197);
+      controller.updateParam('bailout', 7.5);
+      final before = controller.params;
+      controller.randomizeParams(random: Random(1));
+      await tester.pump(const Duration(milliseconds: 600));
+      final target = _camera(controller.view);
+      expect(target, isNot(_camera(triangle.defaultPreset.view)));
+      expect(controller.params, before);
+
+      // The same draw from a distant camera stays near the default, not here.
+      controller.updateZoom(100);
+      controller.randomizeParams(animate: false, random: Random(1));
+      expect(_camera(controller.view), target);
+    },
+  );
+
+  testWidgets('Edit animates the view and does not jump', (tester) async {
+    for (final id in ['mandelbrot', 'sierpinski_triangle']) {
+      controller.selectModule(registry.byId(id), animate: false);
+      final start = controller.view;
+      final revision = controller.viewJumpRevision;
+      controller.randomizeParams(random: Random(1));
+      expect(_camera(controller.view), _camera(start), reason: id);
+      expect(controller.isAnimatingParams, isTrue);
+      await tester.pump(const Duration(milliseconds: 16));
+      final first = controller.view;
+      expect(controller.viewJumpRevision, revision);
+      await tester.pump(const Duration(milliseconds: 600));
+      final end = controller.view;
+      expect(controller.isAnimatingParams, isFalse);
+      expect(controller.viewJumpRevision, revision + 1);
+      expect(first.zoom, greaterThan(min(start.zoom, end.zoom)));
+      expect(first.zoom, lessThan(max(start.zoom, end.zoom)));
+      final eased = 1.0 - pow(35 / 36, 3);
+      expect(
+        log(first.zoom),
+        closeTo(log(start.zoom) * (1 - eased) + log(end.zoom) * eased, 1e-12),
+      );
+      expect(first.pan, start.pan + (end.pan - start.pan) * eased);
+    }
+  });
+
+  testWidgets('another Edit starts on screen and manual input takes over', (
+    tester,
+  ) async {
+    controller.randomizeParams(random: Random(1));
+    await tester.pump(const Duration(milliseconds: 96));
+    final mid = _camera(controller.view);
+    controller.randomizeParams(random: Random(2));
+    expect(_camera(controller.view), mid);
+    await tester.pump(const Duration(milliseconds: 16));
+    expect(_camera(controller.view), isNot(mid));
+    controller.updateZoom(3);
+    final manual = _camera(controller.view);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(_camera(controller.view), manual);
+  });
+
+  test(
+    'palette-only presets leave no distinct target, so Edit samples a view',
+    () {
+      final module = registry.byId('angrybrot');
+      expect(module.builtInPresets.length, greaterThanOrEqualTo(2));
+      controller.selectModule(module, animate: false);
+      final start = _camera(controller.view);
+      final params = controller.params;
+      controller.randomizeParams(animate: false, random: Random(1));
+      expect(_camera(controller.view), isNot(start));
+      expect(controller.params, params);
+    },
+  );
+
+  test('trajectory views are not sampled', () {
+    controller.selectModule(registry.byId('lorenz_2d'), animate: false);
+    final before = controller.view;
+    expect(before.trajectory, isNotNull);
+    controller.randomizeParams(random: Random(1));
+    expect(controller.isAnimatingParams, isFalse);
+    expect(_camera(controller.view), _camera(before));
+    expect(controller.view.trajectory, before.trajectory);
+  });
+
+  void selectCoarseModule({required bool secondPreset}) {
     final base = controller.module;
     final preset = base.defaultPreset.copyWith(
       moduleId: 'single_preset',
@@ -100,11 +187,37 @@ void main() {
           ),
         ],
         defaultPreset: preset,
-        builtInPresets: [preset],
+        builtInPresets: [
+          preset,
+          if (secondPreset)
+            preset.copyWith(
+              id: 'other',
+              params: {'rule': 'RL', 'coarse': 0.25},
+              view: preset.view.copyWith(zoom: 20),
+            ),
+        ],
         setUniforms: base.setUniforms,
       ),
       animate: false,
     );
+  }
+
+  testWidgets('reset drops only the camera of a numeric preset glide', (
+    tester,
+  ) async {
+    selectCoarseModule(secondPreset: true);
+    controller.randomizeParams(random: Random(1));
+    await tester.pump(const Duration(milliseconds: 96));
+    expect(controller.params['coarse'], inExclusiveRange(0, 0.25));
+    controller.resetView();
+    final reset = _camera(controller.view);
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(controller.params['coarse'], 0.25);
+    expect(_camera(controller.view), reset);
+  });
+
+  test('a single preset keeps edited non-randomizable values while moving', () {
+    selectCoarseModule(secondPreset: false);
     controller.updateParam('rule', 'RLL');
     controller.updateZoom(2);
     final before = controller.params;
@@ -114,7 +227,7 @@ void main() {
       returnsNormally,
     );
     expect(controller.params, before);
-    expect(_camera(controller.view), camera);
+    expect(_camera(controller.view), isNot(camera));
   });
 }
 

@@ -1,0 +1,14 @@
+{
+  "lib/core/controllers/fractal_controller.dart": {
+    "after": "4baeef90be1317e603a038c62d782e75f8de5c72da402543e3c1673c87b72d47",
+    "before": "618da9398c8b85ee1463c330e464e0a4d0e13901767082e935b0c88d3c2a7d83"
+  },
+  "lib/core/controllers/input/looper_camera_sampler.dart": {
+    "after": "ff5d10a3fc7e95c1f46e2ff43fcc236d1360b071fe0e4b9ba52418c0560b0f37",
+    "before": null
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "1f5dbdc7904f799030c347a009ca2f5ac901c96c150100b0dee8b7aff4ac016a",
+    "before": "a305b7762a968b4daf4dde04f7f44c649baeb9a04f4d94bd75638d16d300a02f"
+  }
+}
