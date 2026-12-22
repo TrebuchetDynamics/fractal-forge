@@ -1,0 +1,1 @@
+Explore clearer formula descriptions for root-finding fractals, cellular automata, geometry and tilings. Android builds now use a consistent Rust source path for F-Droid reproducibility.
