@@ -1,0 +1,11 @@
+load("@rattle//bazel:rules.bzl", "rattle_binary")
+
+rattle_binary(
+    name = "rattle_probe",
+    root = "main.rs",
+    srcs = ["main.rs"],
+    deps = [
+        "//:fractal_core",
+        "@rattle//library/std",
+    ],
+)
