@@ -437,7 +437,8 @@ final List<EscapeTimeConfig> _batch26TenthWaveResearchCatalog = [
           min: 0.08,
           max: 0.92,
           step: 0.01,
-          defaultValue: 0.34),
+          defaultValue: 0.34,
+          random: (0.45, 0.92)),
       _floatParam(
           id: 'mode',
           label: 'Curve Mode',

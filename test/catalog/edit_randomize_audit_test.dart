@@ -184,6 +184,12 @@ Map<String, Object> _baseline(Map<String, String> measured) {
               'Scale is the only shape setting and changes at most 5.2% of '
               'the 48×48 pixels at the default view.',
       },
+    if (groups['neverChanges']!.contains('l_system_plants_trees'))
+      'neverChangesReasons': {
+        'l_system_plants_trees':
+            'Branch Angle and Canopy together change under 2.5% of the 48×48 '
+            'pixels at every tested pair of values.',
+      },
     'unmeasured': unmeasured,
   };
 }
@@ -196,7 +202,8 @@ List<String> _differences(
   for (final entry in baseline.entries) {
     // Reasons are checked by the full baseline comparison, not a separate class.
     if (entry.key == 'oftenBlankReasons' ||
-        entry.key == 'lowMeanChangeReasons') {
+        entry.key == 'lowMeanChangeReasons' ||
+        entry.key == 'neverChangesReasons') {
       continue;
     }
     if (entry.key == 'unmeasured' || entry.key == 'nothing') {

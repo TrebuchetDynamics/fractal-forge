@@ -56,6 +56,9 @@ List<FractalModule> buildSharedNumberTheoryCatalogModules() =>
                   max: 15,
                   step: 1,
                   defaultValue: entry.b,
+                  // Only b = 2 gives a picture at the default view.
+                  randomMin: 2,
+                  randomMax: 2,
                 ),
               ],
             )))

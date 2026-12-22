@@ -11,26 +11,17 @@
     "thomas_attractor": "trajectory camera"
   },
   "neverChanges": [
-    "arnoux_rauzy_fractal",
-    "f0534_weierstrass_elliptic",
     "glynn",
     "herman_ring_julia",
     "l_system_plants_trees",
     "mandelbrot_hardgrad",
     "mandelbrot_simple",
     "mandelbrot_tex",
-    "vase",
-    "weierstrass_elliptic"
+    "vase"
   ],
   "oftenUnchanged": [
-    "bedford_mcmullen_carpet",
     "celtic_power5",
-    "celtic_power7",
-    "de_rham_curve_family",
-    "f0763_weierstrass_function_a_0_3_b_7",
-    "rep_tile_explorer",
-    "self_affine_finite_type",
-    "weierstrass_function"
+    "celtic_power7"
   ],
   "oftenBlank": [
     "celtic",
@@ -60,6 +51,9 @@
   "lowMeanChangeReasons": {
     "inversive_limit_set_3d": "Sphere Radius changes under 4% of the 48×48 pixels at every tested value, and the two presets differ on under 5%.",
     "kifs_koch_fold": "Scale is the only shape setting and changes at most 5.2% of the 48×48 pixels at the default view."
+  },
+  "neverChangesReasons": {
+    "l_system_plants_trees": "Branch Angle and Canopy together change under 2.5% of the 48×48 pixels at every tested pair of values."
   },
   "unmeasured": {
     "coupled_logistic_map_lattice": "no fragment shader asset",
