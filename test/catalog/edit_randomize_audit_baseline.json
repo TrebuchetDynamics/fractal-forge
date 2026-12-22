@@ -69,6 +69,9 @@
     "mobius_echo_nest",
     "ternary_cayley_lumen"
   ],
+  "oftenBlankReasons": {
+    "levy_brownian_paths": "At the default view, every tested path mode and jumpiness setting leaves over 97% of the 48×48 pixels in one color bin."
+  },
   "unmeasured": {
     "coupled_logistic_map_lattice": "no fragment shader asset",
     "dla_3d": "no fragment shader asset",

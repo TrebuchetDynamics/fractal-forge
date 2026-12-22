@@ -7,6 +7,7 @@ import 'dart:ui' as ui;
 import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/controllers/params/fractal_param_randomizer.dart';
+import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
@@ -162,7 +163,17 @@ Map<String, Object> _baseline(Map<String, String> measured) {
       groups[result]!.add(id);
     }
   }
-  return {'nothing': nothing, ...groups, 'unmeasured': unmeasured};
+  return {
+    'nothing': nothing,
+    ...groups,
+    if (groups['oftenBlank']!.contains('levy_brownian_paths'))
+      'oftenBlankReasons': {
+        'levy_brownian_paths':
+            'At the default view, every tested path mode and jumpiness setting '
+            'leaves over 97% of the 48×48 pixels in one color bin.',
+      },
+    'unmeasured': unmeasured,
+  };
 }
 
 List<String> _differences(
@@ -171,6 +182,8 @@ List<String> _differences(
 ) {
   final expected = <String, String>{};
   for (final entry in baseline.entries) {
+    // Reasons are checked by the full baseline comparison, not a separate class.
+    if (entry.key == 'oftenBlankReasons') continue;
     if (entry.key == 'unmeasured' || entry.key == 'nothing') {
       (entry.value as Map).forEach(
         (id, reason) => expected[id] = '${entry.key}: $reason',
@@ -213,6 +226,63 @@ void main() {
       'julia: improved (nothing: trajectory camera → changes)',
     ]);
   });
+
+  test('a random range replaces the near-default rule of a Julia seed', () {
+    FractalParameter seed({double? randomMin, double? randomMax}) =>
+        FractalParameter(
+          id: 'juliaCReal',
+          label: (_) => 'Julia c real',
+          type: FractalParamType.float,
+          min: -2,
+          max: 2,
+          step: 0.01,
+          defaultValue: 0.25,
+          randomMin: randomMin,
+          randomMax: randomMax,
+        );
+    final ranged = seed(randomMin: 1.0, randomMax: 1.5);
+    final plain = seed();
+    final drawn = <double>{};
+    for (var i = 0; i < 100; i++) {
+      final value = randomFractalParamValue(ranged, Random(i)) as double;
+      expect(value, inInclusiveRange(1.0, 1.5), reason: 'seed $i');
+      drawn.add(value);
+      // Without a range the draw stays within 0.35 of the default.
+      final near = randomFractalParamValue(plain, Random(i)) as double;
+      expect(near, inInclusiveRange(-0.1, 0.6), reason: 'seed $i');
+    }
+    // The draws fill the range; they are not the default clamped to one end.
+    expect(drawn.length, greaterThan(20));
+  });
+
+  for (final id in ['hopalong', 'inversion_fold_lattice', 'yinfinite_julia']) {
+    test(
+      '$id: each random draw is visible and differs from the default',
+      () async {
+        final module = ModuleRegistry().byId(id);
+        final params = <String, Object>{
+          for (final p in module.parameters) p.id: p.defaultValue,
+          ...module.defaultPreset.params,
+        };
+        final view = module.defaultPreset.view;
+        final base = await _render(module, params, view);
+        for (final seed in _seeds) {
+          final target = randomFractalParams(
+            module.parameters,
+            params,
+            Random(seed),
+          )!;
+          final draw = _pixels(base, await _render(module, target, view));
+          expect(
+            draw.changed,
+            greaterThan(_minChange),
+            reason: 'seed $seed $target',
+          );
+          expect(draw.blank, isFalse, reason: 'seed $seed $target');
+        }
+      },
+    );
+  }
 
   test('quick Edit matches the production catalog baseline', () async {
     final stopwatch = Stopwatch()..start();
