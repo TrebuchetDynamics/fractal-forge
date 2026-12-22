@@ -46,6 +46,8 @@ const List<SharedExactEscapeCatalogEntry> sharedExactEscapeCatalogEntries = [
         max: 8,
         step: 0.1,
         defaultValue: 4.0,
+        // The first step escapes at every point, so g₂ changes no pixel.
+        preserveOnRandomize: true,
       ),
     ],
   ),

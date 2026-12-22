@@ -49,6 +49,7 @@ FractalParameter _floatParam({
   required double step,
   required double defaultValue,
   (double, double)? random,
+  bool preserveOnRandomize = false,
 }) =>
     FractalParameter(
       id: id,
@@ -60,6 +61,7 @@ FractalParameter _floatParam({
       defaultValue: defaultValue,
       randomMin: random?.$1,
       randomMax: random?.$2,
+      preserveOnRandomize: preserveOnRandomize,
     );
 
 /// [random] narrows Randomize parameters draws; the slider keeps 1 to 24.
