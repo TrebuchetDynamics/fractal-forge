@@ -21,6 +21,10 @@ class SharedJuliaCatalogEntry {
   final int defaultIterations;
   final int defaultColorScheme;
 
+  /// Narrow Randomize parameters draws of the seed; the sliders keep -2 to 2.
+  final (double, double)? randomReal;
+  final (double, double)? randomImag;
+
   const SharedJuliaCatalogEntry({
     required this.id,
     required this.name,
@@ -31,6 +35,8 @@ class SharedJuliaCatalogEntry {
     this.defaultZoom = 1.25,
     this.defaultIterations = 280,
     this.defaultColorScheme = 0,
+    this.randomReal,
+    this.randomImag,
   });
 }
 
@@ -284,6 +290,9 @@ const List<SharedJuliaCatalogEntry> sharedJuliaCatalogEntries = [
     defaultZoom: 12.8344427091,
     defaultIterations: 320,
     defaultColorScheme: 50,
+    // At this zoom the picture is one colour for almost every other seed.
+    randomReal: (0.3, 0.4),
+    randomImag: (-0.02, 0.02),
   ),
 ];
 
@@ -309,6 +318,8 @@ FractalModule _buildSharedJuliaModule(SharedJuliaCatalogEntry entry) {
       max: 2.0,
       step: 0.01,
       defaultValue: entry.cReal,
+      randomMin: entry.randomReal?.$1,
+      randomMax: entry.randomReal?.$2,
     ),
     FractalParameter(
       id: 'juliaCImag',
@@ -318,6 +329,8 @@ FractalModule _buildSharedJuliaModule(SharedJuliaCatalogEntry entry) {
       max: 2.0,
       step: 0.01,
       defaultValue: entry.cImag,
+      randomMin: entry.randomImag?.$1,
+      randomMax: entry.randomImag?.$2,
     ),
   ];
 

@@ -83,6 +83,7 @@ final List<EscapeTimeConfig> _batch20NextWaveResearchCatalog = [
         max: 2.5,
         step: 0.05,
         defaultValue: 1.15,
+        random: (0.9, 2.5),
       ),
       _floatParam(
         id: 'jitter',
@@ -99,6 +100,7 @@ final List<EscapeTimeConfig> _batch20NextWaveResearchCatalog = [
         max: 9999,
         step: 1,
         defaultValue: 37,
+        random: (0, 3000),
       ),
     ],
   ),

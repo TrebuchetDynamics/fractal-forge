@@ -1,0 +1,38 @@
+{
+  "lib/core/controllers/params/fractal_param_randomizer.dart": {
+    "after": "c74cefb8f4285bfe362a033cd5fd78d8617caef75cbcb6f1359539aeb9a79c98",
+    "before": "5e59b8c8ce9538eee7621b60c05e0c494e5f9dc25cad945bb2851fc14e945697"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart": {
+    "after": "af76208d58d868953a19a597690165c05cccb9201ac79e056291ac2bf22e0334",
+    "before": "6e3f44c41711d292bfed101a959aff702c4e640bb68d7012ca3b0ea71e324d50"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart": {
+    "after": "b86d7d0acbc971da9ff217e25b85ed4281938cffdfc3bd3fa8bc8b503f9f89d0",
+    "before": "b9dd1e9be1323ab15c3f3fa0939ad23de3a690138ea1067871521d102e67b56b"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_20_next_wave_research.dart": {
+    "after": "dca4a1a974e7c7af435c7caef2448ef89abe187409bf4a283e88d9a47bb21b29",
+    "before": "223e9860cb14c06261ee87320b5d119acc02a7eced83bc1a2f62b03614e457eb"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_24_eighth_wave_research.dart": {
+    "after": "189da7e3c8784a72bed0468f9bea3d1fdeb5c87f86384c4d9c6e601be35e5241",
+    "before": "667e52c6f3095d7517070cb6a330073af55cbcadca09d539527d0d1b5bdd75f2"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_30_high_impact_visuals.dart": {
+    "after": "2fca36ed00b9c0db7c4d53a81790218802749ac07f7973635fae9e63dae96030",
+    "before": "e1a6b3f46302553bded0488e1b81d29b51cd9d78d3345b5da1b9fcf8a2a9d9de"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_33_fractal_art_gallery.dart": {
+    "after": "8dffc568e2e27a0e099cf316f60cf2f04d126f39aa24675b7ee83210f81d54d5",
+    "before": "7461571d2125da3711303a092b87daa5fed2c3f495499e9bacb561ac5fbd3440"
+  },
+  "lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart": {
+    "after": "431b0c6d80ceb7849e255c28e3e1b871e6f4ec2f7b2c073249cfa2483117450b",
+    "before": "b057167538ccbbdb63e114257db921a422f14bdb04763ee5295717c94b5fa9d1"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "cd75fc176f9d2d50a6e30c8a107fbe4c3a621c0b43d309250e1ff759f0509462",
+    "before": "72b7987b4b26bdde2950e0c175a3cc097dca30019b1946e38b4792a042c37bcd"
+  }
+}

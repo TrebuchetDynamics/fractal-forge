@@ -769,6 +769,7 @@ final List<EscapeTimeConfig> _kaleidoscopesCatalog = [
         max: 1.0,
         step: 0.01,
         defaultValue: 0.5,
+        random: (0.2, 1.0),
       ),
     ],
   ),

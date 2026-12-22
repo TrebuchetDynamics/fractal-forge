@@ -77,6 +77,14 @@ void main() {
       'f0138_tricorn_z_1_5',
       'f0139_tricorn_z_2_5',
       'mandelbar_power7',
+      'art_phyllotaxis_spokes',
+      'art_vogel_phyllotaxis',
+      'brownian_tree_dla',
+      'fixed_point_iteration',
+      'hopalong',
+      'inversion_fold_lattice',
+      'noor_newton',
+      'yinfinite_julia',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -372,6 +380,7 @@ void main() {
       randomRangeTask,
       shipTricornRangeTask,
       editChoiceGlideTask,
+      artStochasticRangeTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

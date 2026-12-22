@@ -132,6 +132,34 @@ void main() {
     expect(values, {2, 3});
   });
 
+  test('a random range replaces the near-default rule of a Julia seed', () {
+    FractalParameter seed({double? randomMin, double? randomMax}) =>
+        FractalParameter(
+          id: 'juliaCReal',
+          label: (_) => 'Julia c real',
+          type: FractalParamType.float,
+          min: -2,
+          max: 2,
+          step: 0.01,
+          defaultValue: 0.25,
+          randomMin: randomMin,
+          randomMax: randomMax,
+        );
+    final ranged = seed(randomMin: 1.0, randomMax: 1.5);
+    final plain = seed();
+    final drawn = <double>{};
+    for (var i = 0; i < 100; i++) {
+      final value = randomFractalParamValue(ranged, Random(i)) as double;
+      expect(value, inInclusiveRange(1.0, 1.5), reason: 'seed $i');
+      drawn.add(value);
+      // Without a range the draw stays within 0.35 of the default.
+      final near = randomFractalParamValue(plain, Random(i)) as double;
+      expect(near, inInclusiveRange(-0.1, 0.6), reason: 'seed $i');
+    }
+    // The draws fill the range; they are not the default clamped to one end.
+    expect(drawn.length, greaterThan(20));
+  });
+
   for (final id in [
     'buffalo_cubic',
     'buffalo_power6_julia',
@@ -146,6 +174,9 @@ void main() {
     'f0138_tricorn_z_1_5',
     'f0139_tricorn_z_2_5',
     'mandelbar_power7',
+    'hopalong',
+    'inversion_fold_lattice',
+    'yinfinite_julia',
   ]) {
     test(
       '$id: each random draw is visible and differs from the default',

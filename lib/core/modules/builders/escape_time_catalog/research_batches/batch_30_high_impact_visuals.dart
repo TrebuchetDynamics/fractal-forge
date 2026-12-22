@@ -28,6 +28,7 @@ final List<EscapeTimeConfig> _batch30HighImpactVisualsCatalog = [
         max: 1.2,
         step: 0.01,
         defaultValue: 1.0,
+        random: (0.1, 1.2),
       ),
       _floatParam(
         id: 'juliaImag',
@@ -36,6 +37,7 @@ final List<EscapeTimeConfig> _batch30HighImpactVisualsCatalog = [
         max: 1.2,
         step: 0.01,
         defaultValue: 0.12,
+        random: (0.1, 0.8),
       ),
       _floatParam(
         id: 'foldRotation',
@@ -44,6 +46,7 @@ final List<EscapeTimeConfig> _batch30HighImpactVisualsCatalog = [
         max: 0.6,
         step: 0.005,
         defaultValue: 0.05,
+        random: (-0.6, 0.15),
       ),
       _floatParam(
         id: 'trapWeight',

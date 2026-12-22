@@ -881,6 +881,21 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(choiceGlide);
+  final artStochastic = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1023.json')
+      .readAsStringSync()) as Map;
+  expect(artStochastic.keys, unorderedEquals([
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_20_next_wave_research.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_24_eighth_wave_research.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_30_high_impact_visuals.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_33_fractal_art_gallery.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart',
+    self,
+  ]));
+  applyTransition(artStochastic);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

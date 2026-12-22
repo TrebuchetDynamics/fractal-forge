@@ -30,6 +30,7 @@ final List<EscapeTimeConfig> _batch24EighthWaveResearchCatalog = [
         max: 1.0,
         step: 0.05,
         defaultValue: 0.8,
+        random: (0.6, 1.0),
       ),
       _floatParam(
         id: 'beta',
@@ -38,6 +39,7 @@ final List<EscapeTimeConfig> _batch24EighthWaveResearchCatalog = [
         max: 1.0,
         step: 0.05,
         defaultValue: 0.8,
+        random: (0.5, 1.0),
       ),
       _floatParam(
         id: 'gamma',
@@ -46,6 +48,7 @@ final List<EscapeTimeConfig> _batch24EighthWaveResearchCatalog = [
         max: 1.0,
         step: 0.05,
         defaultValue: 0.8,
+        random: (0.6, 1.0),
       ),
     ],
   ),
