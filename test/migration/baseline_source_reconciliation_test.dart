@@ -419,6 +419,7 @@ void main() {
       threeDEditDrawsTask,
       curveTilingRangeTask,
       escapeEditTask,
+      branchingTreeTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

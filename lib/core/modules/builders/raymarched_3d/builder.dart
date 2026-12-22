@@ -217,12 +217,22 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
     animationCapability: config.animationCapability,
     shaderAsset: config.shaderAsset,
     parameters: parameters,
-    defaultPreset: sculpturalBulb
-        ? defaultPreset.copyWith(
-            params: {...defaultParams, 'colorScheme': 4},
-            view: mandelbulbSculpturalView(),
-          )
-        : defaultPreset,
+    defaultPreset: switch (config.id) {
+      'mandelbulb' => defaultPreset.copyWith(
+        params: {...defaultParams, 'colorScheme': 4},
+        view: mandelbulbSculpturalView(),
+      ),
+      // Look up into the forks. Keep schema defaults for old compact links.
+      'sculpture_branching_tree' => defaultPreset.copyWith(
+        params: {...defaultParams, 'power': 28.0, 'iterations': 9, 'steps': 96},
+        view: FractalViewState(
+          pan: Vector2(0, 0.12),
+          zoom: 0.96,
+          rotation: Vector3(-0.38, -0.36, 0),
+        ),
+      ),
+      _ => defaultPreset,
+    },
     // Keep the generated Classic and named presets on their historical state.
     builtInPresets: buildBuiltInPresetList(
       moduleId: config.id,

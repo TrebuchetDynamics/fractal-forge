@@ -867,116 +867,125 @@ class _FractalRendererState extends State<FractalRenderer>
     // Create the base fractal content. Keep stable controller-derived values
     // outside the animation tick closure; render-only palette lerp is per frame.
     FractalRenderState? captureState;
-    Widget fractalContent = SizedBox(
-      width: double.infinity,
-      height: double.infinity,
-      child: AnimatedBuilder(
-        animation: _animationController,
-        builder: (context, child) {
-          final now = DateTime.now();
-          widget.onShaderFrame?.call();
-          if (!_firstFrameLogged) {
-            _firstFrameLogged = true;
-            final dt =
-                now.difference(_shaderLoadStartedAt ?? now).inMilliseconds;
-            if (kDebugMode) {
-              AppLogger.instance.debug('perf', 'gpu_first_frame', data: {
-                'first_frame_ms': dt,
-                'module': controller.module.id,
-                'backend': 'gpu',
-              });
-            }
-            if (RuntimeModeService.playwrightCatalogSmoke) {
-              print(
-                  'PLAYWRIGHT_CATALOG_SMOKE_FIRST_FRAME:${controller.module.id}');
-            }
-          }
+    // Camera gestures rebuild the static tree directly. Only install the
+    // animation and warp widgets when an effect actually needs them.
+    final staticTree = module.id == 'sculpture_branching_tree' &&
+        !_animationController.isAnimating &&
+        !controller.fluidModeEnabled;
+    Widget buildFrame(BuildContext context, Widget? child) {
+      final now = DateTime.now();
+      widget.onShaderFrame?.call();
+      if (!_firstFrameLogged) {
+        _firstFrameLogged = true;
+        final dt =
+            now.difference(_shaderLoadStartedAt ?? now).inMilliseconds;
+        if (kDebugMode) {
+          AppLogger.instance.debug('perf', 'gpu_first_frame', data: {
+            'first_frame_ms': dt,
+            'module': controller.module.id,
+            'backend': 'gpu',
+          });
+        }
+        if (RuntimeModeService.playwrightCatalogSmoke) {
+          print(
+              'PLAYWRIGHT_CATALOG_SMOKE_FIRST_FRAME:${controller.module.id}');
+        }
+      }
 
-          // Sampled frame-time logging: measure and log every 10th GPU frame.
-          _gpuFrameCount++;
-          final prev = _gpuLastFrameAt;
-          _gpuLastFrameAt = now;
-          if (kDebugMode && _gpuFrameCount % 60 == 0 && prev != null) {
-            final frameMs = now.difference(prev).inMicroseconds / 1000.0;
-            AppLogger.instance.debug('perf', 'gpu_frame', data: {
-              'frame_ms': frameMs.toStringAsFixed(2),
-              'frame': _gpuFrameCount,
-              'module': controller.module.id,
-            });
-          }
+      // Sampled frame-time logging: measure and log every 10th GPU frame.
+      _gpuFrameCount++;
+      final prev = _gpuLastFrameAt;
+      _gpuLastFrameAt = now;
+      if (kDebugMode && _gpuFrameCount % 60 == 0 && prev != null) {
+        final frameMs = now.difference(prev).inMicroseconds / 1000.0;
+        AppLogger.instance.debug('perf', 'gpu_frame', data: {
+          'frame_ms': frameMs.toStringAsFixed(2),
+          'frame': _gpuFrameCount,
+          'module': controller.module.id,
+        });
+      }
 
-          final renderState = staticRenderState ??
-              FractalRenderState(
-                params: Map<String, Object>.from(gpuParams)
-                  ..['colorScheme'] = _paletteTransition.valueFor(
-                    target: controllerParams['colorScheme'],
-                    now: now,
-                    min: colorMin,
-                    max: colorMax,
-                    animate: widget.animationEnabled && !_isAutomatedTest,
-                  ),
-                view: controllerView,
-                transparentBackground: controller.transparentBackground,
-              );
+      final renderState = staticRenderState ??
+          FractalRenderState(
+            params: Map<String, Object>.from(gpuParams)
+              ..['colorScheme'] = _paletteTransition.valueFor(
+                target: controllerParams['colorScheme'],
+                now: now,
+                min: colorMin,
+                max: colorMax,
+                animate: widget.animationEnabled && !_isAutomatedTest,
+              ),
+            view: controllerView,
+            transparentBackground: controller.transparentBackground,
+          );
 
-          if (paletteTransitionActive &&
-              !_paletteTransition.isActiveAt(now) &&
-              !_paletteTransition.wouldAnimateTo(
-                controllerParams['colorScheme'],
-              )) {
-            _scheduleTickerSync(module: module, controller: controller);
-          }
+      if (paletteTransitionActive &&
+          !_paletteTransition.isActiveAt(now) &&
+          !_paletteTransition.wouldAnimateTo(
+            controllerParams['colorScheme'],
+          )) {
+        _scheduleTickerSync(module: module, controller: controller);
+      }
 
-          captureState = renderState;
-          final frameTime = _animationController.value * 1000.0;
-          final snapshotSink = widget.renderSnapshotSink;
-          if (snapshotSink != null) {
-            snapshotSink.snapshot = FractalRenderSnapshot(
-              module: effectiveModule,
-              state: renderState,
-              time: frameTime,
-              glowEnabled: controller.glowEnabled,
-              glowSigma: controller.glowSigma,
-              glowIntensity: controller.glowIntensity,
-              kaleidoscopeEnabled: controller.kaleidoscopeEnabled,
-              kaleidoscopeSectors: controller.kaleidoscopeSectors,
-              kaleidoscopeMirror: controller.kaleidoscopeMirror,
-              kaleidoscopeRotation: controller.kaleidoscopeRotation,
-              kaleidoscopeMirrorMode: controller.kaleidoscopeMirrorMode,
-            );
-          }
-          final paint = CustomPaint(
-            painter: FractalCanvas(
-              module: effectiveModule,
-              state: renderState,
-              time: frameTime,
-              shader: _currentFragmentShader(_program!),
-              glowEnabled: controller.glowEnabled,
-              glowSigma: controller.glowSigma,
-              glowIntensity: controller.glowIntensity,
-              kaleidoscopeEnabled: controller.kaleidoscopeEnabled,
-              kaleidoscopeSectors: controller.kaleidoscopeSectors,
-              kaleidoscopeMirror: controller.kaleidoscopeMirror,
-              kaleidoscopeRotation: controller.kaleidoscopeRotation,
-              kaleidoscopeMirrorMode: controller.kaleidoscopeMirrorMode,
+      captureState = renderState;
+      final frameTime = _animationController.value * 1000.0;
+      final snapshotSink = widget.renderSnapshotSink;
+      if (snapshotSink != null) {
+        snapshotSink.snapshot = FractalRenderSnapshot(
+          module: effectiveModule,
+          state: renderState,
+          time: frameTime,
+          glowEnabled: controller.glowEnabled,
+          glowSigma: controller.glowSigma,
+          glowIntensity: controller.glowIntensity,
+          kaleidoscopeEnabled: controller.kaleidoscopeEnabled,
+          kaleidoscopeSectors: controller.kaleidoscopeSectors,
+          kaleidoscopeMirror: controller.kaleidoscopeMirror,
+          kaleidoscopeRotation: controller.kaleidoscopeRotation,
+          kaleidoscopeMirrorMode: controller.kaleidoscopeMirrorMode,
+        );
+      }
+      final paint = CustomPaint(
+        painter: FractalCanvas(
+          module: effectiveModule,
+          state: renderState,
+          time: frameTime,
+          shader: _currentFragmentShader(_program!),
+          glowEnabled: controller.glowEnabled,
+          glowSigma: controller.glowSigma,
+          glowIntensity: controller.glowIntensity,
+          kaleidoscopeEnabled: controller.kaleidoscopeEnabled,
+          kaleidoscopeSectors: controller.kaleidoscopeSectors,
+          kaleidoscopeMirror: controller.kaleidoscopeMirror,
+          kaleidoscopeRotation: controller.kaleidoscopeRotation,
+          kaleidoscopeMirrorMode: controller.kaleidoscopeMirrorMode,
+        ),
+        size: staticTree ? Size.infinite : Size.zero,
+        child: staticTree ? null : const SizedBox.shrink(),
+      );
+
+      if (staticTree) return paint;
+      return FluidWarpEffect(
+        enabled: controller.fluidModeEnabled,
+        strength: controller.fluidStrength,
+        time: frameTime,
+        touchPosition: _fluidPointerLocal,
+        touchVelocity: _fluidPointerVelocity,
+        secondaryTouchPosition: _fluidSecondaryPointer,
+        secondaryTouchActive: _fluidSecondaryActive,
+        touchActive: _fluidPointerActive,
+        child: paint,
+      );
+    }
+
+    Widget fractalContent = staticTree
+        ? buildFrame(context, null)
+        : SizedBox.expand(
+            child: AnimatedBuilder(
+              animation: _animationController,
+              builder: buildFrame,
             ),
-            child: const SizedBox.shrink(),
           );
-
-          return FluidWarpEffect(
-            enabled: controller.fluidModeEnabled,
-            strength: controller.fluidStrength,
-            time: frameTime,
-            touchPosition: _fluidPointerLocal,
-            touchVelocity: _fluidPointerVelocity,
-            secondaryTouchPosition: _fluidSecondaryPointer,
-            secondaryTouchActive: _fluidSecondaryActive,
-            touchActive: _fluidPointerActive,
-            child: paint,
-          );
-        },
-      ),
-    );
 
     // Wrap with morph transition effect
     if (controller.isMorphing) {

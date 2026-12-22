@@ -7,6 +7,7 @@ import 'package:flutter_fractals/core/modules/builders/raymarched_3d/fractal_scu
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vector_math/vector_math_64.dart';
 
 /// Guards the Fractal Art Gallery (2D) and Fractal Sculpture Gallery (3D):
 /// identity, hidden-variant defaults, a CPU mirror of the shader's XOR
@@ -180,7 +181,8 @@ void main() {
   });
 
   group('render health of every default view', () {
-    Future<Uint8List> render(FractalModule module, int size) async {
+    Future<Uint8List> render(FractalModule module, int size,
+        {FractalRenderState? state}) async {
       final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
       final shader = program.fragmentShader();
       ui.Picture? picture;
@@ -189,11 +191,12 @@ void main() {
         final s = ui.Size(size.toDouble(), size.toDouble());
         module.setUniforms(
           shader,
-          FractalRenderState(
-            params: module.defaultPreset.params,
-            view: module.defaultPreset.view,
-            transparentBackground: false,
-          ),
+          state ??
+              FractalRenderState(
+                params: module.defaultPreset.params,
+                view: module.defaultPreset.view,
+                transparentBackground: false,
+              ),
           s,
           0,
         );
@@ -211,6 +214,26 @@ void main() {
         shader.dispose();
       }
     }
+
+    test('64x on the first fork sees the surface, not the trunk interior', () async {
+      final tree = registry.byId('sculpture_branching_tree');
+      final pixels = await render(tree, 48,
+          state: FractalRenderState(
+            params: tree.defaultPreset.params,
+            view: tree.defaultPreset.view.copyWith(
+              zoom: 64,
+              pan: Vector2(0, -0.2),
+              rotation: Vector3.zero(),
+            ),
+            transparentBackground: true,
+          ));
+      final reds = <int>{};
+      for (var i = 0; i < pixels.length; i += 4) {
+        expect(pixels[i + 3], 255);
+        reds.add(pixels[i]);
+      }
+      expect(reds.length, greaterThan(8), reason: 'flat inside-camera hit');
+    });
 
     final signatures = <String, String>{};
     for (final id in [..._artVariants.keys, ..._sculptures.keys]) {
