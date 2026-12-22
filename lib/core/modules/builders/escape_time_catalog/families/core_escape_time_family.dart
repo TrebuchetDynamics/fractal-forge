@@ -176,6 +176,7 @@ final List<EscapeTimeConfig> _coreEscapeTimeFamilyCatalog = [
         max: 16.0,
         step: 0.1,
         defaultValue: 2.0,
+        random: (1.8, 2.1),
       ),
     ],
     extraPresets: [

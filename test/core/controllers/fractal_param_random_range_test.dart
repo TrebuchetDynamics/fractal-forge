@@ -136,6 +136,16 @@ void main() {
     'buffalo_cubic',
     'buffalo_power6_julia',
     'celtic_power6_julia',
+    'burning_ship',
+    'perpendicular_burning_ship',
+    'perpendicular_burning_ship_julia',
+    'tricorn_cubic',
+    'tricorn_power4_julia',
+    'tricorn_cubic_julia',
+    'tricorn_power6_julia',
+    'f0138_tricorn_z_1_5',
+    'f0139_tricorn_z_2_5',
+    'mandelbar_power7',
   ]) {
     test(
       '$id: each random draw is visible and differs from the default',

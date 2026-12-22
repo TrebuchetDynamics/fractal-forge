@@ -83,13 +83,15 @@ FractalParameter _signedPowerParam(double defaultValue) => _floatParam(
       defaultValue: defaultValue,
     );
 
-FractalParameter _power16Param(double defaultValue) => _floatParam(
+FractalParameter _power16Param(double defaultValue, {(double, double)? random}) =>
+    _floatParam(
       id: 'power',
       label: 'Power',
       min: 1.0,
       max: 16.0,
       step: 0.1,
       defaultValue: defaultValue,
+      random: random,
     );
 
 /// [randomReal] and [randomImaginary] narrow Randomize parameters draws.

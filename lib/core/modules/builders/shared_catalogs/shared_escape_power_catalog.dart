@@ -13,11 +13,15 @@ class SharedEscapePowerCatalogEntry {
   final SharedEscapePowerFamily family;
   final double power;
 
+  /// Optional power bounds for Edit, independent of the slider.
+  final (double, double)? randomPower;
+
   const SharedEscapePowerCatalogEntry({
     required this.id,
     required this.name,
     required this.family,
     required this.power,
+    this.randomPower,
   });
 }
 
@@ -61,12 +65,14 @@ const List<SharedEscapePowerCatalogEntry> sharedEscapePowerCatalogEntries = [
       id: 'f0138_tricorn_z_1_5',
       name: 'Tricorn z^1.5',
       family: SharedEscapePowerFamily.tricorn,
-      power: 1.5),
+      power: 1.5,
+      randomPower: (1.2, 3.0)),
   SharedEscapePowerCatalogEntry(
       id: 'f0139_tricorn_z_2_5',
       name: 'Tricorn z^2.5',
       family: SharedEscapePowerFamily.tricorn,
-      power: 2.5),
+      power: 2.5,
+      randomPower: (1.2, 2.5)),
   SharedEscapePowerCatalogEntry(
       id: 'f0113_burning_ship_d_7',
       name: 'Burning Ship d=7',
@@ -140,6 +146,8 @@ FractalModule _buildSharedEscapePowerModule(
         max: 16.0,
         step: 0.1,
         defaultValue: entry.power,
+        randomMin: entry.randomPower?.$1,
+        randomMax: entry.randomPower?.$2,
       ),
     ],
   ));

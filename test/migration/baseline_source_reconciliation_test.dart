@@ -51,8 +51,7 @@ void main() {
     });
   }
 
-  test('Buffalo and Celtic Edit ranges evolve from the full slider bounds', () {
-    // The historical randomization samples do not cover these modules.
+  test('Edit draw ranges evolve from the full slider bounds', () {
     // Replay their draw bounds separately from the pinned slider inventory.
     final registry = ModuleRegistry();
     final sliders = <String, Object>{};
@@ -68,6 +67,16 @@ void main() {
       'celtic_cubic',
       'celtic_power4_julia',
       'celtic_power6_julia',
+      'burning_ship',
+      'perpendicular_burning_ship',
+      'perpendicular_burning_ship_julia',
+      'tricorn_cubic',
+      'tricorn_power4_julia',
+      'tricorn_cubic_julia',
+      'tricorn_power6_julia',
+      'f0138_tricorn_z_1_5',
+      'f0139_tricorn_z_2_5',
+      'mandelbar_power7',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -75,8 +84,8 @@ void main() {
         for (final p in params) p.id: [p.randomMin ?? p.min, p.randomMax ?? p.max],
       };
     }
-    final stage = _visualStages.singleWhere((s) => s['task'] == randomRangeTask);
-    expect(evolveVisualDocument('edit-random-ranges', sliders, [stage]), draws);
+    expect(evolveVisualDocument('edit-random-ranges', sliders, _visualStages),
+        draws);
   });
 
   test('shared 2D frame writer binds existing sources only', () {
@@ -361,6 +370,7 @@ void main() {
       galleryGeometryTask,
       editGlideTask,
       randomRangeTask,
+      shipTricornRangeTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
