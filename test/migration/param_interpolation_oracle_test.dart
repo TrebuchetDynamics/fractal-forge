@@ -146,10 +146,12 @@ Future<Map<String, Object?>> _buildOracle(WidgetTester tester) async {
       for (final p in module.parameters) {
         if (p.id == 'colorScheme' ||
             p.id == 'colorCycleSpeed' ||
-            p.type == FractalParamType.boolean ||
-            p.type == FractalParamType.enumeration ||
             p.type == FractalParamType.decimalInteger) {
           expect(params[p.id], from[p.id] ?? p.defaultValue);
+        } else if (p.type == FractalParamType.boolean ||
+            p.type == FractalParamType.enumeration) {
+          // Issue #1020: choices switch on the first tick.
+          expect(params[p.id], target[p.id] ?? p.defaultValue);
         }
       }
       if (id == 'synthetic') expect(params['missingBoth'], 3.125);

@@ -164,7 +164,10 @@ bool preserveOnRandomize(FractalParameter param) =>
     param.id == 'colorScheme' ||
     param.id == 'colorCycleSpeed' ||
     param.id == 'iterations' ||
-    param.id == 'bailout';
+    param.id == 'bailout' ||
+    // Neither type has a random draw. Keep edits even on preset fallback.
+    param.type == FractalParamType.decimalInteger ||
+    param.type == FractalParamType.turnRule;
 
 Object? _alternateRandomValue(FractalParameter param, Object? current) {
   if (preserveOnRandomize(param)) return null;

@@ -371,6 +371,7 @@ void main() {
       editGlideTask,
       randomRangeTask,
       shipTricornRangeTask,
+      editChoiceGlideTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

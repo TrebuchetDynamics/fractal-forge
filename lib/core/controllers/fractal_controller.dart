@@ -944,9 +944,11 @@ class FractalController extends ChangeNotifier {
     // The target keeps the current value and can pick up adaptive iterations
     // when the user zooms during the animation.
     if (preserveOnRandomize(param)) return target;
+    // Choices cannot glide. Switch them on the first tick, while the picture
+    // starts to move, so that the last tick changes numbers only.
     if (param.type == FractalParamType.boolean ||
         param.type == FractalParamType.enumeration) {
-      return from;
+      return target;
     }
     if (from is num && target is num) {
       final value = from + (target - from) * t;
