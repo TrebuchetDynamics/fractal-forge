@@ -90,6 +90,15 @@ void main() {
       'yinfinite_julia',
       'klausmeier_vegetation',
       'sacks_spiral',
+      'f0597_sierpinski_carpet_3d_menger_cross',
+      'inversive_limit_set_3d',
+      'kifs_koch_fold',
+      'kifs_menger',
+      'kifs_sierpinski_tetra',
+      'sculpture_inverted_menger',
+      'sculpture_mosely_heavier',
+      'sculpture_mosely_snowflake',
+      'sculpture_recursive_aqueduct',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -392,6 +401,7 @@ void main() {
       threeDRangeTask,
       artStochasticRangeTask,
       cellularSpiralTask,
+      threeDEditDrawsTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

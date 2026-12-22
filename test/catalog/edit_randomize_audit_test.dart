@@ -172,6 +172,18 @@ Map<String, Object> _baseline(Map<String, String> measured) {
             'At the default view, every tested path mode and jumpiness setting '
             'leaves over 97% of the 48×48 pixels in one color bin.',
       },
+    if (groups['lowMeanChange']!.contains('kifs_koch_fold') ||
+        groups['lowMeanChange']!.contains('inversive_limit_set_3d'))
+      'lowMeanChangeReasons': {
+        if (groups['lowMeanChange']!.contains('inversive_limit_set_3d'))
+          'inversive_limit_set_3d':
+              'Sphere Radius changes under 4% of the 48×48 pixels at every '
+              'tested value, and the two presets differ on under 5%.',
+        if (groups['lowMeanChange']!.contains('kifs_koch_fold'))
+          'kifs_koch_fold':
+              'Scale is the only shape setting and changes at most 5.2% of '
+              'the 48×48 pixels at the default view.',
+      },
     'unmeasured': unmeasured,
   };
 }
@@ -183,7 +195,10 @@ List<String> _differences(
   final expected = <String, String>{};
   for (final entry in baseline.entries) {
     // Reasons are checked by the full baseline comparison, not a separate class.
-    if (entry.key == 'oftenBlankReasons') continue;
+    if (entry.key == 'oftenBlankReasons' ||
+        entry.key == 'lowMeanChangeReasons') {
+      continue;
+    }
     if (entry.key == 'unmeasured' || entry.key == 'nothing') {
       (entry.value as Map).forEach(
         (id, reason) => expected[id] = '${entry.key}: $reason',
@@ -255,6 +270,46 @@ void main() {
     expect(drawn.length, greaterThan(20));
   });
 
+  test('Edit keeps the ray-step budget where it does not change the picture',
+      () {
+    for (final id in [
+      'sculpture_mosely_snowflake',
+      'sculpture_mosely_heavier',
+      'sculpture_inverted_menger',
+      'sculpture_recursive_aqueduct',
+      'f0597_sierpinski_carpet_3d_menger_cross',
+      'inversive_limit_set_3d',
+    ]) {
+      final module = ModuleRegistry().byId(id);
+      final params = <String, Object>{
+        for (final p in module.parameters) p.id: p.defaultValue,
+        ...module.defaultPreset.params,
+      };
+      // No parameter is left to draw, so Edit uses its preset or camera rule.
+      for (final seed in _seeds) {
+        expect(
+          randomFractalParams(module.parameters, params, Random(seed)),
+          isNull,
+          reason: '$id seed $seed',
+        );
+      }
+    }
+    final menger = ModuleRegistry().byId('kifs_menger');
+    final params = <String, Object>{
+      for (final p in menger.parameters) p.id: p.defaultValue,
+      ...menger.defaultPreset.params,
+    };
+    for (var seed = 0; seed < 20; seed++) {
+      final target = randomFractalParams(
+        menger.parameters,
+        params,
+        Random(seed),
+      )!;
+      expect(target['steps'], params['steps'], reason: 'seed $seed');
+      expect(target['power'], isNot(params['power']), reason: 'seed $seed');
+    }
+  });
+
   for (final id in [
     'hopalong',
     'inversion_fold_lattice',
@@ -263,6 +318,9 @@ void main() {
     'f0981_fredkin_s_replicator_b1357_s02468',
     'f0995_replicator_4_b1357_s03567',
     'klausmeier_vegetation',
+    'kifs_menger',
+    'kifs_sierpinski_tetra',
+    'kifs_koch_fold',
   ]) {
     test(
       '$id: each random draw is visible and differs from the default',

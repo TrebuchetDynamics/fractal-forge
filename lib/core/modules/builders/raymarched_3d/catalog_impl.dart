@@ -44,6 +44,8 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'kifs_menger',
+    preserveStepsOnRandomize: true,
+    randomMinPower: 4.2,
     name: 'KIFS Menger Sponge',
     shaderAsset: 'shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag',
     category: '3D Fractals',
@@ -78,6 +80,8 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'f0597_sierpinski_carpet_3d_menger_cross',
+    preserveStepsOnRandomize: true,
+    preservePowerOnRandomize: true,
     name: 'Menger Cross 3D',
     shaderAsset: 'shaders/ifs_and_geometric/raymarched_3d/kifs_menger_gpu.frag',
     category: '3D Fractals',
@@ -94,6 +98,7 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'kifs_sierpinski_tetra',
+    preserveStepsOnRandomize: true,
     name: 'KIFS Sierpinski Tetrahedron',
     shaderAsset:
         'shaders/ifs_and_geometric/raymarched_3d/kifs_sierpinski_tetra_gpu.frag',
@@ -129,6 +134,8 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'kifs_koch_fold',
+    preserveStepsOnRandomize: true,
+    randomMinPower: 2.8,
     name: 'KIFS Koch 3D',
     shaderAsset:
         'shaders/ifs_and_geometric/raymarched_3d/kifs_koch_fold_gpu.frag',
@@ -468,6 +475,8 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'inversive_limit_set_3d',
+    preserveStepsOnRandomize: true,
+    preservePowerOnRandomize: true,
     name: 'Inversive Limit Set 3D',
     shaderAsset:
         'shaders/ifs_and_geometric/raymarched_3d/inversive_limit_set_3d_gpu.frag',

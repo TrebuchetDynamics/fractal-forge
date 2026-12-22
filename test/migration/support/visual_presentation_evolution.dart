@@ -46,6 +46,7 @@ const shipTricornRangeTask = 'VISUAL-RICHNESS-SHIP-TRICORN-1022';
 const threeDRangeTask = 'VISUAL-RICHNESS-3D-RANGES-1024';
 const artStochasticRangeTask = 'VISUAL-RICHNESS-ART-STOCHASTIC-RANGE-1023';
 const cellularSpiralTask = 'VISUAL-RICHNESS-CELLULAR-SPIRAL-1026';
+const threeDEditDrawsTask = 'VISUAL-RICHNESS-3D-EDIT-DRAWS-1025';
 const _randomRangeDeltaHashes = {
   cellularSpiralTask:
       'b74d961bd261e574c6777126c232c61c772ad25254e359ec07dc28890911e086',
@@ -57,6 +58,8 @@ const _randomRangeDeltaHashes = {
       '854d309b730e691cb649efab6b617406d0953b32cdd39d8c1855fe683b015e7f',
   artStochasticRangeTask:
       '65188219d0f32ad1ddc886ba8b9d908b19367680d270e877d92cb3a2e8435b0d',
+  threeDEditDrawsTask:
+      '3f31c123ad3a6547a71d487923ff6f48b22e90fa90553a0ba70e61f88ff1f331',
 };
 const editChoiceGlideTask = 'VISUAL-RICHNESS-EDIT-CHOICE-GLIDE-1020';
 // Choices switch on the first tick; draw-less types keep their value.
@@ -2870,6 +2873,13 @@ void validateVisualStage(Map stage,
             'lib/core/modules/common_params.dart',
             'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
             'lib/core/modules/fractals/recursive_sine_sphere_module.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
+        threeDEditDrawsTask => const [
+            'lib/core/modules/builders/raymarched_3d/builder.dart',
+            'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+            'lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart',
+            'lib/core/modules/common_params.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         artStochasticRangeTask => const [

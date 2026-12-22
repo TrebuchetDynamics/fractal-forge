@@ -24,6 +24,8 @@ Raymarched3DConfig _sculpture({
   double rotationY = -0.6,
   int colorScheme = 0,
   bool exposePower = true,
+  bool preserveStepsOnRandomize = false,
+  bool preservePowerOnRandomize = false,
 }) =>
     Raymarched3DConfig(
       id: id,
@@ -45,6 +47,8 @@ Raymarched3DConfig _sculpture({
       defaultZoom: zoom,
       defaultRotationX: rotationX,
       defaultRotationY: rotationY,
+      preserveStepsOnRandomize: preserveStepsOnRandomize,
+      preservePowerOnRandomize: preservePowerOnRandomize,
     );
 
 final List<Raymarched3DConfig> fractalSculptureGalleryCatalog = [
@@ -113,6 +117,7 @@ final List<Raymarched3DConfig> fractalSculptureGalleryCatalog = [
   ),
   _sculpture(
     id: 'sculpture_mosely_snowflake',
+    preserveStepsOnRandomize: true,
     name: 'Mosely Snowflake',
     sculpture: 5,
     powerLabel: 'Scale',
@@ -127,6 +132,7 @@ final List<Raymarched3DConfig> fractalSculptureGalleryCatalog = [
   ),
   _sculpture(
     id: 'sculpture_mosely_heavier',
+    preserveStepsOnRandomize: true,
     name: 'Mosely Snowflake (Heavier)',
     sculpture: 6,
     powerLabel: 'Scale',
@@ -209,6 +215,7 @@ final List<Raymarched3DConfig> fractalSculptureGalleryCatalog = [
   ),
   _sculpture(
     id: 'sculpture_inverted_menger',
+    preserveStepsOnRandomize: true,
     name: 'Inverted Menger Sponge',
     sculpture: 12,
     powerLabel: 'Scale',
@@ -304,6 +311,8 @@ final List<Raymarched3DConfig> fractalSculptureGalleryCatalog = [
   ),
   _sculpture(
     id: 'sculpture_recursive_aqueduct',
+    preserveStepsOnRandomize: true,
+    preservePowerOnRandomize: true,
     name: 'Recursive Aqueduct',
     sculpture: 19,
     powerLabel: 'Arches per Span',

@@ -1,0 +1,22 @@
+{
+  "lib/core/modules/builders/raymarched_3d/builder.dart": {
+    "after": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
+    "before": "54b9f1197fc4ea079f61780afdaac02464925a6d4696a976074256ec874dab8c"
+  },
+  "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": {
+    "after": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
+    "before": "8eb4cbfaea0169673870219e0608221b7726f65c76dcdcc0be0f84381b58dc52"
+  },
+  "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": {
+    "after": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
+    "before": "8957ed5ddee5075f98300662c75581f41834944c045e113736e40468bcc6d558"
+  },
+  "lib/core/modules/common_params.dart": {
+    "after": "c1bf8faaa48dcd079e6208970de2e81e2af7343d76f651d2c7b804792cb06db5",
+    "before": "e3767a79cfb17300c3aaecaf1bca560cb74f5d43911060d50b7d72ddc7cb7ee1"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "bdf80c72935de836cd3d62681754a1d624121be8ade4f550b089cc39afe89288",
+    "before": "8ff239b8d6554a59681a0d10f519cfdfd5ec6a18a242fde7525baf56d46b40db"
+  }
+}
