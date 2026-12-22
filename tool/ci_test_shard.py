@@ -25,6 +25,7 @@ KNOWN_SECONDS = {
     "test/migration/param_interpolation_oracle_test.dart": 168,
     "test/migration/reference_source_transition_test.dart": 157,
     "test/migration/physical_events_oracle_test.dart": 120,
+    "test/catalog/edit_randomize_audit_test.dart": 94,  # 2026-12-22, warm assets
     "test/migration/viewer_export_source_transition_test.dart": 45,
     "test/l10n/locale_layout_test.dart": 21,
 }
