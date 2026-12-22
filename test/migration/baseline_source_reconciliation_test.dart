@@ -99,6 +99,21 @@ void main() {
       'sculpture_mosely_heavier',
       'sculpture_mosely_snowflake',
       'sculpture_recursive_aqueduct',
+      'arnoux_rauzy_fractal',
+      'bedford_mcmullen_carpet',
+      'de_rham_curve_family',
+      'f0534_weierstrass_elliptic',
+      'f0763_weierstrass_function_a_0_3_b_7',
+      'rep_tile_explorer',
+      'self_affine_finite_type',
+      'weierstrass_elliptic',
+      'weierstrass_function',
+      'celtic_power5',
+      'celtic_power7',
+      'herman_ring_julia',
+      'mandelbrot_tex',
+      'mobius_echo_nest',
+      'ternary_cayley_lumen',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -402,6 +417,8 @@ void main() {
       artStochasticRangeTask,
       cellularSpiralTask,
       threeDEditDrawsTask,
+      curveTilingRangeTask,
+      escapeEditTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

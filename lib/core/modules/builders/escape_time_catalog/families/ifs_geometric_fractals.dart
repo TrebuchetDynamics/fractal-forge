@@ -271,6 +271,7 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
         max: 18,
         step: 1,
         defaultValue: 12.0,
+        random: (17, 18),
       ),
     ],
     extraPresets: [
@@ -320,6 +321,7 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
         max: 14,
         step: 1,
         defaultValue: 10.0,
+        random: (1, 3),
       ),
     ],
   ),
@@ -337,6 +339,7 @@ final List<EscapeTimeConfig> _ifsGeometricFractalsCatalog = [
         max: 16,
         step: 1,
         defaultValue: 12.0,
+        random: (2, 9),
       ),
     ],
   ),

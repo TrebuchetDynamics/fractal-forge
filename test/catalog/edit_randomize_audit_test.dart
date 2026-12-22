@@ -11,7 +11,9 @@ import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/services/rendering/palette/palette_service.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../research/worlds-largest-fractal-catalog/tool/generate_live_registry_ledger.dart'
     show isNonFractalModule;
@@ -184,6 +186,12 @@ Map<String, Object> _baseline(Map<String, String> measured) {
               'Scale is the only shape setting and changes at most 5.2% of '
               'the 48×48 pixels at the default view.',
       },
+    if (groups['neverChanges']!.contains('l_system_plants_trees'))
+      'neverChangesReasons': {
+        'l_system_plants_trees':
+            'Branch Angle and Canopy together change under 2.5% of the 48×48 '
+            'pixels at every tested pair of values.',
+      },
     'unmeasured': unmeasured,
   };
 }
@@ -196,7 +204,8 @@ List<String> _differences(
   for (final entry in baseline.entries) {
     // Reasons are checked by the full baseline comparison, not a separate class.
     if (entry.key == 'oftenBlankReasons' ||
-        entry.key == 'lowMeanChangeReasons') {
+        entry.key == 'lowMeanChangeReasons' ||
+        entry.key == 'neverChangesReasons') {
       continue;
     }
     if (entry.key == 'unmeasured' || entry.key == 'nothing') {
@@ -224,6 +233,13 @@ List<String> _differences(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUpAll(() async {
+    // The fallback sampler texture ignores Mandelbrot Tex's color count.
+    SharedPreferences.setMockInitialValues({});
+    final palettes = await PaletteService.create();
+    addTearDown(palettes.dispose);
+  });
+
   test('a module that is missing from the baseline is reported', () {
     const measured = {'example': 'nothing: trajectory camera'};
     final baseline = _baseline(measured);
@@ -321,6 +337,10 @@ void main() {
     'kifs_menger',
     'kifs_sierpinski_tetra',
     'kifs_koch_fold',
+    'celtic_power5',
+    'celtic_power7',
+    'mandelbrot_tex',
+    'ternary_cayley_lumen',
   ]) {
     test(
       '$id: each random draw is visible and differs from the default',

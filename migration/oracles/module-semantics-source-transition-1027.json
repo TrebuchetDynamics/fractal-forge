@@ -1,0 +1,34 @@
+{
+  "lib/core/modules/builders/escape_time_catalog.dart": {
+    "after": "1ebabb4a2aee42c870687509f471ec95c9f0d0e9982efda8e31b2e34fb0d83d7",
+    "before": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/ifs_geometric_fractals.dart": {
+    "after": "012209eef7d04b9ee7cc1275f6e10d77f431065b5ec97f1ef13e212a0b675e86",
+    "before": "9c235e7abc395b510fb9f97b5782af1cacfe466a7c57f993779a7d7a99f0fa19"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart": {
+    "after": "4de1fc53158b4397f21b63ec3682c3ed9ec2c27b2bdcddfa52a1126e07a51737",
+    "before": "af76208d58d868953a19a597690165c05cccb9201ac79e056291ac2bf22e0334"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_25_ninth_wave_research.dart": {
+    "after": "192aebd5f3cbc59aa1720c3f74176cedb33ed66192239f05f993030a3afa606b",
+    "before": "eba3cecafdabd65f6c37eb02d3fdf48409d7fdd27c0352888c8f5e1a070090a7"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_26_tenth_wave_research.dart": {
+    "after": "5b3c13a40c8a84f59a0afaee273b92f2f1a02c22073f2f8bf9d7f91f17b0fce4",
+    "before": "6d83385006f8cd261170e553f2ad756f1f7ec53b4fe47091ccbf9c22fe75fa11"
+  },
+  "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": {
+    "after": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
+    "before": "22785bb1f96ff48b37139550dbc452f50e610a03bc959d6c7b55d500c5a8f4fa"
+  },
+  "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": {
+    "after": "dfdf87e9a1ff31cdd8b64e2f09159fde635398e41c948e87342d17c5d3b8b639",
+    "before": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "784e61cd56242b32a5eb4d3efa8699b4a051f8881f2d144f0db4794818a0f30c",
+    "before": "bdf80c72935de836cd3d62681754a1d624121be8ade4f550b089cc39afe89288"
+  }
+}

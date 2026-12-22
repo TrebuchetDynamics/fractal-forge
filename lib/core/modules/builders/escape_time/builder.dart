@@ -106,7 +106,11 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
       showInControls: config.showBailoutControl,
     ),
     CommonFractalParams.colorScheme64(defaultValue: config.defaultColorScheme),
-    if (config.usesPaletteSampler) CommonFractalParams.colorCount(),
+    if (config.usesPaletteSampler)
+      CommonFractalParams.colorCount(
+        // Finer bands look like the default 64 at the opening view.
+        randomMax: config.id == 'mandelbrot_tex' ? 6 : null,
+      ),
     ...config.extraParams,
   ];
 

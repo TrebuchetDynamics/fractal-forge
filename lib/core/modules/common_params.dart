@@ -102,9 +102,13 @@ class CommonFractalParams {
     );
   }
 
-  static FractalParameter colorCount({int defaultValue = 64}) {
+  static FractalParameter colorCount({
+    int defaultValue = 64,
+    double? randomMax,
+  }) {
     return FractalParameter(
       id: 'colorCount',
+      randomMax: randomMax,
       label: (l10n) => 'Color count',
       type: FractalParamType.integer,
       min: 2,

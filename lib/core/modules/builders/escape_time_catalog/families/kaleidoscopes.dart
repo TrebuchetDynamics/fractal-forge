@@ -333,7 +333,7 @@ final List<EscapeTimeConfig> _kaleidoscopesCatalog = [
     name: 'Celtic Power7',
     shaderAsset:
         'shaders/escape_time_family/families/celtic/power_plane/celtic_power_gpu.frag',
-    extraParams: [_powerParam(7.0)],
+    extraParams: [_powerParam(7.0, random: (3.0, 3.9))],
   ),
   EscapeTimeConfig(
     id: 'chebyshev_fractal',
@@ -1097,6 +1097,8 @@ final List<EscapeTimeConfig> _kaleidoscopesCatalog = [
         max: 8,
         step: 0.1,
         defaultValue: 4.0,
+        // The first step escapes at every point, so g₂ changes no pixel.
+        preserveOnRandomize: true,
       ),
     ],
   ),
@@ -1121,6 +1123,8 @@ final List<EscapeTimeConfig> _kaleidoscopesCatalog = [
         max: 15,
         step: 1,
         defaultValue: 7.0,
+        // Only b = 2 gives a picture at the default view.
+        random: (2, 2),
       ),
     ],
   ),
