@@ -42,6 +42,9 @@ class Raymarched3DConfig {
 
   /// Optional lower bound for Edit draws, independent of the power slider.
   final double? randomMinPower;
+
+  /// Optional upper bound for Edit draws, independent of the power slider.
+  final double? randomMaxPower;
   final String powerLabel;
   final bool exposePower;
   final double defaultIterations;
@@ -83,6 +86,7 @@ class Raymarched3DConfig {
     this.minPower = 2.0,
     this.maxPower = 12.0,
     this.randomMinPower,
+    this.randomMaxPower,
     this.powerLabel = 'Power',
     this.exposePower = true,
     this.defaultIterations = 50,
@@ -124,6 +128,7 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
         min: config.minPower,
         max: config.maxPower,
         randomMin: config.randomMinPower,
+        randomMax: config.randomMaxPower,
         step: 0.1,
         defaultValue: config.defaultPower,
         preserveOnRandomize: config.preservePowerOnRandomize,

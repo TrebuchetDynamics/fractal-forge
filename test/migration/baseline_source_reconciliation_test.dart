@@ -99,6 +99,12 @@ void main() {
       'sculpture_mosely_heavier',
       'sculpture_mosely_snowflake',
       'sculpture_recursive_aqueduct',
+      'celtic_power5',
+      'celtic_power7',
+      'herman_ring_julia',
+      'mandelbrot_tex',
+      'mobius_echo_nest',
+      'ternary_cayley_lumen',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -402,6 +408,7 @@ void main() {
       artStochasticRangeTask,
       cellularSpiralTask,
       threeDEditDrawsTask,
+      escapeEditTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
