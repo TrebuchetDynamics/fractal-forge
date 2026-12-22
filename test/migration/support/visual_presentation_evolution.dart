@@ -1686,6 +1686,14 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/export/batch_export_dialog.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('RANDOM-RANGE-1021', [
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    'lib/core/models/fractal_parameter.dart',
+    'lib/core/modules/builders/escape_time_catalog.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

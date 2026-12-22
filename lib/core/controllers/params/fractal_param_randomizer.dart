@@ -16,13 +16,17 @@ Object randomFractalParamValue(FractalParameter param, Random random) {
     case FractalParamType.float:
       final raw = _isJuliaSeedParam(param.id)
           ? _randomNearDefault(param, random, radius: 0.35)
-          : param.min + random.nextDouble() * (param.max - param.min);
+          : _randomMin(param) +
+              random.nextDouble() * (_randomMax(param) - _randomMin(param));
       return normalizeFractalParamValue(
         param,
         roundFractalParamValueToStep(raw, param.step),
       );
     case FractalParamType.integer:
-      final bounds = FractalNumericParamBounds.fromSchema(param);
+      final bounds = FractalNumericParamBounds(
+        min: _randomMin(param),
+        max: _randomMax(param),
+      );
       assert(
         bounds.containsInteger,
         'integer parameter bounds must include at least one integer value',
@@ -49,6 +53,10 @@ Object randomFractalParamValue(FractalParameter param, Random random) {
       return random.nextBool();
   }
 }
+
+double _randomMin(FractalParameter param) => param.randomMin ?? param.min;
+
+double _randomMax(FractalParameter param) => param.randomMax ?? param.max;
 
 bool _isJuliaSeedParam(String id) => id == 'juliaCReal' || id == 'juliaCImag';
 

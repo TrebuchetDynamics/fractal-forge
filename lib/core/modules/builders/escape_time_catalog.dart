@@ -48,6 +48,7 @@ FractalParameter _floatParam({
   required double max,
   required double step,
   required double defaultValue,
+  (double, double)? random,
 }) =>
     FractalParameter(
       id: id,
@@ -57,15 +58,20 @@ FractalParameter _floatParam({
       max: max,
       step: step,
       defaultValue: defaultValue,
+      randomMin: random?.$1,
+      randomMax: random?.$2,
     );
 
-FractalParameter _powerParam(double defaultValue) => _floatParam(
+/// [random] narrows Randomize parameters draws; the slider keeps 1 to 24.
+FractalParameter _powerParam(double defaultValue, {(double, double)? random}) =>
+    _floatParam(
       id: 'power',
       label: 'Power',
       min: 1.0,
       max: 24.0,
       step: 0.05,
       defaultValue: defaultValue,
+      random: random,
     );
 
 FractalParameter _signedPowerParam(double defaultValue) => _floatParam(
@@ -86,7 +92,14 @@ FractalParameter _power16Param(double defaultValue) => _floatParam(
       defaultValue: defaultValue,
     );
 
-List<FractalParameter> _juliaParams(double real, double imaginary) => [
+/// [randomReal] and [randomImaginary] narrow Randomize parameters draws.
+List<FractalParameter> _juliaParams(
+  double real,
+  double imaginary, {
+  (double, double)? randomReal,
+  (double, double)? randomImaginary,
+}) =>
+    [
       _floatParam(
         id: 'juliaRe',
         label: 'Julia Real',
@@ -94,6 +107,7 @@ List<FractalParameter> _juliaParams(double real, double imaginary) => [
         max: 2.0,
         step: 0.01,
         defaultValue: real,
+        random: randomReal,
       ),
       _floatParam(
         id: 'juliaImag',
@@ -102,6 +116,7 @@ List<FractalParameter> _juliaParams(double real, double imaginary) => [
         max: 2.0,
         step: 0.01,
         defaultValue: imaginary,
+        random: randomImaginary,
       ),
     ];
 

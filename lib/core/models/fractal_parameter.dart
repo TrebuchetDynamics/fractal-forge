@@ -196,6 +196,15 @@ class FractalParameter {
   /// Whether Randomize parameters keeps the current value of this parameter.
   final bool preserveOnRandomize;
 
+  /// Lower bound of Randomize parameters draws; null uses [min].
+  ///
+  /// Narrows random draws only. Sliders, presets and stored values keep the
+  /// full [min]/[max] range.
+  final double? randomMin;
+
+  /// Upper bound of Randomize parameters draws; null uses [max].
+  final double? randomMax;
+
   /// The presentation hint to render, with the [type] default filled in.
   FractalParamControl get resolvedControl =>
       control ??
@@ -224,5 +233,11 @@ class FractalParameter {
     this.control,
     this.showInControls = true,
     this.preserveOnRandomize = false,
-  }) : _label = label;
+    this.randomMin,
+    this.randomMax,
+  })  : assert(randomMin == null || randomMin >= min),
+        assert(randomMax == null || randomMax <= max),
+        assert(
+            randomMin == null || randomMax == null || randomMin <= randomMax),
+        _label = label;
 }
