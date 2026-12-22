@@ -7250,24 +7250,25 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get reportDialogTitle => 'Report rendering issue';
+  String get reportDialogTitle => 'Report a fractal problem';
 
   @override
-  String get reportDialogSymptoms => 'Pick every symptom you see';
+  String get reportDialogSymptoms => 'Select all that apply';
 
   @override
   String get reportDialogSymptomsHint =>
-      'This saves the current view, params, and tags.';
+      'Your report includes the current view, settings and selected symptoms.';
 
   @override
   String get reportDialogNotes => 'Notes';
 
   @override
-  String get reportDialogNotesHint => 'Optional details for the fix pass';
+  String get reportDialogNotesHint =>
+      'What did you expect? What happened instead? (Optional)';
 
   @override
   String get reportDialogCopyHint =>
-      'Select labels and add notes, then copy the report to an AI coding agent. Nothing is sent automatically.';
+      'Choose symptoms and add notes. You can copy the report to an AI coding assistant. Nothing is sent automatically.';
 
   @override
   String get reportDialogPreview => 'Report preview';
@@ -7287,7 +7288,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Pi Bolt receives your report. The GitHub issue will be public, including your notes and view settings.';
 
   @override
-  String get reportPublishing => 'Publishing on GitHub…';
+  String get reportPublishing => 'Saved locally. Publishing on GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7303,47 +7304,94 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportDialogCopiedJson => 'Report JSON copied';
 
   @override
-  String get reportTagLowPerformance => 'Low performance';
+  String get reportGroupRendering => 'Image and performance';
 
   @override
-  String get reportTagWeakDeepZoom => 'Weak deep zoom';
+  String get reportGroupNavigation => 'Movement and zoom';
 
   @override
-  String get reportTagNeedsDeepZoomImplementation =>
-      'NEEDS DEEP ZOOM IMPLEMENTATION';
+  String get reportGroupControls => 'Controls and settings';
 
   @override
-  String get reportTagLowDetail => 'Low detail';
+  String get reportGroupCatalog => 'Catalog, export and sharing';
 
   @override
-  String get reportTagNoImage => 'No image';
+  String get reportTagFreezes => 'App freezes';
 
   @override
-  String get reportTagBadInitialView => 'Bad initial view';
+  String get reportTagCrashes => 'App closes unexpectedly';
 
   @override
-  String get reportTagBadDefaultParams => 'Bad default params';
+  String get reportTagFlicker => 'Image flickers';
 
   @override
-  String get reportTagNeedsMoreControlParams => 'Needs more Control Params';
+  String get reportTagArtifacts => 'Stray lines or blocks appear';
 
   @override
-  String get reportTagRandomizeBreaks => 'Randomize breaks';
+  String get reportTagColors => 'Colors look wrong';
 
   @override
-  String get reportTagRemoveCandidate => 'Remove candidate';
+  String get reportTagRotationReversed => 'Rotation goes the wrong way';
 
   @override
-  String get reportTagBadThumbnail => 'Bad thumbnail';
+  String get reportTagPanReversed => 'Panning goes the wrong way';
 
   @override
-  String get reportTagWrongFractal => 'Wrong fractal';
+  String get reportTagZoomDrift => 'Zoom moves off target';
 
   @override
-  String get reportTagMissingShader => 'Missing shader';
+  String get reportTagUnresponsive => 'Controls don’t respond';
 
   @override
-  String get reportTagOther => 'Other';
+  String get reportTagOverlap => 'Buttons overlap';
+
+  @override
+  String get reportTagExportMismatch => 'Export looks different from preview';
+
+  @override
+  String get reportTagLinkMismatch => 'Shared link opens a different view';
+
+  @override
+  String get reportTagLowPerformance => 'Rendering is slow';
+
+  @override
+  String get reportTagWeakDeepZoom => 'Details break up at high zoom';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation => 'Deep zoom is unavailable';
+
+  @override
+  String get reportTagLowDetail => 'Fine details are missing';
+
+  @override
+  String get reportTagNoImage => 'Nothing appears';
+
+  @override
+  String get reportTagBadInitialView => 'Starting view looks wrong';
+
+  @override
+  String get reportTagBadDefaultParams => 'Default settings look wrong';
+
+  @override
+  String get reportTagNeedsMoreControlParams => 'A setting I need is missing';
+
+  @override
+  String get reportTagRandomizeBreaks => 'Randomize breaks the image';
+
+  @override
+  String get reportTagRemoveCandidate => 'Suggest removing this fractal';
+
+  @override
+  String get reportTagBadThumbnail => 'Thumbnail doesn’t match';
+
+  @override
+  String get reportTagWrongFractal => 'A different fractal opens';
+
+  @override
+  String get reportTagMissingShader => 'Shader is missing';
+
+  @override
+  String get reportTagOther => 'Something else';
 
   @override
   String get moduleZetaCriticalStrip => 'Riemann Zeta Critical Strip';

@@ -356,7 +356,7 @@ void main() {
       final original = controller.view;
       final preview = find.byKey(const Key('fractalReportPreview'));
       final copy = find.widgetWithText(FilledButton, 'Copy');
-      final tag = find.text('NEEDS DEEP ZOOM IMPLEMENTATION');
+      final tag = find.text('Deep zoom is unavailable');
       Future<void> openAndTag() async {
         await tester.tap(shortcut);
         await tester.pumpAndSettle();
@@ -367,12 +367,25 @@ void main() {
           find.byType(TextFormField),
           'Synthetic browser notes',
         );
+        await tester.pumpAndSettle();
         await tester.ensureVisible(tag);
-        await tester.tap(tag);
+        await tester.pumpAndSettle();
+        await tester.tap(tag.hitTestable());
         await tester.pumpAndSettle();
       }
 
       await openAndTag();
+      for (final label in [
+        'Rotation goes the wrong way',
+        'Buttons overlap',
+        'Export looks different from preview',
+      ]) {
+        final symptom = find.text(label);
+        await tester.ensureVisible(symptom);
+        await tester.pumpAndSettle();
+        await tester.tap(symptom);
+        await tester.pumpAndSettle();
+      }
       controller.updateZoom(original.zoom * 2);
       await tester.pump();
       final text = tester.widget<SelectableText>(preview).data!;
@@ -381,6 +394,9 @@ void main() {
       expect(text, contains('"x": ${original.centerAsDouble.x}'));
       expect(text, contains('Synthetic browser notes'));
       expect(text, contains('NEEDS DEEP ZOOM IMPLEMENTATION'));
+      expect(text, contains('"Rotation reversed"'));
+      expect(text, contains('"Controls overlap"'));
+      expect(text, contains('"Export differs from preview"'));
       expect(writes, isEmpty);
       final send = tester.widget<FilledButton>(copy).onPressed!;
       send();
@@ -467,10 +483,16 @@ void main() {
     expect(tester.widget<FilledButton>(copy).onPressed, isNull);
     controller.updateZoom(originalZoom * 2);
     await tester.enterText(find.byType(TextField), 'Improve deep zoom detail');
-    final tag = find.text('Weak deep zoom');
-    await tester.ensureVisible(tag);
-    await tester.tap(tag);
     await tester.pumpAndSettle();
+    final tag = find.text('Details break up at high zoom');
+    Future<void> toggleTag() async {
+      await tester.ensureVisible(tag);
+      await tester.pumpAndSettle();
+      await tester.tap(tag.hitTestable());
+      await tester.pumpAndSettle();
+    }
+
+    await toggleTag();
     final preview = find.byKey(const Key('fractalReportPreview'));
     final text = tester.widget<SelectableText>(preview).data!;
     expect(text, contains('fix or improve'));
@@ -480,11 +502,9 @@ void main() {
     expect(text, contains('rendererStatus'));
     expect(text, contains('"zoom": $originalZoom'));
     expect(controller.view.zoom, originalZoom * 2);
-    await tester.tap(tag);
-    await tester.pumpAndSettle();
+    await toggleTag();
     expect(tester.widget<FilledButton>(copy).onPressed, isNull);
-    await tester.tap(tag);
-    await tester.pumpAndSettle();
+    await toggleTag();
     await tester.tap(copy);
     await tester.pumpAndSettle();
     expect(clipboard, text);
@@ -513,9 +533,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.widgetWithText(FilledButton, 'Save report'), findsOneWidget);
     expect(find.byKey(const Key('fractalReportPreview')), findsNothing);
-    final symptom = find.text('NEEDS DEEP ZOOM IMPLEMENTATION');
+    final symptom = find.text('Deep zoom is unavailable');
     expect(symptom, findsOneWidget);
-    expect(find.text('Weak deep zoom'), findsOneWidget);
+    expect(find.text('Details break up at high zoom'), findsOneWidget);
     await tester.ensureVisible(symptom);
     await tester.tap(symptom);
     await tester.pumpAndSettle();

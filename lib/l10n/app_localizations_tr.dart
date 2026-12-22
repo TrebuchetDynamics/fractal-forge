@@ -7332,7 +7332,8 @@ class AppLocalizationsTr extends AppLocalizations {
       'Raporunuz Pi Bolt’a gönderilir. Notlarınız ve görünüm ayarlarınız dahil olmak üzere GitHub kaydı herkese açık olacaktır.';
 
   @override
-  String get reportPublishing => 'GitHub’da yayımlanıyor…';
+  String get reportPublishing =>
+      'Rapor cihaza kaydedildi. GitHub’da yayımlanıyor…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7346,6 +7347,56 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'JSON raporu kopyalandı';
+
+  @override
+  String get reportGroupRendering => 'Görüntü ve performans';
+
+  @override
+  String get reportGroupNavigation => 'Hareket ve yakınlaştırma';
+
+  @override
+  String get reportGroupControls => 'Denetimler ve ayarlar';
+
+  @override
+  String get reportGroupCatalog => 'Katalog, dışa aktarma ve paylaşım';
+
+  @override
+  String get reportTagFreezes => 'Uygulama donuyor';
+
+  @override
+  String get reportTagCrashes => 'Uygulama kendiliğinden kapanıyor';
+
+  @override
+  String get reportTagFlicker => 'Görüntü titriyor';
+
+  @override
+  String get reportTagArtifacts => 'Fazladan çizgiler veya bloklar görünüyor';
+
+  @override
+  String get reportTagColors => 'Renkler yanlış görünüyor';
+
+  @override
+  String get reportTagRotationReversed => 'Ters yönde dönüyor';
+
+  @override
+  String get reportTagPanReversed => 'Ters yönde kayıyor';
+
+  @override
+  String get reportTagZoomDrift => 'Yakınlaştırma hedeften sapıyor';
+
+  @override
+  String get reportTagUnresponsive => 'Denetimler yanıt vermiyor';
+
+  @override
+  String get reportTagOverlap => 'Düğmeler üst üste biniyor';
+
+  @override
+  String get reportTagExportMismatch =>
+      'Dışa aktarılan görüntü önizlemeden farklı';
+
+  @override
+  String get reportTagLinkMismatch =>
+      'Paylaşılan bağlantı başka bir görünüm açıyor';
 
   @override
   String get reportTagLowPerformance => 'Düşük performans';

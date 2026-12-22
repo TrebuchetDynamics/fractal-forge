@@ -7315,7 +7315,8 @@ class AppLocalizationsId extends AppLocalizations {
       'Pi Bolt menerima laporan Anda. Isu GitHub akan bersifat publik, termasuk catatan dan pengaturan tampilan Anda.';
 
   @override
-  String get reportPublishing => 'Menerbitkan di GitHub…';
+  String get reportPublishing =>
+      'Laporan disimpan di perangkat ini. Menerbitkan di GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7329,6 +7330,55 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'JSON laporan disalin';
+
+  @override
+  String get reportGroupRendering => 'Gambar dan performa';
+
+  @override
+  String get reportGroupNavigation => 'Gerakan dan zoom';
+
+  @override
+  String get reportGroupControls => 'Kontrol dan pengaturan';
+
+  @override
+  String get reportGroupCatalog => 'Katalog, ekspor, dan berbagi';
+
+  @override
+  String get reportTagFreezes => 'Aplikasi macet';
+
+  @override
+  String get reportTagCrashes => 'Aplikasi tiba-tiba tertutup';
+
+  @override
+  String get reportTagFlicker => 'Gambar berkedip';
+
+  @override
+  String get reportTagArtifacts => 'Muncul garis atau blok aneh';
+
+  @override
+  String get reportTagColors => 'Warna tampak salah';
+
+  @override
+  String get reportTagRotationReversed => 'Arah putaran terbalik';
+
+  @override
+  String get reportTagPanReversed => 'Arah geser terbalik';
+
+  @override
+  String get reportTagZoomDrift => 'Titik pusat zoom bergeser';
+
+  @override
+  String get reportTagUnresponsive => 'Kontrol tidak merespons';
+
+  @override
+  String get reportTagOverlap => 'Tombol saling menutupi';
+
+  @override
+  String get reportTagExportMismatch => 'Hasil ekspor berbeda dari pratinjau';
+
+  @override
+  String get reportTagLinkMismatch =>
+      'Tautan yang dibagikan membuka tampilan lain';
 
   @override
   String get reportTagLowPerformance => 'Kinerja rendah';

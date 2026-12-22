@@ -7382,24 +7382,25 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get reportDialogTitle => 'Informar de un problema de renderizado';
+  String get reportDialogTitle => 'Informar de un problema con el fractal';
 
   @override
-  String get reportDialogSymptoms => 'Elige todos los síntomas que veas';
+  String get reportDialogSymptoms => 'Selecciona todo lo que corresponda';
 
   @override
   String get reportDialogSymptomsHint =>
-      'Se guardan la vista actual, los parámetros y las etiquetas.';
+      'El informe incluye la vista actual, los ajustes y los síntomas seleccionados.';
 
   @override
   String get reportDialogNotes => 'Notas';
 
   @override
-  String get reportDialogNotesHint => 'Detalles opcionales para la corrección';
+  String get reportDialogNotesHint =>
+      '¿Qué esperabas que ocurriera? ¿Qué pasó en realidad? (Opcional)';
 
   @override
   String get reportDialogCopyHint =>
-      'Selecciona etiquetas y añade notas; después copia el informe para un agente de programación con IA. No se envía nada automáticamente.';
+      'Elige los síntomas y añade tus notas. Puedes copiar el informe para un asistente de programación con IA. No se envía nada automáticamente.';
 
   @override
   String get reportDialogPreview => 'Vista previa del informe';
@@ -7419,7 +7420,8 @@ class AppLocalizationsEs extends AppLocalizations {
       'Pi Bolt recibe tu informe. La incidencia en GitHub será pública, incluidas tus notas y la configuración de la vista.';
 
   @override
-  String get reportPublishing => 'Publicando en GitHub…';
+  String get reportPublishing =>
+      'Informe guardado en este dispositivo. Publicando en GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7435,48 +7437,96 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reportDialogCopiedJson => 'Se copió el JSON del informe';
 
   @override
-  String get reportTagLowPerformance => 'Rendimiento bajo';
+  String get reportGroupRendering => 'Imagen y rendimiento';
 
   @override
-  String get reportTagWeakDeepZoom => 'Zoom profundo deficiente';
+  String get reportGroupNavigation => 'Movimiento y zoom';
 
   @override
-  String get reportTagNeedsDeepZoomImplementation =>
-      'Falta implementar el zoom profundo';
+  String get reportGroupControls => 'Controles y ajustes';
 
   @override
-  String get reportTagLowDetail => 'Poco detalle';
+  String get reportGroupCatalog => 'Catálogo, exportación y enlaces';
 
   @override
-  String get reportTagNoImage => 'Sin imagen';
+  String get reportTagFreezes => 'La app se congela';
 
   @override
-  String get reportTagBadInitialView => 'Vista inicial incorrecta';
+  String get reportTagCrashes => 'La app se cierra sola';
 
   @override
-  String get reportTagBadDefaultParams =>
-      'Parámetros predeterminados incorrectos';
+  String get reportTagFlicker => 'La imagen parpadea';
 
   @override
-  String get reportTagNeedsMoreControlParams => 'Faltan parámetros de control';
+  String get reportTagArtifacts => 'Aparecen líneas o bloques extraños';
 
   @override
-  String get reportTagRandomizeBreaks => 'La aleatorización falla';
+  String get reportTagColors => 'Los colores se ven mal';
 
   @override
-  String get reportTagRemoveCandidate => 'Candidato a eliminar';
+  String get reportTagRotationReversed => 'Gira en sentido contrario';
 
   @override
-  String get reportTagBadThumbnail => 'Miniatura incorrecta';
+  String get reportTagPanReversed => 'Se desplaza en sentido contrario';
 
   @override
-  String get reportTagWrongFractal => 'Fractal incorrecto';
+  String get reportTagZoomDrift => 'El zoom se desvía del punto elegido';
+
+  @override
+  String get reportTagUnresponsive => 'Los controles no responden';
+
+  @override
+  String get reportTagOverlap => 'Los botones se superponen';
+
+  @override
+  String get reportTagExportMismatch =>
+      'La exportación difiere de la vista previa';
+
+  @override
+  String get reportTagLinkMismatch => 'El enlace compartido abre otra vista';
+
+  @override
+  String get reportTagLowPerformance => 'La imagen tarda en dibujarse';
+
+  @override
+  String get reportTagWeakDeepZoom => 'Se pierde detalle al ampliar mucho';
+
+  @override
+  String get reportTagNeedsDeepZoomImplementation => 'No hay zoom profundo';
+
+  @override
+  String get reportTagLowDetail => 'Faltan detalles finos';
+
+  @override
+  String get reportTagNoImage => 'No aparece nada';
+
+  @override
+  String get reportTagBadInitialView => 'La vista inicial se ve mal';
+
+  @override
+  String get reportTagBadDefaultParams => 'Los ajustes iniciales se ven mal';
+
+  @override
+  String get reportTagNeedsMoreControlParams => 'Falta un ajuste que necesito';
+
+  @override
+  String get reportTagRandomizeBreaks =>
+      'La opción aleatoria estropea la imagen';
+
+  @override
+  String get reportTagRemoveCandidate => 'Sugiero quitar este fractal';
+
+  @override
+  String get reportTagBadThumbnail => 'La miniatura no coincide';
+
+  @override
+  String get reportTagWrongFractal => 'Se abre otro fractal';
 
   @override
   String get reportTagMissingShader => 'Falta el sombreador';
 
   @override
-  String get reportTagOther => 'Otro';
+  String get reportTagOther => 'Otro problema';
 
   @override
   String get moduleZetaCriticalStrip => 'Franja crítica de la zeta de Riemann';

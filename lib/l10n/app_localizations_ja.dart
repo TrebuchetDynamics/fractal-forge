@@ -7083,7 +7083,7 @@ class AppLocalizationsJa extends AppLocalizations {
       'レポートは Pi Bolt に送信されます。メモと表示設定を含む Issue が GitHub で一般公開されます。';
 
   @override
-  String get reportPublishing => 'GitHub に公開中…';
+  String get reportPublishing => '端末に保存しました。GitHub に公開中…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7097,6 +7097,54 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'レポートの JSON をコピーしました';
+
+  @override
+  String get reportGroupRendering => '画像と動作速度';
+
+  @override
+  String get reportGroupNavigation => '移動とズーム';
+
+  @override
+  String get reportGroupControls => '操作と設定';
+
+  @override
+  String get reportGroupCatalog => 'カタログ・書き出し・共有';
+
+  @override
+  String get reportTagFreezes => 'アプリが固まる';
+
+  @override
+  String get reportTagCrashes => 'アプリが突然終了する';
+
+  @override
+  String get reportTagFlicker => '画像がちらつく';
+
+  @override
+  String get reportTagArtifacts => '余計な線やブロックが表示される';
+
+  @override
+  String get reportTagColors => '色がおかしい';
+
+  @override
+  String get reportTagRotationReversed => '回転の向きが逆';
+
+  @override
+  String get reportTagPanReversed => '移動の向きが逆';
+
+  @override
+  String get reportTagZoomDrift => 'ズームの中心がずれる';
+
+  @override
+  String get reportTagUnresponsive => '操作に反応しない';
+
+  @override
+  String get reportTagOverlap => 'ボタンが重なる';
+
+  @override
+  String get reportTagExportMismatch => '書き出した画像がプレビューと異なる';
+
+  @override
+  String get reportTagLinkMismatch => '共有リンクで別の表示が開く';
 
   @override
   String get reportTagLowPerformance => '動作が遅い';

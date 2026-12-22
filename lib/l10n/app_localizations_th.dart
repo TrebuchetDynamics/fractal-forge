@@ -7264,7 +7264,8 @@ class AppLocalizationsTh extends AppLocalizations {
       'Pi Bolt จะได้รับรายงานของคุณ ปัญหาบน GitHub จะเปิดเผยต่อสาธารณะ รวมถึงบันทึกและการตั้งค่ามุมมองของคุณ';
 
   @override
-  String get reportPublishing => 'กำลังเผยแพร่บน GitHub…';
+  String get reportPublishing =>
+      'บันทึกรายงานในอุปกรณ์แล้ว กำลังเผยแพร่บน GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7278,6 +7279,54 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'คัดลอก JSON ของรายงานแล้ว';
+
+  @override
+  String get reportGroupRendering => 'ภาพและประสิทธิภาพ';
+
+  @override
+  String get reportGroupNavigation => 'การเลื่อนและซูม';
+
+  @override
+  String get reportGroupControls => 'ปุ่มควบคุมและการตั้งค่า';
+
+  @override
+  String get reportGroupCatalog => 'แค็ตตาล็อก การส่งออก และการแชร์';
+
+  @override
+  String get reportTagFreezes => 'แอปค้าง';
+
+  @override
+  String get reportTagCrashes => 'แอปปิดเอง';
+
+  @override
+  String get reportTagFlicker => 'ภาพกะพริบ';
+
+  @override
+  String get reportTagArtifacts => 'มีเส้นหรือบล็อกแปลก ๆ';
+
+  @override
+  String get reportTagColors => 'สีผิดเพี้ยน';
+
+  @override
+  String get reportTagRotationReversed => 'หมุนผิดทิศทาง';
+
+  @override
+  String get reportTagPanReversed => 'เลื่อนผิดทิศทาง';
+
+  @override
+  String get reportTagZoomDrift => 'จุดที่ซูมเลื่อนออกจากเป้าหมาย';
+
+  @override
+  String get reportTagUnresponsive => 'ปุ่มควบคุมไม่ตอบสนอง';
+
+  @override
+  String get reportTagOverlap => 'ปุ่มซ้อนกัน';
+
+  @override
+  String get reportTagExportMismatch => 'ภาพที่ส่งออกต่างจากตัวอย่าง';
+
+  @override
+  String get reportTagLinkMismatch => 'ลิงก์ที่แชร์เปิดมุมมองอื่น';
 
   @override
   String get reportTagLowPerformance => 'ประสิทธิภาพต่ำ';
