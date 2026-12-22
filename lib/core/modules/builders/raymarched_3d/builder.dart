@@ -66,8 +66,8 @@ class Raymarched3DConfig {
   /// Set it where more steps give the same picture and fewer steps break it.
   final bool preserveStepsOnRandomize;
 
-  /// Whether Randomize parameters leaves `power` alone. Set it where the
-  /// shader variant does not read the value.
+  /// Keep `power` when changing it rarely produces a distinct picture,
+  /// so Edit can use a different preset or camera instead.
   final bool preservePowerOnRandomize;
   final List<FractalPreset> extraPresets;
   final List<FractalParameter> extraParams;

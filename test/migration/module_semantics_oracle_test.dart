@@ -908,6 +908,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(artStochastic);
+  final cellularSpiral = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1026.json')
+      .readAsStringSync()) as Map;
+  expect(cellularSpiral.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart',
+    'lib/core/modules/fractals/sacks_spiral_module.dart',
+    self,
+  ]));
+  applyTransition(cellularSpiral);
   final threeDEditDraws = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1025.json')
       .readAsStringSync()) as Map;

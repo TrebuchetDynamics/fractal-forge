@@ -94,6 +94,7 @@ final List<EscapeTimeConfig> _cellularStochasticCatalog = [
         max: 5,
         step: 0.1,
         defaultValue: 2.0,
+        random: (3.5, 5),
       ),
       _floatParam(
         id: 'mortality',
@@ -102,6 +103,7 @@ final List<EscapeTimeConfig> _cellularStochasticCatalog = [
         max: 2,
         step: 0.05,
         defaultValue: 0.45,
+        random: (0.05, 0.45),
       ),
       _floatParam(
         id: 'waterDiffusion',
@@ -110,6 +112,7 @@ final List<EscapeTimeConfig> _cellularStochasticCatalog = [
         max: 20,
         step: 0.5,
         defaultValue: 10.0,
+        random: (0, 5),
       ),
       _floatParam(
         id: 'plantDiffusion',
@@ -118,6 +121,7 @@ final List<EscapeTimeConfig> _cellularStochasticCatalog = [
         max: 5,
         step: 0.1,
         defaultValue: 1.0,
+        random: (0, 1.5),
       ),
       _floatParam(
         id: 'advection',

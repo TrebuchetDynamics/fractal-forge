@@ -270,7 +270,58 @@ void main() {
     expect(drawn.length, greaterThan(20));
   });
 
-  for (final id in ['hopalong', 'inversion_fold_lattice', 'yinfinite_julia']) {
+  test('Edit keeps the ray-step budget where it does not change the picture',
+      () {
+    for (final id in [
+      'sculpture_mosely_snowflake',
+      'sculpture_mosely_heavier',
+      'sculpture_inverted_menger',
+      'sculpture_recursive_aqueduct',
+      'f0597_sierpinski_carpet_3d_menger_cross',
+      'inversive_limit_set_3d',
+    ]) {
+      final module = ModuleRegistry().byId(id);
+      final params = <String, Object>{
+        for (final p in module.parameters) p.id: p.defaultValue,
+        ...module.defaultPreset.params,
+      };
+      // No parameter is left to draw, so Edit uses its preset or camera rule.
+      for (final seed in _seeds) {
+        expect(
+          randomFractalParams(module.parameters, params, Random(seed)),
+          isNull,
+          reason: '$id seed $seed',
+        );
+      }
+    }
+    final menger = ModuleRegistry().byId('kifs_menger');
+    final params = <String, Object>{
+      for (final p in menger.parameters) p.id: p.defaultValue,
+      ...menger.defaultPreset.params,
+    };
+    for (var seed = 0; seed < 20; seed++) {
+      final target = randomFractalParams(
+        menger.parameters,
+        params,
+        Random(seed),
+      )!;
+      expect(target['steps'], params['steps'], reason: 'seed $seed');
+      expect(target['power'], isNot(params['power']), reason: 'seed $seed');
+    }
+  });
+
+  for (final id in [
+    'hopalong',
+    'inversion_fold_lattice',
+    'yinfinite_julia',
+    'f0980_replicator_b1357_s1357',
+    'f0981_fredkin_s_replicator_b1357_s02468',
+    'f0995_replicator_4_b1357_s03567',
+    'klausmeier_vegetation',
+    'kifs_menger',
+    'kifs_sierpinski_tetra',
+    'kifs_koch_fold',
+  ]) {
     test(
       '$id: each random draw is visible and differs from the default',
       () async {

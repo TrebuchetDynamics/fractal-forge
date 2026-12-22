@@ -13,16 +13,12 @@
   "neverChanges": [
     "arnoux_rauzy_fractal",
     "f0534_weierstrass_elliptic",
-    "f0980_replicator_b1357_s1357",
-    "f0981_fredkin_s_replicator_b1357_s02468",
-    "f0995_replicator_4_b1357_s03567",
     "glynn",
     "herman_ring_julia",
     "l_system_plants_trees",
     "mandelbrot_hardgrad",
     "mandelbrot_simple",
     "mandelbrot_tex",
-    "sacks_spiral",
     "vase",
     "weierstrass_elliptic"
   ],
@@ -32,7 +28,6 @@
     "celtic_power7",
     "de_rham_curve_family",
     "f0763_weierstrass_function_a_0_3_b_7",
-    "klausmeier_vegetation",
     "rep_tile_explorer",
     "self_affine_finite_type",
     "weierstrass_function"

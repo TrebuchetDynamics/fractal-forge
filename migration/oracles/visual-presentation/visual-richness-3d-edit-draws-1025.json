@@ -1,5 +1,5 @@
 {
-  "base_revision": "073e9f7a43f33eab550eaff2901409c2c56f2a94",
+  "base_revision": "be8298c6c8fada97e7cbc5aa55cc52dc56b8054f",
   "binding_maps": {
     "capabilities": {
       "after": {
@@ -24,7 +24,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -59,7 +59,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -82,7 +82,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -122,7 +122,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -764,7 +764,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -822,7 +822,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -862,7 +862,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -1506,7 +1506,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -1541,7 +1541,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -1564,7 +1564,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -1604,7 +1604,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -2246,7 +2246,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -2304,7 +2304,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -2344,7 +2344,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -2998,7 +2998,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -3033,7 +3033,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -3056,7 +3056,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -3097,7 +3097,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -3168,7 +3168,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "c479e8ff2d7fea58dfa333dae1ff976b9f17cd3978c82000f3fdf8e836ade4e2"
+        "test/migration/support/visual_presentation_evolution.dart": "62e7cc3175d79053406ca25505c271e1646a2cdb4e1f08221df261567c3393ac"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3202,7 +3202,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -3260,7 +3260,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -3301,7 +3301,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -3372,7 +3372,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4b11f775b93daecb253b898bb882b94913314f8de056dfa28bb166647ab52166"
+        "test/migration/support/visual_presentation_evolution.dart": "2edd4a456b5ded46a1e2b3080050e264a2d3be2967f0b31154cc4c1c439fa178"
       }
     },
     "parameters": {
@@ -3398,7 +3398,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -3433,7 +3433,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -3456,7 +3456,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -3496,7 +3496,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -4138,7 +4138,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -4196,7 +4196,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -4236,7 +4236,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -4914,7 +4914,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -4949,7 +4949,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -4972,7 +4972,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -5018,7 +5018,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_model.dart": "f33a8f8b34331494c30b7f1747fed58c2862e6d85b75a06a58661655df4aed22",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_model.dart": "249bd4e7b7ecf457d3da7603dc639a56c6b019c34487c20f9858ba807a16942b",
@@ -5246,7 +5246,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
-        "test/migration/support/visual_presentation_evolution.dart": "c479e8ff2d7fea58dfa333dae1ff976b9f17cd3978c82000f3fdf8e836ade4e2"
+        "test/migration/support/visual_presentation_evolution.dart": "62e7cc3175d79053406ca25505c271e1646a2cdb4e1f08221df261567c3393ac"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5304,7 +5304,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -5362,7 +5362,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -5408,7 +5408,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_model.dart": "f33a8f8b34331494c30b7f1747fed58c2862e6d85b75a06a58661655df4aed22",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_model.dart": "249bd4e7b7ecf457d3da7603dc639a56c6b019c34487c20f9858ba807a16942b",
@@ -5636,7 +5636,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
-        "test/migration/support/visual_presentation_evolution.dart": "4b11f775b93daecb253b898bb882b94913314f8de056dfa28bb166647ab52166"
+        "test/migration/support/visual_presentation_evolution.dart": "2edd4a456b5ded46a1e2b3080050e264a2d3be2967f0b31154cc4c1c439fa178"
       }
     },
     "precision-replay": {
@@ -5670,7 +5670,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -5705,7 +5705,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -5728,7 +5728,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -5769,7 +5769,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -5839,7 +5839,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "c479e8ff2d7fea58dfa333dae1ff976b9f17cd3978c82000f3fdf8e836ade4e2"
+        "test/migration/support/visual_presentation_evolution.dart": "62e7cc3175d79053406ca25505c271e1646a2cdb4e1f08221df261567c3393ac"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5871,7 +5871,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -5929,7 +5929,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -5970,7 +5970,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -6040,7 +6040,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4b11f775b93daecb253b898bb882b94913314f8de056dfa28bb166647ab52166"
+        "test/migration/support/visual_presentation_evolution.dart": "2edd4a456b5ded46a1e2b3080050e264a2d3be2967f0b31154cc4c1c439fa178"
       }
     },
     "presets": {
@@ -6066,7 +6066,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -6101,7 +6101,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -6124,7 +6124,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -6164,7 +6164,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -6806,7 +6806,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -6864,7 +6864,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -6904,7 +6904,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -7558,7 +7558,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -7593,7 +7593,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -7616,7 +7616,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -7657,7 +7657,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -7729,7 +7729,7 @@
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "c479e8ff2d7fea58dfa333dae1ff976b9f17cd3978c82000f3fdf8e836ade4e2"
+        "test/migration/support/visual_presentation_evolution.dart": "62e7cc3175d79053406ca25505c271e1646a2cdb4e1f08221df261567c3393ac"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -7763,7 +7763,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -7821,7 +7821,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -7862,7 +7862,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -7934,7 +7934,7 @@
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4b11f775b93daecb253b898bb882b94913314f8de056dfa28bb166647ab52166"
+        "test/migration/support/visual_presentation_evolution.dart": "2edd4a456b5ded46a1e2b3080050e264a2d3be2967f0b31154cc4c1c439fa178"
       }
     },
     "reference": {
@@ -7968,7 +7968,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -8003,7 +8003,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -8026,7 +8026,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -8072,7 +8072,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_model.dart": "f33a8f8b34331494c30b7f1747fed58c2862e6d85b75a06a58661655df4aed22",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_model.dart": "249bd4e7b7ecf457d3da7603dc639a56c6b019c34487c20f9858ba807a16942b",
@@ -8750,7 +8750,7 @@
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "c479e8ff2d7fea58dfa333dae1ff976b9f17cd3978c82000f3fdf8e836ade4e2",
+        "test/migration/support/visual_presentation_evolution.dart": "62e7cc3175d79053406ca25505c271e1646a2cdb4e1f08221df261567c3393ac",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -8784,7 +8784,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -8842,7 +8842,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -8888,7 +8888,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_model.dart": "f33a8f8b34331494c30b7f1747fed58c2862e6d85b75a06a58661655df4aed22",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_model.dart": "249bd4e7b7ecf457d3da7603dc639a56c6b019c34487c20f9858ba807a16942b",
@@ -9566,7 +9566,7 @@
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "4b11f775b93daecb253b898bb882b94913314f8de056dfa28bb166647ab52166",
+        "test/migration/support/visual_presentation_evolution.dart": "2edd4a456b5ded46a1e2b3080050e264a2d3be2967f0b31154cc4c1c439fa178",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       }
@@ -9594,7 +9594,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -9629,7 +9629,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -9652,7 +9652,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -9692,7 +9692,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -10334,7 +10334,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -10392,7 +10392,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -10432,7 +10432,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -11084,7 +11084,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -11119,7 +11119,7 @@
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": "c641a0b98cce5dd7e1a6b969a5a20e8c70ae12ae38e38adda82c44c3179ef598",
         "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_2.dart": "ba32452c44fee135767cf3e0f8081166d6cbc8d7ce0feb91f8901b7fdf74b816",
         "lib/core/modules/builders/fibonacci_complex_module.dart": "360490756276f3224a49520574e59994ae658e650901543bff5bb7b402f48339",
-        "lib/core/modules/builders/raymarched_3d/builder.dart": "7b71d78d5cf0c80c542a3f598622c08a71a5399b4a1d5794542ab901cc48e7a4",
+        "lib/core/modules/builders/raymarched_3d/builder.dart": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd",
         "lib/core/modules/builders/raymarched_3d/catalog.dart": "eadee82ade7e064c3b2da487d59c970376f1771c1695530ec065e05983195c47",
         "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f",
         "lib/core/modules/builders/raymarched_3d/fractal_sculpture_gallery.dart": "3eeae7109cc29f3706e4aa07bc8e48398f744e78496662523154726956b3c03c",
@@ -11142,7 +11142,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -11183,7 +11183,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -11253,7 +11253,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "c479e8ff2d7fea58dfa333dae1ff976b9f17cd3978c82000f3fdf8e836ade4e2"
+        "test/migration/support/visual_presentation_evolution.dart": "62e7cc3175d79053406ca25505c271e1646a2cdb4e1f08221df261567c3393ac"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -11285,7 +11285,7 @@
         "lib/core/modules/builders/escape_time/catalog.dart": "d56f47ab942d92d1a8d5daf23b3a1262f64cafb1b00fd7b9d3ed214e526d3d3b",
         "lib/core/modules/builders/escape_time_builder.dart": "b42e9a3f90c92418f09d5aadbf6c2e1191d0c02c8c4937954beaed450b4d8cc1",
         "lib/core/modules/builders/escape_time_catalog.dart": "93dbf98994493aa1f88ef6aa141f101e766df286d9c141b18989bbc4aff45d6a",
-        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae",
+        "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
         "lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart": "b8b94652224be58c328d2fde075aa5cb15162a27ceb1ad768cc9ad970ad57d41",
         "lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart": "a05e49377f32dba982f8101d65591a5506282744417cfb43832087a3bdba481a",
         "lib/core/modules/builders/escape_time_catalog/families/hypercomplex_slices.dart": "c1413ebc9f922cfed145231f9a4621aa7a20780b9064a24dd21520a842391945",
@@ -11343,7 +11343,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart": "38508d9c415bc71e18d3534f04b1f5149367c3c635a94d0759d54471330dae72",
         "lib/core/modules/builders/shared_catalogs/shared_orbit_trap_catalog.dart": "606bae286564b431d50ff6e01d97004487804cdca486b80f91a69f8772290240",
         "lib/core/modules/builders/shared_catalogs/shared_phoenix_catalog.dart": "eb6337fdb8b1679f99ee00dd76fea1d6aa7a152021d191d32a596004b017dda9",
-        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9",
+        "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
         "lib/core/modules/builders/shared_catalogs/shared_sprott_catalog.dart": "3f97dd803f618314457400ad6c55066beb6d7bf62e15f0ec329f29f757631ee4",
         "lib/core/modules/builders/shared_catalogs/shared_standard_map_catalog.dart": "01a57b8c57dd6593deec178d8f75a7227b321ee96cc4776af86790f561f948b0",
         "lib/core/modules/builders/shared_catalogs/shared_svensson_catalog.dart": "93c559c7cddb248932eacd9c54a2b2d8cb57316e136ffa5deaa4aea13d2870a2",
@@ -11384,7 +11384,7 @@
         "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
         "lib/core/modules/fractals/recaman_arcs_module.dart": "f6f58bc91cd8702eef3853d3b61b93547b943116c873109560f3dbc48d53da57",
         "lib/core/modules/fractals/recursive_sine_sphere_module.dart": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
-        "lib/core/modules/fractals/sacks_spiral_module.dart": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240",
+        "lib/core/modules/fractals/sacks_spiral_module.dart": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
         "lib/core/modules/fractals/self_similar_measure_module.dart": "522d13cd48a9d96490162fac494faf6f6c33ad4a7a218c4bdcefea6e913463dc",
         "lib/core/modules/fractals/sle_trace_module.dart": "55a756df90b18c04c77189b154cf6fb429dd1d5d38489c5124db4f12bbc073e9",
         "lib/core/modules/fractals/tesseract_module.dart": "bb54763097f7bc810f50c6d221d043c0194c43b7d51184cbec8c98866acaa986",
@@ -11454,15 +11454,47 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "1e18085ffaffbeec5fdd10a6eb6529aa6d77e80283c1d734d277420517ae22c3",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "4b11f775b93daecb253b898bb882b94913314f8de056dfa28bb166647ab52166"
+        "test/migration/support/visual_presentation_evolution.dart": "2edd4a456b5ded46a1e2b3080050e264a2d3be2967f0b31154cc4c1c439fa178"
       }
     }
   },
-  "candidate_identity": "e6be2d413d341b325cc2a494c102e24d69ab06a5ec6fa95c40327ee5effd11c3",
+  "candidate_identity": "4bbb48195639185ed5a03e2b5eb9f827cc73f30a30d1146284a6a708ddc19e38",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {
     "edit-random-ranges": [
+      {
+        "after": null,
+        "before": [
+          2.0,
+          5.0
+        ],
+        "path": "/f0597_sierpinski_carpet_3d_menger_cross/power"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/f0597_sierpinski_carpet_3d_menger_cross/steps"
+      },
+      {
+        "after": null,
+        "before": [
+          1.0,
+          2.0
+        ],
+        "path": "/inversive_limit_set_3d/power"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/inversive_limit_set_3d/steps"
+      },
       {
         "after": [
           2.8,
@@ -11475,6 +11507,14 @@
         "path": "/kifs_koch_fold/power"
       },
       {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/kifs_koch_fold/steps"
+      },
+      {
         "after": [
           4.2,
           5.0
@@ -11484,6 +11524,62 @@
           5.0
         ],
         "path": "/kifs_menger/power"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/kifs_menger/steps"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/kifs_sierpinski_tetra/steps"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/sculpture_inverted_menger/steps"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/sculpture_mosely_heavier/steps"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/sculpture_mosely_snowflake/steps"
+      },
+      {
+        "after": null,
+        "before": [
+          2.0,
+          3.0
+        ],
+        "path": "/sculpture_recursive_aqueduct/power"
+      },
+      {
+        "after": null,
+        "before": [
+          20.0,
+          200.0
+        ],
+        "path": "/sculpture_recursive_aqueduct/steps"
       }
     ]
   },

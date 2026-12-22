@@ -45,8 +45,11 @@ const randomRangeTask = 'VISUAL-RICHNESS-RANDOM-RANGE-1021';
 const shipTricornRangeTask = 'VISUAL-RICHNESS-SHIP-TRICORN-1022';
 const threeDRangeTask = 'VISUAL-RICHNESS-3D-RANGES-1024';
 const artStochasticRangeTask = 'VISUAL-RICHNESS-ART-STOCHASTIC-RANGE-1023';
+const cellularSpiralTask = 'VISUAL-RICHNESS-CELLULAR-SPIRAL-1026';
 const threeDEditDrawsTask = 'VISUAL-RICHNESS-3D-EDIT-DRAWS-1025';
 const _randomRangeDeltaHashes = {
+  cellularSpiralTask:
+      'b74d961bd261e574c6777126c232c61c772ad25254e359ec07dc28890911e086',
   threeDRangeTask:
       '97f936105f4cf04f3736dfed63c8c60f0cac1ebffa2f65a5588ac500aafbc28b',
   randomRangeTask:
@@ -56,7 +59,7 @@ const _randomRangeDeltaHashes = {
   artStochasticRangeTask:
       '65188219d0f32ad1ddc886ba8b9d908b19367680d270e877d92cb3a2e8435b0d',
   threeDEditDrawsTask:
-      '50707a0f28d9f37d5b514ec5dffb062e9619e9c8beed2d176a8ed36b05811102',
+      '3f31c123ad3a6547a71d487923ff6f48b22e90fa90553a0ba70e61f88ff1f331',
 };
 const editChoiceGlideTask = 'VISUAL-RICHNESS-EDIT-CHOICE-GLIDE-1020';
 // Choices switch on the first tick; draw-less types keep their value.
@@ -2856,6 +2859,12 @@ void validateVisualStage(Map stage,
         editRandomizeTask => const [
             'lib/core/controllers/fractal_controller.dart',
             'test/migration/param_interpolation_oracle_test.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
+        cellularSpiralTask => const [
+            'lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart',
+            'lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart',
+            'lib/core/modules/fractals/sacks_spiral_module.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         threeDRangeTask => const [
