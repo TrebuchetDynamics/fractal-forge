@@ -13550,19 +13550,19 @@ abstract class AppLocalizations {
   /// No description provided for @reportDialogTitle.
   ///
   /// In en, this message translates to:
-  /// **'Report rendering issue'**
+  /// **'Report a fractal problem'**
   String get reportDialogTitle;
 
   /// No description provided for @reportDialogSymptoms.
   ///
   /// In en, this message translates to:
-  /// **'Pick every symptom you see'**
+  /// **'Select all that apply'**
   String get reportDialogSymptoms;
 
   /// No description provided for @reportDialogSymptomsHint.
   ///
   /// In en, this message translates to:
-  /// **'This saves the current view, params, and tags.'**
+  /// **'Your report includes the current view, settings and selected symptoms.'**
   String get reportDialogSymptomsHint;
 
   /// No description provided for @reportDialogNotes.
@@ -13574,13 +13574,13 @@ abstract class AppLocalizations {
   /// No description provided for @reportDialogNotesHint.
   ///
   /// In en, this message translates to:
-  /// **'Optional details for the fix pass'**
+  /// **'What did you expect? What happened instead? (Optional)'**
   String get reportDialogNotesHint;
 
   /// No description provided for @reportDialogCopyHint.
   ///
   /// In en, this message translates to:
-  /// **'Select labels and add notes, then copy the report to an AI coding agent. Nothing is sent automatically.'**
+  /// **'Choose symptoms and add notes. You can copy the report to an AI coding assistant. Nothing is sent automatically.'**
   String get reportDialogCopyHint;
 
   /// No description provided for @reportDialogPreview.
@@ -13616,7 +13616,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportPublishing.
   ///
   /// In en, this message translates to:
-  /// **'Publishing on GitHub…'**
+  /// **'Saved locally. Publishing on GitHub…'**
   String get reportPublishing;
 
   /// No description provided for @reportPublicationUnconfirmed.
@@ -13643,88 +13643,184 @@ abstract class AppLocalizations {
   /// **'Report JSON copied'**
   String get reportDialogCopiedJson;
 
+  /// No description provided for @reportGroupRendering.
+  ///
+  /// In en, this message translates to:
+  /// **'Image and performance'**
+  String get reportGroupRendering;
+
+  /// No description provided for @reportGroupNavigation.
+  ///
+  /// In en, this message translates to:
+  /// **'Movement and zoom'**
+  String get reportGroupNavigation;
+
+  /// No description provided for @reportGroupControls.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls and settings'**
+  String get reportGroupControls;
+
+  /// No description provided for @reportGroupCatalog.
+  ///
+  /// In en, this message translates to:
+  /// **'Catalog, export and sharing'**
+  String get reportGroupCatalog;
+
+  /// No description provided for @reportTagFreezes.
+  ///
+  /// In en, this message translates to:
+  /// **'App freezes'**
+  String get reportTagFreezes;
+
+  /// No description provided for @reportTagCrashes.
+  ///
+  /// In en, this message translates to:
+  /// **'App closes unexpectedly'**
+  String get reportTagCrashes;
+
+  /// No description provided for @reportTagFlicker.
+  ///
+  /// In en, this message translates to:
+  /// **'Image flickers'**
+  String get reportTagFlicker;
+
+  /// No description provided for @reportTagArtifacts.
+  ///
+  /// In en, this message translates to:
+  /// **'Stray lines or blocks appear'**
+  String get reportTagArtifacts;
+
+  /// No description provided for @reportTagColors.
+  ///
+  /// In en, this message translates to:
+  /// **'Colors look wrong'**
+  String get reportTagColors;
+
+  /// No description provided for @reportTagRotationReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotation goes the wrong way'**
+  String get reportTagRotationReversed;
+
+  /// No description provided for @reportTagPanReversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Panning goes the wrong way'**
+  String get reportTagPanReversed;
+
+  /// No description provided for @reportTagZoomDrift.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom moves off target'**
+  String get reportTagZoomDrift;
+
+  /// No description provided for @reportTagUnresponsive.
+  ///
+  /// In en, this message translates to:
+  /// **'Controls don’t respond'**
+  String get reportTagUnresponsive;
+
+  /// No description provided for @reportTagOverlap.
+  ///
+  /// In en, this message translates to:
+  /// **'Buttons overlap'**
+  String get reportTagOverlap;
+
+  /// No description provided for @reportTagExportMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Export looks different from preview'**
+  String get reportTagExportMismatch;
+
+  /// No description provided for @reportTagLinkMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared link opens a different view'**
+  String get reportTagLinkMismatch;
+
   /// No description provided for @reportTagLowPerformance.
   ///
   /// In en, this message translates to:
-  /// **'Low performance'**
+  /// **'Rendering is slow'**
   String get reportTagLowPerformance;
 
   /// No description provided for @reportTagWeakDeepZoom.
   ///
   /// In en, this message translates to:
-  /// **'Weak deep zoom'**
+  /// **'Details break up at high zoom'**
   String get reportTagWeakDeepZoom;
 
   /// No description provided for @reportTagNeedsDeepZoomImplementation.
   ///
   /// In en, this message translates to:
-  /// **'NEEDS DEEP ZOOM IMPLEMENTATION'**
+  /// **'Deep zoom is unavailable'**
   String get reportTagNeedsDeepZoomImplementation;
 
   /// No description provided for @reportTagLowDetail.
   ///
   /// In en, this message translates to:
-  /// **'Low detail'**
+  /// **'Fine details are missing'**
   String get reportTagLowDetail;
 
   /// No description provided for @reportTagNoImage.
   ///
   /// In en, this message translates to:
-  /// **'No image'**
+  /// **'Nothing appears'**
   String get reportTagNoImage;
 
   /// No description provided for @reportTagBadInitialView.
   ///
   /// In en, this message translates to:
-  /// **'Bad initial view'**
+  /// **'Starting view looks wrong'**
   String get reportTagBadInitialView;
 
   /// No description provided for @reportTagBadDefaultParams.
   ///
   /// In en, this message translates to:
-  /// **'Bad default params'**
+  /// **'Default settings look wrong'**
   String get reportTagBadDefaultParams;
 
   /// No description provided for @reportTagNeedsMoreControlParams.
   ///
   /// In en, this message translates to:
-  /// **'Needs more Control Params'**
+  /// **'A setting I need is missing'**
   String get reportTagNeedsMoreControlParams;
 
   /// No description provided for @reportTagRandomizeBreaks.
   ///
   /// In en, this message translates to:
-  /// **'Randomize breaks'**
+  /// **'Randomize breaks the image'**
   String get reportTagRandomizeBreaks;
 
   /// No description provided for @reportTagRemoveCandidate.
   ///
   /// In en, this message translates to:
-  /// **'Remove candidate'**
+  /// **'Suggest removing this fractal'**
   String get reportTagRemoveCandidate;
 
   /// No description provided for @reportTagBadThumbnail.
   ///
   /// In en, this message translates to:
-  /// **'Bad thumbnail'**
+  /// **'Thumbnail doesn’t match'**
   String get reportTagBadThumbnail;
 
   /// No description provided for @reportTagWrongFractal.
   ///
   /// In en, this message translates to:
-  /// **'Wrong fractal'**
+  /// **'A different fractal opens'**
   String get reportTagWrongFractal;
 
   /// No description provided for @reportTagMissingShader.
   ///
   /// In en, this message translates to:
-  /// **'Missing shader'**
+  /// **'Shader is missing'**
   String get reportTagMissingShader;
 
   /// No description provided for @reportTagOther.
   ///
   /// In en, this message translates to:
-  /// **'Other'**
+  /// **'Something else'**
   String get reportTagOther;
 
   /// No description provided for @moduleZetaCriticalStrip.

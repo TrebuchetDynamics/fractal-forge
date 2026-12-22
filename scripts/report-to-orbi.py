@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Draft, review or submit a Fractal Forge report to GitHub for Orbi."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import hashlib
 import json
 import os
@@ -160,21 +161,28 @@ def reference_links(report):
     return links
 
 
-def draft_issue(data, marker, submit=False):
-    report = json.loads(data)
+def issue_description(data, report, submit):
     try:
-        draft = suggest_issue(data)
+        return suggest_issue(data)
     except (ValueError, OSError, subprocess.TimeoutExpired):
         if not submit:
             raise
         # Model availability must not prevent filing the captured symptoms.
-        draft = {
+        return {
             "title": f"{report['moduleName']} — {', '.join(report['tags'])}"[:120],
             "outcome": "Investigate the reported symptoms and correct the confirmed problem.",
             "scope": "Check the captured module and view. Preserve existing saved views.",
             "acceptance": ["Verify the reported symptoms at the captured settings."],
             "verification": ["Add a focused regression check and compare the reproduced view."],
         }
+
+
+def draft_issue(data, marker, submit=False):
+    report = json.loads(data)
+    # The offline lookup and model request only need the captured report.
+    with ThreadPoolExecutor(max_workers=1) as worker:
+        lookup = worker.submit(reference_links, report)
+        draft = issue_description(data, report, submit)
     title = " ".join(draft["title"].split())
     sections = [f"# {title}", marker, "## Outcome", draft["outcome"], "## Scope", draft["scope"]]
     # Keep all captured values independent of the model's paraphrase.
@@ -185,7 +193,7 @@ def draft_issue(data, marker, submit=False):
         sections += [f"## {key.title()}", "\n".join(f"- {item}" for item in draft[key])]
     text = "\n\n".join(sections) + "\n"
     try:
-        links = reference_links(report)
+        links = lookup.result()
     except (OSError, UnicodeError):
         return text
     if links:

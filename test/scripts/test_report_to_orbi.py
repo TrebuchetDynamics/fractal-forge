@@ -2,9 +2,11 @@
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
+from threading import Barrier
 import time
 
 import pytest
@@ -68,6 +70,26 @@ else:
         return [json.loads(line) for line in (tmp_path / "calls").read_text().splitlines()]
 
     return run, calls, report
+
+
+def test_reference_lookup_overlaps_drafting(checkout, monkeypatch):
+    _, _, report = checkout
+    draft_issue = runpy.run_path(str(report.parents[1] / "scripts/report-to-orbi.py"))["draft_issue"]
+    started = Barrier(2, timeout=5)
+
+    def lookup(captured):
+        started.wait()
+        return [f"- Reference for {captured['moduleId']}"]
+
+    def suggest(data):
+        started.wait()
+        return dict(title=json.loads(data)["moduleName"], outcome="Improve detail.",
+                    scope="Zoom", acceptance=["Check detail."], verification=["Run tests."])
+
+    monkeypatch.setitem(draft_issue.__globals__, "reference_links", lookup)
+    monkeypatch.setitem(draft_issue.__globals__, "suggest_issue", suggest)
+    text = draft_issue(report.read_text(), "<!-- test -->")
+    assert text.startswith("# Mandelbrot") and "Reference for mandelbrot" in text
 
 
 def test_preview_then_dispatch_exact_reviewed_issue_once(checkout):

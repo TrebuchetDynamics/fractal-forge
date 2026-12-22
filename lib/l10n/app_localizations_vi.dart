@@ -7299,7 +7299,8 @@ class AppLocalizationsVi extends AppLocalizations {
       'Pi Bolt sẽ nhận báo cáo của bạn. Vấn đề trên GitHub sẽ được công khai, bao gồm ghi chú và cài đặt chế độ xem.';
 
   @override
-  String get reportPublishing => 'Đang đăng lên GitHub…';
+  String get reportPublishing =>
+      'Đã lưu báo cáo trên thiết bị. Đang đăng lên GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7313,6 +7314,54 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'Đã sao chép báo cáo JSON';
+
+  @override
+  String get reportGroupRendering => 'Hình ảnh và hiệu suất';
+
+  @override
+  String get reportGroupNavigation => 'Di chuyển và thu phóng';
+
+  @override
+  String get reportGroupControls => 'Điều khiển và cài đặt';
+
+  @override
+  String get reportGroupCatalog => 'Danh mục, xuất và chia sẻ';
+
+  @override
+  String get reportTagFreezes => 'Ứng dụng bị treo';
+
+  @override
+  String get reportTagCrashes => 'Ứng dụng tự đóng';
+
+  @override
+  String get reportTagFlicker => 'Hình ảnh nhấp nháy';
+
+  @override
+  String get reportTagArtifacts => 'Xuất hiện đường hoặc khối lạ';
+
+  @override
+  String get reportTagColors => 'Màu sắc không đúng';
+
+  @override
+  String get reportTagRotationReversed => 'Xoay ngược hướng';
+
+  @override
+  String get reportTagPanReversed => 'Kéo ngược hướng';
+
+  @override
+  String get reportTagZoomDrift => 'Tâm thu phóng bị lệch';
+
+  @override
+  String get reportTagUnresponsive => 'Nút điều khiển không phản hồi';
+
+  @override
+  String get reportTagOverlap => 'Các nút chồng lên nhau';
+
+  @override
+  String get reportTagExportMismatch => 'Ảnh xuất ra khác bản xem trước';
+
+  @override
+  String get reportTagLinkMismatch => 'Liên kết chia sẻ mở chế độ xem khác';
 
   @override
   String get reportTagLowPerformance => 'Hiệu năng thấp';

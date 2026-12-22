@@ -7444,7 +7444,7 @@ class AppLocalizationsFil extends AppLocalizations {
       'Matatanggap ng Pi Bolt ang ulat mo. Makikita ng lahat ang isyu sa GitHub, kasama ang mga tala at setting ng view mo.';
 
   @override
-  String get reportPublishing => 'Nagpo-post sa GitHub…';
+  String get reportPublishing => 'Na-save na sa device. Nagpo-post sa GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7458,6 +7458,55 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'Nakopya ang JSON ng ulat';
+
+  @override
+  String get reportGroupRendering => 'Larawan at pagganap';
+
+  @override
+  String get reportGroupNavigation => 'Paggalaw at pag-zoom';
+
+  @override
+  String get reportGroupControls => 'Mga kontrol at setting';
+
+  @override
+  String get reportGroupCatalog => 'Katalogo, pag-export at pagbabahagi';
+
+  @override
+  String get reportTagFreezes => 'Nagyeyelo ang app';
+
+  @override
+  String get reportTagCrashes => 'Biglang nagsasara ang app';
+
+  @override
+  String get reportTagFlicker => 'Kumikislap ang larawan';
+
+  @override
+  String get reportTagArtifacts => 'May mga kakaibang linya o bloke';
+
+  @override
+  String get reportTagColors => 'Mali ang mga kulay';
+
+  @override
+  String get reportTagRotationReversed => 'Baligtad ang ikot';
+
+  @override
+  String get reportTagPanReversed => 'Baligtad ang direksiyon ng pag-drag';
+
+  @override
+  String get reportTagZoomDrift => 'Lumilihis ang sentro ng pag-zoom';
+
+  @override
+  String get reportTagUnresponsive => 'Hindi tumutugon ang mga kontrol';
+
+  @override
+  String get reportTagOverlap => 'Nagpapatong ang mga button';
+
+  @override
+  String get reportTagExportMismatch => 'Iba ang na-export sa preview';
+
+  @override
+  String get reportTagLinkMismatch =>
+      'Ibang tanawin ang binubuksan ng ibinahaging link';
 
   @override
   String get reportTagLowPerformance => 'Mabagal';

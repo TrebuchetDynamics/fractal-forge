@@ -7369,7 +7369,8 @@ class AppLocalizationsDe extends AppLocalizations {
       'Pi Bolt erhält deinen Bericht. Der GitHub-Eintrag wird mit deinen Notizen und Ansichtseinstellungen veröffentlicht.';
 
   @override
-  String get reportPublishing => 'Wird auf GitHub veröffentlicht…';
+  String get reportPublishing =>
+      'Lokal gespeichert. Wird auf GitHub veröffentlicht…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7383,6 +7384,55 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'Berichts-JSON kopiert';
+
+  @override
+  String get reportGroupRendering => 'Bild und Leistung';
+
+  @override
+  String get reportGroupNavigation => 'Bewegung und Zoom';
+
+  @override
+  String get reportGroupControls => 'Steuerung und Einstellungen';
+
+  @override
+  String get reportGroupCatalog => 'Katalog, Export und Teilen';
+
+  @override
+  String get reportTagFreezes => 'App friert ein';
+
+  @override
+  String get reportTagCrashes => 'App schließt sich unerwartet';
+
+  @override
+  String get reportTagFlicker => 'Bild flackert';
+
+  @override
+  String get reportTagArtifacts => 'Störende Linien oder Blöcke';
+
+  @override
+  String get reportTagColors => 'Farben wirken falsch';
+
+  @override
+  String get reportTagRotationReversed => 'Drehung ist umgekehrt';
+
+  @override
+  String get reportTagPanReversed => 'Verschiebung ist umgekehrt';
+
+  @override
+  String get reportTagZoomDrift => 'Zoom verfehlt den Zielpunkt';
+
+  @override
+  String get reportTagUnresponsive => 'Bedienelemente reagieren nicht';
+
+  @override
+  String get reportTagOverlap => 'Schaltflächen überlappen sich';
+
+  @override
+  String get reportTagExportMismatch => 'Export weicht von der Vorschau ab';
+
+  @override
+  String get reportTagLinkMismatch =>
+      'Geteilter Link öffnet eine andere Ansicht';
 
   @override
   String get reportTagLowPerformance => 'Geringe Leistung';
