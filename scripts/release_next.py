@@ -871,7 +871,8 @@ def distribute(plan: Plan, commit: str, campaign: dict, artifact_dir: Path,
         steps["github"] = {"status": "failed", "reason": "no verified release files"}
         steps["fdroid-mr"] = {"status": "skipped", "reason": "no GitHub release to point at"}
         return steps
-    files.append(dist.write_checksums(files, artifact_dir / "SHA256SUMS"))
+    files.append(dist.write_checksums(files, artifact_dir / "SHA256SUMS",
+                                      partial=steps["fdroid-references"]["status"] != "published"))
     record = dist.asset_record(identity, files)
     record["notes"] = plan.notes
 

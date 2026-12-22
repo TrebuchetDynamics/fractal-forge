@@ -324,8 +324,12 @@ SH
   touch external/app/fixture.jks
   printf '%s\n' 'keyAlias=device-fixture' 'storeFile=fixture.jks' > external/key.properties
   # Isolate the app's own filter: Flutter otherwise pre-populates all three ABIs.
-  ANDROID_KEY_PROPERTIES_FILE="$PWD/external/key.properties" FDROID_BUILD=0 \
-    "${check[@]}" -Pdisable-abi-filtering=true -Prelease-abi=x86_64 -Ptarget-platform=android-x64
+  export ANDROID_KEY_PROPERTIES_FILE="$PWD/external/key.properties" FDROID_BUILD=0
+  check+=(:app:checkReleaseSigningInputs -Pdisable-abi-filtering=true -Prelease-abi=x86_64 -Ptarget-platform=android-x64)
+  run "${check[@]}"
+  [[ $status != 0 && $output == *"debug signing is not allowed"* ]]
+  printf '%s\n' 'keyPassword=fixture' 'storePassword=fixture' >> external/key.properties
+  "${check[@]}"
 }
 
 @test "release ProGuard rules exclude the blanket Flutter keep rule" {

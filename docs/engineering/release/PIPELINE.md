@@ -74,6 +74,11 @@ can say `partial` even when the final result is `complete`.
    original version, not the next patch. The launcher checks the destination
    before writing.
 
+Without verified F-Droid references, the launcher publishes checksums for
+the available archives as `SHA256SUMS-partial`. A retry that adds the signed
+APKs publishes `SHA256SUMS` for the verified set. It does not replace the
+earlier file. Check the full file for the APK hashes.
+
 ## Entry points
 
 | Goal | Command |

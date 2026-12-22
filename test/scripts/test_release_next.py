@@ -681,8 +681,49 @@ class FdroidDistributionTest(unittest.TestCase):
                     steps = release_next.distribute(plan, plan.base_commit, {'lanes': lanes}, root, run=self.fail)
                     self.assertEqual(steps['fdroid-references']['status'], 'skipped')
                     self.assertEqual([a['name'] for a in publish.call_args.args[0]['artifacts']],
-                                     ['linux.zip', 'SHA256SUMS'])
+                                     ['linux.zip', 'SHA256SUMS-partial'])
                 mr.assert_not_called()
+
+    def test_partial_release_can_add_verified_references_without_replacing_assets(self):
+        import release_platform_lanes as lanes
+        import release_distribute as dist
+
+        identity = {'version': '1.2.2', 'commit': 'a' * 40}
+        remote = {}
+
+        def github(command, **kwargs):
+            result = ''
+            if command[:2] == ['git', 'ls-remote']:
+                result = identity['commit'] + '\trefs/tags/v1.2.2\n'
+            elif command[2] == 'view':
+                if not remote:
+                    return subprocess.CompletedProcess(command, 1, '', 'release not found')
+                result = json.dumps({'assets': [{'name': name} for name in remote]})
+            elif command[2] == 'download':
+                (Path(command[-1]) / command[5]).write_bytes(remote[command[5]])
+            else:
+                self.assertIn(command[2], ('create', 'upload'))
+                for name in command[4:]:
+                    if name.startswith('--'):
+                        break
+                    path = Path(name)
+                    self.assertNotIn(path.name, remote)
+                    remote[path.name] = path.read_bytes()
+            return subprocess.CompletedProcess(command, 0, result, '')
+
+        with (tempfile.TemporaryDirectory() as tmp, patch.object(lanes.shutil, 'which', return_value='gh'),
+              patch.object(lanes.subprocess, 'run', side_effect=github)):
+            root = Path(tmp)
+            linux, apk = root / 'linux.zip', root / 'android.apk'
+            linux.write_bytes(b'linux')
+            apk.write_bytes(b'apk')
+            for files in ([linux], [linux, apk]):
+                manifest = dist.write_checksums(files, root / 'SHA256SUMS', partial=apk not in files)
+                record = dist.asset_record(identity, [*files, manifest])
+                result = lanes.publish_once(record, lanes._github_write, lanes._github_readback)
+                self.assertEqual(result['publication'], 'published', result)
+            self.assertIn(b'android.apk', remote['SHA256SUMS'])
+            self.assertNotIn(b'android.apk', remote['SHA256SUMS-partial'])
 
     def test_reference_apk_with_host_path_is_not_published(self):
         self.distribute('host-path')
@@ -693,7 +734,7 @@ class FdroidDistributionTest(unittest.TestCase):
         self.assertNotIn('/fixture/home/someone', self.refs['reason'])
         self.assertEqual(self.log['status'], 'failed')
         self.assertNotIn('/fixture/home/someone', json.dumps(self.log))
-        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
         self.assertEqual(self.mr['status'], 'skipped')
 
     def test_unreadable_reference_member_does_not_abort_other_destinations(self):
@@ -702,7 +743,7 @@ class FdroidDistributionTest(unittest.TestCase):
         self.assertFalse(self.image_started)
         self.assertIn('host-path-scan: cannot read fractal-forge-android-x86_64', self.refs['reason'])
         self.assertEqual(self.log['status'], 'failed')
-        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
 
     def test_log_write_error_does_not_abort_distribution_or_hide_timeout(self):
         with patch('sys.stderr', new_callable=StringIO) as messages:
@@ -712,7 +753,7 @@ class FdroidDistributionTest(unittest.TestCase):
         self.assertEqual(self.refs['status'], 'failed')
         self.assertIn('timed out', self.refs['reason'])
         self.assertIn(self.code, self.output)
-        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+        self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
         self.assertEqual(self.mr['status'], 'skipped')
 
     def test_image_build_failure_stops_fdroid_references(self):
@@ -728,7 +769,7 @@ class FdroidDistributionTest(unittest.TestCase):
                 elif fault != 'uncached':
                     self.assertIn(f'{self.code}: failed', self.refs['reason'])
                 self.assertIn(self.code, self.output)
-                self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS'])
+                self.assertEqual(self.files, ['linux.zip', 'SHA256SUMS-partial'])
                 self.assertEqual(self.mr['status'], 'skipped')
                 self.assertEqual(self.log['status'], 'failed')
                 self.assertGreaterEqual(self.log['elapsed_seconds'], 0)

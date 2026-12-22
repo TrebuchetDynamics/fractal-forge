@@ -1,6 +1,7 @@
 gradle.projectsEvaluated {
     def app = gradle.rootProject.findProject(':app')
     if (!app) return
+    app.tasks.register('checkReleaseSigningInputs')
     app.tasks.register('checkPackaging') {
         doLast {
             def android = app.android

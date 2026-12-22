@@ -7,7 +7,7 @@ setup() {
 #!/bin/bash
 echo "$*" >> "$LOG"
 case $3 in
-  get-state) echo device ;;
+  get-state) echo "${STATE-device}" ;;
   shell) printf 'x86_64\r\n' ;;
   install) test -f "$5" ;;
   *) exit 1 ;;
@@ -24,11 +24,12 @@ EOF
   cat > "$BATS_TEST_TMPDIR/apksigner" <<'EOF'
 #!/bin/bash
 echo "Signer #1 certificate SHA-256 digest: ${SIGNER-8d5f69b91dd44476ceaad141f1fa9f6abeccdfa20cd3f7bcdfe709df623878fd}"
+exit "${VERIFY_EXIT-0}"
 EOF
   cat > "$BATS_TEST_TMPDIR/aapt" <<'EOF'
 #!/bin/bash
-echo "package: name='com.trebuchetdynamics.fractal.forge' versionCode='123' versionName='2.0.0' platformBuildVersionName='15'"
-echo "native-code: 'x86_64'"
+echo "package: name='${APP_ID-com.trebuchetdynamics.fractal.forge}' versionCode='123' versionName='${VERSION-2.0.0}' platformBuildVersionName='15'"
+echo "native-code: '${ABI-x86_64}'"
 EOF
   chmod +x "$BATS_TEST_TMPDIR"/{adb,curl,apksigner,aapt}
 }
@@ -42,6 +43,14 @@ EOF
   "$installer" --device target
   grep -q '^-s target install -r ' "$LOG"
   [[ ! -e $(awk '/install/ {print $5}' "$LOG") ]]
+}
+
+@test "reject an offline device, invalid signature or mismatched APK metadata before install" {
+  for fault in STATE=offline VERIFY_EXIT=1 APP_ID=other VERSION=1.0.0 ABI=arm64-v8a; do
+    run env "$fault" "$installer" --device target
+    [[ $status != 0 ]]
+  done
+  ! grep -q install "$LOG"
 }
 
 @test "a changed APK or unexpected signer stops before installation" {
