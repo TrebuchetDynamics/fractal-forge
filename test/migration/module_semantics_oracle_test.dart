@@ -839,6 +839,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(batchRestore);
+  final editGlide = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1019.json')
+      .readAsStringSync()) as Map;
+  expect(editGlide.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/input/looper_camera_sampler.dart',
+    self,
+  ]));
+  applyTransition(editGlide);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

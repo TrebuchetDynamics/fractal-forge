@@ -30,6 +30,17 @@ const editRandomizeTask = 'VISUAL-RICHNESS-EDIT-RANDOMIZE-602';
 // Pin the approved Dart randomization and interpolation changes without
 // rewriting the historical fixtures consumed by the Rust parity tests.
 const _editRandomizeDeltaHash = '11e30ad97fbe580127d340e1a7e508fa3a81161395c71237801f1e449ea3e335';
+const editGlideTask = 'VISUAL-RICHNESS-EDIT-GLIDE-1019';
+const _editGlideDeltaHash =
+    '7e392f51f8b399a9b3bfc7dffcf763fcbe62943b46507ad0fc2810d14e8cea7f';
+const _editGlidePaths = [
+  'lib/core/controllers/fractal_controller.dart',
+  'lib/features/history/history_provider.dart',
+  'lib/features/looper/looper_controller.dart',
+  'lib/features/viewer/fractal_viewer_screen.dart',
+  'test/migration/param_interpolation_oracle_test.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
 const startHerePaletteTask = 'VISUAL-RICHNESS-START-HERE-PALETTE-586';
 // Pin just the approved palette and replay leaves; retain all original fixtures.
 const _startHerePaletteDeltaHash =
@@ -2814,6 +2825,7 @@ void validateVisualStage(Map stage,
             'test/migration/support/physical_events_oracle.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        editGlideTask => _editGlidePaths,
         editRandomizeTask => const [
             'lib/core/controllers/fractal_controller.dart',
             'test/migration/param_interpolation_oracle_test.dart',
@@ -3024,6 +3036,7 @@ void validateVisualStage(Map stage,
       'stage identity');
   final maintenance = maintenancePolicy != null;
   final editRandomize = stage['task'] == editRandomizeTask;
+  final editGlide = stage['task'] == editGlideTask;
   final catalogVisibility = stage['task'] == catalogStartHereTask ||
       stage['task'] == lifeLikeB000ExploreTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
@@ -3135,7 +3148,16 @@ void validateVisualStage(Map stage,
           'binding hash format');
     }
     final removed = before.keys.toSet().difference(after.keys.toSet());
-    if (lattice) {
+    if (editGlide) {
+      // Only the viewer previously reached the sampler. It now follows
+      // the controller into all six replay/render import closures.
+      visualRequire(
+          _equal.equals(removed, {
+            if (entry.key == 'physical-events')
+              'lib/features/looper/looper_camera_sampler.dart',
+          }),
+          'Edit sampler removal');
+    } else if (lattice) {
       visualRequire(
           _equal.equals(after.keys.toSet().difference(before.keys.toSet()), {
             'lib/core/modules/fractals/coupled_logistic_lattice.dart',
@@ -3177,15 +3199,19 @@ void validateVisualStage(Map stage,
     // The reference renderer newly reaches the ant's accessibility setting.
     // Physical-events already reached it through the full viewer.
     final addedDependencies = maintenancePolicy?.addedPaths[entry.key] ??
-        (antPlayback && entry.key == 'reference'
-            ? const {'lib/core/services/platform/accessibility_service.dart'}
-            : deepZoomPerturbation
-                ? const {_referenceOrbitWorker}
-                : const <String>{});
+        (editGlide &&
+                before.containsKey('lib/core/controllers/fractal_controller.dart')
+            ? const {'lib/core/controllers/input/looper_camera_sampler.dart'}
+            : antPlayback && entry.key == 'reference'
+                ? const {'lib/core/services/platform/accessibility_service.dart'}
+                : deepZoomPerturbation
+                    ? const {_referenceOrbitWorker}
+                    : const <String>{});
     if (maintenance ||
         lyapunov ||
         lazySusan ||
         editRandomize ||
+        editGlide ||
         stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
         cantorFocalZoom ||
@@ -3318,6 +3344,9 @@ void validateVisualStage(Map stage,
   } else if (stage['task'] == mandelbrotPaletteTask) {
     visualRequire(visualHash(deltas) == _mandelbrotPaletteDeltaHash,
         'unapproved Mandelbrot palette default deltas');
+  } else if (editGlide) {
+    visualRequire(visualHash(deltas) == _editGlideDeltaHash,
+        'unapproved Edit camera interpolation deltas');
   } else if (editRandomize) {
     visualRequire(visualHash(deltas) == _editRandomizeDeltaHash,
         'unapproved Edit randomization deltas');
@@ -4658,6 +4687,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
               stage['task'] == editRandomizeTask ||
+              stage['task'] == editGlideTask ||
               stage['task'] == startHerePaletteTask ||
               (stage['task'] == visualDefaultsTask &&
                   _curatedRuntimeDocuments.contains(name)) ||

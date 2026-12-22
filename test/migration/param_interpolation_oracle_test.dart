@@ -240,6 +240,26 @@ Future<Map<String, Object?>> _buildOracle(WidgetTester tester) async {
     });
     if (action != 'dispose') controller.dispose();
   }
+  // The earlier parameter-only cases cannot detect a missing or jumping camera.
+  final viewEdits = <String, Object>{};
+  for (final id in ['sierpinski_triangle', 'mandelbrot']) {
+    final controller = FractalController(registry)
+      ..selectModule(registry.byId(id), animate: false)
+      ..randomizeParams(random: Random(1));
+    final frames = <Map<String, Object>>[];
+    for (final step in [0, 1, 36]) {
+      if (step != 0) await tester.pump(_tick * (step == 1 ? 1 : 35));
+      final view = controller.view;
+      frames.add({
+        'step': step,
+        'pan': [view.pan.x, view.pan.y],
+        'zoom': view.zoom,
+        'animating': controller.isAnimatingParams,
+      });
+    }
+    viewEdits[id] = {'seed': 1, 'frames': frames};
+    controller.dispose();
+  }
   final sources = replaySourceBindings();
   sources[_testPath] =
       sha256.convert(File(_testPath).readAsBytesSync()).toString();
@@ -264,6 +284,7 @@ Future<Map<String, Object?>> _buildOracle(WidgetTester tester) async {
     'scheduledTickMilliseconds': 16,
     'source_bindings': sources,
     'cases': cases,
+    'viewEdits': viewEdits,
     'cancellations': cancellations,
   };
 }

@@ -122,6 +122,32 @@ void main() {
       SharedPreferences.setMockInitialValues({});
     });
 
+    for (final elapsed in [96, 600]) {
+      testWidgets('Back restores a view-only Edit at ${elapsed}ms',
+          (tester) async {
+        final provider = HistoryProvider(store: await HistoryStore.create());
+        final registry = ModuleRegistry();
+        final controller = FractalController(registry);
+        addTearDown(provider.dispose);
+        addTearDown(controller.dispose);
+        controller.selectModule(registry.byId('sierpinski_triangle'), animate: false);
+        controller.updateZoom(3);
+        final before = controller.view;
+        controller.addListener(() => _recordController(provider, controller));
+        provider.startEdit(controller);
+        expect(provider.canReplayBack(controller), isFalse);
+        await tester.pump(Duration(milliseconds: elapsed));
+        expect(controller.view.zoom, isNot(before.zoom));
+        expect(provider.historyCount, elapsed == 96 ? 1 : 2);
+        expect(provider.canReplayBack(controller), isTrue);
+        expect(await provider.replayBack(controller), isTrue);
+        await tester.pump(const Duration(milliseconds: 700));
+        expect(controller.view.zoom, before.zoom);
+        expect(controller.view.pan, before.pan);
+        expect(provider.canGoForward, isTrue);
+      });
+    }
+
     testWidgets('unchanged toolbar Edit does not duplicate the endpoint',
         (tester) async {
       final provider = HistoryProvider(store: await HistoryStore.create());
@@ -180,8 +206,7 @@ void main() {
         final controller = _ControlledReplayController(registry);
         addTearDown(provider.dispose);
         addTearDown(controller.dispose);
-        // Only a module with redrawable parameters animates the Edit, and the
-        // animation is the change this matrix interrupts.
+        // Exercise interruption of a parameter glide.
         controller.selectModule(registry.byId('mandelbulb'), animate: false);
         controller.addListener(() => _recordController(provider, controller));
         provider.startEdit(controller);

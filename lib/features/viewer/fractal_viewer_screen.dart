@@ -1152,7 +1152,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final waitingForWall = controller.numberWallPending;
     Map<String, Object>? wallResult;
     bool ownsFrame() {
-      if (!_sameView(view, controller.view)) return false;
+      if (!controller.paramAnimationOwnsView &&
+          !_sameView(view, controller.view)) {
+        return false;
+      }
       if (!waitingForWall) {
         return animation != null &&
             identical(animation, controller.paramAnimation);
@@ -3320,6 +3323,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final share = ViewerShareCommands(
                 quickSave: () {
                   _dismissEditHint();
+                  // Save the visible camera, not a later frame of the glide.
+                  if (activeController.paramAnimationOwnsView) {
+                    activeController.cancelParamAnimation();
+                    _recordHistory(context, immediate: true);
+                  }
                   _saveCurrentImage(context);
                 },
                 openExport: () => _openExport(context),

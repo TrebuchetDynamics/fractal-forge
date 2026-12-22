@@ -4,7 +4,7 @@ import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart'
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/features/looper/looper_controller.dart';
-import 'package:flutter_fractals/features/looper/looper_camera_sampler.dart';
+import 'package:flutter_fractals/core/controllers/input/looper_camera_sampler.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:vector_math/vector_math_64.dart';

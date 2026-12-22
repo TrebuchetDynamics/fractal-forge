@@ -4,7 +4,7 @@ Scoped implementation and offline evidence for [the accepted camera sampler](../
 
 ## Implementation
 
-- [`sampleLooperCamera`](../../lib/features/looper/looper_camera_sampler.dart) is a pure function with injectable `dart:math Random`. It validates the anchor before drawing, samples once using the accepted log-zoom/pan/pitch/yaw defaults, and applies existing module bounds. It never calls a mutating viewer API.
+- [`sampleLooperCamera`](../../lib/core/controllers/input/looper_camera_sampler.dart) is a pure function with injectable `dart:math Random`. It validates the anchor before drawing, samples once using the accepted log-zoom/pan/pitch/yaw defaults, and applies existing module bounds. It never calls a mutating viewer API.
 - [`LooperController`](../../lib/features/looper/looper_controller.dart) can create A from the viewer snapshot and B after A. Existing-point replacement anchors to that point; explicit Add random point anchors to the last point and requires A/B. A successful commit cancels preview without moving the viewer. Invalid, unavailable and clipped/no-change commands return false without editing points or stopping preview.
 - Active or stored trajectory metadata makes all random commands unavailable. Manual capture, duration, removal and preview controls retain their existing behavior; trajectory interpolation itself is not qualified by this feature.
 - The looper export locks random commands before the directory picker and unlocks in `finally`, including cancellation/failure. The controller also rechecks viewer/export-coordinator busy state. The GIF retains its captured immutable plan. Disposal safely ignores late unlock notifications.
