@@ -271,7 +271,18 @@ and the reproduction link are public. Leave out private information. If Pi Bolt
 is unavailable, the app submits the captured report with a basic description.
 The viewer shows the issue URL with a copy action. No Git operation is needed.
 
-If GitHub cannot confirm publication, use **Retry** on the same report.
+New drafts can include up to three **Implementation references**. The helper
+checks source filenames at the revisions listed in [the directory](opensource/REPOSITORIES.md)
+under `opensource/repos/` and looks for the module in [the comparison matrix](opensource/MATRIX.md).
+It prefers matching names, then related names, then catalog comparisons.
+These links are leads for investigation. Verify the formula and file license
+before reuse. The lookup runs offline, skips missing clones and leaves existing
+drafts unchanged. It does not send upstream source code to Pi Bolt or GitHub.
+
+The helper uses GitHub CLI's REST API for the duplicate check and issue creation.
+If GitHub explicitly rejects the request for exceeding a rate limit, wait for
+the limit to reset and use **Retry** on the same report.
+If publication is uncertain, **Retry** checks GitHub for the existing issue.
 After leaving the app, run `./scripts/report-to-orbi.py --submit issues/example.json`
 with the original file. An empty receipt means a request might already have
 reached GitHub. The script looks up the marker before retrying and refuses a

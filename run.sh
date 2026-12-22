@@ -8,6 +8,7 @@ usage() {
   echo "  No options    Build and launch the Linux release app"
   echo "  --debug       Run with Flutter hot reload"
   echo "  --build-only  Build the release bundle without opening a window"
+  echo "  Run flutter pub outdated separately to review package updates."
 }
 
 fail() { echo "run.sh: $*" >&2; exit 1; }
@@ -43,7 +44,7 @@ if [[ -n ${AUTOWORK_CACHE:-} || -d "$cache/flutter-$flutter_version" ]]; then
   export CARGO_HOME="$cache/cargo-$rust_version" RUSTUP_HOME="$cache/rustup-$rust_version"
   rust_bin="$RUSTUP_HOME/toolchains/$rust_version-$(uname -m)-unknown-linux-gnu/bin"
   [[ -x $FLUTTER_ROOT/bin/flutter && -x $rust_bin/cargo && -d $PUB_CACHE && -d $CARGO_HOME/registry ]] ||
-    fail "Incomplete offline cache at $cache. See AGENTS.md for the required tools."
+    fail "Incomplete offline cache at $cache. Check Flutter $flutter_version, Rust $rust_version, pub-cache and the Cargo registry."
   export PATH="$FLUTTER_ROOT/bin:$rust_bin:/usr/bin:$PATH"
   offline=(--offline)
 elif [[ -n ${FLUTTER_ROOT:-} ]]; then
@@ -60,7 +61,13 @@ actual=$(flutter --version --machine | sed -n 's/.*"frameworkVersion"[[:space:]]
   [[ $(cargo --version) == "cargo $rust_version "* ]] || fail "Use Rust $rust_version. See rust/rust-toolchain.toml."
   cargo fetch --locked "${offline[@]}"
 )
-flutter pub get --enforce-lockfile "${offline[@]}"
+# Keep progress and diagnostics. Only hide routine update hints on stdout.
+# pipefail preserves pub's exit status so a failed resolution stops the launch.
+flutter pub get --enforce-lockfile "${offline[@]}" | sed -uE "
+  /^  [[:alnum:]_]+ [^ ]+ \([^ ]+ available\)$/d
+  /^[0-9]+ (package has|packages have) (a )?newer versions? incompatible with dependency constraints\.$/d
+  /^Try \`flutter pub outdated\` for more information\.$/d
+"
 if [[ $mode == --build-only ]]; then
   exec flutter build linux --release --no-pub
 fi

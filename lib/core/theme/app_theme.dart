@@ -672,6 +672,8 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: AppColors.surfaceElevated,
+        showCloseIcon: true,
+        closeIconColor: AppColors.textPrimary,
         contentTextStyle: AppTypography.bodyMedium,
         shape: RoundedRectangleBorder(
           borderRadius: BorderRadius.circular(12),
@@ -934,6 +936,8 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: HighContrastColors.surfaceElevated,
+        showCloseIcon: true,
+        closeIconColor: HighContrastColors.textPrimary,
         contentTextStyle: AppTypography.bodyMedium.copyWith(
           color: HighContrastColors.textPrimary,
         ),
@@ -1188,6 +1192,8 @@ class AppTheme {
       ),
       snackBarTheme: SnackBarThemeData(
         backgroundColor: OledColors.surfaceElevated,
+        showCloseIcon: true,
+        closeIconColor: OledColors.textPrimary,
         contentTextStyle:
             AppTypography.bodyMedium.copyWith(color: OledColors.textPrimary),
         shape: RoundedRectangleBorder(
