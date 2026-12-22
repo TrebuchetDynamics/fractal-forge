@@ -12,21 +12,23 @@ import 'package:flutter_fractals/core/controllers/params/fractal_param_value_nor
 /// values are normalized through the same schema contract used for presets,
 /// replayed state, and direct UI updates.
 Object randomFractalParamValue(FractalParameter param, Random random) {
+  final lower = param.randomMin ?? param.min;
+  final upper = param.randomMax ?? param.max;
   switch (param.type) {
     case FractalParamType.float:
       final raw = _isJuliaSeedParam(param.id)
           ? _randomNearDefault(param, random, radius: 0.35)
-          : _randomMin(param) +
-              random.nextDouble() * (_randomMax(param) - _randomMin(param));
+          : lower + random.nextDouble() * (upper - lower);
+      final snapped = roundFractalParamValueToStep(raw, param.step);
+      // Random endpoints need not be multiples of the slider step.
       return normalizeFractalParamValue(
         param,
-        roundFractalParamValueToStep(raw, param.step),
+        param.randomMin == null && param.randomMax == null
+            ? snapped
+            : snapped.clamp(lower, upper),
       );
     case FractalParamType.integer:
-      final bounds = FractalNumericParamBounds(
-        min: _randomMin(param),
-        max: _randomMax(param),
-      );
+      final bounds = FractalNumericParamBounds(min: lower, max: upper);
       assert(
         bounds.containsInteger,
         'integer parameter bounds must include at least one integer value',
@@ -53,10 +55,6 @@ Object randomFractalParamValue(FractalParameter param, Random random) {
       return random.nextBool();
   }
 }
-
-double _randomMin(FractalParameter param) => param.randomMin ?? param.min;
-
-double _randomMax(FractalParameter param) => param.randomMax ?? param.max;
 
 bool _isJuliaSeedParam(String id) => id == 'juliaCReal' || id == 'juliaCImag';
 

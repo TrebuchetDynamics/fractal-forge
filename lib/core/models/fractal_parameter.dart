@@ -235,9 +235,8 @@ class FractalParameter {
     this.preserveOnRandomize = false,
     this.randomMin,
     this.randomMax,
-  })  : assert(randomMin == null || randomMin >= min),
-        assert(randomMax == null || randomMax <= max),
-        assert(
-            randomMin == null || randomMax == null || randomMin <= randomMax),
+  })  : assert(randomMin == null || (min <= randomMin && randomMin <= max)),
+        assert(randomMax == null ||
+            ((randomMin ?? min) <= randomMax && randomMax <= max)),
         _label = label;
 }

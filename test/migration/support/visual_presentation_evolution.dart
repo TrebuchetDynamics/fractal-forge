@@ -30,6 +30,9 @@ const editRandomizeTask = 'VISUAL-RICHNESS-EDIT-RANDOMIZE-602';
 // Pin the approved Dart randomization and interpolation changes without
 // rewriting the historical fixtures consumed by the Rust parity tests.
 const _editRandomizeDeltaHash = '11e30ad97fbe580127d340e1a7e508fa3a81161395c71237801f1e449ea3e335';
+const randomRangeTask = 'VISUAL-RICHNESS-RANDOM-RANGE-1021';
+const _randomRangeDeltaHash =
+    '26aca6b04d479cae48471e90453ae7b5856a419ec4eb7222e070b12350c5a341';
 const startHerePaletteTask = 'VISUAL-RICHNESS-START-HERE-PALETTE-586';
 // Pin just the approved palette and replay leaves; retain all original fixtures.
 const _startHerePaletteDeltaHash =
@@ -1686,14 +1689,6 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/export/batch_export_dialog.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
-  MaintenanceStage('RANDOM-RANGE-1021', [
-    'lib/core/controllers/params/fractal_param_randomizer.dart',
-    'lib/core/models/fractal_parameter.dart',
-    'lib/core/modules/builders/escape_time_catalog.dart',
-    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
-    'lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart',
-    'test/migration/support/visual_presentation_evolution.dart',
-  ]),
 ];
 
 const _languageBindings = {
@@ -2827,6 +2822,14 @@ void validateVisualStage(Map stage,
             'test/migration/param_interpolation_oracle_test.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        randomRangeTask => const [
+            'lib/core/controllers/params/fractal_param_randomizer.dart',
+            'lib/core/models/fractal_parameter.dart',
+            'lib/core/modules/builders/escape_time_catalog.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         startHerePaletteTask => const [
             'lib/core/controllers/fractal_controller.dart',
             'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
@@ -3032,6 +3035,7 @@ void validateVisualStage(Map stage,
       'stage identity');
   final maintenance = maintenancePolicy != null;
   final editRandomize = stage['task'] == editRandomizeTask;
+  final randomRange = stage['task'] == randomRangeTask;
   final catalogVisibility = stage['task'] == catalogStartHereTask ||
       stage['task'] == lifeLikeB000ExploreTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
@@ -3193,6 +3197,7 @@ void validateVisualStage(Map stage,
     if (maintenance ||
         lyapunov ||
         lazySusan ||
+        randomRange ||
         editRandomize ||
         stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
@@ -3251,7 +3256,7 @@ void validateVisualStage(Map stage,
       }
       if (catalogPolicy == null) {
         visualRequire(allowed.contains(key), 'undeclared path $key');
-        if (lazySusan || lyapunov) changedPaths.add(key);
+        if (lazySusan || lyapunov || randomRange) changedPaths.add(key);
       } else if (before.containsKey(key)) {
         visualRequire(catalogPolicy['changed_paths']!.contains(key),
             'undeclared path $key');
@@ -3326,6 +3331,11 @@ void validateVisualStage(Map stage,
   } else if (stage['task'] == mandelbrotPaletteTask) {
     visualRequire(visualHash(deltas) == _mandelbrotPaletteDeltaHash,
         'unapproved Mandelbrot palette default deltas');
+  } else if (randomRange) {
+    visualRequire(_equal.equals(changedPaths, allowed.toSet()),
+        'Edit random range declared paths must all change');
+    visualRequire(visualHash(deltas) == _randomRangeDeltaHash,
+        'unapproved Buffalo and Celtic Edit range deltas');
   } else if (editRandomize) {
     visualRequire(visualHash(deltas) == _editRandomizeDeltaHash,
         'unapproved Edit randomization deltas');
@@ -4665,6 +4675,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
+              (stage['task'] == randomRangeTask && name == 'edit-random-ranges') ||
               stage['task'] == editRandomizeTask ||
               stage['task'] == startHerePaletteTask ||
               (stage['task'] == visualDefaultsTask &&

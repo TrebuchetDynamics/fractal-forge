@@ -191,10 +191,14 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(3.0, random: (2.0, 4.5)),
-      ..._juliaParams(-0.35, 0.55,
-          randomReal: (-0.4, -0.1),
-          randomImaginary: (0.6, 0.9)),
+    extraParams: [
+      _powerParam(3.0, random: (2.0, 4.5)),
+      ..._juliaParams(
+        -0.35,
+        0.55,
+        randomReal: (-0.4, -0.1),
+        randomImaginary: (0.6, 0.9),
+      ),
     ],
   ),
   EscapeTimeConfig(
@@ -339,10 +343,14 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(4.0, random: (2.0, 5.5)),
-      ..._juliaParams(-0.4, 0.55,
-          randomReal: (-0.8, -0.2),
-          randomImaginary: (0.2, 0.8)),
+    extraParams: [
+      _powerParam(4.0, random: (2.0, 5.5)),
+      ..._juliaParams(
+        -0.4,
+        0.55,
+        randomReal: (-0.8, -0.2),
+        randomImaginary: (0.2, 0.8),
+      ),
     ],
   ),
   EscapeTimeConfig(
@@ -351,10 +359,14 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/celtic/julia/celtic_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(4.0, random: (2.0, 5.5)),
-      ..._juliaParams(-0.52, 0.42,
-          randomReal: (-0.8, -0.2),
-          randomImaginary: (0.7, 1.3)),
+    extraParams: [
+      _powerParam(4.0, random: (2.0, 5.5)),
+      ..._juliaParams(
+        -0.52,
+        0.42,
+        randomReal: (-0.8, -0.2),
+        randomImaginary: (0.7, 1.3),
+      ),
     ],
   ),
   EscapeTimeConfig(
@@ -423,10 +435,14 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(5.0, random: (2.0, 6.5)),
-      ..._juliaParams(-0.36, 0.52,
-          randomReal: (-0.55, 0.05),
-          randomImaginary: (0.2, 0.8)),
+    extraParams: [
+      _powerParam(5.0, random: (2.0, 6.5)),
+      ..._juliaParams(
+        -0.36,
+        0.52,
+        randomReal: (-0.55, 0.05),
+        randomImaginary: (0.2, 0.8),
+      ),
     ],
   ),
   EscapeTimeConfig(
@@ -635,10 +651,14 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(6.0, random: (2.0, 7.5)),
-      ..._juliaParams(-0.5, 0.5,
-          randomReal: (-0.8, -0.2),
-          randomImaginary: (0.45, 1.05)),
+    extraParams: [
+      _powerParam(6.0, random: (2.0, 7.5)),
+      ..._juliaParams(
+        -0.5,
+        0.5,
+        randomReal: (-0.8, -0.2),
+        randomImaginary: (0.45, 1.05),
+      ),
     ],
   ),
   EscapeTimeConfig(
@@ -647,10 +667,14 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/celtic/julia/celtic_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(6.0, random: (2.0, 7.5)),
-      ..._juliaParams(-0.3, 0.5,
-          randomReal: (-0.55, 0.05),
-          randomImaginary: (0.7, 1.3)),
+    extraParams: [
+      _powerParam(6.0, random: (2.0, 7.5)),
+      ..._juliaParams(
+        -0.3,
+        0.5,
+        randomReal: (-0.55, 0.05),
+        randomImaginary: (0.7, 1.3),
+      ),
     ],
   ),
   EscapeTimeConfig(

@@ -26,7 +26,9 @@ const _side = 48;
 const _size = ui.Size.square(_side * 1.0);
 
 Future<Uint8List> _render(
-    FractalModule module, Map<String, Object> params) async {
+  FractalModule module,
+  Map<String, Object> params,
+) async {
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   final shader = program.fragmentShader();
   ui.Picture? picture;
@@ -43,8 +45,9 @@ Future<Uint8List> _render(
       0,
     );
     final recorder = ui.PictureRecorder();
-    ui.Canvas(recorder)
-        .drawRect(ui.Offset.zero & _size, ui.Paint()..shader = shader);
+    ui.Canvas(
+      recorder,
+    ).drawRect(ui.Offset.zero & _size, ui.Paint()..shader = shader);
     picture = recorder.endRecording();
     frame = await picture.toImage(_side, _side);
     final bytes = (await frame.toByteData(format: ui.ImageByteFormat.rawRgba))!;
@@ -60,7 +63,8 @@ Future<Uint8List> _render(
   var changed = 0;
   final colors = <int, int>{};
   for (var i = 0; i < draw.length; i += 4) {
-    final delta = (base[i] - draw[i]).abs() +
+    final delta =
+        (base[i] - draw[i]).abs() +
         (base[i + 1] - draw[i + 1]).abs() +
         (base[i + 2] - draw[i + 2]).abs();
     if (delta > 24) changed++;
@@ -81,20 +85,32 @@ void main() {
   test('random range narrows draws but not the slider', () {
     final narrowed = _float(randomMin: 2, randomMax: 3);
     final plain = _float();
-    for (var seed = 0; seed < 100; seed++) {
-      final value =
-          randomFractalParamValue(narrowed, Random(seed)) as double;
-      expect(value, inInclusiveRange(2.0, 3.0), reason: 'seed $seed');
+    final source = Random(1021);
+    final original = Random(1021);
+    final restricted = Random(1021);
+    for (var draw = 0; draw < 100; draw++) {
+      final value = randomFractalParamValue(narrowed, restricted);
+      expect(value, inInclusiveRange(2.0, 3.0), reason: 'draw $draw');
       // Null fields keep the existing draw: same source use, same value.
-      final raw = Random(seed).nextDouble() * 10;
+      final raw = original.nextDouble() * 10;
       expect(
-        randomFractalParamValue(plain, Random(seed)),
+        randomFractalParamValue(plain, source),
         roundFractalParamValueToStep(raw, 0.01),
-        reason: 'seed $seed',
+        reason: 'draw $draw',
       );
     }
     expect(narrowed.min, 0);
     expect(narrowed.max, 10);
+  });
+
+  test('step rounding cannot move a draw outside the random range', () {
+    final param = _float(randomMin: 2.004, randomMax: 2.006);
+    for (var seed = 0; seed < 10; seed++) {
+      expect(
+        randomFractalParamValue(param, Random(seed)),
+        inInclusiveRange(2.004, 2.006),
+      );
+    }
   });
 
   test('random range narrows integer draws', () {
@@ -121,22 +137,30 @@ void main() {
     'buffalo_power6_julia',
     'celtic_power6_julia',
   ]) {
-    test('$id: each random draw is visible and differs from the default',
-        () async {
-      final module = ModuleRegistry().byId(id);
-      final params = <String, Object>{
-        for (final p in module.parameters) p.id: p.defaultValue,
-        ...module.defaultPreset.params,
-      };
-      final base = await _render(module, params);
-      for (var seed = 0; seed < 5; seed++) {
-        final target =
-            randomFractalParams(module.parameters, params, Random(seed))!;
-        final draw = _pixels(base, await _render(module, target));
-        expect(draw.changed, greaterThan(0.01), reason: 'seed $seed $target');
-        expect(draw.dominant, lessThanOrEqualTo(0.97),
-            reason: 'seed $seed $target');
-      }
-    });
+    test(
+      '$id: each random draw is visible and differs from the default',
+      () async {
+        final module = ModuleRegistry().byId(id);
+        final params = <String, Object>{
+          for (final p in module.parameters) p.id: p.defaultValue,
+          ...module.defaultPreset.params,
+        };
+        final base = await _render(module, params);
+        for (var seed = 0; seed < 5; seed++) {
+          final target = randomFractalParams(
+            module.parameters,
+            params,
+            Random(seed),
+          )!;
+          final draw = _pixels(base, await _render(module, target));
+          expect(draw.changed, greaterThan(0.01), reason: 'seed $seed $target');
+          expect(
+            draw.dominant,
+            lessThanOrEqualTo(0.97),
+            reason: 'seed $seed $target',
+          );
+        }
+      },
+    );
   }
 }
