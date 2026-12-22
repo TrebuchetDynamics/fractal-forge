@@ -525,7 +525,13 @@ def _produce_lane(lane: str, identity: dict[str, str], artifact_dir: Path,
             if scan_log:
                 logs.append(str(scan_log))
     if lane in ("android_play", "fdroid"):
+        # The gate signs its own single-ABI APK, even when the Play build
+        # failed. Keep signing inputs out of the unsigned build and scanner.
         device_env = environment.copy()
+        device_env.pop("ANDROID_KEYSTORE_BASE64", None)
+        device_env.pop("FDROID_BUILD", None)
+        if properties := os.environ.get("ANDROID_KEY_PROPERTIES_FILE"):
+            device_env["ANDROID_KEY_PROPERTIES_FILE"] = str((ROOT / properties).absolute())
         gate_command = ["bash", "scripts/pre-release-gate.sh", "--build-name", identity["version"],
                         "--build-number", identity["build_number"], "--log-dir",
                         str(artifact_dir / "final-device-gate"), "--skip-host"]
@@ -551,6 +557,9 @@ def _produce_lane(lane: str, identity: dict[str, str], artifact_dir: Path,
                 labels = re.findall(r"^=== .+ ===$", gate.stdout, re.MULTILINE)
                 if labels:
                     details.append(labels[-1])
+                # pre-release-gate.sh tees Gradle errors to stdout.
+                if "Release builds require" in gate.stdout and "debug signing is not allowed" in gate.stdout:
+                    details.append("check ANDROID_KEY_PROPERTIES_FILE and the release keystore")
                 if stderr_tail := gate.stderr.strip()[-1200:]:
                     details.append(stderr_tail)
                 reason = ": ".join(details)
@@ -981,15 +990,20 @@ def _github_readback(lane: dict[str, Any], publication: Any) -> dict[str, Any] |
         return {"found": False, "conflict": True,
                 "publication_reason": "existing GitHub tag does not point to the frozen release commit"}
     names = {asset.get("name") for asset in data.get("assets", [])}
+    missing = False
     for artifact in lane["artifacts"]:
         if artifact["name"] not in names:
-            return {"found": False}
+            # A missing asset permits upload only after every overlap matches.
+            missing = True
+            continue
         with tempfile.TemporaryDirectory(prefix="release-readback-") as directory:
             download = subprocess.run(["gh", "release", "download", tag, "--pattern", artifact["name"], "--dir", directory],
                                       cwd=ROOT, capture_output=True, text=True, env=_lane_environment("github"))
             downloaded = Path(directory) / artifact["name"]
             if download.returncode or not downloaded.is_file() or sha256_file(downloaded) != artifact["sha256"]:
                 return None
+    if missing:
+        return {"found": False}
     return {"found": True, "tag": tag, "verified_assets": [item["name"] for item in lane["artifacts"]]}
 
 

@@ -24,6 +24,7 @@ class ReleaseWorkerTest(unittest.TestCase):
         self.write('pubspec.yaml', 'version: 1.2.0+139\n')
         self.stub('bin/git', '''case "$*" in
     'rev-parse HEAD') echo "$RELEASE_COMMIT" ;;
+    "show -s --format=%ct $RELEASE_COMMIT") echo 1700000000 ;;
     'tag --list '*|'-C '*' checkout '*) ;;
     'clone '*)
         [[ "${!#}" == "$RELEASE_TEST_REPRO_PARENT/fractal-forge-reproducible" ]]
@@ -117,6 +118,27 @@ esac
                 self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
                 self.assertIn(reason, result.stderr)
                 self.assertFalse((self.root / 'release-artifacts').exists())
+
+    def test_retry_rebuilds_identical_archives_despite_changed_file_times(self):
+        self.stub('bin/flutter', '''mkdir -p build/linux/x64/release/bundle
+echo app > build/linux/x64/release/bundle/app
+touch -d "@$BUILD_TIME" build/linux/x64/release/bundle/app
+''')
+        self.stub('scripts/build-web-preview.sh', '''mkdir -p "$WEB_OUTPUT_DIR"
+echo index > "$WEB_OUTPUT_DIR/index.html"
+touch -d "@$BUILD_TIME" "$WEB_OUTPUT_DIR/index.html"
+''')
+        for stage in ('linux', 'web-build'):
+            with self.subTest(stage=stage):
+                outputs = []
+                for timestamp in ('1700000001', '1700000100'):
+                    self.env['BUILD_TIME'] = timestamp
+                    result = self.run_worker('bash', 'scripts/release.sh', stage,
+                                             '--prepare=1.2.3', '--build-number=142')
+                    self.assertEqual(result.returncode, 0, result.stderr)
+                    archive, = (self.root / 'release-artifacts').glob(f'fractal-forge-{stage.split("-")[0]}-*.tar.gz')
+                    outputs.append(hashlib.sha256(archive.read_bytes()).hexdigest())
+                self.assertEqual(*outputs)
 
     def test_linux_bundle_is_built_in_the_neutral_clone(self):
         repro = self.root / 'fractal-forge-reproducible'

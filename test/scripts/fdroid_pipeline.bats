@@ -315,9 +315,21 @@ SH
     "${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/lib/android-sdk}}" "$FLUTTER_ROOT" > android/local.properties
   check=(timeout 120 "${gradle[0]}" --offline --no-daemon -q -p android
          -I "$BATS_TEST_DIRNAME/android_packaging.gradle" :app:checkPackaging)
-  FDROID_BUILD=1 "${check[@]}" -Psplit-per-abi=true
+  # Neither the default nor external file may be read for unsigned splits.
+  printf '%s\n' 'keyAlias=\uZZZZ' > android/key.properties
+  ANDROID_KEY_PROPERTIES_FILE="$PWD/android/key.properties" FDROID_BUILD=1 \
+    "${check[@]}" -Psplit-per-abi=true
+  rm android/key.properties
+  mkdir -p external/app
+  touch external/app/fixture.jks
+  printf '%s\n' 'keyAlias=device-fixture' 'storeFile=fixture.jks' > external/key.properties
   # Isolate the app's own filter: Flutter otherwise pre-populates all three ABIs.
-  FDROID_BUILD=0 "${check[@]}" -Pdisable-abi-filtering=true -Prelease-abi=x86_64 -Ptarget-platform=android-x64
+  export ANDROID_KEY_PROPERTIES_FILE="$PWD/external/key.properties" FDROID_BUILD=0
+  check+=(:app:checkReleaseSigningInputs -Pdisable-abi-filtering=true -Prelease-abi=x86_64 -Ptarget-platform=android-x64)
+  run "${check[@]}"
+  [[ $status != 0 && $output == *"debug signing is not allowed"* ]]
+  printf '%s\n' 'keyPassword=fixture' 'storePassword=fixture' >> external/key.properties
+  "${check[@]}"
 }
 
 @test "release ProGuard rules exclude the blanket Flutter keep rule" {

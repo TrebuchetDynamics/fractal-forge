@@ -78,18 +78,27 @@ The first release eligible for catalog submission is `1.1.97`. `v1.1.93` predate
 
 ## One-time official catalog submission
 
-The existing submission is [fdroiddata !46920](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46920). Update that merge request in place; do not open a duplicate. Its recipe builds from GitHub (`Repo: https://github.com/TrebuchetDynamics/fractal-forge.git`; read from the merge request branch on 2026-12-02), and the source, issue tracker and reference APKs are on GitHub too. F-Droid hosts `fdroiddata` on GitLab.
+The initial submission [fdroiddata !46920](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/46920)
+merged on 2026-12-06. Do not reopen it or push to the update bot's branch.
+`UpdateCheckMode: Tags` and `fdroid/version.properties` let F-Droid discover
+later tags. Discovery does not transfer changes to our recipe template.
 
-Official publication requires one human-reviewed fdroiddata merge:
+### Check an update
 
-1. Verify the eligible release tag and its signed references.
-2. Locate the metadata bundle in the `fdroid/` output above.
-3. Extract `fractal-forge-fdroiddata-vX.Y.Z.tar.gz`.
-4. Copy `fdroiddata/metadata/com.trebuchetdynamics.fractal.forge.yml` into a fork of [fdroid/fdroiddata](https://gitlab.com/fdroid/fdroiddata).
-5. Run `fdroid readmeta`, `fdroid lint`, `fdroid scanner`, and `fdroid build com.trebuchetdynamics.fractal.forge` using the current F-Droid buildserver image.
-6. Update the existing `New app: Fractal Forge` merge request (!46920) and address packager review.
+Run `python3 scripts/fdroid_status.py --build 141` for 1.2.2, replacing 141
+with the release's base build number. The read-only check uses `curl` and exits:
 
-After that merge, `UpdateCheckMode: Tags` and `fdroid/version.properties` allow F-Droid's update checker to discover later release tags and create update merge requests.
+- **0**: the catalog suggests the target or newer and lists all three split codes for that version.
+- **1**: behind or missing splits. If available, `glab` shows the open package-branch MR, its pipeline and links to failed required jobs.
+- **2**: the catalog could not be verified or the arguments were invalid.
+
+For a failed build, inspect the pipeline log and the actual MR diff, not just
+the bot's title. Compare it with the release's verified
+`fractal-forge-fdroiddata-vX.Y.Z.tar.gz`. After all three signed references
+pass the [image check](FDROID_CONTAINER.md) and GitHub readback, provide the
+new build entries and current version codes on the existing update MR.
+Keep previous published entries. Never send the retired 1.2.1 recipe.
+Recheck the catalog after the merge; a green pipeline alone is not publication.
 
 ## Policy and signing notes
 
