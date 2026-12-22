@@ -291,6 +291,15 @@ build_and_verify_android_apks() {
 }
 
 # Keep the worker's EXIT cleanup in the original directory even on failure.
+# Match the F-Droid recipe archive: retries must not change the digest of
+# an already published bundle merely because the files were rebuilt later.
+archive_bundle() {
+  local archive="$1" commit="$2" directory="$3" entry="$4" epoch
+  epoch="$(git show -s --format=%ct "$commit")"
+  TZ=UTC tar --sort=name --mtime="@$epoch" --owner=0 --group=0 --numeric-owner \
+    -C "$directory" -cf - "$entry" | gzip -n > "$archive"
+}
+
 stage_linux() (
   log "=== linux: build + package release bundle ==="
   need tar
@@ -317,7 +326,7 @@ stage_linux() (
   # Remove stale archives from earlier releases.
   rm -f "$ARTIFACT_DIR"/fractal-forge-linux-x64-v*.tar.gz*
 
-  tar -czf "$archive" -C "$(dirname "$bundle_dir")" "$(basename "$bundle_dir")"
+  archive_bundle "$archive" "$commit" "$(dirname "$bundle_dir")" "$(basename "$bundle_dir")"
   sha256sum "$archive" | tee "$archive.sha256"
   write_artifact_provenance "$archive" "$version" "$build_number" "$commit"
   log "linux stage complete: $archive"
@@ -350,7 +359,7 @@ identity = {"version": sys.argv[2], "build_number": sys.argv[3], "commit": sys.a
 PY
   archive="$ARTIFACT_DIR/fractal-forge-web-v${version}.tar.gz"
   rm -f "$ARTIFACT_DIR"/fractal-forge-web-v*.tar.gz*
-  tar -czf "$archive" -C "$ARTIFACT_DIR" web
+  archive_bundle "$archive" "$commit" "$ARTIFACT_DIR" web
   write_artifact_provenance "$archive" "$version" "$build_number" "$commit"
 }
 
