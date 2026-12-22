@@ -225,6 +225,8 @@ On `main`, the `check` job requires the analyzer, all four Flutter shards and ea
 
 The optional Linux catalog audit runs separately from the standard validation job. A test's presence is not evidence that it passed; record the exact command, environment, and result for each acceptance claim.
 
+Quick Edit evidence for #1019 (Flutter 3.47.9, Linux/Xvfb, X11 software rendering): `run-flutter-fractal-forge` opened `sierpinski_triangle` and captured the viewer before and after `tap:viewerControlsButton`, then after Undo. In this draw, 175,578 of 921,600 pixels changed after Edit, including 161,731 in the 1020×510 canvas crop. After Undo, zero pixels differed from the original. A change means the sum of absolute RGB differences exceeded 24.
+
 ## Risk-based scenarios
 
 - Catalog: search, category display, list/grid state, and stable module identity.
