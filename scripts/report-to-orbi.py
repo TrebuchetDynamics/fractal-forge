@@ -109,7 +109,7 @@ def reference_links(report):
             if link:
                 matches[link[1]] = (2, "Catalog comparison")
 
-    # Bound the extra latency of the synchronous viewer submission. No fetch,
+    # Bound the offline scan even when the model finishes first. No fetch,
     # checkout, file contents or executable from the reference trees is needed.
     deadline = time.monotonic() + 5
     projects = directory.read_text(encoding="utf-8").splitlines() if directory.is_file() else []
