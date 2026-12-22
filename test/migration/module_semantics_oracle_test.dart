@@ -881,6 +881,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(choiceGlide);
+  final threeDRange = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1024.json')
+      .readAsStringSync()) as Map;
+  expect(threeDRange.keys, unorderedEquals([
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/common_params.dart',
+    'lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart',
+    'lib/core/modules/fractals/recursive_sine_sphere_module.dart',
+    self,
+  ]));
+  applyTransition(threeDRange);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

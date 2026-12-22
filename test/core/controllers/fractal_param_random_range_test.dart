@@ -146,6 +146,9 @@ void main() {
     'f0138_tricorn_z_1_5',
     'f0139_tricorn_z_2_5',
     'mandelbar_power7',
+    'coral_growth_3d',
+    'quaternion_julia_cubic_3d',
+    'recursive_sine_sphere',
   ]) {
     test(
       '$id: each random draw is visible and differs from the default',

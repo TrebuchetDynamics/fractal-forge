@@ -1,0 +1,26 @@
+{
+  "lib/core/modules/builders/raymarched_3d/builder.dart": {
+    "after": "54b9f1197fc4ea079f61780afdaac02464925a6d4696a976074256ec874dab8c",
+    "before": "48aaafed5a7a9b62c38ac965e254c838544f7ae57878b9bdb5ec6561fef6a73d"
+  },
+  "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": {
+    "after": "8eb4cbfaea0169673870219e0608221b7726f65c76dcdcc0be0f84381b58dc52",
+    "before": "ad7dc376d5595f06b1c5e9818ab2d54632cae62eeec394a2d133e4db10639b83"
+  },
+  "lib/core/modules/common_params.dart": {
+    "after": "e3767a79cfb17300c3aaecaf1bca560cb74f5d43911060d50b7d72ddc7cb7ee1",
+    "before": "9dcb0ca33ae1d02bfee6e86092343dbd62830e94180a1608f000dc7614287345"
+  },
+  "lib/core/modules/fractals/quaternion_julia_cubic_3d_module.dart": {
+    "after": "0ccd2a9787c830cdf16b06212b9ea90088a6e5010afffb7ccadfbd23dd2ac9a8",
+    "before": "120e4f2df321a7bcdd6bce521403bea1c9133a6e5454da7d59cd88307d122c0b"
+  },
+  "lib/core/modules/fractals/recursive_sine_sphere_module.dart": {
+    "after": "80c35cf6167733dde9ecb16832f68f170acdbdafc870a659b68d84840b4298e7",
+    "before": "471cb446e611b7b211713be3d443d35cdf9af5619baf6247c9c36d208480f80a"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "2940b20c68a55e23aa98914405f7a30edd74fa880bd55d5cad000bafc69d6860",
+    "before": "72b7987b4b26bdde2950e0c175a3cc097dca30019b1946e38b4792a042c37bcd"
+  }
+}

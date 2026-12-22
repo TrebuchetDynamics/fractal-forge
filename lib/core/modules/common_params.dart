@@ -47,6 +47,8 @@ class CommonFractalParams {
     required double defaultValue,
     double min = -1.0,
     double max = 1.0,
+    double? randomMin,
+    double? randomMax,
   }) {
     return FractalParameter(
       id: id,
@@ -54,6 +56,8 @@ class CommonFractalParams {
       type: FractalParamType.float,
       min: min,
       max: max,
+      randomMin: randomMin,
+      randomMax: randomMax,
       step: 0.01,
       defaultValue: defaultValue,
     );
