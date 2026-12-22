@@ -52,10 +52,9 @@ teardown() {
   grep -Fxq 'Repo: https://github.com/TrebuchetDynamics/fractal-forge.git' "$metadata"
   grep -Fxq 'SourceCode: https://github.com/TrebuchetDynamics/fractal-forge' "$metadata"
   grep -Fxq 'IssueTracker: https://github.com/TrebuchetDynamics/fractal-forge/issues' "$metadata"
-  grep -Fq 'https://github.com/TrebuchetDynamics/fractal-forge/blob/HEAD/CHANGELOG.md' "$metadata"
+  grep -Fxq 'Changelog: https://github.com/TrebuchetDynamics/fractal-forge/blob/HEAD/CHANGELOG.md' "$metadata"
   # fdroiddata CI's rewritemeta (ruamel.yaml 0.18.10) keeps a trailing space
   # before a wrapped long value; without it the rewritemeta job fails.
-  grep -Fxq 'Changelog: ' "$metadata"
   [ "$(grep -Fxc '    binary: ' "$metadata")" -eq 3 ]
   ! grep -Exq '(Changelog|    binary):' "$metadata"
   ! grep -Fq 'gitlab.com/TrebuchetDynamics/flutter-fractal-forge' "$metadata"
@@ -75,22 +74,29 @@ from pathlib import Path
 
 from ruamel.yaml import YAML
 
-recipe = YAML(typ='safe').load(Path(sys.argv[1]).read_text())
+source = Path(sys.argv[1]).read_text()
+recipe = YAML(typ='safe').load(source)
 version = tomllib.loads(Path(sys.argv[2]).read_text())["toolchain"]["channel"]
 assert len(recipe['Builds']) == 3
+targets = {'armeabi-v7a': 'armv7-linux-androideabi', 'arm64-v8a': 'aarch64-linux-android',
+           'x86_64': 'x86_64-linux-android'}
 for build in recipe['Builds']:
-    assert build['sudo'] == [
-        'timeout 600 apt-get update',
-        'timeout 600 apt-get install -y rustup gcc libc6-dev',
-    ]
-    install = next(line for line in build['prebuild'] if 'rustup toolchain install ' in line)
-    assert f'install {version} ' in install
-    assert '--component rust-src' in install
-    assert all(target in install for target in (
-        'armv7-linux-androideabi', 'aarch64-linux-android', 'x86_64-linux-android',
-    ))
-    fetch = '(cd rust && timeout 600 cargo fetch --locked)'
-    assert fetch in build['prebuild']
+    abi = Path(build['output']).name.removeprefix('app-').removesuffix('-release.apk')
+    target = targets.pop(abi)
+    for phase in ('sudo', 'prebuild', 'build'):
+        assert not any(step.lstrip().startswith('(') for step in build[phase]), (abi, phase)
+    assert build['sudo'] == ['apt-get update', 'apt-get install -y rustup gcc libc6-dev']
+    # fdroiddata !62155 b40cbc4d: rewritemeta preserves this physical wrap.
+    first = f'rustup toolchain install {version} --profile minimal --component rustfmt --component'
+    second = f'clippy --component rust-src --target {target}'
+    assert f'      - {first}\n        {second}\n' in source
+    installs = [step for step in build['prebuild'] if 'rustup toolchain install ' in step]
+    assert installs == [f'{first} {second}']
+    fetch = 'cargo fetch --locked'
+    for phase in ('prebuild', 'build'):
+        commands = build[phase]
+        index = commands.index(fetch)
+        assert commands[index-1:index+2] == ['pushd rust', fetch, 'popd']
     steps = build['build']
     apk = next(step for step in steps if 'flutter build apk' in step)
     assert steps.index('rm -rf "$CARGO_HOME/registry/src"') < steps.index(fetch) < steps.index(apk)

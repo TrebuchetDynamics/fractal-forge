@@ -128,7 +128,16 @@ credentials and Podman socket are not mounted. Source, Flutter, NDK and build
 trees stay in the disposable container. Cleanup uses `podman unshare` so it
 can remove files owned by subordinate UIDs.
 
-The four-hour limit covers setup and all three builds in one container.
+Each recipe entry installs only the Rust target for its APK:
+`armv7-linux-androideabi` for armeabi-v7a, `aarch64-linux-android` for
+arm64-v8a or `x86_64-linux-android` for x86_64. Both `prebuild` and `build`
+run `pushd rust`, `cargo fetch --locked` and `popd`. The second fetch restores
+the Cargo cache after scanning. These are separate commands because
+`fdroid lint` rejects a subshell that starts with `cd`. Keep the line break
+after `--component rustfmt --component` so `fdroid rewritemeta` preserves it.
+
+The recipe has no per-command timeout prefixes. The four-hour limit covers
+setup and all three builds in one container.
 GNU `timeout` also bounds the host commands: one minute each for tag lookup,
 Podman checks and recipe generation, ten minutes for the public clone, four
 hours and five minutes for the Podman client, and two minutes for cleanup.
