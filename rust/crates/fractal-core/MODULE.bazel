@@ -1,0 +1,3 @@
+module(name = "fractal_core_proofs")
+
+bazel_dep(name = "rattle")

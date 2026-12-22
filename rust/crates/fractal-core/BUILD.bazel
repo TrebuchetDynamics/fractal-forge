@@ -1,0 +1,12 @@
+load("@rattle//bazel:rules.bzl", "rattle_library")
+
+rattle_library(
+    name = "fractal_core",
+    root = "src/rattle_kernel.rs",
+    srcs = [
+        "src/rattle_kernel.rs",
+        "src/seeded_random.rs",
+        "src/view.rs",
+    ],
+    deps = ["@rattle//library/std"],
+)
