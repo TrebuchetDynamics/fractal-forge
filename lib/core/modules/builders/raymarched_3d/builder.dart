@@ -61,6 +61,14 @@ class Raymarched3DConfig {
 
   /// Whether Randomize parameters leaves the selected formula variant alone.
   final bool preserveFractalTypeOnRandomize;
+
+  /// Whether Randomize parameters leaves the ray-march step budget alone.
+  /// Set it where more steps give the same picture and fewer steps break it.
+  final bool preserveStepsOnRandomize;
+
+  /// Whether Randomize parameters leaves `power` alone. Set it where the
+  /// shader variant does not read the value.
+  final bool preservePowerOnRandomize;
   final List<FractalPreset> extraPresets;
   final List<FractalParameter> extraParams;
 
@@ -92,6 +100,8 @@ class Raymarched3DConfig {
     this.defaultRotationZ = 0.0,
     this.fractalTypeOptions = const [],
     this.preserveFractalTypeOnRandomize = false,
+    this.preserveStepsOnRandomize = false,
+    this.preservePowerOnRandomize = false,
     this.extraPresets = const [],
     this.extraParams = const [],
   });
@@ -116,6 +126,7 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
         randomMin: config.randomMinPower,
         step: 0.1,
         defaultValue: config.defaultPower,
+        preserveOnRandomize: config.preservePowerOnRandomize,
       ),
     if (voxels)
       FractalParameter(
@@ -134,7 +145,10 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
         max: config.maxIterations,
       ),
     if (!voxels)
-      CommonFractalParams.raySteps(defaultValue: config.defaultSteps),
+      CommonFractalParams.raySteps(
+        defaultValue: config.defaultSteps,
+        preserveOnRandomize: config.preserveStepsOnRandomize,
+      ),
     if (!voxels)
       CommonFractalParams.bailout(
         defaultValue: config.defaultBailout,

@@ -13,7 +13,6 @@
   "neverChanges": [
     "arnoux_rauzy_fractal",
     "f0534_weierstrass_elliptic",
-    "f0597_sierpinski_carpet_3d_menger_cross",
     "f0980_replicator_b1357_s1357",
     "f0981_fredkin_s_replicator_b1357_s02468",
     "f0995_replicator_4_b1357_s03567",
@@ -33,13 +32,8 @@
     "celtic_power7",
     "de_rham_curve_family",
     "f0763_weierstrass_function_a_0_3_b_7",
-    "inversive_limit_set_3d",
     "klausmeier_vegetation",
     "rep_tile_explorer",
-    "sculpture_inverted_menger",
-    "sculpture_mosely_heavier",
-    "sculpture_mosely_snowflake",
-    "sculpture_recursive_aqueduct",
     "self_affine_finite_type",
     "weierstrass_function"
   ],
@@ -60,14 +54,17 @@
     "steffensen_z5"
   ],
   "lowMeanChange": [
+    "inversive_limit_set_3d",
     "kifs_koch_fold",
-    "kifs_menger",
-    "kifs_sierpinski_tetra",
     "mobius_echo_nest",
     "ternary_cayley_lumen"
   ],
   "oftenBlankReasons": {
     "levy_brownian_paths": "At the default view, every tested path mode and jumpiness setting leaves over 97% of the 48×48 pixels in one color bin."
+  },
+  "lowMeanChangeReasons": {
+    "inversive_limit_set_3d": "Sphere Radius changes under 4% of the 48×48 pixels at every tested value, and the two presets differ on under 5%.",
+    "kifs_koch_fold": "Scale is the only shape setting and changes at most 5.2% of the 48×48 pixels at the default view."
   },
   "unmeasured": {
     "coupled_logistic_map_lattice": "no fragment shader asset",

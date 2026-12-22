@@ -132,6 +132,44 @@ void main() {
     expect(values, {2, 3});
   });
 
+  test('Edit keeps the ray-step budget where it does not change the picture',
+      () {
+    for (final id in [
+      'sculpture_mosely_snowflake',
+      'sculpture_recursive_aqueduct',
+      'f0597_sierpinski_carpet_3d_menger_cross',
+      'inversive_limit_set_3d',
+    ]) {
+      final module = ModuleRegistry().byId(id);
+      final params = <String, Object>{
+        for (final p in module.parameters) p.id: p.defaultValue,
+        ...module.defaultPreset.params,
+      };
+      // No parameter is left to draw, so Edit uses its preset or camera rule.
+      for (var seed = 0; seed < 5; seed++) {
+        expect(
+          randomFractalParams(module.parameters, params, Random(seed)),
+          isNull,
+          reason: '$id seed $seed',
+        );
+      }
+    }
+    final menger = ModuleRegistry().byId('kifs_menger');
+    final params = <String, Object>{
+      for (final p in menger.parameters) p.id: p.defaultValue,
+      ...menger.defaultPreset.params,
+    };
+    for (var seed = 0; seed < 20; seed++) {
+      final target = randomFractalParams(
+        menger.parameters,
+        params,
+        Random(seed),
+      )!;
+      expect(target['steps'], params['steps'], reason: 'seed $seed');
+      expect(target['power'], isNot(params['power']), reason: 'seed $seed');
+    }
+  });
+
   for (final id in [
     'buffalo_cubic',
     'buffalo_power6_julia',
@@ -149,6 +187,9 @@ void main() {
     'coral_growth_3d',
     'quaternion_julia_cubic_3d',
     'recursive_sine_sphere',
+    'kifs_menger',
+    'kifs_sierpinski_tetra',
+    'kifs_koch_fold',
   ]) {
     test(
       '$id: each random draw is visible and differs from the default',

@@ -88,6 +88,8 @@ void main() {
       'inversion_fold_lattice',
       'noor_newton',
       'yinfinite_julia',
+      'kifs_koch_fold',
+      'kifs_menger',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -385,6 +387,7 @@ void main() {
       editChoiceGlideTask,
       threeDRangeTask,
       artStochasticRangeTask,
+      threeDEditDrawsTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

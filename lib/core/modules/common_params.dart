@@ -29,9 +29,11 @@ class CommonFractalParams {
     num min = 20,
     num max = 200,
     String? label,
+    bool preserveOnRandomize = false,
   }) {
     return FractalParameter(
       id: 'steps',
+      preserveOnRandomize: preserveOnRandomize,
       label: (l10n) => label ?? l10n.paramSteps,
       type: FractalParamType.integer,
       min: min.toDouble(),

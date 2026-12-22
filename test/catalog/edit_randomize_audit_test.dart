@@ -172,6 +172,18 @@ Map<String, Object> _baseline(Map<String, String> measured) {
             'At the default view, every tested path mode and jumpiness setting '
             'leaves over 97% of the 48×48 pixels in one color bin.',
       },
+    if (groups['lowMeanChange']!.contains('kifs_koch_fold') ||
+        groups['lowMeanChange']!.contains('inversive_limit_set_3d'))
+      'lowMeanChangeReasons': {
+        if (groups['lowMeanChange']!.contains('inversive_limit_set_3d'))
+          'inversive_limit_set_3d':
+              'Sphere Radius changes under 4% of the 48×48 pixels at every '
+              'tested value, and the two presets differ on under 5%.',
+        if (groups['lowMeanChange']!.contains('kifs_koch_fold'))
+          'kifs_koch_fold':
+              'Scale is the only shape setting and changes at most 5.2% of '
+              'the 48×48 pixels at the default view.',
+      },
     'unmeasured': unmeasured,
   };
 }
@@ -183,7 +195,10 @@ List<String> _differences(
   final expected = <String, String>{};
   for (final entry in baseline.entries) {
     // Reasons are checked by the full baseline comparison, not a separate class.
-    if (entry.key == 'oftenBlankReasons') continue;
+    if (entry.key == 'oftenBlankReasons' ||
+        entry.key == 'lowMeanChangeReasons') {
+      continue;
+    }
     if (entry.key == 'unmeasured' || entry.key == 'nothing') {
       (entry.value as Map).forEach(
         (id, reason) => expected[id] = '${entry.key}: $reason',
