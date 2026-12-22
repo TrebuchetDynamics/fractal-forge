@@ -108,6 +108,12 @@ void main() {
       'self_affine_finite_type',
       'weierstrass_elliptic',
       'weierstrass_function',
+      'celtic_power5',
+      'celtic_power7',
+      'herman_ring_julia',
+      'mandelbrot_tex',
+      'mobius_echo_nest',
+      'ternary_cayley_lumen',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
@@ -412,6 +418,7 @@ void main() {
       cellularSpiralTask,
       threeDEditDrawsTask,
       curveTilingRangeTask,
+      escapeEditTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

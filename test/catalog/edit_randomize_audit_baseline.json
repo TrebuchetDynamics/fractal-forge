@@ -12,17 +12,12 @@
   },
   "neverChanges": [
     "glynn",
-    "herman_ring_julia",
     "l_system_plants_trees",
     "mandelbrot_hardgrad",
     "mandelbrot_simple",
-    "mandelbrot_tex",
     "vase"
   ],
-  "oftenUnchanged": [
-    "celtic_power5",
-    "celtic_power7"
-  ],
+  "oftenUnchanged": [],
   "oftenBlank": [
     "celtic",
     "chair_tiling",
@@ -41,9 +36,7 @@
   ],
   "lowMeanChange": [
     "inversive_limit_set_3d",
-    "kifs_koch_fold",
-    "mobius_echo_nest",
-    "ternary_cayley_lumen"
+    "kifs_koch_fold"
   ],
   "oftenBlankReasons": {
     "levy_brownian_paths": "At the default view, every tested path mode and jumpiness setting leaves over 97% of the 48×48 pixels in one color bin."

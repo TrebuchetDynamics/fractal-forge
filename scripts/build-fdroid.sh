@@ -136,8 +136,7 @@ AuthorWebSite: https://trebuchetdynamics.com
 WebSite: https://fractal.trebuchetdynamics.com
 SourceCode: https://github.com/TrebuchetDynamics/fractal-forge
 IssueTracker: https://github.com/TrebuchetDynamics/fractal-forge/issues
-Changelog: 
-  https://github.com/TrebuchetDynamics/fractal-forge/blob/HEAD/CHANGELOG.md
+Changelog: https://github.com/TrebuchetDynamics/fractal-forge/blob/HEAD/CHANGELOG.md
 
 AutoName: Fractal Forge
 
@@ -151,10 +150,13 @@ EOF
 # path, which is what a toolchain without rust-src writes.
 rust_src="/rustc/\$(rustc -vV | awk '/^commit-hash/ {print \$2}')"
 
+# Fetch locked crates again after scandelete removes the sparse index and
+# extracted manifests. Gradle invokes Cargo offline.
 render_build_block() {
   local abi="$1"
   local target="$2"
   local abi_code="$3"
+  local rust_target="$4"
   local version_code=$((BUILD_NUMBER * 10 + abi_code))
 
   cat >>"$metadata" <<EOF
@@ -162,8 +164,8 @@ render_build_block() {
     versionCode: $version_code
     commit: $COMMIT
     sudo:
-      - timeout 600 apt-get update
-      - timeout 600 apt-get install -y rustup gcc libc6-dev
+      - apt-get update
+      - apt-get install -y rustup gcc libc6-dev
     output: build/app/outputs/flutter-apk/app-$abi-release.apk
     binary: 
       https://github.com/TrebuchetDynamics/fractal-forge/releases/download/v%v/fractal-forge-android-$abi-v%v.apk
@@ -190,11 +192,13 @@ render_build_block() {
       - export PUB_CACHE="\$(pwd)/.pub-cache"
       - export CARGO_HOME="\$(pwd)/.cargo-cache"
       - export TAR_OPTIONS=--no-same-owner
-      - timeout 600 rustup toolchain install $RUST_VERSION --profile minimal --component rustfmt --component clippy
-        --component rust-src --target armv7-linux-androideabi,aarch64-linux-android,x86_64-linux-android
-      - cargoBin=\$(timeout 30 rustup which --toolchain $RUST_VERSION cargo)
+      - rustup toolchain install $RUST_VERSION --profile minimal --component rustfmt --component
+        clippy --component rust-src --target $rust_target
+      - cargoBin=\$(rustup which --toolchain $RUST_VERSION cargo)
       - export PATH="\${cargoBin%/*}:\$PATH"
-      - (cd rust && timeout 600 cargo fetch --locked)
+      - pushd rust
+      - cargo fetch --locked
+      - popd
       - \$\$flutter\$\$/bin/flutter config --no-analytics
       - \$\$flutter\$\$/bin/flutter pub get --enforce-lockfile
       - popd
@@ -210,14 +214,14 @@ render_build_block() {
       - pushd \$repo
       - export PUB_CACHE="\$(pwd)/.pub-cache"
       - export CARGO_HOME="\$(pwd)/.cargo-cache"
-      - cargoBin=\$(timeout 30 rustup which --toolchain $RUST_VERSION cargo)
+      - cargoBin=\$(rustup which --toolchain $RUST_VERSION cargo)
       - export PATH="\${cargoBin%/*}:\$PATH"
       - export TAR_OPTIONS=--no-same-owner
       - export FDROID_BUILD=1
-      # scandelete removes both sparse index entries and extracted manifests.
-      # Restore the locked dependencies before Gradle invokes offline Cargo.
       - rm -rf "\$CARGO_HOME/registry/src"
-      - (cd rust && timeout 600 cargo fetch --locked)
+      - pushd rust
+      - cargo fetch --locked
+      - popd
       - rustSrc=$rust_src
       - export RUSTFLAGS="--remap-path-prefix=\$(rustc --print sysroot)/lib/rustlib/src/rust=\$rustSrc"
       - \$\$flutter\$\$/bin/flutter build apk --release --split-per-abi --target-platform="$target"
@@ -229,9 +233,9 @@ render_build_block() {
 EOF
 }
 
-render_build_block "armeabi-v7a" "android-arm" 1
-render_build_block "arm64-v8a" "android-arm64" 2
-render_build_block "x86_64" "android-x64" 3
+render_build_block "armeabi-v7a" "android-arm" 1 "armv7-linux-androideabi"
+render_build_block "arm64-v8a" "android-arm64" 2 "aarch64-linux-android"
+render_build_block "x86_64" "android-x64" 3 "x86_64-linux-android"
 
 current_version_code=$((BUILD_NUMBER * 10 + 3))
 cat >>"$metadata" <<EOF

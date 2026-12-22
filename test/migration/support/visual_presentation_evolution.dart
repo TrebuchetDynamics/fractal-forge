@@ -48,7 +48,10 @@ const artStochasticRangeTask = 'VISUAL-RICHNESS-ART-STOCHASTIC-RANGE-1023';
 const cellularSpiralTask = 'VISUAL-RICHNESS-CELLULAR-SPIRAL-1026';
 const threeDEditDrawsTask = 'VISUAL-RICHNESS-3D-EDIT-DRAWS-1025';
 const curveTilingRangeTask = 'VISUAL-RICHNESS-CURVE-TILING-RANGE-1027';
+const escapeEditTask = 'VISUAL-RICHNESS-ESCAPE-EDIT-1028';
 const _randomRangeDeltaHashes = {
+  escapeEditTask:
+      '57dd9e640d677fdfa7254ef877a0f1bfc62aefd41d22efc22943306c17815161',
   cellularSpiralTask:
       'b74d961bd261e574c6777126c232c61c772ad25254e359ec07dc28890911e086',
   threeDRangeTask:
@@ -2886,6 +2889,16 @@ void validateVisualStage(Map stage,
             'lib/core/modules/builders/escape_time_catalog/research_batches/batch_26_tenth_wave_research.dart',
             'lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart',
             'lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
+        escapeEditTask => const [
+            'lib/core/modules/builders/escape_time/builder.dart',
+            'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_24_eighth_wave_research.dart',
+            'lib/core/modules/builders/raymarched_3d/builder.dart',
+            'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+            'lib/core/modules/common_params.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         threeDEditDrawsTask => const [

@@ -333,7 +333,7 @@ final List<EscapeTimeConfig> _kaleidoscopesCatalog = [
     name: 'Celtic Power7',
     shaderAsset:
         'shaders/escape_time_family/families/celtic/power_plane/celtic_power_gpu.frag',
-    extraParams: [_powerParam(7.0)],
+    extraParams: [_powerParam(7.0, random: (3.0, 3.9))],
   ),
   EscapeTimeConfig(
     id: 'chebyshev_fractal',

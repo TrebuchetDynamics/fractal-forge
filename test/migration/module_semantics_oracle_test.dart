@@ -943,6 +943,20 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(curveTiling);
+  final escapeEdit = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1028.json')
+      .readAsStringSync()) as Map;
+  expect(escapeEdit.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time/builder.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_24_eighth_wave_research.dart',
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/common_params.dart',
+    self,
+  ]));
+  applyTransition(escapeEdit);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
