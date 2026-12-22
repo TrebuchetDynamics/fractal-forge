@@ -95,7 +95,7 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/power_plane/buffalo_power_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(4.0)],
+    extraParams: [_powerParam(4.0, random: (2.0, 6.0))],
   ),
 
 // Newton z^5−1=0: five roots at 5th roots of unity — pentagonal basin symmetry.
@@ -191,7 +191,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(3.0), ..._juliaParams(-0.35, 0.55)],
+    extraParams: [
+      _powerParam(3.0, random: (2.0, 4.5)),
+      ..._juliaParams(
+        -0.35,
+        0.55,
+        randomReal: (-0.4, -0.1),
+        randomImaginary: (0.6, 0.9),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'magnet1',
@@ -335,7 +343,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(4.0), ..._juliaParams(-0.4, 0.55)],
+    extraParams: [
+      _powerParam(4.0, random: (2.0, 5.5)),
+      ..._juliaParams(
+        -0.4,
+        0.55,
+        randomReal: (-0.8, -0.2),
+        randomImaginary: (0.2, 0.8),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'celtic_power4_julia',
@@ -343,7 +359,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/celtic/julia/celtic_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(4.0), ..._juliaParams(-0.52, 0.42)],
+    extraParams: [
+      _powerParam(4.0, random: (2.0, 5.5)),
+      ..._juliaParams(
+        -0.52,
+        0.42,
+        randomReal: (-0.8, -0.2),
+        randomImaginary: (0.7, 1.3),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'tricorn_power4_julia',
@@ -411,7 +435,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(5.0), ..._juliaParams(-0.36, 0.52)],
+    extraParams: [
+      _powerParam(5.0, random: (2.0, 6.5)),
+      ..._juliaParams(
+        -0.36,
+        0.52,
+        randomReal: (-0.55, 0.05),
+        randomImaginary: (0.2, 0.8),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'tricorn_cubic_julia',
@@ -523,7 +555,7 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/power_plane/buffalo_power_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(6.0)],
+    extraParams: [_powerParam(6.0, random: (2.0, 5.0))],
   ),
   EscapeTimeConfig(
     id: 'celtic_power6',
@@ -619,7 +651,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/julia/buffalo_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(6.0), ..._juliaParams(-0.5, 0.5)],
+    extraParams: [
+      _powerParam(6.0, random: (2.0, 7.5)),
+      ..._juliaParams(
+        -0.5,
+        0.5,
+        randomReal: (-0.8, -0.2),
+        randomImaginary: (0.45, 1.05),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'celtic_power6_julia',
@@ -627,7 +667,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/celtic/julia/celtic_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(6.0), ..._juliaParams(-0.3, 0.5)],
+    extraParams: [
+      _powerParam(6.0, random: (2.0, 7.5)),
+      ..._juliaParams(
+        -0.3,
+        0.5,
+        randomReal: (-0.55, 0.05),
+        randomImaginary: (0.7, 1.3),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'halley_z4',

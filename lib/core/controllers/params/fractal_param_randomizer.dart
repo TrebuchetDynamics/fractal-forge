@@ -12,17 +12,23 @@ import 'package:flutter_fractals/core/controllers/params/fractal_param_value_nor
 /// values are normalized through the same schema contract used for presets,
 /// replayed state, and direct UI updates.
 Object randomFractalParamValue(FractalParameter param, Random random) {
+  final lower = param.randomMin ?? param.min;
+  final upper = param.randomMax ?? param.max;
   switch (param.type) {
     case FractalParamType.float:
       final raw = _isJuliaSeedParam(param.id)
           ? _randomNearDefault(param, random, radius: 0.35)
-          : param.min + random.nextDouble() * (param.max - param.min);
+          : lower + random.nextDouble() * (upper - lower);
+      final snapped = roundFractalParamValueToStep(raw, param.step);
+      // Random endpoints need not be multiples of the slider step.
       return normalizeFractalParamValue(
         param,
-        roundFractalParamValueToStep(raw, param.step),
+        param.randomMin == null && param.randomMax == null
+            ? snapped
+            : snapped.clamp(lower, upper),
       );
     case FractalParamType.integer:
-      final bounds = FractalNumericParamBounds.fromSchema(param);
+      final bounds = FractalNumericParamBounds(min: lower, max: upper);
       assert(
         bounds.containsInteger,
         'integer parameter bounds must include at least one integer value',

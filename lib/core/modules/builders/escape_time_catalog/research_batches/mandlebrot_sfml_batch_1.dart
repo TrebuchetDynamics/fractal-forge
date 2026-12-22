@@ -139,7 +139,7 @@ final List<EscapeTimeConfig> _mandlebrotSfmlBatch1Catalog = [
     shaderAsset:
         'shaders/escape_time_family/families/celtic/power_plane/celtic_power_gpu.frag',
     defaultIterations: 180,
-    extraParams: [_powerParam(3.0)],
+    extraParams: [_powerParam(3.0, random: (2.0, 4.5))],
     extraPresets: [
       catalogPreset(
         id: 'celtic-cubic-relief',
@@ -345,7 +345,7 @@ final List<EscapeTimeConfig> _mandlebrotSfmlBatch1Catalog = [
     shaderAsset:
         'shaders/escape_time_family/families/buffalo/power_plane/buffalo_power_gpu.frag',
     defaultIterations: 160,
-    extraParams: [_powerParam(3.0)],
+    extraParams: [_powerParam(3.0, random: (2.0, 4.5))],
     extraPresets: [
       catalogPreset(
         id: 'buffalo-cubic-relief',

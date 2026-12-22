@@ -3,6 +3,7 @@ import 'dart:io';
 
 // ignore: depend_on_referenced_packages
 import 'package:crypto/crypto.dart';
+import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'support/baseline_inventory.dart';
@@ -49,6 +50,34 @@ void main() {
           artifact['compiled_sha256']);
     });
   }
+
+  test('Buffalo and Celtic Edit ranges evolve from the full slider bounds', () {
+    // The historical randomization samples do not cover these modules.
+    // Replay their draw bounds separately from the pinned slider inventory.
+    final registry = ModuleRegistry();
+    final sliders = <String, Object>{};
+    final draws = <String, Object>{};
+    for (final id in [
+      'buffalo_cubic',
+      'buffalo_cubic_julia',
+      'buffalo_power4',
+      'buffalo_power4_julia',
+      'buffalo_power5_julia',
+      'buffalo_power6',
+      'buffalo_power6_julia',
+      'celtic_cubic',
+      'celtic_power4_julia',
+      'celtic_power6_julia',
+    ]) {
+      final params = registry.byId(id).parameters;
+      sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
+      draws[id] = {
+        for (final p in params) p.id: [p.randomMin ?? p.min, p.randomMax ?? p.max],
+      };
+    }
+    final stage = _visualStages.singleWhere((s) => s['task'] == randomRangeTask);
+    expect(evolveVisualDocument('edit-random-ranges', sliders, [stage]), draws);
+  });
 
   test('shared 2D frame writer binds existing sources only', () {
     final stage = _visualStages.singleWhere((s) => s['task'] == 'FRAME-UNIFORMS-630');
@@ -331,6 +360,7 @@ void main() {
       galleryCellularTask,
       galleryGeometryTask,
       editGlideTask,
+      randomRangeTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

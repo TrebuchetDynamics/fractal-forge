@@ -1,0 +1,26 @@
+{
+  "lib/core/controllers/params/fractal_param_randomizer.dart": {
+    "after": "72cf57409ce1c24d9e58cafda5c17b4d76341bdd143592e46cdca2b6b979b1dd",
+    "before": "5a67b07354239da9ea079e7db624c4d5680ebfeba75bd56c4f6f55d2ebc42923"
+  },
+  "lib/core/models/fractal_parameter.dart": {
+    "after": "411b0124095fba4810273e14889ef480ad69d6d9a66eee9ba179fcad574b5911",
+    "before": "267b00091257364e703423fa910f34e9bccb156a853d535f12d8485eac93655f"
+  },
+  "lib/core/modules/builders/escape_time_catalog.dart": {
+    "after": "013c2500b7d0982147682fdfebf544ae24e2d455fcafc734ba166e89b3bcd233",
+    "before": "80b754664e2f981fb22e6ddda9cdd865359f6df9ecfcb22e1c6aa674f1bddd75"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart": {
+    "after": "bd1d0b8a977b9cde9ef1838dc16d04b950e20e34eacae0555d9d1a0152a167af",
+    "before": "f1ef3d1a8d6f67afc97b6b78944767858a6e38d2935f3f2f96a7f3d78b8cb6f4"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart": {
+    "after": "87bbba72ea7ef039a83f9a3fa4115750ebec6cb9aa26b15705e1045c66190589",
+    "before": "de52c0824db09ca4b71773cb105447cda30ce36d863aa25ac0284aac43ca1296"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "11f2d87b8124691c599bb68f53b3210dd989bf7fc37a85755cd036f00f1ea7ee",
+    "before": "1f5dbdc7904f799030c347a009ca2f5ac901c96c150100b0dee8b7aff4ac016a"
+  }
+}
