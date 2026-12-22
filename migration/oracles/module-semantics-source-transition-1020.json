@@ -8,7 +8,7 @@
     "before": "72cf57409ce1c24d9e58cafda5c17b4d76341bdd143592e46cdca2b6b979b1dd"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "1b9f359d1462a7b7fd22dc0e50fd321c763d42ff480dd7e598a344fe10dc57b8",
-    "before": "11f2d87b8124691c599bb68f53b3210dd989bf7fc37a85755cd036f00f1ea7ee"
+    "after": "72b7987b4b26bdde2950e0c175a3cc097dca30019b1946e38b4792a042c37bcd",
+    "before": "fdb76681607ea51f486b18a9d8b11108a3919876b5c7f1d3d06dd30a7cb5d535"
   }
 }

@@ -860,6 +860,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(randomRange);
+  final shipTricorn = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1022.json')
+      .readAsStringSync()) as Map;
+  expect(shipTricorn.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog.dart',
+    'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart',
+    self,
+  ]));
+  applyTransition(shipTricorn);
   final choiceGlide = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1020.json')
       .readAsStringSync()) as Map;

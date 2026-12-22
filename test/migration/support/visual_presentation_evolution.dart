@@ -42,8 +42,13 @@ const _editGlidePaths = [
   'test/migration/support/visual_presentation_evolution.dart',
 ];
 const randomRangeTask = 'VISUAL-RICHNESS-RANDOM-RANGE-1021';
-const _randomRangeDeltaHash =
-    '26aca6b04d479cae48471e90453ae7b5856a419ec4eb7222e070b12350c5a341';
+const shipTricornRangeTask = 'VISUAL-RICHNESS-SHIP-TRICORN-1022';
+const _randomRangeDeltaHashes = {
+  randomRangeTask:
+      '26aca6b04d479cae48471e90453ae7b5856a419ec4eb7222e070b12350c5a341',
+  shipTricornRangeTask:
+      '854d309b730e691cb649efab6b617406d0953b32cdd39d8c1855fe683b015e7f',
+};
 const editChoiceGlideTask = 'VISUAL-RICHNESS-EDIT-CHOICE-GLIDE-1020';
 // Choices switch on the first tick; draw-less types keep their value.
 const _editChoiceGlideDeltaHash =
@@ -2844,6 +2849,14 @@ void validateVisualStage(Map stage,
             'test/migration/param_interpolation_oracle_test.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        shipTricornRangeTask => const [
+            'lib/core/modules/builders/escape_time_catalog.dart',
+            'lib/core/modules/builders/escape_time_catalog/families/core_escape_time_family.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/mandlebrot_sfml_batch_1.dart',
+            'lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         randomRangeTask => const [
             'lib/core/controllers/params/fractal_param_randomizer.dart',
             'lib/core/models/fractal_parameter.dart',
@@ -3058,7 +3071,7 @@ void validateVisualStage(Map stage,
   final maintenance = maintenancePolicy != null;
   final editRandomize = stage['task'] == editRandomizeTask;
   final editGlide = stage['task'] == editGlideTask;
-  final randomRange = stage['task'] == randomRangeTask;
+  final randomRange = _randomRangeDeltaHashes.containsKey(stage['task']);
   final editChoiceGlide = stage['task'] == editChoiceGlideTask;
   final catalogVisibility = stage['task'] == catalogStartHereTask ||
       stage['task'] == lifeLikeB000ExploreTask;
@@ -3378,8 +3391,8 @@ void validateVisualStage(Map stage,
   } else if (randomRange) {
     visualRequire(_equal.equals(changedPaths, allowed.toSet()),
         'Edit random range declared paths must all change');
-    visualRequire(visualHash(deltas) == _randomRangeDeltaHash,
-        'unapproved Buffalo and Celtic Edit range deltas');
+    visualRequire(visualHash(deltas) == _randomRangeDeltaHashes[stage['task']],
+        'unapproved ${stage['task']} Edit range deltas');
   } else if (editRandomize) {
     visualRequire(visualHash(deltas) == _editRandomizeDeltaHash,
         'unapproved Edit randomization deltas');
@@ -4719,7 +4732,8 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||
-              (stage['task'] == randomRangeTask && name == 'edit-random-ranges') ||
+              (_randomRangeDeltaHashes.containsKey(stage['task']) &&
+                  name == 'edit-random-ranges') ||
               stage['task'] == editRandomizeTask ||
               stage['task'] == editGlideTask ||
               stage['task'] == editChoiceGlideTask ||
