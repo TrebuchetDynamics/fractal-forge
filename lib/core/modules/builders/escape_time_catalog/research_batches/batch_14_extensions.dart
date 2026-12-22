@@ -226,7 +226,7 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/perpendicular/perpendicular_bs_power_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(2.0), _foldAxisParam(0.0)],
+    extraParams: [_powerParam(2.0, random: (1.5, 4.0)), _foldAxisParam(0.0)],
   ),
   EscapeTimeConfig(
     id: 'burning_ship_power5',
@@ -376,7 +376,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
         'shaders/escape_time_family/families/tricorn/julia_sets/tricorn_power_julia_gpu.frag',
     defaultIterations: 160,
     maxIterations: 200,
-    extraParams: [_powerParam(4.0), ..._juliaParams(0.12, 0.6)],
+    extraParams: [
+      _powerParam(4.0, random: (2.5, 4.5)),
+      ..._juliaParams(
+        0.12,
+        0.6,
+        randomReal: (-0.05, 0.3),
+        randomImaginary: (0.45, 0.75),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'tricorn_power5_julia',
@@ -392,7 +400,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/perpendicular/perpendicular_bs_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(2.0), ..._juliaParams(-0.9, 0.3)],
+    extraParams: [
+      _powerParam(2.0, random: (1.8, 2.1)),
+      ..._juliaParams(
+        -0.9,
+        0.3,
+        randomReal: (-1.05, -0.85),
+        randomImaginary: (0.25, 0.45),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'lambda_julia',
@@ -451,7 +467,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/tricorn/julia_sets/tricorn_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(3.0), ..._juliaParams(0.1, 0.55)],
+    extraParams: [
+      _powerParam(3.0, random: (2.0, 4.0)),
+      ..._juliaParams(
+        0.1,
+        0.55,
+        randomReal: (-0.1, 0.3),
+        randomImaginary: (0.4, 0.7),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'magnet1_julia',
@@ -495,7 +519,15 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/tricorn/julia_sets/tricorn_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(6.0), ..._juliaParams(0.08, 0.45)],
+    extraParams: [
+      _powerParam(6.0, random: (2.0, 3.5)),
+      ..._juliaParams(
+        0.08,
+        0.45,
+        randomReal: (0.0, 0.2),
+        randomImaginary: (0.45, 0.65),
+      ),
+    ],
   ),
   EscapeTimeConfig(
     id: 'perpendicular_bs_cubic',
@@ -690,7 +722,7 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/tricorn/parameter_plane/tricorn_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_power16Param(7.0)],
+    extraParams: [_power16Param(7.0, random: (2.0, 6.5))],
   ),
   EscapeTimeConfig(
     id: 'nova_degree4',

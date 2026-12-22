@@ -301,7 +301,7 @@ final List<EscapeTimeConfig> _mandlebrotSfmlBatch1Catalog = [
     shaderAsset:
         'shaders/escape_time_family/families/tricorn/parameter_plane/tricorn_gpu.frag',
     defaultIterations: 180,
-    extraParams: [_powerParam(3.0)],
+    extraParams: [_powerParam(3.0, random: (1.5, 4.5))],
     extraPresets: [
       catalogPreset(
         id: 'tricorn-cubic-relief',
