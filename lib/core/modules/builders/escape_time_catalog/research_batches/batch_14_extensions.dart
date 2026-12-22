@@ -241,7 +241,7 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
     shaderAsset:
         'shaders/escape_time_family/families/celtic/power_plane/celtic_power_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(5.0)],
+    extraParams: [_powerParam(5.0, random: (3.1, 3.8))],
   ),
   EscapeTimeConfig(
     id: 'buffalo_power5',

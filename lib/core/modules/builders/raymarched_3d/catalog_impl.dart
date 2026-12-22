@@ -793,6 +793,8 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'ternary_cayley_lumen',
+    preserveStepsOnRandomize: true,
+    randomMaxPower: 0.58,
     name: 'Ternary Cayley Lumen',
     shaderAsset:
         'shaders/3d_and_hypercomplex/raymarched_volumes/carpathian_recursive_objects_gpu.frag',
@@ -839,6 +841,9 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'mobius_echo_nest',
+    // The three slider-step draws barely change the nested ribbons.
+    preservePowerOnRandomize: true,
+    preserveStepsOnRandomize: true,
     name: 'Möbius Echo Nest',
     shaderAsset:
         'shaders/3d_and_hypercomplex/raymarched_volumes/carpathian_recursive_objects_gpu.frag',

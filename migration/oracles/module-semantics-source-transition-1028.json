@@ -1,0 +1,34 @@
+{
+  "lib/core/modules/builders/escape_time/builder.dart": {
+    "after": "b2b0e09629a50528a8a2267a15cc1d2b74e871c822230ded9a9d2b727cb31434",
+    "before": "b542c599449774dc6ff80e4a93b8c2e2be712b224247e18c142af3f908e60764"
+  },
+  "lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart": {
+    "after": "ab925caae3a02bf1e0da8a0af793eb7ce8e0aaa4f36b13c88814e58429dde089",
+    "before": "4de1fc53158b4397f21b63ec3682c3ed9ec2c27b2bdcddfa52a1126e07a51737"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart": {
+    "after": "0e06430471760a746577ca6416175125f0cc43a265a23bfc662b950052521495",
+    "before": "587e71db8c4b779a10f58a7694d7d30e78dd7a2e73d6ad839092f8f45361f42a"
+  },
+  "lib/core/modules/builders/escape_time_catalog/research_batches/batch_24_eighth_wave_research.dart": {
+    "after": "15585068cb562825b6f09b049a05944560538b28ff048abe194da3ed929447b9",
+    "before": "189da7e3c8784a72bed0468f9bea3d1fdeb5c87f86384c4d9c6e601be35e5241"
+  },
+  "lib/core/modules/builders/raymarched_3d/builder.dart": {
+    "after": "30f8b058b31c086d51513627728aaf24060f8112d33bf198de2b3cc7ecd09695",
+    "before": "01aaa7d495995c14f7d5f6e53895d099c2e68bb44dffb0c86d08b6af5b57abdd"
+  },
+  "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": {
+    "after": "9b72ffceb3de591c0c7ecf921b59434e58c5d9da9ce6394e9eb56a0461222023",
+    "before": "fce5d333ef303fa2cb399bf1cbcd3dae8b10c517d3ebf35f1d381f28ed8b4c3f"
+  },
+  "lib/core/modules/common_params.dart": {
+    "after": "c84a33e5248807b2d226918d156ca499d28394f67ddf89e12ac8a8579b82b621",
+    "before": "c1bf8faaa48dcd079e6208970de2e81e2af7343d76f651d2c7b804792cb06db5"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "e2bfaf5f7200caa740a7e1a48243e9e05cce74d7e802c1da28629633bccaf49e",
+    "before": "784e61cd56242b32a5eb4d3efa8699b4a051f8881f2d144f0db4794818a0f30c"
+  }
+}

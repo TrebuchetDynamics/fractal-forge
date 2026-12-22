@@ -188,6 +188,8 @@ final List<EscapeTimeConfig> _batch24EighthWaveResearchCatalog = [
     defaultCenterX: 0.0,
     maxIterations: 240,
     category: 'Complex Dynamics',
+    // Neither control visibly moves the ring at the default iteration count.
+    // Keep manual values and let Edit move the camera instead.
     extraParams: [
       _floatParam(
         id: 'theta',
@@ -196,6 +198,7 @@ final List<EscapeTimeConfig> _batch24EighthWaveResearchCatalog = [
         max: 1.0,
         step: 0.005,
         defaultValue: 0.293,
+        preserveOnRandomize: true,
       ),
       _floatParam(
         id: 'a',
@@ -204,6 +207,7 @@ final List<EscapeTimeConfig> _batch24EighthWaveResearchCatalog = [
         max: 0.9,
         step: 0.01,
         defaultValue: 0.3,
+        preserveOnRandomize: true,
       ),
     ],
   ),
