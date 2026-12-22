@@ -177,7 +177,7 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 | `ANDROID_DEVICE` / `ANDROID_DISPOSABLE_DEVICE` | current serial, e.g. `192.168.240.112:5555` | device gate (both must match) |
 | `android/key.properties` + upload keystore | `storeFile` is resolved by the builder | AAB signing |
 | `AUTOWORK_PORT_BASE` | current 100-port block with a base in `1024..65436`; see the [runbook's port allocation](../runbook.md#owned-linux-runtime-with-reserved-ports) | native/browser lanes of the campaign (not Play) |
-| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_PROPERTIES_FILE` | keystore and properties pair | campaign Android lane |
+| `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_PROPERTIES_FILE` | keystore and properties pair | campaign Android lane; the shared device gate receives only the properties path, never the encoded keystore |
 | `FDROID_BIN` | `$PWD/scripts/ci/fdroid-container.sh` | F-Droid lane |
 | Rootless `podman`, `apksigcopier` | Cache the [build image](FDROID_CONTAINER.md#check-all-three-apks-in-the-f-droid-build-image) separately from the scanner. Run the `podman pull` command printed by preflight before releasing; the launcher never pulls. | F-Droid references |
 | Rust WebAssembly target, `rust-src`, `rustup` and `wasm-bindgen` (from `wasm-bindgen-cli`) on `PATH` | [Pinned web bridge tools and locked caches](../../../CONTRIBUTING.md#building-the-web-bridge) | web build |
@@ -219,6 +219,13 @@ The offline gate is local host evidence only; omitted later stages after a failu
 For manual phases in a fresh worktree, run `flutter pub get --offline --enforce-lockfile`
 there so `.dart_tool/package_config.json` belongs to that checkout. Ensure the
 authorized `android/key.properties` is available to the Android builder.
+
+For the shared single-ABI device test in a clean checkout, point
+`ANDROID_KEY_PROPERTIES_FILE` at the existing authorized properties file.
+Use an absolute `storeFile` or a path relative to the `app/` directory beside
+that file. The device build falls back to checkout-local `android/key.properties`
+only when the variable is unset or blank. This does not configure Play bundle
+signing. Unsigned F-Droid splits do not load signing properties.
 
 ## Failure handling
 

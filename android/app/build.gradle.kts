@@ -1,6 +1,5 @@
 import com.android.build.gradle.internal.api.ApkVariantOutputImpl
 import java.util.Properties
-import java.io.FileInputStream
 
 plugins {
     id("com.android.application")
@@ -27,13 +26,19 @@ if (releaseAbi != null) {
 }
 
 val keystoreProperties = Properties()
-val keystorePropertiesFile = rootProject.file("key.properties")
-if (keystorePropertiesFile.exists()) {
-    keystoreProperties.load(FileInputStream(keystorePropertiesFile))
+// A single-ABI device gate can run in a clean checkout. Never read signing
+// properties when building F-Droid's unsigned split APKs.
+val deviceProperties = if (!isFdroidBuild && releaseAbi != null) {
+    System.getenv("ANDROID_KEY_PROPERTIES_FILE")?.takeIf { it.isNotBlank() }
+} else null
+val keystorePropertiesFile = rootProject.file(deviceProperties ?: "key.properties")
+if (!isFdroidBuild && keystorePropertiesFile.isFile) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
-val releaseStoreFile = (keystoreProperties["storeFile"] as String?)?.let { file(it) }
-val hasReleaseSigning = keystorePropertiesFile.exists() &&
-    releaseStoreFile?.exists() == true &&
+val releaseStoreFile = keystoreProperties.getProperty("storeFile")?.let {
+    if (deviceProperties == null) file(it) else keystorePropertiesFile.parentFile.resolve("app").resolve(it)
+}
+val hasReleaseSigning = releaseStoreFile?.isFile == true &&
     keystoreProperties["keyAlias"] != null &&
     keystoreProperties["keyPassword"] != null &&
     keystoreProperties["storePassword"] != null
@@ -121,7 +126,7 @@ gradle.taskGraph.whenReady {
     }
     if (releaseTaskRequested && !hasReleaseSigning && !isFdroidBuild) {
         throw GradleException(
-            "Release builds require android/key.properties and a valid keystore; debug signing is not allowed for release.",
+            "Release builds require signing properties and a valid keystore; debug signing is not allowed for release.",
         )
     }
 }

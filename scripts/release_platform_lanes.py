@@ -525,7 +525,13 @@ def _produce_lane(lane: str, identity: dict[str, str], artifact_dir: Path,
             if scan_log:
                 logs.append(str(scan_log))
     if lane in ("android_play", "fdroid"):
+        # The gate signs its own single-ABI APK, even when the Play build
+        # failed. Keep signing inputs out of the unsigned build and scanner.
         device_env = environment.copy()
+        device_env.pop("ANDROID_KEYSTORE_BASE64", None)
+        device_env.pop("FDROID_BUILD", None)
+        if properties := os.environ.get("ANDROID_KEY_PROPERTIES_FILE"):
+            device_env["ANDROID_KEY_PROPERTIES_FILE"] = str((ROOT / properties).absolute())
         gate_command = ["bash", "scripts/pre-release-gate.sh", "--build-name", identity["version"],
                         "--build-number", identity["build_number"], "--log-dir",
                         str(artifact_dir / "final-device-gate"), "--skip-host"]
@@ -551,6 +557,9 @@ def _produce_lane(lane: str, identity: dict[str, str], artifact_dir: Path,
                 labels = re.findall(r"^=== .+ ===$", gate.stdout, re.MULTILINE)
                 if labels:
                     details.append(labels[-1])
+                # pre-release-gate.sh tees Gradle errors to stdout.
+                if "Release builds require" in gate.stdout and "debug signing is not allowed" in gate.stdout:
+                    details.append("check ANDROID_KEY_PROPERTIES_FILE and the release keystore")
                 if stderr_tail := gate.stderr.strip()[-1200:]:
                     details.append(stderr_tail)
                 reason = ": ".join(details)
