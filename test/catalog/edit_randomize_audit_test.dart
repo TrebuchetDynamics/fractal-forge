@@ -255,7 +255,15 @@ void main() {
     expect(drawn.length, greaterThan(20));
   });
 
-  for (final id in ['hopalong', 'inversion_fold_lattice', 'yinfinite_julia']) {
+  for (final id in [
+    'hopalong',
+    'inversion_fold_lattice',
+    'yinfinite_julia',
+    'f0980_replicator_b1357_s1357',
+    'f0981_fredkin_s_replicator_b1357_s02468',
+    'f0995_replicator_4_b1357_s03567',
+    'klausmeier_vegetation',
+  ]) {
     test(
       '$id: each random draw is visible and differs from the default',
       () async {

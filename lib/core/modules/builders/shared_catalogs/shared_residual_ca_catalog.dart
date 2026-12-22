@@ -449,12 +449,28 @@ FractalModule _buildSharedResidualCaModule(SharedResidualCaCatalogEntry entry) {
     defaultPreset: defaultPreset,
     builtInPresets: [defaultPreset],
     setUniforms: (shader, state, size, time) {
+      var view = state.view;
+      if (entry.shaderAsset ==
+          'shaders/cellular_and_stochastic/replicator_ca_gpu.frag') {
+        // At an even number of cells per pixel every sample can hit the
+        // grid lines, hiding both masks. Sample the same cells at their centres.
+        const cells = 96.0;
+        final stride = cells / (size.shortestSide * view.zoom);
+        if (stride % 2 == 0) {
+          double centre(double x) => ((x * cells).floor() + 0.5) / cells;
+          final pan = view.centerAsDouble;
+          view = view.copyWith(
+            pan: Vector2(centre(pan.x), centre(pan.y)),
+            clearDeepAnchor: true,
+          );
+        }
+      }
       set2DFrameUniforms(
         setFloat: shader.setFloat,
         time: time,
         width: size.width,
         height: size.height,
-        view: state.view,
+        view: view,
       );
       shader.setFloat(
         6,

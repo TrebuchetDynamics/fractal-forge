@@ -88,11 +88,17 @@ void main() {
       'inversion_fold_lattice',
       'noor_newton',
       'yinfinite_julia',
+      'klausmeier_vegetation',
+      'sacks_spiral',
     ]) {
       final params = registry.byId(id).parameters;
       sliders[id] = {for (final p in params) p.id: [p.min, p.max]};
       draws[id] = {
-        for (final p in params) p.id: [p.randomMin ?? p.min, p.randomMax ?? p.max],
+        // An explicitly preserved parameter has no Edit draw range.
+        for (final p in params)
+          p.id: p.preserveOnRandomize
+              ? null
+              : [p.randomMin ?? p.min, p.randomMax ?? p.max],
       };
     }
     expect(evolveVisualDocument('edit-random-ranges', sliders, _visualStages),
@@ -385,6 +391,7 @@ void main() {
       editChoiceGlideTask,
       threeDRangeTask,
       artStochasticRangeTask,
+      cellularSpiralTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

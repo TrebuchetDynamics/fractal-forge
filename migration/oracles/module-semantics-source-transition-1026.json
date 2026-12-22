@@ -1,0 +1,18 @@
+{
+  "lib/core/modules/builders/escape_time_catalog/families/cellular_stochastic.dart": {
+    "after": "9b596a0224d55a3d61bfd0116428b44c159a0cdbd4ac665bc9b2eb5327711a22",
+    "before": "ecba15655a4884132e59e18262fe9dc1811d0ff071e6bb6c8bafcb69f1cfedae"
+  },
+  "lib/core/modules/builders/shared_catalogs/shared_residual_ca_catalog.dart": {
+    "after": "bc1650da3a9eeae57cc209d54c6a2deddacfd96e033c5fc7a1c6c2598c2aecaf",
+    "before": "129251b96e7c9d1d12d39db044690ec7af901ab835c80ab5b58d81e2a260ddd9"
+  },
+  "lib/core/modules/fractals/sacks_spiral_module.dart": {
+    "after": "0e8ccb246bf8d5ebb364523cdd66fc12db18c9cbd6df764fccdd7dfa31b396ef",
+    "before": "b005929512e179ac02f1206b3e95016fff15aca55382ca75db5a1a756e341240"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "8ff239b8d6554a59681a0d10f519cfdfd5ec6a18a242fde7525baf56d46b40db",
+    "before": "d3ab974c1d3bcea88f4c927d38f2587d746d0479a923fce3bd5c31dcf0384203"
+  }
+}

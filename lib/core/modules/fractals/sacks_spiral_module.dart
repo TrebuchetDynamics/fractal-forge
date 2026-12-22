@@ -16,6 +16,9 @@ FractalModule buildSacksSpiralModule() {
     parameters: [
       FractalParameter(
         id: 'marks',
+        // Squares only mark the positive x-axis. Keep the user's choice and
+        // let Edit move the camera instead of toggling a sparse overlay.
+        preserveOnRandomize: true,
         label: (l) => l.sacksMarks,
         type: FractalParamType.enumeration,
         control: FractalParamControl.chips,
