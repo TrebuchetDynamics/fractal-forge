@@ -63,7 +63,7 @@ class HistoryProvider extends ChangeNotifier {
   int _replayGeneration = 0;
   HistoryEntry? _pendingTarget;
   HistoryEntry? _pendingStart;
-  ({FractalController controller, Object animation})? _edit;
+  ({FractalController controller, Object animation, bool movesView})? _edit;
 
   void _invalidateReplay() {
     ++_replayGeneration;
@@ -90,13 +90,16 @@ class HistoryProvider extends ChangeNotifier {
       immediate: true,
     );
     controller.randomizeParams();
-    // Flush synchronous notifications before taking ownership. A preset is
-    // already the endpoint; cancelling a pending Number Wall replay merely
-    // repeats the baseline and must not leave a timer that stops this Edit.
+    // Cancelling a pending Number Wall replay can repeat the baseline;
+    // flush that notification before taking ownership of the animation.
     _flushPendingRecord();
     final animation = controller.paramAnimation;
     if (animation != null && controller.isAnimatingParams) {
-      _edit = (controller: controller, animation: animation);
+      _edit = (
+        controller: controller,
+        animation: animation,
+        movesView: controller.paramAnimationOwnsView,
+      );
     }
   }
 
@@ -114,11 +117,21 @@ class HistoryProvider extends ChangeNotifier {
       identical(_edit?.controller, controller) &&
       identical(_edit?.animation, controller.paramAnimation);
 
+  bool _atEditStart(FractalController controller) {
+    final start = _lastRecorded!;
+    return isSameHistoryLocation(
+      moduleId: controller.module.id,
+      view: controller.view,
+      params: controller.params,
+      otherModuleId: start.moduleId,
+      otherView: start.view,
+      otherParams: start.params,
+    );
+  }
+
   /// The viewer can undo a live Edit without a previous committed entry.
   bool canReplayBack(FractalController controller) =>
-      canGoBack ||
-      (_ownsEdit(controller) &&
-          !haveSameHistoryParams(controller.params, _lastRecorded!.params));
+      canGoBack || (_ownsEdit(controller) && !_atEditStart(controller));
 
   /// Replays from the committed cursor; pending clicks never speculate a cursor.
   Future<bool> replayBack(FractalController controller,
@@ -126,7 +139,7 @@ class HistoryProvider extends ChangeNotifier {
     if (_ownsEdit(controller)) {
       // Undo can already be enabled by earlier history before frame one.
       // Cancel the Edit without stepping past its start or adding a duplicate.
-      if (haveSameHistoryParams(controller.params, _lastRecorded!.params)) {
+      if (_atEditStart(controller)) {
         cancelEdit();
         return Future.value(false);
       }
@@ -272,17 +285,18 @@ class HistoryProvider extends ChangeNotifier {
     if (_disposed) return null;
     final edit = _edit;
     if (edit != null) {
-      // Only parameter frames belong to Edit. A new camera move takes over
-      // even when it would normally leave parameter interpolation running.
+      // A camera Edit owns the whole glide, even if a gesture takes over
+      // the camera and only its numeric parameters finish interpolating.
       final start = _lastRecorded!;
       if (!immediate &&
           identical(edit.controller.paramAnimation, edit.animation) &&
           moduleId == start.moduleId &&
-          view.pan == start.view.pan &&
-          view.zoom == start.view.zoom &&
-          view.rotation == start.view.rotation &&
-          view.deepAnchor == start.view.deepAnchor &&
-          view.trajectory == start.view.trajectory) {
+          (edit.movesView ||
+              view.pan == start.view.pan &&
+                  view.zoom == start.view.zoom &&
+                  view.rotation == start.view.rotation &&
+                  view.deepAnchor == start.view.deepAnchor &&
+                  view.trajectory == start.view.trajectory)) {
         if (edit.controller.isAnimatingParams) return null;
         // The last frame is the endpoint, not the start of another debounce.
         immediate = true;

@@ -25,3 +25,9 @@ Tests and journeys that need the Controls panel hold Edit (`openViewerControlsHu
 ## Amendment 2026-12-12
 
 Accepted in [issue #602](https://github.com/TrebuchetDynamics/fractal-forge/issues/602): Randomize parameters now keeps `iterations` and `bailout` as well as the current palette. If no parameter can be randomized, it applies a randomly chosen built-in preset (including its view), excluding any preset that would leave the state unchanged after preserving those settings. With fewer than two built-in presets, the state stays unchanged. This applies to Edit, Tools and the Controls panel; Number Wall keeps its own randomization. This amendment does not change the tap and hold actions or the Edit label.
+
+## Amendment 2026-12-21
+
+At the owner's request ([issue #1019](https://github.com/TrebuchetDynamics/fractal-forge/issues/1019)), a quick Edit should change the picture without a jump even when there is no shape parameter to shuffle. This replaces the previous rule for fewer than two built-in presets: glide to a bounded camera sample near the **default preset view**, not the current view, so repeated presses cannot drift away. Trajectory views are not sampled. If no sample is available, the view stays put.
+
+With two or more presets, glide to a randomly chosen distinct preset, moving its camera and numeric parameters together. If preserving palette and quality makes every preset identical to the current state, use the same bounded camera fallback. Edit, Tools and the Controls panel keep the palette, `iterations` and `bailout`; Number Wall keeps its own randomization. The tap and hold actions and the Edit label are unchanged.

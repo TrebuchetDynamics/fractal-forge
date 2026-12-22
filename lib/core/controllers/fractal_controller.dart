@@ -20,6 +20,7 @@ import 'package:flutter_fractals/core/controllers/state/fractal_kaleidoscope_sta
 import 'package:flutter_fractals/core/controllers/params/fractal_param_randomizer.dart';
 import 'package:flutter_fractals/core/controllers/params/fractal_param_value_normalizer.dart';
 import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
+import 'package:flutter_fractals/core/controllers/input/looper_camera_sampler.dart';
 import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:vector_math/vector_math_64.dart';
@@ -140,6 +141,7 @@ class FractalController extends ChangeNotifier {
   Timer? _paramLerpTimer;
   // Mutable target of the running parameter animation; null when idle.
   Map<String, Object>? _paramLerpTarget;
+  FractalViewState? _viewLerpTarget;
   double _lastAdaptiveZoom = 1.0;
   Object? _batchRestoreOwner;
   int _numberWallIngressGeneration = 0;
@@ -620,6 +622,7 @@ class FractalController extends ChangeNotifier {
   /// With a [viewport], fits known 2D bounds or the 3D default camera.
   /// Otherwise, resets to centered pan, 1.0 zoom, and zero rotation.
   void resetView({Size? viewport}) {
+    _viewLerpTarget = null;
     cancelNumberWallRequest();
     _resetViewState(viewForReset(viewport: viewport));
     notifyListeners();
@@ -690,8 +693,8 @@ class FractalController extends ChangeNotifier {
 
   /// Randomizes parameters while keeping the current palette and quality.
   ///
-  /// If no parameter can be randomized, switches immediately to a different
-  /// built-in preset when the module has at least two.
+  /// With no shape parameter, glide to another preset or sample a camera
+  /// near the default. Set [animate] to false to apply the target immediately.
   void randomizeParams({bool animate = true, Random? random}) {
     final source = random ?? Random();
     if (_module.id == 'number_wall') {
@@ -699,17 +702,30 @@ class FractalController extends ChangeNotifier {
       return;
     }
     cancelNumberWallRequest();
-    final target = randomFractalParams(_module.parameters, _params, source);
+    var target = randomFractalParams(_module.parameters, _params, source);
+    FractalViewState? view;
     if (target == null) {
-      _randomizeBuiltInPreset(source);
-      return;
+      final preset = _randomBuiltInPreset(source);
+      if (preset != null) {
+        (target, view) = preset;
+      } else {
+        if (_view.trajectory != null) return;
+        view = sampleLooperCamera(
+          module: _module,
+          anchor: _module.defaultPreset.view,
+          random: source,
+        );
+        if (view == null) return;
+        target = _params;
+      }
     }
     if (!animate) {
       cancelParamAnimation();
       _params = target;
+      if (view != null) _resetViewState(view);
       notifyListeners();
     } else {
-      _startParamLerp(target);
+      _startParamLerp(target, view);
     }
     _logChange(
       'stateChange',
@@ -718,9 +734,9 @@ class FractalController extends ChangeNotifier {
     );
   }
 
-  void _randomizeBuiltInPreset(Random random) {
+  (Map<String, Object>, FractalViewState)? _randomBuiltInPreset(Random random) {
     final presets = _module.builtInPresets;
-    if (presets.length < 2) return;
+    if (presets.length < 2) return null;
 
     final preserved = {
       for (final param in _module.parameters)
@@ -745,18 +761,10 @@ class FractalController extends ChangeNotifier {
         candidates.add((params, view));
       }
     }
-    if (candidates.isEmpty) return;
-
-    final (params, view) = candidates[random.nextInt(candidates.length)];
-    cancelParamAnimation();
-    _params = params;
-    _resetViewState(view);
-    notifyListeners();
-    _logChange(
-      'stateChange',
-      'randomize',
-      'Randomized preset for ${_module.id}',
-    );
+    // Palette-only presets can all collapse to the current state. In that
+    // case use the same bounded fallback as a single-preset module.
+    if (candidates.isEmpty) return null;
+    return candidates[random.nextInt(candidates.length)];
   }
 
   /// One manual, reproducible action. A custom modulus is never replaced unless
@@ -852,16 +860,22 @@ class FractalController extends ChangeNotifier {
   /// False on the final notification, while [paramAnimation] still identifies it.
   bool get isAnimatingParams => _paramLerpTimer?.isActive ?? false;
 
+  /// Whether [paramAnimation] still owns the camera, including its final frame.
+  bool get paramAnimationOwnsView => _viewLerpTarget != null;
+
   /// Stops interpolation at the current values without publishing another frame.
   void cancelParamAnimation() {
     _paramLerpTimer?.cancel();
     _paramLerpTimer = null;
     _paramLerpTarget = null;
+    _viewLerpTarget = null;
   }
 
-  void _startParamLerp(Map<String, Object> target) {
+  void _startParamLerp(Map<String, Object> target, FractalViewState? view) {
     final from = Map<String, Object>.from(_params);
+    final start = _view;
     cancelParamAnimation();
+    _viewLerpTarget = view;
     final lerpTarget = _paramLerpTarget = Map<String, Object>.from(target);
 
     const duration = Duration(milliseconds: 600);
@@ -874,15 +888,33 @@ class FractalController extends ChangeNotifier {
       (timer) {
         step++;
         final t = (step / steps).clamp(0.0, 1.0);
+        final end = _viewLerpTarget;
         if (t >= 1.0) {
           timer.cancel();
           _paramLerpTarget = null;
           _params = lerpTarget;
+          if (end != null) _resetViewState(end);
         } else {
           final eased = 1.0 - pow(1.0 - t, 3);
           _params = _lerpParams(from, lerpTarget, eased);
+          if (end != null) {
+            // Non-interpolated camera metadata belongs to the target from
+            // the first frame, including when leaving an anchored view.
+            _view = FractalViewState(
+              pan: start.pan + (end.pan - start.pan) * eased,
+              rotation: start.rotation + (end.rotation - start.rotation) * eased,
+              zoom: exp(log(start.zoom) * (1 - eased) + log(end.zoom) * eased),
+              deepAnchor: end.deepAnchor,
+              openingZoom: end.openingZoom,
+              trajectory: end.trajectory,
+            );
+            _lastAdaptiveZoom = _view.zoom;
+          }
         }
         notifyListeners();
+        if (!timer.isActive && identical(timer, _paramLerpTimer)) {
+          _viewLerpTarget = null;
+        }
       },
     );
   }
@@ -935,6 +967,7 @@ class FractalController extends ChangeNotifier {
     FractalViewState view, {
     bool adaptIterationsForZoom = false,
   }) {
+    _viewLerpTarget = null;
     cancelNumberWallRequest();
     final normalized = _normalizeView(view);
     final zoomingIn =
@@ -954,6 +987,7 @@ class FractalController extends ChangeNotifier {
   ///
   /// Clamps to the current module and backend's supported range.
   void updateZoom(double zoom) {
+    _viewLerpTarget = null;
     cancelNumberWallRequest();
     _view = _normalizeView(_view.copyWith(zoom: zoom));
     final clampedZoom = _view.zoom;
@@ -977,6 +1011,7 @@ class FractalController extends ChangeNotifier {
   /// Each component of [pan] is clamped to range [-3.0, 3.0].
   /// Used for 2D fractals to navigate the complex plane.
   void updatePan(Vector2 pan) {
+    _viewLerpTarget = null;
     cancelNumberWallRequest();
     _view = _normalizeView(_view.copyWith(pan: pan));
     notifyListeners();
@@ -988,6 +1023,7 @@ class FractalController extends ChangeNotifier {
   ///
   /// Used for 3D fractals like Mandelbulb to control camera orientation.
   void updateRotation(Vector3 rotation) {
+    _viewLerpTarget = null;
     _cancelPendingNumberWallRequestForEdit();
     _view = _view.copyWith(
       rotation: FractalViewInputBounds.normalizeRotation(

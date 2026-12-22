@@ -359,6 +359,7 @@ void main() {
       galleryRootFindingTask,
       galleryCellularTask,
       galleryGeometryTask,
+      editGlideTask,
       randomRangeTask,
     ];
     final maintenanceTasks = [
