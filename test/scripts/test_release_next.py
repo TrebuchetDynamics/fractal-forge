@@ -725,6 +725,18 @@ class FdroidDistributionTest(unittest.TestCase):
             self.assertIn(b'android.apk', remote['SHA256SUMS'])
             self.assertNotIn(b'android.apk', remote['SHA256SUMS-partial'])
 
+            # A missing file must not mask a later conflict in the same request.
+            before = remote.copy()
+            web = root / 'web.tar.gz'
+            web.write_bytes(b'new web')
+            linux.write_bytes(b'conflicting rebuild')
+            record = dist.asset_record(identity, [web, linux])
+            with patch.object(lanes, '_github_write', wraps=lanes._github_write) as write:
+                result = lanes.publish_once(record, write, lanes._github_readback)
+                self.assertEqual(result['publication'], 'publication-unknown')
+                write.assert_not_called()
+            self.assertEqual(remote, before)
+
     def test_reference_apk_with_host_path_is_not_published(self):
         self.distribute('host-path')
         self.assertEqual(self.refs['status'], 'failed')
