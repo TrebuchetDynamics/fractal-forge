@@ -146,7 +146,7 @@ Map<String, Object>? randomFractalParams(
   if (alternative == null) return null;
   final target = {
     for (final param in parameters)
-      param.id: preserveOnRandomize(param) || _hasNoRandomDraw(param)
+      param.id: preserveOnRandomize(param)
           ? (current[param.id] ?? param.defaultValue)
           : randomFractalParamValue(param, source),
   };
@@ -164,11 +164,8 @@ bool preserveOnRandomize(FractalParameter param) =>
     param.id == 'colorScheme' ||
     param.id == 'colorCycleSpeed' ||
     param.id == 'iterations' ||
-    param.id == 'bailout';
-
-/// These types have no random draw. Edit keeps their value and does not reset
-/// it to the default.
-bool _hasNoRandomDraw(FractalParameter param) =>
+    param.id == 'bailout' ||
+    // Neither type has a random draw. Keep edits even on preset fallback.
     param.type == FractalParamType.decimalInteger ||
     param.type == FractalParamType.turnRule;
 
