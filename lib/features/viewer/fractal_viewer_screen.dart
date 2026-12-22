@@ -2866,29 +2866,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     );
   }
 
-  // Keep export success in this route; the outer Scaffold still presents
-  // app-level feedback, including a Share failure after the viewer closes.
-  Widget _withExportNotices(Widget body,
-      {EdgeInsets clearance = EdgeInsets.zero}) {
-    final theme = SnackBarTheme.of(context);
-    return ScaffoldMessenger(
-      key: _exportNoticeMessenger,
-      child: SnackBarTheme(
-        data: theme.copyWith(
-          insetPadding:
-              (theme.insetPadding ?? const EdgeInsets.fromLTRB(15, 5, 15, 10)) +
-                  clearance,
-        ),
-        child: Scaffold(
-          primary: false,
-          resizeToAvoidBottomInset: false,
-          backgroundColor: Colors.transparent,
-          body: body,
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     _browserUrlSync?.schedule();
@@ -2908,7 +2885,71 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     final looper = _looperController;
     final reminderMinutes = _shownReminderMinutes;
-    final systemPadding = MediaQuery.paddingOf(context);
+    final viewport = MediaQuery.of(context);
+    final systemPadding = viewport.padding;
+    final sideRail = isShortLandscape(viewport.size);
+    final activeController = _activeController(context);
+    final hasFeedbackCanvas = activeController.module.id == feedbackLoopId;
+    final showZoomButtons = !hasFeedbackCanvas &&
+        (context.watch<AccessibilityService?>()?.zoomButtonsEnabled ?? false);
+    final metrics = ControlsHudMetrics.of(context);
+    final caption = Theme.of(context).textTheme.labelMedium;
+    final rowHeight = math.max(
+      metrics.touchTarget,
+      // Two caption lines, icon, gap, padding, margin and border.
+      viewport.textScaler.scale(caption?.fontSize ?? 12) *
+              (caption?.height ?? 1.4) * 2 +
+          52,
+    );
+    final hasTools = _autoExploreService != null && !_showLooperEditor;
+    final showTools = _showCoreViewerChrome &&
+        !_showControlsHud &&
+        hasTools &&
+        !_gaussianWalk;
+    final railWidth = metrics.touchTarget + 20; // Rail padding and margin.
+    final zoomHeight = showZoomButtons ? metrics.touchTarget + 8 : 0.0;
+    final noticeTheme = SnackBarTheme.of(context);
+
+    // The outer scaffold handles application feedback. Its bottom navigation
+    // already clears the reminder. The export scaffold needs that inset too.
+    SnackBarThemeData notices(double bottomInset) {
+      final tools = showTools
+          ? (sideRail ? 0.0 : rowHeight + 16) +
+              (showZoomButtons ? zoomHeight + bottomInset : 0.0)
+          : _fullscreenUnobtrusive && !widget.captureMode
+              ? metrics.touchTarget + AppSpacing.xl
+              : 0.0;
+      final clearance = EdgeInsetsDirectional.only(
+        start: showTools && sideRail ? railWidth : 0,
+        bottom: tools + bottomInset - viewport.viewPadding.bottom,
+      ).resolve(Directionality.of(context));
+      final insets = EdgeInsets.only(
+        left: math.max(viewport.viewPadding.left, viewport.systemGestureInsets.left),
+        right: math.max(viewport.viewPadding.right, viewport.systemGestureInsets.right),
+      );
+      return noticeTheme.copyWith(
+        behavior: SnackBarBehavior.floating,
+        insetPadding: (noticeTheme.insetPadding ??
+                const EdgeInsets.fromLTRB(15, 5, 15, 10)) +
+            clearance + insets,
+      );
+    }
+
+    // Export confirmations disappear on pop, independently of the app queue.
+    Widget withExportNotices(Widget body, {double? bottomInset}) =>
+        ScaffoldMessenger(
+          key: _exportNoticeMessenger,
+          child: SnackBarTheme(
+            data: notices(bottomInset ?? metrics.bottomInset),
+            child: Scaffold(
+              primary: false,
+              resizeToAvoidBottomInset: false,
+              backgroundColor: Colors.transparent,
+              body: body,
+            ),
+          ),
+        );
+
     final handlesBack = _exporting ||
         _showLooperEditor ||
         _showControlsHud ||
@@ -2972,7 +3013,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             builder: (context, constraints) {
               if (_gaussianWalk &&
                   controller.module.id == 'gaussian_prime_lattice') {
-                return _withExportNotices(Stack(children: [
+                return withExportNotices(Stack(children: [
                   Positioned.fill(
                       child: GaussianMoatMap(
                     boundaryKey: _fractalKeyA,
@@ -2994,7 +3035,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     )),
                 ]));
               }
-              final activeController = _activeController(context);
               final landscape = constraints.maxWidth > constraints.maxHeight;
               final splitFourier = _fourierEnabled &&
                   _fourierDisplayMode == FourierDisplayMode.split;
@@ -3003,7 +3043,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final canvasBottom =
                   splitFourier && !landscape ? constraints.maxHeight / 2 : 0.0;
               final media = MediaQuery.of(context);
-              final sideRail = isShortLandscape(media.size);
               // extendBody includes the reminder in padding.bottom for chrome
               // placement. Only the actual system inset needs an opaque surface.
               final systemBottomInset = math.max(
@@ -3025,8 +3064,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final heldZoom = _zoomReadoutGestureStart;
               final interacting =
                   identical(heldZoom?.controller, activeController);
-              final hasFeedbackCanvas =
-                  activeController.module.id == feedbackLoopId;
               final scaleReadout = !_fullscreenUnobtrusive &&
                       !hasFeedbackCanvas &&
                       activeController.module.dimension == FractalDimension.twoD
@@ -3090,28 +3127,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               // belongs to [ViewerChromeLayout]. The screen only supplies the
               // inputs and draws the regions the layout names.
               final hudMetrics = ControlsHudMetrics.of(context);
-              final showZoomButtons = !hasFeedbackCanvas &&
-                  (context.watch<AccessibilityService?>()?.zoomButtonsEnabled ??
-                      false);
-              final zoomButtonsHeight = showZoomButtons
-                  ? hudMetrics.touchTarget + safeInsets.bottom + 8
-                  : 0.0;
-              final compactRowHeight = zoomButtonsHeight +
-                  math.max(
-                      hudMetrics.touchTarget,
-                      media.textScaler.scale(Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.fontSize ??
-                                  12) *
-                              (Theme.of(context)
-                                      .textTheme
-                                      .labelMedium
-                                      ?.height ??
-                                  1.4) *
-                              2 +
-                          // Icon, caption gap, padding, margin and border.
-                          52);
+              final zoomButtonsHeight =
+                  showZoomButtons ? zoomHeight + safeInsets.bottom : 0.0;
+              final compactRowHeight = zoomButtonsHeight + rowHeight;
               final autoExplore = _autoExploreService;
               // A canvas gesture only yields camera control; the run is still active.
               final explorePill = !widget.captureMode &&
@@ -3212,7 +3230,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 showsCoreChrome: _showCoreViewerChrome,
                 hasZoomReadout: zoomReadout != null,
                 controlsVisible: _showControlsHud,
-                hasTools: _autoExploreService != null && !_showLooperEditor,
+                hasTools: hasTools,
                 canPop: Navigator.of(context).canPop(),
                 captureMode: widget.captureMode,
               );
@@ -3226,8 +3244,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               // Keep renderer status text beside the rail, not behind it.
               final railClearance =
                   sideRail && viewerChrome.tools != ViewerChromeSlot.hidden
-                      ? hudMetrics.touchTarget +
-                          20 // Rail padding and outer margin.
+                      ? railWidth
                       : 0.0;
               final direction = Directionality.of(context);
               final railInsets = EdgeInsetsDirectional.only(start: railClearance)
@@ -4084,20 +4101,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     ),
                 ],
               );
-              return _withExportNotices(
-                body,
-                clearance: EdgeInsets.only(
-                  // Floating SnackBars don't account for horizontal insets.
-                  left: safeInsets.left + railInsets.left,
-                  right: safeInsets.right + railInsets.right,
-                  // Scaffold already offsets floating notices by viewPadding.
-                  bottom: fixedBottomTools
-                      ? toolsClearance +
-                          safeInsets.bottom -
-                          media.viewPadding.bottom
-                      : 0,
-                ),
-              );
+              return withExportNotices(body, bottomInset: safeInsets.bottom);
             },
           ),
         ),
@@ -4109,7 +4113,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       onPointerHover: _onChromeInput,
       onPointerMove: _onChromeInput,
       onPointerSignal: _onChromeInput,
-      child: viewer,
+      child: SnackBarTheme(
+        data: notices(metrics.bottomInset),
+        child: viewer,
+      ),
     );
   }
 }

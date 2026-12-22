@@ -26,6 +26,7 @@ SnackBar appFeedbackSnackBar({
       style: AppTypography.bodyMedium.copyWith(color: AppColors.background),
     ),
     backgroundColor: success ? AppColors.success : AppColors.error,
+    closeIconColor: AppColors.background,
     behavior: behavior,
   );
 }

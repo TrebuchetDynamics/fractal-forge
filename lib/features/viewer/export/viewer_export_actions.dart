@@ -877,8 +877,6 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final revision = _noticeRevision;
     final notice = noticeMessenger.showSnackBar(
       SnackBar(
-        showCloseIcon: !feedback.shareFailed,
-        closeIconColor: SnackBarTheme.of(context).contentTextStyle?.color,
         action: shareCaption == null
             ? null
             : SnackBarAction(
