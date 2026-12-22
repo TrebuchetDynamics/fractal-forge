@@ -1884,6 +1884,16 @@ const sierpinskiPentagonFramingPaths = [
 // Only the default pan and zoom of Sierpinski Pentagon; no named presets.
 const _sierpinskiPentagonFramingDeltaHash =
     '618c2f42e71bda0cd6f5a778158a4dbafcbbca9f15337864e56bfa9f74ccaf08';
+const expZSquaredFramingTask = 'EXP-Z-SQUARED-FRAMING-1050';
+const expZSquaredFramingPaths = [
+  'lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart',
+  'test/migration/support/provenance_transition.dart',
+  'test/migration/support/visual_presentation_evolution.dart',
+];
+// Only the pan x and zoom of the default view and of the generated Classic
+// preset of f0500_exp_z_c.
+const _expZSquaredFramingDeltaHash =
+    '41486c4f22cd17cbb9c4d514cce9be43cbe05aac63a7cacbda20849225fafabd';
 const tentMapFramingTask = 'TENT-MAP-FRAMING-837';
 const tentMapFramingPaths = [
   'lib/core/modules/builders/escape_time_catalog/families/lyapunov.dart',
@@ -2992,6 +3002,7 @@ void validateVisualStage(Map stage,
         fibonacciWordFramingTask => fibonacciWordFramingPaths,
         sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
         tentMapFramingTask => tentMapFramingPaths,
+        expZSquaredFramingTask => expZSquaredFramingPaths,
         magnetTypeOneFramingTask => magnetTypeOneFramingPaths,
         burningSixJuliaTask => burningSixJuliaPaths,
         multirotPlanesFramingTask => multirotPlanesFramingPaths,
@@ -3191,6 +3202,7 @@ void validateVisualStage(Map stage,
   final fibonacciWordFraming = stage['task'] == fibonacciWordFramingTask;
   final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
   final tentMapFraming = stage['task'] == tentMapFramingTask;
+  final expZSquaredFraming = stage['task'] == expZSquaredFramingTask;
   final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
   final burningSixJulia = stage['task'] == burningSixJuliaTask;
   final multirotPlanesFraming = stage['task'] == multirotPlanesFramingTask;
@@ -3368,6 +3380,7 @@ void validateVisualStage(Map stage,
         fibonacciWordFraming ||
         sierpinskiPentagonFraming ||
         tentMapFraming ||
+        expZSquaredFraming ||
         magnetTypeOneFraming ||
         burningSixJulia ||
         multirotPlanesFraming ||
@@ -3534,6 +3547,9 @@ void validateVisualStage(Map stage,
   } else if (sierpinskiPentagonFraming) {
     visualRequire(visualHash(deltas) == _sierpinskiPentagonFramingDeltaHash,
         'unapproved SIERPINSKI-PENTAGON-FRAMING-836 semantic deltas');
+  } else if (expZSquaredFraming) {
+    visualRequire(visualHash(deltas) == _expZSquaredFramingDeltaHash,
+        'unapproved EXP-Z-SQUARED-FRAMING-1050 semantic deltas');
   } else if (tentMapFraming) {
     visualRequire(visualHash(deltas) == _tentMapFramingDeltaHash,
         'unapproved TENT-MAP-FRAMING-837 semantic deltas');
@@ -4823,6 +4839,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == fibonacciWordFramingTask ||
               stage['task'] == sierpinskiPentagonFramingTask ||
               stage['task'] == tentMapFramingTask ||
+              stage['task'] == expZSquaredFramingTask ||
               stage['task'] == magnetTypeOneFramingTask ||
               stage['task'] == burningSixJuliaTask ||
               stage['task'] == multirotPlanesFramingTask ||

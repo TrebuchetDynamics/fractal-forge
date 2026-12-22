@@ -151,6 +151,9 @@ FractalModule _buildSharedEscapeExpressionModule(
 ) {
   final isCosZ = entry.id == 'f0499_cos_z_c';
   final isLogCos = entry.id == 'f0508_log_cos_z_c';
+  // At the generic opening zoom the set is one smooth blob. This frame shows
+  // the main body, the round bulb and the side structures.
+  final isExpZSquared = entry.id == 'f0500_exp_z_c';
 
   return buildEscapeTimeModule(EscapeTimeConfig(
     id: entry.id,
@@ -164,7 +167,8 @@ FractalModule _buildSharedEscapeExpressionModule(
         ? 0.14142544567584991
         : (isLogCos
             ? -1.0138758420944214
-            : (entry.family == SharedEscapeExpressionFamily.cosine
+            : (isExpZSquared ||
+                    entry.family == SharedEscapeExpressionFamily.cosine
                 ? -0.4
                 : 0.0)),
     defaultCenterY:
@@ -173,9 +177,11 @@ FractalModule _buildSharedEscapeExpressionModule(
         ? 0.2
         : (isLogCos
             ? 0.2588516917544482
-            : (entry.family == SharedEscapeExpressionFamily.cosine
-                ? 0.3
-                : 1.0)),
+            : (isExpZSquared
+                ? 0.5
+                : (entry.family == SharedEscapeExpressionFamily.cosine
+                    ? 0.3
+                    : 1.0))),
     extraParams: [
       FractalParameter(
         id: 'variant',

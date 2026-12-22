@@ -419,6 +419,7 @@ void main() {
       threeDEditDrawsTask,
       curveTilingRangeTask,
       escapeEditTask,
+      expZSquaredFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
