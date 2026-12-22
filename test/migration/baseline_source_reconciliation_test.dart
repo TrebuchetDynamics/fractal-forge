@@ -361,6 +361,7 @@ void main() {
       galleryGeometryTask,
       editGlideTask,
       randomRangeTask,
+      editChoiceGlideTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

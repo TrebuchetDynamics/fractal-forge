@@ -44,6 +44,10 @@ const _editGlidePaths = [
 const randomRangeTask = 'VISUAL-RICHNESS-RANDOM-RANGE-1021';
 const _randomRangeDeltaHash =
     '26aca6b04d479cae48471e90453ae7b5856a419ec4eb7222e070b12350c5a341';
+const editChoiceGlideTask = 'VISUAL-RICHNESS-EDIT-CHOICE-GLIDE-1020';
+// Choices switch on the first tick; draw-less types keep their value.
+const _editChoiceGlideDeltaHash =
+    '19d98b1fea584d04585c9071175be2d8949f48551287e5b510bf750191de5ee0';
 const startHerePaletteTask = 'VISUAL-RICHNESS-START-HERE-PALETTE-586';
 // Pin just the approved palette and replay leaves; retain all original fixtures.
 const _startHerePaletteDeltaHash =
@@ -2829,6 +2833,12 @@ void validateVisualStage(Map stage,
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         editGlideTask => _editGlidePaths,
+        editChoiceGlideTask => const [
+            'lib/core/controllers/fractal_controller.dart',
+            'lib/core/controllers/params/fractal_param_randomizer.dart',
+            'test/migration/param_interpolation_oracle_test.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         editRandomizeTask => const [
             'lib/core/controllers/fractal_controller.dart',
             'test/migration/param_interpolation_oracle_test.dart',
@@ -3049,6 +3059,7 @@ void validateVisualStage(Map stage,
   final editRandomize = stage['task'] == editRandomizeTask;
   final editGlide = stage['task'] == editGlideTask;
   final randomRange = stage['task'] == randomRangeTask;
+  final editChoiceGlide = stage['task'] == editChoiceGlideTask;
   final catalogVisibility = stage['task'] == catalogStartHereTask ||
       stage['task'] == lifeLikeB000ExploreTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
@@ -3225,6 +3236,7 @@ void validateVisualStage(Map stage,
         randomRange ||
         editRandomize ||
         editGlide ||
+        editChoiceGlide ||
         stage['task'] == startHerePaletteTask ||
         focalZoomClamp ||
         cantorFocalZoom ||
@@ -3360,6 +3372,9 @@ void validateVisualStage(Map stage,
   } else if (editGlide) {
     visualRequire(visualHash(deltas) == _editGlideDeltaHash,
         'unapproved Edit camera interpolation deltas');
+  } else if (editChoiceGlide) {
+    visualRequire(visualHash(deltas) == _editChoiceGlideDeltaHash,
+        'unapproved Edit choice interpolation deltas');
   } else if (randomRange) {
     visualRequire(_equal.equals(changedPaths, allowed.toSet()),
         'Edit random range declared paths must all change');
@@ -4707,6 +4722,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               (stage['task'] == randomRangeTask && name == 'edit-random-ranges') ||
               stage['task'] == editRandomizeTask ||
               stage['task'] == editGlideTask ||
+              stage['task'] == editChoiceGlideTask ||
               stage['task'] == startHerePaletteTask ||
               (stage['task'] == visualDefaultsTask &&
                   _curatedRuntimeDocuments.contains(name)) ||

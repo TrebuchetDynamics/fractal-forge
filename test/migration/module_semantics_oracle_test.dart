@@ -860,6 +860,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(randomRange);
+  final choiceGlide = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1020.json')
+      .readAsStringSync()) as Map;
+  expect(choiceGlide.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    self,
+  ]));
+  applyTransition(choiceGlide);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
