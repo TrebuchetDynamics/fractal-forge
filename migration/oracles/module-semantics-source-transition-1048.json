@@ -1,0 +1,18 @@
+{
+  "lib/core/modules/builders/raymarched_3d/builder.dart": {
+    "after": "60cebb21bc36833c1dc52b2e77e258b4908e108cb0773669672c8a6844afa62d",
+    "before": "30f8b058b31c086d51513627728aaf24060f8112d33bf198de2b3cc7ecd09695"
+  },
+  "lib/core/modules/builders/raymarched_3d/catalog_impl.dart": {
+    "after": "ab4c5310904e608ecd5c53f10da8467747e1def470dfea4973c1c294d7bc1809",
+    "before": "9b72ffceb3de591c0c7ecf921b59434e58c5d9da9ce6394e9eb56a0461222023"
+  },
+  "lib/core/modules/fractal_module.dart": {
+    "after": "e1c9d692cf2ea294d29962198d80fcf5a968bc0edec7a73900a6a8e64a6ae07c",
+    "before": "03228096fa69a63acad53d6038761797c35a626c7bbf96a24a7b4b682f1b0682"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "8493e4d3eb6fa2e4594fccc098fb7fcfd9129461214d35046513ddfe7f073323",
+    "before": "e2bfaf5f7200caa740a7e1a48243e9e05cce74d7e802c1da28629633bccaf49e"
+  }
+}

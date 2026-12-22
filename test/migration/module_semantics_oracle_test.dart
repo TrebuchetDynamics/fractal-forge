@@ -957,6 +957,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(escapeEdit);
+  final gyroidEchoOrbit = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1048.json')
+      .readAsStringSync()) as Map;
+  expect(gyroidEchoOrbit.keys, unorderedEquals([
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/fractal_module.dart',
+    self,
+  ]));
+  applyTransition(gyroidEchoOrbit);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

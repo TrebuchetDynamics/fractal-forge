@@ -882,6 +882,92 @@ void main() {
     await tester.pump(const Duration(seconds: 3));
   });
 
+  // Screen position of a world point for the Gyroid Echo Reliquary camera
+  // (carpathian_recursive_objects_gpu.frag): the camera and each ray are
+  // turned by rotationMatrix(uRotation), and screen y grows downward.
+  Offset gyroidScreenPosition(Vector3 rotation, Vector3 point) {
+    final cx = math.cos(rotation.x), sx = math.sin(rotation.x);
+    final cy = math.cos(rotation.y), sy = math.sin(rotation.y);
+    // Columns of the GLSL matrix for rotation.z == 0.
+    final right = Vector3(cy, sx * sy, cx * sy);
+    final down = Vector3(0, cx, -sx);
+    final back = Vector3(-sy, sx * cy, cx * cy);
+    final fromCamera = point - back * 3.25;
+    final depth = -fromCamera.dot(back);
+    return Offset(fromCamera.dot(right), fromCamera.dot(down)) * (1.55 / depth);
+  }
+
+  testWidgets('Gyroid Echo Reliquary follows the finger on both drag axes',
+      (tester) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    controller.selectModule(
+      registry.byId('gyroid_echo_reliquary'),
+      animate: false,
+    );
+    await tester.pumpWidget(buildTestWidget(
+      controller,
+      surfaceSize: const Size(300, 600),
+    ));
+    await tester.pumpAndSettle();
+    final surface = find.byType(FractalRenderer);
+    final center = tester.getCenter(surface);
+    final size = tester.getSize(surface);
+
+    // The default yaw, and the yaw of the reported view (past a half turn).
+    for (final yaw in [-0.28, -3.546898035722903]) {
+      // Longer than the pan slop, so that one move starts the drag.
+      for (final drag in const [Offset(60, 0), Offset(0, 60)]) {
+        final start = Vector3(0.07585025199494802, yaw, 0);
+        controller.updateView(controller.view.copyWith(rotation: start));
+        await tester.pumpAndSettle();
+        final zoom = controller.view.zoom;
+        final pan = controller.view.pan.clone();
+
+        final gesture = await tester.startGesture(center);
+        await gesture.moveBy(drag, timeStamp: const Duration(milliseconds: 16));
+        await tester.pump();
+        final end = controller.view.rotation.clone();
+        await gesture.up();
+        await tester.pumpAndSettle();
+
+        final facing = yaw.abs() < math.pi / 2 ? 1.0 : -1.0;
+        expect(
+          end.y - start.y,
+          closeTo(drag.dx * math.pi / size.width, 1e-6),
+          reason: 'yaw $yaw drag $drag',
+        );
+        expect(
+          end.x - start.x,
+          closeTo(-facing * drag.dy * math.pi / size.height, 1e-6),
+          reason: 'yaw $yaw drag $drag',
+        );
+        expect(end.z, start.z);
+        expect(controller.view.zoom, zoom);
+        expect(controller.view.pan, pan);
+
+        // The surface point that faces the camera moves with the finger.
+        final back = Vector3(
+          -math.sin(start.y),
+          math.sin(start.x) * math.cos(start.y),
+          math.cos(start.x) * math.cos(start.y),
+        );
+        final moved = gyroidScreenPosition(end, back) -
+            gyroidScreenPosition(start, back);
+        expect(
+          moved.dx * drag.dx + moved.dy * drag.dy,
+          greaterThan(0),
+          reason: 'yaw $yaw drag $drag moved $moved',
+        );
+        expect(
+          (moved.dx * drag.dy - moved.dy * drag.dx).abs(),
+          lessThan(0.2 * moved.distance * drag.distance),
+          reason: 'yaw $yaw drag $drag moved $moved',
+        );
+      }
+    }
+  });
+
   testWidgets('3D single-finger orbit scales to each viewport axis',
       (tester) async {
     TestWidgetsFlutterBinding.ensureInitialized();

@@ -259,7 +259,9 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
           rotation: _bounded3DRotation(
             view.rotation +
                 Vector3(
-                    -displacement.dy * radiansPerPixelY,
+                    -displacement.dy *
+                        radiansPerPixelY *
+                        module.verticalOrbitSignAt(view.rotation.y),
                     module.horizontalOrbitSign *
                         displacement.dx *
                         radiansPerPixelX,
@@ -584,7 +586,9 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
               rotation: _bounded3DRotation(
                 view.rotation +
                     Vector3(
-                        -panDelta.dy * radiansPerPixelY,
+                        -panDelta.dy *
+                            radiansPerPixelY *
+                            module.verticalOrbitSignAt(view.rotation.y),
                         module.horizontalOrbitSign *
                             panDelta.dx *
                             radiansPerPixelX,

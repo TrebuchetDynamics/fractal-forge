@@ -11,6 +11,58 @@ import 'package:flutter_fractals/core/services/platform/deep_link_service.dart'
 import 'package:vector_math/vector_math_64.dart';
 
 void main() {
+  test('a Gyroid Echo Reliquary share link keeps its view and visual state',
+      () {
+    // The reported view of issue #1048.
+    const link = 'https://fractal.trebuchetdynamics.com/view'
+        '?t=gyroid_echo_reliquary&z=0.9406088&rx=0.07585&ry=-3.546898'
+        '&p.colorScheme=1';
+    final data = legacy.DeepLinkService.parseIncomingLink(link)!;
+    final view = data.toViewState();
+    expect(data.type, 'gyroid_echo_reliquary');
+    expect(view.zoom, 0.9406088);
+    expect(view.pan, Vector2.zero());
+    expect(view.rotation, Vector3(0.07585, -3.546898, 0));
+    expect(data.toParams()['colorScheme'], 1);
+
+    final rebuilt = legacy.DeepLinkService.buildWebUri(
+      moduleId: data.type,
+      params: data.toParams(),
+      view: view,
+      transparentBackground: data.transparentBackground ?? false,
+      rotationLocked: data.rotationLocked ?? false,
+      glowEnabled: data.glowEnabled ?? false,
+      glowSigma: data.glowSigma ?? 1.0,
+      glowIntensity: data.glowIntensity ?? 0.35,
+      kaleidoscopeEnabled: data.kaleidoscopeEnabled ?? false,
+      kaleidoscopeSectors: data.kaleidoscopeSectors ?? 8,
+      kaleidoscopeMirror: data.kaleidoscopeMirror ?? true,
+      kaleidoscopeRotation: data.kaleidoscopeRotation ?? 0.0,
+      kaleidoscopeMirrorMode: data.kaleidoscopeMirrorMode ?? 0,
+    );
+    // Saving again gives the same link.
+    expect(rebuilt.toString(), link);
+    final again =
+        legacy.DeepLinkService.parseIncomingLink(rebuilt.toString())!;
+    expect(again.type, data.type);
+    expect(again.toParams(), data.toParams());
+    expect(again.toViewState().zoom, view.zoom);
+    expect(again.toViewState().pan, view.pan);
+    expect(again.toViewState().rotation, view.rotation);
+    for (final value in [data, again]) {
+      expect(value.transparentBackground ?? false, isFalse);
+      expect(value.rotationLocked ?? false, isFalse);
+      expect(value.glowEnabled ?? false, isFalse);
+      expect(value.glowSigma ?? 1.0, 1.0);
+      expect(value.glowIntensity ?? 0.35, 0.35);
+      expect(value.kaleidoscopeEnabled ?? false, isFalse);
+      expect(value.kaleidoscopeSectors ?? 8, 8);
+      expect(value.kaleidoscopeMirror ?? true, isTrue);
+      expect(value.kaleidoscopeRotation ?? 0.0, 0.0);
+      expect(value.kaleidoscopeMirrorMode ?? 0, 0);
+    }
+  });
+
   test('full and compact links preserve the exact deep camera', () {
     final anchor = DeepPoint.parse(
       '-1.7490251040983431437590214358213',
