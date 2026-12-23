@@ -260,7 +260,7 @@ Tested changed Dart blobs (`git hash-object`, delivered by the worker commit):
 ### Scoped Docs Sync Maintain and remaining gates
 
 Maintain updates only this existing evidence owner. The linked
-[PRD](../../PRD.md#mcp-assisted-architecture-and-ui-improvement),
+[PRD](../planning/PRODUCT_REQUIREMENTS.md#mcp-assisted-architecture-and-ui-improvement),
 [spec](../engineering/spec.md#mcp-assisted-app-quality) and
 [test plan](../engineering/test-plan.md#mcp-assisted-app-quality-verification)
 were inspected. They already preserve localized accessible controls and separate

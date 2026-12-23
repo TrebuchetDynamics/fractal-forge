@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Opt-in proof check. Rattle proves that seeded_random.rs and view.rs of
-# fractal-core have no undefined behaviour, then a verified probe and the cargo
-# build of the same sources must print the same bytes. Provision the pinned
+# fractal-core have no undefined behaviour or panics. A verified probe and the
+# cargo build of the same sources must print the same bytes. Provision the pinned
 # Rattle, Bazel and Rust separately: this script installs nothing.
 set -euo pipefail
 
@@ -79,4 +79,8 @@ for name in rattle cargo; do
     fail "the $name probe output differs from $probe/expected.txt"
 done
 
-echo "rattle-check: PASS proved=fractal_core probe=identical"
+never_panics=no
+if grep -Fxq '#![never_panics]' src/rattle_kernel.rt; then
+  never_panics=yes
+fi
+echo "rattle-check: PASS proved=fractal_core never_panics=$never_panics probe=identical"

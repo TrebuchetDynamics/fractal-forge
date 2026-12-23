@@ -4,7 +4,7 @@
 **Branch:** `main`
 **Working tree:** clean modulo a handful of lingering edits in `lib/core/modules/builders/` catalog files
 
-> **Historical snapshot — 2026-04-12.** The inventories, “today” wording, commands and next steps below describe that date, not current catalog coverage or execution eligibility. Start at the [current product contract](../../PRD.md), [workflow queues and history](../README.md#queues-and-history), and [current verification guidance](../engineering/test-plan.md) for present work. The 357/370 counts are retained as dated provenance.
+> **Historical snapshot — 2026-04-12.** The inventories, “today” wording, commands and next steps below describe that date, not current catalog coverage or execution eligibility. Start at the [current product contract](PRODUCT_REQUIREMENTS.md), [workflow queues and history](../README.md#queues-and-history), and [current verification guidance](../engineering/test-plan.md) for present work. The 357/370 counts are retained as dated provenance.
 
 ## 1. Executive Summary
 

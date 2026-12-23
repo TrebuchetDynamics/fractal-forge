@@ -88,7 +88,7 @@ logger task is distinct from NUM-WALL-02's screenshot-service fixture repair.
 ## Verification boundary
 
 Worker checks use [MAIN-CHECK-01](MAIN-CHECK-01.md#reproducible-process-local-invocation)
-and the [common offline gate](../../AGENTS.md#common-offline-integration-gate)
+and the [common offline gate](../../CONTRIBUTING.md#common-offline-integration-gate)
 bindings below, from this execution checkout's root:
 
 ```sh

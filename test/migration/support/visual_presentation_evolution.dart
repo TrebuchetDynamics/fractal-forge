@@ -2078,6 +2078,15 @@ const reliefPaletteNamesTask = 'RELIEF-PALETTE-NAMES-419';
 // parameter inventory and interpolation schema snapshots.
 const _reliefPaletteNamesDeltaHash =
     '01fc446ae5c5a63693d9b2101840d01791167f8b6b28eeecfdb21fd20326eda7';
+// Only gyroid_echo_reliquary's horizontal orbit sign may change (-1 to 1).
+const gyroidEchoOrbitTask = 'GYROID-ECHO-ORBIT-1048';
+const _gyroidEchoOrbitPaths = [
+  'lib/core/modules/builders/raymarched_3d/builder.dart',
+  'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+  'lib/core/modules/fractal_module.dart',
+  'lib/features/renderer/widgets/renderer/input/gesture_handler.dart',
+  ..._maintenanceHelpers,
+];
 const lifeLikeB000ExploreTask = 'LIFE-LIKE-B000-EXPLORE-781';
 const _lifeLikeB000ExplorePaths = [
   'lib/features/catalog/data/catalog_repository.dart',
@@ -3041,6 +3050,7 @@ void validateVisualStage(Map stage,
             ..._maintenanceHelpers,
           ],
         lifeLikeB000ExploreTask => _lifeLikeB000ExplorePaths,
+        gyroidEchoOrbitTask => _gyroidEchoOrbitPaths,
         catalogStartHereTask => _catalogStartHerePaths,
         escapeTimeUniformDefaultsTask => const [
             'lib/core/modules/builders/escape_time_catalog/families/convergent_root_finding.dart',
@@ -3194,6 +3204,7 @@ void validateVisualStage(Map stage,
   final editChoiceGlide = stage['task'] == editChoiceGlideTask;
   final catalogVisibility = stage['task'] == catalogStartHereTask ||
       stage['task'] == lifeLikeB000ExploreTask;
+  final gyroidEchoOrbit = stage['task'] == gyroidEchoOrbitTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
@@ -3375,6 +3386,7 @@ void validateVisualStage(Map stage,
         cantorFocalZoom ||
         rotationLockFling ||
         catalogVisibility ||
+        gyroidEchoOrbit ||
         offsetDefaultViews ||
         catalogDefaultFraming ||
         ifsCurveFraming ||
@@ -3614,6 +3626,10 @@ void validateVisualStage(Map stage,
     final changes = deltas['modules'];
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
         'catalog visibility must change only one module field');
+  } else if (gyroidEchoOrbit) {
+    final changes = deltas['modules'];
+    visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
+        'Gyroid Echo orbit must change only one module field');
   } else if (deepZoomPerturbation) {
     final changes = deltas['shader-contracts'];
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
@@ -4445,6 +4461,14 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         catalog.first['id'] == 'core.$moduleId' &&
         delta['before'] == false &&
         delta['after'] == true;
+  }
+  if (task == gyroidEchoOrbitTask) {
+    return name == 'modules' &&
+        record['id'] == 'gyroid_echo_reliquary' &&
+        path.length == 4 &&
+        path[3] == 'horizontal_orbit_sign' &&
+        delta['before'] == -1.0 &&
+        delta['after'] == 1.0;
   }
   final id = record['module_id'];
   if (task == mandelboxFramingTask) {

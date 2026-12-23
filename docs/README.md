@@ -1,6 +1,6 @@
 # Flutter Fractal Forge docs
 
-Start with the [current product contract](../PRD.md), [workflow queues and history](#queues-and-history), or [development setup](engineering/development/DEVELOPMENT.md) depending on the task. The root PRD owns current product decisions; planning snapshots do not supersede it or establish current qualification.
+Start with the [current product contract](planning/PRODUCT_REQUIREMENTS.md), [workflow queues and history](#queues-and-history), or [development setup](engineering/development/DEVELOPMENT.md) depending on the task. The product requirements document owns current product decisions; planning snapshots do not supersede it or establish current qualification.
 
 The documentation tree is organized by responsibility:
 
@@ -33,13 +33,13 @@ Trace the [Julia module](../lib/core/modules/fractals/julia_module.dart) to its 
 ## Math tools
 
 - [Number Walls and modular windows](engineering/spec.md#number-walls-and-modular-windows) — sequence input, prime validation, exact calculations and display.
-- [Gaussian prime walks](../PRD.md#gaussian-moat-walking-visualization) — reachability on a bounded map and platform checks.
+- [Gaussian prime walks](planning/PRODUCT_REQUIREMENTS.md#gaussian-moat-walking-visualization) — reachability on a bounded map and platform checks.
 - [Fibonacci prime-degree Julia](../research/fibonacci-prime-degree-julia.md) — fixed-seed slice, finite iteration budget and [verification plan](engineering/test-plan.md#fibonacci-prime-degree-julia-verification).
 - [Fourier View and Fractal Uncertainty Lab](research/fractal-uncertainty-and-fourier-mode.md) — image spectra and the limits of finite-mask experiments.
 
 ## Development priorities and verification
 
-Follow the [current priorities](../PRD.md#quality-first-planning-priority) for viewer navigation, defaults, controls and exports. The [cross-platform test plan](engineering/test-plan.md#accepted-cross-platform-release-journey) covers browsing, editing, inspecting formulas and comparing a PNG with the displayed view on Android, web and Linux. Check the [release contract](../PRD.md#active-release-contract) and [release records](engineering/release/) for published builds.
+Follow the [current priorities](planning/PRODUCT_REQUIREMENTS.md#quality-first-planning-priority) for viewer navigation, defaults, controls and exports. The [cross-platform test plan](engineering/test-plan.md#accepted-cross-platform-release-journey) covers browsing, editing, inspecting formulas and comparing a PNG with the displayed view on Android, web and Linux. Check the [release contract](planning/PRODUCT_REQUIREMENTS.md#active-release-contract) and [release records](engineering/release/) for published builds.
 
 ## Queues and history
 
@@ -59,7 +59,7 @@ Autowork is retired. On 2026-12-06, the owner moved all executable RUST-ENGINE-0
 
 Documentation is not limited to Markdown. These roles explain how to read the tree; they do not change task eligibility, licenses, captured results or release authority.
 
-- **Current first-party guidance:** root guides, nested feature guides, [engineering](engineering/), [deployment](deployment/), [ADRs](adr/) and [store maintenance](store_listing/README.md). Resolve SDK versions through the [toolchain pin](../fdroid/flutter.version), commands/safety through the [root agent contract](../AGENTS.md), dependencies/assets through [pubspec.yaml](../pubspec.yaml) and its lockfile, and product/platform/UX status through the [current PRD](../PRD.md). A plan is not implementation; implementation is not target qualification or release inclusion.
+- **Current first-party guidance:** root guides, nested feature guides, [engineering](engineering/), [deployment](deployment/), [ADRs](adr/) and [store maintenance](store_listing/README.md). Resolve SDK versions through the [toolchain pin](../fdroid/flutter.version), commands/safety through the [contributing guide](../CONTRIBUTING.md), dependencies/assets through [pubspec.yaml](../pubspec.yaml) and its lockfile, and product/platform/UX status through the [current PRD](planning/PRODUCT_REQUIREMENTS.md). A plan is not implementation; implementation is not target qualification or release inclusion.
 - **Generated guidance and package/platform outputs:** generated directory inventories in nested agent files and [AI_RULES.md](engineering/development/AI_RULES.md) retain old layout/count/API examples, not current instructions. Applicable manual safety notes still apply. [Development's retained agent template](engineering/development/CLAUDE.md) is not installed tooling. Generated localization/bridge/platform registrants under `lib/`, [packages/](../packages/) and platform directories belong to their source manifests/generators, not a separate documentation product. Do not hand-edit outputs to fix prose drift.
 - **Dated plans and research:** [planning/](planning/), [superpowers/](superpowers/), [analysis/](analysis/), [opensource_audits/](opensource_audits/), [research/](research/), top-level [research/](../research/) and [open-source extractions](../opensource/) include proposals, generated reports, raw `.txt`/JSON/JSONL/CSV exports and citation metadata. “Complete”, benchmark figures and upstream capability descriptions apply only to their stated source/date/method; undated or unbound reports carry no current endorsement. They are not app-support promises, source/rights approval or mathematical certification. Use the [Reference Corpus provenance workflow](../opensource/docs/reference-corpus-workflow.md) before reuse. Upstream clones are local-only, not tracked vendored documentation.
 - **Retained evidence and task history:** [qa/](qa/), [task reports](tasks/), release `PLAY_*`/`ALL_PLATFORMS_*` receipts, [tasks/evidence/](../tasks/evidence/), [migration fixtures](../migration/), local [issue records](../issues/), [BLOCKERS.md](planning/BLOCKERS.md), [CHECKLIST.md](planning/CHECKLIST.md), [changelog](../CHANGELOG.md) and the [archive](../tasks/todo.archive.md) retain historical decisions, commands, paths, warnings, logs, screenshots and failures. Their raw payloads, signed receipts and provenance must not be rewritten into passing/current evidence. A missing historical scratch path is not a new current entry point. Maintained QA playbooks must link to today's source and [verification owner](engineering/test-plan.md); retained gesture/AR designs do not supersede current controls or permissions.

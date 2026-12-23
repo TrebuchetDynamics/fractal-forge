@@ -8,7 +8,7 @@ changed pixels in 2,353,152 compared; maximum absolute channel delta 0 across
 
 ## Reproduce
 
-Use the [pinned offline environment](../../../AGENTS.md#common-offline-integration-gate)
+Use the [pinned offline environment](../../../CONTRIBUTING.md#common-offline-integration-gate)
 from the checkout root. This run used Linux x86_64, Flutter 3.47.9
 (`c197ca5199`, engine `89c39edfdf`), Dart 3.13.7 and Rust 1.95.0. The backend
 was `flutter_tester` software Skia, not a native surface or hardware GPU.

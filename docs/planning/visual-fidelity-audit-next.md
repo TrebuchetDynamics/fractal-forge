@@ -448,7 +448,7 @@ this is not the rule for comparing repeat downloads. The evidence record binds
 each PNG to the observed view and source: the PNG itself does not embed view,
 backend or source.
 
-Use the pinned SDK/cache and Python preflight from [AGENTS.md](../../AGENTS.md).
+Use the pinned SDK/cache and Python preflight from [CONTRIBUTING.md](../../CONTRIBUTING.md#common-offline-integration-gate).
 Build each checkout with `flutter pub get --offline --enforce-lockfile` and
 `flutter build web --release --no-pub --dart-define=FORCE_GPU_RENDER=true` under
 bounded timeouts. Do not set `PLAYWRIGHT_CATALOG_SMOKE`; the production web cap

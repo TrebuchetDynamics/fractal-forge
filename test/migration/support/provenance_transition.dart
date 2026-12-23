@@ -352,6 +352,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == galleryCellularTask ||
           s['task'] == galleryGeometryTask ||
           s['task'] == lifeLikeB000ExploreTask ||
+          s['task'] == gyroidEchoOrbitTask ||
           s['task'] == fibonacciWordFramingTask ||
           s['task'] == sierpinskiPentagonFramingTask ||
           s['task'] == tentMapFramingTask ||

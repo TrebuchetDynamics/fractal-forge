@@ -2,7 +2,7 @@
 
 > Current public URL: https://fractal.trebuchetdynamics.com/
 >
-> This page documents production deployment under the [standing release defaults](../../PRD.md#standing-release-defaults). An explicit release request supplies deployment authority after qualification; no second approval is needed for a web-only qualified subset.
+> This page documents production deployment under the [standing release defaults](../planning/PRODUCT_REQUIREMENTS.md#standing-release-defaults). An explicit release request supplies deployment authority after qualification; no second approval is needed for a web-only qualified subset.
 >
 > The preview is served from Cloudflare Pages. A manual GitHub Pages workflow
 > existed alongside it but never deployed successfully -- GitHub Pages was

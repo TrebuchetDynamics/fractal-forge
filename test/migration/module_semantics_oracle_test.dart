@@ -987,6 +987,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(mainSourceDrift);
+  final gyroidEchoOrbit = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1048.json')
+      .readAsStringSync()) as Map;
+  expect(gyroidEchoOrbit.keys, unorderedEquals([
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/fractal_module.dart',
+    self,
+  ]));
+  applyTransition(gyroidEchoOrbit);
   final expZSquaredFraming = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1050.json')
       .readAsStringSync()) as Map;
