@@ -97,7 +97,7 @@ void main() {
   int target = int(clamp(uIterations, 0.0, float(MAX_ITERS)));
   int it = target;
 
-  float inverseScale = 1.0;
+  float scaleBits = 0.0;
   if (uPixelStep.x > 0.0) {
     vec2 pixel = fragCoord - 0.5 * uResolution;
     vec2 x = dsAdd(vec2(uCenter.x, uCenterLo.x), dsMul(vec2(pixel.x, 0.0), uPixelStep));
@@ -112,8 +112,8 @@ void main() {
       // The Julia derivative is multiplicative. Rescale before squaring
       // can overflow, and undo that factor in both DE and relief below.
       if (dot(der, der) > 1e24) {
-        der *= 1e-12;
-        inverseScale *= 1e-12;
+        der *= exp2(-40.0);
+        scaleBits += 40.0;
       }
       vec2 xx = dsMul(x, x);
       vec2 yy = dsMul(y, y);
@@ -131,11 +131,13 @@ void main() {
     }
   }
 
+  float inverseScale = exp2(-scaleBits);
   if (it >= target) {
     // A capped preview may end before *any* orbit escapes. Show local
     // stretch, not a false exterior distance or a solid black viewport.
     if (uPreview > 0.5 && uTransparentBg < 0.5) {
-      float stretch = log2(1.0 + length(der)) / 12.0;
+      // log2(1 + |actual derivative|), without reconstructing a huge value.
+      float stretch = (log2(max(1e-30, inverseScale + length(der))) + scaleBits) / 12.0;
       int pal = schemeInt >= 50 ? int(mod(float(schemeInt - 50), 4.0)) : schemeInt;
       fragColor = vec4(linearToSRGB(getPaletteColor(stretch, pal)), 1.0);
       return;
@@ -161,6 +163,9 @@ void main() {
     float denom = max(1e-12, dot(der, der));
     vec2 nv = vec2( z.x * der.x + z.y * der.y,
                     z.y * der.x - z.x * der.y) / denom;
+    // The normalization cutoff applies to z / actual derivative, not to
+    // z / rescaled derivative. Otherwise long orbits get false highlights.
+    nv *= inverseScale;
     float nLen = length(nv);
     if (nLen > 1e-6) nv /= nLen;
     const float HEIGHT = 0.5;

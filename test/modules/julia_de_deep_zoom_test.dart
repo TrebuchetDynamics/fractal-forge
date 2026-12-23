@@ -37,6 +37,12 @@ void main() {
   test(
     'compact link and full sessions restore without changing controls on navigation',
     () async {
+      final shared = DeepLinkService.buildWebUri(
+        moduleId: module.id,
+        params: _params,
+        view: saved,
+      );
+      expect(shared.queryParameters, Uri.parse(_url).queryParameters);
       expect(link.toViewState().zoom, 79.24149);
       expect(link.toViewState().pan, Vector2(.09487666, .02414036));
       expect(link.toParams(), _params);
@@ -124,6 +130,9 @@ void main() {
     }
   }
 
+  String digest(Uint32List pixels) =>
+      sha256.convert(Uint8List.sublistView(pixels)).toString();
+
   test('deep frames repeat exactly and distinguish adjacent samples', () async {
     final edge = saved.copyWith(
       pan: Vector2(.08866542230750607, .021478402688173113),
@@ -131,14 +140,31 @@ void main() {
     );
     // The first two cameras differ only by compact URL rounding. The third
     // samples an edge where several pixels used to occupy one float32 ULP.
-    for (final view in [saved, link.toViewState(), edge]) {
+    // Pinned Linux flutter_tester frames checked against binary64, including
+    // long relief orbits where the derivative needs rescaling.
+    for (final (view, baseline) in [
+      (
+        saved,
+        '905832d7d3ae69eef9aba374b01c2d1576eca6ad4259b82c7a78302429634e92',
+      ),
+      (
+        link.toViewState(),
+        'ffd5d27e3e1eff506865ad352d912ce0eaab9ced24676435ab9eefca53c686b9',
+      ),
+      (
+        edge,
+        'd12b22aeb2c0c2ee789391337b83722665293ed3817fa62695ce853497c3a468',
+      ),
+    ]) {
       final pixels = await render(view);
+      expect(digest(pixels), baseline);
       expect(await render(view), pixels);
       expect(pixels.toSet().length, greaterThan(64));
       // Stable time-zero RGB samples from a separate binary64 evaluation of
       // z² + (-.7, .27), d' = 2zd, DE and relief palette 60 at pixel centers.
       final rgb = view == edge
           ? {
+              188: [212, 207, 201], // derivative magnitude > 1e12
               1007: [43, 28, 47],
               3345: [195, 174, 63],
               4095: [181, 147, 31],
@@ -171,6 +197,10 @@ void main() {
         'juliaDePreview': true,
       });
       expect(pixels.toSet().length, greaterThan(64));
+      expect(
+        digest(pixels),
+        'a535508be3e84ab54a17a502dddb93f9f0be01f29e66c5a60e21156aec84a131',
+      );
       // A user's own 160-step render is not a truncated preview.
       final requested = await render(link.toViewState(), {
         ..._params,
@@ -185,8 +215,6 @@ void main() {
     () async {
       await render(saved);
       // Raw RGBA at time zero from the pinned Linux flutter_tester at 928ecb80.
-      String digest(Uint32List pixels) =>
-          sha256.convert(Uint8List.sublistView(pixels)).toString();
       expect(
         digest(await render(relief.view, relief.params)),
         '54d1fb153ee7bd189da7f6edb39b31a4a1abe376466b971e57fb90a5c682e1c3',

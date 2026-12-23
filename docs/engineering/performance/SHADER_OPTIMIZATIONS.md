@@ -38,7 +38,8 @@ out** returns to the supported endpoint without rewriting the original preset.
 
 Navigation no longer edits the saved iteration control. Deep draws use the
 requested count subject to the existing platform budget. When that budget
-cuts an orbit short, **Deep GPU preview** shows the local stretch (log of
+cuts an orbit short, **Deep GPU preview** reports the iteration budget (e.g.
+160/500 for the tagged link on web) and shows local stretch (log of
 the derivative magnitude) in the selected palette for unresolved opaque
 pixels. It does not claim an escape or fill transparent backgrounds. A full
 render still uses the original DE glow, relief and interior rules. Load a
@@ -49,9 +50,12 @@ coordinates, as before.
 Linux Flutter 3.47.9 `flutter_tester`, 64², time zero. The default and Dragon
 Relief RGBA checksums match `928ecb80`. The tagged session and compact link
 repeat byte-for-byte. Against a separate binary64 evaluation of the same
-formula and palette, 16 and 28 pixels respectively out of 4096 differed by
-more than one channel unit. The 10,000,000× edge fixture resolved 1,020
-colors instead of two. These checks do not guarantee hardware GPU parity.
+formula and palette, no pixel in the saved frame and only one of 4096 in the
+link frame differed by more than one channel unit. The 10,000,000× edge
+fixture resolved 1,027 colors instead of two. The capped 160-step link preview
+matched the binary64 stretch calculation within one channel unit. The test
+pins all four raw RGBA frames by checksum. These checks do not guarantee
+hardware GPU parity.
 
 ## Newton z⁵−1 at the saved zoom (#1051)
 

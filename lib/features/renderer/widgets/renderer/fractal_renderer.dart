@@ -860,7 +860,8 @@ class _FractalRendererState extends State<FractalRenderer>
           );
     final gpuParams = Map<String, Object>.from(controllerParams)
       ..['iterations'] = effectiveIterations;
-    if (deepJuliaDe && effectiveIterations < baseIterations) {
+    final truncatedJuliaDe = deepJuliaDe && effectiveIterations < baseIterations;
+    if (truncatedJuliaDe) {
       gpuParams['juliaDePreview'] = true;
     }
     var hasColorParam = false;
@@ -1025,10 +1026,14 @@ class _FractalRendererState extends State<FractalRenderer>
     }
 
     final content = _withRendererIndicator(
-      // Julia DE refines in its own shader; it has no CPU precision action.
-      mode: deepJuliaDe
-          ? l10n.rendererDeepPreview
-          : precisionDecision.localizedStatus(l10n),
+      // A budget-limited Julia preview cannot refine on the CPU. Show
+      // how much of the saved orbit was actually computed.
+      mode: truncatedJuliaDe
+          ? '${l10n.rendererDeepPreview} · ${l10n.paramIterations}: '
+              '$effectiveIterations/$baseIterations'
+          : deepJuliaDe
+              ? l10n.rendererDeepPreview
+              : precisionDecision.localizedStatus(l10n),
       highPrecisionActive: deepJuliaDe || precisionDecision.usesExtendedGpu,
       child: effectiveModule is EscapeTimePerturbModule
           ? _ExactOrbitBoundary(
