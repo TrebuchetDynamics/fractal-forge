@@ -21,6 +21,25 @@ This runbook covers local development and the repository's existing CI/release e
 
 Expected signals are successful process completion and passing test output. If dependencies cannot resolve, confirm the Flutter SDK and lockfile match the repository before changing dependency constraints. If a shader fails to load, capture the test/log output and check `pubspec.yaml` asset registration and module uniform bindings. Do not treat a software-rendered emulator as proof of hardware GPU correctness.
 
+### Linux startup diagnostics
+
+If `dbind` reports a missing accessibility socket and ATK reports a null
+`plug_id`, check the address from the affected desktop session.
+
+```sh
+gdbus call --session --dest org.a11y.Bus --object-path /org/a11y/bus --method org.a11y.Bus.GetAddress
+```
+
+On a systemd desktop, if the returned `unix:path` is missing, run
+`systemctl --user restart at-spi-dbus-bus.service`. This briefly interrupts
+accessibility clients in that session. Check the address again, confirm the
+new socket exists and relaunch Forge. The socket name can change.
+
+The Impeller startup line identifies the renderer. On Wayland, check that
+the first window opens without an empty cursor theme lookup and that hovering
+over a button still changes the pointer. The [Linux cursor fallback](../../linux/runner/wayland_cursor.cc)
+applies only to empty names.
+
 ## Android testing over SSH
 
 **Waydroid is already the owner-designated Android test target**, reaffirmed
