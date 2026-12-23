@@ -662,12 +662,16 @@ void main() {
     mat3 rot = rotationMatrix(uRotation);
     bool tree = int(floor(uFractalType + 0.5)) == 8;
     float zoom = tree ? clamp(uZoom, 0.1, 64.0) : max(uZoom, 0.1);
+    const vec3 fork = vec3(0.0, -0.2, 0.0);
+    const float treeRadius = 2.13;
     float approach = zoom;
     if (tree) {
         if (iters > 12) iters = 12;
-        // Keep the eye outside the crown. Beyond the approach, narrow the
-        // field of view instead, preserving the scale at the pan target.
-        approach = min(zoom, 1.5);
+        // A pan can put the fork between the target and the eye. Stop at
+        // the near side of the bounding sphere even on a sideways orbit,
+        // then narrow the field of view to preserve scale at the target.
+        float clearance = treeRadius + dot(fork - target, rot[2]);
+        approach = min(zoom, clearance > 2.4 ? 3.6 / clearance : 1.5);
     }
     float focalLength = 1.6 * (zoom / approach);
     vec3 camPos = target + rot * vec3(0.0, 0.0, 3.6 / approach);
@@ -683,9 +687,9 @@ void main() {
     if (tree) {
         // All descendants fit inside the sphere about the first fork:
         // sum(0.68^i, i >= 1) = 2.125, including room for each tapered tip.
-        vec3 toFork = vec3(0.0, -0.2, 0.0) - camPos;
+        vec3 toFork = fork - camPos;
         float along = dot(toFork, rd);
-        float chord2 = 2.13 * 2.13 - dot(toFork, toFork) + along * along;
+        float chord2 = treeRadius * treeRadius - dot(toFork, toFork) + along * along;
         // Fade out the step-count glow so the culling sphere isn't visible.
         halo = smoothstep(0.0, 1.0, chord2);
         farLimit = along + sqrt(max(chord2, 0.0));

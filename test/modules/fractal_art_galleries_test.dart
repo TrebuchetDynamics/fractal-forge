@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' show pi;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -215,25 +216,31 @@ void main() {
       }
     }
 
-    test('64x on the first fork sees the surface, not the trunk interior', () async {
-      final tree = registry.byId('sculpture_branching_tree');
-      final pixels = await render(tree, 48,
-          state: FractalRenderState(
-            params: tree.defaultPreset.params,
-            view: tree.defaultPreset.view.copyWith(
-              zoom: 64,
-              pan: Vector2(0, -0.2),
-              rotation: Vector3.zero(),
-            ),
-            transparentBackground: true,
-          ));
-      final reds = <int>{};
-      for (var i = 0; i < pixels.length; i += 4) {
-        expect(pixels[i + 3], 255);
-        reds.add(pixels[i]);
-      }
-      expect(reds.length, greaterThan(8), reason: 'flat inside-camera hit');
-    });
+    for (final (label, pan, rotation) in [
+      ('first fork', Vector2(0, -0.2), Vector3.zero()),
+      // A sideways orbit puts the old 2.4-unit eye directly in the trunk.
+      ('side of trunk', Vector2(-2.4, -0.7), Vector3(0, -pi / 2, 0)),
+    ]) {
+      test('64x on the $label sees the surface, not the trunk interior', () async {
+        final tree = registry.byId('sculpture_branching_tree');
+        final pixels = await render(tree, 48,
+            state: FractalRenderState(
+              params: tree.defaultPreset.params,
+              view: tree.defaultPreset.view.copyWith(
+                zoom: 64,
+                pan: pan,
+                rotation: rotation,
+              ),
+              transparentBackground: true,
+            ));
+        final reds = <int>{};
+        for (var i = 0; i < pixels.length; i += 4) {
+          expect(pixels[i + 3], 255);
+          reds.add(pixels[i]);
+        }
+        expect(reds.length, greaterThan(8), reason: 'flat inside-camera hit');
+      });
+    }
 
     final signatures = <String, String>{};
     for (final id in [..._artVariants.keys, ..._sculptures.keys]) {
