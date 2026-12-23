@@ -2654,7 +2654,10 @@
   "hudRandomizeTooltip": "Randomize parameters",
   "hudSemanticKaleidoscopeSectors": "Kaleidoscope sectors",
   "hudSemanticKaleidoscopeRotation": "Kaleidoscope rotation",
-  "palettePickerSubtitle": "Choose a palette for this render.",
+  "paletteChoicesUnavailable": "No palette choices for this fractal.",
+  "paletteOffset": "Offset",
+  "@paletteChoicesUnavailable": {"description": "Empty Color panel when the fractal offers no named palettes. Keep short for phones."},
+  "@paletteOffset": {"description": "Short label and spoken name of the Color panel slider that shifts the palette."},
 
   "settingsAccessibilitySubtitle": "High contrast, reduced motion, large targets",
   "settingsControlsSubtitle": "Adjust touch gestures and viewer tools",

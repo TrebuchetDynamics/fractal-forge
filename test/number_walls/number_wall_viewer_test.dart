@@ -345,6 +345,27 @@ void main() {
         expect(data.label, expected);
       }
 
+      // A down lasting beyond the tap deadline used to select a cell before
+      // an outside tap could dismiss an editor. The next tap still selects.
+      final color = find.byKey(const Key('viewerPaletteButton'));
+      await tester.ensureVisible(color);
+      await tester.pumpAndSettle();
+      await tester.longPress(color);
+      await tester.pumpAndSettle();
+      final panel = find.byKey(const Key('viewerPanel'));
+      expect(panel, findsOneWidget);
+      final point = tester.getRect(plot).centerLeft + const Offset(8, -40);
+      expect(tester.getRect(plot).contains(point), isTrue);
+      expect(tester.getRect(panel).contains(point), isFalse);
+      final press = await tester.startGesture(point);
+      await tester.pump(kPressTimeout + const Duration(milliseconds: 20));
+      expect(find.textContaining('m='), findsNothing);
+      expect(panel, findsOneWidget);
+      await press.up();
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      expect(find.textContaining('m='), findsNothing);
+
       await tapCell(15, reportedColumn);
       final reported = expectedCell(15, reportedColumn);
       expect(reported, contains('m=15, n=101, p=2, '));

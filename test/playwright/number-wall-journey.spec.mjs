@@ -294,8 +294,8 @@ test('Number Walls native/browser artwork, replay and download journey', async (
   await applyVerifiedReplay();
 
   // A real UI edit, durable reload and same-state PNG, not seed-only readback.
-  await page.getByRole('button', { name: /^More$/i }).click();
-  await page.getByRole('button', { name: /^Color Scheme\. Long press for palette$/i }).click();
+  await page.getByRole('button', { name: /^Tools$/i }).click();
+  await page.getByRole('button', { name: /^Next palette$/i }).click();
   await expect.poll(async () => (await savedSession(page)).params.colorScheme).not.toBe(replay.params.colorScheme);
   const styled = await savedSession(page);
   await page.goto('/');

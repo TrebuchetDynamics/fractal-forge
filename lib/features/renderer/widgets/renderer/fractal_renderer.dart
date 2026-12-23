@@ -148,6 +148,12 @@ class FractalRenderer extends StatefulWidget {
   /// as an image for export or thumbnail generation.
   final GlobalKey? boundaryKey;
 
+  /// The viewer panel owns discrete taps; continuous input stays enabled.
+  final VoidCallback? onPanelTap;
+
+  /// Whether a tap is reserved for a viewer editor instead of canvas actions.
+  bool get suppressCanvasTaps => onPanelTap != null;
+
   /// Whether gesture input (pan, zoom, rotate) is enabled.
   ///
   /// Set to false to display a non-interactive fractal view.
@@ -218,6 +224,7 @@ class FractalRenderer extends StatefulWidget {
     Key? key,
     this.boundaryKey,
     this.gesturesEnabled = true,
+    this.onPanelTap,
     this.onOpenControls,
     this.onOpenPresets,
     this.onOpenExport,
@@ -379,11 +386,13 @@ class _FractalRendererState extends State<FractalRenderer>
           onScaleStart: _onScaleStart,
           onScaleUpdate: _onScaleUpdate,
           onScaleEnd: _onScaleEnd,
-          onDoubleTapDown: _onDoubleTapDown,
-          onDoubleTap: _onDoubleTapGesture,
-          onLongPressStart: _onLongPress,
-          onSecondaryTapUp: _onSecondaryTap,
-          onTapUp: onTapUp,
+          onDoubleTapDown: widget.suppressCanvasTaps ? null : _onDoubleTapDown,
+          onDoubleTap: widget.suppressCanvasTaps ? null : _onDoubleTapGesture,
+          onLongPressStart: widget.suppressCanvasTaps ? null : _onLongPress,
+          onSecondaryTapUp: widget.suppressCanvasTaps ? null : _onSecondaryTap,
+          // Also handle semantic activation (no raw pointer events on web).
+          onTap: widget.onPanelTap,
+          onTapUp: widget.suppressCanvasTaps ? null : onTapUp,
           child: content,
         ),
       ),
@@ -594,8 +603,10 @@ class _FractalRendererState extends State<FractalRenderer>
         wrapCanvas: (child) => !widget.gesturesEnabled
             ? child
             : GestureDetector(
-                onLongPressStart: _onLongPress,
-                onSecondaryTapUp: _onSecondaryTap,
+                onLongPressStart:
+                    widget.suppressCanvasTaps ? null : _onLongPress,
+                onSecondaryTapUp:
+                    widget.suppressCanvasTaps ? null : _onSecondaryTap,
                 child: child,
               ),
       );
@@ -613,6 +624,7 @@ class _FractalRendererState extends State<FractalRenderer>
     if (module.id == 'epicycles') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       return EpicyclesView(
+        suppressCanvasTaps: widget.suppressCanvasTaps,
         key: ObjectKey(controller),
         boundaryKey: widget.boundaryKey,
         params: controller.params,
@@ -640,6 +652,7 @@ class _FractalRendererState extends State<FractalRenderer>
           RendererBackendMode.auto;
       return _wrapWithGestures(
           NumberWallExactRenderer(
+            suppressCanvasTaps: widget.suppressCanvasTaps,
             boundaryKey: widget.boundaryKey,
             showIndicator: widget.showRendererIndicator,
             indicatorOffset: widget.indicatorOffset,

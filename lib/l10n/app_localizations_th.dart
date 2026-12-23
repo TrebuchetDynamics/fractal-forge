@@ -7000,7 +7000,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'การหมุนกล้องสลับลาย';
 
   @override
-  String get palettePickerSubtitle => 'เลือกจานสีสำหรับภาพนี้';
+  String get paletteChoicesUnavailable => 'ไม่มีจานสีให้เลือกสำหรับแฟร็กทัลนี้';
+
+  @override
+  String get paletteOffset => 'ระยะเลื่อน';
 
   @override
   String get settingsAccessibilitySubtitle =>

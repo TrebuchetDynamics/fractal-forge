@@ -6841,7 +6841,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => '만화경 회전';
 
   @override
-  String get palettePickerSubtitle => '현재 이미지의 팔레트를 선택하세요.';
+  String get paletteChoicesUnavailable => '이 프랙털에는 선택할 수 있는 팔레트가 없습니다.';
+
+  @override
+  String get paletteOffset => '오프셋';
 
   @override
   String get settingsAccessibilitySubtitle => '고대비, 동작 줄이기, 터치 영역 확대';

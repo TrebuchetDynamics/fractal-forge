@@ -461,16 +461,25 @@ void main() {
     expect(stage['compiled_artifacts'], isEmpty);
   });
 
-  // The catalog additions still bind the original Canvas source. Only the
-  // user-message transition replaces it with the localized source on disk.
+  // Preserve the original Canvas and localized sources. Only Epicycles
+  // then changes its pointer handling for the viewer panel.
   void expectLocalizedCanvasBinding(Map addition, String view) {
     final messages = _orderedVisualStages
         .singleWhere((s) => s['task'] == 'USER-MESSAGES-639');
     final reference = messages['binding_maps']['reference'];
     expect(addition['binding_maps']['reference']['after'][view],
         reference['before'][view]);
-    expect(reference['after'][view],
-        sha256.convert(File(view).readAsBytesSync()).toString());
+    final current = sha256.convert(File(view).readAsBytesSync()).toString();
+    if (addition['task'] == epicyclesTask) {
+      final panel = _orderedVisualStages
+          .singleWhere((s) => s['task'] == 'VIEWER-PANEL-1081');
+      final gesture = panel['binding_maps']['reference'];
+      expect(gesture['before'][view], reference['after'][view]);
+      expect(gesture['after'][view], isNot(gesture['before'][view]));
+      expect(gesture['after'][view], current);
+    } else {
+      expect(reference['after'][view], current);
+    }
   }
 
   test('Epicycles extends the catalog with a bound Canvas renderer', () {

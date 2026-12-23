@@ -8,6 +8,9 @@ import 'package:flutter_fractals/features/renderer/models/fractal_render_snapsho
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 
 class CompareRenderer extends StatelessWidget {
+  /// The viewer panel owns discrete taps; continuous input stays enabled.
+  final VoidCallback? onPanelTap;
+
   final GlobalKey keyA;
   final GlobalKey keyB;
   final FractalController controllerB;
@@ -27,6 +30,7 @@ class CompareRenderer extends StatelessWidget {
 
   const CompareRenderer({
     super.key,
+    this.onPanelTap,
     required this.keyA,
     required this.keyB,
     required this.controllerB,
@@ -59,6 +63,7 @@ class CompareRenderer extends StatelessWidget {
       child: ChangeNotifierProvider.value(
         value: controllerA,
         child: FractalRenderer(
+          onPanelTap: onPanelTap,
           boundaryKey: keyA,
           renderSnapshotSink: activePane == 0 ? activeSnapshotSink : null,
           animationEnabled: !freezeFrame,
@@ -80,6 +85,7 @@ class CompareRenderer extends StatelessWidget {
       child: ChangeNotifierProvider.value(
         value: controllerB,
         child: FractalRenderer(
+          onPanelTap: onPanelTap,
           boundaryKey: keyB,
           renderSnapshotSink: activePane == 1 ? activeSnapshotSink : null,
           animationEnabled: !freezeFrame,
@@ -149,7 +155,11 @@ class CompareRenderer extends StatelessWidget {
   }
 
   void onOpenPane(int pane) {
-    onActivePaneChanged(pane);
+    if (onPanelTap != null) {
+      onPanelTap!();
+    } else {
+      onActivePaneChanged(pane);
+    }
   }
 }
 

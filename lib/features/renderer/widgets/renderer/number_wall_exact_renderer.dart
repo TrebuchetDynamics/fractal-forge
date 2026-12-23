@@ -16,11 +16,15 @@ import 'package:provider/provider.dart';
 class NumberWallExactRenderer extends StatefulWidget {
   const NumberWallExactRenderer(
       {super.key,
+      this.suppressCanvasTaps = false,
       this.boundaryKey,
       this.backendMode = RendererBackendMode.auto,
       this.showIndicator = true,
       this.indicatorOffset,
       this.readoutClearance = EdgeInsets.zero});
+
+  /// The viewer panel owns discrete taps; continuous input stays enabled.
+  final bool suppressCanvasTaps;
 
   final GlobalKey? boundaryKey;
   final RendererBackendMode backendMode;
@@ -193,7 +197,7 @@ class _NumberWallExactRendererState extends State<NumberWallExactRenderer> {
         child: Builder(
             builder: (context) => GestureDetector(
                   behavior: HitTestBehavior.opaque,
-                  onTapDown: grid == null
+                  onTapDown: widget.suppressCanvasTaps || grid == null
                       ? null
                       : (details) {
                           Focus.of(context).requestFocus();

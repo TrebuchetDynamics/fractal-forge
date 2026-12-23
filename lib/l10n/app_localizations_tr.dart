@@ -7062,7 +7062,11 @@ class AppLocalizationsTr extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'Kaleydoskop dönüşü';
 
   @override
-  String get palettePickerSubtitle => 'Bu görüntü için bir palet seçin.';
+  String get paletteChoicesUnavailable =>
+      'Bu fraktal için seçilebilecek palet yok.';
+
+  @override
+  String get paletteOffset => 'Kaydırma';
 
   @override
   String get settingsAccessibilitySubtitle =>

@@ -7035,7 +7035,11 @@ class AppLocalizationsUr extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'عکس بین کی گردش';
 
   @override
-  String get palettePickerSubtitle => 'اس تصویر کے لیے رنگ پٹی چنیں۔';
+  String get paletteChoicesUnavailable =>
+      'اس فریکٹل کے لیے منتخب کرنے کو کوئی رنگ پٹی نہیں ہے۔';
+
+  @override
+  String get paletteOffset => 'سرکاؤ';
 
   @override
   String get settingsAccessibilitySubtitle =>

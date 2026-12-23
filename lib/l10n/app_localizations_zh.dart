@@ -6792,7 +6792,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => '萬花筒旋轉角度';
 
   @override
-  String get palettePickerSubtitle => '為這次算繪選擇色盤。';
+  String get paletteChoicesUnavailable => '此碎形沒有可選的色盤。';
+
+  @override
+  String get paletteOffset => '偏移量';
 
   @override
   String get settingsAccessibilitySubtitle => '高對比、減少動態效果、加大觸控區域';

@@ -88,6 +88,7 @@ import 'package:flutter_fractals/features/viewer/gaussian_moat_map.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_overlay_flow.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
+import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 import 'package:flutter_fractals/features/viewer/export/viewer_export_feedback.dart';
 import 'package:flutter_fractals/features/viewer/export/viewer_export_overlay.dart';
 import 'package:flutter_fractals/features/viewer/rendering/compare_renderer.dart';
@@ -438,6 +439,22 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   @override
   final AppLogger _log = AppLogger.instance;
+  final _paletteFocus = FocusNode(debugLabel: 'viewer-color');
+  late final _panels = ViewerPanelHost(
+    owner: () {
+      final controller = _activeController(context);
+      return (controller, controller.module.id, _activePane);
+    },
+    changed: () => setState(() {}),
+  );
+
+  bool get _composing {
+    final input = FocusManager.instance.primaryFocus?.context
+        ?.findAncestorStateOfType<EditableTextState>();
+    final range = input?.widget.controller.value.composing;
+    return range != null && range.isValid && !range.isCollapsed;
+  }
+
   final FocusNode _keyboardFocusNode =
       FocusNode(debugLabel: 'fractal-viewer-keyboard-focus');
   final FocusScopeNode _looperFocus =
@@ -807,6 +824,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         _appVisible &&
         !widget.captureMode &&
         !_showControlsHud &&
+        _panels.active == null &&
         !_showLooperEditor &&
         !isNavigationBlocked &&
         !MediaQuery.accessibleNavigationOf(context) &&
@@ -823,6 +841,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _hideChrome() => setState(() => _chromeHidden = true);
 
   void _onChromeInput(PointerEvent event) {
+    _panels.active?.pointer(event);
     if (event is PointerDownEvent || event is PointerSignalEvent) {
       _dismissEditHint();
     }
@@ -1055,6 +1074,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   void _onCanvasInteractionStart() {
+    _panels.active?.cancelTap();
     _autoExploreService?.onUserInteractionStart();
     final active = _activeController(context);
     if (active.module.dimension == FractalDimension.twoD &&
@@ -1537,6 +1557,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   @override
   void dispose() {
     _ambientSound?.stop(this);
+    _panels.dispose();
+    _paletteFocus.dispose();
     FocusManager.instance.removeEarlyKeyEventHandler(_onChromeKeyEvent);
     _chromeIdleTimer?.cancel();
     _chromeIdleTimer = null;
@@ -1980,6 +2002,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _handleViewerBack(bool didPop) {
     if (didPop) {
       _leavingViewer = true;
+      _panels.dispose();
       _historyProvider?.cancelEdit();
       _retireExportNotice();
       _ambientSound?.stop(this);
@@ -1988,6 +2011,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     if (_exporting) {
       _exportService.cancelActiveExport();
+      return;
+    }
+    if (_panels.active case final panel?) {
+      if (!_composing) panel.close(ViewerPanelClose.back);
       return;
     }
     if (_showLooperEditor) {
@@ -2610,190 +2637,36 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     );
   }
 
-  void _openPalettePicker(BuildContext context) {
+  void _openPalettePicker({required bool anchored}) {
+    if (!mounted || _leavingViewer || isNavigationBlocked) return;
     _looperController?.stop();
     final controller = _activeController(context);
-    final l10n = AppLocalizations.of(context)!;
-    FractalParameter? colorParam;
-    for (final param in controller.module.parameters) {
-      if (param.id == 'colorScheme') {
-        colorParam = param;
-        break;
-      }
-    }
-    final moduleId = controller.module.id;
-    final options = colorParam == null
+    final parameters = controller.module.parameters;
+    final color = parameters.where((p) => p.id == 'colorScheme').firstOrNull;
+    final options = color == null
         ? const <FractalParamOption>[]
-        : _paletteOptions(moduleId, colorParam);
-    if (options.isEmpty) {
-      _cycleColorScheme(context);
-      return;
-    }
-
-    final current = controller.params['colorScheme'];
-    final selectedIndex =
-        options.indexWhere((option) => option.value == current);
-    ScrollController? paletteScrollController;
-
-    _overlayFlow
-        .present<void>(
-          builder: (sheetContext) =>
-              LayoutBuilder(builder: (context, constraints) {
-            final media = MediaQuery.of(context);
-            final textScaler = media.textScaler;
-            final labelScale = textScaler.scale(12) / 12;
-            final isPortrait = media.orientation == Orientation.portrait;
-            final maxSheetHeight = isPortrait && labelScale <= 1.0
-                ? media.size.height * 0.36
-                : constraints.maxHeight;
-            // Short sheets have room for fewer lines, so trade some horizontal
-            // space for wider tiles rather than shrinking the palette names.
-            final bottomInset = math.max(
-                media.viewPadding.bottom, media.systemGestureInsets.bottom);
-            final contentHeight =
-                math.min(maxSheetHeight, constraints.maxHeight) -
-                    math.max(AppSpacing.xl, bottomInset);
-            // Keep the title and Close at their normal size; in the tightest
-            // sheets, let the subtitle ellipsize and give the names more width.
-            final tightHeight = contentHeight <
-                (isPortrait ? 20 + 130 * labelScale : 160 + 50 * labelScale);
-            final compactPortrait = isPortrait && contentHeight < 196;
-            final compactHeader = tightHeight ||
-                compactPortrait ||
-                (!isPortrait && constraints.maxHeight <= 360 && labelScale > 1);
-            final rowTopPadding = compactHeader ? 0.0 : AppSpacing.sm;
-            final maxTileWidth =
-                constraints.maxWidth - AppSpacing.md * 2 - AppSpacing.sm;
-            final tileWidth = tightHeight
-                ? maxTileWidth
-                : math.min(
-                    (compactPortrait ? 192 : 140) * math.max(1.0, labelScale),
-                    maxTileWidth,
-                  );
-            final tileVerticalPadding = tightHeight ? AppSpacing.xs : 8.0;
-            final labelGap = tightHeight ? AppSpacing.xs : AppSpacing.sm;
-            final labelStyle = AppTypography.labelSmall.copyWith(
-              fontSize: 12,
-              height: compactHeader ? 1.0 : 1.2,
-              fontWeight: FontWeight.w700,
-            );
-            var labelHeight = 0.0;
-            for (final option in options) {
-              final painter = TextPainter(
-                text: TextSpan(text: option.label(l10n), style: labelStyle),
-                textDirection: Directionality.of(context),
-                textScaler: textScaler,
-              )..layout(maxWidth: math.max(1, tileWidth - 16));
-              labelHeight = math.max(labelHeight, painter.height);
-              painter.dispose();
-            }
-            final tileHeight = 2 * tileVerticalPadding +
-                56 +
-                labelGap +
-                labelHeight.ceilToDouble();
-            final itemExtent = tileWidth + AppSpacing.sm;
-            // Move the strip only as far as needed to reveal the selected tile.
-            // Count both side insets and the trailing gap, just like the list.
-            final selectedEnd =
-                (selectedIndex + 1) * itemExtent + AppSpacing.md * 2;
-            paletteScrollController ??= ScrollController(
-              initialScrollOffset:
-                  math.max(0.0, selectedEnd - constraints.maxWidth),
-            );
-            final scrollBehavior = ScrollConfiguration.of(context);
-            return StatefulBuilder(
-              builder: (context, setSheetState) {
-                final current = controller.params['colorScheme'];
-                final header = AppBottomSheetHeader(
-                  icon: Icons.palette_rounded,
-                  title: l10n.paramColorScheme,
-                  subtitle: l10n.palettePickerSubtitle,
-                  onClose: () => Navigator.of(context).pop(),
-                  compact: tightHeight,
-                );
-                final theme = Theme.of(context);
-                return ConstrainedBox(
-                  constraints: BoxConstraints(
-                    maxHeight: maxSheetHeight,
-                  ),
-                  child: AppBottomSheet(
-                    maxHeightFactor: 1.0,
-                    showHandle: !tightHeight,
-                    children: [
-                      if (compactHeader)
-                        Theme(
-                          // Keep the enlarged text, but use tighter line spacing
-                          // to leave room for swatches in short viewports.
-                          data: theme.copyWith(
-                            textTheme: theme.textTheme.copyWith(
-                              titleMedium: theme.textTheme.titleMedium!
-                                  .copyWith(height: 1),
-                              bodySmall: theme.textTheme.bodySmall!
-                                  .copyWith(height: 1),
-                            ),
-                          ),
-                          child: header,
-                        )
-                      else
-                        header,
-                      Flexible(
-                        child: SizedBox(
-                          height: tileHeight + rowTopPadding,
-                          child: ScrollConfiguration(
-                            behavior: scrollBehavior.copyWith(
-                              dragDevices: {
-                                ...scrollBehavior.dragDevices,
-                                PointerDeviceKind.mouse,
-                              },
-                            ),
-                            child: ListView.builder(
-                              key: const ValueKey('palettePickerScroll'),
-                              controller: paletteScrollController,
-                              scrollDirection: Axis.horizontal,
-                              padding: EdgeInsets.fromLTRB(
-                                AppSpacing.md,
-                                rowTopPadding,
-                                AppSpacing.md,
-                                0,
-                              ),
-                              itemExtent: itemExtent,
-                              itemCount: options.length,
-                              itemBuilder: (context, index) {
-                                final option = options[index];
-                                return Padding(
-                                  padding: const EdgeInsetsDirectional.only(
-                                      end: AppSpacing.sm),
-                                  child: _PaletteChoiceTile(
-                                    key: ValueKey(
-                                        'paletteChoice${option.value}'),
-                                    label: option.label(l10n),
-                                    labelStyle: labelStyle,
-                                    compact: tightHeight,
-                                    value: option.value,
-                                    showPreview: moduleId != 'mandelbox' &&
-                                        !(moduleId == 'mandelbulb' &&
-                                            option.value == 4),
-                                    selected: option.value == current,
-                                    onTap: () {
-                                      controller.updateParam(
-                                          'colorScheme', option.value);
-                                      setSheetState(() {});
-                                    },
-                                  ),
-                                );
-                              },
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              },
-            );
-          }),
-        )
-        .whenComplete(() => paletteScrollController?.dispose());
+        : _paletteOptions(controller.module.id, color);
+    final shift = parameters
+        .where((p) =>
+            p.id == 'paletteShift' &&
+            p.type == FractalParamType.float &&
+            p.max > p.min &&
+            controller.params[p.id] is num)
+        .firstOrNull;
+    _panels.show(
+      tool: ViewerTool.palette,
+      title: AppLocalizations.of(context)!.paramColorScheme,
+      trigger: anchored ? _paletteFocus : null,
+      preferredSize: Size(
+          320,
+          options.isEmpty
+              ? 128
+              : shift == null
+                  ? 152
+                  : 208),
+      builder: (context, panel) => _PaletteStrip(
+          controller: controller, options: options, shift: shift, panel: panel),
+    );
   }
 
   KeyEventResult _onKeyEvent(BuildContext context, KeyEvent event) =>
@@ -2912,6 +2785,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final systemPadding = viewport.padding;
     final sideRail = isShortLandscape(viewport.size);
     final activeController = _activeController(context);
+    final panel = _panels.active;
     final hasFeedbackCanvas = activeController.module.id == feedbackLoopId;
     final showZoomButtons = !hasFeedbackCanvas &&
         (context.watch<AccessibilityService?>()?.zoomButtonsEnabled ?? false);
@@ -2974,6 +2848,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         );
 
     final handlesBack = _exporting ||
+        panel != null ||
         _showLooperEditor ||
         _showControlsHud ||
         (_fullscreenUnobtrusive && !widget.captureMode);
@@ -3001,6 +2876,19 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         autofocus: true,
         focusNode: _keyboardFocusNode,
         onKeyEvent: (node, event) {
+          if (panel != null) {
+            if (event is KeyDownEvent &&
+                event.logicalKey == LogicalKeyboardKey.escape &&
+                !_composing) {
+              if (_exporting) {
+                _exportService.cancelActiveExport();
+              } else {
+                panel.close(ViewerPanelClose.escape);
+              }
+              return KeyEventResult.handled;
+            }
+            return KeyEventResult.ignored;
+          }
           if (_showLooperEditor) {
             if (event is KeyDownEvent &&
                 event.logicalKey == LogicalKeyboardKey.escape) {
@@ -3387,7 +3275,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 showBack: !widget.captureMode && Navigator.of(context).canPop(),
                 // Catalog Back leaves the route; system Back still
                 // dismisses the controls before leaving.
-                onBack: _exporting ? null : () => Navigator.of(context).pop(),
+                onBack: _exporting
+                    ? null
+                    : panel != null
+                        ? () => _handleViewerBack(false)
+                        : () => Navigator.of(context).pop(),
                 favoriteCatalogId: widget.captureMode
                     ? null
                     : widget.catalogFamily
@@ -3490,6 +3382,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   : ChangeNotifierProvider<AutoExploreService>.value(
                       value: _autoExploreService!,
                       child: FractalViewControls(
+                        panel: panel,
+                        paletteFocus: _paletteFocus,
                         compactViewport: viewerChrome.toolsScrolled,
                         fabController: _fabController,
                         bottomRow: zoomButtons,
@@ -3545,8 +3439,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 _onRandomFractalFab(context),
                             toggleFullscreen: _toggleFullscreenUnobtrusive,
                             cycleColorScheme: () => _cycleColorScheme(context),
-                            openPalettePicker: () =>
-                                _openPalettePicker(context),
+                            openPalettePicker: _panels
+                                .bind(() => _openPalettePicker(anchored: true)),
+                            openPaletteFromTools: _panels.bind(
+                                () => _openPalettePicker(anchored: false)),
                             toggleKaleidoscope: () =>
                                 _toggleKaleidoscope(context),
                             setKaleidoscopeSectors: (sectors) {
@@ -3587,6 +3483,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     bottom: canvasBottom,
                     child: _compareMode
                         ? CompareRenderer(
+                            onPanelTap: panel?.canvasTap,
                             keyA: _fractalKeyA,
                             keyB: _fractalKeyB,
                             controllerB: _compareController!,
@@ -3609,6 +3506,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         : (_backendDecision.backend == RendererBackend.cpu &&
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
+                                onPanelTap: panel?.canvasTap,
                                 indicatorOffset: indicatorOffset,
                                 readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
@@ -3640,6 +3538,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 ),
                               )
                             : FractalRenderer(
+                                onPanelTap: panel?.canvasTap,
                                 boundaryKey: _fractalKeyA,
                                 indicatorOffset: indicatorOffset,
                                 readoutClearance: readoutClearance,
@@ -4113,6 +4012,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       ),
                     ),
 
+                  if (panel != null)
+                    Positioned.fill(child: ViewerPanelSurface(panel: panel)),
+
                   // Export progress overlay
                   if (_exporting)
                     Positioned.fill(
@@ -4133,12 +4035,19 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     return Listener(
       onPointerDown: _onChromeInput,
       onPointerUp: _onChromeInput,
+      onPointerCancel: panel?.pointer,
       onPointerHover: _onChromeInput,
       onPointerMove: _onChromeInput,
       onPointerSignal: _onChromeInput,
       child: SnackBarTheme(
         data: notices(metrics.bottomInset),
-        child: viewer,
+        child: NotificationListener<ScrollNotification>(
+          onNotification: (_) {
+            panel?.reposition();
+            return false;
+          },
+          child: viewer,
+        ),
       ),
     );
   }
@@ -4217,10 +4126,156 @@ class _TextOverlayEditorSheetState extends State<_TextOverlayEditorSheet> {
   }
 }
 
+class _PaletteStrip extends StatefulWidget {
+  const _PaletteStrip(
+      {required this.controller,
+      required this.options,
+      required this.shift,
+      required this.panel});
+
+  final FractalController controller;
+  final List<FractalParamOption> options;
+  final FractalParameter? shift;
+  final ViewerPanel panel;
+
+  @override
+  State<_PaletteStrip> createState() => _PaletteStripState();
+}
+
+class _PaletteStripState extends State<_PaletteStrip> {
+  ScrollController? _scroll;
+
+  @override
+  void dispose() {
+    _scroll?.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final options = widget.options;
+    final panel = widget.panel;
+    if (options.isEmpty) {
+      return Padding(
+          padding: const EdgeInsets.all(12),
+          child: Text(l10n.paletteChoicesUnavailable));
+    }
+    final controller = widget.controller;
+    final moduleId = controller.module.id;
+    final shift = widget.shift;
+    final scaler = MediaQuery.textScalerOf(context);
+    final labelStyle = AppTypography.labelSmall
+        .copyWith(fontSize: 12, height: 1.1, fontWeight: FontWeight.w700);
+    return LayoutBuilder(builder: (context, box) {
+      final tileWidth = math.max(
+          1.0,
+          math.min(
+              140.0 * math.max(1.0, scaler.scale(12) / 12), box.maxWidth - 24));
+      var labelHeight = 0.0;
+      for (final option in options) {
+        final painter = TextPainter(
+          text: TextSpan(text: option.label(l10n), style: labelStyle),
+          textDirection: Directionality.of(context),
+          textScaler: scaler,
+        )..layout(maxWidth: math.max(1, tileWidth - 16));
+        labelHeight = math.max(labelHeight, painter.height);
+        painter.dispose();
+      }
+      final extent = tileWidth + 8;
+      final selectedIndex = options
+          .indexWhere((o) => o.value == controller.params['colorScheme']);
+      _scroll ??= ScrollController(
+          initialScrollOffset:
+              math.max(0, (selectedIndex + 1) * extent + 16 - box.maxWidth));
+      final behavior = ScrollConfiguration.of(context);
+      return ListenableBuilder(
+          listenable: controller,
+          builder: (context, _) {
+            if (!panel.isCurrent) return const SizedBox.shrink();
+            return Column(mainAxisSize: MainAxisSize.min, children: [
+              SizedBox(
+                height: 56 + labelHeight.ceilToDouble(),
+                child: ScrollConfiguration(
+                  behavior: behavior.copyWith(dragDevices: {
+                    ...behavior.dragDevices,
+                    PointerDeviceKind.mouse
+                  }),
+                  child: ListView.builder(
+                    key: const ValueKey('palettePickerScroll'),
+                    controller: _scroll,
+                    scrollDirection: Axis.horizontal,
+                    padding: const EdgeInsets.symmetric(horizontal: 8),
+                    itemExtent: extent,
+                    itemCount: options.length,
+                    itemBuilder: (context, index) {
+                      final option = options[index];
+                      return Padding(
+                          padding: const EdgeInsetsDirectional.only(end: 8),
+                          child: _PaletteChoiceTile(
+                            key: ValueKey('paletteChoice${option.value}'),
+                            label: option.label(l10n),
+                            labelStyle: labelStyle,
+                            value: option.value,
+                            showPreview: moduleId != 'mandelbox' &&
+                                !(moduleId == 'mandelbulb' &&
+                                    option.value == 4),
+                            selected: option.value ==
+                                controller.params['colorScheme'],
+                            onTap: () {
+                              if (panel.isCurrent)
+                                controller.updateParam(
+                                    'colorScheme', option.value);
+                            },
+                          ));
+                    },
+                  ),
+                ),
+              ),
+              if (shift != null)
+                Builder(
+                    builder: (row) => Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: Row(children: [
+                          Flexible(child: Text(l10n.paletteOffset)),
+                          Expanded(
+                              flex: 2,
+                              child: Semantics(
+                                  label: l10n.paletteOffset,
+                                  child: Slider(
+                                    key: const Key('paletteOffset'),
+                                    min: shift.min,
+                                    max: shift.max,
+                                    divisions: shift.step > 0
+                                        ? math.max(
+                                            1,
+                                            ((shift.max - shift.min) /
+                                                    shift.step)
+                                                .round())
+                                        : null,
+                                    value: (controller.params[shift.id] as num)
+                                        .toDouble()
+                                        .clamp(shift.min, shift.max),
+                                    onChangeStart: (_) =>
+                                        panel.isolateSlider(row),
+                                    onChangeEnd: (_) =>
+                                        panel.isolateSlider(null),
+                                    onChanged: (value) {
+                                      if (panel.isCurrent)
+                                        controller.updateParam(shift.id, value);
+                                    },
+                                  ))),
+                        ]))),
+              const SizedBox(height: 8),
+            ]);
+          });
+    });
+  }
+}
+
 class _PaletteChoiceTile extends StatelessWidget {
   final String label;
   final TextStyle labelStyle;
-  final bool compact;
   final Object value;
   final bool showPreview;
   final bool selected;
@@ -4230,7 +4285,6 @@ class _PaletteChoiceTile extends StatelessWidget {
     super.key,
     required this.label,
     required this.labelStyle,
-    required this.compact,
     required this.value,
     required this.showPreview,
     required this.selected,
@@ -4267,9 +4321,14 @@ class _PaletteChoiceTile extends StatelessWidget {
             onTap: onTap,
             borderRadius: BorderRadius.circular(16),
             child: AnimatedContainer(
-              duration: AppAnimations.fast,
-              padding: EdgeInsets.symmetric(
-                  horizontal: 6, vertical: compact ? 2 : 6),
+              duration: MediaQuery.disableAnimationsOf(context) ||
+                      context
+                              .watch<AccessibilityService?>()
+                              ?.reducedMotionEnabled ==
+                          true
+                  ? Duration.zero
+                  : AppAnimations.fast,
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
               decoration: BoxDecoration(
                 color: selected
                     ? colorScheme.primaryContainer
@@ -4304,11 +4363,9 @@ class _PaletteChoiceTile extends StatelessWidget {
                             ),
                           ),
                         if (selected)
-                          // A capped sheet lets the swatch yield height to text.
                           Positioned.fill(
                             child: Padding(
-                              padding: EdgeInsetsDirectional.only(
-                                  top: compact ? 0 : 4, end: 4),
+                              padding: const EdgeInsetsDirectional.only(end: 4),
                               child: Align(
                                 alignment: AlignmentDirectional.topEnd,
                                 child: FittedBox(
@@ -4331,7 +4388,7 @@ class _PaletteChoiceTile extends StatelessWidget {
                       ],
                     ),
                   ),
-                  SizedBox(height: compact ? AppSpacing.xs : AppSpacing.sm),
+                  const SizedBox(height: AppSpacing.xs),
                   Text(
                     label,
                     textAlign: TextAlign.center,

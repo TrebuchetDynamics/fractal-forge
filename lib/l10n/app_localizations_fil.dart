@@ -7172,7 +7172,11 @@ class AppLocalizationsFil extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'Pag-ikot ng kaleydoskopyo';
 
   @override
-  String get palettePickerSubtitle => 'Pumili ng paleta para sa larawang ito.';
+  String get paletteChoicesUnavailable =>
+      'Walang mapipiling paleta para sa fractal na ito.';
+
+  @override
+  String get paletteOffset => 'Pag-usog';
 
   @override
   String get settingsAccessibilitySubtitle =>

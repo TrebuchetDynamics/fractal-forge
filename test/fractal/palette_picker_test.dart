@@ -3,6 +3,7 @@ import 'dart:ui' show Tristate;
 
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_service.dart';
@@ -13,7 +14,6 @@ import 'package:flutter_fractals/core/services/storage/renderer_settings_service
 import 'package:flutter_fractals/features/history/history_provider.dart';
 import 'package:flutter_fractals/features/viewer/calm_quick_palettes.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
-import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -94,10 +94,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(palette.hitTestable(), findsOneWidget);
       // A long press on Color opens the picker.
+      final before = controller.params['colorScheme'];
       await tester.longPress(palette);
       await tester.pumpAndSettle();
+      expect(controller.params['colorScheme'], before);
+      expect(find.byType(BottomSheet), findsNothing);
     }
 
+    final panel = find.byKey(const Key('viewerPanel'));
+    final trigger = find.byKey(const Key('viewerPaletteButton'));
     final row = find.byKey(const ValueKey('palettePickerScroll'));
     final scrollable =
         find.descendant(of: row, matching: find.byType(Scrollable));
@@ -117,6 +122,187 @@ void main() {
       expect(inner.bottom, lessThanOrEqualTo(outer.bottom + 0.01));
     }
 
+    testWidgets('no palette choices explains availability without cycling', (
+      tester,
+    ) async {
+      controller.selectModule(
+        registry.byId('zeta_critical_strip'),
+        animate: false,
+      );
+      await openPicker(tester);
+      expect(find.text('No palette choices for this fractal.'), findsOneWidget);
+      expect(controller.params.containsKey('colorScheme'), isFalse);
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+    });
+
+    testWidgets('Color stays live through canvas gestures and restores focus', (
+      tester,
+    ) async {
+      await tester.binding.setSurfaceSize(const Size(1200, 900));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await openPicker(tester);
+      final before = controller.view;
+      expect(find.byKey(const Key('paletteOffset')), findsNothing);
+      await tester.tap(choice(18));
+      await tester.pumpAndSettle();
+      expect(controller.params['colorScheme'], 18);
+      expect(controller.view.pan, before.pan);
+      expect(controller.view.zoom, before.zoom);
+      expect(controller.view.rotation, before.rotation);
+      await tester.dragFrom(const Offset(180, 340), const Offset(65, 20));
+      await tester.pumpAndSettle();
+      expect(controller.view.pan, isNot(before.pan));
+      expect(panel, findsOneWidget);
+      final a = await tester.startGesture(const Offset(450, 300));
+      final b = await tester.startGesture(const Offset(550, 300));
+      await a.moveBy(const Offset(-60, 0));
+      await b.moveBy(const Offset(60, 0));
+      await a.up();
+      await b.up();
+      await tester.pumpAndSettle();
+      expect(controller.view.zoom, greaterThan(before.zoom));
+      expect(panel, findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      expect(
+        FocusManager.instance.primaryFocus!.context!
+            .findAncestorWidgetOfExactType<FocusableActionDetector>(),
+        isNotNull,
+      );
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pumpAndSettle();
+      expect(panel, findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      expect(trigger.hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('outside tap cannot set a Julia seed or prime double tap', (
+      tester,
+    ) async {
+      controller.selectModule(registry.byId('julia_dual'), animate: false);
+      await openPicker(tester);
+      final before = Map.of(controller.params);
+      final zoom = controller.view.zoom;
+      const point = Offset(100, 180);
+      final press = await tester.startGesture(point);
+      await tester.pump(const Duration(milliseconds: 140));
+      expect(panel, findsOneWidget);
+      await press.up();
+      await tester.pump();
+      expect(panel, findsNothing);
+      await tester.pump(const Duration(milliseconds: 80));
+      expect(controller.params, before);
+      await tester.tapAt(point);
+      await tester.pump(const Duration(milliseconds: 350));
+      await tester.pumpAndSettle();
+      expect(controller.view.zoom, zoom);
+      expect(controller.params, isNot(before));
+    });
+
+    testWidgets('stale swatch and close cannot mutate a replacement', (
+      tester,
+    ) async {
+      await openPicker(tester);
+      final tap = tester
+          .widget<InkWell>(
+            find.descendant(of: choice(19), matching: find.byType(InkWell)),
+          )
+          .onTap!;
+      final close = tester
+          .widget<IconButton>(find.byKey(const Key('viewerPanelClose')))
+          .onPressed!;
+      controller.selectModule(registry.byId('julia'), animate: false);
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      await tester.longPress(trigger);
+      await tester.pumpAndSettle();
+      controller.updateParam('colorScheme', 3);
+      await Future.microtask(() {
+        tap();
+        close();
+      });
+      await tester.pumpAndSettle();
+      expect(controller.params['colorScheme'], 3);
+      expect(panel, findsOneWidget);
+      await tester.tap(trigger);
+      await tester.pumpAndSettle();
+      expect(controller.params['colorScheme'], isNot(3));
+      expect(panel, findsNothing);
+    });
+
+    testWidgets('native paletteShift range updates without camera edits', (
+      tester,
+    ) async {
+      controller.selectModule(
+        registry.byId('chromatic_arachnid_lattice'),
+        animate: false,
+      );
+      await openPicker(tester);
+      final before = controller.view;
+      final shift = controller.module.parameters.singleWhere(
+        (p) => p.id == 'paletteShift',
+      );
+      final offset = find.byKey(const Key('paletteOffset'));
+      final slider = tester.widget<Slider>(offset);
+      expect(slider.min, shift.min);
+      expect(slider.max, shift.max);
+      expect(slider.divisions, ((shift.max - shift.min) / shift.step).round());
+      await tester.ensureVisible(offset);
+      await tester.pumpAndSettle();
+      final drag = await tester.startGesture(tester.getCenter(offset));
+      await drag.moveBy(const Offset(70, 0));
+      await tester.pump();
+      expect(row.hitTestable(), findsNothing);
+      expect(offset.hitTestable(), findsOneWidget);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(row.hitTestable(), findsOneWidget);
+      expect(controller.params['paletteShift'], isNot(shift.defaultValue));
+      expect(controller.view.pan, before.pan);
+      expect(controller.view.zoom, before.zoom);
+      expect(controller.view.rotation, before.rotation);
+      expect(panel, findsOneWidget);
+    });
+
+    testWidgets(
+      'rail pointer follows the visible trigger and detaches on scroll',
+      (tester) async {
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = const Size(667, 320);
+        addTearDown(tester.view.reset);
+        await rendererSettings.setViewerToolOrder([
+          ViewerTool.palette,
+          ...rendererSettings.viewerToolOrder
+              .where((t) => t != ViewerTool.palette),
+        ]);
+        await openPicker(
+          tester,
+          locale: const Locale('ar'),
+          theme: ThemeData.light(),
+        );
+        final pointer = find.byKey(const Key('viewerPanelPointer'));
+        expect(
+          tester.getCenter(pointer).dy,
+          closeTo(tester.getCenter(trigger).dy, 1),
+        );
+        expect(
+          tester.getRect(panel).right,
+          lessThan(tester.getRect(trigger).left),
+        );
+        await tester.drag(trigger, const Offset(0, -500));
+        await tester.pumpAndSettle();
+        expect(trigger.hitTestable(), findsNothing);
+        expect(panel, findsNothing);
+      },
+    );
+
     for (final size in const [Size(411, 914), Size(360, 640)]) {
       testWidgets('palette strip leaves at least 64% of $size visible',
           (tester) async {
@@ -125,9 +311,15 @@ void main() {
         addTearDown(tester.view.reset);
         await openPicker(tester, theme: AppTheme.dark);
 
-        final top = tester.getTopLeft(find.byType(AppBottomSheet)).dy;
+        final top = tester.getTopLeft(panel).dy;
+        final pointer = find.byKey(const Key('viewerPanelPointer'));
+        expect(tester.getCenter(pointer).dx,
+            closeTo(tester.getCenter(trigger).dx, 1));
+        expect(tester.getCenter(pointer).dy, tester.getRect(panel).bottom);
+        expect(tester.getBottomLeft(pointer).dy,
+            lessThan(tester.getTopLeft(trigger).dy));
         expect(top.round(), greaterThanOrEqualTo((size.height * 0.64).round()),
-            reason: 'sheet top at y=$top on $size');
+            reason: 'panel top at y=$top on $size');
       });
     }
 
@@ -288,7 +480,7 @@ void main() {
       await tester.binding.setSurfaceSize(const Size(390, 720));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await openPicker(tester, theme: AppTheme.dark);
-      expect(find.byType(AppBottomSheetHeader).hitTestable(), findsOneWidget);
+      expect(find.text('Color Scheme').hitTestable(), findsOneWidget);
       expect(find.byIcon(Icons.close_rounded).hitTestable(), findsOneWidget);
       expect(find.byIcon(Icons.check_circle_rounded).hitTestable(),
           findsOneWidget);
@@ -340,20 +532,11 @@ void main() {
       expect(choice(31).hitTestable(), findsOneWidget);
       expectInside(tester.getRect(choice(31)), tester.getRect(row));
     });
-    testWidgets('sheet and selection follow the active color system',
+    testWidgets('panel and selection follow the active color system',
         (tester) async {
       await openPicker(tester, theme: AppTheme.highContrast);
 
-      final sheetContainer = tester.widget<Container>(
-        find
-            .descendant(
-              of: find.byType(AppBottomSheet),
-              matching: find.byType(Container),
-            )
-            .first,
-      );
-      final sheetDecoration = sheetContainer.decoration! as BoxDecoration;
-      expect(sheetDecoration.color, HighContrastColors.surface);
+      expect(tester.widget<Material>(panel).color, HighContrastColors.surface);
 
       final selectedIcon = tester.widget<Icon>(
         find.byIcon(Icons.check_circle_rounded),
@@ -466,7 +649,7 @@ void main() {
             await openPicker(tester,
                 textScale: scale, locale: locale, theme: AppTheme.highContrast);
             if (scale == 1 && size.width < size.height) {
-              final top = tester.getTopLeft(find.byType(AppBottomSheet)).dy;
+              final top = tester.getTopLeft(panel).dy;
               expect(top, greaterThanOrEqualTo(size.height * 0.64 - 0.01));
             }
             final position = tester.state<ScrollableState>(scrollable).position;

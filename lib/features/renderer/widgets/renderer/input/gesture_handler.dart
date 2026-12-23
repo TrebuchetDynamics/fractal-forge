@@ -901,12 +901,12 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
   void _onPointerDown(PointerDownEvent event) {
     if (_activePointers.isEmpty) {
       _primaryPointerDownLocal = event.localPosition;
-      _rawTapCandidate = true;
+      _rawTapCandidate = !widget.suppressCanvasTaps;
     }
     _activePointers[event.pointer] = event.localPosition;
     _fluidPointerLocal = event.localPosition;
     _fluidPointerVelocity = Offset.zero;
-    _fluidPointerActive = true;
+    _fluidPointerActive = !widget.suppressCanvasTaps;
     _updateFluidSecondaryPointer(event.pointer);
 
     if (_activePointers.length > 1) {
@@ -916,7 +916,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     }
 
     if (_activePointers.length == 2) {
-      _twoFingerTapCandidate = true;
+      _twoFingerTapCandidate = !widget.suppressCanvasTaps;
       _twoFingerTapStartedAt = widget.gestureClock();
       _twoFingerTapDownPositions
         ..clear()

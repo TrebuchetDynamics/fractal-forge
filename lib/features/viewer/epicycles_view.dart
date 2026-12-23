@@ -17,6 +17,7 @@ import 'package:provider/provider.dart';
 class EpicyclesView extends StatefulWidget {
   const EpicyclesView({
     super.key,
+    this.suppressCanvasTaps = false,
     required this.boundaryKey,
     required this.params,
     required this.pathOptions,
@@ -25,6 +26,9 @@ class EpicyclesView extends StatefulWidget {
     required this.interactive,
     required this.transparent,
   });
+
+  /// The viewer panel owns discrete taps; continuous input stays enabled.
+  final bool suppressCanvasTaps;
 
   final GlobalKey? boundaryKey;
   final Map<String, Object> params;
@@ -49,6 +53,7 @@ class _EpicyclesViewState extends State<EpicyclesView>
   bool _saving = false;
   int _revision = 0;
   int? _pointer;
+  PointerDownEvent? _pendingStroke;
   final _stroke = <Offset>[];
   rust.EpicycleSeries? _builtin, _custom;
   rust.EpicycleTrace? _trace;
@@ -136,6 +141,7 @@ class _EpicyclesViewState extends State<EpicyclesView>
     _drawing = false;
     _saving = false;
     _pointer = null;
+    _pendingStroke = null;
     _stroke.clear();
     _drawError = null;
   }
@@ -265,6 +271,10 @@ class _EpicyclesViewState extends State<EpicyclesView>
                       _pointer != null ||
                       event.buttons != kPrimaryButton)
                     return;
+                  if (widget.suppressCanvasTaps) {
+                    _pendingStroke ??= event;
+                    return;
+                  }
                   setState(() {
                     _pointer = event.pointer;
                     _drawError = null;
@@ -272,17 +282,31 @@ class _EpicyclesViewState extends State<EpicyclesView>
                   });
                 },
                 onPointerMove: (event) {
+                  final down = _pendingStroke;
+                  if (down != null &&
+                      down.pointer == event.pointer &&
+                      (event.position - down.position).distance >
+                          computeHitSlop(event.kind, null)) {
+                    _pendingStroke = null;
+                    _pointer = down.pointer;
+                    _drawError = null;
+                    _stroke.add(down.localPosition);
+                  }
                   if (event.pointer != _pointer ||
                       event.localPosition == _stroke.last)
                     return;
                   setState(() => _stroke.add(event.localPosition));
                 },
                 onPointerUp: (event) {
+                  if (event.pointer == _pendingStroke?.pointer)
+                    _pendingStroke = null;
                   if (event.pointer != _pointer) return;
                   _pointer = null;
                   unawaited(_finishStroke(constraints.biggest));
                 },
                 onPointerCancel: (event) {
+                  if (event.pointer == _pendingStroke?.pointer)
+                    _pendingStroke = null;
                   if (event.pointer != _pointer) return;
                   setState(() {
                     _pointer = null;
