@@ -49,7 +49,10 @@ const cellularSpiralTask = 'VISUAL-RICHNESS-CELLULAR-SPIRAL-1026';
 const threeDEditDrawsTask = 'VISUAL-RICHNESS-3D-EDIT-DRAWS-1025';
 const curveTilingRangeTask = 'VISUAL-RICHNESS-CURVE-TILING-RANGE-1027';
 const escapeEditTask = 'VISUAL-RICHNESS-ESCAPE-EDIT-1028';
+const tricornEightJuliaTask = 'VISUAL-RICHNESS-TRICORN-EIGHT-JULIA-1058';
 const _randomRangeDeltaHashes = {
+  tricornEightJuliaTask:
+      '1fa623d64af48deb0eee77c4136f50db24ede8142e21d9963011c3777ea37dcd',
   escapeEditTask:
       '57dd9e640d677fdfa7254ef877a0f1bfc62aefd41d22efc22943306c17815161',
   cellularSpiralTask:
@@ -3060,6 +3063,11 @@ void validateVisualStage(Map stage,
             'lib/core/modules/builders/shared_catalogs/shared_number_theory_catalog.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        tricornEightJuliaTask => const [
+            'lib/core/controllers/fractal_controller.dart',
+            'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         escapeEditTask => const [
             'lib/core/modules/builders/escape_time/builder.dart',
             'lib/core/modules/builders/escape_time_catalog/families/kaleidoscopes.dart',
@@ -5109,6 +5117,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == cosPlusOneFramingTask ||
               stage['task'] == magnetTypeOneFramingTask ||
               stage['task'] == burningSixJuliaTask ||
+              (stage['task'] == tricornEightJuliaTask && name == 'presets') ||
               stage['task'] == multirotPlanesFramingTask ||
               stage['task'] == chebyshevJuliaBandsTask ||
               stage['task'] == chenDadrasTrajectoriesTask ||

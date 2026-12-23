@@ -1085,6 +1085,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(logPolarZoom);
+  final tricornEightJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1058.json')
+      .readAsStringSync()) as Map;
+  expect(tricornEightJulia.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/escape_time_catalog/research_batches/batch_14_extensions.dart',
+    self,
+  ]));
+  applyTransition(tricornEightJulia);
   final viewerShare = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1075.json')
       .readAsStringSync()) as Map;

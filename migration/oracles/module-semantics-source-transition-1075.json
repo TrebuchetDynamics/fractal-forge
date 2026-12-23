@@ -100,7 +100,7 @@
     "before": "11d3f80f2a93191679f79fdbc95d2f7b42d13a837b974e2328632bfea50a3fa2"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "b4d38f5a5c3df3729626a69dc4dab11ad1ac8660c0f8bfd8c4787b0ccea6a040",
-    "before": "c7957c091f2565fb2f31b5022fd0d8fc764fee8dc82c87e80686f339d1ae5bfe"
+    "after": "78062f1368234fa298c320fafb6f82f2c0fe938996b51d601945f5002952a0fb",
+    "before": "335d4e70293c643677e691908af724dd59cb6ac6bc5c507f83ec527fef5b7b93"
   }
 }

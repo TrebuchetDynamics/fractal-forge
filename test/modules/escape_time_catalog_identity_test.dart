@@ -273,11 +273,12 @@ void main() {
         expect(builtIns.single['name'], 'Classic');
         if (module.id.startsWith('f00')) builtIns.single['name'] = 'Default';
       }
-      // #779 and #815 pin the new views in focused tests.
+      // #779, #815 and #1058 pin the new views in focused tests.
       // Reconstruct only the three changed fields from the retained Classic,
       // which is itself checked by the historical hash below.
       if (const {
         'burning_ship_power6_julia',
+        'tricorn_power8_julia',
         'magnet2_julia',
         'f0513_sec_z_c',
         'celtic_power5_julia',
