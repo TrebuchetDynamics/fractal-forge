@@ -780,10 +780,33 @@ final List<EscapeTimeConfig> _batch14ExtensionsCatalog = [
   EscapeTimeConfig(
     id: 'tricorn_power8_julia',
     name: 'Tricorn⁸ Julia',
+    // The shared shader evaluates conj(z)^power + c, including fractional powers.
     shaderAsset:
         'shaders/escape_time_family/families/tricorn/julia_sets/tricorn_power_julia_gpu.frag',
     defaultIterations: 200,
-    extraParams: [_powerParam(8.0), ..._juliaParams(-0.2, 0.5)],
+    // At |z| >= 1.1 the default orbit escapes. Leave room for the toolbar.
+    defaultCenterX: 0.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.3,
+    extraParams: [
+      // Keep a visible interior on Edit: 0.58^3 + |c| < 0.58 throughout
+      // these draws. The sliders and imported parameters retain their full range.
+      _powerParam(8.0, random: (3.0, 4.0)),
+      ..._juliaParams(
+        -0.2,
+        0.5,
+        randomReal: (-0.15, 0.15),
+        randomImaginary: (-0.35, -0.25),
+      ),
+    ],
+    classicPreset: buildEscapeTimeModule(EscapeTimeConfig(
+      id: 'tricorn_power8_julia',
+      name: 'Tricorn⁸ Julia',
+      shaderAsset:
+          'shaders/escape_time_family/families/tricorn/julia_sets/tricorn_power_julia_gpu.frag',
+      defaultIterations: 200,
+      extraParams: [_powerParam(8.0), ..._juliaParams(-0.2, 0.5)],
+    )).builtInPresets.single,
   ),
   EscapeTimeConfig(
     id: 'perpendicular_bs_power4',

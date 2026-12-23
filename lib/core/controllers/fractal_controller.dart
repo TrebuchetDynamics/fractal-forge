@@ -651,7 +651,9 @@ class FractalController extends ChangeNotifier {
 
   /// Computes the camera [resetView] would use without changing it.
   FractalViewState viewForReset({Size? viewport}) {
-    if (_module.id == 'phoenix_julia') return _module.defaultPreset.view;
+    if (_module.id == 'phoenix_julia' || _module.id == 'tricorn_power8_julia') {
+      return _module.defaultPreset.view;
+    }
     // The three Multirot cuts share one camera calibrated to the short side.
     if (_module.id == 'slice_multirot_planes') return _module.defaultPreset.view;
     // The Chebyshev segment spans [-2, 2] in short-side coordinates.

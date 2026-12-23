@@ -81,6 +81,7 @@ void main() {
       'tricorn_power4_julia',
       'tricorn_cubic_julia',
       'tricorn_power6_julia',
+      'tricorn_power8_julia',
       'f0138_tricorn_z_1_5',
       'f0139_tricorn_z_2_5',
       'mandelbar_power7',
@@ -434,6 +435,7 @@ void main() {
       cosPlusOneFramingTask,
       juliaDeDeepZoomTask,
       tangentFramingTask,
+      tricornEightJuliaTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
