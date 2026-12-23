@@ -326,6 +326,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == mandelbrotDf2Task ||
           s['task'] == mandelbrotPerturbationTask ||
           s['task'] == deepZoomPerturbationTask ||
+          s['task'] == juliaDeDeepZoomTask ||
           s['task'] == newtonZ5DeepZoomTask ||
           s['task'] == lyapunovTask ||
           s['task'] == lazySusanTask ||

@@ -18,6 +18,12 @@ final class FractalViewInputBounds {
   /// Optical limit of the finite, float32 Branching Tree ray marcher.
   static const double branchingTreeMaxZoom = 64;
 
+  /// Julia DE keeps the original camera even when it cannot be rendered.
+  static const double juliaDeMaxZoom = 1e7;
+
+  /// Switch to split coordinates before the reported 79× view.
+  static const double juliaDePrecisionZoom = 64;
+
   /// Deep navigation requires an active GPU and a supported recurrence.
   static double maxZoomFor({
     required String moduleId,

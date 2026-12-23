@@ -1271,6 +1271,7 @@ class FractalController extends ChangeNotifier {
     required bool zoomingIn,
   }) {
     if (_module.id == 'fibonacci_complex_julia' ||
+        _module.id == 'julia_de' ||
         _module.id == 'coupled_logistic_map_lattice' ||
         !_adaptiveIterationsEnabled ||
         !zoomingIn) {
