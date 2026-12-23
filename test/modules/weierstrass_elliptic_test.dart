@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
@@ -85,6 +86,13 @@ void main() {
     expect(preset.params, {..._params, 'colorScheme': 0});
     expect(preset.view.pan, Vector2(-1.2, 0));
     expect(preset.view.zoom, .2);
+  });
+
+  test('Mix and Tour open the same frame as the catalog', () {
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.selectModule(module, animate: false, resetView: true);
+    expect(encodeSavedView(controller.view), encodeSavedView(preset.view));
   });
 
   test(
@@ -240,22 +248,31 @@ void main() {
     int side = 96,
     double time = 0,
     bool transparent = false,
+    ui.FragmentProgram? baseline,
   }) async {
-    final shader = program.fragmentShader();
+    final shader = (baseline ?? program).fragmentShader();
     ui.Picture? picture;
     ui.Image? image;
     try {
       final size = ui.Size.square(side.toDouble());
-      target.setUniforms(
-        shader,
-        FractalRenderState(
-          params: params ?? target.defaultPreset.params,
-          view: view,
-          transparentBackground: transparent,
-        ),
-        size,
-        time,
-      );
+      if (baseline == null) {
+        target.setUniforms(
+          shader,
+          FractalRenderState(
+            params: params ?? target.defaultPreset.params,
+            view: view,
+            transparentBackground: transparent,
+          ),
+          size,
+          time,
+        );
+      } else {
+        // Freeze the baseline camera and controls independently of the module.
+        const floats = <double>[0, 192, 192, -1.2, 0, .2, 215, 4, 0, 2, 4];
+        for (var i = 0; i < floats.length; i++) {
+          shader.setFloat(i, floats[i]);
+        }
+      }
       final recorder = ui.PictureRecorder();
       ui.Canvas(
         recorder,
@@ -358,16 +375,39 @@ void main() {
 
   if (const bool.fromEnvironment('BENCHMARK_WEIERSTRASS')) {
     test('default 192px render median stays within 10% of baseline', () async {
+      // ubuntu-24.04 hosts differ in CPU speed. Compile the checked-in
+      // reference with flutter_tester's compiler, outside the timed region.
+      final engine = File(Platform.resolvedExecutable).parent.path;
+      const asset = 'weierstrass_elliptic_baseline.frag';
+      final build = await Process.run('timeout', [
+        '15',
+        '$engine/impellerc',
+        '--sksl',
+        '--runtime-stage-vulkan',
+        '--iplr',
+        '--input=test/modules/fixtures/$asset',
+        '--include=$engine/shader_lib',
+        '--sl=build/unit_test_assets/$asset',
+        '--spirv=build/$asset.spirv',
+      ]);
+      expect(build.exitCode, 0, reason: '${build.stdout}${build.stderr}');
+      final baseline = await ui.FragmentProgram.fromAsset(asset);
+      final reference = <int>[];
       final samples = <int>[];
       for (var i = 0; i < 14; i++) {
         final timer = Stopwatch()..start();
+        await render(module, preset.view, side: 192, baseline: baseline);
+        if (i >= 3) reference.add(timer.elapsedMicroseconds);
+        timer.reset();
         await render(module, preset.view, side: 192);
         if (i >= 3) samples.add(timer.elapsedMicroseconds);
       }
+      reference.sort();
       samples.sort();
+      final baselineUs = reference[reference.length ~/ 2];
       final median = samples[samples.length ~/ 2];
+      debugPrint('f0534 baseline µs: $reference, median $baselineUs');
       debugPrint('f0534 render µs: $samples, median $median');
-      const baselineUs = 32863; // ubuntu-24.04 CI run 51268502477.
       expect(median, lessThanOrEqualTo(baselineUs * 1.10));
     });
   }

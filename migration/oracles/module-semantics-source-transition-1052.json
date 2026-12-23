@@ -1,6 +1,6 @@
 {
   "lib/core/controllers/fractal_controller.dart": {
-    "after": "e702a03b68cb5f58f4b39544037e1db61b731ccc7d4abfd7f61ee6efd33f52a4",
+    "after": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42",
     "before": "40dfeb919fca116da098e2b7f1db626fc782859adffb0ead83347438d05a6345"
   },
   "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": {

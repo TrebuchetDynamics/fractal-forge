@@ -52,9 +52,15 @@ timeout 600 flutter test --no-pub --concurrency=1 --dart-define=BENCHMARK_WEIERS
 ```
 
 The `weierstrass-render` job uses `ubuntu-24.04` and `fdroid/flutter.version`.
-The [CI baseline](https://github.com/TrebuchetDynamics/fractal-forge/actions/runs/51268502477/job/158367356487)
-(Flutter 3.47.9 / Dart 3.13.7) is **32,863 µs**. The check fails above 110%
-of that median. Timings on other hardware are not directly comparable.
-It measures 11 default 192×192 frames after three warmups, from shader instance
-creation through raw RGBA readback and disposal, excluding program loading.
+The same shader took [32,863 µs on AWS](https://github.com/TrebuchetDynamics/fractal-forge/actions/runs/51268502477/job/158367356487)
+and [80,197 µs on Azure](https://github.com/TrebuchetDynamics/fractal-forge/actions/runs/51281171357/job/158408951048)
+with the same runner image and SDK. Compare against the [frozen shader from the
+first run](../../test/modules/fixtures/weierstrass_elliptic_baseline.frag) and
+its fixed default uniforms **on the same worker**, not a different host's clock.
+The baseline is test-only; do not update it alongside shader edits.
+
+After three warmup pairs the test alternates 11 baseline and 11 candidate
+192×192 frames. It fails when the candidate median exceeds **110% of the
+baseline median**. Each sample includes shader instance creation through raw
+RGBA readback and disposal, excluding compilation and program loading.
 This measures `flutter_tester`, not interactive GPU frame rate.

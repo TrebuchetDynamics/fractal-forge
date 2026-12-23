@@ -656,6 +656,10 @@ class FractalController extends ChangeNotifier {
     if (_module.id == 'slice_multirot_planes') return _module.defaultPreset.view;
     // The Chebyshev segment spans [-2, 2] in short-side coordinates.
     if (_module.id == 'f0166_chebyshev_julia') return _module.defaultPreset.view;
+    // Mix and Tour reset the camera immediately after applying the preset.
+    if (_module.id == 'f0534_weierstrass_elliptic') {
+      return _module.defaultPreset.view;
+    }
     if (_module.defaultPreset.view.trajectory?.hasClassicMap == true) {
       return _module.defaultPreset.view;
     }

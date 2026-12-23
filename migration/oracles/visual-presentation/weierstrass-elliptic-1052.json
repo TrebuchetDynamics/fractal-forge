@@ -2970,7 +2970,7 @@
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
         "dart-sdk/lib/math/random.dart": "3a0f12382164c089710d7f58fffdba8b37592b93f922f6b1e0ca7fe9429dfa26",
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "e702a03b68cb5f58f4b39544037e1db61b731ccc7d4abfd7f61ee6efd33f52a4",
+        "lib/core/controllers/fractal_controller.dart": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "a61d05bd1ad1b3b4ca98e4517c75f681d43e0b0511ee3b8be4b751aae59be13e",
         "lib/core/controllers/input/looper_camera_sampler.dart": "ff5d10a3fc7e95c1f46e2ff43fcc236d1360b071fe0e4b9ba52418c0560b0f37",
@@ -4878,7 +4878,7 @@
         "flutter-sdk/widgets/focus_scope.dart": "19dd1d93aa70a646ac4a337949ce681a4edbd7f67a7e086766f812893b955386",
         "flutter-sdk/widgets/gesture_detector.dart": "32cb44574715d4f04463eb1abe716db0560c9d213adb4d37d3cc3abae565be3a",
         "flutter-test/event_simulation.dart": "9bb697d3507c40bc436c4cbb9ef4b62f06918f814a0a6aac7a7aa46354f53eb3",
-        "lib/core/controllers/fractal_controller.dart": "e702a03b68cb5f58f4b39544037e1db61b731ccc7d4abfd7f61ee6efd33f52a4",
+        "lib/core/controllers/fractal_controller.dart": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "a61d05bd1ad1b3b4ca98e4517c75f681d43e0b0511ee3b8be4b751aae59be13e",
         "lib/core/controllers/input/looper_camera_sampler.dart": "ff5d10a3fc7e95c1f46e2ff43fcc236d1360b071fe0e4b9ba52418c0560b0f37",
@@ -5644,7 +5644,7 @@
     "precision-replay": {
       "after": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "e702a03b68cb5f58f4b39544037e1db61b731ccc7d4abfd7f61ee6efd33f52a4",
+        "lib/core/controllers/fractal_controller.dart": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "a61d05bd1ad1b3b4ca98e4517c75f681d43e0b0511ee3b8be4b751aae59be13e",
         "lib/core/controllers/input/looper_camera_sampler.dart": "ff5d10a3fc7e95c1f46e2ff43fcc236d1360b071fe0e4b9ba52418c0560b0f37",
@@ -7532,7 +7532,7 @@
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
         "dart-sdk/lib/math/random.dart": "3a0f12382164c089710d7f58fffdba8b37592b93f922f6b1e0ca7fe9429dfa26",
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "e702a03b68cb5f58f4b39544037e1db61b731ccc7d4abfd7f61ee6efd33f52a4",
+        "lib/core/controllers/fractal_controller.dart": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "a61d05bd1ad1b3b4ca98e4517c75f681d43e0b0511ee3b8be4b751aae59be13e",
         "lib/core/controllers/input/looper_camera_sampler.dart": "ff5d10a3fc7e95c1f46e2ff43fcc236d1360b071fe0e4b9ba52418c0560b0f37",
@@ -7943,7 +7943,7 @@
       "after": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
         "flutter/runtime_effect.glsl": "a03472b0d701dbeb3b81a53aca85127cfa1bc89cfb2165c18fdc6d6463a72b48",
-        "lib/core/controllers/fractal_controller.dart": "e702a03b68cb5f58f4b39544037e1db61b731ccc7d4abfd7f61ee6efd33f52a4",
+        "lib/core/controllers/fractal_controller.dart": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "a61d05bd1ad1b3b4ca98e4517c75f681d43e0b0511ee3b8be4b751aae59be13e",
         "lib/core/controllers/input/looper_camera_sampler.dart": "ff5d10a3fc7e95c1f46e2ff43fcc236d1360b071fe0e4b9ba52418c0560b0f37",
@@ -11058,7 +11058,7 @@
     "state-replay": {
       "after": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
-        "lib/core/controllers/fractal_controller.dart": "e702a03b68cb5f58f4b39544037e1db61b731ccc7d4abfd7f61ee6efd33f52a4",
+        "lib/core/controllers/fractal_controller.dart": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42",
         "lib/core/controllers/input/fractal_effect_input_bounds.dart": "5c7cf49fe16fb96fec80462fdceb0f425ec895ca9b881d3fa3b9051fcc171df1",
         "lib/core/controllers/input/fractal_view_input_bounds.dart": "a61d05bd1ad1b3b4ca98e4517c75f681d43e0b0511ee3b8be4b751aae59be13e",
         "lib/core/controllers/input/looper_camera_sampler.dart": "ff5d10a3fc7e95c1f46e2ff43fcc236d1360b071fe0e4b9ba52418c0560b0f37",
@@ -11460,7 +11460,7 @@
       }
     }
   },
-  "candidate_identity": "43d8fb0f3451f1ba11e7c28528a1fa4821758d8679fa603529d43315a06c8186",
+  "candidate_identity": "a620c65c217082745dec5bbb4419ba8af710c7aa52ca0c28c83430ffe35cba92",
   "compiled_artifacts": [
     {
       "asset": "shaders/trigonometric_and_transcendental/special_functions/weierstrass_elliptic_gpu.frag",
