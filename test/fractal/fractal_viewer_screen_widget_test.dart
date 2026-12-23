@@ -1390,6 +1390,21 @@ void main() {
           final label =
               AppLocalizations.of(tester.element(back))!.viewerBackToCatalog;
           expect(button.tooltip, label);
+          final undo = find.byKey(const Key('viewerPreviousFractalButton'));
+          expect(
+            find.descendant(
+              of: undo,
+              matching: find.byIcon(Icons.undo_rounded),
+            ),
+            findsOneWidget,
+          );
+          expect(
+            find.descendant(
+              of: back,
+              matching: find.byIcon(Icons.menu_rounded),
+            ),
+            findsOneWidget,
+          );
           expect(tester.getSize(back), const Size(48, 48));
           expect(tester.getTopLeft(back).dy, greaterThanOrEqualTo(24));
           expect(find.descendant(of: back, matching: find.byType(Text)),
@@ -1637,6 +1652,50 @@ void main() {
         expect(tester.takeException(), isNull);
       });
     }
+
+    for (final width in const [320.0, 1024.0]) {
+      testWidgets('catalog Back in full-height Controls at $width', (
+        tester,
+      ) async {
+        await tester.binding.setSurfaceSize(Size(width, 180));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        await tester.pumpWidget(await buildTestWidget(startAtCatalog: true));
+        tester
+            .state<NavigatorState>(find.byType(Navigator))
+            .push(
+              MaterialPageRoute<void>(
+                builder: (_) => const FractalViewerScreen(),
+              ),
+            );
+        await tester.pumpAndSettle();
+        final controls = find.byKey(const Key('viewerControlsButton'));
+        await tester.ensureVisible(controls);
+        await tester.pumpAndSettle();
+        await tester.longPress(controls);
+        await tester.pumpAndSettle();
+
+        final back = find.descendant(
+          of: find.byType(FractalControlsHud),
+          matching: find.byKey(const Key('viewerBackToCatalogButton')),
+        );
+        expect(back, findsOneWidget);
+        expect(
+          find.descendant(of: back, matching: find.byIcon(Icons.menu_rounded)),
+          findsOneWidget,
+        );
+        await tester.tap(back);
+        await tester.pumpAndSettle();
+        expect(find.text('Catalog route'), findsOneWidget);
+      });
+    }
+
+    testWidgets('catalog Back stays hidden without a route to pop', (
+      tester,
+    ) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('viewerBackToCatalogButton')), findsNothing);
+    });
 
     testWidgets('catalog Back is disabled until system Back cancels export',
         (tester) async {

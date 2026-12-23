@@ -382,7 +382,7 @@ Widget _viewerBuildBackButton(BuildContext context, {VoidCallback? onPressed}) {
                   colors.outlineVariant),
         ),
         child: Icon(
-          Icons.arrow_back_rounded,
+          Icons.menu_rounded,
           size: largeTargets ? 24 : 20,
           semanticLabel: l10n.viewerBackToCatalog,
         ),

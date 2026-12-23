@@ -1769,6 +1769,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/controllers/params/fractal_param_randomizer.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('VIEWER-CATALOG-ICON-1078', [
+    'lib/features/viewer/overlays/viewer_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
