@@ -2,6 +2,7 @@ import 'dart:math' as math;
 import 'dart:ui' show Locale;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
@@ -316,6 +317,9 @@ class PrecisionLadderPolicy {
   /// the GPU range to [_perturbationUpperZoom]). Auto-explore uses this so it
   /// does not cap perturbable fractals far shallower than the renderer can go.
   double gpuRenderableCeilingZoom(String moduleId) {
+    if (moduleId == 'sculpture_branching_tree') {
+      return FractalViewInputBounds.branchingTreeMaxZoom;
+    }
     if (_supportsPerturbationGpu(moduleId)) return _perturbationUpperZoom;
     // Float32-only modules use this cap even when CPU Precision is unavailable.
     return _thresholdPolicy.thresholdFor(moduleId);

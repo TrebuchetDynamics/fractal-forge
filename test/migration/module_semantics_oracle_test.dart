@@ -997,6 +997,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(gyroidEchoOrbit);
+  final branchingTree = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1049.json')
+      .readAsStringSync()) as Map;
+  expect(branchingTree.keys, unorderedEquals([
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    self,
+  ]));
+  applyTransition(branchingTree);
   final expZSquaredFraming = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1050.json')
       .readAsStringSync()) as Map;

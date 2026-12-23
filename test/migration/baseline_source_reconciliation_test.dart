@@ -425,6 +425,7 @@ void main() {
       curveTilingRangeTask,
       escapeEditTask,
       gyroidEchoOrbitTask,
+      branchingTreeTask,
       expZSquaredFramingTask,
     ];
     final maintenanceTasks = [
