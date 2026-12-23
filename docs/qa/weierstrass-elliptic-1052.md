@@ -22,7 +22,7 @@ color now follows the escape orbit, independent of time. The unprefixed
 
 Values must be finite numbers. Steps are editor increments, not a rounding
 rule for saves. A bad value fails before controller state changes. For example,
-`p.g2=9` reports `f0534_weierstrass_elliptic: g2 ∈ [-8, 8]`; correct it or
+`p.g2=9` or `p.g2=NaN` reports `f0534_weierstrass_elliptic: g2 ∈ [-8, 8]`; correct it or
 remove it to use 4. The [reported link](https://fractal.trebuchetdynamics.com/view?t=f0534_weierstrass_elliptic&z=0.9609527&x=-0.284821&y=0.353986&p.colorScheme=5)
 therefore still loads 215 iterations, bailout 4, g₂ 4 and palette 5. Saved
 cameras retain full precision; compact links retain their own encoded precision.
@@ -47,13 +47,14 @@ The [module test](../../test/modules/weierstrass_elliptic_test.dart) checks
 byte-identical repeat renders. Run the time check separately from other tests:
 
 ```sh
-flutter test --no-pub --concurrency=1 --dart-define=BENCHMARK_WEIERSTRASS=true \
+timeout 600 flutter test --no-pub --concurrency=1 --dart-define=BENCHMARK_WEIERSTRASS=true \
   --plain-name 'default 192px' test/modules/weierstrass_elliptic_test.dart
 ```
 
 The `weierstrass-render` job uses `ubuntu-24.04` and `fdroid/flutter.version`.
-The initial local Ubuntu 24.04 x64 baseline (Flutter 3.47.9 / Dart 3.13.7,
-Ryzen 9 5900X) is **56,291 µs**. The check fails above 110% of that median.
+The [CI baseline](https://github.com/TrebuchetDynamics/fractal-forge/actions/runs/51268502477/job/158367356487)
+(Flutter 3.47.9 / Dart 3.13.7) is **32,863 µs**. The check fails above 110%
+of that median. Timings on other hardware are not directly comparable.
 It measures 11 default 192×192 frames after three warmups, from shader instance
 creation through raw RGBA readback and disposal, excluding program loading.
 This measures `flutter_tester`, not interactive GPU frame rate.

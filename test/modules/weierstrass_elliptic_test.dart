@@ -159,6 +159,46 @@ void main() {
     },
   );
 
+  test(
+    'bad share controls reach validation instead of vanishing or rounding',
+    () async {
+      final controller = FractalController(registry);
+      addTearDown(controller.dispose);
+      final original = controller.module;
+      for (final (query, key) in [
+        ('p.g2=NaN', 'g2'),
+        ('p.g2=1e999', 'g2'),
+        ('param.bailout=null', 'bailout'),
+        ('p.iterations=bad', 'iterations'),
+        ('iterations=20.5', 'iterations'),
+        ('colorScheme=-1', 'colorScheme'),
+        ('bailout=bad', 'bailout'),
+      ]) {
+        final link = DeepLinkService.parseIncomingLink('$_url&$query')!;
+        await expectLater(
+          controller.loadState(
+            moduleId: link.type,
+            params: link.toParams(),
+            view: link.toViewState(),
+          ),
+          throwsA(
+            isA<FormatException>().having(
+              (e) => e.message,
+              'message',
+              contains('$_id: $key'),
+            ),
+          ),
+          reason: query,
+        );
+        expect(controller.module, same(original));
+      }
+      final sibling = DeepLinkService.parseIncomingLink(
+        'fractalforge://view?type=weierstrass_elliptic&p.g2=NaN&iterations=20.5',
+      )!;
+      expect(sibling.toParams(), {'iterations': 21});
+    },
+  );
+
   test('float ceiling limits exploration, not stored cameras', () async {
     const policy = PrecisionLadderPolicy();
     expect(policy.gpuRenderableCeilingZoom(_id), 1e7);
@@ -327,7 +367,7 @@ void main() {
       samples.sort();
       final median = samples[samples.length ~/ 2];
       debugPrint('f0534 render µs: $samples, median $median');
-      const baselineUs = 56291; // Flutter 3.47.9, Linux x64; see module notes.
+      const baselineUs = 32863; // ubuntu-24.04 CI run 51268502477.
       expect(median, lessThanOrEqualTo(baselineUs * 1.10));
     });
   }

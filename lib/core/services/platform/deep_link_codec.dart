@@ -610,6 +610,7 @@ class DeepLinkCodec {
   static const double _rotationCompactTolerance = 5e-8;
 
   static const String _paramsPayloadName = 'p';
+  static const _ellipticId = 'f0534_weierstrass_elliptic';
   static const String _trajectoryPayloadName = 'tr';
   static const String _loopPayloadName = 'l';
   static const int _maxLoopPayloadLength = 1500;
@@ -731,6 +732,19 @@ class DeepLinkCodec {
       return null;
     }
 
+    // Legacy aliases normally round, clamp or discard bad values. Preserve
+    // rejected f0534 inputs for the controller's module-specific error instead.
+    T? control<T extends num>(String key, T? parsed) {
+      final raw = query[key];
+      if (type == _ellipticId &&
+          raw != null &&
+          (parsed == null || parsed != num.tryParse(raw))) {
+        extraParams[key] = raw;
+        return null;
+      }
+      return parsed;
+    }
+
     // A camera-less link opens the map. Explicit cameras and loop bases
     // retain their absolute coordinates, including the old unit view.
     final openInverseFifth = type == 'f0105_inverse_multibrot_d_5' &&
@@ -759,9 +773,10 @@ class DeepLinkCodec {
       rotX: _rotXParam.parse(query),
       rotY: _rotYParam.parse(query),
       rotZ: _rotZParam.parse(query),
-      iterations: _iterationsParam.parse(query),
-      bailout: _bailoutParam.parse(query),
-      colorScheme: _colorSchemeParam.parse(query),
+      iterations: control(_iterationsParam.name, _iterationsParam.parse(query)),
+      bailout: control(_bailoutParam.name, _bailoutParam.parse(query)),
+      colorScheme:
+          control(_colorSchemeParam.name, _colorSchemeParam.parse(query)),
       power: _powerParam.parse(query),
       juliaX: _juliaXParam.parse(query),
       juliaY: _juliaYParam.parse(query),
@@ -1485,23 +1500,30 @@ class DeepLinkCodec {
         plainCount + compact.length, maxParameterCount, 'maxParameterCount');
 
     final result = <String, Object>{};
-    for (final entry in compact.entries) {
-      final value = _decodeParamValue(entry.value);
+    void add(String key, Object? decoded) {
+      final value = _decodeParamValue(decoded);
       if (value != null) {
-        result[_payloadKeyAliasesReversed[entry.key] ?? entry.key] = value;
+        result[key] = value;
+      } else if (query['type'] == _ellipticId &&
+          const {'g2', 'iterations', 'bailout', 'colorScheme'}.contains(key)) {
+        // Distinguish an invalid numeric control from an omitted default.
+        result[key] = decoded.toString();
       }
+    }
+
+    for (final entry in compact.entries) {
+      add(_payloadKeyAliasesReversed[entry.key] ?? entry.key, entry.value);
     }
     // Explicit values override the payload; the readable spelling wins ties.
     for (final (entries, prefixLength) in [(plain, 2), (readable, 6)]) {
       for (final entry in entries) {
-        final Object? decoded;
+        Object? decoded;
         try {
           decoded = jsonDecode(entry.value);
         } on FormatException {
-          continue;
+          // Treat malformed JSON like an unsupported JSON value.
         }
-        final value = _decodeParamValue(decoded);
-        if (value != null) result[entry.key.substring(prefixLength)] = value;
+        add(entry.key.substring(prefixLength), decoded);
       }
     }
     return result;
