@@ -55,8 +55,6 @@ void main() {
     expect(service.isExploring, isTrue);
 
     if (fullscreen) {
-      await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
-      await tester.pumpAndSettle();
       final enter = find.byKey(const ValueKey('viewerFullscreenButton'));
       await tester.ensureVisible(enter);
       await tester.tap(enter);
@@ -92,12 +90,16 @@ void main() {
     for (var i = 0; i < 4; i++) {
       await expectJump(tester, controller, service);
     }
-    await expectStop(tester, controller, service, 'Tour finished');
+    await tester.pump(dive);
+    expect(service.isExploring, isFalse);
     final last = controller.module;
     await tester.pump(dive);
     expect(controller.module, same(last));
-    expect(
-        find.byTooltip('Exit fullscreen view').hitTestable(), findsOneWidget);
+    await tester.tapAt(const Offset(160, 160));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byTooltip('Exit fullscreen view'));
+    await tester.pumpAndSettle();
+    expect(find.bySemanticsLabel('Tour finished'), findsOneWidget);
 
     await tester.tap(find.widgetWithText(TextButton, 'Continue'));
     await tester.pump();

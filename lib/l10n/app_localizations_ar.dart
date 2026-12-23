@@ -5053,13 +5053,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get textOverlaySubtitle => 'أضف تعليقًا قصيرًا فوق الصورة المرسومة.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'النص ظاهر فوق الصورة. اضغط مطوّلًا لتحريره.';
-
-  @override
-  String get tooltipTextOverlayOff => 'النص مخفي. اضغط لإضافة نص.';
-
-  @override
   String get exportScreenResolution => 'حجم الشاشة‎';
 
   @override
@@ -7081,7 +7074,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'هل تريد إظهار الأدوات الست كلها بترتيبها الأصلي؟';
+      'هل تريد إظهار الأدوات كلها بترتيبها الأصلي؟';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7590,22 +7583,10 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختيار الألوان. اضغط مطوّلًا للاختيار العشوائي';
 
   @override
-  String get viewerToolsCompact => 'أدوات';
-
-  @override
-  String get viewerMoreTools => 'أدوات';
+  String get fullscreenAutoHideExit => 'إخفاء زر الخروج تلقائيًا';
 
   @override
   String get viewerToolOptions => 'خيارات';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'استكشاف وتحريك';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'تأثيرات مرئية';
-
-  @override
-  String get viewerActionSectionViewReport => 'عرض وإبلاغ';
 
   @override
   String get viewerActionSettingsPalette => 'إعدادات لوحة الألوان';
@@ -7626,28 +7607,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'اللوحة التالية';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'ضبط الاستكشاف';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'تحرير اللوحة';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'اللوحة التالية';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'ضبط Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'تحرير النص';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'نص';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'إبلاغ';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'خيارات عشوائية';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

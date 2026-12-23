@@ -34,13 +34,6 @@ class _DebugStore extends InMemorySharedPreferencesStore {
 void main() {
   setUp(() => SharedPreferences.setMockInitialValues({}));
 
-  Future<void> openTools(WidgetTester tester) async {
-    final more = find.byKey(const ValueKey('viewerToolsButton'));
-    await tester.ensureVisible(more);
-    await tester.tap(more);
-    await tester.pumpAndSettle();
-  }
-
   Future<void> pumpScreen(WidgetTester tester, Widget screen,
       RendererSettingsService settings) async {
     final presets = await PresetStore.create();
@@ -106,7 +99,7 @@ void main() {
     expect(error, findsNothing);
   });
 
-  testWidgets('Debug on exposes Report before opening Tools', (tester) async {
+  testWidgets('Debug on exposes Report directly', (tester) async {
     final settings = await RendererSettingsService.create();
     addTearDown(settings.dispose);
     const viewer = FractalViewerScreen(restoreViewerSession: false);
@@ -228,7 +221,6 @@ void main() {
     expect(shortcut.hitTestable(), findsNothing);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
-    await openTools(tester);
     final fullscreen = find.byKey(const ValueKey('viewerFullscreenButton'));
     await tester.ensureVisible(fullscreen);
     await tester.tap(fullscreen);
@@ -255,8 +247,7 @@ void main() {
     await settings.setAutoExploreContinueToNext(true);
     await pumpScreen(tester,
         const FractalViewerScreen(restoreViewerSession: false), settings);
-    await openTools(tester);
-    final play = find.byKey(const ValueKey('viewerAutoExploreButton'));
+    final play = find.byKey(const ValueKey('viewerPlayButton'));
     await tester.ensureVisible(play);
     await tester.tap(play);
     await tester.pumpAndSettle();
@@ -282,16 +273,10 @@ void main() {
       addTearDown(settings.dispose);
       await pumpScreen(tester,
           const FractalViewerScreen(restoreViewerSession: false), settings);
-      final report = find.byKey(const ValueKey('viewerReportFractalFab'));
-      await openTools(tester);
+      final report = shortcut;
       expect(report, findsNothing);
-      Navigator.of(tester
-              .element(find.byKey(const ValueKey('viewerControlsButton'))))
-          .pop();
-      await tester.pumpAndSettle();
       await settings.setDebugModeEnabled(true);
       await tester.pumpAndSettle();
-      await openTools(tester);
       expect(report, findsOneWidget);
       await tester.ensureVisible(report);
       await tester.pumpAndSettle();
@@ -302,12 +287,7 @@ void main() {
       await tester.pumpAndSettle();
       await settings.setDebugModeEnabled(false);
       await tester.pumpAndSettle();
-      await openTools(tester);
       expect(report, findsNothing);
-      Navigator.of(tester
-              .element(find.byKey(const ValueKey('viewerControlsButton'))))
-          .pop();
-      await tester.pumpAndSettle();
       debugDefaultTargetPlatformOverride = null;
     });
   }
@@ -341,15 +321,12 @@ void main() {
       final toolsReport = find.byKey(const ValueKey('viewerReportFractalFab'));
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
       expect(shortcut, findsNothing);
-      await openTools(tester);
       expect(toolsReport, findsNothing);
-      navigator.pop();
       await tester.pumpAndSettle();
       await settings.setDebugModeEnabled(true);
       await tester.pumpAndSettle();
-      await openTools(tester);
-      expect(toolsReport, findsOneWidget);
-      navigator.pop();
+      expect(toolsReport, findsNothing);
+      expect(shortcut, findsOneWidget);
       await tester.pumpAndSettle();
 
       final controller = tester.element(shortcut).read<FractalController>();
@@ -524,7 +501,6 @@ void main() {
     await pumpScreen(tester,
         const FractalViewerScreen(restoreViewerSession: false), settings);
     expect(shortcut, findsNothing);
-    await openTools(tester);
     final report = find.byKey(const ValueKey('viewerReportFractalFab'));
     expect(report, findsOneWidget);
     await tester.ensureVisible(report);

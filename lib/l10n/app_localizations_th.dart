@@ -5011,12 +5011,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get textOverlaySubtitle => 'เพิ่มคำบรรยายสั้น ๆ บนภาพที่สร้าง';
 
   @override
-  String get tooltipTextOverlayOn => 'เปิดข้อความซ้อนแล้ว กดค้างเพื่อแก้ไข';
-
-  @override
-  String get tooltipTextOverlayOff => 'ปิดข้อความซ้อนอยู่ แตะเพื่อเพิ่มข้อความ';
-
-  @override
   String get exportScreenResolution => 'ขนาดหน้าจอ';
 
   @override
@@ -7008,7 +7002,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'แสดงเครื่องมือทั้งหกตามลำดับเดิมไหม';
+      'แสดงเครื่องมือทั้งหมดตามลำดับเดิมไหม';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7507,22 +7501,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get viewerChooseColors => 'เลือกสี กดค้างเพื่อสุ่ม';
 
   @override
-  String get viewerToolsCompact => 'เครื่องมือ';
-
-  @override
-  String get viewerMoreTools => 'เครื่องมือ';
+  String get fullscreenAutoHideExit => 'ซ่อนปุ่มออกโดยอัตโนมัติ';
 
   @override
   String get viewerToolOptions => 'ตัวเลือก';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'สำรวจและสร้างภาพเคลื่อนไหว';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'เอฟเฟกต์ภาพ';
-
-  @override
-  String get viewerActionSectionViewReport => 'ดูและรายงาน';
 
   @override
   String get viewerActionSettingsPalette => 'ตั้งค่าจานสี';
@@ -7543,28 +7525,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'จานสีถัดไป';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'ตั้งค่าการสำรวจ';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'แก้ไขจานสี';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'จานสีถัดไป';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'ตั้งค่า Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'แก้ไขข้อความ';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'ข้อความ';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'รายงาน';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'ตัวเลือกการสุ่ม';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

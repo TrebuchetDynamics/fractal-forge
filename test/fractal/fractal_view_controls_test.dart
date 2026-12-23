@@ -10,6 +10,8 @@ import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/toolbar_panel_harness.dart';
+
 /// Minimal host that supplies the [AnimationController] FractalViewControls
 /// needs for its entrance transition.
 class _Host extends StatefulWidget {
@@ -89,47 +91,51 @@ Future<bool> _pumpControls(
       ),
       home: Scaffold(
         body: _Host(
-          (controller) => FractalViewControls(
-            fabController: controller,
-            canGoPreviousFractal: true,
-            canGoNextFractal: canGoNextFractal,
-            isExporting: isExporting,
-            kaleidoscopeEnabled: kaleidoscopeEnabled,
-            kaleidoscopeSectors: kaleidoscopeSectors,
-            kaleidoscopeMirror: kaleidoscopeMirror,
-            looperPlaying: looperPlaying,
-            fourierEnabled: fourierEnabled,
-            textOverlayEnabled: textOverlayEnabled,
-            showFractalReport: showFractalReport,
-            supportsAuxiliaryTools: supportsAuxiliaryTools,
-            commands: ViewerCommands(
-              motion: ViewerMotionCommands(
-                toggleLooper: onToggleLooper ?? () {},
-                openLooper: onOpenLooper ?? () {},
-                toggleFourier: onToggleFourier ?? () {},
-                openFourierSettings: onOpenFourierSettings ?? () {},
-              ),
-              presentation: ViewerPresentationCommands(
-                openControls: onOpenControls ?? () {},
-                primaryEdit: onPrimaryEdit,
-                randomizeParams: onRandomizeParams ?? () {},
-                openRandomFractal: onOpenRandomFractal ?? () {},
-                openRandomCategories: onOpenRandomCategories,
-                toggleFullscreen: onToggleFullscreen ?? () {},
-                cycleColorScheme: onCycleColorScheme ?? () {},
-                openPalettePicker: onOpenPalettePicker ?? () {},
-                toggleKaleidoscope: onToggleKaleidoscope ?? () {},
-                setKaleidoscopeSectors: (_) {},
-                setKaleidoscopeMirror: (_) {},
-                toggleTextOverlay: onToggleTextOverlay ?? () {},
-                editTextOverlay: onEditTextOverlay ?? () {},
-                randomizePalette: onRandomizePalette,
-                previousFractal: onPreviousFractal ?? () {},
-                nextFractal: onNextFractal,
-              ),
-              share: ViewerShareCommands(
-                openExport: onOpenExport ?? () {},
-                reportFractal: onReportFractal ?? () {},
+          (controller) => ToolbarPanelHarness(
+            (host) => FractalViewControls(
+              panels: host,
+              fabController: controller,
+              canGoPreviousFractal: true,
+              canGoNextFractal: canGoNextFractal,
+              isExporting: isExporting,
+              kaleidoscopeEnabled: kaleidoscopeEnabled,
+              kaleidoscopeSectors: kaleidoscopeSectors,
+              kaleidoscopeMirror: kaleidoscopeMirror,
+              looperPlaying: looperPlaying,
+              fourierEnabled: fourierEnabled,
+              textOverlayEnabled: textOverlayEnabled,
+              showFractalReport: showFractalReport,
+              showDebugReportShortcut: showFractalReport,
+              supportsAuxiliaryTools: supportsAuxiliaryTools,
+              commands: ViewerCommands(
+                motion: ViewerMotionCommands(
+                  toggleLooper: onToggleLooper ?? () {},
+                  openLooper: onOpenLooper ?? () {},
+                  toggleFourier: onToggleFourier ?? () {},
+                  openFourierSettings: onOpenFourierSettings ?? () {},
+                ),
+                presentation: ViewerPresentationCommands(
+                  openControls: onOpenControls ?? () {},
+                  primaryEdit: onPrimaryEdit,
+                  randomizeParams: onRandomizeParams ?? () {},
+                  openRandomFractal: onOpenRandomFractal ?? () {},
+                  openRandomCategories: onOpenRandomCategories,
+                  toggleFullscreen: onToggleFullscreen ?? () {},
+                  cycleColorScheme: onCycleColorScheme ?? () {},
+                  openPalettePicker: onOpenPalettePicker ?? () {},
+                  toggleKaleidoscope: onToggleKaleidoscope ?? () {},
+                  setKaleidoscopeSectors: (_) {},
+                  setKaleidoscopeMirror: (_) {},
+                  toggleTextOverlay: onToggleTextOverlay ?? () {},
+                  editTextOverlay: onEditTextOverlay ?? () {},
+                  randomizePalette: onRandomizePalette,
+                  previousFractal: onPreviousFractal ?? () {},
+                  nextFractal: onNextFractal,
+                ),
+                share: ViewerShareCommands(
+                  openExport: onOpenExport ?? () {},
+                  reportFractal: onReportFractal ?? () {},
+                ),
               ),
             ),
           ),
@@ -148,49 +154,20 @@ const _primaryKeys = [
   'viewerPaletteButton',
   'viewerRandomFractalFab',
   'viewerSaveShareButton',
-  'viewerToolsButton',
-];
-const _secondaryKeys = [
-  'viewerRandomOptionsAction',
-  'viewerColorCycleButton',
+  'viewerFullscreenButton',
   'viewerKaleidoscopeFab',
   'viewerFourierFab',
   'viewerTextOverlayFab',
+];
+const _removedKeys = [
+  'viewerToolsButton',
+  'viewerRandomOptionsAction',
+  'viewerColorCycleButton',
   'viewerRedoButton',
-  'viewerFullscreenButton',
 ];
 
 Finder _key(String key) => find.byKey(ValueKey(key));
-Future<void> _openMore(WidgetTester tester) async {
-  await _openTools(tester, 'viewerRandomOptionsAction');
-}
-
-Future<void> _openTools(WidgetTester tester, String key) async {
-  final sheet = find.byType(BottomSheet);
-  if (sheet.evaluate().isNotEmpty &&
-      find.descendant(of: sheet, matching: _key(key)).evaluate().isNotEmpty) {
-    return;
-  }
-  if (find.byType(BottomSheet).evaluate().isNotEmpty) {
-    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-    await tester.pumpAndSettle();
-  }
-  const button = 'viewerToolsButton';
-  await tester.ensureVisible(_key(button));
-  await tester.tap(_key(button));
-  await tester.pumpAndSettle();
-}
-
 Future<Finder> _reveal(WidgetTester tester, String key) async {
-  final sheet = find.byType(BottomSheet);
-  if (_primaryKeys.contains(key) &&
-      sheet.evaluate().isNotEmpty &&
-      find.descendant(of: sheet, matching: _key(key)).evaluate().isEmpty) {
-    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-    await tester.pumpAndSettle();
-  }
-  if (_key(key).evaluate().isEmpty || !_primaryKeys.contains(key))
-    await _openTools(tester, key);
   final tool = _key(key);
   await tester.ensureVisible(tool);
   await tester.pumpAndSettle();
@@ -218,39 +195,6 @@ Future<void> _focus(WidgetTester tester, String key) async {
 
 void main() {
   for (final locale in const [Locale('en'), Locale('es')]) {
-    for (final method in ['pointer', 'keyboard', 'semantics']) {
-      testWidgets(
-          'Tools opens without holding via $method ${locale.languageCode}',
-          (tester) async {
-        final handle = tester.ensureSemantics();
-        await _pumpControls(tester,
-            locale: locale, isExporting: false);
-        await _focus(tester, 'viewerToolsButton');
-        final focusBefore = FocusManager.instance.primaryFocus;
-        final label = locale.languageCode == 'en' ? 'Tools' : 'Herramientas';
-        final node = tester.getSemantics(find.bySemanticsLabel(label));
-        expect(node.getSemanticsData().hasAction(SemanticsAction.tap), isTrue);
-        expect(node.getSemanticsData().hasAction(SemanticsAction.longPress),
-            isFalse);
-        if (method == 'keyboard') {
-          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-        } else if (method == 'semantics') {
-          tester.binding.renderViews.single.owner!.semanticsOwner!
-              .performAction(node.id, SemanticsAction.tap);
-        } else {
-          await tester.tap(_key('viewerToolsButton'));
-        }
-        await tester.pumpAndSettle();
-        expect(_key('viewerEditParametersAction'), findsOneWidget);
-        expect(_key('viewerRandomOptionsAction'), findsOneWidget);
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await tester.pumpAndSettle();
-        expect(FocusManager.instance.primaryFocus, focusBefore);
-        expect(_key('viewerToolsButton').hitTestable(), findsOneWidget);
-        expect(tester.takeException(), isNull);
-        handle.dispose();
-      });
-    }
     testWidgets('secondary-action hints in ${locale.languageCode}',
         (tester) async {
       await _pumpControls(tester,
@@ -323,9 +267,7 @@ void main() {
       (tester) async {
     for (final supported in [false, true]) {
       await _pumpControls(tester,
-          isExporting: false,
-          supportsAuxiliaryTools: supported);
-      await _openMore(tester);
+          isExporting: false, supportsAuxiliaryTools: supported);
       for (final key in [
         'viewerKaleidoscopeFab',
         'viewerTextOverlayFab',
@@ -340,8 +282,8 @@ void main() {
                 : findsNothing);
       }
       for (final key in [
-        'viewerRandomOptionsAction',
-        'viewerColorCycleButton',
+        'viewerRandomFractalFab',
+        'viewerPaletteButton',
         'viewerFullscreenButton'
       ]) {
         expect(_key(key), findsOneWidget);
@@ -361,8 +303,8 @@ void main() {
         supportsAuxiliaryTools: false,
         onCycleColorScheme: () => calls.add('color'),
         onRandomizeParams: () => calls.add('params'));
-    await _tapTool(tester, 'viewerColorCycleButton');
-    await _tapTool(tester, 'viewerRandomOptionsAction');
+    await _tapTool(tester, 'viewerPaletteButton');
+    await _tapTool(tester, 'viewerRandomFractalFab', secondary: true);
     await _tapTool(tester, 'randomOption_params');
     expect(calls, ['color', 'params']);
     expect(find.byType(BottomSheet), findsNothing);
@@ -387,7 +329,7 @@ void main() {
   for (final locale in const [Locale('en'), Locale('es')]) {
     for (final highContrast in [false, true]) {
       testWidgets(
-          'More keyboard and named export actions ${locale.languageCode} contrast=$highContrast',
+          'Share keyboard and named export actions ${locale.languageCode} contrast=$highContrast',
           (tester) async {
         final calls = <String>[];
         await _pumpControls(tester,
@@ -406,18 +348,25 @@ void main() {
     }
   }
 
-  testWidgets('Tools does not duplicate Share or its actions', (tester) async {
+  testWidgets('Toolbar does not duplicate Share or its actions', (
+    tester,
+  ) async {
     await _pumpControls(tester, isExporting: false);
-    await _openMore(tester);
-    for (final key in ['viewerSaveShareOptions','viewerWallpaperAction', 'viewerOpenExportAction', 'viewerShareLinkAction','viewerShareImageAction']) {
+    for (final key in [
+      'viewerSaveShareOptions',
+      'viewerWallpaperAction',
+      'viewerOpenExportAction',
+      'viewerShareLinkAction',
+      'viewerShareImageAction'
+    ]) {
       expect(_key(key), findsNothing);
     }
   });
 
   for (final method in ['pointer', 'keyboard', 'semantics']) {
-    testWidgets(
-        'short landscape More scrolls to and activates report via $method',
-        (tester) async {
+    testWidgets('short landscape activates pinned report via $method', (
+      tester,
+    ) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(640, 240);
       addTearDown(tester.view.resetDevicePixelRatio);
@@ -429,9 +378,8 @@ void main() {
           isExporting: false,
           showFractalReport: true,
           onReportFractal: () => reports++);
-      await _openMore(tester);
-      final report = _key('viewerReportFractalFab');
-      expect(report.hitTestable(), findsNothing);
+      final report = _key('viewerDebugReportButton');
+      expect(report.hitTestable(), findsOneWidget);
       await tester.ensureVisible(report);
       await tester.pumpAndSettle();
       expect(report.hitTestable(), findsOneWidget);
@@ -439,7 +387,7 @@ void main() {
       if (method == 'pointer') {
         await tester.tap(report);
       } else if (method == 'keyboard') {
-        await _focus(tester, 'viewerReportFractalFab');
+        await _focus(tester, 'viewerDebugReportButton');
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       } else {
         final node =
@@ -466,22 +414,19 @@ void main() {
     for (final key in _primaryKeys) {
       expect(_key(key), findsOneWidget, reason: '$key must stay on the rail');
     }
-    for (final key in _secondaryKeys) {
+    for (final key in _removedKeys) {
       expect(_key(key), findsNothing);
     }
     expect(_key('viewerShareImageButton'), findsNothing);
+    await tester.ensureVisible(_key('viewerExportButton'));
     await tester.tap(_key('viewerExportButton'));
     await tester.pumpAndSettle();
     expect(exported, isTrue);
     expect(find.byType(BottomSheet), findsNothing);
-    await _openMore(tester);
-    for (final key in _secondaryKeys) {
-      expect(_key(key), findsOneWidget);
-    }
   });
 
   testWidgets(
-      'primary controls and scrollable More stay usable at 3x phone text scale',
+      'primary controls and pinned report stay usable at 3x phone text scale',
       (tester) async {
     await tester.binding.setSurfaceSize(const Size(320, 568));
     addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -497,37 +442,8 @@ void main() {
       expect(rect.top, greaterThanOrEqualTo(0));
       expect(rect.bottom, lessThanOrEqualTo(568));
     }
-    await _openMore(tester);
-    for (final key in [..._secondaryKeys, 'viewerReportFractalFab']) {
-      await tester.ensureVisible(_key(key));
-      await tester.pumpAndSettle();
-      final rect = tester.getRect(_key(key));
-      expect(rect.left, greaterThanOrEqualTo(0), reason: key);
-      expect(rect.right, lessThanOrEqualTo(320), reason: key);
-      expect(rect.top, greaterThanOrEqualTo(0), reason: key);
-      expect(rect.bottom, lessThanOrEqualTo(568), reason: key);
-    }
+    expect(_key('viewerDebugReportButton').hitTestable(), findsOneWidget);
     expect(tester.takeException(), isNull);
-  });
-
-  testWidgets('Tools sheet has the same heading as its button', (tester) async {
-    final handle = tester.ensureSemantics();
-    await _pumpControls(tester, isExporting: false);
-    await _openMore(tester);
-    final heading = find.descendant(
-      of: _key('viewerShortMoreViewport'),
-      matching: find.text('Tools'),
-    );
-    expect(heading, findsOneWidget);
-    expect(find.text('Edit fractal'), findsNothing);
-    expect(
-        tester
-            .getSemantics(heading)
-            .getSemanticsData()
-            .flagsCollection
-            .isHeader,
-        isTrue);
-    handle.dispose();
   });
 
   for (final (key, name) in const [
@@ -548,20 +464,11 @@ void main() {
             onToggleKaleidoscope: () => enabled = true,
             onToggleFourier: () => enabled = true,
             onToggleTextOverlay: () => enabled = true);
-        await _openMore(tester);
         await _reveal(tester, key);
-        final row =
-            find.ancestor(of: _key(key), matching: find.byType(Stack)).first;
-        Finder rowText(String text) =>
-            find.descendant(of: row, matching: find.text(text));
-        expect(rowText(name), findsOneWidget);
         expect(
-            find.descendant(
-                of: row,
-                matching: find.byIcon(expected
-                    ? Icons.toggle_on_outlined
-                    : Icons.toggle_off_outlined)),
-            findsOneWidget);
+          tester.widget<FloatingActionButtonWidget>(_key(key)).selected,
+          expected,
+        );
         final semantics = find.bySemanticsLabel(name);
         expect(semantics, findsOneWidget);
         final data = tester.getSemantics(semantics).getSemanticsData();
@@ -576,8 +483,9 @@ void main() {
     });
   }
 
-  testWidgets('Fourier row separates toggle, long press, and explicit Options',
-      (tester) async {
+  testWidgets('Fourier separates toggle and hold without duplicate Options', (
+    tester,
+  ) async {
     var toggles = 0;
     var settings = 0;
     await _pumpControls(tester,
@@ -591,9 +499,7 @@ void main() {
     await _tapTool(tester, 'viewerFourierFab', secondary: true);
     expect(toggles, 1);
     expect(settings, 1);
-    await _tapTool(tester, 'viewerFourierFabOptions');
-    expect(toggles, 1);
-    expect(settings, 2);
+    expect(_key('viewerFourierFabOptions'), findsNothing);
     expect(find.byType(BottomSheet), findsNothing);
   });
 
@@ -625,9 +531,9 @@ void main() {
   });
 
   for (final locale in const [Locale('en'), Locale('es')]) {
-    testWidgets(
-        'Mix and Tools offer the same localized random actions ($locale)',
-        (tester) async {
+    testWidgets('Hold Mix offers localized random actions ($locale)', (
+      tester,
+    ) async {
       final handle = tester.ensureSemantics();
       final calls = List.filled(4, 0);
       await _pumpControls(tester,
@@ -646,7 +552,7 @@ void main() {
         ('colors', l10n.randomOptionsColors, Icons.palette_outlined),
         ('categories', l10n.randomCategoriesTitle, Icons.category_outlined),
       ];
-      final sheet = find.byType(BottomSheet);
+      final sheet = _key('viewerPanel');
       void expectMenu() {
         expect(find.text(l10n.randomOptionsTitle), findsOneWidget);
         var top = double.negativeInfinity;
@@ -677,23 +583,6 @@ void main() {
         expect(sheet, findsNothing);
         expect(calls, List.generate(4, (index) => index <= i ? 1 : 0));
       }
-      await _openMore(tester);
-      expect(_key('viewerRandomParamsButton'), findsNothing);
-      for (final tool in tester.widgetList<FloatingActionButtonWidget>(
-          find.descendant(
-              of: sheet, matching: find.byType(FloatingActionButtonWidget)))) {
-        if (tool.icon != Icons.tune_rounded) continue;
-        final row = find
-            .ancestor(of: find.byWidget(tool), matching: find.byType(Stack))
-            .first;
-        expect(find.descendant(of: row, matching: find.text(l10n.randomize)),
-            findsNothing);
-      }
-      await _tapTool(tester, 'viewerRandomOptionsAction');
-      expectMenu();
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      expect(sheet, findsNothing);
       expect(calls, [1, 1, 1, 1]);
       handle.dispose();
     });
@@ -704,9 +593,8 @@ void main() {
       (tester) async {
     var colors = 0;
     await _pumpControls(tester,
-        isExporting: false,
-        onCycleColorScheme: () => colors++);
-    await _tapTool(tester, 'viewerRandomOptionsAction');
+        isExporting: false, onCycleColorScheme: () => colors++);
+    await _tapTool(tester, 'viewerRandomFractalFab', secondary: true);
     expect(find.text('Random options'), findsOneWidget);
     expect(_key('randomOption_categories'), findsNothing);
     await _tapTool(tester, 'randomOption_colors');
@@ -732,22 +620,21 @@ void main() {
         onEditTextOverlay: () => edits++);
     await _tapTool(tester, 'viewerTextOverlayFab', secondary: true);
     expect(edits, 1);
-    await _openMore(tester);
-    expect(_key('viewerReportFractalFab'), findsNothing);
+    expect(_key('viewerDebugReportButton'), findsNothing);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
     await _pumpControls(tester,
         isExporting: false,
         showFractalReport: true,
         onReportFractal: () => reports++);
-    await _tapTool(tester, 'viewerReportFractalFab');
+    await _tapTool(tester, 'viewerDebugReportButton');
     expect(reports, 1);
   });
 
   testWidgets('all primary and secondary tools keep minimum 48dp tap targets',
       (tester) async {
     await _pumpControls(tester, isExporting: false);
-    for (final key in [..._primaryKeys, ..._secondaryKeys]) {
+    for (final key in _primaryKeys) {
       final tool = await _reveal(tester, key);
       final size = tester.getSize(tool);
       expect(size.width, greaterThanOrEqualTo(48), reason: key);
@@ -879,45 +766,6 @@ void main() {
     }
   });
 
-  testWidgets(
-      'More tab order retains secondary shortcuts and scrolls to fullscreen',
-      (tester) async {
-    await _pumpControls(tester,
-        isExporting: false,
-        canGoNextFractal: true,
-        onNextFractal: () {});
-    await _focus(tester, 'viewerEditParametersAction');
-    final menuTools = tester
-        .widgetList<FloatingActionButtonWidget>(find.descendant(
-            of: find.byType(BottomSheet),
-            matching: find.byType(FloatingActionButtonWidget)))
-        .map((tool) => (tool.key! as ValueKey<String>).value)
-        .toList();
-    expect(
-        menuTools,
-        containsAll([
-          'viewerRandomOptionsAction',
-          'viewerColorCycleButton',
-          'viewerColorCycleButtonOptions',
-          'viewerKaleidoscopeFab',
-          'viewerKaleidoscopeFabOptions',
-          'viewerFourierFab',
-          'viewerFourierFabOptions',
-          'viewerTextOverlayFab',
-          'viewerTextOverlayFabOptions',
-          'viewerRedoButton',
-          'viewerFullscreenButton'
-        ]));
-    for (final key in menuTools.skip(1)) {
-      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
-      await tester.pumpAndSettle();
-      final gesture = find.descendant(
-          of: _key(key), matching: find.byType(GestureDetector));
-      expect(Focus.of(tester.element(gesture)).hasFocus, isTrue, reason: key);
-      expect(_key(key).hitTestable(), findsOneWidget, reason: key);
-    }
-  });
-
   for (final theme in [AppTheme.dark, AppTheme.highContrast]) {
     final highContrast = theme == AppTheme.highContrast;
     testWidgets('filled Play contrast (high contrast: $highContrast)',
@@ -975,7 +823,6 @@ void main() {
           kaleidoscopeEnabled: selected,
           looperPlaying: selected,
           fourierEnabled: selected);
-      await _openMore(tester);
       for (final key in [
         'viewerTextOverlayFab',
         'viewerKaleidoscopeFab',
@@ -1008,7 +855,7 @@ void main() {
     testWidgets('Redo requires forward history ${locale.languageCode}',
         (tester) async {
       final semantics = tester.ensureSemantics();
-      const key = 'viewerRedoButton';
+      const key = 'viewerPreviousFractalButton';
       final label = locale.languageCode == 'en' ? 'Redo' : 'Rehacer';
       var calls = 0;
       for (final canGoNext in [false, true]) {
@@ -1017,24 +864,22 @@ void main() {
             isExporting: false,
             canGoNextFractal: canGoNext,
             onNextFractal: () => calls++);
-        expect(_key(key), findsNothing);
-        final redo = await _reveal(tester, key);
-        final button = tester.widget<FloatingActionButtonWidget>(redo);
-        expect(button.icon, Icons.redo_rounded);
-        expect(button.tooltip, label);
+        final undo = await _reveal(tester, key);
+        final button = tester.widget<FloatingActionButtonWidget>(undo);
+        expect(button.icon, Icons.undo_rounded);
+        expect(button.onLongPress != null, canGoNext);
         expect(
-            find.descendant(of: redo, matching: find.bySemanticsLabel(label)),
-            findsOneWidget);
+          tester
+              .getSemantics(find.bySemanticsLabel(button.tooltip))
+              .getSemanticsData()
+              .hasAction(SemanticsAction.longPress),
+          canGoNext,
+        );
         if (canGoNext) {
-          expect(button.onPressed, isNotNull);
-          await tester.tap(redo);
+          expect(button.semanticHint, contains(label));
+          await tester.longPress(undo);
           await tester.pumpAndSettle();
           expect(calls, 1);
-        } else {
-          expect(button.onPressed, isNull);
-          expect(calls, 0);
-          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-          await tester.pumpAndSettle();
         }
       }
       semantics.dispose();
@@ -1078,8 +923,12 @@ void main() {
                 matching: find.bySemanticsLabel(expectedLabel)),
             findsOneWidget);
       }
-      await _openMore(tester);
-      for (final key in _secondaryKeys) {
+      for (final key in [
+        'viewerFullscreenButton',
+        'viewerKaleidoscopeFab',
+        'viewerFourierFab',
+        'viewerTextOverlayFab',
+      ]) {
         await _reveal(tester, key);
         final button = tester.widget<FloatingActionButtonWidget>(_key(key));
         expect(button.tooltip, isNotEmpty);
@@ -1107,7 +956,7 @@ void main() {
     expect([edits, options], [1, 1]);
   });
 
-  testWidgets('Random parameters keeps Controls closed and Tools opens it',
+  testWidgets('Random parameters keeps Controls closed and Edit hold opens it',
       (tester) async {
     var randomized = 0;
     var opened = 0;
@@ -1115,11 +964,11 @@ void main() {
         isExporting: false,
         onOpenControls: () => opened++,
         onRandomizeParams: () => randomized++);
-    await _tapTool(tester, 'viewerRandomOptionsAction');
+    await _tapTool(tester, 'viewerRandomFractalFab', secondary: true);
     await _tapTool(tester, 'randomOption_params');
     expect(randomized, 1);
     expect(opened, 0);
-    await _tapTool(tester, 'viewerEditParametersAction');
+    await _tapTool(tester, 'viewerControlsButton', secondary: true);
     expect(randomized, 1);
     expect(opened, 1);
     await _tapTool(tester, 'viewerControlsButton');
@@ -1136,9 +985,8 @@ void main() {
       (tester) async {
     var randomized = 0;
     await _pumpControls(tester,
-        isExporting: false,
-        onRandomizeParams: () => randomized++);
-    await _tapTool(tester, 'viewerRandomOptionsAction');
+        isExporting: false, onRandomizeParams: () => randomized++);
+    await _tapTool(tester, 'viewerRandomFractalFab', secondary: true);
     await _focus(tester, 'randomOption_params');
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
     await tester.pumpAndSettle();
@@ -1154,7 +1002,7 @@ void main() {
         isExporting: false,
         onOpenPalettePicker: () => opened++,
         onRandomizePalette: () => randomized++);
-    await _tapTool(tester, 'viewerColorCycleButton', secondary: true);
+    await _tapTool(tester, 'viewerPaletteButton', secondary: true);
     expect(opened, 1);
     await _tapTool(tester, 'viewerPaletteButton');
     expect(randomized, 1);
@@ -1165,7 +1013,7 @@ void main() {
   });
 
   testWidgets(
-      'export disables callbacks, More pointer and keyboard, semantics and dimming',
+      'export disables callbacks, toolbar pointer and keyboard, semantics and dimming',
       (tester) async {
     final handle = tester.ensureSemantics();
 
@@ -1181,6 +1029,7 @@ void main() {
       expect(button.onLongPress, isNull);
       await tester.tap(_key(key), warnIfMissed: false);
       await tester.pump();
+      await _reveal(tester, key);
       final node = tester
           .getSemantics(find.bySemanticsLabel(button.tooltip))
           .getSemanticsData();
@@ -1202,7 +1051,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(BottomSheet), findsNothing);
     expect(tapped, isFalse);
-    for (final key in _secondaryKeys) {
+    for (final key in _removedKeys) {
       expect(_key(key), findsNothing);
     }
     handle.dispose();
@@ -1254,9 +1103,8 @@ void main() {
     });
     addTearDown(() => tester.binding.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, null));
-    await _pumpControls(tester,
-        isExporting: false, reduceMotion: true);
-    await _tapTool(tester, 'viewerRandomOptionsAction');
+    await _pumpControls(tester, isExporting: false, reduceMotion: true);
+    await _tapTool(tester, 'viewerRandomFractalFab', secondary: true);
     await _tapTool(tester, 'randomOption_params');
     expect(
         log.where((call) =>

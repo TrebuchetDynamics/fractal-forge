@@ -182,8 +182,6 @@ void main() {
             };
             if (saveShareKeys.contains(key)) {
               await openSaveShareTools(tester);
-            } else {
-              await openViewerTools(tester);
             }
             action = find.byKey(ValueKey(key));
           }
@@ -308,19 +306,29 @@ void main() {
             'viewerPaletteButton',
             'viewerRandomFractalFab',
             'viewerSaveShareButton',
+            'viewerFullscreenButton',
+            'viewerKaleidoscopeFab',
+            'viewerFourierFab',
+            'viewerTextOverlayFab',
           ]) {
-            final inMenu = find.byKey(ValueKey(key)).evaluate().isEmpty;
             final action = await reveal(key);
             final bounds = tester.getRect(action);
             expect(bounds.width, greaterThanOrEqualTo(target));
             expect(bounds.height, greaterThanOrEqualTo(target));
             expectUnbrokenWords(action);
-            if (inMenu) await closeSheet();
           }
           await capture('$tag-toolbar');
-          await openViewerTools(tester);
-          await capture('$tag-more');
-          await closeSheet();
+          for (final key in [
+            'viewerFullscreenButton',
+            'viewerKaleidoscopeFab',
+            'viewerFourierFab',
+            'viewerTextOverlayFab',
+          ]) {
+            await longPressAction(key);
+            expect(find.byKey(const Key('viewerPanel')), findsOneWidget);
+            await capture('$tag-$key');
+            await closeSheet();
+          }
 
           controller.selectModule(registry.byId('f1046_svensson_wave'),
               animate: false);

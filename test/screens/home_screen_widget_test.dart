@@ -1524,15 +1524,18 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.byKey(const Key('fractalViewerRoot')), findsOneWidget);
         if (mode == 'fullscreen') {
-          await tester
-              .ensureVisible(find.byKey(const ValueKey('viewerToolsButton')));
-          await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
-          await tester.pumpAndSettle();
-          final fullscreen =
-              find.byKey(const ValueKey('viewerFullscreenButton'));
+          final fullscreen = find.byKey(
+            const ValueKey('viewerFullscreenButton'),
+          );
           await tester.ensureVisible(fullscreen);
           await tester.pumpAndSettle();
           await tester.tap(fullscreen);
+          await tester.pumpAndSettle();
+          expect(
+            find.byKey(const Key('viewerBackToCatalogButton')),
+            findsNothing,
+          );
+          await tester.tap(find.byTooltip('Exit fullscreen view'));
           await tester.pumpAndSettle();
         } else if (mode == 'controls') {
           // Holding Edit opens the HUD directly.

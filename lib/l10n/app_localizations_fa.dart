@@ -5020,14 +5020,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get textOverlaySubtitle => 'متن کوتاهی روی تصویر پردازش‌شده بگذارید.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'نوشته روی تصویر فعال است. برای ویرایش، لمس کنید و نگه دارید.';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'نوشته روی تصویر غیرفعال است. برای افزودن متن ضربه بزنید.';
-
-  @override
   String get exportScreenResolution => '⁧اندازهٔ صفحه⁩';
 
   @override
@@ -7041,7 +7033,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'هر شش ابزار به ترتیب اصلی نمایش داده شوند؟';
+      'همهٔ ابزارها به ترتیب اصلی نمایش داده شوند؟';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7548,22 +7540,10 @@ class AppLocalizationsFa extends AppLocalizations {
       'انتخاب رنگ‌ها. برای انتخاب تصادفی لمس کنید و نگه دارید';
 
   @override
-  String get viewerToolsCompact => 'ابزارها';
-
-  @override
-  String get viewerMoreTools => 'ابزارها';
+  String get fullscreenAutoHideExit => 'پنهان کردن خودکار دکمهٔ خروج';
 
   @override
   String get viewerToolOptions => 'گزینه‌ها';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'کاوش و پویانمایی';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'جلوه‌های بصری';
-
-  @override
-  String get viewerActionSectionViewReport => 'نما و گزارش';
 
   @override
   String get viewerActionSettingsPalette => 'تنظیمات پالت';
@@ -7584,28 +7564,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'پالت بعدی';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'تنظیم کاوش';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'ویرایش پالت';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'پالت بعدی';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'تنظیم Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'ویرایش متن';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'متن';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'گزارش';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'انتخاب‌های تصادفی';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

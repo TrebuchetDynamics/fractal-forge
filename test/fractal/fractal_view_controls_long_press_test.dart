@@ -1,12 +1,17 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'dart:ui' show Tristate;
 
+import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import '../helpers/toolbar_panel_harness.dart';
 
 void main() {
   testWidgets('long-pressing Mix offers category selection', (tester) async {
@@ -36,7 +41,6 @@ void main() {
     await _pumpHarness(tester, onEditTextOverlay: () => editInvoked = true);
     await tester.pumpAndSettle();
 
-    await _openMore(tester);
     await tester.ensureVisible(
       find.byKey(const ValueKey('viewerTextOverlayFab')),
     );
@@ -64,7 +68,7 @@ void main() {
     await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
     await tester.pumpAndSettle();
     expect(editInvoked, isTrue);
-    expect(find.byKey(const ValueKey('viewerTextOverlayFab')), findsNothing);
+    expect(fab, findsOneWidget);
     expect(find.byType(BottomSheet), findsNothing);
     handle.dispose();
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
@@ -118,6 +122,7 @@ void main() {
       findsOneWidget,
     );
 
+    await tester.ensureVisible(find.text('12'));
     await tester.tap(find.text('12'));
     await tester.pump();
 
@@ -154,6 +159,7 @@ void main() {
         reason: '$sectors sectors opened with nothing selected',
       );
 
+      await tester.ensureVisible(chip);
       await tester.tap(chip);
       await tester.pump();
       expect(selectedSectors, sectors);
@@ -204,6 +210,7 @@ void main() {
     final toggles = <SemanticsNode>[];
     void collect(SemanticsNode node) {
       if (!node.isMergedIntoParent &&
+          node.getSemanticsData().label.contains('Mirror wedges') &&
           node.getSemanticsData().flagsCollection.isToggled != Tristate.none) {
         toggles.add(node);
       }
@@ -233,38 +240,14 @@ void main() {
     handle.dispose();
   });
 
-  testWidgets('single-action FABs open no sheet on long press', (tester) async {
-    // These toggle or open something directly; a sheet whose only tile
-    // repeats that action just costs a second tap. Text-overlay and Fourier
-    // are intentionally excluded: their long press runs the edit/settings
-    // secondary action instead of opening a sheet.
-    for (final entry in const {'viewerFullscreenButton': true}.entries) {
-      await _pumpHarness(tester);
-      if (entry.value) await _revealTool(tester, entry.key);
-      await tester.longPress(find.byKey(ValueKey(entry.key)));
-      await tester.pumpAndSettle();
-
-      // Long press must not add a sheet; a More row also stays on More.
-      expect(
-        find.byType(BottomSheet),
-        entry.value ? findsOneWidget : findsNothing,
-        reason: entry.key,
-      );
-      if (entry.value) {
-        expect(
-          find.descendant(
-            of: find.byKey(const ValueKey('viewerShortMoreViewport')),
-            matching: find.text('Tools'),
-          ),
-          findsOneWidget,
-          reason: entry.key,
-        );
-        await tester.ensureVisible(find.byTooltip('Close'));
-        await tester.pumpAndSettle();
-        await tester.tap(find.byTooltip('Close'));
-        await tester.pumpAndSettle();
-      }
-    }
+  testWidgets('Fullscreen hold opens only visibility settings', (tester) async {
+    await _pumpHarness(tester);
+    await _revealTool(tester, 'viewerFullscreenButton');
+    await tester.longPress(find.byKey(const Key('viewerFullscreenButton')));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('viewerPanel')), findsOneWidget);
+    expect(find.text('Auto-hide exit button'), findsOneWidget);
+    expect(find.byKey(const Key('viewerToolsButton')), findsNothing);
   });
 
   testWidgets('FAB without a secondary action ignores long press', (
@@ -329,14 +312,7 @@ void main() {
   });
 }
 
-Future<void> _openMore(WidgetTester tester) async {
-  await tester.ensureVisible(find.byKey(const ValueKey('viewerToolsButton')));
-  await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
-  await tester.pumpAndSettle();
-}
-
 Future<void> _revealTool(WidgetTester tester, String key) async {
-  await _openMore(tester);
   await tester.ensureVisible(find.byKey(ValueKey(key)));
   await tester.pumpAndSettle();
 }
@@ -353,19 +329,25 @@ Future<void> _pumpHarness(
   VoidCallback? onQuickSave,
   VoidCallback? onRandomCategories,
 }) async {
+  SharedPreferences.setMockInitialValues({});
+  final settings = await RendererSettingsService.create();
+  addTearDown(settings.dispose);
   await tester.pumpWidget(
-    MaterialApp(
-      locale: locale,
-      localizationsDelegates: AppLocalizations.localizationsDelegates,
-      supportedLocales: AppLocalizations.supportedLocales,
-      home: Scaffold(
-        body: _Harness(
-          onSetSectors: onSetSectors ?? (_) {},
-          onEditTextOverlay: onEditTextOverlay ?? () {},
-          onExport: onExport ?? () {},
-          onQuickSave: onQuickSave ?? () {},
-          onRandomCategories: onRandomCategories ?? () {},
-          sectors: sectors,
+    ChangeNotifierProvider.value(
+      value: settings,
+      child: MaterialApp(
+        locale: locale,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Scaffold(
+          body: _Harness(
+            onSetSectors: onSetSectors ?? (_) {},
+            onEditTextOverlay: onEditTextOverlay ?? () {},
+            onExport: onExport ?? () {},
+            onQuickSave: onQuickSave ?? () {},
+            onRandomCategories: onRandomCategories ?? () {},
+            sectors: sectors,
+          ),
         ),
       ),
     ),
@@ -409,40 +391,43 @@ class _HarnessState extends State<_Harness>
 
   @override
   Widget build(BuildContext context) {
-    return FractalViewControls(
-      fabController: _fabController,
-      isExporting: false,
-      kaleidoscopeEnabled: false,
-      kaleidoscopeSectors: widget.sectors,
-      kaleidoscopeMirror: true,
-      looperPlaying: false,
-      fourierEnabled: false,
-      textOverlayEnabled: false,
-      commands: ViewerCommands(
-        motion: ViewerMotionCommands(
-          toggleLooper: () {},
-          openLooper: () {},
-          toggleFourier: () {},
-          openFourierSettings: () {},
-        ),
-        presentation: ViewerPresentationCommands(
-          openControls: () {},
-          randomizeParams: () {},
-          openRandomFractal: () {},
-          toggleFullscreen: () {},
-          cycleColorScheme: () {},
-          openPalettePicker: () {},
-          toggleKaleidoscope: () {},
-          setKaleidoscopeSectors: widget.onSetSectors,
-          setKaleidoscopeMirror: (_) {},
-          toggleTextOverlay: () {},
-          editTextOverlay: widget.onEditTextOverlay,
-          openRandomCategories: widget.onRandomCategories,
-        ),
-        share: ViewerShareCommands(
-          openExport: widget.onExport,
-          quickSave: widget.onQuickSave,
-          reportFractal: () {},
+    return ToolbarPanelHarness(
+      (host) => FractalViewControls(
+        panels: host,
+        fabController: _fabController,
+        isExporting: false,
+        kaleidoscopeEnabled: false,
+        kaleidoscopeSectors: widget.sectors,
+        kaleidoscopeMirror: true,
+        looperPlaying: false,
+        fourierEnabled: false,
+        textOverlayEnabled: false,
+        commands: ViewerCommands(
+          motion: ViewerMotionCommands(
+            toggleLooper: () {},
+            openLooper: () {},
+            toggleFourier: () {},
+            openFourierSettings: () {},
+          ),
+          presentation: ViewerPresentationCommands(
+            openControls: () {},
+            randomizeParams: () {},
+            openRandomFractal: () {},
+            toggleFullscreen: () {},
+            cycleColorScheme: () {},
+            openPalettePicker: () {},
+            toggleKaleidoscope: () {},
+            setKaleidoscopeSectors: widget.onSetSectors,
+            setKaleidoscopeMirror: (_) {},
+            toggleTextOverlay: () {},
+            editTextOverlay: widget.onEditTextOverlay,
+            openRandomCategories: widget.onRandomCategories,
+          ),
+          share: ViewerShareCommands(
+            openExport: widget.onExport,
+            quickSave: widget.onQuickSave,
+            reportFractal: () {},
+          ),
         ),
       ),
     );

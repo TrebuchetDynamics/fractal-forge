@@ -5030,14 +5030,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get textOverlaySubtitle => 'تیار تصویر پر مختصر عبارت لکھیں۔';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'تحریر کی تہ فعال ہے۔ ترمیم کے لیے دیر تک دبائیں۔';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'تحریر کی تہ بند ہے۔ عبارت لکھنے کے لیے دبائیں۔';
-
-  @override
   String get exportScreenResolution => 'اسکرین کا سائز';
 
   @override
@@ -7046,7 +7038,7 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'کیا تمام چھ اوزار ان کی اصل ترتیب میں دکھائیں؟';
+      'کیا تمام اوزار ان کی اصل ترتیب میں دکھائیں؟';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7550,22 +7542,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'رنگ چنیں۔ اتفاقی انتخاب کے لیے دیر تک دبائیں';
 
   @override
-  String get viewerToolsCompact => 'اوزار';
-
-  @override
-  String get viewerMoreTools => 'اوزار';
+  String get fullscreenAutoHideExit => 'خروج کا بٹن خود بخود چھپائیں';
 
   @override
   String get viewerToolOptions => 'اختیارات';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'کھوج اور حرکت';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'بصری اثرات';
-
-  @override
-  String get viewerActionSectionViewReport => 'منظر اور رپورٹ';
 
   @override
   String get viewerActionSettingsPalette => 'رنگ پٹی کی ترتیبات';
@@ -7586,28 +7566,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'اگلی رنگ پٹی';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'کھوج کی ترتیب';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'رنگ پٹی بدلیں';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'اگلی رنگ پٹی';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Fourier کی ترتیب';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'عبارت بدلیں';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'عبارت';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'رپورٹ';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'اتفاقی انتخاب';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

@@ -8,7 +8,6 @@ import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
-import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -86,9 +85,12 @@ void main() {
         'viewerPaletteButton':
             'Randomize palette. Long press for palette settings',
         'viewerRandomFractalFab': 'Random Fractal',
-        'viewerSaveShareButton':
-            'Share. Long press to save image',
-        'viewerToolsButton': 'Tools',
+        'viewerSaveShareButton': 'Share. Long press to save image',
+        'viewerFullscreenButton': 'Fullscreen view',
+        'viewerKaleidoscopeFab': 'Kaleidoscope',
+        'viewerFourierFab': 'Fourier view',
+        'viewerTextOverlayFab': 'Text overlay',
+        'viewerEditParametersAction': 'Controls',
       };
       final visible = toolbarNames.entries.where((entry) {
         final finder = find.byKey(ValueKey(entry.key));
@@ -106,9 +108,12 @@ void main() {
           operableControlNames(root)
               .where((name) => name == 'Mandelbrot. Show formula and limits.'),
           hasLength(1));
-      expect(operableControlNames(root), hasLength(visible.length + 2),
-          reason: 'visible toolbar tools, the title button and the canvas, '
-              'not hidden More rows');
+      expect(
+        operableControlNames(root),
+        hasLength(visible.length + 2),
+        reason: 'visible toolbar tools, the title button and the canvas, '
+            'no duplicate commands',
+      );
       expect(findUnnamedControls(root).map((c) => '$c').toList(), isEmpty);
       expect(findStackedStops(root), isEmpty);
       expect(findUnnamedSliders(root), isEmpty);
@@ -176,7 +181,7 @@ void main() {
 
     for (final scale in [1.0, 3.0]) {
       testWidgets(
-          'More tools remain named once with accessible targets at ${scale}x',
+          'Direct controls remain named once with accessible targets at ${scale}x',
           (tester) async {
         await tester.binding.setSurfaceSize(const Size(320, 568));
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -193,10 +198,9 @@ void main() {
             expect(target.width, greaterThanOrEqualTo(48), reason: entry.key);
             expect(target.height, greaterThanOrEqualTo(48), reason: entry.key);
             final root = semanticsRoot(tester);
-            // This harness has no HistoryProvider, so Redo is named but disabled.
             expect(
                 operableControlNames(root).where((name) => name == entry.value),
-                hasLength(entry.key == 'viewerRedoButton' ? 0 : 1),
+                hasLength(1),
                 reason: entry.key);
             expect(findUnnamedControls(root), isEmpty, reason: entry.key);
             expect(findStackedStops(root), isEmpty, reason: entry.key);
@@ -229,35 +233,15 @@ void main() {
         }.entries);
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await pumpAccessibilityTestFrames(tester);
-        await tester
-            .ensureVisible(find.byKey(const ValueKey('viewerToolsButton')));
-        await pumpAccessibilityTestFrames(tester);
-        await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
-        await pumpAccessibilityTestFrames(tester);
 
         final tools = {
-          'viewerRandomOptionsAction': 'Random options',
-          'viewerColorCycleButton': 'Next palette',
-          'viewerColorCycleButtonOptions': 'Palette settings',
-          'viewerAutoExploreButton': 'Start auto-explore',
-          'viewerAutoExploreButtonOptions': 'Exploration settings',
+          'viewerEditParametersAction': 'Controls',
+          'viewerPlayButton': 'Start auto-explore',
           'viewerKaleidoscopeFab': 'Kaleidoscope',
-          'viewerKaleidoscopeFabOptions': 'Kaleidoscope settings',
           'viewerFourierFab': 'Fourier view',
-          'viewerFourierFabOptions': 'Fourier settings',
           'viewerTextOverlayFab': 'Text overlay',
-          'viewerTextOverlayFabOptions': 'Edit text overlay',
-          'viewerRedoButton': 'Redo',
           'viewerFullscreenButton': 'Fullscreen view',
         };
-        // Suppressed primaries are also single, fully named menu stops.
-        for (final button in tester.widgetList<FloatingActionButtonWidget>(
-            find.descendant(
-                of: find.byType(BottomSheet),
-                matching: find.byType(FloatingActionButtonWidget)))) {
-          tools.putIfAbsent(
-              (button.key! as ValueKey<String>).value, () => button.tooltip);
-        }
         await audit(tools.entries);
         handle.dispose();
         await disposeAccessibilityTestWidget(tester);
@@ -270,11 +254,6 @@ void main() {
     testWidgets('fullscreen-unobtrusive mode stays accessible', (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(await buildApp());
-      await pumpAccessibilityTestFrames(tester);
-
-      await tester
-          .ensureVisible(find.byKey(const ValueKey('viewerToolsButton')));
-      await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
       await pumpAccessibilityTestFrames(tester);
       final fullscreen = find.byKey(const ValueKey('viewerFullscreenButton'));
       await tester.ensureVisible(fullscreen);
@@ -331,12 +310,6 @@ void main() {
           await tester.pumpWidget(await buildApp(textScale: 3.0));
           await pumpAccessibilityTestFrames(tester);
           final palette = find.byKey(const ValueKey('viewerPaletteButton'));
-          if (palette.evaluate().isEmpty) {
-            await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
-            await pumpAccessibilityTestFrames(tester);
-            await tester.ensureVisible(palette);
-            await pumpAccessibilityTestFrames(tester);
-          }
           await tester.ensureVisible(palette);
           await pumpAccessibilityTestFrames(tester);
           await tester.longPress(palette);

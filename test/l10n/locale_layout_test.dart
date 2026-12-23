@@ -392,9 +392,12 @@ void main() {
               matching: find.text(l.moduleMandelbrot),
             ),
           );
-          final tools = byKey('viewerToolsButton');
-          await screen('viewer', tools);
-          await tap(byKey('viewerSaveShareButton'), l.tooltipQuickSaveWithOptions);
+          final fullscreen = byKey('viewerFullscreenButton');
+          await tester.ensureVisible(fullscreen);
+          await tester.pumpAndSettle();
+          await screen('viewer', fullscreen);
+          await tap(
+              byKey('viewerSaveShareButton'), l.tooltipQuickSaveWithOptions);
           await screen('share', find.text(l.shareViewLinkCopy));
           final save = byKey('exportSaveButton');
           await screen('save', save);

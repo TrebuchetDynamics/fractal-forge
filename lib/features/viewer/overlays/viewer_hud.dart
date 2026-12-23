@@ -228,6 +228,7 @@ Widget _viewerBuildChromeHeader(
   Widget? extra,
   Widget? trailing,
   Widget? debugReport,
+  Widget? controls,
   required bool stackActions,
   Widget? below,
 }) {
@@ -269,6 +270,7 @@ Widget _viewerBuildChromeHeader(
         const SizedBox(width: 8),
         trailing,
       ],
+      if (!stackActions && controls != null) controls,
       if (!stackActions && debugReport != null) ...[
         const SizedBox(width: 8),
         debugReport,
@@ -285,6 +287,7 @@ Widget _viewerBuildChromeHeader(
         Wrap(spacing: 8, children: [
           if (favorite != null) favorite,
           if (trailing != null) trailing,
+          if (controls != null) controls,
           if (debugReport != null) debugReport,
         ]),
       if (below != null) below,

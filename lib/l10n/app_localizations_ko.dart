@@ -4892,12 +4892,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get textOverlaySubtitle => '렌더링한 이미지 위에 짧은 설명을 추가하세요.';
 
   @override
-  String get tooltipTextOverlayOn => '글자 겹치기가 켜져 있습니다. 길게 눌러 편집하세요.';
-
-  @override
-  String get tooltipTextOverlayOff => '글자 겹치기가 꺼져 있습니다. 눌러서 글자를 추가하세요.';
-
-  @override
   String get exportScreenResolution => '화면 크기';
 
   @override
@@ -6848,7 +6842,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get controlsRestoreToolbar => '도구 모음 복원';
 
   @override
-  String get controlsRestoreToolbarConfirm => '도구 6개를 모두 원래 순서대로 표시할까요?';
+  String get controlsRestoreToolbarConfirm => '도구를 모두 원래 순서대로 표시할까요?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7339,22 +7333,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerChooseColors => '색상 선택. 길게 누르면 무작위로 설정합니다.';
 
   @override
-  String get viewerToolsCompact => '도구';
-
-  @override
-  String get viewerMoreTools => '도구';
+  String get fullscreenAutoHideExit => '종료 버튼 자동 숨김';
 
   @override
   String get viewerToolOptions => '옵션';
-
-  @override
-  String get viewerActionSectionExploreAnimate => '탐색 및 애니메이션';
-
-  @override
-  String get viewerActionSectionVisualEffects => '시각 효과';
-
-  @override
-  String get viewerActionSectionViewReport => '보기 및 신고';
 
   @override
   String get viewerActionSettingsPalette => '팔레트 설정';
@@ -7375,28 +7357,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => '다음 팔레트';
 
   @override
-  String get viewerActionSettingsExploreCompact => '탐색 설정';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => '팔레트 편집';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => '다음 팔레트';
-
-  @override
-  String get viewerActionSettingsFourierCompact => '푸리에 설정';
-
-  @override
-  String get viewerActionSettingsTextCompact => '글자 편집';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => '글자';
-
-  @override
-  String get viewerActionSettingsReportCompact => '신고';
-
-  @override
-  String get viewerActionSettingsRandomCompact => '무작위 선택';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => '푸리에';

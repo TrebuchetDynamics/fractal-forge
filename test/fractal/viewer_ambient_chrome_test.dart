@@ -14,9 +14,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../helpers/viewer_test_app.dart';
 
 final _title = find.byKey(const Key('viewerTitleChip'));
-final _tools = find.byKey(const Key('viewerToolsButton'));
+final _mix = find.byKey(const Key('viewerRandomFractalFab'));
 final _pause = find.byKey(const Key('viewerAutoExploreStopButton'));
-final _play = find.byKey(const Key('viewerAutoExploreButton'));
+final _play = find.byKey(const Key('viewerPlayButton'));
 const _idle = Duration(seconds: 4);
 const _fade = Duration(milliseconds: 200);
 
@@ -48,8 +48,6 @@ Future<AutoExploreService> _start(
     rendererSettings: settings,
   ));
   await tester.pumpAndSettle();
-  await tester.tap(_tools);
-  await tester.pumpAndSettle();
   await tester.ensureVisible(_play);
   final service = tester.element(_play).read<AutoExploreService>();
   await tester.tap(_play);
@@ -70,12 +68,54 @@ double _opacity(WidgetTester tester, Finder chrome) {
 }
 
 void _expectChrome(WidgetTester tester, double opacity) {
-  for (final chrome in [_title, _tools, _pause]) {
+  for (final chrome in [_title, _play, _pause]) {
     expect(_opacity(tester, chrome), opacity, reason: '$chrome');
   }
 }
 
 void main() {
+  for (final mode in ['default', 'always visible', 'accessible']) {
+    testWidgets('fullscreen exit during exploration: $mode', (tester) async {
+      final service =
+          await _start(tester, accessibleNavigation: mode == 'accessible');
+      final fullscreen = find.byKey(const Key('viewerFullscreenButton'));
+      final exit = find.byTooltip('Exit fullscreen view');
+      await tester.ensureVisible(fullscreen);
+      await tester.pumpAndSettle();
+      if (mode == 'always visible') {
+        await tester.longPress(fullscreen);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Auto-hide exit button'));
+        await tester.pumpAndSettle();
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getBool('fullscreen_auto_hide_exit'), isFalse);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(fullscreen);
+      await tester.pumpAndSettle();
+      expect(_title, findsNothing);
+      expect(exit.hitTestable(), findsOneWidget);
+      await tester.pump(_idle);
+      await tester.pump(_fade);
+      expect(_opacity(tester, exit), mode == 'default' ? 0 : 1);
+      if (mode == 'default') {
+        await tester.tapAt(tester.getCenter(exit));
+        await tester.pumpAndSettle();
+        expect(_opacity(tester, exit), 1);
+        await tester.tap(exit);
+      } else if (mode == 'always visible') {
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      } else {
+        await tester.binding.handlePopRoute();
+      }
+      await tester.pumpAndSettle();
+      expect(_title, findsOneWidget);
+      expect(service.isExploring && !service.isPaused, isTrue);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
+
   testWidgets('continuous playback fades out and the first touch only reveals',
       (tester) async {
     final service = await _start(tester);
@@ -150,9 +190,12 @@ void main() {
     });
   }
 
-  testWidgets('tools sheet and controls HUD suspend auto-hide', (tester) async {
+  testWidgets('floating panel and controls HUD suspend auto-hide', (
+    tester,
+  ) async {
     final service = await _start(tester);
-    await tester.tap(_tools);
+    await tester.ensureVisible(_mix);
+    await tester.longPress(_mix);
     await tester.pumpAndSettle();
     await tester.pump(_idle);
     await tester.pump(_fade);

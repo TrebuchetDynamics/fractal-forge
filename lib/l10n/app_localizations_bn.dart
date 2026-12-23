@@ -5041,14 +5041,6 @@ class AppLocalizationsBn extends AppLocalizations {
   String get textOverlaySubtitle => 'তৈরি ছবির ওপর ছোট বিবরণ লিখুন।';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'ছবির ওপর লেখা চালু। সম্পাদনা করতে চেপে ধরুন।';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'ছবির ওপর লেখা বন্ধ। লেখা যোগ করতে ট্যাপ করুন।';
-
-  @override
   String get exportScreenResolution => 'পর্দার আকার';
 
   @override
@@ -7061,7 +7053,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'ছয়টি সরঞ্জামই কি আগের ক্রমে দেখাবেন?';
+      'সব সরঞ্জাম কি আগের ক্রমে দেখাবেন?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7563,22 +7555,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get viewerChooseColors => 'রং বাছুন। এলোমেলো রং নিতে চেপে ধরুন';
 
   @override
-  String get viewerToolsCompact => 'সরঞ্জাম';
-
-  @override
-  String get viewerMoreTools => 'সরঞ্জাম';
+  String get fullscreenAutoHideExit => 'প্রস্থান বোতাম স্বয়ংক্রিয়ভাবে লুকান';
 
   @override
   String get viewerToolOptions => 'বিকল্প';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'ভ্রমণ ও অ্যানিমেশন';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'দৃশ্যপ্রভাব';
-
-  @override
-  String get viewerActionSectionViewReport => 'দেখুন ও জানান';
 
   @override
   String get viewerActionSettingsPalette => 'প্যালেটের সেটিংস';
@@ -7599,28 +7579,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'পরের প্যালেট';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'ভ্রমণ সাজান';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'প্যালেট সম্পাদনা করুন';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'পরের প্যালেট';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Fourier সাজান';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'লেখা সম্পাদনা করুন';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'লেখা';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'জানান';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'এলোমেলো নির্বাচন';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

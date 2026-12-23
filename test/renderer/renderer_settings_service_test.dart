@@ -33,6 +33,49 @@ void main() {
       expect(service.hiddenViewerTools, isEmpty);
     }
 
+    test(
+      'legacy order keeps hidden choices and appends direct tools once',
+      () async {
+        const legacy = [
+          'saveShare',
+          'play',
+          'palette',
+          'controls',
+          'randomFractal',
+          'previous',
+        ];
+        SharedPreferences.setMockInitialValues({
+          'viewer_tool_order': legacy,
+          'viewer_hidden_tools': ['saveShare'],
+        });
+        final settings = await RendererSettingsService.create();
+        addTearDown(settings.dispose);
+        expect(settings.viewerToolOrder.map((t) => t.name), [
+          ...legacy,
+          'fullscreen',
+          'kaleidoscope',
+          'fourier',
+          'textOverlay',
+        ]);
+        expect(settings.hiddenViewerTools, {ViewerTool.saveShare});
+        final custom = settings.viewerToolOrder.reversed.toList();
+        expect(await settings.setViewerToolOrder(custom), isTrue);
+        expect(
+          await settings.setViewerToolVisible(ViewerTool.fourier, false),
+          isTrue,
+        );
+        final restored = await RendererSettingsService.create();
+        addTearDown(restored.dispose);
+        expect(restored.viewerToolOrder, custom);
+        expect(restored.hiddenViewerTools, {
+          ViewerTool.saveShare,
+          ViewerTool.fourier,
+        });
+        await restored.restoreViewerToolbar();
+        expectControlDefaults(restored);
+      },
+    );
+
     test('Debug and Controls reject failed writes and retain the latest choice',
         () async {
       final store = _PreferencesStore({'flutter.debug_mode_enabled': 'true'});

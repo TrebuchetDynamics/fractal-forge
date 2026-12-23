@@ -1,3 +1,4 @@
+import 'package:flutter_fractals/features/settings/settings_screen.dart';
 import 'dart:async';
 import 'dart:typed_data';
 import 'dart:ui' show Tristate;
@@ -18,8 +19,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../helpers/viewer_test_app.dart';
 
-final _tools = find.byKey(const Key('viewerToolsButton'));
-final _toggle = find.byKey(const Key('viewerAmbientSoundButton'));
+final _toggle = find.byKey(const Key('settingsAmbientSoundSwitch'));
 
 class _FakeEngine implements AmbientSoundEngine {
   int opens = 0;
@@ -85,14 +85,6 @@ Future<(RendererSettingsService, FractalController)> _openViewer(
   return (settings, controller);
 }
 
-Future<void> _openTools(WidgetTester tester) async {
-  await tester.ensureVisible(_tools);
-  await tester.tap(_tools);
-  await tester.pumpAndSettle();
-  await tester.ensureVisible(_toggle);
-  await tester.pumpAndSettle();
-}
-
 void main() {
   const oneSecond = Duration(seconds: 1);
   const twoSeconds = Duration(seconds: 2);
@@ -102,57 +94,36 @@ void main() {
   ) async {
     final engine = _FakeEngine();
     final (settings, _) = await _openViewer(tester, engine);
-    await _openTools(tester);
     expect(settings.ambientSoundEnabled, isFalse);
     expect(engine.opens, 0);
     expect(engine.volumes, isEmpty);
   });
 
-  testWidgets('Ambient sound matches the Kaleidoscope toggle row', (
+  testWidgets('Ambient sound lives in Settings, not the toolbar', (
     tester,
   ) async {
     final (settings, _) = await _openViewer(tester, _FakeEngine());
-    await _openTools(tester);
-    final ambient = find.text('Ambient sound');
-    final effect = find.text('Kaleidoscope');
-    final ambientStyle = tester.widget<Text>(ambient).style;
-    final effectStyle = tester.widget<Text>(effect).style!;
-    expect(ambientStyle?.fontSize, effectStyle.fontSize);
-    expect(ambientStyle?.fontWeight, effectStyle.fontWeight);
-    expect(
-      tester.getTopLeft(ambient).dx,
-      closeTo(tester.getTopLeft(effect).dx, 1),
+    expect(find.byKey(const Key('viewerAmbientSoundButton')), findsNothing);
+    await tester.binding.handlePopRoute();
+    await tester.pumpAndSettle();
+    final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+    unawaited(
+      navigator.push(
+        MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+      ),
     );
-
-    Finder iconIn(Finder title, IconData icon) => find.descendant(
-      of: find.ancestor(of: title, matching: find.byType(Row)).first,
-      matching: find.byIcon(icon),
-    );
-    expect(
-      tester.widget<Icon>(iconIn(ambient, Icons.volume_up_outlined)).color,
-      tester.widget<Icon>(iconIn(effect, Icons.filter_vintage_rounded)).color,
-    );
-    for (final title in [ambient, effect]) {
-      final toggle = iconIn(title, Icons.toggle_off_outlined);
-      expect(
-        tester.getRect(toggle).left,
-        greaterThanOrEqualTo(tester.getRect(title).right),
-      );
-    }
-
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(_toggle);
     await tester.tap(_toggle);
     await tester.pumpAndSettle();
     expect(settings.ambientSoundEnabled, isTrue);
-    expect(iconIn(ambient, Icons.toggle_on_outlined), findsOneWidget);
     await tester.tap(_toggle);
     await tester.pumpAndSettle();
     expect(settings.ambientSoundEnabled, isFalse);
-    expect(iconIn(ambient, Icons.toggle_off_outlined), findsOneWidget);
-    await tester.pump(oneSecond);
   });
 
   testWidgets(
-    'Tools fades in; depth glides; export and lifecycle mute the drone',
+    'Settings opt-in fades in; depth glides; export and lifecycle mute the drone',
     (tester) async {
       final engine = _FakeEngine();
       final (settings, controller) = await _openViewer(tester, engine);
@@ -162,8 +133,7 @@ void main() {
       final bounds = FractalController.wholeShapeBoundsFor('mandelbrot')!;
       controller.updateView(fitPlaneBounds(bounds, viewerSize));
       await tester.pumpAndSettle();
-      await _openTools(tester);
-      await tester.tap(_toggle);
+      await settings.setAmbientSoundEnabled(!settings.ambientSoundEnabled);
       await tester.pumpAndSettle();
       expect(settings.ambientSoundEnabled, isTrue);
       expect(engine.opens, 1);
@@ -171,7 +141,6 @@ void main() {
       final openingPitch = engine.tones.single.$1.rootHz;
 
       final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-      navigator.pop(); // Tools stays open when toggling.
       await tester.pumpAndSettle();
       controller.updateZoom(controller.view.zoom * 1.2);
       await tester.pumpAndSettle();
@@ -211,18 +180,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(engine.opens, 3);
 
-      await _openTools(tester);
-      await tester.tap(_toggle);
+      await settings.setAmbientSoundEnabled(!settings.ambientSoundEnabled);
       await tester.pumpAndSettle();
       expect(settings.ambientSoundEnabled, isFalse);
       expect(engine.volumes.last, (0.0, oneSecond));
       await tester.pump(oneSecond);
       expect(engine.releases, 3);
-      await tester.tap(_toggle);
+      await settings.setAmbientSoundEnabled(!settings.ambientSoundEnabled);
       await tester.pumpAndSettle();
       expect(engine.opens, 4);
-      navigator.pop();
-      await tester.pumpAndSettle();
       navigator.pop();
       await tester.pumpAndSettle();
       expect(find.text('Open viewer'), findsOneWidget);
@@ -233,18 +199,14 @@ void main() {
     },
   );
 
-  testWidgets('covering the viewer with a page stops audio, not Tools', (
-    tester,
-  ) async {
+  testWidgets('covering the viewer with a page stops audio', (tester) async {
     final engine = _FakeEngine();
     final (settings, _) = await _openViewer(tester, engine);
-    await _openTools(tester);
-    await tester.tap(_toggle);
+    await settings.setAmbientSoundEnabled(!settings.ambientSoundEnabled);
     await tester.pumpAndSettle();
     expect(engine.volumes.single, (settings.ambientSoundVolume, twoSeconds));
 
     final navigator = tester.state<NavigatorState>(find.byType(Navigator));
-    navigator.pop(); // Tools
     await tester.pumpAndSettle();
     unawaited(
       navigator.push<void>(
@@ -306,9 +268,8 @@ void main() {
     (tester) async {
       final pending = Completer<void>();
       final engine = _FakeEngine()..opening = pending.future;
-      await _openViewer(tester, engine);
-      await _openTools(tester);
-      await tester.tap(_toggle);
+      final (settings, _) = await _openViewer(tester, engine);
+      await settings.setAmbientSoundEnabled(!settings.ambientSoundEnabled);
       await tester.pumpAndSettle();
       expect(engine.opens, 1);
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
@@ -330,8 +291,7 @@ void main() {
     final pending = Completer<void>();
     final engine = _FakeEngine()..opening = pending.future;
     final (settings, _) = await _openViewer(tester, engine);
-    await _openTools(tester);
-    await tester.tap(_toggle);
+    await settings.setAmbientSoundEnabled(!settings.ambientSoundEnabled);
     await tester.pumpAndSettle();
     pending.completeError(StateError('No output device'));
     await tester.pumpAndSettle();
@@ -344,7 +304,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(engine.releases, 1);
     engine.opening = null;
-    await tester.tap(_toggle);
+    await settings.setAmbientSoundEnabled(!settings.ambientSoundEnabled);
     await tester.pumpAndSettle();
     expect(settings.ambientSoundEnabled, isTrue);
     expect(engine.volumes.single.$2, twoSeconds);
@@ -356,7 +316,7 @@ void main() {
     ('en', 'Ambient sound'),
     ('es', 'Sonido ambiental'),
   ]) {
-    testWidgets('Tools toggle is named once and reachable in $language', (
+    testWidgets('Settings toggle is named once and reachable in $language', (
       tester,
     ) async {
       tester.platformDispatcher.accessibilityFeaturesTestValue =
@@ -370,7 +330,15 @@ void main() {
         engine,
         locale: Locale(language),
       );
-      await _openTools(tester);
+      final navigator = tester.state<NavigatorState>(find.byType(Navigator));
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(builder: (_) => const SettingsScreen()),
+        ),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(_toggle);
+      await tester.pumpAndSettle();
       final size = tester.getSize(_toggle);
       expect(size.width, greaterThanOrEqualTo(48));
       expect(size.height, greaterThanOrEqualTo(48));
@@ -401,6 +369,8 @@ void main() {
             .isToggled,
         Tristate.isTrue,
       );
+      navigator.pop();
+      await tester.pumpAndSettle();
       expect(engine.volumes.single, (
         settings.ambientSoundVolume / 2,
         twoSeconds,

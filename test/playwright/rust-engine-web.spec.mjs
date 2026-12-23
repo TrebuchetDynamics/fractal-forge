@@ -1,3 +1,4 @@
+import { holdViewerTool } from './viewer-toolbar.mjs';
 import { expect, test } from 'playwright/test';
 
 test('Web Rust probe and Mandelbrot mini-copy dive', async ({ page }) => {
@@ -30,7 +31,7 @@ test('Web Rust probe and Mandelbrot mini-copy dive', async ({ page }) => {
   // Flutter places the accessibility activator outside the viewport.
   await page.locator('flt-semantics-placeholder').evaluate(node => node.click());
   await expect(page.getByRole('button', { name: /Mandelbrot\. Show formula/ })).toBeVisible();
-  await page.getByRole('button', { name: 'Tools', exact: true }).click();
+  await holdViewerTool(page, page.getByRole('button', { name: 'Start auto-explore', exact: true }));
   await page.getByRole('button', { name: 'Exploration settings', exact: true }).click();
   const miniCopy = page.getByRole('switch', { name: 'Dive to a mini copy' });
   await expect(miniCopy).not.toBeChecked();

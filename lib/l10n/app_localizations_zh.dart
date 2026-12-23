@@ -4872,12 +4872,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get textOverlaySubtitle => '在算繪出的影像上加一段簡短說明。';
 
   @override
-  String get tooltipTextOverlayOn => '已開啟疊加文字。長按即可編輯。';
-
-  @override
-  String get tooltipTextOverlayOff => '已關閉疊加文字。輕點即可新增文字。';
-
-  @override
   String get exportScreenResolution => '螢幕大小';
 
   @override
@@ -6800,7 +6794,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get controlsRestoreToolbar => '還原工具列';
 
   @override
-  String get controlsRestoreToolbarConfirm => '要依照原始順序顯示全部六項工具嗎？';
+  String get controlsRestoreToolbarConfirm => '要依照原始順序顯示全部工具嗎？';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7285,22 +7279,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerChooseColors => '選擇顏色。長按可隨機設定';
 
   @override
-  String get viewerToolsCompact => '工具';
-
-  @override
-  String get viewerMoreTools => '工具';
+  String get fullscreenAutoHideExit => '自動隱藏退出按鈕';
 
   @override
   String get viewerToolOptions => '選項';
-
-  @override
-  String get viewerActionSectionExploreAnimate => '探索與動畫';
-
-  @override
-  String get viewerActionSectionVisualEffects => '視覺特效';
-
-  @override
-  String get viewerActionSectionViewReport => '檢視與回報';
 
   @override
   String get viewerActionSettingsPalette => '色盤設定';
@@ -7321,28 +7303,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => '下一個色盤';
 
   @override
-  String get viewerActionSettingsExploreCompact => '探索設定';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => '編輯色盤';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => '下一個色盤';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Fourier 設定';
-
-  @override
-  String get viewerActionSettingsTextCompact => '編輯文字';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => '文字';
-
-  @override
-  String get viewerActionSettingsReportCompact => '回報';
-
-  @override
-  String get viewerActionSettingsRandomCompact => '隨機選項';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

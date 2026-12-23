@@ -5128,14 +5128,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Aggiungi una breve didascalia sull’immagine generata.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'Testo in sovrimpressione attivo. Tieni premuto per modificarlo.';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'Testo in sovrimpressione disattivato. Tocca per aggiungere del testo.';
-
-  @override
   String get exportScreenResolution => 'Dimensioni dello schermo';
 
   @override
@@ -7177,7 +7169,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'Mostrare tutti e sei gli strumenti nell’ordine originale?';
+      'Mostrare tutti gli strumenti nell’ordine originale?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7690,22 +7682,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Scegli i colori. Tieni premuto per sceglierli a caso';
 
   @override
-  String get viewerToolsCompact => 'Strumenti';
-
-  @override
-  String get viewerMoreTools => 'Strumenti';
+  String get fullscreenAutoHideExit =>
+      'Nascondi automaticamente il pulsante di uscita';
 
   @override
   String get viewerToolOptions => 'Opzioni';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'Esplora e anima';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'Effetti visivi';
-
-  @override
-  String get viewerActionSectionViewReport => 'Visualizza e segnala';
 
   @override
   String get viewerActionSettingsPalette => 'Impostazioni tavolozza';
@@ -7726,28 +7707,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'Tavolozza successiva';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'Configura esplorazione';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'Modifica tavolozza';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'Altra tavolozza';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Configura Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'Modifica testo';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'Testo';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'Segnala';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'Scelte casuali';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

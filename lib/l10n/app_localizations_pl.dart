@@ -5135,14 +5135,6 @@ class AppLocalizationsPl extends AppLocalizations {
       'Dodaj krótki podpis na wyrenderowanym obrazie.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'Tekst na obrazie włączony. Przytrzymaj, aby edytować.';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'Tekst na obrazie wyłączony. Dotknij, aby dodać tekst.';
-
-  @override
   String get exportScreenResolution => 'Rozmiar ekranu';
 
   @override
@@ -7174,7 +7166,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'Wyświetlić wszystkie sześć narzędzi w pierwotnej kolejności?';
+      'Wyświetlić wszystkie narzędzia w pierwotnej kolejności?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7688,22 +7680,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get viewerChooseColors => 'Wybierz kolory. Przytrzymaj, aby losować.';
 
   @override
-  String get viewerToolsCompact => 'Narzędzia';
-
-  @override
-  String get viewerMoreTools => 'Narzędzia';
+  String get fullscreenAutoHideExit => 'Automatycznie ukrywaj przycisk wyjścia';
 
   @override
   String get viewerToolOptions => 'Opcje';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'Odkrywaj i animuj';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'Efekty wizualne';
-
-  @override
-  String get viewerActionSectionViewReport => 'Widok i zgłoszenia';
 
   @override
   String get viewerActionSettingsPalette => 'Ustawienia palety';
@@ -7724,28 +7704,7 @@ class AppLocalizationsPl extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'Następna paleta';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'Opcje odkrywania';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'Edytuj paletę';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'Następna paleta';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Opcje Fouriera';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'Edytuj tekst';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'Tekst';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'Zgłoś';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'Opcje losowania';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';
