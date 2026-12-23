@@ -109,6 +109,7 @@ class ViewerPresentationCommands {
     required this.toggleFullscreen,
     required this.cycleColorScheme,
     required this.openPalettePicker,
+    this.openPaletteFromTools,
     required this.toggleKaleidoscope,
     required this.setKaleidoscopeSectors,
     required this.setKaleidoscopeMirror,
@@ -129,6 +130,9 @@ class ViewerPresentationCommands {
   final VoidCallback toggleFullscreen;
   final VoidCallback cycleColorScheme;
   final VoidCallback openPalettePicker;
+
+  /// Options rows disappear on activation; do not anchor to a departed row.
+  final VoidCallback? openPaletteFromTools;
   final VoidCallback toggleKaleidoscope;
   final ValueChanged<int> setKaleidoscopeSectors;
   final ValueChanged<bool> setKaleidoscopeMirror;
@@ -446,7 +450,8 @@ ViewerToolPresentation resolveViewerTool(
         settingsLabel: l10n.viewerActionSettingsPalette,
         settingsCaption: tiny ? l10n.viewerActionSettingsPaletteCompact : null,
         onPressed: gated(commands.presentation.cycleColorScheme),
-        onLongPress: gated(commands.presentation.openPalettePicker),
+        onLongPress: gated(commands.presentation.openPaletteFromTools ??
+            commands.presentation.openPalettePicker),
       );
     case ViewerTool.kaleidoscope:
       return ViewerToolPresentation(

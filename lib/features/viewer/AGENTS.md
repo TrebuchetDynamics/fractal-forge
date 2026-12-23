@@ -24,6 +24,7 @@ Full fractal viewer screen - the main interactive experience. Integrates the ren
 - Toolbar provides access to presets sheet, export sheet
 - A quick press on the toolbar's Edit button randomizes the parameters and a hold opens Controls. This is an owner decision; do not swap the two actions. See [ADR 0007](../../../docs/adr/0007-edit-quick-press-randomizes-parameters.md).
 - Route owners can use a `GlobalKey<FractalViewerRouteState>` to read `isNavigationBlocked` before replacing controller state. The narrow handle covers export destination selection, active export flow, looper export selection, and coordinator-owned work; the concrete viewer state remains private.
+- Hold Color for the viewer-local `ViewerPanelHost`; quick Color still randomizes and Tools → Next palette still cycles. `ViewerPanelSurface` sits beside the canvas. Pass the trigger focus node (or null for an unanchored entry), check `panel.isCurrent` before applying delayed work, and dismiss with `panel.close()`, never a route pop. Use `ViewerOverlayFlow` for modal workflows.
 
 ### Testing Requirements
 

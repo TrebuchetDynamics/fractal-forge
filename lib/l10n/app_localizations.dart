@@ -13193,11 +13193,17 @@ abstract class AppLocalizations {
   /// **'Kaleidoscope rotation'**
   String get hudSemanticKaleidoscopeRotation;
 
-  /// No description provided for @palettePickerSubtitle.
+  /// Empty Color panel when the fractal offers no named palettes. Keep short for phones.
   ///
   /// In en, this message translates to:
-  /// **'Choose a palette for this render.'**
-  String get palettePickerSubtitle;
+  /// **'No palette choices for this fractal.'**
+  String get paletteChoicesUnavailable;
+
+  /// Short label and spoken name of the Color panel slider that shifts the palette.
+  ///
+  /// In en, this message translates to:
+  /// **'Offset'**
+  String get paletteOffset;
 
   /// No description provided for @settingsAccessibilitySubtitle.
   ///

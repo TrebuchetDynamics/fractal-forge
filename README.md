@@ -25,7 +25,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 1. Under **Start here**, open **Julia**.
 2. Right-click the image (on touch, press and hold). Choose **Open Presets**, then **Coral Reef** under **Built-in**.
-3. Hold **Color** to open the palette picker. A quick press picks a random palette. If you don’t see **Color**, open **Tools** and click the gear beside **Next palette**. Choose **Fire**, then close the panel.
+3. Hold **Color** (or press **Shift+Enter** on it) to open the floating palette panel. A quick press picks a random palette. If you don’t see **Color**, open **Tools** and click the gear beside **Next palette**. Choose **Fire**. You can still pan and zoom the artwork. Tap outside, press **Escape** or **Back**, or use **Close** to dismiss the panel.
 4. Hold **Edit** to open **Controls**, or choose **Tools** → **Controls**. A quick press of **Edit** shuffles the parameters. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
 5. If your preview offers image export, open **Tools** → **Save & share** → **Export**. If **PNG** isn’t selected, choose **Customize** and set **Format** to **PNG**. Choose **Save image** to download your edited view.
 

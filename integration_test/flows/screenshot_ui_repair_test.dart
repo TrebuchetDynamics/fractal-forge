@@ -316,7 +316,11 @@ void main() {
           controller.selectModule(registry.byId('f1046_svensson_wave'),
               animate: false);
           await pumpForUiTransition(tester);
+          final initialView = controller.view;
           await longPressAction('viewerPaletteButton');
+          final panel = find.byKey(const Key('viewerPanel'));
+          expect(panel, findsOneWidget);
+          expect(find.byType(BottomSheet), findsNothing);
           final initialPalette =
               (controller.params['colorScheme'] as num).round();
           expectActualPalettePreview(
@@ -347,8 +351,12 @@ void main() {
                   of: finalPalette,
                   matching: find.byIcon(Icons.check_circle_rounded)),
               findsOneWidget);
+          expect(controller.view.pan, initialView.pan);
+          expect(controller.view.zoom, initialView.zoom);
+          expect(controller.view.rotation, initialView.rotation);
           await capture('$tag-palette-selected');
           await closeSheet();
+          expect(panel, findsNothing);
 
           controller.selectModule(registry.byId('f0490_tangent_mandelbrot'),
               animate: false);

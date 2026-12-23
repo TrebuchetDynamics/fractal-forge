@@ -7071,7 +7071,11 @@ class AppLocalizationsAr extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'دوران المشكال';
 
   @override
-  String get palettePickerSubtitle => 'اختر لوحة ألوان لهذا الرسم.';
+  String get paletteChoicesUnavailable =>
+      'لا توجد لوحات ألوان متاحة لهذا الفركتال.';
+
+  @override
+  String get paletteOffset => 'الإزاحة';
 
   @override
   String get settingsAccessibilitySubtitle =>

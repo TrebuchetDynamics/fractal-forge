@@ -7032,7 +7032,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'Góc xoay kính vạn hoa';
 
   @override
-  String get palettePickerSubtitle => 'Chọn bảng màu cho ảnh này.';
+  String get paletteChoicesUnavailable =>
+      'Không có bảng màu để chọn cho phân dạng này.';
+
+  @override
+  String get paletteOffset => 'Độ lệch';
 
   @override
   String get settingsAccessibilitySubtitle =>

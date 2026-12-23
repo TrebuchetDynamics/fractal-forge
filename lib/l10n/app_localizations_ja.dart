@@ -6828,7 +6828,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => '万華鏡の回転';
 
   @override
-  String get palettePickerSubtitle => '描画に使うパレットを選びます。';
+  String get paletteChoicesUnavailable => 'このフラクタルではパレットを選択できません。';
+
+  @override
+  String get paletteOffset => 'オフセット';
 
   @override
   String get settingsAccessibilitySubtitle => '高コントラスト、動きの軽減、タップ領域の拡大';

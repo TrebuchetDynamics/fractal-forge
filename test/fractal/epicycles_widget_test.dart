@@ -82,6 +82,36 @@ void main() {
     expect(tester.binding.transientCallbackCount, 0);
   });
 
+  testWidgets('an outside tap dismisses Color without starting a stroke', (
+    tester,
+  ) async {
+    await openEpicycles(tester);
+    await tester.tap(find.text('Draw'));
+    await tester.pumpAndSettle();
+    final color = find.byKey(const Key('viewerPaletteButton'));
+    final panel = find.byKey(const Key('viewerPanel'));
+    final start = tester.getCenter(find.byKey(_plot));
+    await tester.longPress(color);
+    await tester.pumpAndSettle();
+    expect(panel, findsOneWidget);
+    await tester.tapAt(start);
+    await tester.pumpAndSettle();
+    expect(panel, findsNothing);
+    expect(find.textContaining('Draw one stroke'), findsOneWidget);
+    expect(bridge.lastStroke, isNull);
+
+    await tester.longPress(color);
+    await tester.pumpAndSettle();
+    final stroke = await tester.startGesture(start);
+    for (var i = 0; i < 12; i++) {
+      await stroke.moveBy(Offset(10, i.isOdd ? 3 : -5));
+    }
+    await stroke.up();
+    await tester.pumpAndSettle();
+    expect(bridge.lastStroke, isNotNull);
+    expect(panel, findsOneWidget);
+  });
+
   testWidgets('a short stroke keeps the path; a longer retry replaces it', (
     tester,
   ) async {

@@ -11,6 +11,7 @@ import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_overlay_flow.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
+import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
@@ -37,6 +38,12 @@ class FractalViewControls extends StatelessWidget {
   final bool reportInHeader;
   final bool supportsAuxiliaryTools;
   final ViewerCommands commands;
+
+  /// Current opening; actions dismiss only the editor they were built with.
+  final ViewerPanel? panel;
+
+  /// Anchor and focus target for the Color tool.
+  final FocusNode? paletteFocus;
 
   /// Whether the viewer is showing the discovery save chip.
   final bool saveOffered;
@@ -67,6 +74,8 @@ class FractalViewControls extends StatelessWidget {
     this.compactViewport = false,
     this.supportsAuxiliaryTools = true,
     required this.commands,
+    this.panel,
+    this.paletteFocus,
     this.saveOffered = false,
     this.bottomRow,
   });
@@ -172,8 +181,9 @@ class FractalViewControls extends StatelessWidget {
                       label: l10n.tooltipReportFractal,
                       showLabel: false,
                       sortOrder: ViewerToolLayout.rail.length.toDouble(),
-                      onPressed:
-                          isExporting ? null : commands.share.reportFractal,
+                      onPressed: isExporting
+                          ? null
+                          : _action(commands.share.reportFractal),
                     ),
                   _ViewerTool(
                     toolKey: const ValueKey('viewerToolsButton'),
@@ -182,7 +192,8 @@ class FractalViewControls extends StatelessWidget {
                     semanticLabel: l10n.viewerMoreTools,
                     showLabel: toolsCaption,
                     sortOrder: ViewerToolLayout.rail.length + 1.0,
-                    onPressed: isExporting ? null : toolContext.onShowMore,
+                    onPressed:
+                        isExporting ? null : _action(toolContext.onShowMore),
                   ),
                 ];
                 Key? exportKey(_ViewerTool button) =>
@@ -368,6 +379,15 @@ class FractalViewControls extends StatelessWidget {
     );
   }
 
+  VoidCallback? _action(VoidCallback? action) {
+    if (action == null || panel == null) return action;
+    return () {
+      if (!panel!.isCurrent) return;
+      panel!.close(ViewerPanelClose.action);
+      action();
+    };
+  }
+
   _ViewerTool _railTool(ViewerTool tool, ViewerToolContext context, int order,
       {required bool showLabel}) {
     final presentation = resolveViewerTool(tool, context);
@@ -380,8 +400,14 @@ class FractalViewControls extends StatelessWidget {
       primary: presentation.primary,
       showLabel: showLabel,
       sortOrder: order.toDouble(),
-      onPressed: presentation.enabled ? presentation.onPressed : null,
-      onLongPress: presentation.enabled ? presentation.onLongPress : null,
+      open: panel?.tool == tool,
+      focusNode: tool == ViewerTool.palette ? paletteFocus : null,
+      onPressed: presentation.enabled ? _action(presentation.onPressed) : null,
+      onLongPress: !presentation.enabled
+          ? null
+          : tool == ViewerTool.palette
+              ? presentation.onLongPress
+              : _action(presentation.onLongPress),
     );
   }
 
@@ -931,6 +957,8 @@ class _ViewerTool extends StatefulWidget {
   final IconData? trailingIcon;
   final VoidCallback? onPressed;
   final VoidCallback? onLongPress;
+  final bool open;
+  final FocusNode? focusNode;
   final bool row;
   final bool dense;
   final bool primary;
@@ -950,6 +978,8 @@ class _ViewerTool extends StatefulWidget {
       this.trailingIcon,
       this.onPressed,
       this.onLongPress,
+      this.open = false,
+      this.focusNode,
       this.row = false,
       this.dense = false,
       this.primary = false,
@@ -974,6 +1004,12 @@ class _ViewerToolState extends State<_ViewerTool> {
         largeTargets:
             context.watch<AccessibilityService?>()?.largeTargetsEnabled ??
                 false);
+    final lavender = AppColors.primaryLight.computeLuminance();
+    final background = colors.surface.computeLuminance();
+    final accent = colors.primary != HighContrastColors.primary &&
+            (lavender + .05) / (background + .05) >= 3
+        ? AppColors.primaryLight
+        : colors.primary;
     final disabled = widget.onPressed == null && widget.onLongPress == null;
     final foreground = widget.primary
         ? colors.onPrimary
@@ -1070,6 +1106,7 @@ class _ViewerToolState extends State<_ViewerTool> {
                   alwaysIncludeSemantics: true,
                   child: FloatingActionButtonWidget(
                     key: widget.toolKey,
+                    focusNode: widget.focusNode,
                     icon: widget.icon,
                     tooltip: widget.semanticLabel ?? widget.label,
                     semanticHint: widget.semanticHint,
@@ -1123,7 +1160,9 @@ class _ViewerToolState extends State<_ViewerTool> {
                       : Border.all(
                           color: _focused
                               ? HighContrastColors.focusIndicator
-                              : Colors.transparent,
+                              : widget.open
+                                  ? accent
+                                  : Colors.transparent,
                           width: AccessibleSizing.focusIndicatorWidth),
                 ),
                 // Keep the reason for a disabled action readable.
@@ -1148,6 +1187,7 @@ class FloatingActionButtonWidget extends AppToolButton {
     super.key,
     required super.icon,
     required super.tooltip,
+    super.focusNode,
     super.semanticHint,
     super.onPressed,
     super.onLongPress,

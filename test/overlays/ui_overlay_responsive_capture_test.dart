@@ -116,6 +116,19 @@ void main() {
     expect(result.png, isNotEmpty);
   });
 
+  for (final row in rows.where((r) =>
+      r['state'] == 'palette-last-selected' && r['category'] == 'stress')) {
+    testWidgets('floating Color captures ${row['id']} with reachable Close',
+        (tester) async {
+      await loadOverlayCaptureFonts(tester);
+      final result = await captureOverlayRow(tester, row);
+      expect(result.failures, isEmpty);
+      final panel = result.measurements!['overlay'] as List;
+      expect(panel[2] - panel[0], lessThanOrEqualTo(320));
+      expect(result.measurements!['state_anchor'], isNotNull);
+    });
+  }
+
   testWidgets('modal preview is decoded and inside the outer capture boundary',
       (tester) async {
     await loadOverlayCaptureFonts(tester);

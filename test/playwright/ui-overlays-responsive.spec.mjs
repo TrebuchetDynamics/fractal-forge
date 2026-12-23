@@ -120,7 +120,8 @@ async function viewerState(page) {
 
 async function readyViewer(page, row, observation, metadata) {
   const module = row.state === 'controls-3d' ? 'mandelbulb' : 'mandelbrot';
-  const query = row.state === 'palette-last-selected' ? '&colorScheme=63' : '';
+  const query = row.state === 'palette-last-selected' ? '&colorScheme=63' :
+    row.state === 'palette-top' ? '&colorScheme=0' : '';
   const marker = `PLAYWRIGHT_CATALOG_SMOKE_FIRST_FRAME:${module}`;
   const frame = page.waitForEvent('console', { predicate: (message) => message.text().includes(marker), timeout: 20_000 });
   const bundle = page.waitForResponse((response) => new URL(response.url()).pathname === '/main.dart.js',
@@ -210,10 +211,10 @@ async function openSurface(page, row, c) {
         mergedTitle: true });
     case 'palette-top':
       await tool('viewerActionSettingsPalette');
-      return surface('paramColorScheme', { marker: b('colorFire') });
+      return surface('paramColorScheme', { marker: starts('button', 'colorFire') });
     case 'palette-last-selected': {
       await tool('viewerActionSettingsPalette');
-      const selected = b(lastPalette[row.inputs.locale]);
+      const selected = starts('button', lastPalette[row.inputs.locale]);
       await expect(selected).toHaveAttribute('aria-current', 'true');
       return surface('paramColorScheme', { marker: selected, anchor: selected, terminalFirst: true });
     }

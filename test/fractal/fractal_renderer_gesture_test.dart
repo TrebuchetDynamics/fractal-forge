@@ -19,6 +19,7 @@ void main() {
   Widget buildTestWidget(
     FractalController controller, {
     Locale? locale,
+    VoidCallback? onPanelTap,
     Size surfaceSize = const Size(300, 300),
     RendererSettingsService? settings,
     VoidCallback? onOpenControls,
@@ -48,6 +49,7 @@ void main() {
             width: surfaceSize.width,
             height: surfaceSize.height,
             child: FractalRenderer(
+              onPanelTap: onPanelTap,
               onOpenControls: onOpenControls,
               onOpenPresets: onOpenPresets,
               onOpenExport: onOpenExport,
@@ -61,6 +63,35 @@ void main() {
       ),
     );
   }
+
+  testWidgets('panel dismissal cannot seed raw zoom; wheel stays live', (
+    tester,
+  ) async {
+    final controller = FractalController(ModuleRegistry());
+    addTearDown(controller.dispose);
+    var taps = 0;
+    await tester.pumpWidget(
+      buildTestWidget(controller, onPanelTap: () => taps++),
+    );
+    const point = Offset(150, 150);
+    final zoom = controller.view.zoom;
+    await tester.tapAt(point, kind: PointerDeviceKind.mouse);
+    expect(taps, 1);
+    await tester.pumpWidget(buildTestWidget(controller));
+    await tester.pump(const Duration(milliseconds: 60));
+    await tester.tapAt(point);
+    await tester.pumpAndSettle();
+    expect(controller.view.zoom, zoom);
+    await tester.pumpWidget(
+      buildTestWidget(controller, onPanelTap: () => taps++),
+    );
+    await tester.sendEventToBinding(
+      const PointerScrollEvent(position: point, scrollDelta: Offset(0, -120)),
+    );
+    await tester.pumpAndSettle();
+    expect(controller.view.zoom, greaterThan(zoom));
+    expect(taps, 1);
+  });
 
   testWidgets('disabled double-tap leaves zoom unchanged', (tester) async {
     SharedPreferences.setMockInitialValues({});

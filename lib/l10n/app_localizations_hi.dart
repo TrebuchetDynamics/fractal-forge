@@ -7032,7 +7032,11 @@ class AppLocalizationsHi extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'बहुरूपदर्शी का घुमाव';
 
   @override
-  String get palettePickerSubtitle => 'इस चित्र के लिए रंगपट्टी चुनें।';
+  String get paletteChoicesUnavailable =>
+      'इस फ्रैक्टल के लिए कोई रंगपट्टी नहीं चुन सकते।';
+
+  @override
+  String get paletteOffset => 'खिसकाव';
 
   @override
   String get settingsAccessibilitySubtitle =>

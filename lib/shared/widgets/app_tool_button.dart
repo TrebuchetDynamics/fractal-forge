@@ -15,6 +15,9 @@ class AppToolButton extends StatefulWidget {
   final IconData icon;
   final String tooltip;
   final String? semanticHint;
+
+  /// Optional owner-provided focus target for returning from an editor.
+  final FocusNode? focusNode;
   final VoidCallback? onPressed;
   final VoidCallback? onLongPress;
   final bool isPrimary;
@@ -34,6 +37,7 @@ class AppToolButton extends StatefulWidget {
     required this.icon,
     required this.tooltip,
     this.semanticHint,
+    this.focusNode,
     this.onPressed,
     this.onLongPress,
     this.isPrimary = false,
@@ -96,6 +100,7 @@ class _AppToolButtonState extends State<AppToolButton> {
         child: Tooltip(
           message: widget.tooltip,
           child: FocusableActionDetector(
+            focusNode: widget.focusNode,
             enabled: !disabled,
             onShowFocusHighlight: (value) => setState(() => _focused = value),
             mouseCursor:

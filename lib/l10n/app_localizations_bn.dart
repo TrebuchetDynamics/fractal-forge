@@ -7049,7 +7049,11 @@ class AppLocalizationsBn extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'বিচিত্রদর্শীর ঘূর্ণন';
 
   @override
-  String get palettePickerSubtitle => 'এই ছবির জন্য প্যালেট বাছুন।';
+  String get paletteChoicesUnavailable =>
+      'এই ফ্র্যাক্টালের জন্য কোনো প্যালেট বেছে নেওয়া যায় না।';
+
+  @override
+  String get paletteOffset => 'সরণ';
 
   @override
   String get settingsAccessibilitySubtitle =>

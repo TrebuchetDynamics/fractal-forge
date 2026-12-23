@@ -7162,7 +7162,11 @@ class AppLocalizationsRu extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'Поворот калейдоскопа';
 
   @override
-  String get palettePickerSubtitle => 'Выберите палитру для этого изображения.';
+  String get paletteChoicesUnavailable =>
+      'Для этого фрактала нет палитр на выбор.';
+
+  @override
+  String get paletteOffset => 'Смещение';
 
   @override
   String get settingsAccessibilitySubtitle =>

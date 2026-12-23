@@ -2434,7 +2434,8 @@
   "hudRandomizeTooltip": "Aleatorizar parámetros",
   "hudSemanticKaleidoscopeSectors": "Sectores del kaleidoscopio",
   "hudSemanticKaleidoscopeRotation": "Rotación del kaleidoscopio",
-  "palettePickerSubtitle": "Elige una paleta para este render.",
+  "paletteChoicesUnavailable": "No hay paletas para elegir en este fractal.",
+  "paletteOffset": "Desfase",
 
   "settingsAccessibilitySubtitle": "Alto contraste, movimiento reducido, objetivos grandes",
   "settingsControlsSubtitle": "Ajusta los gestos táctiles y las herramientas del visor",

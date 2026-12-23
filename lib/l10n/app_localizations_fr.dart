@@ -7159,7 +7159,11 @@ class AppLocalizationsFr extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'Rotation du kaléidoscope';
 
   @override
-  String get palettePickerSubtitle => 'Choisissez une palette pour ce rendu.';
+  String get paletteChoicesUnavailable =>
+      'Aucune palette au choix pour cette fractale.';
+
+  @override
+  String get paletteOffset => 'Décalage';
 
   @override
   String get settingsAccessibilitySubtitle =>

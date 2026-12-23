@@ -7030,7 +7030,11 @@ class AppLocalizationsFa extends AppLocalizations {
   String get hudSemanticKaleidoscopeRotation => 'چرخش زیبابین';
 
   @override
-  String get palettePickerSubtitle => 'برای این تصویر پالتی انتخاب کنید.';
+  String get paletteChoicesUnavailable =>
+      'برای این فراکتال پالتی برای انتخاب وجود ندارد.';
+
+  @override
+  String get paletteOffset => 'جابه‌جایی';
 
   @override
   String get settingsAccessibilitySubtitle =>

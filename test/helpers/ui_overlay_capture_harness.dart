@@ -699,10 +699,14 @@ Future<OverlayCaptureResult> captureOverlayRow(
       history = HistoryProvider(store: historyStore);
       if (state == 'controls-3d')
         controller.selectModule(registry.byId('mandelbulb'), animate: false);
-      if (state == 'palette-last-selected') {
+      if (state == 'palette-top' || state == 'palette-last-selected') {
         final parameter = controller.module.parameters
             .singleWhere((p) => p.id == 'colorScheme');
-        controller.updateParam('colorScheme', parameter.options.last.value);
+        controller.updateParam(
+            'colorScheme',
+            state == 'palette-top'
+                ? parameter.options.first.value
+                : parameter.options.last.value);
       }
       if (state == 'presets-user-populated' || state == 'preset-rename') {
         await store.saveUserPreset(FractalPreset(
@@ -982,6 +986,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
           reason: 'Title not visible before capture');
       final surface = switch (state) {
         _ when state.startsWith('controls-') => _key('controlsHudSurface'),
+        'palette-top' || 'palette-last-selected' => _key('viewerPanel'),
         'looper-empty' || 'looper-ready' => find.byType(LooperSheet),
         'export-progress' => find.byType(SingleChildScrollView).first,
         _ when find.byType(AlertDialog).evaluate().isNotEmpty =>
