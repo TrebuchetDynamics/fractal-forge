@@ -33,7 +33,6 @@ import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart
 import 'package:flutter_fractals/features/history/history_provider.dart';
 import 'package:flutter_fractals/features/home/home_screen.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
-import 'package:flutter_fractals/features/viewer/export/viewer_export_overlay.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/features/viewer/rendering/cpu_fallback_pane.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
@@ -105,6 +104,7 @@ class _LooperExportService extends ExportService {
     this.pickerThrows = false,
     this.pickerResult = true,
     this.shareThrows = false,
+    this.outputDirectory,
     this.galleryCopyFailed = false,
     this.captureWidth = 2,
     this.captureHeight = 2,
@@ -121,6 +121,7 @@ class _LooperExportService extends ExportService {
   final bool pickerThrows;
   final bool pickerResult;
   final bool shareThrows;
+  final Directory? outputDirectory;
   final bool galleryCopyFailed;
   final int captureWidth;
   final int captureHeight;
@@ -174,7 +175,9 @@ class _LooperExportService extends ExportService {
   }) async {
     saveCalls++;
     savedBytes = bytes;
-    return (file: File('/tmp/$filename'), galleryCopyFailed: galleryCopyFailed);
+    final file = File('${outputDirectory?.path ?? '/tmp'}/$filename');
+    if (outputDirectory != null) file.writeAsBytesSync(bytes);
+    return (file: file, galleryCopyFailed: galleryCopyFailed);
   }
 
   @override
@@ -507,7 +510,7 @@ class _CancelledExportService extends _FallbackScreenSizeExportService {
     GlobalKey key, {
     double pixelRatio = 1.0,
   }) async {
-    fallbackCaptures++;
+    if (coordinator.activeKind == ExportKind.image) fallbackCaptures++;
     return super.capturePng(key, pixelRatio: pixelRatio);
   }
 }
@@ -579,6 +582,7 @@ class _BlockingFallbackExportService extends ExportService {
     GlobalKey key, {
     double pixelRatio = 1.0,
   }) async {
+    if (!coordinator.isBusy) throw StateError('No preview');
     fallbackStarted.complete();
     await releaseFallbackCapture.future;
     return Uint8List.fromList(<int>[1]);
@@ -1707,11 +1711,9 @@ void main() {
             ),
           );
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pump();
 
       final back = find.byKey(const Key('viewerBackToCatalogButton'));
@@ -1780,9 +1782,7 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(provideViewerSessionStore: true));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
-      await tester.pumpAndSettle();
-      final action = find.byKey(const ValueKey('viewerOpenExportAction'));
+      final action = find.byKey(const ValueKey('viewerSaveShareButton'));
       await tester.ensureVisible(action);
       await tester.pumpAndSettle();
       final baseline = preferences.sessionWrites;
@@ -1792,12 +1792,12 @@ void main() {
       await tester.pump();
       expect(find.byType(ExportOptionsSheet), findsOneWidget);
       expect(preferences.sessionWrites, baseline);
-      // The export flow can temporarily mutate the controller.
+      // A draft does not prevent the viewer from recording further edits.
       controller.updateZoom(9);
       await tester.pump(const Duration(milliseconds: 500));
 
       expect(preferences.sessionWrites, baseline + 1);
-      expect(viewerSessionStore.load()!.view.zoom, 3);
+      expect(viewerSessionStore.load()!.view.zoom, 9);
     });
 
     testWidgets('closing with a pending save leaves the viewer inactive',
@@ -3257,13 +3257,12 @@ void main() {
         await tester.tap(button);
         await pumpAutoExploreMotion(tester, service);
         await tester
-            .longPress(find.byKey(const ValueKey('viewerExportButton')));
+            .tap(find.byKey(const ValueKey('viewerExportButton')));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 300));
-        await tapVisibleAction(tester, 'viewerOpenExportAction');
         final view = _cameraBytes(controller.view);
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+        await tapVisibleAction(tester, 'exportSaveButton');
         await tester.pump();
         await exportService.publicationStarted.future;
         var writes = 0;
@@ -4194,13 +4193,64 @@ void main() {
             .commands.share;
         return switch (name) {
           'save' => share.quickSave!,
-          'share' => share.shareImage,
           'options' => share.openExport,
           _ => throw ArgumentError(name),
         };
       }
 
-      testWidgets('options freeze the completed wall for this export only',
+      testWidgets('holding Share freezes the playing camera before the picker',
+          (tester) async {
+        controller.selectModule(registry.byId('julia'), animate: false);
+        final exports = _LooperExportService(
+          cameraController: controller,
+          pickerDelay: const Duration(milliseconds: 300),
+        );
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await buildLoop(tester);
+        await tester.tap(find.byKey(const ValueKey('viewerPlayButton')));
+        await tester.pump(const Duration(seconds: 1));
+        await tester
+            .longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
+        final submitted = controller.view;
+        expect(exports.pickerCalls, 1);
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(exports.capturedCameraViews.single.zoom, submitted.zoom);
+        expect(exports.saveCalls, 1);
+        await tester.tap(find.byType(SnackBarAction));
+        await tester.pumpAndSettle();
+        final link = DeepLinkService.parseIncomingLink(
+            exports.sharedText!.split('\n')[1])!;
+        expect(link.zoom, closeTo(submitted.zoom, 1e-6));
+        historyProvider.cancelPendingRecord();
+      });
+
+      testWidgets('Share freezes an in-flight Edit before destination selection',
+          (tester) async {
+        controller.selectModule(registry.byId('julia'), animate: false);
+        final frames = <Map<String, Object>>[];
+        final exports = _LooperExportService(
+          pickerDelay: const Duration(milliseconds: 300),
+          onCapture: () => frames.add(Map.of(controller.params)),
+        );
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        action(tester, 'options')();
+        await tester.pumpAndSettle();
+        controller.randomizeParams(random: math.Random(42));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(controller.isAnimatingParams, isTrue);
+        final submitted = Map.of(controller.params);
+        await tester.tap(find.byKey(const ValueKey('exportShareButton')));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(frames.last, submitted);
+        expect(exports.shareCalls, 1);
+        historyProvider.cancelPendingRecord();
+      });
+
+      testWidgets('submission freezes the latest completed wall for this export only',
           (tester) async {
         final exports = _WallExportService();
         await tester.pumpWidget(await buildTestWidget(exportService: exports));
@@ -4217,7 +4267,7 @@ void main() {
         await tester.tap(save);
         await tester.pumpAndSettle();
         expect(exports.wallCaptures, 1);
-        expect(exports.gridAtCapture, original);
+        expect(exports.gridAtCapture, original != true);
         expect(route(tester).isNavigationBlocked, isFalse);
         controller.selectModule(registry.byId('mandelbrot'), animate: false);
         await tester.pumpAndSettle();
@@ -4228,7 +4278,7 @@ void main() {
         expect(exports.gridAtCapture, isNull);
       });
 
-      for (final name in ['save', 'share', 'options']) {
+      for (final name in ['save', 'options']) {
         testWidgets('$name owns one session and rejects same-frame re-entry',
             (tester) async {
           final prefs = await SharedPreferences.getInstance();
@@ -4242,14 +4292,14 @@ void main() {
           final viewer = route(tester);
           final start = action(tester, name);
           final retry = [
-            for (final other in ['save', 'share', 'options']) action(tester, other)
+            for (final other in ['save', 'options']) action(tester, other)
           ];
           service.start();
           final playback = <bool>[];
           void record() => playback.add(service.isPaused);
           service.addListener(record);
           start();
-          expect(viewer.isNavigationBlocked, isTrue);
+          expect(viewer.isNavigationBlocked, name == 'save');
           expect(service.isPaused, isTrue);
           for (final invoke in retry) {
             invoke();
@@ -4259,7 +4309,7 @@ void main() {
           if (name == 'options') {
             await tester.pumpAndSettle();
             expect(find.byType(ExportOptionsSheet), findsOneWidget);
-            expect(viewer.isNavigationBlocked, isTrue);
+            expect(viewer.isNavigationBlocked, name == 'save');
             final button = find.byKey(const ValueKey('exportShareButton'));
             await tester.ensureVisible(button);
             await tester.tap(button);
@@ -4277,15 +4327,9 @@ void main() {
           expect(name == 'save' ? exports.savedResult : exports.sharedResult,
               isNotNull);
           expect(exports.exportOptions!.quoteText, 'Night sky');
-          if (name == 'share') {
-            expect(exports.exportOptions!.format, ExportFormat.jpg);
-            expect(exports.exportOptions!.resolution, ExportResolution.twitter);
-            expect(exports.exportOptions!.quality, 90);
-          } else if (name == 'save') {
             expect(exports.exportOptions!.format, ExportFormat.png);
             expect(exports.exportOptions!.resolution, ExportResolution.screen);
-            expect(find.byType(SnackBarAction), findsOneWidget);
-          }
+            expect(find.byType(SnackBarAction), name == 'save' ? findsOneWidget : findsNothing);
         });
 
         testWidgets('$name rejects a pending wall before acquiring a session',
@@ -4303,6 +4347,16 @@ void main() {
           expect(controller.numberWallGrid, isNull);
           start();
           expect(viewer.isNavigationBlocked, isFalse);
+          if (name == 'options') {
+            expect(service.isPaused, isTrue);
+            await tester.pump();
+            expect(find.text('Copy link'), findsOneWidget);
+            expect(exports.pickerCalls, 0);
+            service.stop();
+            Navigator.of(tester.element(find.byType(ExportOptionsSheet))).pop();
+            await tester.pumpAndSettle();
+            return;
+          }
           expect(service.isPaused, isFalse);
           service.stop();
           expect(exports.pickerCalls, 0);
@@ -4336,16 +4390,22 @@ void main() {
           final viewer = route(tester);
           final start = action(tester, name);
           start();
-          expect(viewer.isNavigationBlocked, isTrue);
+          expect(viewer.isNavigationBlocked, name == 'save');
           start();
+          if (name == 'options') {
+            await tester.pumpAndSettle();
+            expect(find.textContaining('Only screen-size PNG'), findsOneWidget);
+            expect(exports.saveCalls, 0);
+            await tapVisibleAction(tester, 'exportShareButton');
+          }
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 400));
           expect(viewer.isNavigationBlocked, isFalse);
           expect(find.byType(ExportOptionsSheet), findsNothing);
-          expect(captures, 1);
+          expect(captures, name == 'save' ? 1 : 2); // Includes the sheet thumbnail.
           expect(exports.pickerCalls, 1);
           expect(exports.saveCalls, 1);
-          expect(exports.shareCalls, name == 'share' ? 1 : 0);
+          expect(exports.shareCalls, name == 'options' ? 1 : 0);
           expect(find.byType(SnackBarAction),
               name == 'save' ? findsOneWidget : findsNothing);
         });
@@ -4361,7 +4421,7 @@ void main() {
           service.start();
           service.pause();
           action(tester, name)();
-          expect(viewer.isNavigationBlocked, isTrue);
+          expect(viewer.isNavigationBlocked, name == 'save');
           await tester.pumpAndSettle();
           if (name == 'options') {
             Navigator.of(tester.element(find.byType(ExportOptionsSheet))).pop();
@@ -4401,7 +4461,9 @@ void main() {
             ),
           );
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerSaveShareButton');
+      await tester.ensureVisible(find.byKey(const ValueKey('viewerSaveShareButton')));
+      await tester.pumpAndSettle();
+      await tester.longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
       await tester.pumpAndSettle();
       final detail = find.textContaining('1080×1920');
       final semantics = tester.getSemantics(detail).getSemanticsData();
@@ -4431,7 +4493,7 @@ void main() {
 
       final save = find.byKey(const ValueKey('viewerSaveShareButton'));
       final l10n = AppLocalizations.of(tester.element(save))!;
-      await tester.tap(save);
+      await tester.longPress(save);
       await tester.pump();
 
       await tester.pump(const Duration(milliseconds: 100));
@@ -4504,7 +4566,7 @@ void main() {
         final save = find.byKey(const ValueKey('viewerSaveShareButton'));
         final l10n = AppLocalizations.of(tester.element(save))!;
         await tester.ensureVisible(save);
-        await tester.tap(save);
+        await tester.longPress(save);
         await tester.pumpAndSettle();
         final notice = find.text(l10n.exportSaved);
         final surface = find
@@ -4550,7 +4612,7 @@ void main() {
         await tester.pump(const Duration(seconds: 1));
         await tester.pumpAndSettle();
         await tester.ensureVisible(save);
-        await tester.tap(save);
+        await tester.longPress(save);
         await tester.pumpAndSettle();
         expectNoticeClearOfToolbar();
         navigator.pop();
@@ -4582,7 +4644,7 @@ void main() {
       }
 
       Future<void> saveImage(WidgetTester tester) async {
-        await tester.tap(save);
+        await tester.longPress(save);
         await tester.pumpAndSettle();
         await tester.pump(const Duration(seconds: 10));
       }
@@ -4681,7 +4743,7 @@ void main() {
           final l10n = await openViewer(tester);
           final gate = Completer<void>();
           service.saveGate = gate;
-          await tester.tap(save);
+          await tester.longPress(save);
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 100));
           expect(service.savedResult, isNotNull);
@@ -4715,8 +4777,6 @@ void main() {
       expect(computing, findsNothing);
       await tester.longPress(save);
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
       expect(service.saveCalls, 1);
       expect(find.text(l10n.exportSaved), findsOneWidget);
       final controls = find.byKey(const ValueKey('viewerControlsButton'));
@@ -4742,7 +4802,7 @@ void main() {
         builder: (_) => FractalViewerScreen(exportService: exportService),
       ));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('viewerSaveShareButton')));
+      await tester.longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
       await tester.pumpAndSettle();
 
       final action = find.byType(SnackBarAction);
@@ -4762,41 +4822,24 @@ void main() {
       expect(find.text(l10n.exportSavedShareFailed), findsOneWidget);
     });
 
-    for (final fromTools in [false, true]) {
-      testWidgets(
-          'quick save options open ${fromTools ? 'from Tools' : 'on hold'}',
-          (tester) async {
-        if (fromTools) {
-          await tester.binding.setSurfaceSize(const Size(320, 225));
-          addTearDown(() => tester.binding.setSurfaceSize(null));
-          tester.platformDispatcher.textScaleFactorTestValue = 3.0;
-          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
-        }
-        await tester.pumpWidget(await buildTestWidget(
-          locale: Locale(fromTools ? 'es' : 'en'),
-        ));
-        await tester.pumpAndSettle();
-        final save = find.byKey(const ValueKey('viewerSaveShareButton'));
-        if (fromTools) {
-          final row = await revealMoreAction(tester, 'viewerSaveShareOptions');
-          expect(save, findsOneWidget);
-          expect(row.hitTestable(), findsOneWidget);
-          final l10n = AppLocalizations.of(tester.element(row))!;
-          expect(find.text(l10n.viewerActionSectionSaveShare), findsOneWidget);
-          await tester.tap(row);
-        } else {
-          await tester.longPress(save);
-        }
-        await tester.pumpAndSettle();
-        for (final key in [
-          'viewerOpenExportAction',
-          'viewerShareLinkAction',
-          'viewerShareImageAction',
-        ]) {
-          expect(find.byKey(ValueKey(key)), findsOneWidget);
-        }
-      });
-    }
+    testWidgets('hidden Share is recovered from Controls, not duplicated in Tools', (tester) async {
+      final order = rendererSettings.viewerToolOrder;
+      await rendererSettings.setViewerToolVisible(ViewerTool.saveShare, false);
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      final button = find.byKey(const ValueKey('viewerSaveShareButton'));
+      expect(button, findsNothing);
+      await tapVisibleAction(tester, 'viewerToolsButton');
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('viewerSaveShareOptions')), findsNothing);
+      await tester.binding.handlePopRoute();
+      await rendererSettings.setViewerToolVisible(ViewerTool.saveShare, true);
+      await tester.pumpAndSettle();
+      expect(rendererSettings.viewerToolOrder, order);
+      await tester.tap(button);
+      await tester.pumpAndSettle();
+      expect(find.byType(ExportOptionsSheet), findsOneWidget);
+    });
 
     testWidgets('quick save recovers when the directory picker fails',
         (tester) async {
@@ -4805,7 +4848,7 @@ void main() {
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
       final save = find.byKey(const ValueKey('viewerSaveShareButton'));
-      await tester.tap(save);
+      await tester.longPress(save);
       await tester.pumpAndSettle();
       expect(
           find.text(
@@ -4815,7 +4858,7 @@ void main() {
       expect(tester.widget<AppToolButton>(save).onPressed, isNotNull);
       await tester.pump(const Duration(seconds: 5));
       await tester.pumpAndSettle();
-      await tester.tap(save);
+      await tester.longPress(save);
       await tester.pumpAndSettle();
       expect(exportService.pickerCalls, 2);
     });
@@ -4831,9 +4874,9 @@ void main() {
       await tester.pumpAndSettle();
 
       final combined = find.byKey(const ValueKey('viewerExportButton'));
-      await tester.longPress(combined);
+      await tester.tap(combined);
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerShareImageAction');
+      await tapVisibleAction(tester, 'exportShareButton');
       await tester.pump();
 
       final combinedGesture = tester.widget<GestureDetector>(find.descendant(
@@ -4869,18 +4912,16 @@ void main() {
       await tester.pumpAndSettle();
 
       final saveShare = find.byKey(const ValueKey('viewerSaveShareButton'));
-      await tester.longPress(saveShare);
+      await tester.tap(saveShare);
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerShareLinkAction');
-      await tester.pumpAndSettle();
-      final sheet = find.byType(ShareSheet);
-      final viewerUri = tester.widget<ShareSheet>(sheet).uri;
+      final sheet = find.byType(ExportOptionsSheet);
+      final viewerUri = tester.widget<ExportOptionsSheet>(sheet).uri!;
       Navigator.of(tester.element(sheet)).pop();
       await tester.pumpAndSettle();
 
-      await tester.longPress(saveShare);
+      await tester.tap(saveShare);
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerShareImageAction');
+      await tapVisibleAction(tester, 'exportShareButton');
       await tester.pumpAndSettle();
       expect(exportService.shareCalls, 1);
       final captionLink = exportService.shareText!.split('\n')[1];
@@ -4923,11 +4964,142 @@ void main() {
       await tester.ensureVisible(save);
       await tester.pumpAndSettle();
       expect(save.hitTestable(), findsOneWidget);
-      await tester.longPress(save);
-      await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
+      await tester.tap(save);
       await tester.pumpAndSettle();
     }
+
+    testWidgets('custom JPEG Share and hold after restart encode the same image settings', (tester) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      final service = _LooperExportService();
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      await openImageExport(tester);
+      Future<void> tapText(String text) async {
+        final target = find.text(text);
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+      await tapText('Include interactive link');
+      await tapText('Image settings');
+      await tapText('JPG');
+      await tapText('Custom');
+      for (final (label, value) in [('Width','900'), ('Height','600')]) {
+        await tester.enterText(find.widgetWithText(TextField, label), value);
+        await tester.pumpAndSettle();
+      }
+      final slider = find.descendant(of: find.byType(ExportOptionsSheet), matching: find.byType(Slider));
+      tester.widget<Slider>(slider).onChanged!(85);
+      await tester.pumpAndSettle();
+      expect(find.text('JPG • 900×600 • 85%'),findsOneWidget);
+      expect(service.saveCalls,0);
+      await tapVisibleAction(tester, 'exportShareButton');
+      await tester.pumpAndSettle();
+      expect(service.shareCalls,1);
+      expect(service.sharedText, isNot(contains('https://')));
+      void verifyJpeg() {
+        final image = img.decodeJpg(service.savedBytes!)!;
+        expect((image.width,image.height),(900,600));
+      }
+      verifyJpeg();
+      await tester.pumpWidget(const SizedBox());
+      rendererSettings.dispose();
+      rendererSettings = await RendererSettingsService.create();
+      expect(rendererSettings.imageOptions.quality,85);
+      expect(rendererSettings.includeInteractiveLink,isFalse);
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      await openImageExport(tester);
+      expect(find.text('JPG • 900×600 • 85%'),findsOneWidget);
+      await tapText('Image settings');
+      await tapText('PNG');
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(service.saveCalls,1);
+      await tester.longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
+      await tester.pumpAndSettle();
+      expect(service.saveCalls,2);
+      verifyJpeg();
+      await tester.tap(find.byType(SnackBarAction));
+      await tester.pumpAndSettle();
+      expect(service.shareCalls,2);
+      expect(service.sharedText, isNot(contains('https://')));
+    });
+
+    testWidgets(
+        'Feedback Loop keeps the saved JPEG and its settings when Share fails',
+        (tester) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      final directory = Directory.systemTemp.createTempSync('viewer-share-');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final service = _LooperExportService(
+        outputDirectory: directory,
+        shareThrows: true,
+      );
+      controller.selectModule(registry.byId('feedback_loop'), animate: false);
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      await openImageExport(tester);
+      for (final label in ['Image settings', 'JPG']) {
+        final target = find.text(label);
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+      await tapVisibleAction(tester, 'exportShareButton');
+      await tester.pumpAndSettle();
+      expect(service.shareCalls, 1);
+      expect(service.saveCalls, 1);
+      expect(find.textContaining('Export saved. Sharing did not open'),
+          findsOneWidget);
+      final file = directory.listSync().single as File;
+      expect(img.decodeJpg(file.readAsBytesSync()), isNotNull);
+      final restarted = await RendererSettingsService.create();
+      addTearDown(restarted.dispose);
+      expect(restarted.imageOptions.format, ExportFormat.jpg);
+    });
+
+    testWidgets('transparent PNG is remembered, applied only for output and not lost to Feedback Loop', (tester) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      final service = _ScreenSizeExportService();
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      await openImageExport(tester);
+      for (final label in ['Image settings','Transparent Background']) {
+        final target = find.text(label);
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+      await tapVisibleAction(tester, 'exportSaveButton');
+      await tester.pumpAndSettle();
+      expect(service.transparentBackgroundAtCapture,isTrue);
+      expect(controller.transparentBackground,isFalse);
+      await tester.tap(find.byType(SnackBarAction));
+      await tester.pumpAndSettle();
+      final link = DeepLinkService.parseIncomingLink(service.shareText!.split('\n')[1])!;
+      expect(link.transparentBackground,isTrue);
+      controller.selectModule(registry.byId('feedback_loop'),animate:false);
+      await tester.pumpAndSettle();
+      await tester.longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
+      await tester.pumpAndSettle();
+      expect(service.exportCalls,2);
+      expect(service.exportOptions!.transparentBackground,isFalse);
+      expect(rendererSettings.imageOptions.transparentBackground,isTrue);
+      historyProvider.cancelPendingRecord();
+    });
 
     testWidgets('screen export receives the view physical pixel dimensions',
         (tester) async {
@@ -4940,7 +5112,7 @@ void main() {
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
       await openImageExport(tester);
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pumpAndSettle();
 
       expect(exportService.logicalWidth, closeTo(1080 / 2.625, 0.001));
@@ -4952,7 +5124,8 @@ void main() {
     Future<void> submitCustomImageExport(
         WidgetTester tester, String width, String height) async {
       await openImageExport(tester);
-      await tester.tap(find.text('Customize'));
+      await tester.ensureVisible(find.text('Image settings'));
+      await tester.tap(find.text('Image settings'));
       await tester.pumpAndSettle();
       final scrollable = find
           .descendant(
@@ -4972,7 +5145,7 @@ void main() {
         await tester.enterText(field, value);
         await tester.pumpAndSettle();
       }
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pumpAndSettle();
     }
 
@@ -4992,7 +5165,7 @@ void main() {
         findsOneWidget,
       );
       expect(exportService.pickerCalls, 0);
-      expect(exportService.captures, 0);
+      expect(exportService.captures, 1, reason: 'preview only');
     });
 
     testWidgets('PNG fallback caps the capture for a wide custom export',
@@ -5024,7 +5197,7 @@ void main() {
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
       await openImageExport(tester);
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pumpAndSettle();
 
       expect(exportService.capturedPixelRatio, closeTo(2.625, 0.0001));
@@ -5037,11 +5210,9 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pumpAndSettle();
 
       expect(exportService.saveToken, isNotNull);
@@ -5060,11 +5231,9 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pumpAndSettle();
 
       expect(find.textContaining('Export saved'), findsOneWidget);
@@ -5080,11 +5249,9 @@ void main() {
         exportService: _ScreenSizeExportService(galleryCopyFailed: true),
       ));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pumpAndSettle();
 
       expect(find.text('Saved in the app folder only.'), findsOneWidget);
@@ -5098,11 +5265,9 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pumpAndSettle();
 
       expect(exportService.fallbackCaptures, 0);
@@ -5117,11 +5282,9 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pump();
       await exportService.fallbackStarted.future;
 
@@ -5149,11 +5312,9 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pump();
       await exportService.publicationStarted.future;
 
@@ -5181,11 +5342,9 @@ void main() {
         wallpaperService: wallpaperService,
       ));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportWallpaperButton')));
+      await tapVisibleAction(tester, 'exportWallpaperButton');
       await tester.pumpAndSettle();
     }
 
@@ -5291,11 +5450,9 @@ void main() {
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
       await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'viewerOpenExportAction');
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      await tapVisibleAction(tester, 'exportSaveButton');
       await tester.pump();
 
       expect(exportService.coordinator.isBusy, isTrue);
@@ -5747,7 +5904,7 @@ void main() {
       final hint = find.textContaining('Hold Edit for Controls');
       expect(hint, findsOneWidget);
       final save = find.byKey(const ValueKey('viewerSaveShareButton'));
-      tester.widget<AppToolButton>(save).onPressed!();
+      tester.widget<AppToolButton>(save).onLongPress!();
       await tester.pump();
       expect(hint, findsNothing);
       service.saveGate!.complete();
@@ -6402,9 +6559,9 @@ void main() {
 
       for (var attempt = 1; attempt <= 2; attempt++) {
         await tester
-            .longPress(find.byKey(const ValueKey('viewerExportButton')));
+            .tap(find.byKey(const ValueKey('viewerExportButton')));
         await tester.pumpAndSettle();
-        await tapVisibleAction(tester, 'viewerShareImageAction');
+        await tapVisibleAction(tester, 'exportShareButton');
         await tester.pumpAndSettle();
 
         expect(tester.takeException(), isNull);

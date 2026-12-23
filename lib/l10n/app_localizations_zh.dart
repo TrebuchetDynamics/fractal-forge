@@ -5323,7 +5323,19 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tooltipRandomizePaletteWithSettings => '隨機選取色盤。長按可開啟色盤設定';
 
   @override
-  String get tooltipQuickSaveWithOptions => '儲存影像。長按可開啟儲存與分享選項';
+  String get tooltipQuickSaveWithOptions => '分享。長按以儲存影像';
+
+  @override
+  String get shareImageSettings => '影像設定';
+
+  @override
+  String get shareIncludeLink => '包含互動式連結';
+
+  @override
+  String get shareAntScreenOnly => '蘭頓螞蟻僅支援螢幕大小的 PNG。';
+
+  @override
+  String get shareInvalidDimensions => '請輸入正整數作為寬度和高度。';
 
   @override
   String get tooltipKaleidoscopeOn => '萬花筒已開啟';
@@ -5544,9 +5556,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get shareToSocialTargets => '分享到 X／Reddit';
 
   @override
-  String get tooltipShareImage => '分享影像';
-
-  @override
   String get wallpaperTitle => '桌布';
 
   @override
@@ -5661,12 +5670,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => '已重設視圖';
-
-  @override
-  String get exportActionSaveImage => '儲存影像';
-
-  @override
-  String get exportActionSaveAndShare => '儲存並分享';
 
   @override
   String get exportSaveLocationHint => '儲存到 Pictures/FractalForge。不會要求儲存空間存取權。';
@@ -5871,17 +5874,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get announceExitedFullscreen => '已結束全螢幕檢視';
 
   @override
-  String get shareViewLinkTitle => '分享視圖連結';
-
-  @override
-  String get shareViewLinkDescription =>
-      '傳送互動式視圖，讓其他人也能開啟並探索。如要分享影像，請使用「匯出影像」。';
-
-  @override
   String get shareViewLinkCopy => '複製連結';
-
-  @override
-  String get shareViewLinkShare => '分享連結';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -5890,12 +5883,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => '無法預覽';
-
-  @override
-  String get shareFullLinkShow => '顯示完整連結';
-
-  @override
-  String get shareFullLinkHide => '隱藏完整連結';
 
   @override
   String get shareTitle => '分享碎形';
@@ -5910,9 +5897,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get shareExportTitle => '分享與匯出';
-
-  @override
-  String get shareLinkAction => '複製視圖連結';
 
   @override
   String get actionCopy => '複製';
@@ -6532,18 +6516,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get logTooltipClear => '清除';
-
-  @override
-  String get exportSimpleModeHint => '簡易模式：選擇快速預設組合，再輕點「儲存影像」或「儲存並分享」。';
-
-  @override
-  String get exportCustomizeModeHint => '已啟用自訂模式，顯示所有匯出控制項。';
-
-  @override
-  String get exportButtonSimple => '簡易';
-
-  @override
-  String get exportButtonCustomize => '自訂';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7307,9 +7279,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerMixCompact => '混合';
 
   @override
-  String get viewerSaveCompact => '儲存';
-
-  @override
   String get viewerEditTools => '編輯碎形';
 
   @override
@@ -7323,12 +7292,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get viewerToolOptions => '選項';
-
-  @override
-  String get viewerCopyLinkAction => '複製連結';
-
-  @override
-  String get viewerActionSectionSaveShare => '儲存並分享';
 
   @override
   String get viewerActionSectionExploreAnimate => '探索與動畫';

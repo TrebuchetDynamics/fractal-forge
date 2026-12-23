@@ -1,4 +1,3 @@
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'dart:ui' show Tristate;
@@ -14,8 +13,9 @@ void main() {
     var categories = 0;
     await _pumpHarness(tester, onRandomCategories: () => categories++);
 
-    await tester
-        .longPress(find.byKey(const ValueKey('viewerRandomFractalFab')));
+    await tester.longPress(
+      find.byKey(const ValueKey('viewerRandomFractalFab')),
+    );
     await tester.pumpAndSettle();
 
     expect(categories, 0);
@@ -28,19 +28,18 @@ void main() {
     expect(find.text('Random options'), findsNothing);
   });
 
-  testWidgets('secondary actions announce and support Shift+Enter on the FAB',
-      (tester) async {
+  testWidgets('secondary actions announce and support Shift+Enter on the FAB', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     var editInvoked = false;
-    await _pumpHarness(
-      tester,
-      onEditTextOverlay: () => editInvoked = true,
-    );
+    await _pumpHarness(tester, onEditTextOverlay: () => editInvoked = true);
     await tester.pumpAndSettle();
 
     await _openMore(tester);
-    await tester
-        .ensureVisible(find.byKey(const ValueKey('viewerTextOverlayFab')));
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('viewerTextOverlayFab')),
+    );
     await tester.pumpAndSettle();
     final tooltip = find.byTooltip('Text overlay');
     final fab = find.byKey(const ValueKey('viewerTextOverlayFab'));
@@ -70,73 +69,37 @@ void main() {
     handle.dispose();
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
-  testWidgets('viewer overflow exposes localized actions and dispatches each',
-      (tester) async {
+  testWidgets('Share opens directly on tap, saves once on hold', (
+    tester,
+  ) async {
     final invoked = <String>[];
     await _pumpHarness(
       tester,
-      onExport: () => invoked.add('export'),
-      onShareLink: () => invoked.add('link'),
-      onShareImage: () => invoked.add('image'),
-      onWallpaper: () => invoked.add('wallpaper'),
+      onExport: () => invoked.add('sheet'),
+      onQuickSave: () => invoked.add('save'),
     );
-
-    final menu = find.byKey(const ValueKey('viewerSaveShareButton'));
-    expect(menu, findsOneWidget);
-    expect(find.byTooltip('Save & share'), findsOneWidget);
-    await tester.tap(menu);
+    final button = find.byKey(const ValueKey('viewerSaveShareButton'));
+    expect(find.byTooltip('Share. Long press to save image'), findsOneWidget);
+    await tester.tap(button);
     await tester.pumpAndSettle();
-    expect(find.text('Export'), findsOneWidget);
-    expect(find.text('Copy view link'), findsOneWidget);
-    expect(find.text('Share image'), findsOneWidget);
-    expect(find.text('Wallpaper'), findsOneWidget);
-
-    for (final entry in const {
-      'Export': 'export',
-      'Copy view link': 'link',
-      'Share image': 'image',
-      'Wallpaper': 'wallpaper',
-    }.entries) {
-      final action = find.text(entry.key);
-      await tester.ensureVisible(action);
-      await tester.pumpAndSettle();
-      await tester.tapAt(tester.getCenter(action));
-      await tester.pumpAndSettle();
-      expect(invoked, contains(entry.value));
-      if (entry.key != 'Wallpaper') {
-        await tester.tap(menu);
-        await tester.pumpAndSettle();
-      }
-    }
+    expect(invoked, ['sheet']);
+    await tester.longPress(button);
+    await tester.pumpAndSettle();
+    expect(invoked, ['sheet', 'save']);
+    expect(find.byType(BottomSheet), findsNothing);
   });
 
-  testWidgets('viewer overflow localizes its accessible label in Spanish',
-      (tester) async {
+  testWidgets('Share describes the hold gesture in Spanish', (tester) async {
     await _pumpHarness(tester, locale: const Locale('es'));
-    expect(find.byTooltip('Guardar y compartir'), findsOneWidget);
-    await tester.tap(find.byKey(const ValueKey('viewerSaveShareButton')));
-    await tester.pumpAndSettle();
-    expect(find.text('Exportar'), findsOneWidget);
-    expect(find.text('Compartir imagen'), findsOneWidget);
-    expect(find.text('Export'), findsNothing);
+    expect(
+      find.byTooltip('Compartir. Mantén pulsado para guardar la imagen'),
+      findsOneWidget,
+    );
   });
 
-  testWidgets('desktop overflow omits unsupported wallpaper action',
-      (tester) async {
-    debugDefaultTargetPlatformOverride = TargetPlatform.linux;
-    addTearDown(() => debugDefaultTargetPlatformOverride = null);
-    await _pumpHarness(tester);
-
-    await tester.tap(find.byKey(const ValueKey('viewerSaveShareButton')));
-    await tester.pumpAndSettle();
-
-    expect(find.text('Export'), findsOneWidget);
-    expect(find.text('Wallpaper'), findsNothing);
-    debugDefaultTargetPlatformOverride = null;
-  });
-
-  testWidgets('long-pressing kaleidoscope FAB opens section picker',
-      (tester) async {
+  testWidgets('long-pressing kaleidoscope FAB opens section picker', (
+    tester,
+  ) async {
     int? selectedSectors;
 
     await _pumpHarness(
@@ -161,8 +124,9 @@ void main() {
     expect(selectedSectors, 12);
   });
 
-  testWidgets('kaleidoscope sheet offers every reachable sector count',
-      (tester) async {
+  testWidgets('kaleidoscope sheet offers every reachable sector count', (
+    tester,
+  ) async {
     // FractalController.setKaleidoscopeSectors clamps to 4..16 and snaps odd
     // inputs down, so these are exactly the values the app can hold. A missing
     // chip is a state the sheet can neither show as selected nor restore.
@@ -177,8 +141,9 @@ void main() {
       );
 
       await _revealTool(tester, 'viewerKaleidoscopeFab');
-      await tester
-          .longPress(find.byKey(const ValueKey('viewerKaleidoscopeFab')));
+      await tester.longPress(
+        find.byKey(const ValueKey('viewerKaleidoscopeFab')),
+      );
       await tester.pumpAndSettle();
 
       final chip = find.widgetWithText(ChoiceChip, '$sectors');
@@ -200,8 +165,9 @@ void main() {
     }
   });
 
-  testWidgets('phone wedge choices use a balanced four plus three grid',
-      (tester) async {
+  testWidgets('phone wedge choices use a balanced four plus three grid', (
+    tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(360, 640));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await _pumpHarness(tester);
@@ -223,8 +189,9 @@ void main() {
     expect(rows.values.toList(), [4, 3]);
   });
 
-  testWidgets('mirror toggle exposes its label and state on one node',
-      (tester) async {
+  testWidgets('mirror toggle exposes its label and state on one node', (
+    tester,
+  ) async {
     final handle = tester.ensureSemantics();
     await _pumpHarness(tester);
 
@@ -251,8 +218,11 @@ void main() {
     // ignore: deprecated_member_use
     collect(tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!);
 
-    expect(toggles, hasLength(1),
-        reason: 'switch and row announced separately');
+    expect(
+      toggles,
+      hasLength(1),
+      reason: 'switch and row announced separately',
+    );
     expect(toggles.single.getSemanticsData().label, contains('Mirror wedges'));
     expect(
       toggles.single.getSemanticsData().flagsCollection.isToggled,
@@ -268,10 +238,7 @@ void main() {
     // repeats that action just costs a second tap. Text-overlay and Fourier
     // are intentionally excluded: their long press runs the edit/settings
     // secondary action instead of opening a sheet.
-    for (final entry in const {
-      'viewerFullscreenButton': true,
-      'viewerSaveShareOptions': true,
-    }.entries) {
+    for (final entry in const {'viewerFullscreenButton': true}.entries) {
       await _pumpHarness(tester);
       if (entry.value) await _revealTool(tester, entry.key);
       await tester.longPress(find.byKey(ValueKey(entry.key)));
@@ -279,15 +246,19 @@ void main() {
 
       // Long press must not add a sheet; a More row also stays on More.
       expect(
-          find.byType(BottomSheet), entry.value ? findsOneWidget : findsNothing,
-          reason: entry.key);
+        find.byType(BottomSheet),
+        entry.value ? findsOneWidget : findsNothing,
+        reason: entry.key,
+      );
       if (entry.value) {
         expect(
-            find.descendant(
-                of: find.byKey(const ValueKey('viewerShortMoreViewport')),
-                matching: find.text('Tools')),
-            findsOneWidget,
-            reason: entry.key);
+          find.descendant(
+            of: find.byKey(const ValueKey('viewerShortMoreViewport')),
+            matching: find.text('Tools'),
+          ),
+          findsOneWidget,
+          reason: entry.key,
+        );
         await tester.ensureVisible(find.byTooltip('Close'));
         await tester.pumpAndSettle();
         await tester.tap(find.byTooltip('Close'));
@@ -296,8 +267,9 @@ void main() {
     }
   });
 
-  testWidgets('FAB without a secondary action ignores long press',
-      (tester) async {
+  testWidgets('FAB without a secondary action ignores long press', (
+    tester,
+  ) async {
     await tester.pumpWidget(
       MaterialApp(
         localizationsDelegates: AppLocalizations.localizationsDelegates,
@@ -322,14 +294,19 @@ void main() {
     expect(find.byTooltip('Close'), findsNothing);
   });
 
-  testWidgets('category chooser and kaleidoscope copy localize to Spanish',
-      (tester) async {
+  testWidgets('category chooser and kaleidoscope copy localize to Spanish', (
+    tester,
+  ) async {
     var categories = 0;
-    await _pumpHarness(tester,
-        locale: const Locale('es'), onRandomCategories: () => categories++);
+    await _pumpHarness(
+      tester,
+      locale: const Locale('es'),
+      onRandomCategories: () => categories++,
+    );
 
-    await tester
-        .longPress(find.byKey(const ValueKey('viewerRandomFractalFab')));
+    await tester.longPress(
+      find.byKey(const ValueKey('viewerRandomFractalFab')),
+    );
     await tester.pumpAndSettle();
     expect(categories, 0);
     expect(find.text('Opciones aleatorias'), findsOneWidget);
@@ -373,9 +350,7 @@ Future<void> _pumpHarness(
   Locale locale = const Locale('en'),
   int sectors = 8,
   VoidCallback? onExport,
-  VoidCallback? onShareLink,
-  VoidCallback? onShareImage,
-  VoidCallback? onWallpaper,
+  VoidCallback? onQuickSave,
   VoidCallback? onRandomCategories,
 }) async {
   await tester.pumpWidget(
@@ -388,9 +363,7 @@ Future<void> _pumpHarness(
           onSetSectors: onSetSectors ?? (_) {},
           onEditTextOverlay: onEditTextOverlay ?? () {},
           onExport: onExport ?? () {},
-          onShareLink: onShareLink ?? () {},
-          onShareImage: onShareImage ?? () {},
-          onWallpaper: onWallpaper ?? () {},
+          onQuickSave: onQuickSave ?? () {},
           onRandomCategories: onRandomCategories ?? () {},
           sectors: sectors,
         ),
@@ -404,9 +377,7 @@ class _Harness extends StatefulWidget {
   final ValueChanged<int> onSetSectors;
   final VoidCallback onEditTextOverlay;
   final VoidCallback onExport;
-  final VoidCallback onShareLink;
-  final VoidCallback onShareImage;
-  final VoidCallback onWallpaper;
+  final VoidCallback onQuickSave;
   final VoidCallback onRandomCategories;
   final int sectors;
 
@@ -414,9 +385,7 @@ class _Harness extends StatefulWidget {
     required this.onSetSectors,
     required this.onEditTextOverlay,
     required this.onExport,
-    required this.onShareLink,
-    required this.onShareImage,
-    required this.onWallpaper,
+    required this.onQuickSave,
     required this.onRandomCategories,
     required this.sectors,
   });
@@ -472,10 +441,8 @@ class _HarnessState extends State<_Harness>
         ),
         share: ViewerShareCommands(
           openExport: widget.onExport,
-          shareLink: widget.onShareLink,
-          shareImage: widget.onShareImage,
+          quickSave: widget.onQuickSave,
           reportFractal: () {},
-          openWallpaper: widget.onWallpaper,
         ),
       ),
     );

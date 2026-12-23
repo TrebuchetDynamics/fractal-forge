@@ -10523,11 +10523,35 @@ abstract class AppLocalizations {
   /// **'Randomize palette. Long press for palette settings'**
   String get tooltipRandomizePaletteWithSettings;
 
-  /// No description provided for @tooltipQuickSaveWithOptions.
+  /// Spoken viewer Share button label and hold gesture for saving with the last image settings.
   ///
   /// In en, this message translates to:
-  /// **'Save image. Long press for save and share options'**
+  /// **'Share. Long press to save image'**
   String get tooltipQuickSaveWithOptions;
+
+  /// Short expandable row in Share for choosing the image format and dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Image settings'**
+  String get shareImageSettings;
+
+  /// Switch controlling the interactive URL in the image caption, not Copy link.
+  ///
+  /// In en, this message translates to:
+  /// **'Include interactive link'**
+  String get shareIncludeLink;
+
+  /// Share panel explanation replacing unavailable image controls for Langton’s Ant.
+  ///
+  /// In en, this message translates to:
+  /// **'Only screen-size PNG is available for Langton’s Ant.'**
+  String get shareAntScreenOnly;
+
+  /// Inline error in Share for invalid custom pixel dimensions.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter positive whole numbers for width and height.'**
+  String get shareInvalidDimensions;
 
   /// No description provided for @tooltipKaleidoscopeOn.
   ///
@@ -10961,12 +10985,6 @@ abstract class AppLocalizations {
   /// **'Share to X / Reddit'**
   String get shareToSocialTargets;
 
-  /// No description provided for @tooltipShareImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Share image'**
-  String get tooltipShareImage;
-
   /// No description provided for @wallpaperTitle.
   ///
   /// In en, this message translates to:
@@ -11194,18 +11212,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View reset'**
   String get gestureDoubleTapReset;
-
-  /// No description provided for @exportActionSaveImage.
-  ///
-  /// In en, this message translates to:
-  /// **'Save image'**
-  String get exportActionSaveImage;
-
-  /// No description provided for @exportActionSaveAndShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Save & share'**
-  String get exportActionSaveAndShare;
 
   /// No description provided for @exportSaveLocationHint.
   ///
@@ -11531,29 +11537,11 @@ abstract class AppLocalizations {
   /// **'Exited fullscreen view'**
   String get announceExitedFullscreen;
 
-  /// No description provided for @shareViewLinkTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Share view link'**
-  String get shareViewLinkTitle;
-
-  /// No description provided for @shareViewLinkDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Send an interactive view that others can open and explore. To share an image, use Export image.'**
-  String get shareViewLinkDescription;
-
   /// No description provided for @shareViewLinkCopy.
   ///
   /// In en, this message translates to:
   /// **'Copy link'**
   String get shareViewLinkCopy;
-
-  /// No description provided for @shareViewLinkShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Share link'**
-  String get shareViewLinkShare;
 
   /// The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.
   ///
@@ -11566,18 +11554,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preview unavailable'**
   String get shareViewLinkPreviewUnavailable;
-
-  /// No description provided for @shareFullLinkShow.
-  ///
-  /// In en, this message translates to:
-  /// **'Show full link'**
-  String get shareFullLinkShow;
-
-  /// No description provided for @shareFullLinkHide.
-  ///
-  /// In en, this message translates to:
-  /// **'Hide full link'**
-  String get shareFullLinkHide;
 
   /// No description provided for @shareTitle.
   ///
@@ -11602,12 +11578,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Share & export'**
   String get shareExportTitle;
-
-  /// No description provided for @shareLinkAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy view link'**
-  String get shareLinkAction;
 
   /// No description provided for @actionCopy.
   ///
@@ -12718,30 +12688,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Clear'**
   String get logTooltipClear;
-
-  /// No description provided for @exportSimpleModeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Simple mode — choose a quick preset, then tap Save image or Save & share.'**
-  String get exportSimpleModeHint;
-
-  /// No description provided for @exportCustomizeModeHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Customization enabled — full export controls visible.'**
-  String get exportCustomizeModeHint;
-
-  /// The basic export mode, in contrast to advanced options.
-  ///
-  /// In en, this message translates to:
-  /// **'Simple'**
-  String get exportButtonSimple;
-
-  /// No description provided for @exportButtonCustomize.
-  ///
-  /// In en, this message translates to:
-  /// **'Customize'**
-  String get exportButtonCustomize;
 
   /// Image file format. Keep the format name unchanged.
   ///
@@ -14129,12 +14075,6 @@ abstract class AppLocalizations {
   /// **'Mix'**
   String get viewerMixCompact;
 
-  /// No description provided for @viewerSaveCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Save'**
-  String get viewerSaveCompact;
-
   /// No description provided for @viewerEditTools.
   ///
   /// In en, this message translates to:
@@ -14164,18 +14104,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Options'**
   String get viewerToolOptions;
-
-  /// No description provided for @viewerCopyLinkAction.
-  ///
-  /// In en, this message translates to:
-  /// **'Copy link'**
-  String get viewerCopyLinkAction;
-
-  /// No description provided for @viewerActionSectionSaveShare.
-  ///
-  /// In en, this message translates to:
-  /// **'Save & share'**
-  String get viewerActionSectionSaveShare;
 
   /// No description provided for @viewerActionSectionExploreAnimate.
   ///

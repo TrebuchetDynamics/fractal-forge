@@ -1,6 +1,10 @@
 # Share links
 
-Share links reopen a fractal with its saved settings. Fractal Forge uses one viewer-state link builder for the share sheet and the captions attached to image and GIF exports. For the same state and link form, they produce the same base URL. Image exports use the export option for transparency and, for Number Walls, the frozen capture state. GIF links open at the first camera keyframe and can also carry the rest of the loop.
+In the viewer, tap **Share → Copy link** to copy the full current view URL immediately. No image is written. The clipboard action works even when a preview or image export is unavailable. If copying fails, retry in the open sheet.
+
+**Include interactive link** is on by default. It controls the URL in the image caption, including **Share** from a save confirmation. It does not affect copying the link or sharing a loop. The switch is stored separately from the last successful image settings. Neither preference stores a URL, view, quote or destination. Holding **Share** saves the current view using those image settings (initially screen PNG).
+
+The preview follows viewer changes. Image submission freezes the view and caption together, before destination selection. Fractal Forge uses one viewer-state link builder for the share sheet and the captions attached to image and GIF exports. For the same state and link form, they produce the same base URL. Image exports use the export option for transparency and, for Number Walls, the frozen capture state. GIF links open at the first camera keyframe and can also carry the rest of the loop.
 
 ## What a link carries
 

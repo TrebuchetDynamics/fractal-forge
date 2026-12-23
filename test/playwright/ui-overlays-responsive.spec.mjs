@@ -176,12 +176,9 @@ async function openSurface(page, row, c) {
     if (row.inputs.height < 500) await reveal(page, action, b('controlsTitle'));
     await action.click();
   };
-  const save = async () => {
-    await tools();
-    const action = b('viewerActionSectionSaveShare');
-    await reveal(page, action, b('controlsTitle'));
-    await action.click();
-  };
+  const openShare = () => b('tooltipQuickSaveWithOptions').click();
+  // The heading precedes the identically named platform Share action.
+  const shareSurface = (options) => surface('actionShare', { title: t('actionShare').first(), ...options });
   switch (row.state) {
     case 'edit-menu':
       await tools();
@@ -247,18 +244,17 @@ async function openSurface(page, row, c) {
       scrollProbe: row.state === 'presets-user-populated' ? starts('button', 'tooltipRenamePreset') : null });
     }
     case 'save-share':
-      await save();
-      return surface('viewerActionSectionSaveShare', { marker: b('tooltipExport') });
+      await openShare();
+      return shareSurface({ marker: b('shareViewLinkCopy') });
     case 'export-options':
-      await save();
-      await b('tooltipExport').click();
-      return surface('exportTitle', { marker: b('exportActionSaveImage').first(),
-        actions: [b('exportActionSaveImage').first()], disabledAction: b('exportActionSaveAndShare').first() });
+      await openShare();
+      await starts('button', 'shareImageSettings').click();
+      return shareSurface({ marker: b('buttonSave').first(),
+        actions: [b('buttonSave').first()], disabledAction: b('actionShare').last() });
     case 'share-preview':
-      await save();
-      await b('shareLinkAction').click();
-      return surface('shareViewLinkTitle', { marker: page.getByRole('img', { name: 'Mandelbrot', exact: true }),
-        actions: [b('shareViewLinkCopy'), b('shareViewLinkShare')] });
+      await openShare();
+      return shareSurface({ marker: page.getByRole('img', { name: 'Mandelbrot', exact: true }),
+        actions: [b('shareViewLinkCopy')], disabledAction: b('actionShare').last() });
     case 'looper-empty':
     case 'looper-ready': {
       // There is no loop on entry. Hold the Play hit target rather than
@@ -461,7 +457,7 @@ async function capture(page, browser, row, result, metadata) {
     await expect(surface.disabledAction).toBeDisabled();
     await expect(surface.disabledAction).toBeInViewport();
     result.internalLayout.disabledAction = { label: await surface.disabledAction.ariaSnapshot(),
-      box: await surface.disabledAction.boundingBox(), reason: 'Save & share is intentionally disabled on web' };
+      box: await surface.disabledAction.boundingBox(), reason: 'Image Share is intentionally disabled on web' };
     checkBounds(result.internalLayout.disabledAction.box, 'Disabled action');
   }
   if (surface.scrollMarker && !surface.scrollActions) {

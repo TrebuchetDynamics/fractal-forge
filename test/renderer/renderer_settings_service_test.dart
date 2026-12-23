@@ -194,7 +194,7 @@ void main() {
       expect(changes, [1.3, 1.6, 1.3]);
       expect(await settings.setDragSensitivity(1.3), isTrue);
       expect(await settings.setViewerToolOrder([]), isFalse);
-      expect(await settings.setViewerToolVisible(ViewerTool.export, false),
+      expect(await settings.setViewerToolVisible(ViewerTool.report, false),
           isFalse);
       final last = Completer<bool>();
       store.accept = (_) => last.future;

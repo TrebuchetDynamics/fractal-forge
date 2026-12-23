@@ -2292,7 +2292,11 @@
   "tooltipColorSchemeWithPalette": "Phối màu. Nhấn giữ để mở bảng màu",
   "tooltipRandomizeParamsWithControls": "Chọn tham số ngẫu nhiên. Nhấn giữ để mở bảng điều khiển",
   "tooltipRandomizePaletteWithSettings": "Chọn bảng màu ngẫu nhiên. Nhấn giữ để cài đặt bảng màu",
-  "tooltipQuickSaveWithOptions": "Lưu ảnh. Nhấn giữ để xem tùy chọn lưu và chia sẻ",
+  "tooltipQuickSaveWithOptions": "Chia sẻ. Nhấn giữ để lưu ảnh",
+  "shareImageSettings": "Cài đặt hình ảnh",
+  "shareIncludeLink": "Kèm liên kết tương tác",
+  "shareAntScreenOnly": "Kiến Langton chỉ hỗ trợ PNG có kích thước bằng màn hình.",
+  "shareInvalidDimensions": "Nhập số nguyên dương cho chiều rộng và chiều cao.",
   "tooltipKaleidoscopeOn": "Đã bật kính vạn hoa",
   "tooltipKaleidoscopeOff": "Đã tắt kính vạn hoa",
   "tooltipCameraLooper": "Vòng lặp máy quay",
@@ -2365,7 +2369,6 @@
   "uncertaintyNotConverged": "chưa hội tụ",
   "uncertaintyFiniteEstimate": "Ước lượng thực nghiệm hữu hạn.",
   "shareToSocialTargets": "Chia sẻ lên X / Reddit",
-  "tooltipShareImage": "Chia sẻ ảnh",
   "wallpaperTitle": "Hình nền",
   "wallpaperAndroidNote": "Xuất ảnh ở độ phân giải gốc của thiết bị và đặt làm hình nền.",
   "wallpaperIosNote": "iOS không cho phép ứng dụng đặt hình nền trực tiếp. Ảnh sẽ được lưu vào ứng dụng Ảnh để bạn đặt hình nền từ đó.",
@@ -2412,8 +2415,6 @@
   "contextMenuRandomize": "Chọn ngẫu nhiên",
   "contextMenuExport": "Xuất",
   "gestureDoubleTapReset": "Đã đặt lại góc nhìn",
-  "exportActionSaveImage": "Lưu ảnh",
-  "exportActionSaveAndShare": "Lưu và chia sẻ",
   "exportSaveLocationHint": "Lưu vào Pictures/FractalForge. Không hỏi quyền truy cập bộ nhớ.",
   "exportSaveFolderHint": "Lưu vào {path}",
   "@exportSaveFolderHint": {
@@ -2553,10 +2554,7 @@
   "tooltipExitFullscreen": "Thoát chế độ toàn màn hình",
   "announceEnteredFullscreen": "Đã vào chế độ toàn màn hình",
   "announceExitedFullscreen": "Đã thoát chế độ toàn màn hình",
-  "shareViewLinkTitle": "Chia sẻ liên kết đến góc nhìn",
-  "shareViewLinkDescription": "Gửi góc nhìn tương tác để người khác có thể mở và khám phá. Để chia sẻ ảnh, hãy dùng mục Xuất ảnh.",
   "shareViewLinkCopy": "Sao chép liên kết",
-  "shareViewLinkShare": "Chia sẻ liên kết",
   "shareViewLinkFailed": "Không thể thực hiện thao tác “{action}”: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2570,8 +2568,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "Không xem trước được",
-  "shareFullLinkShow": "Hiện liên kết đầy đủ",
-  "shareFullLinkHide": "Ẩn liên kết đầy đủ",
   "shareTitle": "Chia sẻ fractal",
   "shareSubtitle": "Hãy xem fractal {fractalName} do tôi tạo nhé!",
   "@shareSubtitle": {
@@ -2581,7 +2577,6 @@
   },
   "tooltipShare": "Chia sẻ",
   "shareExportTitle": "Chia sẻ và xuất",
-  "shareLinkAction": "Sao chép liên kết đến góc nhìn",
   "actionCopy": "Sao chép",
   "actionShare": "Chia sẻ",
   "linkCopied": "Đã sao chép liên kết vào bộ nhớ tạm",
@@ -2923,13 +2918,6 @@
   "logNoEntries": "Nhật ký trống",
   "logTooltipExport": "Xuất",
   "logTooltipClear": "Xóa",
-  "exportSimpleModeHint": "Chế độ đơn giản — chọn nhanh một bộ thông số rồi chạm vào Lưu ảnh hoặc Lưu và chia sẻ.",
-  "exportCustomizeModeHint": "Đã bật tùy chỉnh — hiển thị đầy đủ các tùy chọn xuất.",
-  "exportButtonSimple": "Đơn giản",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "Tùy chỉnh",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the file format identifier. Image file format. Keep the format name unchanged."
@@ -3317,14 +3305,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Trộn",
-  "viewerSaveCompact": "Lưu",
   "viewerEditTools": "Chỉnh sửa fractal",
   "viewerChooseColors": "Chọn màu. Nhấn giữ để chọn ngẫu nhiên",
   "viewerToolsCompact": "Công cụ",
   "viewerMoreTools": "Công cụ",
   "viewerToolOptions": "Tùy chọn",
-  "viewerCopyLinkAction": "Sao chép liên kết",
-  "viewerActionSectionSaveShare": "Lưu và chia sẻ",
   "viewerActionSectionExploreAnimate": "Khám phá và tạo hoạt ảnh",
   "viewerActionSectionVisualEffects": "Hiệu ứng hình ảnh",
   "viewerActionSectionViewReport": "Xem và báo lỗi",

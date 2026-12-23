@@ -169,14 +169,8 @@ void main() {
         final stability = _compare(preview, repeated);
 
         await openSaveShareTools(tester);
-        final exportAction =
-            find.byKey(const ValueKey('viewerOpenExportAction'));
-        await tester.ensureVisible(exportAction);
-        await pumpForUiTransition(tester);
-        await tester.tap(exportAction);
-        await pumpForUiTransition(tester);
         expect(find.byType(ExportOptionsSheet), findsOneWidget);
-        final customize = find.text(l10n.exportButtonCustomize);
+        final customize = find.text(l10n.shareImageSettings);
         await tester.ensureVisible(customize);
         await tester.tap(customize);
         await pumpForUiTransition(tester);

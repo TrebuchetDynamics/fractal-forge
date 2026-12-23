@@ -87,7 +87,7 @@ void main() {
             'Randomize palette. Long press for palette settings',
         'viewerRandomFractalFab': 'Random Fractal',
         'viewerSaveShareButton':
-            'Save image. Long press for save and share options',
+            'Share. Long press to save image',
         'viewerToolsButton': 'Tools',
       };
       final visible = toolbarNames.entries.where((entry) {
@@ -138,13 +138,12 @@ void main() {
       });
     }
 
-    testWidgets('Save has exactly one localized operable node in Spanish',
+    testWidgets('Share has exactly one localized operable node in Spanish',
         (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(await buildApp(locale: const Locale('es')));
       await pumpAccessibilityTestFrames(tester);
-      const label = 'Guardar imagen. Mantén presionado para ver las opciones '
-          'de guardado y uso compartido';
+      const label = 'Compartir. Mantén pulsado para guardar la imagen';
       expect(find.byTooltip(label), findsOneWidget);
       expect(
           operableControlNames(semanticsRoot(tester))
@@ -221,12 +220,12 @@ void main() {
         await tester
             .ensureVisible(find.byKey(const ValueKey('viewerSaveShareButton')));
         await pumpAccessibilityTestFrames(tester);
-        await tester.longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
+        await tester.tap(find.byKey(const ValueKey('viewerSaveShareButton')));
         await pumpAccessibilityTestFrames(tester);
         await audit(const {
-          'viewerOpenExportAction': 'Export',
-          'viewerShareLinkAction': 'Copy view link',
-          'viewerShareImageAction': 'Share image',
+          'exportSaveButton': 'Save',
+          'viewerShareLinkAction': 'Copy link',
+          'exportShareButton': 'Share',
         }.entries);
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await pumpAccessibilityTestFrames(tester);
@@ -250,7 +249,6 @@ void main() {
           'viewerTextOverlayFabOptions': 'Edit text overlay',
           'viewerRedoButton': 'Redo',
           'viewerFullscreenButton': 'Fullscreen view',
-          'viewerSaveShareOptions': 'Save & share',
         };
         // Suppressed primaries are also single, fully named menu stops.
         for (final button in tester.widgetList<FloatingActionButtonWidget>(

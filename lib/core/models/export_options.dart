@@ -272,6 +272,22 @@ class ExportOptions extends Equatable {
     this.quoteText,
   });
 
+  /// Only accept settings the still-image controls can produce. Divide first
+  /// to avoid overflow even for corrupt, very large stored dimensions.
+  bool get validImageSettings {
+    if (format == ExportFormat.webp ||
+        (format == ExportFormat.jpg && transparentBackground) ||
+        quality < 50 ||
+        quality > 100 ||
+        quality % 5 != 0) return false;
+    if (resolution != ExportResolution.custom) return true;
+    final width = customWidth ?? 0;
+    final height = customHeight ?? 0;
+    return width > 0 &&
+        height > 0 &&
+        width <= ExportDimensionPolicy.maxPixelCount ~/ height;
+  }
+
   static T? _nullableCopyWithValue<T>({
     required Object? candidate,
     required T? currentValue,

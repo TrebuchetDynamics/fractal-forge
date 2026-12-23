@@ -11,6 +11,8 @@ import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/models/history/history_entry.dart';
 import 'package:flutter_fractals/core/models/video_export_options.dart';
+import 'package:flutter_fractals/core/models/export_options.dart';
+import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/core/models/wallpaper/wallpaper_options.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
@@ -215,7 +217,7 @@ List<String> requiredOverlayActions(
       'export-progress' => ['Cancel'],
       'text-editor' => ['Close', 'Cancel', 'Apply'],
       'report-notes' => ['Close', 'Cancel', 'Save'],
-      'export-options' => ['Close', 'Save', 'Save & share (not invoked)'],
+      'export-options' => ['Close', 'Save', 'Share (not invoked)'],
       'wallpaper-options' => ['Close', 'Apply (not invoked)'],
       'video-options' => ['Close', 'Export (not invoked)'],
       'looper-ready' => ['Close', 'Export GIF (not invoked)'],
@@ -762,12 +764,12 @@ Future<OverlayCaptureResult> captureOverlayRow(
                 ..clear(img.ColorRgb8(80, 40, 180)))
               : null;
           if (preview != null) expect(img.decodePng(preview), isNotNull);
-          return ShareSheet(
+          return ExportOptionsSheet(initialOptions: const ExportOptions(), fractalType: 'mandelbrot',
               uri: Uri.parse(
                   'https://fractalforge.app/view?fixture=overlay-capture'),
               fractalName: 'Mandelbrot · component preview',
-              previewBytes: preview,
-              shareText: (_, {subject}) async =>
+              capturePreview: preview == null ? null : () async => preview,
+              onSubmit: (_) =>
                   throw StateError('Share forbidden in captures'));
         }
         throw StateError('No public host for $state');
@@ -864,9 +866,9 @@ Future<OverlayCaptureResult> captureOverlayRow(
       } else if (state == 'palette-top' || state == 'palette-last-selected') {
         await _activate(tester, _key('viewerPaletteButton'), long: true);
       } else if (state == 'save-share' || state == 'export-options') {
-        await _activate(tester, _key('viewerSaveShareButton'), long: true);
+        await _activate(tester, _key('viewerSaveShareButton'));
         if (state == 'export-options')
-          await _activate(tester, _key('viewerOpenExportAction'));
+          await _activate(tester, find.text(l10n.shareImageSettings));
       } else if (state == 'looper-empty' || state == 'looper-ready') {
         await _activate(tester, _key('viewerPlayButton'), long: true);
         if (state == 'looper-ready') {
@@ -941,10 +943,10 @@ Future<OverlayCaptureResult> captureOverlayRow(
         'preset-rename' => l10n.renamePresetTitle,
         'history-empty' || 'history-populated' => l10n.historyTitle,
         'favorite-rename' => l10n.renameFavoriteTitle,
-        'save-share' => l10n.viewerActionSectionSaveShare,
-        'export-options' => l10n.exportTitle,
+        'save-share' => l10n.actionShare,
+        'export-options' => l10n.actionShare,
         'export-progress' => l10n.exporting,
-        'share-preview' || 'share-fallback' => l10n.shareViewLinkTitle,
+        'share-preview' || 'share-fallback' => l10n.actionShare,
         'looper-empty' || 'looper-ready' => l10n.looperTitle,
         'wallpaper-options' => l10n.wallpaperTitle,
         'video-options' => 'Export Video',
@@ -973,6 +975,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
                 matching: find.text(titleText),
               )
               .first,
+        _ when titleText == l10n.actionShare => find.descendant(of: find.byType(AppBottomSheetHeader), matching: find.text(titleText)).first,
         _ => find.text(titleText).last,
       };
       expect(
@@ -1095,7 +1098,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
         actions.add(('Cancel', _key('cancelActiveExportButton')));
       if (state == 'export-options') {
         actions.add(('Save', _key('exportSaveButton')));
-        actions.add(('Save & share (not invoked)', _key('exportShareButton')));
+        actions.add(('Share (not invoked)', _key('exportShareButton')));
       }
       if (state == 'text-editor') {
         actions.add(('Cancel', _button(l10n.actionCancel)));
@@ -1114,7 +1117,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
       }
       if (state == 'share-preview' || state == 'share-fallback') {
         actions.add(('Copy (not invoked)', _button(l10n.shareViewLinkCopy)));
-        actions.add(('Share (not invoked)', _button(l10n.shareViewLinkShare)));
+        actions.add(('Share (not invoked)', _key('exportShareButton')));
       }
       if (state == 'video-options')
         actions.add(('Export (not invoked)', _button(l10n.exportTitle)));

@@ -182,13 +182,8 @@ void main() {
             .map((e) => e.path)
             .toSet();
         await openSaveShareTools(tester);
-        final export = find.byKey(const ValueKey('viewerOpenExportAction'));
-        await tester.ensureVisible(export);
-        await settle();
-        await tester.tap(export);
-        await settle();
-        await tester.ensureVisible(find.text('Customize'));
-        await tester.tap(find.text('Customize'));
+        await tester.ensureVisible(find.text('Image settings'));
+        await tester.tap(find.text('Image settings'));
         await settle();
         await tester.ensureVisible(find.text(ExportResolution.hd.displayName));
         await tester.tap(find.text(ExportResolution.hd.displayName));

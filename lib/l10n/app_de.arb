@@ -2431,7 +2431,11 @@
   "tooltipColorSchemeWithPalette": "Farbschema. Für die Palette gedrückt halten",
   "tooltipRandomizeParamsWithControls": "Zufällige Parameter. Für die Steuerung gedrückt halten",
   "tooltipRandomizePaletteWithSettings": "Zufällige Palette. Für die Paletteneinstellungen gedrückt halten",
-  "tooltipQuickSaveWithOptions": "Bild speichern. Für Speicher- und Freigabeoptionen gedrückt halten",
+  "tooltipQuickSaveWithOptions": "Teilen. Zum Speichern des Bildes gedrückt halten",
+  "shareImageSettings": "Bildeinstellungen",
+  "shareIncludeLink": "Interaktiven Link einfügen",
+  "shareAntScreenOnly": "Für Langtons Ameise ist nur PNG in Bildschirmgröße verfügbar.",
+  "shareInvalidDimensions": "Für Breite und Höhe positive ganze Zahlen eingeben.",
   "tooltipKaleidoscopeOn": "Kaleidoskop an",
   "tooltipKaleidoscopeOff": "Kaleidoskop aus",
   "tooltipCameraLooper": "Kameraschleife",
@@ -2510,7 +2514,6 @@
   "uncertaintyNotConverged": "nicht konvergiert",
   "uncertaintyFiniteEstimate": "Empirische Schätzung für den endlichen Fall.",
   "shareToSocialTargets": "Auf X / Reddit teilen",
-  "tooltipShareImage": "Bild teilen",
   "wallpaperTitle": "Hintergrundbild",
   "wallpaperAndroidNote": "Exportiert das Bild in der nativen Auflösung deines Geräts und legt es als Hintergrund fest.",
   "wallpaperIosNote": "Unter iOS dürfen Apps den Hintergrund nicht direkt festlegen. Wir speichern das Bild in „Fotos“. Dort kannst du es als Hintergrund festlegen.",
@@ -2560,8 +2563,6 @@
     "description": "Invariant: “Export” is also the German term in this context."
   },
   "gestureDoubleTapReset": "Ansicht zurückgesetzt",
-  "exportActionSaveImage": "Bild speichern",
-  "exportActionSaveAndShare": "Speichern und teilen",
   "exportSaveLocationHint": "Speichert unter Pictures/FractalForge. Es wird keine Speicherberechtigung abgefragt.",
   "exportSaveFolderHint": "Speichert unter {path}",
   "@exportSaveFolderHint": {
@@ -2701,10 +2702,7 @@
   "tooltipExitFullscreen": "Vollbild verlassen",
   "announceEnteredFullscreen": "Vollbild aktiviert",
   "announceExitedFullscreen": "Vollbild beendet",
-  "shareViewLinkTitle": "Link zur Ansicht teilen",
-  "shareViewLinkDescription": "Sende eine interaktive Ansicht, die andere öffnen und erkunden können. Um ein Bild zu teilen, nutze den Bildexport.",
   "shareViewLinkCopy": "Link kopieren",
-  "shareViewLinkShare": "Link teilen",
   "shareViewLinkFailed": "{action} fehlgeschlagen: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2718,8 +2716,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "Vorschau nicht verfügbar",
-  "shareFullLinkShow": "Vollständigen Link anzeigen",
-  "shareFullLinkHide": "Vollständigen Link ausblenden",
   "shareTitle": "Fraktal teilen",
   "shareSubtitle": "Schau dir das Fraktal „{fractalName}“ an, das ich erstellt habe!",
   "@shareSubtitle": {
@@ -2729,7 +2725,6 @@
   },
   "tooltipShare": "Teilen",
   "shareExportTitle": "Teilen und exportieren",
-  "shareLinkAction": "Link zur Ansicht kopieren",
   "actionCopy": "Kopieren",
   "actionShare": "Teilen",
   "linkCopied": "Link in die Zwischenablage kopiert",
@@ -3082,13 +3077,6 @@
     "description": "Invariant: “Export” is also the German term in this context."
   },
   "logTooltipClear": "Leeren",
-  "exportSimpleModeHint": "Einfacher Modus: Nutze die Schnellwahl und tippe auf „Bild speichern“ oder „Speichern und teilen“.",
-  "exportCustomizeModeHint": "Anpassung aktiv: Alle Exportoptionen sind sichtbar.",
-  "exportButtonSimple": "Einfach",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "Anpassen",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the file format name. Image file format. Keep the format name unchanged."
@@ -3480,14 +3468,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Zufall",
-  "viewerSaveCompact": "Sichern",
   "viewerEditTools": "Fraktal bearbeiten",
   "viewerChooseColors": "Farben wählen. Für Zufallsfarben gedrückt halten",
   "viewerToolsCompact": "Mehr",
   "viewerMoreTools": "Werkzeuge",
   "viewerToolOptions": "Optionen",
-  "viewerCopyLinkAction": "Link kopieren",
-  "viewerActionSectionSaveShare": "Speichern und teilen",
   "viewerActionSectionExploreAnimate": "Erkunden und animieren",
   "viewerActionSectionVisualEffects": "Visuelle Effekte",
   "viewerActionSectionViewReport": "Ansicht und Bericht",

@@ -2280,7 +2280,11 @@
   "tooltipColorSchemeWithPalette": "Schemat kolorów. Przytrzymaj, aby otworzyć paletę.",
   "tooltipRandomizeParamsWithControls": "Losuj parametry. Przytrzymaj, aby otworzyć sterowanie.",
   "tooltipRandomizePaletteWithSettings": "Losuj paletę. Przytrzymaj, aby otworzyć ustawienia palety.",
-  "tooltipQuickSaveWithOptions": "Zapisz obraz. Przytrzymaj, aby zobaczyć opcje zapisu i udostępniania.",
+  "tooltipQuickSaveWithOptions": "Udostępnij. Przytrzymaj, aby zapisać obraz",
+  "shareImageSettings": "Ustawienia obrazu",
+  "shareIncludeLink": "Dołącz interaktywny link",
+  "shareAntScreenOnly": "Dla mrówki Langtona dostępny jest tylko PNG w rozmiarze ekranu.",
+  "shareInvalidDimensions": "Podaj szerokość i wysokość jako dodatnie liczby całkowite.",
   "tooltipKaleidoscopeOn": "Kalejdoskop włączony",
   "tooltipKaleidoscopeOff": "Kalejdoskop wyłączony",
   "tooltipCameraLooper": "Pętla kamery",
@@ -2353,7 +2357,6 @@
   "uncertaintyNotConverged": "nie osiągnięto zbieżności",
   "uncertaintyFiniteEstimate": "Oszacowanie empiryczne na skończonej siatce.",
   "shareToSocialTargets": "Udostępnij w serwisie X / Reddit",
-  "tooltipShareImage": "Udostępnij obraz",
   "wallpaperTitle": "Tapeta",
   "wallpaperAndroidNote": "Eksportuje obraz w natywnej rozdzielczości urządzenia i ustawia go jako tapetę.",
   "wallpaperIosNote": "iOS nie pozwala aplikacjom bezpośrednio ustawiać tapety. Zapiszemy obraz w Zdjęciach. Tam możesz ustawić go jako tapetę.",
@@ -2400,8 +2403,6 @@
   "contextMenuRandomize": "Losuj",
   "contextMenuExport": "Eksportuj",
   "gestureDoubleTapReset": "Przywrócono widok",
-  "exportActionSaveImage": "Zapisz obraz",
-  "exportActionSaveAndShare": "Zapisz i udostępnij",
   "exportSaveLocationHint": "Zapis w Pictures/FractalForge bez pytania o dostęp do pamięci.",
   "exportSaveFolderHint": "Miejsce zapisu: {path}",
   "@exportSaveFolderHint": {
@@ -2541,10 +2542,7 @@
   "tooltipExitFullscreen": "Wyjdź z trybu pełnoekranowego",
   "announceEnteredFullscreen": "Włączono tryb pełnoekranowy",
   "announceExitedFullscreen": "Wyłączono tryb pełnoekranowy",
-  "shareViewLinkTitle": "Udostępnij link do widoku",
-  "shareViewLinkDescription": "Wyślij interaktywny widok, który inni mogą otworzyć i samodzielnie odkrywać. Aby udostępnić obraz, wybierz „Eksportuj obraz”.",
   "shareViewLinkCopy": "Kopiuj link",
-  "shareViewLinkShare": "Udostępnij link",
   "shareViewLinkFailed": "Nie udało się wykonać działania „{action}”: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2558,8 +2556,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "Podgląd niedostępny",
-  "shareFullLinkShow": "Pokaż pełny link",
-  "shareFullLinkHide": "Ukryj pełny link",
   "shareTitle": "Udostępnij fraktal",
   "shareSubtitle": "Zobacz mój fraktal {fractalName}!",
   "@shareSubtitle": {
@@ -2569,7 +2565,6 @@
   },
   "tooltipShare": "Udostępnij",
   "shareExportTitle": "Udostępnianie i eksport",
-  "shareLinkAction": "Kopiuj link do widoku",
   "actionCopy": "Kopiuj",
   "actionShare": "Udostępnij",
   "linkCopied": "Skopiowano link do schowka",
@@ -2914,13 +2909,6 @@
   "logNoEntries": "Brak wpisów w dzienniku",
   "logTooltipExport": "Eksportuj",
   "logTooltipClear": "Wyczyść",
-  "exportSimpleModeHint": "Tryb prosty — wybierz szybkie ustawienie, a następnie dotknij „Zapisz obraz” lub „Zapisz i udostępnij”.",
-  "exportCustomizeModeHint": "Dostosowywanie włączone — widać wszystkie opcje eksportu.",
-  "exportButtonSimple": "Prosty",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "Dostosuj",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the standard image format identifier. Image file format. Keep the format name unchanged."
@@ -3308,14 +3296,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Mieszaj",
-  "viewerSaveCompact": "Zapisz",
   "viewerEditTools": "Edytuj fraktal",
   "viewerChooseColors": "Wybierz kolory. Przytrzymaj, aby losować.",
   "viewerToolsCompact": "Narzędzia",
   "viewerMoreTools": "Narzędzia",
   "viewerToolOptions": "Opcje",
-  "viewerCopyLinkAction": "Kopiuj link",
-  "viewerActionSectionSaveShare": "Zapisz i udostępnij",
   "viewerActionSectionExploreAnimate": "Odkrywaj i animuj",
   "viewerActionSectionVisualEffects": "Efekty wizualne",
   "viewerActionSectionViewReport": "Widok i zgłoszenia",

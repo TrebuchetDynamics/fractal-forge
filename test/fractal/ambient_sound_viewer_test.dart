@@ -193,11 +193,7 @@ void main() {
       expect(engine.tones.last.$1, fixedTone);
       expect(engine.tones, hasLength(count));
 
-      await tester.longPress(find.byKey(const Key('viewerExportButton')));
-      await tester.pumpAndSettle();
-      final exportAction = find.byKey(const Key('viewerOpenExportAction'));
-      await tester.ensureVisible(exportAction);
-      await tester.tap(exportAction);
+      await tester.tap(find.byKey(const Key('viewerExportButton')));
       await tester.pumpAndSettle();
       expect(find.byType(ExportOptionsSheet), findsOneWidget);
       expect(engine.volumes.last, (0.0, Duration.zero));

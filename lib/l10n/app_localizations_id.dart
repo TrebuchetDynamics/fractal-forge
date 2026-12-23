@@ -5510,7 +5510,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'Simpan gambar. Tekan lama untuk membuka opsi simpan dan bagikan';
+      'Bagikan. Tekan lama untuk menyimpan gambar';
+
+  @override
+  String get shareImageSettings => 'Setelan gambar';
+
+  @override
+  String get shareIncludeLink => 'Sertakan tautan interaktif';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Untuk Semut Langton, hanya PNG seukuran layar yang tersedia.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Masukkan bilangan bulat positif untuk lebar dan tinggi.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Kaleidoskop aktif';
@@ -5745,9 +5759,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get shareToSocialTargets => 'Bagikan ke X / Reddit';
 
   @override
-  String get tooltipShareImage => 'Bagikan gambar';
-
-  @override
   String get wallpaperTitle => 'Wallpaper';
 
   @override
@@ -5866,12 +5877,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Tampilan diatur ulang';
-
-  @override
-  String get exportActionSaveImage => 'Simpan gambar';
-
-  @override
-  String get exportActionSaveAndShare => 'Simpan & bagikan';
 
   @override
   String get exportSaveLocationHint =>
@@ -6087,17 +6092,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get announceExitedFullscreen => 'Keluar dari layar penuh';
 
   @override
-  String get shareViewLinkTitle => 'Bagikan tautan tampilan';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Kirim tampilan interaktif yang bisa dibuka dan dijelajahi orang lain. Untuk berbagi gambar, gunakan Ekspor gambar.';
-
-  @override
   String get shareViewLinkCopy => 'Salin tautan';
-
-  @override
-  String get shareViewLinkShare => 'Bagikan tautan';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6106,12 +6101,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Pratinjau tidak tersedia';
-
-  @override
-  String get shareFullLinkShow => 'Tampilkan tautan lengkap';
-
-  @override
-  String get shareFullLinkHide => 'Sembunyikan tautan lengkap';
 
   @override
   String get shareTitle => 'Bagikan fraktal';
@@ -6126,9 +6115,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Bagikan & ekspor';
-
-  @override
-  String get shareLinkAction => 'Salin tautan tampilan';
 
   @override
   String get actionCopy => 'Salin';
@@ -6768,20 +6754,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Hapus';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Mode sederhana — pilih prasetel cepat lalu ketuk Simpan gambar atau Simpan & bagikan.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Penyesuaian aktif — semua kontrol ekspor ditampilkan.';
-
-  @override
-  String get exportButtonSimple => 'Sederhana';
-
-  @override
-  String get exportButtonCustomize => 'Sesuaikan';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7586,9 +7558,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewerMixCompact => 'Acak';
 
   @override
-  String get viewerSaveCompact => 'Simpan';
-
-  @override
   String get viewerEditTools => 'Ubah fraktal';
 
   @override
@@ -7602,12 +7571,6 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Opsi';
-
-  @override
-  String get viewerCopyLinkAction => 'Salin tautan';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Simpan & bagikan';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Jelajahi & animasikan';

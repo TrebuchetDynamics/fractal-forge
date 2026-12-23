@@ -997,12 +997,7 @@ void main() {
       ScaffoldMessenger.of(viewerContext).clearSnackBars();
       await tester.pumpAndSettle();
       await tester
-          .longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
-      await tester.pumpAndSettle();
-      final export = find.byKey(const ValueKey('viewerOpenExportAction'));
-      await tester.ensureVisible(export);
-      await tester.pumpAndSettle();
-      await tester.tap(export);
+          .tap(find.byKey(const ValueKey('viewerSaveShareButton')));
       await tester.pumpAndSettle();
       final sheet = tester.state(find.byType(ExportOptionsSheet));
       await deliverLink(tester, 'type=julia&zoom=7');
@@ -1033,9 +1028,9 @@ void main() {
           await directory.delete(recursive: true);
         });
         await tester
-            .longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
+            .tap(find.byKey(const ValueKey('viewerSaveShareButton')));
         await tester.pumpAndSettle();
-        final share = find.byKey(const ValueKey('viewerShareImageAction'));
+        final share = find.byKey(const ValueKey('exportShareButton'));
         await tester.ensureVisible(share);
         await tester.pumpAndSettle();
         await tester.tap(share);

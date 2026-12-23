@@ -5505,7 +5505,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'تصویر محفوظ کریں۔ محفوظ کرنے اور بھیجنے کے اختیارات کے لیے دیر تک دبائیں';
+      'اشتراک کریں۔ تصویر محفوظ کرنے کے لیے دیر تک دبائیں';
+
+  @override
+  String get shareImageSettings => 'تصویر کی ترتیبات';
+
+  @override
+  String get shareIncludeLink => 'تفاعلی لنک شامل کریں';
+
+  @override
+  String get shareAntScreenOnly =>
+      'لینگٹن کی چیونٹی کے لیے صرف اسکرین کے سائز کا PNG دستیاب ہے۔';
+
+  @override
+  String get shareInvalidDimensions =>
+      'چوڑائی اور اونچائی کے لیے مثبت صحیح اعداد درج کریں۔';
 
   @override
   String get tooltipKaleidoscopeOn => 'عکس بین فعال ہے';
@@ -5734,9 +5748,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get shareToSocialTargets => 'X / Reddit پر شیئر کریں';
 
   @override
-  String get tooltipShareImage => 'تصویر شیئر کریں';
-
-  @override
   String get wallpaperTitle => 'پس منظر کی تصویر';
 
   @override
@@ -5856,12 +5867,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'اصل منظر بحال ہو گیا';
-
-  @override
-  String get exportActionSaveImage => 'تصویر محفوظ کریں';
-
-  @override
-  String get exportActionSaveAndShare => 'محفوظ کریں اور شیئر کریں';
 
   @override
   String get exportSaveLocationHint =>
@@ -6077,17 +6082,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get announceExitedFullscreen => 'منظر پوری اسکرین سے ہٹ گیا';
 
   @override
-  String get shareViewLinkTitle => 'منظر کا لنک شیئر کریں';
-
-  @override
-  String get shareViewLinkDescription =>
-      'ایسا منظر بھیجیں جسے دوسرے کھول کر خود دیکھ اور بدل سکیں۔ تصویر بھیجنے کے لیے تصویر برآمد کریں کا اختیار استعمال کریں۔';
-
-  @override
   String get shareViewLinkCopy => 'لنک نقل کریں';
-
-  @override
-  String get shareViewLinkShare => 'لنک شیئر کریں';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6096,12 +6091,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'جھلک دستیاب نہیں';
-
-  @override
-  String get shareFullLinkShow => 'پورا لنک دکھائیں';
-
-  @override
-  String get shareFullLinkHide => 'پورا لنک چھپائیں';
 
   @override
   String get shareTitle => 'فریکٹل شیئر کریں';
@@ -6116,9 +6105,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'شیئر اور برآمد کریں';
-
-  @override
-  String get shareLinkAction => 'منظر کا لنک نقل کریں';
 
   @override
   String get actionCopy => 'نقل کریں';
@@ -6757,20 +6743,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'صاف کریں';
-
-  @override
-  String get exportSimpleModeHint =>
-      'سادہ طریقہ — فوری پیش ترتیب چنیں، پھر تصویر محفوظ کریں یا محفوظ کریں اور شیئر کریں دبائیں۔';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'حسبِ مرضی تبدیلی فعال ہے — برآمد کے سب کنٹرول نظر آ رہے ہیں۔';
-
-  @override
-  String get exportButtonSimple => 'سادہ';
-
-  @override
-  String get exportButtonCustomize => 'حسبِ مرضی';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7571,9 +7543,6 @@ class AppLocalizationsUr extends AppLocalizations {
   String get viewerMixCompact => 'آمیزش';
 
   @override
-  String get viewerSaveCompact => 'محفوظ کریں';
-
-  @override
   String get viewerEditTools => 'فریکٹل میں ترمیم';
 
   @override
@@ -7588,12 +7557,6 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'اختیارات';
-
-  @override
-  String get viewerCopyLinkAction => 'لنک نقل کریں';
-
-  @override
-  String get viewerActionSectionSaveShare => 'محفوظ کریں اور شیئر کریں';
 
   @override
   String get viewerActionSectionExploreAnimate => 'کھوج اور حرکت';

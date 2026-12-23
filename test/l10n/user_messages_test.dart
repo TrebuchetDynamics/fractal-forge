@@ -187,6 +187,11 @@ void main() {
           ),
         ),
       );
+      await tester.ensureVisible(find.text(l10n.shareImageSettings));
+      await tester.tap(find.text(l10n.shareImageSettings));
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(find.text(l10n.exportPresetSocial));
+      await tester.pumpAndSettle();
       final selected = l10n.exportPresetSelected(
         l10n.exportPresetSocial,
         l10n.exportPlan(l10n.exportFormatJpg, l10n.exportResolutionInstagram),

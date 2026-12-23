@@ -5527,8 +5527,21 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختيار لوحة ألوان عشوائية. اضغط مطوّلًا لإعدادات اللوحة';
 
   @override
-  String get tooltipQuickSaveWithOptions =>
-      'حفظ الصورة. اضغط مطوّلًا لخيارات الحفظ والمشاركة';
+  String get tooltipQuickSaveWithOptions => 'مشاركة. اضغط مطوّلًا لحفظ الصورة';
+
+  @override
+  String get shareImageSettings => 'إعدادات الصورة';
+
+  @override
+  String get shareIncludeLink => 'تضمين رابط تفاعلي';
+
+  @override
+  String get shareAntScreenOnly =>
+      'لا تتوفر لنملة لانغتون إلا صور PNG بحجم الشاشة.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'أدخل عددين صحيحين موجبين للعرض والارتفاع.';
 
   @override
   String get tooltipKaleidoscopeOn => 'المشكال مفعّل';
@@ -5755,9 +5768,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get shareToSocialTargets => 'مشاركة على X أو Reddit';
 
   @override
-  String get tooltipShareImage => 'مشاركة الصورة';
-
-  @override
   String get wallpaperTitle => 'الخلفية';
 
   @override
@@ -5876,12 +5886,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'أُعيد ضبط العرض';
-
-  @override
-  String get exportActionSaveImage => 'حفظ الصورة';
-
-  @override
-  String get exportActionSaveAndShare => 'حفظ ومشاركة';
 
   @override
   String get exportSaveLocationHint =>
@@ -6098,17 +6102,7 @@ class AppLocalizationsAr extends AppLocalizations {
   String get announceExitedFullscreen => 'انتهى العرض بملء الشاشة';
 
   @override
-  String get shareViewLinkTitle => 'مشاركة رابط المشهد';
-
-  @override
-  String get shareViewLinkDescription =>
-      'أرسل مشهدًا تفاعليًا يستطيع الآخرون فتحه واستكشافه. لمشاركة صورة، استخدم «تصدير الصورة».';
-
-  @override
   String get shareViewLinkCopy => 'نسخ الرابط';
-
-  @override
-  String get shareViewLinkShare => 'مشاركة الرابط';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6117,12 +6111,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'المعاينة غير متاحة';
-
-  @override
-  String get shareFullLinkShow => 'إظهار الرابط كاملًا';
-
-  @override
-  String get shareFullLinkHide => 'إخفاء الرابط الكامل';
 
   @override
   String get shareTitle => 'مشاركة الكسيرية';
@@ -6137,9 +6125,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'مشاركة وتصدير';
-
-  @override
-  String get shareLinkAction => 'نسخ رابط المشهد';
 
   @override
   String get actionCopy => 'نسخ';
@@ -6784,20 +6769,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'مسح';
-
-  @override
-  String get exportSimpleModeHint =>
-      'الوضع البسيط: اختر إعدادًا سريعًا ثم اضغط على «حفظ الصورة» أو «حفظ ومشاركة».';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'التخصيص مفعّل. تظهر كل عناصر التحكم بالتصدير.';
-
-  @override
-  String get exportButtonSimple => 'بسيط';
-
-  @override
-  String get exportButtonCustomize => 'تخصيص';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7612,9 +7583,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewerMixCompact => 'مزج';
 
   @override
-  String get viewerSaveCompact => 'حفظ';
-
-  @override
   String get viewerEditTools => 'تحرير الكسيرية';
 
   @override
@@ -7629,12 +7597,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'خيارات';
-
-  @override
-  String get viewerCopyLinkAction => 'نسخ الرابط';
-
-  @override
-  String get viewerActionSectionSaveShare => 'حفظ ومشاركة';
 
   @override
   String get viewerActionSectionExploreAnimate => 'استكشاف وتحريك';

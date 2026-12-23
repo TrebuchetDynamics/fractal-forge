@@ -2271,7 +2271,11 @@
   "tooltipColorSchemeWithPalette": "Колірна схема. Утримуйте, щоб відкрити палітру.",
   "tooltipRandomizeParamsWithControls": "Випадкові параметри. Утримуйте, щоб відкрити керування.",
   "tooltipRandomizePaletteWithSettings": "Випадкова палітра. Утримуйте, щоб налаштувати палітру.",
-  "tooltipQuickSaveWithOptions": "Зберегти зображення. Утримуйте, щоб вибрати спосіб збереження й поширення.",
+  "tooltipQuickSaveWithOptions": "Поділитися. Утримуйте, щоб зберегти зображення",
+  "shareImageSettings": "Налаштування зображення",
+  "shareIncludeLink": "Додати інтерактивне посилання",
+  "shareAntScreenOnly": "Для мурахи Ленгтона доступний лише PNG за розміром екрана.",
+  "shareInvalidDimensions": "Введіть додатні цілі числа для ширини й висоти.",
   "tooltipKaleidoscopeOn": "Калейдоскоп увімкнено",
   "tooltipKaleidoscopeOff": "Калейдоскоп вимкнено",
   "tooltipCameraLooper": "Цикл камери",
@@ -2344,7 +2348,6 @@
   "uncertaintyNotConverged": "збіжності не досягнуто",
   "uncertaintyFiniteEstimate": "Скінченна емпірична оцінка.",
   "shareToSocialTargets": "Поділитися в X / Reddit",
-  "tooltipShareImage": "Поділитися зображенням",
   "wallpaperTitle": "Шпалери",
   "wallpaperAndroidNote": "Експортує зображення в рідній роздільності пристрою та встановлює його як шпалери.",
   "wallpaperIosNote": "iOS не дозволяє застосункам установлювати шпалери напряму. Ми збережемо зображення у «Фото», щоб ви могли встановити його звідти.",
@@ -2391,8 +2394,6 @@
   "contextMenuRandomize": "Випадково",
   "contextMenuExport": "Експорт",
   "gestureDoubleTapReset": "Вигляд скинуто",
-  "exportActionSaveImage": "Зберегти зображення",
-  "exportActionSaveAndShare": "Зберегти й поділитися",
   "exportSaveLocationHint": "Зберігає в Pictures/FractalForge без запиту дозволу на доступ до сховища.",
   "exportSaveFolderHint": "Папка збереження: {path}",
   "@exportSaveFolderHint": {
@@ -2532,10 +2533,7 @@
   "tooltipExitFullscreen": "Вийти з повноекранного режиму",
   "announceEnteredFullscreen": "Увімкнено повноекранний режим",
   "announceExitedFullscreen": "Вимкнено повноекранний режим",
-  "shareViewLinkTitle": "Поділитися посиланням на вигляд",
-  "shareViewLinkDescription": "Надішліть інтерактивний вигляд, який інші зможуть відкрити й дослідити. Щоб поділитися зображенням, виберіть «Експортувати зображення».",
   "shareViewLinkCopy": "Копіювати посилання",
-  "shareViewLinkShare": "Поділитися посиланням",
   "shareViewLinkFailed": "Не вдалося виконати дію «{action}»: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2549,8 +2547,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "Попередній перегляд недоступний",
-  "shareFullLinkShow": "Показати повне посилання",
-  "shareFullLinkHide": "Сховати повне посилання",
   "shareTitle": "Поділитися фракталом",
   "shareSubtitle": "Погляньте на мій фрактал {fractalName}!",
   "@shareSubtitle": {
@@ -2560,7 +2556,6 @@
   },
   "tooltipShare": "Поділитися",
   "shareExportTitle": "Поширення й експорт",
-  "shareLinkAction": "Копіювати посилання на вигляд",
   "actionCopy": "Копіювати",
   "actionShare": "Поділитися",
   "linkCopied": "Посилання скопійовано в буфер обміну",
@@ -2902,13 +2897,6 @@
   "logNoEntries": "Журнал порожній",
   "logTooltipExport": "Експорт",
   "logTooltipClear": "Очистити",
-  "exportSimpleModeHint": "Простий режим: виберіть швидкий набір і натисніть «Зберегти зображення» або «Зберегти й поділитися».",
-  "exportCustomizeModeHint": "Налаштування ввімкнено. Видно всі параметри експорту.",
-  "exportButtonSimple": "Простий",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "Налаштувати",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: Image file format. Keep the format name unchanged."
@@ -3293,14 +3281,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Навмання",
-  "viewerSaveCompact": "Зберегти",
   "viewerEditTools": "Змінити фрактал",
   "viewerChooseColors": "Виберіть кольори. Утримуйте для випадкового вибору.",
   "viewerToolsCompact": "Ще",
   "viewerMoreTools": "Інструменти",
   "viewerToolOptions": "Опції",
-  "viewerCopyLinkAction": "Копіювати посилання",
-  "viewerActionSectionSaveShare": "Зберегти й поділитися",
   "viewerActionSectionExploreAnimate": "Огляд і анімація",
   "viewerActionSectionVisualEffects": "Візуальні ефекти",
   "viewerActionSectionViewReport": "Перегляд і звіт",

@@ -97,10 +97,7 @@ void main() {
               ),
               share: ViewerShareCommands(
                 openExport: () {},
-                shareLink: () {},
-                shareImage: () {},
                 reportFractal: () {},
-                openWallpaper: () {},
               ),
             ),
           ),
@@ -136,7 +133,7 @@ void main() {
       'Edit',
       'Color',
       'Mix',
-      'Save',
+      'Share',
     ]) {
       expect(find.text(caption), findsOneWidget);
     }

@@ -5352,7 +5352,19 @@ class AppLocalizationsKo extends AppLocalizations {
       '팔레트 무작위 설정. 길게 누르면 팔레트 설정을 엽니다.';
 
   @override
-  String get tooltipQuickSaveWithOptions => '이미지 저장. 길게 누르면 저장 및 공유 옵션을 엽니다.';
+  String get tooltipQuickSaveWithOptions => '공유. 길게 눌러 이미지 저장';
+
+  @override
+  String get shareImageSettings => '이미지 설정';
+
+  @override
+  String get shareIncludeLink => '대화형 링크 포함';
+
+  @override
+  String get shareAntScreenOnly => '랭턴의 개미는 화면 크기의 PNG만 지원합니다.';
+
+  @override
+  String get shareInvalidDimensions => '너비와 높이에 양의 정수를 입력하세요.';
 
   @override
   String get tooltipKaleidoscopeOn => '만화경 켜짐';
@@ -5575,9 +5587,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get shareToSocialTargets => 'X / Reddit에 공유';
 
   @override
-  String get tooltipShareImage => '이미지 공유';
-
-  @override
   String get wallpaperTitle => '배경화면';
 
   @override
@@ -5693,12 +5702,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => '보기를 초기화했습니다.';
-
-  @override
-  String get exportActionSaveImage => '이미지 저장';
-
-  @override
-  String get exportActionSaveAndShare => '저장 및 공유';
 
   @override
   String get exportSaveLocationHint =>
@@ -5906,17 +5909,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get announceExitedFullscreen => '전체 화면을 종료했습니다.';
 
   @override
-  String get shareViewLinkTitle => '보기 링크 공유';
-
-  @override
-  String get shareViewLinkDescription =>
-      '다른 사람이 열어서 직접 탐색할 수 있는 화면을 보내세요. 이미지를 공유하려면 이미지 내보내기를 사용하세요.';
-
-  @override
   String get shareViewLinkCopy => '링크 복사';
-
-  @override
-  String get shareViewLinkShare => '링크 공유';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -5925,12 +5918,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => '미리보기를 사용할 수 없습니다.';
-
-  @override
-  String get shareFullLinkShow => '전체 링크 표시';
-
-  @override
-  String get shareFullLinkHide => '전체 링크 숨기기';
 
   @override
   String get shareTitle => '프랙탈 공유';
@@ -5945,9 +5932,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get shareExportTitle => '공유 및 내보내기';
-
-  @override
-  String get shareLinkAction => '보기 링크 복사';
 
   @override
   String get actionCopy => '복사';
@@ -6575,19 +6559,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get logTooltipClear => '지우기';
-
-  @override
-  String get exportSimpleModeHint =>
-      '간편 모드 — 빠른 프리셋을 선택한 뒤 이미지 저장 또는 저장 및 공유를 누르세요.';
-
-  @override
-  String get exportCustomizeModeHint => '사용자 지정 모드 — 내보내기 옵션이 모두 표시됩니다.';
-
-  @override
-  String get exportButtonSimple => '간편';
-
-  @override
-  String get exportButtonCustomize => '사용자 지정';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7362,9 +7333,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerMixCompact => '혼합';
 
   @override
-  String get viewerSaveCompact => '저장';
-
-  @override
   String get viewerEditTools => '프랙탈 편집';
 
   @override
@@ -7378,12 +7346,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get viewerToolOptions => '옵션';
-
-  @override
-  String get viewerCopyLinkAction => '링크 복사';
-
-  @override
-  String get viewerActionSectionSaveShare => '저장 및 공유';
 
   @override
   String get viewerActionSectionExploreAnimate => '탐색 및 애니메이션';

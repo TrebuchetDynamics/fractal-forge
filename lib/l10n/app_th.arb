@@ -2268,7 +2268,11 @@
   "tooltipColorSchemeWithPalette": "ชุดสี กดค้างเพื่อเปิดจานสี",
   "tooltipRandomizeParamsWithControls": "สุ่มพารามิเตอร์ กดค้างเพื่อเปิดตัวควบคุม",
   "tooltipRandomizePaletteWithSettings": "สุ่มจานสี กดค้างเพื่อตั้งค่าจานสี",
-  "tooltipQuickSaveWithOptions": "บันทึกภาพ กดค้างเพื่อดูตัวเลือกบันทึกและแชร์",
+  "tooltipQuickSaveWithOptions": "แชร์ กดค้างเพื่อบันทึกภาพ",
+  "shareImageSettings": "การตั้งค่าภาพ",
+  "shareIncludeLink": "รวมลิงก์แบบโต้ตอบ",
+  "shareAntScreenOnly": "มดของแลงตันรองรับเฉพาะ PNG ขนาดเท่าหน้าจอ",
+  "shareInvalidDimensions": "ป้อนจำนวนเต็มบวกสำหรับความกว้างและความสูง",
   "tooltipKaleidoscopeOn": "เปิดกล้องสลับลายอยู่",
   "tooltipKaleidoscopeOff": "ปิดกล้องสลับลายอยู่",
   "tooltipCameraLooper": "วนภาพกล้อง",
@@ -2341,7 +2345,6 @@
   "uncertaintyNotConverged": "ยังไม่ลู่เข้า",
   "uncertaintyFiniteEstimate": "ค่าประมาณเชิงประจักษ์จากข้อมูลจำกัด",
   "shareToSocialTargets": "แชร์ไปยัง X / Reddit",
-  "tooltipShareImage": "แชร์ภาพ",
   "wallpaperTitle": "ภาพพื้นหลัง",
   "wallpaperAndroidNote": "ส่งออกตามความละเอียดจริงของอุปกรณ์แล้วตั้งเป็นภาพพื้นหลัง",
   "wallpaperIosNote": "iOS ไม่อนุญาตให้แอปตั้งภาพพื้นหลังโดยตรง เราจะบันทึกภาพลงในแอปรูปภาพเพื่อให้คุณตั้งค่าจากที่นั่น",
@@ -2388,8 +2391,6 @@
   "contextMenuRandomize": "สุ่ม",
   "contextMenuExport": "ส่งออก",
   "gestureDoubleTapReset": "คืนมุมมองเดิมแล้ว",
-  "exportActionSaveImage": "บันทึกภาพ",
-  "exportActionSaveAndShare": "บันทึกและแชร์",
   "exportSaveLocationHint": "บันทึกใน Pictures/FractalForge โดยไม่ต้องขอสิทธิ์เข้าถึงพื้นที่เก็บข้อมูล",
   "exportSaveFolderHint": "บันทึกที่ {path}",
   "@exportSaveFolderHint": {
@@ -2529,10 +2530,7 @@
   "tooltipExitFullscreen": "ออกจากโหมดเต็มจอ",
   "announceEnteredFullscreen": "เข้าสู่โหมดเต็มจอแล้ว",
   "announceExitedFullscreen": "ออกจากโหมดเต็มจอแล้ว",
-  "shareViewLinkTitle": "แชร์ลิงก์มุมมอง",
-  "shareViewLinkDescription": "ส่งมุมมองแบบโต้ตอบให้ผู้อื่นเปิดสำรวจได้ หากต้องการแชร์ภาพ ให้ใช้คำสั่งส่งออกภาพ",
   "shareViewLinkCopy": "คัดลอกลิงก์",
-  "shareViewLinkShare": "แชร์ลิงก์",
   "shareViewLinkFailed": "{action}ไม่สำเร็จ: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2546,8 +2544,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "ดูตัวอย่างไม่ได้",
-  "shareFullLinkShow": "แสดงลิงก์เต็ม",
-  "shareFullLinkHide": "ซ่อนลิงก์เต็ม",
   "shareTitle": "แชร์แฟร็กทัล",
   "shareSubtitle": "ดูแฟร็กทัล {fractalName} ที่ฉันสร้างสิ!",
   "@shareSubtitle": {
@@ -2557,7 +2553,6 @@
   },
   "tooltipShare": "แชร์",
   "shareExportTitle": "แชร์และส่งออก",
-  "shareLinkAction": "คัดลอกลิงก์มุมมอง",
   "actionCopy": "คัดลอก",
   "actionShare": "แชร์",
   "linkCopied": "คัดลอกลิงก์ไปยังคลิปบอร์ดแล้ว",
@@ -2899,13 +2894,6 @@
   "logNoEntries": "ไม่มีบันทึกเหตุการณ์",
   "logTooltipExport": "ส่งออก",
   "logTooltipClear": "ล้าง",
-  "exportSimpleModeHint": "โหมดพื้นฐาน — เลือกชุดค่าด่วน แล้วแตะบันทึกภาพหรือบันทึกและแชร์",
-  "exportCustomizeModeHint": "เปิดการปรับแต่งแล้ว — แสดงตัวควบคุมการส่งออกทั้งหมด",
-  "exportButtonSimple": "พื้นฐาน",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "ปรับแต่ง",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is a file format identifier. Image file format. Keep the format name unchanged."
@@ -3293,14 +3281,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "ผสม",
-  "viewerSaveCompact": "บันทึก",
   "viewerEditTools": "แก้ไขแฟร็กทัล",
   "viewerChooseColors": "เลือกสี กดค้างเพื่อสุ่ม",
   "viewerToolsCompact": "เครื่องมือ",
   "viewerMoreTools": "เครื่องมือ",
   "viewerToolOptions": "ตัวเลือก",
-  "viewerCopyLinkAction": "คัดลอกลิงก์",
-  "viewerActionSectionSaveShare": "บันทึกและแชร์",
   "viewerActionSectionExploreAnimate": "สำรวจและสร้างภาพเคลื่อนไหว",
   "viewerActionSectionVisualEffects": "เอฟเฟกต์ภาพ",
   "viewerActionSectionViewReport": "ดูและรายงาน",

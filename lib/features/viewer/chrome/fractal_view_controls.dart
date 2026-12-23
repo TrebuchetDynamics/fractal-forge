@@ -1,13 +1,11 @@
 import 'dart:math' as math;
 
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore.dart';
-import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_overlay_flow.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
@@ -351,14 +349,11 @@ class FractalViewControls extends StatelessWidget {
     return ViewerToolContext(
       l10n: l10n,
       commands: commands,
-      onShowSaveShare: () => _showSaveShare(optionsContext ?? context),
       onShowMore: () => _showMore(context),
       onShowRandomOptions: () =>
           _showRandomOptionsModal(optionsContext ?? context),
       onShowKaleidoscope: () =>
           _showKaleidoscopeModal(optionsContext ?? context),
-      wallpaperAvailable: ExportActionAvailability.canSetWallpaper(
-          isWeb: kIsWeb, platform: defaultTargetPlatform),
       isExporting: isExporting,
       saveOffered: saveOffered,
       tiny: tiny,
@@ -408,55 +403,6 @@ class FractalViewControls extends StatelessWidget {
           : tool == ViewerTool.palette
               ? presentation.onLongPress
               : _action(presentation.onLongPress),
-    );
-  }
-
-  /// Full save and share options from the rail or Tools.
-  void _showSaveShare(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    final short = MediaQuery.of(context).textScaler.scale(14) > 14;
-    _overlayFlow(context).presentCommand(
-      builder: (sheetContext) {
-        final toolContext = _toolContext(context, l10n,
-            tiny: false, short: short, surface: ViewerToolSurface.saveShare);
-        Widget resolvedRow(ViewerTool tool, int order) {
-          final presentation = resolveViewerTool(tool, toolContext);
-          return Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: _ViewerTool(
-              toolKey: ValueKey(ViewerToolLayout.keyOf(tool)),
-              icon: presentation.icon,
-              label: presentation.caption ?? presentation.semanticLabel,
-              semanticLabel: presentation.semanticLabel,
-              row: true,
-              dense: short,
-              sortOrder: order.toDouble(),
-              selected: presentation.selected,
-              onPressed: isExporting || presentation.onPressed == null
-                  ? null
-                  : () =>
-                      Navigator.of(sheetContext).pop(presentation.onPressed),
-            ),
-          );
-        }
-
-        final visible = [
-          for (final tool in ViewerToolLayout.saveShare)
-            if (viewerToolVisible(tool, toolContext)) tool,
-        ];
-        return AppOptionsSheet(
-          icon: Icons.ios_share_rounded,
-          title: l10n.viewerActionSectionSaveShare,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final (index, tool) in visible.indexed)
-                resolvedRow(tool, index),
-            ],
-          ),
-        );
-      },
     );
   }
 
@@ -589,9 +535,6 @@ class FractalViewControls extends StatelessWidget {
                         description: tool == ViewerTool.fourier &&
                                 !commands.motion.fourierAvailable
                             ? presentation.hint
-                            : null,
-                        labelStyle: tool == ViewerTool.saveShareOptions
-                            ? compactLabels?.labelSmall?.copyWith(height: 1.1)
                             : null,
                         toggled: toggled,
                         row: true,

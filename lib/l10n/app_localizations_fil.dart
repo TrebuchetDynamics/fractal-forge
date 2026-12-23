@@ -5613,7 +5613,21 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'I-save ang larawan. Pindutin nang matagal para sa mga opsiyon sa pag-save at pagbabahagi';
+      'Ibahagi. Pindutin nang matagal para i-save ang larawan';
+
+  @override
+  String get shareImageSettings => 'Mga setting ng larawan';
+
+  @override
+  String get shareIncludeLink => 'Isama ang interactive na link';
+
+  @override
+  String get shareAntScreenOnly =>
+      'PNG na kasinlaki ng screen lang ang available para sa Langton’s Ant.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Maglagay ng mga positibong buong numero para sa lapad at taas.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Naka-on ang kaleydoskopyo';
@@ -5853,9 +5867,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get shareToSocialTargets => 'Ibahagi sa X / Reddit';
 
   @override
-  String get tooltipShareImage => 'Ibahagi ang larawan';
-
-  @override
   String get wallpaperTitle => 'Wallpaper ng screen';
 
   @override
@@ -5975,12 +5986,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Naibalik ang tanaw';
-
-  @override
-  String get exportActionSaveImage => 'I-save ang larawan';
-
-  @override
-  String get exportActionSaveAndShare => 'I-save at ibahagi';
 
   @override
   String get exportSaveLocationHint =>
@@ -6206,17 +6211,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get announceExitedFullscreen => 'Umalis na sa buong screen';
 
   @override
-  String get shareViewLinkTitle => 'Ibahagi ang link ng tanaw';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Magpadala ng tanaw na puwedeng buksan at galawin ng iba. Para magbahagi ng larawan, gamitin ang I-export ang larawan.';
-
-  @override
   String get shareViewLinkCopy => 'Kopyahin ang link';
-
-  @override
-  String get shareViewLinkShare => 'Ibahagi ang link';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6225,12 +6220,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Walang paunang tanaw';
-
-  @override
-  String get shareFullLinkShow => 'Ipakita ang buong link';
-
-  @override
-  String get shareFullLinkHide => 'Itago ang buong link';
 
   @override
   String get shareTitle => 'Ibahagi ang fractal';
@@ -6245,9 +6234,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Ibahagi at i-export';
-
-  @override
-  String get shareLinkAction => 'Kopyahin ang link ng tanaw';
 
   @override
   String get actionCopy => 'Kopyahin';
@@ -6890,20 +6876,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Burahin';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Payak — pumili ng mabilisang preset, saka i-tap ang I-save ang larawan o I-save at ibahagi.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Puwede nang iangkop — nakikita na ang lahat ng kontrol sa pag-export.';
-
-  @override
-  String get exportButtonSimple => 'Payak';
-
-  @override
-  String get exportButtonCustomize => 'Iangkop';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7716,9 +7688,6 @@ class AppLocalizationsFil extends AppLocalizations {
   String get viewerMixCompact => 'Halo';
 
   @override
-  String get viewerSaveCompact => 'I-save';
-
-  @override
   String get viewerEditTools => 'I-edit ang fractal';
 
   @override
@@ -7733,12 +7702,6 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Mga opsiyon';
-
-  @override
-  String get viewerCopyLinkAction => 'Kopyahin ang link';
-
-  @override
-  String get viewerActionSectionSaveShare => 'I-save at ibahagi';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Tuklasin at pagalawin';

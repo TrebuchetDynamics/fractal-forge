@@ -5481,8 +5481,20 @@ class AppLocalizationsTh extends AppLocalizations {
       'สุ่มจานสี กดค้างเพื่อตั้งค่าจานสี';
 
   @override
-  String get tooltipQuickSaveWithOptions =>
-      'บันทึกภาพ กดค้างเพื่อดูตัวเลือกบันทึกและแชร์';
+  String get tooltipQuickSaveWithOptions => 'แชร์ กดค้างเพื่อบันทึกภาพ';
+
+  @override
+  String get shareImageSettings => 'การตั้งค่าภาพ';
+
+  @override
+  String get shareIncludeLink => 'รวมลิงก์แบบโต้ตอบ';
+
+  @override
+  String get shareAntScreenOnly => 'มดของแลงตันรองรับเฉพาะ PNG ขนาดเท่าหน้าจอ';
+
+  @override
+  String get shareInvalidDimensions =>
+      'ป้อนจำนวนเต็มบวกสำหรับความกว้างและความสูง';
 
   @override
   String get tooltipKaleidoscopeOn => 'เปิดกล้องสลับลายอยู่';
@@ -5710,9 +5722,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get shareToSocialTargets => 'แชร์ไปยัง X / Reddit';
 
   @override
-  String get tooltipShareImage => 'แชร์ภาพ';
-
-  @override
   String get wallpaperTitle => 'ภาพพื้นหลัง';
 
   @override
@@ -5831,12 +5840,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'คืนมุมมองเดิมแล้ว';
-
-  @override
-  String get exportActionSaveImage => 'บันทึกภาพ';
-
-  @override
-  String get exportActionSaveAndShare => 'บันทึกและแชร์';
 
   @override
   String get exportSaveLocationHint =>
@@ -6050,17 +6053,7 @@ class AppLocalizationsTh extends AppLocalizations {
   String get announceExitedFullscreen => 'ออกจากโหมดเต็มจอแล้ว';
 
   @override
-  String get shareViewLinkTitle => 'แชร์ลิงก์มุมมอง';
-
-  @override
-  String get shareViewLinkDescription =>
-      'ส่งมุมมองแบบโต้ตอบให้ผู้อื่นเปิดสำรวจได้ หากต้องการแชร์ภาพ ให้ใช้คำสั่งส่งออกภาพ';
-
-  @override
   String get shareViewLinkCopy => 'คัดลอกลิงก์';
-
-  @override
-  String get shareViewLinkShare => 'แชร์ลิงก์';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6069,12 +6062,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'ดูตัวอย่างไม่ได้';
-
-  @override
-  String get shareFullLinkShow => 'แสดงลิงก์เต็ม';
-
-  @override
-  String get shareFullLinkHide => 'ซ่อนลิงก์เต็ม';
 
   @override
   String get shareTitle => 'แชร์แฟร็กทัล';
@@ -6089,9 +6076,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'แชร์และส่งออก';
-
-  @override
-  String get shareLinkAction => 'คัดลอกลิงก์มุมมอง';
 
   @override
   String get actionCopy => 'คัดลอก';
@@ -6725,20 +6709,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'ล้าง';
-
-  @override
-  String get exportSimpleModeHint =>
-      'โหมดพื้นฐาน — เลือกชุดค่าด่วน แล้วแตะบันทึกภาพหรือบันทึกและแชร์';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'เปิดการปรับแต่งแล้ว — แสดงตัวควบคุมการส่งออกทั้งหมด';
-
-  @override
-  String get exportButtonSimple => 'พื้นฐาน';
-
-  @override
-  String get exportButtonCustomize => 'ปรับแต่ง';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7531,9 +7501,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get viewerMixCompact => 'ผสม';
 
   @override
-  String get viewerSaveCompact => 'บันทึก';
-
-  @override
   String get viewerEditTools => 'แก้ไขแฟร็กทัล';
 
   @override
@@ -7547,12 +7514,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'ตัวเลือก';
-
-  @override
-  String get viewerCopyLinkAction => 'คัดลอกลิงก์';
-
-  @override
-  String get viewerActionSectionSaveShare => 'บันทึกและแชร์';
 
   @override
   String get viewerActionSectionExploreAnimate => 'สำรวจและสร้างภาพเคลื่อนไหว';

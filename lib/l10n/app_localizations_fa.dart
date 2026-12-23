@@ -5492,7 +5492,21 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'ذخیرهٔ تصویر. برای گزینه‌های ذخیره و اشتراک‌گذاری لمس کنید و نگه دارید';
+      'اشتراک‌گذاری. برای ذخیرهٔ تصویر لمس کنید و نگه دارید';
+
+  @override
+  String get shareImageSettings => 'تنظیمات تصویر';
+
+  @override
+  String get shareIncludeLink => 'افزودن پیوند تعاملی';
+
+  @override
+  String get shareAntScreenOnly =>
+      'برای مورچهٔ لنگتون فقط PNG به اندازهٔ صفحه در دسترس است.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'برای عرض و ارتفاع عدد صحیح مثبت وارد کنید.';
 
   @override
   String get tooltipKaleidoscopeOn => 'زیبابین روشن است';
@@ -5721,9 +5735,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get shareToSocialTargets => 'اشتراک‌گذاری در X یا Reddit';
 
   @override
-  String get tooltipShareImage => 'اشتراک‌گذاری تصویر';
-
-  @override
   String get wallpaperTitle => 'تصویر زمینه';
 
   @override
@@ -5843,12 +5854,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'نما بازنشانی شد';
-
-  @override
-  String get exportActionSaveImage => 'ذخیرهٔ تصویر';
-
-  @override
-  String get exportActionSaveAndShare => 'ذخیره و اشتراک‌گذاری';
 
   @override
   String get exportSaveLocationHint =>
@@ -6065,17 +6070,7 @@ class AppLocalizationsFa extends AppLocalizations {
   String get announceExitedFullscreen => 'از نمای تمام‌صفحه خارج شدید';
 
   @override
-  String get shareViewLinkTitle => 'اشتراک‌گذاری پیوند نما';
-
-  @override
-  String get shareViewLinkDescription =>
-      'نمایی تعاملی بفرستید تا دیگران آن را باز کنند و در آن بکاوند. برای اشتراک‌گذاری تصویر از «خروجی تصویر» استفاده کنید.';
-
-  @override
   String get shareViewLinkCopy => 'کپی پیوند';
-
-  @override
-  String get shareViewLinkShare => 'اشتراک‌گذاری پیوند';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6084,12 +6079,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'پیش‌نمایش در دسترس نیست';
-
-  @override
-  String get shareFullLinkShow => 'نمایش پیوند کامل';
-
-  @override
-  String get shareFullLinkHide => 'پنهان کردن پیوند کامل';
 
   @override
   String get shareTitle => 'اشتراک‌گذاری فراکتال';
@@ -6104,9 +6093,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'اشتراک‌گذاری و خروجی';
-
-  @override
-  String get shareLinkAction => 'کپی پیوند نما';
 
   @override
   String get actionCopy => 'کپی';
@@ -6748,20 +6734,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'پاک کردن';
-
-  @override
-  String get exportSimpleModeHint =>
-      'حالت ساده: یک پیش‌تنظیم سریع انتخاب کنید، سپس «ذخیرهٔ تصویر» یا «ذخیره و اشتراک‌گذاری» را بزنید.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'سفارشی‌سازی فعال است؛ همهٔ ابزارهای خروجی نمایش داده می‌شوند.';
-
-  @override
-  String get exportButtonSimple => 'ساده';
-
-  @override
-  String get exportButtonCustomize => 'سفارشی‌سازی';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7569,9 +7541,6 @@ class AppLocalizationsFa extends AppLocalizations {
   String get viewerMixCompact => 'ترکیب';
 
   @override
-  String get viewerSaveCompact => 'ذخیره';
-
-  @override
   String get viewerEditTools => 'ویرایش فراکتال';
 
   @override
@@ -7586,12 +7555,6 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'گزینه‌ها';
-
-  @override
-  String get viewerCopyLinkAction => 'کپی پیوند';
-
-  @override
-  String get viewerActionSectionSaveShare => 'ذخیره و اشتراک‌گذاری';
 
   @override
   String get viewerActionSectionExploreAnimate => 'کاوش و پویانمایی';

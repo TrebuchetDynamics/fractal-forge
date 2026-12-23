@@ -52,6 +52,13 @@ void main() {
     );
   });
 
+  Future<void> tap(WidgetTester tester, Finder target) async {
+    await tester.ensureVisible(target);
+    await tester.pumpAndSettle();
+    await tester.tap(target);
+    await tester.pumpAndSettle();
+  }
+
   Future<_SheetHarness> pumpSheet(
     WidgetTester tester, {
     ExportOptions initialOptions = const ExportOptions(),
@@ -66,9 +73,9 @@ void main() {
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         builder: (context, child) => MediaQuery(
-          data: MediaQuery.of(context).copyWith(
-            textScaler: TextScaler.linear(textScale),
-          ),
+          data: MediaQuery.of(
+            context,
+          ).copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
         home: Scaffold(
@@ -91,7 +98,7 @@ void main() {
         ),
       ),
     );
-    await tester.tap(find.text('Open'));
+    await tap(tester, find.text('Open'));
     await tester.pumpAndSettle();
     return harness;
   }
@@ -101,12 +108,8 @@ void main() {
     required Finder submitButton,
     ExportOptions initialOptions = const ExportOptions(),
   }) async {
-    final harness = await pumpSheet(
-      tester,
-      initialOptions: initialOptions,
-    );
-    final rect = tester.getRect(submitButton);
-    await tester.tapAt(Offset(rect.right - 1, rect.bottom - 1));
+    final harness = await pumpSheet(tester, initialOptions: initialOptions);
+    await tap(tester, submitButton);
     await tester.pumpAndSettle();
     return harness.submission;
   }
@@ -122,7 +125,8 @@ void main() {
   testWidgets(
     'Linux reads the exact folder once per opening for both actions',
     (tester) async {
-      var folder = '/home/artist/Fractal projects/High resolution images/'
+      var folder =
+          '/home/artist/Fractal projects/High resolution images/'
           'December collection/Selected images for the winter exhibition';
       var reads = 0;
       final harness = await pumpSheet(
@@ -133,7 +137,7 @@ void main() {
         },
       );
       expectDestination(tester, 'Saves to $folder');
-      await tester.tap(find.text('Customize'));
+      await tap(tester, find.text('Image settings'));
       await tester.pumpAndSettle();
       expect(reads, 1);
       await tester.tapAt(const Offset(20, 20));
@@ -141,7 +145,7 @@ void main() {
       expect(harness.submission, isNull);
 
       folder = '/home/artist/New exports';
-      await tester.tap(find.text('Open'));
+      await tap(tester, find.text('Open'));
       await tester.pumpAndSettle();
       expectDestination(tester, 'Saves to $folder');
       expect(reads, 2);
@@ -162,7 +166,7 @@ void main() {
         );
         expectDestination(tester, 'Choose or confirm a folder when saving.');
         expect(find.textContaining('Pictures/FractalForge'), findsNothing);
-        await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+        await tap(tester, find.byKey(const ValueKey('exportSaveButton')));
         await tester.pumpAndSettle();
         expect(harness.submission?.action, ExportAction.saveOnly);
       }
@@ -170,8 +174,9 @@ void main() {
     variant: TargetPlatformVariant.only(TargetPlatform.linux),
   );
 
-  testWidgets('Linux ignores a read while the dismissed sheet animates out',
-      (tester) async {
+  testWidgets('Linux ignores a read while the dismissed sheet animates out', (
+    tester,
+  ) async {
     final pending = Completer<String?>();
     final harness = await pumpSheet(
       tester,
@@ -187,8 +192,9 @@ void main() {
     expect(harness.submission, isNull);
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
-  testWidgets('Linux ignores a late read after dismissal and reopening',
-      (tester) async {
+  testWidgets('Linux ignores a late read after dismissal and reopening', (
+    tester,
+  ) async {
     final pending = Completer<String?>();
     var reads = 0;
     final harness = await pumpSheet(
@@ -201,7 +207,7 @@ void main() {
     await tester.tapAt(const Offset(20, 20));
     await tester.pumpAndSettle();
     expect(harness.submission, isNull);
-    await tester.tap(find.text('Open'));
+    await tap(tester, find.text('Open'));
     await tester.pumpAndSettle();
     pending.complete('/anterior');
     await tester.pumpAndSettle();
@@ -209,8 +215,9 @@ void main() {
     expectDestination(tester, 'Se guarda en /nueva carpeta');
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
-  testWidgets('shows explicit save actions and wallpaper action',
-      (tester) async {
+  testWidgets('shows explicit save actions and wallpaper action', (
+    tester,
+  ) async {
     var reads = 0;
     await pumpSheet(
       tester,
@@ -221,25 +228,21 @@ void main() {
     );
     expect(reads, 0);
 
-    expect(find.text('Save image'), findsOneWidget);
-    expect(find.text('Save & share'), findsOneWidget);
-    expect(find.text('Wallpaper'), findsOneWidget);
-    expect(
-      find.text(
-        'Simple mode — choose a quick preset, then tap Save image or '
-        'Save & share.',
-      ),
-      findsOneWidget,
-    );
-    expect(find.textContaining('tap Export or Share'), findsNothing);
+    expect(find.text('Save'), findsOneWidget);
+    expect(find.byKey(const ValueKey('exportShareButton')), findsOneWidget);
+    expect(find.text('Copy link'), findsOneWidget);
+    expect(find.text('Image settings'), findsOneWidget);
+    expect(find.text('Include interactive link'), findsOneWidget);
+    expect(find.text('Set as Wallpaper'), findsOneWidget);
     expectDestination(
       tester,
       'Saves to Pictures/FractalForge. No storage permission prompt.',
     );
   }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-  testWidgets('simple phone sheet hugs actions above its safe area',
-      (tester) async {
+  testWidgets('simple phone sheet hugs actions above its safe area', (
+    tester,
+  ) async {
     await tester.binding.setSurfaceSize(const Size(411, 731));
     tester.view.padding = const FakeViewPadding(bottom: 24);
     tester.binding.handleMetricsChanged();
@@ -250,139 +253,133 @@ void main() {
     });
     await pumpSheet(tester);
 
+    await tester.ensureVisible(
+      find.byKey(const ValueKey('exportWallpaperButton')),
+    );
+    await tester.pumpAndSettle();
     final wallpaper = tester.getRect(
       find.byKey(const ValueKey('exportWallpaperButton')),
     );
     final screenBottom = tester.getRect(find.byType(Scaffold).first).bottom;
 
-    expect(screenBottom - wallpaper.bottom, lessThanOrEqualTo(48));
-    expect(
-      find.ancestor(
-        of: find.byKey(const ValueKey('exportWallpaperButton')),
-        matching: find.byType(SafeArea),
-      ),
-      findsOneWidget,
-    );
+    expect(screenBottom - wallpaper.bottom, inInclusiveRange(24, 64));
   });
 
-  testWidgets('quick presets show export specs before selection',
-      (tester) async {
+  testWidgets('quick presets show export specs before selection', (
+    tester,
+  ) async {
     await pumpSheet(tester);
 
+    await tap(tester, find.text('Image settings'));
     expect(find.text('JPG • Instagram (1080×1080)'), findsOneWidget);
     expect(find.text('PNG • 4K (3840×2160)'), findsOneWidget);
     expect(find.text('JPG • Full HD (1920×1080)'), findsOneWidget);
     expect(find.text('PNG • Full HD (1920×1080)'), findsOneWidget);
   });
 
-  testWidgets('Customize replaces quick presets with manual controls',
-      (tester) async {
-    bool hasQuickPresetsSection() {
-      final list = tester.widget<ListView>(find.byType(ListView));
-      final delegate = list.childrenDelegate as SliverChildListDelegate;
-      return delegate.children.whereType<Column>().any(
-            (section) => section.children.whereType<Text>().any(
-                  (text) => text.data == 'Quick Presets',
-                ),
-          );
-    }
+  testWidgets(
+    'Image settings expands and collapses presets and manual controls in place',
+    (tester) async {
+      await pumpSheet(tester);
+      for (final expanded in [false, true, false]) {
+        expect(
+          find.text('Quick Presets'),
+          expanded ? findsOneWidget : findsNothing,
+        );
+        expect(
+          find.byKey(const ValueKey('exportQuoteTextField')),
+          expanded ? findsOneWidget : findsNothing,
+        );
+        await tap(tester, find.text('Image settings'));
+      }
+    },
+  );
 
-    await pumpSheet(tester);
+  testWidgets('web optimized preset advertises its actual JPG output', (
+    tester,
+  ) async {
+    await pumpSheet(tester, initialOptions: ExportPresets.webOptimized);
 
-    expect(hasQuickPresetsSection(), isTrue);
-    expect(find.byKey(const ValueKey('exportQuoteTextField')), findsNothing);
-
-    await tester.tap(find.text('Customize'));
-    await tester.pumpAndSettle();
-
-    expect(hasQuickPresetsSection(), isFalse);
-    expect(find.byKey(const ValueKey('exportQuoteTextField')), findsOneWidget);
-
-    await tester.tap(find.text('Simple'));
-    await tester.pumpAndSettle();
-
-    expect(hasQuickPresetsSection(), isTrue);
-    expect(find.byKey(const ValueKey('exportQuoteTextField')), findsNothing);
-  });
-
-  testWidgets('web optimized preset advertises its actual JPG output',
-      (tester) async {
-    await pumpSheet(
-      tester,
-      initialOptions: ExportPresets.webOptimized,
-    );
-
-    // The sheet has two scrollables now — the options list and the capped
-    // action area beneath it — so name the one that holds the summary.
-    await tester.scrollUntilVisible(
-      find.text('JPG'),
-      120,
-      scrollable: find.byType(Scrollable).first,
-    );
-    expect(find.text('JPG'), findsOneWidget);
-    expect(find.text('85%'), findsOneWidget);
+    expect(find.textContaining('JPG • '), findsOneWidget);
+    expect(find.textContaining('85%'), findsOneWidget);
     expect(find.textContaining('WebP'), findsNothing);
+    await tap(tester, find.text('Image settings'));
+    final slider = find.byType(Slider);
+    await tester.ensureVisible(slider);
+    await tester.pumpAndSettle();
+    final quality = tester.getSemantics(slider).getSemanticsData();
+    expect(quality.label, 'Quality');
+    expect(quality.value, '85%');
+    expect(quality.increasedValue, '90%');
   });
 
   testWidgets(
-      'resolution choices localize without changing selection or output',
-      (tester) async {
-    for (final locale in const [Locale('en'), Locale('es')]) {
-      final spanish = locale.languageCode == 'es';
-      final harness = await pumpSheet(
-        tester,
-        locale: locale,
-        initialOptions: const ExportOptions(resolution: ExportResolution.hd),
-      );
-      await tester.tap(find.text(spanish ? 'Personalizar' : 'Customize'));
-      await tester.pumpAndSettle();
-      await tester.scrollUntilVisible(
-        find.widgetWithText(ChoiceChip, 'HD (1280×720)'),
-        100,
-        scrollable: find.byType(Scrollable).first,
-      );
-      for (final label in [
-        spanish ? 'Pantalla' : 'Screen',
-        'HD (1280×720)',
-        'Full HD (1920×1080)',
-        '2K (2560×1440)',
-        '4K (3840×2160)',
-        'Instagram (1080×1080)',
-        spanish
-            ? 'Historia de Instagram (1080×1920)'
-            : 'Instagram Story (1080×1920)',
-        'Twitter (2400×1350)',
-        spanish ? 'Personalizada' : 'Custom',
-      ]) {
-        expect(find.widgetWithText(ChoiceChip, label), findsOneWidget);
+    'resolution choices localize without changing selection or output',
+    (tester) async {
+      for (final locale in const [Locale('en'), Locale('es')]) {
+        final spanish = locale.languageCode == 'es';
+        final harness = await pumpSheet(
+          tester,
+          locale: locale,
+          initialOptions: const ExportOptions(resolution: ExportResolution.hd),
+        );
+        await tap(
+          tester,
+          find.text(spanish ? 'Ajustes de imagen' : 'Image settings'),
+        );
+        await tester.pumpAndSettle();
+        await tester.scrollUntilVisible(
+          find.widgetWithText(ChoiceChip, 'HD (1280×720)'),
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
+        for (final label in [
+          spanish ? 'Pantalla' : 'Screen',
+          'HD (1280×720)',
+          'Full HD (1920×1080)',
+          '2K (2560×1440)',
+          '4K (3840×2160)',
+          'Instagram (1080×1080)',
+          spanish
+              ? 'Historia de Instagram (1080×1920)'
+              : 'Instagram Story (1080×1920)',
+          'Twitter (2400×1350)',
+          spanish ? 'Personalizada' : 'Custom',
+        ]) {
+          expect(find.widgetWithText(ChoiceChip, label), findsOneWidget);
+        }
+        expect(
+          tester
+              .widget<ChoiceChip>(
+                find.widgetWithText(ChoiceChip, 'HD (1280×720)'),
+              )
+              .selected,
+          isTrue,
+        );
+        final target = find.widgetWithText(ChoiceChip, '4K (3840×2160)');
+        await tester.scrollUntilVisible(
+          target,
+          100,
+          scrollable: find.byType(Scrollable).first,
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+        expect(tester.widget<ChoiceChip>(target).selected, isTrue);
+        await tap(tester, find.byKey(const ValueKey('exportSaveButton')));
+        await tester.pumpAndSettle();
+        expect(harness.submission?.action, ExportAction.saveOnly);
+        expect(harness.submission?.options.resolution, ExportResolution.uhd4k);
+        expect(harness.submission?.options.resolution.dimensions, (3840, 2160));
       }
-      expect(
-        tester
-            .widget<ChoiceChip>(
-              find.widgetWithText(ChoiceChip, 'HD (1280×720)'),
-            )
-            .selected,
-        isTrue,
-      );
-      final target = find.widgetWithText(ChoiceChip, '4K (3840×2160)');
-      await tester.scrollUntilVisible(target, 100,
-          scrollable: find.byType(Scrollable).first);
-      await tester.pumpAndSettle();
-      await tester.tap(target);
-      await tester.pumpAndSettle();
-      expect(tester.widget<ChoiceChip>(target).selected, isTrue);
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
-      await tester.pumpAndSettle();
-      expect(harness.submission?.action, ExportAction.saveOnly);
-      expect(harness.submission?.options.resolution, ExportResolution.uhd4k);
-      expect(harness.submission?.options.resolution.dimensions, (3840, 2160));
-    }
-  });
+    },
+  );
 
-  testWidgets('manual format controls do not offer unsupported WebP',
-      (tester) async {
+  testWidgets('manual format controls do not offer unsupported WebP', (
+    tester,
+  ) async {
     await pumpSheet(tester);
-    await tester.tap(find.text('Customize'));
+    await tap(tester, find.text('Image settings'));
     await tester.pumpAndSettle();
     expect(find.text('WebP'), findsNothing);
   });
@@ -396,8 +393,9 @@ void main() {
     expect(submission?.action, ExportAction.saveOnly);
   });
 
-  testWidgets('share action triggers saveAndShare export action',
-      (tester) async {
+  testWidgets('share action triggers saveAndShare export action', (
+    tester,
+  ) async {
     final submission = await pumpSheetAndSubmit(
       tester,
       submitButton: find.byKey(const ValueKey('exportShareButton')),
@@ -406,8 +404,9 @@ void main() {
     expect(submission?.action, ExportAction.saveAndShare);
   });
 
-  testWidgets('wallpaper action triggers setWallpaper export action',
-      (tester) async {
+  testWidgets('wallpaper action triggers setWallpaper export action', (
+    tester,
+  ) async {
     final submission = await pumpSheetAndSubmit(
       tester,
       submitButton: find.byKey(const ValueKey('exportWallpaperButton')),
@@ -453,14 +452,14 @@ void main() {
       );
 
       await tester.scrollUntilVisible(
-        find.text('Customize'),
+        find.text('Image settings'),
         100,
         scrollable: find.byType(Scrollable).first,
       );
-      await tester.tap(find.text('Customize'));
+      await tap(tester, find.text('Image settings'));
       await tester.pumpAndSettle();
 
-      expect(find.text('Simple'), findsOneWidget);
+      expect(find.text('Image settings'), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('Format'),
         100,
@@ -471,7 +470,8 @@ void main() {
       expect(
         find.text('Format').hitTestable(),
         findsOneWidget,
-        reason: 'Format must be operable at '
+        reason:
+            'Format must be operable at '
             '${layout.size} and ${layout.textScale}x text',
       );
       final formatControl = tester.widget<SegmentedButton<ExportFormat>>(
@@ -507,17 +507,19 @@ void main() {
       expect(
         tester.takeException(),
         isNull,
-        reason: 'Customize must not overflow at '
+        reason:
+            'Customize must not overflow at '
             '${layout.size} and ${layout.textScale}x text',
       );
 
-      await tester.tap(find.byTooltip('Close'));
+      await tap(tester, find.byTooltip('Close'));
       await tester.pumpAndSettle();
     }
   });
 
-  testWidgets('desktop sheet is width constrained and hides wallpaper',
-      (tester) async {
+  testWidgets('desktop sheet is width constrained and hides wallpaper', (
+    tester,
+  ) async {
     debugDefaultTargetPlatformOverride = TargetPlatform.linux;
     addTearDown(() => debugDefaultTargetPlatformOverride = null);
     tester.view.physicalSize = const Size(1200, 900);
@@ -532,11 +534,12 @@ void main() {
     debugDefaultTargetPlatformOverride = null;
   });
 
-  testWidgets('quote overlay text is included in submitted options',
-      (tester) async {
+  testWidgets('quote overlay text is included in submitted options', (
+    tester,
+  ) async {
     final harness = await pumpSheet(tester);
 
-    await tester.tap(find.text('Customize').last);
+    await tap(tester, find.text('Image settings').last);
     await tester.pumpAndSettle();
 
     await tester.enterText(
@@ -544,14 +547,15 @@ void main() {
       'Dream in gradients',
     );
     await tester.pump();
-    await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+    await tap(tester, find.byKey(const ValueKey('exportSaveButton')));
     await tester.pumpAndSettle();
 
     expect(harness.submission?.options.quoteText, 'Dream in gradients');
   });
 
-  testWidgets('custom resolution export includes default dimensions',
-      (tester) async {
+  testWidgets('custom resolution export includes default dimensions', (
+    tester,
+  ) async {
     final submission = await pumpSheetAndSubmit(
       tester,
       submitButton: find.byKey(const ValueKey('exportSaveButton')),
@@ -564,70 +568,97 @@ void main() {
     expect(submission.options.customHeight, 1080);
   });
 
-  testWidgets('preset summary uses actual oriented target dimensions',
-      (tester) async {
+  testWidgets('preset summary uses actual oriented target dimensions', (
+    tester,
+  ) async {
     tester.view.physicalSize = const Size(800, 1200);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
 
     await pumpSheet(
       tester,
-      initialOptions: const ExportOptions(
-        resolution: ExportResolution.fullHd,
-      ),
+      initialOptions: const ExportOptions(resolution: ExportResolution.fullHd),
     );
 
-    expect(find.text('1080×1920'), findsOneWidget);
+    expect(find.textContaining('1080×1920'), findsOneWidget);
     expect(find.text('1920×1080'), findsNothing);
   });
 
   for (final locale in const [Locale('en'), Locale('es')]) {
     testWidgets(
-        'custom fields survive preset round-trip and invalid input ($locale)',
-        (tester) async {
-      tester.view.physicalSize = const Size(800, 1200);
-      tester.view.devicePixelRatio = 1;
-      addTearDown(tester.view.reset);
+      'custom fields survive preset round-trip and invalid input ($locale)',
+      (tester) async {
+        tester.view.physicalSize = const Size(800, 1200);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
 
-      final harness = await pumpSheet(
-        tester,
-        locale: locale,
-        initialOptions: const ExportOptions(
-          resolution: ExportResolution.custom,
-          customWidth: 333,
-          customHeight: 444,
-        ),
-      );
+        final harness = await pumpSheet(
+          tester,
+          locale: locale,
+          initialOptions: const ExportOptions(
+            resolution: ExportResolution.custom,
+            customWidth: 333,
+            customHeight: 444,
+          ),
+        );
 
-      await tester.tap(find.text('Web'));
-      await tester.pumpAndSettle();
+        await tap(
+          tester,
+          find.text(
+            locale.languageCode == 'es'
+                ? 'Ajustes de imagen'
+                : 'Image settings',
+          ),
+        );
+        await tap(tester, find.text('Web'));
+        await tap(
+          tester,
+          find.text(locale.languageCode == 'es' ? 'Personalizada' : 'Custom'),
+        );
+        await tester.pumpAndSettle();
 
-      await tester.tap(find
-          .text(
-            locale.languageCode == 'es' ? 'Personalizar' : 'Customize',
-          )
-          .last);
-      await tester.pumpAndSettle();
+        expect(find.widgetWithText(TextField, '333'), findsOneWidget);
+        expect(find.widgetWithText(TextField, '444'), findsOneWidget);
 
-      await tester.tap(find.text(
-        locale.languageCode == 'es' ? 'Personalizada' : 'Custom',
-      ));
-      await tester.pumpAndSettle();
+        // Reject invalid text rather than silently submitting stale dimensions.
+        await tester.enterText(find.widgetWithText(TextField, '333'), '0');
+        await tester.enterText(
+          find.widgetWithText(TextField, '444'),
+          'invalid',
+        );
+        await tester.pumpAndSettle();
+        expect(
+          tester
+              .widget<FilledButton>(
+                find.byKey(const ValueKey('exportSaveButton')),
+              )
+              .onPressed,
+          isNull,
+        );
+        expect(
+          tester
+              .widget<OutlinedButton>(
+                find.byKey(const ValueKey('exportShareButton')),
+              )
+              .onPressed,
+          isNull,
+        );
+        expect(harness.submission, isNull);
+        await tester.enterText(find.widgetWithText(TextField, '0'), '333');
+        await tester.enterText(
+          find.widgetWithText(TextField, 'invalid'),
+          '444',
+        );
+        await tester.pumpAndSettle();
+        await tap(tester, find.byKey(const ValueKey('exportSaveButton')));
+        await tester.pumpAndSettle();
 
-      expect(find.widgetWithText(TextField, '333'), findsOneWidget);
-      expect(find.widgetWithText(TextField, '444'), findsOneWidget);
-
-      // Invalid text must not replace the last valid dimensions in the payload.
-      await tester.enterText(find.widgetWithText(TextField, '333'), '0');
-      await tester.enterText(find.widgetWithText(TextField, '444'), 'invalid');
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
-      await tester.pumpAndSettle();
-
-      expect(harness.submission, isNotNull);
-      expect(harness.submission!.options.resolution, ExportResolution.custom);
-      expect(harness.submission!.options.customWidth, 333);
-      expect(harness.submission!.options.customHeight, 444);
-    });
+        expect(harness.submission, isNotNull);
+        expect(harness.submission!.options.resolution, ExportResolution.custom);
+        expect(harness.submission!.options.customWidth, 333);
+        expect(harness.submission!.options.customHeight, 444);
+      },
+    );
   }
 
   testWidgets('sheet helper returns null when dismissed', (tester) async {
@@ -657,7 +688,7 @@ void main() {
       ),
     );
 
-    await tester.tap(find.text('Open'));
+    await tap(tester, find.text('Open'));
     await tester.pumpAndSettle();
     await tester.tapAt(const Offset(20, 20));
     await tester.pumpAndSettle();

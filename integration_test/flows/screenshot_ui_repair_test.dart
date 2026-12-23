@@ -13,7 +13,7 @@ import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/fractal_canvas.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
-import 'package:flutter_fractals/features/viewer/export/viewer_export_overlay.dart';
+import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/features/viewer/fractal_viewer_screen.dart';
 import 'package:flutter_fractals/features/wallpaper/wallpaper_options_sheet.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -175,10 +175,10 @@ void main() {
           var action = find.byKey(ValueKey(key));
           if (action.evaluate().isEmpty) {
             const saveShareKeys = {
-              'viewerOpenExportAction',
+              'exportSaveButton',
               'viewerShareLinkAction',
-              'viewerShareImageAction',
-              'viewerWallpaperAction',
+              'exportShareButton',
+              'exportWallpaperButton',
             };
             if (saveShareKeys.contains(key)) {
               await openSaveShareTools(tester);
@@ -247,22 +247,31 @@ void main() {
             animate: false);
         await pumpForUiTransition(tester);
         await capture('$language-native-baseline');
-        await tapAction('viewerShareLinkAction');
-        final nativeShare =
-            find.widgetWithIcon(FilledButton, Icons.share_rounded);
+        await openSaveShareTools(tester);
+        final nativeShare = find.byKey(const ValueKey('exportShareButton'));
         await tester.ensureVisible(nativeShare);
         await tester.tap(nativeShare);
         // The host runner verifies/captures Android's actual chooser, then
         // cancels it. No recipient is selected and no message is transmitted.
         debugPrint('[ui-repair-native-share] $language');
+        // The options sheet now closes *before* rendering and platform share.
+        // Wait for the viewer to finish that submission, not just the pop.
+        final viewer = tester.state<FractalViewerRouteState>(
+            find.byType(FractalViewerScreen));
         for (var attempt = 0;
-            attempt < 200 && find.byType(ShareSheet).evaluate().isNotEmpty;
+            attempt < 200 && viewer.isNavigationBlocked;
             attempt++) {
           await tester.pump(const Duration(milliseconds: 100));
         }
-        expect(find.byType(ShareSheet), findsNothing,
-            reason:
-                'Native chooser cancellation must finish without a stuck sheet.');
+        await pumpForUiTransition(tester);
+        expect(viewer.isNavigationBlocked, isFalse,
+            reason: 'Native chooser cancellation must release the viewer.');
+        expect(find.byType(ExportOptionsSheet), findsNothing);
+        expect(
+            find.byWidgetPredicate((widget) => widget is Text &&
+                (widget.data == l10n.exportSaved ||
+                    widget.data == l10n.exportSavedAppFolderOnly)),
+            findsOneWidget);
         await capture('$language-native-after-share');
 
         final nativePhysicalWidth = tester.view.physicalSize.width;
@@ -361,14 +370,13 @@ void main() {
           controller.selectModule(registry.byId('f0490_tangent_mandelbrot'),
               animate: false);
           await pumpForUiTransition(tester);
-          await openViewerTools(tester);
-          await tapAction('viewerShareLinkAction');
-          expect(find.byType(ShareSheet), findsOneWidget);
+          await openSaveShareTools(tester);
+          expect(find.byType(ExportOptionsSheet), findsOneWidget);
           for (var attempt = 0;
               attempt < 30 &&
                   find
                       .descendant(
-                          of: find.byType(ShareSheet),
+                          of: find.byType(ExportOptionsSheet),
                           matching: find.byType(Image))
                       .evaluate()
                       .isEmpty;
@@ -377,12 +385,13 @@ void main() {
           }
           expect(
               find.descendant(
-                  of: find.byType(ShareSheet), matching: find.byType(Image)),
+                  of: find.byType(ExportOptionsSheet), matching: find.byType(Image)),
               findsOneWidget,
               reason:
                   'Share must show this actual artwork, not a fake swatch.');
-          final sheet = tester.widget<ShareSheet>(find.byType(ShareSheet));
-          final codec = await ui.instantiateImageCodec(sheet.previewBytes!);
+          final sheet = tester.widget<ExportOptionsSheet>(find.byType(ExportOptionsSheet));
+          final image = tester.widget<Image>(find.descendant(of: find.byType(ExportOptionsSheet), matching: find.byType(Image)));
+          final codec = await ui.instantiateImageCodec((image.image as MemoryImage).bytes);
           try {
             final frame = await codec.getNextFrame();
             try {
@@ -400,17 +409,16 @@ void main() {
           final uri = sheet.uri;
           expect(find.text(uri.toString()).hitTestable(), findsNothing);
           await capture('$tag-share');
-          final copy = find.widgetWithIcon(OutlinedButton, Icons.copy_rounded);
+          final copy = find.byKey(const ValueKey('viewerShareLinkAction'));
           await tester.ensureVisible(copy);
           await tester.tap(copy);
           await pumpForUiTransition(tester);
           final clipboard = await Clipboard.getData(Clipboard.kTextPlain);
           expect(clipboard?.text, uri.toString());
-          expect(find.byType(ShareSheet), findsNothing);
+          expect(find.byType(ExportOptionsSheet), findsNothing);
           await waitForFeedback();
 
-          await openViewerTools(tester);
-          await tapAction('viewerWallpaperAction');
+          await tapAction('exportWallpaperButton');
           expect(find.byType(WallpaperOptionsSheet), findsOneWidget);
           final wallpaperScroll = find.descendant(
               of: find.byType(WallpaperOptionsSheet),

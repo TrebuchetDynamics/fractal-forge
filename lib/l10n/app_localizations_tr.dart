@@ -5519,7 +5519,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'Görseli kaydet. Kayıt ve paylaşım seçenekleri için basılı tutun.';
+      'Paylaş. Görseli kaydetmek için basılı tutun';
+
+  @override
+  String get shareImageSettings => 'Görsel ayarları';
+
+  @override
+  String get shareIncludeLink => 'Etkileşimli bağlantı ekle';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Langton karıncası için yalnızca ekran boyutunda PNG kullanılabilir.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Genişlik ve yükseklik için pozitif tam sayılar girin.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Kaleydoskop açık';
@@ -5749,9 +5763,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get shareToSocialTargets => 'X veya Reddit’te paylaş';
 
   @override
-  String get tooltipShareImage => 'Görseli paylaş';
-
-  @override
   String get wallpaperTitle => 'Duvar kâğıdı';
 
   @override
@@ -5871,12 +5882,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Görünüm sıfırlandı';
-
-  @override
-  String get exportActionSaveImage => 'Görseli kaydet';
-
-  @override
-  String get exportActionSaveAndShare => 'Kaydet ve paylaş';
 
   @override
   String get exportSaveLocationHint =>
@@ -6097,17 +6102,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get announceExitedFullscreen => 'Tam ekrandan çıkıldı';
 
   @override
-  String get shareViewLinkTitle => 'Görünüm bağlantısını paylaş';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Başkalarının açıp keşfedebileceği etkileşimli bir görünüm gönderin. Görsel paylaşmak için Görseli dışa aktar seçeneğini kullanın.';
-
-  @override
   String get shareViewLinkCopy => 'Bağlantıyı kopyala';
-
-  @override
-  String get shareViewLinkShare => 'Bağlantıyı paylaş';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6116,12 +6111,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Önizleme kullanılamıyor';
-
-  @override
-  String get shareFullLinkShow => 'Bağlantının tamamını göster';
-
-  @override
-  String get shareFullLinkHide => 'Bağlantının tamamını gizle';
 
   @override
   String get shareTitle => 'Fraktalı paylaş';
@@ -6136,9 +6125,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Paylaş ve dışa aktar';
-
-  @override
-  String get shareLinkAction => 'Görünüm bağlantısını kopyala';
 
   @override
   String get actionCopy => 'Kopyala';
@@ -6780,20 +6766,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Temizle';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Basit mod — Hızlı bir ön ayar seçin, ardından Görseli kaydet veya Kaydet ve paylaş düğmesine dokunun.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Özelleştirme açık — Tüm dışa aktarma denetimleri görünür.';
-
-  @override
-  String get exportButtonSimple => 'Basit';
-
-  @override
-  String get exportButtonCustomize => 'Özelleştir';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7605,9 +7577,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get viewerMixCompact => 'Karıştır';
 
   @override
-  String get viewerSaveCompact => 'Kaydet';
-
-  @override
   String get viewerEditTools => 'Fraktalı düzenle';
 
   @override
@@ -7622,12 +7591,6 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Seçenekler';
-
-  @override
-  String get viewerCopyLinkAction => 'Bağlantıyı kopyala';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Kaydet ve paylaş';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Keşfet ve canlandır';

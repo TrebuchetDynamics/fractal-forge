@@ -5502,8 +5502,21 @@ class AppLocalizationsVi extends AppLocalizations {
       'Chọn bảng màu ngẫu nhiên. Nhấn giữ để cài đặt bảng màu';
 
   @override
-  String get tooltipQuickSaveWithOptions =>
-      'Lưu ảnh. Nhấn giữ để xem tùy chọn lưu và chia sẻ';
+  String get tooltipQuickSaveWithOptions => 'Chia sẻ. Nhấn giữ để lưu ảnh';
+
+  @override
+  String get shareImageSettings => 'Cài đặt hình ảnh';
+
+  @override
+  String get shareIncludeLink => 'Kèm liên kết tương tác';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Kiến Langton chỉ hỗ trợ PNG có kích thước bằng màn hình.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Nhập số nguyên dương cho chiều rộng và chiều cao.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Đã bật kính vạn hoa';
@@ -5733,9 +5746,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get shareToSocialTargets => 'Chia sẻ lên X / Reddit';
 
   @override
-  String get tooltipShareImage => 'Chia sẻ ảnh';
-
-  @override
   String get wallpaperTitle => 'Hình nền';
 
   @override
@@ -5855,12 +5865,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Đã đặt lại góc nhìn';
-
-  @override
-  String get exportActionSaveImage => 'Lưu ảnh';
-
-  @override
-  String get exportActionSaveAndShare => 'Lưu và chia sẻ';
 
   @override
   String get exportSaveLocationHint =>
@@ -6078,17 +6082,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get announceExitedFullscreen => 'Đã thoát chế độ toàn màn hình';
 
   @override
-  String get shareViewLinkTitle => 'Chia sẻ liên kết đến góc nhìn';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Gửi góc nhìn tương tác để người khác có thể mở và khám phá. Để chia sẻ ảnh, hãy dùng mục Xuất ảnh.';
-
-  @override
   String get shareViewLinkCopy => 'Sao chép liên kết';
-
-  @override
-  String get shareViewLinkShare => 'Chia sẻ liên kết';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6097,12 +6091,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Không xem trước được';
-
-  @override
-  String get shareFullLinkShow => 'Hiện liên kết đầy đủ';
-
-  @override
-  String get shareFullLinkHide => 'Ẩn liên kết đầy đủ';
 
   @override
   String get shareTitle => 'Chia sẻ fractal';
@@ -6117,9 +6105,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Chia sẻ và xuất';
-
-  @override
-  String get shareLinkAction => 'Sao chép liên kết đến góc nhìn';
 
   @override
   String get actionCopy => 'Sao chép';
@@ -6755,20 +6740,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Xóa';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Chế độ đơn giản — chọn nhanh một bộ thông số rồi chạm vào Lưu ảnh hoặc Lưu và chia sẻ.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Đã bật tùy chỉnh — hiển thị đầy đủ các tùy chọn xuất.';
-
-  @override
-  String get exportButtonSimple => 'Đơn giản';
-
-  @override
-  String get exportButtonCustomize => 'Tùy chỉnh';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7568,9 +7539,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get viewerMixCompact => 'Trộn';
 
   @override
-  String get viewerSaveCompact => 'Lưu';
-
-  @override
   String get viewerEditTools => 'Chỉnh sửa fractal';
 
   @override
@@ -7584,12 +7552,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Tùy chọn';
-
-  @override
-  String get viewerCopyLinkAction => 'Sao chép liên kết';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Lưu và chia sẻ';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Khám phá và tạo hoạt ảnh';

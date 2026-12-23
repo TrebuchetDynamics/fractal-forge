@@ -5551,7 +5551,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'Bild speichern. Für Speicher- und Freigabeoptionen gedrückt halten';
+      'Teilen. Zum Speichern des Bildes gedrückt halten';
+
+  @override
+  String get shareImageSettings => 'Bildeinstellungen';
+
+  @override
+  String get shareIncludeLink => 'Interaktiven Link einfügen';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Für Langtons Ameise ist nur PNG in Bildschirmgröße verfügbar.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Für Breite und Höhe positive ganze Zahlen eingeben.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Kaleidoskop an';
@@ -5788,9 +5802,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get shareToSocialTargets => 'Auf X / Reddit teilen';
 
   @override
-  String get tooltipShareImage => 'Bild teilen';
-
-  @override
   String get wallpaperTitle => 'Hintergrundbild';
 
   @override
@@ -5911,12 +5922,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Ansicht zurückgesetzt';
-
-  @override
-  String get exportActionSaveImage => 'Bild speichern';
-
-  @override
-  String get exportActionSaveAndShare => 'Speichern und teilen';
 
   @override
   String get exportSaveLocationHint =>
@@ -6135,17 +6140,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get announceExitedFullscreen => 'Vollbild beendet';
 
   @override
-  String get shareViewLinkTitle => 'Link zur Ansicht teilen';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Sende eine interaktive Ansicht, die andere öffnen und erkunden können. Um ein Bild zu teilen, nutze den Bildexport.';
-
-  @override
   String get shareViewLinkCopy => 'Link kopieren';
-
-  @override
-  String get shareViewLinkShare => 'Link teilen';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6154,12 +6149,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Vorschau nicht verfügbar';
-
-  @override
-  String get shareFullLinkShow => 'Vollständigen Link anzeigen';
-
-  @override
-  String get shareFullLinkHide => 'Vollständigen Link ausblenden';
 
   @override
   String get shareTitle => 'Fraktal teilen';
@@ -6174,9 +6163,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Teilen und exportieren';
-
-  @override
-  String get shareLinkAction => 'Link zur Ansicht kopieren';
 
   @override
   String get actionCopy => 'Kopieren';
@@ -6819,20 +6805,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Leeren';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Einfacher Modus: Nutze die Schnellwahl und tippe auf „Bild speichern“ oder „Speichern und teilen“.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Anpassung aktiv: Alle Exportoptionen sind sichtbar.';
-
-  @override
-  String get exportButtonSimple => 'Einfach';
-
-  @override
-  String get exportButtonCustomize => 'Anpassen';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7641,9 +7613,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get viewerMixCompact => 'Zufall';
 
   @override
-  String get viewerSaveCompact => 'Sichern';
-
-  @override
   String get viewerEditTools => 'Fraktal bearbeiten';
 
   @override
@@ -7658,12 +7627,6 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Optionen';
-
-  @override
-  String get viewerCopyLinkAction => 'Link kopieren';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Speichern und teilen';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Erkunden und animieren';

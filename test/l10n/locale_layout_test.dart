@@ -8,7 +8,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_fractals/app/startup.dart';
 import 'package:flutter_fractals/core/services/storage/locale_preference.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
-import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/formulas/frm_formula_screen.dart';
 import 'package:flutter_fractals/features/onboarding/splash_screen.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -395,34 +394,15 @@ void main() {
           );
           final tools = byKey('viewerToolsButton');
           await screen('viewer', tools);
-          await tap(
-            tools,
-            l.viewerMoreTools,
-            caption: find.text(l.viewerToolsCompact),
-          );
-          await tap(
-            byKey('viewerSaveShareOptions'),
-            l.viewerActionSectionSaveShare,
-            caption: find.text(l.viewerActionSectionSaveShare),
-          );
-          await screen('share', find.text(l.viewerActionSectionSaveShare));
-          await tap(
-            byKey('viewerOpenExportAction'),
-            l.tooltipExport,
-            caption: find.text(l.tooltipExport),
-          );
-          await screen('save', find.text(l.exportActionSaveImage));
+          await tap(byKey('viewerSaveShareButton'), l.tooltipQuickSaveWithOptions);
+          await screen('share', find.text(l.shareViewLinkCopy));
           final save = byKey('exportSaveButton');
-          _action(tester, save, l.exportActionSaveImage);
-          // Stop at the real sheet submission, not a device write.
-          final route = ModalRoute.of(tester.element(save))!;
-          await tester.tap(save);
-          await tester.pump();
-          expect(route.isCurrent, isFalse);
-          expect(
-            (await route.popped as ExportSheetSubmission).action,
-            ExportAction.saveOnly,
-          );
+          await screen('save', save);
+          _action(tester, save, l.buttonSave);
+          _action(tester, byKey('exportShareButton'), l.actionShare);
+          // Cover the real draft without writing an image during a locale audit.
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
           await tester.pumpWidget(
             RepaintBoundary(
               key: key,

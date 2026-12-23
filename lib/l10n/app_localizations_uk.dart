@@ -5590,7 +5590,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'Зберегти зображення. Утримуйте, щоб вибрати спосіб збереження й поширення.';
+      'Поділитися. Утримуйте, щоб зберегти зображення';
+
+  @override
+  String get shareImageSettings => 'Налаштування зображення';
+
+  @override
+  String get shareIncludeLink => 'Додати інтерактивне посилання';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Для мурахи Ленгтона доступний лише PNG за розміром екрана.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Введіть додатні цілі числа для ширини й висоти.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Калейдоскоп увімкнено';
@@ -5824,9 +5838,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get shareToSocialTargets => 'Поділитися в X / Reddit';
 
   @override
-  String get tooltipShareImage => 'Поділитися зображенням';
-
-  @override
   String get wallpaperTitle => 'Шпалери';
 
   @override
@@ -5945,12 +5956,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Вигляд скинуто';
-
-  @override
-  String get exportActionSaveImage => 'Зберегти зображення';
-
-  @override
-  String get exportActionSaveAndShare => 'Зберегти й поділитися';
 
   @override
   String get exportSaveLocationHint =>
@@ -6172,17 +6177,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get announceExitedFullscreen => 'Вимкнено повноекранний режим';
 
   @override
-  String get shareViewLinkTitle => 'Поділитися посиланням на вигляд';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Надішліть інтерактивний вигляд, який інші зможуть відкрити й дослідити. Щоб поділитися зображенням, виберіть «Експортувати зображення».';
-
-  @override
   String get shareViewLinkCopy => 'Копіювати посилання';
-
-  @override
-  String get shareViewLinkShare => 'Поділитися посиланням';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6192,12 +6187,6 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get shareViewLinkPreviewUnavailable =>
       'Попередній перегляд недоступний';
-
-  @override
-  String get shareFullLinkShow => 'Показати повне посилання';
-
-  @override
-  String get shareFullLinkHide => 'Сховати повне посилання';
 
   @override
   String get shareTitle => 'Поділитися фракталом';
@@ -6212,9 +6201,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Поширення й експорт';
-
-  @override
-  String get shareLinkAction => 'Копіювати посилання на вигляд';
 
   @override
   String get actionCopy => 'Копіювати';
@@ -6859,20 +6845,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Очистити';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Простий режим: виберіть швидкий набір і натисніть «Зберегти зображення» або «Зберегти й поділитися».';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Налаштування ввімкнено. Видно всі параметри експорту.';
-
-  @override
-  String get exportButtonSimple => 'Простий';
-
-  @override
-  String get exportButtonCustomize => 'Налаштувати';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7690,9 +7662,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get viewerMixCompact => 'Навмання';
 
   @override
-  String get viewerSaveCompact => 'Зберегти';
-
-  @override
   String get viewerEditTools => 'Змінити фрактал';
 
   @override
@@ -7707,12 +7676,6 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Опції';
-
-  @override
-  String get viewerCopyLinkAction => 'Копіювати посилання';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Зберегти й поділитися';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Огляд і анімація';

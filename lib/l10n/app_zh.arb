@@ -2268,7 +2268,11 @@
   "tooltipColorSchemeWithPalette": "配色。長按可開啟色盤",
   "tooltipRandomizeParamsWithControls": "隨機設定參數。長按可開啟控制項",
   "tooltipRandomizePaletteWithSettings": "隨機選取色盤。長按可開啟色盤設定",
-  "tooltipQuickSaveWithOptions": "儲存影像。長按可開啟儲存與分享選項",
+  "tooltipQuickSaveWithOptions": "分享。長按以儲存影像",
+  "shareImageSettings": "影像設定",
+  "shareIncludeLink": "包含互動式連結",
+  "shareAntScreenOnly": "蘭頓螞蟻僅支援螢幕大小的 PNG。",
+  "shareInvalidDimensions": "請輸入正整數作為寬度和高度。",
   "tooltipKaleidoscopeOn": "萬花筒已開啟",
   "tooltipKaleidoscopeOff": "萬花筒已關閉",
   "tooltipCameraLooper": "相機循環播放",
@@ -2341,7 +2345,6 @@
   "uncertaintyNotConverged": "尚未收斂",
   "uncertaintyFiniteEstimate": "有限範圍的經驗估計值。",
   "shareToSocialTargets": "分享到 X／Reddit",
-  "tooltipShareImage": "分享影像",
   "wallpaperTitle": "桌布",
   "wallpaperAndroidNote": "以裝置的原生解析度匯出並設為桌布。",
   "wallpaperIosNote": "iOS 不允許應用程式直接設定桌布。影像會儲存到「照片」，你可以從那裡設為桌布。",
@@ -2388,8 +2391,6 @@
   "contextMenuRandomize": "隨機設定",
   "contextMenuExport": "匯出",
   "gestureDoubleTapReset": "已重設視圖",
-  "exportActionSaveImage": "儲存影像",
-  "exportActionSaveAndShare": "儲存並分享",
   "exportSaveLocationHint": "儲存到 Pictures/FractalForge。不會要求儲存空間存取權。",
   "exportSaveFolderHint": "儲存到 {path}",
   "@exportSaveFolderHint": {
@@ -2529,10 +2530,7 @@
   "tooltipExitFullscreen": "結束全螢幕檢視",
   "announceEnteredFullscreen": "已進入全螢幕檢視",
   "announceExitedFullscreen": "已結束全螢幕檢視",
-  "shareViewLinkTitle": "分享視圖連結",
-  "shareViewLinkDescription": "傳送互動式視圖，讓其他人也能開啟並探索。如要分享影像，請使用「匯出影像」。",
   "shareViewLinkCopy": "複製連結",
-  "shareViewLinkShare": "分享連結",
   "shareViewLinkFailed": "{action}失敗：{error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2546,8 +2544,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "無法預覽",
-  "shareFullLinkShow": "顯示完整連結",
-  "shareFullLinkHide": "隱藏完整連結",
   "shareTitle": "分享碎形",
   "shareSubtitle": "來看看我創作的 {fractalName} 碎形！",
   "@shareSubtitle": {
@@ -2557,7 +2553,6 @@
   },
   "tooltipShare": "分享",
   "shareExportTitle": "分享與匯出",
-  "shareLinkAction": "複製視圖連結",
   "actionCopy": "複製",
   "actionShare": "分享",
   "linkCopied": "已將連結複製到剪貼簿",
@@ -2899,13 +2894,6 @@
   "logNoEntries": "沒有記錄",
   "logTooltipExport": "匯出",
   "logTooltipClear": "清除",
-  "exportSimpleModeHint": "簡易模式：選擇快速預設組合，再輕點「儲存影像」或「儲存並分享」。",
-  "exportCustomizeModeHint": "已啟用自訂模式，顯示所有匯出控制項。",
-  "exportButtonSimple": "簡易",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "自訂",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is a standard image format identifier. Image file format. Keep the format name unchanged."
@@ -3290,14 +3278,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "混合",
-  "viewerSaveCompact": "儲存",
   "viewerEditTools": "編輯碎形",
   "viewerChooseColors": "選擇顏色。長按可隨機設定",
   "viewerToolsCompact": "工具",
   "viewerMoreTools": "工具",
   "viewerToolOptions": "選項",
-  "viewerCopyLinkAction": "複製連結",
-  "viewerActionSectionSaveShare": "儲存並分享",
   "viewerActionSectionExploreAnimate": "探索與動畫",
   "viewerActionSectionVisualEffects": "視覺特效",
   "viewerActionSectionViewReport": "檢視與回報",

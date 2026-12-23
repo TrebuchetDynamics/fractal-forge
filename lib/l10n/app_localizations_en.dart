@@ -5488,8 +5488,21 @@ class AppLocalizationsEn extends AppLocalizations {
       'Randomize palette. Long press for palette settings';
 
   @override
-  String get tooltipQuickSaveWithOptions =>
-      'Save image. Long press for save and share options';
+  String get tooltipQuickSaveWithOptions => 'Share. Long press to save image';
+
+  @override
+  String get shareImageSettings => 'Image settings';
+
+  @override
+  String get shareIncludeLink => 'Include interactive link';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Only screen-size PNG is available for Langton’s Ant.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Enter positive whole numbers for width and height.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Kaleidoscope on';
@@ -5718,9 +5731,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareToSocialTargets => 'Share to X / Reddit';
 
   @override
-  String get tooltipShareImage => 'Share image';
-
-  @override
   String get wallpaperTitle => 'Wallpaper';
 
   @override
@@ -5839,12 +5849,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'View reset';
-
-  @override
-  String get exportActionSaveImage => 'Save image';
-
-  @override
-  String get exportActionSaveAndShare => 'Save & share';
 
   @override
   String get exportSaveLocationHint =>
@@ -6060,17 +6064,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get announceExitedFullscreen => 'Exited fullscreen view';
 
   @override
-  String get shareViewLinkTitle => 'Share view link';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Send an interactive view that others can open and explore. To share an image, use Export image.';
-
-  @override
   String get shareViewLinkCopy => 'Copy link';
-
-  @override
-  String get shareViewLinkShare => 'Share link';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6079,12 +6073,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Preview unavailable';
-
-  @override
-  String get shareFullLinkShow => 'Show full link';
-
-  @override
-  String get shareFullLinkHide => 'Hide full link';
 
   @override
   String get shareTitle => 'Share Fractal';
@@ -6099,9 +6087,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Share & export';
-
-  @override
-  String get shareLinkAction => 'Copy view link';
 
   @override
   String get actionCopy => 'Copy';
@@ -6739,20 +6724,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Clear';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Simple mode — choose a quick preset, then tap Save image or Save & share.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Customization enabled — full export controls visible.';
-
-  @override
-  String get exportButtonSimple => 'Simple';
-
-  @override
-  String get exportButtonCustomize => 'Customize';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7554,9 +7525,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewerMixCompact => 'Mix';
 
   @override
-  String get viewerSaveCompact => 'Save';
-
-  @override
   String get viewerEditTools => 'Edit fractal';
 
   @override
@@ -7570,12 +7538,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Options';
-
-  @override
-  String get viewerCopyLinkAction => 'Copy link';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Save & share';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Explore & animate';
