@@ -35,7 +35,7 @@ const List<SharedExactEscapeCatalogEntry> sharedExactEscapeCatalogEntries = [
     shaderAsset:
         'shaders/trigonometric_and_transcendental/special_functions/weierstrass_elliptic_gpu.frag',
     category: 'Trigonometric & Transcendental',
-    iterations: 120,
+    iterations: 215,
     bailout: 4,
     extraParams: [
       FractalParameter(
@@ -46,7 +46,7 @@ const List<SharedExactEscapeCatalogEntry> sharedExactEscapeCatalogEntries = [
         max: 8,
         step: 0.1,
         defaultValue: 4.0,
-        // The first step escapes at every point, so g₂ changes no pixel.
+        // Keep the existing camera-only Edit behaviour for this ID.
         preserveOnRandomize: true,
       ),
     ],
@@ -98,18 +98,28 @@ const List<SharedExactEscapeCatalogEntry> sharedExactEscapeCatalogEntries = [
 ];
 
 List<FractalModule> buildSharedExactEscapeCatalogModules() =>
-    sharedExactEscapeCatalogEntries
-        .map(
-          (entry) => buildEscapeTimeModule(
-            EscapeTimeConfig(
-              id: entry.id,
-              name: entry.name,
-              shaderAsset: entry.shaderAsset,
-              category: entry.category,
-              defaultIterations: entry.iterations,
-              defaultBailout: entry.bailout,
-              extraParams: entry.extraParams,
-            ),
-          ),
-        )
-        .toList(growable: false);
+    sharedExactEscapeCatalogEntries.map((entry) {
+      final elliptic = entry.id == 'f0534_weierstrass_elliptic';
+      return buildEscapeTimeModule(
+        EscapeTimeConfig(
+          id: entry.id,
+          name: entry.name,
+          shaderAsset: entry.shaderAsset,
+          category: entry.category,
+          defaultIterations: entry.iterations,
+          defaultBailout: entry.bailout,
+          extraParams: entry.extraParams,
+          defaultCenterX: elliptic ? -1.2 : null,
+          defaultCenterY: elliptic ? 0 : null,
+          defaultZoom: elliptic ? 0.2 : 1,
+          // Bit 1 selects the f0534 orbit in the shared shader. Bit 0
+          // remains the transparency flag. Neither is a saved parameter.
+          setCustomTail: elliptic
+              ? (shader, extra, transparency) {
+                  shader.setFloat(9, 2 + transparency);
+                  shader.setFloat(10, extra.single);
+                }
+              : null,
+        ),
+      );
+    }).toList(growable: false);

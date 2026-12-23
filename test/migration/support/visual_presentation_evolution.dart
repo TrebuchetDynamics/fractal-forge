@@ -1885,6 +1885,12 @@ const sierpinskiPentagonFramingPaths = [
 // Only the default pan and zoom of Sierpinski Pentagon; no named presets.
 const _sierpinskiPentagonFramingDeltaHash =
     '618c2f42e71bda0cd6f5a778158a4dbafcbbca9f15337864e56bfa9f74ccaf08';
+const ellipticTask = 'WEIERSTRASS-ELLIPTIC-1052';
+const _ellipticShader =
+    'shaders/trigonometric_and_transcendental/special_functions/weierstrass_elliptic_gpu.frag';
+// Only f0534 Default and its generated Classic change pan and zoom.
+const _ellipticDeltaHash =
+    'a4fbae950dab4a0aacb6c88a42ffe206956e4025736a9e4ddc062d68d84b00e7';
 const expZSquaredFramingTask = 'EXP-Z-SQUARED-FRAMING-1050';
 const _expZSquaredShader =
     'shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag';
@@ -3016,6 +3022,12 @@ void validateVisualStage(Map stage,
         fibonacciWordFramingTask => fibonacciWordFramingPaths,
         sierpinskiPentagonFramingTask => sierpinskiPentagonFramingPaths,
         tentMapFramingTask => tentMapFramingPaths,
+        ellipticTask => const [
+            _ellipticShader,
+            'lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart',
+            'lib/core/controllers/fractal_controller.dart',
+            ..._maintenanceHelpers,
+          ],
         expZSquaredFramingTask => expZSquaredFramingPaths,
         magnetTypeOneFramingTask => magnetTypeOneFramingPaths,
         burningSixJuliaTask => burningSixJuliaPaths,
@@ -3231,6 +3243,7 @@ void validateVisualStage(Map stage,
   final fibonacciWordFraming = stage['task'] == fibonacciWordFramingTask;
   final sierpinskiPentagonFraming = stage['task'] == sierpinskiPentagonFramingTask;
   final tentMapFraming = stage['task'] == tentMapFramingTask;
+  final elliptic = stage['task'] == ellipticTask;
   final expZSquaredFraming = stage['task'] == expZSquaredFramingTask;
   final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
   final burningSixJulia = stage['task'] == burningSixJuliaTask;
@@ -3413,6 +3426,7 @@ void validateVisualStage(Map stage,
         fibonacciWordFraming ||
         sierpinskiPentagonFraming ||
         tentMapFraming ||
+        elliptic ||
         expZSquaredFraming ||
         magnetTypeOneFraming ||
         burningSixJulia ||
@@ -3588,6 +3602,9 @@ void validateVisualStage(Map stage,
   } else if (sierpinskiPentagonFraming) {
     visualRequire(visualHash(deltas) == _sierpinskiPentagonFramingDeltaHash,
         'unapproved SIERPINSKI-PENTAGON-FRAMING-836 semantic deltas');
+  } else if (elliptic) {
+    visualRequire(visualHash(deltas) == _ellipticDeltaHash,
+        'unapproved WEIERSTRASS-ELLIPTIC-1052 semantic deltas');
   } else if (expZSquaredFraming) {
     visualRequire(visualHash(deltas) == _expZSquaredFramingDeltaHash,
         'unapproved EXP-Z-SQUARED-FRAMING-1050 semantic deltas');
@@ -3710,6 +3727,9 @@ void validateVisualStage(Map stage,
     visualRequire(artifacts.length == 1 && artifacts.single['asset'] == _sculptureGalleryShader,
         'Branching Tree compiled shader');
   }
+  if (elliptic) {
+    visualRequire(artifacts.length == 1, 'f0534 compiled shader');
+  }
   if (expZSquaredFraming) {
     visualRequire(artifacts.length == 1, 'exp(z²)+c compiled shader');
   }
@@ -3744,6 +3764,7 @@ void validateVisualStage(Map stage,
                 (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
                 (branchingTree && asset == _sculptureGalleryShader) ||
+                (elliptic && asset == _ellipticShader) ||
                 (expZSquaredFraming && asset == _expZSquaredShader) ||
                 (chebyshevJuliaBands && asset == chebyshevShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
@@ -4913,6 +4934,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == fibonacciWordFramingTask ||
               stage['task'] == sierpinskiPentagonFramingTask ||
               stage['task'] == tentMapFramingTask ||
+              stage['task'] == ellipticTask ||
               stage['task'] == expZSquaredFramingTask ||
               stage['task'] == magnetTypeOneFramingTask ||
               stage['task'] == burningSixJuliaTask ||

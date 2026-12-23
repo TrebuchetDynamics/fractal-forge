@@ -1023,6 +1023,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(expZSquaredFraming);
+  final elliptic = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1052.json')
+      .readAsStringSync()) as Map;
+  expect(elliptic.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart',
+    self,
+  ]));
+  applyTransition(elliptic);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

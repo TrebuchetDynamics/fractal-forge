@@ -43,6 +43,7 @@ void main() {
     cubicJuliaTask,
     lyapunovTask,
     expZSquaredFramingTask,
+    ellipticTask,
   ]) {
     test('$task binds its compiled shader to the reference backend', () {
       final stage = _visualStages.singleWhere((s) => s['task'] == task);
@@ -428,6 +429,7 @@ void main() {
       branchingTreeTask,
       newtonZ5DeepZoomTask,
       expZSquaredFramingTask,
+      ellipticTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
