@@ -1041,6 +1041,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(elliptic);
+  final cosPlusOneFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1055.json')
+      .readAsStringSync()) as Map;
+  expect(cosPlusOneFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart',
+    self,
+  ]));
+  applyTransition(cosPlusOneFraming);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
