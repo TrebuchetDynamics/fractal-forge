@@ -420,6 +420,7 @@ void main() {
       curveTilingRangeTask,
       escapeEditTask,
       gyroidEchoOrbitTask,
+      branchingTreeTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

@@ -326,15 +326,15 @@ float treeDE(vec3 p, int iters) {
     float depth = 0.0;
     for (int i = 0; i < 12; i++) {
         if (i >= iters) break;
-        p.y -= 1.0;
+        // Shrink the capsule instead of rescaling the point and its distance.
+        p.y -= s;
         // Four branches: fold into the first quadrant, then centre that
         // quadrant on +x, where the tilted child branch lives.
         p.xz = abs(p.xz);
         p.xz = rot2(p.xz, -PI / 4.0);
         p.xy = rot2(p.xy, angle);
-        p /= k;
         s *= k;
-        float di = capsuleY(p, 1.0, 0.09) * s;
+        float di = capsuleY(p, s, 0.09 * s);
         if (di < d) { d = di; depth = float(i + 1); }
     }
     gTrap = depth / max(float(iters), 1.0);
@@ -660,14 +660,41 @@ void main() {
 
     vec3 target = vec3(uMousePos, 0.0);
     mat3 rot = rotationMatrix(uRotation);
-    vec3 camPos = target + rot * vec3(0.0, 0.0, 3.6 / max(uZoom, 0.1));
+    bool tree = int(floor(uFractalType + 0.5)) == 8;
+    float zoom = tree ? clamp(uZoom, 0.1, 64.0) : max(uZoom, 0.1);
+    const vec3 fork = vec3(0.0, -0.2, 0.0);
+    const float treeRadius = 2.13;
+    float approach = zoom;
+    if (tree) {
+        if (iters > 12) iters = 12;
+        // A pan can put the fork between the target and the eye. Stop at
+        // the near side of the bounding sphere even on a sideways orbit,
+        // then narrow the field of view to preserve scale at the target.
+        float clearance = treeRadius + dot(fork - target, rot[2]);
+        approach = min(zoom, clearance > 2.4 ? 3.6 / clearance : 1.5);
+    }
+    float focalLength = 1.6 * (zoom / approach);
+    vec3 camPos = target + rot * vec3(0.0, 0.0, 3.6 / approach);
     vec3 forward = normalize(target - camPos);
     vec3 right = normalize(cross(vec3(0.0, 1.0, 0.0), forward));
     vec3 up = cross(forward, right);
-    vec3 rd = normalize(forward * 1.6 + uv.x * right + uv.y * up);
+    vec3 rd = normalize(forward * focalLength + uv.x * right + uv.y * up);
 
     int maxSteps = int(clamp(uSteps, 10.0, 220.0));
-    float minDist = 0.0007 / max(uZoom, 0.1);
+    float minDist = 0.0007 / zoom;
+    float farLimit = 24.0;
+    float halo = 1.0;
+    if (tree) {
+        // All descendants fit inside the sphere about the first fork:
+        // sum(0.68^i, i >= 1) = 2.125, including room for each tapered tip.
+        vec3 toFork = fork - camPos;
+        float along = dot(toFork, rd);
+        float chord2 = treeRadius * treeRadius - dot(toFork, toFork) + along * along;
+        // Fade out the step-count glow so the culling sphere isn't visible.
+        halo = smoothstep(0.0, 1.0, chord2);
+        farLimit = along + sqrt(max(chord2, 0.0));
+        if (chord2 < 0.0 || farLimit <= 0.0) maxSteps = 0;
+    }
     float t = 0.0;
     bool hit = false;
     float steps = 0.0;
@@ -678,20 +705,20 @@ void main() {
         if (d < minDist * (1.0 + t)) { hit = true; break; }
         t += d * 0.9;
         steps += 1.0;
-        if (t > 24.0) break;
+        if (t > farLimit) break;
     }
 
     vec3 color;
     float alpha = 1.0;
     if (hit) {
         vec3 pos = camPos + rd * t;
-        float trap = 0.0;
-        sceneDE(pos, iters);
-        trap = gTrap;
+        // The accepted tree sample already computed the branch depth.
+        if (!tree) sceneDE(pos, iters);
+        float trap = gTrap;
         vec3 n = getNormal(pos, iters, max(minDist * (1.0 + t), 1e-4));
         float ao = computeAO(pos, n, iters);
         vec3 lightDir = normalize(vec3(0.6, 0.8, 0.5));
-        vec3 viewDir = normalize(camPos - pos);
+        vec3 viewDir = tree ? -rd : normalize(camPos - pos);
         vec3 halfDir = normalize(lightDir + viewDir);
         float diff = max(dot(n, lightDir), 0.0);
         float spec = pow(max(dot(n, halfDir), 0.0), 40.0);
@@ -702,7 +729,7 @@ void main() {
         color = mix(vec3(0.03, 0.035, 0.06), color, fog);
     } else {
         color = mix(vec3(0.02, 0.02, 0.04), vec3(0.07, 0.08, 0.14), uv.y * 0.5 + 0.5);
-        color += vec3(0.04, 0.05, 0.09) * clamp(steps / max(float(maxSteps), 1.0), 0.0, 1.0);
+        color += vec3(0.04, 0.05, 0.09) * clamp(halo * steps / max(float(maxSteps), 1.0), 0.0, 1.0);
         alpha = mix(1.0, 0.0, step(0.5, uTransparentBg));
     }
     fragColor = vec4(linearToSRGB(color), alpha);

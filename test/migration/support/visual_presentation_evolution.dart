@@ -2050,6 +2050,7 @@ const phoenixJuliaFramingPaths = [
 ];
 const _phoenixJuliaFramingDeltaHash =
     '98994fbaf83b27e9ebc7a84aff995597a60e3ffa1898b0ce963172f97511970d';
+const branchingTreeTask = 'VISUAL-RICHNESS-BRANCHING-TREE-1049';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
 const _mandelbulbFramingDeltaHash =
@@ -3019,6 +3020,14 @@ void validateVisualStage(Map stage,
           ],
         deltoidFramingTask => deltoidFramingPaths,
         phoenixJuliaFramingTask => phoenixJuliaFramingPaths,
+        branchingTreeTask => const [
+            'lib/core/controllers/input/fractal_view_input_bounds.dart',
+            'lib/core/modules/builders/raymarched_3d/builder.dart',
+            'lib/features/renderer/policy/precision_ladder_policy.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            _sculptureGalleryShader,
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         mandelbulbFramingTask => const [
             'lib/core/modules/fractals/mandelbulb_module.dart',
             ..._maintenanceHelpers,
@@ -3217,6 +3226,7 @@ void validateVisualStage(Map stage,
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final deltoidFraming = stage['task'] == deltoidFramingTask;
   final phoenixJuliaFraming = stage['task'] == phoenixJuliaFramingTask;
+  final branchingTree = stage['task'] == branchingTreeTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
       stage['task'] == sierpinskiTriangleFramingTask;
@@ -3395,6 +3405,7 @@ void validateVisualStage(Map stage,
         foldedSpace ||
         deltoidFraming ||
         phoenixJuliaFraming ||
+        branchingTree ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
         reliefPaletteNames ||
@@ -3594,6 +3605,11 @@ void validateVisualStage(Map stage,
   } else if (phoenixJuliaFraming) {
     visualRequire(visualHash(deltas) == _phoenixJuliaFramingDeltaHash,
         'unapproved Phoenix Julia default framing change');
+  } else if (branchingTree) {
+    visualRequire(
+        visualHash(deltas) ==
+            '68466db2a06b7bb01fbdaf06dd4c483d314e871672001b98e3427ef662ddf18a',
+        'unapproved Branching Tree preset or precision change');
   } else if (mandelbulbFraming) {
     visualRequire(visualHash(deltas) == _mandelbulbFramingDeltaHash,
         'unapproved Mandelbulb framing semantic deltas');
@@ -3656,6 +3672,10 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (branchingTree) {
+    visualRequire(artifacts.length == 1 && artifacts.single['asset'] == _sculptureGalleryShader,
+        'Branching Tree compiled shader');
+  }
   if (chebyshevJuliaBands) {
     visualRequire(artifacts.length == 1 && artifacts.single['asset'] == chebyshevShader,
         'Chebyshev Julia compiled shader');
@@ -3686,6 +3706,7 @@ void validateVisualStage(Map stage,
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (branchingTree && asset == _sculptureGalleryShader) ||
                 (chebyshevJuliaBands && asset == chebyshevShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||
@@ -4482,6 +4503,12 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         path[3] == 'default' &&
         path[4] == 'view' &&
         ['panX', 'panY', 'zoom'].contains(path[5]);
+  }
+  if (task == branchingTreeTask) {
+    return id == 'sculpture_branching_tree' &&
+        ((name == 'presets' && path.length == 6 && path[3] == 'default') ||
+            (name == 'capabilities' && path.length == 4 &&
+                ['precision_default_power', 'gpu_ceiling_zoom'].contains(path[3])));
   }
   if (task == mandelbulbFramingTask) {
     return name == 'presets' &&

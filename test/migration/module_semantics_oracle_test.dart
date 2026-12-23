@@ -997,6 +997,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(gyroidEchoOrbit);
+  final branchingTree = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1049.json')
+      .readAsStringSync()) as Map;
+  expect(branchingTree.keys, unorderedEquals([
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    self,
+  ]));
+  applyTransition(branchingTree);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

@@ -15,12 +15,16 @@ final class FractalViewInputBounds {
   static const double legacyMaxZoom = 1e12;
   static const double maxZoom = legacyMaxZoom;
 
+  /// Optical limit of the finite, float32 Branching Tree ray marcher.
+  static const double branchingTreeMaxZoom = 64;
+
   /// Deep navigation requires an active GPU and a supported recurrence.
   static double maxZoomFor({
     required String moduleId,
     required Map<String, Object> params,
     required bool deepZoomBackend,
   }) {
+    if (moduleId == 'sculpture_branching_tree') return branchingTreeMaxZoom;
     if (!deepZoomBackend) return legacyMaxZoom;
     return switch (moduleId) {
       'mandelbrot' || 'julia' => 1e30,
