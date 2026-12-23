@@ -43,7 +43,10 @@ class _RetainedRegistry extends ModuleRegistry {
 FractalModule _retainedModule(FractalModule live) {
   final record = retainedBaselineRecord('parameters', live.id);
   final liveParams = {for (final p in live.parameters) p.id: p};
-  final retained = retainedDefaultPreset(live.id);
+  final retained = defaultPresetFromRecords(
+    retainedBaselineRecord('presets', live.id),
+    record,
+  );
   // The recorded cross-module selections used the #11 opening preset; loads
   // of the original baseline still replay the older explicit state.
   final opening = live.id == 'mandelbrot'
