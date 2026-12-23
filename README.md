@@ -27,7 +27,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 2. Right-click the image (on touch, press and hold). Choose **Open Presets**, then **Coral Reef** under **Built-in**.
 3. Hold **Color** (or press **Shift+Enter** on it) to open the floating palette panel. A quick press picks a random palette. If you don’t see **Color**, open **Tools** and click the gear beside **Next palette**. Choose **Fire**. You can still pan and zoom the artwork. Tap outside, press **Escape** or **Back**, or use **Close** to dismiss the panel.
 4. Hold **Edit** to open **Controls**, or choose **Tools** → **Controls**. A quick press of **Edit** shuffles the parameters. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
-5. If your preview offers image export, open **Tools** → **Save & share** → **Export**. If **PNG** isn’t selected, choose **Customize** and set **Format** to **PNG**. Choose **Save image** to download your edited view.
+5. If your preview offers image export, tap **Share**. If **PNG** isn’t selected, expand **Image settings** and set **Format** to **PNG**. Choose **Save** to download your edited view.
 
 <p align="center">
   <img src="assets/readme/julia-fire-001.webp" width="49%" alt="At 0.01, broad turquoise and gold spirals fill opposite corners of a pink field.">
@@ -69,7 +69,7 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 *Default* is the opening view. For named presets, right-click the canvas or press and hold it, then choose **Open Presets**. [See all 50 views in the gallery](docs/gallery.md).
 
-**Keep a view.** Save a preset to revisit the settings. On Web, open the **Save & share** menu and choose **Export**. With **PNG** selected, use **Save image** to download the file. The final **Save & share** button is disabled on Web. If your preview doesn’t offer downloads, use an installed build.
+**Keep a view.** Save a preset to revisit the settings. On Web, tap **Share** → **Save** to download the image. **Copy link** copies the interactive view. Sharing the image with another app requires an installed build. If your preview doesn’t offer downloads, use an installed build.
 
 **Zoom deeper.** On supported fractals, **Extended GPU preview** uses double-float arithmetic or perturbation to preserve detail as you zoom. **CPU Precision** takes longer to redraw the view at higher precision.
 
@@ -114,7 +114,8 @@ With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and
 
 - Hold **Edit** to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
 - Hold **Play** to open **Camera looper**. Set **A** and **B** at different views, then press **Play** to travel between them.
-- Hold **Save** to open **Save & share** when quick save is enabled. Choose **Export** → **Save image** with **PNG** selected.
+- Tap **Share** to preview the artwork, **Save**, **Share** an image or **Copy link**. Expand **Image settings** to choose the format, resolution and quality or PNG transparency. On supported devices, choose **Set as Wallpaper**.
+- Hold **Share** to save immediately using your last successful image settings (initially screen-size PNG). Closing the sheet discards image edits. **Include interactive link** is remembered separately and controls the image caption, not **Copy link**. If Share is hidden, turn it back on in **Settings → Controls**.
 
 ### Change the language
 

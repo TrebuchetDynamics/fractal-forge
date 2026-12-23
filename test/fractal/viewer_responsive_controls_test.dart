@@ -609,13 +609,7 @@ void main() {
           expect(find.byType(BottomSheet), findsNothing);
           final reopen = find.byKey(const ValueKey('viewerSaveShareButton'));
           await reveal(tester, reopen);
-          await tester.longPress(reopen);
-          await tester.pumpAndSettle();
-          final export = find.byKey(const ValueKey('viewerOpenExportAction'));
-          await reveal(tester, export);
-          await tester.tap(export);
-          // More is activated in the short body. Destination-sheet layout is
-          // separate shared-sheet scope; enlarge before its first frame.
+          await tester.tap(reopen);
           tester.view.physicalSize = const Size(1024, 1200);
           await tester.pumpAndSettle();
           expect(find.byType(ExportOptionsSheet), findsOneWidget);

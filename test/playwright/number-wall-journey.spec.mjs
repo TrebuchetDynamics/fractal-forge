@@ -109,9 +109,8 @@ async function compareVisibleCells(page, testInfo, name, record, view = record.v
 
 async function exportAndCompare(page, testInfo, name, record) {
   await compareVisibleCells(page, testInfo, name, record);
-  await page.getByRole('button', { name: /^More$/i }).click();
-  await page.getByRole('button', { name: /export/i }).click();
-  await page.getByRole('button', { name: /customize/i }).click();
+  await page.getByRole('button', { name: /^Share\./i }).click();
+  await page.getByRole('button', { name: /image settings/i }).click();
   const hd = page.getByRole('checkbox', { name: /HD \(1280[×x]720\)/ });
   // Flutter's canvas sheet can still be animating after its semantics appear.
   // Observe the selected state before Save instead of racing a forced click.
@@ -120,7 +119,7 @@ async function exportAndCompare(page, testInfo, name, record) {
     await expect(hd).toBeChecked({ timeout: 1000 });
   }).toPass({ timeout: 10_000 });
   const downloadPromise = page.waitForEvent('download', { timeout: 60_000 });
-  await page.getByRole('button', { name: /save image/i }).first().click({ force: true });
+  await page.getByRole('button', { name: /^save$/i }).first().click({ force: true });
   const download = await downloadPromise;
   expect(download.suggestedFilename()).toMatch(/\.png$/i);
   const file = testInfo.outputPath(`${name}.png`);

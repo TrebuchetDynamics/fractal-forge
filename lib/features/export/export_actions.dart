@@ -12,10 +12,12 @@ enum ExportAction {
 class ExportSheetSubmission {
   final ExportOptions options;
   final ExportAction action;
+  final bool includeLink;
 
   const ExportSheetSubmission({
     required this.options,
     required this.action,
+    this.includeLink = true,
   });
 }
 

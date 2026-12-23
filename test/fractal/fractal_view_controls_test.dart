@@ -42,8 +42,6 @@ Future<bool> _pumpControls(
   Locale locale = const Locale('en'),
   required bool isExporting,
   VoidCallback? onOpenExport,
-  VoidCallback? onShareLink,
-  VoidCallback? onShareImage,
   VoidCallback? onOpenLooper,
   VoidCallback? onToggleLooper,
   VoidCallback? onToggleFourier,
@@ -75,7 +73,6 @@ Future<bool> _pumpControls(
   ThemeData? theme,
   VoidCallback? onToggleKaleidoscope,
   VoidCallback? onReportFractal,
-  required VoidCallback onOpenWallpaper,
 }) async {
   await tester.pumpWidget(
     MaterialApp(
@@ -132,10 +129,7 @@ Future<bool> _pumpControls(
               ),
               share: ViewerShareCommands(
                 openExport: onOpenExport ?? () {},
-                shareLink: onShareLink ?? () {},
-                shareImage: onShareImage ?? () {},
                 reportFractal: onReportFractal ?? () {},
-                openWallpaper: onOpenWallpaper,
               ),
             ),
           ),
@@ -156,12 +150,6 @@ const _primaryKeys = [
   'viewerSaveShareButton',
   'viewerToolsButton',
 ];
-const _saveShareKeys = {
-  'viewerOpenExportAction',
-  'viewerShareLinkAction',
-  'viewerShareImageAction',
-  'viewerWallpaperAction',
-};
 const _secondaryKeys = [
   'viewerRandomOptionsAction',
   'viewerColorCycleButton',
@@ -170,7 +158,6 @@ const _secondaryKeys = [
   'viewerTextOverlayFab',
   'viewerRedoButton',
   'viewerFullscreenButton',
-  'viewerSaveShareOptions',
 ];
 
 Finder _key(String key) => find.byKey(ValueKey(key));
@@ -188,9 +175,7 @@ Future<void> _openTools(WidgetTester tester, String key) async {
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
     await tester.pumpAndSettle();
   }
-  final button = _saveShareKeys.contains(key)
-      ? 'viewerSaveShareButton'
-      : 'viewerToolsButton';
+  const button = 'viewerToolsButton';
   await tester.ensureVisible(_key(button));
   await tester.tap(_key(button));
   await tester.pumpAndSettle();
@@ -239,7 +224,7 @@ void main() {
           (tester) async {
         final handle = tester.ensureSemantics();
         await _pumpControls(tester,
-            locale: locale, isExporting: false, onOpenWallpaper: () {});
+            locale: locale, isExporting: false);
         await _focus(tester, 'viewerToolsButton');
         final focusBefore = FocusManager.instance.primaryFocus;
         final label = locale.languageCode == 'en' ? 'Tools' : 'Herramientas';
@@ -269,7 +254,7 @@ void main() {
     testWidgets('secondary-action hints in ${locale.languageCode}',
         (tester) async {
       await _pumpControls(tester,
-          locale: locale, isExporting: false, onOpenWallpaper: () {});
+          locale: locale, isExporting: false);
       final l10n =
           AppLocalizations.of(tester.element(_key('viewerControlsButton')))!;
       final spanish = locale.languageCode == 'es';
@@ -312,8 +297,7 @@ void main() {
           locale: locale,
           isExporting: false,
           onOpenControls: () => opened++,
-          onRandomizeParams: () => randomized++,
-          onOpenWallpaper: () {});
+          onRandomizeParams: () => randomized++);
       await _focus(tester, 'viewerControlsButton');
       await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -340,8 +324,7 @@ void main() {
     for (final supported in [false, true]) {
       await _pumpControls(tester,
           isExporting: false,
-          supportsAuxiliaryTools: supported,
-          onOpenWallpaper: () {});
+          supportsAuxiliaryTools: supported);
       await _openMore(tester);
       for (final key in [
         'viewerKaleidoscopeFab',
@@ -365,10 +348,7 @@ void main() {
       }
       await tester.sendKeyEvent(LogicalKeyboardKey.escape);
       await tester.pumpAndSettle();
-      await _openTools(tester, 'viewerOpenExportAction');
-      expect(_key('viewerOpenExportAction'), findsOneWidget);
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
+      expect(_key('viewerSaveShareButton'), findsOneWidget);
     }
   });
 
@@ -380,8 +360,7 @@ void main() {
         isExporting: false,
         supportsAuxiliaryTools: false,
         onCycleColorScheme: () => calls.add('color'),
-        onRandomizeParams: () => calls.add('params'),
-        onOpenWallpaper: () {});
+        onRandomizeParams: () => calls.add('params'));
     await _tapTool(tester, 'viewerColorCycleButton');
     await _tapTool(tester, 'viewerRandomOptionsAction');
     await _tapTool(tester, 'randomOption_params');
@@ -396,8 +375,7 @@ void main() {
     await _pumpControls(tester,
         isExporting: false,
         onToggleTextOverlay: () => text++,
-        onToggleFullscreen: () => fullscreen++,
-        onOpenWallpaper: () {});
+        onToggleFullscreen: () => fullscreen++);
     await _tapTool(tester, 'viewerTextOverlayFab');
     expect(text, 1);
     expect(fullscreen, 0);
@@ -417,47 +395,24 @@ void main() {
             theme: highContrast ? AppTheme.highContrast : AppTheme.dark,
             isExporting: false,
             onOpenExport: () => calls.add('export'),
-            onShareLink: () => calls.add('link'),
-            onShareImage: () => calls.add('image'),
-            onOpenWallpaper: () => calls.add('wallpaper'));
+            );
         await _focus(tester, 'viewerSaveShareButton');
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
         await tester.pumpAndSettle();
-        expect(calls, isEmpty);
-        expect(find.byType(BottomSheet), findsOneWidget);
-        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-        await tester.pumpAndSettle();
+        expect(calls, ['export']);
         expect(find.byType(BottomSheet), findsNothing);
-        for (final entry in const {
-          'viewerOpenExportAction': 'export',
-          'viewerShareLinkAction': 'link',
-          'viewerShareImageAction': 'image',
-          'viewerWallpaperAction': 'wallpaper'
-        }.entries) {
-          await _focus(tester, entry.key);
-          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
-          await tester.pumpAndSettle();
-          expect(calls.last, entry.value);
-          expect(find.byType(BottomSheet), findsNothing);
-        }
-        expect(calls, ['export', 'link', 'image', 'wallpaper']);
         expect(tester.takeException(), isNull);
       });
     }
   }
 
-  testWidgets('More omits wallpaper on Linux', (tester) async {
-    await _pumpControls(tester, isExporting: false, onOpenWallpaper: () {});
-    await _openTools(tester, 'viewerOpenExportAction');
-    expect(_key('viewerWallpaperAction'), findsNothing);
-    for (final key in [
-      'viewerOpenExportAction',
-      'viewerShareLinkAction',
-      'viewerShareImageAction'
-    ]) {
-      expect(_key(key), findsOneWidget);
+  testWidgets('Tools does not duplicate Share or its actions', (tester) async {
+    await _pumpControls(tester, isExporting: false);
+    await _openMore(tester);
+    for (final key in ['viewerSaveShareOptions','viewerWallpaperAction', 'viewerOpenExportAction', 'viewerShareLinkAction','viewerShareImageAction']) {
+      expect(_key(key), findsNothing);
     }
-  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+  });
 
   for (final method in ['pointer', 'keyboard', 'semantics']) {
     testWidgets(
@@ -473,8 +428,7 @@ void main() {
       await _pumpControls(tester,
           isExporting: false,
           showFractalReport: true,
-          onReportFractal: () => reports++,
-          onOpenWallpaper: () {});
+          onReportFractal: () => reports++);
       await _openMore(tester);
       final report = _key('viewerReportFractalFab');
       expect(report.hitTestable(), findsNothing);
@@ -508,8 +462,7 @@ void main() {
     var exported = false;
     await _pumpControls(tester,
         isExporting: false,
-        onOpenExport: () => exported = true,
-        onOpenWallpaper: () {});
+        onOpenExport: () => exported = true);
     for (final key in _primaryKeys) {
       expect(_key(key), findsOneWidget, reason: '$key must stay on the rail');
     }
@@ -519,13 +472,8 @@ void main() {
     expect(_key('viewerShareImageButton'), findsNothing);
     await tester.tap(_key('viewerExportButton'));
     await tester.pumpAndSettle();
-    expect(exported, isFalse);
-    for (final label in ['Export', 'Copy view link', 'Share image']) {
-      expect(find.text(label), findsOneWidget);
-    }
-    expect(find.text('Share & export'), findsNothing);
-    await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-    await tester.pumpAndSettle();
+    expect(exported, isTrue);
+    expect(find.byType(BottomSheet), findsNothing);
     await _openMore(tester);
     for (final key in _secondaryKeys) {
       expect(_key(key), findsOneWidget);
@@ -540,8 +488,7 @@ void main() {
     await _pumpControls(tester,
         isExporting: false,
         textScale: 3,
-        showFractalReport: true,
-        onOpenWallpaper: () {});
+        showFractalReport: true);
     for (final key in _primaryKeys) {
       await _reveal(tester, key);
       final rect = tester.getRect(_key(key));
@@ -550,12 +497,6 @@ void main() {
       expect(rect.top, greaterThanOrEqualTo(0));
       expect(rect.bottom, lessThanOrEqualTo(568));
     }
-    await _openTools(tester, 'viewerOpenExportAction');
-    expect(
-        find.ancestor(
-            of: find.text('Export'),
-            matching: find.byType(SingleChildScrollView)),
-        findsOneWidget);
     await _openMore(tester);
     for (final key in [..._secondaryKeys, 'viewerReportFractalFab']) {
       await tester.ensureVisible(_key(key));
@@ -571,7 +512,7 @@ void main() {
 
   testWidgets('Tools sheet has the same heading as its button', (tester) async {
     final handle = tester.ensureSemantics();
-    await _pumpControls(tester, isExporting: false, onOpenWallpaper: () {});
+    await _pumpControls(tester, isExporting: false);
     await _openMore(tester);
     final heading = find.descendant(
       of: _key('viewerShortMoreViewport'),
@@ -606,8 +547,7 @@ void main() {
             textOverlayEnabled: key == 'viewerTextOverlayFab' && enabled,
             onToggleKaleidoscope: () => enabled = true,
             onToggleFourier: () => enabled = true,
-            onToggleTextOverlay: () => enabled = true,
-            onOpenWallpaper: () {});
+            onToggleTextOverlay: () => enabled = true);
         await _openMore(tester);
         await _reveal(tester, key);
         final row =
@@ -644,8 +584,7 @@ void main() {
         isExporting: false,
         fourierEnabled: true,
         onToggleFourier: () => toggles++,
-        onOpenFourierSettings: () => settings++,
-        onOpenWallpaper: () {});
+        onOpenFourierSettings: () => settings++);
     await _tapTool(tester, 'viewerFourierFab');
     expect(toggles, 1);
     expect(settings, 0);
@@ -670,8 +609,7 @@ void main() {
         onOpenRandomFractal: () => random++,
         onOpenLooper: () => looper++,
         onToggleLooper: () => play++,
-        onToggleKaleidoscope: () => kaleidoscope++,
-        onOpenWallpaper: () {});
+        onToggleKaleidoscope: () => kaleidoscope++);
     // The play button owns the loop; a quick press starts it, a long press
     // opens the editor. There is no separate rail loop button any more.
     for (final entry in const [
@@ -699,8 +637,7 @@ void main() {
           onRandomizeParams: () => calls[1]++,
           onRandomizePalette: () => calls[2]++,
           onOpenRandomCategories: () => calls[3]++,
-          onCycleColorScheme: () => fail('Palette fallback must not run'),
-          onOpenWallpaper: () {});
+          onCycleColorScheme: () => fail('Palette fallback must not run'));
       final l10n =
           AppLocalizations.of(tester.element(_key('viewerRandomFractalFab')))!;
       final entries = [
@@ -768,8 +705,7 @@ void main() {
     var colors = 0;
     await _pumpControls(tester,
         isExporting: false,
-        onCycleColorScheme: () => colors++,
-        onOpenWallpaper: () {});
+        onCycleColorScheme: () => colors++);
     await _tapTool(tester, 'viewerRandomOptionsAction');
     expect(find.text('Random options'), findsOneWidget);
     expect(_key('randomOption_categories'), findsNothing);
@@ -779,7 +715,7 @@ void main() {
   });
 
   testWidgets('kaleidoscope options retain their sheet', (tester) async {
-    await _pumpControls(tester, isExporting: false, onOpenWallpaper: () {});
+    await _pumpControls(tester, isExporting: false);
     await _tapTool(tester, 'viewerKaleidoscopeFab', secondary: true);
     expect(find.text('Kaleidoscope sections'), findsOneWidget);
     await tester.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -793,8 +729,7 @@ void main() {
     var reports = 0;
     await _pumpControls(tester,
         isExporting: false,
-        onEditTextOverlay: () => edits++,
-        onOpenWallpaper: () {});
+        onEditTextOverlay: () => edits++);
     await _tapTool(tester, 'viewerTextOverlayFab', secondary: true);
     expect(edits, 1);
     await _openMore(tester);
@@ -804,15 +739,14 @@ void main() {
     await _pumpControls(tester,
         isExporting: false,
         showFractalReport: true,
-        onReportFractal: () => reports++,
-        onOpenWallpaper: () {});
+        onReportFractal: () => reports++);
     await _tapTool(tester, 'viewerReportFractalFab');
     expect(reports, 1);
   });
 
   testWidgets('all primary and secondary tools keep minimum 48dp tap targets',
       (tester) async {
-    await _pumpControls(tester, isExporting: false, onOpenWallpaper: () {});
+    await _pumpControls(tester, isExporting: false);
     for (final key in [..._primaryKeys, ..._secondaryKeys]) {
       final tool = await _reveal(tester, key);
       final size = tester.getSize(tool);
@@ -828,7 +762,7 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
     final semantics = tester.ensureSemantics();
-    await _pumpControls(tester, isExporting: false, onOpenWallpaper: () {});
+    await _pumpControls(tester, isExporting: false);
     final rail = tester.getSize(_key('viewerFabColumn'));
     expect(rail.height, greaterThan(rail.width));
     expect(rail.height, lessThan(390));
@@ -857,8 +791,7 @@ void main() {
         await _pumpControls(tester,
             locale: locale,
             theme: AppTheme.dark,
-            isExporting: false,
-            onOpenWallpaper: () {});
+            isExporting: false);
         final l10n =
             AppLocalizations.of(tester.element(_key('viewerFabColumn')))!;
         for (final label in [
@@ -867,7 +800,7 @@ void main() {
           l10n.viewerEditCompact,
           l10n.viewerColorCompact,
           l10n.viewerMixCompact,
-          l10n.viewerSaveCompact,
+          l10n.actionShare,
         ]) {
           expect(find.text(label), findsOneWidget);
           await tester.ensureVisible(find.text(label));
@@ -895,7 +828,7 @@ void main() {
     await tester.binding.setSurfaceSize(const Size(320, 568));
     addTearDown(() => tester.binding.setSurfaceSize(null));
     await _pumpControls(tester,
-        isExporting: false, textScale: 2, onOpenWallpaper: () {});
+        isExporting: false, textScale: 2);
     for (final key in _primaryKeys) {
       await tester.ensureVisible(_key(key));
       final rect = tester.getRect(_key(key));
@@ -918,8 +851,7 @@ void main() {
           locale: locale,
           isExporting: false,
           onOpenControls: () => opened++,
-          onRandomizeParams: () => randomized++,
-          onOpenWallpaper: () {});
+          onRandomizeParams: () => randomized++);
       expect(_key('viewerOverflowMenu'), findsNothing);
       expect(_key('viewerDismissRandomHint'), findsNothing);
       await _tapTool(tester, 'viewerControlsButton');
@@ -936,7 +868,7 @@ void main() {
 
   testWidgets('keyboard traversal follows the visible primary actions',
       (tester) async {
-    await _pumpControls(tester, isExporting: false, onOpenWallpaper: () {});
+    await _pumpControls(tester, isExporting: false);
     for (final key
         in _primaryKeys.where((key) => _key(key).evaluate().isNotEmpty)) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
@@ -953,8 +885,7 @@ void main() {
     await _pumpControls(tester,
         isExporting: false,
         canGoNextFractal: true,
-        onNextFractal: () {},
-        onOpenWallpaper: () {});
+        onNextFractal: () {});
     await _focus(tester, 'viewerEditParametersAction');
     final menuTools = tester
         .widgetList<FloatingActionButtonWidget>(find.descendant(
@@ -992,7 +923,7 @@ void main() {
     testWidgets('filled Play contrast (high contrast: $highContrast)',
         (tester) async {
       await _pumpControls(tester,
-          theme: theme, isExporting: false, onOpenWallpaper: () {});
+          theme: theme, isExporting: false);
       final cell = find
           .ancestor(of: _key('viewerPlayButton'), matching: find.byType(Stack))
           .first;
@@ -1043,8 +974,7 @@ void main() {
           textOverlayEnabled: selected,
           kaleidoscopeEnabled: selected,
           looperPlaying: selected,
-          fourierEnabled: selected,
-          onOpenWallpaper: () {});
+          fourierEnabled: selected);
       await _openMore(tester);
       for (final key in [
         'viewerTextOverlayFab',
@@ -1086,8 +1016,7 @@ void main() {
             locale: locale,
             isExporting: false,
             canGoNextFractal: canGoNext,
-            onNextFractal: () => calls++,
-            onOpenWallpaper: () {});
+            onNextFractal: () => calls++);
         expect(_key(key), findsNothing);
         final redo = await _reveal(tester, key);
         final button = tester.widget<FloatingActionButtonWidget>(redo);
@@ -1117,7 +1046,7 @@ void main() {
       final handle = tester.ensureSemantics();
 
       await _pumpControls(tester,
-          locale: locale, isExporting: false, onOpenWallpaper: () {});
+          locale: locale, isExporting: false);
       final labels = locale.languageCode == 'en'
           ? const {
               'viewerPreviousFractalButton': 'Undo',
@@ -1170,8 +1099,7 @@ void main() {
     await _pumpControls(tester,
         isExporting: false,
         onPrimaryEdit: () => edits++,
-        onRandomizeParams: () => options++,
-        onOpenWallpaper: () {});
+        onRandomizeParams: () => options++);
     await _tapTool(tester, 'viewerControlsButton');
     expect([edits, options], [1, 0]);
     await _tapTool(tester, 'viewerRandomFractalFab', secondary: true);
@@ -1186,8 +1114,7 @@ void main() {
     await _pumpControls(tester,
         isExporting: false,
         onOpenControls: () => opened++,
-        onRandomizeParams: () => randomized++,
-        onOpenWallpaper: () {});
+        onRandomizeParams: () => randomized++);
     await _tapTool(tester, 'viewerRandomOptionsAction');
     await _tapTool(tester, 'randomOption_params');
     expect(randomized, 1);
@@ -1210,8 +1137,7 @@ void main() {
     var randomized = 0;
     await _pumpControls(tester,
         isExporting: false,
-        onRandomizeParams: () => randomized++,
-        onOpenWallpaper: () {});
+        onRandomizeParams: () => randomized++);
     await _tapTool(tester, 'viewerRandomOptionsAction');
     await _focus(tester, 'randomOption_params');
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -1227,8 +1153,7 @@ void main() {
     await _pumpControls(tester,
         isExporting: false,
         onOpenPalettePicker: () => opened++,
-        onRandomizePalette: () => randomized++,
-        onOpenWallpaper: () {});
+        onRandomizePalette: () => randomized++);
     await _tapTool(tester, 'viewerColorCycleButton', secondary: true);
     expect(opened, 1);
     await _tapTool(tester, 'viewerPaletteButton');
@@ -1248,7 +1173,7 @@ void main() {
     await _pumpControls(tester,
         isExporting: true,
         onOpenControls: () => tapped = true,
-        onOpenWallpaper: () => tapped = true);
+        onOpenExport: () => tapped = true);
     for (final key
         in _primaryKeys.where((key) => _key(key).evaluate().isNotEmpty)) {
       final button = tester.widget<FloatingActionButtonWidget>(_key(key));
@@ -1287,7 +1212,7 @@ void main() {
       (tester) async {
     final handle = tester.ensureSemantics();
 
-    await _pumpControls(tester, isExporting: false, onOpenWallpaper: () {});
+    await _pumpControls(tester, isExporting: false);
     final labels = <String>[];
     var unlabeled = 0;
     void walk(SemanticsNode node) {
@@ -1330,7 +1255,7 @@ void main() {
     addTearDown(() => tester.binding.defaultBinaryMessenger
         .setMockMethodCallHandler(SystemChannels.platform, null));
     await _pumpControls(tester,
-        isExporting: false, reduceMotion: true, onOpenWallpaper: () {});
+        isExporting: false, reduceMotion: true);
     await _tapTool(tester, 'viewerRandomOptionsAction');
     await _tapTool(tester, 'randomOption_params');
     expect(

@@ -5592,7 +5592,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'Salvar imagem. Toque e segure para ver opções de salvar e compartilhar';
+      'Compartilhar. Toque e segure para salvar a imagem';
+
+  @override
+  String get shareImageSettings => 'Configurações da imagem';
+
+  @override
+  String get shareIncludeLink => 'Incluir link interativo';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Para a formiga de Langton, só está disponível PNG no tamanho da tela.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Digite números inteiros positivos para largura e altura.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Caleidoscópio ativado';
@@ -5826,9 +5840,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get shareToSocialTargets => 'Compartilhar no X / Reddit';
 
   @override
-  String get tooltipShareImage => 'Compartilhar imagem';
-
-  @override
   String get wallpaperTitle => 'Papel de parede';
 
   @override
@@ -5947,12 +5958,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Vista redefinida';
-
-  @override
-  String get exportActionSaveImage => 'Salvar imagem';
-
-  @override
-  String get exportActionSaveAndShare => 'Salvar e compartilhar';
 
   @override
   String get exportSaveLocationHint =>
@@ -6174,17 +6179,7 @@ class AppLocalizationsPt extends AppLocalizations {
   String get announceExitedFullscreen => 'Modo de tela cheia desativado';
 
   @override
-  String get shareViewLinkTitle => 'Compartilhar link da vista';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Envie uma vista interativa para outras pessoas abrirem e explorarem. Para compartilhar uma imagem, use Exportar imagem.';
-
-  @override
   String get shareViewLinkCopy => 'Copiar link';
-
-  @override
-  String get shareViewLinkShare => 'Compartilhar link';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6193,12 +6188,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Prévia indisponível';
-
-  @override
-  String get shareFullLinkShow => 'Mostrar link completo';
-
-  @override
-  String get shareFullLinkHide => 'Ocultar link completo';
 
   @override
   String get shareTitle => 'Compartilhar fractal';
@@ -6213,9 +6202,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Compartilhar e exportar';
-
-  @override
-  String get shareLinkAction => 'Copiar link da vista';
 
   @override
   String get actionCopy => 'Copiar';
@@ -6858,20 +6844,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Limpar';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Modo simples — escolha uma predefinição rápida e toque em Salvar imagem ou Salvar e compartilhar.';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Personalização ativada — todos os controles de exportação estão visíveis.';
-
-  @override
-  String get exportButtonSimple => 'Simples';
-
-  @override
-  String get exportButtonCustomize => 'Personalizar';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7682,9 +7654,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get viewerMixCompact => 'Mistura';
 
   @override
-  String get viewerSaveCompact => 'Salvar';
-
-  @override
   String get viewerEditTools => 'Editar fractal';
 
   @override
@@ -7699,12 +7668,6 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Opções';
-
-  @override
-  String get viewerCopyLinkAction => 'Copiar link';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Salvar e compartilhar';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Explorar e animar';

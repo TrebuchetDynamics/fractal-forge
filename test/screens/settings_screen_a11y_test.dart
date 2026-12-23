@@ -293,7 +293,7 @@ void main() {
       await _pumpScreen(tester, initialPreferences: null);
       await _openSettingsPage(tester, 'Controls');
       final down = find.ancestor(
-          of: find.byTooltip('Move Save down'), matching: find.byType(IconButton));
+          of: find.byTooltip('Move Share down'), matching: find.byType(IconButton));
       await tap(tester, down);
       await tap(tester, restore);
       await tap(tester, restore.last);
@@ -303,7 +303,7 @@ void main() {
       expect(
           tester
               .widget<SwitchListTile>(
-                  find.widgetWithText(SwitchListTile, 'Save'))
+                  find.widgetWithText(SwitchListTile, 'Share'))
               .onChanged,
           isNull);
       move.complete(true);
@@ -410,7 +410,7 @@ void main() {
         l10n.viewerEditCompact,
         l10n.viewerColorCompact,
         l10n.viewerMixCompact,
-        l10n.viewerSaveCompact,
+        l10n.actionShare,
       ];
       final controls = {
         l10n.semanticBackButton: find.byTooltip(l10n.semanticBackButton),

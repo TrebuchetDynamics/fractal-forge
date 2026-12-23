@@ -261,10 +261,14 @@ void main() {
         home: const FractalViewerScreen(restoreViewerSession: false),
       ));
       await settleUi();
-      await tester.longPress(find.byKey(const ValueKey('viewerExportButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerSaveShareButton')));
       await settleUi();
-      await tester
-          .tap(find.text(locale.languageCode == 'es' ? 'Exportar' : 'Export'));
+      final imageSettings = find.text(locale.languageCode == 'es'
+          ? 'Ajustes de imagen'
+          : 'Image settings');
+      await tester.ensureVisible(imageSettings);
+      await settleUi();
+      await tester.tap(imageSettings);
       await settleUi();
       final transparent = find
           .text(locale.languageCode == 'es' ? 'Transparente' : 'Transparent');
@@ -272,7 +276,10 @@ void main() {
       await settleUi();
       await tester.tap(transparent);
       await settleUi();
-      await tester.tap(find.byKey(const ValueKey('exportSaveButton')));
+      final save = find.byKey(const ValueKey('exportSaveButton'));
+      await tester.ensureVisible(save);
+      await settleUi();
+      await tester.tap(save);
       await settleUi();
       expect(
           find.textContaining(locale.languageCode == 'es'

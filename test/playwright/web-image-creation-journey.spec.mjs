@@ -179,21 +179,9 @@ async function expandMathDetails(page) {
 }
 
 async function exportHdPng(page, testInfo, moduleName, { transparent = false, observe } = {}) {
-  // Tools provides keyboard access to the full Save & share sheet.
-  await openViewerMore(page);
-  const saveAndShare = page.getByRole('button', { name: /^(Save & share|Guardar y compartir)$/i });
   const viewport = page.viewportSize();
-  for (let i = 0; i < 10 && !(await saveAndShare.isVisible()); i++) {
-    await page.mouse.move(viewport.width / 2, viewport.height - 130);
-    await page.mouse.wheel(0, 300);
-    await page.waitForTimeout(200);
-  }
-  await saveAndShare.evaluate((node) => node.click());
-  await page.getByRole('button', { name: /^(Export|Exportar)$/i }).click();
-
-  const dialog = page.getByLabel(/^(Dialog|Cuadro de diálogo)$/);
-  await expect(dialog.getByText(/^(Export|Exportar)$/)).toBeVisible();
-  await page.getByRole('button', { name: /customize|personalizar/i }).click();
+  await page.getByRole('button', { name: /^(Share\.|Compartir\.)/i }).click();
+  await page.getByRole('button', { name: /image settings|ajustes de imagen/i }).click();
   const hd = page.getByRole('checkbox', { name: /^HD \(1280[×x]720\)/ });
   // On a narrow, large-text viewport the size options start below the fold.
   for (let i = 0; i < 10 && (await hd.count()) === 0; i++) {
@@ -201,18 +189,18 @@ async function exportHdPng(page, testInfo, moduleName, { transparent = false, ob
     await page.mouse.wheel(0, 300);
     await page.waitForTimeout(200);
   }
-  await hd.focus();
-  await hd.press('Space');
+  if (!await hd.isChecked()) await hd.press('Space');
   await expect(hd).toBeChecked();
-  if (transparent) {
-    await page.getByRole('button', { name: /advanced options|opciones avanzadas/i }).click();
-    const alpha = page.getByRole('switch', { name: /transparent background|fondo transparente/i });
-    await alpha.focus();
-    await alpha.press('Space');
-    await expect(alpha).toBeChecked();
-  }
+  const alpha = page.getByRole('switch', { name: /transparent background|fondo transparente/i });
+  if ((await alpha.isChecked()) !== transparent) await alpha.press('Space');
+  await expect(alpha).toBeChecked({ checked: transparent });
 
-  const saveButton = page.getByRole('button', { name: /save image|guardar imagen/i }).first();
+  const saveButton = page.getByRole('button', { name: /^(save|guardar)$/i }).first();
+  for (let i = 0; i < 12 && !await saveButton.isVisible(); i++) {
+    await page.mouse.move(viewport.width / 2, viewport.height / 2);
+    await page.mouse.wheel(0, -300);
+    await page.waitForTimeout(150);
+  }
   await expect(saveButton).toBeEnabled();
   const saveBounds = await saveButton.boundingBox();
   const downloadPromise = page.waitForEvent('download', { timeout: 30_000 });
@@ -647,12 +635,11 @@ test('Gaussian catalog walk exports a frozen paused PNG', async ({ page }, testI
     const exportButton = page.getByRole('button', { name: /^Export$/i }).last();
     await exportButton.focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByText('Export', { exact: true })).toBeVisible();
-    await page.getByRole('button', { name: /customize/i }).click();
+    await page.getByRole('button', { name: /image settings/i }).click();
     await page.getByRole('checkbox', { name: /HD \(1280[×x]720\)/ }).click({ force: true });
     await expect(page.getByText(/1280\s*[×x]\s*720/)).toBeVisible();
     const downloadPromise = page.waitForEvent('download', { timeout: 30_000 });
-    await page.getByRole('button', { name: /save image/i }).first().click({ force: true });
+    await page.getByRole('button', { name: /^save$/i }).first().click({ force: true });
     const download = await downloadPromise;
     expect(download.suggestedFilename()).toMatch(/\.png$/i);
     const file = testInfo.outputPath(name);

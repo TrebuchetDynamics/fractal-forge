@@ -48,8 +48,8 @@ For per-module visual and frame-timing audits on Linux, use [`LINUX_FRACTAL_AUDI
 ## Browser HD export latency (#13)
 
 The [production browser pilot](../../planning/visual-fidelity-audit-next.md#production-browser-qualification-13)
-uses the real **Save image** action and a completed PNG download. The clock
-starts immediately before Playwright clicks Save image and stops when
+uses the real **Share → Save** action and a completed PNG download. The clock
+starts immediately before Playwright clicks Save and stops when
 `download.saveAs` completes. This includes action dispatch, rendering, encoding,
 browser download and local file completion, but not opening/configuring the
 sheet or verifying the decoded PNG afterward. For each 3D selector set, three

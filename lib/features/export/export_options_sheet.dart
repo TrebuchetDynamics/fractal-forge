@@ -1,21 +1,34 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/models/export_options.dart';
 import 'package:flutter_fractals/core/modules/fractals/feedback_loop_module.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
+import 'package:flutter_fractals/core/services/platform/haptic_service.dart';
 import 'package:flutter_fractals/features/export/custom_export_dimensions.dart';
 import 'package:flutter_fractals/features/export/export_actions.dart';
 import 'package:flutter_fractals/features/export/export_resolution_summary.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
+import 'package:flutter_fractals/shared/widgets/app_feedback_snack_bar.dart';
 import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 import 'package:flutter_fractals/shared/widgets/sheet_section_label.dart';
 
-/// A bottom sheet for configuring export options
+/// The viewer's Share content. An inline host can supply [onClose] and
+/// [onSubmit] instead of returning the submission through the navigator.
 class ExportOptionsSheet extends StatefulWidget {
   final ExportOptions initialOptions;
   final String fractalType;
+  final String? fractalName;
+  final Uri? uri;
+  final Future<Uint8List> Function()? capturePreview;
+  final bool includeLink;
+  final ValueChanged<bool>? onIncludeLinkChanged;
+  final ValueChanged<ExportSheetSubmission>? onSubmit;
+  final VoidCallback? onClose;
 
   /// Reads the existing Linux destination without opening the folder picker.
   final Future<String?> Function()? getPreferredExportDirectoryPath;
@@ -25,6 +38,13 @@ class ExportOptionsSheet extends StatefulWidget {
     required this.initialOptions,
     required this.fractalType,
     this.getPreferredExportDirectoryPath,
+    this.fractalName,
+    this.uri,
+    this.capturePreview,
+    this.includeLink = true,
+    this.onIncludeLinkChanged,
+    this.onSubmit,
+    this.onClose,
   }) : super(key: key);
 
   static Future<ExportSheetSubmission?> show(
@@ -53,7 +73,97 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   late TextEditingController _customWidthController;
   late TextEditingController _customHeightController;
   late TextEditingController _quoteController;
-  bool _showAdvanced = false;
+  bool _busy = false;
+  bool _copyFailed = false;
+  late bool _includeLink = widget.includeLink;
+  Uint8List? _preview;
+  Timer? _deadline;
+
+  Future<void> _capturePreview() async {
+    _deadline?.cancel();
+    _deadline = null;
+    _preview = null;
+    final capture = widget.capturePreview;
+    if (capture == null) return;
+    // The deadline doubles as the request identity. Replacement, dismissal
+    // and timeout all invalidate late bytes without leaving a timer behind.
+    final deadline = _deadline = Timer(const Duration(seconds: 2), () {
+      setState(() => _deadline = null);
+    });
+    Uint8List? bytes;
+    try {
+      bytes = await capture();
+    } catch (_) {
+      // The link and image actions do not depend on a successful thumbnail.
+    }
+    if (!deadline.isActive) return;
+    deadline.cancel();
+    setState(() {
+      _preview = bytes;
+      _deadline = null;
+    });
+  }
+
+  @override
+  void didUpdateWidget(ExportOptionsSheet oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!_busy && oldWidget.uri != widget.uri) _capturePreview();
+  }
+
+  void _close() {
+    if (widget.onClose case final close?) {
+      close();
+    } else {
+      Navigator.of(context).pop();
+    }
+  }
+
+  Future<void> _copyLink() async {
+    if (_busy) return;
+    final route = ModalRoute.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+    final l10n = AppLocalizations.of(context)!;
+    setState(() {
+      _busy = true;
+      _copyFailed = false;
+    });
+    HapticService.medium();
+    try {
+      await Clipboard.setData(ClipboardData(text: widget.uri.toString()));
+    } catch (_) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _copyFailed = true;
+        });
+      }
+      return;
+    }
+    if (!mounted || route?.isCurrent == false) return;
+    _close();
+    if (messenger.mounted) {
+      messenger.showSnackBar(
+        appFeedbackSnackBar(message: l10n.linkCopied, success: true),
+      );
+    }
+  }
+
+  void _submit(ExportAction action) {
+    if (_busy) return;
+    _busy = true;
+    HapticService.medium();
+    final submission = ExportSheetSubmission(
+      options: _effectiveOptionsForExport(),
+      action: action,
+      includeLink: _includeLink,
+    );
+    if (widget.onSubmit case final submit?) {
+      submit(submission);
+    } else {
+      Navigator.of(context).pop(submission);
+    }
+  }
+
   bool _showCustomization = false;
   String? _preferredDirectory;
 
@@ -62,14 +172,18 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   @override
   void initState() {
     super.initState();
+    _capturePreview();
     if (_isLinux) _loadPreferredDirectory();
-    final initialFormat = const ExportService()
-        .resolveEffectiveFormat(widget.initialOptions.format);
-    _options = widget.initialOptions.copyWith(
-      format: initialFormat,
-      transparentBackground: widget.fractalType != feedbackLoopId &&
-          widget.initialOptions.transparentBackground,
+    final initialFormat = const ExportService().resolveEffectiveFormat(
+      widget.initialOptions.format,
     );
+    _options = widget.fractalType == 'langton_ant'
+        ? const ExportOptions()
+        : widget.initialOptions.copyWith(
+            format: initialFormat,
+            transparentBackground: widget.fractalType != feedbackLoopId &&
+                widget.initialOptions.transparentBackground,
+          );
     _customWidthController = TextEditingController(
       text: _options.customWidth?.toString() ??
           defaultCustomExportWidth.toString(),
@@ -78,13 +192,10 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       text: _options.customHeight?.toString() ??
           defaultCustomExportHeight.toString(),
     );
-    _quoteController = TextEditingController(text: _options.quoteText ?? '');
-
-    // Keep custom fields and option values in sync so summary/export payloads
-    // match what the user sees, even before they edit the text fields.
     if (_options.resolution == ExportResolution.custom) {
-      _options = _effectiveOptionsForExport();
+      _options = _withCustomFields();
     }
+    _quoteController = TextEditingController(text: _options.quoteText ?? '');
   }
 
   Future<void> _loadPreferredDirectory() async {
@@ -104,33 +215,25 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
 
   @override
   void dispose() {
+    _deadline?.cancel();
     _customWidthController.dispose();
     _customHeightController.dispose();
     _quoteController.dispose();
     super.dispose();
   }
 
-  ExportOptions _optionsWithCustomFields() {
-    return withResolvedCustomExportDimensions(
-      options: _options,
-      widthText: _customWidthController.text,
-      heightText: _customHeightController.text,
-    );
-  }
-
   ExportOptions _effectiveOptionsForExport() {
     final quote = _quoteController.text.trim();
-    final options = _options.copyWith(quoteText: quote.isEmpty ? null : quote);
-    if (options.resolution != ExportResolution.custom) {
-      return options;
-    }
-
-    return withResolvedCustomExportDimensions(
-      options: options,
-      widthText: _customWidthController.text,
-      heightText: _customHeightController.text,
-    );
+    return _options.copyWith(quoteText: quote.isEmpty ? null : quote);
   }
+
+  ExportOptions _withCustomFields() => _options.copyWith(
+        resolution: ExportResolution.custom,
+        customWidth:
+            int.tryParse(_customWidthController.text.trim(), radix: 10),
+        customHeight:
+            int.tryParse(_customHeightController.text.trim(), radix: 10),
+      );
 
   ExportFormat _effectiveFormatForExport(ExportOptions options) {
     return const ExportService().resolveEffectiveFormat(options.format);
@@ -140,7 +243,9 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     final effectiveFormat = _effectiveFormatForExport(options);
     if (effectiveFormat != options.format) {
       return l10n.exportFormatWithFallback(
-          effectiveFormat.displayName, l10n.exportFormatFallbackPng);
+        effectiveFormat.displayName,
+        l10n.exportFormatFallbackPng,
+      );
     }
     return effectiveFormat.displayName;
   }
@@ -150,193 +255,187 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     final l10n = AppLocalizations.of(context)!;
 
     final path = _preferredDirectory;
-    final destinationHint = !_isLinux
-        ? l10n.exportSaveLocationHint
-        : path == null
-            ? l10n.exportChooseFolderHint
-            : l10n.exportSaveFolderHint(isolateLtr(context, path));
+    final destinationHint = kIsWeb
+        ? null
+        : !_isLinux
+            ? l10n.exportSaveLocationHint
+            : path == null
+                ? l10n.exportChooseFolderHint
+                : l10n.exportSaveFolderHint(isolateLtr(context, path));
 
-    return AppDraggableBottomSheet(
-      initialChildSize: 0.82,
-      minChildSize: 0.5,
-      maxChildSize: 0.95,
-      childrenBuilder: (context, scrollController) => [
-        AppBottomSheetHeader(
-          icon: Icons.ios_share_rounded,
-          title: l10n.exportTitle,
-          onClose: () => Navigator.of(context).maybePop(),
-        ),
-        const Divider(height: 1),
-        const SizedBox(height: 12),
-        Expanded(
-          child: ListView(
-            controller: scrollController,
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            children: [
-              _buildSimpleModeCard(context, l10n, destinationHint),
-              const SizedBox(height: 12),
-              if (_showCustomization) ...[
-                _buildQuoteSection(context, l10n),
-                const SizedBox(height: 16),
-                _buildFormatSection(context, l10n),
-                const SizedBox(height: 16),
-                _buildResolutionSection(context, l10n),
-                const SizedBox(height: 16),
-                if (_options.format != ExportFormat.png)
-                  _buildQualitySection(context, l10n),
-                _buildAdvancedToggle(context, l10n),
-                if (_showAdvanced) ...[
-                  const SizedBox(height: 12),
-                  _buildAdvancedOptions(context, l10n),
-                ],
-                const SizedBox(height: 16),
-              ],
-              if (!_showCustomization) ...[
-                _buildQuickPresets(context, l10n),
-                const SizedBox(height: 24),
-              ],
-              _buildExportSummary(context, l10n),
-              const SizedBox(height: 24),
-            ],
-          ),
-        ),
-        // Keep actions accessible without letting large text or landscape
-        // layouts starve the options list above.
-        ConstrainedBox(
-          constraints: BoxConstraints(
-            maxHeight: MediaQuery.sizeOf(context).height * 0.35,
-          ),
-          child: SingleChildScrollView(
-            child: _buildExportActions(context, l10n, destinationHint),
-          ),
-        ),
-      ],
-    );
-  }
-
-  Widget _buildSimpleModeCard(
-    BuildContext context,
-    AppLocalizations l10n,
-    String destinationHint,
-  ) {
-    final theme = Theme.of(context);
-    final effectiveOptions = _effectiveOptionsForExport();
-    final screenSize =
-        MediaQuery.sizeOf(context) * MediaQuery.devicePixelRatioOf(context);
-    final resolutionText = ExportResolutionSummary.fromEffectiveOptions(
-      options: effectiveOptions,
-      screenWidth: screenSize.width,
-      screenHeight: screenSize.height,
+    final ant = widget.fractalType == 'langton_ant';
+    final valid = _options.validImageSettings;
+    final width = _options.customWidth ?? 0;
+    final height = _options.customHeight ?? 0;
+    final sizeError = width <= 0 || height <= 0
+        ? l10n.shareInvalidDimensions
+        : l10n.exportTooLarge(width, height, ExportSizePolicy.maxPixelCount);
+    final screen = View.of(context).physicalSize;
+    final resolution = ExportResolutionSummary.fromEffectiveOptions(
+      options: _options,
+      screenWidth: screen.width,
+      screenHeight: screen.height,
     ).label(screenResolutionLabel: l10n.exportScreenResolution);
-    final planText = l10n.exportPlan(
-        _formatSummaryValue(effectiveOptions, l10n), resolutionText);
-
-    final leading = Container(
-      width: 44,
-      height: 44,
-      decoration: BoxDecoration(
-        color: theme.colorScheme.primaryContainer,
-        borderRadius: BorderRadius.circular(12),
-      ),
-      child: Icon(
-        Icons.ios_share_rounded,
-        color: theme.colorScheme.onPrimaryContainer,
-      ),
+    final summary = [
+      l10n.exportPlan(_formatSummaryValue(_options, l10n), resolution),
+      if (_options.format == ExportFormat.jpg) '${_options.quality}%',
+      if (_options.transparentBackground) l10n.exportTransparentBg,
+    ].join(' • ');
+    final name = widget.fractalName ?? widget.fractalType;
+    final fallback = Text(
+      l10n.shareViewLinkPreviewUnavailable,
+      textAlign: TextAlign.center,
     );
-    final details = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
+    final canShare = ExportActionAvailability.canSaveAndShare(isWeb: kIsWeb);
+    final canWallpaper = ExportActionAvailability.canSetWallpaper(
+      isWeb: kIsWeb,
+      platform: defaultTargetPlatform,
+    );
+    final body = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      mainAxisSize: MainAxisSize.min,
       children: [
+        if (_preview case final bytes?)
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: Image.memory(
+              bytes,
+              height: 128,
+              fit: BoxFit.contain,
+              semanticLabel: name,
+              errorBuilder: (_, __, ___) => fallback,
+            ),
+          )
+        else if (_deadline != null)
+          const SizedBox(height: 128)
+        else
+          fallback,
+        const SizedBox(height: 8),
         Text(
-          planText,
-          textDirection: TextDirection.ltr,
-          style: theme.textTheme.titleMedium?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          name,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.titleMedium,
         ),
-        const SizedBox(height: 3),
-        Text(
-          _showCustomization
-              ? l10n.exportCustomizeModeHint
-              : l10n.exportSimpleModeHint,
-          style: theme.textTheme.bodySmall?.copyWith(
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.68),
-          ),
+        const SizedBox(height: 12),
+        AppSheetActions(
+          padding: EdgeInsets.zero,
+          stackBelow:
+              MediaQuery.textScalerOf(context).scale(14) > 20 ? 520 : 300,
+          actions: [
+            FilledButton.icon(
+              key: const ValueKey('exportSaveButton'),
+              onPressed:
+                  valid && !_busy ? () => _submit(ExportAction.saveOnly) : null,
+              icon: const Icon(Icons.save_alt_rounded),
+              label: Semantics(
+                hint: destinationHint,
+                child: Text(l10n.buttonSave),
+              ),
+            ),
+            OutlinedButton.icon(
+              key: const ValueKey('exportShareButton'),
+              onPressed: valid && !_busy && canShare
+                  ? () => _submit(ExportAction.saveAndShare)
+                  : null,
+              icon: const Icon(Icons.share_rounded),
+              label: Semantics(
+                hint: destinationHint,
+                child: Text(l10n.actionShare),
+              ),
+            ),
+          ],
         ),
-      ],
-    );
-    final modeButton = TextButton(
-      onPressed: () {
-        setState(() {
-          _showCustomization = !_showCustomization;
-          if (!_showCustomization) {
-            _showAdvanced = false;
-          }
-        });
-      },
-      child: Text(
-        _showCustomization
-            ? l10n.exportButtonSimple
-            : l10n.exportButtonCustomize,
-        maxLines: 1,
-        overflow: TextOverflow.ellipsis,
-      ),
-    );
-
-    return Container(
-      padding: const EdgeInsets.all(16),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.3),
-        borderRadius: BorderRadius.circular(18),
-        border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.16),
+        const SizedBox(height: 8),
+        OutlinedButton.icon(
+          key: const ValueKey('viewerShareLinkAction'),
+          onPressed: _busy || widget.uri == null ? null : _copyLink,
+          icon: const Icon(Icons.link_rounded),
+          label: Text(l10n.shareViewLinkCopy),
         ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          LayoutBuilder(
-            builder: (context, constraints) {
-              if (constraints.maxWidth < 360) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    Row(
-                      children: [
-                        leading,
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Align(
-                            alignment: AlignmentDirectional.centerEnd,
-                            child: modeButton,
-                          ),
-                        ),
-                      ],
-                    ),
-                    const SizedBox(height: 8),
-                    details,
-                  ],
-                );
-              }
-              return Row(
-                children: [
-                  leading,
-                  const SizedBox(width: 12),
-                  Expanded(child: details),
-                  const SizedBox(width: 8),
-                  modeButton,
-                ],
-              );
-            },
-          ),
-          const SizedBox(height: 12),
-          Text(
-            destinationHint,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.6),
+        if (_copyFailed)
+          Semantics(
+            liveRegion: true,
+            child: Text(
+              l10n.shareViewLinkFailed(
+                l10n.shareViewLinkCopy,
+                l10n.failureRetry,
+              ),
+              style: TextStyle(color: Theme.of(context).colorScheme.error),
             ),
           ),
+        const SizedBox(height: 8),
+        if (destinationHint != null)
+          Text(destinationHint, style: Theme.of(context).textTheme.bodySmall),
+        Semantics(
+          expanded: ant ? null : _showCustomization,
+          child: ListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.shareImageSettings),
+            subtitle: valid
+                ? Text(summary, textDirection: TextDirection.ltr)
+                : Text(
+                    _showCustomization
+                        ? l10n.exportResolutionCustom
+                        : sizeError,
+                  ),
+            trailing: ant
+                ? null
+                : Icon(
+                    _showCustomization ? Icons.expand_less : Icons.expand_more,
+                  ),
+            onTap: ant
+                ? null
+                : () =>
+                    setState(() => _showCustomization = !_showCustomization),
+          ),
+        ),
+        if (ant) Text(l10n.shareAntScreenOnly),
+        if (_showCustomization) ...[
+          _buildFormatSection(context, l10n),
+          const SizedBox(height: 16),
+          _buildResolutionSection(context, l10n),
+          if (!valid)
+            Semantics(
+              liveRegion: true,
+              child: Text(
+                sizeError,
+                style: TextStyle(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+          const SizedBox(height: 16),
+          if (_options.format == ExportFormat.jpg)
+            _buildQualitySection(context, l10n),
+          _buildAdvancedOptions(context, l10n),
+          const SizedBox(height: 16),
+          _buildQuoteSection(context, l10n),
+          const SizedBox(height: 16),
+          _buildQuickPresets(context, l10n),
         ],
-      ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.shareIncludeLink),
+          value: _includeLink,
+          onChanged: (value) {
+            setState(() => _includeLink = value);
+            widget.onIncludeLinkChanged?.call(value);
+          },
+        ),
+        if (canWallpaper)
+          OutlinedButton.icon(
+            key: const ValueKey('exportWallpaperButton'),
+            onPressed: _busy ? null : () => _submit(ExportAction.setWallpaper),
+            icon: const Icon(Icons.wallpaper_rounded),
+            label: Text(l10n.tooltipWallpaper),
+          ),
+      ],
+    );
+    if (widget.onClose != null) return body;
+    return AppSheetScaffold(
+      icon: Icons.ios_share_rounded,
+      title: l10n.actionShare,
+      maxHeightFactor: 0.9,
+      onClose: _close,
+      body: body,
     );
   }
 
@@ -346,10 +445,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.exportQuickPresets,
-          style: sheetSectionLabelStyle(theme),
-        ),
+        Text(l10n.exportQuickPresets, style: sheetSectionLabelStyle(theme)),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) {
@@ -388,17 +484,20 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
                   onTap: () =>
                       setState(() => _options = ExportPresets.webOptimized),
                 ),
-                _QuickPresetCard(
-                  icon: Icons.layers,
-                  label: l10n.exportPresetTransparent,
-                  details:
-                      _presetDetails(ExportPresets.transparentOverlay, l10n),
-                  width: cardWidth,
-                  isSelected: _options == ExportPresets.transparentOverlay,
-                  onTap: () => setState(
-                    () => _options = ExportPresets.transparentOverlay,
+                if (widget.fractalType != feedbackLoopId)
+                  _QuickPresetCard(
+                    icon: Icons.layers,
+                    label: l10n.exportPresetTransparent,
+                    details: _presetDetails(
+                      ExportPresets.transparentOverlay,
+                      l10n,
+                    ),
+                    width: cardWidth,
+                    isSelected: _options == ExportPresets.transparentOverlay,
+                    onTap: () => setState(
+                      () => _options = ExportPresets.transparentOverlay,
+                    ),
                   ),
-                ),
               ],
             );
           },
@@ -449,10 +548,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.exportFormat,
-          style: sheetSectionLabelStyle(theme),
-        ),
+        Text(l10n.exportFormat, style: sheetSectionLabelStyle(theme)),
         const SizedBox(height: 12),
         LayoutBuilder(
           builder: (context, constraints) => SegmentedButton<ExportFormat>(
@@ -520,10 +616,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(
-          l10n.exportResolution,
-          style: sheetSectionLabelStyle(theme),
-        ),
+        Text(l10n.exportResolution, style: sheetSectionLabelStyle(theme)),
         const SizedBox(height: 12),
         Wrap(
           spacing: 8,
@@ -536,9 +629,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
                 if (selected) {
                   setState(() {
                     if (resolution == ExportResolution.custom) {
-                      _options = _optionsWithCustomFields().copyWith(
-                        resolution: ExportResolution.custom,
-                      );
+                      _options = _withCustomFields();
                     } else {
                       _options = _options.copyWith(resolution: resolution);
                     }
@@ -555,16 +646,10 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
               final widthField = _buildDimensionField(
                 controller: _customWidthController,
                 label: l10n.exportWidth,
-                onChanged: (width) {
-                  _options = _options.copyWith(customWidth: width);
-                },
               );
               final heightField = _buildDimensionField(
                 controller: _customHeightController,
                 label: l10n.exportHeight,
-                onChanged: (height) {
-                  _options = _options.copyWith(customHeight: height);
-                },
               );
               if (constraints.maxWidth < 420) {
                 return Column(
@@ -594,7 +679,6 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   Widget _buildDimensionField({
     required TextEditingController controller,
     required String label,
-    required ValueChanged<int> onChanged,
   }) {
     return TextField(
       textDirection: TextDirection.ltr,
@@ -605,12 +689,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         border: const OutlineInputBorder(),
       ),
       keyboardType: TextInputType.number,
-      onChanged: (value) {
-        final dimension = int.tryParse(value);
-        if (dimension != null && dimension > 0) {
-          setState(() => onChanged(dimension));
-        }
-      },
+      onChanged: (_) => setState(() => _options = _withCustomFields()),
     );
   }
 
@@ -620,13 +699,10 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        Wrap(
+          alignment: WrapAlignment.spaceBetween,
           children: [
-            Text(
-              l10n.exportQuality,
-              style: sheetSectionLabelStyle(theme),
-            ),
+            Text(l10n.exportQuality, style: sheetSectionLabelStyle(theme)),
             Text(
               '${_options.quality}%',
               style: theme.textTheme.titleSmall?.copyWith(
@@ -650,32 +726,6 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         ),
         const SizedBox(height: 8),
       ],
-    );
-  }
-
-  Widget _buildAdvancedToggle(BuildContext context, AppLocalizations l10n) {
-    final theme = Theme.of(context);
-
-    return InkWell(
-      onTap: () => setState(() => _showAdvanced = !_showAdvanced),
-      borderRadius: BorderRadius.circular(8),
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 8),
-        child: Row(
-          children: [
-            Expanded(
-              child: Text(
-                l10n.exportAdvancedOptions,
-                style: sheetSectionLabelStyle(theme),
-              ),
-            ),
-            Icon(
-              _showAdvanced ? Icons.expand_less : Icons.expand_more,
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.5),
-            ),
-          ],
-        ),
-      ),
     );
   }
 
@@ -724,173 +774,6 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
           },
         ),
       ],
-    );
-  }
-
-  Widget _buildExportSummary(BuildContext context, AppLocalizations l10n) {
-    final theme = Theme.of(context);
-    final effectiveOptions = _effectiveOptionsForExport();
-    final screenSize =
-        MediaQuery.sizeOf(context) * MediaQuery.devicePixelRatioOf(context);
-    final resolutionText = ExportResolutionSummary.fromEffectiveOptions(
-      options: effectiveOptions,
-      screenWidth: screenSize.width,
-      screenHeight: screenSize.height,
-    ).label(screenResolutionLabel: l10n.exportScreenResolution);
-    final effectiveFormat = _effectiveFormatForExport(effectiveOptions);
-
-    final chips = <Widget>[
-      _SummaryChip(
-        icon: Icons.photo_size_select_large,
-        label: l10n.exportResolution,
-        value: resolutionText,
-      ),
-      _SummaryChip(
-        icon: Icons.image,
-        label: l10n.exportFormat,
-        value: _formatSummaryValue(effectiveOptions, l10n),
-      ),
-      if (effectiveFormat != ExportFormat.png)
-        _SummaryChip(
-          icon: Icons.tune,
-          label: l10n.exportQuality,
-          value: '${effectiveOptions.quality}%',
-        ),
-      if (effectiveOptions.transparentBackground)
-        _SummaryChip(
-          icon: Icons.layers,
-          label: l10n.exportTransparentBg,
-          value: '✓',
-        ),
-      if (effectiveOptions.embedMetadata)
-        _SummaryChip(
-          icon: Icons.info_outline,
-          label: l10n.exportEmbedMetadata,
-          value: '✓',
-        ),
-      if (effectiveOptions.quoteText?.isNotEmpty == true)
-        _SummaryChip(
-          icon: Icons.format_quote,
-          label: l10n.exportQuoteOverlay,
-          value: '✓',
-        ),
-    ];
-
-    return Container(
-      padding: const EdgeInsets.all(14),
-      decoration: BoxDecoration(
-        color: theme.colorScheme.surface,
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: theme.colorScheme.outline.withValues(alpha: 0.14),
-        ),
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            l10n.exportSummary,
-            style: theme.textTheme.titleSmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(spacing: 8, runSpacing: 8, children: chips),
-          if (effectiveFormat != effectiveOptions.format) ...[
-            const SizedBox(height: 12),
-            Text(
-              l10n.exportFormatHintWebp,
-              style: theme.textTheme.bodySmall?.copyWith(
-                color: theme.colorScheme.onSurface.withValues(alpha: 0.68),
-              ),
-            ),
-          ],
-        ],
-      ),
-    );
-  }
-
-  Widget _buildExportActions(
-    BuildContext context,
-    AppLocalizations l10n,
-    String destinationHint,
-  ) {
-    final effectiveOptions = _effectiveOptionsForExport();
-    final canSaveAndShare = ExportActionAvailability.canSaveAndShare(
-      isWeb: kIsWeb,
-    );
-    final canSetWallpaper = ExportActionAvailability.canSetWallpaper(
-      isWeb: kIsWeb,
-      platform: defaultTargetPlatform,
-    );
-
-    final saveButton = FilledButton.icon(
-      key: const ValueKey('exportSaveButton'),
-      onPressed: () {
-        Navigator.of(context).pop(
-          ExportSheetSubmission(
-            options: effectiveOptions,
-            action: ExportAction.saveOnly,
-          ),
-        );
-      },
-      icon: const Icon(Icons.save_alt_rounded),
-      label: Semantics(
-        hint: destinationHint,
-        child: Text(l10n.exportActionSaveImage),
-      ),
-      style: FilledButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-      ),
-    );
-    final shareButton = OutlinedButton.icon(
-      key: const ValueKey('exportShareButton'),
-      onPressed: canSaveAndShare
-          ? () {
-              Navigator.of(context).pop(
-                ExportSheetSubmission(
-                  options: effectiveOptions,
-                  action: ExportAction.saveAndShare,
-                ),
-              );
-            }
-          : null,
-      icon: const Icon(Icons.share_rounded),
-      label: Semantics(
-        hint: destinationHint,
-        child: Text(l10n.exportActionSaveAndShare),
-      ),
-      style: OutlinedButton.styleFrom(
-        padding: const EdgeInsets.symmetric(vertical: 16),
-      ),
-    );
-
-    return AppSheetActions(
-      pinned: true,
-      padding: const EdgeInsets.fromLTRB(20, 14, 20, 8),
-      actions: [saveButton, shareButton],
-      extra: canSetWallpaper
-          ? Semantics(
-              button: true,
-              label: l10n.wallpaperTitle,
-              child: OutlinedButton.icon(
-                key: const ValueKey('exportWallpaperButton'),
-                onPressed: () {
-                  Navigator.of(context).pop(
-                    ExportSheetSubmission(
-                      options: effectiveOptions,
-                      action: ExportAction.setWallpaper,
-                    ),
-                  );
-                },
-                icon: const Icon(Icons.wallpaper_rounded),
-                label: Text(l10n.wallpaperTitle),
-                style: OutlinedButton.styleFrom(
-                  padding: const EdgeInsets.symmetric(vertical: 14),
-                ),
-              ),
-            )
-          : null,
     );
   }
 }
@@ -981,8 +864,9 @@ class _QuickPresetCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall?.copyWith(
-                          color: theme.colorScheme.onSurface
-                              .withValues(alpha: 0.62),
+                          color: theme.colorScheme.onSurface.withValues(
+                            alpha: 0.62,
+                          ),
                         ),
                       ),
                     ],
@@ -990,64 +874,16 @@ class _QuickPresetCard extends StatelessWidget {
                 ),
                 if (isSelected) ...[
                   const SizedBox(width: 8),
-                  Icon(Icons.check_circle_rounded,
-                      size: 18, color: selectedColor),
+                  Icon(
+                    Icons.check_circle_rounded,
+                    size: 18,
+                    color: selectedColor,
+                  ),
                 ],
               ],
             ),
           ),
         ),
-      ),
-    );
-  }
-}
-
-class _SummaryChip extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String value;
-
-  const _SummaryChip({
-    required this.icon,
-    required this.label,
-    required this.value,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
-      decoration: BoxDecoration(
-        color:
-            theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
-        borderRadius: BorderRadius.circular(999),
-      ),
-      child: Wrap(
-        crossAxisAlignment: WrapCrossAlignment.center,
-        spacing: 6,
-        runSpacing: 4,
-        children: [
-          Icon(
-            icon,
-            size: 15,
-            color: theme.colorScheme.onSurface.withValues(alpha: 0.56),
-          ),
-          Text(
-            label,
-            style: theme.textTheme.bodySmall?.copyWith(
-              color: theme.colorScheme.onSurface.withValues(alpha: 0.62),
-            ),
-          ),
-          Text(
-            value,
-            textDirection: TextDirection.ltr,
-            style: theme.textTheme.bodySmall?.copyWith(
-              fontWeight: FontWeight.w700,
-            ),
-          ),
-        ],
       ),
     );
   }

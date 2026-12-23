@@ -56,17 +56,16 @@ Future<void> openViewerControlsHud(WidgetTester tester) async {
   await pumpForUiTransition(tester);
 }
 
-/// Open the primary Save & share sheet (export, link, image, wallpaper).
-/// Call again after each action: selecting a row dismisses the sheet.
+/// Tap Share to open the combined image and link sheet.
 Future<void> openSaveShareTools(WidgetTester tester) async {
   final saveShare = find.byKey(const ValueKey('viewerSaveShareButton'));
   expect(saveShare, findsOneWidget);
   await tester.ensureVisible(saveShare);
   await pumpForUiTransition(tester);
   expect(saveShare.hitTestable(), findsOneWidget);
-  await tester.longPress(saveShare);
+  await tester.tap(saveShare);
   await pumpForUiTransition(tester);
-  expect(find.byKey(const ValueKey('viewerOpenExportAction')), findsOneWidget);
+  expect(find.byKey(const ValueKey('exportSaveButton')), findsOneWidget);
 }
 
 void drainKnownShaderExceptions(WidgetTester tester) {

@@ -147,14 +147,14 @@ void main() {
       ));
       await pumpAccessibilityTestFrames(tester);
 
-      // The user's route: open Save, choose Wallpaper, then Apply.
+      // The user's route: open Share, choose Wallpaper, then Apply.
       await tester.ensureVisible(find.byKey(const ValueKey('viewerSaveShareButton')));
       await tester.pumpAndSettle();
-      await tester.longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
+      await tester.tap(find.byKey(const ValueKey('viewerSaveShareButton')));
       await tester.pumpAndSettle();
       final es = locale.languageCode == 'es';
-      final wallpaper = find.byKey(const ValueKey('viewerWallpaperAction'));
-      expect(find.text(es ? 'Fondo de pantalla' : 'Wallpaper'), findsOneWidget);
+      final wallpaper = find.byKey(const ValueKey('exportWallpaperButton'));
+      expect(find.text(es ? 'Establecer como Fondo' : 'Set as Wallpaper'), findsOneWidget);
       await tester.ensureVisible(wallpaper);
       await tester.pumpAndSettle();
       await tester.tap(wallpaper);

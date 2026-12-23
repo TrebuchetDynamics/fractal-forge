@@ -2355,7 +2355,11 @@
   "tooltipColorSchemeWithPalette": "配色。長押しでパレットを開く",
   "tooltipRandomizeParamsWithControls": "パラメータをランダムに変更。長押しで調整",
   "tooltipRandomizePaletteWithSettings": "パレットをランダムに変更。長押しでパレット設定を開く",
-  "tooltipQuickSaveWithOptions": "画像を保存。長押しで保存と共有のオプションを開く",
+  "tooltipQuickSaveWithOptions": "共有。長押しで画像を保存",
+  "shareImageSettings": "画像設定",
+  "shareIncludeLink": "インタラクティブなリンクを含める",
+  "shareAntScreenOnly": "ラングトンのアリでは画面サイズのPNGのみ使用できます。",
+  "shareInvalidDimensions": "幅と高さには正の整数を入力してください。",
   "tooltipKaleidoscopeOn": "万華鏡がオン",
   "tooltipKaleidoscopeOff": "万華鏡がオフ",
   "tooltipCameraLooper": "カメラループ",
@@ -2428,7 +2432,6 @@
   "uncertaintyNotConverged": "未収束",
   "uncertaintyFiniteEstimate": "有限の実験に基づく推定値です。",
   "shareToSocialTargets": "X／Reddit に共有",
-  "tooltipShareImage": "画像を共有",
   "wallpaperTitle": "壁紙",
   "wallpaperAndroidNote": "端末本来の解像度で書き出し、壁紙に設定します。",
   "wallpaperIosNote": "iOS ではアプリから直接壁紙を設定できません。「写真」に画像を保存するので、そこから壁紙に設定してください。",
@@ -2475,8 +2478,6 @@
   "contextMenuRandomize": "ランダムに変更",
   "contextMenuExport": "書き出し",
   "gestureDoubleTapReset": "表示をリセットしました",
-  "exportActionSaveImage": "画像を保存",
-  "exportActionSaveAndShare": "保存して共有",
   "exportSaveLocationHint": "Pictures/FractalForge に保存します。ストレージへのアクセス許可は求められません。",
   "exportSaveFolderHint": "{path} に保存します",
   "@exportSaveFolderHint": {
@@ -2616,10 +2617,7 @@
   "tooltipExitFullscreen": "全画面表示を終了",
   "announceEnteredFullscreen": "全画面表示に切り替えました",
   "announceExitedFullscreen": "全画面表示を終了しました",
-  "shareViewLinkTitle": "表示のリンクを共有",
-  "shareViewLinkDescription": "相手が開いて自由に探索できる表示を送ります。画像を共有するには「画像を書き出す」を使ってください。",
   "shareViewLinkCopy": "リンクをコピー",
-  "shareViewLinkShare": "リンクを共有",
   "shareViewLinkFailed": "「{action}」に失敗しました：{error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2633,8 +2631,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "プレビューできません",
-  "shareFullLinkShow": "リンク全体を表示",
-  "shareFullLinkHide": "リンク全体を隠す",
   "shareTitle": "フラクタルを共有",
   "shareSubtitle": "私が作った {fractalName} のフラクタルを見てください！",
   "@shareSubtitle": {
@@ -2644,7 +2640,6 @@
   },
   "tooltipShare": "共有",
   "shareExportTitle": "共有と書き出し",
-  "shareLinkAction": "表示のリンクをコピー",
   "actionCopy": "コピー",
   "actionShare": "共有",
   "linkCopied": "リンクをクリップボードにコピーしました",
@@ -2986,13 +2981,6 @@
   "logNoEntries": "ログはありません",
   "logTooltipExport": "書き出す",
   "logTooltipClear": "クリア",
-  "exportSimpleModeHint": "簡易モードです。おすすめ設定を選び、「画像を保存」または「保存して共有」をタップしてください。",
-  "exportCustomizeModeHint": "カスタマイズが有効です。書き出し設定をすべて表示しています。",
-  "exportButtonSimple": "簡易",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "カスタマイズ",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the standard image format abbreviation. Image file format. Keep the format name unchanged."
@@ -3377,14 +3365,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "混合",
-  "viewerSaveCompact": "保存",
   "viewerEditTools": "フラクタルを編集",
   "viewerChooseColors": "色を選択。長押しでランダムに変更",
   "viewerToolsCompact": "ツール",
   "viewerMoreTools": "ツール",
   "viewerToolOptions": "オプション",
-  "viewerCopyLinkAction": "リンクをコピー",
-  "viewerActionSectionSaveShare": "保存と共有",
   "viewerActionSectionExploreAnimate": "探索とアニメーション",
   "viewerActionSectionVisualEffects": "視覚効果",
   "viewerActionSectionViewReport": "表示と報告",

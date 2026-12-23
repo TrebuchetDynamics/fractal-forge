@@ -146,10 +146,7 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
                 ),
                 share: ViewerShareCommands(
                   openExport: () => onAction?.call('viewerOpenExportAction'),
-                  shareLink: () => onAction?.call('viewerShareLinkAction'),
-                  shareImage: () => onAction?.call('viewerShareImageAction'),
                   reportFractal: () => onAction?.call('viewerReportFractalFab'),
-                  openWallpaper: () => onAction?.call('viewerWallpaperAction'),
                 ),
               ),
             ),
@@ -452,7 +449,7 @@ void main() {
             'viewerControlsButton': l10n.viewerEditCompact,
             'viewerPaletteButton': l10n.viewerColorCompact,
             'viewerRandomFractalFab': l10n.viewerMixCompact,
-            'viewerSaveShareButton': l10n.viewerSaveCompact,
+            'viewerSaveShareButton': l10n.actionShare,
           };
           // Every primary remains reachable with full-size touch targets.
           for (final key in _orderedTools) {
@@ -602,16 +599,7 @@ void main() {
         expect(wrapper.properties.header, isTrue);
       }
       expect(find.text(l10n.viewerToolOptions), findsNothing);
-      // Save & share is a primary button, not a More section.
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      await tester.ensureVisible(_tool('viewerSaveShareButton'));
-      await tester.tap(_tool('viewerSaveShareButton'));
-      await tester.pumpAndSettle();
-      expect(find.text(l10n.viewerActionSectionSaveShare), findsOneWidget);
-      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
-      await tester.pumpAndSettle();
-      await _openMore(tester);
+      expect(_tool('viewerSaveShareOptions'), findsNothing);
       final settings = {
         'viewerColorCycleButtonOptions': l10n.viewerActionSettingsPalette,
         'viewerKaleidoscopeFabOptions': l10n.viewerActionSettingsKaleidoscope,

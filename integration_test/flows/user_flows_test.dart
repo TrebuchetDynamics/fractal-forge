@@ -87,13 +87,8 @@ void main() {
 
     Future<File> saveSelectedPng(WidgetTester tester, String moduleId) async {
       await openSaveShareTools(tester);
-      final export = find.byKey(const ValueKey('viewerOpenExportAction'));
-      await tester.ensureVisible(export);
-      await pumpForUiTransition(tester);
-      await tester.tap(export);
-      await pumpForUiTransition(tester);
-      await tester.ensureVisible(find.text('Customize'));
-      await tester.tap(find.text('Customize'));
+      await tester.ensureVisible(find.text('Image settings'));
+      await tester.tap(find.text('Image settings'));
       await pumpForUiTransition(tester);
       final hdResolution = find.text(ExportResolution.hd.displayName);
       await tester.ensureVisible(hdResolution);

@@ -13,26 +13,22 @@ tags:
       FRACTAL_CARD_REGEX: ".*Aizawa Attractor fractal, .*2D.*"
 
 - tapOn:
-    text: ".*Share & export.*"
+    text: "Share. Long press to save image"
 
 - extendedWaitUntil:
     visible:
-      text: "Copy view link"
+      text: "Copy link"
     timeout: 15000
 
-- assertVisible: "Share image"
-- tapOn: "Export"
-
-- extendedWaitUntil:
-    visible:
-      text: "Save & share"
-    timeout: 15000
-
-- assertVisible: "Save & share"
+- assertVisible: "Save"
+- assertVisible: "Share"
+- assertVisible: ".*Image settings.*"
 
 - takeScreenshot: "04_export_sheet"
 
-- tapOn: "Save & share"
+- tapOn:
+    text: "Share"
+    enabled: true
 
 - waitForAnimationToEnd:
     timeout: 15000
@@ -40,7 +36,7 @@ tags:
 - runFlow:
     when:
       visible:
-        text: ".*(Dismiss|Save & share|Share).*"
+        text: ".*(Dismiss|Share).*"
     commands:
       - pressKey: back
       - waitForAnimationToEnd

@@ -2268,7 +2268,11 @@
   "tooltipColorSchemeWithPalette": "Цветовая схема. Удерживайте для выбора палитры",
   "tooltipRandomizeParamsWithControls": "Случайные параметры. Удерживайте, чтобы открыть управление",
   "tooltipRandomizePaletteWithSettings": "Случайная палитра. Удерживайте, чтобы настроить палитру",
-  "tooltipQuickSaveWithOptions": "Сохранить изображение. Удерживайте для выбора способа сохранения и отправки",
+  "tooltipQuickSaveWithOptions": "Поделиться. Удерживайте, чтобы сохранить изображение",
+  "shareImageSettings": "Настройки изображения",
+  "shareIncludeLink": "Добавить интерактивную ссылку",
+  "shareAntScreenOnly": "Для муравья Лэнгтона доступен только PNG в размере экрана.",
+  "shareInvalidDimensions": "Введите положительные целые числа для ширины и высоты.",
   "tooltipKaleidoscopeOn": "Калейдоскоп включён",
   "tooltipKaleidoscopeOff": "Калейдоскоп выключен",
   "tooltipCameraLooper": "Цикл камеры",
@@ -2341,7 +2345,6 @@
   "uncertaintyNotConverged": "сходимость не достигнута",
   "uncertaintyFiniteEstimate": "Эмпирическая оценка на конечной сетке.",
   "shareToSocialTargets": "Поделиться в X / Reddit",
-  "tooltipShareImage": "Поделиться изображением",
   "wallpaperTitle": "Обои",
   "wallpaperAndroidNote": "Изображение будет экспортировано в исходном разрешении экрана и установлено как обои.",
   "wallpaperIosNote": "В iOS приложения не могут устанавливать обои напрямую. Мы сохраним изображение в «Фото», откуда вы сможете установить его как обои.",
@@ -2388,8 +2391,6 @@
   "contextMenuRandomize": "Случайные значения",
   "contextMenuExport": "Экспорт",
   "gestureDoubleTapReset": "Вид сброшен",
-  "exportActionSaveImage": "Сохранить изображение",
-  "exportActionSaveAndShare": "Сохранить и поделиться",
   "exportSaveLocationHint": "Сохранение в Pictures/FractalForge без запроса доступа к хранилищу.",
   "exportSaveFolderHint": "Папка сохранения: {path}",
   "@exportSaveFolderHint": {
@@ -2529,10 +2530,7 @@
   "tooltipExitFullscreen": "Выйти из полноэкранного режима",
   "announceEnteredFullscreen": "Полноэкранный режим включён",
   "announceExitedFullscreen": "Полноэкранный режим выключен",
-  "shareViewLinkTitle": "Поделиться ссылкой на вид",
-  "shareViewLinkDescription": "Отправьте интерактивный вид, который другие смогут открыть и исследовать. Чтобы поделиться изображением, выберите «Экспорт».",
   "shareViewLinkCopy": "Копировать ссылку",
-  "shareViewLinkShare": "Поделиться ссылкой",
   "shareViewLinkFailed": "Не удалось выполнить действие «{action}»: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2546,8 +2544,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "Предпросмотр недоступен",
-  "shareFullLinkShow": "Показать ссылку целиком",
-  "shareFullLinkHide": "Скрыть полную ссылку",
   "shareTitle": "Поделиться фракталом",
   "shareSubtitle": "Посмотрите на мой фрактал «{fractalName}»!",
   "@shareSubtitle": {
@@ -2557,7 +2553,6 @@
   },
   "tooltipShare": "Поделиться",
   "shareExportTitle": "Отправка и экспорт",
-  "shareLinkAction": "Копировать ссылку на вид",
   "actionCopy": "Копировать",
   "actionShare": "Поделиться",
   "linkCopied": "Ссылка скопирована в буфер обмена",
@@ -2899,13 +2894,6 @@
   "logNoEntries": "Журнал пуст",
   "logTooltipExport": "Экспорт",
   "logTooltipClear": "Очистить",
-  "exportSimpleModeHint": "Простой режим: выберите готовые настройки и нажмите «Сохранить изображение» или «Сохранить и поделиться».",
-  "exportCustomizeModeHint": "Включена настройка. Доступны все параметры экспорта.",
-  "exportButtonSimple": "Простой",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "Настроить",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the file format name. Image file format. Keep the format name unchanged."
@@ -3293,14 +3281,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Смесь",
-  "viewerSaveCompact": "Сохранить",
   "viewerEditTools": "Изменить фрактал",
   "viewerChooseColors": "Выбрать цвета. Удерживайте для случайного выбора",
   "viewerToolsCompact": "Ещё",
   "viewerMoreTools": "Другие инструменты",
   "viewerToolOptions": "Параметры",
-  "viewerCopyLinkAction": "Копировать ссылку",
-  "viewerActionSectionSaveShare": "Сохранить и поделиться",
   "viewerActionSectionExploreAnimate": "Обзор и анимация",
   "viewerActionSectionVisualEffects": "Визуальные эффекты",
   "viewerActionSectionViewReport": "Вид и отчёт",

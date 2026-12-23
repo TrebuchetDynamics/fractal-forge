@@ -11,6 +11,7 @@ import 'package:flutter_fractals/core/services/rendering/palette/palette_service
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
+import 'package:flutter_fractals/features/wallpaper/wallpaper_options_sheet.dart';
 import 'package:flutter_fractals/main.dart';
 
 import '../helpers/ui_test_helpers.dart';
@@ -19,7 +20,7 @@ import '../helpers/ui_test_helpers.dart';
 ///
 /// Exercises the most important end-to-end user flow:
 ///   App launch -> catalog screen -> tap fractal card -> viewer loads ->
-///   verify controls -> hold Save -> verify export sheet -> go back.
+///   verify controls -> tap Share -> verify export sheet -> go back.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -161,11 +162,11 @@ void main() {
           reason: 'Viewer Controls button must be present',
         );
 
-        // Save exports on tap and opens sharing options on hold.
+        // Share opens on tap and saves on hold.
         expect(
           find.byKey(const Key('viewerSaveShareButton')),
           findsOneWidget,
-          reason: 'Viewer Save button must be present',
+          reason: 'Viewer Share button must be present',
         );
 
         // Random fractal remains a primary toolbar action.
@@ -181,31 +182,17 @@ void main() {
             find.byKey(const ValueKey('viewerPaletteButton')), findsOneWidget);
 
         // ------------------------------------------------------------------
-        // Step 6: Hold Save to open Save & share, then choose Export
+        // Step 6: Tap Share to reach image output and Copy link
         // ------------------------------------------------------------------
         await openSaveShareTools(tester);
-
-        final exportAction =
-            find.byKey(const ValueKey('viewerOpenExportAction'));
-        expect(find.text('Export'), findsOneWidget);
-        expect(
-          exportAction,
-          findsOneWidget,
-          reason: 'Shared action menu must include the image export action',
-        );
-        await tester.ensureVisible(exportAction);
-        await pumpForUiTransition(tester);
-        await tester.tap(exportAction);
-        await tester.pump(const Duration(seconds: 1));
-        await tester.pump(const Duration(milliseconds: 500));
-
         // The ExportOptionsSheet should now be visible as a modal bottom sheet.
         expect(
           find.byType(ExportOptionsSheet),
           findsOneWidget,
-          reason: 'Export options sheet must appear after tapping export',
+          reason: 'Export options sheet must appear after tapping Share',
         );
 
+        expect(find.byKey(const Key('viewerShareLinkAction')), findsOneWidget);
         // Verify the Save and Share action buttons are present inside the sheet.
         expect(
           find.byKey(const Key('exportSaveButton')),
@@ -218,21 +205,21 @@ void main() {
           reason: 'Export share button must be present in export sheet',
         );
 
-        // Dismiss the export sheet by tapping the scrim / pressing back.
-        // Navigator.pop closes the modal bottom sheet.
-        final navigatorState = Navigator.of(
-          tester.element(find.byType(ExportOptionsSheet)),
-        );
-        navigatorState.pop();
-        await tester.pump(const Duration(milliseconds: 500));
-        await tester.pump(const Duration(milliseconds: 500));
-
-        // Export sheet should be dismissed.
-        expect(
-          find.byType(ExportOptionsSheet),
-          findsNothing,
-          reason: 'Export sheet must be dismissed after pop',
-        );
+        // On mobile the existing wallpaper sheet replaces Share. Back must
+        // return to the viewer without applying a wallpaper or saving a copy.
+        final wallpaper = find.byKey(const Key('exportWallpaperButton'));
+        if (wallpaper.evaluate().isNotEmpty) {
+          await tester.ensureVisible(wallpaper);
+          await pumpForUiTransition(tester);
+          await tester.tap(wallpaper);
+          await pumpForUiTransition(tester);
+          expect(find.byType(WallpaperOptionsSheet), findsOneWidget);
+          expect(find.byType(ExportOptionsSheet), findsNothing);
+        }
+        await tester.binding.handlePopRoute();
+        await pumpForUiTransition(tester);
+        expect(find.byType(WallpaperOptionsSheet), findsNothing);
+        expect(find.byType(ExportOptionsSheet), findsNothing);
 
         // ------------------------------------------------------------------
         // Step 7: Go back to catalog

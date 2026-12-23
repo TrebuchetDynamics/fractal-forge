@@ -274,8 +274,8 @@ Future<File> _exportHdPng(
   await tester.pump();
   await tester.sendKeyEvent(LogicalKeyboardKey.enter);
   await tester.pumpAndSettle();
-  await tester.ensureVisible(find.text('Customize'));
-  await tester.tap(find.text('Customize'));
+  await tester.ensureVisible(find.text('Image settings'));
+  await tester.tap(find.text('Image settings'));
   await tester.pumpAndSettle();
   await tester.ensureVisible(find.text(ExportResolution.hd.displayName));
   await tester.tap(find.text(ExportResolution.hd.displayName));

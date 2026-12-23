@@ -2409,7 +2409,11 @@
   "tooltipColorSchemeWithPalette": "रंग योजना। रंगपट्टी के लिए दबाए रखें।",
   "tooltipRandomizeParamsWithControls": "यादृच्छिक प्राचल चुनें। नियंत्रणों के लिए दबाए रखें।",
   "tooltipRandomizePaletteWithSettings": "यादृच्छिक रंगपट्टी चुनें। रंगपट्टी की सेटिंग के लिए दबाए रखें।",
-  "tooltipQuickSaveWithOptions": "चित्र सहेजें। सहेजने और साझा करने के विकल्पों के लिए दबाए रखें।",
+  "tooltipQuickSaveWithOptions": "साझा करें। चित्र सहेजने के लिए दबाए रखें",
+  "shareImageSettings": "चित्र की सेटिंग",
+  "shareIncludeLink": "इंटरैक्टिव लिंक जोड़ें",
+  "shareAntScreenOnly": "लैंगटन की चींटी के लिए केवल स्क्रीन के आकार का PNG उपलब्ध है।",
+  "shareInvalidDimensions": "चौड़ाई और ऊँचाई के लिए धनात्मक पूर्णांक दर्ज करें।",
   "tooltipKaleidoscopeOn": "बहुरूपदर्शी चालू",
   "tooltipKaleidoscopeOff": "बहुरूपदर्शी बंद",
   "tooltipCameraLooper": "कैमरा चक्र",
@@ -2482,7 +2486,6 @@
   "uncertaintyNotConverged": "अभिसरण नहीं हुआ",
   "uncertaintyFiniteEstimate": "परिमित प्रयोग पर आधारित अनुमान।",
   "shareToSocialTargets": "X / Reddit पर साझा करें",
-  "tooltipShareImage": "चित्र साझा करें",
   "wallpaperTitle": "वॉलपेपर",
   "wallpaperAndroidNote": "आपके डिवाइस के मूल रिज़ॉल्यूशन में निर्यात करके वॉलपेपर बनाता है।",
   "wallpaperIosNote": "iOS ऐप को सीधे वॉलपेपर लगाने नहीं देता। हम चित्र को Photos में सहेजेंगे ताकि आप वहाँ से लगा सकें।",
@@ -2529,8 +2532,6 @@
   "contextMenuRandomize": "यादृच्छिक मान चुनें",
   "contextMenuExport": "निर्यात",
   "gestureDoubleTapReset": "दृश्य पहले जैसा हो गया",
-  "exportActionSaveImage": "चित्र सहेजें",
-  "exportActionSaveAndShare": "सहेजें और साझा करें",
   "exportSaveLocationHint": "Pictures/FractalForge में सहेजता है। स्टोरेज की अनुमति नहीं माँगी जाएगी।",
   "exportSaveFolderHint": "{path} में सहेजता है",
   "@exportSaveFolderHint": {
@@ -2670,10 +2671,7 @@
   "tooltipExitFullscreen": "पूरी स्क्रीन से बाहर आएँ",
   "announceEnteredFullscreen": "अब दृश्य पूरी स्क्रीन पर है",
   "announceExitedFullscreen": "अब दृश्य पूरी स्क्रीन पर नहीं है",
-  "shareViewLinkTitle": "दृश्य का लिंक साझा करें",
-  "shareViewLinkDescription": "ऐसा दृश्य भेजें जिसे दूसरे खोलकर ख़ुद देख और बदल सकें। चित्र साझा करने के लिए ‘चित्र निर्यात करें’ चुनें।",
   "shareViewLinkCopy": "लिंक कॉपी करें",
-  "shareViewLinkShare": "लिंक साझा करें",
   "shareViewLinkFailed": "‘{action}’ विफल रहा: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2687,8 +2685,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "झलक उपलब्ध नहीं है",
-  "shareFullLinkShow": "पूरा लिंक दिखाएँ",
-  "shareFullLinkHide": "पूरा लिंक छिपाएँ",
   "shareTitle": "फ्रैक्टल साझा करें",
   "shareSubtitle": "मेरा बनाया यह {fractalName} फ्रैक्टल देखिए!",
   "@shareSubtitle": {
@@ -2698,7 +2694,6 @@
   },
   "tooltipShare": "साझा करें",
   "shareExportTitle": "साझा और निर्यात करें",
-  "shareLinkAction": "दृश्य का लिंक कॉपी करें",
   "actionCopy": "कॉपी करें",
   "actionShare": "साझा करें",
   "linkCopied": "लिंक क्लिपबोर्ड पर कॉपी हुआ",
@@ -3040,13 +3035,6 @@
   "logNoEntries": "लॉग में कोई प्रविष्टि नहीं है",
   "logTooltipExport": "निर्यात",
   "logTooltipClear": "साफ़ करें",
-  "exportSimpleModeHint": "सरल विधि — त्वरित प्रीसेट चुनें, फिर ‘चित्र सहेजें’ या ‘सहेजें और साझा करें’ छुएँ।",
-  "exportCustomizeModeHint": "अपने हिसाब से बदलाव चालू हैं। निर्यात के सभी नियंत्रण दिख रहे हैं।",
-  "exportButtonSimple": "सरल",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "मनमुताबिक बदलें",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the file format identifier. Image file format. Keep the format name unchanged."
@@ -3434,14 +3422,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "मिलाएँ",
-  "viewerSaveCompact": "सहेजें",
   "viewerEditTools": "फ्रैक्टल बदलें",
   "viewerChooseColors": "रंग चुनें। यादृच्छिक चयन के लिए दबाए रखें।",
   "viewerToolsCompact": "औज़ार",
   "viewerMoreTools": "औज़ार",
   "viewerToolOptions": "विकल्प",
-  "viewerCopyLinkAction": "लिंक कॉपी करें",
-  "viewerActionSectionSaveShare": "सहेजें और साझा करें",
   "viewerActionSectionExploreAnimate": "खोजें और गतिशील बनाएँ",
   "viewerActionSectionVisualEffects": "दृश्य प्रभाव",
   "viewerActionSectionViewReport": "देखें और रिपोर्ट करें",

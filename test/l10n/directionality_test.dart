@@ -442,7 +442,7 @@ void main() {
           tester.renderObject<RenderParagraph>(plan).textDirection,
           TextDirection.ltr,
         );
-        final customize = find.text('Customize');
+        final customize = find.text('Image settings');
         await tester.ensureVisible(customize);
         await tester.pumpAndSettle();
         await tester.tap(customize);
@@ -463,26 +463,16 @@ void main() {
             TextDirection.ltr,
           );
         }
-        final advanced = find.text('Advanced Options');
-        await tester.scrollUntilVisible(
-          advanced,
-          120,
-          scrollable: find.byType(Scrollable).first,
-        );
+        final transparency = find.text('Transparent Background');
+        await tester.ensureVisible(transparency);
         await tester.pumpAndSettle();
-        expect(advanced.hitTestable(), findsOneWidget);
-        expect(
-          tester
-              .getRect(advanced)
-              .overlaps(tester.getRect(find.byIcon(Icons.expand_more).last)),
-          isFalse,
-        );
-        final save = find.text('Save image');
+        expect(transparency.hitTestable(), findsOneWidget);
+        final save = find.text('Save');
         await tester.ensureVisible(save);
         await tester.pumpAndSettle();
         expect(save.hitTestable(), findsOneWidget);
         expect(
-          tester.getRect(advanced).overlaps(tester.getRect(save)),
+          tester.getRect(transparency).overlaps(tester.getRect(save)),
           isFalse,
         );
         expect(tester.takeException(), isNull);

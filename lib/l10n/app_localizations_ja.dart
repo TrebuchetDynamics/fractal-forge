@@ -5344,7 +5344,19 @@ class AppLocalizationsJa extends AppLocalizations {
       'パレットをランダムに変更。長押しでパレット設定を開く';
 
   @override
-  String get tooltipQuickSaveWithOptions => '画像を保存。長押しで保存と共有のオプションを開く';
+  String get tooltipQuickSaveWithOptions => '共有。長押しで画像を保存';
+
+  @override
+  String get shareImageSettings => '画像設定';
+
+  @override
+  String get shareIncludeLink => 'インタラクティブなリンクを含める';
+
+  @override
+  String get shareAntScreenOnly => 'ラングトンのアリでは画面サイズのPNGのみ使用できます。';
+
+  @override
+  String get shareInvalidDimensions => '幅と高さには正の整数を入力してください。';
 
   @override
   String get tooltipKaleidoscopeOn => '万華鏡がオン';
@@ -5567,9 +5579,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get shareToSocialTargets => 'X／Reddit に共有';
 
   @override
-  String get tooltipShareImage => '画像を共有';
-
-  @override
   String get wallpaperTitle => '壁紙';
 
   @override
@@ -5685,12 +5694,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => '表示をリセットしました';
-
-  @override
-  String get exportActionSaveImage => '画像を保存';
-
-  @override
-  String get exportActionSaveAndShare => '保存して共有';
 
   @override
   String get exportSaveLocationHint =>
@@ -5898,17 +5901,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get announceExitedFullscreen => '全画面表示を終了しました';
 
   @override
-  String get shareViewLinkTitle => '表示のリンクを共有';
-
-  @override
-  String get shareViewLinkDescription =>
-      '相手が開いて自由に探索できる表示を送ります。画像を共有するには「画像を書き出す」を使ってください。';
-
-  @override
   String get shareViewLinkCopy => 'リンクをコピー';
-
-  @override
-  String get shareViewLinkShare => 'リンクを共有';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -5917,12 +5910,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'プレビューできません';
-
-  @override
-  String get shareFullLinkShow => 'リンク全体を表示';
-
-  @override
-  String get shareFullLinkHide => 'リンク全体を隠す';
 
   @override
   String get shareTitle => 'フラクタルを共有';
@@ -5937,9 +5924,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get shareExportTitle => '共有と書き出し';
-
-  @override
-  String get shareLinkAction => '表示のリンクをコピー';
 
   @override
   String get actionCopy => 'コピー';
@@ -6566,19 +6550,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'クリア';
-
-  @override
-  String get exportSimpleModeHint =>
-      '簡易モードです。おすすめ設定を選び、「画像を保存」または「保存して共有」をタップしてください。';
-
-  @override
-  String get exportCustomizeModeHint => 'カスタマイズが有効です。書き出し設定をすべて表示しています。';
-
-  @override
-  String get exportButtonSimple => '簡易';
-
-  @override
-  String get exportButtonCustomize => 'カスタマイズ';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7348,9 +7319,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerMixCompact => '混合';
 
   @override
-  String get viewerSaveCompact => '保存';
-
-  @override
   String get viewerEditTools => 'フラクタルを編集';
 
   @override
@@ -7364,12 +7332,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'オプション';
-
-  @override
-  String get viewerCopyLinkAction => 'リンクをコピー';
-
-  @override
-  String get viewerActionSectionSaveShare => '保存と共有';
 
   @override
   String get viewerActionSectionExploreAnimate => '探索とアニメーション';

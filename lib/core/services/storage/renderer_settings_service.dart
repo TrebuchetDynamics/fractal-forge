@@ -1,4 +1,7 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/core/models/export_options.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// User-facing renderer backend preference.
@@ -21,7 +24,6 @@ enum ViewerTool {
   palette,
   randomFractal,
   saveShare,
-  saveShareOptions,
   randomOptions,
   autoExplore,
   colorCycle,
@@ -30,10 +32,6 @@ enum ViewerTool {
   textOverlay,
   fullscreen,
   report,
-  export,
-  shareLink,
-  shareImage,
-  wallpaper,
 }
 
 class _Preference<T> {
@@ -54,6 +52,93 @@ class RendererSettingsService extends ChangeNotifier {
 
   /// Available exploration reminder intervals, in minutes.
   static const explorationReminderIntervals = [30, 45, 60];
+
+  static const _keyImageOptions = 'viewer_image_options';
+  static const _keyIncludeLink = 'viewer_include_interactive_link';
+  late final _imageOptions = _Preference(
+    _readImageOptions(_prefs.get(_keyImageOptions)),
+  );
+  late final _includeLink = _Preference(_prefs.get(_keyIncludeLink) != false);
+
+  /// Reusable image settings only. The viewer supplies its current quote and view.
+  ExportOptions get imageOptions => _imageOptions.value;
+
+  /// Whether image captions should contain a link back to the interactive view.
+  bool get includeInteractiveLink => _includeLink.value;
+
+  /// Store caption policy independently of image submission or dismissal.
+  Future<bool> setIncludeInteractiveLink(bool value) => _save(
+        _includeLink,
+        value,
+        (enabled) => _prefs.setBool(_keyIncludeLink, enabled),
+      );
+
+  static ExportOptions _readImageOptions(Object? raw) {
+    if (raw is String) {
+      try {
+        final data = jsonDecode(raw);
+        if (data
+            case {
+              'format': String format,
+              'resolution': String resolution,
+              'quality': int quality,
+              'transparent': bool transparent,
+              'metadata': bool metadata,
+              'watermark': bool watermark,
+              'width': int? width,
+              'height': int? height,
+            }) {
+          final options = ExportOptions(
+            format: ExportFormat.values.byName(format),
+            resolution: ExportResolution.values.byName(resolution),
+            customWidth: width,
+            customHeight: height,
+            quality: quality,
+            transparentBackground: transparent,
+            embedMetadata: metadata,
+            addWatermark: watermark,
+            watermarkText: watermark ? '@FractalForge' : null,
+          );
+          if (options.validImageSettings) return options;
+        }
+      } on FormatException {
+        // Corrupt JSON.
+      } on ArgumentError {
+        // Unknown format or resolution.
+      }
+    }
+    return const ExportOptions();
+  }
+
+  /// Remember successful output without retaining metadata or any user text.
+  Future<bool> rememberImageOptions(ExportOptions options) {
+    if (!options.validImageSettings) return Future.value(false);
+    final custom = options.resolution == ExportResolution.custom;
+    final reusable = options.copyWith(
+      customWidth: custom ? options.customWidth : null,
+      customHeight: custom ? options.customHeight : null,
+      quoteText: null,
+      metadata: null,
+      watermarkText: options.addWatermark ? '@FractalForge' : null,
+    );
+    return _save(
+      _imageOptions,
+      reusable,
+      (value) => _prefs.setString(
+        _keyImageOptions,
+        jsonEncode({
+          'format': value.format.name,
+          'resolution': value.resolution.name,
+          'width': value.customWidth,
+          'height': value.customHeight,
+          'quality': value.quality,
+          'transparent': value.transparentBackground,
+          'metadata': value.embedMetadata,
+          'watermark': value.addWatermark,
+        }),
+      ),
+    );
+  }
 
   static const _keyDragSensitivity = 'drag_sensitivity';
   static const _keyDoubleTapZoom = 'double_tap_zoom_enabled';

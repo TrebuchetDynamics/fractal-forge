@@ -2283,7 +2283,11 @@
   "tooltipColorSchemeWithPalette": "রঙের বিন্যাস। প্যালেট দেখতে চেপে ধরুন",
   "tooltipRandomizeParamsWithControls": "এলোমেলো পরামিতি নিন। নিয়ন্ত্রণ খুলতে চেপে ধরুন",
   "tooltipRandomizePaletteWithSettings": "এলোমেলো প্যালেট নিন। প্যালেটের সেটিংস খুলতে চেপে ধরুন",
-  "tooltipQuickSaveWithOptions": "ছবি রাখুন। সংরক্ষণ ও শেয়ারের বিকল্প দেখতে চেপে ধরুন",
+  "tooltipQuickSaveWithOptions": "শেয়ার করুন। ছবি সংরক্ষণ করতে চেপে ধরুন",
+  "shareImageSettings": "ছবির সেটিংস",
+  "shareIncludeLink": "ইন্টারঅ্যাক্টিভ লিঙ্ক যুক্ত করুন",
+  "shareAntScreenOnly": "ল্যাংটনের পিঁপড়ার জন্য শুধু পর্দার আকারের PNG পাওয়া যায়।",
+  "shareInvalidDimensions": "প্রস্থ ও উচ্চতার জন্য ধনাত্মক পূর্ণসংখ্যা লিখুন।",
   "tooltipKaleidoscopeOn": "বিচিত্রদর্শী চালু",
   "tooltipKaleidoscopeOff": "বিচিত্রদর্শী বন্ধ",
   "tooltipCameraLooper": "ক্যামেরা লুপ",
@@ -2356,7 +2360,6 @@
   "uncertaintyNotConverged": "অভিসারিত হয়নি",
   "uncertaintyFiniteEstimate": "সসীম পরীক্ষালব্ধ অনুমান।",
   "shareToSocialTargets": "X / Reddit-এ শেয়ার করুন",
-  "tooltipShareImage": "ছবি শেয়ার করুন",
   "wallpaperTitle": "ওয়ালপেপার",
   "wallpaperAndroidNote": "আপনার ডিভাইসের নিজস্ব রেজোলিউশনে রপ্তানি করে ওয়ালপেপার হিসেবে বসায়।",
   "wallpaperIosNote": "iOS-এ অ্যাপ থেকে সরাসরি ওয়ালপেপার বসানো যায় না। ছবিটি Photos-এ রাখা হবে যাতে সেখান থেকে বসাতে পারেন।",
@@ -2403,8 +2406,6 @@
   "contextMenuRandomize": "এলোমেলো মান নিন",
   "contextMenuExport": "রপ্তানি",
   "gestureDoubleTapReset": "মূল দৃশ্য ফেরানো হয়েছে",
-  "exportActionSaveImage": "ছবি রাখুন",
-  "exportActionSaveAndShare": "রাখুন ও শেয়ার করুন",
   "exportSaveLocationHint": "Pictures/FractalForge-এ রাখা হয়। স্টোরেজের অনুমতি চাইবে না।",
   "exportSaveFolderHint": "যেখানে রাখা হবে: {path}",
   "@exportSaveFolderHint": {
@@ -2544,10 +2545,7 @@
   "tooltipExitFullscreen": "পূর্ণপর্দা থেকে বেরোন",
   "announceEnteredFullscreen": "পূর্ণপর্দায় ঢুকেছেন",
   "announceExitedFullscreen": "পূর্ণপর্দা থেকে বেরিয়েছেন",
-  "shareViewLinkTitle": "দৃশ্যের লিংক শেয়ার করুন",
-  "shareViewLinkDescription": "এমন দৃশ্য পাঠান যা অন্যরা খুলে ঘুরে দেখতে পারবেন। ছবি শেয়ার করতে ‘ছবি রপ্তানি’ ব্যবহার করুন।",
   "shareViewLinkCopy": "লিংক কপি করুন",
-  "shareViewLinkShare": "লিংক শেয়ার করুন",
   "shareViewLinkFailed": "‘{action}’ কাজটি ব্যর্থ হয়েছে: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2561,8 +2559,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "পূর্বরূপ পাওয়া যাচ্ছে না",
-  "shareFullLinkShow": "পুরো লিংক দেখান",
-  "shareFullLinkHide": "পুরো লিংক লুকান",
   "shareTitle": "ফ্র্যাক্টাল শেয়ার করুন",
   "shareSubtitle": "আমার তৈরি এই {fractalName} ফ্র্যাক্টালটি দেখুন!",
   "@shareSubtitle": {
@@ -2572,7 +2568,6 @@
   },
   "tooltipShare": "শেয়ার করুন",
   "shareExportTitle": "শেয়ার ও রপ্তানি",
-  "shareLinkAction": "দৃশ্যের লিংক কপি করুন",
   "actionCopy": "কপি করুন",
   "actionShare": "শেয়ার করুন",
   "linkCopied": "লিংক ক্লিপবোর্ডে কপি হয়েছে",
@@ -2914,13 +2909,6 @@
   "logNoEntries": "লগে কিছু নেই",
   "logTooltipExport": "রপ্তানি",
   "logTooltipClear": "মুছুন",
-  "exportSimpleModeHint": "সহজ মোড — দ্রুত প্রিসেট বেছে ‘ছবি রাখুন’ বা ‘রাখুন ও শেয়ার করুন’ চাপুন।",
-  "exportCustomizeModeHint": "নিজের মতো সাজানো চালু — রপ্তানির সব নিয়ন্ত্রণ দেখা যাচ্ছে।",
-  "exportButtonSimple": "সহজ",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "নিজের মতো সাজান",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the standard file format identifier. Image file format. Keep the format name unchanged."
@@ -3308,14 +3296,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "মেশান",
-  "viewerSaveCompact": "রাখুন",
   "viewerEditTools": "ফ্র্যাক্টাল সম্পাদনা করুন",
   "viewerChooseColors": "রং বাছুন। এলোমেলো রং নিতে চেপে ধরুন",
   "viewerToolsCompact": "সরঞ্জাম",
   "viewerMoreTools": "সরঞ্জাম",
   "viewerToolOptions": "বিকল্প",
-  "viewerCopyLinkAction": "লিংক কপি করুন",
-  "viewerActionSectionSaveShare": "রাখুন ও শেয়ার করুন",
   "viewerActionSectionExploreAnimate": "ভ্রমণ ও অ্যানিমেশন",
   "viewerActionSectionVisualEffects": "দৃশ্যপ্রভাব",
   "viewerActionSectionViewReport": "দেখুন ও জানান",

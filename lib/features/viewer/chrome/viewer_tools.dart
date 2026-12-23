@@ -8,7 +8,7 @@ export 'package:flutter_fractals/core/services/storage/renderer_settings_service
     show ViewerTool;
 
 /// Where a tool appears.
-enum ViewerToolSurface { rail, saveShare, more }
+enum ViewerToolSurface { rail, more }
 
 /// More-sheet sections, in reading order.
 enum ViewerToolSection { exploreAnimate, visualEffects, viewReport }
@@ -20,13 +20,6 @@ abstract final class ViewerToolLayout {
   static const debugReportIcon = Icons.bug_report_outlined;
 
   static const rail = RendererSettingsService.defaultViewerToolOrder;
-
-  static const saveShare = <ViewerTool>[
-    ViewerTool.export,
-    ViewerTool.shareLink,
-    ViewerTool.shareImage,
-    ViewerTool.wallpaper,
-  ];
 
   static const moreSections = <ViewerToolSection, List<ViewerTool>>{
     ViewerToolSection.exploreAnimate: [
@@ -42,7 +35,6 @@ abstract final class ViewerToolLayout {
     ViewerToolSection.viewReport: [
       ViewerTool.redo,
       ViewerTool.fullscreen,
-      ViewerTool.saveShareOptions,
       ViewerTool.report,
     ],
   };
@@ -56,7 +48,6 @@ abstract final class ViewerToolLayout {
         ViewerTool.palette => 'viewerPaletteButton',
         ViewerTool.randomFractal => 'viewerRandomFractalFab',
         ViewerTool.saveShare => 'viewerSaveShareButton',
-        ViewerTool.saveShareOptions => 'viewerSaveShareOptions',
         ViewerTool.randomOptions => 'viewerRandomOptionsAction',
         ViewerTool.autoExplore => 'viewerAutoExploreButton',
         ViewerTool.colorCycle => 'viewerColorCycleButton',
@@ -65,10 +56,6 @@ abstract final class ViewerToolLayout {
         ViewerTool.textOverlay => 'viewerTextOverlayFab',
         ViewerTool.fullscreen => 'viewerFullscreenButton',
         ViewerTool.report => 'viewerReportFractalFab',
-        ViewerTool.export => 'viewerOpenExportAction',
-        ViewerTool.shareLink => 'viewerShareLinkAction',
-        ViewerTool.shareImage => 'viewerShareImageAction',
-        ViewerTool.wallpaper => 'viewerWallpaperAction',
       };
 }
 
@@ -144,22 +131,16 @@ class ViewerPresentationCommands {
   final VoidCallback? openRandomCategories;
 }
 
-/// Share commands: export, links, images, reports and the wallpaper sheet.
+/// Viewer Share and report commands.
 class ViewerShareCommands {
   const ViewerShareCommands({
     required this.openExport,
-    required this.shareLink,
-    required this.shareImage,
     required this.reportFractal,
-    required this.openWallpaper,
     this.quickSave,
   });
 
   final VoidCallback openExport;
-  final VoidCallback shareLink;
-  final VoidCallback shareImage;
   final VoidCallback reportFractal;
-  final VoidCallback openWallpaper;
   final VoidCallback? quickSave;
 }
 
@@ -223,11 +204,9 @@ class ViewerToolContext {
   const ViewerToolContext({
     required this.l10n,
     required this.commands,
-    required this.onShowSaveShare,
     required this.onShowMore,
     required this.onShowRandomOptions,
     required this.onShowKaleidoscope,
-    required this.wallpaperAvailable,
     required this.isExporting,
     required this.saveOffered,
     required this.tiny,
@@ -249,11 +228,9 @@ class ViewerToolContext {
 
   final AppLocalizations l10n;
   final ViewerCommands commands;
-  final VoidCallback onShowSaveShare;
   final VoidCallback onShowMore;
   final VoidCallback onShowRandomOptions;
   final VoidCallback onShowKaleidoscope;
-  final bool wallpaperAvailable;
   final bool isExporting;
 
   /// Whether the viewer is showing the discovery save chip.
@@ -300,7 +277,6 @@ bool viewerToolVisible(ViewerTool tool, ViewerToolContext context) =>
       ViewerTool.textOverlay =>
         context.supportsAuxiliaryTools,
       ViewerTool.report => context.showFractalReport,
-      ViewerTool.wallpaper => context.wallpaperAvailable,
       _ => true,
     };
 
@@ -399,18 +375,12 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.ios_share_rounded,
         semanticLabel: quickSave == null
-            ? l10n.viewerActionSectionSaveShare
+            ? l10n.actionShare
             : l10n.tooltipQuickSaveWithOptions,
-        caption: l10n.viewerSaveCompact,
+        caption: l10n.actionShare,
         primary: onRail && context.saveOffered,
-        onPressed: gated(quickSave ?? context.onShowSaveShare),
-        onLongPress: quickSave == null ? null : gated(context.onShowSaveShare),
-      );
-    case ViewerTool.saveShareOptions:
-      return ViewerToolPresentation(
-        icon: Icons.ios_share_rounded,
-        semanticLabel: l10n.viewerActionSectionSaveShare,
-        onPressed: gated(context.onShowSaveShare),
+        onPressed: gated(commands.share.openExport),
+        onLongPress: gated(quickSave),
       );
     case ViewerTool.randomOptions:
       return ViewerToolPresentation(
@@ -522,31 +492,6 @@ ViewerToolPresentation resolveViewerTool(
         semanticLabel: l10n.tooltipReportFractal,
         caption: tiny ? l10n.viewerActionSettingsReportCompact : null,
         onPressed: gated(commands.share.reportFractal),
-      );
-    case ViewerTool.export:
-      return ViewerToolPresentation(
-        icon: Icons.file_download_outlined,
-        semanticLabel: l10n.tooltipExport,
-        onPressed: gated(commands.share.openExport),
-      );
-    case ViewerTool.shareLink:
-      return ViewerToolPresentation(
-        icon: Icons.link_rounded,
-        semanticLabel: l10n.shareLinkAction,
-        caption: short ? l10n.viewerCopyLinkAction : null,
-        onPressed: gated(commands.share.shareLink),
-      );
-    case ViewerTool.shareImage:
-      return ViewerToolPresentation(
-        icon: Icons.image_outlined,
-        semanticLabel: l10n.tooltipShareImage,
-        onPressed: gated(commands.share.shareImage),
-      );
-    case ViewerTool.wallpaper:
-      return ViewerToolPresentation(
-        icon: Icons.wallpaper_rounded,
-        semanticLabel: l10n.wallpaperTitle,
-        onPressed: gated(commands.share.openWallpaper),
       );
   }
 }

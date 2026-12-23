@@ -1,7 +1,5 @@
 part of '../fractal_viewer_screen.dart';
 
-enum _ImageAction { save, share, options }
-
 enum _LoopCaptureFailure { cpuPrecision }
 
 String _exportReason(Object error, AppLocalizations l10n) => switch (error) {
@@ -80,7 +78,10 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
   String? get _activeQuoteText;
   bool get _exporting => _exportSession.isExporting;
-  bool get _exportFlowActive => _exportSession.phase != ViewerExportPhase.idle;
+  // The modal pauses playback, but editing a draft does not own the renderer,
+  // the export coordinator or navigation. Only a submission does.
+  bool _shareDraftOpen = false;
+  bool get _exportFlowActive => !_shareDraftOpen && _exportSession.freezeFrame;
   bool get _freezeFrameForExport => _exportSession.freezeFrame;
   double? get _exportProgress => _exportSession.progress;
 
@@ -410,14 +411,97 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     }
   }
 
-  Future<void> _saveCurrentImage(BuildContext context) =>
-      _startImageExport(context, _ImageAction.save);
+  ExportOptions _imageOptions(BuildContext context, String moduleId) {
+    if (moduleId == 'langton_ant') return const ExportOptions();
+    final stored = context.read<RendererSettingsService?>()?.imageOptions ??
+        const ExportOptions();
+    return stored.copyWith(
+      transparentBackground:
+          moduleId != feedbackLoopId && stored.transparentBackground,
+      quoteText: _activeQuoteText,
+    );
+  }
 
-  Future<void> _shareCurrentImage(BuildContext context) =>
-      _startImageExport(context, _ImageAction.share);
+  Future<Uint8List> _captureSharePreview() {
+    final boundary = _activeBoundaryKey();
+    final render = boundary.currentContext?.findRenderObject();
+    final ratio = render is RenderBox && render.hasSize && !render.size.isEmpty
+        ? math.min(1.0, 480 / render.size.longestSide)
+        : 1.0;
+    return _exportService.capturePng(boundary, pixelRatio: ratio);
+  }
 
-  Future<void> _openExport(BuildContext context) =>
-      _startImageExport(context, _ImageAction.options);
+  Future<void> _openExport(BuildContext context) async {
+    if (_exportSession.freezeFrame) return;
+    final controller = _activeController(context);
+    final settings = context.read<RendererSettingsService?>();
+    _looperController?.stop();
+    final resume = _pauseAutoExploreForExportFlow();
+    setState(() {
+      _shareDraftOpen = true;
+      _exportSession = _exportSession.openSheet(
+        resumeAutoExploreWhenFinished: resume,
+      );
+    });
+    try {
+      await showAppBottomSheet<void>(
+        context: context,
+        constraints: const BoxConstraints(maxWidth: 720),
+        builder: (sheetContext) => ListenableBuilder(
+          listenable: controller,
+          builder: (_, __) {
+            final module = controller.module;
+            return ExportOptionsSheet(
+              key: ValueKey(module.id),
+              initialOptions: _imageOptions(context, module.id),
+              fractalType: module.id,
+              fractalName: module.displayName(
+                AppLocalizations.of(sheetContext)!,
+              ),
+              uri: _shareUriFor(controller),
+              capturePreview: _captureSharePreview,
+              includeLink: settings?.includeInteractiveLink ?? true,
+              onIncludeLinkChanged: settings?.setIncludeInteractiveLink,
+              getPreferredExportDirectoryPath:
+                  _exportService.getPreferredExportDirectoryPath,
+              onSubmit: (submission) {
+                if (!mounted ||
+                    !_shareDraftOpen ||
+                    ModalRoute.of(sheetContext)?.isCurrent != true) return;
+                Navigator.of(sheetContext).pop();
+                setState(() => _shareDraftOpen = false);
+                _submitImage(context, submission);
+              },
+            );
+          },
+        ),
+      );
+    } finally {
+      if (mounted && _shareDraftOpen) {
+        setState(() {
+          _shareDraftOpen = false;
+          _finishExportFlow();
+        });
+      }
+    }
+  }
+
+  Future<void> _saveCurrentImage(BuildContext context) async {
+    if (_exportSession.freezeFrame) return;
+    final controller = _activeController(context);
+    final options = _imageOptions(context, controller.module.id);
+    final includeLink =
+        context.read<RendererSettingsService?>()?.includeInteractiveLink ??
+            true;
+    await _submitImage(
+      context,
+      ExportSheetSubmission(
+        options: options,
+        action: ExportAction.saveOnly,
+        includeLink: includeLink,
+      ),
+    );
+  }
 
   bool _requiresGpuForExport(BuildContext context, FractalController controller,
       {LooperPlan? loop}) {
@@ -437,115 +521,77 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     return true;
   }
 
-  Future<void> _startImageExport(
+  Future<void> _submitImage(
     BuildContext context,
-    _ImageAction action,
+    ExportSheetSubmission submission,
   ) async {
-    if (_exportFlowActive) return;
-    final controller = _activeController(context);
-    if (_requiresGpuForExport(context, controller)) return;
-    if (controller.module.id == 'langton_ant') {
-      return _exportLangtonAnt(
-        context,
-        share: action == _ImageAction.share,
-        offerShare: action == _ImageAction.save,
-      );
-    }
-    if (!_freezeNumberWallForExport(context)) return;
-    _log.info('action', switch (action) {
-      _ImageAction.save => 'Quick save image',
-      _ImageAction.share => 'Quick share image',
-      _ImageAction.options => 'Open export',
-    });
-    // Claim the session before a second callback can run in the same frame.
-    final shouldResumeAutoExplore = _pauseAutoExploreForExportFlow();
-    setState(() {
-      _exportSession = _exportSession.openSheet(
-        resumeAutoExploreWhenFinished: shouldResumeAutoExplore,
-      );
-    });
-
-    final share = action == _ImageAction.share;
-    final options = (share
-            ? const ExportOptions(
-                format: ExportFormat.jpg,
-                resolution: ExportResolution.twitter,
-                quality: 90,
-              )
-            : const ExportOptions())
-        .copyWith(quoteText: _activeQuoteText);
-    if (action != _ImageAction.options) {
-      return _performExport(
-        context,
-        options,
-        shareAfterSave: share,
-        offerShare: action == _ImageAction.save,
-      );
-    }
-
-    final submission = await ExportOptionsSheet.show(
-      context,
-      getPreferredExportDirectoryPath:
-          _exportService.getPreferredExportDirectoryPath,
-      initialOptions: options,
-      fractalType: controller.module.id,
-    );
-
-    if (!mounted) return;
-
-    if (submission == null) {
-      setState(() {
-        _finishExportFlow();
-      });
-      return;
-    }
-
     if (submission.action == ExportAction.setWallpaper) {
       await _openWallpaper(context);
       return;
     }
-
+    final controller = _activeController(context);
+    if (_requiresGpuForExport(context, controller) ||
+        !_freezeNumberWallForExport(context)) {
+      if (_exportSession.freezeFrame) setState(_finishExportFlow);
+      return;
+    }
+    if (!_exportSession.freezeFrame) {
+      final resume = _pauseAutoExploreForExportFlow();
+      setState(() {
+        _exportSession = _exportSession.openSheet(
+          resumeAutoExploreWhenFinished: resume,
+        );
+      });
+    }
+    final share = submission.action == ExportAction.saveAndShare;
+    if (controller.module.id == 'langton_ant') {
+      return _exportLangtonAnt(
+        context,
+        share: share,
+        includeLink: submission.includeLink,
+      );
+    }
     await _performExport(
       context,
       submission.options,
-      shareAfterSave: submission.action == ExportAction.saveAndShare,
+      shareAfterSave: share,
+      includeLink: submission.includeLink,
     );
   }
 
   Future<void> _exportLangtonAnt(
     BuildContext context, {
-    bool share = false,
-    bool offerShare = false,
+    required bool share,
+    required bool includeLink,
   }) async {
     _retireExportNotice();
     final noticeRevision = _noticeRevision;
     final l10n = AppLocalizations.of(context)!;
     final boundary = _activeBoundaryKey();
     if (boundary.currentContext == null) {
-      ScaffoldMessenger.of(context).showSnackBar(appFeedbackSnackBar(
-          message: l10n.langtonAntComputing, success: false));
+      ScaffoldMessenger.of(context).showSnackBar(
+        appFeedbackSnackBar(message: l10n.langtonAntComputing, success: false),
+      );
+      setState(_finishExportFlow);
       return;
     }
     final ratio = MediaQuery.devicePixelRatioOf(context);
     final messenger = ScaffoldMessenger.of(context);
     final controller = _activeController(context);
-    final shareCaption = offerShare
-        ? ViewerShareCaption.build(
-            l10n: l10n,
-            fractalName: controller.module.displayName(l10n),
-            shareUrl: _shareUriFor(controller).toString(),
-          )
-        : null;
-    setState(() {
-      _exportSession = _exportSession
-          .openSheet(resumeAutoExploreWhenFinished: false)
-          .startExport();
-    });
+    final shareCaption = ViewerShareCaption.build(
+      l10n: l10n,
+      fractalName: controller.module.displayName(l10n),
+      shareUrl: includeLink ? _shareUriFor(controller).toString() : null,
+    );
+    setState(() => _exportSession = _exportSession.startExport());
     try {
-      await _exportService.coordinator.run<void>(ExportKind.image,
-          (token) async {
-        final png =
-            await _exportService.capturePng(boundary, pixelRatio: ratio);
+      await _exportService.coordinator.run<void>(ExportKind.image, (
+        token,
+      ) async {
+        final png = await _exportService.capturePng(
+          boundary,
+          pixelRatio: ratio,
+        );
         token.throwIfCancelled();
         if (!await _exportService.chooseLinuxExportDirectory()) return;
         token.throwIfCancelled();
@@ -554,28 +600,44 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         final result = await _exportService.saveExportBytes(
           png,
           filename: _exportService.generateFilename(
-              format: ExportFormat.png, fractalType: 'langton_ant'),
+            format: ExportFormat.png,
+            fractalType: 'langton_ant',
+          ),
           format: ExportFormat.png,
           width: decoded.width,
           height: decoded.height,
         );
         await _exportService.saveExportResult(result);
-        if (share) await _exportService.shareExportResult(result);
+        Object? shareError;
+        if (share) {
+          try {
+            await _exportService.shareExportResult(result, text: shareCaption);
+          } catch (error) {
+            shareError = error;
+          }
+        }
         if (!mounted || noticeRevision != _noticeRevision) return;
         _showExportCompletionSnackBar(
           context,
           l10n,
-          ViewerExportFeedback(result: result, usedFallback: false),
-          shareCaption: shareCaption,
+          ViewerExportFeedback(
+            result: result,
+            usedFallback: false,
+            shareError: shareError,
+          ),
+          shareCaption: share ? null : shareCaption,
         );
       });
     } on ExportCancelledException {
       _log.info('export', 'Langton ant export cancelled');
     } catch (error) {
       if (mounted) {
-        messenger.showSnackBar(appFeedbackSnackBar(
+        messenger.showSnackBar(
+          appFeedbackSnackBar(
             message: l10n.exportFailed(_exportReason(error, l10n)),
-            success: false));
+            success: false,
+          ),
+        );
       }
     } finally {
       if (mounted) setState(_finishExportFlow);
@@ -586,7 +648,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     BuildContext context,
     ExportOptions options, {
     required bool shareAfterSave,
-    bool offerShare = false,
+    required bool includeLink,
   }) async {
     _retireExportNotice();
     final noticeRevision = _noticeRevision;
@@ -622,13 +684,16 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final exportModule = numberWallCapture?.module ?? controller.module;
     final exportParams = numberWallCapture?.params ?? controller.params;
     final exportView = numberWallCapture?.view ?? controller.view;
-    final exportShareUrl = buildViewerShareUri(
-      moduleId: exportModule.id,
-      params: exportParams,
-      view: exportView,
-      controller: controller,
-      transparentBackground: options.transparentBackground,
-    ).uri.toString();
+    final settings = context.read<RendererSettingsService?>();
+    final exportShareUrl = includeLink
+        ? buildViewerShareUri(
+            moduleId: exportModule.id,
+            params: exportParams,
+            view: exportView,
+            controller: controller,
+            transparentBackground: options.transparentBackground,
+          ).uri.toString()
+        : null;
     String shareCaption() => ViewerShareCaption.build(
           l10n: l10n,
           fractalName: exportModule.displayName(l10n),
@@ -818,6 +883,14 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         },
       );
 
+      // A completed native save survives a failed platform handoff. A forced
+      // opaque render or fallback PNG must not replace a reusable preference.
+      if (settings != null &&
+          !usedFallback &&
+          exportModule.id != feedbackLoopId &&
+          (shareError == null || result.file != null)) {
+        await settings.rememberImageOptions(options);
+      }
       if (mounted) {
         await HapticService.heavy();
         if (!mounted) return;
@@ -831,7 +904,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
             usedFallback: usedFallback,
             shareError: shareError,
           ),
-          shareCaption: offerShare ? shareCaption() : null,
+          shareCaption: shareAfterSave ? null : shareCaption(),
         );
       }
     } on ExportCancelledException {

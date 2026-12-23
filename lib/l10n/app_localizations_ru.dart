@@ -5608,7 +5608,21 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tooltipQuickSaveWithOptions =>
-      'Сохранить изображение. Удерживайте для выбора способа сохранения и отправки';
+      'Поделиться. Удерживайте, чтобы сохранить изображение';
+
+  @override
+  String get shareImageSettings => 'Настройки изображения';
+
+  @override
+  String get shareIncludeLink => 'Добавить интерактивную ссылку';
+
+  @override
+  String get shareAntScreenOnly =>
+      'Для муравья Лэнгтона доступен только PNG в размере экрана.';
+
+  @override
+  String get shareInvalidDimensions =>
+      'Введите положительные целые числа для ширины и высоты.';
 
   @override
   String get tooltipKaleidoscopeOn => 'Калейдоскоп включён';
@@ -5844,9 +5858,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get shareToSocialTargets => 'Поделиться в X / Reddit';
 
   @override
-  String get tooltipShareImage => 'Поделиться изображением';
-
-  @override
   String get wallpaperTitle => 'Обои';
 
   @override
@@ -5965,12 +5976,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get gestureDoubleTapReset => 'Вид сброшен';
-
-  @override
-  String get exportActionSaveImage => 'Сохранить изображение';
-
-  @override
-  String get exportActionSaveAndShare => 'Сохранить и поделиться';
 
   @override
   String get exportSaveLocationHint =>
@@ -6192,17 +6197,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get announceExitedFullscreen => 'Полноэкранный режим выключен';
 
   @override
-  String get shareViewLinkTitle => 'Поделиться ссылкой на вид';
-
-  @override
-  String get shareViewLinkDescription =>
-      'Отправьте интерактивный вид, который другие смогут открыть и исследовать. Чтобы поделиться изображением, выберите «Экспорт».';
-
-  @override
   String get shareViewLinkCopy => 'Копировать ссылку';
-
-  @override
-  String get shareViewLinkShare => 'Поделиться ссылкой';
 
   @override
   String shareViewLinkFailed(String action, String error) {
@@ -6211,12 +6206,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareViewLinkPreviewUnavailable => 'Предпросмотр недоступен';
-
-  @override
-  String get shareFullLinkShow => 'Показать ссылку целиком';
-
-  @override
-  String get shareFullLinkHide => 'Скрыть полную ссылку';
 
   @override
   String get shareTitle => 'Поделиться фракталом';
@@ -6231,9 +6220,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get shareExportTitle => 'Отправка и экспорт';
-
-  @override
-  String get shareLinkAction => 'Копировать ссылку на вид';
 
   @override
   String get actionCopy => 'Копировать';
@@ -6877,20 +6863,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get logTooltipClear => 'Очистить';
-
-  @override
-  String get exportSimpleModeHint =>
-      'Простой режим: выберите готовые настройки и нажмите «Сохранить изображение» или «Сохранить и поделиться».';
-
-  @override
-  String get exportCustomizeModeHint =>
-      'Включена настройка. Доступны все параметры экспорта.';
-
-  @override
-  String get exportButtonSimple => 'Простой';
-
-  @override
-  String get exportButtonCustomize => 'Настроить';
 
   @override
   String get exportFormatPng => 'PNG';
@@ -7708,9 +7680,6 @@ class AppLocalizationsRu extends AppLocalizations {
   String get viewerMixCompact => 'Смесь';
 
   @override
-  String get viewerSaveCompact => 'Сохранить';
-
-  @override
   String get viewerEditTools => 'Изменить фрактал';
 
   @override
@@ -7725,12 +7694,6 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get viewerToolOptions => 'Параметры';
-
-  @override
-  String get viewerCopyLinkAction => 'Копировать ссылку';
-
-  @override
-  String get viewerActionSectionSaveShare => 'Сохранить и поделиться';
 
   @override
   String get viewerActionSectionExploreAnimate => 'Обзор и анимация';

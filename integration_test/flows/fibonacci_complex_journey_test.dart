@@ -162,7 +162,7 @@ void main() {
           await settle();
           await tester.tap(find.text(l10n.contextMenuExport));
           await settle();
-          final customize = find.text(l10n.exportButtonCustomize);
+          final customize = find.text(l10n.shareImageSettings);
           await tester.ensureVisible(customize);
           await tester.tap(customize);
           await settle();

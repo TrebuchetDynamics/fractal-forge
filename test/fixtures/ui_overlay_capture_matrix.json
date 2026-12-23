@@ -203,8 +203,8 @@
     {
       "id": "save-share",
       "owner": {
-        "path": "lib/features/viewer/chrome/fractal_view_controls.dart",
-        "symbol": "FractalViewControls._showSaveShare"
+        "path": "lib/features/export/export_options_sheet.dart",
+        "symbol": "ExportOptionsSheet"
       },
       "setup": "viewer viewerSaveShareButton",
       "component_setup_mode": "shipping-action-or-public-seam",
@@ -222,7 +222,7 @@
         "path": "lib/features/export/export_options_sheet.dart",
         "symbol": "ExportOptionsSheet"
       },
-      "setup": "viewer Save/share \u2192 viewerOpenExportAction",
+      "setup": "viewer Share \u2192 Image settings",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -231,7 +231,7 @@
       "required_actions": [
         "Close",
         "Save",
-        "Save & share (not invoked)"
+        "Share (not invoked)"
       ]
     },
     {
@@ -253,8 +253,8 @@
     {
       "id": "share-preview",
       "owner": {
-        "path": "lib/features/viewer/export/viewer_export_overlay.dart",
-        "symbol": "ShareSheet"
+        "path": "lib/features/export/export_options_sheet.dart",
+        "symbol": "ExportOptionsSheet"
       },
       "setup": "public modal host; decoded valid synthetic PNG preview",
       "component_setup_mode": "shipping-action-or-public-seam",
@@ -271,10 +271,10 @@
     {
       "id": "share-fallback",
       "owner": {
-        "path": "lib/features/viewer/export/viewer_export_overlay.dart",
-        "symbol": "ShareSheet"
+        "path": "lib/features/export/export_options_sheet.dart",
+        "symbol": "ExportOptionsSheet"
       },
-      "setup": "controlled public modal host; previewBytes=null",
+      "setup": "controlled public modal host; no preview capture",
       "component_setup_mode": "isolated-public-widget",
       "browser": {
         "available": false,

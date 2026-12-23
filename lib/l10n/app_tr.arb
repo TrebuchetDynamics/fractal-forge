@@ -2295,7 +2295,11 @@
   "tooltipColorSchemeWithPalette": "Renk düzeni. Palet için basılı tutun.",
   "tooltipRandomizeParamsWithControls": "Parametreleri rastgele seç. Denetimler için basılı tutun.",
   "tooltipRandomizePaletteWithSettings": "Paleti rastgele seç. Palet ayarları için basılı tutun.",
-  "tooltipQuickSaveWithOptions": "Görseli kaydet. Kayıt ve paylaşım seçenekleri için basılı tutun.",
+  "tooltipQuickSaveWithOptions": "Paylaş. Görseli kaydetmek için basılı tutun",
+  "shareImageSettings": "Görsel ayarları",
+  "shareIncludeLink": "Etkileşimli bağlantı ekle",
+  "shareAntScreenOnly": "Langton karıncası için yalnızca ekran boyutunda PNG kullanılabilir.",
+  "shareInvalidDimensions": "Genişlik ve yükseklik için pozitif tam sayılar girin.",
   "tooltipKaleidoscopeOn": "Kaleydoskop açık",
   "tooltipKaleidoscopeOff": "Kaleydoskop kapalı",
   "tooltipCameraLooper": "Kamera döngüsü",
@@ -2368,7 +2372,6 @@
   "uncertaintyNotConverged": "yakınsamadı",
   "uncertaintyFiniteEstimate": "Sonlu deneysel tahmin.",
   "shareToSocialTargets": "X veya Reddit’te paylaş",
-  "tooltipShareImage": "Görseli paylaş",
   "wallpaperTitle": "Duvar kâğıdı",
   "wallpaperAndroidNote": "Cihazınızın doğal çözünürlüğünde dışa aktarır ve duvar kâğıdı olarak ayarlar.",
   "wallpaperIosNote": "iOS, uygulamaların doğrudan duvar kâğıdı ayarlamasına izin vermez. Görseli Fotoğraflar’a kaydedeceğiz. Oradan duvar kâğıdı yapabilirsiniz.",
@@ -2415,8 +2418,6 @@
   "contextMenuRandomize": "Rastgele seç",
   "contextMenuExport": "Dışa aktar",
   "gestureDoubleTapReset": "Görünüm sıfırlandı",
-  "exportActionSaveImage": "Görseli kaydet",
-  "exportActionSaveAndShare": "Kaydet ve paylaş",
   "exportSaveLocationHint": "Pictures/FractalForge klasörüne kaydeder. Depolama izni istenmez.",
   "exportSaveFolderHint": "Kayıt konumu: {path}",
   "@exportSaveFolderHint": {
@@ -2556,10 +2557,7 @@
   "tooltipExitFullscreen": "Tam ekrandan çık",
   "announceEnteredFullscreen": "Tam ekrana geçildi",
   "announceExitedFullscreen": "Tam ekrandan çıkıldı",
-  "shareViewLinkTitle": "Görünüm bağlantısını paylaş",
-  "shareViewLinkDescription": "Başkalarının açıp keşfedebileceği etkileşimli bir görünüm gönderin. Görsel paylaşmak için Görseli dışa aktar seçeneğini kullanın.",
   "shareViewLinkCopy": "Bağlantıyı kopyala",
-  "shareViewLinkShare": "Bağlantıyı paylaş",
   "shareViewLinkFailed": "“{action}” işlemi başarısız: {error}",
   "@shareViewLinkFailed": {
     "description": "The action is the localized copy or share button label. The error is a localized reason or recovery instruction, never an exception.",
@@ -2573,8 +2571,6 @@
     }
   },
   "shareViewLinkPreviewUnavailable": "Önizleme kullanılamıyor",
-  "shareFullLinkShow": "Bağlantının tamamını göster",
-  "shareFullLinkHide": "Bağlantının tamamını gizle",
   "shareTitle": "Fraktalı paylaş",
   "shareSubtitle": "Oluşturduğum {fractalName} fraktalına bir göz at!",
   "@shareSubtitle": {
@@ -2584,7 +2580,6 @@
   },
   "tooltipShare": "Paylaş",
   "shareExportTitle": "Paylaş ve dışa aktar",
-  "shareLinkAction": "Görünüm bağlantısını kopyala",
   "actionCopy": "Kopyala",
   "actionShare": "Paylaş",
   "linkCopied": "Bağlantı panoya kopyalandı",
@@ -2925,13 +2920,6 @@
   "logNoEntries": "Günlük kaydı yok",
   "logTooltipExport": "Dışa aktar",
   "logTooltipClear": "Temizle",
-  "exportSimpleModeHint": "Basit mod — Hızlı bir ön ayar seçin, ardından Görseli kaydet veya Kaydet ve paylaş düğmesine dokunun.",
-  "exportCustomizeModeHint": "Özelleştirme açık — Tüm dışa aktarma denetimleri görünür.",
-  "exportButtonSimple": "Basit",
-  "@exportButtonSimple": {
-    "description": "The basic export mode, in contrast to advanced options."
-  },
-  "exportButtonCustomize": "Özelleştir",
   "exportFormatPng": "PNG",
   "@exportFormatPng": {
     "description": "Invariant: PNG is the standard image format name. Image file format. Keep the format name unchanged."
@@ -3319,14 +3307,11 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Karıştır",
-  "viewerSaveCompact": "Kaydet",
   "viewerEditTools": "Fraktalı düzenle",
   "viewerChooseColors": "Renkleri seçin. Rastgele seçim için basılı tutun.",
   "viewerToolsCompact": "Araçlar",
   "viewerMoreTools": "Araçlar",
   "viewerToolOptions": "Seçenekler",
-  "viewerCopyLinkAction": "Bağlantıyı kopyala",
-  "viewerActionSectionSaveShare": "Kaydet ve paylaş",
   "viewerActionSectionExploreAnimate": "Keşfet ve canlandır",
   "viewerActionSectionVisualEffects": "Görsel efektler",
   "viewerActionSectionViewReport": "Görüntüle ve bildir",
