@@ -92,6 +92,7 @@ const juliaUniformOrderTask = 'JULIA-UNIFORM-ORDER-71';
 const escapeTimeUniformDefaultsTask = 'ESCAPE-TIME-UNIFORM-DEFAULTS-72';
 const mandelbrotDf2Task = 'MANDELBROT-DF2-73';
 const mandelbrotPerturbationTask = 'DEEP-ZOOM-001-MANDELBROT-ROUTE';
+const newtonZ5DeepZoomTask = 'NEWTON-Z5-DEEP-ZOOM-1051';
 const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
 const _referenceOrbitWorker = 'lib/core/services/rendering/deep_reference_orbit.dart';
@@ -3056,6 +3057,11 @@ void validateVisualStage(Map stage,
             'test/migration/support/provenance_transition.dart',
             'test/migration/support/visual_presentation_evolution.dart',
           ],
+        newtonZ5DeepZoomTask => const [
+            'lib/core/modules/builders/escape_time/builder.dart',
+            'shaders/root_finding/newton_z5_gpu.frag',
+            ..._maintenanceHelpers,
+          ],
         deepZoomPerturbationTask => const [
             'lib/core/modules/escape_time_perturb_module.dart',
             'lib/features/fourier/services/fourier_offscreen_renderer.dart',
@@ -3233,6 +3239,7 @@ void validateVisualStage(Map stage,
   final reliefPaletteNames = stage['task'] == reliefPaletteNamesTask;
   final precisionChange = stage['task'] == mandelbrotDf2Task;
   final deepZoomPerturbation = stage['task'] == deepZoomPerturbationTask;
+  final newtonZ5 = stage['task'] == newtonZ5DeepZoomTask;
   final lyapunov = stage['task'] == lyapunovTask;
   final lazySusan = stage['task'] == lazySusanTask;
   final lattice = stage['task'] == latticeTask;
@@ -3370,6 +3377,7 @@ void validateVisualStage(Map stage,
                     ? const {_referenceOrbitWorker}
                     : const <String>{});
     if (maintenance ||
+        newtonZ5 ||
         lyapunov ||
         lazySusan ||
         randomRange ||
@@ -3435,7 +3443,7 @@ void validateVisualStage(Map stage,
       }
       if (catalogPolicy == null) {
         visualRequire(allowed.contains(key), 'undeclared path $key');
-        if (lazySusan || lyapunov || randomRange) changedPaths.add(key);
+        if (lazySusan || lyapunov || newtonZ5 || randomRange) changedPaths.add(key);
       } else if (before.containsKey(key)) {
         visualRequire(catalogPolicy['changed_paths']!.contains(key),
             'undeclared path $key');
@@ -3482,6 +3490,13 @@ void validateVisualStage(Map stage,
         addedPaths,
         changedPaths,
         maps['shader-contracts']['after'] as Map);
+  } else if (newtonZ5) {
+    visualRequire(_equal.equals(changedPaths, allowed.toSet()),
+        'Newton z5 declared paths must all change');
+    // Only append uLocalView (vec3, slots 11–13) to the shared shader.
+    visualRequire(visualHash(deltas) ==
+        'f55368f78ba0be053ab85de3cbf952c045d5afa26ab4a607e720b41c25ebab40',
+        'unapproved Newton z5 shader contract');
   } else if (lyapunov) {
     visualRequire(_equal.equals(changedPaths, allowed.toSet()),
         'Lyapunov declared paths must all change');
@@ -4858,6 +4873,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
       }
       visualRequire(
           // orderedVisualStages already verified these exact bundles.
+          stage['task'] == newtonZ5DeepZoomTask ||
           stage['task'] == lyapunovTask ||
           stage['task'] == lazySusanTask ||
           stage['task'] == latticeTask ||

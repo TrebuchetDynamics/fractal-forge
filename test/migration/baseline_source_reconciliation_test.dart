@@ -421,6 +421,7 @@ void main() {
       escapeEditTask,
       gyroidEchoOrbitTask,
       branchingTreeTask,
+      newtonZ5DeepZoomTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
