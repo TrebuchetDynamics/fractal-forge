@@ -1041,6 +1041,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(elliptic);
+  final cosPlusOneFraming = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1055.json')
+      .readAsStringSync()) as Map;
+  expect(cosPlusOneFraming.keys, unorderedEquals([
+    'lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart',
+    self,
+  ]));
+  applyTransition(cosPlusOneFraming);
   final juliaDeZoom = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1054.json')
       .readAsStringSync()) as Map;

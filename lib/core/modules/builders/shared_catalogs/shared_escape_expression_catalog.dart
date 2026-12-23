@@ -155,7 +155,7 @@ FractalModule _buildSharedEscapeExpressionModule(
   // the main body, the round bulb and the side structures.
   final isExpZSquared = entry.id == 'f0500_exp_z_c';
 
-  return buildEscapeTimeModule(EscapeTimeConfig(
+  final config = EscapeTimeConfig(
     id: entry.id,
     name: entry.name,
     shaderAsset: _shaderAsset(entry.family),
@@ -203,6 +203,22 @@ FractalModule _buildSharedEscapeExpressionModule(
         defaultValue: entry.variant,
       ),
     ],
+  );
+  if (entry.id != 'f0518_cos_z_1_c') return buildEscapeTimeModule(config);
+
+  // The +1 shifts the cosine set one unit left in the c plane. Widen the
+  // opening around that shift, keeping the previous frame available as Classic.
+  return buildEscapeTimeModule(EscapeTimeConfig(
+    id: config.id,
+    name: config.name,
+    shaderAsset: config.shaderAsset,
+    defaultIterations: config.defaultIterations,
+    defaultBailout: config.defaultBailout,
+    extraParams: config.extraParams,
+    defaultCenterX: -1.0,
+    defaultCenterY: 0.0,
+    defaultZoom: 0.2,
+    classicPreset: buildEscapeTimeModule(config).builtInPresets.single,
   ));
 }
 

@@ -1,5 +1,10 @@
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
+import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
+import 'package:flutter_fractals/features/renderer/policy/precision_ladder_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -39,6 +44,99 @@ void main() {
     expect(registry.byId('sine_mandelbrot').defaultPreset.params['variant'], 0);
     expect(
         registry.byId('cosine_mandelbrot').defaultPreset.params['variant'], 0);
+  });
+
+  group('cos(z)+1+c', () {
+    const id = 'f0518_cos_z_1_c';
+    const params = {
+      'variant': 3,
+      'colorScheme': 49,
+      'iterations': 160,
+      'bailout': 4.0,
+    };
+    const saved = (
+      -0.3744487957913329,
+      -0.12072343924599216,
+      0.20392561173421359,
+    );
+    final registry = ModuleRegistry();
+    late FractalController controller;
+
+    setUp(() {
+      controller = FractalController(registry);
+      addTearDown(controller.dispose);
+    });
+
+    test('opens on the shifted set and retains the Classic camera', () {
+      final module = registry.byId(id);
+      controller.selectModule(
+        module,
+        animate: false,
+        initialParams: const {'variant': 3, 'colorScheme': 49},
+      );
+      expect(controller.params, params);
+      final view = controller.view;
+      for (final component in [view.pan.x, view.pan.y]) {
+        expect(component.isFinite, isTrue);
+        expect(
+          component,
+          inInclusiveRange(
+            FractalViewInputBounds.minPan,
+            FractalViewInputBounds.maxPan,
+          ),
+        );
+      }
+      expect(view.zoom.isFinite, isTrue);
+      expect(
+        view.zoom,
+        inInclusiveRange(
+          FractalViewInputBounds.minZoomForModule(id),
+          const PrecisionLadderPolicy().gpuRenderableCeilingZoom(id),
+        ),
+      );
+      final camera = (view.pan.x, view.pan.y, view.zoom);
+      expect(camera, isNot(saved));
+      expect(camera, (-1.0, 0.0, 0.2));
+      final classic = module.builtInPresets.single.view;
+      expect((classic.pan.x, classic.pan.y, classic.zoom), (-0.4, 0.0, 0.3));
+    });
+
+    test('restores the full-precision saved camera', () async {
+      final preset = FractalPreset.fromJson({
+        'id': 'saved',
+        'name': 'Saved',
+        'moduleId': id,
+        'params': params,
+        'view': {'panX': saved.$1, 'panY': saved.$2, 'zoom': saved.$3},
+      });
+      controller.selectModule(registry.byId(id), animate: false);
+      await controller.applyPreset(preset);
+      final view = controller.view;
+      expect((view.pan.x, view.pan.y, view.zoom), saved);
+      expect(controller.params, params);
+    });
+
+    test('restores the exact camera encoded in the reported link', () async {
+      final link = DeepLinkService.parseIncomingLink(
+        'https://fractal.trebuchetdynamics.com/view?t=f0518_cos_z_1_c'
+        '&z=0.2039256&x=-0.37445&y=-0.12072&p.colorScheme=49&p.variant=3',
+      )!;
+      expect(
+        await controller.loadState(
+          moduleId: link.type,
+          params: link.toParams(),
+          view: link.toViewState(),
+        ),
+        isTrue,
+      );
+      expect(controller.module.id, id);
+      final view = controller.view;
+      expect(
+        (view.pan.x, view.pan.y, view.zoom),
+        (-0.37445, -0.12072, 0.2039256),
+      );
+      expect(controller.params, params);
+    });
   });
 
   test('keeps log-cos default framing on the reported useful region', () {
