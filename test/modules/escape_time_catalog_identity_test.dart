@@ -201,6 +201,29 @@ void main() {
         final view = defaultPreset['view'] as Map<String, Object?>;
         expect(view['zoom'], 1.72, reason: 'Mandelbulb default framing');
         view['zoom'] = 1.15;
+      } else if (module.id == 'sculpture_branching_tree') {
+        // #1049 changed only the opening preset. Classic retains the capture.
+        final classic = module.builtInPresets.first;
+        final params = defaultPreset['params'] as Map<String, Object>;
+        expect(
+          (params['power'], params['iterations'], params['steps']),
+          (28.0, 9, 96),
+          reason: 'Branching Tree default parameters',
+        );
+        for (final key in const ['power', 'iterations', 'steps']) {
+          params[key] = classic.params[key]!;
+        }
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect(
+          (view['panY'], view['zoom'], view['rotX'], view['rotY']),
+          (0.12, 0.96, -0.38, -0.36),
+          reason: 'Branching Tree default framing',
+        );
+        view
+          ..['panY'] = classic.view.pan.y
+          ..['zoom'] = classic.view.zoom
+          ..['rotX'] = classic.view.rotation.x
+          ..['rotY'] = classic.view.rotation.y;
       } else if (module.id == 'sierpinski_triangle') {
         // #337 changes only the default view, not Classic or catalog identity.
         final view = defaultPreset['view'] as Map<String, Object?>;
