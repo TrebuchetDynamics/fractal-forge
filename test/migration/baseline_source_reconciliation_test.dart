@@ -434,6 +434,7 @@ void main() {
       cosPlusOneFramingTask,
       juliaDeDeepZoomTask,
       tangentFramingTask,
+      logPolarZoomTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

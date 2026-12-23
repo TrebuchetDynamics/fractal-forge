@@ -1077,6 +1077,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'test/migration/support/module_semantics_oracle.dart',
   ]));
   applyTransition(viewerPanel);
+  final logPolarZoom = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1057.json')
+      .readAsStringSync()) as Map;
+  expect(logPolarZoom.keys, unorderedEquals([
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    self,
+  ]));
+  applyTransition(logPolarZoom);
   final viewerShare = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1075.json')
       .readAsStringSync()) as Map;

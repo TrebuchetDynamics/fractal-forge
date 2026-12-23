@@ -2173,6 +2173,7 @@ const phoenixJuliaFramingPaths = [
 ];
 const _phoenixJuliaFramingDeltaHash =
     '98994fbaf83b27e9ebc7a84aff995597a60e3ffa1898b0ce963172f97511970d';
+const logPolarZoomTask = 'VISUAL-RICHNESS-MANDELBROT-LOG-POLAR-1057';
 const branchingTreeTask = 'VISUAL-RICHNESS-BRANCHING-TREE-1049';
 const mandelbulbFramingTask = 'MANDELBULB-FRAMING-417';
 // Only the registered Mandelbulb default zoom, not Classic or named presets.
@@ -3162,6 +3163,11 @@ void validateVisualStage(Map stage,
           ],
         deltoidFramingTask => deltoidFramingPaths,
         phoenixJuliaFramingTask => phoenixJuliaFramingPaths,
+        logPolarZoomTask => const [
+            'lib/features/renderer/policy/precision_ladder_policy.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            'test/migration/support/visual_presentation_evolution.dart',
+          ],
         branchingTreeTask => const [
             'lib/core/controllers/input/fractal_view_input_bounds.dart',
             'lib/core/modules/builders/raymarched_3d/builder.dart',
@@ -3385,6 +3391,7 @@ void validateVisualStage(Map stage,
   final foldedSpace = stage['task'] == foldedSpaceTask;
   final deltoidFraming = stage['task'] == deltoidFramingTask;
   final phoenixJuliaFraming = stage['task'] == phoenixJuliaFramingTask;
+  final logPolarZoom = stage['task'] == logPolarZoomTask;
   final branchingTree = stage['task'] == branchingTreeTask;
   final mandelbulbFraming = stage['task'] == mandelbulbFramingTask;
   final sierpinskiTriangleFraming =
@@ -3572,6 +3579,7 @@ void validateVisualStage(Map stage,
         foldedSpace ||
         deltoidFraming ||
         phoenixJuliaFraming ||
+        logPolarZoom ||
         branchingTree ||
         mandelbulbFraming ||
         sierpinskiTriangleFraming ||
@@ -3800,6 +3808,10 @@ void validateVisualStage(Map stage,
   } else if (phoenixJuliaFraming) {
     visualRequire(visualHash(deltas) == _phoenixJuliaFramingDeltaHash,
         'unapproved Phoenix Julia default framing change');
+  } else if (logPolarZoom) {
+    final changes = deltas['capabilities'];
+    visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
+        'Log-polar zoom may change only one capability');
   } else if (branchingTree) {
     visualRequire(
         visualHash(deltas) ==
@@ -4710,6 +4722,14 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
         path[3] == 'default' &&
         path[4] == 'view' &&
         ['panX', 'panY', 'zoom'].contains(path[5]);
+  }
+  if (task == logPolarZoomTask) {
+    return name == 'capabilities' &&
+        id == 'mandelbrot_log_polar_tessellation' &&
+        path.length == 4 &&
+        path[3] == 'gpu_ceiling_zoom' &&
+        delta['before'] == 1e7 &&
+        delta['after'] == 4096;
   }
   if (task == branchingTreeTask) {
     return id == 'sculpture_branching_tree' &&
