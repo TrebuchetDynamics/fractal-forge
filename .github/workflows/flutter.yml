@@ -88,6 +88,25 @@ jobs:
       - name: Analyze
         run: timeout 900 flutter analyze --no-pub
 
+  # Keep wall-clock measurements off the concurrent Flutter test shards.
+  weierstrass-render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Install the pinned Flutter SDK
+        shell: bash
+        run: *install_flutter
+      - name: Resolve dependencies from the lockfile
+        run: timeout 180 flutter pub get --enforce-lockfile
+      - name: Check f0534 default render median
+        run: >-
+          timeout 600 flutter test --no-pub --concurrency=1
+          --dart-define=BENCHMARK_WEIERSTRASS=true
+          --plain-name 'default 192px' test/modules/weierstrass_elliptic_test.dart
+
   test:
     if: github.event_name == 'push'
     runs-on: ubuntu-latest

@@ -258,11 +258,12 @@ class _HomeScreenState extends State<HomeScreen>
       }
     } catch (e) {
       if (!mounted) return;
-      // Module not found, show error
       ScaffoldMessenger.of(context).showSnackBar(
         appFeedbackSnackBar(
-          message:
-              AppLocalizations.of(context)!.homeUnknownFractalType(data.type),
+          message: data.type == 'f0534_weierstrass_elliptic' &&
+                  e is FormatException
+              ? e.message
+              : AppLocalizations.of(context)!.homeUnknownFractalType(data.type),
           success: false,
         ),
       );

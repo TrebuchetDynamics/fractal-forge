@@ -363,6 +363,22 @@ class FractalController extends ChangeNotifier {
     _kaleidoscopeRestoreAfterForcedModule = transition.restoreAfterForcedModule;
   }
 
+  // Validate external controls before normalizing or committing anything.
+  // The renderer may subsequently scale its own iteration budget for zoom.
+  static void _validateEllipticParams(
+      FractalModule module, Map<String, Object> params) {
+    if (module.id != 'f0534_weierstrass_elliptic') return;
+    for (final p in module.parameters) {
+      final value = params[p.id];
+      if (value != null && normalizeFractalParamValue(p, value) != value) {
+        final range = p.type == FractalParamType.float
+            ? '[${p.min}, ${p.max}]'
+            : '{${p.min.toInt()}, …, ${p.max.toInt()}}';
+        throw FormatException('${module.id}: ${p.id} ∈ $range');
+      }
+    }
+  }
+
   /// Switches to a different fractal module.
   ///
   /// The [module] must be a valid module from the registry.
@@ -378,6 +394,7 @@ class FractalController extends ChangeNotifier {
     bool resetView = false,
     Map<String, Object> initialParams = const {},
   }) {
+    _validateEllipticParams(module, initialParams);
     if (burningShipDegrees[module.id] case final power?) {
       cancelParamAnimation();
       cancelNumberWallRequest();
@@ -497,6 +514,9 @@ class FractalController extends ChangeNotifier {
   /// controller.updateParam('colorScheme', 2);
   /// ```
   void updateParam(String id, Object value) {
+    if (_module.id == 'f0534_weierstrass_elliptic') {
+      _validateEllipticParams(_module, {id: value});
+    }
     if (_module.id == 'number_wall') {
       if (id == 'prime') return;
       final schema = _findParam(id);
@@ -636,6 +656,10 @@ class FractalController extends ChangeNotifier {
     if (_module.id == 'slice_multirot_planes') return _module.defaultPreset.view;
     // The Chebyshev segment spans [-2, 2] in short-side coordinates.
     if (_module.id == 'f0166_chebyshev_julia') return _module.defaultPreset.view;
+    // Mix and Tour reset the camera immediately after applying the preset.
+    if (_module.id == 'f0534_weierstrass_elliptic') {
+      return _module.defaultPreset.view;
+    }
     if (_module.defaultPreset.view.trajectory?.hasClassicMap == true) {
       return _module.defaultPreset.view;
     }
@@ -1170,6 +1194,7 @@ class FractalController extends ChangeNotifier {
     Map<String, Object> paramOverrides = const {},
   }) {
     final merged = {...preset.params, ...paramOverrides};
+    _validateEllipticParams(_module, merged);
     final clamped = <String, Object>{};
     for (final param in _module.parameters) {
       clamped[param.id] = normalizeFractalParamValue(
@@ -1383,6 +1408,7 @@ class FractalController extends ChangeNotifier {
       if (targetModule == null) return false;
     }
     targetModule ??= _module;
+    _validateEllipticParams(targetModule, params);
     cancelParamAnimation();
     if (burningShipDegrees[targetModule.id] case final power?) {
       params = {'power': power, 'colorScheme': 0, ...params};

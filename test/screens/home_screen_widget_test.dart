@@ -333,6 +333,20 @@ void main() {
           findsOneWidget);
     });
 
+    testWidgets('an invalid elliptic link reports the control and range',
+        (tester) async {
+      final links = await platformLinks();
+      final store = await ViewerSessionStore.create();
+      await tester.pumpWidget(linkedApp(links, store));
+      await tester.pumpAndSettle();
+
+      await deliverLink(tester, 't=f0534_weierstrass_elliptic&p.g2=9');
+
+      expect(find.byType(FractalViewerScreen), findsNothing);
+      expect(find.text('f0534_weierstrass_elliptic: g2 ∈ [-8.0, 8.0]'),
+          findsOneWidget);
+    });
+
     testWidgets('a platform link applies the linked Lorenz trajectory',
         (tester) async {
       final links = await platformLinks();

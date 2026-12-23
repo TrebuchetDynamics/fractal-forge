@@ -61,10 +61,15 @@ void main() {
   vec2 c = uv / max(0.000001, uZoom) + uCenter;
 
   int schemeInt = int(uColorScheme);
-  float g2 = abs(uG2) < 1e-6 ? 4.0 : uG2;
+  // Only f0534 sets bit 1. The unprefixed module retains its legacy orbit.
+  bool elliptic = uTransparentBg >= 2.0;
+  float g2 = !elliptic && abs(uG2) < 1e-6 ? 4.0 : uG2;
   // g3 derived as g2/3 for interesting structure
   float g3 = g2 / 3.0;
-  vec2 z = vec2(0.1, 0.1); // avoid z=0 singularity
+  // The legacy seed gives 1/z² = -50i, escaping the whole opening
+  // frame immediately. Start f0534 near the positive stationary point
+  // of the default Laurent approximation, off the pole at zero.
+  vec2 z = elliptic ? vec2(1.25, 0.0) : vec2(0.1, 0.1);
   float bailoutSq = uBailout * uBailout;
 
   const int MAX_ITERS = 500;
@@ -75,6 +80,11 @@ void main() {
     if (j >= target) { it = target; break; }
     // P(z) ~ 1/z^2 + g2*z^2/20 + g3*z^4/28
     vec2 z2 = cx_mul(z, z);
+    if (elliptic && dot(z2, z2) < 1e-20) {
+      z = vec2(1e10, 0.0);
+      it = j;
+      break;
+    }
     vec2 z4 = cx_mul(z2, z2);
     vec2 inv_z2 = cx_div(vec2(1.0, 0.0), z2);
     vec2 pz = inv_z2 + (g2 / 20.0) * z2 + (g3 / 28.0) * z4;
@@ -84,8 +94,12 @@ void main() {
   }
 
   if (it >= target) {
-    if (uTransparentBg > 0.5) {
+    if (uTransparentBg > (elliptic ? 2.5 : 0.5)) {
       fragColor = vec4(0.0);
+      return;
+    }
+    if (elliptic) {
+      fragColor = vec4(0.025, 0.02, 0.08, 1.0);
       return;
     }
     float contour = 0.18 * sin(9.0 * c.x + 5.0 * c.y) +
@@ -96,8 +110,11 @@ void main() {
   }
 
   float mag2 = clamp(dot(z, z), 1e-12, 1e24);
-  float smoothVal = float(it) - log2(max(log2(mag2), 1e-6)) + 4.0;
+  float logRadius = log2(max(log2(mag2), 1e-6));
+  float smoothVal = float(it) - logRadius + 4.0;
 
+  // A static orbit palette, without the legacy screen contours or clock.
+  float orbitT = (float(it + 1) - 0.5 * logRadius) / 28.0 + 0.22;
   if (schemeInt >= 50) {
     float angle = float(schemeInt - 50) * (3.14159265 / 13.0);
     vec2 lightDir = vec2(cos(angle), sin(angle));
@@ -105,14 +122,17 @@ void main() {
     const float HEIGHT = 0.5;
     float light = clamp((dot(nv, lightDir) + HEIGHT) / (1.0 + HEIGHT), 0.0, 1.0);
     light = pow(light, 1.0 / 1.8);
-    float baseT = fract(smoothVal / 64.0 + uTime * 0.0001);
+    float baseT = elliptic ? orbitT : fract(smoothVal / 64.0 + uTime * 0.0001);
     int basePal = (schemeInt - 50) - ((schemeInt - 50) / 4) * 4;
     fragColor = vec4(linearToSRGB(palette(baseT, basePal) * light), 1.0);
     return;
   }
 
-  float contour = 0.18 * sin(9.0 * c.x + 5.0 * c.y) +
-      0.12 * cos(17.0 * length(c));
-  float t = fract(smoothVal / 64.0 + contour + uTime * 0.0001);
+  float t = orbitT;
+  if (!elliptic) {
+    float contour = 0.18 * sin(9.0 * c.x + 5.0 * c.y) +
+        0.12 * cos(17.0 * length(c));
+    t = fract(smoothVal / 64.0 + contour + uTime * 0.0001);
+  }
   fragColor = vec4(linearToSRGB(palette(t, schemeInt)), 1.0);
 }
