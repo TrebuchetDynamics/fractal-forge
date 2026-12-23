@@ -68,7 +68,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -714,7 +714,7 @@
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag": "0944cf5139ef537ac69dfd700fd29effc39566dbea310a39d59b0dc9029a469a",
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag": "cee71a63b300cca257ca9099e900280a40746bff4744417f938cdbda9a52aac0",
         "shaders/trigonometric_and_transcendental/elementary_trig/sine_julia_gpu.frag": "64856368a7ff23763407cc80e8580e952543637465f342497c3c877072f94783",
-        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "2cd88aa003aea7fb9a6d4db6e75dcd773114d490db73bed57698aa3244f8a1f7",
+        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "53e18def69b469e1ef99e70c579a3e1db2a46f0ea4311e632b9421395ae2da8f",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag": "411d72b0d777e80ebbe2e61de956315399127d104b8150767f39eb3f9ef8869d",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_julia_gpu.frag": "692a80ee0bfe2c7f8f4455e80ee0fc2d956ed4bd4a2a1898b5a2a5950afa6409",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_mandelbrot_gpu.frag": "da07735efc1f3ef66c24e55d7baab682538084ab5b3ab6be7fcdcdaeb2afd2d0",
@@ -1550,7 +1550,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -2196,7 +2196,7 @@
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag": "0944cf5139ef537ac69dfd700fd29effc39566dbea310a39d59b0dc9029a469a",
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag": "cee71a63b300cca257ca9099e900280a40746bff4744417f938cdbda9a52aac0",
         "shaders/trigonometric_and_transcendental/elementary_trig/sine_julia_gpu.frag": "64856368a7ff23763407cc80e8580e952543637465f342497c3c877072f94783",
-        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "2cd88aa003aea7fb9a6d4db6e75dcd773114d490db73bed57698aa3244f8a1f7",
+        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "53e18def69b469e1ef99e70c579a3e1db2a46f0ea4311e632b9421395ae2da8f",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag": "411d72b0d777e80ebbe2e61de956315399127d104b8150767f39eb3f9ef8869d",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_julia_gpu.frag": "692a80ee0bfe2c7f8f4455e80ee0fc2d956ed4bd4a2a1898b5a2a5950afa6409",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_mandelbrot_gpu.frag": "da07735efc1f3ef66c24e55d7baab682538084ab5b3ab6be7fcdcdaeb2afd2d0",
@@ -3042,7 +3042,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -3168,7 +3168,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "b32faf0ca0dfa4c422f8eee14e293f3768ec7623586839e4432e0f8db71b901e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ee6df5a80517b17c2720f307a57fd3749e18a195fa4bb89766a834810bcb08c5"
+        "test/migration/support/visual_presentation_evolution.dart": "2155bcbcc288fb4b4b7b957e241dc4dc6b6ffbd2b6ed18e0bba170af24b6c776"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -3442,7 +3442,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -4088,7 +4088,7 @@
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag": "0944cf5139ef537ac69dfd700fd29effc39566dbea310a39d59b0dc9029a469a",
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag": "cee71a63b300cca257ca9099e900280a40746bff4744417f938cdbda9a52aac0",
         "shaders/trigonometric_and_transcendental/elementary_trig/sine_julia_gpu.frag": "64856368a7ff23763407cc80e8580e952543637465f342497c3c877072f94783",
-        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "2cd88aa003aea7fb9a6d4db6e75dcd773114d490db73bed57698aa3244f8a1f7",
+        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "53e18def69b469e1ef99e70c579a3e1db2a46f0ea4311e632b9421395ae2da8f",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag": "411d72b0d777e80ebbe2e61de956315399127d104b8150767f39eb3f9ef8869d",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_julia_gpu.frag": "692a80ee0bfe2c7f8f4455e80ee0fc2d956ed4bd4a2a1898b5a2a5950afa6409",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_mandelbrot_gpu.frag": "da07735efc1f3ef66c24e55d7baab682538084ab5b3ab6be7fcdcdaeb2afd2d0",
@@ -4958,7 +4958,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -5247,7 +5247,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/physical_events_oracle.dart": "16324e62f128020cd99502c17fd6a02b13de3f8555b43ca0c82737611854b6cd",
         "test/migration/support/provenance_transition.dart": "b32faf0ca0dfa4c422f8eee14e293f3768ec7623586839e4432e0f8db71b901e",
-        "test/migration/support/visual_presentation_evolution.dart": "ee6df5a80517b17c2720f307a57fd3749e18a195fa4bb89766a834810bcb08c5"
+        "test/migration/support/visual_presentation_evolution.dart": "2155bcbcc288fb4b4b7b957e241dc4dc6b6ffbd2b6ed18e0bba170af24b6c776"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -5716,7 +5716,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -5841,7 +5841,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "b32faf0ca0dfa4c422f8eee14e293f3768ec7623586839e4432e0f8db71b901e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ee6df5a80517b17c2720f307a57fd3749e18a195fa4bb89766a834810bcb08c5"
+        "test/migration/support/visual_presentation_evolution.dart": "2155bcbcc288fb4b4b7b957e241dc4dc6b6ffbd2b6ed18e0bba170af24b6c776"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -6112,7 +6112,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -6758,7 +6758,7 @@
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag": "0944cf5139ef537ac69dfd700fd29effc39566dbea310a39d59b0dc9029a469a",
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag": "cee71a63b300cca257ca9099e900280a40746bff4744417f938cdbda9a52aac0",
         "shaders/trigonometric_and_transcendental/elementary_trig/sine_julia_gpu.frag": "64856368a7ff23763407cc80e8580e952543637465f342497c3c877072f94783",
-        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "2cd88aa003aea7fb9a6d4db6e75dcd773114d490db73bed57698aa3244f8a1f7",
+        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "53e18def69b469e1ef99e70c579a3e1db2a46f0ea4311e632b9421395ae2da8f",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag": "411d72b0d777e80ebbe2e61de956315399127d104b8150767f39eb3f9ef8869d",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_julia_gpu.frag": "692a80ee0bfe2c7f8f4455e80ee0fc2d956ed4bd4a2a1898b5a2a5950afa6409",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_mandelbrot_gpu.frag": "da07735efc1f3ef66c24e55d7baab682538084ab5b3ab6be7fcdcdaeb2afd2d0",
@@ -7604,7 +7604,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -7731,7 +7731,7 @@
         "test/migration/support/provenance_transition.dart": "b32faf0ca0dfa4c422f8eee14e293f3768ec7623586839e4432e0f8db71b901e",
         "test/migration/support/randomization_oracle.dart": "026a436086bebfe86a84964de00e86f3bb88efd9f48bbdbe1984904449ccbd91",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ee6df5a80517b17c2720f307a57fd3749e18a195fa4bb89766a834810bcb08c5"
+        "test/migration/support/visual_presentation_evolution.dart": "2155bcbcc288fb4b4b7b957e241dc4dc6b6ffbd2b6ed18e0bba170af24b6c776"
       },
       "before": {
         "dart-sdk/lib/_internal/vm/lib/math_patch.dart": "3cd16c96c4c1b6985317c6d3f9fab3e4b0466b87a9450230784249070d687790",
@@ -8014,7 +8014,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -8723,7 +8723,7 @@
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag": "0944cf5139ef537ac69dfd700fd29effc39566dbea310a39d59b0dc9029a469a",
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag": "cee71a63b300cca257ca9099e900280a40746bff4744417f938cdbda9a52aac0",
         "shaders/trigonometric_and_transcendental/elementary_trig/sine_julia_gpu.frag": "64856368a7ff23763407cc80e8580e952543637465f342497c3c877072f94783",
-        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "2cd88aa003aea7fb9a6d4db6e75dcd773114d490db73bed57698aa3244f8a1f7",
+        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "53e18def69b469e1ef99e70c579a3e1db2a46f0ea4311e632b9421395ae2da8f",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag": "411d72b0d777e80ebbe2e61de956315399127d104b8150767f39eb3f9ef8869d",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_julia_gpu.frag": "692a80ee0bfe2c7f8f4455e80ee0fc2d956ed4bd4a2a1898b5a2a5950afa6409",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_mandelbrot_gpu.frag": "da07735efc1f3ef66c24e55d7baab682538084ab5b3ab6be7fcdcdaeb2afd2d0",
@@ -8752,7 +8752,7 @@
         "test/migration/support/provenance_transition.dart": "b32faf0ca0dfa4c422f8eee14e293f3768ec7623586839e4432e0f8db71b901e",
         "test/migration/support/reference_capture.dart": "1299c314369da9036dd6d5151d22d3e330fb7a2044012c6ad0683b98ab3e0d3c",
         "test/migration/support/reference_source_transition.dart": "3c0b6929f089df4d0b36ad3aa628be66a51ad34b9c0525a40321791b12468b0b",
-        "test/migration/support/visual_presentation_evolution.dart": "ee6df5a80517b17c2720f307a57fd3749e18a195fa4bb89766a834810bcb08c5",
+        "test/migration/support/visual_presentation_evolution.dart": "2155bcbcc288fb4b4b7b957e241dc4dc6b6ffbd2b6ed18e0bba170af24b6c776",
         "test/shaders/recursive_sine_sphere_kernel_fixture.frag": "7fefc279f95b75ca3925df77e4e9d2f51aba9f246dc3193fa5402719160afdd6",
         "test/shaders/sculptural_surface_fixture.frag": "6f430db67160e05fe5c4c20dd000fd7058a42ce3c18d4cf8291b0d545bcf384e"
       },
@@ -9640,7 +9640,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -10286,7 +10286,7 @@
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_julia_gpu.frag": "0944cf5139ef537ac69dfd700fd29effc39566dbea310a39d59b0dc9029a469a",
         "shaders/trigonometric_and_transcendental/elementary_trig/secant_mandelbrot_gpu.frag": "cee71a63b300cca257ca9099e900280a40746bff4744417f938cdbda9a52aac0",
         "shaders/trigonometric_and_transcendental/elementary_trig/sine_julia_gpu.frag": "64856368a7ff23763407cc80e8580e952543637465f342497c3c877072f94783",
-        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "2cd88aa003aea7fb9a6d4db6e75dcd773114d490db73bed57698aa3244f8a1f7",
+        "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag": "53e18def69b469e1ef99e70c579a3e1db2a46f0ea4311e632b9421395ae2da8f",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag": "411d72b0d777e80ebbe2e61de956315399127d104b8150767f39eb3f9ef8869d",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_julia_gpu.frag": "692a80ee0bfe2c7f8f4455e80ee0fc2d956ed4bd4a2a1898b5a2a5950afa6409",
         "shaders/trigonometric_and_transcendental/elementary_trig/tangent_mandelbrot_gpu.frag": "da07735efc1f3ef66c24e55d7baab682538084ab5b3ab6be7fcdcdaeb2afd2d0",
@@ -11130,7 +11130,7 @@
         "lib/core/modules/builders/shared_catalogs/shared_coefficient_attractor_builder.dart": "7476f30c3ca30dc2420bac78fc60b50021c8a1d30c01b5ab72071abf4e82d57d",
         "lib/core/modules/builders/shared_catalogs/shared_de_jong_catalog.dart": "b7f3d7ccd802e6e905364b7012ebc04f45cff275b0b4cb1196db700445ca9813",
         "lib/core/modules/builders/shared_catalogs/shared_direct_transcendental_catalog.dart": "80a08c98b29c3741b7f496b15016f379ff01c39a069f4424202561b8c6bd7a36",
-        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+        "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
         "lib/core/modules/builders/shared_catalogs/shared_escape_power_catalog.dart": "324169d1fd804777d3b1cad51b4e994ba3a9e9d9bc3d0eb35bb0422110978c8c",
         "lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart": "31b38ac4eac186b59076c00f2c7a3ebb930a74777fb4cafd07436f8ca0832d0e",
         "lib/core/modules/builders/shared_catalogs/shared_exact_escape_catalog.dart": "62b087f011d242f6f4ef6b0c5c85dfe09b88adaac2421665b80ec08796933b98",
@@ -11255,7 +11255,7 @@
         "test/migration/support/baseline_inventory.dart": "8cdde5542dfb5b70ad315621ad635a4360f8dca68508a44d8401d1b8bb307bc9",
         "test/migration/support/provenance_transition.dart": "b32faf0ca0dfa4c422f8eee14e293f3768ec7623586839e4432e0f8db71b901e",
         "test/migration/support/replay_codec.dart": "e12eeff3fb90be5d36d63d3b6ade4b4c61ef08296158283aac0cb1f2c095fb32",
-        "test/migration/support/visual_presentation_evolution.dart": "ee6df5a80517b17c2720f307a57fd3749e18a195fa4bb89766a834810bcb08c5"
+        "test/migration/support/visual_presentation_evolution.dart": "2155bcbcc288fb4b4b7b957e241dc4dc6b6ffbd2b6ed18e0bba170af24b6c776"
       },
       "before": {
         "fdroid/flutter.version": "3643b714d5f0c18e13c9066f514e45cdbe7fea071b4d427c3aa6e0fbf3bfcaf0",
@@ -11460,8 +11460,15 @@
       }
     }
   },
-  "candidate_identity": "48c5891fa94f8977335e28dcce7bb05419ce28f45c087968d526708a5d791dfd",
-  "compiled_artifacts": [],
+  "candidate_identity": "81a9b0f1bb4d5f9a9daec3a818eb874e2383dfebc011b28996ee2ef98ee016b4",
+  "compiled_artifacts": [
+    {
+      "asset": "shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag",
+      "backend_sha256": "cd3d30f3598ae2ab972dbc48637edea0f87147b6e45b0476d6b30a9f04860e56",
+      "compiled_sha256": "f88fe66a50c36e5ada811baf973569f4a718e5ba5fb1ad6771032c9ad073ee35",
+      "source_sha256": "53e18def69b469e1ef99e70c579a3e1db2a46f0ea4311e632b9421395ae2da8f"
+    }
+  ],
   "schema": 1,
   "semantic_deltas": {
     "presets": [

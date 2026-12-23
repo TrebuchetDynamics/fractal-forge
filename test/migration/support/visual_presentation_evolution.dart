@@ -1885,7 +1885,10 @@ const sierpinskiPentagonFramingPaths = [
 const _sierpinskiPentagonFramingDeltaHash =
     '618c2f42e71bda0cd6f5a778158a4dbafcbbca9f15337864e56bfa9f74ccaf08';
 const expZSquaredFramingTask = 'EXP-Z-SQUARED-FRAMING-1050';
+const _expZSquaredShader =
+    'shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag';
 const expZSquaredFramingPaths = [
+  _expZSquaredShader,
   'lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart',
   'test/migration/support/provenance_transition.dart',
   'test/migration/support/visual_presentation_evolution.dart',
@@ -3656,6 +3659,9 @@ void validateVisualStage(Map stage,
         'maintenance cannot change compiled artifacts');
   }
   final artifacts = (stage['compiled_artifacts'] as List).cast<Map>();
+  if (expZSquaredFraming) {
+    visualRequire(artifacts.length == 1, 'exp(z²)+c compiled shader');
+  }
   if (chebyshevJuliaBands) {
     visualRequire(artifacts.length == 1 && artifacts.single['asset'] == chebyshevShader,
         'Chebyshev Julia compiled shader');
@@ -3686,6 +3692,7 @@ void validateVisualStage(Map stage,
                     (asset as String).endsWith('.frag')) ||
                 (stage['task'] == mengerSectionTask && asset == _mengerSectionShader) ||
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
+                (expZSquaredFraming && asset == _expZSquaredShader) ||
                 (chebyshevJuliaBands && asset == chebyshevShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
                 (stage['task'] == cubicJuliaTask && asset == _cubicShader) ||

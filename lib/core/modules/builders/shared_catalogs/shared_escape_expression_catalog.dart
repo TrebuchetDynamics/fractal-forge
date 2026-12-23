@@ -182,6 +182,16 @@ FractalModule _buildSharedEscapeExpressionModule(
                 : (entry.family == SharedEscapeExpressionFamily.cosine
                     ? 0.3
                     : 1.0))),
+    // Only this module opts into orbit shading for exp(z²) and the saved
+    // exp(z)sin(z) variant. The sign is private to the shader, never saved.
+    setCustomTail: isExpZSquared
+        ? (shader, extra, transparency) {
+            final variant = extra.single.toInt();
+            shader.setFloat(9, transparency);
+            shader.setFloat(
+                10, variant == 8 || variant == 10 ? -extra.single : extra.single);
+          }
+        : null,
     extraParams: [
       FractalParameter(
         id: 'variant',

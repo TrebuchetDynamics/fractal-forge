@@ -1,6 +1,6 @@
 {
   "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": {
-    "after": "a1ad53eb541b96cd064e9babe9126043868410359a713928c761c8ff2e3214cc",
+    "after": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
     "before": "c4a34465731f57b8cc06092e3ce98af0e1230b988e6e17e144b9c683adfb2003"
   },
   "test/migration/module_semantics_oracle_test.dart": {
