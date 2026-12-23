@@ -891,13 +891,19 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         },
       );
 
-      // A completed native save survives a failed platform handoff. A forced
-      // opaque render or fallback PNG must not replace a reusable preference.
+      // A completed native save survives a failed platform handoff. Remember
+      // explicit choices, but not Feedback Loop's forced opaque PNG background.
       if (settings != null &&
           !usedFallback &&
-          exportModule.id != feedbackLoopId &&
           (shareError == null || result.file != null)) {
-        await settings.rememberImageOptions(options);
+        final reusable = exportModule.id == feedbackLoopId &&
+                options.format == ExportFormat.png
+            ? options.copyWith(
+                transparentBackground:
+                    settings.imageOptions.transparentBackground,
+              )
+            : options;
+        await settings.rememberImageOptions(reusable);
       }
       if (mounted) {
         await HapticService.heavy();

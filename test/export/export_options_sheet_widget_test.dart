@@ -303,6 +303,14 @@ void main() {
     expect(find.textContaining('JPG • '), findsOneWidget);
     expect(find.textContaining('85%'), findsOneWidget);
     expect(find.textContaining('WebP'), findsNothing);
+    await tap(tester, find.text('Image settings'));
+    final slider = find.byType(Slider);
+    await tester.ensureVisible(slider);
+    await tester.pumpAndSettle();
+    final quality = tester.getSemantics(slider).getSemanticsData();
+    expect(quality.label, 'Quality');
+    expect(quality.value, '85%');
+    expect(quality.increasedValue, '90%');
   });
 
   testWidgets(

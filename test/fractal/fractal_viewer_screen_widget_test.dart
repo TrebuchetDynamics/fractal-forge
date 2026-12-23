@@ -104,6 +104,7 @@ class _LooperExportService extends ExportService {
     this.pickerThrows = false,
     this.pickerResult = true,
     this.shareThrows = false,
+    this.outputDirectory,
     this.galleryCopyFailed = false,
     this.captureWidth = 2,
     this.captureHeight = 2,
@@ -120,6 +121,7 @@ class _LooperExportService extends ExportService {
   final bool pickerThrows;
   final bool pickerResult;
   final bool shareThrows;
+  final Directory? outputDirectory;
   final bool galleryCopyFailed;
   final int captureWidth;
   final int captureHeight;
@@ -173,7 +175,9 @@ class _LooperExportService extends ExportService {
   }) async {
     saveCalls++;
     savedBytes = bytes;
-    return (file: File('/tmp/$filename'), galleryCopyFailed: galleryCopyFailed);
+    final file = File('${outputDirectory?.path ?? '/tmp'}/$filename');
+    if (outputDirectory != null) file.writeAsBytesSync(bytes);
+    return (file: file, galleryCopyFailed: galleryCopyFailed);
   }
 
   @override
@@ -5024,6 +5028,43 @@ void main() {
       await tester.pumpAndSettle();
       expect(service.shareCalls,2);
       expect(service.sharedText, isNot(contains('https://')));
+    });
+
+    testWidgets(
+        'Feedback Loop keeps the saved JPEG and its settings when Share fails',
+        (tester) async {
+      tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, (_) async => null);
+      addTearDown(() => tester.binding.defaultBinaryMessenger
+          .setMockMethodCallHandler(SystemChannels.platform, null));
+      final directory = Directory.systemTemp.createTempSync('viewer-share-');
+      addTearDown(() => directory.deleteSync(recursive: true));
+      final service = _LooperExportService(
+        outputDirectory: directory,
+        shareThrows: true,
+      );
+      controller.selectModule(registry.byId('feedback_loop'), animate: false);
+      await tester.pumpWidget(await buildTestWidget(exportService: service));
+      await tester.pumpAndSettle();
+      await openImageExport(tester);
+      for (final label in ['Image settings', 'JPG']) {
+        final target = find.text(label);
+        await tester.ensureVisible(target);
+        await tester.pumpAndSettle();
+        await tester.tap(target);
+        await tester.pumpAndSettle();
+      }
+      await tapVisibleAction(tester, 'exportShareButton');
+      await tester.pumpAndSettle();
+      expect(service.shareCalls, 1);
+      expect(service.saveCalls, 1);
+      expect(find.textContaining('Export saved. Sharing did not open'),
+          findsOneWidget);
+      final file = directory.listSync().single as File;
+      expect(img.decodeJpg(file.readAsBytesSync()), isNotNull);
+      final restarted = await RendererSettingsService.create();
+      addTearDown(restarted.dispose);
+      expect(restarted.imageOptions.format, ExportFormat.jpg);
     });
 
     testWidgets('transparent PNG is remembered, applied only for output and not lost to Feedback Loop', (tester) async {

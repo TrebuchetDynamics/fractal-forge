@@ -5105,7 +5105,7 @@
         "lib/features/export/batch_export_dialog.dart": "2b242a0e3b7bc6daade800b17041bbe0c3fcd03744be2f18ab13034188c52b04",
         "lib/features/export/custom_export_dimensions.dart": "dfc9344f7bd239018d083ea3e252f3d93a7b33809759757681d8b83258913258",
         "lib/features/export/export_actions.dart": "ed93bc3e432e58617ed1cd233041fc158ef659d319b80b58c8b9822788cbbd75",
-        "lib/features/export/export_options_sheet.dart": "26437a227f41419621847a087d4ede545f1e2af47b57d5661cc430fc6a23c9e1",
+        "lib/features/export/export_options_sheet.dart": "67664bc804f613c959c2df1921c83654195a9eb228e5424927e65b5dfd3e1627",
         "lib/features/export/export_resolution_summary.dart": "37908e685f02f5b78140968df5b803b3a849ab58b4be822f5a241bc6df840955",
         "lib/features/export/video_export_sheet.dart": "41de5be3dba4e68b07435a2f33a316cc1444797f39b29d8bece31dd17b103c91",
         "lib/features/fourier/lab/discrete_cantor_alphabet.dart": "beddce9246e93dae30bf8fe4c259b66d24787a1e7e4fafc2671db7aab3291878",
@@ -5194,7 +5194,7 @@
         "lib/features/viewer/epicycles_view.dart": "546a7694e80d0c7e85cfbf22e250700573f052148f1f39a0e75b10be5590cb2b",
         "lib/features/viewer/export/fibonacci_complex_export.dart": "3548e23c8ddb813d6a3caed198a43134c989cce65d497b91e5997f69dc496547",
         "lib/features/viewer/export/number_wall_export.dart": "ab153224c57dfb8d5b59a1a800407f10140e9f6c08f8e9090abf25a4b3f3cce4",
-        "lib/features/viewer/export/viewer_export_actions.dart": "000db905f94ac07b02871a4793b9dffee731034549db8d2bc4e7d23b096f52e6",
+        "lib/features/viewer/export/viewer_export_actions.dart": "e12a645875f2846d132f6a43b3f11c3d4dc0b0057da1c8631cdedb7cbedb5f1b",
         "lib/features/viewer/export/viewer_export_feedback.dart": "e5e96bf0d6492a1671b06d48a137b4704cd970fa6c3600bb819c0438f0fdbaf7",
         "lib/features/viewer/export/viewer_export_overlay.dart": "d5cab339bdf666ddcbea056c11a104d03b2311890c6c40422d864e1147a4f282",
         "lib/features/viewer/export/viewer_export_session.dart": "927638ee9116d54b20bb08f7b88c1b44d24323ca1dd64bcf82c3af05ce9be6a4",
@@ -11472,7 +11472,7 @@
       }
     }
   },
-  "candidate_identity": "498757c1e34dbf8829ded4531f0598ba277696e8904481fe12fe4203c8c96e7d",
+  "candidate_identity": "029367f84f894e65fce56999263caf467d735991350c5b54287f3d8b03a74347",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},

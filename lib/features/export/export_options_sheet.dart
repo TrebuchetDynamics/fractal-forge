@@ -696,36 +696,40 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   Widget _buildQualitySection(BuildContext context, AppLocalizations l10n) {
     final theme = Theme.of(context);
 
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Wrap(
-          alignment: WrapAlignment.spaceBetween,
-          children: [
-            Text(l10n.exportQuality, style: sheetSectionLabelStyle(theme)),
-            Text(
-              '${_options.quality}%',
-              style: theme.textTheme.titleSmall?.copyWith(
-                color: theme.colorScheme.primary,
-                fontWeight: FontWeight.bold,
+    return MergeSemantics(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            alignment: WrapAlignment.spaceBetween,
+            children: [
+              Text(l10n.exportQuality, style: sheetSectionLabelStyle(theme)),
+              ExcludeSemantics(
+                child: Text(
+                  '${_options.quality}%',
+                  style: theme.textTheme.titleSmall?.copyWith(
+                    color: theme.colorScheme.primary,
+                    fontWeight: FontWeight.bold,
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
-        Slider(
-          value: _options.quality.toDouble(),
-          min: 50,
-          max: 100,
-          divisions: 10,
-          label: '${_options.quality}%',
-          onChanged: (value) {
-            setState(() {
-              _options = _options.copyWith(quality: value.round());
-            });
-          },
-        ),
-        const SizedBox(height: 8),
-      ],
+            ],
+          ),
+          Slider(
+            value: _options.quality.toDouble(),
+            min: 50,
+            max: 100,
+            divisions: 10,
+            semanticFormatterCallback: (value) => '${value.round()}%',
+            onChanged: (value) {
+              setState(() {
+                _options = _options.copyWith(quality: value.round());
+              });
+            },
+          ),
+          const SizedBox(height: 8),
+        ],
+      ),
     );
   }
 
