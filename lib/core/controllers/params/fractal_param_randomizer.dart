@@ -129,14 +129,17 @@ double roundFractalParamValueToStep(double value, double step) {
 }
 
 /// Draws a new parameter map as a quick press on Edit would, without changing
-/// [current]. Returns null when no parameter varies; only Edit switches presets.
+/// [current]. [keep] selects the settings that stay fixed for this module.
+/// Returns null when no parameter varies; only Edit switches presets.
 Map<String, Object>? randomFractalParams(
   List<FractalParameter> parameters,
   Map<String, Object> current,
-  Random source,
-) {
+  Random source, {
+  bool Function(FractalParameter) keep = preserveOnRandomize,
+}) {
   (String, Object)? alternative;
   for (final param in parameters) {
+    if (keep(param)) continue;
     final value = _alternateRandomValue(param, current[param.id]);
     if (value != null) {
       alternative = (param.id, value);
@@ -146,7 +149,7 @@ Map<String, Object>? randomFractalParams(
   if (alternative == null) return null;
   final target = {
     for (final param in parameters)
-      param.id: preserveOnRandomize(param)
+      param.id: keep(param)
           ? (current[param.id] ?? param.defaultValue)
           : randomFractalParamValue(param, source),
   };
@@ -170,7 +173,6 @@ bool preserveOnRandomize(FractalParameter param) =>
     param.type == FractalParamType.turnRule;
 
 Object? _alternateRandomValue(FractalParameter param, Object? current) {
-  if (preserveOnRandomize(param)) return null;
   if (param.type == FractalParamType.enumeration) {
     if (param.options.isEmpty) return null;
     final first = param.options.first.value;

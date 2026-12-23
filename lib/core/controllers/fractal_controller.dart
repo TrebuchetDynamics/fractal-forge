@@ -711,7 +711,13 @@ class FractalController extends ChangeNotifier {
     _logChange('stateChange', 'reset', 'Reset session');
   }
 
-  /// Randomizes parameters while keeping the current palette and quality.
+  // Julia DE Glow fixes its seed in the shader. Its only controls are the
+  // escape settings and the palette (which also sets the relief lighting).
+  bool _keepOnRandomize(FractalParameter param) => _module.id == 'julia_de'
+      ? param.preserveOnRandomize
+      : preserveOnRandomize(param);
+
+  /// Randomizes parameters, normally keeping the current palette and quality.
   ///
   /// With no shape parameter, glide to another preset or sample a camera
   /// near the default. Set [animate] to false to apply the target immediately.
@@ -722,7 +728,12 @@ class FractalController extends ChangeNotifier {
       return;
     }
     cancelNumberWallRequest();
-    var target = randomFractalParams(_module.parameters, _params, source);
+    var target = randomFractalParams(
+      _module.parameters,
+      _params,
+      source,
+      keep: _keepOnRandomize,
+    );
     FractalViewState? view;
     if (target == null) {
       final preset = _randomBuiltInPreset(source);
@@ -760,7 +771,7 @@ class FractalController extends ChangeNotifier {
 
     final preserved = {
       for (final param in _module.parameters)
-        if (preserveOnRandomize(param))
+        if (_keepOnRandomize(param))
           param.id: _params[param.id] ?? param.defaultValue,
     };
     final candidates = <(Map<String, Object>, FractalViewState)>[];
@@ -963,7 +974,7 @@ class FractalController extends ChangeNotifier {
   ) {
     // The target keeps the current value and can pick up adaptive iterations
     // when the user zooms during the animation.
-    if (preserveOnRandomize(param)) return target;
+    if (_keepOnRandomize(param)) return target;
     // Choices cannot glide. Switch them on the first tick, while the picture
     // starts to move, so that the last tick changes numbers only.
     if (param.type == FractalParamType.boolean ||

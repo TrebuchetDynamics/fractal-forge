@@ -1763,6 +1763,11 @@ const maintenanceStages = <MaintenanceStage>[
     // The viewer now imports the background report publication.
     'physical-events': {'lib/features/viewer/actions/report_publication.dart'},
   }),
+  MaintenanceStage('JULIA-DE-RANDOMIZE-1053', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

@@ -1023,6 +1023,15 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(expZSquaredFraming);
+  final juliaDeRandomize = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1053.json')
+      .readAsStringSync()) as Map;
+  expect(juliaDeRandomize.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    self,
+  ]));
+  applyTransition(juliaDeRandomize);
   final elliptic = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1052.json')
       .readAsStringSync()) as Map;
