@@ -1,0 +1,18 @@
+{
+  "lib/core/controllers/fractal_controller.dart": {
+    "after": "f88d0acd75169bb3ca67989462e64105798dfbdca5e51daf166ca0bb50a6bd93",
+    "before": "963d1fdb604e2e0ffb64b24bd94ac33a239a3236e03e822c3542fba5fd040b42"
+  },
+  "lib/core/controllers/input/fractal_view_input_bounds.dart": {
+    "after": "7ae1252dd2c21dff98b6ece59d4ae1251e5ab158f2c072f732d3bf3b9216185f",
+    "before": "a61d05bd1ad1b3b4ca98e4517c75f681d43e0b0511ee3b8be4b751aae59be13e"
+  },
+  "lib/core/modules/builders/escape_time/builder.dart": {
+    "after": "84a9b74dc6ce0da294cc0d257f4fc6cbd4374b7f535c4e951a276567e1c34db8",
+    "before": "b72354d4296896b70b84fbff268b83fea708cf7bb27aeccf98bc78ffbba0e8f7"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "7f1a17911b6ba421d1b9724dba1bfd5224a2c9668223338e1b66bc6f4a870f77",
+    "before": "716dcfb8a94e9a5cc95d283f0c1bb676838c57db4cb09168f9456913266dedf3"
+  }
+}

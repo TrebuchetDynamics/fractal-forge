@@ -1049,6 +1049,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(cosPlusOneFraming);
+  final juliaDeZoom = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1054.json')
+      .readAsStringSync()) as Map;
+  expect(juliaDeZoom.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/modules/builders/escape_time/builder.dart',
+    self,
+  ]));
+  applyTransition(juliaDeZoom);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

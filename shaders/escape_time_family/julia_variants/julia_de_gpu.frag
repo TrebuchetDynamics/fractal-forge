@@ -15,6 +15,9 @@ uniform float uIterations;
 uniform float uBailout;
 uniform float uColorScheme;
 uniform float uTransparentBg;
+uniform vec2  uCenterLo;     // 10–11: residual after float32 rounding
+uniform vec2  uPixelStep;    // 12–13: split inverse (zoom * short side)
+uniform float uPreview;      // 14: viewer budget truncated the requested orbit
 
 out vec4 fragColor;
 
@@ -46,6 +49,38 @@ vec3 getPaletteColor(float t, int scheme) {
   return clamp(iqPalette(t, a, b, c, d), 0.0, 1.0);
 }
 
+// Same double-single operations as legacy/precision/mandelbrot_df2.frag.
+// Veltkamp split: split a into (hi, lo) s.t. hi + lo = a exactly.
+vec2 dsSplit(float a) {
+  const float C = 4097.0; // 2^12 + 1
+  float t = C * a;
+  float hi = t - (t - a);
+  float lo = a - hi;
+  return vec2(hi, lo);
+}
+
+// Two-sum: add two DS values.
+vec2 dsAdd(vec2 a, vec2 b) {
+  float s = a.x + b.x;
+  float v = s - a.x;
+  float e = (a.x - (s - v)) + (b.x - v) + a.y + b.y;
+  float hi = s + e;
+  float lo = e - (hi - s);
+  return vec2(hi, lo);
+}
+
+// DS multiplication.
+vec2 dsMul(vec2 a, vec2 b) {
+  vec2 sa = dsSplit(a.x);
+  vec2 sb = dsSplit(b.x);
+  float p  = a.x * b.x;
+  float err = ((sa.x * sb.x - p) + sa.x * sb.y + sa.y * sb.x) + sa.y * sb.y;
+  err += a.x * b.y + a.y * b.x;  // cross terms from lo parts
+  float hi = p + err;
+  float lo = err - (hi - p);
+  return vec2(hi, lo);
+}
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
@@ -62,16 +97,51 @@ void main() {
   int target = int(clamp(uIterations, 0.0, float(MAX_ITERS)));
   int it = target;
 
-  for (int j = 0; j < MAX_ITERS; j++) {
-    if (j >= target) break;
-
-    der = 2.0 * vec2(z.x*der.x - z.y*der.y, z.x*der.y + z.y*der.x);
-    z   = vec2(z.x*z.x - z.y*z.y + seed.x, 2.0*z.x*z.y + seed.y);
-
-    if (dot(z, z) > bailoutSq) { it = j; break; }
+  float scaleBits = 0.0;
+  if (uPixelStep.x > 0.0) {
+    vec2 pixel = fragCoord - 0.5 * uResolution;
+    vec2 x = dsAdd(vec2(uCenter.x, uCenterLo.x), dsMul(vec2(pixel.x, 0.0), uPixelStep));
+    vec2 y = dsAdd(vec2(uCenter.y, uCenterLo.y), dsMul(vec2(pixel.y, 0.0), uPixelStep));
+    // Residuals of the fixed decimal seed, not a second Julia parameter.
+    vec2 cx = vec2(seed.x, -1.1920928955078125e-8);
+    vec2 cy = vec2(seed.y, -1.07288360595703125e-8);
+    z = vec2(x.x, y.x);
+    for (int j = 0; j < MAX_ITERS; j++) {
+      if (j >= target) break;
+      der = 2.0 * vec2(z.x*der.x - z.y*der.y, z.x*der.y + z.y*der.x);
+      // The Julia derivative is multiplicative. Rescale before squaring
+      // can overflow, and undo that factor in both DE and relief below.
+      if (dot(der, der) > 1e24) {
+        der *= exp2(-40.0);
+        scaleBits += 40.0;
+      }
+      vec2 xx = dsMul(x, x);
+      vec2 yy = dsMul(y, y);
+      y = dsAdd(2.0 * dsMul(x, y), cy);
+      x = dsAdd(dsAdd(xx, -yy), cx);
+      z = vec2(x.x, y.x);
+      if (dot(z, z) > bailoutSq) { it = j; break; }
+    }
+  } else {
+    for (int j = 0; j < MAX_ITERS; j++) {
+      if (j >= target) break;
+      der = 2.0 * vec2(z.x*der.x - z.y*der.y, z.x*der.y + z.y*der.x);
+      z   = vec2(z.x*z.x - z.y*z.y + seed.x, 2.0*z.x*z.y + seed.y);
+      if (dot(z, z) > bailoutSq) { it = j; break; }
+    }
   }
 
+  float inverseScale = exp2(-scaleBits);
   if (it >= target) {
+    // A capped preview may end before *any* orbit escapes. Show local
+    // stretch, not a false exterior distance or a solid black viewport.
+    if (uPreview > 0.5 && uTransparentBg < 0.5) {
+      // log2(1 + |actual derivative|), without reconstructing a huge value.
+      float stretch = (log2(max(1e-30, inverseScale + length(der))) + scaleBits) / 12.0;
+      int pal = schemeInt >= 50 ? int(mod(float(schemeInt - 50), 4.0)) : schemeInt;
+      fragColor = vec4(linearToSRGB(getPaletteColor(stretch, pal)), 1.0);
+      return;
+    }
     fragColor = (uTransparentBg > 0.5) ? vec4(0.0) : vec4(0.0, 0.0, 0.0, 1.0);
     return;
   }
@@ -80,7 +150,7 @@ void main() {
   float derLen = max(1e-12, length(der));
 
   // Hubbard-Douady DE for Julia set
-  float de = 0.5 * log(mag2) * sqrt(mag2) / derLen;
+  float de = 0.5 * log(mag2) * sqrt(mag2) / derLen * inverseScale;
   float pixelFrac = de * scale * uZoom;
   float glow = exp(-pixelFrac * 4.0);
 
@@ -93,6 +163,9 @@ void main() {
     float denom = max(1e-12, dot(der, der));
     vec2 nv = vec2( z.x * der.x + z.y * der.y,
                     z.y * der.x - z.x * der.y) / denom;
+    // The normalization cutoff applies to z / actual derivative, not to
+    // z / rescaled derivative. Otherwise long orbits get false highlights.
+    nv *= inverseScale;
     float nLen = length(nv);
     if (nLen > 1e-6) nv /= nLen;
     const float HEIGHT = 0.5;

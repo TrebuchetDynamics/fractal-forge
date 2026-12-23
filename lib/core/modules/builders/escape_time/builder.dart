@@ -1,5 +1,7 @@
+import 'dart:typed_data';
 import 'dart:ui' show FragmentShader;
 
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
@@ -166,6 +168,32 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
           : config.classicPreset,
     ),
     setUniforms: (shader, state, size, time) {
+      if (config.id == 'julia_de') {
+        final zoom = state.view.zoom;
+        if (!zoom.isFinite || zoom > FractalViewInputBounds.juliaDeMaxZoom) {
+          throw RangeError.value(
+            zoom,
+            'zoom',
+            'Julia DE Glow supports at most ${FractalViewInputBounds.juliaDeMaxZoom}×',
+          );
+        }
+        // Keep sub-ULP pans and zoom changes. Slots 3–4 receive the high
+        // center below; a zero pixel step restores the legacy shallow path.
+        if (zoom >= FractalViewInputBounds.juliaDePrecisionZoom) {
+          final center = state.view.centerAsDouble;
+          final step = 1 / (zoom * size.shortestSide.clamp(1, double.infinity));
+          final hi = Float32List.fromList([center.x, center.y, step]);
+          shader.setFloat(10, center.x - hi[0]);
+          shader.setFloat(11, center.y - hi[1]);
+          shader.setFloat(12, hi[2]);
+          shader.setFloat(13, step - hi[2]);
+          shader.setFloat(14, state.params['juliaDePreview'] == true ? 1 : 0);
+        } else {
+          for (var i = 10; i <= 14; i++) {
+            shader.setFloat(i, 0);
+          }
+        }
+      }
       set2DFrameUniforms(
         setFloat: shader.setFloat,
         time: time,

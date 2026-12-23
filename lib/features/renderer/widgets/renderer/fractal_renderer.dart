@@ -437,6 +437,27 @@ class _FractalRendererState extends State<FractalRenderer>
     final controller = context.watch<FractalController>();
     final module = controller.module;
 
+    if (module.id == 'julia_de' &&
+        controller.view.zoom > FractalViewInputBounds.juliaDeMaxZoom) {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      widget.renderSnapshotSink?.snapshot = null;
+      const limit = FractalViewInputBounds.juliaDeMaxZoom;
+      return _wrapWithGestures(
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text('${l10n.deepestZoom}: ${limit.toInt()}×'),
+              TextButton(
+                onPressed: () => controller.updateZoom(limit),
+                child: Text(l10n.navDockZoomOutTooltip),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
     if (module.id == 'sle_trace') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       widget.renderSnapshotSink?.snapshot = null;
@@ -815,11 +836,16 @@ class _FractalRendererState extends State<FractalRenderer>
     final controllerView = controller.view;
     final baseIterations =
         (controllerParams['iterations'] as num?)?.toInt() ?? 160;
-    final scaledIterations = _precisionLadderPolicy.scaledGpuIterations(
-      baseIterations: baseIterations,
-      zoom: controllerView.zoom,
-      renderPath: renderPlan.precision.renderPath,
-    );
+    final deepJuliaDe =
+        module.id == 'julia_de' &&
+        controllerView.zoom >= FractalViewInputBounds.juliaDePrecisionZoom;
+    final scaledIterations = deepJuliaDe
+        ? baseIterations
+        : _precisionLadderPolicy.scaledGpuIterations(
+            baseIterations: baseIterations,
+            zoom: controllerView.zoom,
+            renderPath: renderPlan.precision.renderPath,
+          );
     final effectiveIterations = module.id == 'fibonacci_complex_julia'
         ? baseIterations.clamp(1, 45)
         : GpuIterationPolicy.effectiveGpuIterations(
@@ -834,6 +860,10 @@ class _FractalRendererState extends State<FractalRenderer>
           );
     final gpuParams = Map<String, Object>.from(controllerParams)
       ..['iterations'] = effectiveIterations;
+    final truncatedJuliaDe = deepJuliaDe && effectiveIterations < baseIterations;
+    if (truncatedJuliaDe) {
+      gpuParams['juliaDePreview'] = true;
+    }
     var hasColorParam = false;
     var colorMin = 0.0;
     var colorMax = 0.0;
@@ -996,8 +1026,15 @@ class _FractalRendererState extends State<FractalRenderer>
     }
 
     final content = _withRendererIndicator(
-      mode: precisionDecision.localizedStatus(l10n),
-      highPrecisionActive: precisionDecision.usesExtendedGpu,
+      // A budget-limited Julia preview cannot refine on the CPU. Show
+      // how much of the saved orbit was actually computed.
+      mode: truncatedJuliaDe
+          ? '${l10n.rendererDeepPreview} · ${l10n.paramIterations}: '
+              '$effectiveIterations/$baseIterations'
+          : deepJuliaDe
+              ? l10n.rendererDeepPreview
+              : precisionDecision.localizedStatus(l10n),
+      highPrecisionActive: deepJuliaDe || precisionDecision.usesExtendedGpu,
       child: effectiveModule is EscapeTimePerturbModule
           ? _ExactOrbitBoundary(
               key: widget.boundaryKey,

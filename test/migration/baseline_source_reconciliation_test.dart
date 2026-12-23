@@ -431,6 +431,7 @@ void main() {
       expZSquaredFramingTask,
       ellipticTask,
       cosPlusOneFramingTask,
+      juliaDeDeepZoomTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

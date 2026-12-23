@@ -8,6 +8,55 @@ Flutter shader assets are declared under `flutter.shaders` in `pubspec.yaml`. Th
 
 Standard escape-time modules use the slot definitions in `lib/core/modules/builders/uniform_layout.dart` and the setter in `lib/core/modules/builders/escape_time/builder.dart`. Slots 0 through 9 hold shared values. Extra parameters start at slot 10. Ray-marched 3D modules share a frame/camera prefix through `setRaymarched3DFrameUniforms()`: time at slot 0, resolution at 1–2, pan target (`uMousePos`) at 3–4, zoom at 5, and rotation at 6–8. Module-specific 3D parameters follow that prefix. Mandelbrot double-float has its own layout. Do not reuse an index across shader families without checking its matching builder and shader declarations.
 
+## Julia DE Glow (`julia_de`, #1054)
+
+Before the fix the compact link loaded correctly, but a single float32 addition
+combined the center and pixel offset. At `x = 0.09487666` adjacent float32
+values are `2^-27` apart. At `1e7` zoom even a 64-pixel square samples every
+`1.56e-9`, so several columns could start with exactly the same orbit. The
+controller's generic `1e12` camera bound is **not** a rendering guarantee. The
+precision policy lists `1e7` as the GPU ceiling. There is no Julia DE CPU tile
+worker or reference-orbit fallback: this is one Flutter fragment shader.
+
+The recurrence starts at the pixel, with fixed `c = -0.7 + 0.27i`, derivative
+`1` and update `2z·der` (no `+1`). Bailout is a radius in `[2,8]`, tested
+squared after each update. The editor allows 20–500 iterations and schemes
+0–63. The shader stops at 500. The web/mobile viewer allows at most 160
+(less in catalog smoke mode). At the reported URL, **none** of 64² pixel
+centers escape in 160 steps at bailout 5.5; the first escape is step 191.
+This explains a black preview even at `79.24149×`, well before sample collapse.
+
+**Supported deep range: 64× through 10,000,000× inclusive.** Slots 10–11
+carry the float32 center residual, 12–13 the high and low parts of the world
+step per pixel, and 14 marks a truncated preview. The shader uses the same
+double-single arithmetic as the Mandelbrot DF2 shader for the initial sample
+and recurrence, not for shading. It rescales large derivatives before the
+squared length can overflow. This is still a GPU approximation: long chaotic
+orbits can differ near boundaries. Below 64× the original shader path runs.
+Above the limit the viewer displays the ceiling instead of drawing. **Zoom
+out** returns to the supported endpoint without rewriting the original preset.
+
+Navigation no longer edits the saved iteration control. Deep draws use the
+requested count subject to the existing platform budget. When that budget
+cuts an orbit short, **Deep GPU preview** reports the iteration budget (e.g.
+160/500 for the tagged link on web) and shows local stretch (log of
+the derivative magnitude) in the selected palette for unresolved opaque
+pixels. It does not claim an escape or fill transparent backgrounds. A full
+render still uses the original DE glow, relief and interior rules. Load a
+saved session for exact doubles; the compact link retains its own rounded
+coordinates, as before.
+
+[Regression check](../../../test/modules/julia_de_deep_zoom_test.dart): pinned
+Linux Flutter 3.47.9 `flutter_tester`, 64², time zero. The default and Dragon
+Relief RGBA checksums match `928ecb80`. The tagged session and compact link
+repeat byte-for-byte. Against a separate binary64 evaluation of the same
+formula and palette, no pixel in the saved frame and only one of 4096 in the
+link frame differed by more than one channel unit. The 10,000,000× edge
+fixture resolved 1,027 colors instead of two. The capped 160-step link preview
+matched the binary64 stretch calculation within one channel unit. The test
+pins all four raw RGBA frames by checksum. These checks do not guarantee
+hardware GPU parity.
+
 ## Newton z⁵−1 at the saved zoom (#1051)
 
 Before the change, the shared URL already loaded the requested camera and settings.
