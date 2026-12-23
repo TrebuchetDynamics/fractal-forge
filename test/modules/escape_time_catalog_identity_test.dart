@@ -201,6 +201,12 @@ void main() {
         final view = defaultPreset['view'] as Map<String, Object?>;
         expect(view['zoom'], 1.72, reason: 'Mandelbulb default framing');
         view['zoom'] = 1.15;
+      } else if (module.id == 'tangent') {
+        // #1074 widened only the opening view. Relief already supplied 150
+        // iterations, and Classic retains the captured unit zoom.
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect(view['zoom'], 0.25, reason: 'Tangent default framing');
+        view['zoom'] = 1.0;
       } else if (module.id == 'sculpture_branching_tree') {
         // #1049 changed only the opening preset. Classic retains the capture.
         final classic = module.builtInPresets.first;
