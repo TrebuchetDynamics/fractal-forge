@@ -9,6 +9,7 @@ import 'package:flutter_fractals/core/models/saved_view.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/widgets/animation_effects.dart';
+import 'package:flutter_fractals/features/auto_explore/auto_explore_zoom_planner.dart';
 import 'package:flutter_fractals/features/renderer/widgets/canvas/fractal_canvas.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -93,6 +94,34 @@ void main() {
     },
   );
 
+  test('auto-explore stays within the recovered camera limit', () {
+    const planner = AutoExploreZoomPlanner(config: AutoExploreConfig());
+    expect(planner.computePeakZoom(baseZoom: 4096, moduleId: _id), 4096 * 0.92);
+    expect(planner.hardMaxZoomFor('julia_log_polar_tessellation'), 1e7 * 0.92);
+  });
+
+  testWidgets('a CPU override cannot show a synthetic deep view', (
+    tester,
+  ) async {
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    await controller.loadState(moduleId: _id, params: _params, view: saved);
+    await tester.pumpWidget(
+      ChangeNotifierProvider.value(
+        value: controller,
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          home: Scaffold(
+            body: FractalRenderer(overrideChild: Text('CPU surface')),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Deepest zoom for this fractal: 4096×'), findsOneWidget);
+    expect(find.text('CPU surface'), findsNothing);
+    expect(encodeSavedView(controller.view), _saved);
+  });
+
   testWidgets('over-limit view keeps its camera until Zoom out', (
     tester,
   ) async {
@@ -104,6 +133,7 @@ void main() {
     );
     final frame = GlobalKey();
     final capture = GlobalKey();
+    var shaderFrames = 0;
     await tester.pumpWidget(
       ChangeNotifierProvider.value(
         value: controller,
@@ -117,6 +147,7 @@ void main() {
                 dimension: 512,
                 child: FractalRenderer(
                   boundaryKey: capture,
+                  onShaderFrame: () => shaderFrames++,
                   animationEnabled: false,
                 ),
               ),
@@ -140,6 +171,11 @@ void main() {
         (w) => w is CustomPaint && w.painter is FractalCanvas,
       );
       expect(tester.getSize(paint), const Size.square(256));
+      expect(
+        shaderFrames,
+        greaterThan(0),
+        reason: 'Confirm the viewer session',
+      );
       final preview =
           tester.widget<CustomPaint>(paint).painter! as FractalCanvas;
       expect(encodeSavedView(preview.state.view), {..._saved, 'zoom': 4096.0});

@@ -201,6 +201,10 @@ class _PrecisionThresholdPolicy {
 class PrecisionLadderPolicy {
   static const _thresholdPolicy = _PrecisionThresholdPolicy();
 
+  // At 4096× the 3.25-unit field still separates adjacent float32
+  // coordinates across a 2160px short side, even at the ±3 pan bounds.
+  static const mandelbrotLogPolarMaxZoom = 4096.0;
+
   const PrecisionLadderPolicy();
 
   PrecisionLadderDecision decide({
@@ -317,6 +321,9 @@ class PrecisionLadderPolicy {
   /// the GPU range to [_perturbationUpperZoom]). Auto-explore uses this so it
   /// does not cap perturbable fractals far shallower than the renderer can go.
   double gpuRenderableCeilingZoom(String moduleId) {
+    if (moduleId == 'mandelbrot_log_polar_tessellation') {
+      return mandelbrotLogPolarMaxZoom;
+    }
     if (moduleId == 'sculpture_branching_tree') {
       return FractalViewInputBounds.branchingTreeMaxZoom;
     }

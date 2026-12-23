@@ -1,0 +1,10 @@
+{
+  "lib/features/renderer/policy/precision_ladder_policy.dart": {
+    "after": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+    "before": "ff86e2992033eee1a1f4b6085e888e27fecb5fe7a711f7fbc1a83cfb500d5a95"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "2d6ce2cc35bd3dbea96969ab582dae35e9b268ecc45f63ad8252c5d9779aa170",
+    "before": "24e20c11380d240bdbbd1b2a09b7cd9ca750c69fc4a65da5ec683ad8da6f8529"
+  }
+}

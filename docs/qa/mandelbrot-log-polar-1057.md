@@ -40,20 +40,23 @@ both displayed a flat dark field at the web cap.
 
 ## Fallback and verification
 
-Above 4096× the viewer shows **Deepest zoom for this fractal: 4096×** and a
+Above 4096× the GPU viewer shows **Deepest zoom for this fractal: 4096×** and a
 same-center preview at that limit, at most 256² logical pixels. It uses the
 original shader, controls and platform iteration budget. This is not a
 full-resolution deep render. Neither the capture boundary nor the render
 snapshot exposes the preview as the saved view. **Zoom out** explicitly sets
 4096× and resumes normal rendering. The limit does not clamp stored views,
 change link precision or affect the other three IDs sharing the shader.
+Auto-explore uses the same ceiling with its usual headroom. A loaded preview
+confirms the session like any other shader frame. On CPU the limit and action
+appear without a preview because there is no matching formula.
 
 [Reference frame at the reported saved camera](../../test/modules/fixtures/mandelbrot_log_polar_limit.png)
 
 | Linux software Skia, 512² viewer | Median frame + readback | Distinct colors in fractal | Identical adjacent rows in fractal |
 | --- | ---: | ---: | ---: |
 | Original full surface | 1388.3625 ms | 3,623 | 405 / 511 |
-| Limit state including 256² preview | 328.212 ms | 7,178 | 0 / 255 |
+| Limit state including 256² preview | 329.476 ms | 7,178 | 0 / 255 |
 
 On the same Ryzen 9 5900X host, Flutter 3.47.9 / Dart 3.13.7, the fallback
 used 76% less frame time. Both runs used `FractalRenderer`, the exact saved
@@ -68,7 +71,7 @@ and optional same-host budget check (omit the environment variable for the
 image check alone):
 
 ```sh
-LOG_POLAR_BENCHMARK_US=1388362.5 flutter test --no-pub \
+LOG_POLAR_BENCHMARK_US=1388362.5 timeout 600 flutter test --no-pub \
   --dart-define=FORCE_GPU_RENDER=true \
   test/modules/mandelbrot_log_polar_deep_zoom_test.dart
 ```

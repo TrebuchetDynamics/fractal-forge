@@ -1069,6 +1069,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(tangentFraming);
+  final logPolarZoom = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1057.json')
+      .readAsStringSync()) as Map;
+  expect(logPolarZoom.keys, unorderedEquals([
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    self,
+  ]));
+  applyTransition(logPolarZoom);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

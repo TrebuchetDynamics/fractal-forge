@@ -446,9 +446,7 @@ class _FractalRendererState extends State<FractalRenderer>
     final controller = context.watch<FractalController>();
     final module = controller.module;
 
-    // At 4096× the 3.25-unit field still separates adjacent float32
-    // coordinates across a 2160px short side, even at the ±3 pan bounds.
-    const logPolarLimit = 4096.0;
+    const logPolarLimit = PrecisionLadderPolicy.mandelbrotLogPolarMaxZoom;
     final beyondLogPolarLimit =
         module.id == 'mandelbrot_log_polar_tessellation' &&
         controller.view.zoom > logPolarLimit;
@@ -491,6 +489,15 @@ class _FractalRendererState extends State<FractalRenderer>
           ),
         ),
       );
+    }
+
+    // The CPU override has no matching recurrence for this module. Show
+    // the limit without substituting a synthetic image or loading a shader.
+    if (beyondLogPolarLimit &&
+        (widget.overrideChild != null ||
+            widget.renderPlan?.precision.usesCpuRenderer == true ||
+            _usePlaceholderSurface)) {
+      return logPolarFallback();
     }
 
     if (module.id == 'julia_de' &&
@@ -728,7 +735,6 @@ class _FractalRendererState extends State<FractalRenderer>
     if (_usePlaceholderSurface &&
         trajectory == null &&
         widget.renderPlan?.precision.usesCpuRenderer != true) {
-      if (beyondLogPolarLimit) return logPolarFallback();
       _stopAnimationTicker(reset: !widget.animationEnabled);
       final content = RepaintBoundary(
         key: widget.boundaryKey,
@@ -904,7 +910,7 @@ class _FractalRendererState extends State<FractalRenderer>
         ? baseIterations
         : _precisionLadderPolicy.scaledGpuIterations(
             baseIterations: baseIterations,
-            zoom: controllerView.zoom,
+            zoom: beyondLogPolarLimit ? logPolarLimit : controllerView.zoom,
             renderPath: renderPlan.precision.renderPath,
           );
     final effectiveIterations = module.id == 'fibonacci_complex_julia'
@@ -922,6 +928,7 @@ class _FractalRendererState extends State<FractalRenderer>
     final gpuParams = Map<String, Object>.from(controllerParams)
       ..['iterations'] = effectiveIterations;
     if (beyondLogPolarLimit) {
+      widget.onShaderFrame?.call();
       return logPolarFallback(
         preview: CustomPaint(
           painter: FractalCanvas(
