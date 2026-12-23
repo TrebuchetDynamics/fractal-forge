@@ -6,7 +6,8 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 PIN = (ROOT / "fdroid/flutter.version").read_text().strip()
-SETUP = (ROOT / "AGENTS.md").read_text()
+SETUP_DOC = "CONTRIBUTING.md"
+GATE = "CONTRIBUTING.md#common-offline-integration-gate"
 RUNBOOK = "docs/engineering/runbook.md"
 PIPELINE = "docs/engineering/release/PIPELINE.md"
 
@@ -18,6 +19,9 @@ def section(path, title):
     rest = text[heading.end():]
     end = re.search(rf"^#{{1,{len(heading[1])}}} ", rest, re.M)
     return rest[:end.start()] if end else rest
+
+
+SETUP = section(SETUP_DOC, "Common offline integration gate")
 
 
 @pytest.mark.parametrize("path", ["README.md", "CONTRIBUTING.md"])
@@ -40,7 +44,7 @@ def test_current_prerequisites_follow_repository_toolchain(path):
     else:
         current = section(path, "Prerequisites").split("```", 1)[0]
         assert "fdroid/flutter.version" in current
-        assert "AGENTS.md#common-offline-integration-gate" in current
+        assert "(#common-offline-integration-gate)" in current
     assert all(v == PIN for v in re.findall(r"Flutter(?: SDK)? (\d+\.\d+\.\d+)", current))
     dart = re.search(r"Dart (\d+\.\d+\.\d+)", SETUP)[1]
     assert all(v == dart for v in re.findall(r"Dart (\d+\.\d+\.\d+)", current))
@@ -50,7 +54,7 @@ def test_current_prerequisites_follow_repository_toolchain(path):
 def test_active_sdk_examples_use_existing_process_local_cache():
     for title in ("Official Dart Flutter MCP workflow", "Owned Linux runtime with reserved ports"):
         current = section(RUNBOOK, title)
-        assert "AGENTS.md#common-offline-integration-gate" in current
+        assert GATE in current
         blocks = re.findall(r"```sh\n(.*?)```", current, re.S)
         recipes = [block for block in blocks if "FLUTTER_ROOT=" in block]
         assert recipes, f"{title}: missing process-local SDK selection"
@@ -107,12 +111,12 @@ RELEASE_SETUP = [
 @pytest.mark.parametrize("path", [PIPELINE, *RELEASE_SETUP])
 def test_release_setup_links_to_common_offline_gate(path):
     doc = ROOT / path
-    links = re.findall(r"\]\(([^)]*AGENTS\.md)#common-offline-integration-gate\)", doc.read_text())
-    assert any((doc.parent / link).resolve() == ROOT / "AGENTS.md" for link in links), path
+    links = re.findall(r"\]\(([^)]*CONTRIBUTING\.md)#common-offline-integration-gate\)", doc.read_text())
+    assert any((doc.parent / link).resolve() == ROOT / SETUP_DOC for link in links), path
 
 
 @pytest.mark.parametrize("path", [
-    *RELEASE_SETUP, "AGENTS.md", "CLAUDE.md", "PRD.md", "scripts/AGENTS.md",
+    *RELEASE_SETUP, "docs/planning/PRODUCT_REQUIREMENTS.md", "scripts/AGENTS.md",
     "docs/engineering/test-plan.md", "docs/engineering/release/QUALIFICATION_ADAPTER_REPAIR.md",
 ])
 def test_release_guidance_points_to_root_launcher_and_procedure(path):
@@ -124,7 +128,7 @@ def test_release_guidance_points_to_root_launcher_and_procedure(path):
 
 
 def test_testing_requirements_distinguish_local_and_reserved_port_integration():
-    current = section("AGENTS.md", "Testing Requirements")
+    current = section(SETUP_DOC, "Testing requirements")
     assert "fdroid/flutter.version" in current
     assert "common-offline-integration-gate" in current
     assert "scripts/run-native-integration.sh" in current
@@ -135,7 +139,7 @@ def test_testing_requirements_distinguish_local_and_reserved_port_integration():
 def test_waydroid_current_recipe_uses_pin_without_rewriting_dated_evidence():
     current = section("docs/engineering/testing/waydroid-headless.md", "4. Run the selected candidate's tests")
     assert "fdroid/flutter.version" in current
-    assert "AGENTS.md#common-offline-integration-gate" in current
+    assert GATE in current
     assert "3.44.6" not in current
     evidence = (ROOT / "docs/engineering/testing/waydroid-export-verification.md").read_text()
     assert "Historical device runs" in evidence and "2026-10-24" in evidence

@@ -26,7 +26,7 @@ This guide covers setup, testing, and development workflows for Flutter Fractal 
 
 Use an isolated/provisioned SDK matching `fdroid/flutter.version` (currently Flutter 3.47.9 with its bundled Dart toolchain). Do not switch an existing shared SDK to a floating stable branch.
 
-For offline work with an existing provisioned SDK/cache, follow the [common offline setup](../../../AGENTS.md#common-offline-integration-gate). The optional standalone human setup below is not for offline workers.
+For offline work with an existing provisioned SDK/cache, follow the [common offline setup](../../../CONTRIBUTING.md#common-offline-integration-gate). The optional standalone human setup below is not for offline workers.
 
 For a new standalone checkout:
 
@@ -76,7 +76,7 @@ rustup target add --toolchain 1.95.0 aarch64-apple-darwin x86_64-apple-darwin
 
 The native build runs Cargo offline. Use the same `CARGO_HOME` for fetching and
 building, or point it at the pinned crate cache from the
-[common offline setup](../../../AGENTS.md#common-offline-integration-gate).
+[common offline setup](../../../CONTRIBUTING.md#common-offline-integration-gate).
 The Android Rust build uses the Linux x86-64 NDK toolchain. macOS and iOS use
 Xcode and CocoaPods to build and statically link the Rust bridge. For iOS, add
 `aarch64-apple-ios` to the pinned toolchain for devices, or both

@@ -6,6 +6,7 @@ import pytest
 
 ROOT = Path(__file__).resolve().parents[2]
 ISSUES = "https://github.com/TrebuchetDynamics/fractal-forge/issues"
+PRODUCT = "docs/planning/PRODUCT_REQUIREMENTS.md"
 
 
 def text(path):
@@ -23,7 +24,7 @@ def links(content):
     ("docs/engineering/UI_GUIDELINES.md", text("docs/engineering/UI_GUIDELINES.md")),
     ("docs/planning/BLOCKERS.md", text("docs/planning/BLOCKERS.md")),
     ("docs/planning/CHECKLIST.md", text("docs/planning/CHECKLIST.md").split("## Now", 1)[0]),
-    ("AGENTS.md", text("AGENTS.md").split("## Subdirectories", 1)[0]),
+    (PRODUCT, text(PRODUCT).split("## Quality-first planning priority", 1)[0]),
     ("docs/planning/PRD.md", text("docs/planning/PRD.md").split("### 1.1", 1)[0]),
     ("docs/planning/PIPELINE_STATE.md", text("docs/planning/PIPELINE_STATE.md").split("## 1.", 1)[0]),
     ("tasks/todo.archive.md", text("tasks/todo.archive.md").split("## Repository interview", 1)[0]),
@@ -40,7 +41,7 @@ def test_entry_point_relative_links_exist(path, content):
 
 def test_index_starts_at_current_product_and_release_owners():
     index = text("docs/README.md")
-    assert "[current product contract](../PRD.md)" in index
+    assert "[current product contract](planning/PRODUCT_REQUIREMENTS.md)" in index
     assert "(engineering/release/)" in index
     assert "`release/`" not in index
     assert "Start with [`planning/PRD.md`]" not in index
@@ -53,18 +54,18 @@ def test_queue_owners_are_distinct_and_reachable():
     assert "(../tasks/todo.archive.md)" in index and "not an execution queue" in index
     assert "Autowork is retired" in index
     assert "(docs/README.md)" in text("README.md")
-    for path in ("CONTRIBUTING.md", "AGENTS.md", "PRD.md"):
-        assert "(docs/README.md#queues-and-history)" in text(path), path
+    assert "(docs/README.md#queues-and-history)" in text("CONTRIBUTING.md")
+    assert "(../README.md#queues-and-history)" in text(PRODUCT)
 
 
 def test_historical_snapshots_link_onward_without_replacing_inventory():
     readiness = text("docs/planning/PRD.md")
     pipeline = text("docs/planning/PIPELINE_STATE.md")
     assert "Historical readiness snapshot" in readiness
-    assert "(../../PRD.md#active-release-contract)" in readiness
+    assert "(PRODUCT_REQUIREMENTS.md#active-release-contract)" in readiness
     assert "(../README.md#queues-and-history)" in readiness
     assert "Historical snapshot" in pipeline and "2026-04-12" in pipeline
-    assert "(../../PRD.md)" in pipeline and "(../README.md#queues-and-history)" in pipeline
+    assert "(PRODUCT_REQUIREMENTS.md)" in pipeline and "(../README.md#queues-and-history)" in pipeline
     assert "**357 are fully renderable" in pipeline
     assert "| `implemented` | 357 |" in pipeline
 
@@ -82,7 +83,7 @@ def test_archived_task_navigation_uses_case_sensitive_relative_path():
 def test_retired_queue_files_are_not_recreated_or_linked():
     assert not (ROOT / "TODO.md").exists()
     assert not (ROOT / "TODO.archive.md").exists()
-    for path in ("README.md", "AGENTS.md", "PRD.md", "docs/README.md", "docs/planning/PRD.md",
+    for path in ("README.md", "CONTRIBUTING.md", PRODUCT, "docs/README.md", "docs/planning/PRD.md",
                  "research/fibonacci-prime-degree-julia.md", "docs/engineering/README.md",
                  "docs/engineering/test-plan.md", "docs/planning/visual-fidelity-audit-next.md",
                  "docs/qa/PLAYTESTING_QA_GUIDE.md"):
@@ -95,20 +96,20 @@ def test_retired_queue_files_are_not_recreated_or_linked():
 
 def test_document_roles_contextualize_retained_payloads_and_generated_guides():
     index = text('docs/README.md')
-    for owner in ('../AGENTS.md', '../pubspec.yaml', 'analysis/', 'qa/',
+    for owner in ('../CONTRIBUTING.md', '../pubspec.yaml', 'analysis/', 'qa/',
                   '../research/', '../opensource/', '../packages/', '../migration/'):
         assert f']({owner})' in index, owner
     assert 'not current instructions' in index
     assert 'external urls' in index.lower()
-    assert 'generated directory inventories' in text('AGENTS.md').lower()
+    assert 'generated directory inventories' in index.lower()
     assert 'retained snapshot' in text('docs/planning/CHECKLIST.md').split('## Now', 1)[0]
 
 
 @pytest.mark.parametrize('path,owner', [
-    ('docs/engineering/development/AI_RULES.md', '../../../AGENTS.md'),
-    ('docs/engineering/development/CLAUDE.md', '../../../AGENTS.md'),
+    ('docs/engineering/development/AI_RULES.md', '../../../CONTRIBUTING.md'),
+    ('docs/engineering/development/CLAUDE.md', '../../../CONTRIBUTING.md'),
     ('docs/engineering/development/DEPENDENCY_MODERNIZATION.md', '../../../pubspec.lock'),
-    ('docs/engineering/rendering/AR_ARCHITECTURE_FULL_REPORT.md', '../../../PRD.md#active-release-contract'),
+    ('docs/engineering/rendering/AR_ARCHITECTURE_FULL_REPORT.md', '../../planning/PRODUCT_REQUIREMENTS.md#active-release-contract'),
     ('docs/qa/gesture_table.md', '../../lib/features/renderer/widgets/renderer/fractal_renderer.dart'),
     ('docs/qa/gesture-navigation.md', '../../lib/features/renderer/widgets/renderer/fractal_renderer.dart'),
 ])
@@ -141,7 +142,7 @@ def test_formula_coverage_uses_capability_source_not_unsupported_parity_or_analy
 
 def test_current_navigation_separates_fibonacci_implementation_from_qualification():
     assert "id: 'fibonacci_complex_julia'" in text('lib/core/modules/builders/fibonacci_complex_module.dart')
-    for path in ('PRD.md', 'docs/engineering/README.md', 'docs/engineering/spec.md',
+    for path in (PRODUCT, 'docs/engineering/README.md', 'docs/engineering/spec.md',
                  'research/fibonacci-prime-degree-julia.md'):
         content = text(path)
         assert 'builders/fibonacci_complex_module.dart' in content, path

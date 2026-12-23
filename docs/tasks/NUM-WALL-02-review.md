@@ -87,7 +87,7 @@ on NUM-WALL-01, Next ordering and existing task-only browser permission.
 - Accepted sources: [Number Walls design](../engineering/spec.md#number-walls-and-modular-windows),
   [replay boundary](../engineering/spec.md#number-walls-replay-validation-boundary),
   [loopback exception](../engineering/spec.md#number-walls-widget-test-loopback-exception)
-  and [owner outcome](../../PRD.md#number-walls-catalog-category).
+  and [owner outcome](../planning/PRODUCT_REQUIREMENTS.md#number-walls-catalog-category).
 - Chosen slice: stale candidate handoff, incomplete Touches and omitted integration
   regressions in Checks. No acceptance transfer, duplicate task or product redesign.
 - [x] Read the task, goal, accepted sources, worker reports and retained findings.

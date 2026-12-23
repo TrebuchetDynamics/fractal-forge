@@ -234,7 +234,7 @@ The final invocation changes supervision to detached `setsid` with an explicit
 That invocation completed: `offline-gate/offline-gate.json` reports `passed`,
 `failed_stage=null`, both locks unchanged, and exit 0 for Pub, Cargo fmt/clippy/test,
 Flutter analyze/test, Python and Bats. The unchanged exact Full check from
-[root AGENTS.md](../../AGENTS.md) is retained in `.orbi/run-offline-gate.sh`;
+[root AGENTS.md](../../CONTRIBUTING.md) is retained in `.orbi/run-offline-gate.sh`;
 `.orbi/offline-gate-r2.log` and `.orbi/offline-gate.exit` retain output and real exit.
 
 ## Input, source, artifact and backend binding

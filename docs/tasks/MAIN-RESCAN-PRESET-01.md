@@ -4,7 +4,7 @@
 
 - Contract: [task](../../tasks/items/MAIN-RESCAN-PRESET-01.md),
   [accepted app-quality plan](../engineering/spec.md#mcp-assisted-app-quality)
-  and [common offline gate](../../AGENTS.md#common-offline-integration-gate).
+  and [common offline gate](../../CONTRIBUTING.md#common-offline-integration-gate).
 - Sources: the retained main bundle, failing fixtures, existing retry implementation
   and commit diff since green. No open task covers these two cases.
 - Chosen slice: fixture timing, per-preset audit granularity and exception cleanup;

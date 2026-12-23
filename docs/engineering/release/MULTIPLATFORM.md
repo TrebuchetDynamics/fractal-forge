@@ -4,7 +4,7 @@
 
 Use `./release.sh` as described in the [release procedure](PIPELINE.md#release-from-the-provisioned-linux-host).
 
-Under the [standing defaults](../../../PRD.md#standing-release-defaults), an
+Under the [standing defaults](../../planning/PRODUCT_REQUIREMENTS.md#standing-release-defaults), an
 explicit release request authorizes production publication of every qualified
 requested platform without another approval. Planning, documentation and
 prepare-only requests do not authorize publication. Draft or nonproduction
@@ -42,7 +42,7 @@ Use the [pipeline prerequisites](PIPELINE.md#prerequisites) for the pinned tools
 credentials, designated Waydroid target and reserved ports, and the
 [failure guide](PIPELINE.md#failure-handling) for missing inputs.
 
-The [common offline gate](../../../AGENTS.md#common-offline-integration-gate)
+The [common offline gate](../../../CONTRIBUTING.md#common-offline-integration-gate)
 does not replace platform qualification. A missing native host is not permission to cross-compile on Linux, buy runner
 capacity or substitute a simulated receipt. Waydroid evidence does not establish
 physical-device or hardware-GPU performance.

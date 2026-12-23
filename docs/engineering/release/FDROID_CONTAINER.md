@@ -233,6 +233,6 @@ Earlier failed and false-zero-exit attempts remain failures, not passing proof.
 Reproducible source builds, signed-reference verification, Android
 device/accessibility qualification and external maintainer acceptance remain
 separate requirements. An explicit release request supplies publication authority
-under the [standing defaults](../../../PRD.md#standing-release-defaults), not a
+under the [standing defaults](../../planning/PRODUCT_REQUIREMENTS.md#standing-release-defaults), not a
 waiver of those requirements. No device or publication action is part of the tool
 adapter itself.

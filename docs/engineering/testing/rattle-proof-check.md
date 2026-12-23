@@ -45,7 +45,7 @@ assumes the following parts work correctly:
 ## How to run it
 
 Set `AUTOWORK_CACHE`, `RUSTUP_HOME`, `CARGO_HOME` and `PATH` for the pinned
-Rust toolchain as in the [offline gate](../../../AGENTS.md#common-offline-integration-gate),
+Rust toolchain as in the [offline gate](../../../CONTRIBUTING.md#common-offline-integration-gate),
 then run from the checkout root:
 
 ```sh

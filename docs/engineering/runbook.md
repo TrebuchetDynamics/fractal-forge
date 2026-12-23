@@ -2,11 +2,11 @@
 
 ## Scope
 
-This runbook covers local development and the repository's existing CI/release entry points. Under the [standing release defaults](../../PRD.md#standing-release-defaults), an explicit release request authorizes production publication of the qualified platform subset without a second approval. Blocked platforms remain blocked. Ordinary local development and prepare-only requests do not authorize publication.
+This runbook covers local development and the repository's existing CI/release entry points. Under the [standing release defaults](../planning/PRODUCT_REQUIREMENTS.md#standing-release-defaults), an explicit release request authorizes production publication of the qualified platform subset without a second approval. Blocked platforms remain blocked. Ordinary local development and prepare-only requests do not authorize publication.
 
 ## Prerequisites
 
-- Select Flutter from [`fdroid/flutter.version`](../../fdroid/flutter.version) (3.47.9 / Dart 3.13.7 at this revision) and the existing provisioned SDK/package cache using the [common offline setup](../../AGENTS.md#common-offline-integration-gate). Do not fall back to an ambient SDK or install tooling when the provisioned cache is missing.
+- Select Flutter from [`fdroid/flutter.version`](../../fdroid/flutter.version) (3.47.9 / Dart 3.13.7 at this revision) and the existing provisioned SDK/package cache using the [common offline setup](../../CONTRIBUTING.md#common-offline-integration-gate). Do not fall back to an ambient SDK or install tooling when the provisioned cache is missing.
 - Repository dependencies resolved from this checkout with `flutter pub get --offline --enforce-lockfile`; preserve `pubspec.lock` and `rust/Cargo.lock`.
 - A configured Flutter device for interactive or integration runs. Linux builds also require the platform build tools described by Flutter's Linux desktop setup.
 
@@ -73,7 +73,7 @@ For releases, use `./release.sh` as described in the [release procedure](release
 
 Scope: developer tooling only. See [the accepted bounded plan](spec.md#mcp-assisted-app-quality); this recipe installs nothing and grants no app mutation, profile setup, live-service or publication authority.
 
-Use the existing provisioned SDK and package cache from the [common offline setup](../../AGENTS.md#common-offline-integration-gate). The subshell below selects them only for this process. An unset or empty `AUTOWORK_CACHE` resolves under the checkout's absolute Git common directory. Missing SDK/cache is a setup failure: install nothing, do not fall back to ambient tools, and never check out or mutate a shared SDK. Before launching, compare `flutter --version` with [`fdroid/flutter.version`](../../fdroid/flutter.version) and verify the Python imports specified by the common setup. Inspect the bundled Dart's `--version` and `mcp-server --help`; tool defaults may differ from upstream documentation. The retained read-only probe used the stdio server arguments shown below; current protocol/runtime qualification remains separate.
+Use the existing provisioned SDK and package cache from the [common offline setup](../../CONTRIBUTING.md#common-offline-integration-gate). The subshell below selects them only for this process. An unset or empty `AUTOWORK_CACHE` resolves under the checkout's absolute Git common directory. Missing SDK/cache is a setup failure: install nothing, do not fall back to ambient tools, and never check out or mutate a shared SDK. Before launching, compare `flutter --version` with [`fdroid/flutter.version`](../../fdroid/flutter.version) and verify the Python imports specified by the common setup. Inspect the bundled Dart's `--version` and `mcp-server --help`; tool defaults may differ from upstream documentation. The retained read-only probe used the stdio server arguments shown below; current protocol/runtime qualification remains separate.
 
 ```sh
 (
@@ -109,7 +109,7 @@ The pinned `flutter test` command does **not** accept `--host-vmservice-port`; i
 
 For a supported host-protocol run, use [`scripts/run-native-integration.sh`](../../scripts/run-native-integration.sh) and the official SDK `integrationDriver` adapter in [`test_driver/integration_test.dart`](../../test_driver/integration_test.dart). In the retained Flutter 3.44.6 inspection, `DriveCommand` inherited `RunCommandBase.createDebuggingOptions`, including both VM-service port options. With DDS disabled, the explicit host port is not reassigned to DDS and the device port binds the Linux VM listener. No separate DTD, DevTools, WebDriver or host Dart VM-service listener is needed.
 
-Prerequisites: existing Linux build tools, `/usr/bin/python3`, `xvfb-run`/Xvfb, the pinned provisioned SDK and offline package cache. Reuse the [common offline setup](../../AGENTS.md#common-offline-integration-gate), including its version/import probes and missing-tool refusal; install nothing. The wrapper rejects an SDK that differs from [`fdroid/flutter.version`](../../fdroid/flutter.version).
+Prerequisites: existing Linux build tools, `/usr/bin/python3`, `xvfb-run`/Xvfb, the pinned provisioned SDK and offline package cache. Reuse the [common offline setup](../../CONTRIBUTING.md#common-offline-integration-gate), including its version/import probes and missing-tool refusal; install nothing. The wrapper rejects an SDK that differs from [`fdroid/flutter.version`](../../fdroid/flutter.version).
 
 From the repository root, select a free 100-port IPv4 loopback block with `_free_port_base()` from [`scripts/release_next.py`](../../scripts/release_next.py), export it as `AUTOWORK_PORT_BASE`, and create fresh private `TMPDIR` scratch. The helper probes the whole block and closes its sockets before returning; it does not hold a lease. Coordinate concurrent runs so they do not share the block, and never reuse a base from an old receipt.
 
@@ -152,7 +152,7 @@ This prerequisite does **not** qualify Number Walls or close NUM-WALL-04/NUM-WAL
 
 ## Offline-check export preparation
 
-**Historical evidence (2026-10-20, Flutter 3.44.6), not current SDK setup or a current full-gate result.** New runs use the [common offline gate](../../AGENTS.md#common-offline-integration-gate), including Cargo and both locks. The following receipts predate those Cargo stages.
+**Historical evidence (2026-10-20, Flutter 3.44.6), not current SDK setup or a current full-gate result.** New runs use the [common offline gate](../../CONTRIBUTING.md#common-offline-integration-gate), including Cargo and both locks. The following receipts predate those Cargo stages.
 
 The retained main-check run at `76db6aa` reported clean analysis, then `flutter test --no-pub` crashed before completing tests with `Bad state: No element` in `testCompilerBuildNativeAssets`. This is failed/incomplete history, not verification of a later commit. Its scratch checkout has been removed, so its generated dependency metadata cannot now be confirmed.
 

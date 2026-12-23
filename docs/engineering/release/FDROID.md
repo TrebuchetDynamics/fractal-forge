@@ -4,7 +4,7 @@ Fractal Forge targets the official F-Droid catalog with reproducible builds. F-D
 
 Use `./release.sh` for releases, following the [release procedure](PIPELINE.md#release-from-the-provisioned-linux-host) and its [prerequisites](PIPELINE.md#prerequisites).
 
-Read the release identity from [`fdroid/version.properties`](../../../fdroid/version.properties) and the SDK pin from [`fdroid/flutter.version`](../../../fdroid/flutter.version). Passing the [common offline gate](../../../AGENTS.md#common-offline-integration-gate) or publishing to Play does not supply signed reference APKs, official reproducibility, Adreno confirmation, maintainer acceptance or catalog readback. The dated blocker records below retain their original candidate identities and unknown outcomes; no fresh catalog status was probed for this documentation update.
+Read the release identity from [`fdroid/version.properties`](../../../fdroid/version.properties) and the SDK pin from [`fdroid/flutter.version`](../../../fdroid/flutter.version). Passing the [common offline gate](../../../CONTRIBUTING.md#common-offline-integration-gate) or publishing to Play does not supply signed reference APKs, official reproducibility, Adreno confirmation, maintainer acceptance or catalog readback. The dated blocker records below retain their original candidate identities and unknown outcomes; no fresh catalog status was probed for this documentation update.
 
 ## Deployment blockers and recovery — 2026-11-10
 
