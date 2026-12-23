@@ -29,8 +29,9 @@ class FakeRunner:
         self.branch = branch
         self.restore_error = None
         self.push_error = None
+        self.releases = "[]"
 
-    def __call__(self, args, *, input=None, check=True):
+    def __call__(self, args, *, input=None, check=True, timeout=None):
         self.calls.append(list(args))
         out = ""
         if args[:2] == ["git", "show"]:
@@ -51,6 +52,10 @@ class FakeRunner:
             raise subprocess.CalledProcessError(1, args, stderr=self.restore_error)
         elif args[:2] == ["git", "log"]:
             out = self.log
+        elif args[:2] == ["gh", "api"] and args[2].endswith("/releases"):
+            if isinstance(self.releases, Exception):
+                raise self.releases
+            out = self.releases
         elif args[:2] == ["gh", "api"] and "pulls?state=open" in args[2]:
             out = json.dumps(self.pulls)
         elif args[:4] == ["gh", "api", "-X", "POST"] and args[4].endswith("/pulls"):
@@ -370,6 +375,249 @@ class UnattendedReleaseTest(unittest.TestCase):
         release, _ = ReleaseNextPlanTest().release(marker=129, tags=(128,))
         with self.assertRaisesRegex(ValueError, "1.1.128 must use a newer build than 129"):
             release.plan("1.1.128")
+
+
+class StagedCleanupTest(unittest.TestCase):
+    lookup = ["gh", "api", "repos/TrebuchetDynamics/fractal-forge/releases", "--hostname", "github.com",
+              "--paginate", "--slurp"]
+
+    @staticmethod
+    def published(version, **fields):
+        return dict({"tag_name": f"v{version}", "draft": False, "prerelease": False,
+                     "published_at": "2026-12-21T12:00:00Z"}, **fields)
+
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.runner = FakeRunner(branch=None)
+        self.runner.releases = json.dumps([[self.published("1.2.2"), self.published("1.2.1")],
+                                          [self.published("1.2.0")]])
+        release = release_next.Release(run=self.runner, play_status=lambda: {})
+        self.marker = self.enterContext(patch.object(release, "marker_at", return_value=("1.2.3", 142)))
+        self.space = self.enterContext(patch.object(release_next, "disk_blockers", return_value=[]))
+        self.enterContext(patch.dict(release_next.os.environ, TMPDIR=str(self.root), HOME=str(self.root),
+                                     AUTOWORK_CACHE=str(self.root / ".cache/fractal-forge-release")))
+        self.enterContext(patch.multiple(release_next, ROOT=self.root, Release=lambda: release,
+                                         local_defaults=lambda: [], lane_blockers=lambda: []))
+        self.enterContext(patch.object(release_next, "distribute", return_value={"github": {"status": "published"}}))
+        self.before_build = []
+
+        def lanes(mode, plan, artifact_dir):
+            if mode == "prepare":
+                self.before_build.append(self.snapshot())
+            return {"status": "partial", "shared_checks": SharedGateTest.PASSED}
+
+        self.enterContext(patch.object(release, "lanes", side_effect=lanes))
+
+    def snapshot(self):
+        return {p: p.read_bytes() for p in self.root.rglob("*") if p.is_file() and not p.is_symlink()}
+
+    def launch(self, *args, expected=0):
+        with (patch.object(sys, "stdout", new_callable=StringIO) as out,
+              patch.object(sys, "stderr", new_callable=StringIO) as err):
+            self.assertEqual(release_next.main(list(args)), expected)
+        return out.getvalue() + err.getvalue()
+
+    def stage(self, version="1.2.0", *, all_lanes=False):
+        import release_platform_lanes as lanes
+        directory = release_next.attempt_directory(self.root, version)
+        build = str(release_next.build_number(version))
+        identity = {"version": version, "build_number": build, "commit": "a" * 40}
+        abis = ("armeabi-v7a", "arm64-v8a", "x86_64")
+        names = {"web": [f"fractal-forge-web-v{version}.tar.gz"]}
+        if all_lanes:
+            names.update(android_play=[f"fractal-forge-android-v{version}.aab",
+                                       *(f"fractal-forge-android-{abi}-v{version}.apk" for abi in abis)],
+                         linux=[f"fractal-forge-linux-x64-v{version}.tar.gz"],
+                         fdroid=[f"fdroid/fractal-forge-fdroid-v{version}-{abi}-unsigned.apk" for abi in abis])
+        rows = {lane: {"status": "skipped-unavailable"} for lane in lanes.LANES}
+        packages = []
+        verified = []
+        for lane in lanes.LANES:
+            if lane not in names:
+                continue
+            for index, name in enumerate(names[lane]):
+                path = directory / name
+                path.parent.mkdir(exist_ok=True)
+                path.write_bytes(name.encode())
+                packages.append(path)
+                fields = {**identity, "sha256": lanes.sha256_file(path)}
+                if lane == "fdroid":
+                    fields.update(base_build_number=fields.pop("build_number"), abi=abis[index],
+                                  version_code=f"{build}{index + 1}", unsigned="true")
+                Path(f"{path}.provenance").write_text("".join(f"{k}={v}\n" for k, v in fields.items()))
+            records = lanes.verify_artifact_receipts(lane, identity, directory)
+            self.assertEqual(len(records), len(names[lane]))
+            verified.extend(records)
+            rows[lane] = {**identity, "status": "verified", "artifacts": records, "artifact_verdict": "passed",
+                          "candidate_verdict": "passed", "candidate": f"{lane}:{version}+{build}@{identity['commit']}"}
+        campaign = {"schemaVersion": 1, "mode": "best-effort-publish", "status": "partial", "identity": identity,
+                    "lanes": rows, "verified_artifacts": verified, "evidence": {"status": "verified"}}
+        (directory / "campaign.json").write_text(json.dumps(campaign))
+        return directory, packages
+
+    def test_reclaims_only_proven_old_packages_before_build_and_only_once(self):
+        directory, packages = self.stage(all_lanes=True)
+        _, retry = self.stage()
+        for version in ("1.2.1", "1.2.2", "1.2.3"):
+            self.stage(version)
+            self.stage(version)
+        self.stage("1.1.138")  # not in the release inventory
+        for name in ("summary.json", "SHA256SUMS", "stage-logs/log.json", "evidence/release-manifest.json",
+                     "play-publication-receipt.json", "verification.txt", "app-debug.apk", "other.tar.gz",
+                     "fdroid/build/app.apk", "fdroid-metadata/recipe.tar.gz", "web/index.html",
+                     "fdroid-references/fractal-forge-android-arm64-v8a-v1.2.0.apk"):
+            path = directory / name
+            path.parent.mkdir(exist_ok=True, parents=True)
+            path.write_bytes(b"untouched")
+        cache = self.root / ".cache/fractal-forge-release/toolchain"
+        cache.parent.mkdir(parents=True)
+        cache.write_bytes(b"sdk")
+        keep = self.snapshot()
+        size = sum(len(keep.pop(p)) for p in packages + retry)
+        output = self.launch()
+        self.assertEqual(self.before_build, [keep])
+        self.assertEqual(output.count("Staged cleanup:"), 1)
+        self.assertIn(f"removed 10 files ({size} bytes)", output)
+        self.assertIn("removed 0 files (0 bytes)", self.launch())
+        self.assertEqual({p: p.read_bytes() for p in keep}, keep)
+        self.assertEqual([c for c in self.runner.calls if c[0] != "git"], [self.lookup] * 2)
+        for call in self.runner.calls:
+            if call[0] == "git":
+                self.assertIn(call[1], ("status", "fetch", "rev-parse", "ls-remote", "tag", "show", "symbolic-ref", "switch"))
+                if call[1] == "switch":
+                    self.assertIn("--detach", call)
+
+    def test_numeric_order_drafts_and_prereleases(self):
+        self.marker.return_value = ("1.2.11", 150)
+        self.runner.releases = json.dumps([[self.published(v) for v in ("1.2.9", "1.2.8", "1.2.10")],
+                                           [self.published("1.1.137", draft=True, published_at=None),
+                                            self.published("1.1.138", prerelease=True), self.published("1.2.11-rc1")]])
+        _, expired = self.stage("1.2.8")
+        protected = [self.stage(v)[1][0] for v in ("1.1.137", "1.1.138", "1.2.9", "1.2.10")]
+        self.launch()
+        self.assertFalse(expired[0].exists())
+        self.assertTrue(all(path.exists() for path in protected))
+
+    def test_active_retry_is_protected_even_outside_the_two_newest(self):
+        self.marker.return_value = ("1.2.0", 139)
+        self.stage()
+        self.stage()
+        before = self.snapshot()
+        self.launch("--version", "1.2.0")
+        self.assertEqual(self.before_build, [before])
+
+    def test_lookup_must_be_complete_with_three_distinct_stable_versions(self):
+        _, packages = self.stage()
+        releases = sum(json.loads(self.runner.releases), [])
+        for result in ("", "[", json.dumps([releases[1:] + releases[1:2]]), json.dumps([releases, None]),
+                       json.dumps([releases, [{"tag_name": "v1.2.4"}]]),
+                       json.dumps([[*releases[:2], self.published("1.2.0", published_at=None)]]),
+                       subprocess.TimeoutExpired(self.lookup, 60), subprocess.CalledProcessError(1, self.lookup)):
+            with self.subTest(result=result):
+                self.runner.releases = result
+                self.assertIn("Staged cleanup: skipped", self.launch())
+                self.assertTrue(packages[0].exists())
+
+    def test_invalid_campaign_receipt_or_unrecognized_attempt_never_authorizes_removal(self):
+        for key, value in (("bytes", 1), ("sha256", "0" * 64), ("path", "/stale/copy.tar.gz"),
+                           ("name", "elsewhere.tar.gz")):
+            directory, _ = self.stage()
+            path = directory / "campaign.json"
+            campaign = json.loads(path.read_text())
+            for record in (campaign["verified_artifacts"][0], campaign["lanes"]["web"]["artifacts"][0]):
+                record[key] = value
+            path.write_text(json.dumps(campaign))
+        for key, value in (("identity", {}), ("verified_artifacts", []), ("mode", "unknown"), ("lanes", None)):
+            directory, _ = self.stage()
+            path = directory / "campaign.json"
+            path.write_text(json.dumps({**json.loads(path.read_text()), key: value}))
+        directory, _ = self.stage()
+        (directory / "campaign.json").write_text("{")
+        directory, _ = self.stage()
+        path = directory / "campaign.json"
+        campaign = json.loads(path.read_text())
+        campaign["lanes"]["web"]["commit"] = "b" * 40
+        path.write_text(json.dumps(campaign))
+        _, packages = self.stage()
+        receipt = Path(f"{packages[0]}.provenance")
+        receipt.write_text(receipt.read_text().replace("build_number=139", "build_number=138"))
+        _, packages = self.stage()
+        Path(f"{packages[0]}.provenance").unlink()
+        _, packages = self.stage()
+        packages[0].write_bytes(b"x" * packages[0].stat().st_size)
+        _, packages = self.stage(all_lanes=True)
+        receipt = next(p for p in packages if p.parent.name == "fdroid")
+        sidecar = Path(f"{receipt}.provenance")
+        sidecar.write_text(sidecar.read_text().replace("unsigned=true", "unsigned=false"))
+        directory, _ = self.stage()
+        directory.rename(directory.with_name("release-1.2.0-backup"))
+        before = self.snapshot()
+        self.launch()
+        self.assertEqual(self.before_build, [before])
+
+    def test_even_a_receipted_unrecognized_apk_is_not_a_delivery_package(self):
+        directory, packages = self.stage(all_lanes=True)
+        apk = packages[1]
+        other = directory / apk.name.replace("armeabi-v7a", "debug")
+        apk.rename(other)
+        Path(f"{apk}.provenance").rename(f"{other}.provenance")
+        path = directory / "campaign.json"
+        path.write_text(path.read_text().replace(apk.name, other.name))
+        before = self.snapshot()
+        self.launch()
+        self.assertEqual(self.before_build, [before])
+
+    def test_symlinked_artifact_root_is_not_opened(self):
+        self.stage()
+        root = self.root / "release-artifacts"
+        target = root.rename(self.root / "outside")
+        root.symlink_to(target)
+        before = self.snapshot()
+        self.assertIn("skipped", release_next.cleanup_staged(self.runner, "1.2.3"))
+        self.assertEqual(self.snapshot(), before)
+        self.assertFalse(self.runner.calls)
+
+    def test_links_and_non_regular_files_are_not_traversed(self):
+        for kind in ("attempt", "campaign", "fdroid", "package", "receipt", "fifo"):
+            directory, packages = self.stage(all_lanes=kind == "fdroid")
+            path = {"attempt": directory, "campaign": directory / "campaign.json", "fdroid": directory / "fdroid",
+                    "package": packages[0], "receipt": Path(f"{packages[0]}.provenance"), "fifo": packages[0]}[kind]
+            target = self.root / kind
+            path.rename(target)
+            if kind == "fifo":
+                release_next.os.mkfifo(path)
+            else:
+                path.symlink_to(target)
+        before = self.snapshot()
+        self.launch()
+        self.assertEqual(self.before_build, [before])
+        self.assertTrue(path.is_fifo())
+
+    def test_unlink_failure_reports_only_actual_removals(self):
+        _, packages = self.stage(all_lanes=True)
+        unlink = release_next.os.unlink
+
+        def remove(name, **kwargs):
+            if name.endswith(".apk"):
+                raise PermissionError(name)
+            unlink(name, **kwargs)
+
+        size = packages[0].stat().st_size
+        with patch.object(release_next.os, "unlink", side_effect=remove):
+            output = self.launch()
+        self.assertIn(f"removed 1 file ({size} bytes)", output)
+        self.assertFalse(packages[0].exists())
+        self.assertTrue(all(p.exists() for p in packages[1:]))
+
+    def test_no_lookup_or_cleanup_on_dry_run_or_failed_preflight(self):
+        self.stage()
+        before = self.snapshot()
+        self.launch("--dry-run")
+        self.space.return_value = ["/tmp: 3.2 GB free; minimum 8 GB"]
+        self.assertIn("fix disk space before releasing", self.launch(expected=1))
+        self.assertNotIn(self.lookup, self.runner.calls)
+        self.assertFalse(self.before_build)
+        self.assertEqual(self.snapshot(), before)
 
 
 class DotenvTest(unittest.TestCase):

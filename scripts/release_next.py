@@ -22,6 +22,7 @@ only stops chaining them by hand. An ambiguous remote write is never retried.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -32,16 +33,18 @@ import subprocess
 import sys
 import tempfile
 import time
+from contextlib import ExitStack
 from dataclasses import dataclass, field
-from datetime import timedelta
+from datetime import datetime, timedelta
 from pathlib import Path
-from typing import Callable
+from typing import BinaryIO, Callable
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from release_version import build_number, version_name
 
-REPO = os.environ.get("GITHUB_RELEASE_REPO", "TrebuchetDynamics/fractal-forge")
+DEFAULT_REPO = "TrebuchetDynamics/fractal-forge"
+REPO = os.environ.get("GITHUB_RELEASE_REPO", DEFAULT_REPO)
 CHANGELOGS = "fastlane/metadata/android/en-US/changelogs"
 SPANISH_CHANGELOGS = "fastlane/metadata/android/es-ES/changelogs"
 MARKER = "fdroid/version.properties"
@@ -52,10 +55,11 @@ FDROID_BUILD_CHECK = "scripts/ci/fdroid-build-check.sh"
 Runner = Callable[..., subprocess.CompletedProcess]
 
 
-def _run(args: list[str], *, input: str | None = None, check: bool = True) -> subprocess.CompletedProcess:
+def _run(args: list[str], *, input: str | None = None, check: bool = True,
+         timeout: int | None = None) -> subprocess.CompletedProcess:
     progress = args[:2] == [sys.executable, "scripts/release_platform_lanes.py"]
     return subprocess.run(args, cwd=ROOT, input=input, text=True, stdout=subprocess.PIPE,
-                          stderr=None if progress else subprocess.PIPE, check=check)
+                          stderr=None if progress else subprocess.PIPE, check=check, timeout=timeout)
 
 
 def spanish_summary(notes: str) -> str:
@@ -622,6 +626,148 @@ def report(campaign: dict, steps: dict | None, *, plan: Plan, commit: str, elaps
     return status, "\n".join(lines)
 
 
+def _expired_versions(run: Runner, active: str) -> set[str]:
+    """Require a successful, complete GitHub inventory before considering any local files."""
+    result = run(["gh", "api", f"repos/{REPO}/releases", "--hostname", "github.com",
+                  "--paginate", "--slurp"], timeout=60)
+    result.check_returncode()
+    pages = json.loads(result.stdout)
+    if not isinstance(pages, list) or not all(isinstance(page, list) for page in pages):
+        raise ValueError("invalid release pages")
+    component = r"(?:0|[1-9][0-9]*)"
+    stable = re.compile(rf"v{component}\.{component}\.{component}")
+    published = set()
+    for page in pages:
+        for row in page:
+            if not isinstance(row["draft"], bool) or not isinstance(row["prerelease"], bool):
+                raise ValueError("invalid release flags")
+            tag = row["tag_name"]
+            if row["draft"] or row["prerelease"] or not stable.fullmatch(tag):
+                continue
+            datetime.strptime(row["published_at"], "%Y-%m-%dT%H:%M:%SZ")
+            published.add(tag[1:])
+
+    def numeric(version: str) -> tuple[int, ...]:
+        return tuple(map(int, version.split(".")))
+
+    return {v for v in sorted(published, key=numeric)[:-2] if numeric(v) < numeric(active)}
+
+
+def _open_directory(stack: ExitStack, name: str, parent: int | None = None) -> int:
+    fd = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=parent)
+    stack.callback(os.close, fd)
+    return fd
+
+
+def _regular_file(parent: int, name: str) -> BinaryIO:
+    fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=parent)
+    info = os.fstat(fd)
+    if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1:
+        os.close(fd)
+        raise ValueError("not a regular file")
+    return os.fdopen(fd, "rb")
+
+
+def _staged_packages(stack: ExitStack, parent: int, path: Path, version: str) -> list[tuple[int, str, os.stat_result]]:
+    """Validate the entire attempt first. Record paths are comparisons, never filesystem inputs."""
+    from release_platform_lanes import LANES, _lane_artifact_patterns
+
+    attempt = _open_directory(stack, path.name, parent)
+    with _regular_file(attempt, "campaign.json") as stream:
+        campaign = json.load(stream)
+    build = str(build_number(version))
+    commit = campaign["identity"]["commit"]
+    identity = {"version": version, "build_number": build, "commit": commit}
+    lanes = campaign["lanes"]
+    if (campaign["schemaVersion"] != 1 or campaign["mode"] not in ("best-effort-prepare", "best-effort-publish")
+            or campaign["status"] not in ("complete", "partial") or campaign["evidence"]["status"] != "verified"
+            or not re.fullmatch("[0-9a-f]{40}", commit) or not identity.items() <= campaign["identity"].items()
+            or set(lanes) != set(LANES)):
+        raise ValueError("unrecognized campaign")
+    verified = [item for lane in LANES if lanes[lane]["status"] == "verified" for item in lanes[lane]["artifacts"]]
+    if not verified or verified != campaign["verified_artifacts"]:
+        raise ValueError("incomplete verified subset")
+
+    packages = []
+    abis = ("armeabi-v7a", "arm64-v8a", "x86_64")
+    for lane in ("android_play", "fdroid", "linux", "web"):
+        row = lanes[lane]
+        if row["status"] != "verified":
+            continue
+        if (row["artifact_verdict"] != "passed" or row["candidate_verdict"] != "passed"
+                or row["candidate"] != f"{lane}:{version}+{build}@{commit}" or not identity.items() <= row.items()):
+            raise ValueError("unverified lane identity")
+        expected = [Path(pattern.replace("*", abi)) for pattern in _lane_artifact_patterns(lane, version)
+                    for abi in (abis if "*" in pattern else ("",))]
+        records = {item["name"]: item for item in row["artifacts"]}
+        if len(row["artifacts"]) != len(expected) or set(records) != {p.name for p in expected}:
+            raise ValueError("unexpected staged artifacts")
+        directory = _open_directory(stack, "fdroid", attempt) if lane == "fdroid" else attempt
+        for index, relative in enumerate(expected):
+            name = relative.name
+            record = records[name]
+            if record["path"] != str(path / relative):
+                raise ValueError("unexpected staged path")
+            with _regular_file(directory, name + ".provenance") as receipt:
+                lines = receipt.read().decode().splitlines()
+                fields = dict(line.split("=", 1) for line in lines)
+            if lane == "fdroid" and (fields["abi"] != abis[index] or fields["unsigned"] != "true"
+                                     or fields["version_code"] != build + ABI_SUFFIXES[index]):
+                raise ValueError("unsigned APK provenance mismatch")
+            build_key = "base_build_number" if lane == "fdroid" else "build_number"
+            if (len(fields) != len(lines) or fields["version"] != version or fields[build_key] != build
+                    or fields["commit"] != commit
+                    or fields["sha256"] != record["sha256"]):
+                raise ValueError("provenance mismatch")
+            with _regular_file(directory, name) as binary:
+                info = os.fstat(binary.fileno())
+                if (not info.st_size or type(record["bytes"]) is not int or info.st_size != record["bytes"]
+                        or hashlib.file_digest(binary, "sha256").hexdigest() != record["sha256"]):
+                    raise ValueError("staged binary mismatch")
+            packages.append((directory, name, info))
+    return packages
+
+
+def cleanup_staged(run: Runner, active: str) -> str:
+    """Best effort under the launcher lock; count only successful unlinks."""
+    if sys.platform != "linux" or REPO != DEFAULT_REPO:
+        return "skipped (requires the Linux launcher and canonical repository)"
+    root = ROOT / "release-artifacts"
+    removed = total = skipped = 0
+    with ExitStack() as stack:
+        try:
+            parent = _open_directory(stack, str(root))
+            attempts = os.listdir(parent)
+        except FileNotFoundError:
+            return "removed 0 files (0 bytes)"
+        except OSError:
+            return "skipped (unsafe or inaccessible release-artifacts)"
+        try:
+            expired = _expired_versions(run, active)
+        except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, RecursionError):
+            return "skipped (GitHub release lookup failed or incomplete)"
+        if not expired:
+            return "skipped (no confirmed versions outside retention)"
+        for name in attempts:
+            match = re.fullmatch(r"release-([0-9]+\.[0-9]+\.[0-9]+)(?:-[a-z0-9_]{8})?", name)
+            if not match or match[1] not in expired:
+                continue
+            try:
+                with ExitStack() as attempt:
+                    packages = _staged_packages(attempt, parent, root / name, match[1])
+                    for directory, filename, info in packages:
+                        current = os.stat(filename, dir_fd=directory, follow_symlinks=False)
+                        if not os.path.samestat(info, current) or info.st_ctime_ns != current.st_ctime_ns:
+                            raise ValueError("staged file changed")
+                        os.unlink(filename, dir_fd=directory)
+                        removed += 1
+                        total += info.st_size
+            except (OSError, KeyError, TypeError, ValueError, RecursionError):
+                skipped += 1
+    detail = f"; attempts skipped (missing or unverifiable files): {skipped}" if skipped else ""
+    return f"removed {removed} {'file' if removed == 1 else 'files'} ({total} bytes){detail}"
+
+
 def attempt_directory(root: Path, version: str) -> Path:
     path = root / "release-artifacts" / f"release-{version}"
     try:
@@ -713,6 +859,7 @@ def main(argv: list[str] | None = None) -> int:
     try:
         commit = release.open_and_merge_prep(plan) if plan.needs_prep else plan.base_commit
         release.checkout_release_commit(commit)
+        print(f"Staged cleanup: {cleanup_staged(release.run, plan.version)}", flush=True)
         artifact_dir = attempt_directory(ROOT, plan.version)
         campaign = release.lanes("prepare", plan, artifact_dir)
         blocker = shared_gate_blocker(campaign)
