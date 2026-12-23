@@ -1069,6 +1069,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(tangentFraming);
+  final viewerPanel = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1096.json')
+      .readAsStringSync()) as Map;
+  expect(viewerPanel.keys, unorderedEquals([
+    ...languages.keys,
+    'test/migration/support/module_semantics_oracle.dart',
+  ]));
+  applyTransition(viewerPanel);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
