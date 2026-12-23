@@ -435,6 +435,7 @@ void main() {
       cosPlusOneFramingTask,
       juliaDeDeepZoomTask,
       tangentFramingTask,
+      logPolarZoomTask,
       tricornEightJuliaTask,
     ];
     final maintenanceTasks = [
