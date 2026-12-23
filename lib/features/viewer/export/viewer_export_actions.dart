@@ -535,6 +535,14 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       if (_exportSession.freezeFrame) setState(_finishExportFlow);
       return;
     }
+    // The renderer freeze does not suspend controller timers. Stop them at
+    // submission so the boundary cannot drift from the caption in the picker.
+    final looper = _looperController;
+    if (looper != null && looper.isPlaying) looper.stop();
+    if (controller.isAnimatingParams) {
+      controller.cancelParamAnimation();
+      _viewerRecordHistory(context, immediate: true);
+    }
     if (!_exportSession.freezeFrame) {
       final resume = _pauseAutoExploreForExportFlow();
       setState(() {

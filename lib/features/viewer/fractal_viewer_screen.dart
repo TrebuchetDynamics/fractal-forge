@@ -3221,11 +3221,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final share = ViewerShareCommands(
                 quickSave: () {
                   _dismissEditHint();
-                  // Save the visible camera, not a later frame of the glide.
-                  if (activeController.paramAnimationOwnsView) {
-                    activeController.cancelParamAnimation();
-                    _recordHistory(context, immediate: true);
-                  }
                   _saveCurrentImage(context);
                 },
                 openExport: () => _openExport(context),

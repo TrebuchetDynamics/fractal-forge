@@ -4194,6 +4194,58 @@ void main() {
         };
       }
 
+      testWidgets('holding Share freezes the playing camera before the picker',
+          (tester) async {
+        controller.selectModule(registry.byId('julia'), animate: false);
+        final exports = _LooperExportService(
+          cameraController: controller,
+          pickerDelay: const Duration(milliseconds: 300),
+        );
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await buildLoop(tester);
+        await tester.tap(find.byKey(const ValueKey('viewerPlayButton')));
+        await tester.pump(const Duration(seconds: 1));
+        await tester
+            .longPress(find.byKey(const ValueKey('viewerSaveShareButton')));
+        final submitted = controller.view;
+        expect(exports.pickerCalls, 1);
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(exports.capturedCameraViews.single.zoom, submitted.zoom);
+        expect(exports.saveCalls, 1);
+        await tester.tap(find.byType(SnackBarAction));
+        await tester.pumpAndSettle();
+        final link = DeepLinkService.parseIncomingLink(
+            exports.sharedText!.split('\n')[1])!;
+        expect(link.zoom, closeTo(submitted.zoom, 1e-6));
+        historyProvider.cancelPendingRecord();
+      });
+
+      testWidgets('Share freezes an in-flight Edit before destination selection',
+          (tester) async {
+        controller.selectModule(registry.byId('julia'), animate: false);
+        final frames = <Map<String, Object>>[];
+        final exports = _LooperExportService(
+          pickerDelay: const Duration(milliseconds: 300),
+          onCapture: () => frames.add(Map.of(controller.params)),
+        );
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        action(tester, 'options')();
+        await tester.pumpAndSettle();
+        controller.randomizeParams(random: math.Random(42));
+        await tester.pump(const Duration(milliseconds: 100));
+        expect(controller.isAnimatingParams, isTrue);
+        final submitted = Map.of(controller.params);
+        await tester.tap(find.byKey(const ValueKey('exportShareButton')));
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(frames.last, submitted);
+        expect(exports.shareCalls, 1);
+        historyProvider.cancelPendingRecord();
+      });
+
       testWidgets('submission freezes the latest completed wall for this export only',
           (tester) async {
         final exports = _WallExportService();

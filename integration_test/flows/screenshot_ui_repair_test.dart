@@ -254,14 +254,24 @@ void main() {
         // The host runner verifies/captures Android's actual chooser, then
         // cancels it. No recipient is selected and no message is transmitted.
         debugPrint('[ui-repair-native-share] $language');
+        // The options sheet now closes *before* rendering and platform share.
+        // Wait for the viewer to finish that submission, not just the pop.
+        final viewer = tester.state<FractalViewerRouteState>(
+            find.byType(FractalViewerScreen));
         for (var attempt = 0;
-            attempt < 200 && find.byType(ExportOptionsSheet).evaluate().isNotEmpty;
+            attempt < 200 && viewer.isNavigationBlocked;
             attempt++) {
           await tester.pump(const Duration(milliseconds: 100));
         }
-        expect(find.byType(ExportOptionsSheet), findsNothing,
-            reason:
-                'Native chooser cancellation must finish without a stuck sheet.');
+        await pumpForUiTransition(tester);
+        expect(viewer.isNavigationBlocked, isFalse,
+            reason: 'Native chooser cancellation must release the viewer.');
+        expect(find.byType(ExportOptionsSheet), findsNothing);
+        expect(
+            find.byWidgetPredicate((widget) => widget is Text &&
+                (widget.data == l10n.exportSaved ||
+                    widget.data == l10n.exportSavedAppFolderOnly)),
+            findsOneWidget);
         await capture('$language-native-after-share');
 
         final nativePhysicalWidth = tester.view.physicalSize.width;
