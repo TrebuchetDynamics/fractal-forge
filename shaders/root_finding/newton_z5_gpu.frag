@@ -17,6 +17,7 @@ uniform float uBailout;
 uniform float uColorScheme;
 uniform float uTransparentBg; // 9
 uniform float uRelaxation;     // 10
+uniform vec3 uLocalView;       // 11-13: center residual, inverse zoom (0 disables)
 
 out vec4 fragColor;
 
@@ -48,6 +49,49 @@ vec2 cdiv(vec2 a, vec2 b) {
   return vec2(a.x*b.x+a.y*b.y, a.y*b.x-a.x*b.y)/d;
 }
 
+const int MAX_ITERS = 500;
+
+// Carry the pixel displacement separately until the orbit has stretched it.
+// For a = 1/z and b = 1/(z+d), factor b^4 - a^4 instead of subtracting
+// nearly equal floats. This is still the same relaxed Newton map, not DF2.
+vec2 localOrbit(vec2 delta, int target, out int it) {
+  vec2 z = uCenter;
+  float weight = uRelaxation * 0.2;
+  float limit = max(uBailout*uBailout, 64.0);
+  it = 0;
+  // Seven steps span the first two expansions at the reported view. Stop
+  // earlier near the pole or once the offset is large enough for float32.
+  for (int j = 0; j < 7; j++) {
+    if (j >= target || dot(z,z) < 0.01 || dot(delta,delta) > 1e-6) break;
+    vec2 a = vec2(z.x, -z.y) / dot(z,z);
+    vec2 pixel = z + delta;
+    vec2 b = vec2(pixel.x, -pixel.y) / dot(pixel,pixel);
+    vec2 a2 = cmul(a,a);
+    vec2 diff = -cmul(cmul(delta, cmul(a,b)), cmul(a+b, a2+cmul(b,b)));
+    vec2 step = 0.2 * (z - cmul(a2,a2));
+    vec2 offsetStep = 0.2 * (delta - diff);
+    z -= uRelaxation * step;
+    delta -= uRelaxation * offsetStep;
+    if (dot(step+offsetStep,step+offsetStep) < 1e-12 ||
+        dot(z+delta,z+delta) > limit) return z + delta;
+    it++;
+  }
+  z += delta;
+  // (z^5-1)/(5z^4) = (z - 1/z^4)/5. Avoid forming z^5 per pixel.
+  for (int j = 0; j < MAX_ITERS; j++) {
+    if (it >= target) break;
+    vec2 z2 = cmul(z,z);
+    vec2 z4 = cmul(z2,z2);
+    float d = dot(z4,z4);
+    if (d < 4e-22) return vec2(-1e10); // Same pole guard as cdiv.
+    vec2 step = z - vec2(z4.x, -z4.y) / d;
+    z -= weight * step;
+    if (dot(step,step) < 25e-12 || dot(z,z) > limit) break;
+    it++;
+  }
+  return z;
+}
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
@@ -56,22 +100,30 @@ void main() {
   vec2 z = uv / max(0.000001, uZoom) + uCenter;
   vec2 z0 = z;
 
-  const int MAX_ITERS = 500;
   int target = int(clamp(uIterations, 0.0, float(MAX_ITERS)));
   int it = 0;
 
-  for (int j = 0; j < MAX_ITERS; j++) {
-    if (j >= target) { it = target; break; }
-    vec2 z2 = cmul(z, z);
-    vec2 z4 = cmul(z2, z2);
-    vec2 z5 = cmul(z4, z);
-    vec2 fz  = z5 - vec2(1.0, 0.0);  // z^5 - 1
-    vec2 fpz = 5.0 * z4;              // 5z^4
-    vec2 step = cdiv(fz, fpz);
-    z = z - uRelaxation * step;
-    if (dot(step,step) < 1e-12)               { it = j; break; }
-    if (dot(z,z) > max(uBailout*uBailout, 64.0)) { it = j; break; }
-    it = j + 1;
+  if (uLocalView.z > 0.0) {
+    vec2 delta = uLocalView.xy + uv * uLocalView.z;
+    z0 = uCenter + delta;
+    z = localOrbit(delta, target, it);
+    // Far beyond bailout only direction matters. Keep root distances and
+    // the boundary exponential in range even next to the pole.
+    if (dot(z,z) > 64.0) z *= 8.0 / length(z);
+  } else {
+    for (int j = 0; j < MAX_ITERS; j++) {
+      if (j >= target) { it = target; break; }
+      vec2 z2 = cmul(z, z);
+      vec2 z4 = cmul(z2, z2);
+      vec2 z5 = cmul(z4, z);
+      vec2 fz  = z5 - vec2(1.0, 0.0);  // z^5 - 1
+      vec2 fpz = 5.0 * z4;              // 5z^4
+      vec2 step = cdiv(fz, fpz);
+      z = z - uRelaxation * step;
+      if (dot(step,step) < 1e-12)               { it = j; break; }
+      if (dot(z,z) > max(uBailout*uBailout, 64.0)) { it = j; break; }
+      it = j + 1;
+    }
   }
 
   if (it >= target) {

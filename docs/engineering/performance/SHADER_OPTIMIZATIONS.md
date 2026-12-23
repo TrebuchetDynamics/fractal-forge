@@ -8,6 +8,37 @@ Flutter shader assets are declared under `flutter.shaders` in `pubspec.yaml`. Th
 
 Standard escape-time modules use the slot definitions in `lib/core/modules/builders/uniform_layout.dart` and the setter in `lib/core/modules/builders/escape_time/builder.dart`. Slots 0 through 9 hold shared values. Extra parameters start at slot 10. Ray-marched 3D modules share a frame/camera prefix through `setRaymarched3DFrameUniforms()`: time at slot 0, resolution at 1–2, pan target (`uMousePos`) at 3–4, zoom at 5, and rotation at 6–8. Module-specific 3D parameters follow that prefix. Mandelbrot double-float has its own layout. Do not reuse an index across shader families without checking its matching builder and shader declarations.
 
+## Newton z⁵−1 at the saved zoom (#1051)
+
+Before the change, the shared URL already loaded the requested camera and settings.
+`newton_z5` uses the float32 shader, not the Mandelbrot double-float path, a
+reference-orbit texture or a native CPU formula. The policy's `1e7` GPU ceiling
+is not a detail guarantee. At `y = -0.4468967651` float32 spacing is `2^-25`;
+at zoom `109864.2` a 384-pixel short side spans only `2.37e-8` per pixel.
+Adding each offset directly to the center lost entire rows.
+
+From zoom `1e4`, slots 11–13 carry the residual from a binary grid origin and
+inverse zoom. The shader propagates the offset separately for up to seven
+Newton steps, then returns to ordinary float32. This improves this region, not
+the precision tier: rounding can still move fine basin boundaries or merge
+samples at higher zoom. The shader caps work at 500 steps; web/mobile viewer
+budgets still cap at 160 without changing the saved 500. Shallow views and
+`newton_z5_nova` use the original path.
+
+Linux Flutter 3.47.9 `flutter_tester`, `FractalCanvas` at time zero, 384²,
+500 iterations, bailout 8, relaxation 1.76, scheme 22. Same worker, one warm-up
+then median of seven draws through raw RGBA readback, with a +10% regression
+budget chosen before measurement. These are raster-worker timings, not GPU FPS.
+The [focused test](../../../test/modules/newton_z5_deep_zoom_test.dart) has the
+exact camera inputs. Both deep frames went from 79 repeated row pairs and 14
+black pixels to zero of each. SHA-256 values are for raw RGBA.
+
+| Camera | Base `d9931962` → new (ms) | Base SHA-256 → new |
+| --- | --- | --- |
+| Saved doubles | 329.405 → 315.501 | `615bb73f9456321d2a48154c284969e08e0a07c8466f3d1f4da3f6e9445e3564` → `9c456d3c746f2467bbe71710946f91627604ae3ef59f5972b6cb59f5f9e04af2` |
+| Compact URL | 332.884 → 309.032 | `615bb73f9456321d2a48154c284969e08e0a07c8466f3d1f4da3f6e9445e3564` → `8ba8849868b5f528b72e1ae9c37ebd39944de3b54bcf5bc3210e49aa0295186b` |
+| Origin, zoom 1 | 141.598 → 142.113 | `2e07d00e50b8b0504879c09588f0e86bc08c7fdde36319502988301e4ad393be` unchanged |
+
 ## Coloring coverage
 
 `test/shaders/smooth_coloring_family_coverage_test.dart` checks the following bounded source-level smooth-coloring cases (family labels follow the test):

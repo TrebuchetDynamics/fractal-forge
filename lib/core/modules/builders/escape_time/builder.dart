@@ -201,6 +201,28 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
         return raw.clamp(p.min, p.max).toDouble();
       }
 
+      if (config.shaderAsset == 'shaders/root_finding/newton_z5_gpu.frag') {
+        // Keep the pixel offset separate from a stable, exactly representable
+        // origin. The shared Nova shader (and shallow views) must clear all
+        // three slots even when the renderer reuses a deep-view shader.
+        final local = config.id == 'newton_z5' && state.view.zoom >= 1e4;
+        if (local) {
+          final center = state.view.centerAsDouble;
+          const grid = 262144.0; // 2^18 cells per plane unit.
+          final x = (center.x * grid).roundToDouble() / grid;
+          final y = (center.y * grid).roundToDouble() / grid;
+          shader.setFloat(EscapeTimeUniformSlots.centerX, x);
+          shader.setFloat(EscapeTimeUniformSlots.centerY, y);
+          shader.setFloat(11, center.x - x);
+          shader.setFloat(12, center.y - y);
+          shader.setFloat(13, 1 / state.view.zoom);
+        } else {
+          shader.setFloat(11, 0);
+          shader.setFloat(12, 0);
+          shader.setFloat(13, 0);
+        }
+      }
+
       final customTail = config.setCustomTail;
       if (customTail != null) {
         customTail(
