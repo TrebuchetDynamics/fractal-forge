@@ -65,24 +65,6 @@ vec2 cmul(vec2 a, vec2 b) {
   return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
 }
 
-vec2 cdiv(vec2 a, vec2 b) {
-  float d = dot(b, b);
-  if (d < 1e-20) return vec2(1e10);
-  return vec2(a.x * b.x + a.y * b.y, a.y * b.x - a.x * b.y) / d;
-}
-
-vec2 csin(vec2 z) {
-  return vec2(sin(z.x) * cosh(z.y), cos(z.x) * sinh(z.y));
-}
-
-vec2 ccos(vec2 z) {
-  return vec2(cos(z.x) * cosh(z.y), -sin(z.x) * sinh(z.y));
-}
-
-vec2 ctan(vec2 z) {
-  return cdiv(csin(z), ccos(z));
-}
-
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
@@ -96,35 +78,52 @@ void main() {
   float bailoutSq = uBailout * uBailout;
   const int MAX_ITERS = 500;
   int target = int(clamp(uIterations, 0.0, float(MAX_ITERS)));
-  int it = 0;
-  float poleTrap = 1e9;
+  int it = target;
+  float poleSq = 1.0; // |cos(z₀)|²
+  float travel = 0.0;
+  vec2 previous = z;
 
   for (int j = 0; j < MAX_ITERS; j++) {
-    if (j >= target) { it = target; break; }
-    // d(tan(z)+c)/dc = (1 + tan²(z)) · der + 1
-    vec2 tan_z = ctan(z);
-    poleTrap = min(poleTrap, length(ccos(z)));
-    der = cmul(vec2(1.0, 0.0) + cmul(tan_z, tan_z), der) + vec2(1.0, 0.0);
-    z = tan_z + c;
-    if (dot(z, z) > bailoutSq) { it = j; break; }
-    it = j + 1;
+    if (j >= target) break;
+    // |cos(x+iy)|² = cos²(x) + sinh²(y). Reuse it for tan and the
+    // pole trap, without subtracting nearly equal terms at ±π/2.
+    float cx = cos(z.x);
+    float sy = sinh(z.y);
+    float d = cx * cx + sy * sy;
+    poleSq = min(poleSq, d);
+    vec2 tan_z = d < 1e-20 ? vec2(1e10)
+        : vec2(sin(z.x) * cx, sy * cosh(z.y)) / d;
+    if (schemeInt >= 50) {
+      der = cmul(vec2(1.0, 0.0) + cmul(tan_z, tan_z), der) + vec2(1.0, 0.0);
+    }
+    vec2 nextZ = tan_z + c;
+    vec2 delta = nextZ - z;
+    float stepSq = dot(delta, delta);
+    travel += stepSq;
+    if (dot(nextZ, nextZ) > bailoutSq) { z = nextZ; it = j; break; }
+    // An exact fixed point or two-cycle cannot escape or improve the
+    // trap. Every remaining step has the same squared length.
+    if (all(equal(nextZ, z)) || all(equal(nextZ, previous))) {
+      travel += float(target - j - 1) * stepSq;
+      break;
+    }
+    previous = z;
+    z = nextZ;
   }
 
+  float pole = -log(max(poleSq, 1e-20));
   if (it >= target) {
-    float phase = atan(z.y, z.x) / 6.28318530718 + 0.5;
-    float bands = smoothstep(0.34, 0.50, abs(sin(12.0 * z.x + 9.0 * z.y + 18.0 * uv.x)));
-    float poleGlow = exp(-6.0 * poleTrap);
-    float tBound = fract(phase + 0.20 * bands + 0.24 * poleGlow + 0.08 * length(z) + uTime * 0.0001);
-    vec3 col = palette(tBound, schemeInt) * (0.55 + 0.35 * bands + 0.40 * poleGlow);
+    // Colour the orbit, not screen-space bands: pole fans stay attached
+    // to the same plane coordinates as the camera pans and zooms.
+    float t = fract(1.25 * log(1.0 + travel) + 0.27 * pole + uTime * 0.0001);
+    vec3 col = palette(t, schemeInt) * (0.55 + 0.45 * cos(6.28318 * t));
     fragColor = vec4(linearToSRGB(col), uTransparentBg > 0.5 ? 0.9 : 1.0);
     return;
   }
 
-  float mag2      = max(1e-12, dot(z, z));
-  float smoothVal = float(it) - log2(log2(mag2 + 1.0));
-
   // ── Normal-map shading (colorScheme 50-63) ──────────────────────────────
   if (schemeInt >= 50) {
+    float smoothVal = float(it) - log2(log2(dot(z, z) + 1.0));
     float angle   = float(schemeInt - 50) * (3.14159265 / 13.0);
     vec2 lightDir = vec2(cos(angle), sin(angle));
 
@@ -144,7 +143,6 @@ void main() {
     return;
   }
 
-  float poleGlow = exp(-6.0 * poleTrap);
-  float t = fract(smoothVal / 64.0 + 0.24 * poleGlow + uTime * 0.0001);
-  fragColor = vec4(linearToSRGB(palette(t, schemeInt) * (0.65 + 0.40 * poleGlow)), 1.0);
+  float t = fract(0.08 * float(it) + 0.35 * pole + uTime * 0.0001);
+  fragColor = vec4(linearToSRGB(palette(t, schemeInt) * 0.42), 1.0);
 }

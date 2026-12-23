@@ -1908,8 +1908,34 @@ CpuFormula cpuFormulaForModuleId(String moduleId,
   double bailout,
   Vector2 juliaC,
 ) {
-  // Ported from shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag (CPU approximation, seed=0x262d6902)
-  return _cpu_synthetic(0x262d6902, x, y, iterations, bailout);
+  // Match tangent_gpu.frag's parameter plane, pole trap and orbit bands.
+  // The CPU renderer uses its shared cosine palette.
+  var zx = 0.0, zy = 0.0;
+  var previousX = 0.0, previousY = 0.0;
+  var poleSq = 1.0, travel = 0.0;
+  final bailoutSq = bailout * bailout;
+  for (var i = 0; i < iterations; i++) {
+    final cx = math.cos(zx), sy = sinh(zy);
+    final d = cx * cx + sy * sy;
+    poleSq = math.min(poleSq, math.max(d, 1e-20));
+    final nx = d < 1e-20 ? 1e10 : x + math.sin(zx) * cx / d;
+    final ny = d < 1e-20 ? 1e10 : y + sy * cosh(zy) / d;
+    if (nx * nx + ny * ny > bailoutSq) {
+      return palette(fract(0.08 * i - 0.35 * math.log(poleSq)));
+    }
+    final dx = nx - zx, dy = ny - zy;
+    final stepSq = dx * dx + dy * dy;
+    if ((nx == zx && ny == zy) || (nx == previousX && ny == previousY)) {
+      travel += (iterations - i) * stepSq;
+      break;
+    }
+    travel += stepSq;
+    previousX = zx;
+    previousY = zy;
+    zx = nx;
+    zy = ny;
+  }
+  return palette(fract(1.25 * math.log(1 + travel) - 0.27 * math.log(poleSq)));
 }
 
 (double r, double g, double b) _cpu_sinh_cosh(

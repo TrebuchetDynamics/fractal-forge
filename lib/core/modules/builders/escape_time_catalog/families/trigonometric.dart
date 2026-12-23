@@ -41,7 +41,16 @@ final List<EscapeTimeConfig> _trigonometricCatalog = [
     name: 'Tangent Fractal',
     shaderAsset:
         'shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag',
-    defaultIterations: 100,
+    // The short side spans [-2, 2], including both poles at ±π/2.
+    defaultZoom: 0.25,
+    defaultIterations: 150,
+    classicPreset: catalogPreset(
+      id: 'tangent-classic',
+      moduleId: 'tangent',
+      name: 'Classic',
+      params: {'iterations': 150.0, 'bailout': 4.0, 'colorScheme': 0},
+      view: FractalViewState.initial(),
+    ),
     extraPresets: [
       catalogPreset(
         id: 'tangent-relief',
