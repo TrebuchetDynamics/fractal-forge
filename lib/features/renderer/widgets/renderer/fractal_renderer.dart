@@ -446,6 +446,60 @@ class _FractalRendererState extends State<FractalRenderer>
     final controller = context.watch<FractalController>();
     final module = controller.module;
 
+    const logPolarLimit = PrecisionLadderPolicy.mandelbrotLogPolarMaxZoom;
+    final beyondLogPolarLimit =
+        module.id == 'mandelbrot_log_polar_tessellation' &&
+        controller.view.zoom > logPolarLimit;
+    Widget logPolarFallback({Widget? preview}) {
+      _stopAnimationTicker(reset: !widget.animationEnabled);
+      // Never export the smaller, zoomed-out preview as the saved camera.
+      widget.renderSnapshotSink?.snapshot = null;
+      return _wrapWithGestures(
+        Center(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              if (preview != null)
+                Flexible(
+                  child: ConstrainedBox(
+                    constraints: const BoxConstraints(
+                      maxWidth: 256,
+                      maxHeight: 256,
+                    ),
+                    child: AspectRatio(aspectRatio: 1, child: preview),
+                  ),
+                ),
+              Text(
+                '${l10n.deepestZoom}: ${logPolarLimit.toInt()}×',
+                textAlign: TextAlign.center,
+              ),
+              TextButton(
+                onPressed: widget.gesturesEnabled
+                    ? () {
+                        _stopGestureAnimationsForViewJump();
+                        widget.onUserInteraction?.call();
+                        controller.updateView(
+                          controller.view.copyWith(zoom: logPolarLimit),
+                        );
+                      }
+                    : null,
+                child: Text(l10n.navDockZoomOutTooltip),
+              ),
+            ],
+          ),
+        ),
+      );
+    }
+
+    // The CPU override has no matching recurrence for this module. Show
+    // the limit without substituting a synthetic image or loading a shader.
+    if (beyondLogPolarLimit &&
+        (widget.overrideChild != null ||
+            widget.renderPlan?.precision.usesCpuRenderer == true ||
+            _usePlaceholderSurface)) {
+      return logPolarFallback();
+    }
+
     if (module.id == 'julia_de' &&
         controller.view.zoom > FractalViewInputBounds.juliaDeMaxZoom) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
@@ -856,7 +910,7 @@ class _FractalRendererState extends State<FractalRenderer>
         ? baseIterations
         : _precisionLadderPolicy.scaledGpuIterations(
             baseIterations: baseIterations,
-            zoom: controllerView.zoom,
+            zoom: beyondLogPolarLimit ? logPolarLimit : controllerView.zoom,
             renderPath: renderPlan.precision.renderPath,
           );
     final effectiveIterations = module.id == 'fibonacci_complex_julia'
@@ -873,6 +927,23 @@ class _FractalRendererState extends State<FractalRenderer>
           );
     final gpuParams = Map<String, Object>.from(controllerParams)
       ..['iterations'] = effectiveIterations;
+    if (beyondLogPolarLimit) {
+      widget.onShaderFrame?.call();
+      return logPolarFallback(
+        preview: CustomPaint(
+          painter: FractalCanvas(
+            module: module,
+            state: FractalRenderState(
+              params: gpuParams,
+              view: controllerView.copyWith(zoom: logPolarLimit),
+              transparentBackground: controller.transparentBackground,
+            ),
+            time: 0,
+            shader: _currentFragmentShader(_program!),
+          ),
+        ),
+      );
+    }
     final truncatedJuliaDe = deepJuliaDe && effectiveIterations < baseIterations;
     if (truncatedJuliaDe) {
       gpuParams['juliaDePreview'] = true;
