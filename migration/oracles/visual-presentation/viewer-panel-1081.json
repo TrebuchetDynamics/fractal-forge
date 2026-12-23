@@ -5179,7 +5179,7 @@
         "lib/features/viewer/chrome/fractal_view_controls.dart": "6284e783d891555a55ce9d25e49918a6e3c559785f720990717047700fa2bb25",
         "lib/features/viewer/chrome/viewer_chrome_layout.dart": "221856545739818176d73a84289f8bf31dd6c4e1ab03fe8d9cab9de8480644b7",
         "lib/features/viewer/chrome/viewer_overlay_flow.dart": "62f2d99f9c103b7cf8b1a3d8e8c9caa1cd0cd22f1d880274f5d285919500e64b",
-        "lib/features/viewer/chrome/viewer_panel.dart": "14dc1b0608bdb00f06443de17373d0b0438083277ab47a3538e871e2eb2b0899",
+        "lib/features/viewer/chrome/viewer_panel.dart": "1da47917d0a8a476eed6424f5b2bd00f0dad731550ce746e75f79d4e0ffd2cf1",
         "lib/features/viewer/chrome/viewer_tools.dart": "dab843dfd8adf7a063d0c714977b8a0de89defbe4f55f71b3dc88eb157af03b1",
         "lib/features/viewer/chrome/zoom_scale_readout.dart": "7b10e09e471ff8f91374fad8bd757d51bb3988780d41b6814857ffa940a32785",
         "lib/features/viewer/diagnostics/gpu_health_probe.dart": "4aa81ad9751588d08ef54e3c3e90dc123fde4bb5bba440646c483284aabfc7a4",
@@ -11461,7 +11461,7 @@
       }
     }
   },
-  "candidate_identity": "8fa9d881ead415b2d7b3d32013460283eec0c7066d00d905d29f4d075fec3d2a",
+  "candidate_identity": "e1c16af15efb2dfe330a5429184d12c5ba5fab33cc88cca1bddd4383e31b7cb5",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},

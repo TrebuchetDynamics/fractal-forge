@@ -163,10 +163,16 @@ class ViewerPanel {
   }
 
   final _pointers = <int>{};
+  int? _insidePointer;
   PointerDownEvent? _tap;
 
-  /// A tap accepted by the renderer (also the semantic action on web).
-  void canvasTap() => close(ViewerPanelClose.outside);
+  void _inside(PointerDownEvent event) => _insidePointer = event.pointer;
+
+  /// Semantic activation may arrive without a pointer sequence. For physical
+  /// taps the bubbling listener owns dismissal, including wheel cancellation.
+  void canvasTap() {
+    if (_pointers.isEmpty) close(ViewerPanelClose.outside);
+  }
 
   /// A scale recognizer or wheel has claimed this sequence.
   void cancelTap() => _tap = null;
@@ -175,16 +181,23 @@ class ViewerPanel {
   /// gesture arena. Only a single completed, stationary outside press dismisses.
   void pointer(PointerEvent event) {
     if (event is PointerDownEvent) {
-      _tap = _pointers.isEmpty ? event : null;
+      _tap = _pointers.isEmpty && event.pointer != _insidePointer
+          ? event
+          : null;
+      _insidePointer = null;
       _pointers.add(event.pointer);
     } else if (event is PointerCancelEvent || event is PointerUpEvent) {
-      _pointers.remove(event.pointer);
       final down = _tap;
       _tap = null;
-      if (down?.pointer == event.pointer && event is PointerUpEvent) {
-        // Let toolbar actions and Back resolve first, including replacement.
-        scheduleMicrotask(() => close(ViewerPanelClose.outside));
-      }
+      // Keep the pointer registered through gesture resolution. Otherwise the
+      // renderer's onTap could dismiss even after a wheel or second pointer
+      // claimed the press. Toolbar actions and Back also get first refusal.
+      scheduleMicrotask(() {
+        _pointers.remove(event.pointer);
+        if (down?.pointer == event.pointer && event is PointerUpEvent) {
+          close(ViewerPanelClose.outside);
+        }
+      });
     } else if (event is PointerMoveEvent &&
         _tap != null &&
         (event.position - _tap!.position).distance >
@@ -493,7 +506,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                     left: pointer.dx - 6,
                     top: pointer.dy - 6,
                     child: Listener(
-                        onPointerDown: (e) => panel._pointers.add(e.pointer),
+                        onPointerDown: panel._inside,
                         child: Transform.rotate(
                           angle: math.pi / 4,
                           child: ColoredBox(
@@ -510,7 +523,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                   height: height,
                   child: Listener(
                     behavior: HitTestBehavior.opaque,
-                    onPointerDown: (e) => panel._pointers.add(e.pointer),
+                    onPointerDown: panel._inside,
                     child: TweenAnimationBuilder<double>(
                       duration: reduced ? Duration.zero : AppAnimations.fast,
                       tween: Tween(begin: 0, end: 1),

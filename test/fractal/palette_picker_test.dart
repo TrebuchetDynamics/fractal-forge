@@ -1,6 +1,8 @@
 import 'dart:math';
 import 'dart:ui' show Tristate;
 
+import 'package:flutter/gestures.dart'
+    show PointerDeviceKind, PointerScrollEvent;
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
@@ -181,6 +183,82 @@ void main() {
       await tester.pumpAndSettle();
       expect(panel, findsNothing);
       expect(trigger.hitTestable(), findsOneWidget);
+    });
+
+    testWidgets('wheel during a stationary press owns the canvas release', (
+      tester,
+    ) async {
+      await openPicker(tester);
+      const point = Offset(120, 180);
+      final zoom = controller.view.zoom;
+      final mouse = await tester.startGesture(
+        point,
+        kind: PointerDeviceKind.mouse,
+      );
+      await tester.sendEventToBinding(
+        const PointerScrollEvent(position: point, scrollDelta: Offset(0, -120)),
+      );
+      await mouse.up();
+      await tester.pumpAndSettle();
+      expect(controller.view.zoom, greaterThan(zoom));
+      expect(panel, findsOneWidget);
+      await tester.tapAt(point, kind: PointerDeviceKind.mouse);
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+    });
+
+    testWidgets('large targets, reduced motion and catalog Back on a phone', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(375, 667);
+      addTearDown(tester.view.reset);
+      SharedPreferences.setMockInitialValues({
+        'accessibility_large_targets': true,
+        'accessibility_reduced_motion': true,
+      });
+      await tester.pumpWidget(
+        await viewerTestApp(
+          controller: controller,
+          rendererSettings: rendererSettings,
+          extraProviders: [
+            Provider.value(value: presetStore),
+            ChangeNotifierProvider.value(value: historyProvider),
+          ],
+          home: const SizedBox(key: Key('catalog')),
+        ),
+      );
+      final catalog = find.byKey(const Key('catalog'));
+      Navigator.of(tester.element(catalog)).push(
+        MaterialPageRoute<void>(builder: (_) => const FractalViewerScreen()),
+      );
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(trigger);
+      await tester.pumpAndSettle();
+      await tester.longPress(trigger);
+      await tester.pumpAndSettle();
+      expect(
+        tester.getSize(find.byKey(const Key('viewerPanelClose'))),
+        const Size.square(56),
+      );
+      expect(tester.getSize(find.byTooltip('Expand')), const Size.square(56));
+      final fade = find.ancestor(
+        of: panel,
+        matching: find.byType(TweenAnimationBuilder<double>),
+      );
+      expect(
+        tester.widget<TweenAnimationBuilder<double>>(fade.first).duration,
+        Duration.zero,
+      );
+      final back = find.byKey(const Key('viewerBackToCatalogButton'));
+      await tester.tap(back);
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      expect(catalog, findsNothing);
+      expect(trigger.hitTestable(), findsOneWidget);
+      await tester.tap(back);
+      await tester.pumpAndSettle();
+      expect(catalog, findsOneWidget);
     });
 
     testWidgets('outside tap cannot set a Julia seed or prime double tap', (
