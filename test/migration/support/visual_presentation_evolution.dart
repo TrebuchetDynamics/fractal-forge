@@ -1810,6 +1810,10 @@ const maintenanceStages = <MaintenanceStage>[
   ], addedPaths: {
     'physical-events': {'lib/features/viewer/chrome/viewer_panel.dart'},
   }),
+  MaintenanceStage('MANDELBROT-LOG-POLAR-1057', [
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
