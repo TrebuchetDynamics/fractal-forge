@@ -62,6 +62,12 @@ class Raymarched3DConfig {
   final double defaultRotationZ;
   final List<FractalParamOption> fractalTypeOptions;
 
+  /// Whether the shader builds its camera without the mirrored look-at frame
+  /// of the shared raymarch shaders. Drags then need the opposite yaw sign and
+  /// a pitch sign that follows the facing side, or the picture moves against
+  /// the finger.
+  final bool directOrbitCamera;
+
   /// Whether Randomize parameters leaves the selected formula variant alone.
   final bool preserveFractalTypeOnRandomize;
 
@@ -103,6 +109,7 @@ class Raymarched3DConfig {
     this.defaultRotationY = -0.4,
     this.defaultRotationZ = 0.0,
     this.fractalTypeOptions = const [],
+    this.directOrbitCamera = false,
     this.preserveFractalTypeOnRandomize = false,
     this.preserveStepsOnRandomize = false,
     this.preservePowerOnRandomize = false,
@@ -214,6 +221,8 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
     id: config.id,
     displayName: config.displayName ?? ((_) => config.name),
     dimension: FractalDimension.threeD,
+    horizontalOrbitSign: config.directOrbitCamera ? 1 : -1,
+    directOrbitCamera: config.directOrbitCamera,
     animationCapability: config.animationCapability,
     shaderAsset: config.shaderAsset,
     parameters: parameters,

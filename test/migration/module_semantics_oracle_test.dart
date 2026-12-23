@@ -957,6 +957,46 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(escapeEdit);
+  final mainSourceDrift = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1061.json')
+      .readAsStringSync()) as Map;
+  expect(mainSourceDrift.keys, unorderedEquals([
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_ar.dart',
+    'lib/l10n/app_localizations_bn.dart',
+    'lib/l10n/app_localizations_de.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/app_localizations_fa.dart',
+    'lib/l10n/app_localizations_fil.dart',
+    'lib/l10n/app_localizations_fr.dart',
+    'lib/l10n/app_localizations_hi.dart',
+    'lib/l10n/app_localizations_id.dart',
+    'lib/l10n/app_localizations_it.dart',
+    'lib/l10n/app_localizations_ja.dart',
+    'lib/l10n/app_localizations_ko.dart',
+    'lib/l10n/app_localizations_pl.dart',
+    'lib/l10n/app_localizations_pt.dart',
+    'lib/l10n/app_localizations_ru.dart',
+    'lib/l10n/app_localizations_th.dart',
+    'lib/l10n/app_localizations_tr.dart',
+    'lib/l10n/app_localizations_uk.dart',
+    'lib/l10n/app_localizations_ur.dart',
+    'lib/l10n/app_localizations_vi.dart',
+    'lib/l10n/app_localizations_zh.dart',
+    self,
+  ]));
+  applyTransition(mainSourceDrift);
+  final gyroidEchoOrbit = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1048.json')
+      .readAsStringSync()) as Map;
+  expect(gyroidEchoOrbit.keys, unorderedEquals([
+    'lib/core/modules/builders/raymarched_3d/builder.dart',
+    'lib/core/modules/builders/raymarched_3d/catalog_impl.dart',
+    'lib/core/modules/fractal_module.dart',
+    self,
+  ]));
+  applyTransition(gyroidEchoOrbit);
   final branchingTree = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1049.json')
       .readAsStringSync()) as Map;

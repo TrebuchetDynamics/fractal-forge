@@ -4,7 +4,7 @@
 
 ---
 
-Current scope follows the root [accepted release contract](../../PRD.md#active-release-contract) and [README](../../README.md). Use the applicable [workflow queue](../README.md#queues-and-history) for execution and the [task archive](../../tasks/todo.archive.md) for provenance. This document does not supersede that owner decision or establish present release qualification.
+Current scope follows the [accepted release contract](PRODUCT_REQUIREMENTS.md#active-release-contract) and [README](../../README.md). Use the applicable [workflow queue](../README.md#queues-and-history) for execution and the [task archive](../../tasks/todo.archive.md) for provenance. This document does not supersede that owner decision or establish present release qualification.
 
 ## 1. Current State Audit (historical snapshot)
 

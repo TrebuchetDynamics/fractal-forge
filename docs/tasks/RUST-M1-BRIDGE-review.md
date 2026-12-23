@@ -136,7 +136,7 @@ Inspected in place; no runtime records or candidate patches were applied:
   This is setup evidence, not a passing merged-tree gate.
 
 Sources: [accepted migration plan](../planning/refactor-plan.md#flutter-shell-and-rust-engine-migration),
-[common gate](../../AGENTS.md#common-offline-integration-gate),
+[common gate](../../CONTRIBUTING.md#common-offline-integration-gate),
 [existing setup mechanism](MAIN-CHECK-01.md#reproducible-process-local-invocation),
 and `scripts/ci/offline-gate.sh`. MAIN-CHECK-01's historical SDK numbers are not
 current pins; use `fdroid/flutter.version` (3.47.9) and the current AGENTS setup.

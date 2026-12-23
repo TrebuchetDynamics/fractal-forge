@@ -82,7 +82,7 @@ the abandoned wall.
 
 ## Scratch export and review
 
-Use the root [pinned offline setup](../../AGENTS.md#common-offline-integration-gate).
+Use the root [pinned offline setup](../../CONTRIBUTING.md#common-offline-integration-gate).
 Set `FLUTTER_ROOT` and `PUB_CACHE` to the existing provisioned cache. Verify Flutter
 against `fdroid/flutter.version`, check the prescribed Python imports, then run
 `flutter pub get --offline --enforce-lockfile` without changing the lockfile.

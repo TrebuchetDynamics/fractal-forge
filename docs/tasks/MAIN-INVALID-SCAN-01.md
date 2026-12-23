@@ -4,9 +4,9 @@
 
 - [Task](../../tasks/items/MAIN-INVALID-SCAN-01.md): one bounded offline repair,
   not a music feature or renewed UI refactor.
-- Accepted context: [app-quality scope](../../PRD.md#mcp-assisted-architecture-and-ui-improvement)
+- Accepted context: [app-quality scope](../planning/PRODUCT_REQUIREMENTS.md#mcp-assisted-architecture-and-ui-improvement)
   and [implementation constraints](../engineering/spec.md#mcp-assisted-app-quality).
-- Verification recipe: [common offline gate](../../AGENTS.md#common-offline-integration-gate)
+- Verification recipe: [common offline gate](../../CONTRIBUTING.md#common-offline-integration-gate)
   and [pinned process-local setup](MAIN-CHECK-01.md#reproducible-process-local-invocation).
 - Source leads: [music fixture](../../test/features/viewer/actions/viewer_music_coordinator_test.dart)
   and [coordinator](../../lib/features/viewer/actions/viewer_music_coordinator.dart).

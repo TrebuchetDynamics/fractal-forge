@@ -10,7 +10,7 @@ is open. Its Scope, Acceptance and Checks already exist; only the empty
 note or linked accepted plan. No task-specific slot-data directory, worker report
 or saved ledger patch was found for this ID.
 
-Read the goal's accepted source, [PRD active release contract](../../PRD.md#active-release-contract),
+Read the goal's accepted source, [PRD active release contract](../planning/PRODUCT_REQUIREMENTS.md#active-release-contract),
 and the [standing Waydroid target contract](../engineering/testing/waydroid-headless.md#standing-owner-designation-use-this-waydroid-target).
 The latter requires coordination with active workers and keeps emulator evidence
 separate from release qualification.

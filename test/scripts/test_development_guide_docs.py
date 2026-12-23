@@ -3,7 +3,7 @@ import re
 
 import pytest
 
-from test_local_setup_docs import PIN, ROOT, SETUP, section
+from test_local_setup_docs import GATE, PIN, ROOT, SETUP, SETUP_DOC, section
 
 GUIDE = "docs/engineering/development/DEVELOPMENT.md"
 SDK = "Flutter SDK Installation"
@@ -20,7 +20,7 @@ def test_current_flutter_selectors_follow_repository_pin(title, pattern):
     assert all(version == PIN for version in versions), versions
 
 
-def test_current_dart_matches_root_setup_or_uses_bundled_toolchain():
+def test_current_dart_matches_offline_setup_or_uses_bundled_toolchain():
     current = section(GUIDE, SDK)
     dart = re.search(r"Dart (\d+\.\d+\.\d+)", SETUP)[1]
     assert all(version == dart for version in re.findall(r"Dart (\d+\.\d+\.\d+)", current))
@@ -30,12 +30,12 @@ def test_current_dart_matches_root_setup_or_uses_bundled_toolchain():
 def test_provisioned_offline_setup_link_resolves():
     current = section(GUIDE, SDK)
     links = re.findall(r"\[[^\]]+\]\(([^)]+)\)", current)
-    setup_links = [link for link in links if link.endswith("AGENTS.md#common-offline-integration-gate")]
+    setup_links = [link for link in links if link.endswith(GATE)]
     assert setup_links, "missing authoritative provisioned offline setup link"
     for link in setup_links:
         path, anchor = link.split("#", 1)
         assert not path.startswith("/"), "setup link must be relative"
         target = ((ROOT / GUIDE).parent / path).resolve()
-        assert target == ROOT / "AGENTS.md" and target.is_file()
+        assert target == ROOT / SETUP_DOC and target.is_file()
         headings = re.findall(r"^#+ (.+)$", target.read_text(), re.M)
         assert anchor in [heading.lower().replace(" ", "-") for heading in headings]

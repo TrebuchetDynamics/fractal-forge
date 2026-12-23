@@ -45,7 +45,7 @@ Be respectful and inclusive. We welcome contributors of all experience levels an
 - IDE with Flutter support (VS Code or Android Studio recommended)
 - Device/emulator for testing
 
-For provisioned offline work, follow the [common offline setup](AGENTS.md#common-offline-integration-gate). Use its existing SDK/cache and process-local environment; install nothing and do not change a shared SDK.
+For provisioned offline work, follow the [common offline setup](#common-offline-integration-gate). Use its existing SDK/cache and process-local environment; install nothing and do not change a shared SDK.
 
 For Linux, Android, Windows and macOS, follow the [native Rust setup](docs/engineering/development/DEVELOPMENT.md#rust-core-for-linux-android-windows-and-macos) before running the app.
 
@@ -69,7 +69,7 @@ flutter analyze
 
 ### Offline and device testing
 
-After selecting the [provisioned SDK and caches](AGENTS.md#common-offline-integration-gate), prepare locked dependencies and run the Flutter checks.
+After selecting the [provisioned SDK and caches](#common-offline-integration-gate), prepare locked dependencies and run the Flutter checks.
 
 ```bash
 flutter pub get --offline --enforce-lockfile
@@ -86,6 +86,22 @@ flutter test --no-pub integration_test/ -d "${DEVICE_ID:?}"
 Use the [designated Waydroid instance](docs/engineering/testing/waydroid-headless.md) for Android testing and the [reserved-port wrapper](docs/engineering/runbook.md#owned-linux-runtime-with-reserved-ports) for Linux host protocol tests.
 
 For the complete offline integration check, use the [common gate](docs/engineering/test-plan.md#common-offline-gate), not just the focused commands above. Execute its lockfile-enforced metadata preflight in each checkout/export; do not copy another checkout's `.dart_tool` binding. Device/browser qualification and publishing remain separate.
+
+### Testing requirements
+
+- Select the SDK pinned by [`fdroid/flutter.version`](fdroid/flutter.version) (3.47.9 at this revision) and the provisioned cache via [Common offline integration gate](#common-offline-integration-gate); do not use an ambient SDK.
+- Focused local unit/widget checks: `flutter test --no-pub` after locked offline dependency preparation. Widget tests use `pumpWidget` with mock stores/services.
+- Full offline check: use the common gate below, including Cargo fmt/clippy/locked offline tests, analyzer, Flutter/Python/Bats tests and unchanged `pubspec.lock` and `rust/Cargo.lock`. Focused tests are not a full-gate result.
+- Local device integration: `flutter test --no-pub integration_test/ -d <device-id>` requires an explicitly selected authorized target; Android uses the [designated Waydroid contract](docs/engineering/testing/waydroid-headless.md). This is not cross-platform or production-artifact qualification.
+- Reserved-port Linux host-protocol integration: use [`scripts/run-native-integration.sh`](scripts/run-native-integration.sh) with a real `AUTOWORK_PORT_BASE` allocation, private `TMPDIR` and pinned `FLUTTER_ROOT`, following the [runbook recipe](docs/engineering/runbook.md#owned-linux-runtime-with-reserved-ports). A bare `flutter test integration_test/` is not that wrapper or its protocol/cleanup evidence. Device/browser and release qualification remain separate gates.
+
+### Common offline integration gate
+
+Full check: ( AUTOWORK_CACHE="${AUTOWORK_CACHE:-$(git rev-parse --path-format=absolute --git-common-dir)/autowork-execution/cache}" && export AUTOWORK_CACHE && export FLUTTER_ROOT="$AUTOWORK_CACHE/flutter-3.47.9" && export PUB_CACHE="$AUTOWORK_CACHE/pub-cache" && export CARGO_HOME="$AUTOWORK_CACHE/cargo-1.95.0" && export RUSTUP_HOME="$AUTOWORK_CACHE/rustup-1.95.0" && test -x "$RUSTUP_HOME/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/cargo" && test -d "$CARGO_HOME/registry" && test -x "$FLUTTER_ROOT/bin/flutter" && test -d "$PUB_CACHE" && export PATH="$FLUTTER_ROOT/bin:$RUSTUP_HOME/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin:/usr/bin:$PATH" && scripts/ci/offline-gate.sh --python-bin /usr/bin/python3 --json )
+
+Setup: Full check selects the provisioned SDK/cache inside its own subshell. If `AUTOWORK_CACHE` is unset or empty, it uses `autowork-execution/cache` under the checkout's absolute Git common directory. This is the existing shared cache for canonical and detached worktrees, including runner checks without worker environment variables. An explicit `AUTOWORK_CACHE` still overrides that location. The command also selects the existing Rust 1.95.0 toolchain through `RUSTUP_HOME`, and the locked crate cache through `CARGO_HOME`. It requires their provisioned executable/registry plus the pinned Flutter executable and pub-cache directory; it installs nothing and does not fall back to the ambient SDK/cache. For focused commands, export `FLUTTER_ROOT="$AUTOWORK_CACHE/flutter-3.47.9"`, `PUB_CACHE="$AUTOWORK_CACHE/pub-cache"` and `PATH="$FLUTTER_ROOT/bin:/usr/bin:$PATH"` in the same order (set `FLUTTER_ROOT` before expanding it in `PATH`). This selects the pinned Flutter 3.47.9/Dart 3.13.7 and binds child `python3` invocations to the same existing interpreter as the gate's explicit `/usr/bin/python3`. Before running, compare `flutter --version` with `fdroid/flutter.version` and run `/usr/bin/python3 -c 'import sys, pytest, jinja2, markupsafe; print(sys.executable, sys.version, pytest.__version__, jinja2.__version__); assert callable(markupsafe.soft_str)'`. The ambient Python 3.14.7 lacks pytest; do not install packages or change host/profile state to repair this binding. Revalidate the provisioned imports on each host; see [MAIN-CHECK-01](docs/tasks/MAIN-CHECK-01.md) for module paths, the evidence discrepancy and verification limits.
+
+Verification: run from the execution checkout root with the pinned isolated/provisioned Flutter SDK and existing Python/Bats tooling. The offline, lockfile-enforced preflight regenerates checkout-local package metadata, then runs additive Cargo fmt/clippy/test stages before the unchanged Flutter/Python/Bats families; do not copy a producer checkout's project-root binding into an export. Preserve and verify `pubspec.lock` and `rust/Cargo.lock`. Cargo uses `--locked --offline`, and clippy denies warnings. The final JSON line reports the terminal verdict, failed stage and exits for executed stages; absent later stages are NOT_RUN, not passed. Failed-stage diagnostics are printed in full, while complete private stage logs remain in the reported log directory. Setup refusal exits 2 with an explicit error before a stage summary exists. The command declaration is not a passing suite result. Missing tools, failed tests or timeouts must remain failures, not skipped success. Device/browser journeys and production/live qualification remain separate task gates. Do not use the device-changing pre-release gate as this offline command.
 
 ### Translations and narrow screens
 
@@ -107,7 +123,7 @@ math, use escaped isolates such as `\u2066cabs2(z) <= 4\u2069`. Balance each
 line and ICU branch separately. The checker validates ARB escapes before
 Flutter expands them into literal controls in generated Dart.
 
-With the [pinned offline setup](AGENTS.md#common-offline-integration-gate):
+With the [pinned offline setup](#common-offline-integration-gate):
 
 ```bash
 python3 tool/check_translations.py
@@ -524,7 +540,7 @@ flutter:
 
 Add a focused module contract test that resolves `ModuleRegistry().byId('my_fractal')` and checks its preset's `moduleId`, parameters and shader asset. This checks discovery for **either** registration path, not just the standalone builder. Retain the registry/ID checks in [catalog_id_integrity_test.dart](test/catalog/catalog_id_integrity_test.dart) and update expected counts deliberately when adding an identity.
 
-Run focused tests and the [common offline gate](AGENTS.md#common-offline-integration-gate), then the GPU thumbnail/render audit for a visual change. A passing metadata test is not a rendered-shader or device result.
+Run focused tests and the [common offline gate](#common-offline-integration-gate), then the GPU thumbnail/render audit for a visual change. A passing metadata test is not a rendered-shader or device result.
 
 **If discovery fails:** `byId` throws `StateError: No element` for a missing ID. Check the spelling, the config's inclusion in `escapeTimeCatalog` or the custom builder's inclusion in `customModules`; do not replace the registry to make the lookup pass. If lookup succeeds but the render is wrong, compare the shader declarations with the standard builder's uniform layout or your custom `setUniforms`, and confirm `flutter.shaders` includes the asset before rerunning the render check.
 

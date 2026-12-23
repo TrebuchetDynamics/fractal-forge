@@ -333,7 +333,7 @@ Status: Accepted
 
 ### Brief, goal and boundaries
 
-Flutter Fractal Forge lets people browse mathematical visuals, explore their parameters and share or export the result. Provider/FractalController owns viewer state; platform services deliver external events; viewer coordinators own asynchronous actions. Reuse `APP-QUALITY-001` for this architecture-quality frontier, consistent with [the product quality direction](../../PRD.md#mcp-assisted-architecture-and-ui-improvement). Do not change that goal's priority, focus, qualification or completed task history.
+Flutter Fractal Forge lets people browse mathematical visuals, explore their parameters and share or export the result. Provider/FractalController owns viewer state; platform services deliver external events; viewer coordinators own asynchronous actions. Reuse `APP-QUALITY-001` for this architecture-quality frontier, consistent with [the product quality direction](PRODUCT_REQUIREMENTS.md#mcp-assisted-architecture-and-ui-improvement). Do not change that goal's priority, focus, qualification or completed task history.
 
 The goal is to separate two demonstrated responsibility seams while preserving public import paths, observable outputs and ownership rules. Success is cohesive code ownership plus unchanged tested behavior, **not a line-count target, speed claim or whole-app-quality verdict**.
 
@@ -576,7 +576,7 @@ review after RUST-PLAN-21.
 
 ### Visual-richness presentation tranche
 
-The [accepted visual-richness outcome](../../PRD.md#visual-richness-architecture-pilot) adds presentation work, not another engine migration. The first batch covers Mandelbulb/Mandelbox surface depth and Mandelbrot/Burning Ship/Newton entry states. Reuse current shader-family contracts and effective snapshots. Prefer shared, deterministically materialized surface composition over a universal shader ABI or another renderer.
+The [accepted visual-richness outcome](PRODUCT_REQUIREMENTS.md#visual-richness-architecture-pilot) adds presentation work, not another engine migration. The first batch covers Mandelbulb/Mandelbox surface depth and Mandelbrot/Burning Ship/Newton entry states. Reuse current shader-family contracts and effective snapshots. Prefer shared, deterministically materialized surface composition over a universal shader ABI or another renderer.
 
 Preserve mathematical kernels, original migration documents and old saved appearances. Intentional palette/default changes require explicit candidate evidence and narrow source/semantic evolution checks, not a relaxed clock-only transition or repinned original oracle. Independent Linux, browser and designated Waydroid evidence must distinguish functional rendering, export correspondence, aesthetic assessment and target-specific cost. No platform, Rust owner switch, hardware throughput or full migration is qualified by this plan.
 

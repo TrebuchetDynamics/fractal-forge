@@ -4,15 +4,15 @@
     "before": "2d9c2b02b9a0c2889243f849fc8fdea9c963a0e0fd6ce06a004b92e35816443a"
   },
   "lib/core/modules/builders/raymarched_3d/builder.dart": {
-    "after": "cd2259df335c77b8f80a9e9ccb182e3b7fca3797ad3a962da0bd0b6182ca8e11",
-    "before": "30f8b058b31c086d51513627728aaf24060f8112d33bf198de2b3cc7ecd09695"
+    "after": "179f0a3e5b74d531d984ee85fac3bcff6b73b9c25a2856a258d8a32772d084b1",
+    "before": "c3b585abf8f400872f8a0a3782c46462d7748940eafca3be0e51d5d1405e07f2"
   },
   "lib/features/renderer/policy/precision_ladder_policy.dart": {
     "after": "ff86e2992033eee1a1f4b6085e888e27fecb5fe7a711f7fbc1a83cfb500d5a95",
     "before": "96730d592ec4c30437e17d0c60618c211ec2836aea4043f299032eeb1ebab327"
   },
   "test/migration/module_semantics_oracle_test.dart": {
-    "after": "c4ebb2f9714fd246bb8f6c292ed5a59ee149a8e2d7b88cb696a9d65491f813b3",
-    "before": "e2bfaf5f7200caa740a7e1a48243e9e05cce74d7e802c1da28629633bccaf49e"
+    "after": "cc8cac9a3cae63e0bb3041630f2191705dae7ec1506b91b2ef90690f84b79527",
+    "before": "c208cb4c347afba4db432fdf0a3453931ec13ff78f6ae55a3a9105319516e88b"
   }
 }

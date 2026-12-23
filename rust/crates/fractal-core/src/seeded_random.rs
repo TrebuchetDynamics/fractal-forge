@@ -48,15 +48,17 @@ impl SeededRandom {
 
     /// Invalid bounds return before consuming state. Even bound 1 draws once.
     pub fn next_int(&mut self, max: i64) -> Result<i64, InvalidBound> {
-        if !(1..=1_i64 << 32).contains(&max) {
+        // The pattern exposes both bounds to Rattle for the remainder and addition.
+        let 1..=0x1_0000_0000 = max else {
             return Err(InvalidBound(max));
-        }
+        };
         let max = max as u64;
         if max.is_power_of_two() {
             return Ok((self.next_state() & (max - 1)) as i64);
         }
         loop {
-            let rnd32 = self.next_state();
+            // Repeat next_state's mask so Rattle can bound the sum below.
+            let rnd32 = self.next_state() & 0xffff_ffff;
             let result = rnd32 % max;
             // Deliberately >, not >=: this is the pinned VM rejection rule.
             if rnd32 - result + max <= 1_u64 << 32 {
@@ -66,12 +68,14 @@ impl SeededRandom {
     }
 
     pub fn next_double(&mut self) -> f64 {
-        let high = self.next_int(1 << 26).expect("constant bound");
-        let low = self.next_int(1 << 27).expect("constant bound");
+        // Inline next_int's power-of-two masks so Rattle need not prove two expects.
+        let high = self.next_state() & 0x3ff_ffff;
+        let low = self.next_state() & 0x7ff_ffff;
         ((high as f64 * (1_u64 << 27) as f64) + low as f64) / (1_u64 << 53) as f64
     }
 
     pub fn next_bool(&mut self) -> bool {
-        self.next_int(2).expect("constant bound") == 0
+        // Use next_int(2)'s low bit directly to avoid an expect Rattle cannot prove.
+        self.next_state() & 1 == 0
     }
 }

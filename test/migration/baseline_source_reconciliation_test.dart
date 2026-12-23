@@ -419,6 +419,7 @@ void main() {
       threeDEditDrawsTask,
       curveTilingRangeTask,
       escapeEditTask,
+      gyroidEchoOrbitTask,
       branchingTreeTask,
     ];
     final maintenanceTasks = [
