@@ -7344,7 +7344,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'يتلقى Pi Bolt بلاغك. سيكون البلاغ على GitHub علنيًا بما في ذلك ملاحظاتك وإعدادات العرض.';
 
   @override
-  String get reportPublishing => 'جارٍ النشر على GitHub…';
+  String get reportPublishing => 'حُفظ التقرير محليًا. جارٍ النشر على GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7358,6 +7358,54 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'نُسخ التقرير بصيغة JSON';
+
+  @override
+  String get reportGroupRendering => 'الصورة والأداء';
+
+  @override
+  String get reportGroupNavigation => 'الحركة والتكبير';
+
+  @override
+  String get reportGroupControls => 'عناصر التحكم والإعدادات';
+
+  @override
+  String get reportGroupCatalog => 'الكتالوج والتصدير والمشاركة';
+
+  @override
+  String get reportTagFreezes => 'يتجمد التطبيق';
+
+  @override
+  String get reportTagCrashes => 'يُغلق التطبيق فجأة';
+
+  @override
+  String get reportTagFlicker => 'تومض الصورة';
+
+  @override
+  String get reportTagArtifacts => 'تظهر خطوط أو مربعات غريبة';
+
+  @override
+  String get reportTagColors => 'الألوان غير صحيحة';
+
+  @override
+  String get reportTagRotationReversed => 'الدوران في الاتجاه المعاكس';
+
+  @override
+  String get reportTagPanReversed => 'التحريك في الاتجاه المعاكس';
+
+  @override
+  String get reportTagZoomDrift => 'يبتعد التكبير عن النقطة المحددة';
+
+  @override
+  String get reportTagUnresponsive => 'عناصر التحكم لا تستجيب';
+
+  @override
+  String get reportTagOverlap => 'الأزرار متداخلة';
+
+  @override
+  String get reportTagExportMismatch => 'تختلف الصورة المصدّرة عن المعاينة';
+
+  @override
+  String get reportTagLinkMismatch => 'يفتح الرابط المشارَك عرضًا مختلفًا';
 
   @override
   String get reportTagLowPerformance => 'أداء ضعيف';

@@ -7419,7 +7419,8 @@ class AppLocalizationsUk extends AppLocalizations {
       'Pi Bolt отримає ваш звіт. Запис на GitHub буде загальнодоступним разом із нотатками й налаштуваннями вигляду.';
 
   @override
-  String get reportPublishing => 'Публікація на GitHub…';
+  String get reportPublishing =>
+      'Звіт збережено на пристрої. Публікація на GitHub…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7433,6 +7434,55 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'JSON звіту скопійовано';
+
+  @override
+  String get reportGroupRendering => 'Зображення та швидкодія';
+
+  @override
+  String get reportGroupNavigation => 'Рух і масштаб';
+
+  @override
+  String get reportGroupControls => 'Керування й налаштування';
+
+  @override
+  String get reportGroupCatalog => 'Каталог, експорт і посилання';
+
+  @override
+  String get reportTagFreezes => 'Застосунок зависає';
+
+  @override
+  String get reportTagCrashes => 'Застосунок сам закривається';
+
+  @override
+  String get reportTagFlicker => 'Зображення мерехтить';
+
+  @override
+  String get reportTagArtifacts => 'Зайві лінії або блоки';
+
+  @override
+  String get reportTagColors => 'Кольори виглядають неправильно';
+
+  @override
+  String get reportTagRotationReversed => 'Обертання у зворотний бік';
+
+  @override
+  String get reportTagPanReversed => 'Зсув у зворотний бік';
+
+  @override
+  String get reportTagZoomDrift => 'Під час наближення зміщується центр';
+
+  @override
+  String get reportTagUnresponsive => 'Елементи керування не реагують';
+
+  @override
+  String get reportTagOverlap => 'Кнопки перекривають одна одну';
+
+  @override
+  String get reportTagExportMismatch =>
+      'Експорт відрізняється від попереднього перегляду';
+
+  @override
+  String get reportTagLinkMismatch => 'Посилання відкриває інший вигляд';
 
   @override
   String get reportTagLowPerformance => 'Низька продуктивність';

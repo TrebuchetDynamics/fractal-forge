@@ -7440,7 +7440,7 @@ class AppLocalizationsPl extends AppLocalizations {
       'Pi Bolt otrzyma zgłoszenie. Zgłoszenie na GitHubie będzie publiczne wraz z notatkami i ustawieniami widoku.';
 
   @override
-  String get reportPublishing => 'Publikowanie na GitHubie…';
+  String get reportPublishing => 'Zapisano lokalnie. Publikowanie na GitHubie…';
 
   @override
   String get reportPublicationUnconfirmed =>
@@ -7454,6 +7454,54 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => 'Skopiowano raport w formacie JSON';
+
+  @override
+  String get reportGroupRendering => 'Obraz i wydajność';
+
+  @override
+  String get reportGroupNavigation => 'Ruch i powiększenie';
+
+  @override
+  String get reportGroupControls => 'Sterowanie i ustawienia';
+
+  @override
+  String get reportGroupCatalog => 'Katalog, eksport i udostępnianie';
+
+  @override
+  String get reportTagFreezes => 'Aplikacja się zawiesza';
+
+  @override
+  String get reportTagCrashes => 'Aplikacja sama się zamyka';
+
+  @override
+  String get reportTagFlicker => 'Obraz migocze';
+
+  @override
+  String get reportTagArtifacts => 'Pojawiają się dziwne linie lub bloki';
+
+  @override
+  String get reportTagColors => 'Kolory wyglądają źle';
+
+  @override
+  String get reportTagRotationReversed => 'Obrót w przeciwną stronę';
+
+  @override
+  String get reportTagPanReversed => 'Przesuwanie w przeciwną stronę';
+
+  @override
+  String get reportTagZoomDrift => 'Powiększenie ucieka z wybranego punktu';
+
+  @override
+  String get reportTagUnresponsive => 'Elementy sterujące nie reagują';
+
+  @override
+  String get reportTagOverlap => 'Przyciski nakładają się';
+
+  @override
+  String get reportTagExportMismatch => 'Eksport różni się od podglądu';
+
+  @override
+  String get reportTagLinkMismatch => 'Udostępniony link otwiera inny widok';
 
   @override
   String get reportTagLowPerformance => 'Niska wydajność';

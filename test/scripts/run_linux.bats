@@ -17,7 +17,11 @@ if [[ $1 == --version ]]; then
   echo '{"frameworkVersion":"3.4.5"}'
 else
   echo "flutter $*" >> "$LOG"
-  if [[ $1 == pub ]]; then exit "${PUB_RESULT:-0}"; fi
+  if [[ $1 == pub ]]; then
+    if [[ -n ${PUB_OUTPUT:-} ]]; then printf '%s\n' "$PUB_OUTPUT"; fi
+    if [[ -n ${PUB_ERROR:-} ]]; then printf '%s\n' "$PUB_ERROR" >&2; fi
+    exit "${PUB_RESULT:-0}"
+  fi
 fi
 SH
   cat > bin/systemctl <<'SH'
@@ -101,10 +105,32 @@ SH
   [ "$(tail -1 "$LOG")" = 'flutter run -d linux --release --no-pub display=:1 wayland=' ]
 }
 
-@test "failed dependency preparation never opens a stale app" {
-  export PUB_RESULT=17
+@test "routine package update notices are quiet while progress and warnings remain visible" {
+  export PUB_OUTPUT='Resolving dependencies...
+  vm_service 15.0.0 (15.2.0 available)
+  xml 6.5.0 (6.6.1 available)
+  legacy_plugin 1.0.0 (discontinued)
+Got dependencies!
+9 packages have newer versions incompatible with dependency constraints.
+Try `flutter pub outdated` for more information.'
+  export PUB_ERROR='Plugin configuration warning'
+  run ./run.sh
+  [ "$status" -eq 0 ]
+  [[ "$output" == *"Got dependencies!"* ]]
+  [[ "$output" == *"discontinued"* ]]
+  [[ "$output" == *"Plugin configuration warning"* ]]
+  [[ "$output" != *"available)"* ]]
+  [[ "$output" != *"newer versions"* ]]
+  [[ "$output" != *"pub outdated"* ]]
+  [ "$(tail -1 "$LOG")" = 'flutter run -d linux --release --no-pub' ]
+}
+
+@test "failed dependency preparation preserves diagnostics and never opens a stale app" {
+  export PUB_RESULT=17 PUB_OUTPUT='Because the pinned dependency conflicts' PUB_ERROR='version solving failed'
   run ./run.sh
   [ "$status" -eq 17 ]
+  [[ "$output" == *"pinned dependency conflicts"* ]]
+  [[ "$output" == *"version solving failed"* ]]
   [ "$(tail -1 "$LOG")" = 'flutter pub get --enforce-lockfile' ]
 }
 

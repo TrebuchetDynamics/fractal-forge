@@ -946,6 +946,61 @@ void main() {
       await tester.pumpAndSettle();
     });
 
+    testWidgets('report notice stays clear of viewer buttons on resize',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(1280, 720);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      final accessibility = await AccessibilityService.create();
+      addTearDown(accessibility.dispose);
+      await accessibility.setZoomButtons(true);
+      await tester.pumpWidget(await buildTestWidget(
+        accessibility: accessibility,
+        theme: AppTheme.dark,
+      ));
+      await tester.pumpAndSettle();
+      final viewer = tester.element(find.byType(FractalViewerScreen));
+      ScaffoldMessenger.of(viewer).showSnackBar(SnackBar(
+        content: const Text(
+            'Gyroid Echo Reliquary\n'
+            'https://github.com/TrebuchetDynamics/fractal-forge/issues/1048'),
+        action: SnackBarAction(label: 'Copy', onPressed: () {}),
+      ));
+      for (final size in const [
+        Size(1280, 720),
+        Size(360, 780),
+        Size(914, 411),
+      ]) {
+        tester.view.physicalSize = size;
+        await tester.pumpAndSettle();
+        final tools = find.byKey(const ValueKey('viewerToolsButton'));
+        await tester.ensureVisible(tools);
+        await tester.pumpAndSettle();
+        final surface = find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.byType(Material),
+        ).first;
+        final notice = tester.getRect(surface);
+        for (final key in [
+          'viewerFabColumn',
+          'viewerZoomInButton',
+          'viewerZoomOutButton',
+        ]) {
+          final button = find.byKey(ValueKey(key));
+          expect(notice.overlaps(tester.getRect(button)), isFalse,
+              reason: '$key at $size');
+        }
+        expect(tools.hitTestable(), findsOneWidget, reason: 'Tools at $size');
+        expect(find.byKey(const ValueKey('viewerZoomInButton')).hitTestable(),
+            findsOneWidget, reason: 'Zoom at $size');
+        expect(find.text('Copy').hitTestable(), findsOneWidget);
+      }
+      await tester.tap(find.byTooltip('Close'));
+      await tester.pumpAndSettle();
+      expect(find.byType(SnackBar), findsNothing);
+    });
+
     testWidgets('zoom buttons stay clear of the entering toolbar',
         (tester) async {
       tester.view.physicalSize = const Size(390, 780);

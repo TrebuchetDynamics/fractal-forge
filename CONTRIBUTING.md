@@ -262,16 +262,30 @@ Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) f
 For one-step filing in a Linux checkout, configure Pi Bolt and sign in to
 GitHub CLI with access to create issues and apply the `ai-ready` label in
 `TrebuchetDynamics/fractal-forge`. Run `./scripts/report-hooks.sh install --publish`
-once in the main checkout. In the Linux app built there, choose **Report
-fractal**, select the symptoms and press **Publish on GitHub**.
+once in the main checkout. In the Linux app built there, open **Report a
+fractal problem**, select the symptoms and press **Publish on GitHub**.
+This creates a **public GitHub issue** for Orbi. Notes, tags, parameters, view
+settings and the reproduction link are public. Leave out private information.
 
-This saves the JSON under `issues/`, sends the report to Pi Bolt and immediately
-opens a **public GitHub issue** for Orbi. Notes, tags, parameters, view settings
-and the reproduction link are public. Leave out private information. If Pi Bolt
-is unavailable, the app submits the captured report with a basic description.
-The viewer shows the issue URL with a copy action. No Git operation is needed.
+The viewer saves the JSON under `issues/` and confirms the local save. You can
+keep exploring or file another report while publication runs in the background.
+Each report starts its local reference search and Pi Bolt draft in parallel.
+If Pi Bolt is unavailable, the app submits the captured report with a basic
+description. The viewer shows the fractal name and a copyable URL when GitHub
+confirms the issue. No Git operation is needed.
 
-If GitHub cannot confirm publication, use **Retry** on the same report.
+New drafts can include up to three **Implementation references**. The helper
+checks source filenames at the revisions listed in [the directory](opensource/REPOSITORIES.md)
+under `opensource/repos/` and looks for the module in [the comparison matrix](opensource/MATRIX.md).
+It prefers matching names, then related names, then catalog comparisons.
+These links are leads for investigation. Verify the formula and file license
+before reuse. The lookup runs offline, skips missing clones and leaves existing
+drafts unchanged. It does not send upstream source code to Pi Bolt or GitHub.
+
+The helper uses GitHub CLI's REST API for the duplicate check and issue creation.
+If GitHub explicitly rejects the request for exceeding a rate limit, wait for
+the limit to reset and use **Retry** on the same report.
+If publication is uncertain, **Retry** checks GitHub for the existing issue.
 After leaving the app, run `./scripts/report-to-orbi.py --submit issues/example.json`
 with the original file. An empty receipt means a request might already have
 reached GitHub. The script looks up the marker before retrying and refuses a

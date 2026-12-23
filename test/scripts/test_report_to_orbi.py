@@ -2,9 +2,11 @@
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import subprocess
 import sys
+from threading import Barrier
 import time
 
 import pytest
@@ -42,11 +44,17 @@ if tool == 'pi-bolt':
         'scope': 'Check the anchored camera.', 'acceptance': ['Keep the center stable.'],
         'verification': ['Compare two zoom levels.']
     })))
-elif args[:2] == ['issue','list']:
-    print(os.environ.get('GH_LIST','[]'))
-elif args[:2] == ['issue','create']:
-    print('https://github.com/TrebuchetDynamics/fractal-forge/issues/123')
+elif args[:2] == ['api','search/issues']:
+    rows = json.loads(os.environ.get('GH_LIST','[]'))
+    print(json.dumps({'items': rows, 'total_count': len(rows),
+                      'incomplete_results': bool(os.environ.get('GH_INCOMPLETE'))}))
+elif args[:2] == ['api','repos/TrebuchetDynamics/fractal-forge/issues']:
+    if os.environ.get('GH_LIMIT'):
+        sys.exit('gh: API rate limit exceeded (HTTP 403)')
+    print(json.dumps({'html_url': 'https://github.com/TrebuchetDynamics/fractal-forge/issues/123'}))
     sys.exit(int(os.environ.get('GH_FAIL','0')))
+elif args[0] == 'issue':
+    sys.exit('GraphQL: API rate limit already exceeded')
 else:
     sys.exit(3)
 """)
@@ -62,6 +70,26 @@ else:
         return [json.loads(line) for line in (tmp_path / "calls").read_text().splitlines()]
 
     return run, calls, report
+
+
+def test_reference_lookup_overlaps_drafting(checkout, monkeypatch):
+    _, _, report = checkout
+    draft_issue = runpy.run_path(str(report.parents[1] / "scripts/report-to-orbi.py"))["draft_issue"]
+    started = Barrier(2, timeout=5)
+
+    def lookup(captured):
+        started.wait()
+        return [f"- Reference for {captured['moduleId']}"]
+
+    def suggest(data):
+        started.wait()
+        return dict(title=json.loads(data)["moduleName"], outcome="Improve detail.",
+                    scope="Zoom", acceptance=["Check detail."], verification=["Run tests."])
+
+    monkeypatch.setitem(draft_issue.__globals__, "reference_links", lookup)
+    monkeypatch.setitem(draft_issue.__globals__, "suggest_issue", suggest)
+    text = draft_issue(report.read_text(), "<!-- test -->")
+    assert text.startswith("# Mandelbrot") and "Reference for mandelbrot" in text
 
 
 def test_preview_then_dispatch_exact_reviewed_issue_once(checkout):
@@ -81,12 +109,17 @@ def test_preview_then_dispatch_exact_reviewed_issue_once(checkout):
     assert result.returncode == 0, result.stderr
     assert "/issues/123" in result.stdout
     assert [name for name, _, _ in calls()] == ["pi-bolt", "gh", "gh"]
-    _, args, body = calls()[-1]
-    assert args[:2] == ["issue", "create"]
-    assert args[args.index("--label") + 1] == "ai-ready"
-    assert args[args.index("--repo") + 1] == "TrebuchetDynamics/fractal-forge"
-    assert args[args.index("--title") + 1] == "Check Mandelbrot zoom"
-    assert "Reviewed outcome." in body and not Path(report.parents[1], "bad").exists()
+    _, search, _ = calls()[1]
+    assert search[:4] == ["api", "search/issues", "--method", "GET"]
+    token = text.split("<!-- ", 1)[1].split(" -->", 1)[0]
+    assert f"q=repo:TrebuchetDynamics/fractal-forge is:issue {token} in:body" in search
+    _, args, data = calls()[-1]
+    assert args == ["api", "repos/TrebuchetDynamics/fractal-forge/issues",
+                    "--method", "POST", "--input", "-"]
+    payload = json.loads(data)
+    assert payload["labels"] == ["ai-ready"]
+    assert payload["title"] == "Check Mandelbrot zoom"
+    assert "Reviewed outcome." in payload["body"] and not Path(report.parents[1], "bad").exists()
     assert run("--create", report).returncode == 0
     assert len(calls()) == 3 and report.is_file()
 
@@ -104,17 +137,90 @@ def test_reject_fixed_missing_stale_or_malformed_input(checkout):
     assert [name for name, _, _ in calls()] == ["pi-bolt", "pi-bolt"]
 
 
+def test_report_links_pinned_source_before_similar_names(checkout, tmp_path):
+    run, calls, report = checkout
+    library = tmp_path / "opensource"
+    repo = library / "repos/renderers/example"
+    repo.mkdir(parents=True)
+    (tmp_path / "git").symlink_to(shutil.which("git"))
+    subprocess.run(["git", "init", "-q"], cwd=repo, check=True)
+    for name in ["Gyroid.wgsl", "GyroidEcho.ts", "GyroidEcho.png", "random.cpp"]:
+        (repo / name).write_text("source text must stay local")
+    subprocess.run(["git", "add", "."], cwd=repo, check=True)
+    subprocess.run(["git", "-c", "user.name=Test", "-c", "user.email=test@example.org",
+                    "commit", "-qm", "source"], cwd=repo, check=True)
+    revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+    (repo / "gyroid_echo.frag").write_text("local only")
+    (library / "REPOSITORIES.md").write_text(
+        f"| [example/engine](https://github.com/example/engine/tree/{revision}) "
+        "| `renderers/example` | standard | MIT | Rendering |\n")
+    data = json.loads(report.read_text())
+    data.update(moduleId="f0001_gyroid_echo", moduleName="Gyroid Echo")
+    report.write_text(json.dumps(data))
+    result = run("--submit", report, PI_REPLY="bad response")
+    assert result.returncode == 0, result.stderr
+    body = json.loads(calls()[-1][2])["body"]
+    url = f"https://github.com/example/engine/blob/{revision}/"
+    assert body.index(url + "GyroidEcho.ts") < body.index(url + "Gyroid.wgsl")
+    assert "Related name" in body and "MIT" in body
+    assert "opensource/repos/renderers/example" in body
+    assert "gyroid_echo.frag" not in body and "GyroidEcho.png" not in body
+    assert "source text" not in body and str(tmp_path) not in body
+
+
+def test_catalog_comparison_works_without_clone_and_preserves_reviewed_draft(checkout, tmp_path):
+    run, calls, report = checkout
+    library = tmp_path / "opensource"
+    library.mkdir()
+    (library / "REPOSITORIES.md").write_text("")
+    link = "https://github.com/example/engine/blob/" + "a" * 40 + "/example.frag"
+    (library / "MATRIX.md").write_text(
+        f"| [example/engine]({link}) | Compare | Shader | [`mandelbrot`](../a.frag) | Inspect |\n"
+        f"| [example/engine]({link}.other) | Compare | Other | [`mandelbox`](../b.frag) | Inspect |\n")
+    preview = run(report)
+    assert preview.returncode == 0, preview.stderr
+    assert "Catalog comparison" in preview.stdout and preview.stdout.count(link) == 1
+    (library / "MATRIX.md").unlink()
+    assert run("--create", report).returncode == 0
+    assert link in json.loads(calls()[-1][2])["body"]
+
+
 def test_ambiguous_write_cannot_be_repeated(checkout):
     run, calls, report = checkout
     assert run(report).returncode == 0
     assert run("--create", report, GH_FAIL="1").returncode != 0
     assert run("--create", report).returncode != 0
-    assert sum(args[:2] == ["issue", "create"] for _, args, _ in calls()) == 1
+    assert sum("POST" in args for _, args, _ in calls()) == 1
     draft, = (report.parent / ".orbi").glob("*.md")
     url = "https://github.com/TrebuchetDynamics/fractal-forge/issues/456"
-    recovered = run("--create", report, GH_LIST=json.dumps([{"url": url, "body": draft.read_text()}]))
+    recovered = run("--create", report, GH_LIST=json.dumps([{"html_url": url, "body": draft.read_text()}]))
     assert recovered.returncode == 0 and recovered.stdout.strip() == url
-    assert sum(args[:2] == ["issue", "create"] for _, args, _ in calls()) == 1
+    assert sum("POST" in args for _, args, _ in calls()) == 1
+
+
+def test_incomplete_search_never_creates_an_issue(checkout):
+    run, calls, report = checkout
+    assert run("--submit", report, GH_INCOMPLETE="1").returncode != 0
+    assert not any("POST" in args for _, args, _ in calls())
+    assert not list((report.parent / ".orbi").glob("*.url"))
+
+
+def test_matching_report_without_valid_url_never_creates_a_duplicate(checkout):
+    run, calls, report = checkout
+    assert run(report).returncode == 0
+    draft = report.parent / ".orbi/one.md"
+    match = {"body": draft.read_text(), "html_url": None}
+    assert run("--submit", report, GH_LIST=json.dumps([match])).returncode != 0
+    assert not any("POST" in args for _, args, _ in calls())
+
+
+def test_explicit_rate_limit_rejection_allows_manual_retry(checkout):
+    run, calls, report = checkout
+    assert run("--submit", report, GH_LIMIT="1").returncode != 0
+    assert sum("POST" in args for _, args, _ in calls()) == 1
+    assert run("--submit", report).returncode == 0
+    assert run("--submit", report).returncode == 0
+    assert sum("POST" in args for _, args, _ in calls()) == 2
 
 
 @pytest.fixture
@@ -163,6 +269,8 @@ def test_git_push_and_pull_draft_only_new_reports(hook_repo, tmp_path):
     run("git", "push")
     wait_for(first, "## Verification")
     wait_for(second, "## Verification")
+    # The last draft is visible before the background worker releases its lock.
+    run("flock", "-w", "2", ".git/forge-reports.lock", "true")
     first.write_text("edited draft")
     third = new_report("pull")
     run("git", "pull")
@@ -225,8 +333,9 @@ def test_submit_creates_exact_report_and_returns_only_issue_url(checkout):
         assert result.returncode == 0, result.stderr
         assert result.stdout.strip() == "https://github.com/TrebuchetDynamics/fractal-forge/issues/123"
     assert [name for name, _, _ in calls()] == ["pi-bolt", "gh", "gh"]
-    _, args, body = calls()[-1]
-    assert args[:2] == ["issue", "create"] and "ai-ready" in args
+    _, args, data = calls()[-1]
+    assert "POST" in args and json.loads(data)["labels"] == ["ai-ready"]
+    body = json.loads(data)["body"]
     assert "Check the anchored camera." in body and "1e+25" in body
     assert report.is_file()
 
@@ -235,17 +344,18 @@ def test_submit_can_file_original_when_pi_returns_invalid_output(checkout):
     run, calls, report = checkout
     result = run("--submit", report, PI_REPLY="bad response")
     assert result.returncode == 0, result.stderr
-    _, args, body = calls()[-1]
-    assert args[:2] == ["issue", "create"]
-    assert "Mandelbrot" in args[args.index("--title")+1]
-    assert "NEEDS DEEP ZOOM IMPLEMENTATION" in body and "type=mandelbrot" in body
+    _, args, data = calls()[-1]
+    assert "POST" in args
+    payload = json.loads(data)
+    assert "Mandelbrot" in payload["title"]
+    assert "NEEDS DEEP ZOOM IMPLEMENTATION" in payload["body"] and "type=mandelbrot" in payload["body"]
 
 
 def test_submit_never_repeats_an_unconfirmed_create(checkout):
     run, calls, report = checkout
     assert run("--submit", report, GH_FAIL="1").returncode != 0
     assert run("--submit", report).returncode != 0
-    assert sum(args[:2] == ["issue", "create"] for _, args, _ in calls()) == 1
+    assert sum("POST" in args for _, args, _ in calls()) == 1
     assert report.exists()
 
 

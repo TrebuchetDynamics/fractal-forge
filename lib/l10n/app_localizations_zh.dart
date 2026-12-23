@@ -7045,7 +7045,7 @@ class AppLocalizationsZh extends AppLocalizations {
       '报告将发送给 Pi Bolt。GitHub 上的问题将公开显示，包括你的备注和视图设置。';
 
   @override
-  String get reportPublishing => '正在发布到 GitHub…';
+  String get reportPublishing => '报告已保存到本机。正在发布到 GitHub…';
 
   @override
   String get reportPublicationUnconfirmed => '无法确认是否已发布到 GitHub。报告已保存在本地。';
@@ -7058,6 +7058,54 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get reportDialogCopiedJson => '已複製報告 JSON';
+
+  @override
+  String get reportGroupRendering => '影像與效能';
+
+  @override
+  String get reportGroupNavigation => '移動與縮放';
+
+  @override
+  String get reportGroupControls => '操作與設定';
+
+  @override
+  String get reportGroupCatalog => '目錄、匯出與分享';
+
+  @override
+  String get reportTagFreezes => '應用程式卡住';
+
+  @override
+  String get reportTagCrashes => '應用程式突然關閉';
+
+  @override
+  String get reportTagFlicker => '畫面閃爍';
+
+  @override
+  String get reportTagArtifacts => '出現多餘的線條或方塊';
+
+  @override
+  String get reportTagColors => '顏色異常';
+
+  @override
+  String get reportTagRotationReversed => '旋轉方向相反';
+
+  @override
+  String get reportTagPanReversed => '平移方向相反';
+
+  @override
+  String get reportTagZoomDrift => '縮放時中心點偏移';
+
+  @override
+  String get reportTagUnresponsive => '操作沒有反應';
+
+  @override
+  String get reportTagOverlap => '按鈕重疊';
+
+  @override
+  String get reportTagExportMismatch => '匯出結果與預覽不同';
+
+  @override
+  String get reportTagLinkMismatch => '分享連結開啟了不同的視圖';
 
   @override
   String get reportTagLowPerformance => '效能不佳';

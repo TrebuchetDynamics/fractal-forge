@@ -2,9 +2,9 @@ load("@rattle//bazel:rules.bzl", "rattle_library")
 
 rattle_library(
     name = "fractal_core",
-    root = "src/rattle_kernel.rs",
+    root = "src/rattle_kernel.rt",
     srcs = [
-        "src/rattle_kernel.rs",
+        "src/rattle_kernel.rt",
         "src/seeded_random.rs",
         "src/view.rs",
     ],

@@ -8,20 +8,22 @@ repository, and nothing from Rattle is in the app.
 
 ## What the check proves
 
-- `seeded_random.rs` and `view.rs` of `rust/crates/fractal-core` have no
-  undefined behaviour, for every input.
+- For every input, the functions in `seeded_random.rs` and `view.rs` of
+  `rust/crates/fractal-core` neither panic nor exhibit undefined behaviour.
 - A probe program that Rattle builds and verifies from the same two files
   prints the same bytes as the cargo build of the probe, and both are equal to
   `rust/crates/fractal-core/examples/rattle_probe/expected.txt`.
 
 The check reads the files that cargo compiles. It does not copy them.
-`src/rattle_kernel.rs` is the crate root for the proof only; `lib.rs` does not
-name it, so cargo does not compile it.
+`src/rattle_kernel.rt` is the crate root for the proof only; `lib.rs` does not
+name it, so cargo does not compile it. Its `#![never_panics]` mark applies to
+both modules. `proofs/Lib.antt` selects Rattle's automatic tactic.
 
 ## What the check does not prove
 
 - That the results are correct. The probe compares a small set of seeds only.
-- That the code never panics.
+- That execution always finishes. Even a proved program can stop if it runs
+  out of stack or heap.
 - Anything about the other modules of `fractal-core`, or about the bridge
   library.
 - Anything on Android, Windows or the web. Rattle supports x86-64 Linux only.
@@ -51,8 +53,10 @@ scripts/ci/rattle-check.sh
 ```
 
 On success the last line is
-`rattle-check: PASS proved=fractal_core probe=identical`. A run in a warm Bazel
-folder takes about 20 seconds and needs no network.
+`rattle-check: PASS proved=fractal_core never_panics=yes probe=identical`.
+If the proof root lacks the `#![never_panics]` line, the script reports
+`never_panics=no` instead. A run in a warm Bazel folder takes about 20 seconds
+and needs no network.
 
 | Exit code | Meaning |
 | --- | --- |
