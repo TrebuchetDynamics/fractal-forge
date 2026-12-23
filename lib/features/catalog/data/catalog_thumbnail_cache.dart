@@ -50,10 +50,12 @@ class CatalogThumbnailCache {
   static const int maxIterations = kIsWeb ? 24 : 40;
   static const int maxColorCount = 24;
 
-  /// Sparse point-orbit modules need a denser, curated thumbnail profile while
-  /// the rest of the catalog retains the inexpensive shared cap.
-  static int maxIterationsFor(String catalogId) =>
-      catalogId == 'core.barnsley_fern' ? (kIsWeb ? 64 : 120) : maxIterations;
+  /// Keep the full tangent orbit and the fern's denser point profile.
+  static int maxIterationsFor(String catalogId) => switch (catalogId) {
+        'core.tangent' => 150,
+        'core.barnsley_fern' => kIsWeb ? 64 : 120,
+        _ => maxIterations,
+      };
 
   /// Framing for thumbnails that do not use the module's default view.
   static ({double centerX, double centerY, double zoom})? viewOverrideFor(

@@ -1910,6 +1910,12 @@ const expZSquaredFramingPaths = [
 // preset of f0500_exp_z_c.
 const _expZSquaredFramingDeltaHash =
     '41486c4f22cd17cbb9c4d514cce9be43cbe05aac63a7cacbda20849225fafabd';
+const tangentFramingTask = 'TANGENT-FRAMING-1056';
+const _tangentShader =
+    'shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag';
+// Only the opening zoom changes. Classic and Relief stay at 1x.
+const _tangentFramingDeltaHash =
+    'dcf212f8d4b102d0b5d3988ef1d740ae3e9f1d19cbd2232128a1115dd8c06d85';
 const cosPlusOneFramingTask = 'COS-PLUS-ONE-FRAMING-1055';
 // Only f0518_cos_z_1_c's default pan X and zoom, not Classic.
 const _cosPlusOneFramingDeltaHash =
@@ -3040,6 +3046,13 @@ void validateVisualStage(Map stage,
             ..._maintenanceHelpers,
           ],
         expZSquaredFramingTask => expZSquaredFramingPaths,
+        tangentFramingTask => const [
+            _tangentShader,
+            'lib/core/modules/builders/escape_time_catalog/families/trigonometric.dart',
+            'lib/core/controllers/fractal_controller.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            ..._maintenanceHelpers,
+          ],
         cosPlusOneFramingTask => const [
             'lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart',
             ..._maintenanceHelpers,
@@ -3268,6 +3281,7 @@ void validateVisualStage(Map stage,
   final tentMapFraming = stage['task'] == tentMapFramingTask;
   final elliptic = stage['task'] == ellipticTask;
   final expZSquaredFraming = stage['task'] == expZSquaredFramingTask;
+  final tangentFraming = stage['task'] == tangentFramingTask;
   final cosPlusOneFraming = stage['task'] == cosPlusOneFramingTask;
   final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
   final burningSixJulia = stage['task'] == burningSixJuliaTask;
@@ -3454,6 +3468,7 @@ void validateVisualStage(Map stage,
         tentMapFraming ||
         elliptic ||
         expZSquaredFraming ||
+        tangentFraming ||
         cosPlusOneFraming ||
         magnetTypeOneFraming ||
         burningSixJulia ||
@@ -3644,6 +3659,9 @@ void validateVisualStage(Map stage,
   } else if (expZSquaredFraming) {
     visualRequire(visualHash(deltas) == _expZSquaredFramingDeltaHash,
         'unapproved EXP-Z-SQUARED-FRAMING-1050 semantic deltas');
+  } else if (tangentFraming) {
+    visualRequire(visualHash(deltas) == _tangentFramingDeltaHash,
+        'unapproved TANGENT-FRAMING-1056 semantic deltas');
   } else if (cosPlusOneFraming) {
     visualRequire(visualHash(deltas) == _cosPlusOneFramingDeltaHash,
         'unapproved COS-PLUS-ONE-FRAMING-1055 semantic deltas');
@@ -3769,6 +3787,9 @@ void validateVisualStage(Map stage,
   if (elliptic) {
     visualRequire(artifacts.length == 1, 'f0534 compiled shader');
   }
+  if (tangentFraming) {
+    visualRequire(artifacts.length == 1, 'Tangent compiled shader');
+  }
   if (expZSquaredFraming) {
     visualRequire(artifacts.length == 1, 'exp(z²)+c compiled shader');
   }
@@ -3804,6 +3825,7 @@ void validateVisualStage(Map stage,
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
                 (branchingTree && asset == _sculptureGalleryShader) ||
                 (elliptic && asset == _ellipticShader) ||
+                (tangentFraming && asset == _tangentShader) ||
                 (expZSquaredFraming && asset == _expZSquaredShader) ||
                 (chebyshevJuliaBands && asset == chebyshevShader) ||
                 (lyapunov && asset == _lyapunovShader) ||
@@ -4976,6 +4998,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == tentMapFramingTask ||
               stage['task'] == ellipticTask ||
               stage['task'] == expZSquaredFramingTask ||
+              stage['task'] == tangentFramingTask ||
               stage['task'] == cosPlusOneFramingTask ||
               stage['task'] == magnetTypeOneFramingTask ||
               stage['task'] == burningSixJuliaTask ||
