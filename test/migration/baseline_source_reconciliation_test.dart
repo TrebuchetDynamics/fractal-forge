@@ -426,6 +426,7 @@ void main() {
       escapeEditTask,
       gyroidEchoOrbitTask,
       branchingTreeTask,
+      newtonZ5DeepZoomTask,
       expZSquaredFramingTask,
     ];
     final maintenanceTasks = [

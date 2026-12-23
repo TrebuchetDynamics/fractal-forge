@@ -1007,6 +1007,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(branchingTree);
+  final newtonZ5 = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1051.json')
+      .readAsStringSync()) as Map;
+  expect(newtonZ5.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time/builder.dart',
+    self,
+  ]));
+  applyTransition(newtonZ5);
   final expZSquaredFraming = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1050.json')
       .readAsStringSync()) as Map;
