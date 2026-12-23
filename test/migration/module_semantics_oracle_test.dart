@@ -1069,6 +1069,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(tangentFraming);
+  final viewerPanel = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1096.json')
+      .readAsStringSync()) as Map;
+  expect(viewerPanel.keys, unorderedEquals([
+    ...languages.keys,
+    'test/migration/support/module_semantics_oracle.dart',
+  ]));
+  applyTransition(viewerPanel);
   final logPolarZoom = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1057.json')
       .readAsStringSync()) as Map;

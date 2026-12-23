@@ -159,8 +159,9 @@ split APKs, F-Droid references and Linux bundle share the fixed build path
 The 8 GB threshold is a planning estimate, not a measured build size. Set
 `RELEASE_MIN_FREE_GB` to a positive number to override it.
 If space is low, the launcher reports each affected mount once and stops.
-Free space there before retrying. `--dry-run` reports the same shortages
-but continues to the plan.
+Free space there before retrying. [Staged cleanup](#staged-cleanup) runs only
+after this check passes. `--dry-run` reports the same shortages but continues
+to the plan without cleaning up.
 
 Use the [owner-designated Waydroid instance](../testing/waydroid-headless.md#standing-owner-designation-use-this-waydroid-target)
 for Android release tests, not another device. If neither device variable is
@@ -274,6 +275,33 @@ only stages reached by the run can have records.
 Keep artifacts and receipts out of Git. Preserve browser reports referenced
 under `TMPDIR` before cleaning up. A matching readback can confirm an
 existing release without creating a new upload receipt.
+
+### Staged cleanup
+
+On Linux, `./release.sh` runs cleanup under the release lock after preflight
+and checkout, before creating the new attempt. It keeps **all attempts of the
+two newest published versions** and of the active version. It considers only
+older versions confirmed by the full paginated GitHub Releases list for
+`TrebuchetDynamics/fractal-forge`. Versions are distinct `vMAJOR.MINOR.PATCH`
+tags compared numerically. Drafts, prereleases, unpublished versions and Git
+tags alone never qualify. Neither `--dry-run` nor `--best-effort` runs cleanup.
+If the launcher lock cannot be confirmed, cleanup is skipped. Start releases
+with `./release.sh`, not by invoking the Python script directly.
+
+Within this checkout's recognized attempt directories, only staged Play AABs
+and ABI APKs, unsigned F-Droid APKs in `fdroid/`, and Linux and web delivery
+tarballs qualify. The campaign must have passed the shared checks and finished
+all lane decisions. Its verified records and `evidence/release-manifest.json`
+must agree with local names, paths, provenance, sizes and SHA-256 hashes.
+Missing proof, links or a mismatch leave the attempt alone. Cleanup never
+removes directories, evidence, signed references, F-Droid metadata, build
+trees, branches, tags, caches, toolchains or published assets.
+
+`Staged cleanup:` reports the files and bytes removed or why cleanup was
+skipped. An incomplete lookup leaves all files in place and the release
+continues. Check GitHub CLI access before the next release. To recover a
+removed binary, retrieve a matching published copy or rebuild it; reverting
+the cleanup code only stops future removals.
 
 ## Publication record contract
 
