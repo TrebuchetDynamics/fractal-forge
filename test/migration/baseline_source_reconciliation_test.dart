@@ -430,6 +430,7 @@ void main() {
       newtonZ5DeepZoomTask,
       expZSquaredFramingTask,
       ellipticTask,
+      cosPlusOneFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
