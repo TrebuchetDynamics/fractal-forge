@@ -385,6 +385,34 @@ void main() {
             ..['zoom'] = 1.2147058823529413;
         }
       }
+      if (module.id == 'f0518_cos_z_1_c') {
+        // #1055 widens the opening around the shifted set. Classic keeps the
+        // captured view, so only pan x and zoom leave the captured identity.
+        final classic = builtIns.single['view'] as Map;
+        final view = defaultPreset['view'] as Map<String, Object?>;
+        expect((view['panX'], view['panY'], view['zoom']), (-1.0, 0.0, 0.2),
+            reason: 'cos(z)+1+c default framing');
+        expect((classic['panX'], classic['panY'], classic['zoom']),
+            (-0.4, 0.0, 0.3), reason: 'cos(z)+1+c Classic framing');
+        view
+          ..['panX'] = classic['panX']
+          ..['zoom'] = classic['zoom'];
+      }
+      if (module.id == 'f0534_weierstrass_elliptic') {
+        // #1052 frames the elliptic orbit. The generated Classic preset
+        // follows the default view, so the pan and the zoom leave the
+        // captured identity in both presets. The iteration count does not:
+        // 215 was the generated default before it became explicit.
+        for (final preset in [defaultPreset, builtIns.single]) {
+          final view = preset['view'] as Map;
+          expect((view['panX'], view['panY'], view['zoom']), (-1.2, 0.0, 0.2),
+              reason: 'Weierstrass Elliptic default framing');
+          view
+            ..['panX'] = -0.311764705882353
+            ..['panY'] = 0.0039215686274509665
+            ..['zoom'] = 1.0876470588235294;
+        }
+      }
       return jsonEncode({
         'id': module.id,
         'name': module.displayName(l10n),
