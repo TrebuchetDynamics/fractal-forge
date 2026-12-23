@@ -4,5 +4,7 @@
 //! the modules that Rattle reads from this folder, the same files that cargo
 //! compiles through `lib.rs`.
 
+#![never_panics]
+
 pub mod seeded_random;
 pub mod view;
