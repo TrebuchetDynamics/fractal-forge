@@ -1,6 +1,6 @@
 # Release pipeline
 
-This is the release procedure. See the [standing release defaults](../../../PRD.md#standing-release-defaults)
+This is the release procedure. See the [standing release defaults](../../planning/PRODUCT_REQUIREMENTS.md#standing-release-defaults)
 for publication authority and [platform policy](MULTIPLATFORM.md#independent-platform-release-campaign)
 for the proof each lane requires.
 
@@ -85,7 +85,7 @@ earlier file. Check the full file for the APK hashes.
 | --- | --- |
 | Release the next patch to all qualified destinations, including Google Play | `./release.sh` |
 | Inspect Play track and bundle inventory | `scripts/ci/play-status.sh --pretty` |
-| Run only the shared offline gate | [Provisioned common offline command](../../../AGENTS.md#common-offline-integration-gate), ending in `scripts/ci/offline-gate.sh --python-bin /usr/bin/python3 --json` |
+| Run only the shared offline gate | [Provisioned common offline command](../../../CONTRIBUTING.md#common-offline-integration-gate), ending in `scripts/ci/offline-gate.sh --python-bin /usr/bin/python3 --json` |
 | Run only the Android device gate | `scripts/pre-release-gate.sh --device <id> --disposable-device <id>` |
 | Prepare every independent lane | `./release.sh --best-effort --prepare=X.Y.Z --build-number=N` |
 | Publish those prepared lanes | `./release.sh --best-effort --publish=X.Y.Z --build-number=N` using the same frozen campaign/artifact paths |
@@ -200,7 +200,7 @@ command to proceed with the qualified subset. Keep `--version X.Y.Z` on a
 retry or the launcher may select the next patch. Shared requirements such
 as a private `TMPDIR` still block the entire run.
 
-Use the [common offline setup](../../../AGENTS.md#common-offline-integration-gate) and its version/Python-import probes before release commands. Its cache defaults to the absolute Git common directory, not a guessed home SDK path. The following environment is process-local; run it in the same subshell as the selected authorized command. Missing provisioned tools/cache is a refusal: install nothing, change no pin and do not fall back to ambient tools.
+Use the [common offline setup](../../../CONTRIBUTING.md#common-offline-integration-gate) and its version/Python-import probes before release commands. Its cache defaults to the absolute Git common directory, not a guessed home SDK path. The following environment is process-local; run it in the same subshell as the selected authorized command. Missing provisioned tools/cache is a refusal: install nothing, change no pin and do not fall back to ambient tools.
 
 ```bash
 export AUTOWORK_CACHE="${AUTOWORK_CACHE:-$(git rev-parse --path-format=absolute --git-common-dir)/autowork-execution/cache}"

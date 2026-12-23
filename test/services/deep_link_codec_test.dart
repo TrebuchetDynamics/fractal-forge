@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter_fractals/core/models/deep_point.dart';
+import 'package:flutter_fractals/core/models/saved_view.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
@@ -11,10 +12,10 @@ import 'package:flutter_fractals/core/services/platform/deep_link_service.dart'
 import 'package:vector_math/vector_math_64.dart';
 
 void main() {
-  test('a Gyroid Echo Reliquary share link keeps its view and visual state',
-      () {
+  test('a Gyroid Echo Reliquary share link keeps its view and visual state', () {
     // The reported view of issue #1048.
-    const link = 'https://fractal.trebuchetdynamics.com/view'
+    const link =
+        'https://fractal.trebuchetdynamics.com/view'
         '?t=gyroid_echo_reliquary&z=0.9406088&rx=0.07585&ry=-3.546898'
         '&p.colorScheme=1';
     final data = legacy.DeepLinkService.parseIncomingLink(link)!;
@@ -25,42 +26,69 @@ void main() {
     expect(view.rotation, Vector3(0.07585, -3.546898, 0));
     expect(data.toParams()['colorScheme'], 1);
 
-    final rebuilt = legacy.DeepLinkService.buildWebUri(
-      moduleId: data.type,
-      params: data.toParams(),
-      view: view,
-      transparentBackground: data.transparentBackground ?? false,
-      rotationLocked: data.rotationLocked ?? false,
-      glowEnabled: data.glowEnabled ?? false,
-      glowSigma: data.glowSigma ?? 1.0,
-      glowIntensity: data.glowIntensity ?? 0.35,
-      kaleidoscopeEnabled: data.kaleidoscopeEnabled ?? false,
-      kaleidoscopeSectors: data.kaleidoscopeSectors ?? 8,
-      kaleidoscopeMirror: data.kaleidoscopeMirror ?? true,
-      kaleidoscopeRotation: data.kaleidoscopeRotation ?? 0.0,
-      kaleidoscopeMirrorMode: data.kaleidoscopeMirrorMode ?? 0,
-    );
-    // Saving again gives the same link.
-    expect(rebuilt.toString(), link);
-    final again =
-        legacy.DeepLinkService.parseIncomingLink(rebuilt.toString())!;
+    // Presets and history store the scalar camera separately from link effects.
+    final saved = encodeSavedView(view);
+    expect(saved, {
+      'panX': 0.0,
+      'panY': 0.0,
+      'zoom': 0.9406088,
+      'rotX': 0.07585,
+      'rotY': -3.546898,
+      'rotZ': 0.0,
+    });
+    final restored = decodeSavedView(data.type, saved);
+    expect(encodeSavedView(restored), saved);
+
+    // Expand the omitted defaults so dropped visual-state fields fail the test.
+    Uri rebuild({required bool includeDefaults}) =>
+        legacy.DeepLinkService.buildWebUri(
+          moduleId: data.type,
+          params: data.toParams(),
+          view: restored,
+          includeDefaults: includeDefaults,
+          transparentBackground:
+              data.transparentBackground ??
+              codec.DeepLinkCodec.defaultTransparentBackground,
+          rotationLocked:
+              data.rotationLocked ?? codec.DeepLinkCodec.defaultRotationLocked,
+          glowEnabled:
+              data.glowEnabled ?? codec.DeepLinkCodec.defaultGlowEnabled,
+          glowSigma: data.glowSigma ?? codec.DeepLinkCodec.defaultGlowSigma,
+          glowIntensity:
+              data.glowIntensity ?? codec.DeepLinkCodec.defaultGlowIntensity,
+          kaleidoscopeEnabled:
+              data.kaleidoscopeEnabled ??
+              codec.DeepLinkCodec.defaultKaleidoscopeEnabled,
+          kaleidoscopeSectors:
+              data.kaleidoscopeSectors ??
+              codec.DeepLinkCodec.defaultKaleidoscopeSectors,
+          kaleidoscopeMirror:
+              data.kaleidoscopeMirror ??
+              codec.DeepLinkCodec.defaultKaleidoscopeMirror,
+          kaleidoscopeRotation:
+              data.kaleidoscopeRotation ??
+              codec.DeepLinkCodec.defaultKaleidoscopeRotation,
+          kaleidoscopeMirrorMode:
+              data.kaleidoscopeMirrorMode ??
+              codec.DeepLinkCodec.defaultKaleidoscopeMirrorMode,
+        );
+    expect(rebuild(includeDefaults: false).toString(), link);
+    final again = legacy.DeepLinkService.parseIncomingLink(
+      rebuild(includeDefaults: true).toString(),
+    )!;
     expect(again.type, data.type);
     expect(again.toParams(), data.toParams());
-    expect(again.toViewState().zoom, view.zoom);
-    expect(again.toViewState().pan, view.pan);
-    expect(again.toViewState().rotation, view.rotation);
-    for (final value in [data, again]) {
-      expect(value.transparentBackground ?? false, isFalse);
-      expect(value.rotationLocked ?? false, isFalse);
-      expect(value.glowEnabled ?? false, isFalse);
-      expect(value.glowSigma ?? 1.0, 1.0);
-      expect(value.glowIntensity ?? 0.35, 0.35);
-      expect(value.kaleidoscopeEnabled ?? false, isFalse);
-      expect(value.kaleidoscopeSectors ?? 8, 8);
-      expect(value.kaleidoscopeMirror ?? true, isTrue);
-      expect(value.kaleidoscopeRotation ?? 0.0, 0.0);
-      expect(value.kaleidoscopeMirrorMode ?? 0, 0);
-    }
+    expect(encodeSavedView(again.toViewState()), saved);
+    expect(again.transparentBackground, isFalse);
+    expect(again.rotationLocked, isFalse);
+    expect(again.glowEnabled, isFalse);
+    expect(again.glowSigma, 1.0);
+    expect(again.glowIntensity, 0.35);
+    expect(again.kaleidoscopeEnabled, isFalse);
+    expect(again.kaleidoscopeSectors, 8);
+    expect(again.kaleidoscopeMirror, isTrue);
+    expect(again.kaleidoscopeRotation, 0.0);
+    expect(again.kaleidoscopeMirrorMode, 0);
   });
 
   test('full and compact links preserve the exact deep camera', () {

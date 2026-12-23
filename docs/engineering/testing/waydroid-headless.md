@@ -97,7 +97,7 @@ device; wait for that instance to finish booting and recheck.
 
 Keep both exported IDs in the test terminal. Select the SDK named by
 [`fdroid/flutter.version`](../../../fdroid/flutter.version) (3.47.9 at this revision)
-and its provisioned cache via the [common offline setup](../../../AGENTS.md#common-offline-integration-gate),
+and its provisioned cache via the [common offline setup](../../../CONTRIBUTING.md#common-offline-integration-gate),
 not an ambient SDK. Regenerate dependencies offline with the lockfile enforced,
 then use [the direct release-gate invocation](#standing-owner-designation-use-this-waydroid-target)
 or [the focused test commands](#run-tests-without-confusing-setup-with-qualification).
@@ -453,7 +453,7 @@ ADB through a public interface/router or turn off authentication.
 
 Use the repository-pinned Flutter SDK from [`../../../fdroid/flutter.version`](../../../fdroid/flutter.version)
 and its provisioned package cache, not an ambient SDK. Follow the
-[root offline setup instructions](../../../AGENTS.md#common-offline-integration-gate)
+[offline setup instructions](../../../CONTRIBUTING.md#common-offline-integration-gate)
 for selecting those tools and preserving `pubspec.lock` and `rust/Cargo.lock`.
 The full host gate includes Cargo fmt, warning-denying clippy and locked/offline
 Rust tests, analyzer, Flutter/Python/Bats; it does not run Android tests or prove

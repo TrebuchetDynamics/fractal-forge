@@ -222,7 +222,7 @@ FractalModule buildRaymarched3DModule(Raymarched3DConfig config) {
     displayName: config.displayName ?? ((_) => config.name),
     dimension: FractalDimension.threeD,
     horizontalOrbitSign: config.directOrbitCamera ? 1 : -1,
-    verticalOrbitFollowsYaw: config.directOrbitCamera,
+    directOrbitCamera: config.directOrbitCamera,
     animationCapability: config.animationCapability,
     shaderAsset: config.shaderAsset,
     parameters: parameters,

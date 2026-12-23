@@ -22,7 +22,7 @@ This records contract/admission diagnosis, not executed platform qualification.
   [accepted implementation/oracle plan](../engineering/spec.md#recursive-sine-warped-sphere),
   [verification plan](../engineering/test-plan.md#recursive-sine-warped-sphere-verification),
   [source study](../../research/recursive-sine-sphere.md) and
-  [owner outcome](../../PRD.md#recursive-sine-warped-sphere) require the sine-sphere
+  [owner outcome](../planning/PRODUCT_REQUIREMENTS.md#recursive-sine-warped-sphere) require the sine-sphere
   implementation and independent references, not Number Walls artifacts.
   Its existing SINEWARP-001-aa dependency remains justified.
 

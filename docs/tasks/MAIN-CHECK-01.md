@@ -1,7 +1,7 @@
 # MAIN-CHECK-01 — Provisioned Python binding
 
 This is the source-bound diagnosis and local verification record for the
-[common offline gate](../../AGENTS.md#common-offline-integration-gate).
+[common offline gate](../../CONTRIBUTING.md#common-offline-integration-gate).
 The worker baseline is `d39cc3da50a996607f29a1ca6481272877e453cf`.
 Only gate documentation changes; no application, shader, test, dependency or SDK
 source is changed. ACAD-008-74 remains completed.

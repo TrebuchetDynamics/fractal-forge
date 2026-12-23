@@ -38,7 +38,7 @@ bright repeating spirals filling the screen. There is no text or sound.
 ## Regenerate from a clean delivery checkout
 
 On x86-64 Linux, select the pinned Flutter SDK and provisioned caches using the
-[common offline setup](../../AGENTS.md#common-offline-integration-gate). Use the
+[common offline setup](../../CONTRIBUTING.md#common-offline-integration-gate). Use the
 normal Flutter Linux desktop build tools (including GTK development headers),
 Xvfb, xauth, `dbus-run-session` and FFmpeg with the `libx264` encoder. Allow a few
 GB of temporary disk for the native PNG frames and build.

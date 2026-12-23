@@ -3,7 +3,7 @@
 ## Scope and evidence
 
 This records the bounded [task](../../tasks/items/MAIN-INITIAL-SCAN-01.md), under
-[app quality](../../PRD.md#mcp-assisted-architecture-and-ui-improvement) and its
+[app quality](../planning/PRODUCT_REQUIREMENTS.md#mcp-assisted-architecture-and-ui-improvement) and its
 [implementation constraints](../engineering/spec.md#mcp-assisted-app-quality).
 Use the [pinned offline setup](MAIN-CHECK-01.md#reproducible-process-local-invocation).
 This is a fixture repair/verification record, not a new audio feature.

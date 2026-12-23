@@ -2,7 +2,7 @@
 
 ## Scope and status
 
-This document describes the current Flutter application architecture. Product intent is in [`../../PRD.md`](../../PRD.md); planned work remains identified in [`../../tasks/`](../../tasks/).
+This document describes the current Flutter application architecture. Product intent is in [`../planning/PRODUCT_REQUIREMENTS.md`](../planning/PRODUCT_REQUIREMENTS.md); planned work remains identified in [`../../tasks/`](../../tasks/).
 
 ## Components and data flow
 
@@ -555,7 +555,7 @@ Use an isolated `CARGO_HOME` and the pinned Rust toolchain, including `rustfmt`.
 Put both installed tools on `PATH`. Do not let codegen install a newer cargo-expand
 implicitly. For every Flutter check, including Orbi's offline gate, select the
 provisioned SDK and package cache before resolving dependencies.
-The executable [root Full check declaration](../../AGENTS.md#common-offline-integration-gate)
+The executable [Full check declaration](../../CONTRIBUTING.md#common-offline-integration-gate)
 embeds this setup and calls `scripts/ci/offline-gate.sh`. If `AUTOWORK_CACHE` is
 unset or empty, the declaration locates the existing shared cache under Git's
 absolute common directory. This also works in the runner's detached worktrees
@@ -648,7 +648,7 @@ The app has no repository-owned HTTP API, database migration interface, or serve
 
 Status: Accepted
 
-Source: [Accepted feature outcome](../../PRD.md#gaussian-moat-walking-visualization). The owner requested planning and backlog persistence. No implementation, automatic execution, new dependency or publication is authorized by this section. The bounded implementation choices below are reversible engineering decisions inside that outcome.
+Source: [Accepted feature outcome](../planning/PRODUCT_REQUIREMENTS.md#gaussian-moat-walking-visualization). The owner requested planning and backlog persistence. No implementation, automatic execution, new dependency or publication is authorized by this section. The bounded implementation choices below are reversible engineering decisions inside that outcome.
 
 ### Local execution authority
 
@@ -656,7 +656,7 @@ The owner now explicitly prioritizes `GAUSS-MOAT-001`, authorizes `GAUSS-MOAT-01
 
 ### Current evidence and integration boundary
 
-Source-status correction (2026-11-20): [the viewer](../../lib/features/viewer/fractal_viewer_screen.dart) now opens [GaussianMoatMap](../../lib/features/viewer/gaussian_moat_map.dart) from the existing `gaussian_prime_lattice` entry's Walk mode. The exact bounded map, walking/component overlay and radius-growth controls are integrated on main. The original architecture and broader planned limits below remain design history/acceptance targets, not a statement that the feature is absent or every target is qualified. The [current PRD evidence table](../../PRD.md#gaussian-moat-walking-visualization) separates integration, test source, execution and release inclusion.
+Source-status correction (2026-11-20): [the viewer](../../lib/features/viewer/fractal_viewer_screen.dart) now opens [GaussianMoatMap](../../lib/features/viewer/gaussian_moat_map.dart) from the existing `gaussian_prime_lattice` entry's Walk mode. The exact bounded map, walking/component overlay and radius-growth controls are integrated on main. The original architecture and broader planned limits below remain design history/acceptance targets, not a statement that the feature is absent or every target is qualified. The [current PRD evidence table](../planning/PRODUCT_REQUIREMENTS.md#gaussian-moat-walking-visualization) separates integration, test source, execution and release inclusion.
 
 The existing `gaussian_prime_lattice` entry is defined in `lib/core/modules/builders/escape_time_catalog/research_batches/batch_26_tenth_wave_research.dart:239–267`. Its shader is `shaders/number_theory/gaussian_prime_lattice_gpu.frag`, declared in `pubspec.yaml`. The shader's `primeInt()` tests odd divisors only through 127; its scale clamp does not bound coordinates after pan/zoom. Do not derive authoritative graph vertices from that shader. The old `f0786_gaussian_integer_lattice_fractal` research-ledger path is not a live module, and `gaussian_prime_spiral` is only a planning candidate.
 
@@ -973,7 +973,7 @@ Relevance is a proposed screening rationale grounded in existing notes or abstra
 
 Status: Accepted
 
-Owner request: attempt all release platforms and skip platform-specific errors. Implement the [accepted product policy](../../PRD.md#independent-platform-release-policy) and [lane/evidence contract](release/MULTIPLATFORM.md#independent-platform-release-campaign). Keep common source/integrity/privacy validation mandatory, isolate platform build/qualification/artifact/publication dependencies, and admit only the verified artifact subset to each publisher. Preserve per-platform signing, device, journey, reproducibility and source-scan requirements; no blanket allow-failure, partial-manifest trust upgrade or fake CI identity. GitLab remains deferred for this campaign; add a verified non-GitLab path rather than silently relying on the current GitLab-only dispatcher. A shared policy/data-format implementation with platform-specific adapters is sufficient; no new service, schedule or generic workflow framework.
+Owner request: attempt all release platforms and skip platform-specific errors. Implement the [accepted product policy](../planning/PRODUCT_REQUIREMENTS.md#independent-platform-release-policy) and [lane/evidence contract](release/MULTIPLATFORM.md#independent-platform-release-campaign). Keep common source/integrity/privacy validation mandatory, isolate platform build/qualification/artifact/publication dependencies, and admit only the verified artifact subset to each publisher. Preserve per-platform signing, device, journey, reproducibility and source-scan requirements; no blanket allow-failure, partial-manifest trust upgrade or fake CI identity. GitLab remains deferred for this campaign; add a verified non-GitLab path rather than silently relying on the current GitLab-only dispatcher. A shared policy/data-format implementation with platform-specific adapters is sufficient; no new service, schedule or generic workflow framework.
 
 The campaign record accounts for every requested lane, including failed/unavailable/unknown outcomes, with exact candidate and artifact identities. Publication ambiguity requires remote readback before retry; overall partial delivery is not all-platform qualification. Existing unsigned Apple and F-Droid submission limits remain real. Numerical timeouts are planner defaults, not executed measurements. All implementation and live release checks are NOT_RUN by this planning change; separate publication authority remains necessary.
 
@@ -981,7 +981,7 @@ The campaign record accounts for every requested lane, including failed/unavaila
 
 Status: Accepted
 
-Planning authority: the owner requested Flutter MCPs for whole-app architecture/UI improvement and then delegated the plan. The implementation choices below are planner calls, not claims of user-selected design or already observed application improvements. This is a bounded first batch, not a declaration that all app architecture or visual design has been audited. Product owner: [PRD](../../PRD.md#mcp-assisted-architecture-and-ui-improvement). Operational recipe: [runbook](runbook.md#official-dart-flutter-mcp-workflow). Verification: [test plan](test-plan.md#mcp-assisted-app-quality-verification).
+Planning authority: the owner requested Flutter MCPs for whole-app architecture/UI improvement and then delegated the plan. The implementation choices below are planner calls, not claims of user-selected design or already observed application improvements. This is a bounded first batch, not a declaration that all app architecture or visual design has been audited. Product owner: [PRD](../planning/PRODUCT_REQUIREMENTS.md#mcp-assisted-architecture-and-ui-improvement). Operational recipe: [runbook](runbook.md#official-dart-flutter-mcp-workflow). Verification: [test plan](test-plan.md#mcp-assisted-app-quality-verification).
 
 ### Evidence and approach
 
@@ -1017,7 +1017,7 @@ Owner decision from the plan-gap review: defer changes to failed favorites/histo
 
 Status: Accepted
 
-Owner request and scope: [PRD](../../PRD.md#recursive-sine-warped-sphere). The [source study](../../research/recursive-sine-sphere.md) owns the exact cyclic scaled composition, source timestamps, independent fixtures, numerical bounds and planner-selected finite controls. Implement that specified map, not a generic trigonometric escape-time shader or the existing bulbils perturbation.
+Owner request and scope: [PRD](../planning/PRODUCT_REQUIREMENTS.md#recursive-sine-warped-sphere). The [source study](../../research/recursive-sine-sphere.md) owns the exact cyclic scaled composition, source timestamps, independent fixtures, numerical bounds and planner-selected finite controls. Implement that specified map, not a generic trigonometric escape-time shader or the existing bulbils perturbation.
 
 Use a dedicated `recursive_sine_sphere` module and scalar reference model plus its own GLSL shader under the existing raymarched-volume family. Reuse the shared frame/camera prefix; do not alter unrelated layouts or expose irrelevant power/bailout controls. The level set is `length(q_N)-R=0`, with simultaneous cyclic updates and frequency doubling/amplitude halving each composition. First-release defaults/caps and sphere/zero-strength degeneracies are fixed in the study. Keep animation opt-in, and preserve exact phase/time through viewer, saved settings and export.
 
@@ -1084,7 +1084,7 @@ Status: Accepted
 
 Current source status: the [module builder](../../lib/core/modules/builders/fibonacci_complex_module.dart), [orbit model](../../lib/core/models/fibonacci_complex_model.dart) and [export adapter](../../lib/features/viewer/export/fibonacci_complex_export.dart) are integrated. The original planning contract below is retained; its wording is not a claim that the module is absent. [Target qualification](test-plan.md#fibonacci-prime-degree-julia-verification) and release inclusion require their own evidence; source presence alone qualifies neither.
 
-Source: [owner outcome](../../PRD.md#fibonacci-prime-degree-julia-fractal), [research and independent mathematical review](../../research/fibonacci-prime-degree-julia.md). The implementation approach below is a delegated planner choice; this saved plan does not execute it.
+Source: [owner outcome](../planning/PRODUCT_REQUIREMENTS.md#fibonacci-prime-degree-julia-fractal), [research and independent mathematical review](../../research/fibonacci-prime-degree-julia.md). The implementation approach below is a delegated planner choice; this saved plan does not execute it.
 
 ### Mathematical and numeric contract
 

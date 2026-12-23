@@ -249,24 +249,9 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     if (module.dimension == FractalDimension.threeD) {
       final renderBox = context.findRenderObject() as RenderBox?;
       final size = renderBox?.size;
-      final scalePx = (size == null)
-          ? 1.0
-          : math.max(1.0, math.min(size.width, size.height));
-      final radiansPerPixelX = math.pi / math.max(1.0, size?.width ?? scalePx);
-      final radiansPerPixelY = math.pi / math.max(1.0, size?.height ?? scalePx);
       controller.updateView(
         view.copyWith(
-          rotation: _bounded3DRotation(
-            view.rotation +
-                Vector3(
-                    -displacement.dy *
-                        radiansPerPixelY *
-                        module.verticalOrbitSignAt(view.rotation.y),
-                    module.horizontalOrbitSign *
-                        displacement.dx *
-                        radiansPerPixelX,
-                    0),
-          ),
+          rotation: _orbitRotation(module, view.rotation, displacement, size),
         ),
       );
     } else {
@@ -402,7 +387,25 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     );
   }
 
-  Vector3 _bounded3DRotation(Vector3 rotation) {
+  // Use the same screen-to-camera mapping for drag and fling.
+  Vector3 _orbitRotation(
+    FractalModule module,
+    Vector3 start,
+    Offset delta,
+    Size? size,
+  ) {
+    final radiansPerPixelX = math.pi / math.max(1.0, size?.width ?? 1.0);
+    final radiansPerPixelY = math.pi / math.max(1.0, size?.height ?? 1.0);
+    var yaw = module.horizontalOrbitSign * delta.dx * radiansPerPixelX;
+    var pitch = -delta.dy * radiansPerPixelY;
+    if (module.directOrbitCamera) {
+      // Undo the camera roll before mapping screen axes. Pitch is about the
+      // object's X axis, so its direction reverses on the far side.
+      final local = _rotateInv2d(Offset(yaw, -pitch), start.z);
+      yaw = local.x;
+      pitch = math.cos(start.y) < 0 ? local.y : -local.y;
+    }
+    final rotation = start + Vector3(pitch, yaw, 0);
     return Vector3(
       rotation.x.clamp(-_kTiltMaxRadians, _kTiltMaxRadians).toDouble(),
       rotation.y,
@@ -576,24 +579,9 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
       panDelta *= _dragSensitivity;
       if (module.dimension == FractalDimension.threeD) {
         if (!rotationLocked) {
-          final radiansPerPixelX =
-              math.pi / math.max(1.0, size?.width ?? scalePx);
-          final radiansPerPixelY =
-              math.pi / math.max(1.0, size?.height ?? scalePx);
-          // Respect each shader's camera convention in both drag and fling.
           controller.updateView(
             view.copyWith(
-              rotation: _bounded3DRotation(
-                view.rotation +
-                    Vector3(
-                        -panDelta.dy *
-                            radiansPerPixelY *
-                            module.verticalOrbitSignAt(view.rotation.y),
-                        module.horizontalOrbitSign *
-                            panDelta.dx *
-                            radiansPerPixelX,
-                        0),
-              ),
+              rotation: _orbitRotation(module, view.rotation, panDelta, size),
             ),
           );
         }

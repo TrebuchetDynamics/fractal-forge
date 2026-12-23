@@ -112,21 +112,8 @@ class FractalModule {
   /// existing modules' controls; a module can opt into the opposite convention.
   final double horizontalOrbitSign;
 
-  /// Whether vertical 3D drag/fling follows the side of the object that faces
-  /// the camera.
-  ///
-  /// The shared shader matrix pitches about the object's own X axis. With the
-  /// view turned more than a quarter turn, a fixed sign moves the picture
-  /// against the finger. A module can opt into the corrected direction.
-  final bool verticalOrbitFollowsYaw;
-
-  /// Multiplier for vertical 3D drag/fling pitch at the given yaw in radians.
-  double verticalOrbitSignAt(double yaw) {
-    if (!verticalOrbitFollowsYaw) return 1;
-    // The camera looks at the far side when the yaw is past a quarter turn.
-    final turn = (yaw / 6.283185307179586) % 1.0;
-    return turn > 0.25 && turn < 0.75 ? -1 : 1;
-  }
+  /// Direct matrix cameras need orbit input relative to their roll and yaw.
+  final bool directOrbitCamera;
 
   /// How this module animates, if at all.
   final FractalAnimationCapability animationCapability;
@@ -177,7 +164,7 @@ class FractalModule {
     required ModuleNameBuilder displayName,
     required this.dimension,
     this.horizontalOrbitSign = -1,
-    this.verticalOrbitFollowsYaw = false,
+    this.directOrbitCamera = false,
     this.animationCapability = FractalAnimationCapability.static,
     this.hidesEffectControls = false,
     required this.shaderAsset,

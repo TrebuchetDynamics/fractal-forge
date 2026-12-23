@@ -8,7 +8,7 @@ and [store listing guide](README.md), not the first-upload snapshot below.
 For a binary release, use `./release.sh` as described in the
 [release procedure](../engineering/release/PIPELINE.md#release-from-the-provisioned-linux-host);
 it publishes all qualified lanes, not just Google Play.
-The [common offline gate](../../AGENTS.md#common-offline-integration-gate)
+The [common offline gate](../../CONTRIBUTING.md#common-offline-integration-gate)
 checks the host build inputs, not store readiness.
 
 The [release record](../engineering/release/PIPELINE.md#publication-record-contract)

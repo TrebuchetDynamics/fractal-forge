@@ -888,9 +888,18 @@ void main() {
   Offset gyroidScreenPosition(Vector3 rotation, Vector3 point) {
     final cx = math.cos(rotation.x), sx = math.sin(rotation.x);
     final cy = math.cos(rotation.y), sy = math.sin(rotation.y);
-    // Columns of the GLSL matrix for rotation.z == 0.
-    final right = Vector3(cy, sx * sy, cx * sy);
-    final down = Vector3(0, cx, -sx);
+    final cz = math.cos(rotation.z), sz = math.sin(rotation.z);
+    // Columns of the GLSL camera matrix, including saved camera roll.
+    final right = Vector3(
+      cy * cz,
+      sx * sy * cz - cx * sz,
+      cx * sy * cz + sx * sz,
+    );
+    final down = Vector3(
+      cy * sz,
+      sx * sy * sz + cx * cz,
+      cx * sy * sz - sx * cz,
+    );
     final back = Vector3(-sy, sx * cy, cx * cy);
     final fromCamera = point - back * 3.25;
     final depth = -fromCamera.dot(back);
@@ -901,30 +910,34 @@ void main() {
       (tester) async {
     final registry = ModuleRegistry();
     final controller = FractalController(registry);
+    addTearDown(controller.dispose);
     controller.selectModule(
       registry.byId('gyroid_echo_reliquary'),
       animate: false,
     );
-    await tester.pumpWidget(buildTestWidget(
-      controller,
-      surfaceSize: const Size(300, 600),
-    ));
+    await tester.pumpWidget(
+      buildTestWidget(controller, surfaceSize: const Size(300, 600)),
+    );
     await tester.pumpAndSettle();
     final surface = find.byType(FractalRenderer);
     final center = tester.getCenter(surface);
     final size = tester.getSize(surface);
 
-    // The default yaw, and the yaw of the reported view (past a half turn).
-    for (final yaw in [-0.28, -3.546898035722903]) {
+    // Default, reported (far side), and a saved view rolled upside down.
+    for (final (yaw, roll, kind) in [
+      (-0.28, 0.0, PointerDeviceKind.touch),
+      (-3.546898035722903, 0.0, PointerDeviceKind.mouse),
+      (-0.28, math.pi, PointerDeviceKind.touch),
+    ]) {
       // Longer than the pan slop, so that one move starts the drag.
       for (final drag in const [Offset(60, 0), Offset(0, 60)]) {
-        final start = Vector3(0.07585025199494802, yaw, 0);
+        final start = Vector3(0.07585025199494802, yaw, roll);
         controller.updateView(controller.view.copyWith(rotation: start));
         await tester.pumpAndSettle();
         final zoom = controller.view.zoom;
         final pan = controller.view.pan.clone();
 
-        final gesture = await tester.startGesture(center);
+        final gesture = await tester.startGesture(center, kind: kind);
         await gesture.moveBy(drag, timeStamp: const Duration(milliseconds: 16));
         await tester.pump();
         final end = controller.view.rotation.clone();
@@ -932,14 +945,15 @@ void main() {
         await tester.pumpAndSettle();
 
         final facing = yaw.abs() < math.pi / 2 ? 1.0 : -1.0;
+        final upright = roll == 0 ? 1.0 : -1.0;
         expect(
           end.y - start.y,
-          closeTo(drag.dx * math.pi / size.width, 1e-6),
+          closeTo(upright * drag.dx * math.pi / size.width, 1e-6),
           reason: 'yaw $yaw drag $drag',
         );
         expect(
           end.x - start.x,
-          closeTo(-facing * drag.dy * math.pi / size.height, 1e-6),
+          closeTo(-upright * facing * drag.dy * math.pi / size.height, 1e-6),
           reason: 'yaw $yaw drag $drag',
         );
         expect(end.z, start.z);
@@ -952,8 +966,8 @@ void main() {
           math.sin(start.x) * math.cos(start.y),
           math.cos(start.x) * math.cos(start.y),
         );
-        final moved = gyroidScreenPosition(end, back) -
-            gyroidScreenPosition(start, back);
+        final moved =
+            gyroidScreenPosition(end, back) - gyroidScreenPosition(start, back);
         expect(
           moved.dx * drag.dx + moved.dy * drag.dy,
           greaterThan(0),

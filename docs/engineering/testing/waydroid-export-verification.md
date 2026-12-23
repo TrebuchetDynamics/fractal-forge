@@ -41,7 +41,7 @@ The recorded runs used then-pinned Flutter 3.44.6/Dart 3.12.2 and the provisione
 package cache. This is dated evidence, not the current SDK selection recipe.
 For new runs select [`fdroid/flutter.version`](../../../fdroid/flutter.version)
 (3.47.9 at this revision) and the provisioned cache via
-[the common offline setup](../../../AGENTS.md#common-offline-integration-gate).
+[the common offline setup](../../../CONTRIBUTING.md#common-offline-integration-gate).
 The full offline gate now includes Cargo fmt/clippy/locked offline tests,
 analyzer/Flutter/Python/Bats and both unchanged locks (`pubspec.lock`,
 `rust/Cargo.lock`); the historical checks below do not prove that current gate.

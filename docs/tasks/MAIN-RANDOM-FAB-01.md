@@ -9,7 +9,7 @@ qualification. The delivered Dart file has SHA-256
 and Git blob `0b5d6d8dd8c54154ea3039519e66435c12fc1fdb`.
 The commit containing this note identifies the complete candidate.
 
-The change supports the accepted [app-quality outcome](../../PRD.md#mcp-assisted-architecture-and-ui-improvement)
+The change supports the accepted [app-quality outcome](../planning/PRODUCT_REQUIREMENTS.md#mcp-assisted-architecture-and-ui-improvement)
 and [verification contract](../engineering/test-plan.md#mcp-assisted-app-quality-verification).
 It changes only the [viewer widget fixture](../../test/fractal/fractal_viewer_screen_widget_test.dart).
 No product selection, palette, shader, dependency, release or Waydroid policy changed.
