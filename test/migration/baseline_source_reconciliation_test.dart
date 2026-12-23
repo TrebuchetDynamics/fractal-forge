@@ -419,6 +419,7 @@ void main() {
       threeDEditDrawsTask,
       curveTilingRangeTask,
       escapeEditTask,
+      gyroidEchoOrbitTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

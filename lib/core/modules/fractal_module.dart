@@ -112,6 +112,9 @@ class FractalModule {
   /// existing modules' controls; a module can opt into the opposite convention.
   final double horizontalOrbitSign;
 
+  /// Direct matrix cameras need orbit input relative to their roll and yaw.
+  final bool directOrbitCamera;
+
   /// How this module animates, if at all.
   final FractalAnimationCapability animationCapability;
 
@@ -161,6 +164,7 @@ class FractalModule {
     required ModuleNameBuilder displayName,
     required this.dimension,
     this.horizontalOrbitSign = -1,
+    this.directOrbitCamera = false,
     this.animationCapability = FractalAnimationCapability.static,
     this.hidesEffectControls = false,
     required this.shaderAsset,

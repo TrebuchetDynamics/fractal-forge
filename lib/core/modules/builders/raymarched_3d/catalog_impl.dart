@@ -818,6 +818,7 @@ final List<Raymarched3DConfig> raymarched3DCatalog = [
 
   Raymarched3DConfig(
     id: 'gyroid_echo_reliquary',
+    directOrbitCamera: true,
     name: 'Gyroid Echo Reliquary',
     shaderAsset:
         'shaders/3d_and_hypercomplex/raymarched_volumes/carpathian_recursive_objects_gpu.frag',
