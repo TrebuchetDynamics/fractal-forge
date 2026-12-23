@@ -285,14 +285,17 @@ older versions confirmed by the full paginated GitHub Releases list for
 `TrebuchetDynamics/fractal-forge`. Versions are distinct `vMAJOR.MINOR.PATCH`
 tags compared numerically. Drafts, prereleases, unpublished versions and Git
 tags alone never qualify. Neither `--dry-run` nor `--best-effort` runs cleanup.
+If the launcher lock cannot be confirmed, cleanup is skipped. Start releases
+with `./release.sh`, not by invoking the Python script directly.
 
 Within this checkout's recognized attempt directories, only staged Play AABs
 and ABI APKs, unsigned F-Droid APKs in `fdroid/`, and Linux and web delivery
-tarballs qualify. The campaign and verified lane records must match the local
-names, paths, provenance, sizes and SHA-256 hashes. Missing proof, links or a
-mismatch leave the attempt alone. Cleanup never removes directories, evidence,
-signed references, F-Droid metadata, build trees, branches, tags, caches,
-toolchains or published assets.
+tarballs qualify. The campaign must have passed the shared checks and finished
+all lane decisions. Its verified records and `evidence/release-manifest.json`
+must agree with local names, paths, provenance, sizes and SHA-256 hashes.
+Missing proof, links or a mismatch leave the attempt alone. Cleanup never
+removes directories, evidence, signed references, F-Droid metadata, build
+trees, branches, tags, caches, toolchains or published assets.
 
 `Staged cleanup:` reports the files and bytes removed or why cleanup was
 skipped. An incomplete lookup leaves all files in place and the release

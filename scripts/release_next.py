@@ -43,6 +43,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from release_version import build_number, version_name
 
+RELEASE_LOCK_FD = 9  # Inherited from release.sh on Linux.
 DEFAULT_REPO = "TrebuchetDynamics/fractal-forge"
 REPO = os.environ.get("GITHUB_RELEASE_REPO", DEFAULT_REPO)
 CHANGELOGS = "fastlane/metadata/android/en-US/changelogs"
@@ -682,11 +683,24 @@ def _staged_packages(stack: ExitStack, parent: int, path: Path, version: str) ->
     if (campaign["schemaVersion"] != 1 or campaign["mode"] not in ("best-effort-prepare", "best-effort-publish")
             or campaign["status"] not in ("complete", "partial") or campaign["evidence"]["status"] != "verified"
             or not re.fullmatch("[0-9a-f]{40}", commit) or not identity.items() <= campaign["identity"].items()
-            or set(lanes) != set(LANES)):
+            or set(lanes) != set(LANES)
+            or any(lanes[lane]["status"] not in ("verified", "skipped-unavailable", "skipped-failed") for lane in LANES)
+            or shared_gate_blocker(campaign)):
         raise ValueError("unrecognized campaign")
     verified = [item for lane in LANES if lanes[lane]["status"] == "verified" for item in lanes[lane]["artifacts"]]
     if not verified or verified != campaign["verified_artifacts"]:
         raise ValueError("incomplete verified subset")
+
+    # The campaign's verified subset must still agree with the local evidence.
+    evidence = _open_directory(stack, "evidence", attempt)
+    if campaign["evidence"]["manifest"] != str(path / "evidence/release-manifest.json"):
+        raise ValueError("unexpected evidence path")
+    with _regular_file(evidence, "release-manifest.json") as stream:
+        manifest = json.load(stream)
+    expected_artifacts = [{**item, "path": os.path.relpath(item["path"], path / "evidence")} for item in verified]
+    if (manifest["schemaVersion"] != 1 or manifest["version"] != version or manifest["buildNumber"] != build
+            or manifest["commit"] != commit or manifest["artifacts"] != expected_artifacts):
+        raise ValueError("evidence mismatch")
 
     packages = []
     abis = ("armeabi-v7a", "arm64-v8a", "x86_64")
@@ -716,7 +730,7 @@ def _staged_packages(stack: ExitStack, parent: int, path: Path, version: str) ->
                 raise ValueError("unsigned APK provenance mismatch")
             build_key = "base_build_number" if lane == "fdroid" else "build_number"
             if (len(fields) != len(lines) or fields["version"] != version or fields[build_key] != build
-                    or fields["commit"] != commit
+                    or ("build_number" in fields and "base_build_number" in fields) or fields["commit"] != commit
                     or fields["sha256"] != record["sha256"]):
                 raise ValueError("provenance mismatch")
             with _regular_file(directory, name) as binary:
@@ -742,6 +756,19 @@ def cleanup_staged(run: Runner, active: str) -> str:
             return "removed 0 files (0 bytes)"
         except OSError:
             return "skipped (unsafe or inaccessible release-artifacts)"
+        # A direct Python invocation must not clean up outside the launcher's lock.
+        import fcntl
+        try:
+            inherited = os.fstat(RELEASE_LOCK_FD)
+            lock = os.environ.get("RELEASE_LOCK_FILE")
+            if not lock:
+                common = run(["git", "rev-parse", "--git-common-dir"], timeout=10).stdout.strip()
+                lock = ROOT / common / "release.lock"
+            if not stat.S_ISREG(inherited.st_mode) or not os.path.samestat(inherited, os.stat(lock, follow_symlinks=False)):
+                return "skipped (missing launcher release lock)"
+            fcntl.flock(RELEASE_LOCK_FD, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except (OSError, subprocess.SubprocessError, ValueError):
+            return "skipped (cannot confirm release lock)"
         try:
             expired = _expired_versions(run, active)
         except (OSError, subprocess.SubprocessError, KeyError, TypeError, ValueError, RecursionError):
@@ -762,9 +789,9 @@ def cleanup_staged(run: Runner, active: str) -> str:
                         os.unlink(filename, dir_fd=directory)
                         removed += 1
                         total += info.st_size
-            except (OSError, KeyError, TypeError, ValueError, RecursionError):
+            except (OSError, KeyError, TypeError, ValueError, AttributeError, RecursionError):
                 skipped += 1
-    detail = f"; attempts skipped (missing or unverifiable files): {skipped}" if skipped else ""
+    detail = f"; attempts skipped (missing, inaccessible or unverifiable files): {skipped}" if skipped else ""
     return f"removed {removed} {'file' if removed == 1 else 'files'} ({total} bytes){detail}"
 
 

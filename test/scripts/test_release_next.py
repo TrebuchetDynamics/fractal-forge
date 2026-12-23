@@ -38,6 +38,8 @@ class FakeRunner:
             out = MARKER.format(n=self.marker)
         elif args[:3] == ["git", "ls-remote", "--tags"]:
             out = "\n".join(f"{'a' * 40}\trefs/tags/v1.1.{t}" for t in self.tags)
+        elif args == ["git", "rev-parse", "--git-common-dir"]:
+            out = ".git\n"
         elif args[:2] == ["git", "rev-parse"]:
             out = "main" if "--abbrev-ref" in args else "b" * 40
         elif args == ["git", "symbolic-ref", "--quiet", "HEAD"]:
@@ -377,6 +379,7 @@ class UnattendedReleaseTest(unittest.TestCase):
             release.plan("1.1.128")
 
 
+@unittest.skipUnless(sys.platform == "linux", "the launcher locks on Linux")
 class StagedCleanupTest(unittest.TestCase):
     lookup = ["gh", "api", "repos/TrebuchetDynamics/fractal-forge/releases", "--hostname", "github.com",
               "--paginate", "--slurp"]
@@ -387,7 +390,12 @@ class StagedCleanupTest(unittest.TestCase):
                      "published_at": "2026-12-21T12:00:00Z"}, **fields)
 
     def setUp(self):
+        import fcntl
         self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        (self.root / ".git").mkdir()
+        self.lock = self.enterContext((self.root / ".git/release.lock").open("a"))
+        fcntl.flock(self.lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        self.enterContext(patch.object(release_next, "RELEASE_LOCK_FD", self.lock.fileno()))
         self.runner = FakeRunner(branch=None)
         self.runner.releases = json.dumps([[self.published("1.2.2"), self.published("1.2.1")],
                                           [self.published("1.2.0")]])
@@ -396,6 +404,7 @@ class StagedCleanupTest(unittest.TestCase):
         self.space = self.enterContext(patch.object(release_next, "disk_blockers", return_value=[]))
         self.enterContext(patch.dict(release_next.os.environ, TMPDIR=str(self.root), HOME=str(self.root),
                                      AUTOWORK_CACHE=str(self.root / ".cache/fractal-forge-release")))
+        release_next.os.environ.pop("RELEASE_LOCK_FILE", None)
         self.enterContext(patch.multiple(release_next, ROOT=self.root, Release=lambda: release,
                                          local_defaults=lambda: [], lane_blockers=lambda: []))
         self.enterContext(patch.object(release_next, "distribute", return_value={"github": {"status": "published"}}))
@@ -450,8 +459,14 @@ class StagedCleanupTest(unittest.TestCase):
             verified.extend(records)
             rows[lane] = {**identity, "status": "verified", "artifacts": records, "artifact_verdict": "passed",
                           "candidate_verdict": "passed", "candidate": f"{lane}:{version}+{build}@{identity['commit']}"}
+        manifest = directory / "evidence/release-manifest.json"
+        manifest.parent.mkdir()
+        artifacts = [{**r, "path": "../" + str(Path(r["path"]).relative_to(directory))} for r in verified]
+        manifest.write_text(json.dumps({"schemaVersion": 1, "version": version, "buildNumber": build,
+                                        "commit": identity["commit"], "artifacts": artifacts}))
         campaign = {"schemaVersion": 1, "mode": "best-effort-publish", "status": "partial", "identity": identity,
-                    "lanes": rows, "verified_artifacts": verified, "evidence": {"status": "verified"}}
+                    "lanes": rows, "verified_artifacts": verified, "shared_checks": SharedGateTest.PASSED,
+                    "evidence": {"status": "verified", "manifest": str(manifest)}}
         (directory / "campaign.json").write_text(json.dumps(campaign))
         return directory, packages
 
@@ -462,7 +477,7 @@ class StagedCleanupTest(unittest.TestCase):
             self.stage(version)
             self.stage(version)
         self.stage("1.1.138")  # not in the release inventory
-        for name in ("summary.json", "SHA256SUMS", "stage-logs/log.json", "evidence/release-manifest.json",
+        for name in ("summary.json", "SHA256SUMS", "stage-logs/log.json", "evidence/SHA256SUMS",
                      "play-publication-receipt.json", "verification.txt", "app-debug.apk", "other.tar.gz",
                      "fdroid/build/app.apk", "fdroid-metadata/recipe.tar.gz", "web/index.html",
                      "fdroid-references/fractal-forge-android-arm64-v8a-v1.2.0.apk"):
@@ -555,14 +570,43 @@ class StagedCleanupTest(unittest.TestCase):
         self.launch()
         self.assertEqual(self.before_build, [before])
 
+    def test_incomplete_or_contradictory_attempts_remain_intact(self):
+        directory, _ = self.stage()
+        (directory / "evidence/release-manifest.json").unlink()
+        directory, _ = self.stage()
+        manifest = directory / "evidence/release-manifest.json"
+        manifest.write_text(manifest.read_text().replace("a" * 40, "b" * 40))
+        directory, _ = self.stage()
+        path = directory / "campaign.json"
+        path.write_text(path.read_text().replace("skipped-unavailable", "pending", 1))
+        directory, _ = self.stage()
+        path = directory / "campaign.json"
+        path.write_text(path.read_text().replace('"source_integrity": "passed"', '"source_integrity": "failed"'))
+        _, packages = self.stage()
+        with Path(f"{packages[0]}.provenance").open("a") as receipt:
+            receipt.write("base_build_number=138\n")
+        before = self.snapshot()
+        self.launch()
+        self.assertEqual(self.before_build, [before])
+
+    def test_no_cleanup_without_the_launchers_lock(self):
+        self.stage()
+        before = self.snapshot()
+        with open(self.lock.name, "a") as other, patch.object(release_next, "RELEASE_LOCK_FD", other.fileno()):
+            self.assertIn("release lock", self.launch())
+        with patch.dict(release_next.os.environ, RELEASE_LOCK_FILE=str(self.root / "other.lock")):
+            self.assertIn("release lock", release_next.cleanup_staged(self.runner, "1.2.3"))
+        self.assertNotIn(self.lookup, self.runner.calls)
+        self.assertEqual(self.before_build, [before])
+
     def test_even_a_receipted_unrecognized_apk_is_not_a_delivery_package(self):
         directory, packages = self.stage(all_lanes=True)
         apk = packages[1]
         other = directory / apk.name.replace("armeabi-v7a", "debug")
         apk.rename(other)
         Path(f"{apk}.provenance").rename(f"{other}.provenance")
-        path = directory / "campaign.json"
-        path.write_text(path.read_text().replace(apk.name, other.name))
+        for path in (directory / "campaign.json", directory / "evidence/release-manifest.json"):
+            path.write_text(path.read_text().replace(apk.name, other.name))
         before = self.snapshot()
         self.launch()
         self.assertEqual(self.before_build, [before])
@@ -578,9 +622,10 @@ class StagedCleanupTest(unittest.TestCase):
         self.assertFalse(self.runner.calls)
 
     def test_links_and_non_regular_files_are_not_traversed(self):
-        for kind in ("attempt", "campaign", "fdroid", "package", "receipt", "fifo"):
+        for kind in ("attempt", "campaign", "evidence", "manifest", "fdroid", "package", "receipt", "fifo"):
             directory, packages = self.stage(all_lanes=kind == "fdroid")
             path = {"attempt": directory, "campaign": directory / "campaign.json", "fdroid": directory / "fdroid",
+                    "evidence": directory / "evidence", "manifest": directory / "evidence/release-manifest.json",
                     "package": packages[0], "receipt": Path(f"{packages[0]}.provenance"), "fifo": packages[0]}[kind]
             target = self.root / kind
             path.rename(target)
