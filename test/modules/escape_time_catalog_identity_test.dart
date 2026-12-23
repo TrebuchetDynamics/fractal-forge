@@ -371,6 +371,20 @@ void main() {
           ..['panY'] = 0.5
           ..['zoom'] = 0.8158823529411765;
       }
+      if (module.id == 'f0500_exp_z_c') {
+        // #1050 frames the set; the generated Classic preset follows the
+        // default view, so only pan x and zoom leave the captured identity.
+        for (final view in [
+          defaultPreset['view'] as Map,
+          builtIns.single['view'] as Map,
+        ]) {
+          expect((view['panX'], view['panY'], view['zoom']), (-0.4, 0.0, 0.5),
+              reason: 'exp(z²)+c default framing');
+          view
+            ..['panX'] = 0.0
+            ..['zoom'] = 1.2147058823529413;
+        }
+      }
       return jsonEncode({
         'id': module.id,
         'name': module.displayName(l10n),

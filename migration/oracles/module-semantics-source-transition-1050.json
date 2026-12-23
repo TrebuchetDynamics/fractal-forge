@@ -1,0 +1,10 @@
+{
+  "lib/core/modules/builders/shared_catalogs/shared_escape_expression_catalog.dart": {
+    "after": "08c4e2c2e92852a5469d19706851fc3e17b027d32f64ccedd40137e9eac0fe26",
+    "before": "c4a34465731f57b8cc06092e3ce98af0e1230b988e6e17e144b9c683adfb2003"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "cca22e5bf16984f61b1846513a102fdec30a040f361c60aca749342db44a4983",
+    "before": "933d29cd7dc0a5ed6a69092c7c24bb5c5967baad1a9a5c88da57f36f6a2b626e"
+  }
+}

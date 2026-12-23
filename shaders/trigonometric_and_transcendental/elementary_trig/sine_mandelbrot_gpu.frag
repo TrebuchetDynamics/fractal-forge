@@ -124,6 +124,44 @@ vec2 evalVariant(vec2 z, vec2 c, int variant) {
   return csin(z) + c; // sin(z)+c
 }
 
+const int MAX_ITERS = 500;
+
+// f0500's exponential variants. Use the orbit itself rather than a screen
+// contour or a wrapped angle, which leaves a seam on the negative real axis.
+vec4 exponentialDetail(vec2 c, int variant, int target, float bailoutSq, int scheme) {
+  vec2 z = vec2(0.0);
+  vec2 checkpoint = z;
+  int nextCheck = 1;
+  float previous = 0.0;
+  float closest = bailoutSq;
+  float axis = uBailout;
+  for (int j = 0; j < MAX_ITERS; j++) {
+    if (j >= target) break;
+    z = variant == 8 ? cmul(cexp(z), csin(z)) + c : cexp(cmul(z, z)) + c;
+    float r2 = dot(z, z);
+    if (r2 > bailoutSq) {
+      // Fractional crossing time, bounded even for a huge exponential step.
+      float fraction = log(1.0 + bailoutSq - previous) / log(1.0 + r2 - previous);
+      float t = 0.9 * log2(1.0 + float(j) + fraction);
+      return vec4(linearToSRGB(palette(t + uTime * 0.0001, scheme)), 1.0);
+    }
+    previous = r2;
+    closest = min(closest, r2);
+    axis = min(axis, min(abs(z.x), abs(z.y)));
+    // An exact repeat can neither escape nor lower either minimum. Doubling
+    // the checkpoint interval also catches cycles longer than one step.
+    if (all(equal(z, checkpoint))) break;
+    if (j + 1 == nextCheck) {
+      checkpoint = z;
+      nextCheck *= 2;
+    }
+  }
+  float glow = exp(-4.0 * axis);
+  float t = 1.25 * sqrt(closest) + 1.1 * glow + uTime * 0.00005;
+  vec3 col = palette(t, scheme) * (0.45 + 0.55 * glow);
+  return vec4(linearToSRGB(col), uTransparentBg > 0.5 ? 0.85 : 1.0);
+}
+
 void main() {
   vec2 fragCoord = FlutterFragCoord().xy;
   float scale = min(uResolution.x, uResolution.y);
@@ -131,14 +169,18 @@ void main() {
   int schemeInt = int(uColorScheme);
   vec2 c = uv / max(0.000001, uZoom) + uCenter;
   vec2 c0 = c;
-  int variant = int(uVariant);
+  int variant = int(abs(uVariant));
   vec2 z = (variant == 9 || variant == 11 || variant == 12) ? c : vec2(0.0);
   vec2 der = vec2(0.0);
 
   float bailoutSq = uBailout * uBailout;
-  // ponytail: shader cap matches shared catalog deep-zoom issue settings.
-  const int MAX_ITERS = 500;
   int target = int(clamp(uIterations, 0.0, float(MAX_ITERS)));
+  // Negative variants are an f0500-only signal. Keep normal maps on the
+  // derivative path, and all other catalog entries on their original path.
+  if (uVariant < 0.0 && schemeInt < 50) {
+    fragColor = exponentialDetail(c, variant, target, bailoutSq, schemeInt);
+    return;
+  }
   int it = 0;
   float trap = 1e6;
   float orbit = 0.0;

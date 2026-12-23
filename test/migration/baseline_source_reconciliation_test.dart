@@ -38,7 +38,12 @@ void _seal(Map stage) {
 }
 
 void main() {
-  for (final task in [lazySusanTask, cubicJuliaTask, lyapunovTask]) {
+  for (final task in [
+    lazySusanTask,
+    cubicJuliaTask,
+    lyapunovTask,
+    expZSquaredFramingTask,
+  ]) {
     test('$task binds its compiled shader to the reference backend', () {
       final stage = _visualStages.singleWhere((s) => s['task'] == task);
       final artifact = (stage['compiled_artifacts'] as List).single as Map;
@@ -422,6 +427,7 @@ void main() {
       gyroidEchoOrbitTask,
       branchingTreeTask,
       newtonZ5DeepZoomTask,
+      expZSquaredFramingTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)
