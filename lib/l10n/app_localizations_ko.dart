@@ -7327,6 +7327,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerMixCompact => '혼합';
 
   @override
+  String get viewerAllControls => '모든 컨트롤 표시';
+
+  @override
   String get viewerEditTools => '프랙탈 편집';
 
   @override

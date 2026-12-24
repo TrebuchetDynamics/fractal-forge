@@ -7549,6 +7549,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get viewerMixCompact => 'মেশান';
 
   @override
+  String get viewerAllControls => 'সব নিয়ন্ত্রণ দেখান';
+
+  @override
   String get viewerEditTools => 'ফ্র্যাক্টাল সম্পাদনা করুন';
 
   @override

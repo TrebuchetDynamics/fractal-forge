@@ -26,13 +26,20 @@ enum ViewerPanelClose {
 /// controller and module. No route or full-screen gesture recognizer is added.
 class ViewerPanelHost {
   /// Notify the viewer when its Back policy or visible editor changes.
-  ViewerPanelHost({required this.owner, required this.changed});
+  ViewerPanelHost({
+    required this.owner,
+    required this.changed,
+    this.onSliderBoundary,
+  });
 
   /// Read the current editing destination, including after asynchronous work.
   final Object Function() owner;
 
   /// Rebuild the viewer's existing overlay stack.
   final VoidCallback changed;
+
+  /// Commit the current value before and after one pointer adjustment.
+  final VoidCallback? onSliderBoundary;
   ViewerPanel? _active;
   bool _disposed = false;
   int _generation = 0;
@@ -58,18 +65,21 @@ class ViewerPanelHost {
   ViewerPanel? get active => _active;
 
   /// Replace in one rebuild. The trigger's live render bounds anchor the panel;
-  /// omit it for keyboard commands without a visible source.
+  /// omit it for keyboard commands without a visible source. Use [ownSurface]
+  /// for editors with their own scrolling header and collapse controls.
   void show({
     required Object tool,
     required String title,
     required FocusNode? trigger,
     required Size preferredSize,
     bool header = false,
+    bool ownSurface = false,
     required Widget Function(BuildContext, ViewerPanel) builder,
     ValueChanged<ViewerPanelClose>? onClose,
   }) {
     if (_disposed) return;
     final old = _active;
+    old?._finishSlider();
     _generation++;
     _active = ViewerPanel._(
       this,
@@ -79,6 +89,7 @@ class ViewerPanelHost {
       trigger,
       preferredSize,
       header,
+      ownSurface,
       builder,
       onClose,
     );
@@ -109,6 +120,7 @@ class ViewerPanel {
     this._trigger,
     this._size,
     this._header,
+    this._ownSurface,
     this._builder,
     this._onClose,
   );
@@ -118,6 +130,7 @@ class ViewerPanel {
   final FocusNode? _trigger;
   final Size _size;
   final bool _header;
+  final bool _ownSurface;
   final Widget Function(BuildContext, ViewerPanel) _builder;
   final ValueChanged<ViewerPanelClose>? _onClose;
 
@@ -131,25 +144,62 @@ class ViewerPanel {
   bool get expanded => _expanded;
   bool _expanded = false;
 
+  BuildContext? _row;
+  PointerDownEvent? _press;
+  bool _dragging = false;
   Rect? _slider;
 
-  /// Clip to a slider row during a drag without moving its input target. Pass
-  /// the row's context on start and null on end (including cancellation).
+  /// True from the first slider input through release, even during pauses.
+  bool get adjustingSlider => _row != null;
+
+  /// Only the live slider row is painted during a horizontal drag.
+  bool get isolatingSlider => _slider != null;
+
+  /// Whether the trigger is in the header rather than the toolbar.
+  bool get header => _header;
+
+  /// Pair with Slider.onChangeStart/End. Only a horizontal pointer drag
+  /// isolates the row, not a track tap, keyboard step or semantics action.
   void isolateSlider(BuildContext? row) {
     if (!isCurrent) return;
     if (row == null) {
-      _slider = null;
-    } else {
-      final surface = row.findAncestorStateOfType<_ViewerPanelSurfaceState>()!;
-      final box = row.findRenderObject()! as RenderBox;
-      _slider = box.localToGlobal(Offset.zero,
-              ancestor: surface.context.findRenderObject()) &
-          box.size;
+      _finishSlider();
+    } else if (_press != null && _row == null) {
+      _host.onSliderBoundary?.call();
+      _row = row;
+      _clipSlider();
     }
+  }
+
+  void _clipSlider() {
+    final row = _row;
+    if (!_dragging || row == null) return;
+    if (!row.mounted) return _finishSlider();
+    final surface = row.findAncestorStateOfType<_ViewerPanelSurfaceState>()!;
+    final box = row.findRenderObject()! as RenderBox;
+    final bounds =
+        box.localToGlobal(
+          Offset.zero,
+          ancestor: surface.context.findRenderObject(),
+        ) &
+        box.size;
+    if (bounds == _slider) return;
+    _slider = bounds;
     _host.changed();
   }
 
-  void _expand(bool value) {
+  void _finishSlider() {
+    if (_row == null) return;
+    _row = null;
+    if (isCurrent) _host.onSliderBoundary?.call();
+    if (_slider != null) {
+      _slider = null;
+      _host.changed();
+    }
+  }
+
+  /// Expand or restore an editor that supplies its own header.
+  void setExpanded(bool value) {
     if (!isCurrent || _expanded == value) return;
     _expanded = value;
     _host.changed();
@@ -158,6 +208,7 @@ class ViewerPanel {
   /// Dismiss only this opening. Explicit dismissal returns keyboard focus.
   void close([ViewerPanelClose reason = ViewerPanelClose.close]) {
     if (_host.active != this) return;
+    _finishSlider();
     _host._active = null;
     // An action can itself dispatch a bound command.
     if (reason != ViewerPanelClose.action) _host._generation++;
@@ -176,7 +227,10 @@ class ViewerPanel {
   int? _insidePointer;
   PointerDownEvent? _tap;
 
-  void _inside(PointerDownEvent event) => _insidePointer = event.pointer;
+  void _inside(PointerDownEvent event) {
+    _insidePointer = event.pointer;
+    _press ??= event;
+  }
 
   /// Semantic activation may arrive without a pointer sequence. For physical
   /// taps the bubbling listener owns dismissal, including wheel cancellation.
@@ -190,6 +244,20 @@ class ViewerPanel {
   /// Observe bubbling events after the surface, without entering the canvas
   /// gesture arena. Only a single completed, stationary outside press dismisses.
   void pointer(PointerEvent event) {
+    final press = _press;
+    if (press != null && press.pointer == event.pointer) {
+      if (event is PointerMoveEvent &&
+          !_dragging &&
+          (event.position.dx - press.position.dx).abs() >
+              computeHitSlop(event.kind, null)) {
+        _dragging = true;
+        _clipSlider();
+      } else if (event is PointerCancelEvent || event is PointerUpEvent) {
+        _press = null;
+        _dragging = false;
+        _finishSlider();
+      }
+    }
     if (event is PointerDownEvent) {
       _tap = _pointers.isEmpty && event.pointer != _insidePointer
           ? event
@@ -223,12 +291,13 @@ class ViewerPanel {
   VoidCallback? _measure;
 }
 
-class _SliderClip extends CustomClipper<Rect> {
+class _SliderClip extends CustomClipper<RRect> {
   const _SliderClip(this.bounds);
   final Rect bounds;
 
   @override
-  Rect getClip(Size size) => bounds;
+  RRect getClip(Size size) =>
+      RRect.fromRectAndRadius(bounds.inflate(4), const Radius.circular(10));
 
   @override
   bool shouldReclip(_SliderClip oldClipper) => oldClipper.bounds != bounds;
@@ -272,6 +341,8 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
       _scheduled = false;
       if (!mounted) return;
       if (!panel.isCurrent) return panel.close(ViewerPanelClose.detached);
+      // A resize can move the row or replace the compact editor entirely.
+      panel._clipSlider();
       final trigger = panel._trigger;
       if (trigger == null) return;
       final source = trigger.context;
@@ -369,7 +440,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           final right = anchor.center.dx < safe.center.dx;
           final edge = right ? anchor.right + gap : anchor.left - gap;
           final available = right ? safe.right - edge : edge - safe.left;
-          if (available >= math.min(width, 220)) {
+          if (available >= math.min(width, target * 3 + 16)) {
             width = math.min(width, available);
             left = right ? edge : edge - width;
             top = (anchor.center.dy - height / 2).clamp(
@@ -395,7 +466,13 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           final limit = up && compact && cap == 320 && size.height > size.width
               ? math.max(safe.top, size.height * .64)
               : safe.top;
-          final available = up ? edge - limit : below;
+          // Leave room for the opposite chrome row even when Controls is
+          // expanded. On short screens use the rail/compact fallback instead.
+          final available = panel._ownSurface && !isShortLandscape(size)
+              ? (up ? above : below) - target - gap
+              : up
+              ? edge - limit
+              : below;
           // Preserve the toolbar and pointer when possible. Otherwise use the
           // safe edge, not a tiny list hidden behind a pinned title.
           if (available >= target + 56 &&
@@ -421,7 +498,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           onVerticalDragStart: (_) => _drag = 0,
           onVerticalDragUpdate: (d) => _drag += d.delta.dy,
           onVerticalDragEnd: (_) {
-            if (_drag.abs() >= 12) panel._expand(_drag < 0);
+            if (_drag.abs() >= 12) panel.setExpanded(_drag < 0);
           },
           child: Stack(
             alignment: Alignment.center,
@@ -462,7 +539,9 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           icon: const Icon(Icons.close_rounded),
           onPressed: panel.close,
         );
-        final body = Material(
+        // Controls owns its shrink-wrapping chooser, scrolling header and
+        // collapse gesture. Leave the unused part of its slot to the canvas.
+        Widget standardSurface() => Material(
           key: const Key('viewerPanel'),
           color: colors.surface,
           elevation: 6,
@@ -491,7 +570,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                               ? Icons.expand_more
                               : Icons.expand_less,
                         ),
-                        onPressed: () => panel._expand(!panel.expanded),
+                        onPressed: () => panel.setExpanded(!panel.expanded),
                       ),
                     if (width > target) Expanded(child: title),
                     Flexible(flex: width > target ? 0 : 1, child: close),
@@ -507,7 +586,10 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             ],
           ),
         );
-        return ClipRect(
+        final body = panel._ownSurface
+            ? panel._builder(context, panel)
+            : standardSurface();
+        return ClipRRect(
             clipper: panel._slider == null ? null : _SliderClip(panel._slider!),
             child: Stack(
               children: [
@@ -532,7 +614,9 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                   width: width,
                   height: height,
                   child: Listener(
-                    behavior: HitTestBehavior.opaque,
+                    behavior: panel._ownSurface
+                        ? HitTestBehavior.deferToChild
+                        : HitTestBehavior.opaque,
                     onPointerDown: panel._inside,
                     child: TweenAnimationBuilder<double>(
                       duration: reduced ? Duration.zero : AppAnimations.fast,

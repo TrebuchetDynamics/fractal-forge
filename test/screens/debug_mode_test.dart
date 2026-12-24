@@ -198,7 +198,7 @@ void main() {
     });
   }
 
-  testWidgets('Report respects export lock, HUD and fullscreen',
+  testWidgets('Report stays available during Edit and respects export lock and fullscreen',
       (tester) async {
     final settings = await RendererSettingsService.create();
     addTearDown(settings.dispose);
@@ -218,7 +218,7 @@ void main() {
     }
     await tester.longPress(find.byKey(const ValueKey('viewerControlsButton')));
     await tester.pumpAndSettle();
-    expect(shortcut.hitTestable(), findsNothing);
+    expect(shortcut.hitTestable(), findsOneWidget);
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     final fullscreen = find.byKey(const ValueKey('viewerFullscreenButton'));

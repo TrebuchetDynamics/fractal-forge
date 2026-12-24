@@ -7313,6 +7313,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerMixCompact => '混合';
 
   @override
+  String get viewerAllControls => 'すべてのコントロールを表示';
+
+  @override
   String get viewerEditTools => 'フラクタルを編集';
 
   @override

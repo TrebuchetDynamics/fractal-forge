@@ -7646,6 +7646,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get viewerMixCompact => 'Mistura';
 
   @override
+  String get viewerAllControls => 'Mostrar todos os controles';
+
+  @override
   String get viewerEditTools => 'Editar fractal';
 
   @override

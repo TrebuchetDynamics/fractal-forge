@@ -2615,6 +2615,7 @@
   "viewerColorCompact": "Color",
   "@viewerColorCompact": {"description": "Invariant: Color has the same spelling and meaning in Spanish in this control."},
   "viewerMixCompact": "Azar",
+  "viewerAllControls": "Mostrar todos los controles",
   "viewerEditTools": "Editar fractal",
   "viewerChooseColors": "Elegir colores. Mantén pulsado para aleatorizar",
   "fullscreenAutoHideExit": "Ocultar automáticamente el botón de salida",

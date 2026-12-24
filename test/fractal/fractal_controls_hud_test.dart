@@ -124,6 +124,20 @@ void main() {
       expect(find.text('Randomize'), findsOneWidget);
     });
 
+    testWidgets('Presets opens once without changing parameters', (tester) async {
+      final before = Map.of(harness.controller.params);
+      var opens = 0;
+      await tester.pumpWidget(harness.wrapScaffold(
+        FractalControlsHud(onPresets: () => opens++),
+      ));
+      final presets = find.widgetWithText(TextButton, 'Presets');
+      await tester.ensureVisible(presets);
+      await tester.tap(presets);
+      await tester.pumpAndSettle();
+      expect(opens, 1);
+      expect(harness.controller.params, before);
+    });
+
     testWidgets('collapse hides controls and expand restores current values',
         (tester) async {
       harness.controller.updateParam('iterations', 420);

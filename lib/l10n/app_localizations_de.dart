@@ -7605,6 +7605,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get viewerMixCompact => 'Zufall';
 
   @override
+  String get viewerAllControls => 'Alle Steuerelemente anzeigen';
+
+  @override
   String get viewerEditTools => 'Fraktal bearbeiten';
 
   @override

@@ -2562,6 +2562,7 @@
   "viewerColorCompact": "Warna",
   "@viewerColorCompact": {"description": "Short toolbar label for the color tool."},
   "viewerMixCompact": "Acak",
+  "viewerAllControls": "Tampilkan semua kontrol",
   "viewerEditTools": "Ubah fraktal",
   "viewerChooseColors": "Pilih warna. Tekan lama untuk mengacak",
   "fullscreenAutoHideExit": "Sembunyikan tombol keluar secara otomatis",

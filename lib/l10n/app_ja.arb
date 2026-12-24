@@ -3363,6 +3363,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "混合",
+  "viewerAllControls": "すべてのコントロールを表示",
   "viewerEditTools": "フラクタルを編集",
   "viewerChooseColors": "色を選択。長押しでランダムに変更",
   "fullscreenAutoHideExit": "終了ボタンを自動的に隠す",

@@ -171,7 +171,7 @@ void main() {
       expect(catalogModuleCards(), findsWidgets);
     });
 
-    testWidgets('controls sheet actions are interactive', (tester) async {
+    testWidgets('floating Controls keeps the slider stationary during a live edit', (tester) async {
       await pumpApp(tester);
       await openMandelbrotModule(tester);
 
@@ -196,8 +196,22 @@ void main() {
       }
       expect(find.byType(Slider), findsWidgets);
 
-      await tester.drag(find.byType(Slider).first, const Offset(50, 0));
+      final slider = find.byType(Slider).first;
+      await tester.ensureVisible(slider);
       await pumpForUiTransition(tester);
+      final track = tester.getRect(slider);
+      final close = find.byKey(const Key('viewerPanelClose'));
+      final edit = find.byKey(const Key('viewerControlsButton'));
+      expect(edit.hitTestable(), findsOneWidget);
+      final drag = await tester.startGesture(track.center);
+      await drag.moveBy(const Offset(50, 0));
+      await pumpForUiTransition(tester);
+      expect(tester.getRect(slider), track);
+      expect(close.hitTestable(), findsNothing);
+      await drag.up();
+      await pumpForUiTransition(tester);
+      expect(tester.getRect(slider), track);
+      expect(close.hitTestable(), findsOneWidget);
 
       // The reset actions live in the parameter list, not the single slider.
       if (phoneChooser) {
@@ -215,8 +229,11 @@ void main() {
       await pumpForUiTransition(tester);
       await tester.tap(resetView);
       await tester.pump();
-      await tester.tap(find.byTooltip('Reset parameters'));
+      final resetParams = find.byTooltip('Reset parameters');
+      await tester.ensureVisible(resetParams);
+      await tester.tap(resetParams);
       await tester.pump();
+      await tester.ensureVisible(find.text('Randomize'));
       await tester.tap(find.text('Randomize'));
       await tester.pump(const Duration(milliseconds: 200));
 
@@ -427,11 +444,11 @@ void main() {
       await openViewerControlsHud(tester);
       await pumpForUiTransition(tester);
       expect(find.byType(FractalControlsHud), findsOneWidget);
-      await tester.tap(find.byIcon(Icons.close_rounded).last);
+      final presets = find.widgetWithText(TextButton, 'Presets');
+      await tester.ensureVisible(presets);
+      await tester.tap(presets);
       await pumpForUiTransition(tester);
-
-      await openViewerPresets(tester);
-      await pumpForUiTransition(tester);
+      expect(find.byType(FractalControlsHud), findsNothing);
       expect(find.byType(PresetSheet), findsOneWidget);
       await tester.tap(find.byIcon(Icons.close_rounded).last);
       await pumpForUiTransition(tester);

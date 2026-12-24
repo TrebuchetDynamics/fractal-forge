@@ -2522,6 +2522,7 @@
   "viewerColorCompact": "Kulay",
   "@viewerColorCompact": {"description": "Short toolbar label for the color tool."},
   "viewerMixCompact": "Halo",
+  "viewerAllControls": "Ipakita ang lahat ng kontrol",
   "viewerEditTools": "I-edit ang fractal",
   "viewerChooseColors": "Pumili ng mga kulay. Pindutin nang matagal para gawing random",
   "fullscreenAutoHideExit": "Awtomatikong itago ang button na lumabas",
