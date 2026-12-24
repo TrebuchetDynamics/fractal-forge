@@ -193,8 +193,22 @@ guards above; only acceptance makes the frozen frame the single Redo endpoint.
 Otherwise completion records the final location immediately, once, unless
 unchanged. A built-in preset fallback completes synchronously and follows the
 same one-step rule. Navigation, replacement or loss of viewer ownership cancels
-the owned interpolation. Holding Edit still opens Controls; Mix → Random
-options → Parameters and Number Walls retain their own randomization paths.
+the owned interpolation. Mix → Random options → Parameters and Number Walls
+retain their own randomization paths.
+
+Hold **Edit** (or press Shift+Enter) for floating Controls without randomizing.
+The header Controls button and the canvas menu also open the editor. On a phone,
+choose a parameter, step between sliders or use **Show all controls** for the
+full list. Dragging reveals the artwork around the stationary slider. Release
+or cancel restores the panel and keeps the last live value. Undo returns to
+the start of the adjustment. Keyboard and assistive steps keep the list visible.
+Use Presets to leave the panel for the existing preset chooser.
+
+Tap **Mix** for one eligible fractal. Hold it for random options or to change
+which categories future picks use. Keep at least one category selected, or use
+**All categories** to clear the filter. Opening or dismissing either panel
+does not randomize. Back or Escape closes the panel first; the catalog button
+leaves the viewer. Panel state is not restored on launch.
 
 ### Renderer shader recovery
 

@@ -7680,6 +7680,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get viewerMixCompact => 'Halo';
 
   @override
+  String get viewerAllControls => 'Ipakita ang lahat ng kontrol';
+
+  @override
   String get viewerEditTools => 'I-edit ang fractal';
 
   @override

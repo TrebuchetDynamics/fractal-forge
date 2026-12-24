@@ -2548,6 +2548,7 @@
   "viewerColorCompact": "Colore",
   "@viewerColorCompact": {"description": "Short toolbar label for the color tool."},
   "viewerMixCompact": "Casuale",
+  "viewerAllControls": "Mostra tutti i controlli",
   "viewerEditTools": "Modifica frattale",
   "viewerChooseColors": "Scegli i colori. Tieni premuto per sceglierli a caso",
   "fullscreenAutoHideExit": "Nascondi automaticamente il pulsante di uscita",

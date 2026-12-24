@@ -7535,6 +7535,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get viewerMixCompact => 'آمیزش';
 
   @override
+  String get viewerAllControls => 'تمام کنٹرول دکھائیں';
+
+  @override
   String get viewerEditTools => 'فریکٹل میں ترمیم';
 
   @override

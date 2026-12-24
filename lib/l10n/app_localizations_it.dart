@@ -7675,6 +7675,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get viewerMixCompact => 'Casuale';
 
   @override
+  String get viewerAllControls => 'Mostra tutti i controlli';
+
+  @override
   String get viewerEditTools => 'Modifica frattale';
 
   @override

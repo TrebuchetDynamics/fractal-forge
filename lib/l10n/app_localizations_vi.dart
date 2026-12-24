@@ -7533,6 +7533,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get viewerMixCompact => 'Trộn';
 
   @override
+  String get viewerAllControls => 'Hiện tất cả các điều khiển';
+
+  @override
   String get viewerEditTools => 'Chỉnh sửa fractal';
 
   @override

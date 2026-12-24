@@ -3466,6 +3466,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Zufall",
+  "viewerAllControls": "Alle Steuerelemente anzeigen",
   "viewerEditTools": "Fraktal bearbeiten",
   "viewerChooseColors": "Farben wählen. Für Zufallsfarben gedrückt halten",
   "fullscreenAutoHideExit": "Schaltfläche zum Verlassen automatisch ausblenden",

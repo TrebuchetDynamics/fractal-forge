@@ -3294,6 +3294,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Mieszaj",
+  "viewerAllControls": "Pokaż wszystkie elementy sterujące",
   "viewerEditTools": "Edytuj fraktal",
   "viewerChooseColors": "Wybierz kolory. Przytrzymaj, aby losować.",
   "fullscreenAutoHideExit": "Automatycznie ukrywaj przycisk wyjścia",

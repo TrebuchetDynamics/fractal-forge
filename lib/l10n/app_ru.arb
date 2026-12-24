@@ -3279,6 +3279,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Смесь",
+  "viewerAllControls": "Показать все элементы управления",
   "viewerEditTools": "Изменить фрактал",
   "viewerChooseColors": "Выбрать цвета. Удерживайте для случайного выбора",
   "fullscreenAutoHideExit": "Автоматически скрывать кнопку выхода",

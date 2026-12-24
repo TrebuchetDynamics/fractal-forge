@@ -163,7 +163,7 @@ void main() {
       await disposeAccessibilityTestWidget(tester);
     });
 
-    testWidgets('Controls HUD removes the overlapping toolbar and semantics',
+    testWidgets('floating Controls keeps the toolbar reachable and named once',
         (tester) async {
       final handle = tester.ensureSemantics();
       await tester.pumpWidget(await buildApp());
@@ -175,10 +175,12 @@ void main() {
       await pumpAccessibilityTestFrames(tester);
 
       expect(find.byType(FractalControlsHud), findsOneWidget);
-      expect(find.byKey(const ValueKey('viewerControlsButton')), findsNothing);
+      expect(find.byKey(const ValueKey('viewerControlsButton')).hitTestable(),
+          findsOneWidget);
       expect(find.bySemanticsLabel('More'), findsNothing);
-      expect(find.byKey(const ValueKey('viewerFourierFab')), findsNothing);
-      expect(find.bySemanticsLabel('Fourier view'), findsNothing);
+      expect(find.byKey(const ValueKey('viewerFourierFab')).hitTestable(),
+          findsOneWidget);
+      expect(find.bySemanticsLabel('Fourier view'), findsOneWidget);
 
       handle.dispose();
       await disposeAccessibilityTestWidget(tester);

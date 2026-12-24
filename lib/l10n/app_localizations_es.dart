@@ -7654,6 +7654,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get viewerMixCompact => 'Azar';
 
   @override
+  String get viewerAllControls => 'Mostrar todos los controles';
+
+  @override
   String get viewerEditTools => 'Editar fractal';
 
   @override

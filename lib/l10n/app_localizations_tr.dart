@@ -7569,6 +7569,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get viewerMixCompact => 'Karıştır';
 
   @override
+  String get viewerAllControls => 'Tüm denetimleri göster';
+
+  @override
   String get viewerEditTools => 'Fraktalı düzenle';
 
   @override

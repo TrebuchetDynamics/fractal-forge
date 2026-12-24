@@ -7534,6 +7534,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get viewerMixCompact => 'मिलाएँ';
 
   @override
+  String get viewerAllControls => 'सभी नियंत्रण दिखाएँ';
+
+  @override
   String get viewerEditTools => 'फ्रैक्टल बदलें';
 
   @override

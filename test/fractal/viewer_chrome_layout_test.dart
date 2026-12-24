@@ -6,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 void main() {
   ViewerChromeLayout layout({
     double viewportHeight = 800,
-    double topInset = 24,
     double bottomInset = 48,
     double overlayTop = 100,
     double? normalHudHeight,
@@ -22,7 +21,6 @@ void main() {
   }) {
     return ViewerChromeLayout.compute(
       viewportHeight: viewportHeight,
-      topInset: topInset,
       bottomInset: bottomInset,
       overlayTop: overlayTop,
       normalHudHeight: normalHudHeight ?? viewportHeight * 0.55,
@@ -49,21 +47,22 @@ void main() {
     test('shows a normal-height HUD above the tools', () {
       final chrome = layout(controlsVisible: true);
       expect(chrome.hudVisible, isTrue);
-      expect(chrome.hudFullHeight, isFalse);
-      expect(chrome.hudHeight, 800 * 0.55);
+      expect(chrome.compactControls, isFalse);
+      expect(chrome.tools, ViewerChromeSlot.fixed);
       expect(chrome.header, ViewerChromeSlot.fixed);
-      expect(chrome.tools, ViewerChromeSlot.hidden);
     });
   });
 
   group('a viewport too short for the HUD minimum', () {
-    test('gives the HUD the viewport and hides the fixed header', () {
+    test('keeps the compact header and tools for floating Controls', () {
       final chrome = layout(viewportHeight: 300, controlsVisible: true);
-      expect(chrome.hudFullHeight, isTrue);
+      expect(chrome.compactControls, isTrue);
       expect(chrome.hudVisible, isTrue);
-      expect(chrome.hudHeight, 300 - 24);
-      expect(chrome.header, ViewerChromeSlot.hidden);
-      expect(chrome.tools, ViewerChromeSlot.hidden);
+      expect(chrome.header, ViewerChromeSlot.fixed);
+      expect(chrome.tools, ViewerChromeSlot.fixed);
+      final short = layout(viewportHeight: 180, controlsVisible: true);
+      expect(short.tools, ViewerChromeSlot.scrolled);
+      expect(short.header, ViewerChromeSlot.hidden);
     });
 
     test('scrolls the tools with the header while controls are closed', () {
@@ -136,7 +135,7 @@ void main() {
   test('the HUD minimum is inclusive at its boundary', () {
     final atMinimum = layout(normalHudHeight: 177);
     final belowMinimum = layout(normalHudHeight: 176.9);
-    expect(atMinimum.hudFullHeight, isFalse);
-    expect(belowMinimum.hudFullHeight, isTrue);
+    expect(atMinimum.compactControls, isFalse);
+    expect(belowMinimum.compactControls, isTrue);
   });
 }

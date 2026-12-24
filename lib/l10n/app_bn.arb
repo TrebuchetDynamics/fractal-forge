@@ -3294,6 +3294,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "মেশান",
+  "viewerAllControls": "সব নিয়ন্ত্রণ দেখান",
   "viewerEditTools": "ফ্র্যাক্টাল সম্পাদনা করুন",
   "viewerChooseColors": "রং বাছুন। এলোমেলো রং নিতে চেপে ধরুন",
   "fullscreenAutoHideExit": "প্রস্থান বোতাম স্বয়ংক্রিয়ভাবে লুকান",

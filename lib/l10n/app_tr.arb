@@ -3305,6 +3305,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Karıştır",
+  "viewerAllControls": "Tüm denetimleri göster",
   "viewerEditTools": "Fraktalı düzenle",
   "viewerChooseColors": "Renkleri seçin. Rastgele seçim için basılı tutun.",
   "fullscreenAutoHideExit": "Çıkış düğmesini otomatik gizle",

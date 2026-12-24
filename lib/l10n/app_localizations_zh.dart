@@ -7273,6 +7273,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerMixCompact => '混合';
 
   @override
+  String get viewerAllControls => '顯示所有控制項';
+
+  @override
   String get viewerEditTools => '編輯碎形';
 
   @override
