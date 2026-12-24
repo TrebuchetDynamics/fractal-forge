@@ -1111,6 +1111,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/services/storage/renderer_settings_service.dart',
   ]));
   applyTransition(directViewerTools);
+  final panelAndZoom = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-142.json')
+      .readAsStringSync()) as Map;
+  expect(panelAndZoom.keys, unorderedEquals([
+    ...directViewerTools.keys,
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/models/deep_point.dart',
+    'lib/core/models/export_options.dart',
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+  ]));
+  applyTransition(panelAndZoom);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
