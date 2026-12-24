@@ -62,6 +62,7 @@ void main() {
   Future<_SheetHarness> pumpSheet(
     WidgetTester tester, {
     ExportOptions initialOptions = const ExportOptions(),
+    String fractalType = 'mandelbrot',
     double textScale = 1,
     Locale locale = const Locale('en'),
     Future<String?> Function()? getPreferredExportDirectoryPath,
@@ -86,7 +87,7 @@ void main() {
                   harness.submission = await ExportOptionsSheet.show(
                     context,
                     initialOptions: initialOptions,
-                    fractalType: 'mandelbrot',
+                    fractalType: fractalType,
                     getPreferredExportDirectoryPath:
                         getPreferredExportDirectoryPath,
                   );
@@ -532,6 +533,33 @@ void main() {
     expect(find.byKey(const ValueKey('exportWallpaperButton')), findsNothing);
     expect(tester.takeException(), isNull);
     debugDefaultTargetPlatformOverride = null;
+  });
+
+  testWidgets('Number Wall offers no caption in image settings', (tester) async {
+    final harness = await pumpSheet(tester, fractalType: 'number_wall');
+    await tap(tester, find.text('Image settings'));
+    expect(find.text('Quick Presets'), findsOneWidget);
+    expect(find.byKey(const ValueKey('exportQuoteTextField')), findsNothing);
+    await tap(tester, find.byKey(const ValueKey('exportSaveButton')));
+    expect(harness.submission!.options.quoteText, isNull);
+  });
+
+  testWidgets('image presets keep the committed caption and its size', (
+    tester,
+  ) async {
+    final harness = await pumpSheet(
+      tester,
+      initialOptions: const ExportOptions(
+        quoteText: 'Night sky',
+        quoteSize: QuoteSize.large,
+      ),
+    );
+    await tap(tester, find.text('Image settings'));
+    await tap(tester, find.text('Web'));
+    await tap(tester, find.byKey(const ValueKey('exportSaveButton')));
+    expect(harness.submission?.options.format, ExportFormat.jpg);
+    expect(harness.submission?.options.quoteText, 'Night sky');
+    expect(harness.submission?.options.quoteSize, QuoteSize.large);
   });
 
   testWidgets('quote overlay text is included in submitted options', (

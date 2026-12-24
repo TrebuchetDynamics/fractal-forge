@@ -5119,6 +5119,15 @@ class AppLocalizationsEs extends AppLocalizations {
   String get textOverlayTitle => 'Texto superpuesto';
 
   @override
+  String get textOverlaySmall => 'Pequeño';
+
+  @override
+  String get textOverlayStandard => 'Normal';
+
+  @override
+  String get textOverlayLarge => 'Grande';
+
+  @override
   String get textOverlaySubtitle =>
       'Añade un texto breve sobre la imagen fractal renderizada.';
 

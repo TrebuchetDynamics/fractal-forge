@@ -5020,6 +5020,15 @@ class AppLocalizationsFa extends AppLocalizations {
   String get textOverlayTitle => 'نوشته روی تصویر';
 
   @override
+  String get textOverlaySmall => 'کوچک';
+
+  @override
+  String get textOverlayStandard => 'معمولی';
+
+  @override
+  String get textOverlayLarge => 'بزرگ';
+
+  @override
   String get textOverlaySubtitle => 'متن کوتاهی روی تصویر پردازش‌شده بگذارید.';
 
   @override

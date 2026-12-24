@@ -27,6 +27,7 @@ void main() {
       await settings.rememberImageOptions(
         jpeg.copyWith(
           quoteText: 'private',
+          quoteSize: QuoteSize.large,
           metadata: ExportMetadata(
             createdAt: DateTime.now(),
             fractalType: 'mandelbrot',
@@ -34,6 +35,7 @@ void main() {
           ),
         ),
       );
+      expect(settings.imageOptions, jpeg);
       final restarted = await RendererSettingsService.create();
       expect(restarted.imageOptions, jpeg);
       expect(restarted.includeInteractiveLink, isFalse);

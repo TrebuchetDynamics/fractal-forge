@@ -114,6 +114,7 @@ class RendererSettingsService extends ChangeNotifier {
       customWidth: custom ? options.customWidth : null,
       customHeight: custom ? options.customHeight : null,
       quoteText: null,
+      quoteSize: QuoteSize.standard,
       metadata: null,
       watermarkText: options.addWatermark ? '@FractalForge' : null,
     );

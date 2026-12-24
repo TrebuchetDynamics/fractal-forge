@@ -5076,6 +5076,15 @@ class AppLocalizationsDe extends AppLocalizations {
   String get textOverlayTitle => 'Text einblenden';
 
   @override
+  String get textOverlaySmall => 'Klein';
+
+  @override
+  String get textOverlayStandard => 'Standard';
+
+  @override
+  String get textOverlayLarge => 'Groß';
+
+  @override
   String get textOverlaySubtitle =>
       'Kurzen Text über das gerenderte Bild legen.';
 

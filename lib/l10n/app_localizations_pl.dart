@@ -5135,6 +5135,15 @@ class AppLocalizationsPl extends AppLocalizations {
   String get textOverlayTitle => 'Tekst na obrazie';
 
   @override
+  String get textOverlaySmall => 'Mały';
+
+  @override
+  String get textOverlayStandard => 'Standardowy';
+
+  @override
+  String get textOverlayLarge => 'Duży';
+
+  @override
   String get textOverlaySubtitle =>
       'Dodaj krótki podpis na wyrenderowanym obrazie.';
 

@@ -77,6 +77,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   }
 
   String? get _activeQuoteText;
+  TextOverlayController get _textOverlay;
   bool get _exporting => _exportSession.isExporting;
   // The modal pauses playback, but editing a draft does not own the renderer,
   // the export coordinator or navigation. Only a submission does.
@@ -415,10 +416,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     if (moduleId == 'langton_ant') return const ExportOptions();
     final stored = context.read<RendererSettingsService?>()?.imageOptions ??
         const ExportOptions();
+    final quote = _activeQuoteText;
     return stored.copyWith(
       transparentBackground:
           moduleId != feedbackLoopId && stored.transparentBackground,
-      quoteText: _activeQuoteText,
+      quoteText: quote,
+      quoteSize: quote == null ? QuoteSize.standard : _textOverlay.size,
     );
   }
 
@@ -1208,6 +1211,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       width: targetDims.$1,
       height: targetDims.$2,
       quoteText: options.quoteText,
+      quoteSize: options.quoteSize,
       cancellationToken: cancellationToken,
     );
     cancellationToken.throwIfCancelled();

@@ -5028,6 +5028,15 @@ class AppLocalizationsVi extends AppLocalizations {
   String get textOverlayTitle => 'Chữ trên ảnh';
 
   @override
+  String get textOverlaySmall => 'Nhỏ';
+
+  @override
+  String get textOverlayStandard => 'Chuẩn';
+
+  @override
+  String get textOverlayLarge => 'Lớn';
+
+  @override
   String get textOverlaySubtitle => 'Thêm chú thích ngắn lên ảnh đã kết xuất.';
 
   @override

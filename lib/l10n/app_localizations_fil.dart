@@ -5135,6 +5135,15 @@ class AppLocalizationsFil extends AppLocalizations {
   String get textOverlayTitle => 'Patong na teksto';
 
   @override
+  String get textOverlaySmall => 'Maliit';
+
+  @override
+  String get textOverlayStandard => 'Karaniwan';
+
+  @override
+  String get textOverlayLarge => 'Malaki';
+
+  @override
   String get textOverlaySubtitle =>
       'Magdagdag ng maikling paliwanag sa ibabaw ng larawan.';
 

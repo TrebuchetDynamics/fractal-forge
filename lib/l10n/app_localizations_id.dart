@@ -5033,6 +5033,15 @@ class AppLocalizationsId extends AppLocalizations {
   String get textOverlayTitle => 'Lapisan teks';
 
   @override
+  String get textOverlaySmall => 'Kecil';
+
+  @override
+  String get textOverlayStandard => 'Standar';
+
+  @override
+  String get textOverlayLarge => 'Besar';
+
+  @override
   String get textOverlaySubtitle =>
       'Tambahkan keterangan singkat di atas gambar hasil render.';
 

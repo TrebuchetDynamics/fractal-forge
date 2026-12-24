@@ -308,8 +308,12 @@ class ViewerPanelSurface extends StatefulWidget {
   /// Each opening gets independent focus, animation and scroll state.
   ViewerPanelSurface({
     required this.panel,
+    this.preview,
     this.chromeClearance = EdgeInsets.zero,
   }) : super(key: ObjectKey(panel));
+
+  /// Non-interactive artwork preview in the space left by this editor.
+  final Widget? preview;
 
   /// Keep the catalog action and toolbar reachable even on expansion.
   final EdgeInsets chromeClearance;
@@ -324,6 +328,7 @@ class ViewerPanelSurface extends StatefulWidget {
 class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
   ViewerPanel get panel => widget.panel;
   Rect? _anchor;
+  Size? _measuredSize;
   bool _centerVisible = false;
   bool _scheduled = false;
   double _drag = 0;
@@ -360,7 +365,10 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         Offset.zero,
       );
       final bounds = box.localToGlobal(Offset.zero) & box.size;
-      var visible = origin & context.size!;
+      final size = context.size!;
+      final resized = _measuredSize != null && _measuredSize != size;
+      _measuredSize = size;
+      var visible = origin & size;
       // The short layout may nest a scrolling rail inside a scrolling header.
       for (var parent = box.parent; parent != null; parent = parent.parent) {
         if (parent is RenderBox && parent is RenderAbstractViewport) {
@@ -369,10 +377,18 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           );
         }
       }
-      if (!bounds.overlaps(visible))
-        return panel.close(ViewerPanelClose.detached);
-      final local = bounds.shift(-origin);
       final centerVisible = visible.contains(bounds.center);
+      // Rotation can change the toolbar axis and the IME can shorten its
+      // viewport. Reveal Text once per resize instead of losing the draft.
+      if (resized && widget.preview != null && !centerVisible) {
+        unawaited(Scrollable.ensureVisible(source!, alignment: .5));
+        _scheduleMeasure();
+        return;
+      }
+      if (!bounds.overlaps(visible)) {
+        return panel.close(ViewerPanelClose.detached);
+      }
+      final local = bounds.shift(-origin);
       if (local != _anchor || centerVisible != _centerVisible) {
         setState(() {
           _anchor = local;
@@ -422,11 +438,19 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         // Side anchors already clear the rail. For a header anchor reserve
         // its width too, and include the optional zoom row on phones.
         final interior = widget.chromeClearance.deflateRect(viewport);
-        final safe = !side &&
+        final preview = widget.preview;
+        final artwork = (!side || preview != null) &&
                 interior.width >= target * 3 + 16 &&
                 interior.height >= math.min(viewport.height, target + 56)
             ? interior
             : viewport;
+        // An IME can leave a portrait phone with a short, wide viewport.
+        // Don't try to show the draft in the narrow strip under the tool rail.
+        final beside = side && artwork.width >= panel._size.width + 4 * target;
+        final safe = preview != null && !beside
+            ? EdgeInsets.only(top: math.min(artwork.height / 4, target))
+                .deflateRect(artwork)
+            : artwork;
         final (cap, fraction) = switch (panel._size.width) {
           <= 320 => (320.0, .35),
           <= 400 => (400.0, .5),
@@ -505,6 +529,12 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             top = safe.bottom - height;
           }
         }
+        final space = beside
+            ? (left > safe.center.dx - width / 2
+                ? Rect.fromLTRB(safe.left, safe.top, left, safe.bottom)
+                : Rect.fromLTRB(
+                    left + width, safe.top, safe.right, safe.bottom))
+            : Rect.fromLTRB(artwork.left, artwork.top, artwork.right, top);
         final title = GestureDetector(
           key: const Key('viewerPanelHandle'),
           behavior: HitTestBehavior.opaque,
@@ -547,10 +577,36 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         final close = IconButton(
           key: const Key('viewerPanelClose'),
           tooltip: MaterialLocalizations.of(context).closeButtonTooltip,
-          autofocus: true,
+          autofocus: preview == null,
           constraints: BoxConstraints.tightFor(width: target, height: target),
           icon: const Icon(Icons.close_rounded),
           onPressed: panel.close,
+        );
+        // On short landscape screens the keyboard can leave less than two
+        // targets. Let the title scroll too so an entire action stays usable.
+        final scrollHeader = preview != null && height < 2 * target;
+        Widget header() => SizedBox(
+          height: math.min(target, height),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (width >= target * 3)
+                IconButton(
+                  tooltip: panel.expanded
+                      ? l10n.tooltipCollapse
+                      : l10n.tooltipExpand,
+                  constraints: BoxConstraints.tightFor(width: target),
+                  icon: Icon(
+                    panel.expanded
+                        ? Icons.expand_more
+                        : Icons.expand_less,
+                  ),
+                  onPressed: () => panel.setExpanded(!panel.expanded),
+                ),
+              if (width > target) Expanded(child: title),
+              Flexible(flex: width > target ? 0 : 1, child: close),
+            ],
+          ),
         );
         // Controls owns its shrink-wrapping chooser, scrolling header and
         // collapse gesture. Leave the unused part of its slot to the canvas.
@@ -567,33 +623,19 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           ),
           child: Column(
             children: [
-              SizedBox(
-                height: math.min(target, height),
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    if (width >= target * 3)
-                      IconButton(
-                        tooltip: panel.expanded
-                            ? l10n.tooltipCollapse
-                            : l10n.tooltipExpand,
-                        constraints: BoxConstraints.tightFor(width: target),
-                        icon: Icon(
-                          panel.expanded
-                              ? Icons.expand_more
-                              : Icons.expand_less,
-                        ),
-                        onPressed: () => panel.setExpanded(!panel.expanded),
-                      ),
-                    if (width > target) Expanded(child: title),
-                    Flexible(flex: width > target ? 0 : 1, child: close),
-                  ],
-                ),
-              ),
+              if (!scrollHeader) header(),
               Expanded(
                 child: SingleChildScrollView(
                   primary: false,
-                  child: panel._builder(context, panel),
+                  child: preview == null
+                      ? panel._builder(context, panel)
+                      : Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            if (scrollHeader) header(),
+                            panel._builder(context, panel),
+                          ],
+                        ),
                 ),
               ),
             ],
@@ -622,6 +664,9 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                         )),
                   ),
                 Positioned(
+                  // Keep the editor and its IME connection when the pointer
+                  // disappears or returns during a resize.
+                  key: ObjectKey(panel),
                   left: left,
                   top: top,
                   width: width,
@@ -640,6 +685,8 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                     ),
                   ),
                 ),
+                if (preview != null && !space.isEmpty)
+                  Positioned.fromRect(rect: space, child: preview),
               ],
             ));
       },

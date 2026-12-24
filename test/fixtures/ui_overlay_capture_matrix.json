@@ -389,7 +389,7 @@
       "id": "text-editor",
       "owner": {
         "path": "lib/features/viewer/fractal_viewer_screen.dart",
-        "symbol": "_TextOverlayEditorSheet"
+        "symbol": "_TextOverlayEditor"
       },
       "setup": "viewer long-press viewerTextOverlayFab",
       "component_setup_mode": "shipping-action-or-public-seam",
@@ -400,7 +400,7 @@
       "required_actions": [
         "Close",
         "Cancel",
-        "Apply"
+        "Save"
       ]
     },
     {
