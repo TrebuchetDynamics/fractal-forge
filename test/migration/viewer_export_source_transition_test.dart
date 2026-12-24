@@ -21,25 +21,91 @@ void seal(Map stage) => stage['candidate_identity'] = visualHash({
     });
 
 void main() {
-  test('image entry has one ordered preflight for all three actions', () {
-    final source = File('lib/features/viewer/export/viewer_export_actions.dart')
-        .readAsStringSync();
-    final entry = source.substring(
-      source.indexOf('Future<void> _saveCurrentImage('),
-      source.indexOf('Future<void> _exportLangtonAnt('),
-    );
-    var previous = -1;
-    for (final check in [
-      'if (_exportFlowActive) return;',
-      "module.id == 'langton_ant'",
-      '_freezeNumberWallForExport(context)',
-      '_pauseAutoExploreForExportFlow()',
-      '_exportSession.openSheet(',
-    ]) {
-      expect(check.allMatches(entry), hasLength(1), reason: check);
-      expect(entry.indexOf(check), greaterThan(previous), reason: check);
-      previous = entry.indexOf(check);
+  group('image entry', () {
+    final source = File(
+      'lib/features/viewer/export/viewer_export_actions.dart',
+    ).readAsStringSync();
+
+    // Keep unrelated export paths (looper, wallpaper, etc.) out of the counts.
+    String body(String name) {
+      final start = source.indexOf('Future<void> $name(');
+      expect(start, isNonNegative, reason: name);
+      final end = source.indexOf('\n  }', start);
+      expect(end, greaterThan(start), reason: name);
+      return source.substring(start, end).replaceAll(RegExp(r'\s+'), ' ');
     }
+
+    void onceInOrder(String path, List<String> checks) {
+      var previous = -1;
+      for (final check in checks) {
+        final matches = check.allMatches(path);
+        expect(matches, hasLength(1), reason: check);
+        expect(matches.single.start, greaterThan(previous), reason: check);
+        previous = matches.single.start;
+      }
+    }
+
+    const guard = 'async { if (_exportSession.freezeFrame) return;';
+    const pause = '_pauseAutoExploreForExportFlow()';
+    const open = '.openSheet(';
+
+    test('Share guards and claims the draft before presenting the sheet', () {
+      onceInOrder(body('_openExport'), [
+        guard,
+        '_looperController?.stop()',
+        pause,
+        '_shareDraftOpen = true',
+        open,
+        'showAppBottomSheet<void>(',
+        'onSubmit:',
+        '_submitImage(context, submission)',
+      ]);
+    });
+
+    test('quick save guards without opening a draft', () {
+      final save = body('_saveCurrentImage');
+      onceInOrder(save, [
+        guard,
+        '_submitImage(',
+        'action: ExportAction.saveOnly',
+      ]);
+      expect(save, isNot(contains(pause)));
+      expect(save, isNot(contains(open)));
+    });
+
+    test('wallpaper delegates and returns before image preflight', () {
+      onceInOrder(body('_submitImage'), [
+        'if (submission.action == ExportAction.setWallpaper) { '
+            'await _openWallpaper(context); return; }',
+        '_requiresGpuForExport(',
+        '_freezeNumberWallForExport(',
+      ]);
+    });
+
+    test('only direct save claims a session after image preflight', () {
+      final submit = body('_submitImage');
+      onceInOrder(submit, [
+        'if (_requiresGpuForExport(context, controller) || '
+            '!_freezeNumberWallForExport(context)) {',
+        'if (_exportSession.freezeFrame) setState(_finishExportFlow); return; }',
+        'if (!_exportSession.freezeFrame) {',
+        pause,
+        open,
+        '_exportLangtonAnt(',
+        '_performExport(',
+      ]);
+    });
+
+    test('Langton Ant routes separately with the same Share choice', () {
+      onceInOrder(body('_submitImage'), [
+        'final share = submission.action == ExportAction.saveAndShare;',
+        "if (controller.module.id == 'langton_ant') {",
+        'return _exportLangtonAnt(',
+        'share: share,',
+        'await _performExport(',
+        'shareAfterSave: share,',
+      ]);
+    });
   });
 
   const productionPaths = {
