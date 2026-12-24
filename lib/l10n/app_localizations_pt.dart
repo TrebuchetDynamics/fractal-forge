@@ -7654,7 +7654,21 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Toque em Editar para sortear. Segure para abrir os controles.';
+      'Toque para executar, segure para ver opções. Toque em Editar para sortear. Segure para abrir os controles.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter para executar, Shift+Enter para ver opções. Em Editar, Enter sorteia os valores e Shift+Enter abre os controles.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Segure: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Segure ou pressione Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

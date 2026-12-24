@@ -7683,7 +7683,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Tocca Modifica per scegliere a caso. Tieni premuto Modifica per aprire i controlli.';
+      'Tocca per agire, tieni premuto per le opzioni. Tocca Modifica per scegliere a caso. Tieni premuto Modifica per aprire i controlli.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Invio per agire, Maiusc+Invio per le opzioni. Su Modifica, Invio sceglie valori casuali e Maiusc+Invio apre i controlli.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Tieni premuto: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Tieni premuto o premi Maiusc+Invio: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

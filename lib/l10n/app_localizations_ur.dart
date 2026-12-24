@@ -7543,7 +7543,21 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'اتفاقی تبدیلی کے لیے ترمیم دبائیں۔ کنٹرول کے لیے ترمیم دبائے رکھیں۔';
+      'عمل کے لیے دبائیں، اختیارات کے لیے دبائے رکھیں۔ اتفاقی تبدیلی کے لیے ترمیم دبائیں۔ کنٹرول کے لیے ترمیم دبائے رکھیں۔';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'عمل کے لیے ⁦Enter⁩ اور اختیارات کے لیے ⁦Shift+Enter⁩ دبائیں۔ ترمیم پر ⁦Enter⁩ اتفاقی تبدیلی کرتا ہے اور ⁦Shift+Enter⁩ کنٹرول کھولتا ہے۔';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'دبائے رکھیں: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'دبائے رکھیں یا ⁦Shift+Enter⁩ دبائیں: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

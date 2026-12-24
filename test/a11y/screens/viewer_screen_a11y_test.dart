@@ -105,6 +105,11 @@ void main() {
         final node = tester.getSemantics(find.descendant(
             of: button, matching: find.bySemanticsLabel(entry.value)));
         expect(node.label, entry.value);
+        final hold = node.getSemanticsData().hasAction(SemanticsAction.longPress);
+        expect(find.descendant(of: button,
+            matching: find.byKey(const Key('viewerHoldMark'))),
+            hold ? findsOneWidget : findsNothing, reason: entry.key);
+        if (hold) expect(node.getSemanticsData().hint, isNotEmpty);
         expect(node.rect.size, const Size.square(48));
         expect(operableControlNames(root).where((name) => name == entry.value),
             hasLength(1));

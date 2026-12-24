@@ -7539,7 +7539,21 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'برای تغییر تصادفی روی «ویرایش» بزنید. برای دسترسی به ابزارهای کنترل آن را نگه دارید.';
+      'برای اجرا ضربه بزنید و برای گزینه‌ها نگه دارید. برای تغییر تصادفی روی «ویرایش» بزنید. برای دسترسی به ابزارهای کنترل آن را نگه دارید.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'برای اجرا ⁦Enter⁩ و برای گزینه‌ها ⁦Shift+Enter⁩ را بزنید. در «ویرایش»، ⁦Enter⁩ مقادیر را تصادفی می‌کند و ⁦Shift+Enter⁩ ابزارهای کنترل را باز می‌کند.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'نگه دارید: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'نگه دارید یا ⁦Shift+Enter⁩ را بزنید: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

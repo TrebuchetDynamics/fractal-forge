@@ -7317,7 +7317,22 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerEditCompact => '編集';
 
   @override
-  String get viewerEditHint => '「編集」をタップでシャッフル、長押しで調整できます。';
+  String get viewerEditHint =>
+      'タップで実行、長押しでオプションを表示します。「編集」をタップでシャッフル、長押しで調整できます。';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter で実行、Shift+Enter でオプションを表示します。「編集」では Enter でシャッフルし、Shift+Enter で調整画面を開きます。';
+
+  @override
+  String viewerHoldAction(String action) {
+    return '長押し：$action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return '長押しまたは Shift+Enter：$action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

@@ -7557,7 +7557,21 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'এলোমেলো মান নিতে ‘সম্পাদনা’ চাপুন। নিয়ন্ত্রণ খুলতে ‘সম্পাদনা’ চেপে ধরুন।';
+      'কাজ করতে চাপুন, বিকল্প দেখতে চেপে ধরুন। এলোমেলো মান নিতে ‘সম্পাদনা’ চাপুন। নিয়ন্ত্রণ খুলতে ‘সম্পাদনা’ চেপে ধরুন।';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'কাজ করতে Enter, বিকল্প দেখতে Shift+Enter চাপুন। ‘সম্পাদনা’য় Enter এলোমেলো মান নেয় আর Shift+Enter নিয়ন্ত্রণ খোলে।';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'চেপে ধরুন: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'চেপে ধরুন বা Shift+Enter চাপুন: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

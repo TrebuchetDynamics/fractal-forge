@@ -171,10 +171,20 @@ Use `AppBottomSheet` / `AppDraggableBottomSheet` in
 | Text | Transparent | `primaryLight` (`#C7A4FF`) | None |
 | FAB | `primary` gradient when active, else `surface` | White / `textPrimary` | 1px white at 14–22% |
 
-Text buttons use `primaryLight` for contrast (see Accents). The viewer's FAB
-column is `FloatingActionButtonWidget`, not a Material `FloatingActionButton`:
-48px touch target around a 44px visual circle, dimmed to 38% opacity when the
-button has no action left.
+Text buttons use `primaryLight` for contrast (see Accents). The viewer uses
+`FloatingActionButtonWidget` with independent 36px circles inside 48px targets
+(44px inside 56px for large targets). No background joins the tools. A small
+chevron in the margin points toward more tools; swipe along the row or rail,
+scroll with a trackpad, or Tab through it. The chevrons are not buttons.
+
+A dot below an icon means a hold is available. Tap to act, hold for options:
+[Edit](../adr/0007-edit-quick-press-randomizes-parameters.md) shuffles parameters
+and opens Controls on hold. Color works the same way for palettes. On a keyboard
+use Enter or Space, and Shift+Enter for the secondary action. Screen readers
+expose long press. Check the hint: a hold on Share saves directly, a hold on
+Undo redoes a change when forward history exists, and a hold on the catalog
+button opens History and Favorites when available. A tool with no action left
+is dimmed to 38% and has no dot.
 
 ### Controls (Parameter Sliders)
 

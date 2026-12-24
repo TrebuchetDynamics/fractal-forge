@@ -7501,7 +7501,21 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'แตะแก้ไขเพื่อสุ่ม กดแก้ไขค้างเพื่อเปิดตัวควบคุม';
+      'แตะเพื่อดำเนินการ กดค้างเพื่อดูตัวเลือก แตะแก้ไขเพื่อสุ่ม กดแก้ไขค้างเพื่อเปิดตัวควบคุม';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'กด Enter เพื่อดำเนินการ หรือ Shift+Enter เพื่อดูตัวเลือก ที่ปุ่มแก้ไข Enter จะสุ่มค่าและ Shift+Enter จะเปิดตัวควบคุม';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'กดค้าง: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'กดค้างหรือกด Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

@@ -7558,7 +7558,21 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Ketuk Ubah untuk mengacak. Tekan lama Ubah untuk membuka Kontrol.';
+      'Ketuk untuk bertindak, tekan lama untuk opsi. Ketuk Ubah untuk mengacak. Tekan lama Ubah untuk membuka Kontrol.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter untuk bertindak, Shift+Enter untuk opsi. Pada Ubah, Enter mengacak dan Shift+Enter membuka Kontrol.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Tekan lama: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Tekan lama atau tekan Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

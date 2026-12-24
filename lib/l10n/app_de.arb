@@ -3463,7 +3463,10 @@
   "viewerRedo": "Vorwärts",
   "viewerPlayCompact": "Start",
   "viewerEditCompact": "Form",
-  "viewerEditHint": "Tippe auf „Form“ für zufällige Parameter. Halte „Form“ für die Steuerung gedrückt.",
+  "viewerEditHint": "Tippen führt die Aktion aus, Halten zeigt Optionen. Tippe auf „Form“ für zufällige Parameter. Halte „Form“ für die Steuerung gedrückt.",
+  "viewerEditKeyboardHint": "Eingabe für die Aktion, Umschalt+Eingabe für Optionen. Bei „Form“ wählt Eingabe zufällige Parameter, Umschalt+Eingabe öffnet die Steuerung.",
+  "viewerHoldAction": "Gedrückt halten: {action}",
+  "viewerHoldKeyboardAction": "Halten oder Umschalt+Eingabe: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: Only values and separators; the order and punctuation also apply in German."

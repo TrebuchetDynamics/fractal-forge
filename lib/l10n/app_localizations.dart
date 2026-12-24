@@ -14075,11 +14075,29 @@ abstract class AppLocalizations {
   /// **'Edit'**
   String get viewerEditCompact;
 
-  /// No description provided for @viewerEditHint.
+  /// Brief first-use tip above the mobile toolbar. Teach tap and hold with the Edit example; allow wrapping.
   ///
   /// In en, this message translates to:
-  /// **'Tap Edit to shuffle. Hold Edit for Controls.'**
+  /// **'Tap to act, hold for options. Tap Edit to shuffle. Hold Edit for Controls.'**
   String get viewerEditHint;
+
+  /// Brief first-use tip above the desktop toolbar. Explain both keyboard actions with Edit as the example.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter to act, Shift+Enter for options. On Edit, Enter shuffles and Shift+Enter opens Controls.'**
+  String get viewerEditKeyboardHint;
+
+  /// Short mobile tooltip and spoken hint for an available secondary action.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold: {action}'**
+  String viewerHoldAction(String action);
+
+  /// Short desktop tooltip and spoken hint naming the secondary action and its keyboard shortcut.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold or Shift+Enter: {action}'**
+  String viewerHoldKeyboardAction(String action);
 
   /// No description provided for @viewerEditHintValue.
   ///

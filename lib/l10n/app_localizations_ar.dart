@@ -7581,7 +7581,21 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'اضغط على «تحرير» للاختيار العشوائي، أو اضغط عليه مطوّلًا لفتح عناصر التحكم.';
+      'اضغط للتنفيذ واضغط مطوّلًا للخيارات. اضغط على «تحرير» للاختيار العشوائي، أو اضغط عليه مطوّلًا لفتح عناصر التحكم.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'اضغط ⁦Enter⁩ للتنفيذ و⁦Shift+Enter⁩ للخيارات. في «تحرير»، يغيّر ⁦Enter⁩ القيم عشوائيًا ويفتح ⁦Shift+Enter⁩ عناصر التحكم.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'اضغط مطوّلًا: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'اضغط مطوّلًا أو استخدم ⁦Shift+Enter⁩: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

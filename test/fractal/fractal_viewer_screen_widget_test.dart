@@ -1427,7 +1427,7 @@ void main() {
           await tester.pumpAndSettle();
 
           final back = find.byKey(const Key('viewerBackToCatalogButton'));
-          final button = tester.widget<IconButton>(back);
+          final button = tester.widget<FloatingActionButtonWidget>(back);
           final label =
               AppLocalizations.of(tester.element(back))!.viewerBackToCatalog;
           expect(button.tooltip, label);
@@ -1551,7 +1551,8 @@ void main() {
                   final actions = <Finder>[
                     for (final action
                         in find.byType(FloatingActionButtonWidget).evaluate())
-                      find.byWidget(action.widget),
+                      if (action.widget.key != const Key('viewerBackToCatalogButton'))
+                        find.byWidget(action.widget),
                   ];
                   expect(
                     actions,
@@ -1612,6 +1613,7 @@ void main() {
       tester,
     ) async {
       final back = await openFromCatalog(tester);
+      expect(find.descendant(of: back, matching: find.byKey(const Key('viewerHoldMark'))), findsOneWidget);
       controller.updateZoom(3);
       controller.updatePan(Vector2(.25, -.75));
       await tester.pump(const Duration(milliseconds: 600));
@@ -1752,12 +1754,14 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.getSize(back), const Size(56, 56));
       expect(
-        tester.widget<IconButton>(back).style!.shape!.resolve({}),
-        isA<CircleBorder>(),
+        (tester.widget<AnimatedContainer>(find.descendant(
+          of: back, matching: find.byType(AnimatedContainer),
+        )).decoration! as BoxDecoration).shape,
+        BoxShape.circle,
       );
       final semantics = tester.ensureSemantics();
       expect(
-        tester.getSemantics(back),
+        tester.getSemantics(find.bySemanticsLabel('Back to catalog')),
         matchesSemantics(
           label: 'Back to catalog',
           hint: 'Hold to open History and Favorites.',
@@ -1782,7 +1786,7 @@ void main() {
         expect(find.text('Favorites'), findsOneWidget);
         await tester.sendKeyEvent(LogicalKeyboardKey.escape);
         await tester.pumpAndSettle();
-        expect(tester.widget<IconButton>(back).focusNode!.hasFocus, isTrue);
+        expect(tester.widget<FloatingActionButtonWidget>(back).focusNode!.hasFocus, isTrue);
       }
       semantics.dispose();
       Focus.of(
@@ -1887,15 +1891,15 @@ void main() {
 
       final back = find.byKey(const Key('viewerBackToCatalogButton'));
       expect(exportService.coordinator.isBusy, isTrue);
-      expect(tester.widget<IconButton>(back).onPressed, isNull);
-      expect(tester.widget<IconButton>(back).onLongPress, isNull);
+      expect(tester.widget<FloatingActionButtonWidget>(back).onPressed, isNull);
+      expect(tester.widget<FloatingActionButtonWidget>(back).onLongPress, isNull);
       expect(find.byType(FractalViewerScreen), findsOneWidget);
 
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       expect(exportService.coordinator.isBusy, isFalse);
       expect(find.byType(FractalViewerScreen), findsOneWidget);
-      expect(tester.widget<IconButton>(back).onPressed, isNotNull);
+      expect(tester.widget<FloatingActionButtonWidget>(back).onPressed, isNotNull);
       await tester.tap(back);
       await tester.pumpAndSettle();
       expect(find.text('Catalog route'), findsOneWidget);
@@ -2335,7 +2339,7 @@ void main() {
       await tester.pumpAndSettle();
 
       await revealAction(tester, 'viewerFullscreenButton');
-      expect(find.byTooltip('Fullscreen view'), findsOneWidget);
+      expect(find.byTooltip('Fullscreen view\nHold: Auto-hide exit button'), findsOneWidget);
     });
 
     testWidgets(
@@ -4112,9 +4116,9 @@ void main() {
             locale.languageCode == 'es' ? 'Vista de Fourier' : 'Fourier view';
         final expectedHint = locale.languageCode == 'es'
             ? 'Muestra el fractal actual en los dominios espacial y de frecuencia. '
-                'Mantén pulsado para abrir la acción secundaria.'
+                'Mantén pulsado: Ajustes de Fourier'
             : 'View the current fractal in spatial and frequency domains. '
-                'Long press opens the secondary action.';
+                'Hold: Fourier settings';
         final semantics = tester.widget<Semantics>(
           find.descendant(
             of: find.byKey(const ValueKey('viewerFourierFab')),
@@ -6925,7 +6929,7 @@ void main() {
         await tester.pumpWidget(await buildTestWidget());
         await tester.pumpAndSettle();
         final edit = find.byKey(const ValueKey('viewerControlsButton'));
-        final hint = find.text('Tap Edit to shuffle. Hold Edit for Controls.');
+        final hint = find.text('Tap to act, hold for options. Tap Edit to shuffle. Hold Edit for Controls.');
         expect(hint, findsNothing);
         await tester.tap(edit);
         await tester.pump(const Duration(milliseconds: 160));
@@ -6953,6 +6957,27 @@ void main() {
         expect(find.text(power), findsWidgets);
       },
     );
+
+    testWidgets('keyboard Edit example uses Enter and keeps its dismissal',
+        (tester) async {
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      final edit = find.byKey(const Key('viewerControlsButton'));
+      tester.widget<AppToolButton>(edit).focusNode!.requestFocus();
+      await tester.pumpAndSettle();
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump(const Duration(milliseconds: 160));
+      final example = find.textContaining('Shift+Enter opens Controls');
+      expect(example, findsOneWidget);
+      expect(find.textContaining('Tap to act'), findsNothing);
+      await tester.pump(const Duration(seconds: 6));
+      await tester.pumpAndSettle();
+      expect(example, findsNothing);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.pump(const Duration(milliseconds: 160));
+      expect(example, findsNothing);
+      await tester.pumpAndSettle();
+    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
 
     testWidgets('Edit hint clears the landscape zoom buttons', (tester) async {
       tester.view.devicePixelRatio = 1;
@@ -7027,7 +7052,7 @@ void main() {
         final edit = find.byKey(const ValueKey('viewerControlsButton'));
         await showViewer();
         final hint = find.text(
-          'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.',
+          'Toca para actuar, mantén pulsado para ver opciones. Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.',
         );
         await tapVisibleAction(tester, 'viewerControlsButton');
         await tester.pumpAndSettle();

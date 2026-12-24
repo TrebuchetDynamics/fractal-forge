@@ -1594,9 +1594,12 @@ void main() {
         expect(back, findsOneWidget);
         expect(find.bySemanticsLabel('Back to catalog'), findsOneWidget);
         // This harness deliberately omits the optional HistoryStore.
-        expect(tester.widget<IconButton>(back).onLongPress, isNull);
-        expect(tester.getSemantics(back).getSemanticsData().hint, isEmpty);
-        expect(tester.getSemantics(back).rect.height, greaterThanOrEqualTo(48));
+        expect(tester.widget<FloatingActionButtonWidget>(back).onLongPress, isNull);
+        final node = tester.getSemantics(find.bySemanticsLabel('Back to catalog'));
+        expect(node.getSemanticsData().hint, isEmpty);
+        expect(node.rect.height, greaterThanOrEqualTo(48));
+        expect(find.descendant(of: back,
+            matching: find.byKey(const Key('viewerHoldMark'))), findsNothing);
         expect(tester.getSize(back).height, greaterThanOrEqualTo(48));
         if (mode == 'normal') {
           Focus.of(tester.element(

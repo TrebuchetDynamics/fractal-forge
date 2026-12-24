@@ -3505,6 +3505,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     : railStatusClearance + zoomHeight,
                 ViewerChromeSlot.scrolled => 0.0,
               };
+              final editHintText = viewerUsesTouchHints
+                  ? l10n.viewerEditHint
+                  : l10n.viewerEditKeyboardHint;
               final editHintBottom = safeInsets.bottom +
                   (sideRail ? zoomHeight : compactRowHeight) +
                   exploreStatusHeight +
@@ -3517,7 +3520,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 // the tools so the cell description can sit above both.
                 final painter = TextPainter(
                   text: TextSpan(
-                    text: l10n.viewerEditHint,
+                    text: editHintText,
                     style: Theme.of(context).textTheme.bodyMedium,
                   ),
                   textDirection: Directionality.of(context),
@@ -4263,7 +4266,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       left: safeInsets.left + railInsets.left + 12,
                       right: safeInsets.right + railInsets.right + 12,
                       bottom: editHintBottom,
-                      child: _buildViewerHint(l10n.viewerEditHint,
+                      child: _buildViewerHint(editHintText,
                           value: _settledEditValue(activeController, l10n)),
                     ),
 

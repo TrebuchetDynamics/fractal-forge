@@ -102,6 +102,8 @@ class FractalViewControls extends StatelessWidget {
     ];
     const gap = ViewerChromeLayout.toolbarMargin;
     final axis = sideRail ? Axis.vertical : Axis.horizontal;
+    final reducedMotion =
+        mq.disableAnimations || (accessibility?.reducedMotionEnabled ?? false);
     final toolbar = Padding(
       padding: EdgeInsets.fromLTRB(
         math.max(
@@ -127,22 +129,18 @@ class FractalViewControls extends StatelessWidget {
           // In the shared scroll column, keep one scrolling target in debug mode.
           height: !sideRail || (compactViewport && debug) ? target : null,
           child: FocusTraversalGroup(
-            key: PageStorageKey(axis),
+            key: const PageStorageKey('viewerToolbar'),
             policy: OrderedTraversalPolicy(),
             child: Flex(
               direction: axis,
               mainAxisSize: MainAxisSize.min,
               children: [
                 Flexible(
-                  child: SingleChildScrollView(
-                    key: const ValueKey('viewerToolbarScroll'),
-                    primary: false,
-                    scrollDirection: axis,
-                    child: Flex(
-                      direction: axis,
-                      mainAxisSize: MainAxisSize.min,
-                      children: buttons,
-                    ),
+                  child: ViewerToolbarStrip(
+                    axis: axis,
+                    buttons: buttons,
+                    reducedMotion: reducedMotion,
+                    pinnedEnd: pinReport,
                   ),
                 ),
                 if (pinReport)
@@ -186,8 +184,7 @@ class FractalViewControls extends StatelessWidget {
               ],
             ),
     );
-    if (mq.disableAnimations ||
-        (accessibility?.reducedMotionEnabled ?? false)) {
+    if (reducedMotion) {
       return controls;
     }
     return FadeTransition(
@@ -364,6 +361,155 @@ class FractalViewControls extends StatelessWidget {
           ],
         );
       },
+    );
+  }
+}
+
+/// A single row or side rail. The cues paint in the existing toolbar margin,
+/// outside the clip and hit area of even a partially visible focused button.
+class ViewerToolbarStrip extends StatefulWidget {
+  const ViewerToolbarStrip({
+    super.key,
+    required this.axis,
+    required this.buttons,
+    required this.reducedMotion,
+    this.pinnedEnd = false,
+  });
+
+  final Axis axis;
+  final List<Widget> buttons;
+  final bool reducedMotion;
+  final bool pinnedEnd;
+
+  @override
+  State<ViewerToolbarStrip> createState() => _ViewerToolbarStripState();
+}
+
+class _ViewerToolbarStripState extends State<ViewerToolbarStrip> {
+  bool _scrolling = false;
+  bool _before = false;
+  bool _after = false;
+
+  // Tab traversal already reveals a new focus. A layout change can move an
+  // existing focus off screen without another focus event (or extent change).
+  void _revealFocus() {
+    final focus = FocusManager.instance.primaryFocus?.context;
+    if (focus != null &&
+        focus.findAncestorStateOfType<_ViewerToolbarStripState>() == this) {
+      focus.findRenderObject()?.showOnScreen();
+    }
+  }
+
+  @override
+  void didUpdateWidget(ViewerToolbarStrip oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.axis != oldWidget.axis ||
+        widget.buttons.length != oldWidget.buttons.length ||
+        widget.buttons.indexed.any(
+          (entry) => entry.$2.key != oldWidget.buttons[entry.$1].key,
+        )) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) _revealFocus();
+      });
+    }
+  }
+
+  void _settle(ScrollMetrics metrics) {
+    final before = metrics.extentBefore > 0;
+    final after = metrics.extentAfter > 0;
+    if (!_scrolling && before == _before && after == _after) return;
+    setState(() {
+      _scrolling = false;
+      _before = before;
+      _after = after;
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final horizontal = widget.axis == Axis.horizontal;
+    final forward = horizontal
+        ? textDirectionToAxisDirection(Directionality.of(context))
+        : AxisDirection.down;
+    return Stack(
+      clipBehavior: Clip.none,
+      alignment: Alignment.center,
+      children: [
+        NotificationListener<ScrollMetricsNotification>(
+          onNotification: (event) {
+            if (!_scrolling) {
+              _settle(event.metrics);
+              _revealFocus();
+            }
+            return false;
+          },
+          child: NotificationListener<ScrollNotification>(
+            onNotification: (event) {
+              if (event is ScrollStartNotification) {
+                setState(() => _scrolling = true);
+              } else if (event is ScrollEndNotification) {
+                _settle(event.metrics);
+              }
+              return false;
+            },
+            child: SingleChildScrollView(
+              key: const ValueKey('viewerToolbarScroll'),
+              primary: false,
+              scrollDirection: widget.axis,
+              child: Flex(
+                direction: widget.axis,
+                mainAxisSize: MainAxisSize.min,
+                children: widget.buttons,
+              ),
+            ),
+          ),
+        ),
+        if (_before) _cue(flipAxisDirection(forward)),
+        if (_after) _cue(forward, pinned: widget.pinnedEnd),
+      ],
+    );
+  }
+
+  Widget _cue(AxisDirection direction, {bool pinned = false}) {
+    // The pinned Report target abuts the viewport. Its outer corner is
+    // clear of the circular focus ring, even at the minimum 48px size.
+    const size = ViewerChromeLayout.toolbarMargin;
+    final horizontal = widget.axis == Axis.horizontal;
+    return Positioned(
+      left: direction == AxisDirection.left
+          ? -size
+          : pinned && !horizontal
+          ? 0
+          : null,
+      right: direction == AxisDirection.right ? -size : null,
+      top: direction == AxisDirection.up
+          ? -size
+          : pinned && horizontal
+          ? 0
+          : null,
+      bottom: direction == AxisDirection.down ? -size : null,
+      child: IgnorePointer(
+        child: ExcludeSemantics(
+          child: AnimatedOpacity(
+            opacity: _scrolling ? 0 : 1,
+            duration: widget.reducedMotion ? Duration.zero : AppAnimations.fast,
+            child: RotatedBox(
+              key: ValueKey(direction),
+              quarterTurns: direction.index + 1,
+              child: Transform.scale(
+                scale: pinned ? 1 : 1.35,
+                child: const Icon(
+                  Icons.arrow_back_ios_new_rounded,
+                  textDirection: TextDirection.ltr,
+                  size: size,
+                  color: Colors.white,
+                  shadows: [Shadow(color: Colors.black, blurRadius: 2)],
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
     );
   }
 }

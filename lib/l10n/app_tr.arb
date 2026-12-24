@@ -3301,7 +3301,10 @@
   "viewerRedo": "Yinele",
   "viewerPlayCompact": "Oynat",
   "viewerEditCompact": "Düzenle",
-  "viewerEditHint": "Karıştırmak için Düzenle’ye dokunun. Denetimler için Düzenle’yi basılı tutun.",
+  "viewerEditHint": "İşlem için dokunun, seçenekler için basılı tutun. Karıştırmak için Düzenle’ye dokunun. Denetimler için Düzenle’yi basılı tutun.",
+  "viewerEditKeyboardHint": "İşlem için Enter, seçenekler için Shift+Enter tuşlarına basın. Düzenle’de Enter karıştırır, Shift+Enter denetimleri açar.",
+  "viewerHoldAction": "Basılı tutun: {action}",
+  "viewerHoldKeyboardAction": "Basılı tutun veya Shift+Enter tuşlarına basın: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: Only a localized label and value separated by a colon."

@@ -7331,7 +7331,22 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerEditCompact => '편집';
 
   @override
-  String get viewerEditHint => '편집을 누르면 무작위로 바뀝니다. 길게 누르면 조작 패널이 열립니다.';
+  String get viewerEditHint =>
+      '눌러서 실행하고 길게 눌러 옵션을 여세요. 편집을 누르면 무작위로 바뀝니다. 길게 누르면 조작 패널이 열립니다.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter로 실행하고 Shift+Enter로 옵션을 여세요. 편집에서 Enter를 누르면 무작위로 바뀌고 Shift+Enter를 누르면 조작 패널이 열립니다.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return '길게 누르기: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return '길게 누르기 또는 Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

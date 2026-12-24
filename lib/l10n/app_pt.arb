@@ -3128,7 +3128,10 @@
   "viewerRedo": "Refazer",
   "viewerPlayCompact": "Reproduzir",
   "viewerEditCompact": "Editar",
-  "viewerEditHint": "Toque em Editar para sortear. Segure para abrir os controles.",
+  "viewerEditHint": "Toque para executar, segure para ver opções. Toque em Editar para sortear. Segure para abrir os controles.",
+  "viewerEditKeyboardHint": "Enter para executar, Shift+Enter para ver opções. Em Editar, Enter sorteia os valores e Shift+Enter abre os controles.",
+  "viewerHoldAction": "Segure: {action}",
+  "viewerHoldKeyboardAction": "Segure ou pressione Shift+Enter: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: The control label and value are localized separately and joined with a colon."
