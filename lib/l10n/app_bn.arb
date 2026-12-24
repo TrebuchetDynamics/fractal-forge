@@ -3047,6 +3047,7 @@
     "description": "Invariant: The zoom factor uses multiplication notation."
   },
   "controlsDoubleTapZoom": "দুই ট্যাপে জুম",
+  "controlsShowShare": "শেয়ার বোতাম দেখান",
   "controlsViewerToolbar": "দর্শকের সরঞ্জাম বার",
   "controlsRestoreToolbar": "সরঞ্জাম বার পুনরুদ্ধার করুন",
   "controlsRestoreToolbarConfirm": "সব সরঞ্জাম কি আগের ক্রমে দেখাবেন?",

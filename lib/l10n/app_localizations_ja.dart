@@ -6835,6 +6835,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get controlsDoubleTapZoom => 'ダブルタップでズーム';
 
   @override
+  String get controlsShowShare => '共有ボタンを表示';
+
+  @override
   String get controlsViewerToolbar => 'ビューアのツールバー';
 
   @override

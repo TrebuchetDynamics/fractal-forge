@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 
 /// The viewer-local panel slot for tests that mount only the toolbar.
 class ToolbarPanelHarness extends StatefulWidget {
-  const ToolbarPanelHarness(this.builder, {super.key});
-  final Widget Function(ViewerPanelHost host) builder;
+  const ToolbarPanelHarness(this.builder, {super.key, this.withShare = false});
+  final bool withShare;
+  final FractalViewControls Function(ViewerPanelHost host) builder;
 
   @override
   State<ToolbarPanelHarness> createState() => _ToolbarPanelHarnessState();
@@ -23,11 +25,20 @@ class _ToolbarPanelHarnessState extends State<ToolbarPanelHarness> {
   }
 
   @override
-  Widget build(BuildContext context) => Stack(
-        children: [
-          widget.builder(host),
-          if (host.active case final panel?)
-            Positioned.fill(child: ViewerPanelSurface(panel: panel)),
-        ],
-      );
+  Widget build(BuildContext context) {
+    final tools = widget.builder(host);
+    return Stack(
+      children: [
+        tools,
+        if (widget.withShare)
+          PositionedDirectional(
+            top: 0,
+            end: 0,
+            child: tools.buildShareButton(context),
+          ),
+        if (host.active case final panel?)
+          Positioned.fill(child: ViewerPanelSurface(panel: panel)),
+      ],
+    );
+  }
 }

@@ -7182,6 +7182,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Mag-zoom sa dobleng tap';
 
   @override
+  String get controlsShowShare => 'Ipakita ang Ibahagi';
+
+  @override
   String get controlsViewerToolbar => 'Hanay ng mga gamit sa pagtingin';
 
   @override

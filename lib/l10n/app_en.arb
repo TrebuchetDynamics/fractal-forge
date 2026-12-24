@@ -2675,6 +2675,8 @@
     }
   },
   "controlsDoubleTapZoom": "Double-tap zoom",
+  "controlsShowShare": "Show Share",
+  "@controlsShowShare": {"description": "Short switch label in Settings > Controls. Shows or hides the Share button in the viewer header without changing toolbar order."},
   "controlsViewerToolbar": "Viewer toolbar",
   "controlsRestoreToolbar": "Restore toolbar",
   "@controlsRestoreToolbar": {

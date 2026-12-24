@@ -7172,6 +7172,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Увеличение двойным касанием';
 
   @override
+  String get controlsShowShare => 'Показывать кнопку «Поделиться»';
+
+  @override
   String get controlsViewerToolbar => 'Панель просмотра';
 
   @override

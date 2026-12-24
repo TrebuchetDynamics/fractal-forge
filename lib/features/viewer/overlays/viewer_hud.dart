@@ -229,6 +229,8 @@ Widget _viewerBuildChromeHeader(
   Widget? trailing,
   Widget? debugReport,
   Widget? controls,
+  Widget? share,
+  required bool stackTitle,
   required bool stackActions,
   Widget? below,
 }) {
@@ -238,34 +240,35 @@ Widget _viewerBuildChromeHeader(
   final title = showTitle
       ? _viewerBuildViewerTitleChip(context, controller, compact: compact)
       : null;
+  final titleGroup = title == null
+      ? null
+      : Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (favorite == null || stackActions)
+              title
+            else
+              Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Flexible(child: title),
+                  const SizedBox(width: 8),
+                  favorite,
+                ],
+              ),
+            if (extra != null) ...[const SizedBox(height: 8), extra],
+          ],
+        );
   final row = Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       if (showBack) _viewerBuildBackButton(context, onPressed: onBack),
-      if (showBack && showTitle) const SizedBox(width: 12),
-      if (title != null)
-        Flexible(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (favorite == null || stackActions)
-                title
-              else
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(child: title),
-                    const SizedBox(width: 8),
-                    favorite,
-                  ],
-                ),
-              if (extra != null) ...[
-                const SizedBox(height: 8),
-                extra,
-              ],
-            ],
-          ),
-        ),
+      if (showBack && showTitle && !stackTitle) const SizedBox(width: 12),
+      if (titleGroup != null && !stackTitle)
+        Expanded(child: titleGroup)
+      else if (share != null)
+        const Spacer(),
       if (!stackActions && trailing != null) ...[
         const SizedBox(width: 8),
         trailing,
@@ -275,6 +278,7 @@ Widget _viewerBuildChromeHeader(
         const SizedBox(width: 8),
         debugReport,
       ],
+      if (share != null) ...[const SizedBox(width: 8), share],
     ],
   );
   if (!stackActions && below == null) return row;
@@ -283,13 +287,17 @@ Widget _viewerBuildChromeHeader(
     mainAxisSize: MainAxisSize.min,
     children: [
       row,
+      if (stackTitle && titleGroup != null) titleGroup,
       if (stackActions)
-        Wrap(spacing: 8, children: [
-          if (favorite != null) favorite,
-          if (trailing != null) trailing,
-          if (controls != null) controls,
-          if (debugReport != null) debugReport,
-        ]),
+        Wrap(
+          spacing: 8,
+          children: [
+            if (favorite != null) favorite,
+            if (trailing != null) trailing,
+            if (controls != null) controls,
+            if (debugReport != null) debugReport,
+          ],
+        ),
       if (below != null) below,
     ],
   );

@@ -158,20 +158,25 @@ class RendererSettingsService extends ChangeNotifier {
   static const defaultDragSensitivity = 1.0;
   static const minDragSensitivity = 0.5;
   static const maxDragSensitivity = 2.0;
-  static const _legacyOrder = <ViewerTool>[
+  static const _originalRail = <ViewerTool>[
     ViewerTool.previous,
     ViewerTool.play,
     ViewerTool.controls,
     ViewerTool.palette,
     ViewerTool.randomFractal,
-    ViewerTool.saveShare,
   ];
   static const defaultViewerToolOrder = <ViewerTool>[
-    ..._legacyOrder,
+    ..._originalRail,
     ViewerTool.fullscreen,
     ViewerTool.kaleidoscope,
     ViewerTool.fourier,
     ViewerTool.textOverlay,
+  ];
+
+  // Share is still a visibility preference, but no longer reorderable.
+  static const _configurableTools = [
+    ...defaultViewerToolOrder,
+    ViewerTool.saveShare,
   ];
 
   final SharedPreferences _prefs;
@@ -225,7 +230,7 @@ class RendererSettingsService extends ChangeNotifier {
         _viewerToolOrder =
             _Preference(_decodeOrder(_prefs.get(_keyViewerToolOrder))),
         _hiddenViewerTools = _Preference(Set<ViewerTool>.unmodifiable(
-            _decodeRailTools(_prefs.get(_keyHiddenViewerTools)) ?? const []));
+            _decodeTools(_prefs.get(_keyHiddenViewerTools)) ?? const []));
 
   /// Whether the viewer has already shown the first-tap Edit instruction.
   bool get editHintSeen => _editHintSeen;
@@ -445,7 +450,7 @@ class RendererSettingsService extends ChangeNotifier {
 
   /// Returns false only for an unsupported tool or a current save failure.
   Future<bool> setViewerToolVisible(ViewerTool tool, bool visible) {
-    if (!defaultViewerToolOrder.contains(tool)) return Future.value(false);
+    if (!_configurableTools.contains(tool)) return Future.value(false);
     final hidden = {...hiddenViewerTools};
     if (visible) {
       hidden.remove(tool);
@@ -466,7 +471,7 @@ class RendererSettingsService extends ChangeNotifier {
   /// Whether Controls should disable toolbar edits, including on re-entry.
   bool get restoringToolbar => _restoringToolbar;
 
-  /// Whether the saved layout differs from the six original, visible tools.
+  /// Whether the saved layout differs from the default order and visibility.
   bool get toolbarCustomized =>
       hiddenViewerTools.isNotEmpty ||
       !listEquals(viewerToolOrder, defaultViewerToolOrder);
@@ -504,23 +509,26 @@ class RendererSettingsService extends ChangeNotifier {
       order.toSet().containsAll(defaultViewerToolOrder);
 
   static List<ViewerTool> _decodeOrder(Object? raw) {
-    final tools = _decodeRailTools(raw);
-    if (tools != null &&
-        tools.length == _legacyOrder.length &&
-        tools.toSet().containsAll(_legacyOrder)) {
+    final tools = _decodeTools(raw);
+    if (tools == null) return defaultViewerToolOrder;
+    // Both previous formats had a Share slot. Only the six-tool version
+    // needs the four direct tools appended after the saved permutation.
+    if (tools.remove(ViewerTool.saveShare) &&
+        tools.length == _originalRail.length &&
+        tools.toSet().containsAll(_originalRail)) {
       return List.unmodifiable([
         ...tools,
-        ...defaultViewerToolOrder.skip(_legacyOrder.length),
+        ...defaultViewerToolOrder.skip(_originalRail.length),
       ]);
     }
-    return tools != null && _validOrder(tools)
+    return _validOrder(tools)
         ? List.unmodifiable(tools)
         : defaultViewerToolOrder;
   }
 
-  static List<ViewerTool>? _decodeRailTools(Object? raw) {
+  static List<ViewerTool>? _decodeTools(Object? raw) {
     if (raw is! List) return null;
-    final byName = {for (final tool in defaultViewerToolOrder) tool.name: tool};
+    final byName = {for (final tool in _configurableTools) tool.name: tool};
     final tools = <ViewerTool>[];
     for (final name in raw) {
       final tool = byName[name];

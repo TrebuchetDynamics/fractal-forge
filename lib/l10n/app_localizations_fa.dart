@@ -7038,6 +7038,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get controlsDoubleTapZoom => 'بزرگ‌نمایی با دو ضربه';
 
   @override
+  String get controlsShowShare => 'نمایش دکمهٔ اشتراک‌گذاری';
+
+  @override
   String get controlsViewerToolbar => 'نوار ابزار نمایشگر';
 
   @override

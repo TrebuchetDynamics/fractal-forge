@@ -1555,7 +1555,7 @@ void main() {
                   ];
                   expect(
                     actions,
-                    hasLength(ViewerToolLayout.rail.length + 1),
+                    hasLength(ViewerToolLayout.rail.length + 2),
                   );
                   for (final action in actions) {
                     await tester.ensureVisible(action);
@@ -1809,6 +1809,7 @@ void main() {
       controller.updateZoom(3);
       await tester.tap(action);
       await tester.pump();
+      await tester.pump(); // Measure the header anchor.
       expect(find.byType(ExportOptionsSheet), findsOneWidget);
       expect(preferences.sessionWrites, baseline);
       // A draft does not prevent the viewer from recording further edits.
@@ -2655,7 +2656,7 @@ void main() {
             Theme.of(tester.element(find.byKey(const ValueKey(playKey))))
                 .colorScheme;
         expect(_railSurface(tester, playKey), colors.primary);
-        expect(_railSurface(tester, saveKey), colors.surface);
+        expect(_railSurface(tester, saveKey), colors.secondaryContainer);
         final label = save ? 'Guardar esta vista' : 'Save this view';
         final chip = find.text(label);
         final start = await revealAction(tester, 'viewerPlayButton');
@@ -2734,7 +2735,7 @@ void main() {
         expect(chip, findsNothing);
         expect(_railSurface(tester, playKey),
             service.isPaused ? colors.primary : colors.secondaryContainer);
-        expect(_railSurface(tester, saveKey), colors.surface);
+        expect(_railSurface(tester, saveKey), colors.secondaryContainer);
         service.stop();
         await tester.pumpWidget(const SizedBox.shrink());
         historyProvider.cancelPendingRecord();
@@ -3356,13 +3357,16 @@ void main() {
         matching: find.byType(GestureDetector),
       );
       expect(Focus.of(tester.element(gesture)).hasFocus, isTrue);
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      final share = find.byKey(const Key('viewerSaveShareButton'));
+      expect(tester.widget<AppToolButton>(share).focusNode!.hasFocus, isTrue);
       const orderedKeys = [
         'viewerPreviousFractalButton',
         'viewerPlayButton',
         'viewerControlsButton',
         'viewerPaletteButton',
         'viewerRandomFractalFab',
-        'viewerSaveShareButton',
         'viewerFullscreenButton',
         'viewerKaleidoscopeFab',
         'viewerFourierFab',
@@ -4325,7 +4329,6 @@ void main() {
               'viewerControlsButton',
               'viewerPaletteButton',
               'viewerRandomFractalFab',
-              'viewerSaveShareButton',
               'viewerFullscreenButton',
               'viewerKaleidoscopeFab',
               'viewerFourierFab',
@@ -4835,6 +4838,208 @@ void main() {
         };
       }
 
+      for (final locale in const [Locale('en'), Locale('ar')]) {
+        testWidgets('Share mirrors at the top and scrolls on tiny landscape $locale',
+            (tester) async {
+          await tester.binding.setSurfaceSize(const Size(480, 240));
+          addTearDown(() => tester.binding.setSurfaceSize(null));
+          tester.platformDispatcher.textScaleFactorTestValue = 2;
+          addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+          await rendererSettings.setDebugModeEnabled(true);
+          await tester.pumpWidget(await buildTestWidget(locale: locale));
+          await tester.pumpAndSettle();
+          final share = find.byKey(const Key('viewerSaveShareButton'));
+          final rect = tester.getRect(share);
+          expect(locale.languageCode == 'ar' ? rect.left : 480 - rect.right, 12);
+          expect(rect.top, lessThanOrEqualTo(8));
+          for (final key in ['viewerTitleChip', 'viewerEditParametersAction', 'viewerDebugReportButton']) {
+            expect(rect.overlaps(tester.getRect(find.byKey(Key(key)))), isFalse);
+          }
+          await tester.tap(share);
+          await tester.pumpAndSettle();
+          final panel = find.byKey(const Key('viewerPanel'));
+          expect(tester.getTopLeft(panel).dy, greaterThan(rect.bottom));
+          expect(find.byType(SegmentedButton<ExportFormat>), findsNothing);
+          final settings = find.text(AppLocalizations.of(tester.element(panel))!.shareImageSettings);
+          await tester.ensureVisible(settings);
+          await tester.pumpAndSettle();
+          await tester.tap(settings);
+          await tester.pumpAndSettle();
+          expect(find.byType(SegmentedButton<ExportFormat>), findsOneWidget);
+          await tester.binding.handlePopRoute();
+          await tester.pumpAndSettle();
+          expect(panel, findsNothing);
+          expect(share.hitTestable(), findsOneWidget);
+          expect(tester.takeException(), isNull);
+        });
+      }
+
+      testWidgets('busy image submission does not take ownership or block Copy link',
+          (tester) async {
+        final exports = _ScreenSizeExportService();
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('viewerSaveShareButton')));
+        await tester.pumpAndSettle();
+        await exports.coordinator.run(ExportKind.video, (token) async {
+          await tapVisibleAction(tester, 'exportSaveButton');
+          await tester.pumpAndSettle();
+          final l10n = AppLocalizations.of(tester.element(find.byType(ExportOptionsSheet)))!;
+          expect(find.text(l10n.exportFailed(l10n.failureBusy)), findsOneWidget);
+          await tapVisibleAction(tester, 'viewerShareLinkAction');
+          await tester.pumpAndSettle();
+          expect(token.isCancelled, isFalse);
+        });
+        expect(find.byType(ExportOptionsSheet), findsNothing);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        expect(exports.pickerCalls, 0);
+        expect(exports.exportCalls, 0);
+      });
+
+      testWidgets('Share → hold Color replaces a live draft without export',
+          (tester) async {
+        final exports = _ScreenSizeExportService();
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        final share = find.byKey(const Key('viewerSaveShareButton'));
+        expect(share, findsOneWidget);
+        expect(find.descendant(of: find.byType(FractalViewControls), matching: share), findsNothing);
+        await tester.tap(share);
+        await tester.pumpAndSettle();
+        final panel = find.byKey(const Key('viewerPanel'));
+        expect(tester.getTopLeft(panel).dy, greaterThan(tester.getBottomRight(share).dy));
+        expect(find.byType(BottomSheet), findsNothing);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        expect(tester.widget<FractalRenderer>(find.byType(FractalRenderer)).animationEnabled, isTrue);
+        await tester.longPress(find.byKey(const Key('viewerPaletteButton')));
+        await tester.pumpAndSettle();
+        expect(find.byType(ExportOptionsSheet), findsNothing);
+        expect(panel, findsOneWidget);
+        expect(find.text(AppLocalizations.of(tester.element(panel))!.paramColorScheme), findsOneWidget);
+        expect(tester.widget<FractalRenderer>(find.byType(FractalRenderer)).animationEnabled, isTrue);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        expect(exports.coordinator.isBusy, isFalse);
+        expect(exports.pickerCalls, 0);
+        expect(exports.exportCalls, 0);
+        expect(exports.savedResult, isNull);
+        expect(exports.shareCalls, 0);
+      });
+
+      for (final share in [true, false]) {
+        testWidgets('pan with Share open freezes B on ${share ? 'Share' : 'Save'}',
+            (tester) async {
+          final exports = _LooperExportService(
+            cameraController: controller,
+            pickerDelay: const Duration(milliseconds: 300),
+          );
+          await tester.pumpWidget(await buildTestWidget(exportService: exports));
+          await tester.pumpAndSettle();
+          final trigger = find.byKey(const Key('viewerSaveShareButton'));
+          tester.widget<AppToolButton>(trigger).focusNode!.requestFocus();
+          await tester.pump();
+          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+          await tester.pumpAndSettle();
+          final original = controller.view.pan;
+          await tester.flingFrom(const Offset(40, 250), const Offset(70, 40), 900);
+          await tester.pump(const Duration(milliseconds: 32));
+          final submitted = controller.view;
+          expect(submitted.pan, isNot(original));
+          expect(find.byType(ExportOptionsSheet), findsOneWidget);
+          await tester.tap(find.byKey(Key(share ? 'exportShareButton' : 'exportSaveButton')));
+          expect(route(tester).isNavigationBlocked, isTrue);
+          await tester.pump();
+          expect(find.byType(ExportOptionsSheet), findsNothing);
+          await tester.pump(const Duration(milliseconds: 120));
+          expect(controller.view.pan, submitted.pan);
+          await tester.pump(const Duration(milliseconds: 280));
+          await tester.pumpAndSettle();
+          expect(exports.capturedCameraViews.last.pan, submitted.pan);
+          expect(exports.saveCalls, 1);
+          expect(exports.shareCalls, share ? 1 : 0);
+          if (!share) {
+            await tester.tap(find.byType(SnackBarAction));
+            await tester.pumpAndSettle();
+          }
+          final link = DeepLinkService.parseIncomingLink(
+              exports.sharedText!.split('\n')[1])!;
+          expect(link.x, closeTo(submitted.pan.x, 1e-6));
+          expect(link.y, closeTo(submitted.pan.y, 1e-6));
+          expect(route(tester).isNavigationBlocked, isFalse);
+          historyProvider.cancelPendingRecord();
+        });
+      }
+
+      testWidgets('Share stops a still-held canvas drag before the picker',
+          (tester) async {
+        final exports = _LooperExportService(
+          cameraController: controller,
+          pickerDelay: const Duration(milliseconds: 300),
+        );
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('viewerSaveShareButton')));
+        await tester.pumpAndSettle();
+        final original = controller.view.pan;
+        final drag = await tester.startGesture(const Offset(40, 250));
+        await drag.moveBy(const Offset(60, 40));
+        await tester.pump();
+        final submitted = controller.view.pan;
+        expect(submitted, isNot(original));
+        await tester.tap(find.byKey(const Key('exportShareButton')));
+        await tester.pump();
+        await drag.moveBy(const Offset(80, 30));
+        await drag.up();
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(exports.shareCalls, 1);
+        expect(exports.capturedCameraViews.last.pan, submitted);
+        expect(controller.view.pan, submitted);
+        historyProvider.cancelPendingRecord();
+      });
+
+      testWidgets('changing module during the picker discards a stale image',
+          (tester) async {
+        final exports = _LooperExportService(
+          pickerDelay: const Duration(milliseconds: 300),
+        );
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('viewerSaveShareButton')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('exportShareButton')));
+        expect(route(tester).isNavigationBlocked, isTrue);
+        controller.selectModule(registry.byId('julia'), animate: false);
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(exports.pickerCalls, 1);
+        expect(exports.saveCalls, 0);
+        expect(exports.shareCalls, 0);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        historyProvider.cancelPendingRecord();
+      });
+
+      testWidgets('changing module during image capture cancels before file commit',
+          (tester) async {
+        var captures = 0;
+        final exports = _LooperExportService(onCapture: () {
+          // The first capture is the thumbnail, the second is the export.
+          if (++captures == 2) {
+            controller.selectModule(registry.byId('julia'), animate: false);
+          }
+        });
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('viewerSaveShareButton')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('exportShareButton')));
+        await tester.pumpAndSettle();
+        expect(captures, 2);
+        expect(exports.saveCalls, 0);
+        expect(exports.shareCalls, 0);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        historyProvider.cancelPendingRecord();
+      });
+
       testWidgets('holding Share freezes the playing camera before the picker',
           (tester) async {
         controller.selectModule(registry.byId('julia'), animate: false);
@@ -4888,7 +5093,7 @@ void main() {
       });
 
       testWidgets(
-          'rejected wall submission releases the draft and resumes playback',
+          'rejected wall submission leaves Copy link usable and resumes playback',
           (tester) async {
         final exports = _WallExportService();
         await tester.pumpWidget(await buildTestWidget(exportService: exports));
@@ -4899,7 +5104,8 @@ void main() {
         controller.selectModule(registry.byId('number_wall'), animate: false);
         service.start();
         action(tester, 'options')();
-        // Build the sheet without advancing the clock past wall generation.
+        // Measure the panel without advancing the clock past wall generation.
+        await tester.pump();
         await tester.pump();
         expect(service.isPaused, isTrue);
         expect(controller.numberWallGrid, isNull);
@@ -4911,6 +5117,8 @@ void main() {
         expect(service.isPaused, isFalse);
         expect(route(tester).isNavigationBlocked, isFalse);
         service.stop();
+        await tester.pumpAndSettle();
+        await tapVisibleAction(tester, 'viewerShareLinkAction');
         await tester.pumpAndSettle();
         expect(find.byType(ExportOptionsSheet), findsNothing);
         expect(
@@ -5069,10 +5277,11 @@ void main() {
           if (name == 'options') {
             expect(service.isPaused, isTrue);
             await tester.pump();
+            await tester.pump();
             expect(find.text('Copy link'), findsOneWidget);
             expect(exports.pickerCalls, 0);
             service.stop();
-            Navigator.of(tester.element(find.byType(ExportOptionsSheet))).pop();
+            await tester.tap(find.byKey(const Key('viewerPanelClose')));
             await tester.pumpAndSettle();
             return;
           }
@@ -5143,7 +5352,7 @@ void main() {
           expect(viewer.isNavigationBlocked, name == 'save');
           await tester.pumpAndSettle();
           if (name == 'options') {
-            Navigator.of(tester.element(find.byType(ExportOptionsSheet))).pop();
+            await tester.tap(find.byKey(const Key('viewerPanelClose')));
             await tester.pumpAndSettle();
           }
           expect(viewer.isNavigationBlocked, isFalse);
@@ -5694,7 +5903,7 @@ void main() {
       await tester.pumpAndSettle();
       final sheet = find.byType(ExportOptionsSheet);
       final viewerUri = tester.widget<ExportOptionsSheet>(sheet).uri!;
-      Navigator.of(tester.element(sheet)).pop();
+      await tester.tap(find.byKey(const Key('viewerPanelClose')));
       await tester.pumpAndSettle();
 
       await tester.tap(saveShare);
@@ -5770,6 +5979,15 @@ void main() {
         await tester.enterText(find.widgetWithText(TextField, label), value);
         await tester.pumpAndSettle();
       }
+      // A short landscape keyboard leaves room for a scrolling header only.
+      // Moving that header must not reset the draft or detach the text input.
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.binding.setSurfaceSize(const Size(800, 152));
+      await tester.pumpAndSettle();
+      expect(find.text('600'), findsOneWidget);
+      expect(tester.testTextInput.isVisible, isTrue);
+      await tester.binding.setSurfaceSize(null);
+      await tester.pumpAndSettle();
       final slider = find.descendant(of: find.byType(ExportOptionsSheet), matching: find.byType(Slider));
       tester.widget<Slider>(slider).onChanged!(85);
       await tester.pumpAndSettle();
@@ -7743,7 +7961,7 @@ void main() {
       expect(active.selected, isTrue);
       expect(
           _railSurface(tester, 'viewerPlayButton'), colors.secondaryContainer);
-      expect(_railSurface(tester, 'viewerSaveShareButton'), colors.surface);
+      expect(_railSurface(tester, 'viewerSaveShareButton'), colors.secondaryContainer);
       await tester.pump(const Duration(seconds: 1));
       expect(controller.module.id, module);
       expect(controller.view.zoom, isNot(closeTo(before, 1e-6)));

@@ -445,10 +445,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   @override
   final AppLogger _log = AppLogger.instance;
+  @override
   late final ViewerPanelHost _panels = ViewerPanelHost(
     owner: () {
       final controller = _activeController(context);
-      return (controller, controller.module.id, _activePane);
+      return (controller, controller.module.id, _activePane, _gaussianWalk);
     },
     onSliderBoundary: () {
       // Playback pace and timing don't edit the current fractal.
@@ -543,7 +544,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     // leave it eligible for playback so its switch can start the sound.
     final viewerVisible = TickerMode.valuesOf(context).enabled;
     final exporting =
-        _shareDraftOpen || isNavigationBlocked || _quaternionExportInProgress;
+        _panels.active?.tool == ViewerTool.saveShare ||
+        isNavigationBlocked ||
+        _quaternionExportInProgress;
     if (widget.captureMode ||
         _leavingViewer ||
         !_appVisible ||
@@ -691,6 +694,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       );
     }
     if (_lastController != controller) {
+      _invalidateImage();
       // Restore against the selected backend, not the controller's CPU-safe
       // default. The first session commit may complete synchronously.
       _gpuProbe.resetHealth();
@@ -1440,6 +1444,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _disableFourier();
     }
     if (moduleChanged) {
+      _invalidateImage();
       _closeEffectPanel();
       _cancelFourierStartup();
       if (_fourierEnabled) {
@@ -1617,6 +1622,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   @override
   void dispose() {
     _ambientSound?.stop(this);
+    _invalidateImage();
     _panels.dispose();
     FocusManager.instance.removeEarlyKeyEventHandler(_onChromeKeyEvent);
     _chromeIdleTimer?.cancel();
@@ -1886,6 +1892,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final panel = _panels.active;
     if (panel == null) return;
     if (panel.tool == ViewerTool.kaleidoscope ||
+        panel.tool == ViewerTool.saveShare ||
         panel.tool == ViewerTool.fourier) {
       panel.close(ViewerPanelClose.detached);
     }
@@ -3117,7 +3124,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
           ),
         );
 
-    final handlesBack = _exporting ||
+    final handlesBack = _exportFlowActive ||
         panel != null ||
         (_fullscreenUnobtrusive && !widget.captureMode);
     _syncChromeIdle();
@@ -3194,17 +3201,24 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   controller.module.id == 'gaussian_prime_lattice') {
                 return withExportNotices(Stack(children: [
                   Positioned.fill(
+                    child: AbsorbPointer(
+                      absorbing: _exportFlowActive,
                       child: GaussianMoatMap(
-                    boundaryKey: _fractalKeyA,
-                    onExplore: () {
-                      _retireExportNotice();
-                      setState(() => _gaussianWalk = false);
-                    },
-                    onExport: () => _openExport(context),
-                    onQuaternionExport: (capture) =>
-                        _exportQuaternion(context, capture),
-                    mapGenerator: context.read<GaussianMoatMapGenerator?>(),
-                  )),
+                        boundaryKey: _fractalKeyA,
+                        onExplore: () {
+                          if (isNavigationBlocked) return;
+                          _retireExportNotice();
+                          setState(() => _gaussianWalk = false);
+                        },
+                        onExport: () => _openExport(context),
+                        onQuaternionExport: (capture) =>
+                            _exportQuaternion(context, capture),
+                        mapGenerator: context.read<GaussianMoatMapGenerator?>(),
+                      ),
+                    ),
+                  ),
+                  if (panel != null)
+                    Positioned.fill(child: ViewerPanelSurface(panel: panel)),
                   if (_exporting)
                     Positioned.fill(
                         child: ExportOverlay(
@@ -3261,7 +3275,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       scaleReadout,
                       maxWidth: showSizeComparison
                           ? math.min(360.0, headerWidth)
-                          : headerWidth / 3,
+                          : headerWidth / 4,
                       interacting: interacting,
                       showComparison: showSizeComparison,
                     );
@@ -3291,12 +3305,33 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   : math.max(titleHeight + headerActionHeight, readoutHeight);
               final showBack =
                   !widget.captureMode && Navigator.of(context).canPop();
-              final headerTargets =
-                  3 + (showBack ? 1 : 0) + (showSizeComparison ? 0 : 1);
+              final settings = context.watch<RendererSettingsService?>();
+              final debugMode = settings?.debugModeEnabled ?? false;
+              final showDebugReportShortcut = debugMode;
+              final showFractalReport = debugMode ||
+                  (!_reportOnWeb && defaultTargetPlatform == TargetPlatform.linux);
+              final showShare = showTools &&
+                  settings?.hiddenViewerTools.contains(ViewerTool.saveShare) != true;
+              final cornerWidth = (showBack ? metrics.touchTarget + 12 : 0) +
+                  (showShare ? metrics.touchTarget + 8 : 0);
+              const minimumTitleWidth = 88.0;
+              final stackTitle = showShare &&
+                  headerWidth < cornerWidth + minimumTitleWidth;
+              final hasFavorite = context.watch<CatalogFavoritesStore?>() != null;
+              // Keep room for the title, favorite, Controls and zoom readout.
               final stackedActions = showTools &&
-                  headerWidth < headerTargets * metrics.touchTarget + 36;
+                  headerWidth <
+                      cornerWidth +
+                          minimumTitleWidth +
+                          metrics.touchTarget +
+                          (hasFavorite ? metrics.touchTarget + 8 : 0) +
+                          (showFractalReport ? metrics.touchTarget + 8 : 0) +
+                          (zoomReadout == null || showSizeComparison
+                              ? 0
+                              : headerWidth / 4 + 8);
               final overlayTop = topInset +
                   (stackedActions ? metrics.touchTarget : 0) +
+                  (stackTitle ? metrics.touchTarget : 0) +
                   (compactHeader
                       ? headerHeight + 8
                       : math.max(80.0, headerHeight + 20));
@@ -3364,13 +3399,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final exploreStatusHeight = exploreStatus == null
                   ? 0.0
                   : explorePillHeight + (statusChip == null ? 0 : hudMetrics.touchTarget);
-              final debugMode =
-                  context.watch<RendererSettingsService?>()?.debugModeEnabled ??
-                      false;
-              final showDebugReportShortcut = debugMode;
-              final showFractalReport = debugMode ||
-                  (!_reportOnWeb &&
-                      defaultTargetPlatform == TargetPlatform.linux);
               final viewerChrome = ViewerChromeLayout.compute(
                 viewportHeight: constraints.maxHeight,
                 bottomInset: safeInsets.bottom,
@@ -3505,21 +3533,20 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         };
               final keepCatalog = panel?.tool == ViewerTool.controls ||
                   panel?.tool == ViewerTool.randomFractal;
-              final chromeHeader = _viewerBuildChromeHeader(
+              Widget buildHeader(Widget? shareButton) => _viewerBuildChromeHeader(
                 context, controller,
                 showTitle: _showCoreViewerChrome,
                 compact:
                     compactHeader ||
                     (viewerChrome.hudVisible && viewerChrome.compactControls) ||
                     (viewerChrome.reportInHeader && viewerChrome.toolsScrolled),
-                stackActions: stackedActions ||
-                    (reportInHeader &&
-                        headerWidth <
-                            (headerTargets + 1) * hudMetrics.touchTarget + 36),
+                stackActions: stackedActions,
+                stackTitle: stackTitle,
+                share: shareButton,
                 showBack: showBack,
                 // Catalog Back leaves the route; system Back still
                 // dismisses the controls before leaving.
-                onBack: _exporting
+                onBack: _exportFlowActive
                     ? null
                     : panel != null && !keepCatalog
                         ? () => _handleViewerBack(false)
@@ -3565,7 +3592,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     ? FilledButton(
                         style: FilledButton.styleFrom(
                             minimumSize: const Size(48, 48)),
-                        onPressed: () {
+                        onPressed: isNavigationBlocked ? null : () {
                           _retireExportNotice();
                           // Walk replaces the effect toolbar without changing modules.
                           _disableFourier();
@@ -3637,82 +3664,86 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       ),
                     )
                   : null;
+              final tools = FractalViewControls(
+                panels: _panels,
+                compactViewport: viewerChrome.toolsScrolled,
+                fabController: _fabController,
+                bottomRow: zoomButtons,
+                supportsAuxiliaryTools:
+                    !activeController.module.hidesEffectControls,
+                isExporting: isNavigationBlocked,
+                saveOffered: saveOffered,
+                kaleidoscopeEnabled:
+                    activeController.kaleidoscopeEnabled,
+                looperPlaying: _looperController?.isPlaying ?? false,
+                looperHasLoop: _looperController?.canLoop ?? false,
+                looperAvailable: _looperController != null &&
+                    !activeController.module.hidesEffectControls,
+                canGoPreviousFractal:
+                    _historyProvider?.canReplayBack(activeController) ??
+                        false,
+                canGoNextFractal:
+                    _historyProvider?.canGoForward ?? false,
+                fourierEnabled: _fourierEnabled,
+                textOverlayEnabled: _textOverlay.enabled,
+                showFractalReport: showFractalReport,
+                showDebugReportShortcut: showDebugReportShortcut,
+                reportInHeader: viewerChrome.reportInHeader,
+                commands: ViewerCommands(
+                  motion: ViewerMotionCommands(
+                    toggleLooper: () => _toggleLooper(context),
+                    openLooper: _openPlayPanel,
+                    pauseMotion: () {
+                      _looperController?.stop();
+                    },
+                    toggleFourier: _toggleFourier,
+                    fourierAvailable: widget.fourierAvailable,
+                    openFourierSettings: _openFourierSettings,
+                  ),
+                  presentation: ViewerPresentationCommands(
+                    openControls: () =>
+                        _openControlsHud(source: ViewerTool.controls),
+                    primaryEdit: () => _primaryEdit(context),
+                    randomizeParams: () => _viewerRandomizeParams(
+                        context, _activeController(context)),
+                    openRandomFractal: () =>
+                        _onRandomFractalFab(context),
+                    toggleFullscreen: _toggleFullscreenUnobtrusive,
+                    cycleColorScheme: () => _cycleColorScheme(context),
+                    openPalettePicker: _openPalettePicker,
+                    toggleKaleidoscope:
+                        activeController.kaleidoscopeForced
+                        ? null
+                        : () => _toggleKaleidoscope(context),
+                    openKaleidoscopeSettings: () {
+                      _looperController?.stop();
+                      showKaleidoscopePanel(
+                        context,
+                        _panels,
+                        activeController,
+                      );
+                    },
+                    toggleTextOverlay: _toggleTextOverlay,
+                    editTextOverlay: _editTextOverlay,
+                    randomizePalette: () => _randomizePalette(context),
+                    previousFractal: () =>
+                        _replayViewerHistory(context, forward: false),
+                    nextFractal: () =>
+                        _replayViewerHistory(context, forward: true),
+                    openRandomCategories: () =>
+                        _openRandomCategories(context),
+                  ),
+                  share: share,
+                ),
+              );
+              final chromeHeader = buildHeader(
+                showShare ? tools.buildShareButton(context) : null,
+              );
               final viewerControls = _autoExploreService == null
                   ? null
                   : ChangeNotifierProvider<AutoExploreService>.value(
                       value: _autoExploreService!,
-                      child: FractalViewControls(
-                        panels: _panels,
-                        compactViewport: viewerChrome.toolsScrolled,
-                        fabController: _fabController,
-                        bottomRow: zoomButtons,
-                        supportsAuxiliaryTools:
-                            !activeController.module.hidesEffectControls,
-                        isExporting: isNavigationBlocked,
-                        saveOffered: saveOffered,
-                        kaleidoscopeEnabled:
-                            activeController.kaleidoscopeEnabled,
-                        looperPlaying: _looperController?.isPlaying ?? false,
-                        looperHasLoop: _looperController?.canLoop ?? false,
-                        looperAvailable: _looperController != null &&
-                            !activeController.module.hidesEffectControls,
-                        canGoPreviousFractal:
-                            _historyProvider?.canReplayBack(activeController) ??
-                                false,
-                        canGoNextFractal:
-                            _historyProvider?.canGoForward ?? false,
-                        fourierEnabled: _fourierEnabled,
-                        textOverlayEnabled: _textOverlay.enabled,
-                        showFractalReport: showFractalReport,
-                        showDebugReportShortcut: showDebugReportShortcut,
-                        reportInHeader: viewerChrome.reportInHeader,
-                        commands: ViewerCommands(
-                          motion: ViewerMotionCommands(
-                            toggleLooper: () => _toggleLooper(context),
-                            openLooper: _openPlayPanel,
-                            pauseMotion: () {
-                              _looperController?.stop();
-                            },
-                            toggleFourier: _toggleFourier,
-                            fourierAvailable: widget.fourierAvailable,
-                            openFourierSettings: _openFourierSettings,
-                          ),
-                          presentation: ViewerPresentationCommands(
-                            openControls: () =>
-                                _openControlsHud(source: ViewerTool.controls),
-                            primaryEdit: () => _primaryEdit(context),
-                            randomizeParams: () => _viewerRandomizeParams(
-                                context, _activeController(context)),
-                            openRandomFractal: () =>
-                                _onRandomFractalFab(context),
-                            toggleFullscreen: _toggleFullscreenUnobtrusive,
-                            cycleColorScheme: () => _cycleColorScheme(context),
-                            openPalettePicker: _openPalettePicker,
-                            toggleKaleidoscope:
-                                activeController.kaleidoscopeForced
-                                ? null
-                                : () => _toggleKaleidoscope(context),
-                            openKaleidoscopeSettings: () {
-                              _looperController?.stop();
-                              showKaleidoscopePanel(
-                                context,
-                                _panels,
-                                activeController,
-                              );
-                            },
-                            toggleTextOverlay: _toggleTextOverlay,
-                            editTextOverlay: _editTextOverlay,
-                            randomizePalette: () => _randomizePalette(context),
-                            previousFractal: () =>
-                                _replayViewerHistory(context, forward: false),
-                            nextFractal: () =>
-                                _replayViewerHistory(context, forward: true),
-                            openRandomCategories: () =>
-                                _openRandomCategories(context),
-                          ),
-                          share: share,
-                        ),
-                      ),
+                      child: tools,
                     );
 
               final body = Stack(
@@ -3724,7 +3755,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     top: 0,
                     right: canvasRight,
                     bottom: canvasBottom,
-                    child: _compareMode
+                    child: AbsorbPointer(
+                      absorbing: _exportFlowActive,
+                      child: _compareMode
                         ? CompareRenderer(
                             fullscreen: _fullscreenUnobtrusive,
                             revealOnly: _chromeHidden,
@@ -3739,6 +3772,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 setState(() => _compareDivider = v),
                             onActivePaneChanged: (pane) => setState(() {
                               _cancelFourierStartup();
+                              if (_activePane != pane) _invalidateImage();
                               _activePane = pane;
                             }),
                             onOpenControls: _openControlsHud,
@@ -3818,6 +3852,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 onUserInteractionEnd: _onCanvasInteractionEnd,
                                 onShaderFrame: _onShaderFrame,
                               )),
+                    ),
                   ),
 
                   if (_looperPreviewStart != null &&
@@ -3971,7 +4006,16 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       // the viewport but covered by the bottom toolbar.
                       chrome(ConstrainedBox(
                         constraints: BoxConstraints(
-                          maxHeight: math.max(0, bannerBottom - overlayTop),
+                          // A second header row must not push the banner over
+                          // the center of the interactive canvas.
+                          maxHeight: math.max(
+                            0,
+                            (stackedActions
+                                    ? math.min(bannerBottom,
+                                        constraints.maxHeight * .45)
+                                    : bannerBottom) -
+                                overlayTop,
+                          ),
                         ),
                         child: SingleChildScrollView(
                           child: CpuFallbackBanner(
@@ -4182,7 +4226,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             ? EdgeInsets.only(
                                 top: math.min(overlayTop - topInset,
                                     constraints.maxHeight / 4))
-                            : !keepCatalog || !showTools
+                            : (!keepCatalog && panel.tool != ViewerTool.saveShare) || !showTools
                                 ? EdgeInsets.zero
                                 : sideRail
                                     ? railInsets

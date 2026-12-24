@@ -7172,6 +7172,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Powiększanie podwójnym dotknięciem';
 
   @override
+  String get controlsShowShare => 'Pokaż przycisk Udostępnij';
+
+  @override
   String get controlsViewerToolbar => 'Pasek narzędzi przeglądarki';
 
   @override

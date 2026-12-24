@@ -3140,6 +3140,7 @@
     "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {factor}×."
   },
   "controlsDoubleTapZoom": "두 번 눌러 확대",
+  "controlsShowShare": "공유 버튼 표시",
   "controlsViewerToolbar": "뷰어 도구 모음",
   "controlsRestoreToolbar": "도구 모음 복원",
   "controlsRestoreToolbarConfirm": "도구를 모두 원래 순서대로 표시할까요?",

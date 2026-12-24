@@ -7156,6 +7156,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Збільшення подвійним дотиком';
 
   @override
+  String get controlsShowShare => 'Показувати кнопку «Поділитися»';
+
+  @override
   String get controlsViewerToolbar => 'Панель інструментів перегляду';
 
   @override

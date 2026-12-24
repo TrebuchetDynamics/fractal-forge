@@ -24,6 +24,9 @@ class ExportOptionsSheet extends StatefulWidget {
   final String fractalType;
   final String? fractalName;
   final Uri? uri;
+
+  /// Read the live link at activation, or null if the opening lost its owner.
+  final Uri? Function()? readUri;
   final Future<Uint8List> Function()? capturePreview;
   final bool includeLink;
   final ValueChanged<bool>? onIncludeLinkChanged;
@@ -40,6 +43,7 @@ class ExportOptionsSheet extends StatefulWidget {
     this.getPreferredExportDirectoryPath,
     this.fractalName,
     this.uri,
+    this.readUri,
     this.capturePreview,
     this.includeLink = true,
     this.onIncludeLinkChanged,
@@ -107,7 +111,12 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
   @override
   void didUpdateWidget(ExportOptionsSheet oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (!_busy && oldWidget.uri != widget.uri) _capturePreview();
+    if (oldWidget.uri == widget.uri || widget.capturePreview == null) return;
+    // Invalidate immediately, but wait for pan/zoom and momentum to settle
+    // before reading the newly painted boundary. Reuse the request timer.
+    _deadline?.cancel();
+    _preview = null;
+    _deadline = Timer(const Duration(milliseconds: 180), _capturePreview);
   }
 
   void _close() {
@@ -120,6 +129,8 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
 
   Future<void> _copyLink() async {
     if (_busy) return;
+    final uri = widget.readUri == null ? widget.uri : widget.readUri!();
+    if (uri == null) return;
     final route = ModalRoute.of(context);
     final messenger = ScaffoldMessenger.of(context);
     final l10n = AppLocalizations.of(context)!;
@@ -129,7 +140,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     });
     HapticService.medium();
     try {
-      await Clipboard.setData(ClipboardData(text: widget.uri.toString()));
+      await Clipboard.setData(ClipboardData(text: uri.toString()));
     } catch (_) {
       if (mounted) {
         setState(() {
@@ -139,7 +150,9 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       }
       return;
     }
-    if (!mounted || route?.isCurrent == false) return;
+    if (!mounted ||
+        route?.isCurrent == false ||
+        (widget.readUri != null && widget.readUri!() == null)) return;
     _close();
     if (messenger.mounted) {
       messenger.showSnackBar(
@@ -159,6 +172,9 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
     );
     if (widget.onSubmit case final submit?) {
       submit(submission);
+      // An inline host closes synchronously on acceptance. A failed image
+      // prerequisite leaves this draft (in particular Copy link) usable.
+      _busy = false;
     } else {
       Navigator.of(context).pop(submission);
     }
@@ -285,6 +301,12 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
       if (_options.format == ExportFormat.jpg) '${_options.quality}%',
       if (_options.transparentBackground) l10n.exportTransparentBg,
     ].join(' • ');
+    // At large text sizes the technical summary can span several lines.
+    // Keep the disclosure itself a reachable, single screen-reader stop.
+    final separateSummary = MediaQuery.textScalerOf(context).scale(14) > 20;
+    final settingsSummary = valid
+        ? Text(summary, textDirection: TextDirection.ltr)
+        : Text(_showCustomization ? l10n.exportResolutionCustom : sizeError);
     final name = widget.fractalName ?? widget.fractalType;
     final fallback = Text(
       l10n.shareViewLinkPreviewUnavailable,
@@ -312,6 +334,12 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
           )
         else if (_deadline != null)
           const SizedBox(height: 128)
+        else if (widget.onClose != null)
+          // A failed preview must not move the actions under a pending tap.
+          ConstrainedBox(
+            constraints: const BoxConstraints(minHeight: 128),
+            child: Center(child: fallback),
+          )
         else
           fallback,
         const SizedBox(height: 8),
@@ -323,8 +351,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
         const SizedBox(height: 12),
         AppSheetActions(
           padding: EdgeInsets.zero,
-          stackBelow:
-              MediaQuery.textScalerOf(context).scale(14) > 20 ? 520 : 300,
+          stackBelow: separateSummary ? 520 : 300,
           actions: [
             FilledButton.icon(
               key: const ValueKey('exportSaveButton'),
@@ -375,13 +402,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
           child: ListTile(
             contentPadding: EdgeInsets.zero,
             title: Text(l10n.shareImageSettings),
-            subtitle: valid
-                ? Text(summary, textDirection: TextDirection.ltr)
-                : Text(
-                    _showCustomization
-                        ? l10n.exportResolutionCustom
-                        : sizeError,
-                  ),
+            subtitle: separateSummary ? null : settingsSummary,
             trailing: ant
                 ? null
                 : Icon(
@@ -393,6 +414,7 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
                     setState(() => _showCustomization = !_showCustomization),
           ),
         ),
+        if (separateSummary) settingsSummary,
         if (ant) Text(l10n.shareAntScreenOnly),
         if (_showCustomization) ...[
           _buildFormatSection(context, l10n),
@@ -435,7 +457,9 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
           ),
       ],
     );
-    if (widget.onClose != null) return body;
+    if (widget.onClose != null) {
+      return Theme(data: overlayActionTheme(Theme.of(context)), child: body);
+    }
     return AppSheetScaffold(
       icon: Icons.ios_share_rounded,
       title: l10n.actionShare,

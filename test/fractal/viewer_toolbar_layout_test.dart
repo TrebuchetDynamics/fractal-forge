@@ -26,7 +26,6 @@ const _orderedTools = [
   'viewerControlsButton',
   'viewerPaletteButton',
   'viewerRandomFractalFab',
-  'viewerSaveShareButton',
   'viewerFullscreenButton',
   'viewerKaleidoscopeFab',
   'viewerFourierFab',
@@ -172,6 +171,7 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
                   ),
                 ),
               ),
+              withShare: true,
             ),
           )),
     ),
@@ -307,7 +307,7 @@ void main() {
         await _pumpToolbar(tester,
             viewport: viewport, looperPlaying: playing, saveOffered: true);
         final colors = AppTheme.dark.colorScheme;
-        for (final key in [..._orderedTools]) {
+        for (final key in [..._orderedTools, 'viewerSaveShareButton']) {
           final surface = switch (key) {
             'viewerSaveShareButton' => colors.primary,
             'viewerPlayButton' when playing => colors.secondaryContainer,
@@ -506,7 +506,7 @@ void main() {
           expect(_railSurface(tester, 'viewerPlayButton'),
               active ? colors.secondaryContainer : colors.primary);
           expect(_railSurface(tester, 'viewerSaveShareButton'),
-              AppTheme.dark.colorScheme.surface);
+              colors.secondaryContainer);
           service.stop();
           await tester.pumpWidget(const SizedBox.shrink());
         }
@@ -625,6 +625,10 @@ void main() {
       final visible = _orderedTools
           .where((key) => _tool(key).evaluate().isNotEmpty)
           .toList();
+      await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+      await tester.pump();
+      expect(tester.widget<FloatingActionButtonWidget>(
+          _tool('viewerSaveShareButton')).focusNode!.hasFocus, isTrue);
       // Snapshot one frame: Tab may scroll a focused cell into view.
       final rects = {
         for (final key in visible) key: tester.getRect(_tool(key))

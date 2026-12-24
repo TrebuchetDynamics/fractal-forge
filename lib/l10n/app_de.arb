@@ -3219,6 +3219,7 @@
     "description": "Invariant: The compact zoom notation uses only numbers and mathematical symbols."
   },
   "controlsDoubleTapZoom": "Zoom per Doppeltipp",
+  "controlsShowShare": "Teilen anzeigen",
   "controlsViewerToolbar": "Werkzeugleiste der Ansicht",
   "controlsRestoreToolbar": "Werkzeugleiste zurücksetzen",
   "controlsRestoreToolbarConfirm": "Alle Werkzeuge in ihrer ursprünglichen Reihenfolge anzeigen?",

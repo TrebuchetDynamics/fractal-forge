@@ -2357,6 +2357,7 @@
   "controlsDragSensitivityValue": "{factor}×",
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: The drag sensitivity factor is a multiplier, written with × after the value."},
   "controlsDoubleTapZoom": "Mag-zoom sa dobleng tap",
+  "controlsShowShare": "Ipakita ang Ibahagi",
   "controlsViewerToolbar": "Hanay ng mga gamit sa pagtingin",
   "controlsRestoreToolbar": "Ibalik ang hanay ng mga gamit",
   "controlsRestoreToolbarConfirm": "Ipakita ang lahat ng gamit sa orihinal na pagkakasunod-sunod?",

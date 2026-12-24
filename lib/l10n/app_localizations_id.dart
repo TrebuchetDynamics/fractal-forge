@@ -7057,6 +7057,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Ketuk dua kali untuk zoom';
 
   @override
+  String get controlsShowShare => 'Tampilkan tombol Bagikan';
+
+  @override
   String get controlsViewerToolbar => 'Bilah alat penampil';
 
   @override

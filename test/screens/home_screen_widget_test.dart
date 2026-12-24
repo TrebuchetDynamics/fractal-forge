@@ -999,13 +999,16 @@ void main() {
       await tester
           .tap(find.byKey(const ValueKey('viewerSaveShareButton')));
       await tester.pumpAndSettle();
-      final sheet = tester.state(find.byType(ExportOptionsSheet));
+      // Unlike the blocking dialog, a live Share draft does not own navigation.
+      expect(find.byType(ExportOptionsSheet), findsOneWidget);
       await deliverLink(tester, 'type=julia&zoom=7');
-      expect(tester.state(find.byType(ExportOptionsSheet)), same(sheet));
+      expect(find.byType(ExportOptionsSheet), findsNothing);
+      expect(controller.module.id, 'julia');
+      expect(controller.view.zoom, 7);
+      await deliverLink(tester, 'type=mandelbrot&zoom=3');
       expect(controller.module.id, 'mandelbrot');
       expect(controller.params, before);
       expect(controller.view.zoom, 3);
-      navigator.pop();
       ScaffoldMessenger.of(viewerContext).clearSnackBars();
       await tester.pumpAndSettle();
       if (Platform.isLinux) {
@@ -1326,6 +1329,9 @@ void main() {
 
     void expectViewerStar(WidgetTester tester, String label, bool favorite) {
       expect(find.byTooltip(label), findsOneWidget);
+      final share = tester.getRect(find.byKey(const Key('viewerSaveShareButton')));
+      expect(share.overlaps(tester.getRect(viewerStar)), isFalse);
+      expect(share.overlaps(tester.getRect(find.byKey(const Key('viewerTitleChip')))), isFalse);
       final named = find.semantics.byLabel(label);
       expect(named, findsOne);
       final data = named.evaluate().single.getSemanticsData();
