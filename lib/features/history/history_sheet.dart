@@ -382,17 +382,19 @@ class _HistorySheetState extends State<HistorySheet>
   }
 
   Widget _entry(HistoryEntry entry, int index, {required Widget child}) {
-    return FadeIn(
-      delay: Duration(milliseconds: index * 30),
-      child: Column(children: [
-        child,
-        if (identical(entry, _failedEntry))
-          Semantics(
-            liveRegion: true,
-            child: Text(AppLocalizations.of(context)!.historyReplayFailed),
-          ),
-      ]),
-    );
+    if (widget.onSelected == null) {
+      return FadeIn(delay: Duration(milliseconds: index * 30), child: child);
+    }
+    // Scrolling the panel must not leave later rows invisible but tappable
+    // for several seconds while their index-based sheet animation waits.
+    return Column(children: [
+      child,
+      if (identical(entry, _failedEntry))
+        Semantics(
+          liveRegion: true,
+          child: Text(AppLocalizations.of(context)!.historyReplayFailed),
+        ),
+    ]);
   }
 
   bool _ownsController(FractalController controller) =>
@@ -425,6 +427,17 @@ class _HistorySheetState extends State<HistorySheet>
         identical(context.read<HistoryProvider>(), history) &&
         (widget.shouldCommit?.call() ?? true);
     if (!ownsSelection()) return;
+    // The floating panel leaves the canvas interactive. Refresh its opening
+    // baseline before replayFavorite cancels any debounced pan or zoom. Do
+    // not repopulate cleared history or change the cursor for a recent jump.
+    if (favorite && widget.onSelected != null && history.currentEntry != null) {
+      history.recordLocation(
+        moduleId: controller.module.id,
+        view: controller.view,
+        params: controller.params,
+        immediate: true,
+      );
+    }
     bool accepted;
     try {
       final replay = favorite ? history.replayFavorite : history.replayEntry;

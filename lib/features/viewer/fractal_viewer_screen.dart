@@ -3544,6 +3544,15 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final keepCatalog = panel?.tool == _catalogHeader ||
                   panel?.tool == ViewerTool.controls ||
                   panel?.tool == ViewerTool.randomFractal;
+              final stackHeaderActions = stackedActions ||
+                  (reportInHeader &&
+                      headerWidth <
+                          (headerTargets + 1) * hudMetrics.touchTarget + 36);
+              // Report can force another row after the initial toolbar layout.
+              final historyClearance = overlayTop - topInset +
+                  (stackHeaderActions && !stackedActions
+                      ? hudMetrics.touchTarget
+                      : 0);
               final chromeHeader = _viewerBuildChromeHeader(
                 context, activeController,
                 showTitle: _showCoreViewerChrome,
@@ -3551,10 +3560,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     compactHeader ||
                     (viewerChrome.hudVisible && viewerChrome.compactControls) ||
                     (viewerChrome.reportInHeader && viewerChrome.toolsScrolled),
-                stackActions: stackedActions ||
-                    (reportInHeader &&
-                        headerWidth <
-                            (headerTargets + 1) * hudMetrics.touchTarget + 36),
+                stackActions: stackHeaderActions,
                 showBack: showBack,
                 catalogFocus: _panels.trigger(_catalogHeader),
                 onHistory: _historyProvider == null ||
@@ -4225,7 +4231,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             _quote(text.trim(), size, constraints.maxWidth),
                         },
                         chromeClearance: panel.tool == _catalogHeader
-                            ? EdgeInsets.only(top: overlayTop - topInset)
+                            ? EdgeInsets.only(top: historyClearance)
                             : _textDraft != null
                                 ? EdgeInsets.only(
                                     top: math.min(overlayTop - topInset,

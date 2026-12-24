@@ -316,6 +316,22 @@ void main() {
     });
   }
 
+  testWidgets('History clears the extra row for desktop Report', (tester) async {
+    await open(tester, size: const Size(320, 640), toolbarOnly: true);
+    final back = find.byKey(const Key('viewerBackToCatalogButton'));
+    await tester.longPress(back);
+    await tester.pumpAndSettle();
+    final panel = tester.getRect(find.byKey(const Key('viewerPanel')));
+    for (final action in [
+      back,
+      find.byKey(const Key('viewerEditParametersAction')),
+      find.byTooltip('Report fractal'),
+    ]) {
+      expect(action.hitTestable(), findsOneWidget);
+      expect(tester.getRect(action).bottom, lessThanOrEqualTo(panel.top));
+    }
+  }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
   testWidgets('two long RTL titles keep their full names and clear actions', (
     tester,
   ) async {

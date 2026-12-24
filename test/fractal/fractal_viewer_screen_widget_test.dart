@@ -1658,6 +1658,36 @@ void main() {
       historyProvider.cancelPendingRecord();
     });
 
+    testWidgets('saved view Undo includes motion under the open panel', (
+      tester,
+    ) async {
+      final back = await openFromCatalog(tester);
+      await historyProvider.saveCurrentAsFavorite(
+        'Original',
+        controller: controller,
+      );
+      final initial = _cameraBytes(controller.view);
+      await tester.longPress(back);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Favorites'));
+      await tester.pumpAndSettle();
+
+      // The exposed canvas is interactive. Pick the favorite before the
+      // provider's 500ms recording debounce expires.
+      await tester.dragFrom(const Offset(600, 300), const Offset(60, 0));
+      await tester.pump();
+      final moved = _cameraBytes(controller.view);
+      expect(moved, isNot(initial));
+      expect(_cameraBytes(historyProvider.currentEntry!.view), initial);
+      await tester.tap(find.text('Original'));
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), initial);
+      await tester.tap(find.byKey(const Key('viewerPreviousFractalButton')));
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), moved);
+      historyProvider.cancelPendingRecord();
+    });
+
     testWidgets('catalog hold rejects missing views and superseded replay', (
       tester,
     ) async {
