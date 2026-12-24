@@ -130,6 +130,7 @@ void main() {
   }
 
   for (final row in rows.where((row) =>
+      (row['state'] == 'text-editor' && row['category'] != 'baseline') ||
       const [
         'fullscreen-settings',
         'fourier-settings',

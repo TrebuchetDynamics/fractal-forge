@@ -447,7 +447,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       return (controller, controller.module.id, _activePane);
     },
     changed: () {
-      if (_panels.active != null) _cancelFourierStartup();
+      if (_panels.active != null) {
+        // Local panels no longer cover the route to retire the old Share action.
+        if (_showingExportNotice) _retireExportNotice();
+        _cancelFourierStartup();
+      }
       setState(() {});
     },
   );
@@ -1673,6 +1677,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   Future<void> _toggleTextOverlay() async {
+    _retireExportNotice();
     setState(() => _textOverlay.toggle());
     await _textOverlay.save();
   }
@@ -1711,6 +1716,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   Future<void> _toggleFourier() async {
+    _retireExportNotice();
     if (_fourierEnabled) {
       _disableFourier();
       return;
@@ -2028,6 +2034,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   void _toggleFullscreenUnobtrusive() {
+    _retireExportNotice();
     _revealChrome();
     setState(() {
       _fullscreenUnobtrusive = !_fullscreenUnobtrusive;

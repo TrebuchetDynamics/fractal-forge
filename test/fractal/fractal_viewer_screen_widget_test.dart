@@ -4733,7 +4733,14 @@ void main() {
         expect(service.shareCalls, 0);
       });
 
-      for (final action in ['Controls', 'Mix', 'looper']) {
+      for (final (action, key, hold) in [
+        ('Controls', 'viewerControlsButton', true),
+        ('Mix', 'viewerRandomFractalFab', false),
+        ('looper', 'viewerPlayButton', true),
+        ('Text', 'viewerTextOverlayFab', false),
+        ('Text settings', 'viewerTextOverlayFab', true),
+        ('Fullscreen', 'viewerFullscreenButton', false),
+      ]) {
         testWidgets('clears on $action', (tester) async {
           tester.view.devicePixelRatio = 1;
           tester.view.physicalSize = const Size(1280, 720);
@@ -4742,13 +4749,11 @@ void main() {
           final l10n = await openViewer(tester);
           await saveImage(tester);
           expect(find.text(l10n.exportSaved), findsOneWidget);
-          if (action == 'Mix') {
-            await tester
-                .tap(find.byKey(const ValueKey('viewerRandomFractalFab')));
+          final tool = await revealAction(tester, key);
+          if (hold) {
+            await tester.longPress(tool);
           } else {
-            await tester.longPress(find.byKey(ValueKey(action == 'Controls'
-                ? 'viewerControlsButton'
-                : 'viewerPlayButton')));
+            await tester.tap(tool);
           }
           await tester.pumpAndSettle();
           expect(find.text(l10n.exportSaved), findsNothing);
