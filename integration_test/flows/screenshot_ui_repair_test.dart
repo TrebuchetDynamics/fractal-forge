@@ -223,24 +223,6 @@ void main() {
           await pumpForUiTransition(tester);
         }
 
-        void expectUnbrokenWords(Finder action) {
-          final texts =
-              find.descendant(of: action, matching: find.byType(RichText));
-          for (final element in texts.evaluate()) {
-            final paragraph = element.renderObject;
-            if (paragraph is! RenderParagraph) continue;
-            expect(paragraph.didExceedMaxLines, isFalse);
-            final text = paragraph.text.toPlainText();
-            for (final word in RegExp(r'\S+').allMatches(text)) {
-              final boxes = paragraph.getBoxesForSelection(TextSelection(
-                  baseOffset: word.start, extentOffset: word.end));
-              expect(boxes.map((box) => (box.top * 10).round()).toSet().length,
-                  lessThanOrEqualTo(1),
-                  reason: 'Action word ${word.group(0)} must not split lines.');
-            }
-          }
-        }
-
         controller.selectModule(registry.byId('f0490_tangent_mandelbrot'),
             animate: false);
         await pumpForUiTransition(tester);
@@ -313,9 +295,10 @@ void main() {
           ]) {
             final action = await reveal(key);
             final bounds = tester.getRect(action);
-            expect(bounds.width, greaterThanOrEqualTo(target));
-            expect(bounds.height, greaterThanOrEqualTo(target));
-            expectUnbrokenWords(action);
+            expect(bounds.size, Size.square(target));
+            expect(find.descendant(of: action, matching: find.byType(Text)),
+                findsNothing);
+            expect(tester.getSemantics(action).label, isNotEmpty);
           }
           await capture('$tag-toolbar');
           for (final key in [

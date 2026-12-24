@@ -671,7 +671,7 @@ void main() {
 
   for (final locale in const [Locale('en'), Locale('es')]) {
     for (final width in [320.0, 390.0, 768.0]) {
-      testWidgets('labeled toolbar fits $width ${locale.languageCode}',
+      testWidgets('icon toolbar fits $width ${locale.languageCode}',
           (tester) async {
         await tester.binding.setSurfaceSize(Size(width, 800));
         addTearDown(() => tester.binding.setSurfaceSize(null));
@@ -689,11 +689,7 @@ void main() {
           l10n.viewerMixCompact,
           l10n.actionShare,
         ]) {
-          expect(find.text(label), findsOneWidget);
-          await tester.ensureVisible(find.text(label));
-          final caption = tester.getRect(find.text(label));
-          expect(caption.left, greaterThanOrEqualTo(0));
-          expect(caption.right, lessThanOrEqualTo(width));
+          expect(find.text(label), findsNothing);
         }
         for (final key in _primaryKeys) {
           await tester.ensureVisible(_key(key));
@@ -703,8 +699,7 @@ void main() {
           expect(rect.width, greaterThanOrEqualTo(48));
           expect(rect.height, greaterThanOrEqualTo(48));
         }
-        final toolbar = tester.widget<Material>(_key('viewerFabColumn'));
-        expect(toolbar.color, AppTheme.dark.colorScheme.surface);
+        expect(tester.getSize(_key('viewerFabColumn')).height, 48);
         expect(tester.takeException(), isNull);
       });
     }
@@ -772,27 +767,17 @@ void main() {
         (tester) async {
       await _pumpControls(tester,
           theme: theme, isExporting: false);
-      final cell = find
-          .ancestor(of: _key('viewerPlayButton'), matching: find.byType(Stack))
-          .first;
-      final paint =
-          find.descendant(of: cell, matching: find.byType(IgnorePointer)).first;
-      final surface =
-          find.descendant(of: paint, matching: find.byType(Container)).first;
-      final fill =
-          (tester.widget<Container>(surface).decoration! as BoxDecoration)
-              .color!;
-      final caption = tester.widget<Text>(
-          find.descendant(of: paint, matching: find.text('Play')));
+      final play = _key('viewerPlayButton');
+      final surface = find.descendant(of: play, matching: find.byType(AnimatedContainer));
+      final fill = (tester.widget<AnimatedContainer>(surface).decoration! as BoxDecoration).color!;
       final icon = tester.widget<Icon>(find.descendant(
-          of: paint, matching: find.byIcon(Icons.play_arrow_rounded)));
+          of: play, matching: find.byIcon(Icons.play_arrow_rounded)));
       final colors = theme.colorScheme;
       expect(fill, colors.primary);
       expect(icon.color, colors.onPrimary);
-      expect(caption.style!.color, colors.onPrimary);
       final luminances = [
         fill.computeLuminance(),
-        caption.style!.color!.computeLuminance()
+        icon.color!.computeLuminance()
       ]..sort();
       expect((luminances.last + 0.05) / (luminances.first + 0.05),
           greaterThanOrEqualTo(4.5));
@@ -806,10 +791,7 @@ void main() {
     final offColors = <String, Color?>{};
     Color? surface(String key) => tester
         .widgetList<Container>(find.descendant(
-            of: find
-                .ancestor(of: _key(key), matching: find.byType(Stack))
-                .first,
-            matching: find.byType(Container)))
+            of: _key(key), matching: find.byType(Container)))
         .map((c) => c.decoration)
         .whereType<BoxDecoration>()
         .where((d) => d.shape == BoxShape.circle)
@@ -1037,14 +1019,9 @@ void main() {
       expect(node.hasAction(SemanticsAction.longPress), isFalse);
       // ignore: deprecated_member_use
       expect(node.hasFlag(SemanticsFlag.isEnabled), isFalse);
-      final visualStack =
-          find.ancestor(of: _key(key), matching: find.byType(Stack)).first;
-      expect(
-          find.descendant(
-              of: visualStack,
-              matching: find
-                  .byWidgetPredicate((w) => w is Opacity && w.opacity == 0.38)),
-          findsWidgets);
+      final icon = tester.widget<Icon>(
+          find.descendant(of: _key(key), matching: find.byType(Icon)));
+      expect(icon.color!.a, closeTo(0.38, 0.01));
     }
     await _focus(tester, 'viewerControlsButton');
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);

@@ -101,6 +101,11 @@ void main() {
       expect(visible.map((entry) => entry.key),
           containsAll(['viewerControlsButton', 'viewerSaveShareButton']));
       for (final entry in visible) {
+        final button = find.byKey(ValueKey(entry.key));
+        final node = tester.getSemantics(find.descendant(
+            of: button, matching: find.bySemanticsLabel(entry.value)));
+        expect(node.label, entry.value);
+        expect(node.rect.size, const Size.square(48));
         expect(operableControlNames(root).where((name) => name == entry.value),
             hasLength(1));
       }

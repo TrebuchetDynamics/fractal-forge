@@ -39,6 +39,9 @@ final class ViewerChromeLayout {
     required this.hudFullHeight,
   });
 
+  /// Space between the safe edge and the square toolbar targets.
+  static const toolbarMargin = 8.0;
+
   /// Computes the layout from the viewer's current inputs.
   ///
   /// [usesCoreChrome] is the catalog-family gate. [showsCoreChrome] is the same
@@ -69,14 +72,11 @@ final class ViewerChromeLayout {
         ? math.max(0.0, viewportHeight - topInset)
         : normalHudHeight;
 
-    // The rail minimum includes one scrolling target and its padding.
-    final minimumToolsHeight = railMinimumHeight == null
-        ? compactRowHeight + 40 + autoExplorePillHeight
-        : railMinimumHeight +
-            debugReportTarget +
-            (autoExplorePillHeight == 0
-                ? 0
-                : autoExplorePillHeight + 2 * ViewerOverlaySlots.statusPadding);
+    // The rail needs one scrolling target, plus room for Report in debug mode.
+    final minimumToolsHeight = (railMinimumHeight == null
+            ? compactRowHeight
+            : railMinimumHeight + debugReportTarget) +
+        ViewerOverlaySlots.statusExtent(autoExplorePillHeight);
     final availableHeight = viewportHeight - overlayTop - bottomInset;
     final toolsScrolled = availableHeight < minimumToolsHeight;
 
@@ -152,6 +152,9 @@ final class ViewerOverlaySlots {
   final double bottomPadding;
 
   static const statusPadding = 12.0;
+
+  static double statusExtent(double height) =>
+      height == 0 ? 0 : height + 2 * statusPadding;
 
   /// Full-width layer under the system status bar. Used by the header.
   Widget topFullWidth(Widget child) => Positioned(

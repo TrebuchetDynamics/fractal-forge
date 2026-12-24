@@ -127,7 +127,6 @@ class ViewerToolPresentation {
   const ViewerToolPresentation({
     required this.icon,
     required this.semanticLabel,
-    this.caption,
     this.hint,
     this.selected,
     this.primary = false,
@@ -139,9 +138,6 @@ class ViewerToolPresentation {
 
   /// Full action name for tooltips and semantics.
   final String semanticLabel;
-
-  /// Short visible caption where the surface paints one.
-  final String? caption;
 
   final String? hint;
   final bool? selected;
@@ -228,7 +224,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.undo_rounded,
         semanticLabel: l10n.viewerUndo,
-        caption: l10n.viewerUndo,
         hint: context.canGoNextFractal
             ? '${l10n.viewerRedo}. $secondaryHint'
             : null,
@@ -257,7 +252,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
         semanticLabel: label,
-        caption: playing ? l10n.actionPause : l10n.viewerPlayCompact,
         selected: playing,
         primary: !context.saveOffered &&
             context.looperAvailable &&
@@ -278,7 +272,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.tune_rounded,
         semanticLabel: l10n.tooltipRandomizeParamsWithControls,
-        caption: l10n.viewerEditCompact,
         onPressed: gated(commands.presentation.primaryEdit ??
             commands.presentation.randomizeParams),
         onLongPress: gated(commands.presentation.openControls),
@@ -287,7 +280,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.palette_outlined,
         semanticLabel: l10n.tooltipRandomizePaletteWithSettings,
-        caption: l10n.viewerColorCompact,
         onPressed: gated(commands.presentation.randomizePalette ??
             commands.presentation.cycleColorScheme),
         onLongPress: gated(commands.presentation.openPalettePicker),
@@ -296,7 +288,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.shuffle_rounded,
         semanticLabel: l10n.tooltipRandomFractal,
-        caption: l10n.viewerMixCompact,
         onPressed: gated(commands.presentation.openRandomFractal),
         onLongPress: gated(context.onShowRandomOptions),
       );
@@ -307,7 +298,6 @@ ViewerToolPresentation resolveViewerTool(
         semanticLabel: quickSave == null
             ? l10n.actionShare
             : l10n.tooltipQuickSaveWithOptions,
-        caption: l10n.actionShare,
         primary: context.saveOffered,
         onPressed: gated(commands.share.openExport),
         onLongPress: gated(quickSave),
@@ -324,7 +314,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.blur_on_rounded,
         semanticLabel: l10n.fourierSettingsTitle,
-        caption: l10n.viewerActionSettingsFourierCompactTitle,
         hint: commands.motion.fourierAvailable
             ? l10n.viewerFourierHint(secondaryHint)
             : l10n.fourierRequiresApp,
@@ -338,7 +327,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.format_quote_rounded,
         semanticLabel: l10n.textOverlayTitle,
-        caption: l10n.viewerActionSettingsTextCompactTitle,
         selected: context.textOverlayEnabled,
         onPressed: gated(commands.presentation.toggleTextOverlay),
         onLongPress: gated(commands.presentation.editTextOverlay),

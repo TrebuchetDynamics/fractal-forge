@@ -1,10 +1,12 @@
 # A quick press on Edit randomizes the parameters; hold opens Controls
 
-Accepted (owner decision, 2026-12-06): in the viewer toolbar, a quick press on the button with the caption Edit (`ViewerTool.controls`, key `viewerControlsButton`) randomizes the parameters of the current fractal. A hold (long press, Shift+Enter, or the screen-reader long-press action) opens the Controls panel. The Color button follows the same pattern: a quick press randomizes the palette and a hold opens the palette settings. The tooltip and the screen-reader label of Edit are "Randomize parameters. Long press for controls" (`tooltipRandomizeParamsWithControls`), naming the primary action first and explaining how to open Controls.
+Accepted (owner decision, 2026-12-06): in the viewer toolbar, a quick press on the Edit button (`ViewerTool.controls`, key `viewerControlsButton`) randomizes the parameters of the current fractal. A hold (long press, Shift+Enter, or the screen-reader long-press action) opens the Controls panel. The Color button follows the same pattern: a quick press randomizes the palette and a hold opens the palette settings. The tooltip and the screen-reader label of Edit are "Randomize parameters. Long press for controls" (`tooltipRandomizeParamsWithControls`), naming the primary action first and explaining how to open Controls.
 
 The owner wants one press to give a new shape. The viewer is for exploration first, and the exact values are the secondary need.
 
 This behaviour was added in commit `8e5d7cd6` (2026-11-11). Issue #197 (a playtest finding: "a tap on Edit opened nothing") swapped the two actions in commit `a29009cc` (2026-12-02), and this record restores them. A report that a tap on Edit does not open Controls describes the intended behaviour. It is not a defect, and it is not a reason to swap the actions again.
+
+Presentation ([#1077](https://github.com/TrebuchetDynamics/fractal-forge/issues/1077)): the viewer toolbar uses icons without permanent captions. Edit uses the sliders icon and Color uses the palette icon. This does not change the localized tooltips, screen-reader names, gestures or keyboard actions.
 
 ## Considered Options
 

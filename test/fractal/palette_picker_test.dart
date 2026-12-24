@@ -87,7 +87,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       final palette = find.byKey(const ValueKey('viewerPaletteButton'));
-      // A wrapped rail builds offscreen cells too; existence is not visibility.
+      // A scrolling rail builds offscreen cells too; existence is not visibility.
       await tester.ensureVisible(palette);
       await tester.pumpAndSettle();
       expect(palette.hitTestable(), findsOneWidget);
@@ -343,6 +343,34 @@ void main() {
       expect(controller.view.zoom, before.zoom);
       expect(controller.view.rotation, before.rotation);
       expect(panel, findsOneWidget);
+    });
+
+    testWidgets('swiping the toolbar moves the Color pointer, not the canvas',
+        (tester) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(320, 568);
+      addTearDown(tester.view.reset);
+      await openPicker(tester, theme: AppTheme.dark);
+      final pointer = find.byKey(const Key('viewerPanelPointer'));
+      final disc = tester.widget<AnimatedContainer>(find.descendant(
+          of: trigger, matching: find.byType(AnimatedContainer)));
+      final decoration = disc.decoration! as BoxDecoration;
+      expect((decoration.border! as Border).top.color, AppColors.primaryLight);
+      expect(decoration.color, AppTheme.dark.colorScheme.surface);
+      final before = controller.view;
+      final palette = controller.params['colorScheme'];
+      final start = tester.getCenter(trigger).dx;
+      // ensureVisible opened Color at the trailing scroll limit.
+      for (final dx in [150.0, -150.0]) {
+        await tester.drag(trigger, Offset(dx, 0));
+        await tester.pumpAndSettle();
+        final x = tester.getCenter(trigger).dx;
+        expect(x, dx > 0 ? greaterThan(start) : equals(start));
+        expect(tester.getCenter(pointer).dx, closeTo(x, 1));
+        expect(controller.view.pan, before.pan);
+        expect(controller.params['colorScheme'], palette);
+        expect(panel, findsOneWidget);
+      }
     });
 
     testWidgets(

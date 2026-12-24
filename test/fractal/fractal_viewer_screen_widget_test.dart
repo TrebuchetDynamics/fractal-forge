@@ -762,14 +762,10 @@ Future<void> pumpAutoExploreMotion(
 }
 
 Color? _railSurface(WidgetTester tester, String key) {
-  final cell = find
-      .ancestor(of: find.byKey(ValueKey(key)), matching: find.byType(Stack))
-      .first;
-  final paint =
-      find.descendant(of: cell, matching: find.byType(IgnorePointer)).first;
-  final surface =
-      find.descendant(of: paint, matching: find.byType(Container)).first;
-  return (tester.widget<Container>(surface).decoration! as BoxDecoration).color;
+  final surface = find.descendant(
+      of: find.byKey(ValueKey(key)), matching: find.byType(AnimatedContainer));
+  return (tester.widget<AnimatedContainer>(surface).decoration! as BoxDecoration)
+      .color;
 }
 
 final class _FourierBackend implements FourierAnalysisBackend {
@@ -983,6 +979,15 @@ void main() {
           matching: find.byType(Material),
         ).first;
         final notice = tester.getRect(surface);
+        final toolbar = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+        final zoom = tester.getRect(find.byKey(const Key('viewerZoomInButton')));
+        // The floating SnackBar adds its own 10px bottom / 15px side gap.
+        if (size.height < 500) {
+          expect(notice.left, toolbar.right + 15);
+          expect(notice.bottom, zoom.top - 10);
+        } else {
+          expect(notice.bottom, toolbar.top - 10);
+        }
         for (final key in [
           'viewerFabColumn',
           'viewerZoomInButton',
@@ -2609,7 +2614,7 @@ void main() {
             Theme.of(tester.element(find.byKey(const ValueKey(playKey))))
                 .colorScheme;
         expect(_railSurface(tester, playKey), colors.primary);
-        expect(_railSurface(tester, saveKey), Colors.transparent);
+        expect(_railSurface(tester, saveKey), colors.surface);
         final label = save ? 'Guardar esta vista' : 'Save this view';
         final chip = find.text(label);
         final start = await revealAction(tester, 'viewerPlayButton');
@@ -2688,7 +2693,7 @@ void main() {
         expect(chip, findsNothing);
         expect(_railSurface(tester, playKey),
             service.isPaused ? colors.primary : colors.secondaryContainer);
-        expect(_railSurface(tester, saveKey), Colors.transparent);
+        expect(_railSurface(tester, saveKey), colors.surface);
         service.stop();
         await tester.pumpWidget(const SizedBox.shrink());
         historyProvider.cancelPendingRecord();
@@ -2834,10 +2839,15 @@ void main() {
       final service = tester.element(start).read<AutoExploreService?>()!;
       await tester.tap(start);
       await tester.pumpAndSettle();
-      // This height fits a rail below the header without the pill, but not
-      // with it. A swipe on the rail must scroll the header away too.
+      // Header (64), rail (48 + two 8px ends) and pill (48 + 24) now
+      // fit at exactly 200. Just below that, swiping also scrolls the header.
       tester.view.physicalSize = const Size(630, 200);
       await tester.pumpAndSettle();
+      final controls = find.byType(FractalViewControls);
+      expect(tester.widget<FractalViewControls>(controls).compactViewport, isFalse);
+      tester.view.physicalSize = const Size(630, 196);
+      await tester.pumpAndSettle();
+      expect(tester.widget<FractalViewControls>(controls).compactViewport, isTrue);
 
       final pill = find.byKey(explorePill);
       final title = find.byKey(const Key('viewerTitleChip'));
@@ -3889,7 +3899,14 @@ void main() {
               tester.getRect(find.byKey(const Key('viewerFabColumn')));
           final scroll = tester.widget<SingleChildScrollView>(
               find.byKey(const Key('viewerToolbarScroll')));
+          final target = largeTargets ? 56.0 : 48.0;
+          final clearance = tester
+              .widget<FractalRenderer>(find.byType(FractalRenderer))
+              .readoutClearance;
           if (sideRail) {
+            expect(toolbar.width, target);
+            expect(toolbar.right, 44 + 8 + target);
+            expect(clearance.left, toolbar.right);
             expect(toolbar.height, greaterThan(toolbar.width));
             expect(scroll.scrollDirection, Axis.vertical);
             expect(toolbar.left, greaterThanOrEqualTo(44));
@@ -3908,6 +3925,9 @@ void main() {
                   reason: key);
             }
           } else {
+            expect(toolbar.height, target);
+            expect(toolbar.top, size.height - target - 8);
+            expect(clearance.bottom, size.height - toolbar.top);
             expect(toolbar.width, greaterThan(toolbar.height));
             expect(scroll.scrollDirection, Axis.horizontal);
           }
@@ -4668,6 +4688,57 @@ void main() {
         await tester.pumpAndSettle();
         expect(find.text('Catalog route'), findsOneWidget);
         expect(notice, findsNothing);
+      });
+    }
+
+    for (final size in const [Size(320, 568), Size(667, 320)]) {
+      testWidgets('discovery save clears exploration and zoom at $size',
+          (tester) async {
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        final sideRail = size.width > size.height;
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        final padding = FakeViewPadding(left: sideRail ? 44 : 0, bottom: 16);
+        tester.view.padding = padding;
+        tester.view.viewPadding = padding;
+        addTearDown(tester.view.reset);
+        final accessibility = await AccessibilityService.create();
+        addTearDown(accessibility.dispose);
+        await accessibility.setZoomButtons(true);
+        await accessibility.setLargeTargets(true);
+        final sample = Completer<AutoExploreFrameSample>();
+        await tester.pumpWidget(await buildTestWidget(
+          accessibility: accessibility,
+          autoExploreFrameSampler: () => sample.future,
+        ));
+        await tester.pumpAndSettle();
+        await tapVisibleAction(tester, 'viewerPlayButton');
+        await tester.pumpAndSettle();
+        sample.complete(AutoExploreFrameSample(
+          width: 2,
+          height: 2,
+          brightness: const [0, 1, 1, 0],
+        ));
+        await tester.pump();
+        await tester.pump();
+        await tester.tap(find.text('Save this view'));
+        await tester.pumpAndSettle();
+
+        final notice = tester.getRect(find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.byType(Material),
+        ).first);
+        final zoom = find.byKey(const Key('viewerZoomInButton'));
+        final pill = find.byKey(explorePill);
+        final toolbar = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+        expect(notice.overlaps(toolbar), isFalse);
+        expect(notice.overlaps(tester.getRect(zoom)), isFalse);
+        expect(notice.overlaps(tester.getRect(pill)), isFalse);
+        if (sideRail) expect(notice.left, toolbar.right + 15);
+        expect(find.byKey(exploreStop).hitTestable(), findsOneWidget);
+        expect(zoom.hitTestable(), findsOneWidget);
+        expect(historyProvider.favorites, hasLength(1));
+        await tester.pumpWidget(const SizedBox.shrink());
       });
     }
 
@@ -6753,7 +6824,8 @@ void main() {
       expect(service.isPaused, isFalse);
       expect(tester.widget<FloatingActionButtonWidget>(play).tooltip,
           'Play camera loop');
-      expect(_railSurface(tester, 'viewerPlayButton'), Colors.transparent,
+      final colors = Theme.of(tester.element(play)).colorScheme;
+      expect(_railSurface(tester, 'viewerPlayButton'), colors.surface,
           reason: 'Auto-explore is moving even though Play targets the loop');
 
       final before = controller.view.zoom;
@@ -6764,10 +6836,9 @@ void main() {
       expect(active.icon, Icons.pause_rounded);
       expect(active.tooltip, 'Pause camera loop');
       expect(active.selected, isTrue);
-      final colors = Theme.of(tester.element(play)).colorScheme;
       expect(
           _railSurface(tester, 'viewerPlayButton'), colors.secondaryContainer);
-      expect(_railSurface(tester, 'viewerSaveShareButton'), Colors.transparent);
+      expect(_railSurface(tester, 'viewerSaveShareButton'), colors.surface);
       await tester.pump(const Duration(seconds: 1));
       expect(controller.module.id, module);
       expect(controller.view.zoom, isNot(closeTo(before, 1e-6)));

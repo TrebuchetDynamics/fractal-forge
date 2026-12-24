@@ -112,8 +112,11 @@ Drag to pan in 2D or rotate in 3D. Pinch or scroll to zoom. Double-tap a point t
 
 With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and `R` to reset. On desktop, click and hold for the same options as a long press.
 
-- Hold **Edit** to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
-- Hold **Mix** for random options, **Color** for **Next palette** and palette settings, or **Undo** to redo.
+The circular tools sit along the bottom or, in short landscape views, along the side. Swipe along the row or rail to reach more icons. Hover over an icon for its name. With a keyboard, use **Tab** to focus a tool, **Enter** to press it and **Shift+Enter** to hold it.
+
+- Tap **Edit** (sliders) to randomize parameters. Hold it to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
+- Tap **Color** (palette) to randomize the palette. Hold it for **Next palette** and palette settings.
+- Hold **Mix** for random options or **Undo** to redo.
 - Tap **Fullscreen** to hide the viewer controls. Move the pointer or tap to reveal the exit button, or press **Back** or **Escape**. Hold **Fullscreen** to turn off automatic hiding.
 - Tap **Kaleidoscope**, **Fourier** or **Text** to toggle an available effect. Hold the button or press **Shift+Enter** for settings. Text shows the fractal name until you save your own words. Fourier analysis requires an installed app.
 - Hold **Play** for exploration settings and **Camera looper**. Set **A** and **B** at different views, then press **Play** to travel between them.

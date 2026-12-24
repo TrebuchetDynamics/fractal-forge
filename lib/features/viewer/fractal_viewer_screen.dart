@@ -2822,42 +2822,59 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final showZoomButtons = !hasFeedbackCanvas &&
         (context.watch<AccessibilityService?>()?.zoomButtonsEnabled ?? false);
     final metrics = ControlsHudMetrics.of(context);
-    final caption = Theme.of(context).textTheme.labelMedium;
-    final rowHeight = math.max(
-      metrics.touchTarget,
-      // Two caption lines, icon, gap, padding, margin and border.
-      viewport.textScaler.scale(caption?.fontSize ?? 12) *
-              (caption?.height ?? 1.4) *
-              2 +
-          52,
-    );
+    final toolbarExtent = metrics.touchTarget + ViewerChromeLayout.toolbarMargin;
     final hasTools = _autoExploreService != null && !_showLooperEditor;
     final showTools = _showCoreViewerChrome &&
         !_showControlsHud &&
         hasTools &&
         !_gaussianWalk;
-    final railWidth = metrics.touchTarget + 20; // Rail padding and margin.
     final zoomHeight = showZoomButtons ? metrics.touchTarget + 8 : 0.0;
+    final compactRowHeight = toolbarExtent + zoomHeight;
+    final autoExplore = _autoExploreService;
+    // A canvas gesture only yields camera control; the run is still active.
+    final explorePill = !widget.captureMode &&
+            autoExplore != null &&
+            autoExplore.isExploring &&
+            !autoExplore.isPaused
+        ? _ViewerAutoExplorePill(
+            service: autoExplore, touchTarget: metrics.touchTarget)
+        : null;
+    final statusStyle = Theme.of(context).textTheme.bodyMedium;
+    final explorePillHeight = explorePill == null
+        ? 0.0
+        : math.max(
+            metrics.touchTarget,
+            (viewport.textScaler.scale(statusStyle?.fontSize ?? 14) *
+                    (statusStyle?.height ?? 1.4))
+                .ceilToDouble(),
+          );
+    final saveOffered = !isNavigationBlocked && _discoveryChipTimer != null;
+    // Status sits above the row in portrait and lifts the zoom buttons on a rail.
+    final noticeStatusHeight =
+        explorePillHeight + (saveOffered ? metrics.touchTarget : 0);
     final noticeTheme = SnackBarTheme.of(context);
 
     // The outer scaffold handles application feedback. Its bottom navigation
     // already clears the reminder. The export scaffold needs that inset too.
     SnackBarThemeData notices(double bottomInset) {
       final tools = showTools
-          ? (sideRail ? 0.0 : rowHeight + 16) +
-              (showZoomButtons ? zoomHeight + bottomInset : 0.0)
+          ? (sideRail ? zoomHeight : compactRowHeight) +
+              ViewerOverlaySlots.statusExtent(noticeStatusHeight)
           : _fullscreenUnobtrusive && !widget.captureMode
               ? metrics.touchTarget + AppSpacing.xl
               : 0.0;
       final clearance = EdgeInsetsDirectional.only(
-        start: showTools && sideRail ? railWidth : 0,
+        start: showTools && sideRail ? toolbarExtent : 0,
         bottom: tools + bottomInset - viewport.viewPadding.bottom,
       ).resolve(Directionality.of(context));
+      // Floating SnackBars already use SafeArea on the horizontal axis.
+      double extra(double padding, double viewPadding, double gesture) =>
+          math.max(0.0, math.max(viewPadding, gesture) - padding);
       final insets = EdgeInsets.only(
-        left: math.max(
-            viewport.viewPadding.left, viewport.systemGestureInsets.left),
-        right: math.max(
-            viewport.viewPadding.right, viewport.systemGestureInsets.right),
+        left: extra(systemPadding.left, viewport.viewPadding.left,
+            viewport.systemGestureInsets.left),
+        right: extra(systemPadding.right, viewport.viewPadding.right,
+            viewport.systemGestureInsets.right),
       );
       return noticeTheme.copyWith(
         behavior: SnackBarBehavior.floating,
@@ -3095,18 +3112,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               // belongs to [ViewerChromeLayout]. The screen only supplies the
               // inputs and draws the regions the layout names.
               final hudMetrics = ControlsHudMetrics.of(context);
-              final zoomButtonsHeight =
-                  showZoomButtons ? zoomHeight + safeInsets.bottom : 0.0;
-              final compactRowHeight = zoomButtonsHeight + rowHeight;
-              final autoExplore = _autoExploreService;
-              // A canvas gesture only yields camera control; the run is still active.
-              final explorePill = !widget.captureMode &&
-                      autoExplore != null &&
-                      autoExplore.isExploring &&
-                      !autoExplore.isPaused
-                  ? _ViewerAutoExplorePill(
-                      service: autoExplore, touchTarget: hudMetrics.touchTarget)
-                  : null;
               final ambientPill = explorePill == null
                   ? null
                   : IgnorePointer(
@@ -3127,8 +3132,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     onPressed: onPressed,
                     child: Text(label),
                   );
-              final saveOffered =
-                  !isNavigationBlocked && _discoveryChipTimer != null;
               Widget? statusChip;
               if (saveOffered) {
                 statusChip = TapRegion(
@@ -3157,17 +3160,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             if (ambientPill != null) ambientPill,
                           ],
                         );
-              final statusStyle = Theme.of(context).textTheme.bodyMedium;
-              final explorePillHeight = explorePill == null
+              final exploreStatusHeight = exploreStatus == null
                   ? 0.0
-                  : math.max(
-                      hudMetrics.touchTarget,
-                      (media.textScaler.scale(statusStyle?.fontSize ?? 14) *
-                              (statusStyle?.height ?? 1.4))
-                          .ceilToDouble(),
-                    );
-              final exploreStatusHeight = explorePillHeight +
-                  (statusChip == null ? 0 : hudMetrics.touchTarget);
+                  : explorePillHeight + (statusChip == null ? 0 : hudMetrics.touchTarget);
               final debugMode =
                   context.watch<RendererSettingsService?>()?.debugModeEnabled ??
                       false;
@@ -3187,13 +3182,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     showDebugReportShortcut ? hudMetrics.touchTarget : 0,
                 toolbarWidth: constraints.maxWidth -
                     safeInsets.horizontal -
-                    (media.size.width < 480 ? 16 : 32) -
-                    4,
-                // With Debug on, zoom sits beside the rail. Its 8px top and
-                // bottom margins and 8px inner padding leave room for scrolling.
+                    2 * ViewerChromeLayout.toolbarMargin,
+                // In debug mode zoom sits beside the pinned rail.
                 railMinimumHeight: sideRail
-                    ? hudMetrics.touchTarget +
-                        (showDebugReportShortcut ? 24 : 32 + zoomButtonsHeight)
+                    ? toolbarExtent +
+                        ViewerChromeLayout.toolbarMargin +
+                        (showDebugReportShortcut ? 0 : zoomHeight)
                     : null,
                 autoExplorePillHeight: exploreStatusHeight,
                 usesCoreChrome: _usesCoreViewerChrome,
@@ -3208,14 +3202,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final fixedBottomTools =
                   !sideRail && viewerChrome.tools == ViewerChromeSlot.fixed;
               final toolsClearance =
-                  fixedBottomTools ? compactRowHeight + 16 : 0.0;
-              final railStatusClearance = sideRail && exploreStatus != null
-                  ? exploreStatusHeight + 2 * ViewerOverlaySlots.statusPadding
+                  fixedBottomTools ? compactRowHeight : 0.0;
+              final railStatusClearance = sideRail
+                  ? ViewerOverlaySlots.statusExtent(exploreStatusHeight)
                   : 0.0;
               // Keep renderer status text beside the rail, not behind it.
               final railClearance =
                   sideRail && viewerChrome.tools != ViewerChromeSlot.hidden
-                      ? railWidth
+                      ? toolbarExtent
                       : 0.0;
               final direction = Directionality.of(context);
               final railInsets =
@@ -3234,13 +3228,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 ViewerChromeSlot.hidden => 0.0,
                 ViewerChromeSlot.fixed => fixedBottomTools
                     ? toolsClearance
-                    : railStatusClearance +
-                        (showZoomButtons ? zoomButtonsHeight : 0.0),
+                    : railStatusClearance + zoomHeight,
                 ViewerChromeSlot.scrolled => 0.0,
               };
-              final editHintBottom = (sideRail
-                      ? math.max(safeInsets.bottom, zoomButtonsHeight)
-                      : safeInsets.bottom + compactRowHeight + 16) +
+              final editHintBottom = safeInsets.bottom +
+                  (sideRail ? zoomHeight : compactRowHeight) +
                   exploreStatusHeight +
                   (exploreStatus == null ? 12 : 32);
               var readoutBottomClearance =
@@ -3308,7 +3300,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       statusBannerBottom,
                       constraints.maxHeight -
                           railStatusClearance -
-                          zoomButtonsHeight,
+                          safeInsets.bottom -
+                          zoomHeight,
                     )
                   : statusBannerBottom;
               final share = ViewerShareCommands(
@@ -3419,12 +3412,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               final zoomButtons = showZoomButtons &&
                       viewerChrome.tools != ViewerChromeSlot.hidden
                   ? SizedBox(
-                      height: zoomButtonsHeight,
+                      height: zoomHeight,
                       child: Padding(
                         padding: EdgeInsets.only(
                           left: safeInsets.left + 12,
                           right: safeInsets.right + 12,
-                          bottom: safeInsets.bottom + 8,
+                          bottom: 8,
                         ),
                         child: Row(
                           mainAxisAlignment: MainAxisAlignment.end,
@@ -3976,19 +3969,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                       right: safeInsets.right + 12),
                                   child: chromeHeader,
                                 ),
-                                // Size pinned tools to their contents. A full
-                                // viewport below a tall zoom comparison would
-                                // push Report off the first screen.
-                                if (sideRail || showDebugReportShortcut)
-                                  viewerControls!
-                                else
-                                  SizedBox(
-                                    height: math.max(
-                                      constraints.maxHeight - topInset,
-                                      showZoomButtons ? compactRowHeight : 0,
-                                    ),
-                                    child: viewerControls!,
-                                  ),
+                                viewerControls!,
                               ]),
                             )),
                           ),
