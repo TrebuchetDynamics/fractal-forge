@@ -338,6 +338,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   FourierResolution _fourierResolution = FourierResolution.auto;
   FourierAnalysisController? _fourierController;
   int? _pendingFourier;
+  int? _failedFourier;
   final FourierBackendLease _fourierBackendLease = FourierBackendLease();
   final FourierOffscreenRenderer _fourierOffscreenRenderer =
       FourierOffscreenRenderer();
@@ -492,6 +493,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   @override
+  void didUpdateWidget(FractalViewerScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.fourierAvailable && !widget.fourierAvailable) {
+      _disableFourier();
+    }
+  }
+
+  @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed) {
       _flushViewerSession();
@@ -501,6 +510,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _autoExploreService?.setAppVisible(visible);
     if (!visible) _looperController?.stop();
     if (!visible) {
+      _closeEffectPanel();
       _cancelFourierStartup();
       _clearEditHint();
       _lastController?.cancelNumberWallRequest();
@@ -658,6 +668,18 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _cancelFourierStartup();
       _clearEditHint();
       _historyProvider?.cancelEdit();
+    }
+    if (_explorationRoute?.isCurrent == false ||
+        controller != _lastController) {
+      _closeEffectPanel();
+    }
+    if (controller != _lastController ||
+        settings?.hiddenViewerTools.contains(ViewerTool.fourier) == true) {
+      if (_fourierEnabled) {
+        _disableFourier();
+      } else {
+        _cancelFourierStartup();
+      }
     }
     _historyProvider = history;
     if (kIsWeb && !widget.captureMode) {
@@ -1402,18 +1424,23 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       }
       _looperController?.stop();
     }
-    if (_fourierEnabled && controller.module.hidesEffectControls)
+    if (_fourierEnabled && controller.module.hidesEffectControls) {
       _disableFourier();
-    if (_fourierEnabled) {
-      unawaited(_captureFourierFrame(throttled: true));
     }
-
     if (moduleChanged) {
+      _closeEffectPanel();
       _cancelFourierStartup();
+      if (_fourierEnabled) {
+        _clearFourierFrame();
+        _fourierController!.discardFrames();
+        _refreshFourierAfterPaint();
+      }
       _log.logState('action', 'Module changed', {
         'from': prevModuleId,
         'to': controller.module.id,
       });
+    } else if (_fourierEnabled) {
+      unawaited(_captureFourierFrame(throttled: true));
     }
 
     _sessionTracker?.onControllerChanged(controller);
@@ -1799,9 +1826,22 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         module.displayName(AppLocalizations.of(context)!);
   }
 
+  void _closeEffectPanel() {
+    final panel = _panels.active;
+    if (panel == null) return;
+    if (panel.tool == ViewerTool.kaleidoscope ||
+        panel.tool == ViewerTool.fourier) {
+      panel.close(ViewerPanelClose.detached);
+    }
+  }
+
   void _cancelFourierStartup() {
     _pendingFourier = null;
     _fourierBackendLease.invalidate();
+    if (_failedFourier != null) {
+      _failedFourier = null;
+      _exportNoticeMessenger.currentState?.removeCurrentSnackBar();
+    }
   }
 
   Future<void> _toggleFourier() async {
@@ -1814,6 +1854,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _cancelFourierStartup();
       return;
     }
+    if (_failedFourier != null) _cancelFourierStartup();
     final owner = _panels.owner();
     final generation = _fourierBackendLease.begin();
     _pendingFourier = generation;
@@ -1847,11 +1888,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         _fourierEnabled = true;
       });
       _startFourierCaptureTimer();
-      WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted && identical(controller, _fourierController)) {
-          unawaited(_captureFourierFrame());
-        }
-      });
+      _refreshFourierAfterPaint();
       AccessibilityService.announce(
         context,
         AppLocalizations.of(context)!.tooltipFourierOn,
@@ -1861,10 +1898,29 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _log.debug('fourier', 'Analysis worker activation failed',
           data: {'error': '$error'});
       _disableFourier();
-      ScaffoldMessenger.of(context).showSnackBar(
+      // Use this viewer's messenger, not the app queue that survives a pop.
+      final l10n = AppLocalizations.of(context)!;
+      _failedFourier = generation;
+      final notice = _exportNoticeMessenger.currentState!.showSnackBar(
         SnackBar(
-          content: Text(AppLocalizations.of(context)!.fourierUnavailable),
+          content: Text(l10n.fourierUnavailable),
+          action: SnackBarAction(
+            label: l10n.actionRetry,
+            onPressed: () {
+              if (mounted &&
+                  _failedFourier == generation &&
+                  _panels.owner() == owner &&
+                  !isNavigationBlocked) {
+                unawaited(_toggleFourier());
+              }
+            },
+          ),
         ),
+      );
+      unawaited(
+        notice.closed.then((_) {
+          if (_failedFourier == generation) _failedFourier = null;
+        }),
       );
     } finally {
       if (_pendingFourier == generation) _pendingFourier = null;
@@ -1872,7 +1928,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 
   void _disableFourier() {
-    _fourierCaptureSession++;
     _cancelFourierStartup();
     _fourierCaptureTimer?.cancel();
     _fourierCaptureTimer = null;
@@ -1880,12 +1935,28 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     controller?.removeListener(_onFourierAnalysisChanged);
     controller?.dispose();
     _fourierController = null;
+    _clearFourierFrame();
+    if (mounted) setState(() => _fourierEnabled = false);
+  }
+
+  void _clearFourierFrame() {
+    _fourierCaptureSession++;
     _fourierCaptureInFlight = false;
     _displayedFourierGeneration = -1;
     final image = _fourierSpectrumImage;
     _fourierSpectrumImage = null;
     image?.dispose();
-    if (mounted) setState(() => _fourierEnabled = false);
+  }
+
+  void _refreshFourierAfterPaint([ViewerPanel? panel]) {
+    final session = _fourierCaptureSession;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted &&
+          session == _fourierCaptureSession &&
+          panel?.isCurrent != false) {
+        unawaited(_captureFourierFrame(refresh: true));
+      }
+    });
   }
 
   void _startFourierCaptureTimer() {
@@ -1913,13 +1984,18 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     );
   }
 
-  Future<void> _captureFourierFrame({bool throttled = false}) async {
+  Future<void> _captureFourierFrame({
+    bool throttled = false,
+    bool refresh = false,
+  }) async {
+    // Explicit refreshes can use the controller's latest-wins pending slot;
+    // routine ticks should not keep superseding an expensive analysis.
     final captureSession = _fourierCaptureSession;
     final controller = _fourierController;
     if (!_fourierEnabled ||
         !_appVisible ||
         controller == null ||
-        controller.processing ||
+        (controller.processing && !refresh) ||
         _fourierCaptureInFlight) {
       return;
     }
@@ -2087,15 +2163,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         void update(VoidCallback change) {
           if (!panel.isCurrent) return;
           setState(change);
-          if (_fourierEnabled) {
-            WidgetsBinding.instance.addPostFrameCallback((_) {
-              unawaited(_captureFourierFrame());
-            });
-          }
+          if (_fourierEnabled) _refreshFourierAfterPaint(panel);
         }
 
         return FourierSettingsSheet(
           inline: true,
+          enabled: _fourierEnabled,
           available: widget.fourierAvailable,
           displayMode: _fourierDisplayMode,
           resolution: _fourierResolution,
@@ -3438,7 +3511,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             minimumSize: const Size(48, 48)),
                         onPressed: () {
                           _retireExportNotice();
-                          if (_fourierEnabled) _toggleFourier();
+                          // Walk replaces the effect toolbar without changing modules.
+                          _disableFourier();
                           _autoExploreService?.stop();
                           panel?.close(ViewerPanelClose.action);
                           setState(() {
@@ -3522,9 +3596,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         saveOffered: saveOffered,
                         kaleidoscopeEnabled:
                             activeController.kaleidoscopeEnabled,
-                        kaleidoscopeSectors:
-                            activeController.kaleidoscopeSectors,
-                        kaleidoscopeMirror: activeController.kaleidoscopeMirror,
                         looperPlaying: _looperController?.isPlaying ?? false,
                         looperHasLoop: _looperController?.canLoop ?? false,
                         looperAvailable: _looperController != null &&
@@ -3561,18 +3632,17 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             toggleFullscreen: _toggleFullscreenUnobtrusive,
                             cycleColorScheme: () => _cycleColorScheme(context),
                             openPalettePicker: _openPalettePicker,
-                            toggleKaleidoscope: () =>
-                                _toggleKaleidoscope(context),
-                            setKaleidoscopeSectors: (sectors) {
-                              final activeController =
-                                  _activeController(context);
-                              activeController.setKaleidoscopeSectors(sectors);
-                            },
-                            setKaleidoscopeMirror: (value) {
-                              final activeController = _activeController(
+                            toggleKaleidoscope:
+                                activeController.kaleidoscopeForced
+                                ? null
+                                : () => _toggleKaleidoscope(context),
+                            openKaleidoscopeSettings: () {
+                              _looperController?.stop();
+                              showKaleidoscopePanel(
                                 context,
+                                _panels,
+                                activeController,
                               );
-                              activeController.setKaleidoscopeMirror(value);
                             },
                             toggleTextOverlay: _toggleTextOverlay,
                             editTextOverlay: _editTextOverlay,

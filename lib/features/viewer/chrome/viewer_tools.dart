@@ -62,8 +62,7 @@ class ViewerPresentationCommands {
     required this.cycleColorScheme,
     required this.openPalettePicker,
     required this.toggleKaleidoscope,
-    required this.setKaleidoscopeSectors,
-    required this.setKaleidoscopeMirror,
+    required this.openKaleidoscopeSettings,
     required this.toggleTextOverlay,
     required this.editTextOverlay,
     this.randomizePalette,
@@ -82,9 +81,11 @@ class ViewerPresentationCommands {
   final VoidCallback cycleColorScheme;
   final VoidCallback openPalettePicker;
 
-  final VoidCallback toggleKaleidoscope;
-  final ValueChanged<int> setKaleidoscopeSectors;
-  final ValueChanged<bool> setKaleidoscopeMirror;
+  /// Null for dedicated modules that force the effect on.
+  final VoidCallback? toggleKaleidoscope;
+
+  /// Edit the current effect independently of its activation.
+  final VoidCallback openKaleidoscopeSettings;
   final VoidCallback toggleTextOverlay;
   final VoidCallback editTextOverlay;
   final VoidCallback? randomizePalette;
@@ -153,7 +154,6 @@ class ViewerToolContext {
     required this.commands,
     required this.onShowFullscreen,
     required this.onShowRandomOptions,
-    required this.onShowKaleidoscope,
     required this.isExporting,
     required this.saveOffered,
     required this.canGoPreviousFractal,
@@ -172,7 +172,6 @@ class ViewerToolContext {
   final ViewerCommands commands;
   final VoidCallback onShowFullscreen;
   final VoidCallback onShowRandomOptions;
-  final VoidCallback onShowKaleidoscope;
   final bool isExporting;
 
   /// Whether the viewer is showing the discovery save chip.
@@ -300,9 +299,12 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.filter_vintage_rounded,
         semanticLabel: l10n.hudKaleidoscope,
+        hint: commands.presentation.toggleKaleidoscope == null
+            ? '${l10n.kaleidoscopeAlwaysOn} $secondaryHint'
+            : '${l10n.viewerActionSettingsKaleidoscope}. $secondaryHint',
         selected: context.kaleidoscopeEnabled,
         onPressed: gated(commands.presentation.toggleKaleidoscope),
-        onLongPress: gated(context.onShowKaleidoscope),
+        onLongPress: gated(commands.presentation.openKaleidoscopeSettings),
       );
     case ViewerTool.fourier:
       return ViewerToolPresentation(
@@ -310,7 +312,7 @@ ViewerToolPresentation resolveViewerTool(
         semanticLabel: l10n.fourierSettingsTitle,
         hint: commands.motion.fourierAvailable
             ? l10n.viewerFourierHint(secondaryHint)
-            : l10n.fourierRequiresApp,
+            : '${l10n.fourierRequiresApp} $secondaryHint',
         selected: context.fourierEnabled,
         onPressed: commands.motion.fourierAvailable
             ? gated(commands.motion.toggleFourier)

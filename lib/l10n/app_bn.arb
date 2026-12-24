@@ -1987,6 +1987,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "এই ফ্র্যাক্টালে বিচিত্রদর্শী সবসময় চালু থাকে।",
   "kaleidoscopeMirrorNone": "কোনোটিই নয়",
   "exportTitle": "রপ্তানি",
   "exportQuickPresets": "দ্রুত প্রিসেট",

@@ -119,8 +119,6 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
                 showFractalReport: true,
                 showDebugReportShortcut: settings?.debugModeEnabled ?? false,
                 kaleidoscopeEnabled: false,
-                kaleidoscopeSectors: 8,
-                kaleidoscopeMirror: true,
                 looperPlaying: looperPlaying,
                 saveOffered: saveOffered,
                 fourierEnabled: false,
@@ -155,8 +153,7 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
                         onAction?.call('viewerPaletteButton'),
                     toggleKaleidoscope: () =>
                         onAction?.call('viewerKaleidoscopeFab'),
-                    setKaleidoscopeSectors: (_) {},
-                    setKaleidoscopeMirror: (_) {},
+                    openKaleidoscopeSettings: () {},
                     toggleTextOverlay: () =>
                         onAction?.call('viewerTextOverlayFab'),
                     editTextOverlay: () =>

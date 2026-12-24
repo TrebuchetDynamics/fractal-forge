@@ -46,6 +46,28 @@ void main() {
     expect(controller.error, isNull);
   });
 
+  test('a module switch drops old frames without replacing the backend', () async {
+    final backend = _FakeBackend();
+    final controller = FourierAnalysisController(backend: backend);
+    addTearDown(controller.dispose);
+    controller.submit(_request(1));
+    backend.completeNext(_result(1));
+    await Future<void>.delayed(Duration.zero);
+    controller.submit(_request(2));
+    controller.submit(_request(3));
+    controller.discardFrames();
+    expect(controller.result, isNull);
+    backend.completeNext(_result(2));
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.latestAttempt, isNull);
+    expect(controller.processing, isFalse);
+    expect(backend.disposed, isFalse);
+    controller.submit(_request(4));
+    backend.completeNext(_result(4));
+    await Future<void>.delayed(Duration.zero);
+    expect(controller.result?.generation, 4);
+  });
+
   test('dispose stops publication and disposes the backend', () async {
     final backend = _FakeBackend();
     final controller = FourierAnalysisController(backend: backend);

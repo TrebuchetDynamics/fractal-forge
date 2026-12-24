@@ -4952,6 +4952,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Üçlü';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Bu fraktalda kaleydoskop her zaman açıktır.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Yok';
 
   @override

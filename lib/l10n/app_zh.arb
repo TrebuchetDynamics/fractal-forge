@@ -1975,6 +1975,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "此碎形的萬花筒效果一律開啟。",
   "kaleidoscopeMirrorNone": "無",
   "exportTitle": "匯出",
   "exportQuickPresets": "快速預設組合",

@@ -1972,6 +1972,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "Для этого фрактала калейдоскоп всегда включён.",
   "kaleidoscopeMirrorNone": "Нет",
   "exportTitle": "Экспорт",
   "exportQuickPresets": "Готовые настройки",

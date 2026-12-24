@@ -4954,6 +4954,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'তিন গুণ';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'এই ফ্র্যাক্টালে বিচিত্রদর্শী সবসময় চালু থাকে।';
+
+  @override
   String get kaleidoscopeMirrorNone => 'কোনোটিই নয়';
 
   @override

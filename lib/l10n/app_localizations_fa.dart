@@ -4931,6 +4931,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'سه‌گانه';
 
   @override
+  String get kaleidoscopeAlwaysOn => 'در این فراکتال، زیبابین همیشه فعال است.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'بدون بازتاب';
 
   @override

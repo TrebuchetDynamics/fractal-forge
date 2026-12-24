@@ -1704,6 +1704,7 @@
   "kaleidoscopeMirrorDouble": "Ganda",
   "kaleidoscopeMirrorTriple": "Tiga pantulan",
   "@kaleidoscopeMirrorTriple": {"description": "A kaleidoscope mirror mode using three reflections."},
+  "kaleidoscopeAlwaysOn": "Kaleidoskop selalu aktif untuk fraktal ini.",
   "kaleidoscopeMirrorNone": "Tidak ada",
   "exportTitle": "Ekspor",
   "exportQuickPresets": "Prasetel cepat",

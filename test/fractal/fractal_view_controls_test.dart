@@ -5,6 +5,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -63,8 +66,6 @@ Future<bool> _pumpControls(
   VoidCallback? onToggleTextOverlay,
   VoidCallback? onEditTextOverlay,
   bool kaleidoscopeEnabled = false,
-  int kaleidoscopeSectors = 8,
-  bool kaleidoscopeMirror = true,
   bool looperPlaying = false,
   bool fourierEnabled = false,
   bool textOverlayEnabled = false,
@@ -76,6 +77,8 @@ Future<bool> _pumpControls(
   VoidCallback? onToggleKaleidoscope,
   VoidCallback? onReportFractal,
 }) async {
+  final effects = FractalController(ModuleRegistry());
+  addTearDown(effects.dispose);
   await tester.pumpWidget(
     MaterialApp(
       theme: theme,
@@ -99,8 +102,6 @@ Future<bool> _pumpControls(
               canGoNextFractal: canGoNextFractal,
               isExporting: isExporting,
               kaleidoscopeEnabled: kaleidoscopeEnabled,
-              kaleidoscopeSectors: kaleidoscopeSectors,
-              kaleidoscopeMirror: kaleidoscopeMirror,
               looperPlaying: looperPlaying,
               fourierEnabled: fourierEnabled,
               textOverlayEnabled: textOverlayEnabled,
@@ -124,8 +125,11 @@ Future<bool> _pumpControls(
                   cycleColorScheme: onCycleColorScheme ?? () {},
                   openPalettePicker: onOpenPalettePicker ?? () {},
                   toggleKaleidoscope: onToggleKaleidoscope ?? () {},
-                  setKaleidoscopeSectors: (_) {},
-                  setKaleidoscopeMirror: (_) {},
+                  openKaleidoscopeSettings: () => showKaleidoscopePanel(
+                    tester.element(_key('viewerKaleidoscopeFab')),
+                    host,
+                    effects,
+                  ),
                   toggleTextOverlay: onToggleTextOverlay ?? () {},
                   editTextOverlay: onEditTextOverlay ?? () {},
                   randomizePalette: onRandomizePalette,
@@ -602,7 +606,7 @@ void main() {
     expect(find.byType(BottomSheet), findsNothing);
   });
 
-  testWidgets('kaleidoscope options retain their sheet', (tester) async {
+  testWidgets('kaleidoscope options use the anchored panel', (tester) async {
     await _pumpControls(tester, isExporting: false);
     await _tapTool(tester, 'viewerKaleidoscopeFab', secondary: true);
     expect(find.text('Kaleidoscope sections'), findsOneWidget);

@@ -50,6 +50,15 @@ void main() {
 
     final fourier = find.byKey(const ValueKey('viewerFourierFab'));
     expect(fourier, findsOneWidget);
+    await holdViewerTool(tester, 'viewerFourierFab');
+    expect(find.byType(FourierSpectrumView), findsNothing);
+    expect(find.text('Fourier view off'), findsOneWidget);
+    final resolution = find.text('128');
+    await tester.ensureVisible(resolution);
+    await tester.tap(resolution);
+    await pumpForUiTransition(tester);
+    await tester.tap(find.byKey(const Key('viewerPanelClose')));
+    await pumpForUiTransition(tester);
     await tester.ensureVisible(fourier);
     await pumpForUiTransition(tester);
     await tester.tap(fourier);
@@ -102,6 +111,17 @@ void main() {
     expect(maximum - minimum, greaterThan(100));
     expect(unique.length, greaterThan(8));
 
+    await holdViewerTool(tester, 'viewerFourierFab');
+    expect(find.text('Fourier view on'), findsOneWidget);
+    await tester.tap(find.text('Spectrum'));
+    await pumpForUiTransition(tester);
+    expect(tester.getSize(find.byType(FourierSpectrumView)).height,
+        greaterThan(spectrumSize.height));
+    await holdViewerTool(tester, 'viewerKaleidoscopeFab');
+    expect(find.text('Kaleidoscope off'), findsOneWidget);
+    expect(find.byType(FourierSpectrumView), findsOneWidget);
+    await tester.tap(find.byKey(const Key('viewerPanelClose')));
+    await pumpForUiTransition(tester);
     await tester.ensureVisible(fourier);
     await pumpForUiTransition(tester);
     await tester.tap(fourier);

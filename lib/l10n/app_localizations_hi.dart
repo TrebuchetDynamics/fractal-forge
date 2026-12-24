@@ -4938,6 +4938,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'तिहरा';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'इस फ़्रैक्टल के लिए बहुरूपदर्शी हमेशा चालू रहता है।';
+
+  @override
   String get kaleidoscopeMirrorNone => 'कोई नहीं';
 
   @override

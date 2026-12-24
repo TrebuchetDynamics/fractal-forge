@@ -5038,6 +5038,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Triplo';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Il caleidoscopio è sempre attivo per questo frattale.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Nessuno';
 
   @override

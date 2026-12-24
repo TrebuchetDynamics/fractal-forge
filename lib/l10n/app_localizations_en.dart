@@ -4930,6 +4930,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Triple';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Kaleidoscope is always on for this fractal.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'None';
 
   @override

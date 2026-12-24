@@ -1705,6 +1705,7 @@
   "@kaleidoscopeMirrorDouble": {"description": "Invariant: “Double” is also the French term in this context."},
   "kaleidoscopeMirrorTriple": "Triple",
   "@kaleidoscopeMirrorTriple": {"description": "Invariant: “Triple” is also the French term in this context. A kaleidoscope mirror mode using three reflections."},
+  "kaleidoscopeAlwaysOn": "Le kaléidoscope est toujours activé pour cette fractale.",
   "kaleidoscopeMirrorNone": "Aucun",
   "exportTitle": "Exporter",
   "exportQuickPresets": "Préréglages rapides",

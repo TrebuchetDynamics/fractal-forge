@@ -5042,6 +5042,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Тройное';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Для этого фрактала калейдоскоп всегда включён.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Нет';
 
   @override

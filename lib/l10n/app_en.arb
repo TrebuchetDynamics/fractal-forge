@@ -1695,6 +1695,8 @@
   "kaleidoscopeMirrorAlternate": "Alternate",
   "kaleidoscopeMirrorDouble": "Double",
   "kaleidoscopeMirrorTriple": "Triple",
+  "kaleidoscopeAlwaysOn": "Kaleidoscope is always on for this fractal.",
+  "@kaleidoscopeAlwaysOn": {"description": "Short panel status and spoken toolbar hint explaining why a dedicated kaleidoscope fractal cannot turn the effect off."},
   "kaleidoscopeMirrorNone": "None",
   "exportTitle": "Export",
   "exportQuickPresets": "Quick Presets",

@@ -1673,6 +1673,7 @@
   "kaleidoscopeMirrorDouble": "Doble",
   "kaleidoscopeMirrorTriple": "Tatlong repleksiyon",
   "@kaleidoscopeMirrorTriple": {"description": "A kaleidoscope mirror mode using three reflections."},
+  "kaleidoscopeAlwaysOn": "Palaging naka-on ang kaleydoskopyo para sa fractal na ito.",
   "kaleidoscopeMirrorNone": "Wala",
   "exportTitle": "I-export",
   "exportQuickPresets": "Mga mabilisang preset",

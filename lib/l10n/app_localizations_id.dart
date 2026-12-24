@@ -4943,6 +4943,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Tiga pantulan';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Kaleidoskop selalu aktif untuk fraktal ini.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Tidak ada';
 
   @override

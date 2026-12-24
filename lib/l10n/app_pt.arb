@@ -1840,6 +1840,7 @@
   "kaleidoscopeMirrorAlternate": "Alternar",
   "kaleidoscopeMirrorDouble": "Duplo",
   "kaleidoscopeMirrorTriple": "Triplo",
+  "kaleidoscopeAlwaysOn": "O caleidoscópio está sempre ativado neste fractal.",
   "kaleidoscopeMirrorNone": "Nenhum",
   "exportTitle": "Exportar",
   "exportQuickPresets": "Predefinições rápidas",

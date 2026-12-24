@@ -1972,6 +1972,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "กล้องสลับลายจะเปิดอยู่เสมอสำหรับแฟร็กทัลนี้",
   "kaleidoscopeMirrorNone": "ไม่มี",
   "exportTitle": "ส่งออก",
   "exportQuickPresets": "ชุดค่าด่วน",

@@ -4,6 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
@@ -137,12 +140,12 @@ void main() {
     expect(selectedSectors, 12);
   });
 
-  testWidgets('kaleidoscope sheet offers every reachable sector count', (
+  testWidgets('kaleidoscope panel offers every reachable sector count', (
     tester,
   ) async {
     // FractalController.setKaleidoscopeSectors clamps to 4..16 and snaps odd
     // inputs down, so these are exactly the values the app can hold. A missing
-    // chip is a state the sheet can neither show as selected nor restore.
+    // chip is a state the panel can neither show as selected nor restore.
     const reachable = [4, 6, 8, 10, 12, 14, 16];
 
     for (final sectors in reachable) {
@@ -173,7 +176,7 @@ void main() {
       expect(selectedSectors, sectors);
 
       // Close before the next iteration: pumpWidget reuses the Navigator
-      // element, so a left-open sheet would survive into the next case.
+      // element, so a left-open panel would survive into the next case.
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
     }
@@ -211,6 +214,9 @@ void main() {
 
     await _revealTool(tester, 'viewerKaleidoscopeFab');
     await tester.longPress(find.byKey(const ValueKey('viewerKaleidoscopeFab')));
+    await tester.pumpAndSettle();
+
+    await tester.ensureVisible(find.text('Mirror wedges'));
     await tester.pumpAndSettle();
 
     // Only nodes the platform actually surfaces — a node merged into an
@@ -320,6 +326,8 @@ void main() {
     expect(find.text('Secciones del kaleidoscopio'), findsOneWidget);
     expect(find.text('Número de sectores'), findsOneWidget);
     expect(find.text('Reflejar sectores'), findsOneWidget);
+    expect(find.text('Alternado'), findsOneWidget);
+    expect(find.text('Ninguno'), findsOneWidget);
     expect(find.text('Kaleidoscope sections'), findsNothing);
     expect(find.text('Wedge count'), findsNothing);
   });
@@ -345,6 +353,8 @@ Future<void> _pumpHarness(
   SharedPreferences.setMockInitialValues({});
   final settings = await RendererSettingsService.create();
   addTearDown(settings.dispose);
+  final controller = _SectorController(sectors, onSetSectors);
+  addTearDown(controller.dispose);
   await tester.pumpWidget(
     ChangeNotifierProvider.value(
       value: settings,
@@ -354,12 +364,11 @@ Future<void> _pumpHarness(
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
           body: _Harness(
-            onSetSectors: onSetSectors ?? (_) {},
+            controller: controller,
             onEditTextOverlay: onEditTextOverlay ?? () {},
             onExport: onExport ?? () {},
             onQuickSave: onQuickSave ?? () {},
             onRandomCategories: onRandomCategories ?? () {},
-            sectors: sectors,
           ),
         ),
       ),
@@ -368,21 +377,32 @@ Future<void> _pumpHarness(
   await tester.pump();
 }
 
+class _SectorController extends FractalController {
+  _SectorController(int sectors, this.onSet) : super(ModuleRegistry()) {
+    super.setKaleidoscopeSectors(sectors);
+  }
+  final ValueChanged<int>? onSet;
+
+  @override
+  void setKaleidoscopeSectors(int sectors) {
+    super.setKaleidoscopeSectors(sectors);
+    onSet?.call(kaleidoscopeSectors);
+  }
+}
+
 class _Harness extends StatefulWidget {
-  final ValueChanged<int> onSetSectors;
+  final FractalController controller;
   final VoidCallback onEditTextOverlay;
   final VoidCallback onExport;
   final VoidCallback onQuickSave;
   final VoidCallback onRandomCategories;
-  final int sectors;
 
   const _Harness({
-    required this.onSetSectors,
+    required this.controller,
     required this.onEditTextOverlay,
     required this.onExport,
     required this.onQuickSave,
     required this.onRandomCategories,
-    required this.sectors,
   });
 
   @override
@@ -410,8 +430,6 @@ class _HarnessState extends State<_Harness>
         fabController: _fabController,
         isExporting: false,
         kaleidoscopeEnabled: false,
-        kaleidoscopeSectors: widget.sectors,
-        kaleidoscopeMirror: true,
         looperPlaying: false,
         fourierEnabled: false,
         textOverlayEnabled: false,
@@ -430,8 +448,8 @@ class _HarnessState extends State<_Harness>
             cycleColorScheme: () {},
             openPalettePicker: () {},
             toggleKaleidoscope: () {},
-            setKaleidoscopeSectors: widget.onSetSectors,
-            setKaleidoscopeMirror: (_) {},
+            openKaleidoscopeSettings: () =>
+                showKaleidoscopePanel(context, host, widget.controller),
             toggleTextOverlay: () {},
             editTextOverlay: widget.onEditTextOverlay,
             openRandomCategories: widget.onRandomCategories,
