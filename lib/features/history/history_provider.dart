@@ -89,7 +89,7 @@ class HistoryProvider extends ChangeNotifier {
       params: controller.params,
       immediate: true,
     );
-    controller.randomizeParams();
+    controller.randomizeEditParams();
     // Cancelling a pending Number Wall replay can repeat the baseline;
     // flush that notification before taking ownership of the animation.
     _flushPendingRecord();

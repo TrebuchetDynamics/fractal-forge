@@ -301,7 +301,7 @@ void main() {
         for (final p in module.parameters) p.id: p.defaultValue,
         ...module.defaultPreset.params,
       };
-      // No parameter is left to draw, so Edit uses its preset or camera rule.
+      // No shape parameter is left to draw. Edit must still keep ray steps.
       for (final seed in _seeds) {
         expect(
           randomFractalParams(module.parameters, params, Random(seed)),
@@ -370,7 +370,34 @@ void main() {
     );
   }
 
-  test('quick Edit matches the production catalog baseline', () async {
+  test('quick Edit keeps every catalog camera fixed', () {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    for (final module in registry.modules) {
+      // Number Wall has its own asynchronous grid and undo tests.
+      if (module.id == 'number_wall' || isNonFractalModule(module.id)) continue;
+      controller.selectModule(module, animate: false);
+      final camera = controller.view;
+      final revision = controller.viewJumpRevision;
+      for (final seed in _seeds) {
+        final before = controller.params;
+        controller.randomizeEditParams(animate: false, random: Random(seed));
+        final view = controller.view;
+        final reason = '${module.id} seed $seed';
+        expect(controller.viewJumpRevision, revision, reason: reason);
+        expect(view.pan, camera.pan, reason: reason);
+        expect(view.zoom, camera.zoom, reason: reason);
+        expect(view.rotation, camera.rotation, reason: reason);
+        expect(view.deepAnchor, camera.deepAnchor, reason: reason);
+        expect(view.trajectory, camera.trajectory, reason: reason);
+        expect(controller.params['colorScheme'], before['colorScheme'],
+            reason: reason);
+      }
+    }
+  });
+
+  test('general randomization matches the production catalog baseline', () async {
     final stopwatch = Stopwatch()..start();
     final measured = <String, String>{};
     final registry = ModuleRegistry();

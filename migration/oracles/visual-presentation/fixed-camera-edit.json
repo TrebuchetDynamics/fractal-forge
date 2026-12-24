@@ -1,0 +1,113 @@
+{
+  "base_revision": "f50863a8b1f4e0b7c562b87c3acb6417cb5cebad",
+  "binding_changes": [
+    {
+      "after": "ef890697a33ff7be38405fe91f0318280daf8ab7cca237bd6e109e14043fca0b",
+      "before": "ccac42bf70b98389e1904e1c6668e42f9d91d78cbe62266e816f7efcf111cab2",
+      "map": "param-interpolation",
+      "path": "lib/core/controllers/fractal_controller.dart"
+    },
+    {
+      "after": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "before": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ef890697a33ff7be38405fe91f0318280daf8ab7cca237bd6e109e14043fca0b",
+      "before": "ccac42bf70b98389e1904e1c6668e42f9d91d78cbe62266e816f7efcf111cab2",
+      "map": "physical-events",
+      "path": "lib/core/controllers/fractal_controller.dart"
+    },
+    {
+      "after": "250e38aaac63610f8724c94ee66a21d2c9e0ef8931baac92c4e9a53e317117b2",
+      "before": "5e95c9e67dec296a69d9f8887c22f4d36b51d1b901e7ad289a5ffc31164615be",
+      "map": "physical-events",
+      "path": "lib/features/history/history_provider.dart"
+    },
+    {
+      "after": "7b57b3141556b1766c4319f25498dc19e16202560fcb258d98e35384173b8a5d",
+      "before": "c5fd8a30e409af2c1e42bb340c892b02011c4fd76f82b62ae339dff10366558e",
+      "map": "physical-events",
+      "path": "lib/features/renderer/widgets/renderer/input/gesture_handler.dart"
+    },
+    {
+      "after": "ce14a490b09c7b8950bbb061b9c440e9dea76672bd7cd84ba0f8f3096e752b56",
+      "before": "46a9c66394b74bc83a76b0e977bceef7dec819f69bca509d19f1a6f823a009f0",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_controls_hud.dart"
+    },
+    {
+      "after": "a32d985e57659d6c36e834eeaf0c6f56437c566bc23f19d4ceb6dbc2dd80e461",
+      "before": "66b7f8ba5915c4cacc9673e7335c5b2669ea9db21618cf3ce9df9bef42f529b6",
+      "map": "physical-events",
+      "path": "lib/features/viewer/navigation/viewer_history.dart"
+    },
+    {
+      "after": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "before": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ef890697a33ff7be38405fe91f0318280daf8ab7cca237bd6e109e14043fca0b",
+      "before": "ccac42bf70b98389e1904e1c6668e42f9d91d78cbe62266e816f7efcf111cab2",
+      "map": "precision-replay",
+      "path": "lib/core/controllers/fractal_controller.dart"
+    },
+    {
+      "after": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "before": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ef890697a33ff7be38405fe91f0318280daf8ab7cca237bd6e109e14043fca0b",
+      "before": "ccac42bf70b98389e1904e1c6668e42f9d91d78cbe62266e816f7efcf111cab2",
+      "map": "randomization",
+      "path": "lib/core/controllers/fractal_controller.dart"
+    },
+    {
+      "after": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "before": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ef890697a33ff7be38405fe91f0318280daf8ab7cca237bd6e109e14043fca0b",
+      "before": "ccac42bf70b98389e1904e1c6668e42f9d91d78cbe62266e816f7efcf111cab2",
+      "map": "reference",
+      "path": "lib/core/controllers/fractal_controller.dart"
+    },
+    {
+      "after": "7b57b3141556b1766c4319f25498dc19e16202560fcb258d98e35384173b8a5d",
+      "before": "c5fd8a30e409af2c1e42bb340c892b02011c4fd76f82b62ae339dff10366558e",
+      "map": "reference",
+      "path": "lib/features/renderer/widgets/renderer/input/gesture_handler.dart"
+    },
+    {
+      "after": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "before": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ef890697a33ff7be38405fe91f0318280daf8ab7cca237bd6e109e14043fca0b",
+      "before": "ccac42bf70b98389e1904e1c6668e42f9d91d78cbe62266e816f7efcf111cab2",
+      "map": "state-replay",
+      "path": "lib/core/controllers/fractal_controller.dart"
+    },
+    {
+      "after": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "before": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "80c46ec4ff2801431f5ab61b75b183119e0809700767682309c777eb804a7afd",
+  "compiled_artifacts": [],
+  "parent_identity": "a509d62796bef0552c01b2045ceca2fab741728b586f990ac253d17bd3e84baf",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "FIXED-CAMERA-EDIT"
+}

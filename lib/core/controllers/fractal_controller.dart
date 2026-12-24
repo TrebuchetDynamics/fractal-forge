@@ -727,23 +727,53 @@ class FractalController extends ChangeNotifier {
       ? param.preserveOnRandomize
       : preserveOnRandomize(param);
 
-  /// Randomizes parameters, normally keeping the current palette and quality.
+  /// Edit changes the current fractal in place. Never choose a new camera.
+  void randomizeEditParams({bool animate = true, Random? random}) =>
+      _randomizeParams(animate, random, parametersOnly: true);
+
+  /// General randomization, including the preset and camera fallback.
   ///
   /// With no shape parameter, glide to another preset or sample a camera
   /// near the default. Set [animate] to false to apply the target immediately.
-  void randomizeParams({bool animate = true, Random? random}) {
+  void randomizeParams({bool animate = true, Random? random}) =>
+      _randomizeParams(animate, random, parametersOnly: false);
+
+  void _randomizeParams(bool animate, Random? random,
+      {required bool parametersOnly}) {
     final source = random ?? Random();
     if (_module.id == 'number_wall') {
       unawaited(randomizeNumberWall(seed: source.nextInt(0x7fffffff)));
       return;
     }
     cancelNumberWallRequest();
+    // Changing Burning Ship's power above the legacy ceiling would cause
+    // notifyListeners to clamp the zoom, even without a camera animation.
+    final lockPower = parametersOnly &&
+        _module.id == 'burning_ship' &&
+        _view.zoom > FractalViewInputBounds.legacyMaxZoom;
     var target = randomFractalParams(
       _module.parameters,
       _params,
       source,
-      keep: _keepOnRandomize,
+      keep: parametersOnly
+          ? (p) => preserveOnRandomize(p) || (lockPower && p.id == 'power')
+          : _keepOnRandomize,
     );
+    if (parametersOnly && target == null) {
+      // Fixed formulas such as Mandelbrot expose detail and escape settings
+      // instead of a shape control. Respect explicit schema exclusions.
+      target = randomFractalParams(
+        _module.parameters,
+        _params,
+        source,
+        keep: (p) => p.preserveOnRandomize ||
+            (p.id != 'iterations' && p.id != 'bailout'),
+      );
+      if (target == null) {
+        cancelParamAnimation();
+        return;
+      }
+    }
     FractalViewState? view;
     if (target == null) {
       final preset = _randomBuiltInPreset(source);
@@ -982,9 +1012,9 @@ class FractalController extends ChangeNotifier {
     Object target,
     double t,
   ) {
-    // The target keeps the current value and can pick up adaptive iterations
-    // when the user zooms during the animation.
-    if (_keepOnRandomize(param)) return target;
+    // Keep adaptive iteration increases already applied by a user zoom.
+    // A detail-only Edit can instead have a new target to interpolate.
+    if (_keepOnRandomize(param) && _params[param.id] == target) return target;
     // Choices cannot glide. Switch them on the first tick, while the picture
     // starts to move, so that the last tick changes numbers only.
     if (param.type == FractalParamType.boolean ||

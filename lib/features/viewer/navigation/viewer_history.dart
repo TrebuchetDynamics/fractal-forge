@@ -22,6 +22,6 @@ void _viewerRandomizeParams(BuildContext context, FractalController controller,
   if (primaryEdit && history != null && controller.module.id != 'number_wall') {
     history.startEdit(controller);
   } else {
-    controller.randomizeParams();
+    controller.randomizeEditParams();
   }
 }

@@ -2152,6 +2152,14 @@ const maintenanceStages = <MaintenanceStage>[
   MaintenanceStage('COMPACT-VISUAL-BINDINGS-1098', [
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('FIXED-CAMERA-EDIT', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/features/history/history_provider.dart',
+    'lib/features/renderer/widgets/renderer/input/gesture_handler.dart',
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'lib/features/viewer/navigation/viewer_history.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

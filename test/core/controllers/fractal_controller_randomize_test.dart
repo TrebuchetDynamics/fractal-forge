@@ -18,6 +18,49 @@ void main() {
     addTearDown(controller.dispose);
   });
 
+  testWidgets('Edit never moves the camera, including interrupted edits', (
+    tester,
+  ) async {
+    for (final id in ['mandelbrot', 'julia', 'mandelbulb', 'angrybrot']) {
+      controller.selectModule(registry.byId(id), animate: false);
+      controller.updateZoom(3);
+      final camera = _camera(controller.view);
+      final revision = controller.viewJumpRevision;
+      final start = controller.params;
+      for (final seed in [1, 2]) {
+        controller.randomizeEditParams(random: Random(seed));
+        expect(controller.paramAnimationOwnsView, isFalse, reason: id);
+        for (var tick = 0; tick < (seed == 1 ? 6 : 36); tick++) {
+          await tester.pump(const Duration(milliseconds: 16));
+          expect(_camera(controller.view), camera, reason: id);
+          expect(controller.viewJumpRevision, revision, reason: id);
+          expect(controller.params['colorScheme'], start['colorScheme']);
+        }
+      }
+      expect(controller.params, isNot(start), reason: id);
+      if (id == 'julia') {
+        expect(controller.params['iterations'], start['iterations']);
+        expect(controller.params['bailout'], start['bailout']);
+      }
+    }
+  });
+
+  test('deep Burning Ship Edit preserves the recurrence and exact anchor', () {
+    controller.selectModule(registry.byId('burning_ship'), animate: false);
+    controller.deepZoomBackend.value = true;
+    controller.updateParam('power', 2);
+    controller.updateZoom(1e24);
+    final start = controller.view;
+    expect(start.zoom, 1e24);
+    expect(start.deepAnchor, isNotNull);
+    final params = controller.params;
+    controller.randomizeEditParams(animate: false, random: Random(1));
+    expect(controller.params, isNot(params));
+    expect(controller.params['power'], 2);
+    expect(_camera(controller.view), _camera(start));
+    expect(controller.view.deepAnchor, start.deepAnchor);
+  });
+
   test(
     '50 seeded Julia randomizations vary the seed without changing quality',
     () {
@@ -67,7 +110,7 @@ void main() {
   );
 
   testWidgets(
-    'Edit moves to a new place when a module has no shape parameter',
+    'General randomization moves to a new place when a module has no shape parameter',
     (tester) async {
       final triangle = registry.byId('sierpinski_triangle');
       controller.selectModule(triangle, animate: false);
@@ -88,7 +131,7 @@ void main() {
     },
   );
 
-  testWidgets('Edit animates the view and does not jump', (tester) async {
+  testWidgets('General randomization animates the view and does not jump', (tester) async {
     for (final id in ['mandelbrot', 'sierpinski_triangle']) {
       controller.selectModule(registry.byId(id), animate: false);
       final start = controller.view;
@@ -114,7 +157,7 @@ void main() {
     }
   });
 
-  testWidgets('another Edit starts on screen and manual input takes over', (
+  testWidgets('another general randomization starts on screen and manual input takes over', (
     tester,
   ) async {
     controller.randomizeParams(random: Random(1));
@@ -131,7 +174,7 @@ void main() {
   });
 
   test(
-    'palette-only presets leave no distinct target, so Edit samples a view',
+    'palette-only presets leave no distinct target, so general randomization samples a view',
     () {
       final module = registry.byId('angrybrot');
       expect(module.builtInPresets.length, greaterThanOrEqualTo(2));
@@ -201,6 +244,16 @@ void main() {
       animate: false,
     );
   }
+
+  test('Edit stays still when no parameter can vary, even with presets', () {
+    selectCoarseModule(secondPreset: true);
+    final before = controller.params;
+    final start = controller.view;
+    controller.randomizeEditParams(random: Random(1));
+    expect(controller.params, before);
+    expect(controller.isAnimatingParams, isFalse);
+    expect(_camera(controller.view), _camera(start));
+  });
 
   testWidgets('reset drops only the camera of a numeric preset glide', (
     tester,
