@@ -159,7 +159,7 @@
       "component_setup_mode": "isolated-public-widget",
       "browser": {
         "available": false,
-        "exclusion_reason": "HistorySheet has no established shipping launcher"
+        "exclusion_reason": "Standalone modal fixture; holding catalog opens the floating viewer panel instead"
       },
       "required_actions": [
         "Close",
@@ -176,7 +176,7 @@
       "component_setup_mode": "isolated-public-widget",
       "browser": {
         "available": false,
-        "exclusion_reason": "HistorySheet has no established shipping launcher"
+        "exclusion_reason": "Standalone modal fixture; holding catalog opens the floating viewer panel instead"
       },
       "required_actions": [
         "Close",
@@ -193,7 +193,7 @@
       "component_setup_mode": "isolated-public-widget",
       "browser": {
         "available": false,
-        "exclusion_reason": "nested HistorySheet fixture only"
+        "exclusion_reason": "Nested standalone modal fixture; the viewer uses the floating panel"
       },
       "required_actions": [
         "Cancel",

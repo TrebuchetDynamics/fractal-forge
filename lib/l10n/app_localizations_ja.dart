@@ -4574,6 +4574,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerBackToCatalog => '図鑑に戻る';
 
   @override
+  String get viewerHistoryTouchHint => '長押しで履歴とお気に入りを開きます。';
+
+  @override
+  String get viewerHistoryHint => '長押しまたは Shift+Enter で履歴とお気に入りを開きます。';
+
+  @override
+  String get historyReplayFailed => 'このビューを開けませんでした。別のビューを選んでください。';
+
+  @override
   String get viewerAddToFavorites => 'お気に入りに追加';
 
   @override

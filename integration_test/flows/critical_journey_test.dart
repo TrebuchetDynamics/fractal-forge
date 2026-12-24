@@ -182,6 +182,19 @@ void main() {
             find.byKey(const ValueKey('viewerPaletteButton')), findsOneWidget);
 
         // ------------------------------------------------------------------
+        // The catalog hold opens a local panel. System Back closes only that
+        // panel; the same viewer must still accept Share and the final Back.
+        final catalog = find.byKey(const Key('viewerBackToCatalogButton'));
+        final viewer = tester.element(viewerFabColumn);
+        await tester.longPress(catalog);
+        await pumpForUiTransition(tester);
+        expect(find.text('Favorites'), findsOneWidget);
+        expect(catalog.hitTestable(), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await pumpForUiTransition(tester);
+        expect(find.byKey(const Key('viewerPanel')), findsNothing);
+        expect(tester.element(viewerFabColumn), same(viewer));
+
         // Step 6: Tap Share to reach image output and Copy link
         // ------------------------------------------------------------------
         await openSaveShareTools(tester);
@@ -224,8 +237,7 @@ void main() {
         // ------------------------------------------------------------------
         // Step 7: Go back to catalog
         // ------------------------------------------------------------------
-        // The redesigned viewer relies on system back (Navigator.maybePop via
-        // gesture); simulate the platform back request.
+        // With no panel open the same platform back request leaves the viewer.
         await tester.binding.handlePopRoute();
         await tester.pump();
         await tester.pump(const Duration(seconds: 1));

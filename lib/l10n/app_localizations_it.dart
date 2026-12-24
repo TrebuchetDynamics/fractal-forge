@@ -4795,6 +4795,18 @@ class AppLocalizationsIt extends AppLocalizations {
   String get viewerBackToCatalog => 'Torna al catalogo';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Tieni premuto per aprire Cronologia e Preferiti.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Tieni premuto o premi Maiusc+Invio per aprire Cronologia e Preferiti.';
+
+  @override
+  String get historyReplayFailed =>
+      'Impossibile aprire questa vista. Scegline un’altra.';
+
+  @override
   String get viewerAddToFavorites => 'Aggiungi ai preferiti';
 
   @override

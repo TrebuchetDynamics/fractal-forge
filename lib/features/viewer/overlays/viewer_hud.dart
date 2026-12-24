@@ -82,8 +82,6 @@ Widget _viewerBuildViewerTitleChip(
   final l10n = AppLocalizations.of(context)!;
   final colors = Theme.of(context).colorScheme;
   final name = controller.module.displayName(l10n);
-  final maxWidth =
-      math.max(0.0, math.min(360.0, MediaQuery.sizeOf(context).width - 96));
   final radius = BorderRadius.circular(12);
   return ClipRRect(
     key: const Key('viewerTitleChip'),
@@ -121,7 +119,7 @@ Widget _viewerBuildViewerTitleChip(
           label: l10n.viewerShowFormulaAndLimits(name),
           excludeSemantics: true,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxWidth),
+            constraints: const BoxConstraints(maxWidth: 360),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -129,6 +127,7 @@ Widget _viewerBuildViewerTitleChip(
                   child: Text(
                     name,
                     key: const Key('viewerTitleChipText'),
+                    textAlign: TextAlign.center,
                     maxLines: compact ? 1 : 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelMedium.copyWith(
@@ -223,6 +222,8 @@ Widget _viewerBuildChromeHeader(
   required bool compact,
   required bool showBack,
   required VoidCallback? onBack,
+  required FocusNode catalogFocus,
+  required VoidCallback? onHistory,
   required String? favoriteCatalogId,
   required bool canFavorite,
   Widget? extra,
@@ -240,32 +241,28 @@ Widget _viewerBuildChromeHeader(
       : null;
   final row = Row(
     children: [
-      if (showBack) _viewerBuildBackButton(context, onPressed: onBack),
+      if (showBack)
+        _viewerBuildBackButton(
+          context,
+          focusNode: catalogFocus,
+          onPressed: onBack,
+          onHistory: onHistory,
+        ),
       if (showBack && showTitle) const SizedBox(width: 12),
       if (title != null)
-        Flexible(
+        Expanded(
           child: Column(
             mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              if (favorite == null || stackActions)
-                title
-              else
-                Row(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Flexible(child: title),
-                    const SizedBox(width: 8),
-                    favorite,
-                  ],
-                ),
-              if (extra != null) ...[
-                const SizedBox(height: 8),
-                extra,
-              ],
+              title,
+              if (extra != null) ...[const SizedBox(height: 8), extra],
             ],
           ),
         ),
+      if (!stackActions && favorite != null) ...[
+        const SizedBox(width: 8),
+        favorite,
+      ],
       if (!stackActions && trailing != null) ...[
         const SizedBox(width: 8),
         trailing,
@@ -356,13 +353,23 @@ Widget? _viewerBuildFavoriteButton(
   );
 }
 
-Widget _viewerBuildBackButton(BuildContext context, {VoidCallback? onPressed}) {
+Widget _viewerBuildBackButton(
+  BuildContext context, {
+  required FocusNode focusNode,
+  required VoidCallback? onPressed,
+  required VoidCallback? onHistory,
+}) {
   final l10n = AppLocalizations.of(context)!;
   final colors = Theme.of(context).colorScheme;
   final largeTargets =
       context.watch<AccessibilityService?>()?.largeTargetsEnabled == true;
-  return IconButton(
-    key: const Key('viewerBackToCatalogButton'),
+  final touch = !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  final button = IconButton(
+    key: _FractalViewerScreenState._catalogHeader,
+    focusNode: focusNode,
+    onLongPress: onHistory,
     tooltip: l10n.viewerBackToCatalog,
     style: IconButton.styleFrom(
       visualDensity: VisualDensity.standard,
@@ -381,15 +388,25 @@ Widget _viewerBuildBackButton(BuildContext context, {VoidCallback? onPressed}) {
           color: colors.surface,
           shape: BoxShape.circle,
           border: Border.all(
-              color: Theme.of(context).dividerTheme.color ??
-                  colors.outlineVariant),
+            color:
+                Theme.of(context).dividerTheme.color ?? colors.outlineVariant,
+          ),
         ),
-        child: Icon(
-          Icons.menu_rounded,
-          size: largeTargets ? 24 : 20,
-          semanticLabel: l10n.viewerBackToCatalog,
+        child: Semantics(
+          label: l10n.viewerBackToCatalog,
+          hint: onHistory == null
+              ? null
+              : touch ? l10n.viewerHistoryTouchHint : l10n.viewerHistoryHint,
+          child: Icon(Icons.menu_rounded, size: largeTargets ? 24 : 20),
         ),
       ),
     ),
+  );
+  if (onHistory == null) return button;
+  return CallbackShortcuts(
+    bindings: {
+      const SingleActivator(LogicalKeyboardKey.enter, shift: true): onHistory,
+    },
+    child: button,
   );
 }

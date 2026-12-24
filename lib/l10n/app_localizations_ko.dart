@@ -4576,6 +4576,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerBackToCatalog => '목록으로 돌아가기';
 
   @override
+  String get viewerHistoryTouchHint => '길게 눌러 기록과 즐겨찾기를 여세요.';
+
+  @override
+  String get viewerHistoryHint => '길게 누르거나 Shift+Enter를 눌러 기록과 즐겨찾기를 여세요.';
+
+  @override
+  String get historyReplayFailed => '이 보기를 열 수 없습니다. 다른 보기를 선택하세요.';
+
+  @override
   String get viewerAddToFavorites => '즐겨찾기에 추가';
 
   @override

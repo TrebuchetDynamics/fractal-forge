@@ -4701,6 +4701,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get viewerBackToCatalog => 'Về danh mục';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Nhấn giữ để mở Lịch sử và Mục yêu thích.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Nhấn giữ hoặc nhấn Shift+Enter để mở Lịch sử và Mục yêu thích.';
+
+  @override
+  String get historyReplayFailed =>
+      'Không thể mở chế độ xem này. Hãy chọn chế độ xem khác.';
+
+  @override
   String get viewerAddToFavorites => 'Thêm vào yêu thích';
 
   @override

@@ -4691,6 +4691,17 @@ class AppLocalizationsFa extends AppLocalizations {
   String get viewerBackToCatalog => 'بازگشت به فهرست';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'برای باز کردن سابقه و موارد دلخواه، فشار دهید و نگه دارید.';
+
+  @override
+  String get viewerHistoryHint =>
+      'برای باز کردن سابقه و موارد دلخواه، فشار دهید و نگه دارید یا ⁦Shift+Enter⁩ را بزنید.';
+
+  @override
+  String get historyReplayFailed => 'این نما باز نشد. نمای دیگری انتخاب کنید.';
+
+  @override
   String get viewerAddToFavorites => 'افزودن به علاقه‌مندی‌ها';
 
   @override

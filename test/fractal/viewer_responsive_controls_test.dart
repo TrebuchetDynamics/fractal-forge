@@ -284,6 +284,87 @@ void main() {
     expect(target.hitTestable(), findsOneWidget);
   }
 
+  for (final width in [320.0, 1024.0]) {
+    testWidgets('catalog hold replaces short Controls once at $width', (
+      tester,
+    ) async {
+      await open(
+        tester,
+        size: Size(width, 180),
+        toolbarOnly: true,
+        padding: EdgeInsets.zero,
+        viewPadding: EdgeInsets.zero,
+      );
+      final edit = find.byKey(const Key('viewerControlsButton'));
+      await reveal(tester, edit);
+      await tester.longPress(edit);
+      await tester.pumpAndSettle();
+      expect(find.byType(FractalControlsHud), findsOneWidget);
+      final back = find.byKey(const Key('viewerBackToCatalogButton'));
+      expect(back, findsOneWidget);
+      await tester.longPress(back);
+      await tester.pumpAndSettle();
+      expect(find.byType(FractalControlsHud), findsNothing);
+      expect(find.text('Favorites'), findsOneWidget);
+      final panel = find.byKey(const Key('viewerPanel'));
+      expect(tester.getRect(panel).overlaps(tester.getRect(back)), isFalse);
+      expect(back.hitTestable(), findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(back.hitTestable(), findsOneWidget);
+      expect(find.text('Favorites'), findsNothing);
+    });
+  }
+
+  testWidgets('two long RTL titles keep their full names and clear actions', (
+    tester,
+  ) async {
+    const locale = Locale('ar');
+    final l10n = await AppLocalizations.delegate.load(locale);
+    final modules = registry.modules.toList()
+      ..sort(
+        (a, b) =>
+            b.displayName(l10n).length.compareTo(a.displayName(l10n).length),
+      );
+    await open(
+      tester,
+      size: const Size(320, 640),
+      toolbarOnly: true,
+      locale: locale,
+      large: true,
+      scale: 2,
+    );
+    for (final module in modules.take(2)) {
+      controller.selectModule(module, animate: false);
+      await tester.pumpAndSettle();
+      final title = find.byKey(const Key('viewerTitleChip'));
+      expect(
+        find.bySemanticsLabel(
+          l10n.viewerShowFormulaAndLimits(module.displayName(l10n)),
+        ),
+        findsOneWidget,
+      );
+      final back = find.byKey(const Key('viewerBackToCatalogButton'));
+      expect(tester.getSize(back), const Size.square(56));
+      expect(tester.getRect(title).overlaps(tester.getRect(back)), isFalse);
+      for (final control
+          in find.byType(FloatingActionButtonWidget).evaluate()) {
+        expect(
+          tester
+              .getRect(title)
+              .overlaps(tester.getRect(find.byWidget(control.widget))),
+          isFalse,
+        );
+      }
+      await tester.longPress(back);
+      await tester.pumpAndSettle();
+      expect(find.text(l10n.historyTabFavorites), findsOneWidget);
+      await tester.tap(find.byKey(const Key('viewerPanelClose')));
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull);
+    }
+  });
+
   testWidgets('small phone keeps Mix, categories and catalog reachable',
       (tester) async {
     await open(tester, size: const Size(320, 480), toolbarOnly: true);

@@ -9,7 +9,7 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:intl/intl.dart';
 
-/// A modal bottom sheet displaying exploration history and favorites.
+/// Browses recent and saved views in a modal sheet or the viewer panel.
 ///
 /// Provides:
 /// - Back/forward navigation buttons
@@ -19,7 +19,23 @@ import 'package:intl/intl.dart';
 ///
 /// {@category Widgets}
 class HistorySheet extends StatefulWidget {
-  const HistorySheet({super.key});
+  /// Standalone modal with its own close and navigation controls.
+  const HistorySheet({super.key})
+      : shouldCommit = null,
+        onSelected = null;
+
+  /// Use the viewer's bounded panel and close control instead of a modal route.
+  const HistorySheet.panel({
+    super.key,
+    required this.shouldCommit,
+    required this.onSelected,
+  });
+
+  /// Whether the original panel still owns its controller and pane.
+  final bool Function()? shouldCommit;
+
+  /// Dismiss only the opening whose selection succeeded.
+  final VoidCallback? onSelected;
 
   @override
   State<HistorySheet> createState() => _HistorySheetState();
@@ -28,6 +44,8 @@ class HistorySheet extends StatefulWidget {
 class _HistorySheetState extends State<HistorySheet>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
+  int _selection = 0;
+  HistoryEntry? _failedEntry;
   final TextEditingController _nameController = TextEditingController();
 
   @override
@@ -47,50 +65,71 @@ class _HistorySheetState extends State<HistorySheet>
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
 
+    if (widget.onSelected != null) return _browser(context, l10n, null);
     return AppDraggableBottomSheet(
       initialChildSize: 0.6,
       minChildSize: 0.3,
       maxChildSize: 0.9,
       childrenBuilder: (context, scrollController) => [
-        Expanded(
-          child: FocusTraversalGroup(
-            policy: WidgetOrderTraversalPolicy(
-              // Tab can wrap from the list back to an offscreen header.
-              requestFocusCallback: (node,
-                  {alignmentPolicy, alignment, duration, curve}) {
-                node.requestFocus();
-                Scrollable.ensureVisible(node.context!, alignment: 0.5);
-              },
-            ),
-            // Keep wrap-around traversal under this reveal policy, rather
-            // than the modal route's directional keep-visible policy.
-            child: FocusScope(
-              child: NestedScrollView(
-                controller: scrollController,
-                headerSliverBuilder: (context, innerBoxIsScrolled) => [
-                  SliverToBoxAdapter(
-                    child: Column(
+        Expanded(child: _browser(context, l10n, scrollController)),
+      ],
+    );
+  }
+
+  Widget _browser(
+    BuildContext context,
+    AppLocalizations l10n,
+    ScrollController? scrollController,
+  ) {
+    return FocusTraversalGroup(
+      policy: WidgetOrderTraversalPolicy(
+        // Tab can wrap from the list back to an offscreen header.
+        requestFocusCallback: (node,
+            {alignmentPolicy, alignment, duration, curve}) {
+          node.requestFocus();
+          Scrollable.ensureVisible(node.context!, alignment: 0.5);
+        },
+      ),
+      // Keep wrap-around traversal under this reveal policy, rather
+      // than the modal route's directional keep-visible policy.
+      child: FocusScope(
+        child: NestedScrollView(
+          controller: scrollController,
+          headerSliverBuilder: (context, innerBoxIsScrolled) => [
+            SliverToBoxAdapter(
+              child: Column(
+                children: [
+                  if (widget.onSelected == null) ...[
+                    _buildHeader(context, l10n),
+                    const SizedBox(height: AppSpacing.md),
+                    _buildTabBar(l10n),
+                  ] else
+                    Row(
                       children: [
-                        _buildHeader(context, l10n),
-                        const SizedBox(height: AppSpacing.md),
-                        _buildTabBar(l10n),
-                        const SizedBox(height: AppSpacing.sm),
+                        Expanded(child: _buildTabBar(l10n)),
+                        Consumer<HistoryProvider>(
+                          builder: (context, history, _) => _SaveFavoriteButton(
+                            isFavorite: history.isCurrentFavorite(),
+                            onSave: () =>
+                                _showSaveFavoriteDialog(context, history),
+                          ),
+                        ),
                       ],
                     ),
-                  ),
+                  const SizedBox(height: AppSpacing.sm),
                 ],
-                body: TabBarView(
-                  controller: _tabController,
-                  children: [
-                    _buildHistoryList(context, l10n),
-                    _buildFavoritesList(context, l10n),
-                  ],
-                ),
               ),
             ),
+          ],
+          body: TabBarView(
+            controller: _tabController,
+            children: [
+              _buildHistoryList(context, l10n),
+              _buildFavoritesList(context, l10n),
+            ],
           ),
         ),
-      ],
+      ),
     );
   }
 
@@ -171,7 +210,10 @@ class _HistorySheetState extends State<HistorySheet>
     return Consumer<HistoryProvider>(
       builder: (context, history, _) {
         return Padding(
-          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.lg),
+          padding: EdgeInsets.symmetric(
+            horizontal:
+                widget.onSelected == null ? AppSpacing.lg : AppSpacing.xs,
+          ),
           child: Container(
             decoration: BoxDecoration(
               color: AppColors.surfaceVariant,
@@ -179,6 +221,9 @@ class _HistorySheetState extends State<HistorySheet>
             ),
             child: TabBar(
               controller: _tabController,
+              labelPadding: widget.onSelected == null
+                  ? null
+                  : const EdgeInsets.symmetric(horizontal: 4),
               indicatorSize: TabBarIndicatorSize.tab,
               indicator: BoxDecoration(
                 color: AppColors.primary,
@@ -194,8 +239,10 @@ class _HistorySheetState extends State<HistorySheet>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.history_rounded, size: 18),
-                      const SizedBox(width: 6),
+                      if (widget.onSelected == null) ...[
+                        const Icon(Icons.history_rounded, size: 18),
+                        const SizedBox(width: 6),
+                      ],
                       // Flexible: the tab label sits in a bounded Row beside an
                       // icon and a count badge, and overflowed by 21-23px at
                       // 1.0x on a 360-wide screen before this.
@@ -217,8 +264,10 @@ class _HistorySheetState extends State<HistorySheet>
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      const Icon(Icons.star_rounded, size: 18),
-                      const SizedBox(width: 6),
+                      if (widget.onSelected == null) ...[
+                        const Icon(Icons.star_rounded, size: 18),
+                        const SizedBox(width: 6),
+                      ],
                       // Flexible: the tab label sits in a bounded Row beside an
                       // icon and a count badge, and overflowed by 21-23px at
                       // 1.0x on a 360-wide screen before this.
@@ -271,12 +320,13 @@ class _HistorySheetState extends State<HistorySheet>
           itemBuilder: (context, index) {
             final entry = entries[index];
             final isCurrent = entry.id == currentId;
-            return FadeIn(
-              delay: Duration(milliseconds: index * 30),
+            return _entry(
+              entry,
+              index,
               child: _HistoryEntryTile(
                 entry: entry,
                 isCurrent: isCurrent,
-                onTap: () => _jumpToEntry(context, history, entry),
+                onTap: () => _select(history, entry, favorite: false),
                 onSaveAsFavorite: () => _showSaveFavoriteDialog(
                   context,
                   history,
@@ -314,11 +364,12 @@ class _HistorySheetState extends State<HistorySheet>
           itemCount: favorites.length,
           itemBuilder: (context, index) {
             final entry = favorites[index];
-            return FadeIn(
-              delay: Duration(milliseconds: index * 30),
+            return _entry(
+              entry,
+              index,
               child: _FavoriteEntryTile(
                 entry: entry,
-                onTap: () => _applyFavorite(context, history, entry),
+                onTap: () => _select(history, entry, favorite: true),
                 onRename: () =>
                     _showRenameFavoriteDialog(context, history, entry),
                 onDelete: () => _confirmDeleteFavorite(context, history, entry),
@@ -327,6 +378,20 @@ class _HistorySheetState extends State<HistorySheet>
           },
         );
       },
+    );
+  }
+
+  Widget _entry(HistoryEntry entry, int index, {required Widget child}) {
+    return FadeIn(
+      delay: Duration(milliseconds: index * 30),
+      child: Column(children: [
+        child,
+        if (identical(entry, _failedEntry))
+          Semantics(
+            liveRegion: true,
+            child: Text(AppLocalizations.of(context)!.historyReplayFailed),
+          ),
+      ]),
     );
   }
 
@@ -347,24 +412,34 @@ class _HistorySheetState extends State<HistorySheet>
         shouldCommit: () => _ownsController(controller));
   }
 
-  Future<bool> _jumpToEntry(
-    BuildContext context,
+  Future<void> _select(
     HistoryProvider history,
-    HistoryEntry entry,
-  ) {
+    HistoryEntry entry, {
+    required bool favorite,
+  }) async {
     final controller = context.read<FractalController>();
-    return history.replayEntry(entry, controller,
-        shouldCommit: () => _ownsController(controller));
-  }
-
-  Future<bool> _applyFavorite(
-    BuildContext context,
-    HistoryProvider history,
-    HistoryEntry entry,
-  ) {
-    final controller = context.read<FractalController>();
-    return history.replayFavorite(entry, controller,
-        shouldCommit: () => _ownsController(controller));
+    final selection = ++_selection;
+    bool ownsSelection() =>
+        selection == _selection &&
+        _ownsController(controller) &&
+        identical(context.read<HistoryProvider>(), history) &&
+        (widget.shouldCommit?.call() ?? true);
+    if (!ownsSelection()) return;
+    bool accepted;
+    try {
+      final replay = favorite ? history.replayFavorite : history.replayEntry;
+      accepted = await replay(entry, controller, shouldCommit: ownsSelection);
+    } on Exception {
+      if (widget.onSelected == null) rethrow;
+      accepted = false;
+    }
+    // A successful replay may itself change the panel owner's module.
+    if (!mounted || selection != _selection) return;
+    if (accepted) {
+      widget.onSelected?.call();
+    } else if (widget.onSelected != null && ownsSelection()) {
+      setState(() => _failedEntry = entry);
+    }
   }
 
   void _showSaveFavoriteDialog(
@@ -408,7 +483,12 @@ class _HistorySheetState extends State<HistorySheet>
     if (entry != null) {
       history.saveAsFavorite(entry, name);
     } else {
-      history.saveCurrentAsFavorite(name);
+      history.saveCurrentAsFavorite(
+        name,
+        controller: widget.onSelected == null
+            ? null
+            : this.context.read<FractalController>(),
+      );
     }
 
     Navigator.pop(context);
@@ -606,13 +686,14 @@ class _CountBadge extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
       decoration: BoxDecoration(
-        color: AppColors.primary.withValues(alpha: 0.2),
+        // The selected tab itself uses primary. Keep its count visible.
+        color: Colors.black38,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Text(
         count.toString(),
         style: AppTypography.labelSmall.copyWith(
-          color: AppColors.primary,
+          color: Colors.white,
           fontWeight: FontWeight.w600,
         ),
       ),

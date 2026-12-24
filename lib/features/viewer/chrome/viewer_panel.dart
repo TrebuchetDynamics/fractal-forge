@@ -66,7 +66,8 @@ class ViewerPanelHost {
 
   /// Replace in one rebuild. The trigger's live render bounds anchor the panel;
   /// omit it for keyboard commands without a visible source. Use [ownSurface]
-  /// for editors with their own scrolling header and collapse controls.
+  /// for editors with their own scrolling header and collapse controls. Set
+  /// [scrollBody] to false for a bounded body that owns its scroll views.
   void show({
     required Object tool,
     required String title,
@@ -74,6 +75,7 @@ class ViewerPanelHost {
     required Size preferredSize,
     bool header = false,
     bool ownSurface = false,
+    bool scrollBody = true,
     required Widget Function(BuildContext, ViewerPanel) builder,
     ValueChanged<ViewerPanelClose>? onClose,
   }) {
@@ -90,6 +92,7 @@ class ViewerPanelHost {
       preferredSize,
       header,
       ownSurface,
+      scrollBody,
       builder,
       onClose,
     );
@@ -121,6 +124,7 @@ class ViewerPanel {
     this._size,
     this._header,
     this._ownSurface,
+    this._scrollBody,
     this._builder,
     this._onClose,
   );
@@ -131,6 +135,7 @@ class ViewerPanel {
   final Size _size;
   final bool _header;
   final bool _ownSurface;
+  final bool _scrollBody;
   final Widget Function(BuildContext, ViewerPanel) _builder;
   final ValueChanged<ViewerPanelClose>? _onClose;
 
@@ -496,11 +501,15 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             math.max(safe.left, safe.right - width),
           );
           final above = anchor.top - gap - safe.top;
-          final below = safe.bottom - anchor.bottom - gap;
+          // A header can have a second row below the trigger (zoom or actions).
+          final belowEdge = panel._header
+              ? math.max(safe.top, anchor.bottom + gap)
+              : anchor.bottom + gap;
+          final below = safe.bottom - belowEdge;
           final up = panel._header
               ? below < target + 56 && above > below
               : above >= target + 56 || above >= below;
-          final edge = up ? anchor.top - gap : anchor.bottom + gap;
+          final edge = up ? anchor.top - gap : belowEdge;
           // Keep 64% for artwork unless that would push a small menu
           // over the toolbar. Color retains its compact strip fallback.
           final artLimit = size.height * .64;
@@ -512,7 +521,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           final available = up ? edge - limit : below;
           // Preserve the toolbar and pointer when possible. Otherwise use the
           // safe edge, not a tiny list hidden behind a pinned title.
-          if (available >= target + 56 &&
+          if (available >= target + (panel._scrollBody ? 56 : 32) &&
               edge >= safe.top &&
               edge <= safe.bottom) {
             height = math.min(height, available);
@@ -625,18 +634,20 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             children: [
               if (!scrollHeader) header(),
               Expanded(
-                child: SingleChildScrollView(
-                  primary: false,
-                  child: preview == null
-                      ? panel._builder(context, panel)
-                      : Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            if (scrollHeader) header(),
-                            panel._builder(context, panel),
-                          ],
-                        ),
-                ),
+                child: !panel._scrollBody
+                    ? panel._builder(context, panel)
+                    : SingleChildScrollView(
+                        primary: false,
+                        child: preview == null
+                            ? panel._builder(context, panel)
+                            : Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  if (scrollHeader) header(),
+                                  panel._builder(context, panel),
+                                ],
+                              ),
+                      ),
               ),
             ],
           ),

@@ -4702,6 +4702,18 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewerBackToCatalog => 'Kembali ke katalog';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Tekan lama untuk membuka Riwayat dan Favorit.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Tekan lama atau tekan Shift+Enter untuk membuka Riwayat dan Favorit.';
+
+  @override
+  String get historyReplayFailed =>
+      'Tampilan ini tidak dapat dibuka. Pilih tampilan lain.';
+
+  @override
   String get viewerAddToFavorites => 'Tambahkan ke favorit';
 
   @override

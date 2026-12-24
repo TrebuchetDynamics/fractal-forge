@@ -11,6 +11,7 @@ import 'package:flutter_fractals/core/services/platform/accessibility_service.da
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
+import 'package:flutter_fractals/core/services/storage/history_store.dart';
 import 'package:flutter_fractals/core/services/storage/viewer_session_store.dart';
 import 'package:flutter_fractals/core/services/export/export_coordinator.dart';
 import 'package:flutter_fractals/features/catalog/fractal_catalog_screen.dart';
@@ -1334,6 +1335,46 @@ void main() {
           favorite ? Tristate.isTrue : Tristate.isFalse);
     }
 
+    testWidgets('saved views replay without starring or leaving the module',
+        (tester) async {
+      final store = await HistoryStore.create();
+      await tester.pumpWidget(FlutterFractalsApp(
+        presetStore: harness.presetStore,
+        historyStore: store,
+        accessibilityService: harness.accessibilityService,
+        rendererSettingsService: harness.rendererSettingsService,
+        locale: const Locale('en'),
+      ));
+      await searchMandelbrot(tester);
+      await tapAndSettle(tester, mandelbrotCard);
+      final controller = tester.element(viewerBack).read<FractalController>();
+      final initial = controller.view;
+      await tester.longPress(viewerBack);
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.text('Favorites'));
+      expect(find.text('No favorites yet'), findsOneWidget);
+      await tapAndSettle(tester, find.byTooltip('Save as favorite'));
+      await tester.enterText(find.byType(TextField), 'Home view');
+      await tapAndSettle(tester, find.text('Save'));
+      expect(store.loadFavorites().single.name, 'Home view');
+      await tapAndSettle(tester, find.byKey(const Key('viewerPanelClose')));
+      expectViewerStar(tester, 'Add to favorites', false);
+      await tapAndSettle(tester, viewerStar);
+      controller.updateZoom(6);
+      await tester.longPress(viewerBack);
+      await tester.pumpAndSettle();
+      await tapAndSettle(tester, find.text('Favorites'));
+      await tapAndSettle(tester, find.text('Home view'));
+      expect(find.byKey(const Key('viewerPanel')), findsNothing);
+      expect(tester.element(viewerBack).read<FractalController>(), same(controller));
+      expect(controller.view.zoom, initial.zoom);
+      expectViewerStar(tester, 'Remove from favorites', true);
+      await tapAndSettle(tester, viewerBack);
+      expect(mandelbrotCard, findsOneWidget);
+      expect(tester.widget<IconButton>(catalogStar).tooltip, 'Remove from favorites');
+      expect(store.loadFavorites(), hasLength(1));
+    });
+
     testWidgets('viewer favorites update the live catalog and persist',
         (tester) async {
       final semantics = tester.ensureSemantics();
@@ -1546,6 +1587,9 @@ void main() {
         final back = find.byKey(const Key('viewerBackToCatalogButton'));
         expect(back, findsOneWidget);
         expect(find.bySemanticsLabel('Back to catalog'), findsOneWidget);
+        // This harness deliberately omits the optional HistoryStore.
+        expect(tester.widget<IconButton>(back).onLongPress, isNull);
+        expect(tester.getSemantics(back).getSemanticsData().hint, isEmpty);
         expect(tester.getSemantics(back).rect.height, greaterThanOrEqualTo(48));
         expect(tester.getSize(back).height, greaterThanOrEqualTo(48));
         if (mode == 'normal') {

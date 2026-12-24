@@ -4711,6 +4711,18 @@ class AppLocalizationsBn extends AppLocalizations {
   String get viewerBackToCatalog => 'তালিকায় ফিরুন';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'ইতিহাস ও পছন্দের তালিকা খুলতে চেপে ধরে রাখুন।';
+
+  @override
+  String get viewerHistoryHint =>
+      'ইতিহাস ও পছন্দের তালিকা খুলতে চেপে ধরে রাখুন বা Shift+Enter চাপুন।';
+
+  @override
+  String get historyReplayFailed =>
+      'এই দৃশ্যটি খোলা যায়নি। অন্য একটি দৃশ্য বেছে নিন।';
+
+  @override
   String get viewerAddToFavorites => 'পছন্দে যোগ করুন';
 
   @override

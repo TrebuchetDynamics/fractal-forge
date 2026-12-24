@@ -11,6 +11,7 @@ import 'package:flutter_fractals/core/services/storage/history_store.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/history/history_provider.dart';
 import 'package:flutter_fractals/features/history/history_sheet.dart';
+import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
@@ -24,6 +25,7 @@ import '../helpers/ui_overlay_capture_harness.dart'
 /// tiles, count badges and the position label are all present.
 Future<void> _pumpSheet(
   WidgetTester tester, {
+  HistorySheet sheet = const HistorySheet(),
   double textScale = 1.0,
   Locale locale = const Locale('en'),
   List<HistoryEntry> favorites = const [],
@@ -56,7 +58,7 @@ Future<void> _pumpSheet(
               .copyWith(textScaler: TextScaler.linear(textScale)),
           child: child!,
         ),
-        home: const Scaffold(body: HistorySheet()),
+        home: Scaffold(body: sheet),
       ),
     ),
   );
@@ -390,6 +392,52 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
     });
+
+    for (final loss in ['pane', 'dispose', 'replace']) {
+      testWidgets('pending saved view loses panel ownership on $loss',
+          (tester) async {
+        var pane = 0;
+        final host = ViewerPanelHost(owner: () => pane, changed: () {});
+        addTearDown(host.dispose);
+        void open() => host.show(
+              tool: 'catalog', title: 'History', trigger: null,
+              preferredSize: const Size(460, 480),
+              builder: (_, panel) => const SizedBox(),
+            );
+        open();
+        final panel = host.active!;
+        final controller = _ControlledReplayController();
+        late HistoryProvider history;
+        await _pumpSheet(tester,
+            controllerOverride: controller,
+            onReady: (value) => history = value,
+            sheet: HistorySheet.panel(
+                shouldCommit: () => panel.isCurrent, onSelected: panel.close));
+        await history.clearHistory();
+        await tester.pumpAndSettle();
+        expect(find.text('No history yet'), findsOneWidget);
+        controller.updateZoom(2);
+        await tester.tap(find.text('Favorites'));
+        await tester.pumpAndSettle();
+        controller.gate = Completer<void>();
+        await tester.tap(find.text('Favourite One'));
+        await tester.pump();
+        if (loss == 'pane') {
+          pane++;
+        } else if (loss == 'dispose') {
+          await tester.pumpWidget(const SizedBox.shrink());
+        } else {
+          open();
+        }
+        final active = host.active;
+        controller.gate!.complete();
+        await tester.pumpAndSettle();
+        expect(controller.view.zoom, 2);
+        expect(history.historyCount, 0);
+        expect(host.active, same(active));
+        expect(tester.takeException(), isNull);
+      });
+    }
 
     for (final loss in ['unmount', 'controller']) {
       testWidgets(

@@ -196,6 +196,14 @@ same one-step rule. Navigation, replacement or loss of viewer ownership cancels
 the owned interpolation. Mix → Random options → Parameters and Number Walls
 retain their own randomization paths.
 
+Tap **☰** to return to the catalog. Hold it (or focus it and press
+Shift+Enter) to browse **History** and **Favorites** over the current view.
+Use **Save as favorite** to name a view, including its camera and parameters.
+The star beside the title instead marks a module in the catalog. Selecting a
+view closes the panel only when the active pane accepts it. If it cannot open,
+choose another entry or close the panel. The curved arrow remains **Undo**;
+hold that arrow for **Redo**.
+
 Hold **Edit** (or press Shift+Enter) for floating Controls without randomizing.
 The header Controls button and the canvas menu also open the editor. On a phone,
 choose a parameter, step between sliders or use **Show all controls** for the
@@ -839,7 +847,7 @@ Source: the owner's `/autoresearch plan` request: back button is too intrusive a
 
 ### Bounded correction
 
-- VIEW-UI-01: use a compact circular Back to catalog button with three horizontal lines (`Icons.menu_rounded`) in the viewer header and full-height Controls. This distinguishes it from Undo’s curved arrow; it returns directly to the catalog without opening a menu. Keep the localized full label as tooltip and semantics; retain its stable key, direct catalog-pop behavior, absence when no route can pop, capture-mode suppression and export-disabled behavior. System Back must still dismiss overlays/cancel export according to existing tests. Do not make the hit target smaller to reduce visual obstruction: at least 48 logical pixels, and preserve 56px large-target mode. Keep the existing theme/high-contrast focus treatment. Place the title without colliding with the compact back control, safe-area insets or right rail. Exact title relocation beyond collision correction remains Proposed.
+- VIEW-UI-01: keep a single compact circular Back to catalog button (`Icons.menu_rounded`, `viewerBackToCatalogButton`) in the header, including with floating Controls open. A quick press or Enter returns directly to the catalog. When view history is available, hold, invoke the accessible long press or use Shift+Enter to open History and Favorites below the header. Keep the localized quick-action tooltip and label, a platform-specific secondary hint, 48px minimum target (56px in large-target mode) and theme/high-contrast focus treatment. Hide the control without a route to pop or in capture mode; disable it during export. System Back still dismisses panels or cancels export first. Center the title in the space between the actual controls and ellipsize without shortening its spoken formula label.
 - VIEW-UI-02: put the existing three-dot PopupMenuButton in a circular dark surface consistent with the adjacent actions, including disabled, pressed, hover and keyboard-focus states. Reuse the current popup and callbacks; no new menu framework or dependency. Preserve export/share-link/share-image and supported wallpaper entries, keys, semantic/focus ordering, platform availability and exporting disablement. Verify menu dismissal restores focus and invokes no action.
 - Additional screenshot findings: the rail is dense and visual weights are similar. Grouping/reducing visible actions is Proposed, not part of these two corrections. Preserve looper, Fourier and report direct-access guarantees and the existing secondary-only overflow decision in [BLOCKERS.md](../planning/BLOCKERS.md). The referenced historical card t_4fdf9ad0 is not present on the current board; do not fabricate its status or recreate it. No renderer, gesture, mathematical label, persistence or export-pixel changes.
 

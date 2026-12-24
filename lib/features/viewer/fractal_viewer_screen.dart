@@ -57,6 +57,7 @@ import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/features/export/video_export_sheet.dart';
 import 'package:flutter_fractals/features/wallpaper/wallpaper_options_sheet.dart';
 import 'package:flutter_fractals/features/history/history_provider.dart';
+import 'package:flutter_fractals/features/history/history_sheet.dart';
 import 'package:flutter_fractals/features/looper/looper_controller.dart';
 import 'package:flutter_fractals/features/looper/looper_sheet.dart';
 import 'package:flutter_fractals/features/presets/preset_sheet.dart';
@@ -319,6 +320,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   // Visual simplification state
   bool _fullscreenUnobtrusive = false;
   bool _showFullscreenHint = false;
+  static const _catalogHeader = Key('viewerBackToCatalogButton');
   static const _controlsHeader = Key('viewerEditParametersAction');
   bool _editingLoop = false;
   static const _chromeIdleDelay = Duration(seconds: 4);
@@ -683,6 +685,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       } else {
         _cancelFourierStartup();
       }
+    }
+    if (!identical(history, _historyProvider) &&
+        _panels.active?.tool == _catalogHeader) {
+      _panels.active!.close(ViewerPanelClose.detached);
     }
     _historyProvider = history;
     if (kIsWeb && !widget.captureMode) {
@@ -2760,6 +2766,38 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     HapticService.light();
   }
 
+  void _openHistoryPanel() {
+    final history = _historyProvider;
+    if (history == null || isNavigationBlocked || _leavingViewer) return;
+    _looperController?.stop();
+    _autoExploreService?.stop();
+    final controller = _activeController(context);
+    // Commit the active pane, including motion still inside the debounce,
+    // so Undo after a favorite returns to the view under this panel.
+    history.recordLocation(
+      moduleId: controller.module.id,
+      view: controller.view,
+      params: controller.params,
+      immediate: true,
+    );
+    _panels.show(
+      tool: _catalogHeader,
+      trigger: _panels.trigger(_catalogHeader),
+      header: true,
+      title: AppLocalizations.of(context)!.historyTitle,
+      preferredSize: const Size(460, 480),
+      scrollBody: false,
+      builder: (_, panel) => ChangeNotifierProvider.value(
+        value: controller,
+        child: HistorySheet.panel(
+          shouldCommit: () =>
+              mounted && !_leavingViewer && !isNavigationBlocked && panel.isCurrent,
+          onSelected: panel.close,
+        ),
+      ),
+    );
+  }
+
   Future<void> _replayViewerHistory(BuildContext context,
       {required bool forward}) async {
     final history = context.read<HistoryProvider?>();
@@ -3503,10 +3541,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           panel?.close(ViewerPanelClose.action);
                           action();
                         };
-              final keepCatalog = panel?.tool == ViewerTool.controls ||
+              final keepCatalog = panel?.tool == _catalogHeader ||
+                  panel?.tool == ViewerTool.controls ||
                   panel?.tool == ViewerTool.randomFractal;
               final chromeHeader = _viewerBuildChromeHeader(
-                context, controller,
+                context, activeController,
                 showTitle: _showCoreViewerChrome,
                 compact:
                     compactHeader ||
@@ -3517,6 +3556,13 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         headerWidth <
                             (headerTargets + 1) * hudMetrics.touchTarget + 36),
                 showBack: showBack,
+                catalogFocus: _panels.trigger(_catalogHeader),
+                onHistory: _historyProvider == null ||
+                        isNavigationBlocked ||
+                        _viewerSessionRestorePending ||
+                        _gaussianWalk
+                    ? null
+                    : _openHistoryPanel,
                 // Catalog Back leaves the route; system Back still
                 // dismisses the controls before leaving.
                 onBack: _exporting
@@ -4178,18 +4224,20 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           (text: final text, size: final size) =>
                             _quote(text.trim(), size, constraints.maxWidth),
                         },
-                        chromeClearance: _textDraft != null
-                            ? EdgeInsets.only(
-                                top: math.min(overlayTop - topInset,
-                                    constraints.maxHeight / 4))
-                            : !keepCatalog || !showTools
-                                ? EdgeInsets.zero
-                                : sideRail
-                                    ? railInsets
-                                    : EdgeInsets.only(
-                                        top: toolbarExtent,
-                                        bottom: toolsClearance,
-                                      ),
+                        chromeClearance: panel.tool == _catalogHeader
+                            ? EdgeInsets.only(top: overlayTop - topInset)
+                            : _textDraft != null
+                                ? EdgeInsets.only(
+                                    top: math.min(overlayTop - topInset,
+                                        constraints.maxHeight / 4))
+                                : !keepCatalog || !showTools
+                                    ? EdgeInsets.zero
+                                    : sideRail
+                                        ? railInsets
+                                        : EdgeInsets.only(
+                                            top: toolbarExtent,
+                                            bottom: toolsClearance,
+                                          ),
                       ),
                     ),
 
