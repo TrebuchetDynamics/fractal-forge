@@ -7571,6 +7571,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get viewerChooseColors => 'রং বাছুন। এলোমেলো রং নিতে চেপে ধরুন';
 
   @override
+  String get fullscreenExitHint => 'প্রস্থান বোতাম দেখাতে একবার ট্যাপ করুন।';
+
+  @override
   String get fullscreenAutoHideExit => 'প্রস্থান বোতাম স্বয়ংক্রিয়ভাবে লুকান';
 
   @override

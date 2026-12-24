@@ -318,6 +318,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   // Visual simplification state
   bool _fullscreenUnobtrusive = false;
+  bool _showFullscreenHint = false;
   static const _controlsHeader = Key('viewerEditParametersAction');
   bool _editingLoop = false;
   static const _chromeIdleDelay = Duration(seconds: 4);
@@ -868,16 +869,26 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         !isNavigationBlocked &&
         !MediaQuery.accessibleNavigationOf(context) &&
         ModalRoute.isCurrentOf(context) != false;
-    if (canAutoHide) {
+    // The first-use hint expires on the same deadline even with a pinned exit.
+    if (!canAutoHide) _chromeHidden = false;
+    if (canAutoHide || _showFullscreenHint) {
       _chromeIdleTimer ??= Timer(_chromeIdleDelay, _hideChrome);
     } else {
       _chromeIdleTimer?.cancel();
       _chromeIdleTimer = null;
-      _chromeHidden = false;
     }
   }
 
-  void _hideChrome() => setState(() => _chromeHidden = true);
+  void _hideChrome() => setState(() {
+        _showFullscreenHint = false;
+        _chromeHidden = true;
+      });
+
+  void _dismissViewerHints() {
+    _dismissEditHint();
+    // Navigation resets the idle deadline, but should not prolong the tip.
+    if (_showFullscreenHint) setState(() => _showFullscreenHint = false);
+  }
 
   void _onChromeInput(PointerEvent event) {
     _panels.active?.pointer(event);
@@ -887,7 +898,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _panels.active?.cancelTap();
     }
     if (event is PointerDownEvent || event is PointerSignalEvent) {
-      _dismissEditHint();
+      _dismissViewerHints();
     }
     _revealChrome();
   }
@@ -903,7 +914,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   KeyEventResult _onChromeKeyEvent(KeyEvent event) {
     // Observe even keys consumed by a focused toolbar button or shortcut.
     if (_keyboardFocusNode.hasFocus) {
-      if (event is KeyDownEvent) _dismissEditHint();
+      if (event is KeyDownEvent) _dismissViewerHints();
       _revealChrome();
     }
     return KeyEventResult.ignored;
@@ -1312,8 +1323,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   static const _editHintPadding =
       EdgeInsets.symmetric(horizontal: 16, vertical: 10);
 
-  Widget _buildEditHint(FractalController controller, AppLocalizations l10n) {
-    final value = _settledEditValue(controller, l10n);
+  Widget _buildViewerHint(String message, {String? value}) {
     return IgnorePointer(
       child: Align(
         heightFactor: 1,
@@ -1328,7 +1338,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   ),
               textAlign: TextAlign.center,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(l10n.viewerEditHint),
+                Text(message),
                 if (value != null) Text(value),
               ]),
             ),
@@ -1532,7 +1542,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         onCommitted: () {
           if (!mounted) return;
           setState(() {
-            _fullscreenUnobtrusive = snapshot.fullscreenUnobtrusive;
+            _fullscreenUnobtrusive =
+                widget.captureMode || snapshot.fullscreenUnobtrusive;
           });
         },
       );
@@ -2242,10 +2253,16 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   void _toggleFullscreenUnobtrusive() {
     _retireExportNotice();
+    _panels.active?.close(ViewerPanelClose.action);
+    _clearEditHint();
     _revealChrome();
+    final settings = context.read<RendererSettingsService?>();
     setState(() {
       _fullscreenUnobtrusive = !_fullscreenUnobtrusive;
+      _showFullscreenHint =
+          _fullscreenUnobtrusive && settings?.fullscreenHintSeen == false;
     });
+    if (_showFullscreenHint) unawaited(settings!.markFullscreenHintSeen());
     final l10n = AppLocalizations.of(context)!;
     AccessibilityService.announce(
       context,
@@ -3110,14 +3127,17 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             MediaQuery.disableAnimationsOf(context);
     Widget chrome(Widget child) {
       const key = Key('viewerAmbientChrome');
-      return reducedMotion
-          ? Opacity(key: key, opacity: chromeOpacity, child: child)
-          : AnimatedOpacity(
-              key: key,
-              opacity: chromeOpacity,
-              duration: const Duration(milliseconds: 150),
-              child: child,
-            );
+      return IgnorePointer(
+        ignoring: _chromeHidden,
+        child: reducedMotion
+            ? Opacity(key: key, opacity: chromeOpacity, child: child)
+            : AnimatedOpacity(
+                key: key,
+                opacity: chromeOpacity,
+                duration: const Duration(milliseconds: 150),
+                child: child,
+              ),
+      );
     }
 
     final viewer = PopScope(
@@ -3127,27 +3147,20 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         autofocus: true,
         focusNode: _keyboardFocusNode,
         onKeyEvent: (node, event) {
-          if (panel != null) {
-            if (event is KeyDownEvent &&
-                event.logicalKey == LogicalKeyboardKey.escape &&
-                !_composing) {
-              if (_exporting) {
-                _exportService.cancelActiveExport();
-              } else {
-                panel.close(ViewerPanelClose.escape);
-              }
-              return KeyEventResult.handled;
-            }
-            return KeyEventResult.ignored;
-          }
-          if (_fullscreenUnobtrusive &&
-              !widget.captureMode &&
-              !isNavigationBlocked &&
+          if (handlesBack &&
               event is KeyDownEvent &&
-              event.logicalKey == LogicalKeyboardKey.escape) {
-            _toggleFullscreenUnobtrusive();
+              event.logicalKey == LogicalKeyboardKey.escape &&
+              !_composing) {
+            if (_exporting) {
+              _exportService.cancelActiveExport();
+            } else if (panel != null) {
+              panel.close(ViewerPanelClose.escape);
+            } else if (!isNavigationBlocked) {
+              _toggleFullscreenUnobtrusive();
+            }
             return KeyEventResult.handled;
           }
+          if (panel != null) return KeyEventResult.ignored;
           return _gaussianWalk || controller.module.id == feedbackLoopId
               ? KeyEventResult.ignored
               : _onKeyEvent(context, event);
@@ -3302,11 +3315,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               // belongs to [ViewerChromeLayout]. The screen only supplies the
               // inputs and draws the regions the layout names.
               final hudMetrics = ControlsHudMetrics.of(context);
-              final ambientPill = explorePill == null
-                  ? null
-                  : IgnorePointer(
-                      ignoring: _chromeHidden, child: chrome(explorePill));
-              // Keep the suggested action outside the chrome fade and hit shield.
+              final ambientPill =
+                  explorePill == null ? null : chrome(explorePill);
+              // Keep the suggested action outside the chrome fade.
               final colors = Theme.of(context).colorScheme;
               Widget statusButton(String label, VoidCallback onPressed) =>
                   FilledButton.tonal(
@@ -3715,6 +3726,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     bottom: canvasBottom,
                     child: _compareMode
                         ? CompareRenderer(
+                            fullscreen: _fullscreenUnobtrusive,
+                            revealOnly: _chromeHidden,
                             onPanelTap: panel?.canvasTap,
                             keyA: _fractalKeyA,
                             keyB: _fractalKeyB,
@@ -3740,6 +3753,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         : (_backendDecision.backend == RendererBackend.cpu &&
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
+                                revealOnly: _chromeHidden,
+                                showRendererIndicator: !_fullscreenUnobtrusive,
                                 onPanelTap:
                                     _editingLoop ? null : panel?.canvasTap,
                                 onCameraTap:
@@ -3775,6 +3790,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 ),
                               )
                             : FractalRenderer(
+                                revealOnly: _chromeHidden,
+                                showRendererIndicator: !_fullscreenUnobtrusive,
                                 onPanelTap:
                                     _editingLoop ? null : panel?.canvasTap,
                                 onCameraTap:
@@ -3870,7 +3887,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       ),
                     ),
 
-                  if (_fourierEnabled)
+                  if (_fourierEnabled && !_fullscreenUnobtrusive)
                     Positioned(
                       left: 12,
                       top: 12,
@@ -3906,13 +3923,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 unavailable:
                                     _fourierController?.unavailable ?? false,
                               ),
-                              Positioned(
-                                left: 12,
-                                top: 12,
-                                child: _FourierPaneLabel(
-                                  l10n.fourierSpectrumPane,
+                              if (!_fullscreenUnobtrusive)
+                                Positioned(
+                                  left: 12,
+                                  top: 12,
+                                  child: _FourierPaneLabel(
+                                    l10n.fourierSpectrumPane,
+                                  ),
                                 ),
-                              ),
                             ],
                           ),
                         ),
@@ -4086,16 +4104,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       child: chrome(viewerControls!),
                     ),
 
-                  // A revealing tap must not reach the canvas or faded tools.
-                  // The discovery action is above this shield so it still
-                  // responds on the first tap while the chrome is hidden.
-                  Positioned.fill(
-                    child: IgnorePointer(
-                      ignoring: !_chromeHidden,
-                      child: const AbsorbPointer(child: SizedBox.expand()),
-                    ),
-                  ),
-
                   if (exploreStatus != null && !viewerChrome.toolsScrolled)
                     overlaySlots.bottomLeading(
                       exploreStatus,
@@ -4116,37 +4124,49 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                       bottom: safeInsets.bottom,
                       child: Column(children: [
                         Expanded(
-                          child: IgnorePointer(
-                            ignoring: _chromeHidden,
-                            child: chrome(SingleChildScrollView(
-                              // Keep the canvas interactive outside the tools
-                              // when the comparison makes the header taller.
-                              hitTestBehavior: HitTestBehavior.deferToChild,
-                              child: Column(children: [
-                                Padding(
-                                  padding: EdgeInsets.only(
-                                      left: safeInsets.left + 12,
-                                      right: safeInsets.right + 12),
-                                  child: chromeHeader,
-                                ),
-                                viewerControls!,
-                              ]),
-                            )),
-                          ),
+                          child: chrome(SingleChildScrollView(
+                            // Keep the canvas interactive outside the tools
+                            // when the comparison makes the header taller.
+                            hitTestBehavior: HitTestBehavior.deferToChild,
+                            child: Column(children: [
+                              Padding(
+                                padding: EdgeInsets.only(
+                                    left: safeInsets.left + 12,
+                                    right: safeInsets.right + 12),
+                                child: chromeHeader,
+                              ),
+                              viewerControls!,
+                            ]),
+                          )),
                         ),
                         if (exploreStatus != null)
                           overlaySlots.leadingStatus(exploreStatus),
                       ]),
                     ),
 
-                  if (_editHint != null &&
+                  if (_showFullscreenHint &&
                       !widget.captureMode &&
+                      panel == null &&
+                      !isNavigationBlocked)
+                    Positioned(
+                      left: safeInsets.left + 12,
+                      right: safeInsets.right + 12,
+                      bottom: safeInsets.bottom +
+                          hudMetrics.touchTarget +
+                          AppSpacing.xl +
+                          8,
+                      child: _buildViewerHint(l10n.fullscreenExitHint),
+                    ),
+
+                  if (_editHint != null &&
+                      !_fullscreenUnobtrusive &&
                       !isNavigationBlocked)
                     Positioned(
                       left: safeInsets.left + railInsets.left + 12,
                       right: safeInsets.right + railInsets.right + 12,
                       bottom: editHintBottom,
-                      child: _buildEditHint(activeController, l10n),
+                      child: _buildViewerHint(l10n.viewerEditHint,
+                          value: _settledEditValue(activeController, l10n)),
                     ),
 
                   if (panel != null)

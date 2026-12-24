@@ -2553,6 +2553,7 @@
   "viewerAllControls": "تمام کنٹرول دکھائیں",
   "viewerEditTools": "فریکٹل میں ترمیم",
   "viewerChooseColors": "رنگ چنیں۔ اتفاقی انتخاب کے لیے دیر تک دبائیں",
+  "fullscreenExitHint": "باہر نکلنے کا بٹن دکھانے کے لیے ایک بار ٹیپ کریں۔",
   "fullscreenAutoHideExit": "خروج کا بٹن خود بخود چھپائیں",
   "viewerToolOptions": "اختیارات",
   "viewerActionSettingsPalette": "رنگ پٹی کی ترتیبات",

@@ -897,6 +897,10 @@ Future<OverlayCaptureResult> captureOverlayRow(
           long: !state.startsWith('controls-') && state != 'report-notes',
         );
       }
+      if (state == 'fullscreen-settings') {
+        expect(find.text(l10n.fullscreenExitHint), findsOneWidget);
+        expect(find.byTooltip(l10n.tooltipExitFullscreen), findsNothing);
+      }
       FocusNode? focusBeforeDialog;
       if (state == 'preset-rename') {
         final rename = find.byTooltip(l10n.tooltipRenamePreset).first;

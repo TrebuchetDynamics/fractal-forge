@@ -241,7 +241,7 @@ class _NumberWallExactRendererState extends State<NumberWallExactRenderer> {
                                   style: const TextStyle(
                                       color: Colors.white,
                                       backgroundColor: Colors.black)))),
-                    if (description != null)
+                    if (widget.showIndicator && description != null)
                       Positioned(
                           bottom: 8 + widget.readoutClearance.bottom,
                           left: 8 + widget.readoutClearance.left,

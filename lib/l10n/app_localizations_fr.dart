@@ -7692,6 +7692,10 @@ class AppLocalizationsFr extends AppLocalizations {
       'Choisir les couleurs. Appuyez longuement pour les tirer au hasard.';
 
   @override
+  String get fullscreenExitHint =>
+      'Touchez une fois pour afficher le bouton de sortie.';
+
+  @override
   String get fullscreenAutoHideExit =>
       'Masquer automatiquement le bouton de sortie';
 

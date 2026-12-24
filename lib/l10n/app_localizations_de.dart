@@ -7628,6 +7628,10 @@ class AppLocalizationsDe extends AppLocalizations {
       'Farben wählen. Für Zufallsfarben gedrückt halten';
 
   @override
+  String get fullscreenExitHint =>
+      'Tippe einmal, um die Schaltfläche zum Verlassen anzuzeigen.';
+
+  @override
   String get fullscreenAutoHideExit =>
       'Schaltfläche zum Verlassen automatisch ausblenden';
 

@@ -7678,6 +7678,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Виберіть кольори. Утримуйте для випадкового вибору.';
 
   @override
+  String get fullscreenExitHint =>
+      'Торкніться екрана один раз, щоб показати кнопку виходу.';
+
+  @override
   String get fullscreenAutoHideExit => 'Автоматично приховувати кнопку виходу';
 
   @override

@@ -3474,6 +3474,7 @@
   "viewerAllControls": "Alle Steuerelemente anzeigen",
   "viewerEditTools": "Fraktal bearbeiten",
   "viewerChooseColors": "Farben wählen. Für Zufallsfarben gedrückt halten",
+  "fullscreenExitHint": "Tippe einmal, um die Schaltfläche zum Verlassen anzuzeigen.",
   "fullscreenAutoHideExit": "Schaltfläche zum Verlassen automatisch ausblenden",
   "viewerToolOptions": "Optionen",
   "viewerActionSettingsPalette": "Paletteneinstellungen",

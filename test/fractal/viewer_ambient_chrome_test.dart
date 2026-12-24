@@ -1,5 +1,6 @@
 import 'dart:ui' show PointerDeviceKind;
 
+import 'package:flutter/gestures.dart' show kDoubleTapTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
@@ -263,12 +264,17 @@ void main() {
 
   testWidgets('reduced motion hides and reveals on the first frame',
       (tester) async {
-    await _start(tester, reducedMotion: true);
+    final service = await _start(tester, reducedMotion: true);
     await tester.pump(_idle);
     _expectChrome(tester, 0);
     await tester.tapAt(const Offset(400, 300));
     await tester.pump();
     _expectChrome(tester, 1);
+    // The canvas now sees the down even while faded. Let its double-tap
+    // recognizer settle and check that a lone reveal never yields playback.
+    await tester.pump(kDoubleTapTimeout);
+    expect(service.pausedByUserCorrection, isFalse);
+    expect(service.isExploring && !service.isPaused, isTrue);
     await tester.pumpWidget(const SizedBox.shrink());
   });
 }

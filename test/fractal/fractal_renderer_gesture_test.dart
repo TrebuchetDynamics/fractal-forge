@@ -5,6 +5,7 @@ import 'package:flutter/services.dart' show SystemChannels;
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
+import 'package:flutter_fractals/features/renderer/widgets/effects/fluid_warp_effect.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/input/gesture_view_bounds.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
@@ -20,6 +21,7 @@ void main() {
     FractalController controller, {
     Locale? locale,
     VoidCallback? onPanelTap,
+    bool revealOnly = false,
     Size surfaceSize = const Size(300, 300),
     RendererSettingsService? settings,
     VoidCallback? onOpenControls,
@@ -50,6 +52,7 @@ void main() {
             height: surfaceSize.height,
             child: FractalRenderer(
               onPanelTap: onPanelTap,
+              revealOnly: revealOnly,
               onOpenControls: onOpenControls,
               onOpenPresets: onOpenPresets,
               onOpenExport: onOpenExport,
@@ -63,6 +66,82 @@ void main() {
       ),
     );
   }
+
+  testWidgets('reveal over Zoom out preserves a recovered camera', (
+    tester,
+  ) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.selectModule(
+      registry.byId('mandelbrot_log_polar_tessellation'),
+      animate: false,
+    );
+    controller.updateZoom(8192);
+    Widget surface({bool revealOnly = false}) => buildTestWidget(
+      controller,
+      revealOnly: revealOnly,
+      gestureClock: tester.binding.clock.now,
+    );
+    await tester.pumpWidget(surface(revealOnly: true));
+    final button = find.text('Zoom out');
+    final touch = await tester.startGesture(tester.getCenter(button));
+    await tester.pumpWidget(surface());
+    await touch.up();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(controller.view.zoom, 8192);
+    await tester.tap(button);
+    await tester.pump(kDoubleTapTimeout);
+    await tester.pumpAndSettle();
+    expect(controller.view.zoom, 4096);
+  });
+
+  testWidgets('reveal jitter does not disturb fluid, but a drag does', (
+    tester,
+  ) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.selectModule(registry.byId('bouali'), animate: false);
+    controller.setFluidModeEnabled(true);
+    await tester.pumpWidget(buildTestWidget(controller, revealOnly: true));
+    final touch = await tester.startGesture(const Offset(100, 100));
+    await tester.pumpWidget(buildTestWidget(controller));
+    Future<bool> fluidAfterMove(double dx) async {
+      await touch.moveBy(Offset(dx, 0));
+      await tester.pumpWidget(buildTestWidget(controller));
+      return tester
+          .widget<FluidWarpEffect>(find.byType(FluidWarpEffect))
+          .touchActive;
+    }
+
+    expect(await fluidAfterMove(1), isFalse);
+    expect(await fluidAfterMove(60), isTrue);
+    await touch.up();
+    await tester.pumpAndSettle();
+  });
+
+  testWidgets('a reveal tap reserves the pointer across a Julia rebuild', (
+    tester,
+  ) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.selectModule(registry.byId('julia_dual'), animate: false);
+    final params = controller.params;
+    final zoom = controller.view.zoom;
+    const point = Offset(48, 100);
+    await tester.pumpWidget(buildTestWidget(controller, revealOnly: true));
+    final touch = await tester.startGesture(point);
+    await tester.pumpWidget(buildTestWidget(controller));
+    await touch.up();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(controller.params, params);
+    expect(controller.view.zoom, zoom);
+    await tester.tapAt(const Offset(100, 100));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(controller.params, isNot(params));
+  });
 
   testWidgets('panel dismissal cannot seed raw zoom; wheel stays live', (
     tester,

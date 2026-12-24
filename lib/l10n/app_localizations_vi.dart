@@ -7555,6 +7555,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get viewerChooseColors => 'Chọn màu. Nhấn giữ để chọn ngẫu nhiên';
 
   @override
+  String get fullscreenExitHint => 'Chạm một lần để hiện nút thoát.';
+
+  @override
   String get fullscreenAutoHideExit => 'Tự động ẩn nút thoát';
 
   @override

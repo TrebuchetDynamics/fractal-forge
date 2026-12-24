@@ -7555,6 +7555,9 @@ class AppLocalizationsFa extends AppLocalizations {
       'انتخاب رنگ‌ها. برای انتخاب تصادفی لمس کنید و نگه دارید';
 
   @override
+  String get fullscreenExitHint => 'برای نمایش دکمهٔ خروج، یک بار ضربه بزنید.';
+
+  @override
   String get fullscreenAutoHideExit => 'پنهان کردن خودکار دکمهٔ خروج';
 
   @override

@@ -3370,6 +3370,7 @@
   "viewerAllControls": "すべてのコントロールを表示",
   "viewerEditTools": "フラクタルを編集",
   "viewerChooseColors": "色を選択。長押しでランダムに変更",
+  "fullscreenExitHint": "1回タップすると終了ボタンが表示されます。",
   "fullscreenAutoHideExit": "終了ボタンを自動的に隠す",
   "viewerToolOptions": "オプション",
   "viewerActionSettingsPalette": "パレット設定",

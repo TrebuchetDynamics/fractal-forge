@@ -19,6 +19,7 @@ class EpicyclesView extends StatefulWidget {
     super.key,
     this.suppressCanvasTaps = false,
     required this.boundaryKey,
+    this.showControls = true,
     required this.params,
     required this.pathOptions,
     required this.onCustomPath,
@@ -31,6 +32,9 @@ class EpicyclesView extends StatefulWidget {
   final bool suppressCanvasTaps;
 
   final GlobalKey? boundaryKey;
+
+  /// Hide module chrome without changing the underlying canvas or playback.
+  final bool showControls;
   final Map<String, Object> params;
   final List<FractalParamOption> pathOptions;
   final VoidCallback onCustomPath;
@@ -318,62 +322,63 @@ class _EpicyclesViewState extends State<EpicyclesView>
             );
           },
         ),
-        SafeArea(
-          child: Align(
-            alignment: Alignment.topCenter,
-            child: Padding(
-              padding: const EdgeInsets.fromLTRB(16, 62, 16, 0),
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Wrap(
-                    alignment: WrapAlignment.center,
-                    spacing: 8,
-                    children: [
-                      FilledButton.tonal(
-                        onPressed: _ready && !_saving
-                            ? () => setState(() {
-                                _endDraw();
-                                _resetTime();
-                                _wave = !_wave;
-                              })
-                            : null,
-                        child: Text(
-                          _wave ? l10n.epicyclesDrawing : l10n.epicyclesWave,
-                        ),
-                      ),
-                      if (!_wave)
+        if (widget.showControls)
+          SafeArea(
+            child: Align(
+              alignment: Alignment.topCenter,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(16, 62, 16, 0),
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      children: [
                         FilledButton.tonal(
                           onPressed: _ready && !_saving
                               ? () => setState(() {
-                                  if (_drawing) {
-                                    _endDraw();
-                                  } else {
-                                    _drawing = true;
-                                  }
+                                  _endDraw();
+                                  _resetTime();
+                                  _wave = !_wave;
                                 })
                               : null,
                           child: Text(
-                            _drawing ? l10n.actionCancel : l10n.epicyclesDraw,
+                            _wave ? l10n.epicyclesDrawing : l10n.epicyclesWave,
                           ),
                         ),
-                    ],
-                  ),
-                  if (message != null)
-                    Semantics(
-                      liveRegion: true,
-                      child: Text(
-                        message,
-                        textAlign: TextAlign.center,
-                        style: const TextStyle(color: Colors.white),
-                      ),
+                        if (!_wave)
+                          FilledButton.tonal(
+                            onPressed: _ready && !_saving
+                                ? () => setState(() {
+                                    if (_drawing) {
+                                      _endDraw();
+                                    } else {
+                                      _drawing = true;
+                                    }
+                                  })
+                                : null,
+                            child: Text(
+                              _drawing ? l10n.actionCancel : l10n.epicyclesDraw,
+                            ),
+                          ),
+                      ],
                     ),
-                ],
+                    if (message != null)
+                      Semantics(
+                        liveRegion: true,
+                        child: Text(
+                          message,
+                          textAlign: TextAlign.center,
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      ),
+                  ],
+                ),
               ),
             ),
           ),
-        ),
-        if (reduced && hasPlot && !_drawing)
+        if (widget.showControls && reduced && hasPlot && !_drawing)
           SafeArea(
             child: Align(
               alignment: Alignment.bottomCenter,

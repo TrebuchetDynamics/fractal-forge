@@ -2529,6 +2529,7 @@
   "viewerAllControls": "Ipakita ang lahat ng kontrol",
   "viewerEditTools": "I-edit ang fractal",
   "viewerChooseColors": "Pumili ng mga kulay. Pindutin nang matagal para gawing random",
+  "fullscreenExitHint": "I-tap nang isang beses para makita ang button na lumabas.",
   "fullscreenAutoHideExit": "Awtomatikong itago ang button na lumabas",
   "viewerToolOptions": "Mga opsiyon",
   "viewerActionSettingsPalette": "Mga setting ng paleta",

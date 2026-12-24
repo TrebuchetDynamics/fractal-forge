@@ -140,6 +140,7 @@ class RendererSettingsService extends ChangeNotifier {
   static const _keyDragSensitivity = 'drag_sensitivity';
   static const _keyDoubleTapZoom = 'double_tap_zoom_enabled';
   static const _keyEditHintSeen = 'viewer_edit_hint_seen';
+  static const _keyFullscreenHintSeen = 'viewer_fullscreen_hint_seen';
   static const _keyFullscreenAutoHide = 'fullscreen_auto_hide_exit';
   static const _keyViewerToolOrder = 'viewer_tool_order';
   static const _keyAutoExploreMiniCopy = 'auto_explore_mini_copy';
@@ -353,6 +354,18 @@ class RendererSettingsService extends ChangeNotifier {
   }
 
   double get dragSensitivity => _dragSensitivity.value;
+
+  /// Whether the viewer has explained how to recover the fullscreen exit.
+  bool get fullscreenHintSeen => _prefs.get(_keyFullscreenHintSeen) == true;
+
+  /// Remember first use without making viewing depend on storage availability.
+  Future<void> markFullscreenHintSeen() async {
+    try {
+      await _prefs.setBool(_keyFullscreenHintSeen, true);
+    } catch (_) {
+      // A failed tip preference must not interrupt viewing.
+    }
+  }
 
   /// Whether the exit control fades after the viewer idle delay.
   bool get fullscreenAutoHide => _fullscreenAutoHide.value;

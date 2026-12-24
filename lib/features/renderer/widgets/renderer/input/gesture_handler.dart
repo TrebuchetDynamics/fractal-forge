@@ -906,7 +906,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     _activePointers[event.pointer] = event.localPosition;
     _fluidPointerLocal = event.localPosition;
     _fluidPointerVelocity = Offset.zero;
-    _fluidPointerActive = !widget.suppressCanvasTaps;
+    _fluidPointerActive = !widget.suppressCanvasTaps && !widget.revealOnly;
     _updateFluidSecondaryPointer(event.pointer);
 
     if (_activePointers.length > 1) {
@@ -933,7 +933,14 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     _activePointers[event.pointer] = event.localPosition;
     _fluidPointerVelocity = event.localPosition - _fluidPointerLocal;
     _fluidPointerLocal = event.localPosition;
-    _fluidPointerActive = true;
+    // A reveal down stays reserved across the chrome rebuild. A little
+    // finger jitter is still a tap; only a drag should start a fluid wake.
+    final down = _primaryPointerDownLocal;
+    _fluidPointerActive =
+        _fluidPointerActive ||
+        down == null ||
+        (event.localPosition - down).distance >
+            computeHitSlop(event.kind, null);
     _updateFluidSecondaryPointer(event.pointer);
     if (!_twoFingerTapCandidate) return;
 

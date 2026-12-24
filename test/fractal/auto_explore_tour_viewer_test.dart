@@ -136,6 +136,30 @@ void main() {
     },
   );
 
+  testWidgets('fullscreen reveal does not yield playback but a drag does', (
+    tester,
+  ) async {
+    final (_, service) = await startTour(tester, fullscreen: true);
+    final exit = find.byTooltip('Exit fullscreen view');
+    const point = Offset(220, 240);
+    await tester.pump(const Duration(seconds: 4));
+    expect(exit.hitTestable(), findsNothing);
+    await tester.tapAt(point);
+    await tester.pump();
+    expect(exit.hitTestable(), findsOneWidget);
+    expect(service.pausedByUserCorrection, isFalse);
+    await tester.pump(const Duration(seconds: 4));
+    final drag = await tester.startGesture(point);
+    await drag.moveBy(const Offset(75, 0));
+    await tester.pump();
+    expect(service.pausedByUserCorrection, isTrue);
+    await drag.up();
+    await tester.pumpAndSettle();
+    expect(service.pausedByUserCorrection, isFalse);
+    expect(service.isExploring && !service.isPaused, isTrue);
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   testWidgets('a five-fractal tour stops in fullscreen; Continue starts anew',
       (tester) async {
     final semantics = tester.ensureSemantics();

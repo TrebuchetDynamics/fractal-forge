@@ -2987,6 +2987,7 @@
   "viewerAllControls": "نمایش همهٔ کنترل‌ها",
   "viewerEditTools": "ویرایش فراکتال",
   "viewerChooseColors": "انتخاب رنگ‌ها. برای انتخاب تصادفی لمس کنید و نگه دارید",
+  "fullscreenExitHint": "برای نمایش دکمهٔ خروج، یک بار ضربه بزنید.",
   "fullscreenAutoHideExit": "پنهان کردن خودکار دکمهٔ خروج",
   "viewerToolOptions": "گزینه‌ها",
   "viewerActionSettingsPalette": "تنظیمات پالت",

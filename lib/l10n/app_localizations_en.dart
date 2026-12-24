@@ -7541,6 +7541,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewerChooseColors => 'Choose colors. Long press to randomize';
 
   @override
+  String get fullscreenExitHint => 'Tap once to show the exit button.';
+
+  @override
   String get fullscreenAutoHideExit => 'Auto-hide exit button';
 
   @override

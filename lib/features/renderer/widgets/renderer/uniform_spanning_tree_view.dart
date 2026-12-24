@@ -12,6 +12,7 @@ class UniformSpanningTreeView extends StatefulWidget {
     required this.clearance,
     required this.params,
     required this.boundaryKey,
+    this.showControls = true,
     required this.view,
     required this.transparent,
     required this.wrapCanvas,
@@ -20,6 +21,9 @@ class UniformSpanningTreeView extends StatefulWidget {
   final EdgeInsets clearance;
   final Map<String, Object> params;
   final GlobalKey? boundaryKey;
+
+  /// Hide module chrome without changing the underlying canvas or playback.
+  final bool showControls;
   final FractalViewState view;
   final bool transparent;
   final Widget Function(Widget, GestureTapUpCallback)? wrapCanvas;
@@ -125,7 +129,7 @@ class _TreeState extends State<UniformSpanningTreeView> {
           fit: StackFit.expand,
           children: [
             widget.wrapCanvas?.call(canvas, select) ?? canvas,
-            if (widget.wrapCanvas != null)
+            if (widget.wrapCanvas != null && widget.showControls)
               Positioned.fill(
                 left: widget.clearance.left,
                 right: widget.clearance.right,

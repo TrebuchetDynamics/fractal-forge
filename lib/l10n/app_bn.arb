@@ -3301,6 +3301,7 @@
   "viewerAllControls": "সব নিয়ন্ত্রণ দেখান",
   "viewerEditTools": "ফ্র্যাক্টাল সম্পাদনা করুন",
   "viewerChooseColors": "রং বাছুন। এলোমেলো রং নিতে চেপে ধরুন",
+  "fullscreenExitHint": "প্রস্থান বোতাম দেখাতে একবার ট্যাপ করুন।",
   "fullscreenAutoHideExit": "প্রস্থান বোতাম স্বয়ংক্রিয়ভাবে লুকান",
   "viewerToolOptions": "বিকল্প",
   "viewerActionSettingsPalette": "প্যালেটের সেটিংস",

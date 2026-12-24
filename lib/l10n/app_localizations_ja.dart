@@ -7334,6 +7334,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerChooseColors => '色を選択。長押しでランダムに変更';
 
   @override
+  String get fullscreenExitHint => '1回タップすると終了ボタンが表示されます。';
+
+  @override
   String get fullscreenAutoHideExit => '終了ボタンを自動的に隠す';
 
   @override

@@ -3136,6 +3136,7 @@
   "viewerAllControls": "Mostrar todos os controles",
   "viewerEditTools": "Editar fractal",
   "viewerChooseColors": "Escolha as cores. Toque e segure para sortear",
+  "fullscreenExitHint": "Toque uma vez para mostrar o botão de saída.",
   "fullscreenAutoHideExit": "Ocultar automaticamente o botão de saída",
   "viewerToolOptions": "Opções",
   "viewerActionSettingsPalette": "Configurações da paleta",

@@ -527,3 +527,73 @@ test('all viewer FAB icons and actions are operable and screenshot-covered', asy
     throw new Error(`${report.failures.length}/${report.total} viewer control journeys failed.\n${summary}\n\nFull report: ${reportPath}`);
   }
 });
+
+test.describe('Fullscreen recovery', () => {
+  test.use({ hasTouch: true });
+
+  test('one tap reveals exit without picking a Julia seed', async ({ page }, testInfo) => {
+    const errors = [];
+    page.on('pageerror', (error) => errors.push(error.message));
+    page.on('console', (message) => {
+      if (message.type() === 'error') errors.push(message.text());
+    });
+    const capture = (step) => page.screenshot({ path: testInfo.outputPath(`${step}.png`) });
+    const session = () => page.evaluate(() => JSON.parse(JSON.parse(
+      localStorage.getItem('flutter.viewer_session_v1'))));
+    await page.setViewportSize({ width: 375, height: 667 });
+    const openViewer = () => Promise.all([
+      page.waitForEvent('console', { predicate: (message) =>
+        message.text().includes('PLAYWRIGHT_CATALOG_SMOKE_FIRST_FRAME:julia_dual'), timeout: 20000 }),
+      page.goto('/?smokeModule=julia_dual', { waitUntil: 'domcontentloaded' }),
+    ]);
+    await openViewer();
+    await page.locator('flt-semantics-placeholder').evaluate((node) => node.click());
+    const enter = page.getByRole('button', { name: /^Fullscreen view/ });
+    const exit = page.getByRole('button', { name: /^Exit fullscreen view/ });
+    const hide = page.getByRole('switch', { name: /Auto-hide exit button.*Tap once/s });
+    await holdViewerTool(page, enter);
+    await expect(hide).toBeChecked();
+    await capture('panel');
+    await hide.click();
+    await expect(hide).not.toBeChecked();
+    await page.keyboard.press('Escape');
+    await expect(hide).toBeHidden();
+    await expect(enter).toBeInViewport();
+    const before = await session();
+    expect(before.fullscreenUnobtrusive).toBe(false);
+    await page.mouse.move(155, 200);
+    await enter.tap();
+    await expect(exit).toBeInViewport();
+    const hint = page.getByRole('group', { name: /Tap once to show the exit button/ });
+    await expect(hint).toBeVisible();
+    await capture('entry');
+    await expect(hint).toBeHidden();
+    await expect(exit).toBeInViewport();
+    const exitBox = await exit.boundingBox();
+    await exit.tap();
+    await holdViewerTool(page, enter);
+    await hide.click();
+    await expect(hide).toBeChecked();
+    await page.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(enter).toBeInViewport();
+    const enterBox = await enter.boundingBox();
+    // Flutter web enables accessible navigation with semantics. Reopen with
+    // the saved choice and use the actual painted touch targets for auto-hide.
+    await openViewer();
+    const tap = (box) => page.touchscreen.tap(box.x + box.width / 2, box.y + box.height / 2);
+    await tap(enterBox);
+    await expect.poll(session).toEqual({ ...before, fullscreenUnobtrusive: true });
+    const button = () => page.screenshot({ clip: exitBox });
+    const visible = await button();
+    await page.waitForTimeout(4500);
+    expect(meanPixelDiff(visible, await button())).toBeGreaterThan(10);
+    await capture('idle');
+    await page.touchscreen.tap(70, 240);
+    await expect.poll(async () => meanPixelDiff(visible, await button())).toBeLessThan(1);
+    await capture('reveal');
+    await tap(exitBox);
+    await expect.poll(session).toEqual(before);
+    await capture('exit');
+    expect(errors).toEqual([]);
+  });
+});

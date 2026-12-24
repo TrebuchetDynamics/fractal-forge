@@ -7294,6 +7294,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerChooseColors => '選擇顏色。長按可隨機設定';
 
   @override
+  String get fullscreenExitHint => '輕觸一下即可顯示退出按鈕。';
+
+  @override
   String get fullscreenAutoHideExit => '自動隱藏退出按鈕';
 
   @override

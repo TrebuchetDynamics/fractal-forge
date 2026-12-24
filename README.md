@@ -117,7 +117,7 @@ The circular tools sit along the bottom or, in short landscape views, along the 
 - Tap **Edit** (sliders) to randomize parameters. Hold it to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
 - Tap **Color** (palette) to randomize the palette. Hold it for **Next palette** and palette settings.
 - Hold **Mix** for random options or **Undo** to redo.
-- Tap **Fullscreen** to hide the viewer controls. Move the pointer or tap to reveal the exit button, or press **Back** or **Escape**. Hold **Fullscreen** to turn off automatic hiding.
+- Hold **Fullscreen** to change **Auto-hide exit button** in a floating panel without entering fullscreen. Tap **Fullscreen** to hide the controls. You can still pan, pinch, scroll and double-tap. If the exit button fades after four seconds, tap once to reveal it without changing the artwork, then tap **Exit fullscreen view**. **Back** or **Escape** closes an open panel first, then exits fullscreen.
 - Tap **Kaleidoscope**, **Fourier** or **Text** to toggle an available effect. Hold the button or press **Shift+Enter** for settings. Text shows the fractal name until you save your own words.
   - Hold **Kaleidoscope** to choose 4–16 wedges in even steps, drag **Rotation**, or change mirroring. Dedicated kaleidoscope fractals keep the effect on. Leave one to restore your previous settings.
   - Hold **Fourier** to choose Split or Spectrum, resolution, Hann windowing and DC removal. Analysis requires an installed app. If startup fails, tap **Retry** or tap Fourier again.

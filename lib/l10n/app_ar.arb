@@ -2421,6 +2421,7 @@
   "viewerAllControls": "عرض كل عناصر التحكم",
   "viewerEditTools": "تحرير الكسيرية",
   "viewerChooseColors": "اختيار الألوان. اضغط مطوّلًا للاختيار العشوائي",
+  "fullscreenExitHint": "اضغط مرة واحدة لإظهار زر الخروج.",
   "fullscreenAutoHideExit": "إخفاء زر الخروج تلقائيًا",
   "viewerToolOptions": "خيارات",
   "viewerActionSettingsPalette": "إعدادات لوحة الألوان",

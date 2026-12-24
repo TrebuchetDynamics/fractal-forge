@@ -7517,6 +7517,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get viewerChooseColors => 'เลือกสี กดค้างเพื่อสุ่ม';
 
   @override
+  String get fullscreenExitHint => 'แตะหนึ่งครั้งเพื่อแสดงปุ่มออก';
+
+  @override
   String get fullscreenAutoHideExit => 'ซ่อนปุ่มออกโดยอัตโนมัติ';
 
   @override

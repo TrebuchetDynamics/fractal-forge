@@ -260,6 +260,11 @@ void main() {
     /// a different branch of FloatingActionButtonWidget than the column does.
     testWidgets('fullscreen-unobtrusive mode stays accessible', (tester) async {
       final handle = tester.ensureSemantics();
+      tester.platformDispatcher.accessibilityFeaturesTestValue =
+          const FakeAccessibilityFeatures(accessibleNavigation: true);
+      addTearDown(
+        tester.platformDispatcher.clearAccessibilityFeaturesTestValue,
+      );
       await tester.pumpWidget(await buildApp());
       await pumpAccessibilityTestFrames(tester);
       final fullscreen = find.byKey(const ValueKey('viewerFullscreenButton'));
@@ -268,6 +273,14 @@ void main() {
       await tester.tap(fullscreen);
       await pumpAccessibilityTestFrames(tester);
 
+      await tester.pump(const Duration(seconds: 5));
+      tester.view.physicalSize = const Size(360, 800);
+      addTearDown(tester.view.resetPhysicalSize);
+      await pumpAccessibilityTestFrames(tester);
+      expect(
+        find.byTooltip('Exit fullscreen view').hitTestable(),
+        findsOneWidget,
+      );
       final root = semanticsRoot(tester);
       expect(operableControlNames(root), contains('Exit fullscreen view'));
       expect(findUnnamedControls(root).map((c) => '$c').toList(), isEmpty);

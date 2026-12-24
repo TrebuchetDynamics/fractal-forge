@@ -7669,6 +7669,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'Escolha as cores. Toque e segure para sortear';
 
   @override
+  String get fullscreenExitHint =>
+      'Toque uma vez para mostrar o botão de saída.';
+
+  @override
   String get fullscreenAutoHideExit =>
       'Ocultar automaticamente o botão de saída';
 
