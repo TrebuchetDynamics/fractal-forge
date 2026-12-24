@@ -449,7 +449,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   late final ViewerPanelHost _panels = ViewerPanelHost(
     owner: () {
       final controller = _activeController(context);
-      return (controller, controller.module.id, _activePane);
+      return (controller, controller.module.id, _activePane, _gaussianWalk);
     },
     onSliderBoundary: () {
       // Playback pace and timing don't edit the current fractal.
@@ -694,6 +694,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       );
     }
     if (_lastController != controller) {
+      _invalidateImage();
       // Restore against the selected backend, not the controller's CPU-safe
       // default. The first session commit may complete synchronously.
       _gpuProbe.resetHealth();
@@ -1443,6 +1444,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _disableFourier();
     }
     if (moduleChanged) {
+      _invalidateImage();
       _closeEffectPanel();
       _cancelFourierStartup();
       if (_fourierEnabled) {
@@ -1620,6 +1622,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   @override
   void dispose() {
     _ambientSound?.stop(this);
+    _invalidateImage();
     _panels.dispose();
     FocusManager.instance.removeEarlyKeyEventHandler(_onChromeKeyEvent);
     _chromeIdleTimer?.cancel();
@@ -3198,17 +3201,22 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   controller.module.id == 'gaussian_prime_lattice') {
                 return withExportNotices(Stack(children: [
                   Positioned.fill(
+                    child: AbsorbPointer(
+                      absorbing: _exportFlowActive,
                       child: GaussianMoatMap(
-                    boundaryKey: _fractalKeyA,
-                    onExplore: () {
-                      _retireExportNotice();
-                      setState(() => _gaussianWalk = false);
-                    },
-                    onExport: () => _openExport(context),
-                    onQuaternionExport: (capture) =>
-                        _exportQuaternion(context, capture),
-                    mapGenerator: context.read<GaussianMoatMapGenerator?>(),
-                  )),
+                        boundaryKey: _fractalKeyA,
+                        onExplore: () {
+                          if (isNavigationBlocked) return;
+                          _retireExportNotice();
+                          setState(() => _gaussianWalk = false);
+                        },
+                        onExport: () => _openExport(context),
+                        onQuaternionExport: (capture) =>
+                            _exportQuaternion(context, capture),
+                        mapGenerator: context.read<GaussianMoatMapGenerator?>(),
+                      ),
+                    ),
+                  ),
                   if (panel != null)
                     Positioned.fill(child: ViewerPanelSurface(panel: panel)),
                   if (_exporting)
@@ -3584,7 +3592,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     ? FilledButton(
                         style: FilledButton.styleFrom(
                             minimumSize: const Size(48, 48)),
-                        onPressed: () {
+                        onPressed: isNavigationBlocked ? null : () {
                           _retireExportNotice();
                           // Walk replaces the effect toolbar without changing modules.
                           _disableFourier();
@@ -3764,6 +3772,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 setState(() => _compareDivider = v),
                             onActivePaneChanged: (pane) => setState(() {
                               _cancelFourierStartup();
+                              if (_activePane != pane) _invalidateImage();
                               _activePane = pane;
                             }),
                             onOpenControls: _openControlsHud,

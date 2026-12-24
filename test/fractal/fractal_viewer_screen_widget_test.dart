@@ -4969,6 +4969,34 @@ void main() {
         });
       }
 
+      testWidgets('Share stops a still-held canvas drag before the picker',
+          (tester) async {
+        final exports = _LooperExportService(
+          cameraController: controller,
+          pickerDelay: const Duration(milliseconds: 300),
+        );
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('viewerSaveShareButton')));
+        await tester.pumpAndSettle();
+        final original = controller.view.pan;
+        final drag = await tester.startGesture(const Offset(40, 250));
+        await drag.moveBy(const Offset(60, 40));
+        await tester.pump();
+        final submitted = controller.view.pan;
+        expect(submitted, isNot(original));
+        await tester.tap(find.byKey(const Key('exportShareButton')));
+        await tester.pump();
+        await drag.moveBy(const Offset(80, 30));
+        await drag.up();
+        await tester.pump(const Duration(milliseconds: 400));
+        await tester.pumpAndSettle();
+        expect(exports.shareCalls, 1);
+        expect(exports.capturedCameraViews.last.pan, submitted);
+        expect(controller.view.pan, submitted);
+        historyProvider.cancelPendingRecord();
+      });
+
       testWidgets('changing module during the picker discards a stale image',
           (tester) async {
         final exports = _LooperExportService(
@@ -4984,6 +5012,28 @@ void main() {
         await tester.pump(const Duration(milliseconds: 400));
         await tester.pumpAndSettle();
         expect(exports.pickerCalls, 1);
+        expect(exports.saveCalls, 0);
+        expect(exports.shareCalls, 0);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        historyProvider.cancelPendingRecord();
+      });
+
+      testWidgets('changing module during image capture cancels before file commit',
+          (tester) async {
+        var captures = 0;
+        final exports = _LooperExportService(onCapture: () {
+          // The first capture is the thumbnail, the second is the export.
+          if (++captures == 2) {
+            controller.selectModule(registry.byId('julia'), animate: false);
+          }
+        });
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('viewerSaveShareButton')));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const Key('exportShareButton')));
+        await tester.pumpAndSettle();
+        expect(captures, 2);
         expect(exports.saveCalls, 0);
         expect(exports.shareCalls, 0);
         expect(route(tester).isNavigationBlocked, isFalse);
@@ -5929,6 +5979,15 @@ void main() {
         await tester.enterText(find.widgetWithText(TextField, label), value);
         await tester.pumpAndSettle();
       }
+      // A short landscape keyboard leaves room for a scrolling header only.
+      // Moving that header must not reset the draft or detach the text input.
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.binding.setSurfaceSize(const Size(800, 152));
+      await tester.pumpAndSettle();
+      expect(find.text('600'), findsOneWidget);
+      expect(tester.testTextInput.isVisible, isTrue);
+      await tester.binding.setSurfaceSize(null);
+      await tester.pumpAndSettle();
       final slider = find.descendant(of: find.byType(ExportOptionsSheet), matching: find.byType(Slider));
       tester.widget<Slider>(slider).onChanged!(85);
       await tester.pumpAndSettle();

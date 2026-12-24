@@ -628,7 +628,9 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
               Expanded(
                 child: SingleChildScrollView(
                   primary: false,
-                  child: !scrollHeader && preview == null
+                  // Keep the editor under the same parent when the keyboard
+                  // moves the header into or out of the scrolling content.
+                  child: !panel.header && preview == null
                       ? panel._builder(context, panel)
                       : Column(
                           mainAxisSize: MainAxisSize.min,

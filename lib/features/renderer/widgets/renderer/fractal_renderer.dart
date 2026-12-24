@@ -129,11 +129,18 @@ class GpuIterationPolicy {
 /// )
 /// ```
 class FractalRenderer extends StatefulWidget {
-  /// Stop any fling or double-tap zoom at the current camera before capture.
+  /// Freeze the current camera before capture, including a still-held drag.
   static void stopCameraMotion(GlobalKey boundary) {
-    boundary.currentContext
-        ?.findAncestorStateOfType<_FractalRendererState>()
-        ?._stopGestureAnimationsForViewJump();
+    final renderer = boundary.currentContext
+        ?.findAncestorStateOfType<_FractalRendererState>();
+    if (renderer == null) return;
+    renderer._stopGestureAnimationsForViewJump();
+    // AbsorbPointer only prevents new gestures. End existing canvas pointers
+    // without letting the scale recognizer launch another fling on cancel.
+    renderer._velHistory.clear();
+    for (final pointer in renderer._activePointers.keys) {
+      GestureBinding.instance.cancelPointer(pointer);
+    }
   }
 
   /// Current reusable shader cache health, exposed for diagnostics and tests.
