@@ -882,6 +882,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         _chromeHidden = true;
       });
 
+  void _dismissViewerHints() {
+    _dismissEditHint();
+    // Navigation resets the idle deadline, but should not prolong the tip.
+    if (_showFullscreenHint) setState(() => _showFullscreenHint = false);
+  }
+
   void _onChromeInput(PointerEvent event) {
     _panels.active?.pointer(event);
     // In the keyframe editor let the renderer distinguish a single tap from
@@ -890,7 +896,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       _panels.active?.cancelTap();
     }
     if (event is PointerDownEvent || event is PointerSignalEvent) {
-      _dismissEditHint();
+      _dismissViewerHints();
     }
     _revealChrome();
   }
@@ -906,7 +912,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   KeyEventResult _onChromeKeyEvent(KeyEvent event) {
     // Observe even keys consumed by a focused toolbar button or shortcut.
     if (_keyboardFocusNode.hasFocus) {
-      if (event is KeyDownEvent) _dismissEditHint();
+      if (event is KeyDownEvent) _dismissViewerHints();
       _revealChrome();
     }
     return KeyEventResult.ignored;

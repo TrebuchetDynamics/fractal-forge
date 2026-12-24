@@ -4719,6 +4719,13 @@ void main() {
           }
 
           const point = Offset(200, 240);
+          await tester.pumpAndSettle();
+          final hint = find.text('Tap once to show the exit button.');
+          expect(hint, findsOneWidget);
+          await tester.dragFrom(point, const Offset(50, 0));
+          await tester.pump();
+          expect(hint, findsNothing);
+          expect(exit.hitTestable(), findsOneWidget);
           await idle();
           final pan = controller.view.pan.clone();
           await tester.dragFrom(point, const Offset(80, 0));

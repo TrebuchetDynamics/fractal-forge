@@ -460,7 +460,10 @@ class _FractalRendererState extends State<FractalRenderer>
     final l10n = messagesOf(context);
     final controller = context.watch<FractalController>();
     final module = controller.module;
-    final showControls = widget.gesturesEnabled && widget.showRendererIndicator;
+    final showControls =
+        widget.gesturesEnabled &&
+        widget.showRendererIndicator &&
+        !widget.revealOnly;
 
     const logPolarLimit = PrecisionLadderPolicy.mandelbrotLogPolarMaxZoom;
     final beyondLogPolarLimit =
@@ -490,7 +493,7 @@ class _FractalRendererState extends State<FractalRenderer>
                 textAlign: TextAlign.center,
               ),
               TextButton(
-                onPressed: widget.gesturesEnabled
+                onPressed: widget.gesturesEnabled && !widget.revealOnly
                     ? () {
                         _stopGestureAnimationsForViewJump();
                         widget.onUserInteraction?.call();
@@ -528,7 +531,9 @@ class _FractalRendererState extends State<FractalRenderer>
             children: [
               Text('${l10n.deepestZoom}: ${limit.toInt()}×'),
               TextButton(
-                onPressed: () => controller.updateZoom(limit),
+                onPressed: widget.revealOnly
+                    ? null
+                    : () => controller.updateZoom(limit),
                 child: Text(l10n.navDockZoomOutTooltip),
               ),
             ],
@@ -896,13 +901,17 @@ class _FractalRendererState extends State<FractalRenderer>
     // Show error if shader failed to load
     if (_shaderError != null) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
-      return _ShaderErrorDisplay(
-        errorDetails: _shaderErrorDetails,
-        errorType: _shaderError!,
-        retryCount: _shaderRetryCount,
-        maxRetries: _ShaderLoaderMixin._maxShaderRetries,
-        onRetry: _retryShaderLoad,
-        onGoBack: () => Navigator.of(context).maybePop(),
+      // The first recovery tap must not activate Retry or Go back.
+      return IgnorePointer(
+        ignoring: widget.revealOnly,
+        child: _ShaderErrorDisplay(
+          errorDetails: _shaderErrorDetails,
+          errorType: _shaderError!,
+          retryCount: _shaderRetryCount,
+          maxRetries: _ShaderLoaderMixin._maxShaderRetries,
+          onRetry: _retryShaderLoad,
+          onGoBack: () => Navigator.of(context).maybePop(),
+        ),
       );
     }
 
