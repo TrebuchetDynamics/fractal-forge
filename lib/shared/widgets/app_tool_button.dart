@@ -22,6 +22,9 @@ class AppToolButton extends StatefulWidget {
   final VoidCallback? onLongPress;
   final bool isPrimary;
 
+  /// Use the secondary accent without announcing a selection or toggle.
+  final bool accented;
+
   /// Use the compact, individually backed surface on the viewer toolbar.
   final bool viewerToolbar;
 
@@ -47,6 +50,7 @@ class AppToolButton extends StatefulWidget {
     this.onPressed,
     this.onLongPress,
     this.isPrimary = false,
+    this.accented = false,
     this.viewerToolbar = false,
     this.panelOpen = false,
     this.selected,
@@ -90,6 +94,7 @@ class _AppToolButtonState extends State<AppToolButton> {
     final surface = CircularToolSurface(
       icon: widget.icon,
       selected:
+          widget.accented ||
           widget.selected == true ||
           (!widget.viewerToolbar && widget.isPrimary),
       toolbar: widget.viewerToolbar

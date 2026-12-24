@@ -129,6 +129,13 @@ class GpuIterationPolicy {
 /// )
 /// ```
 class FractalRenderer extends StatefulWidget {
+  /// Stop any fling or double-tap zoom at the current camera before capture.
+  static void stopCameraMotion(GlobalKey boundary) {
+    boundary.currentContext
+        ?.findAncestorStateOfType<_FractalRendererState>()
+        ?._stopGestureAnimationsForViewJump();
+  }
+
   /// Current reusable shader cache health, exposed for diagnostics and tests.
   static ShaderCacheMetrics get shaderCacheMetrics =>
       _rendererShaderCache.metrics;

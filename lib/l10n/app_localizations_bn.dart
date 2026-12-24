@@ -7059,6 +7059,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get controlsDoubleTapZoom => 'দুই ট্যাপে জুম';
 
   @override
+  String get controlsShowShare => 'শেয়ার বোতাম দেখান';
+
+  @override
   String get controlsViewerToolbar => 'দর্শকের সরঞ্জাম বার';
 
   @override

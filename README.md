@@ -126,8 +126,8 @@ The circular tools sit along the bottom or, in short landscape views, along the 
 - Tap **Play** to run or pause your camera loop, or to explore automatically if there’s no loop. Hold **Play** to open the floating panel without starting playback. Opening it stops a running loop.
   - In **Loop**, set **A**, drag or zoom outside the panel, then set **B**. Expand the panel for timing, preview and GIF export. **Back** closes the panel without losing your points.
   - In **Explore**, choose the speed, whether to continue to another fractal and the tour length. Use the playback buttons here to explore even with a saved loop. Switching sections alone doesn’t start or resume motion.
-- Tap **Share** to preview the artwork, **Save**, **Share** an image or **Copy link**. Expand **Image settings** to choose the format, resolution and quality or PNG transparency. On supported devices, choose **Set as Wallpaper**.
-- Hold **Share** to save immediately using your last successful image settings (initially screen-size PNG). Closing the sheet discards image edits. **Include interactive link** is remembered separately and controls the image caption, not **Copy link**. If Share is hidden, turn it back on in **Settings → Controls**.
+- Tap **Share** in the top corner to open a floating panel. Pan or zoom outside it to reframe the preview, then **Save**, **Share** an image or **Copy link**. Expand **Image settings** to choose the format, resolution and quality or PNG transparency. On supported devices, choose **Set as Wallpaper**.
+- Hold **Share** to save immediately using your last successful image settings (initially screen-size PNG). Closing the panel discards image edits. **Include interactive link** is remembered separately and controls the image caption, not **Copy link**. If Share is hidden, enable **Settings → Controls → Show Share**.
 
 ### Change the language
 

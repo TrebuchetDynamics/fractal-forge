@@ -512,7 +512,8 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           final available = up ? edge - limit : below;
           // Preserve the toolbar and pointer when possible. Otherwise use the
           // safe edge, not a tiny list hidden behind a pinned title.
-          if (available >= target + 56 &&
+          if ((available >= target + 56 ||
+                  (panel.header && !up && available >= target)) &&
               edge >= safe.top &&
               edge <= safe.bottom) {
             height = math.min(height, available);
@@ -584,7 +585,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         );
         // On short landscape screens the keyboard can leave less than two
         // targets. Let the title scroll too so an entire action stays usable.
-        final scrollHeader = preview != null && height < 2 * target;
+        final scrollHeader = (preview != null || panel.header) && height < 2 * target;
         Widget header() => SizedBox(
           height: math.min(target, height),
           child: Row(
@@ -627,7 +628,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
               Expanded(
                 child: SingleChildScrollView(
                   primary: false,
-                  child: preview == null
+                  child: !scrollHeader && preview == null
                       ? panel._builder(context, panel)
                       : Column(
                           mainAxisSize: MainAxisSize.min,

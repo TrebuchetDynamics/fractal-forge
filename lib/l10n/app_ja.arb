@@ -3119,6 +3119,7 @@
     }
   },
   "controlsDoubleTapZoom": "ダブルタップでズーム",
+  "controlsShowShare": "共有ボタンを表示",
   "controlsViewerToolbar": "ビューアのツールバー",
   "controlsRestoreToolbar": "ツールバーを元に戻す",
   "controlsRestoreToolbarConfirm": "ツールをすべて元の順序で表示しますか？",

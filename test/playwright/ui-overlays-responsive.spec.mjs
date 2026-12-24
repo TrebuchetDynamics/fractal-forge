@@ -178,7 +178,10 @@ async function openSurface(page, row, c) {
   const effect = (key) => page.getByRole('switch', { name: c.name(key), exact: true });
   const openShare = () => b('tooltipQuickSaveWithOptions').click();
   // The heading precedes the identically named platform Share action.
-  const shareSurface = (options) => surface('actionShare', { title: t('actionShare').first(), ...options });
+  const shareSurface = (options) => surface('actionShare', {
+    title: page.getByRole('heading', { name: c.name('actionShare'), exact: true }),
+    inlinePanel: true, trigger: b('tooltipQuickSaveWithOptions'), ...options,
+  });
   switch (row.state) {
     case 'fullscreen-settings':
       return panel(b('tooltipFullscreen'), 'tooltipFullscreen', { marker: starts('switch', 'fullscreenAutoHideExit') });

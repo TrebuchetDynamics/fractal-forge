@@ -193,7 +193,7 @@ void main() {
         final save = find.byKey(const ValueKey('exportSaveButton'));
         await tester.ensureVisible(save);
         expect(save.hitTestable(), findsOneWidget);
-        Navigator.of(tester.element(find.byType(ExportOptionsSheet))).pop();
+        await tester.tap(find.byKey(const Key('viewerPanelClose')));
         await pumpForUiTransition(tester);
         await tester
             .tap(find.byKey(const ValueKey('viewerBackToCatalogButton')));

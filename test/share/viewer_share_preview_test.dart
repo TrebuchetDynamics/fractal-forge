@@ -133,6 +133,7 @@ void main() {
     final iterations = (controller.params['iterations'] as num).toInt() - 1;
     controller.updateParam('iterations', iterations);
     // Complete the real history debounce triggered by this intentional edit.
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
     final freshBytes = _previewPng();
@@ -207,6 +208,7 @@ void main() {
     Uri link() => tester.widget<ExportOptionsSheet>(find.byType(ExportOptionsSheet)).uri!;
     final original = link();
     controller.updatePan(Vector2(-0.7, 0.11));
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     await tester.pumpAndSettle();
     final moved = link();
@@ -221,6 +223,35 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('a burst of camera edits clears the preview and takes one new frame',
+      (tester) async {
+    var captures = 0;
+    final controller = await _pumpViewer(tester, (_) async {
+      captures++;
+      return _previewPng();
+    });
+    await _openShare(tester);
+    final image = find.descendant(
+      of: find.byType(ExportOptionsSheet),
+      matching: find.byType(Image),
+    );
+    expect(image, findsOneWidget);
+    for (var i = 1; i <= 5; i++) {
+      controller.updatePan(Vector2(i / 10, 0));
+      await tester.pump(const Duration(milliseconds: 50));
+      expect(image, findsNothing);
+      expect(captures, 1);
+    }
+    await tester.pump(const Duration(milliseconds: 500));
+    await tester.pumpAndSettle();
+    expect(captures, 2);
+    expect(image, findsOneWidget);
+    controller.selectModule(controller.registry.byId('julia'), animate: false);
+    await tester.pumpAndSettle();
+    expect(find.byType(ExportOptionsSheet), findsNothing);
+    expect(captures, 2);
+  });
+
   testWidgets('late preview completion after dismissal does not reopen sheet', (
     tester,
   ) async {
@@ -232,10 +263,7 @@ void main() {
     });
     await _openShare(tester);
     expect(captures, 1);
-    final close = find.descendant(
-      of: find.byType(ExportOptionsSheet),
-      matching: find.byTooltip('Close'),
-    );
+    final close = find.byKey(const Key('viewerPanelClose'));
     await tester.tap(close);
     await tester.pumpAndSettle();
     expect(find.byType(ExportOptionsSheet), findsNothing);

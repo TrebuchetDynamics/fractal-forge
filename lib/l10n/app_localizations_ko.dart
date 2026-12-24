@@ -6848,6 +6848,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get controlsDoubleTapZoom => '두 번 눌러 확대';
 
   @override
+  String get controlsShowShare => '공유 버튼 표시';
+
+  @override
   String get controlsViewerToolbar => '뷰어 도구 모음';
 
   @override

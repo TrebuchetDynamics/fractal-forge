@@ -3058,6 +3058,7 @@
     "description": "Invariant: A numeric sensitivity multiplier uses the same multiplication sign."
   },
   "controlsDoubleTapZoom": "Çift dokunarak yakınlaştırma",
+  "controlsShowShare": "Paylaş düğmesini göster",
   "controlsViewerToolbar": "Görüntüleyici araç çubuğu",
   "controlsRestoreToolbar": "Araç çubuğunu geri yükle",
   "controlsRestoreToolbarConfirm": "Tüm araçlar özgün sırasıyla gösterilsin mi?",

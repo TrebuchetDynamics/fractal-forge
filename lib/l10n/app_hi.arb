@@ -3173,6 +3173,7 @@
     "description": "Invariant: The numeric factor is followed by the universal multiplication sign."
   },
   "controlsDoubleTapZoom": "दो बार छूकर ज़ूम",
+  "controlsShowShare": "शेयर बटन दिखाएँ",
   "controlsViewerToolbar": "दर्शक की औज़ार पट्टी",
   "controlsRestoreToolbar": "औज़ार पट्टी बहाल करें",
   "controlsRestoreToolbarConfirm": "क्या सभी औज़ार उनके मूल क्रम में दिखाएँ?",

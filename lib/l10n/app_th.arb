@@ -3032,6 +3032,7 @@
     "description": "Invariant: The multiplication sign denotes a sensitivity factor."
   },
   "controlsDoubleTapZoom": "แตะสองครั้งเพื่อซูม",
+  "controlsShowShare": "แสดงปุ่มแชร์",
   "controlsViewerToolbar": "แถบเครื่องมือตัวดู",
   "controlsRestoreToolbar": "คืนค่าแถบเครื่องมือ",
   "controlsRestoreToolbarConfirm": "แสดงเครื่องมือทั้งหมดตามลำดับเดิมไหม",

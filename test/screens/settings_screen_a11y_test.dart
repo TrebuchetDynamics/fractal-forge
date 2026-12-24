@@ -190,6 +190,23 @@ void main() {
       await tester.pumpAndSettle();
     }
 
+    testWidgets('Show Share recovers a hidden header without moving tools',
+        (tester) async {
+      await _pumpScreen(tester, initialPreferences: {
+        'viewer_tool_order': reversed,
+        'viewer_hidden_tools': ['saveShare', 'palette'],
+      });
+      await _openSettingsPage(tester, 'Controls');
+      final toggle = find.widgetWithText(SwitchListTile, 'Show Share');
+      expect(tester.widget<SwitchListTile>(toggle).value, isFalse);
+      expect(find.byTooltip('Move Share down'), findsNothing);
+      await tap(tester, toggle);
+      final settings = await RendererSettingsService.create();
+      addTearDown(settings.dispose);
+      expect(settings.hiddenViewerTools, {ViewerTool.palette});
+      expect(settings.viewerToolOrder, ViewerToolLayout.rail.reversed);
+    });
+
     testWidgets(
         'Restore viewer toolbar confirms and preserves unrelated choices',
         (tester) async {
@@ -197,7 +214,7 @@ void main() {
       addTearDown(() => tester.binding.setSurfaceSize(null));
       final initial = <String, Object>{
         'viewer_tool_order': reversed,
-        'viewer_hidden_tools': reversed,
+        'viewer_hidden_tools': [...reversed, 'saveShare'],
         'drag_sensitivity': 1.5,
         'double_tap_zoom_enabled': false,
         'debug_mode_enabled': true,
@@ -293,7 +310,7 @@ void main() {
       await _pumpScreen(tester, initialPreferences: null);
       await _openSettingsPage(tester, 'Controls');
       final down = find.ancestor(
-          of: find.byTooltip('Move Share down'), matching: find.byType(IconButton));
+          of: find.byTooltip('Move Mix down'), matching: find.byType(IconButton));
       await tap(tester, down);
       await tap(tester, restore);
       await tap(tester, restore.last);
@@ -303,7 +320,7 @@ void main() {
       expect(
           tester
               .widget<SwitchListTile>(
-                  find.widgetWithText(SwitchListTile, 'Share'))
+                  find.widgetWithText(SwitchListTile, 'Show Share'))
               .onChanged,
           isNull);
       move.complete(true);
@@ -413,7 +430,6 @@ void main() {
         l10n.viewerEditCompact,
         l10n.viewerColorCompact,
         l10n.viewerMixCompact,
-        l10n.actionShare,
         l10n.tooltipFullscreen,
         l10n.hudKaleidoscope,
         l10n.viewerActionSettingsFourierCompactTitle,
@@ -425,6 +441,9 @@ void main() {
         l10n.controlsDoubleTapZoom: find.widgetWithText(
           SwitchListTile,
           l10n.controlsDoubleTapZoom,
+        ),
+        l10n.controlsShowShare: find.widgetWithText(
+          SwitchListTile, l10n.controlsShowShare,
         ),
         for (final tool in tools) ...{
           tool: find.widgetWithText(SwitchListTile, tool),
@@ -488,7 +507,8 @@ void main() {
             !disabled.contains(label),
             reason: label,
           );
-          if (tools.contains(label) || label == l10n.controlsDoubleTapZoom) {
+          if (tools.contains(label) || label == l10n.controlsShowShare ||
+              label == l10n.controlsDoubleTapZoom) {
             expect(
               data.flagsCollection.isToggled,
               Tristate.isTrue,

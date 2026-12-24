@@ -142,6 +142,7 @@ Future<bool> _pumpControls(
                 ),
               ),
             ),
+            withShare: true,
           ),
         ),
       ),
@@ -157,7 +158,6 @@ const _primaryKeys = [
   'viewerControlsButton',
   'viewerPaletteButton',
   'viewerRandomFractalFab',
-  'viewerSaveShareButton',
   'viewerFullscreenButton',
   'viewerKaleidoscopeFab',
   'viewerFourierFab',
@@ -755,8 +755,7 @@ void main() {
   testWidgets('keyboard traversal follows the visible primary actions',
       (tester) async {
     await _pumpControls(tester, isExporting: false);
-    for (final key
-        in _primaryKeys.where((key) => _key(key).evaluate().isNotEmpty)) {
+    for (final key in ['viewerSaveShareButton', ..._primaryKeys]) {
       await tester.sendKeyEvent(LogicalKeyboardKey.tab);
       await tester.pumpAndSettle();
       final gesture = find.descendant(
@@ -1008,8 +1007,7 @@ void main() {
         isExporting: true,
         onOpenControls: () => tapped = true,
         onOpenExport: () => tapped = true);
-    for (final key
-        in _primaryKeys.where((key) => _key(key).evaluate().isNotEmpty)) {
+    for (final key in ['viewerSaveShareButton', ..._primaryKeys]) {
       final button = tester.widget<FloatingActionButtonWidget>(_key(key));
       expect(button.onPressed, isNull);
       expect(button.onLongPress, isNull);
@@ -1067,8 +1065,7 @@ void main() {
     // ignore: deprecated_member_use
     walk(tester.binding.pipelineOwner.semanticsOwner!.rootSemanticsNode!);
     expect(unlabeled, 0);
-    final visibleCount =
-        _primaryKeys.where((key) => _key(key).evaluate().isNotEmpty).length;
+    final visibleCount = _primaryKeys.length + 1; // Fixed header Share.
     expect(labels, hasLength(visibleCount));
     expect(labels.toSet(), hasLength(visibleCount));
     expect(_key('viewerDismissRandomHint'), findsNothing);

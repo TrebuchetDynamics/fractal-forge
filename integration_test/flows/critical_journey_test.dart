@@ -20,7 +20,7 @@ import '../helpers/ui_test_helpers.dart';
 ///
 /// Exercises the most important end-to-end user flow:
 ///   App launch -> catalog screen -> tap fractal card -> viewer loads ->
-///   verify controls -> tap Share -> verify export sheet -> go back.
+///   verify controls -> tap Share -> verify Share panel -> go back.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -185,24 +185,27 @@ void main() {
         // Step 6: Tap Share to reach image output and Copy link
         // ------------------------------------------------------------------
         await openSaveShareTools(tester);
-        // The ExportOptionsSheet should now be visible as a modal bottom sheet.
+        final panel = find.byKey(const Key('viewerPanel'));
+        final trigger = find.byKey(const Key('viewerSaveShareButton'));
+        expect(tester.getTopLeft(panel).dy, greaterThan(tester.getBottomRight(trigger).dy));
+        expect(find.byType(BottomSheet), findsNothing);
         expect(
           find.byType(ExportOptionsSheet),
           findsOneWidget,
-          reason: 'Export options sheet must appear after tapping Share',
+          reason: 'Image options must appear after tapping Share',
         );
 
         expect(find.byKey(const Key('viewerShareLinkAction')), findsOneWidget);
-        // Verify the Save and Share action buttons are present inside the sheet.
+        // Verify the Save and Share action buttons are present inside the panel.
         expect(
           find.byKey(const Key('exportSaveButton')),
           findsOneWidget,
-          reason: 'Export save button must be present in export sheet',
+          reason: 'Export save button must be present in Share panel',
         );
         expect(
           find.byKey(const Key('exportShareButton')),
           findsOneWidget,
-          reason: 'Export share button must be present in export sheet',
+          reason: 'Export share button must be present in Share panel',
         );
 
         // On mobile the existing wallpaper sheet replaces Share. Back must

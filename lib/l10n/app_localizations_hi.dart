@@ -7043,6 +7043,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get controlsDoubleTapZoom => 'दो बार छूकर ज़ूम';
 
   @override
+  String get controlsShowShare => 'शेयर बटन दिखाएँ';
+
+  @override
   String get controlsViewerToolbar => 'दर्शक की औज़ार पट्टी';
 
   @override

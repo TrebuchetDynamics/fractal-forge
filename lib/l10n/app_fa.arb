@@ -2741,6 +2741,7 @@
     }
   },
   "controlsDoubleTapZoom": "بزرگ‌نمایی با دو ضربه",
+  "controlsShowShare": "نمایش دکمهٔ اشتراک‌گذاری",
   "controlsViewerToolbar": "نوار ابزار نمایشگر",
   "controlsRestoreToolbar": "بازیابی نوار ابزار",
   "controlsRestoreToolbarConfirm": "همهٔ ابزارها به ترتیب اصلی نمایش داده شوند؟",

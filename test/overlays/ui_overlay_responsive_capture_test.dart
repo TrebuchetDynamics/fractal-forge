@@ -133,6 +133,8 @@ void main() {
       (row['state'] == 'text-editor' && row['category'] != 'baseline') ||
       const [
         'fullscreen-settings',
+        'save-share',
+        'export-options',
         'fourier-settings',
         'text-editor',
         'kaleidoscope-options',

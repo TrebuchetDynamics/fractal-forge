@@ -98,7 +98,7 @@ class FractalViewControls extends StatelessWidget {
     final buttons = [
       for (final (index, tool) in rail.indexed)
         if (!hidden.contains(tool) && viewerToolVisible(tool, toolContext))
-          _railTool(tool, toolContext, index),
+          _toolButton(tool, toolContext, index),
     ];
     const gap = ViewerChromeLayout.toolbarMargin;
     final axis = sideRail ? Axis.vertical : Axis.horizontal;
@@ -239,7 +239,15 @@ class FractalViewControls extends StatelessWidget {
     });
   }
 
-  Widget _railTool(ViewerTool tool, ViewerToolContext context, int order) {
+  /// Build the fixed header action with the same input and panel bindings as
+  /// the scrolling tools, but outside their traversal order.
+  Widget buildShareButton(BuildContext context) => _toolButton(
+    ViewerTool.saveShare,
+    _toolContext(context, AppLocalizations.of(context)!),
+    null,
+  );
+
+  Widget _toolButton(ViewerTool tool, ViewerToolContext context, int? order) {
     final presentation = resolveViewerTool(tool, context);
     final button = FloatingActionButtonWidget(
       key: ValueKey(ViewerToolLayout.keyOf(tool)),
@@ -247,8 +255,9 @@ class FractalViewControls extends StatelessWidget {
       icon: presentation.icon,
       tooltip: presentation.semanticLabel,
       selected: presentation.selected,
+      accented: tool == ViewerTool.saveShare,
       isPrimary: presentation.primary,
-      sortOrder: order.toDouble(),
+      sortOrder: order?.toDouble(),
       panelOpen: panels.active?.tool == tool,
       toggled: tool == ViewerTool.play ? null : presentation.selected,
       semanticHint: presentation.hint,
@@ -506,6 +515,7 @@ class FloatingActionButtonWidget extends AppToolButton {
     super.onPressed,
     super.onLongPress,
     super.isPrimary,
+    super.accented,
     super.viewerToolbar,
     super.panelOpen,
     this.isCompact = false,

@@ -3047,6 +3047,7 @@
     "description": "Invariant: The drag multiplier uses a numeric value and multiplication sign."
   },
   "controlsDoubleTapZoom": "Powiększanie podwójnym dotknięciem",
+  "controlsShowShare": "Pokaż przycisk Udostępnij",
   "controlsViewerToolbar": "Pasek narzędzi przeglądarki",
   "controlsRestoreToolbar": "Przywróć pasek narzędzi",
   "controlsRestoreToolbarConfirm": "Wyświetlić wszystkie narzędzia w pierwotnej kolejności?",

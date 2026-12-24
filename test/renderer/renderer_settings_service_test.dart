@@ -67,7 +67,7 @@ void main() {
         final settings = await RendererSettingsService.create();
         addTearDown(settings.dispose);
         expect(settings.viewerToolOrder.map((t) => t.name), [
-          ...legacy,
+          ...legacy.skip(1),
           'fullscreen',
           'kaleidoscope',
           'fourier',
@@ -91,6 +91,27 @@ void main() {
         expectControlDefaults(restored);
       },
     );
+
+    test('direct-tool order loses only the Share slot across restart', () async {
+      const old = [
+        'textOverlay', 'fourier', 'play', 'controls', 'saveShare',
+        'fullscreen', 'previous', 'palette', 'kaleidoscope', 'randomFractal',
+      ];
+      SharedPreferences.setMockInitialValues({
+        'viewer_tool_order': old,
+        'viewer_hidden_tools': ['palette', 'saveShare'],
+      });
+      final settings = await RendererSettingsService.create();
+      addTearDown(settings.dispose);
+      expect(settings.viewerToolOrder.map((tool) => tool.name),
+          old.where((name) => name != 'saveShare'));
+      expect(settings.hiddenViewerTools, {ViewerTool.palette, ViewerTool.saveShare});
+      expect(await settings.setViewerToolVisible(ViewerTool.saveShare, true), isTrue);
+      final restored = await RendererSettingsService.create();
+      addTearDown(restored.dispose);
+      expect(restored.viewerToolOrder, settings.viewerToolOrder);
+      expect(restored.hiddenViewerTools, {ViewerTool.palette});
+    });
 
     test('Debug and Controls reject failed writes and retain the latest choice',
         () async {

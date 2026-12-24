@@ -6800,6 +6800,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get controlsDoubleTapZoom => '點兩下縮放';
 
   @override
+  String get controlsShowShare => '顯示分享按鈕';
+
+  @override
   String get controlsViewerToolbar => '檢視器工具列';
 
   @override
