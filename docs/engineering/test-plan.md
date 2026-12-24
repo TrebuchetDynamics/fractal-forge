@@ -157,6 +157,10 @@ The 300×300 widget test uses the same center offset (+60,−40), pan
 (0.05,−0.025), 8× and 9.9e11× with the 1e12 clamp. On all three modules the
 original pinch shifted the target by 26.67 and 20.20 pixels respectively;
 all inputs now stay within 0.01 pixel. No tap or wheel drift was reproduced.
+The forced-render Julia test also starts at 30,000× on a 256×256 viewport.
+Spread (118,108) and (198,108) by 40px each, waiting for the first shader
+switch after moving the left finger. Losing the pinch during loading caused
+20px of drift; the target now stays at (158,108) at 60,000×.
 
 **Detail retest.** Use scheme 0, bailout 4, 256 iterations and 128×128 shader
 readback. Compare distinct RGBA columns with the host oracle, not a flat

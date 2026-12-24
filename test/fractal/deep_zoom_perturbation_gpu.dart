@@ -295,6 +295,62 @@ void main() {
     });
   }
 
+  testWidgets('off-center pinch survives a cold Julia precision switch', (
+    tester,
+  ) async {
+    expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+    SharedPreferences.setMockInitialValues({});
+    final palettes = await tester.runAsync(PaletteService.create);
+    addTearDown(palettes!.dispose);
+    FractalRenderer.clearShaderCacheForMemoryPressure();
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size.square(256);
+    addTearDown(tester.view.reset);
+    final harness = FractalControllerWidgetHarness();
+    addTearDown(harness.dispose);
+    final controller = harness.controller;
+    final module = harness.registry.byId('julia');
+    controller.selectModule(module, animate: false);
+    controller.updateZoom(30000);
+    final sink = FractalRenderSnapshotSink();
+    await tester.pumpWidget(
+      harness.wrapScaffold(
+        FractalRenderer(
+          animationEnabled: false,
+          showRendererIndicator: false,
+          renderSnapshotSink: sink,
+        ),
+      ),
+    );
+    await pumpUntil(
+      tester,
+      () => sink.snapshot?.module == module,
+      'float Julia',
+    );
+    const focal = Offset(158, 108);
+    final world = controller.view.pan + Vector2(30, -20) / (256 * 30000);
+    final left = await tester.startGesture(focal - const Offset(40, 0));
+    final right = await tester.startGesture(focal + const Offset(40, 0));
+    // Cross 2^23 / 256 = 32768 before the other finger catches up.
+    await left.moveBy(const Offset(-40, 0));
+    await tester.pump();
+    await pumpUntil(
+      tester,
+      () => sink.snapshot?.module is EscapeTimePerturbModule,
+      'perturbation Julia',
+    );
+    await right.moveBy(const Offset(40, 0));
+    await tester.pump();
+    final view = controller.view;
+    final pixel = (world - view.pan) * (256 * view.zoom);
+    expect(pixel.x, closeTo(30, 0.01));
+    expect(pixel.y, closeTo(-20, 0.01));
+    expect(view.zoom, 60000);
+    await right.up();
+    await left.up();
+    await tester.pumpWidget(const SizedBox.shrink());
+  });
+
   Future<void> checkViewerBoundary(
     WidgetTester tester,
     String id,

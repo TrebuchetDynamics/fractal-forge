@@ -122,7 +122,7 @@
       "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
     },
     {
-      "after": "3a923687645bc3c95061bde5f419159512559c8d94094a0bb5360a2365e40d29",
+      "after": "5f34c0cdcab8e862adf7a7be5459023104987352c419762d49f5973840bb416d",
       "before": "eeb207ea54be38801cd543b20e0d927ce909ddb6ef28221904ea1079d46c4a86",
       "map": "physical-events",
       "path": "lib/features/renderer/widgets/renderer/fractal_renderer.dart"
@@ -260,7 +260,7 @@
       "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
     },
     {
-      "after": "3a923687645bc3c95061bde5f419159512559c8d94094a0bb5360a2365e40d29",
+      "after": "5f34c0cdcab8e862adf7a7be5459023104987352c419762d49f5973840bb416d",
       "before": "eeb207ea54be38801cd543b20e0d927ce909ddb6ef28221904ea1079d46c4a86",
       "map": "reference",
       "path": "lib/features/renderer/widgets/renderer/fractal_renderer.dart"
@@ -344,7 +344,7 @@
       "path": "test/migration/support/visual_presentation_evolution.dart"
     }
   ],
-  "candidate_identity": "c2f23311df8b45cd7b0ade10e7bd2295309219e35c58d68ea46469c030844f5c",
+  "candidate_identity": "a509d62796bef0552c01b2045ceca2fab741728b586f990ac253d17bd3e84baf",
   "compiled_artifacts": [],
   "parent_identity": "895b4470c71294203e77eee843a5614ddc6aca4e1f399b3951413ddc1d682bac",
   "schema": 2,
