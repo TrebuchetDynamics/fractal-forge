@@ -342,7 +342,7 @@ void main() {
         'elapsedMs': replayClock.elapsedMilliseconds
       });
       await exportAndRecord('replay-97');
-      await openViewerTools(tester);
+      await holdViewerTool(tester, 'viewerPaletteButton');
       final cycle = find.byKey(const Key('viewerColorCycleButton'));
       await tester.ensureVisible(cycle);
       await settle();
@@ -350,8 +350,8 @@ void main() {
       await settle();
       final beforeRandom = Map<String, Object>.of(controller.params);
       final beforeGrid = controller.numberWallGrid;
-      await openViewerTools(tester);
-      final randomize = find.byKey(const Key('viewerRandomParamsButton'));
+      await holdViewerTool(tester, 'viewerRandomFractalFab');
+      final randomize = find.byKey(const Key('randomOption_params'));
       await tester.ensureVisible(randomize);
       await settle();
       await tester.tap(randomize);

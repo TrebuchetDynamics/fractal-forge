@@ -2156,8 +2156,6 @@
   "exportQuoteOverlayPlaceholder": "Zitat für die Bildmitte eingeben",
   "textOverlayTitle": "Text einblenden",
   "textOverlaySubtitle": "Kurzen Text über das gerenderte Bild legen.",
-  "tooltipTextOverlayOn": "Text eingeblendet. Zum Bearbeiten gedrückt halten.",
-  "tooltipTextOverlayOff": "Text ausgeblendet. Zum Hinzufügen tippen.",
   "exportScreenResolution": "Bildschirmgröße",
   "exportSummary": "Exportübersicht",
   "exportNow": "Jetzt exportieren",
@@ -3218,7 +3216,7 @@
   "controlsDoubleTapZoom": "Zoom per Doppeltipp",
   "controlsViewerToolbar": "Werkzeugleiste der Ansicht",
   "controlsRestoreToolbar": "Werkzeugleiste zurücksetzen",
-  "controlsRestoreToolbarConfirm": "Alle sechs Werkzeuge in ihrer ursprünglichen Reihenfolge anzeigen?",
+  "controlsRestoreToolbarConfirm": "Alle Werkzeuge in ihrer ursprünglichen Reihenfolge anzeigen?",
   "controlsMoveToolUp": "{tool} nach oben verschieben",
   "@controlsMoveToolUp": {
     "placeholders": {
@@ -3470,29 +3468,18 @@
   "viewerMixCompact": "Zufall",
   "viewerEditTools": "Fraktal bearbeiten",
   "viewerChooseColors": "Farben wählen. Für Zufallsfarben gedrückt halten",
-  "viewerToolsCompact": "Mehr",
-  "viewerMoreTools": "Werkzeuge",
+  "fullscreenAutoHideExit": "Schaltfläche zum Verlassen automatisch ausblenden",
   "viewerToolOptions": "Optionen",
-  "viewerActionSectionExploreAnimate": "Erkunden und animieren",
-  "viewerActionSectionVisualEffects": "Visuelle Effekte",
-  "viewerActionSectionViewReport": "Ansicht und Bericht",
   "viewerActionSettingsPalette": "Paletteneinstellungen",
   "viewerActionSettingsExplore": "Erkundungsoptionen",
   "viewerActionSettingsKaleidoscope": "Kaleidoskopoptionen",
   "viewerActionSettingsFourier": "Fourier-Optionen",
   "viewerActionSettingsText": "Texteinblendung bearbeiten",
   "viewerActionSettingsCyclePalette": "Nächste Palette",
-  "viewerActionSettingsExploreCompact": "Erkundung anpassen",
-  "viewerActionSettingsPaletteCompact": "Palette ändern",
-  "viewerActionSettingsCyclePaletteCompact": "Nächste Palette",
-  "viewerActionSettingsFourierCompact": "Fourier anpassen",
-  "viewerActionSettingsTextCompact": "Text ändern",
   "viewerActionSettingsTextCompactTitle": "Text",
   "@viewerActionSettingsTextCompactTitle": {
     "description": "Invariant: “Text” is also the German term in this context."
   },
-  "viewerActionSettingsReportCompact": "Melden",
-  "viewerActionSettingsRandomCompact": "Zufallswahl",
   "viewerActionSettingsFourierCompactTitle": "Fourier",
   "@viewerActionSettingsFourierCompactTitle": {
     "description": "Invariant: Preserve the proper name Fourier. Fourier is a surname; compact heading for spectrum options."

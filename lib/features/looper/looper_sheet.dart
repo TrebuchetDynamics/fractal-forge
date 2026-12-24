@@ -11,6 +11,9 @@ import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 class LooperSheet extends StatelessWidget {
   final LooperController controller;
   final bool isExporting;
+
+  /// Opens Explore playback and settings even with a saved loop.
+  final VoidCallback? onExploreSettings;
   final VoidCallback onClose;
   final VoidCallback onExportGif;
 
@@ -26,6 +29,7 @@ class LooperSheet extends StatelessWidget {
     required this.controller,
     required this.isExporting,
     required this.onClose,
+    this.onExploreSettings,
     required this.onExportGif,
     this.feedbackMessenger,
     this.measureSimilarity,
@@ -102,6 +106,13 @@ class LooperSheet extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              if (onExploreSettings != null)
+                TextButton.icon(
+                  key: const Key('viewerAutoExploreButtonOptions'),
+                  onPressed: isExporting ? null : onExploreSettings,
+                  icon: const Icon(Icons.explore_outlined),
+                  label: Text(l10n.viewerActionSettingsExplore),
+                ),
               Wrap(
                 spacing: AppSpacing.sm,
                 children: [

@@ -7,50 +7,22 @@ import 'package:flutter_fractals/l10n/app_localizations.dart';
 export 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart'
     show ViewerTool;
 
-/// Where a tool appears.
-enum ViewerToolSurface { rail, more }
-
-/// More-sheet sections, in reading order.
-enum ViewerToolSection { exploreAnimate, visualEffects, viewReport }
-
 /// Placement: the single declaration of which tool appears where, in what order.
 abstract final class ViewerToolLayout {
-  /// Fixed shortcut, separate from both the saved order and the Tools row.
+  /// Fixed shortcut, separate from the saved order.
   static const debugReportKey = ValueKey('viewerDebugReportButton');
   static const debugReportIcon = Icons.bug_report_outlined;
 
   static const rail = RendererSettingsService.defaultViewerToolOrder;
 
-  static const moreSections = <ViewerToolSection, List<ViewerTool>>{
-    ViewerToolSection.exploreAnimate: [
-      ViewerTool.randomOptions,
-      ViewerTool.autoExplore,
-    ],
-    ViewerToolSection.visualEffects: [
-      ViewerTool.colorCycle,
-      ViewerTool.kaleidoscope,
-      ViewerTool.fourier,
-      ViewerTool.textOverlay,
-    ],
-    ViewerToolSection.viewReport: [
-      ViewerTool.redo,
-      ViewerTool.fullscreen,
-      ViewerTool.report,
-    ],
-  };
-
   /// Stable widget keys. Tests and semantics bind to these, not to placement.
   static String keyOf(ViewerTool tool) => switch (tool) {
         ViewerTool.previous => 'viewerPreviousFractalButton',
-        ViewerTool.redo => 'viewerRedoButton',
         ViewerTool.play => 'viewerPlayButton',
         ViewerTool.controls => 'viewerControlsButton',
         ViewerTool.palette => 'viewerPaletteButton',
         ViewerTool.randomFractal => 'viewerRandomFractalFab',
         ViewerTool.saveShare => 'viewerSaveShareButton',
-        ViewerTool.randomOptions => 'viewerRandomOptionsAction',
-        ViewerTool.autoExplore => 'viewerAutoExploreButton',
-        ViewerTool.colorCycle => 'viewerColorCycleButton',
         ViewerTool.kaleidoscope => 'viewerKaleidoscopeFab',
         ViewerTool.fourier => 'viewerFourierFab',
         ViewerTool.textOverlay => 'viewerTextOverlayFab',
@@ -58,8 +30,6 @@ abstract final class ViewerToolLayout {
         ViewerTool.report => 'viewerReportFractalFab',
       };
 }
-
-enum FourierActivation { enabled, failed, cancelled }
 
 /// Motion commands: anything that starts, stops or configures a time-driven
 /// behaviour, including the Fourier capture loop.
@@ -71,7 +41,6 @@ class ViewerMotionCommands {
     this.openAutoExploreSettings,
     required this.toggleFourier,
     this.fourierAvailable = true,
-    this.activateFourier,
     required this.openFourierSettings,
   });
 
@@ -81,8 +50,6 @@ class ViewerMotionCommands {
   final VoidCallback? openAutoExploreSettings;
   final VoidCallback toggleFourier;
   final bool fourierAvailable;
-  final Future<FourierActivation> Function(bool Function() isCurrent)?
-      activateFourier;
   final VoidCallback openFourierSettings;
 }
 
@@ -96,7 +63,6 @@ class ViewerPresentationCommands {
     required this.toggleFullscreen,
     required this.cycleColorScheme,
     required this.openPalettePicker,
-    this.openPaletteFromTools,
     required this.toggleKaleidoscope,
     required this.setKaleidoscopeSectors,
     required this.setKaleidoscopeMirror,
@@ -118,8 +84,6 @@ class ViewerPresentationCommands {
   final VoidCallback cycleColorScheme;
   final VoidCallback openPalettePicker;
 
-  /// Options rows disappear on activation; do not anchor to a departed row.
-  final VoidCallback? openPaletteFromTools;
   final VoidCallback toggleKaleidoscope;
   final ValueChanged<int> setKaleidoscopeSectors;
   final ValueChanged<bool> setKaleidoscopeMirror;
@@ -158,18 +122,13 @@ class ViewerCommands {
   final ViewerShareCommands share;
 }
 
-/// Everything a tool needs to render on either surface.
+/// Everything a tool needs to render on the toolbar.
 class ViewerToolPresentation {
   const ViewerToolPresentation({
     required this.icon,
     required this.semanticLabel,
-    this.caption,
-    this.effectName,
-    this.settingsLabel,
-    this.settingsCaption,
     this.hint,
     this.selected,
-    this.enabled = true,
     this.primary = false,
     this.onPressed,
     this.onLongPress,
@@ -180,18 +139,8 @@ class ViewerToolPresentation {
   /// Full action name for tooltips and semantics.
   final String semanticLabel;
 
-  /// Short visible caption where the surface paints one.
-  final String? caption;
-
-  /// Name of a toggle effect, shown apart from its state in the Tools sheet.
-  final String? effectName;
-
-  /// Long-press (secondary) action label for the More sheet.
-  final String? settingsLabel;
-  final String? settingsCaption;
   final String? hint;
   final bool? selected;
-  final bool enabled;
 
   /// Whether the rail paints this tool with the primary fill.
   final bool primary;
@@ -204,13 +153,11 @@ class ViewerToolContext {
   const ViewerToolContext({
     required this.l10n,
     required this.commands,
-    required this.onShowMore,
+    required this.onShowFullscreen,
     required this.onShowRandomOptions,
     required this.onShowKaleidoscope,
     required this.isExporting,
     required this.saveOffered,
-    required this.tiny,
-    required this.short,
     required this.canGoPreviousFractal,
     required this.canGoNextFractal,
     required this.looperPlaying,
@@ -219,24 +166,19 @@ class ViewerToolContext {
     required this.kaleidoscopeEnabled,
     required this.fourierEnabled,
     required this.textOverlayEnabled,
-    required this.showFractalReport,
     required this.supportsAuxiliaryTools,
-    required this.autoExplore,
     required this.autoExploreStatus,
-    this.surface = ViewerToolSurface.more,
   });
 
   final AppLocalizations l10n;
   final ViewerCommands commands;
-  final VoidCallback onShowMore;
+  final VoidCallback onShowFullscreen;
   final VoidCallback onShowRandomOptions;
   final VoidCallback onShowKaleidoscope;
   final bool isExporting;
 
   /// Whether the viewer is showing the discovery save chip.
   final bool saveOffered;
-  final bool tiny;
-  final bool short;
   final bool canGoPreviousFractal;
   final bool canGoNextFractal;
   final bool looperPlaying;
@@ -245,42 +187,23 @@ class ViewerToolContext {
   final bool kaleidoscopeEnabled;
   final bool fourierEnabled;
   final bool textOverlayEnabled;
-  final bool showFractalReport;
   final bool supportsAuxiliaryTools;
-  final AutoExploreHandler? autoExplore;
   final AutoExploreControlStatus? autoExploreStatus;
-  final ViewerToolSurface surface;
-}
-
-/// Auto-explore start/pause/resume as the HUD sees it.
-class AutoExploreHandler {
-  const AutoExploreHandler({
-    required this.toggle,
-    required this.resume,
-  });
-
-  final VoidCallback toggle;
-  final VoidCallback resume;
 }
 
 /// True when the environment may render this tool at all.
 bool viewerToolVisible(ViewerTool tool, ViewerToolContext context) =>
     switch (tool) {
-      ViewerTool.play => context.looperAvailable,
-      // Keep pause/resume and settings available if a continuous run reaches
-      // a module that does not ordinarily offer Explore.
-      ViewerTool.autoExplore => context.autoExplore != null &&
-          (context.supportsAuxiliaryTools ||
-              context.autoExploreStatus?.isExploring == true),
+      ViewerTool.play => context.looperAvailable ||
+          context.autoExploreStatus?.isExploring == true,
       ViewerTool.kaleidoscope ||
       ViewerTool.fourier ||
       ViewerTool.textOverlay =>
         context.supportsAuxiliaryTools,
-      ViewerTool.report => context.showFractalReport,
       _ => true,
     };
 
-/// Resolve one tool for the given surface. This is the single place that knows
+/// Resolve one tool for the toolbar. This is the single place that knows
 /// a tool's icon, labels, state and handlers.
 ViewerToolPresentation resolveViewerTool(
   ViewerTool tool,
@@ -289,9 +212,11 @@ ViewerToolPresentation resolveViewerTool(
   final l10n = context.l10n;
   final commands = context.commands;
   final exporting = context.isExporting;
-  final onRail = context.surface == ViewerToolSurface.rail;
-  final tiny = context.tiny;
-  final short = context.short;
+  final secondaryHint = !kIsWeb &&
+          (defaultTargetPlatform == TargetPlatform.android ||
+              defaultTargetPlatform == TargetPlatform.iOS)
+      ? l10n.viewerSecondaryActionTouchHint
+      : l10n.viewerSecondaryActionHint;
   VoidCallback? gated(VoidCallback? action) => exporting ? null : action;
 
   switch (tool) {
@@ -299,24 +224,22 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.undo_rounded,
         semanticLabel: l10n.viewerUndo,
-        caption: l10n.viewerUndo,
-        enabled: context.canGoPreviousFractal,
-        onPressed: gated(commands.presentation.previousFractal),
-      );
-    case ViewerTool.redo:
-      return ViewerToolPresentation(
-        icon: Icons.redo_rounded,
-        semanticLabel: l10n.viewerRedo,
-        caption: l10n.viewerRedo,
-        enabled: context.canGoNextFractal,
-        onPressed: gated(commands.presentation.nextFractal),
+        hint: context.canGoNextFractal
+            ? '${l10n.viewerRedo}. $secondaryHint'
+            : null,
+        onPressed: context.canGoPreviousFractal
+            ? gated(commands.presentation.previousFractal)
+            : null,
+        onLongPress: context.canGoNextFractal
+            ? gated(commands.presentation.nextFractal)
+            : null,
       );
     case ViewerTool.play:
       final status = context.autoExploreStatus;
       final exploring = status?.isMotionActive == true;
-      final playing =
-          context.looperPlaying || (!context.looperHasLoop && exploring);
-      final label = switch ((context.looperPlaying, context.looperHasLoop)) {
+      final hasLoop = context.looperAvailable && context.looperHasLoop;
+      final playing = context.looperPlaying || (!hasLoop && exploring);
+      final label = switch ((context.looperPlaying, hasLoop)) {
         (true, _) => l10n.tooltipPauseLooper,
         (false, true) => l10n.tooltipPlayLooper,
         (false, false) => status?.primaryActionLabel(
@@ -329,17 +252,18 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: playing ? Icons.pause_rounded : Icons.play_arrow_rounded,
         semanticLabel: label,
-        caption: playing ? l10n.actionPause : l10n.viewerPlayCompact,
         selected: playing,
-        enabled: context.looperAvailable,
-        primary: onRail &&
-            !context.saveOffered &&
+        primary: !context.saveOffered &&
             context.looperAvailable &&
             !exporting &&
             !context.looperPlaying &&
             !exploring,
         onPressed: gated(commands.motion.toggleLooper),
-        onLongPress: gated(commands.motion.openLooper),
+        onLongPress: gated(
+          context.looperAvailable
+              ? commands.motion.openLooper
+              : commands.motion.openAutoExploreSettings,
+        ),
       );
     // A quick press on Edit and Color randomizes; hold opens their controls.
     // This is the owner's decision (docs/adr/0007); do not swap the two
@@ -348,7 +272,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.tune_rounded,
         semanticLabel: l10n.tooltipRandomizeParamsWithControls,
-        caption: l10n.viewerEditCompact,
         onPressed: gated(commands.presentation.primaryEdit ??
             commands.presentation.randomizeParams),
         onLongPress: gated(commands.presentation.openControls),
@@ -357,7 +280,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.palette_outlined,
         semanticLabel: l10n.tooltipRandomizePaletteWithSettings,
-        caption: l10n.viewerColorCompact,
         onPressed: gated(commands.presentation.randomizePalette ??
             commands.presentation.cycleColorScheme),
         onLongPress: gated(commands.presentation.openPalettePicker),
@@ -366,7 +288,6 @@ ViewerToolPresentation resolveViewerTool(
       return ViewerToolPresentation(
         icon: Icons.shuffle_rounded,
         semanticLabel: l10n.tooltipRandomFractal,
-        caption: l10n.viewerMixCompact,
         onPressed: gated(commands.presentation.openRandomFractal),
         onLongPress: gated(context.onShowRandomOptions),
       );
@@ -377,84 +298,22 @@ ViewerToolPresentation resolveViewerTool(
         semanticLabel: quickSave == null
             ? l10n.actionShare
             : l10n.tooltipQuickSaveWithOptions,
-        caption: l10n.actionShare,
-        primary: onRail && context.saveOffered,
+        primary: context.saveOffered,
         onPressed: gated(commands.share.openExport),
         onLongPress: gated(quickSave),
-      );
-    case ViewerTool.randomOptions:
-      return ViewerToolPresentation(
-        icon: Icons.shuffle_rounded,
-        semanticLabel: l10n.randomOptionsTitle,
-        caption: tiny ? l10n.viewerActionSettingsRandomCompact : null,
-        onPressed: gated(context.onShowRandomOptions),
-      );
-    case ViewerTool.autoExplore:
-      final status = context.autoExploreStatus!;
-      return ViewerToolPresentation(
-        icon:
-            status.isMotionActive ? Icons.pause_rounded : Icons.explore_rounded,
-        semanticLabel: status.primaryActionLabel(
-          startLabel: l10n.tooltipStartExplore,
-          pauseLabel: l10n.tooltipPauseExplore,
-          resumeLabel: l10n.actionResume,
-        ),
-        caption: short ? l10n.tabExplore : null,
-        settingsLabel: l10n.viewerActionSettingsExplore,
-        settingsCaption: tiny ? l10n.viewerActionSettingsExploreCompact : null,
-        selected: status.isMotionActive,
-        onPressed: gated(() {
-          if (status.resumesFromTemporaryYield) {
-            context.autoExplore!.resume();
-          } else {
-            context.autoExplore!.toggle();
-          }
-        }),
-        onLongPress: gated(commands.motion.openAutoExploreSettings),
-      );
-    case ViewerTool.colorCycle:
-      return ViewerToolPresentation(
-        icon: Icons.palette_rounded,
-        semanticLabel: l10n.viewerActionSettingsCyclePalette,
-        caption: tiny ? l10n.viewerActionSettingsCyclePaletteCompact : null,
-        settingsLabel: l10n.viewerActionSettingsPalette,
-        settingsCaption: tiny ? l10n.viewerActionSettingsPaletteCompact : null,
-        onPressed: gated(commands.presentation.cycleColorScheme),
-        onLongPress: gated(commands.presentation.openPaletteFromTools ??
-            commands.presentation.openPalettePicker),
       );
     case ViewerTool.kaleidoscope:
       return ViewerToolPresentation(
         icon: Icons.filter_vintage_rounded,
-        semanticLabel: context.kaleidoscopeEnabled
-            ? l10n.tooltipKaleidoscopeOn
-            : l10n.tooltipKaleidoscopeOff,
-        caption: short ? l10n.hudKaleidoscope : null,
-        effectName: l10n.hudKaleidoscope,
-        settingsLabel: l10n.viewerActionSettingsKaleidoscope,
-        settingsCaption: tiny ? l10n.kaleidoscopeSectors : null,
+        semanticLabel: l10n.hudKaleidoscope,
         selected: context.kaleidoscopeEnabled,
         onPressed: gated(commands.presentation.toggleKaleidoscope),
         onLongPress: gated(context.onShowKaleidoscope),
       );
     case ViewerTool.fourier:
-      final secondaryHint = !kIsWeb &&
-              (defaultTargetPlatform == TargetPlatform.android ||
-                  defaultTargetPlatform == TargetPlatform.iOS)
-          ? l10n.viewerSecondaryActionTouchHint
-          : l10n.viewerSecondaryActionHint;
       return ViewerToolPresentation(
         icon: Icons.blur_on_rounded,
-        enabled: commands.motion.fourierAvailable,
-        semanticLabel: context.fourierEnabled
-            ? l10n.tooltipFourierOn
-            : l10n.tooltipFourierOff,
-        caption: tiny
-            ? l10n.viewerActionSettingsFourierCompactTitle
-            : (short ? l10n.fourierSettingsTitle : null),
-        effectName: l10n.fourierSettingsTitle,
-        settingsLabel: l10n.viewerActionSettingsFourier,
-        settingsCaption: tiny ? l10n.viewerActionSettingsFourierCompact : null,
+        semanticLabel: l10n.fourierSettingsTitle,
         hint: commands.motion.fourierAvailable
             ? l10n.viewerFourierHint(secondaryHint)
             : l10n.fourierRequiresApp,
@@ -467,15 +326,7 @@ ViewerToolPresentation resolveViewerTool(
     case ViewerTool.textOverlay:
       return ViewerToolPresentation(
         icon: Icons.format_quote_rounded,
-        semanticLabel: context.textOverlayEnabled
-            ? l10n.tooltipTextOverlayOn
-            : l10n.tooltipTextOverlayOff,
-        caption: tiny
-            ? l10n.viewerActionSettingsTextCompactTitle
-            : (short ? l10n.textOverlayTitle : null),
-        effectName: l10n.textOverlayTitle,
-        settingsLabel: l10n.viewerActionSettingsText,
-        settingsCaption: tiny ? l10n.viewerActionSettingsTextCompact : null,
+        semanticLabel: l10n.textOverlayTitle,
         selected: context.textOverlayEnabled,
         onPressed: gated(commands.presentation.toggleTextOverlay),
         onLongPress: gated(commands.presentation.editTextOverlay),
@@ -485,12 +336,12 @@ ViewerToolPresentation resolveViewerTool(
         icon: Icons.fullscreen_rounded,
         semanticLabel: l10n.tooltipFullscreen,
         onPressed: gated(commands.presentation.toggleFullscreen),
+        onLongPress: gated(context.onShowFullscreen),
       );
     case ViewerTool.report:
       return ViewerToolPresentation(
         icon: Icons.report_problem_outlined,
         semanticLabel: l10n.tooltipReportFractal,
-        caption: tiny ? l10n.viewerActionSettingsReportCompact : null,
         onPressed: gated(commands.share.reportFractal),
       );
   }

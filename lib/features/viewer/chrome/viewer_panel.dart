@@ -37,6 +37,12 @@ class ViewerPanelHost {
   bool _disposed = false;
   int _generation = 0;
 
+  final _triggers = <Object, FocusNode>{};
+
+  /// Stable anchors across rebuilds, reordering and toolbar scrolling.
+  FocusNode trigger(Object tool) =>
+      _triggers.putIfAbsent(tool, () => FocusNode(debugLabel: '$tool'));
+
   /// Bind a command to this viewer and destination before a menu dispatches it.
   VoidCallback bind(VoidCallback action) {
     final generation = _generation;
@@ -83,6 +89,10 @@ class ViewerPanelHost {
   /// Invalidate outstanding work before disposing the viewer's controllers.
   void dispose() {
     _disposed = true;
+    for (final trigger in _triggers.values) {
+      trigger.dispose();
+    }
+    _triggers.clear();
     final old = _active;
     _active = null;
     old?._onClose?.call(ViewerPanelClose.detached);
@@ -149,7 +159,7 @@ class ViewerPanel {
   void close([ViewerPanelClose reason = ViewerPanelClose.close]) {
     if (_host.active != this) return;
     _host._active = null;
-    // An action can itself dispatch a menu command (Tools → Palette).
+    // An action can itself dispatch a bound command.
     if (reason != ViewerPanelClose.action) _host._generation++;
     if ((reason == ViewerPanelClose.close ||
             reason == ViewerPanelClose.back ||

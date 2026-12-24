@@ -25,8 +25,8 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 
 1. Under **Start here**, open **Julia**.
 2. Right-click the image (on touch, press and hold). Choose **Open Presets**, then **Coral Reef** under **Built-in**.
-3. Hold **Color** (or press **Shift+Enter** on it) to open the floating palette panel. A quick press picks a random palette. If you don’t see **Color**, open **Tools** and click the gear beside **Next palette**. Choose **Fire**. You can still pan and zoom the artwork. Tap outside, press **Escape** or **Back**, or use **Close** to dismiss the panel.
-4. Hold **Edit** to open **Controls**, or choose **Tools** → **Controls**. A quick press of **Edit** shuffles the parameters. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
+3. Hold **Color** (or press **Shift+Enter** on it) to open the floating palette panel. A quick press picks a random palette. Scroll the toolbar if needed. Restore hidden buttons in **Settings → Controls**. Choose **Fire**. You can still pan and zoom the artwork. Tap outside, press **Escape** or **Back**, or use **Close** to dismiss the panel.
+4. Hold **Edit** to open **Controls**, or tap **Controls** in the header. A quick press of **Edit** shuffles the parameters. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
 5. If your preview offers image export, tap **Share**. If **PNG** isn’t selected, expand **Image settings** and set **Format** to **PNG**. Choose **Save** to download your edited view.
 
 <p align="center">
@@ -114,9 +114,12 @@ With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and
 
 The circular tools sit along the bottom or, in short landscape views, along the side. Swipe along the row or rail to reach more icons. Hover over an icon for its name. With a keyboard, use **Tab** to focus a tool, **Enter** to press it and **Shift+Enter** to hold it.
 
-- Tap **Color** (palette) to randomize the palette. Hold it to choose colors in a floating panel.
 - Tap **Edit** (sliders) to randomize parameters. Hold it to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
-- Hold **Play** to open **Camera looper**. Set **A** and **B** at different views, then press **Play** to travel between them.
+- Tap **Color** (palette) to randomize the palette. Hold it for **Next palette** and palette settings.
+- Hold **Mix** for random options or **Undo** to redo.
+- Tap **Fullscreen** to hide the viewer controls. Move the pointer or tap to reveal the exit button, or press **Back** or **Escape**. Hold **Fullscreen** to turn off automatic hiding.
+- Tap **Kaleidoscope**, **Fourier** or **Text** to toggle an available effect. Hold the button or press **Shift+Enter** for settings. Text shows the fractal name until you save your own words. Fourier analysis requires an installed app.
+- Hold **Play** for exploration settings and **Camera looper**. Set **A** and **B** at different views, then press **Play** to travel between them.
 - Tap **Share** to preview the artwork, **Save**, **Share** an image or **Copy link**. Expand **Image settings** to choose the format, resolution and quality or PNG transparency. On supported devices, choose **Set as Wallpaper**.
 - Hold **Share** to save immediately using your last successful image settings (initially screen-size PNG). Closing the sheet discards image edits. **Include interactive link** is remembered separately and controls the image caption, not **Copy link**. If Share is hidden, turn it back on in **Settings → Controls**.
 

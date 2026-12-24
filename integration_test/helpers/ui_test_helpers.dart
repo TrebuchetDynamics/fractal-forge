@@ -33,28 +33,19 @@ Future<void> pumpForUiTransition(
   await tester.pump(settle);
 }
 
-/// Open the viewer's secondary tools through its labeled Tools entry point.
-/// Call again after each action: selecting a row dismisses the tools sheet.
-Future<void> openViewerTools(WidgetTester tester) async {
-  final more = find.byKey(const ValueKey('viewerToolsButton'));
-  expect(more, findsOneWidget);
-  await tester.ensureVisible(more);
+/// Hold the actual scrolling toolbar trigger; leave its panel open.
+Future<void> holdViewerTool(WidgetTester tester, String key) async {
+  final tool = find.byKey(ValueKey(key));
+  await tester.ensureVisible(tool);
   await pumpForUiTransition(tester);
-  expect(more.hitTestable(), findsOneWidget);
-  await tester.tap(more);
+  expect(tool.hitTestable(), findsOneWidget);
+  await tester.longPress(tool);
   await pumpForUiTransition(tester);
-  expect(
-      find.byKey(const ValueKey('viewerRandomOptionsAction')), findsOneWidget);
 }
 
 /// Open the parameter HUD directly by holding Edit (a tap randomizes; ADR 0007).
-Future<void> openViewerControlsHud(WidgetTester tester) async {
-  final controls = find.byKey(const ValueKey('viewerControlsButton'));
-  await tester.ensureVisible(controls);
-  await pumpForUiTransition(tester);
-  await tester.longPress(controls);
-  await pumpForUiTransition(tester);
-}
+Future<void> openViewerControlsHud(WidgetTester tester) =>
+    holdViewerTool(tester, 'viewerControlsButton');
 
 /// Tap Share to open the combined image and link sheet.
 Future<void> openSaveShareTools(WidgetTester tester) async {

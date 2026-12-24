@@ -5033,14 +5033,6 @@ class AppLocalizationsId extends AppLocalizations {
       'Tambahkan keterangan singkat di atas gambar hasil render.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'Lapisan teks aktif. Tekan lama untuk mengedit.';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'Lapisan teks nonaktif. Ketuk untuk menambahkan teks.';
-
-  @override
   String get exportScreenResolution => 'Ukuran layar';
 
   @override
@@ -7059,7 +7051,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'Tampilkan keenam alat dalam urutan semula?';
+      'Tampilkan semua alat dalam urutan semula?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7564,22 +7556,11 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewerChooseColors => 'Pilih warna. Tekan lama untuk mengacak';
 
   @override
-  String get viewerToolsCompact => 'Alat';
-
-  @override
-  String get viewerMoreTools => 'Alat';
+  String get fullscreenAutoHideExit =>
+      'Sembunyikan tombol keluar secara otomatis';
 
   @override
   String get viewerToolOptions => 'Opsi';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'Jelajahi & animasikan';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'Efek visual';
-
-  @override
-  String get viewerActionSectionViewReport => 'Tampilan & laporan';
 
   @override
   String get viewerActionSettingsPalette => 'Setelan palet';
@@ -7600,28 +7581,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'Palet berikutnya';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'Atur jelajah';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'Edit palet';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'Palet berikutnya';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Atur Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'Edit teks';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'Teks';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'Laporkan';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'Pilihan acak';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

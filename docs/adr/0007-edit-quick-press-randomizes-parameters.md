@@ -16,13 +16,13 @@ Presentation ([#1077](https://github.com/TrebuchetDynamics/fractal-forge/issues/
 
 ## Consequences
 
-Controls stay reachable without a hold: Tools, then the Controls row (`viewerEditParametersAction`). Randomize parameters also stays in the Tools random options and in the Controls panel.
+Controls stay reachable without a hold: the Controls button in the viewer header (`viewerEditParametersAction`). Randomize parameters also stays in the random options opened by holding Mix and in the Controls panel.
 
 A person who expects Edit to open a panel sees the fractal change. If this needs a remedy, improve how the hold is taught (a hint, a tooltip text, the first-run tips). Do not change which action the quick press does.
 
 `test/fractal/fractal_viewer_screen_widget_test.dart` (`Edit tap randomizes and Edit hold opens Controls`), `test/fractal/fractal_view_controls_test.dart` and `test/fractal/viewer_mobile_toolbar_test.dart` pin the two actions and the label. A change that makes them fail needs a new decision record from the owner that replaces this one, not an edit of the tests.
 
-Tests and journeys that need the Controls panel hold Edit (`openViewerControlsHud` in `integration_test/helpers/ui_test_helpers.dart`) or use the Controls row in Tools.
+Tests and journeys that need the Controls panel hold Edit (`openViewerControlsHud` in `integration_test/helpers/ui_test_helpers.dart`) or use the header Controls button.
 
 ## Amendment 2026-12-12
 
@@ -33,3 +33,7 @@ Accepted in [issue #602](https://github.com/TrebuchetDynamics/fractal-forge/issu
 At the owner's request ([issue #1019](https://github.com/TrebuchetDynamics/fractal-forge/issues/1019)), a quick Edit should change the picture without a jump even when there is no shape parameter to shuffle. This replaces the previous rule for fewer than two built-in presets: glide to a bounded camera sample near the **default preset view**, not the current view, so repeated presses cannot drift away. Trajectory views are not sampled. If no sample is available, the view stays put.
 
 With two or more presets, glide to a randomly chosen distinct preset, moving its camera and numeric parameters together. If preserving palette and quality makes every preset identical to the current state, use the same bounded camera fallback. Edit, Tools and the Controls panel keep the palette, `iterations` and `bailout`; Number Wall keeps its own randomization. The tap and hold actions and the Edit label are unchanged.
+
+## Amendment 2026-12-23
+
+[Issue #1076](https://github.com/TrebuchetDynamics/fractal-forge/issues/1076) removes the Tools menu referenced in the earlier amendments. The tap-accessible route to Controls is now the viewer header (`viewerEditParametersAction`), even when Edit is hidden. Hold Mix for random options. The original Edit decision stands: a quick press randomizes, a hold opens Controls.

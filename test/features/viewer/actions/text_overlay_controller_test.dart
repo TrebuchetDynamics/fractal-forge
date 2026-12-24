@@ -41,17 +41,16 @@ void main() {
     });
   });
 
-  group('TextOverlayController.needsEditBeforeToggle', () {
-    test('true when text is empty', () {
-      final c = TextOverlayController();
-      expect(c.needsEditBeforeToggle, isTrue);
-    });
-
-    test('false when text is non-empty', () {
-      final c = TextOverlayController();
-      c.applyEdit('some text');
-      expect(c.needsEditBeforeToggle, isFalse);
-    });
+  test('first tap enables the fallback without authoring any text', () async {
+    final c = TextOverlayController()..toggle();
+    await c.save();
+    final restored = TextOverlayController();
+    await restored.load();
+    expect(restored.enabled, isTrue);
+    expect(restored.text, isEmpty);
+    expect(restored.activeQuoteText, isNull);
+    restored.toggle();
+    expect(restored.enabled, isFalse);
   });
 
   group('TextOverlayController.toggle', () {

@@ -230,7 +230,11 @@ class _ViewerToolSetting extends StatelessWidget {
       ViewerTool.palette => l10n.viewerColorCompact,
       ViewerTool.randomFractal => l10n.viewerMixCompact,
       ViewerTool.saveShare => l10n.actionShare,
-      _ => throw ArgumentError.value(tool, 'tool'),
+      ViewerTool.fullscreen => l10n.tooltipFullscreen,
+      ViewerTool.kaleidoscope => l10n.hudKaleidoscope,
+      ViewerTool.fourier => l10n.viewerActionSettingsFourierCompactTitle,
+      ViewerTool.textOverlay => l10n.viewerActionSettingsTextCompactTitle,
+      ViewerTool.report => throw ArgumentError.value(tool, 'tool'),
     };
     final moveButtonStyle = IconButton.styleFrom(
       minimumSize: Size.square(target),

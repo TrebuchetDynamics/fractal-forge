@@ -5,12 +5,12 @@
   "rounding_tolerance": 1,
   "states": [
     {
-      "id": "edit-menu",
+      "id": "fullscreen-settings",
       "owner": {
         "path": "lib/features/viewer/chrome/fractal_view_controls.dart",
-        "symbol": "FractalViewControls._showMore"
+        "symbol": "FractalViewControls._showFullscreen"
       },
-      "setup": "viewer tap viewerToolsButton",
+      "setup": "viewer long-press viewerFullscreenButton",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -26,7 +26,7 @@
         "path": "lib/features/viewer/chrome/fractal_controls_hud.dart",
         "symbol": "FractalControlsHud"
       },
-      "setup": "viewer tap viewerToolsButton \u2192 viewerEditParametersAction; mandelbrot",
+      "setup": "viewer header viewerEditParametersAction; mandelbrot",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -42,7 +42,7 @@
         "path": "lib/features/viewer/chrome/fractal_controls_hud.dart",
         "symbol": "FractalControlsHud"
       },
-      "setup": "viewer tap viewerToolsButton \u2192 viewerEditParametersAction; mandelbulb",
+      "setup": "viewer header viewerEditParametersAction; mandelbulb",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -375,7 +375,7 @@
         "path": "lib/features/viewer/fractal_viewer_screen.dart",
         "symbol": "_FractalViewerScreenState._openFourierSettings"
       },
-      "setup": "viewer tap viewerToolsButton \u2192 viewerFourierFabOptions",
+      "setup": "viewer long-press viewerFourierFab",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -391,7 +391,7 @@
         "path": "lib/features/viewer/fractal_viewer_screen.dart",
         "symbol": "_TextOverlayEditorSheet"
       },
-      "setup": "viewer tap viewerToolsButton \u2192 viewerTextOverlayFabOptions",
+      "setup": "viewer long-press viewerTextOverlayFab",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -409,7 +409,7 @@
         "path": "lib/features/viewer/fractal_viewer_screen.dart",
         "symbol": "_FractalViewerScreenState._reportFractal"
       },
-      "setup": "Enable Debug. Use Tools on Linux or the report shortcut in browsers. Enter synthetic notes and select a tag, then cancel without saving or copying.",
+      "setup": "Enable Debug. Use the debug report shortcut. Enter synthetic notes and select a tag, then cancel without saving or copying.",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -425,9 +425,9 @@
       "id": "random-options",
       "owner": {
         "path": "lib/features/viewer/chrome/fractal_view_controls.dart",
-        "symbol": "FractalViewControls._showRandomOptionsModal"
+        "symbol": "FractalViewControls._showRandomOptions"
       },
-      "setup": "viewer tap viewerToolsButton \u2192 viewerRandomOptionsAction",
+      "setup": "viewer long-press viewerRandomFractalFab",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -459,7 +459,7 @@
         "path": "lib/features/auto_explore/auto_explore_controls.dart",
         "symbol": "AutoExploreSettingsSheet"
       },
-      "setup": "viewer tap viewerToolsButton \u2192 viewerAutoExploreButtonOptions",
+      "setup": "viewer long-press viewerPlayButton \u2192 viewerAutoExploreButtonOptions",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -473,9 +473,9 @@
       "id": "kaleidoscope-options",
       "owner": {
         "path": "lib/features/viewer/chrome/fractal_view_controls.dart",
-        "symbol": "FractalViewControls._showKaleidoscopeModal"
+        "symbol": "FractalViewControls._showKaleidoscope"
       },
-      "setup": "viewer tap viewerToolsButton \u2192 viewerKaleidoscopeFabOptions",
+      "setup": "viewer long-press viewerKaleidoscopeFab",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -537,8 +537,8 @@
   ],
   "rows": [
     {
-      "id": "edit-menu--baseline--375x667",
-      "state": "edit-menu",
+      "id": "fullscreen-settings--baseline--375x667",
+      "state": "fullscreen-settings",
       "category": "baseline",
       "capture_kind": "component-fixture/placeholder-background",
       "inputs": {
@@ -555,8 +555,8 @@
       }
     },
     {
-      "id": "edit-menu--baseline--768x1024",
-      "state": "edit-menu",
+      "id": "fullscreen-settings--baseline--768x1024",
+      "state": "fullscreen-settings",
       "category": "baseline",
       "capture_kind": "component-fixture/placeholder-background",
       "inputs": {
@@ -573,8 +573,8 @@
       }
     },
     {
-      "id": "edit-menu--baseline--1440x900",
-      "state": "edit-menu",
+      "id": "fullscreen-settings--baseline--1440x900",
+      "state": "fullscreen-settings",
       "category": "baseline",
       "capture_kind": "component-fixture/placeholder-background",
       "inputs": {

@@ -17,7 +17,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../a11y/shared/a11y_test_helpers.dart';
 import '../helpers/viewer_test_app.dart';
 
-/// Opens the report sheet through the viewer's named More actions.
+/// Opens the report sheet through the viewer header.
 ///
 /// Nothing touches the filesystem until "Save report" is pressed, so the sheet
 /// itself renders without needing a seam for FractalReportService.
@@ -49,10 +49,6 @@ Future<void> openReportSheet(
   ));
   await pumpAccessibilityTestFrames(tester);
 
-  final more = find.byKey(const ValueKey('viewerToolsButton'));
-  await tester.ensureVisible(more);
-  await tester.tap(more);
-  await tester.pumpAndSettle();
   final report = find.byKey(const ValueKey('viewerReportFractalFab'));
   await tester.ensureVisible(report);
   await tester.pumpAndSettle();

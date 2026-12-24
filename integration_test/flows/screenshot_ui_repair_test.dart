@@ -182,8 +182,6 @@ void main() {
             };
             if (saveShareKeys.contains(key)) {
               await openSaveShareTools(tester);
-            } else {
-              await openViewerTools(tester);
             }
             action = find.byKey(ValueKey(key));
           }
@@ -223,24 +221,6 @@ void main() {
           expect(close.last.hitTestable(), findsOneWidget);
           await tester.tap(close.last);
           await pumpForUiTransition(tester);
-        }
-
-        void expectUnbrokenWords(Finder action) {
-          final texts =
-              find.descendant(of: action, matching: find.byType(RichText));
-          for (final element in texts.evaluate()) {
-            final paragraph = element.renderObject;
-            if (paragraph is! RenderParagraph) continue;
-            expect(paragraph.didExceedMaxLines, isFalse);
-            final text = paragraph.text.toPlainText();
-            for (final word in RegExp(r'\S+').allMatches(text)) {
-              final boxes = paragraph.getBoxesForSelection(TextSelection(
-                  baseOffset: word.start, extentOffset: word.end));
-              expect(boxes.map((box) => (box.top * 10).round()).toSet().length,
-                  lessThanOrEqualTo(1),
-                  reason: 'Action word ${word.group(0)} must not split lines.');
-            }
-          }
         }
 
         controller.selectModule(registry.byId('f0490_tangent_mandelbrot'),
@@ -308,27 +288,30 @@ void main() {
             'viewerPaletteButton',
             'viewerRandomFractalFab',
             'viewerSaveShareButton',
+            'viewerFullscreenButton',
+            'viewerKaleidoscopeFab',
+            'viewerFourierFab',
+            'viewerTextOverlayFab',
           ]) {
-            final inMenu = find.byKey(ValueKey(key)).evaluate().isEmpty;
             final action = await reveal(key);
             final bounds = tester.getRect(action);
-            if (inMenu) {
-              expect(bounds.width, greaterThanOrEqualTo(target));
-              expect(bounds.height, greaterThanOrEqualTo(target));
-              expectUnbrokenWords(action);
-              await closeSheet();
-            } else {
-              expect(bounds.size, Size.square(target));
-              expect(find.descendant(of: action, matching: find.byType(Text)),
-                  findsNothing);
-              expect(find.descendant(of: action,
-                  matching: find.bySemanticsLabel(RegExp(r'\S'))), findsOneWidget);
-            }
+            expect(bounds.size, Size.square(target));
+            expect(find.descendant(of: action, matching: find.byType(Text)),
+                findsNothing);
+            expect(tester.getSemantics(action).label, isNotEmpty);
           }
           await capture('$tag-toolbar');
-          await openViewerTools(tester);
-          await capture('$tag-more');
-          await closeSheet();
+          for (final key in [
+            'viewerFullscreenButton',
+            'viewerKaleidoscopeFab',
+            'viewerFourierFab',
+            'viewerTextOverlayFab',
+          ]) {
+            await longPressAction(key);
+            expect(find.byKey(const Key('viewerPanel')), findsOneWidget);
+            await capture('$tag-$key');
+            await closeSheet();
+          }
 
           controller.selectModule(registry.byId('f1046_svensson_wave'),
               animate: false);

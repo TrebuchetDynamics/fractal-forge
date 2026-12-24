@@ -5,9 +5,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
-import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/main.dart';
-import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 
 void main() {
   testWidgets('text overlay editor owns its controller through route dismissal',
@@ -46,13 +44,12 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
 
-    await tester.ensureVisible(find.byKey(const ValueKey('viewerToolsButton')));
-    await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
     await tester.pump(const Duration(milliseconds: 500));
-    final options = find.byKey(const ValueKey('viewerTextOverlayFabOptions'));
+    final options = find.byKey(const ValueKey('viewerTextOverlayFab'));
     await tester.ensureVisible(options);
     await tester.pump(const Duration(milliseconds: 500));
-    await tester.tap(options);
+    await tester.longPress(options);
+    await tester.pump();
     await tester.pump(const Duration(milliseconds: 500));
     expect(
         find.byKey(const ValueKey('viewerTextOverlayField')), findsOneWidget);
@@ -61,36 +58,20 @@ void main() {
     tester.binding.handleMetricsChanged();
     await tester.pump();
 
-    final fieldContext = tester.element(
-      find.byKey(const ValueKey('viewerTextOverlayField')),
+    expect(tester.view.viewInsets.bottom, 1100);
+    await tester.pumpAndSettle();
+    final panel = find.byKey(const Key('viewerPanel'));
+    expect(panel, findsOneWidget);
+    expect(
+      tester.getRect(panel).bottom,
+      lessThanOrEqualTo(1920 - 1100),
+      reason: 'Panel stays above the keyboard',
     );
-    expect(MediaQuery.viewInsetsOf(fieldContext).bottom, 1100);
-    final sheet = find.ancestor(
-        of: find.byKey(const ValueKey('viewerTextOverlayField')),
-        matching: find.byType(AppBottomSheet));
-    expect(sheet, findsOneWidget);
-    final insets = find
-        .descendant(
-          of: sheet,
-          matching: find.ancestor(
-              of: find.byKey(const ValueKey('viewerTextOverlayField')),
-              matching: find.byType(Padding)),
-        )
-        .evaluate()
-        .map((element) =>
-            (element.widget as Padding).padding.resolve(TextDirection.ltr))
-        .where((padding) =>
-            padding.left == 0 &&
-            padding.top == 0 &&
-            padding.right == 0 &&
-            padding.bottom > 0)
-        .map((padding) => padding.bottom)
-        .toList();
-    expect(insets, unorderedEquals([AppSpacing.xl, 1100 - AppSpacing.xl]),
-        reason: 'Require exactly one inner navigation and one outer IME inset');
-    expect(insets.fold<double>(0, (sum, bottom) => sum + bottom), 1100,
-        reason:
-            'Actual inner and outer padding must sum to one keyboard inset');
+    expect(
+      tester.getRect(panel).bottom,
+      greaterThan(400),
+      reason: 'Do not apply the keyboard inset twice',
+    );
 
     expect(await tester.binding.handlePopRoute(), isTrue);
     await tester.pump();

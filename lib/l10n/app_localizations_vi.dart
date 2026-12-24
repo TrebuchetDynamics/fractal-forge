@@ -5027,12 +5027,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get textOverlaySubtitle => 'Thêm chú thích ngắn lên ảnh đã kết xuất.';
 
   @override
-  String get tooltipTextOverlayOn => 'Đã bật chữ trên ảnh. Nhấn giữ để sửa.';
-
-  @override
-  String get tooltipTextOverlayOff => 'Đã tắt chữ trên ảnh. Chạm để thêm chữ.';
-
-  @override
   String get exportScreenResolution => 'Kích thước màn hình';
 
   @override
@@ -7043,7 +7037,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'Hiển thị cả sáu công cụ theo thứ tự ban đầu?';
+      'Hiển thị tất cả công cụ theo thứ tự ban đầu?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7545,22 +7539,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get viewerChooseColors => 'Chọn màu. Nhấn giữ để chọn ngẫu nhiên';
 
   @override
-  String get viewerToolsCompact => 'Công cụ';
-
-  @override
-  String get viewerMoreTools => 'Công cụ';
+  String get fullscreenAutoHideExit => 'Tự động ẩn nút thoát';
 
   @override
   String get viewerToolOptions => 'Tùy chọn';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'Khám phá và tạo hoạt ảnh';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'Hiệu ứng hình ảnh';
-
-  @override
-  String get viewerActionSectionViewReport => 'Xem và báo lỗi';
 
   @override
   String get viewerActionSettingsPalette => 'Cài đặt bảng màu';
@@ -7581,28 +7563,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'Bảng màu tiếp theo';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'Thiết lập khám phá';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'Sửa bảng màu';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'Bảng màu tiếp theo';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Thiết lập Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'Sửa chữ';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'Chữ';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'Báo lỗi';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'Lựa chọn ngẫu nhiên';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

@@ -15,11 +15,11 @@ void main() {
 
     final source = File('lib/features/viewer/fractal_viewer_screen.dart')
         .readAsStringSync();
-    expect(source, contains('subtitle: l10n.textOverlaySubtitle'));
+    expect(source, contains('Text(l10n.textOverlaySubtitle)'));
     expect(
       source,
       isNot(
-          contains("subtitle: 'Add a short caption over the rendered image.'")),
+          contains("'Add a short caption over the rendered image.'")),
     );
   });
 }

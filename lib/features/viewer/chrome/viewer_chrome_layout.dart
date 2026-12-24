@@ -72,7 +72,7 @@ final class ViewerChromeLayout {
         ? math.max(0.0, viewportHeight - topInset)
         : normalHudHeight;
 
-    // The rail needs one scrolling target, plus pinned Tools in debug mode.
+    // The rail needs one scrolling target, plus room for Report in debug mode.
     final minimumToolsHeight = (railMinimumHeight == null
             ? compactRowHeight
             : railMinimumHeight + debugReportTarget) +
@@ -97,6 +97,8 @@ final class ViewerChromeLayout {
           : (toolsScrolled
               ? ViewerChromeSlot.scrolled
               : ViewerChromeSlot.fixed),
+      // Prefer the header if pinning Report would leave fewer than two
+      // targets in the scrollable strip.
       reportInHeader: toolsShown &&
           debugReportTarget > 0 &&
           (railMinimumHeight == null

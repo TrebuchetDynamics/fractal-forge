@@ -87,10 +87,6 @@ void main() {
       );
       await tester.pumpAndSettle();
       final palette = find.byKey(const ValueKey('viewerPaletteButton'));
-      if (palette.evaluate().isEmpty) {
-        await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
-        await tester.pumpAndSettle();
-      }
       // A scrolling rail builds offscreen cells too; existence is not visibility.
       await tester.ensureVisible(palette);
       await tester.pumpAndSettle();
@@ -429,25 +425,15 @@ void main() {
       });
     }
 
-    testWidgets(
-        'Tools palette settings keeps Close and title pinned during a drag',
-        (tester) async {
+    testWidgets('Color panel keeps Close and title pinned during a drag', (
+      tester,
+    ) async {
       await tester.binding.setSurfaceSize(const Size(411, 914));
       addTearDown(() => tester.binding.setSurfaceSize(null));
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
-      final tools = find.byKey(const ValueKey('viewerToolsButton'));
-      await tester.ensureVisible(tools);
-      await tester.pumpAndSettle();
-      expect(tools.hitTestable(), findsOneWidget);
-      await tester.tap(tools);
-      await tester.pumpAndSettle();
-      final settings =
-          find.byKey(const ValueKey('viewerColorCycleButtonOptions'));
-      await tester.ensureVisible(settings);
-      await tester.pumpAndSettle();
-      expect(settings.hitTestable(), findsOneWidget);
-      await tester.tap(settings);
+      await tester.ensureVisible(trigger);
+      await tester.longPress(trigger);
       await tester.pumpAndSettle();
       final title = find.text('Color Scheme');
       final close = find.byTooltip('Close');
@@ -564,14 +550,15 @@ void main() {
       });
     }
 
-    testWidgets('Tools Next palette advances from index 1 to index 2', (
+    testWidgets('Color panel Next palette advances from index 1 to index 2', (
       tester,
     ) async {
       await showSeededColorButton(tester, 'mandelbrot');
       controller.updateParam('colorScheme', 1);
       await tester.pumpAndSettle();
       expect(controller.params['colorScheme'], 1);
-      await tester.tap(find.byKey(const ValueKey('viewerToolsButton')));
+      await tester.ensureVisible(trigger);
+      await tester.longPress(trigger);
       await tester.pumpAndSettle();
       final next = find.byKey(const ValueKey('viewerColorCycleButton'));
       await tester.ensureVisible(next);
