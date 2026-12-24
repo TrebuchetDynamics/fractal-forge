@@ -224,7 +224,11 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
 
   ExportOptions _effectiveOptionsForExport() {
     final quote = _quoteController.text.trim();
-    return _options.copyWith(quoteText: quote.isEmpty ? null : quote);
+    // Quick image presets replace _options, not the viewer's caption style.
+    return _options.copyWith(
+      quoteText: quote.isEmpty ? null : quote,
+      quoteSize: widget.initialOptions.quoteSize,
+    );
   }
 
   ExportOptions _withCustomFields() => _options.copyWith(
@@ -406,8 +410,10 @@ class _ExportOptionsSheetState extends State<ExportOptionsSheet> {
           if (_options.format == ExportFormat.jpg)
             _buildQualitySection(context, l10n),
           _buildAdvancedOptions(context, l10n),
-          const SizedBox(height: 16),
-          _buildQuoteSection(context, l10n),
+          if (widget.fractalType != 'number_wall') ...[
+            const SizedBox(height: 16),
+            _buildQuoteSection(context, l10n),
+          ],
           const SizedBox(height: 16),
           _buildQuickPresets(context, l10n),
         ],

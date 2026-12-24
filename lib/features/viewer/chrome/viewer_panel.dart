@@ -308,8 +308,12 @@ class ViewerPanelSurface extends StatefulWidget {
   /// Each opening gets independent focus, animation and scroll state.
   ViewerPanelSurface({
     required this.panel,
+    this.preview,
     this.chromeClearance = EdgeInsets.zero,
   }) : super(key: ObjectKey(panel));
+
+  /// Non-interactive artwork preview in the space left by this editor.
+  final Widget? preview;
 
   /// Keep the catalog action and toolbar reachable even on expansion.
   final EdgeInsets chromeClearance;
@@ -422,11 +426,19 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         // Side anchors already clear the rail. For a header anchor reserve
         // its width too, and include the optional zoom row on phones.
         final interior = widget.chromeClearance.deflateRect(viewport);
-        final safe = !side &&
+        final preview = widget.preview;
+        final artwork = (!side || preview != null) &&
                 interior.width >= target * 3 + 16 &&
                 interior.height >= math.min(viewport.height, target + 56)
             ? interior
             : viewport;
+        // An IME can leave a portrait phone with a short, wide viewport.
+        // Don't try to show the draft in the narrow strip under the tool rail.
+        final beside = side && artwork.width >= panel._size.width + 4 * target;
+        final safe = preview != null && !beside
+            ? EdgeInsets.only(top: math.min(artwork.height / 4, target))
+                .deflateRect(artwork)
+            : artwork;
         final (cap, fraction) = switch (panel._size.width) {
           <= 320 => (320.0, .35),
           <= 400 => (400.0, .5),
@@ -505,6 +517,12 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             top = safe.bottom - height;
           }
         }
+        final space = beside
+            ? (left > safe.center.dx - width / 2
+                ? Rect.fromLTRB(safe.left, safe.top, left, safe.bottom)
+                : Rect.fromLTRB(
+                    left + width, safe.top, safe.right, safe.bottom))
+            : Rect.fromLTRB(artwork.left, artwork.top, artwork.right, top);
         final title = GestureDetector(
           key: const Key('viewerPanelHandle'),
           behavior: HitTestBehavior.opaque,
@@ -640,6 +658,8 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                     ),
                   ),
                 ),
+                if (preview != null && !space.isEmpty)
+                  Positioned.fromRect(rect: space, child: preview),
               ],
             ));
       },

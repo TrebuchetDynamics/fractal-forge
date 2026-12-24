@@ -1,5 +1,8 @@
 import 'dart:io';
 import 'dart:typed_data';
+// Existing locked test dependency for the pre-size pixel fixtures.
+// ignore: depend_on_referenced_packages
+import 'package:crypto/crypto.dart' show sha256;
 import 'package:flutter/services.dart'
     show MethodCall, MethodChannel, PlatformException;
 import 'package:flutter/widgets.dart';
@@ -395,6 +398,68 @@ void main() {
   });
 
   group('ExportService quote overlay', () {
+    // Raw RGB from the pre-size renderer at both bitmap font transitions.
+    const legacy = {
+      479: '0360728a3939d8f9006065ec8e1088fca1b90b8c9d8f45f2c8923db511857d7b',
+      480: '0bc60fec5ab6d7cae93ae516d3de446f5cb0502deb9e38da5f43690ea2c9fa3f',
+      899: '8d0483ba2bd603134d48c538fb0a144485b4935536287f22ba8008cb083252ba',
+      900: 'b216855e064094fa1d505c9e48b609db992c29c9e0dc760f4cd9a87f775451cb',
+    };
+    for (final width in legacy.keys) {
+      test('both quote paths preserve Standard and scale just glyphs at $width',
+          () async {
+        final image = img.Image(width: width, height: 160);
+        img.fill(image, color: img.ColorRgb8(10, 20, 30));
+        final bytes = Uint8List.fromList(img.encodePng(image));
+        final capture = _PhysicalPixelCaptureService(captureBytes: bytes);
+        final counts = <int>[];
+        for (final size in QuoteSize.values) {
+          final options =
+              ExportOptions(quoteText: 'Bright sky', quoteSize: size);
+          final still = img.decodePng(await capture.captureWithOptions(
+              GlobalKey(),
+              options: options.copyWith(),
+              screenWidth: width.toDouble(),
+              screenHeight: 160))!;
+          final fallback = img.decodePng(await service.resizePngInWorker(bytes,
+              width: width,
+              height: 160,
+              quoteText: options.quoteText,
+              quoteSize: size))!;
+          expect((still.width, still.height), (width, 160));
+          expect((fallback.width, fallback.height), (width, 160));
+          final digest = sha256.convert(still.getBytes());
+          expect(sha256.convert(fallback.getBytes()), digest);
+          if (size == QuoteSize.standard) expect('$digest', legacy[width]);
+          expect(
+              still.every((p) =>
+                  (p.r == 10 && p.g == 20 && p.b == 30) ||
+                  (p.r == 245 && p.g == 235 && p.b == 225)),
+              isTrue);
+          counts.add(still.where((p) => p.r == 245).length);
+        }
+        expect(counts.first, greaterThan(0));
+        expect(counts.first, lessThan(counts[1]));
+        expect(counts[1], lessThan(counts.last));
+      });
+    }
+
+    test('nonstandard sizes wrap unbroken words and clip at the output edge',
+        () {
+      for (final size in [QuoteSize.small, QuoteSize.large]) {
+        final image = img.Image(width: 100, height: 64);
+        final result =
+            service.applyInvertedTextOverlay(image, 'W' * 500, size: size);
+        final ink = result.where((p) => p.r != 0).map((p) => p.y).toSet();
+        expect(ink.length, greaterThan(img.arial14.lineHeight));
+        expect(result.getPixel(0, 0).r, 0);
+        final tiny = service.applyInvertedTextOverlay(
+            img.Image(width: 1, height: 1), 'W',
+            size: size);
+        expect((tiny.width, tiny.height), (1, 1));
+      }
+    });
+
     test('inverts only glyph pixels over the fractal image', () {
       final image = img.Image(width: 300, height: 120);
       img.fill(image, color: img.ColorRgb8(10, 20, 30));

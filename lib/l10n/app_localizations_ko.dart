@@ -4892,6 +4892,15 @@ class AppLocalizationsKo extends AppLocalizations {
   String get textOverlayTitle => '글자 겹치기';
 
   @override
+  String get textOverlaySmall => '작게';
+
+  @override
+  String get textOverlayStandard => '표준';
+
+  @override
+  String get textOverlayLarge => '크게';
+
+  @override
   String get textOverlaySubtitle => '렌더링한 이미지 위에 짧은 설명을 추가하세요.';
 
   @override

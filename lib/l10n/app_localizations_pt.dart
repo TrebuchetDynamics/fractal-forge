@@ -5114,6 +5114,15 @@ class AppLocalizationsPt extends AppLocalizations {
   String get textOverlayTitle => 'Texto sobreposto';
 
   @override
+  String get textOverlaySmall => 'Pequeno';
+
+  @override
+  String get textOverlayStandard => 'Padrão';
+
+  @override
+  String get textOverlayLarge => 'Grande';
+
+  @override
   String get textOverlaySubtitle =>
       'Adicione uma legenda curta sobre a imagem renderizada.';
 

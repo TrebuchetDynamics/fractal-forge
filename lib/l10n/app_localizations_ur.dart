@@ -5031,6 +5031,15 @@ class AppLocalizationsUr extends AppLocalizations {
   String get textOverlayTitle => 'تحریر کی تہ';
 
   @override
+  String get textOverlaySmall => 'چھوٹا';
+
+  @override
+  String get textOverlayStandard => 'معیاری';
+
+  @override
+  String get textOverlayLarge => 'بڑا';
+
+  @override
   String get textOverlaySubtitle => 'تیار تصویر پر مختصر عبارت لکھیں۔';
 
   @override

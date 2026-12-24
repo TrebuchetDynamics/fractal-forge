@@ -5012,6 +5012,15 @@ class AppLocalizationsTh extends AppLocalizations {
   String get textOverlayTitle => 'ซ้อนข้อความ';
 
   @override
+  String get textOverlaySmall => 'เล็ก';
+
+  @override
+  String get textOverlayStandard => 'มาตรฐาน';
+
+  @override
+  String get textOverlayLarge => 'ใหญ่';
+
+  @override
   String get textOverlaySubtitle => 'เพิ่มคำบรรยายสั้น ๆ บนภาพที่สร้าง';
 
   @override

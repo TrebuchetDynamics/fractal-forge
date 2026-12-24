@@ -5027,6 +5027,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get textOverlayTitle => 'पाठ की परत';
 
   @override
+  String get textOverlaySmall => 'छोटा';
+
+  @override
+  String get textOverlayStandard => 'सामान्य';
+
+  @override
+  String get textOverlayLarge => 'बड़ा';
+
+  @override
   String get textOverlaySubtitle => 'बने हुए चित्र पर छोटा सा शीर्षक लिखें।';
 
   @override

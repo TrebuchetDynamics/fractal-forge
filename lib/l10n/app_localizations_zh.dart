@@ -4872,6 +4872,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get textOverlayTitle => '疊加文字';
 
   @override
+  String get textOverlaySmall => '小';
+
+  @override
+  String get textOverlayStandard => '標準';
+
+  @override
+  String get textOverlayLarge => '大';
+
+  @override
   String get textOverlaySubtitle => '在算繪出的影像上加一段簡短說明。';
 
   @override

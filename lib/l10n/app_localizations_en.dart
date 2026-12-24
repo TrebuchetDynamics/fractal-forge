@@ -5019,6 +5019,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get textOverlayTitle => 'Text overlay';
 
   @override
+  String get textOverlaySmall => 'Small';
+
+  @override
+  String get textOverlayStandard => 'Standard';
+
+  @override
+  String get textOverlayLarge => 'Large';
+
+  @override
   String get textOverlaySubtitle =>
       'Add a short caption over the rendered image.';
 

@@ -330,7 +330,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     double zoom
   })? _zoomReadoutGestureStart;
   bool _gaussianWalk = false;
+  @override
   final TextOverlayController _textOverlay = TextOverlayController();
+  ({String text, QuoteSize size})? _textDraft;
   bool _fourierEnabled = false;
   bool _fourierApplyHann = true;
   bool _fourierRemoveDc = true;
@@ -1800,18 +1802,28 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   void _editTextOverlay() {
     _looperController?.stop();
+    // The controller (including original activation) remains the sole export
+    // source. Every non-Save close simply drops the preview.
+    _textDraft = (text: _textOverlay.text, size: _textOverlay.size);
     _panels.show(
       tool: ViewerTool.textOverlay,
       trigger: _panels.trigger(ViewerTool.textOverlay),
       title: AppLocalizations.of(context)!.textOverlayTitle,
-      preferredSize: const Size(400, 320),
-      builder: (_, panel) => _TextOverlayEditorSheet(
-        initialText: _textOverlay.text,
-        onCancel: panel.close,
-        onApply: (text) {
+      preferredSize: const Size(400, 272),
+      onClose: (_) => _textDraft = null,
+      builder: (_, panel) => _TextOverlayEditor(
+        initialText: _textDraft!.text,
+        size: _textDraft!.size,
+        onChanged: (text, size) {
           if (!panel.isCurrent) return;
+          setState(() => _textDraft = (text: text, size: size));
+        },
+        onCancel: panel.close,
+        onSave: () {
+          if (!panel.isCurrent) return;
+          final draft = _textDraft!;
+          _textOverlay.applyEdit(draft.text, size: draft.size);
           panel.close();
-          setState(() => _textOverlay.applyEdit(text));
           unawaited(_textOverlay.save());
         },
       ),
@@ -1824,6 +1836,39 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (!_textOverlay.enabled || module.hidesEffectControls) return null;
     return _textOverlay.activeQuoteText ??
         module.displayName(AppLocalizations.of(context)!);
+  }
+
+  Widget _quote(String text, QuoteSize size, double canvasWidth) {
+    if (text.isEmpty) return const SizedBox.shrink();
+    return IgnorePointer(
+      child: Center(
+        child: Padding(
+          padding: EdgeInsets.all(
+              _textDraft == null ? AppSpacing.xxl : AppSpacing.xs),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: SizedBox(
+              width: math.max(1, canvasWidth - AppSpacing.xxl * 2),
+              child: Text(
+                text,
+                key: const Key('viewerQuote'),
+                // Artwork size follows the canvas, not the panel's UI scale.
+                textScaler: TextScaler.noScaling,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: (canvasWidth / 12).clamp(28.0, 72.0) * size.scale,
+                  fontWeight: FontWeight.w800,
+                  height: 1.08,
+                  foreground: Paint()
+                    ..blendMode = BlendMode.difference
+                    ..color = Colors.white,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
   }
 
   void _closeEffectPanel() {
@@ -3884,28 +3929,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     ),
                   ),
 
-                  if (_activeQuoteText != null)
+                  if (_textDraft == null && _activeQuoteText != null)
                     Positioned.fill(
-                      child: IgnorePointer(
-                        child: Center(
-                          child: Padding(
-                            padding: const EdgeInsets.all(AppSpacing.xxl),
-                            child: Text(
-                              _activeQuoteText!,
-                              textAlign: TextAlign.center,
-                              style: TextStyle(
-                                fontSize: (constraints.maxWidth / 12)
-                                    .clamp(28.0, 72.0),
-                                fontWeight: FontWeight.w800,
-                                height: 1.08,
-                                foreground: Paint()
-                                  ..blendMode = BlendMode.difference
-                                  ..color = Colors.white,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
+                      child: _quote(_activeQuoteText!, _textOverlay.size,
+                          constraints.maxWidth),
                     ),
 
                   if (_fullscreenUnobtrusive && !widget.captureMode)
@@ -4126,14 +4153,23 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     Positioned.fill(
                       child: ViewerPanelSurface(
                         panel: panel,
-                        chromeClearance: !keepCatalog || !showTools
-                            ? EdgeInsets.zero
-                            : sideRail
-                                ? railInsets
-                                : EdgeInsets.only(
-                                    top: toolbarExtent,
-                                    bottom: toolsClearance,
-                                  ),
+                        preview: switch (_textDraft) {
+                          null => null,
+                          (text: final text, size: final size) =>
+                            _quote(text.trim(), size, constraints.maxWidth),
+                        },
+                        chromeClearance: _textDraft != null
+                            ? EdgeInsets.only(
+                                top: math.min(overlayTop - topInset,
+                                    constraints.maxHeight / 4))
+                            : !keepCatalog || !showTools
+                                ? EdgeInsets.zero
+                                : sideRail
+                                    ? railInsets
+                                    : EdgeInsets.only(
+                                        top: toolbarExtent,
+                                        bottom: toolsClearance,
+                                      ),
                       ),
                     ),
 
@@ -4175,24 +4211,26 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   }
 }
 
-class _TextOverlayEditorSheet extends StatefulWidget {
-  const _TextOverlayEditorSheet({
+class _TextOverlayEditor extends StatefulWidget {
+  const _TextOverlayEditor({
     required this.initialText,
+    required this.size,
+    required this.onChanged,
     required this.onCancel,
-    required this.onApply,
+    required this.onSave,
   });
 
-  final VoidCallback onCancel;
-  final ValueChanged<String> onApply;
-
   final String initialText;
+  final QuoteSize size;
+  final void Function(String, QuoteSize) onChanged;
+  final VoidCallback onCancel;
+  final VoidCallback onSave;
 
   @override
-  State<_TextOverlayEditorSheet> createState() =>
-      _TextOverlayEditorSheetState();
+  State<_TextOverlayEditor> createState() => _TextOverlayEditorState();
 }
 
-class _TextOverlayEditorSheetState extends State<_TextOverlayEditorSheet> {
+class _TextOverlayEditorState extends State<_TextOverlayEditor> {
   late final TextEditingController _controller;
 
   @override
@@ -4214,17 +4252,43 @@ class _TextOverlayEditorSheetState extends State<_TextOverlayEditorSheet> {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Text(l10n.textOverlaySubtitle),
+        Wrap(
+          spacing: AppSpacing.xs,
+          alignment: WrapAlignment.center,
+          children: [
+            for (final size in QuoteSize.values)
+              ChoiceChip(
+                label: Text(switch (size) {
+                  QuoteSize.small => l10n.textOverlaySmall,
+                  QuoteSize.standard => l10n.textOverlayStandard,
+                  QuoteSize.large => l10n.textOverlayLarge,
+                }),
+                selected: widget.size == size,
+                onSelected: (_) => widget.onChanged(_controller.text, size),
+              ),
+          ],
+        ),
         Padding(
-          padding: const EdgeInsets.all(AppSpacing.md),
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
           child: TextField(
             key: const ValueKey('viewerTextOverlayField'),
             controller: _controller,
+            onChanged: (text) => widget.onChanged(text, widget.size),
             autofocus: true,
             minLines: 1,
-            maxLines: 3,
+            maxLines: MediaQuery.textScalerOf(context).scale(14) >= 28 ? 2 : 3,
             decoration: InputDecoration(
               hintText: l10n.exportQuoteOverlayPlaceholder,
+              hintMaxLines: 1,
+              isDense: true,
+              suffixIcon: IconButton(
+                tooltip: l10n.logTooltipClear,
+                onPressed: () {
+                  _controller.clear();
+                  widget.onChanged('', widget.size);
+                },
+                icon: const Icon(Icons.clear_rounded),
+              ),
               filled: true,
               fillColor: AppColors.surfaceVariant,
               border: OutlineInputBorder(
@@ -4236,19 +4300,29 @@ class _TextOverlayEditorSheetState extends State<_TextOverlayEditorSheet> {
         Theme(
           data:
               Theme.of(context).copyWith(visualDensity: VisualDensity.standard),
-          child: AppSheetActions(actions: [
-            AppActionButton(
-              minHeight: target,
-              label: l10n.actionCancel,
-              emphasis: AppActionEmphasis.secondary,
-              onPressed: widget.onCancel,
-            ),
-            AppActionButton(
-              minHeight: target,
-              label: l10n.actionApply,
-              onPressed: () => widget.onApply(_controller.text),
-            ),
-          ]),
+          child: AppSheetActions(
+              stackBelow: 260,
+              padding: const EdgeInsets.symmetric(
+                  horizontal: AppSpacing.sm, vertical: AppSpacing.xs),
+              actions: [
+                AppActionButton(
+                  minHeight: target,
+                  padding: const EdgeInsets.all(AppSpacing.xs),
+                  label: l10n.actionCancel,
+                  emphasis: AppActionEmphasis.secondary,
+                  onPressed: widget.onCancel,
+                ),
+                AppActionButton(
+                  minHeight: target,
+                  padding: const EdgeInsets.all(AppSpacing.xs),
+                  label: l10n.buttonSave,
+                  onPressed: widget.onSave,
+                ),
+              ]),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
+          child: Text(l10n.textOverlaySubtitle),
         ),
       ],
     );

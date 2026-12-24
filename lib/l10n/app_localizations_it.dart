@@ -5128,6 +5128,15 @@ class AppLocalizationsIt extends AppLocalizations {
   String get textOverlayTitle => 'Testo in sovrimpressione';
 
   @override
+  String get textOverlaySmall => 'Piccolo';
+
+  @override
+  String get textOverlayStandard => 'Normale';
+
+  @override
+  String get textOverlayLarge => 'Grande';
+
+  @override
   String get textOverlaySubtitle =>
       'Aggiungi una breve didascalia sull’immagine generata.';
 
