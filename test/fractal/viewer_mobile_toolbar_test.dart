@@ -134,6 +134,136 @@ void main() {
     await tester.pumpAndSettle();
   }
 
+  Finder cue(AxisDirection direction) => find.byKey(ValueKey(direction));
+
+  for (final rtl in [false, true]) {
+    testWidgets('measured cues follow both swipe directions, RTL=$rtl', (
+      tester,
+    ) async {
+      void unexpected() =>
+          fail('swiping Edit must cancel both actions and canvas input');
+      await pumpToolbar(
+        tester,
+        locale: Locale(rtl ? 'ar' : 'en'),
+        onRandomize: unexpected,
+        onControls: unexpected,
+        onCanvas: unexpected,
+      );
+      final forward = rtl ? AxisDirection.left : AxisDirection.right;
+      final back = flipAxisDirection(forward);
+      final strip = find.byKey(const Key('viewerToolbarScroll'));
+      expect(cue(forward), findsOneWidget);
+      expect(cue(back), findsNothing);
+      expect(
+        tester.getRect(cue(forward)).overlaps(tester.getRect(strip)),
+        isFalse,
+      );
+      final step = Offset(rtl ? 32 : -32, 0);
+      final drag = await tester.startGesture(
+        tester.getCenter(find.byKey(const Key('viewerControlsButton'))),
+      );
+      await drag.moveBy(step);
+      await drag.moveBy(step);
+      await tester.pump(const Duration(milliseconds: 700));
+      final fade = tester.widget<AnimatedOpacity>(
+        find.ancestor(of: cue(forward), matching: find.byType(AnimatedOpacity)),
+      );
+      expect(fade.opacity, 0);
+      expect(fade.duration, Duration.zero);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(cue(forward), findsOneWidget);
+      expect(cue(back), findsOneWidget);
+      await tester.drag(strip, step * 6);
+      await tester.pumpAndSettle();
+      expect(cue(back), findsOneWidget);
+      expect(cue(forward), findsNothing);
+      expect(
+        find.byKey(const Key('viewerTextOverlayFab')).hitTestable(),
+        findsOneWidget,
+      );
+      await tester.drag(strip, step * -6);
+      await tester.pumpAndSettle();
+      expect(cue(forward), findsOneWidget);
+      expect(cue(back), findsNothing);
+      tester.view.physicalSize = const Size(1024, 768);
+      await tester.pumpAndSettle();
+      expect(cue(forward), findsNothing);
+      expect(cue(back), findsNothing);
+    });
+  }
+
+  testWidgets('only a live secondary command paints inside its circle', (
+    tester,
+  ) async {
+    await pumpToolbar(tester, debug: true);
+    for (final key in [
+      'viewerControlsButton',
+      'viewerPreviousFractalButton',
+      'viewerDebugReportButton',
+    ]) {
+      final tool = find.byKey(Key(key));
+      final mark = find.descendant(
+        of: tool,
+        matching: find.byKey(const Key('viewerHoldMark')),
+      );
+      if (key == 'viewerControlsButton') {
+        final dot = tester.getRect(mark);
+        final icon = tester.getRect(
+          find.descendant(of: tool, matching: find.byType(Icon)),
+        );
+        expect(dot.overlaps(icon), isFalse);
+        expect(
+          (dot.center - icon.center).distance + dot.width / 2,
+          lessThan(18),
+        );
+      } else {
+        expect(mark, findsNothing);
+      }
+    }
+  });
+
+  testWidgets('ten 48px targets respond to trackpad in both directions', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Center(
+          child: SizedBox(
+            width: 360,
+            height: 48,
+            child: ViewerToolbarStrip(
+              axis: Axis.horizontal,
+              reducedMotion: false,
+              buttons: List.generate(
+                10,
+                (i) => SizedBox.square(
+                  key: ValueKey(i),
+                  dimension: 48,
+                  child: const ColoredBox(color: Colors.black),
+                ),
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    final strip = find.byKey(const Key('viewerToolbarScroll'));
+    expect(cue(AxisDirection.right), findsOneWidget);
+    expect(cue(AxisDirection.left), findsNothing);
+    await tester.trackpadFling(strip, const Offset(-180, 0), 400);
+    await tester.pumpAndSettle();
+    expect(cue(AxisDirection.left), findsOneWidget);
+    expect(cue(AxisDirection.right), findsNothing);
+    expect(find.byKey(const ValueKey(9)).hitTestable(), findsOneWidget);
+    await tester.trackpadFling(strip, const Offset(180, 0), 400);
+    await tester.pumpAndSettle();
+    expect(cue(AxisDirection.left), findsNothing);
+    expect(cue(AxisDirection.right), findsOneWidget);
+    expect(find.byKey(const ValueKey(0)).hitTestable(), findsOneWidget);
+  });
+
   testWidgets('toolbar has one row and no tip at normal phone size', (
     tester,
   ) async {
@@ -299,6 +429,19 @@ void main() {
       }
     });
   }
+
+  testWidgets('returning focus reveals the whole trigger at either end', (
+    tester,
+  ) async {
+    await pumpToolbar(tester, debug: true, largeTargets: true);
+    final strip = tester.getRect(find.byKey(const Key('viewerToolbarScroll')));
+    for (final key in ['viewerTextOverlayFab', 'viewerPreviousFractalButton']) {
+      final tool = find.byKey(Key(key));
+      tester.widget<FloatingActionButtonWidget>(tool).focusNode!.requestFocus();
+      await tester.pumpAndSettle();
+      expect(strip.intersect(tester.getRect(tool)), tester.getRect(tool));
+    }
+  });
 
   testWidgets('Tab reveals each overflowing action', (tester) async {
     await pumpToolbar(
@@ -499,8 +642,16 @@ void main() {
   ) async {
     var toggled = 0;
     await pumpToolbar(tester, onFourier: () => toggled++);
-    expect(find.byTooltip('Fourier view'), findsOneWidget);
-    expect(find.byTooltip('Kaleidoscope'), findsOneWidget);
+    expect(
+      find.byTooltip(
+        'Fourier view\nView the current fractal in spatial and frequency domains. Hold: Fourier settings',
+      ),
+      findsOneWidget,
+    );
+    expect(
+      find.byTooltip('Kaleidoscope\nHold: Kaleidoscope settings'),
+      findsOneWidget,
+    );
     final fourier = find.byKey(const ValueKey('viewerFourierFab'));
     await tester.ensureVisible(fourier);
     await tester.pumpAndSettle();

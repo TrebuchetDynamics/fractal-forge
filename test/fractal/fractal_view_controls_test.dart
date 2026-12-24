@@ -226,7 +226,8 @@ void main() {
       } else {
         expect(editHint, touchHint);
         expect(editHint, isNot(contains(shortcut)));
-        expect(fourierHint, '${l10n.fourierOptionsDescription} $touchHint');
+        expect(fourierHint, l10n.viewerFourierHint(
+            l10n.viewerHoldAction(l10n.viewerActionSettingsFourier)));
         expect(fourierHint, isNot(contains(shortcut)));
       }
     },
@@ -266,6 +267,18 @@ void main() {
       handle.dispose();
     }, variant: const TargetPlatformVariant({TargetPlatform.android}));
   }
+
+  testWidgets('forward history without a Redo command has no hold',
+      (tester) async {
+    await _pumpControls(tester, isExporting: false, canGoNextFractal: true);
+    final undo = _key('viewerPreviousFractalButton');
+    final node = tester.getSemantics(find.bySemanticsLabel('Undo')).getSemanticsData();
+    expect(node.hasAction(SemanticsAction.tap), isTrue);
+    expect(node.hasAction(SemanticsAction.longPress), isFalse);
+    expect(node.hint, isEmpty);
+    expect(find.descendant(of: undo, matching: _key('viewerHoldMark')),
+        findsNothing);
+  });
 
   testWidgets('exact walls retain ordinary tools but omit auxiliary tools',
       (tester) async {
@@ -853,6 +866,9 @@ void main() {
         final button = tester.widget<FloatingActionButtonWidget>(undo);
         expect(button.icon, Icons.undo_rounded);
         expect(button.onLongPress != null, canGoNext);
+        expect(find.descendant(of: undo, matching: _key('viewerHoldMark')),
+            canGoNext ? findsOneWidget : findsNothing);
+        if (!canGoNext) expect(button.semanticHint, isNull);
         expect(
           tester
               .getSemantics(find.bySemanticsLabel(button.tooltip))
@@ -1019,6 +1035,10 @@ void main() {
           .getSemanticsData();
       expect(node.hasAction(SemanticsAction.tap), isFalse);
       expect(node.hasAction(SemanticsAction.longPress), isFalse);
+      expect(node.hint, isEmpty);
+      expect(node.label, isNot(contains('Long press')));
+      expect(find.descendant(of: _key(key), matching: _key('viewerHoldMark')),
+          findsNothing);
       // ignore: deprecated_member_use
       expect(node.hasFlag(SemanticsFlag.isEnabled), isFalse);
       final icon = tester.widget<Icon>(

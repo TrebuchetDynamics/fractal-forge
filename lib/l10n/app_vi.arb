@@ -3299,7 +3299,10 @@
   "viewerRedo": "Làm lại",
   "viewerPlayCompact": "Phát",
   "viewerEditCompact": "Sửa",
-  "viewerEditHint": "Chạm vào Sửa để chọn ngẫu nhiên. Nhấn giữ Sửa để mở bảng điều khiển.",
+  "viewerEditHint": "Chạm để thực hiện, nhấn giữ để xem tùy chọn. Chạm vào Sửa để chọn ngẫu nhiên. Nhấn giữ Sửa để mở bảng điều khiển.",
+  "viewerEditKeyboardHint": "Enter để thực hiện, Shift+Enter để xem tùy chọn. Trên nút Sửa, Enter chọn ngẫu nhiên và Shift+Enter mở bảng điều khiển.",
+  "viewerHoldAction": "Nhấn giữ: {action}",
+  "viewerHoldKeyboardAction": "Nhấn giữ hoặc nhấn Shift+Enter: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: The localized label and value are separated by a colon in Vietnamese."

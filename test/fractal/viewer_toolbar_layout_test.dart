@@ -210,6 +210,67 @@ void main() {
     }
   }
 
+  testWidgets('focus and measured edges survive reordering, hiding and rotation',
+      (tester) async {
+    SharedPreferences.setMockInitialValues({
+      'accessibility_large_targets': true,
+      'accessibility_reduced_motion': true,
+    });
+    final settings = await RendererSettingsService.create();
+    addTearDown(settings.dispose);
+    await _pumpToolbar(tester, viewport: const Size(360, 780),
+        settings: settings, textScale: 3);
+    final edit = _tool('viewerControlsButton');
+    final focus = tester.widget<FloatingActionButtonWidget>(edit).focusNode!;
+    focus.requestFocus();
+    await tester.pumpAndSettle();
+    void checkFocus() {
+      final strip = tester.getRect(_tool('viewerToolbarScroll'));
+      expect(focus.hasFocus, isTrue);
+      expect(strip.intersect(tester.getRect(edit)), tester.getRect(edit));
+    }
+    await settings.setViewerToolOrder(ViewerToolLayout.rail.reversed.toList());
+    await tester.pumpAndSettle();
+    checkFocus();
+    for (final tool in ViewerToolLayout.rail.skip(4)) {
+      await settings.setViewerToolVisible(tool, false);
+    }
+    await tester.pumpAndSettle();
+    checkFocus();
+    for (final direction in AxisDirection.values) {
+      expect(find.byKey(ValueKey(direction)), findsNothing);
+    }
+    await settings.restoreViewerToolbar();
+    await tester.pumpAndSettle();
+    checkFocus();
+    expect(find.byKey(const ValueKey(AxisDirection.right)), findsOneWidget);
+    tester.view.physicalSize = const Size(780, 160);
+    await tester.pumpAndSettle();
+    checkFocus();
+    expect(find.byKey(const ValueKey(AxisDirection.right)), findsNothing);
+    expect(find.byKey(const ValueKey(AxisDirection.down)), findsOneWidget);
+    expect(find.byKey(const ValueKey(AxisDirection.up)), findsOneWidget);
+  });
+
+  for (final language in ['en', 'ar']) {
+    testWidgets('keyboard hints clear the side rail in $language', (tester) async {
+      await _pumpToolbar(tester,
+          viewport: const Size(780, 360),
+          locale: Locale(language),
+          largeTargets: true,
+          textScale: 3,
+          viewPadding: const EdgeInsets.symmetric(horizontal: 30));
+      final edit = _tool('viewerControlsButton');
+      tester.widget<FloatingActionButtonWidget>(edit).focusNode!.requestFocus();
+      await tester.pumpAndSettle();
+      final tooltip = tester.widget<Tooltip>(
+          find.descendant(of: edit, matching: find.byType(Tooltip)));
+      final tip = tester.getRect(find.text(tooltip.message!, findRichText: true));
+      final rail = tester.getRect(_tool('viewerFabColumn'));
+      expect(tip.overlaps(rail), isFalse);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+  }
+
   testWidgets('rail skips a hidden palette', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final settings = await RendererSettingsService.create();
@@ -450,10 +511,10 @@ void main() {
           // Full localized names remain in tooltips and semantics.
           for (final entry in {
             'viewerPreviousFractalButton': l10n.viewerUndo,
-            'viewerPlayButton': l10n.tooltipStartExplore,
+            'viewerPlayButton': '${l10n.tooltipStartExplore}\n${l10n.viewerHoldAction(l10n.viewerActionSettingsExplore)}',
             'viewerControlsButton': l10n.tooltipRandomizeParamsWithControls,
             'viewerPaletteButton': l10n.tooltipRandomizePaletteWithSettings,
-            'viewerRandomFractalFab': l10n.tooltipRandomFractal,
+            'viewerRandomFractalFab': '${l10n.tooltipRandomFractal}\n${l10n.viewerHoldAction(l10n.randomOptionsTitle)}',
           }.entries) {
             final tooltip = find.descendant(
                 of: _tool(entry.key), matching: find.byType(Tooltip));

@@ -1,4 +1,4 @@
-import 'package:flutter/foundation.dart' show defaultTargetPlatform, kIsWeb;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -69,9 +69,33 @@ class _SecondaryToolIntent extends Intent {
 }
 
 class _AppToolButtonState extends State<AppToolButton> {
+  final _tooltip = GlobalKey<TooltipState>();
+  bool get _touchHints =>
+      defaultTargetPlatform == TargetPlatform.android ||
+      defaultTargetPlatform == TargetPlatform.iOS;
   bool _pressed = false;
   bool _focused = false;
   bool _hovered = false;
+
+  void _highlightFocus(bool focused) {
+    setState(() => _focused = focused);
+    if (!widget.viewerToolbar || _touchHints) return;
+    if (!focused) {
+      Tooltip.dismissAllToolTips();
+      return;
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted && _focused) _tooltip.currentState?.ensureTooltipVisible();
+    });
+  }
+
+  void _activate(VoidCallback? action) {
+    if (action == null) return;
+    // Keyboard activation has no pointer down to dismiss the focus tooltip.
+    // Otherwise it stays over the action's feedback (notably the Edit hint).
+    if (widget.viewerToolbar) Tooltip.dismissAllToolTips();
+    action();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -80,19 +104,16 @@ class _AppToolButtonState extends State<AppToolButton> {
         (context.watch<AccessibilityService?>()?.reducedMotionEnabled ?? false);
     final disabled = widget.onPressed == null && widget.onLongPress == null;
     final l10n = messagesOf(context);
-    final touchHint =
-        !kIsWeb &&
-        (defaultTargetPlatform == TargetPlatform.android ||
-            defaultTargetPlatform == TargetPlatform.iOS);
     final hint =
         widget.semanticHint ??
         (widget.onLongPress == null
             ? null
-            : touchHint
+            : _touchHints
             ? l10n.viewerSecondaryActionTouchHint
             : l10n.viewerSecondaryActionHint);
     final surface = CircularToolSurface(
       icon: widget.icon,
+      hasSecondaryAction: widget.viewerToolbar && widget.onLongPress != null,
       selected:
           widget.accented ||
           widget.selected == true ||
@@ -108,6 +129,82 @@ class _AppToolButtonState extends State<AppToolButton> {
       focused: _focused,
       hovered: _hovered,
       alignment: widget.surfaceAlignment,
+    );
+    final input = MouseRegion(
+      onEnter: disabled ? null : (_) => setState(() => _hovered = true),
+      onExit: (_) => setState(() => _hovered = false),
+      child: GestureDetector(
+        excludeFromSemantics: true,
+        behavior: HitTestBehavior.opaque,
+        onTapDown: widget.onPressed == null
+            ? null
+            : (_) {
+                HapticService.medium();
+                setState(() => _pressed = true);
+              },
+        onTapUp: widget.onPressed == null
+            ? null
+            : (_) => setState(() => _pressed = false),
+        onTapCancel: widget.onPressed == null
+            ? null
+            : () => setState(() => _pressed = false),
+        onTap: widget.onPressed,
+        onLongPress: widget.onLongPress,
+        child: disabled && !widget.viewerToolbar
+            ? Opacity(opacity: 0.38, child: surface)
+            : surface,
+      ),
+    );
+    final control = FocusableActionDetector(
+      focusNode: widget.focusNode,
+      enabled: !disabled,
+      onShowFocusHighlight: _highlightFocus,
+      onFocusChange: (focused) {
+        // Panel dismissal can return focus without a traversal event.
+        if (focused && widget.viewerToolbar) {
+          context.findRenderObject()?.showOnScreen();
+        }
+      },
+      mouseCursor: disabled
+          ? SystemMouseCursors.basic
+          : SystemMouseCursors.click,
+      shortcuts: const {
+        SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
+        SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
+        SingleActivator(LogicalKeyboardKey.enter, shift: true):
+            _SecondaryToolIntent(),
+      },
+      actions: {
+        ActivateIntent: CallbackAction<ActivateIntent>(
+          onInvoke: (_) {
+            _activate(widget.onPressed);
+            return null;
+          },
+        ),
+        _SecondaryToolIntent: CallbackAction<_SecondaryToolIntent>(
+          onInvoke: (_) {
+            _activate(widget.onLongPress);
+            return null;
+          },
+        ),
+      },
+      // Keep keyboard focus in the button semantics, but not the
+      // painted tooltip: its visible text would repeat the action name.
+      child: widget.viewerToolbar
+          ? ExcludeSemantics(
+              child: Tooltip(
+                key: _tooltip,
+                message:
+                    hint != null &&
+                        (widget.semanticHint != null || !_touchHints)
+                    ? '${widget.tooltip}\n$hint'
+                    : widget.tooltip,
+                triggerMode: TooltipTriggerMode.manual,
+                excludeFromSemantics: true,
+                child: input,
+              ),
+            )
+          : input,
     );
     final content = MergeSemantics(
       child: Semantics(
@@ -125,63 +222,13 @@ class _AppToolButtonState extends State<AppToolButton> {
         enabled: !disabled,
         onTap: widget.onPressed,
         onLongPress: widget.onLongPress,
-        child: Tooltip(
-          message: widget.tooltip,
-          excludeFromSemantics: true,
-          child: FocusableActionDetector(
-            focusNode: widget.focusNode,
-            enabled: !disabled,
-            onShowFocusHighlight: (value) => setState(() => _focused = value),
-            mouseCursor: disabled
-                ? SystemMouseCursors.basic
-                : SystemMouseCursors.click,
-            shortcuts: const {
-              SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
-              SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
-              SingleActivator(LogicalKeyboardKey.enter, shift: true):
-                  _SecondaryToolIntent(),
-            },
-            actions: {
-              ActivateIntent: CallbackAction<ActivateIntent>(
-                onInvoke: (_) {
-                  widget.onPressed?.call();
-                  return null;
-                },
-              ),
-              _SecondaryToolIntent: CallbackAction<_SecondaryToolIntent>(
-                onInvoke: (_) {
-                  widget.onLongPress?.call();
-                  return null;
-                },
-              ),
-            },
-            child: MouseRegion(
-              onEnter: disabled ? null : (_) => setState(() => _hovered = true),
-              onExit: (_) => setState(() => _hovered = false),
-              child: GestureDetector(
+        child: widget.viewerToolbar
+            ? control
+            : Tooltip(
+                message: widget.tooltip,
                 excludeFromSemantics: true,
-                behavior: HitTestBehavior.opaque,
-                onTapDown: widget.onPressed == null
-                    ? null
-                    : (_) {
-                        HapticService.medium();
-                        setState(() => _pressed = true);
-                      },
-                onTapUp: widget.onPressed == null
-                    ? null
-                    : (_) => setState(() => _pressed = false),
-                onTapCancel: widget.onPressed == null
-                    ? null
-                    : () => setState(() => _pressed = false),
-                onTap: widget.onPressed,
-                onLongPress: widget.onLongPress,
-                child: disabled && !widget.viewerToolbar
-                    ? Opacity(opacity: 0.38, child: surface)
-                    : surface,
+                child: control,
               ),
-            ),
-          ),
-        ),
       ),
     );
     final button = reduceMotion

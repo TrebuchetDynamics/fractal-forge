@@ -7277,7 +7277,21 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerEditCompact => '編輯';
 
   @override
-  String get viewerEditHint => '輕點「編輯」可隨機變換，長按可開啟控制項。';
+  String get viewerEditHint => '輕點即可執行，長按可查看選項。輕點「編輯」可隨機變換，長按可開啟控制項。';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      '按 Enter 執行，按 Shift+Enter 查看選項。在「編輯」上按 Enter 可隨機變換，按 Shift+Enter 可開啟控制項。';
+
+  @override
+  String viewerHoldAction(String action) {
+    return '長按：$action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return '長按或按 Shift+Enter：$action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

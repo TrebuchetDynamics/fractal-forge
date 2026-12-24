@@ -7682,7 +7682,21 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Dotknij „Edytuj”, aby losować. Przytrzymaj, aby otworzyć sterowanie.';
+      'Dotknij, aby wykonać działanie, przytrzymaj, aby wyświetlić opcje. Dotknij „Edytuj”, aby losować. Przytrzymaj, aby otworzyć sterowanie.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter wykonuje działanie, Shift+Enter otwiera opcje. Na „Edytuj” Enter losuje parametry, a Shift+Enter otwiera sterowanie.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Przytrzymaj: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Przytrzymaj lub naciśnij Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

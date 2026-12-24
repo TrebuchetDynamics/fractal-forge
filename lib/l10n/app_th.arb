@@ -3275,7 +3275,10 @@
   "viewerRedo": "ทำซ้ำ",
   "viewerPlayCompact": "เล่น",
   "viewerEditCompact": "แก้ไข",
-  "viewerEditHint": "แตะแก้ไขเพื่อสุ่ม กดแก้ไขค้างเพื่อเปิดตัวควบคุม",
+  "viewerEditHint": "แตะเพื่อดำเนินการ กดค้างเพื่อดูตัวเลือก แตะแก้ไขเพื่อสุ่ม กดแก้ไขค้างเพื่อเปิดตัวควบคุม",
+  "viewerEditKeyboardHint": "กด Enter เพื่อดำเนินการ หรือ Shift+Enter เพื่อดูตัวเลือก ที่ปุ่มแก้ไข Enter จะสุ่มค่าและ Shift+Enter จะเปิดตัวควบคุม",
+  "viewerHoldAction": "กดค้าง: {action}",
+  "viewerHoldKeyboardAction": "กดค้างหรือกด Shift+Enter: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: Only runtime values and separators are displayed."
