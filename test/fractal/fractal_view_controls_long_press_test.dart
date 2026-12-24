@@ -24,11 +24,19 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(categories, 0);
+    expect(tester.getSize(find.byKey(const Key('viewerPanel'))).width, 320);
+    expect(
+      find.byKey(const Key('viewerRandomFractalFab')).hitTestable(),
+      findsOneWidget,
+    );
     expect(find.text('Random options'), findsOneWidget);
     final option = find.byKey(const ValueKey('randomOption_categories'));
     await tester.ensureVisible(option);
+    final dispatch =
+        tester.widget<FloatingActionButtonWidget>(option).onPressed!;
     await tester.tap(option);
     await tester.pumpAndSettle();
+    dispatch(); // A retained action cannot fire again after the panel closes.
     expect(categories, 1);
     expect(find.text('Random options'), findsNothing);
   });
@@ -292,6 +300,11 @@ void main() {
     );
     await tester.pumpAndSettle();
     expect(categories, 0);
+    expect(tester.getSize(find.byKey(const Key('viewerPanel'))).width, 320);
+    expect(
+      find.byKey(const Key('viewerRandomFractalFab')).hitTestable(),
+      findsOneWidget,
+    );
     expect(find.text('Opciones aleatorias'), findsOneWidget);
     final option = find.byKey(const ValueKey('randomOption_categories'));
     await tester.ensureVisible(option);

@@ -24,6 +24,8 @@ import 'package:flutter_fractals/shared/utils/bidi.dart';
 import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 
+import 'viewer_panel.dart';
+
 /// The live GPU scales the iteration uniform before the shader applies its
 /// own ceiling. Keep the catalog preset and the editable control unchanged.
 Map<String, Object> viewerFormulaParams(FractalController controller) {
@@ -60,8 +62,8 @@ Map<String, Object> viewerFormulaParams(FractalController controller) {
 
 /// Height arithmetic shared by the HUD and the hosts that position it.
 ///
-/// The viewer must choose the HUD's height before it builds the HUD: it hides
-/// its chrome header when the HUD needs the whole viewport. Keeping the header
+/// The viewer switches to a compact header when the HUD cannot fit at
+/// normal height. Keeping the header
 /// padding, the divider and the trailing gap in one value type stops a host
 /// from re-deriving them and drifting away from the widget it positions.
 @immutable
@@ -136,6 +138,12 @@ class ControlsHudMetrics {
 class FractalControlsHud extends StatefulWidget {
   final VoidCallback? onClose;
   final VoidCallback? onResetView;
+
+  /// Optional floating owner. Standalone controls keep their own safe area.
+  final ViewerPanel? panel;
+
+  /// Open the existing preset chooser instead of the panel.
+  final VoidCallback? onPresets;
   final Widget? content;
   final Widget? leading;
 
@@ -143,6 +151,8 @@ class FractalControlsHud extends StatefulWidget {
     super.key,
     this.onClose,
     this.onResetView,
+    this.panel,
+    this.onPresets,
     this.content,
     this.leading,
   });
@@ -159,6 +169,25 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
   bool _dragSnapCommitted = false;
   double _dragOffset = 0;
 
+  // The viewer already owns focus when Shift+Enter opens the panel. An
+  // autofocus request alone would leave Tab cycling through the toolbar.
+  late final FocusNode? _closeFocus =
+      widget.panel == null ? null : (FocusNode()..requestFocus());
+
+  @override
+  void dispose() {
+    _closeFocus?.dispose();
+    super.dispose();
+  }
+
+  void _collapse() {
+    if (widget.panel?.expanded == true) {
+      widget.panel!.setExpanded(false);
+    } else {
+      setState(() => _isCollapsed = !_isCollapsed);
+    }
+  }
+
   void _onHandleDragStart(DragStartDetails details) {
     _dragOffset = 0;
     _dragSnapCommitted = false;
@@ -169,10 +198,15 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
 
     _dragOffset += details.delta.dy;
     final shouldCollapse = !_isCollapsed && _dragOffset >= _dragSnapThreshold;
-    final shouldExpand = _isCollapsed && _dragOffset <= -_dragSnapThreshold;
+    final shouldExpand = _dragOffset <= -_dragSnapThreshold &&
+        (_isCollapsed || widget.panel?.expanded == false);
     if (shouldCollapse || shouldExpand) {
       _dragSnapCommitted = true;
-      setState(() => _isCollapsed = shouldCollapse);
+      if (shouldExpand && !_isCollapsed) {
+        widget.panel!.setExpanded(true);
+      } else {
+        _collapse();
+      }
     }
   }
 
@@ -196,8 +230,18 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
     final accessibility = context.watch<AccessibilityService?>();
     final reduceMotion =
         media.disableAnimations || accessibility?.reducedMotionEnabled == true;
-    final bottomInset = metrics.bottomInset;
-    final phoneChooser = widget.content == null && media.size.width < 768;
+    final panel = widget.panel;
+    final phoneChooser =
+        widget.content == null &&
+        media.size.width < 768 &&
+        panel?.expanded != true;
+    final expand = panel != null && !panel.expanded && !_isCollapsed
+        ? AppToolButton(
+            icon: Icons.open_in_full_rounded,
+            tooltip: l10n.viewerAllControls,
+            onPressed: () => panel.setExpanded(true),
+          )
+        : null;
     final sequence = controller.params['sequence'];
     final showRateC = sequence == 3 || sequence == 4;
     final parameters = controller.module.parameters.where(
@@ -221,6 +265,13 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
     if (selectedParameter == null) _selectedParameterId = null;
     final singleSlider =
         !_isCollapsed && phoneChooser && selectedParameter != null;
+    final close = AppToolButton(
+      key: panel == null ? null : const Key('viewerPanelClose'),
+      focusNode: _closeFocus,
+      icon: Icons.close_rounded,
+      tooltip: l10n.semanticCloseButton,
+      onPressed: widget.onClose ?? () => Navigator.of(context).pop(),
+    );
     Widget header = GestureDetector(
       key: const ValueKey('controlsHudDragHandle'),
       behavior: HitTestBehavior.opaque,
@@ -261,21 +312,17 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                     ),
                   ),
                 ),
+                if (expand != null) expand,
                 AppToolButton(
                   icon: _isCollapsed
                       ? Icons.expand_less_rounded
                       : Icons.expand_more_rounded,
                   tooltip:
                       _isCollapsed ? l10n.tooltipExpand : l10n.tooltipCollapse,
-                  onPressed: () => setState(() => _isCollapsed = !_isCollapsed),
+                  onPressed: _collapse,
                 ),
                 if (widget.onClose != null || widget.content == null)
-                  AppToolButton(
-                    icon: Icons.close_rounded,
-                    tooltip: l10n.semanticCloseButton,
-                    onPressed:
-                        widget.onClose ?? () => Navigator.of(context).pop(),
-                  ),
+                  close,
               ],
             ),
           ),
@@ -283,11 +330,6 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
       ),
     );
     if (singleSlider) {
-      final close = AppToolButton(
-        icon: Icons.close_rounded,
-        tooltip: l10n.semanticCloseButton,
-        onPressed: widget.onClose ?? () => Navigator.of(context).pop(),
-      );
       header = Padding(
         padding: const EdgeInsetsDirectional.fromSTEB(10, 4, 4, 0),
         child: Column(mainAxisSize: MainAxisSize.min, children: [
@@ -305,9 +347,11 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                 ),
                 onPressed: () => setState(() => _selectedParameterId = null),
                 icon: const Icon(Icons.tune_rounded),
-                label: Text(l10n.controlsTitle),
+                label: FittedBox(
+                    fit: BoxFit.scaleDown, child: Text(l10n.controlsTitle)),
               ),
             ),
+            if (expand != null) expand,
             if (widget.leading == null) close,
           ]),
         ]),
@@ -367,7 +411,16 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
               // Module-specific sections are widgets, so they live in the
               // feature layer instead of the module declaration.
               if (moduleControlSections[controller.module.id] case final build?)
-                Builder(builder: build),
+                Provider<ValueChanged<BuildContext?>?>.value(
+                  value: panel?.isolateSlider,
+                  child: Builder(builder: build),
+                ),
+              if (widget.onPresets != null)
+                TextButton.icon(
+                  onPressed: widget.onPresets,
+                  icon: const Icon(Icons.bookmarks_outlined),
+                  label: Text(l10n.presetsTitle),
+                ),
               // Quick action buttons row
               _ActionButtonsRow(
                 onResetView: widget.onResetView ?? controller.resetView,
@@ -437,8 +490,12 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
       // through the blurred backdrop. At 0.86 alpha the body labels still reach
       // 5.8:1 against a pure white backdrop, so translucency cannot drop
       // readability below the 4.5:1 floor.
+      final radius = panel == null
+          ? const BorderRadius.vertical(top: Radius.circular(20))
+          : BorderRadius.circular(18);
       final surface = ClipRRect(
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+        key: panel == null ? null : const Key('viewerPanel'),
+        borderRadius: radius,
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: 15, sigmaY: 15),
           child: Material(
@@ -449,17 +506,19 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                     ? 1
                     : 0.86),
             elevation: 12,
-            borderRadius: const BorderRadius.vertical(top: Radius.circular(20)),
+            borderRadius: radius,
             clipBehavior: Clip.antiAlias,
             child: Padding(
-              padding: EdgeInsets.only(
+              padding: panel != null
+                  ? EdgeInsets.zero
+                  : EdgeInsets.only(
                 left: math.max(
                     math.max(media.padding.left, media.viewPadding.left),
                     media.systemGestureInsets.left),
                 right: math.max(
                     math.max(media.padding.right, media.viewPadding.right),
                     media.systemGestureInsets.right),
-                bottom: bottomInset,
+                bottom: metrics.bottomInset,
               ),
               child:
                   scrollHeader ? SingleChildScrollView(child: column) : column,
@@ -468,9 +527,11 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
         ),
       );
       return Align(
-        alignment: Alignment.bottomCenter,
+        alignment: panel?.header == true
+            ? Alignment.topCenter
+            : Alignment.bottomCenter,
         // Duration.zero still runs RenderAnimatedSize's layout state machine.
-        child: reduceMotion
+        child: reduceMotion || panel != null
             ? surface
             : AnimatedSize(
                 duration: AppAnimations.fast,
@@ -521,11 +582,14 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                 runSpacing: 4,
                 crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Text(param.label(l10n),
-                      style: const TextStyle(
-                          color: AppColors.textSecondary,
-                          fontSize: 13,
-                          fontWeight: FontWeight.w500)),
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(param.label(l10n),
+                        style: const TextStyle(
+                            color: AppColors.textSecondary,
+                            fontSize: 13,
+                            fontWeight: FontWeight.w500)),
+                  ),
                   Text(plan.valueLabel, textDirection: TextDirection.ltr),
                   const Icon(Icons.chevron_right_rounded, size: 18),
                 ],
@@ -640,10 +704,12 @@ class _CompactHudSliderRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
+    final panel =
+        context.findAncestorWidgetOfExactType<FractalControlsHud>()?.panel;
     // Without the merge the Slider's thumb is its own node, carrying the
     // adjust actions and the percentage but none of the name — so the
     // control announces "69%" and never says which parameter it is.
-    final slider = MergeSemantics(
+    Widget slider(BuildContext row) => MergeSemantics(
       child: Semantics(
         label: semanticLabel,
         value: isolateLtr(context, valueLabel),
@@ -681,8 +747,14 @@ class _CompactHudSliderRow extends StatelessWidget {
                 min: min,
                 max: max,
                 divisions: divisions,
-                onChanged: onChanged,
-                onChangeEnd: (v) => HapticFeedback.lightImpact(),
+                onChangeStart: (_) => panel?.isolateSlider(row),
+                onChanged: (value) {
+                  if (panel == null || panel.isCurrent) onChanged(value);
+                },
+                onChangeEnd: (v) {
+                  panel?.isolateSlider(null);
+                  HapticFeedback.lightImpact();
+                },
               ),
             ),
           ),
@@ -696,46 +768,61 @@ class _CompactHudSliderRow extends StatelessWidget {
         ? child
         : Row(
             crossAxisAlignment: CrossAxisAlignment.start,
-            children: [...stepButtons, Expanded(child: child)],
-          );
-    final content = Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        // The Semantics below already carries this label and value, so reading
-        // the visible copy too would announce each slider three times.
-        ExcludeSemantics(
-          child: Row(
             children: [
-              Expanded(
-                flex: stepButtons.isNotEmpty && !besideTrack ? 3 : 1,
-                child: Text(
-                  label,
-                  style: TextStyle(
-                    color: AppColors.textSecondary,
-                    fontSize: 13,
-                    fontWeight: FontWeight.w500,
-                  ),
+              for (final button in stepButtons)
+                Visibility(
+                  visible: panel?.isolatingSlider != true,
+                  maintainSize: true,
+                  maintainAnimation: true,
+                  maintainState: true,
+                  child: button,
                 ),
-              ),
-              const SizedBox(width: 8),
-              Flexible(
-                child: Text(
-                  valueLabel,
-                  textDirection: TextDirection.ltr,
-                  textAlign: TextAlign.end,
-                  style: TextStyle(
-                    color: colors.secondary,
-                    fontSize: 14,
-                    fontWeight: FontWeight.w700,
-                    fontFeatures: [FontFeature.tabularFigures()],
-                  ),
-                ),
-              ),
+              Expanded(child: child),
             ],
+          );
+    final content = Builder(
+      builder: (row) => Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          // The Semantics below already carries this label and value, so reading
+          // the visible copy too would announce each slider three times.
+          ExcludeSemantics(
+            child: Row(
+              children: [
+                Expanded(
+                  flex: stepButtons.isNotEmpty && !besideTrack ? 3 : 1,
+                  child: Text(
+                    label,
+                    style: TextStyle(
+                      color: AppColors.textSecondary,
+                      fontSize: 13,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      valueLabel,
+                      textDirection: TextDirection.ltr,
+                      textAlign: TextAlign.end,
+                      style: TextStyle(
+                        color: colors.secondary,
+                        fontSize: 14,
+                        fontWeight: FontWeight.w700,
+                        fontFeatures: [FontFeature.tabularFigures()],
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
-        ),
-        besideTrack ? withStepButtons(slider) : slider,
-      ],
+          besideTrack ? withStepButtons(slider(row)) : slider(row),
+        ],
+      ),
     );
     return besideTrack ? content : withStepButtons(content);
   }
@@ -1017,7 +1104,11 @@ class _HudActionButton extends StatelessWidget {
           runSpacing: 4,
           children: [
             Icon(icon, size: iconSize),
-            Text(label, semanticsLabel: tooltip, textAlign: TextAlign.center),
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(label,
+                  semanticsLabel: tooltip, textAlign: TextAlign.center),
+            ),
           ],
         ),
         onPressed: onPressed == null

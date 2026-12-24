@@ -7674,6 +7674,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get viewerMixCompact => 'Mieszaj';
 
   @override
+  String get viewerAllControls => 'Pokaż wszystkie elementy sterujące';
+
+  @override
   String get viewerEditTools => 'Edytuj fraktal';
 
   @override

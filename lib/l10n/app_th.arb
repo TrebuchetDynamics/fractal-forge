@@ -3279,6 +3279,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "ผสม",
+  "viewerAllControls": "แสดงตัวควบคุมทั้งหมด",
   "viewerEditTools": "แก้ไขแฟร็กทัล",
   "viewerChooseColors": "เลือกสี กดค้างเพื่อสุ่ม",
   "fullscreenAutoHideExit": "ซ่อนปุ่มออกโดยอัตโนมัติ",

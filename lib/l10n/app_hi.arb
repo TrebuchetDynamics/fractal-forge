@@ -3420,6 +3420,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "मिलाएँ",
+  "viewerAllControls": "सभी नियंत्रण दिखाएँ",
   "viewerEditTools": "फ्रैक्टल बदलें",
   "viewerChooseColors": "रंग चुनें। यादृच्छिक चयन के लिए दबाए रखें।",
   "fullscreenAutoHideExit": "बाहर निकलने का बटन अपने आप छिपाएँ",

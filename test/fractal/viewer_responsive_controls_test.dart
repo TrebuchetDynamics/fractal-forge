@@ -263,7 +263,9 @@ void main() {
         expect(controller.params, before);
         expect(find.byType(BottomSheet), findsNothing);
         expect(find.byType(FractalControlsHud), findsOneWidget);
-        // The toolbar is hidden behind the HUD; repeat its public command to
+        expect(find.byKey(const Key('viewerControlsButton')).hitTestable(),
+            findsOneWidget);
+        // Repeat the public command to
         // prove opening does not toggle the already-visible HUD closed.
         controls.commands.presentation.openControls();
         controls.commands.presentation.openControls();
@@ -275,6 +277,90 @@ void main() {
       });
     }
   }
+
+  Future<void> reveal(WidgetTester tester, Finder target) async {
+    await tester.ensureVisible(target);
+    await tester.pumpAndSettle();
+    expect(target.hitTestable(), findsOneWidget);
+  }
+
+  testWidgets('small phone keeps Mix, categories and catalog reachable',
+      (tester) async {
+    await open(tester, size: const Size(320, 480), toolbarOnly: true);
+    final mix = find.byKey(const Key('viewerRandomFractalFab'));
+    final back = find.byKey(const Key('viewerBackToCatalogButton'));
+    final panel = find.byKey(const Key('viewerPanel'));
+    await reveal(tester, mix);
+    await tester.longPress(mix);
+    await tester.pumpAndSettle();
+    for (final categories in [false, true]) {
+      if (categories) {
+        final option = find.byKey(const Key('randomOption_categories'));
+        await reveal(tester, option);
+        await tester.tap(option);
+        await tester.pumpAndSettle();
+        expect(find.text('Random categories'), findsOneWidget);
+      }
+      expect(tester.getRect(panel).bottom, lessThan(tester.getRect(mix).top));
+      expect(mix.hitTestable(), findsOneWidget);
+      await tester.tap(find.byTooltip('Expand'));
+      await tester.pumpAndSettle();
+      expect(back.hitTestable(), findsOneWidget);
+      expect(mix.hitTestable(), findsOneWidget);
+    }
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(find.text('Catalog route'), findsOneWidget);
+  });
+
+  for (final size in const [Size(320, 480), Size(400, 320)]) {
+    testWidgets('header Edit clears the toolbar and zoom row at $size',
+        (tester) async {
+      await accessibility.setZoomButtons(true);
+      await open(tester, size: size, toolbarOnly: true);
+      final header = find.byKey(const Key('viewerEditParametersAction'));
+      await tester.tap(header);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Show all controls'));
+      await tester.pumpAndSettle();
+      final panel = tester.getRect(find.byKey(const Key('viewerPanel')));
+      final toolbar = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+      expect(panel.overlaps(toolbar), isFalse);
+      expect(header.hitTestable(), findsOneWidget);
+      if (size.height > size.width) {
+        expect(find.byKey(const Key('viewerZoomInButton')).hitTestable(),
+            findsOneWidget);
+      }
+    });
+  }
+
+  testWidgets('large text Edit drag releases cleanly after rotation',
+      (tester) async {
+    await open(tester, size: const Size(375, 667), scale: 2, large: true);
+    final choice = find.widgetWithText(TextButton, 'Iterations');
+    await tester.ensureVisible(choice);
+    await tester.tap(choice);
+    await tester.pumpAndSettle();
+    final slider = find.byType(Slider);
+    final track = tester.getRect(slider);
+    final drag = await tester.startGesture(track.center);
+    await drag.moveBy(const Offset(35, 0));
+    await tester.pumpAndSettle();
+    expect(tester.getRect(slider), track);
+    final close = find.byKey(const Key('viewerPanelClose'));
+    expect(close.hitTestable(), findsNothing);
+    final last = controller.params['iterations'];
+    tester.view.physicalSize = const Size(667, 375);
+    await tester.pumpAndSettle();
+    await drag.cancel();
+    await tester.pumpAndSettle();
+    expect(controller.params['iterations'], last);
+    await reveal(tester, close);
+    await tester.tap(close);
+    await tester.pumpAndSettle();
+    expect(find.byKey(const Key('viewerPanel')), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('Mandelbrot preserves a preset bailout through Controls',
       (tester) async {
@@ -292,12 +378,6 @@ void main() {
     expect(find.byType(FractalControlsHud), findsNothing);
     expect(controller.params['bailout'], 6.0);
   });
-
-  Future<void> reveal(WidgetTester tester, Finder target) async {
-    await tester.ensureVisible(target);
-    await tester.pumpAndSettle();
-    expect(target.hitTestable(), findsOneWidget);
-  }
 
   for (final locale in const [Locale('en'), Locale('es')]) {
     for (final scale in [1.0, 2.0, 3.0]) {
@@ -356,7 +436,9 @@ void main() {
           expect(tester.getSize(surface).height, lessThan(176));
           expect(tester.getRect(surface).top, greaterThan(24));
           final pan = controller.view.pan.clone();
-          await tester.dragFrom(const Offset(100, 45), const Offset(40, 0));
+          // Start beside the rail, clear of both the compact header and HUD.
+          await tester.dragFrom(Offset(tester.getTopLeft(surface).dx - 3, 132),
+              const Offset(40, 0));
           await tester.pumpAndSettle();
           expect(controller.view.pan, isNot(pan),
               reason:
@@ -400,15 +482,18 @@ void main() {
   }
 
   testWidgets(
-      'normal phone keeps the translucent bottom-aligned 55 percent HUD',
+      'normal phone anchors translucent medium Controls above Edit',
       (tester) async {
     await open(tester, size: const Size(360, 780));
     final surface = find.byKey(const ValueKey('controlsHudSurface'));
     final rect = tester.getRect(surface);
-    expect(rect.left, 0);
-    expect(rect.width, 360);
-    expect(rect.bottom, 780);
-    expect(rect.height, closeTo(429, 0.001));
+    final trigger = tester.getRect(find.byKey(const Key('viewerControlsButton')));
+    expect(rect.left, 8);
+    expect(rect.width, 344);
+    expect(rect.bottom, trigger.top - 10);
+    expect(rect.height, lessThanOrEqualTo((780 - 24 - 48 - 16) / 2));
+    expect(tester.getCenter(find.byKey(const Key('viewerPanelPointer'))).dx,
+        trigger.center.dx);
     expect(tester.widget<Material>(surface).color!.a, lessThan(1.0));
     expect(
       find.ancestor(of: surface, matching: find.byType(BackdropFilter)),
@@ -484,7 +569,6 @@ void main() {
           final hud = find.byType(FractalControlsHud);
           final l10n = AppLocalizations.of(tester.element(hud))!;
           for (final control in [
-            back,
             if (size.height != 200) title,
             find.widgetWithText(TextButton, l10n.paramIterations),
             find.byTooltip(l10n.tooltipCollapse),
@@ -508,6 +592,11 @@ void main() {
             expect(rect.left, greaterThanOrEqualTo(left ? 24 : 0));
             expect(rect.right, lessThanOrEqualTo(size.width - (left ? 0 : 24)));
           }
+          // Bringing the scrolled header back can detach the Edit anchor.
+          await reveal(tester, back);
+          final rect = tester.getRect(back);
+          expect(rect.left, greaterThanOrEqualTo(left ? 24 : 0));
+          expect(rect.right, lessThanOrEqualTo(size.width - (left ? 0 : 24)));
           expect(tester.takeException(), isNull);
         });
       }

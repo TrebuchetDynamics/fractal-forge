@@ -21,6 +21,7 @@ final Map<String, WidgetBuilder> moduleControlSections = {
 Widget _trajectoryCamera(BuildContext context) {
   final controller = context.watch<FractalController>();
   final rotation = controller.view.rotation;
+  final isolate = context.read<ValueChanged<BuildContext?>?>();
   final l10n = AppLocalizations.of(context)!;
   // Match the shared 3D drag/fling tilt bound. Yaw and roll wrap freely.
   const maxTilt = 67.5;
@@ -34,29 +35,43 @@ Widget _trajectoryCamera(BuildContext context) {
   return Column(
     children: [
       for (final (axis, plane) in const ['YZ', 'XZ', 'XY'].indexed)
-        MergeSemantics(
-          child: Row(
-            children: [
-              Flexible(child: Text(l10n.tesseractAngle(plane))),
-              Expanded(
-                flex: 2,
-                child: Slider(
-                  min: axis == 0 ? -maxTilt : -180,
-                  max: axis == 0 ? maxTilt : 180,
-                  divisions: axis == 0 ? 270 : 360,
-                  value: degrees(axis),
-                  semanticFormatterCallback: (v) =>
-                      '${v.toStringAsFixed(axis == 0 ? 1 : 0)}°',
-                  onChanged: controller.rotationLocked
-                      ? null
-                      : (degrees) {
-                          final next = controller.view.rotation;
-                          next[axis] = degrees * math.pi / 180;
-                          controller.updateRotation(next);
-                        },
+        Builder(
+          builder: (row) => MergeSemantics(
+            child: Row(
+              children: [
+                Flexible(child: Text(l10n.tesseractAngle(plane))),
+                Expanded(
+                  flex: 2,
+                  child: Slider(
+                    min: axis == 0 ? -maxTilt : -180,
+                    max: axis == 0 ? maxTilt : 180,
+                    divisions: axis == 0 ? 270 : 360,
+                    value: degrees(axis),
+                    semanticFormatterCallback: (v) =>
+                        '${v.toStringAsFixed(axis == 0 ? 1 : 0)}°',
+                    onChangeStart: (_) => isolate?.call(row),
+                    onChangeEnd: (_) => isolate?.call(null),
+                    onChanged: controller.rotationLocked
+                        ? null
+                        : (degrees) {
+                            final next = controller.view.rotation;
+                            next[axis] = degrees * math.pi / 180;
+                            controller.updateRotation(next);
+                          },
+                  ),
                 ),
-              ),
-            ],
+                if (isolate != null)
+                  Flexible(
+                    child: FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text(
+                        '${degrees(axis).toStringAsFixed(axis == 0 ? 1 : 0)}°',
+                        textDirection: TextDirection.ltr,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
           ),
         ),
     ],

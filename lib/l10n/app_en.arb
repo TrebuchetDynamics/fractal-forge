@@ -2863,6 +2863,8 @@
   "viewerEditHintOff": "Off",
   "viewerColorCompact": "Color",
   "viewerMixCompact": "Mix",
+  "viewerAllControls": "Show all controls",
+  "@viewerAllControls": {"description": "Tooltip and spoken label on the Edit panel expand button. Opens the full list of controls, including individual sliders."},
   "viewerEditTools": "Edit fractal",
   "viewerChooseColors": "Choose colors. Long press to randomize",
   "fullscreenAutoHideExit": "Auto-hide exit button",

@@ -7576,6 +7576,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewerMixCompact => 'مزج';
 
   @override
+  String get viewerAllControls => 'عرض كل عناصر التحكم';
+
+  @override
   String get viewerEditTools => 'تحرير الكسيرية';
 
   @override

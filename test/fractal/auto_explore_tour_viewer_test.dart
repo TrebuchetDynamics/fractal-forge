@@ -27,6 +27,7 @@ void main() {
   Future<(FractalController, AutoExploreService)> startTour(
     WidgetTester tester, {
     int length = 5,
+    String nextModule = 'mandelbox',
     bool fullscreen = false,
     Locale locale = const Locale('en'),
   }) async {
@@ -39,7 +40,7 @@ void main() {
     final registry = ModuleRegistry();
     final controller = FractalController(_TourRegistry([
       registry.byId('mandelbulb'),
-      registry.byId('mandelbox'),
+      registry.byId(nextModule),
     ]));
     addTearDown(controller.dispose);
     await tester.pumpWidget(await viewerTestApp(
@@ -86,7 +87,8 @@ void main() {
   testWidgets(
     'tour keeps Play on an unsupported module until explicitly stopped',
     (tester) async {
-      final (controller, service) = await startTour(tester);
+      final (controller, service) =
+          await startTour(tester, nextModule: 'langton_ant');
       final play = find.byKey(const Key('viewerPlayButton'));
       final panel = find.byKey(const Key('viewerPanel'));
       await tester.longPress(play);
@@ -99,10 +101,8 @@ void main() {
         find.widgetWithText(OutlinedButton, 'Stop').hitTestable(),
         findsOneWidget,
       );
-      controller.selectModule(
-        ModuleRegistry().byId('langton_ant'),
-        animate: false,
-      );
+      await expectJump(tester, controller, service);
+      expect(controller.module.id, 'langton_ant');
       await tester.pumpAndSettle();
       expect(panel, findsNothing, reason: 'do not edit the previous module');
       expect(tester.element(play).read<AutoExploreService>(), same(service));

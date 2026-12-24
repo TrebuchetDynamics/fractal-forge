@@ -3303,6 +3303,7 @@
     "description": "Short toolbar label for the color tool."
   },
   "viewerMixCompact": "Trộn",
+  "viewerAllControls": "Hiện tất cả các điều khiển",
   "viewerEditTools": "Chỉnh sửa fractal",
   "viewerChooseColors": "Chọn màu. Nhấn giữ để chọn ngẫu nhiên",
   "fullscreenAutoHideExit": "Tự động ẩn nút thoát",

@@ -7655,6 +7655,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get viewerMixCompact => 'Навмання';
 
   @override
+  String get viewerAllControls => 'Показати всі елементи керування';
+
+  @override
   String get viewerEditTools => 'Змінити фрактал';
 
   @override

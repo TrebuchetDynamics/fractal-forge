@@ -7533,6 +7533,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get viewerMixCompact => 'ترکیب';
 
   @override
+  String get viewerAllControls => 'نمایش همهٔ کنترل‌ها';
+
+  @override
   String get viewerEditTools => 'ویرایش فراکتال';
 
   @override

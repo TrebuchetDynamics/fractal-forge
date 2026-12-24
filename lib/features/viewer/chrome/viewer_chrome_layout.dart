@@ -35,8 +35,7 @@ final class ViewerChromeLayout {
     required this.tools,
     required this.hudVisible,
     this.reportInHeader = false,
-    required this.hudHeight,
-    required this.hudFullHeight,
+    required this.compactControls,
   });
 
   /// Space between the safe edge and the square toolbar targets.
@@ -54,7 +53,6 @@ final class ViewerChromeLayout {
   /// other families and for routes that capture instead of navigating.
   factory ViewerChromeLayout.compute({
     required double viewportHeight,
-    required double topInset,
     required double bottomInset,
     required double overlayTop,
     required double normalHudHeight,
@@ -72,10 +70,7 @@ final class ViewerChromeLayout {
     required bool canPop,
     required bool captureMode,
   }) {
-    final hudFullHeight = normalHudHeight < minimumUsableHudHeight;
-    final hudHeight = hudFullHeight
-        ? math.max(0.0, viewportHeight - topInset)
-        : normalHudHeight;
+    final compactControls = normalHudHeight < minimumUsableHudHeight;
 
     // The rail needs one scrolling target, plus room for Report in debug mode.
     final minimumToolsHeight = (railMinimumHeight == null
@@ -85,13 +80,12 @@ final class ViewerChromeLayout {
     final availableHeight = viewportHeight - overlayTop - bottomInset;
     final toolsScrolled = availableHeight < minimumToolsHeight;
 
-    // A full-height HUD owns the viewport, and a scrolled tools column draws the
-    // header itself, so neither may also place a fixed header.
-    final headerHidden = (controlsVisible && hudFullHeight) ||
-        (toolsScrolled && showsCoreChrome && !controlsVisible);
+    // A floating editor leaves the entire toolbar mounted, including the
+    // single catalog action inside the shared short-screen scroll column.
+    final headerHidden = toolsScrolled && showsCoreChrome;
     final headerShown =
         showsCoreChrome || hasZoomReadout || (!captureMode && canPop);
-    final toolsShown = showsCoreChrome && !controlsVisible && hasTools;
+    final toolsShown = showsCoreChrome && hasTools;
 
     return ViewerChromeLayout(
       header: !headerShown || headerHidden
@@ -110,8 +104,7 @@ final class ViewerChromeLayout {
               ? toolbarWidth < 3 * debugReportTarget
               : availableHeight < minimumToolsHeight + debugReportTarget),
       hudVisible: usesCoreChrome && controlsVisible,
-      hudHeight: hudHeight,
-      hudFullHeight: hudFullHeight,
+      compactControls: compactControls,
     );
   }
 
@@ -127,11 +120,8 @@ final class ViewerChromeLayout {
   /// Whether the controls HUD is drawn.
   final bool hudVisible;
 
-  /// Height of the HUD region, before it builds itself.
-  final double hudHeight;
-
-  /// Whether the HUD takes the viewport because it cannot fit its minimum.
-  final bool hudFullHeight;
+  /// Prefer the compact header when a conventional HUD would not fit.
+  final bool compactControls;
 
   /// Whether the tools region scrolls with the header.
   bool get toolsScrolled => tools == ViewerChromeSlot.scrolled;

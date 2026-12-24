@@ -7550,6 +7550,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewerMixCompact => 'Acak';
 
   @override
+  String get viewerAllControls => 'Tampilkan semua kontrol';
+
+  @override
   String get viewerEditTools => 'Ubah fraktal';
 
   @override

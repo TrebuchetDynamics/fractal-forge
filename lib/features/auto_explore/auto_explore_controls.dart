@@ -84,7 +84,9 @@ void _runPrimaryAction(
 
 /// Exploration controls shared by the Play panel and standalone sheet.
 class AutoExploreSettingsSheet extends StatelessWidget {
-  const AutoExploreSettingsSheet({super.key, this.onPlay});
+  const AutoExploreSettingsSheet({super.key, this.onPlay, this.isolateSlider});
+
+  final ValueChanged<BuildContext?>? isolateSlider;
 
   /// In the viewer, stop any loop preview before starting or resuming.
   final VoidCallback? onPlay;
@@ -195,15 +197,19 @@ class AutoExploreSettingsSheet extends StatelessWidget {
             );
           },
         ),
-        Slider(
-          value: svc.speed,
-          min: AutoExploreSpeed.min,
-          max: AutoExploreSpeed.max,
-          divisions: AutoExploreSpeed.sliderDivisions,
-          onChanged: (v) {
-            HapticFeedback.selectionClick();
-            svc.speed = v;
-          },
+        Builder(
+          builder: (row) => Slider(
+            value: svc.speed,
+            min: AutoExploreSpeed.min,
+            max: AutoExploreSpeed.max,
+            divisions: AutoExploreSpeed.sliderDivisions,
+            onChangeStart: (_) => isolateSlider?.call(row),
+            onChangeEnd: (_) => isolateSlider?.call(null),
+            onChanged: (v) {
+              HapticFeedback.selectionClick();
+              svc.speed = v;
+            },
+          ),
         ),
         if (svc.supportsMiniCopy)
           SwitchListTile(

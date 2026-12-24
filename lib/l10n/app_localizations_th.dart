@@ -7495,6 +7495,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get viewerMixCompact => 'ผสม';
 
   @override
+  String get viewerAllControls => 'แสดงตัวควบคุมทั้งหมด';
+
+  @override
   String get viewerEditTools => 'แก้ไขแฟร็กทัล';
 
   @override

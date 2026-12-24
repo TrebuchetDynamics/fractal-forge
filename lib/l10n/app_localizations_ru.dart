@@ -7672,6 +7672,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get viewerMixCompact => 'Смесь';
 
   @override
+  String get viewerAllControls => 'Показать все элементы управления';
+
+  @override
   String get viewerEditTools => 'Изменить фрактал';
 
   @override

@@ -1128,8 +1128,9 @@ void main() {
         await tester.longPress(controls);
         await tester.pumpAndSettle();
         expect(find.byType(FractalControlsHud), findsOneWidget);
-        expect(zoomIn, findsNothing);
-        expect(zoomOut, findsNothing);
+        expect(zoomIn, findsOneWidget);
+        expect(zoomOut, findsOneWidget);
+        expect(controls.hitTestable(), findsOneWidget);
         expect(tester.takeException(), isNull);
         semantics.dispose();
       });
@@ -1656,11 +1657,12 @@ void main() {
     }
 
     for (final width in const [320.0, 1024.0]) {
-      testWidgets('catalog Back in full-height Controls at $width', (
+      testWidgets('catalog Back in floating Controls at $width', (
         tester,
       ) async {
-        await tester.binding.setSurfaceSize(Size(width, 180));
-        addTearDown(() => tester.binding.setSurfaceSize(null));
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = Size(width, 180);
+        addTearDown(tester.view.reset);
         await tester.pumpWidget(await buildTestWidget(startAtCatalog: true));
         tester
             .state<NavigatorState>(find.byType(Navigator))
@@ -1676,10 +1678,9 @@ void main() {
         await tester.longPress(controls);
         await tester.pumpAndSettle();
 
-        final back = find.descendant(
-          of: find.byType(FractalControlsHud),
-          matching: find.byKey(const Key('viewerBackToCatalogButton')),
-        );
+        expect(find.byType(FractalControlsHud), findsOneWidget);
+        final back = find.byKey(const Key('viewerBackToCatalogButton'));
+        expect(back.hitTestable(), findsOneWidget);
         expect(back, findsOneWidget);
         expect(
           find.descendant(of: back, matching: find.byIcon(Icons.menu_rounded)),
@@ -3686,8 +3687,15 @@ void main() {
       final original = looper.duration;
       await tester.ensureVisible(duration);
       await tester.pumpAndSettle();
-      await tester.drag(duration, const Offset(70, 0));
+      final drag = await tester.startGesture(tester.getCenter(duration));
+      await drag.moveBy(const Offset(70, 0));
+      await tester.pump();
+      final close = find.byKey(const Key('viewerPanelClose'));
+      expect(close.hitTestable(), findsNothing);
+      expect(duration.hitTestable(), findsOneWidget);
+      await drag.up();
       await tester.pumpAndSettle();
+      expect(close.hitTestable(), findsOneWidget);
       expect(looper.duration, isNot(original));
       await tester.tap(find.byTooltip('Expand'));
       await tester.pumpAndSettle();
@@ -3816,11 +3824,6 @@ void main() {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
       final play = find.byKey(const ValueKey('viewerPlayButton'));
-      final openLooper = tester
-          .widget<FractalViewControls>(find.byType(FractalViewControls))
-          .commands
-          .motion
-          .openLooper;
       await tester.longPress(play);
       await tester.pumpAndSettle();
       await selectLoop(tester);
@@ -3832,8 +3835,8 @@ void main() {
       expect(find.byType(LooperSheet), findsNothing);
       expect(find.byType(FractalControlsHud), findsOneWidget);
 
-      // Controls hides Play, so invoke the same toolbar command directly.
-      openLooper();
+      expect(play.hitTestable(), findsOneWidget);
+      await tester.longPress(play);
       await tester.pumpAndSettle();
       await selectLoop(tester);
       expect(find.byType(LooperSheet), findsOneWidget);
@@ -6134,6 +6137,191 @@ void main() {
       },
     );
 
+    testWidgets('keyboard and assistive Edit steps leave Controls visible',
+        (tester) async {
+      final semantics = tester.ensureSemantics();
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(900, 800);
+      addTearDown(tester.view.reset);
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      final edit = find.byKey(const Key('viewerControlsButton'));
+      final trigger = tester.widget<AppToolButton>(edit).focusNode!;
+      trigger.requestFocus();
+      await tester.pump();
+      await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+      await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+      await tester.pumpAndSettle();
+      final close = find.byKey(const Key('viewerPanelClose'));
+      expect(close.hitTestable(), findsOneWidget);
+      expect(tester.widget<AppToolButton>(close).focusNode!.hasFocus, isTrue);
+      final slider = find.byType(Slider);
+      for (var i = 0; i < 12; i++) {
+        final focus = FocusManager.instance.primaryFocus?.context;
+        if (focus?.findAncestorWidgetOfExactType<Slider>() != null) break;
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pumpAndSettle();
+      }
+      expect(slider.hitTestable(), findsOneWidget);
+      final before = controller.params['iterations'];
+      await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
+      await tester.pumpAndSettle();
+      final stepped = controller.params['iterations'];
+      expect(stepped, isNot(before));
+      expect(close.hitTestable(), findsOneWidget);
+      final node = tester.getSemantics(find.bySemanticsLabel('Iterations'));
+      node.owner!.performAction(node.id, SemanticsAction.increase);
+      await tester.pumpAndSettle();
+      expect(controller.params['iterations'], greaterThan(stepped as int));
+      expect(close.hitTestable(), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(close, findsNothing);
+      expect(trigger.hasFocus, isTrue);
+      semantics.dispose();
+      historyProvider.cancelPendingRecord();
+    });
+
+    for (final cancel in [false, true]) {
+      testWidgets(
+        'Edit drag keeps track and camera, one Undo (cancel=$cancel)',
+        (tester) async {
+          tester.view.physicalSize = const Size(375, 667);
+          tester.view.devicePixelRatio = 1;
+          addTearDown(tester.view.reset);
+          controller.selectModule(registry.byId('julia'), animate: false);
+          await tester.pumpWidget(await buildTestWidget());
+          await tester.pumpAndSettle();
+          final initial = Map.of(controller.params);
+          final camera = _cameraBytes(controller.view);
+          final edit = find.byKey(const Key('viewerControlsButton'));
+          await tester.longPress(edit);
+          await tester.pumpAndSettle();
+          expect(edit.hitTestable(), findsOneWidget);
+          expect(controller.params, initial);
+          final choice = find.widgetWithText(TextButton, 'Iterations');
+          await tester.ensureVisible(choice);
+          await tester.tap(choice);
+          await tester.pumpAndSettle();
+          final slider = find.byType(Slider);
+          final chooser = find.byKey(const Key('controlsHudParameterChooser'));
+          final track = tester.getRect(slider);
+          expect(chooser.hitTestable(), findsOneWidget);
+          final drag = await tester.startGesture(track.center);
+          await drag.moveBy(const Offset(40, 0));
+          await tester.pump(const Duration(milliseconds: 650));
+          expect(tester.getRect(slider), track);
+          expect(_cameraBytes(controller.view), camera);
+          expect(chooser.hitTestable(), findsNothing);
+          expect(find.text('Iterations').hitTestable(), findsOneWidget);
+          final mid = controller.params['iterations'];
+          expect(mid, isNot(initial['iterations']));
+          await drag.moveBy(const Offset(-70, 0));
+          await tester.pump();
+          final last = controller.params['iterations'];
+          expect(last, isNot(mid));
+          expect(find.text('$last').hitTestable(), findsOneWidget);
+          if (cancel) {
+            await drag.cancel();
+          } else {
+            await drag.up();
+          }
+          await tester.pumpAndSettle();
+          expect(tester.getRect(slider), track);
+          expect(chooser.hitTestable(), findsOneWidget);
+          expect(_cameraBytes(controller.view), camera);
+          expect(controller.params['iterations'], last);
+          await tester.tap(
+            find.byKey(const Key('viewerPreviousFractalButton')),
+          );
+          await tester.pumpAndSettle();
+          expect(controller.params, initial);
+          expect(find.byType(FractalControlsHud), findsNothing);
+          historyProvider.cancelPendingRecord();
+        },
+      );
+    }
+
+    testWidgets(
+      'Edit keeps a selected slider through resize and expansion; Color replaces a drag',
+      (tester) async {
+        tester.view.physicalSize = const Size(375, 667);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        controller.selectModule(registry.byId('julia'), animate: false);
+        await tester.pumpWidget(
+          await buildTestWidget(provideViewerSessionStore: true),
+        );
+        await tester.pumpAndSettle();
+        await tester.longPress(find.byKey(const Key('viewerControlsButton')));
+        await tester.pumpAndSettle();
+        final choice = find.widgetWithText(TextButton, 'Iterations');
+        await tester.ensureVisible(choice);
+        await tester.tap(choice);
+        await tester.pumpAndSettle();
+        final slider = find.byType(Slider);
+        final value = tester.widget<Slider>(slider).value;
+        tester.view.physicalSize = const Size(900, 667);
+        await tester.pumpAndSettle();
+        expect(slider, findsNWidgets(4));
+        await tester.tap(find.byTooltip('Collapse'));
+        await tester.pumpAndSettle();
+        tester.view.physicalSize = const Size(375, 667);
+        await tester.pumpAndSettle();
+        expect(slider, findsNothing);
+        await tester.tap(find.byTooltip('Expand'));
+        await tester.pumpAndSettle();
+        expect(tester.widget<Slider>(slider).value, value);
+        await tester.tap(find.byTooltip('Show all controls'));
+        await tester.pumpAndSettle();
+        expect(slider, findsNWidgets(4));
+        await tester.ensureVisible(slider.last);
+        await tester.pumpAndSettle();
+        final track = tester.getRect(slider.last);
+        final drag = await tester.startGesture(track.center);
+        await drag.moveBy(const Offset(45, 0));
+        await tester.pump();
+        expect(tester.getRect(slider.last), track);
+        expect(
+          find.byKey(const Key('viewerPanelClose')).hitTestable(),
+          findsNothing,
+        );
+        await drag.cancel();
+        await tester.pumpAndSettle();
+        expect(tester.getRect(slider.last), track);
+        await tester.tap(find.byTooltip('Collapse'));
+        await tester.pumpAndSettle();
+        expect(tester.widget<Slider>(slider).value, value);
+        final second = await tester.startGesture(tester.getCenter(slider));
+        await second.moveBy(const Offset(35, 0));
+        await tester.pump();
+        final live = Map.of(controller.params);
+        await tester.longPress(find.byKey(const Key('viewerPaletteButton')));
+        await tester.pumpAndSettle();
+        await second.up();
+        await tester.pumpAndSettle();
+        expect(controller.params, live);
+        expect(
+          find.byKey(const Key('palettePickerScroll')).hitTestable(),
+          findsOneWidget,
+        );
+        expect(find.byKey(const Key('viewerPanel')), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        await tester.pump(const Duration(milliseconds: 600));
+        expect(viewerSessionStore.load()!.controlsVisible, isFalse);
+        await tester.pumpWidget(const SizedBox.shrink());
+        await tester.pumpWidget(
+          await buildTestWidget(provideViewerSessionStore: true),
+        );
+        await tester.pumpAndSettle();
+        expect(controller.params, live);
+        expect(find.byKey(const Key('viewerPanel')), findsNothing);
+        historyProvider.cancelPendingRecord();
+      },
+    );
+
     // ADR 0007: a quick press on Edit randomizes; hold opens Controls.
     testWidgets('Edit tap randomizes and Edit hold opens Controls',
         (tester) async {
@@ -7020,6 +7208,8 @@ void main() {
       await tester.tap(option);
       await tester.pumpAndSettle();
       expect(find.text('Random categories'), findsOneWidget);
+      expect(find.byType(BottomSheet), findsNothing);
+      expect(find.byKey(const Key('viewerPanel')), findsOneWidget);
       final catalog = CatalogRepository.fromFamilies(
         coreModules: registry.modules,
       );
@@ -7052,6 +7242,15 @@ void main() {
         await tester.tap(find.byKey(key));
         await tester.pumpAndSettle();
       }
+      expect(find.text('Keep at least one category selected.'), findsOneWidget);
+      expect(
+        tester
+            .widget<CheckboxListTile>(
+              find.byKey(const Key('randomCategory:$target')),
+            )
+            .onChanged,
+        isNull,
+      );
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
       for (var i = 0; i < 3; i++) {

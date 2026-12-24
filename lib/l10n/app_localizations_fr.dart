@@ -7669,6 +7669,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get viewerMixCompact => 'Hasard';
 
   @override
+  String get viewerAllControls => 'Afficher toutes les commandes';
+
+  @override
   String get viewerEditTools => 'Modifier la fractale';
 
   @override

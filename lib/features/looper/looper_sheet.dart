@@ -16,6 +16,7 @@ class LooperSheet extends StatelessWidget {
   /// Omit when the enclosing panel owns Close and scrolling.
   final VoidCallback? onClose;
   final VoidCallback onExportGif;
+  final ValueChanged<BuildContext?>? isolateSlider;
 
   /// Measures the two unblended endpoint rasters without moving the viewer.
   final Future<double> Function(LooperPlan)? measureSimilarity;
@@ -29,6 +30,7 @@ class LooperSheet extends StatelessWidget {
     required this.controller,
     required this.isExporting,
     this.onClose,
+    this.isolateSlider,
     required this.onExportGif,
     this.feedbackMessenger,
     this.measureSimilarity,
@@ -222,18 +224,22 @@ class LooperSheet extends StatelessWidget {
                   label: l10n.looperCrossfade,
                   value: crossfadeLabel,
                   slider: true,
-                  child: Slider(
-                    key: const ValueKey('looperCrossfadeSlider'),
-                    max: LooperPlan.maxCrossfadePercent.toDouble(),
-                    divisions: LooperPlan.maxCrossfadePercent,
-                    value: controller.crossfadePercent.toDouble(),
-                    label: crossfadeLabel,
-                    semanticFormatterCallback: (value) =>
-                        l10n.looperCrossfadeValue(value.round()),
-                    onChanged: !loopReady || isExporting
-                        ? null
-                        : (value) =>
-                            controller.setCrossfadePercent(value.round()),
+                  child: Builder(
+                    builder: (row) => Slider(
+                      key: const ValueKey('looperCrossfadeSlider'),
+                      max: LooperPlan.maxCrossfadePercent.toDouble(),
+                      divisions: LooperPlan.maxCrossfadePercent,
+                      value: controller.crossfadePercent.toDouble(),
+                      label: crossfadeLabel,
+                      semanticFormatterCallback: (value) =>
+                          l10n.looperCrossfadeValue(value.round()),
+                      onChangeStart: (_) => isolateSlider?.call(row),
+                      onChangeEnd: (_) => isolateSlider?.call(null),
+                      onChanged: !loopReady || isExporting
+                          ? null
+                          : (value) =>
+                              controller.setCrossfadePercent(value.round()),
+                    ),
                   ),
                 ),
               ),
@@ -282,15 +288,19 @@ class LooperSheet extends StatelessWidget {
                 value: secondsLabel,
                 hint: l10n.semanticSliderAdjust('1', '15'),
                 slider: true,
-                child: Slider(
-                  key: const ValueKey('looperDurationSlider'),
-                  min: 1,
-                  max: 15,
-                  divisions: 14,
-                  value: seconds.toDouble().clamp(1, 15),
-                  label: secondsLabel,
-                  onChanged: (value) => controller.setDuration(
-                    Duration(seconds: value.round()),
+                child: Builder(
+                  builder: (row) => Slider(
+                    key: const ValueKey('looperDurationSlider'),
+                    min: 1,
+                    max: 15,
+                    divisions: 14,
+                    value: seconds.toDouble().clamp(1, 15),
+                    label: secondsLabel,
+                    onChangeStart: (_) => isolateSlider?.call(row),
+                    onChangeEnd: (_) => isolateSlider?.call(null),
+                    onChanged: (value) => controller.setDuration(
+                      Duration(seconds: value.round()),
+                    ),
                   ),
                 ),
               ),

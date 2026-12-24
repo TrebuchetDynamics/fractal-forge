@@ -14063,6 +14063,12 @@ abstract class AppLocalizations {
   /// **'Mix'**
   String get viewerMixCompact;
 
+  /// Tooltip and spoken label on the Edit panel expand button. Opens the full list of controls, including individual sliders.
+  ///
+  /// In en, this message translates to:
+  /// **'Show all controls'**
+  String get viewerAllControls;
+
   /// No description provided for @viewerEditTools.
   ///
   /// In en, this message translates to:
