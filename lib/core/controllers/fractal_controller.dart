@@ -263,6 +263,10 @@ class FractalController extends ChangeNotifier {
       0; // 0=alternado, 1=doble, 2=triple, 3=sin espejo
   FractalKaleidoscopeState? _kaleidoscopeRestoreAfterForcedModule;
 
+  /// Dedicated modules allow configuration but never disable the effect.
+  bool get kaleidoscopeForced =>
+      FractalKaleidoscopeModulePolicy.isForcedModuleId(_module.id);
+
   bool get kaleidoscopeEnabled => _kaleidoscopeEnabled;
   int get kaleidoscopeSectors => _kaleidoscopeSectors;
   bool get kaleidoscopeMirror => _kaleidoscopeMirror;
@@ -271,7 +275,7 @@ class FractalController extends ChangeNotifier {
 
   void setKaleidoscopeEnabled(bool enabled) {
     // Force enabled for kaleidoscope modules.
-    if (FractalKaleidoscopeModulePolicy.isForcedModuleId(_module.id)) {
+    if (kaleidoscopeForced) {
       enabled = true;
     }
     if (_kaleidoscopeEnabled != enabled) {

@@ -25,6 +25,7 @@ import 'package:flutter_fractals/shared/widgets/fractal_math_summary.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 
 import 'viewer_panel.dart';
+import 'viewer_tools.dart';
 
 /// The live GPU scales the iteration uniform before the shader applies its
 /// own ceiling. Keep the catalog preset and the editable control unchanged.
@@ -705,7 +706,7 @@ class _CompactHudSliderRow extends StatelessWidget {
     final l10n = AppLocalizations.of(context)!;
     final colors = Theme.of(context).colorScheme;
     final panel =
-        context.findAncestorWidgetOfExactType<FractalControlsHud>()?.panel;
+        context.findAncestorWidgetOfExactType<ViewerPanelSurface>()?.panel;
     // Without the merge the Slider's thumb is its own node, carrying the
     // adjust actions and the percentage but none of the name — so the
     // control announces "69%" and never says which parameter it is.
@@ -828,6 +829,139 @@ class _CompactHudSliderRow extends StatelessWidget {
   }
 }
 
+/// Open the small effect editor for the controller that owns this toolbar.
+void showKaleidoscopePanel(
+  BuildContext context,
+  ViewerPanelHost panels,
+  FractalController controller,
+) {
+  panels.show(
+    tool: ViewerTool.kaleidoscope,
+    trigger: panels.trigger(ViewerTool.kaleidoscope),
+    title: AppLocalizations.of(context)!.kaleidoscopeOptionsTitle,
+    preferredSize: const Size(320, 420),
+    builder: (context, panel) => ListenableBuilder(
+      listenable: controller,
+      builder: (context, _) {
+        final l10n = AppLocalizations.of(context)!;
+        final modes = [
+          l10n.kaleidoscopeMirrorAlternate,
+          l10n.kaleidoscopeMirrorDouble,
+          l10n.kaleidoscopeMirrorTriple,
+          l10n.kaleidoscopeMirrorNone,
+        ];
+        final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
+        final target = ControlsHudMetrics.of(context).touchTarget;
+        final colors = Theme.of(context).colorScheme;
+        final selectedLabel = AppTypography.labelMedium.copyWith(
+          color: colors.onSecondaryContainer,
+          fontWeight: FontWeight.bold,
+        );
+        return Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 12),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              Text(
+                controller.kaleidoscopeForced
+                    ? l10n.kaleidoscopeAlwaysOn
+                    : controller.kaleidoscopeEnabled
+                    ? l10n.tooltipKaleidoscopeOn
+                    : l10n.tooltipKaleidoscopeOff,
+              ),
+              Text(
+                l10n.kaleidoscopeWedgeCount,
+                style: Theme.of(context).textTheme.labelLarge,
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              GridView(
+                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: scale > 1.5 ? 2 : 4,
+                  crossAxisSpacing: AppSpacing.sm,
+                  mainAxisSpacing: AppSpacing.sm,
+                  mainAxisExtent: math.max(24 * scale, target),
+                ),
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                children: [
+                  for (var sectors = 4; sectors <= 16; sectors += 2)
+                    ChoiceChip(
+                      label: SizedBox(
+                        width: double.infinity,
+                        child: Text('$sectors', textAlign: TextAlign.center),
+                      ),
+                      showCheckmark: false,
+                      selected: controller.kaleidoscopeSectors == sectors,
+                      selectedColor: colors.secondaryContainer,
+                      labelStyle: controller.kaleidoscopeSectors == sectors
+                          ? selectedLabel
+                          : null,
+                      onSelected: (_) {
+                        if (panel.isCurrent) {
+                          controller.setKaleidoscopeSectors(sectors);
+                        }
+                      },
+                    ),
+                ],
+              ),
+              const SizedBox(height: AppSpacing.sm),
+              _kaleidoscopeRotation(controller, l10n),
+              SwitchListTile.adaptive(
+                key: const Key('viewerMirrorWedges'),
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.kaleidoscopeMirrorWedges),
+                subtitle: Text(l10n.kaleidoscopeMirrorWedgesDescription),
+                value: controller.kaleidoscopeMirror,
+                onChanged: (value) {
+                  if (panel.isCurrent) controller.setKaleidoscopeMirror(value);
+                },
+              ),
+              Wrap(
+                spacing: AppSpacing.sm,
+                children: [
+                  for (final (mode, name) in modes.indexed)
+                    ChoiceChip(
+                      label: Text(name),
+                      selected: controller.kaleidoscopeMirrorMode == mode,
+                      materialTapTargetSize: MaterialTapTargetSize.padded,
+                      selectedColor: colors.secondaryContainer,
+                      checkmarkColor: colors.onSecondaryContainer,
+                      labelStyle: controller.kaleidoscopeMirrorMode == mode &&
+                              controller.kaleidoscopeMirror
+                          ? selectedLabel
+                          : null,
+                      onSelected: !controller.kaleidoscopeMirror
+                          ? null
+                          : (_) {
+                              if (panel.isCurrent) {
+                                controller.setKaleidoscopeMirrorMode(mode);
+                              }
+                            },
+                    ),
+                ],
+              ),
+            ],
+          ),
+        );
+      },
+    ),
+  );
+}
+
+Widget _kaleidoscopeRotation(
+  FractalController controller,
+  AppLocalizations l10n,
+) => _CompactHudSliderRow(
+  label: l10n.hudRotation,
+  value: controller.kaleidoscopeRotation,
+  min: 0,
+  max: 6.28,
+  divisions: 62,
+  valueLabel: controller.kaleidoscopeRotation.toStringAsFixed(2),
+  semanticLabel: l10n.hudSemanticKaleidoscopeRotation,
+  onChanged: controller.setKaleidoscopeRotation,
+);
+
 /// Kaleidoscope toggle and compact controls section.
 class _KaleidoscopeSection extends StatelessWidget {
   final FractalController controller;
@@ -847,7 +981,9 @@ class _KaleidoscopeSection extends StatelessWidget {
         _HudToggleRow(
           label: l10n.hudKaleidoscope,
           value: controller.kaleidoscopeEnabled,
-          onChanged: (v) => controller.setKaleidoscopeEnabled(v),
+          onChanged: controller.kaleidoscopeForced
+              ? null
+              : controller.setKaleidoscopeEnabled,
         ),
         if (controller.kaleidoscopeEnabled) ...[
           const SizedBox(height: 2),
@@ -872,23 +1008,7 @@ class _KaleidoscopeSection extends StatelessWidget {
             ],
           ),
           const SizedBox(height: 2),
-          Row(
-            children: [
-              Expanded(
-                child: _CompactHudSliderRow(
-                  label: l10n.hudRotation,
-                  value: controller.kaleidoscopeRotation,
-                  min: 0,
-                  max: 6.28,
-                  divisions: 62,
-                  valueLabel:
-                      controller.kaleidoscopeRotation.toStringAsFixed(2),
-                  semanticLabel: l10n.hudSemanticKaleidoscopeRotation,
-                  onChanged: controller.setKaleidoscopeRotation,
-                ),
-              ),
-            ],
-          ),
+          _kaleidoscopeRotation(controller, l10n),
         ],
       ],
     );
@@ -1018,7 +1138,7 @@ class _HudChip extends StatelessWidget {
 class _HudToggleRow extends StatelessWidget {
   final String label;
   final bool value;
-  final ValueChanged<bool> onChanged;
+  final ValueChanged<bool>? onChanged;
 
   const _HudToggleRow({
     required this.label,
@@ -1047,9 +1167,9 @@ class _HudToggleRow extends StatelessWidget {
         activeTrackColor: colors.secondary.withValues(alpha: 0.28),
         inactiveThumbColor: AppColors.textSecondary,
         inactiveTrackColor: AppColors.surfaceVariant,
-        onChanged: (next) {
+        onChanged: onChanged == null ? null : (next) {
           HapticFeedback.selectionClick();
-          onChanged(next);
+          onChanged!(next);
         },
       ),
     );

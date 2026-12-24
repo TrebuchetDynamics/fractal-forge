@@ -73,6 +73,18 @@ class FourierAnalysisController extends ChangeNotifier {
   bool get unavailable => _unavailable;
   Object? get error => _error;
 
+  /// Forget a previous module's result and queued work without respawning.
+  /// The in-flight request can finish but no longer owns publication.
+  void discardFrames() {
+    _latestGeneration = -1;
+    _pending = null;
+    _result = null;
+    _latestAttempt = null;
+    _unavailable = false;
+    _error = null;
+    notifyListeners();
+  }
+
   void submit(FourierWorkerRequest request) {
     if (_disposed) return;
     if (request.generation <= _latestGeneration) return;

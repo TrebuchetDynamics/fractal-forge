@@ -5045,6 +5045,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Tatlong repleksiyon';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Palaging naka-on ang kaleydoskopyo para sa fractal na ito.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Wala';
 
   @override

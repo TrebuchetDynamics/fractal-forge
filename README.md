@@ -118,7 +118,10 @@ The circular tools sit along the bottom or, in short landscape views, along the 
 - Tap **Color** (palette) to randomize the palette. Hold it for **Next palette** and palette settings.
 - Hold **Mix** for random options or **Undo** to redo.
 - Tap **Fullscreen** to hide the viewer controls. Move the pointer or tap to reveal the exit button, or press **Back** or **Escape**. Hold **Fullscreen** to turn off automatic hiding.
-- Tap **Kaleidoscope**, **Fourier** or **Text** to toggle an available effect. Hold the button or press **Shift+Enter** for settings. Text shows the fractal name until you save your own words. Fourier analysis requires an installed app.
+- Tap **Kaleidoscope**, **Fourier** or **Text** to toggle an available effect. Hold the button or press **Shift+Enter** for settings. Text shows the fractal name until you save your own words.
+  - Hold **Kaleidoscope** to choose 4–16 wedges in even steps, drag **Rotation**, or change mirroring. Dedicated kaleidoscope fractals keep the effect on. Leave one to restore your previous settings.
+  - Hold **Fourier** to choose Split or Spectrum, resolution, Hann windowing and DC removal. Analysis requires an installed app. If startup fails, tap **Retry** or tap Fourier again.
+  - Changes appear live when the effect is on. When it’s off, your choices are ready for the next tap. Opening, switching or closing panels doesn’t toggle either effect.
 - Tap **Play** to run or pause your camera loop, or to explore automatically if there’s no loop. Hold **Play** to open the floating panel without starting playback. Opening it stops a running loop.
   - In **Loop**, set **A**, drag or zoom outside the panel, then set **B**. Expand the panel for timing, preview and GIF export. **Back** closes the panel without losing your points.
   - In **Explore**, choose the speed, whether to continue to another fractal and the tour length. Use the playback buttons here to explore even with a saved loop. Switching sections alone doesn’t start or resume motion.

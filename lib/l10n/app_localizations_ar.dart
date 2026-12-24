@@ -4968,6 +4968,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'ثلاثي';
 
   @override
+  String get kaleidoscopeAlwaysOn => 'المشكال مفعّل دائمًا لهذا الفراكتل.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'بلا';
 
   @override

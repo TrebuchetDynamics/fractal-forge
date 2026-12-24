@@ -9549,6 +9549,12 @@ abstract class AppLocalizations {
   /// **'Triple'**
   String get kaleidoscopeMirrorTriple;
 
+  /// Short panel status and spoken toolbar hint explaining why a dedicated kaleidoscope fractal cannot turn the effect off.
+  ///
+  /// In en, this message translates to:
+  /// **'Kaleidoscope is always on for this fractal.'**
+  String get kaleidoscopeAlwaysOn;
+
   /// No description provided for @kaleidoscopeMirrorNone.
   ///
   /// In en, this message translates to:

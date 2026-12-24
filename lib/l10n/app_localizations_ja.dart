@@ -4808,6 +4808,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => '三重';
 
   @override
+  String get kaleidoscopeAlwaysOn => 'このフラクタルでは万華鏡は常にオンです。';
+
+  @override
   String get kaleidoscopeMirrorNone => 'なし';
 
   @override

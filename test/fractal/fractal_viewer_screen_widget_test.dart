@@ -21,6 +21,7 @@ import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/fourier/services/fourier_analysis_backend.dart';
 import 'package:flutter_fractals/features/fourier/services/fourier_analysis_controller.dart';
+import 'package:flutter_fractals/features/fourier/widgets/fourier_settings_sheet.dart';
 import 'package:flutter_fractals/features/fourier/widgets/fourier_spectrum_view.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
@@ -3498,6 +3499,309 @@ void main() {
         expect(find.byType(FourierSpectrumView), findsNothing);
       },
     );
+
+    testWidgets('Fourier explains unavailable analysis before activation', (
+      tester,
+    ) async {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(375, 667);
+      addTearDown(tester.view.resetDevicePixelRatio);
+      addTearDown(tester.view.resetPhysicalSize);
+      await tester.pumpWidget(await buildTestWidget(fourierWebPlatform: true));
+      await tester.pumpAndSettle();
+      final action = await revealAction(tester, 'viewerFourierFab');
+      const reason = 'Fourier analysis requires an installed app.';
+      final data = tester
+          .getSemantics(find.bySemanticsLabel('Fourier view'))
+          .getSemanticsData();
+      expect(data.hint, contains(reason));
+      expect(data.hasAction(SemanticsAction.tap), isFalse);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(find.byType(FourierSpectrumView), findsNothing);
+      expect(action, findsOneWidget);
+      await tester.longPress(action);
+      await tester.pumpAndSettle();
+      expect(find.text(reason), findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(find.text('Open Fractal Uncertainty Lab'), findsOneWidget);
+      expect(find.byType(FourierSpectrumView), findsNothing);
+    });
+
+    testWidgets('Kaleidoscope panel follows normalized and forced state', (
+      tester,
+    ) async {
+      await tester.pumpWidget(await buildTestWidget());
+      final action = await revealAction(tester, 'viewerKaleidoscopeFab');
+      await tester.longPress(action);
+      await tester.pumpAndSettle();
+      final panel = find.byKey(const Key('viewerPanel'));
+      expect(tester.getSize(panel).width, 320);
+      expect(
+        tester.widget<FloatingActionButtonWidget>(action).panelOpen,
+        isTrue,
+      );
+      expect(controller.kaleidoscopeEnabled, isFalse);
+      Finder chip(String label) => find.widgetWithText(ChoiceChip, label);
+      Future<void> choose(String label) async {
+        await tester.ensureVisible(chip(label));
+        await tester.pumpAndSettle();
+        await tester.tap(chip(label));
+        await tester.pumpAndSettle();
+      }
+
+      for (final count in [4, 16]) {
+        await choose('$count');
+        expect(controller.kaleidoscopeSectors, count);
+      }
+      controller.setKaleidoscopeSectors(13);
+      await tester.pumpAndSettle();
+      expect(tester.widget<ChoiceChip>(chip('12')).selected, isTrue);
+      final rotation = find.descendant(
+        of: panel,
+        matching: find.byType(Slider),
+      );
+      await tester.ensureVisible(rotation);
+      await tester.pumpAndSettle();
+      final slider = tester.widget<Slider>(rotation);
+      expect((slider.min, slider.max, slider.divisions), (0, 6.28, 62));
+      final camera = controller.view;
+      final drag = await tester.startGesture(tester.getCenter(rotation));
+      await drag.moveBy(const Offset(60, 0));
+      await tester.pump();
+      final surface = tester.widget<ViewerPanelSurface>(
+        find.byType(ViewerPanelSurface),
+      );
+      expect(surface.panel.isolatingSlider, isTrue);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(surface.panel.isolatingSlider, isFalse);
+      expect(_cameraBytes(controller.view), _cameraBytes(camera));
+      final angle = controller.kaleidoscopeRotation;
+      expect(angle, greaterThan(0));
+      expect(find.text(angle.toStringAsFixed(2)), findsOneWidget);
+      for (final (mode, name) in [
+        (0, 'Alternate'),
+        (1, 'Double'),
+        (3, 'None'),
+        (2, 'Triple'),
+      ]) {
+        await choose(name);
+        expect(controller.kaleidoscopeMirrorMode, mode);
+      }
+      await tapVisibleAction(tester, 'viewerMirrorWedges');
+      await tester.pumpAndSettle();
+      expect(controller.kaleidoscopeMirror, isFalse);
+      expect(tester.widget<ChoiceChip>(chip('Triple')).onSelected, isNull);
+      expect(controller.kaleidoscopeEnabled, isFalse);
+      controller.selectModule(
+        registry.byId('kaleidoscope_basic'),
+        animate: false,
+      );
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      slider.onChanged!(0);
+      expect(controller.kaleidoscopeRotation, angle);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      expect(controller.kaleidoscopeEnabled, isTrue);
+      await tester.longPress(action);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Kaleidoscope is always on for this fractal.'),
+        findsOneWidget,
+      );
+      expect(
+        tester.widget<FloatingActionButtonWidget>(action).onPressed,
+        isNull,
+      );
+      expect(tester.widget<ChoiceChip>(chip('16')).selected, isTrue);
+      expect(tester.widget<ChoiceChip>(chip('None')).selected, isTrue);
+      await choose('4');
+      expect(controller.kaleidoscopeSectors, 4);
+      controller.selectModule(registry.byId('mandelbrot'), animate: false);
+      await tester.pumpAndSettle();
+      expect(controller.kaleidoscopeEnabled, isFalse);
+      expect(controller.kaleidoscopeSectors, 12);
+      expect(controller.kaleidoscopeMirrorMode, 2);
+      expect(controller.kaleidoscopeMirror, isFalse);
+      expect(controller.kaleidoscopeRotation, angle);
+    });
+
+    testWidgets(
+      'effect panels switch live without toggling or starting a worker',
+      (tester) async {
+        final backend = _FourierBackend();
+        var starts = 0;
+        await tester.pumpWidget(
+          await buildTestWidget(
+            fourierBackendFactory: () async {
+              starts++;
+              return backend;
+            },
+          ),
+        );
+        final fourier = await revealAction(tester, 'viewerFourierFab');
+        final kaleidoscope = await revealAction(
+          tester,
+          'viewerKaleidoscopeFab',
+        );
+        FloatingActionButtonWidget button(Finder finder) =>
+            tester.widget(finder);
+        final panel = find.byKey(const Key('viewerPanel'));
+        Future<void> tap(String text) async {
+          final control = find.descendant(of: panel, matching: find.text(text));
+          await tester.ensureVisible(control);
+          await tester.pump();
+          await tester.tap(control);
+          await tester.pump();
+        }
+
+        await tester.longPress(fourier);
+        await tester.pumpAndSettle();
+        expect(tester.getSize(panel).width, 400);
+        expect(button(fourier).panelOpen, isTrue);
+        expect(button(fourier).selected, isFalse);
+        expect(find.text('Fourier view off'), findsOneWidget);
+        FourierResolution resolution() => tester
+            .widget<FourierSettingsSheet>(find.byType(FourierSettingsSheet))
+            .resolution;
+        expect(resolution(), FourierResolution.auto);
+        await tap('Spectrum');
+        await tap('256');
+        await tap('Window rendered image (Hann)');
+        await tap('Remove average level (DC)');
+        final switches = find.descendant(
+          of: panel,
+          matching: find.byType(SwitchListTile),
+        );
+        final stale = tester.widget<SwitchListTile>(switches.first).onChanged!;
+        await tester.tap(find.byKey(const Key('viewerPanelClose')));
+        await tester.pumpAndSettle();
+        stale(true);
+        expect(starts, 0);
+        expect(find.byType(FourierSpectrumView), findsNothing);
+        await tester.tap(kaleidoscope);
+        await tester.pump();
+        await tester.tap(fourier);
+        await tester.pump();
+        await tester.longPress(kaleidoscope);
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(button(kaleidoscope).panelOpen, isTrue);
+        await tester.longPress(fourier);
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 300));
+        expect(button(fourier).panelOpen, isTrue);
+        expect(button(kaleidoscope).panelOpen, isFalse);
+        expect(button(kaleidoscope).selected, isTrue);
+        expect(button(fourier).selected, isTrue);
+        expect(find.text('Fourier view on'), findsOneWidget);
+        expect(resolution(), FourierResolution.pixels256);
+        expect(
+          tester.widgetList<SwitchListTile>(switches).map((t) => t.value),
+          [false, false],
+        );
+        final spectrum = find.byType(FourierSpectrumView);
+        final full = tester.getSize(spectrum);
+        await tap('Split');
+        await tester.pump();
+        expect(tester.getSize(spectrum).width, lessThan(full.width));
+        await tap('128');
+        expect(resolution(), FourierResolution.pixels128);
+        await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);
+        await tester.pump();
+        await tester.pump();
+        expect(find.byType(CpuFallbackPane), findsOneWidget);
+        await tap('Window rendered image (Hann)');
+        await tap('Remove average level (DC)');
+        expect(
+          tester.widgetList<SwitchListTile>(switches).map((t) => t.value),
+          [true, true],
+        );
+        await tester.tap(find.byKey(const Key('viewerPanelClose')));
+        await tester.pump();
+        expect(starts, 1);
+        expect(spectrum, findsOneWidget);
+        expect(controller.kaleidoscopeEnabled, isTrue);
+        await rendererSettings.setBackendMode(RendererBackendMode.auto);
+        await tester.pump();
+        controller.selectModule(registry.byId('julia'), animate: false);
+        await tester.pump();
+        expect(spectrum, findsOneWidget);
+        expect(backend.closes, 0);
+        controller.selectModule(
+          registry.byId('henon_recurrence'),
+          animate: false,
+        );
+        await tester.pump();
+        expect(fourier, findsNothing);
+        expect(kaleidoscope, findsNothing);
+        expect(spectrum, findsNothing);
+        expect(backend.closes, 1);
+      },
+    );
+
+    testWidgets('Fourier startup and retry belong to the initiating module', (
+      tester,
+    ) async {
+      final pending = Completer<FourierAnalysisBackend>();
+      final backend = _FourierBackend();
+      var starts = 0;
+      await tester.pumpWidget(
+        await buildTestWidget(
+          fourierBackendFactory: () async {
+            if (++starts == 1) return pending.future;
+            throw StateError('startup failed');
+          },
+        ),
+      );
+      final action = await revealAction(tester, 'viewerFourierFab');
+      await tester.tap(action);
+      await tester.pump();
+      controller.selectModule(registry.byId('julia'), animate: false);
+      await tester.pump();
+      pending.complete(backend);
+      await tester.pumpAndSettle();
+      expect(backend.closes, 1);
+      expect(find.byType(FourierSpectrumView), findsNothing);
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      final retry = tester.widget<SnackBarAction>(find.byType(SnackBarAction));
+      expect(retry.label, 'Retry');
+      controller.selectModule(registry.byId('mandelbrot'), animate: false);
+      await tester.pumpAndSettle();
+      expect(find.text('Fourier analysis could not start.'), findsNothing);
+      retry.onPressed();
+      await tester.pump();
+      expect(starts, 2);
+    });
+
+    testWidgets('Fourier Retry starts one worker and retires the error', (
+      tester,
+    ) async {
+      final backend = _FourierBackend();
+      var starts = 0;
+      await tester.pumpWidget(
+        await buildTestWidget(
+          fourierBackendFactory: () async {
+            if (++starts == 1) throw StateError('failed to spawn');
+            return backend;
+          },
+        ),
+      );
+      final action = await revealAction(tester, 'viewerFourierFab');
+      await tester.tap(action);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Retry'));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(starts, 2);
+      expect(find.text('Fourier analysis could not start.'), findsNothing);
+      expect(find.byType(FourierSpectrumView), findsOneWidget);
+      await tester.tap(action);
+      await tester.pump();
+      expect(backend.closes, 1);
+    });
 
     testWidgets('Fourier retains a failed attempt and retries once', (
       tester,

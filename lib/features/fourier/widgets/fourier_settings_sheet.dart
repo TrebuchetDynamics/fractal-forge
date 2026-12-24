@@ -16,10 +16,12 @@ enum FourierResolution {
   final int? pixels;
 }
 
+/// Live Fourier controls. In the viewer, the anchored host owns title and scrolling.
 class FourierSettingsSheet extends StatelessWidget {
   const FourierSettingsSheet({
     super.key,
     this.inline = false,
+    this.enabled = false,
     this.available = true,
     required this.displayMode,
     required this.resolution,
@@ -34,6 +36,9 @@ class FourierSettingsSheet extends StatelessWidget {
 
   /// The viewer panel provides its own scroll surface and title.
   final bool inline;
+
+  /// Activation belongs to the viewer, independently of these options.
+  final bool enabled;
 
   /// Whether the current platform can start analysis.
   final bool available;
@@ -53,7 +58,10 @@ class FourierSettingsSheet extends StatelessWidget {
     final controls = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (!available) Text(l10n.fourierRequiresApp),
+        if (!available)
+          Text(l10n.fourierRequiresApp)
+        else if (inline)
+          Text(enabled ? l10n.tooltipFourierOn : l10n.tooltipFourierOff),
         Text(l10n.fourierDisplay,
             style: Theme.of(context).textTheme.labelLarge),
         const SizedBox(height: AppSpacing.sm),

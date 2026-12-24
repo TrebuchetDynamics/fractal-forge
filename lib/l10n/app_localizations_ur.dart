@@ -4941,6 +4941,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'تہرا';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'اس فریکٹل کے لیے عکس بین ہمیشہ فعال رہتا ہے۔';
+
+  @override
   String get kaleidoscopeMirrorNone => 'کوئی نہیں';
 
   @override

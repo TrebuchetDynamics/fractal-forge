@@ -1693,6 +1693,7 @@
   "kaleidoscopeMirrorDouble": "Doppio",
   "kaleidoscopeMirrorTriple": "Triplo",
   "@kaleidoscopeMirrorTriple": {"description": "A kaleidoscope mirror mode using three reflections."},
+  "kaleidoscopeAlwaysOn": "Il caleidoscopio è sempre attivo per questo frattale.",
   "kaleidoscopeMirrorNone": "Nessuno",
   "exportTitle": "Esporta",
   "exportQuickPresets": "Preimpostazioni rapide",

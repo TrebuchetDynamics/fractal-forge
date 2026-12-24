@@ -4941,6 +4941,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Ba lần';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Kính vạn hoa luôn bật cho hình fractal này.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Không';
 
   @override

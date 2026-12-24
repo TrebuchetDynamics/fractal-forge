@@ -2056,6 +2056,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "このフラクタルでは万華鏡は常にオンです。",
   "kaleidoscopeMirrorNone": "なし",
   "exportTitle": "書き出し",
   "exportQuickPresets": "おすすめ設定",

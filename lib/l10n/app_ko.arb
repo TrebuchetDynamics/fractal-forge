@@ -2074,6 +2074,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "이 프랙털에서는 만화경이 항상 켜져 있습니다.",
   "kaleidoscopeMirrorNone": "없음",
   "exportTitle": "내보내기",
   "exportQuickPresets": "빠른 프리셋",

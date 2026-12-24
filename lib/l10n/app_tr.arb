@@ -1999,6 +1999,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "Bu fraktalda kaleydoskop her zaman açıktır.",
   "kaleidoscopeMirrorNone": "Yok",
   "exportTitle": "Dışa aktar",
   "exportQuickPresets": "Hızlı ön ayarlar",

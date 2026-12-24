@@ -4810,6 +4810,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => '삼중 반사';
 
   @override
+  String get kaleidoscopeAlwaysOn => '이 프랙털에서는 만화경이 항상 켜져 있습니다.';
+
+  @override
   String get kaleidoscopeMirrorNone => '없음';
 
   @override

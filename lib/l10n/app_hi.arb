@@ -2110,6 +2110,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "इस फ़्रैक्टल के लिए बहुरूपदर्शी हमेशा चालू रहता है।",
   "kaleidoscopeMirrorNone": "कोई नहीं",
   "exportTitle": "निर्यात",
   "exportQuickPresets": "त्वरित प्रीसेट",

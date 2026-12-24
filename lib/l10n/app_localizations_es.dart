@@ -5030,7 +5030,11 @@ class AppLocalizationsEs extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Triple';
 
   @override
-  String get kaleidoscopeMirrorNone => 'Sin';
+  String get kaleidoscopeAlwaysOn =>
+      'El caleidoscopio siempre está activo en este fractal.';
+
+  @override
+  String get kaleidoscopeMirrorNone => 'Ninguno';
 
   @override
   String get exportTitle => 'Exportar';

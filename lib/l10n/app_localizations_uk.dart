@@ -5024,6 +5024,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Потрійне';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Для цього фрактала калейдоскоп завжди ввімкнено.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Немає';
 
   @override

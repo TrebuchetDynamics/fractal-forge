@@ -4986,6 +4986,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'Dreifach';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'Bei diesem Fraktal ist das Kaleidoskop immer aktiv.';
+
+  @override
   String get kaleidoscopeMirrorNone => 'Ohne';
 
   @override

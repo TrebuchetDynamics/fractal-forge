@@ -4926,6 +4926,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => 'สามครั้ง';
 
   @override
+  String get kaleidoscopeAlwaysOn =>
+      'กล้องสลับลายจะเปิดอยู่เสมอสำหรับแฟร็กทัลนี้';
+
+  @override
   String get kaleidoscopeMirrorNone => 'ไม่มี';
 
   @override

@@ -1696,6 +1696,7 @@
   "kaleidoscopeMirrorDouble": "دوہرا",
   "kaleidoscopeMirrorTriple": "تہرا",
   "@kaleidoscopeMirrorTriple": {"description": "A kaleidoscope mirror mode using three reflections."},
+  "kaleidoscopeAlwaysOn": "اس فریکٹل کے لیے عکس بین ہمیشہ فعال رہتا ہے۔",
   "kaleidoscopeMirrorNone": "کوئی نہیں",
   "exportTitle": "برآمد کریں",
   "exportQuickPresets": "فوری پیش ترتیبیں",

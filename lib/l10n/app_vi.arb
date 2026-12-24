@@ -1996,6 +1996,7 @@
   "@kaleidoscopeMirrorTriple": {
     "description": "A kaleidoscope mirror mode using three reflections."
   },
+  "kaleidoscopeAlwaysOn": "Kính vạn hoa luôn bật cho hình fractal này.",
   "kaleidoscopeMirrorNone": "Không",
   "exportTitle": "Xuất",
   "exportQuickPresets": "Bộ thông số nhanh",

@@ -16,8 +16,6 @@ class FractalViewControls extends StatelessWidget {
   final AnimationController fabController;
   final bool isExporting;
   final bool kaleidoscopeEnabled;
-  final int kaleidoscopeSectors;
-  final bool kaleidoscopeMirror;
   final bool looperPlaying;
   final bool looperHasLoop;
   final bool looperAvailable;
@@ -52,8 +50,6 @@ class FractalViewControls extends StatelessWidget {
     required this.fabController,
     required this.isExporting,
     required this.kaleidoscopeEnabled,
-    required this.kaleidoscopeSectors,
-    required this.kaleidoscopeMirror,
     required this.looperPlaying,
     this.looperHasLoop = false,
     this.looperAvailable = true,
@@ -218,7 +214,6 @@ class FractalViewControls extends StatelessWidget {
       commands: commands,
       onShowFullscreen: () => _showFullscreen(context),
       onShowRandomOptions: () => _showRandomOptions(context),
-      onShowKaleidoscope: () => _showKaleidoscope(context),
       isExporting: isExporting,
       saveOffered: saveOffered,
       canGoPreviousFractal: canGoPreviousFractal,
@@ -352,127 +347,6 @@ class FractalViewControls extends StatelessWidget {
           ],
         );
       },
-    );
-  }
-
-  void _showKaleidoscope(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
-    var selectedSectors = kaleidoscopeSectors;
-    var mirrorEnabled = kaleidoscopeMirror;
-    commands.motion.pauseMotion?.call();
-    panels.show(
-      tool: ViewerTool.kaleidoscope,
-      trigger: panels.trigger(ViewerTool.kaleidoscope),
-      title: l10n.kaleidoscopeOptionsTitle,
-      preferredSize: const Size(400, 420),
-      builder: (context, panel) => StatefulBuilder(
-        builder: (context, setSheetState) {
-          final colors = Theme.of(context).colorScheme;
-          return Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text(l10n.kaleidoscopeOptionsSubtitle),
-                Text(
-                  l10n.kaleidoscopeWedgeCount,
-                  style: AppTypography.labelLarge.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
-                ),
-                const SizedBox(height: AppSpacing.sm),
-                LayoutBuilder(
-                  builder: (context, constraints) {
-                    final scale =
-                        MediaQuery.textScalerOf(context).scale(12) / 12;
-                    final columns = scale > 1.5 ? 2 : 4;
-                    // gridDelegate form instead of GridView.count:
-                    // mainAxisExtent is not a GridView.count parameter on all
-                    // supported SDK versions.
-                    return GridView(
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: columns,
-                        crossAxisSpacing: AppSpacing.sm,
-                        mainAxisSpacing: AppSpacing.sm,
-                        mainAxisExtent: math.max(
-                          24 * scale,
-                          AccessibleSizing.touchTargetSize(
-                            largeTargets:
-                                context
-                                    .watch<AccessibilityService?>()
-                                    ?.largeTargetsEnabled ??
-                                false,
-                          ),
-                        ),
-                      ),
-                      shrinkWrap: true,
-                      physics: const NeverScrollableScrollPhysics(),
-                      children: [
-                        // Every value FractalController.setKaleidoscopeSectors can
-                        // hold: it clamps to 4..16 and snaps odd inputs down to even,
-                        // so a gap here means an unselectable, unreachable-by-chip
-                        // state rather than a missing shortcut.
-                        for (final sectors in const [4, 6, 8, 10, 12, 14, 16])
-                          ChoiceChip(
-                            // Fill the grid cell so every chip has one width.
-                            label: SizedBox(
-                              width: double.infinity,
-                              child: Text(
-                                '$sectors',
-                                textAlign: TextAlign.center,
-                              ),
-                            ),
-                            selected: selectedSectors == sectors,
-                            showCheckmark: false,
-                            selectedColor: colors.primary.withValues(
-                              alpha: 0.28,
-                            ),
-                            backgroundColor: AppColors.surfaceVariant
-                                .withValues(alpha: 0.9),
-                            side: BorderSide(
-                              color: selectedSectors == sectors
-                                  ? colors.primary
-                                  : AppColors.glassBorder,
-                            ),
-                            labelStyle: AppTypography.labelMedium.copyWith(
-                              color: selectedSectors == sectors
-                                  ? colors.onSurface
-                                  : AppColors.textSecondary,
-                              fontWeight: selectedSectors == sectors
-                                  ? FontWeight.w700
-                                  : FontWeight.w500,
-                            ),
-                            onSelected: (_) {
-                              if (!panel.isCurrent) return;
-                              selectedSectors = sectors;
-                              commands.presentation.setKaleidoscopeSectors(
-                                sectors,
-                              );
-                              setSheetState(() {});
-                            },
-                          ),
-                      ],
-                    );
-                  },
-                ),
-                const SizedBox(height: AppSpacing.md),
-                SwitchListTile.adaptive(
-                  secondary: const Icon(Icons.flip_rounded),
-                  title: Text(l10n.kaleidoscopeMirrorWedges),
-                  subtitle: Text(l10n.kaleidoscopeMirrorWedgesDescription),
-                  value: mirrorEnabled,
-                  onChanged: (value) {
-                    if (!panel.isCurrent) return;
-                    mirrorEnabled = value;
-                    commands.presentation.setKaleidoscopeMirror(value);
-                    setSheetState(() {});
-                  },
-                ),
-              ],
-            ),
-          );
-        },
-      ),
     );
   }
 }

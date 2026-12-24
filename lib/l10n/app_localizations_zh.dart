@@ -4791,6 +4791,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get kaleidoscopeMirrorTriple => '三重';
 
   @override
+  String get kaleidoscopeAlwaysOn => '此碎形的萬花筒效果一律開啟。';
+
+  @override
   String get kaleidoscopeMirrorNone => '無';
 
   @override
