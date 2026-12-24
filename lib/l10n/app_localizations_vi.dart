@@ -7541,7 +7541,21 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Chạm vào Sửa để chọn ngẫu nhiên. Nhấn giữ Sửa để mở bảng điều khiển.';
+      'Chạm để thực hiện, nhấn giữ để xem tùy chọn. Chạm vào Sửa để chọn ngẫu nhiên. Nhấn giữ Sửa để mở bảng điều khiển.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter để thực hiện, Shift+Enter để xem tùy chọn. Trên nút Sửa, Enter chọn ngẫu nhiên và Shift+Enter mở bảng điều khiển.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Nhấn giữ: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Nhấn giữ hoặc nhấn Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

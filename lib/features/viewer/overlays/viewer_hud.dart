@@ -376,53 +376,16 @@ Widget _viewerBuildBackButton(
   required VoidCallback? onHistory,
 }) {
   final l10n = AppLocalizations.of(context)!;
-  final colors = Theme.of(context).colorScheme;
-  final largeTargets =
-      context.watch<AccessibilityService?>()?.largeTargetsEnabled == true;
-  final touch = !kIsWeb &&
-      (defaultTargetPlatform == TargetPlatform.android ||
-          defaultTargetPlatform == TargetPlatform.iOS);
-  final button = IconButton(
+  return FloatingActionButtonWidget(
     key: _FractalViewerScreenState._catalogHeader,
+    viewerToolbar: true,
     focusNode: focusNode,
-    onLongPress: onHistory,
+    icon: Icons.menu_rounded,
     tooltip: l10n.viewerBackToCatalog,
-    style: IconButton.styleFrom(
-      visualDensity: VisualDensity.standard,
-      foregroundColor: colors.onSurface,
-      backgroundColor: Colors.transparent,
-      shape: const CircleBorder(),
-      padding: EdgeInsets.zero,
-      fixedSize: Size.square(largeTargets ? 56 : 48),
-    ),
+    semanticHint: onHistory == null
+        ? null
+        : viewerUsesTouchHints ? l10n.viewerHistoryTouchHint : l10n.viewerHistoryHint,
     onPressed: onPressed,
-    icon: Center(
-      child: Container(
-        width: largeTargets ? 40 : 36,
-        height: largeTargets ? 40 : 36,
-        decoration: BoxDecoration(
-          color: colors.surface,
-          shape: BoxShape.circle,
-          border: Border.all(
-            color:
-                Theme.of(context).dividerTheme.color ?? colors.outlineVariant,
-          ),
-        ),
-        child: Semantics(
-          label: l10n.viewerBackToCatalog,
-          hint: onHistory == null
-              ? null
-              : touch ? l10n.viewerHistoryTouchHint : l10n.viewerHistoryHint,
-          child: Icon(Icons.menu_rounded, size: largeTargets ? 24 : 20),
-        ),
-      ),
-    ),
-  );
-  if (onHistory == null) return button;
-  return CallbackShortcuts(
-    bindings: {
-      const SingleActivator(LogicalKeyboardKey.enter, shift: true): onHistory,
-    },
-    child: button,
+    onLongPress: onHistory,
   );
 }

@@ -185,6 +185,21 @@ void main() {
         // The catalog hold opens a local panel. System Back closes only that
         // panel; the same viewer must still accept Share and the final Back.
         final catalog = find.byKey(const Key('viewerBackToCatalogButton'));
+        for (final id in [
+          'viewerControlsButton',
+          'viewerSaveShareButton',
+          'viewerBackToCatalogButton',
+          'viewerEditParametersAction',
+        ]) {
+          expect(
+            find.descendant(
+              of: find.byKey(Key(id)),
+              matching: find.byKey(const Key('viewerHoldMark')),
+            ),
+            id == 'viewerEditParametersAction' ? findsNothing : findsOneWidget,
+            reason: 'Only Edit, Share and catalog offer a hold here: $id',
+          );
+        }
         final viewer = tester.element(viewerFabColumn);
         await tester.longPress(catalog);
         await pumpForUiTransition(tester);

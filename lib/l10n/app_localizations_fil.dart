@@ -7688,7 +7688,21 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'I-tap ang I-edit para paghalu-haluin ang mga halaga. Pindutin ito nang matagal para sa mga kontrol.';
+      'I-tap para kumilos, pindutin nang matagal para sa mga opsiyon. I-tap ang I-edit para paghalu-haluin ang mga halaga. Pindutin ito nang matagal para sa mga kontrol.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter para kumilos, Shift+Enter para sa mga opsiyon. Sa I-edit, Enter para maghalo at Shift+Enter para buksan ang mga kontrol.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Pindutin nang matagal: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Pindutin nang matagal o gamitin ang Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

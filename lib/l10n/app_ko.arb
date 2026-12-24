@@ -3383,7 +3383,10 @@
   "viewerRedo": "다시 실행",
   "viewerPlayCompact": "재생",
   "viewerEditCompact": "편집",
-  "viewerEditHint": "편집을 누르면 무작위로 바뀝니다. 길게 누르면 조작 패널이 열립니다.",
+  "viewerEditHint": "눌러서 실행하고 길게 눌러 옵션을 여세요. 편집을 누르면 무작위로 바뀝니다. 길게 누르면 조작 패널이 열립니다.",
+  "viewerEditKeyboardHint": "Enter로 실행하고 Shift+Enter로 옵션을 여세요. 편집에서 Enter를 누르면 무작위로 바뀌고 Shift+Enter를 누르면 조작 패널이 열립니다.",
+  "viewerHoldAction": "길게 누르기: {action}",
+  "viewerHoldKeyboardAction": "길게 누르기 또는 Shift+Enter: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: Only localized or numeric values with conventional spacing, separators or unit symbols: {label}: {value}."

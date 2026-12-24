@@ -3290,7 +3290,10 @@
   "viewerRedo": "Ponów",
   "viewerPlayCompact": "Odtwórz",
   "viewerEditCompact": "Edytuj",
-  "viewerEditHint": "Dotknij „Edytuj”, aby losować. Przytrzymaj, aby otworzyć sterowanie.",
+  "viewerEditHint": "Dotknij, aby wykonać działanie, przytrzymaj, aby wyświetlić opcje. Dotknij „Edytuj”, aby losować. Przytrzymaj, aby otworzyć sterowanie.",
+  "viewerEditKeyboardHint": "Enter wykonuje działanie, Shift+Enter otwiera opcje. Na „Edytuj” Enter losuje parametry, a Shift+Enter otwiera sterowanie.",
+  "viewerHoldAction": "Przytrzymaj: {action}",
+  "viewerHoldKeyboardAction": "Przytrzymaj lub naciśnij Shift+Enter: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: Both editor fields are already localized and separated by a colon."

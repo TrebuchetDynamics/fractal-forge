@@ -3290,7 +3290,10 @@
   "viewerRedo": "আবার করুন",
   "viewerPlayCompact": "চালান",
   "viewerEditCompact": "সম্পাদনা",
-  "viewerEditHint": "এলোমেলো মান নিতে ‘সম্পাদনা’ চাপুন। নিয়ন্ত্রণ খুলতে ‘সম্পাদনা’ চেপে ধরুন।",
+  "viewerEditHint": "কাজ করতে চাপুন, বিকল্প দেখতে চেপে ধরুন। এলোমেলো মান নিতে ‘সম্পাদনা’ চাপুন। নিয়ন্ত্রণ খুলতে ‘সম্পাদনা’ চেপে ধরুন।",
+  "viewerEditKeyboardHint": "কাজ করতে Enter, বিকল্প দেখতে Shift+Enter চাপুন। ‘সম্পাদনা’য় Enter এলোমেলো মান নেয় আর Shift+Enter নিয়ন্ত্রণ খোলে।",
+  "viewerHoldAction": "চেপে ধরুন: {action}",
+  "viewerHoldKeyboardAction": "চেপে ধরুন বা Shift+Enter চাপুন: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: The label and value are localized separately and joined with a colon."

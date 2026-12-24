@@ -56,15 +56,14 @@ void main() {
       find.byKey(const ValueKey('viewerTextOverlayFab')),
     );
     await tester.pumpAndSettle();
-    final tooltip = find.byTooltip('Text overlay');
+    const hint = 'Hold or Shift+Enter: Edit text overlay';
+    const message = 'Text overlay\n$hint';
+    final tooltip = find.byTooltip(message);
     final fab = find.byKey(const ValueKey('viewerTextOverlayFab'));
     expect(fab, findsOneWidget);
     final semantics = find.bySemanticsLabel('Text overlay');
     expect(semantics, findsOneWidget);
-    expect(
-      tester.getSemantics(semantics).getSemanticsData().hint,
-      'Long press or Shift+Enter opens the secondary action.',
-    );
+    expect(tester.getSemantics(semantics).getSemanticsData().hint, hint);
 
     final gesture = find.descendant(
       of: fab,
@@ -73,6 +72,10 @@ void main() {
     Focus.of(tester.element(gesture)).requestFocus();
     await tester.pump();
     expect(Focus.of(tester.element(tooltip)).hasFocus, isTrue);
+    await tester.pumpAndSettle();
+    expect(find.text(message, findRichText: true), findsOneWidget);
+    // The visible tooltip must not be merged into the focused command's name.
+    expect(tester.getSemantics(semantics).label, 'Text overlay');
 
     await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
     await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -262,6 +265,46 @@ void main() {
     expect(find.byKey(const Key('viewerPanel')), findsOneWidget);
     expect(find.text('Auto-hide exit button'), findsOneWidget);
     expect(find.byKey(const Key('viewerToolsButton')), findsNothing);
+  });
+
+  testWidgets('a header trigger advertises only its current hold action', (
+    tester,
+  ) async {
+    var calls = 0;
+    for (final state in ['quick', 'both', 'hold', 'disabled']) {
+      final hold = state == 'both' || state == 'hold';
+      await tester.pumpWidget(
+        MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: Scaffold(
+            appBar: AppBar(
+              actions: [
+                FloatingActionButtonWidget(
+                  viewerToolbar: true,
+                  icon: Icons.menu_rounded,
+                  tooltip: 'Catalog',
+                  onPressed: state == 'quick' || state == 'both' ? _noop : null,
+                  onLongPress: hold ? () => calls++ : null,
+                ),
+              ],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final button = find.bySemanticsLabel('Catalog');
+      final node = tester.getSemantics(button).getSemanticsData();
+      expect(node.hasAction(SemanticsAction.longPress), hold);
+      expect(node.hint, hold ? isNotEmpty : isEmpty);
+      expect(
+        find.byKey(const Key('viewerHoldMark')),
+        hold ? findsOneWidget : findsNothing,
+      );
+      await tester.longPress(button);
+      await tester.pumpAndSettle();
+    }
+    expect(calls, 2);
   });
 
   testWidgets('FAB without a secondary action ignores long press', (

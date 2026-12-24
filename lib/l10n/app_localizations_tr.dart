@@ -7577,7 +7577,21 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Karıştırmak için Düzenle’ye dokunun. Denetimler için Düzenle’yi basılı tutun.';
+      'İşlem için dokunun, seçenekler için basılı tutun. Karıştırmak için Düzenle’ye dokunun. Denetimler için Düzenle’yi basılı tutun.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'İşlem için Enter, seçenekler için Shift+Enter tuşlarına basın. Düzenle’de Enter karıştırır, Shift+Enter denetimleri açar.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Basılı tutun: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Basılı tutun veya Shift+Enter tuşlarına basın: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

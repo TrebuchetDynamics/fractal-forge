@@ -7663,7 +7663,21 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Торкніться «Зміна» для випадкового вибору. Утримуйте для керування.';
+      'Торкніться для дії, утримуйте для показу опцій. Торкніться «Зміна» для випадкового вибору. Утримуйте для керування.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter виконує дію, Shift+Enter відкриває опції. На кнопці «Зміна» Enter вибирає випадкові значення, а Shift+Enter відкриває керування.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Утримуйте: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Утримуйте або натисніть Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

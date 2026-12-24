@@ -3416,7 +3416,10 @@
   "viewerRedo": "फिर करें",
   "viewerPlayCompact": "चलाएँ",
   "viewerEditCompact": "बदलें",
-  "viewerEditHint": "फेरबदल के लिए ‘बदलें’ छुएँ। नियंत्रणों के लिए ‘बदलें’ दबाए रखें।",
+  "viewerEditHint": "कार्रवाई के लिए छुएँ, विकल्पों के लिए दबाए रखें। फेरबदल के लिए ‘बदलें’ छुएँ। नियंत्रणों के लिए ‘बदलें’ दबाए रखें।",
+  "viewerEditKeyboardHint": "कार्रवाई के लिए Enter, विकल्पों के लिए Shift+Enter दबाएँ। ‘बदलें’ पर Enter से फेरबदल होता है और Shift+Enter से नियंत्रण खुलते हैं।",
+  "viewerHoldAction": "दबाए रखें: {action}",
+  "viewerHoldKeyboardAction": "दबाए रखें या Shift+Enter दबाएँ: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: A localized parameter and its value are separated by a colon."

@@ -7677,7 +7677,21 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Touchez « Éditer » pour un tirage aléatoire. Maintenez le doigt sur « Éditer » pour ouvrir les commandes.';
+      'Touchez pour agir, maintenez pour voir les options. Touchez « Éditer » pour un tirage aléatoire. Maintenez le doigt sur « Éditer » pour ouvrir les commandes.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Entrée pour agir, Maj+Entrée pour les options. Sur « Éditer », Entrée lance un tirage aléatoire et Maj+Entrée ouvre les commandes.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Appui long : $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Appui long ou Maj+Entrée : $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

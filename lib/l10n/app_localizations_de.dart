@@ -7613,7 +7613,21 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Tippe auf „Form“ für zufällige Parameter. Halte „Form“ für die Steuerung gedrückt.';
+      'Tippen führt die Aktion aus, Halten zeigt Optionen. Tippe auf „Form“ für zufällige Parameter. Halte „Form“ für die Steuerung gedrückt.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Eingabe für die Aktion, Umschalt+Eingabe für Optionen. Bei „Form“ wählt Eingabe zufällige Parameter, Umschalt+Eingabe öffnet die Steuerung.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Gedrückt halten: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Halten oder Umschalt+Eingabe: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

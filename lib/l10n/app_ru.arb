@@ -3275,7 +3275,10 @@
   "viewerRedo": "Повторить",
   "viewerPlayCompact": "Пуск",
   "viewerEditCompact": "Правка",
-  "viewerEditHint": "Нажмите «Правка» для случайного выбора. Удерживайте для доступа к управлению.",
+  "viewerEditHint": "Нажмите для действия, удерживайте для выбора параметров. Нажмите «Правка» для случайного выбора. Удерживайте для доступа к управлению.",
+  "viewerEditKeyboardHint": "Enter выполняет действие, Shift+Enter открывает параметры. На кнопке «Правка» Enter выбирает случайные значения, а Shift+Enter открывает управление.",
+  "viewerHoldAction": "Удерживайте: {action}",
+  "viewerHoldKeyboardAction": "Удерживайте или нажмите Shift+Enter: {action}",
   "viewerEditHintValue": "{label}: {value}",
   "@viewerEditHintValue": {
     "description": "Invariant: A runtime label and value are separated by a colon in Russian too."

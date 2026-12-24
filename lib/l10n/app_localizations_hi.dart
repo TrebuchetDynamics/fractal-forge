@@ -7542,7 +7542,21 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'फेरबदल के लिए ‘बदलें’ छुएँ। नियंत्रणों के लिए ‘बदलें’ दबाए रखें।';
+      'कार्रवाई के लिए छुएँ, विकल्पों के लिए दबाए रखें। फेरबदल के लिए ‘बदलें’ छुएँ। नियंत्रणों के लिए ‘बदलें’ दबाए रखें।';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'कार्रवाई के लिए Enter, विकल्पों के लिए Shift+Enter दबाएँ। ‘बदलें’ पर Enter से फेरबदल होता है और Shift+Enter से नियंत्रण खुलते हैं।';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'दबाए रखें: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'दबाए रखें या Shift+Enter दबाएँ: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

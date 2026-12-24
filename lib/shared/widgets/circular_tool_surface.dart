@@ -11,6 +11,7 @@ class CircularToolSurface extends StatelessWidget {
   final bool pressed;
   final bool focused;
   final bool hovered;
+  final bool hasSecondaryAction;
 
   /// Viewer toolbar state. Other callers keep the standard circle and shadow.
   final ({bool primary, bool open, bool disabled})? toolbar;
@@ -28,6 +29,7 @@ class CircularToolSurface extends StatelessWidget {
     this.pressed = false,
     this.focused = false,
     this.hovered = false,
+    this.hasSecondaryAction = false,
     this.toolbar,
     this.alignment = Alignment.center,
   });
@@ -114,6 +116,18 @@ class CircularToolSurface extends StatelessWidget {
             decoration: decoration,
             child: Icon(icon, size: 20, color: foreground),
           ),
+          if (hasSecondaryAction)
+            Positioned(
+              top: touchSize / 2 + 11,
+              child: DecoratedBox(
+                key: const Key('viewerHoldMark'),
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: foreground,
+                ),
+                child: const SizedBox.square(dimension: 3),
+              ),
+            ),
           // Paint focus above the surface without padding that shrinks it.
           if (focused)
             Positioned.fill(

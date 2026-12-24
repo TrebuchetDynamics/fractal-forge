@@ -7661,7 +7661,21 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get viewerEditHint =>
-      'Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.';
+      'Toca para actuar, mantén pulsado para ver opciones. Toca Editar para mezclar. Mantén pulsado Editar para abrir Controles.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Intro para actuar, Mayús+Intro para ver opciones. En Editar, Intro mezcla y Mayús+Intro abre Controles.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Mantén pulsado: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Mantén pulsado o usa Mayús+Intro: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

@@ -7526,7 +7526,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get viewerEditCompact => 'Edit';
 
   @override
-  String get viewerEditHint => 'Tap Edit to shuffle. Hold Edit for Controls.';
+  String get viewerEditHint =>
+      'Tap to act, hold for options. Tap Edit to shuffle. Hold Edit for Controls.';
+
+  @override
+  String get viewerEditKeyboardHint =>
+      'Enter to act, Shift+Enter for options. On Edit, Enter shuffles and Shift+Enter opens Controls.';
+
+  @override
+  String viewerHoldAction(String action) {
+    return 'Hold: $action';
+  }
+
+  @override
+  String viewerHoldKeyboardAction(String action) {
+    return 'Hold or Shift+Enter: $action';
+  }
 
   @override
   String viewerEditHintValue(Object label, Object value) {

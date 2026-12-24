@@ -1,46 +1,46 @@
 {
-  "base_revision": "3c0852b76009af2451b2c2696c3c915597f7c2f5",
+  "base_revision": "55800af25bf0af00f912913d2ca14921163d5a1b",
   "binding_changes": [
     {
-      "after": "3a19e6f8828be3e30e872c43f3947afdf47b7c19bb31e32657ac0386016b78d0",
-      "before": "c9ded5cc2bc342e4238a132ef3e0fc02b69521b0896366e87c054f30fd5662a6",
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
       "map": "param-interpolation",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "3a19e6f8828be3e30e872c43f3947afdf47b7c19bb31e32657ac0386016b78d0",
-      "before": "c9ded5cc2bc342e4238a132ef3e0fc02b69521b0896366e87c054f30fd5662a6",
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
       "map": "physical-events",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "3a19e6f8828be3e30e872c43f3947afdf47b7c19bb31e32657ac0386016b78d0",
-      "before": "c9ded5cc2bc342e4238a132ef3e0fc02b69521b0896366e87c054f30fd5662a6",
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
       "map": "precision-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "3a19e6f8828be3e30e872c43f3947afdf47b7c19bb31e32657ac0386016b78d0",
-      "before": "c9ded5cc2bc342e4238a132ef3e0fc02b69521b0896366e87c054f30fd5662a6",
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
       "map": "randomization",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "3a19e6f8828be3e30e872c43f3947afdf47b7c19bb31e32657ac0386016b78d0",
-      "before": "c9ded5cc2bc342e4238a132ef3e0fc02b69521b0896366e87c054f30fd5662a6",
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
       "map": "reference",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
     {
-      "after": "3a19e6f8828be3e30e872c43f3947afdf47b7c19bb31e32657ac0386016b78d0",
-      "before": "c9ded5cc2bc342e4238a132ef3e0fc02b69521b0896366e87c054f30fd5662a6",
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
       "map": "state-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     }
   ],
-  "candidate_identity": "b221cda71236cf8da5d50965a8d9b65cce98838cedb87c2e5a876a89f99c819c",
+  "candidate_identity": "895b4470c71294203e77eee843a5614ddc6aca4e1f399b3951413ddc1d682bac",
   "compiled_artifacts": [],
-  "parent_identity": "786be5953fbbfd7aac024fe2e3a086e5f945175a9296d93656d53b6421903d28",
+  "parent_identity": "ac2b3fea5541e6a9e1db82c21375ca3e44959641fb8373af6d1fc2e512a0187a",
   "schema": 2,
   "semantic_deltas": {},
   "task": "COMPACT-VISUAL-BINDINGS-1098"
