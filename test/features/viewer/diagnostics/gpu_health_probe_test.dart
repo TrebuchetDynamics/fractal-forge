@@ -254,6 +254,47 @@ void main() {
       controller.dispose();
     });
 
+    for (final id in ['julia', 'burning_ship']) {
+      test('$id switches before viewer pixels share a float32 coordinate', () {
+        final probe = GpuHealthProbe();
+        controller.selectModule(ModuleRegistry().byId(id), animate: false);
+        controller.updateZoom(8192);
+        probe.updateViewport(controller, 1023);
+        probe.refreshPrecision(controller);
+        expect(
+          probe.rendererPlan(controller).precision.usesExtendedGpu,
+          isFalse,
+        );
+
+        // One pixel now spans 2^-23 world units. Resizing alone must
+        // invalidate the cached plan as well as the viewer's badge.
+        probe.updateViewport(controller, 1024);
+        expect(
+          probe.rendererPlan(controller).precision.usesPerturbationGpu,
+          isTrue,
+        );
+        expect(probe.deepZoomPrecisionActive, isTrue);
+        if (id == 'burning_ship') {
+          controller.updateParam('power', 3.0);
+          probe.refreshPrecision(controller);
+          expect(
+            probe.rendererPlan(controller).precision.usesExtendedGpu,
+            isFalse,
+          );
+          controller.updateParam('power', 2.0);
+          probe.refreshPrecision(controller);
+        }
+        probe.decide(
+          mode: RendererBackendMode.cpuOnly,
+          moduleId: id,
+          isAndroid: false,
+          isWeb: false,
+          controller: controller,
+        );
+        expect(probe.rendererPlan(controller).usesCpuRenderer, isTrue);
+      });
+    }
+
     test('no backend change returns GpuBackendUpdate.none', () {
       final probe = GpuHealthProbe();
 

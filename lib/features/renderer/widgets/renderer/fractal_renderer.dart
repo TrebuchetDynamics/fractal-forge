@@ -853,6 +853,8 @@ class _FractalRendererState extends State<FractalRenderer>
             dimension: module.dimension,
             zoom: controller.view.zoom,
             anchored: controller.view.deepAnchor != null,
+            shortSidePixels: MediaQuery.sizeOf(context).shortestSide *
+                MediaQuery.devicePixelRatioOf(context),
             power: (controller.params['power'] as num?)?.toDouble() ?? 2,
             variation: controller.params['variation'],
           ),
@@ -933,13 +935,19 @@ class _FractalRendererState extends State<FractalRenderer>
     // This prevents race condition where shader is used before it's ready
     if (_program == null || _loading) {
       _stopAnimationTicker(reset: !widget.animationEnabled);
-      if (!widget.showRendererIndicator) return const SizedBox.expand();
-      return Center(
-        child: FractalLoadingIndicator(
-          size: 80,
-          message: l10n.loadingShaders,
-        ),
-      );
+      final loading = widget.showRendererIndicator
+          ? Center(
+              child: FractalLoadingIndicator(
+                size: 80,
+                message: l10n.loadingShaders,
+              ),
+            )
+          : const SizedBox.expand();
+      // A pinch can switch precision shaders between the two fingers' moves.
+      // Keep its recognizer mounted until the new program is ready.
+      return _activePointers.isEmpty
+          ? loading
+          : _wrapWithGestures(loading, onTapUp: panelTap);
     }
 
     final controllerParams = controller.params;

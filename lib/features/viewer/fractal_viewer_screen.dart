@@ -699,6 +699,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         readUri: () => _shareUriFor(_activeController(context)),
       );
     }
+    _gpuProbe.updateViewport(
+      controller,
+      MediaQuery.sizeOf(context).shortestSide *
+          MediaQuery.devicePixelRatioOf(context),
+    );
     if (_lastController != controller) {
       _invalidateImage();
       // Restore against the selected backend, not the controller's CPU-safe

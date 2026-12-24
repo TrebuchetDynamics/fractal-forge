@@ -86,6 +86,7 @@ class GpuHealthProbe {
   bool _deepZoomPrecisionActive = false;
   PrecisionLadderDecision? _precisionDecisionCache;
   double? _precisionPowerCache;
+  double _shortSidePixels = 0;
   Object? _precisionVariationCache;
 
   // Readable by the GPU debug report.
@@ -143,9 +144,24 @@ class GpuHealthProbe {
       dimension: controller.module.dimension,
       zoom: controller.view.zoom,
       anchored: controller.view.deepAnchor != null,
+      shortSidePixels: _shortSidePixels,
       power: (controller.params['power'] as num?)?.toDouble() ?? 2,
       variation: controller.params['variation'],
     );
+  }
+
+  /// Re-evaluate GPU sampling when the viewport changes without a gesture.
+  void updateViewport(FractalController controller, double shortSidePixels) {
+    if (shortSidePixels == _shortSidePixels) return;
+    _shortSidePixels = shortSidePixels;
+    // A resize is not a second CPU candidate for the fallback hysteresis.
+    final cached = _precisionDecisionCache;
+    if (cached != null &&
+        cached.moduleId == controller.module.id &&
+        !cached.cpuFallbackPending &&
+        !cached.usesCpuRenderer) {
+      refreshPrecision(controller);
+    }
   }
 
   void refreshPrecision(FractalController controller) {
@@ -154,6 +170,7 @@ class GpuHealthProbe {
       dimension: controller.module.dimension,
       zoom: controller.view.zoom,
       anchored: controller.view.deepAnchor != null,
+      shortSidePixels: _shortSidePixels,
       power: (controller.params['power'] as num?)?.toDouble() ?? 2,
       variation: controller.params['variation'],
     );

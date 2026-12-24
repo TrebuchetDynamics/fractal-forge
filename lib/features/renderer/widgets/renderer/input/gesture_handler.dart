@@ -621,8 +621,9 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     var gestureStartZoom = _startView.zoom;
     var gestureStartFocalPoint = _startFocalPoint;
     var gestureFocalPoint = localFocal;
-    if (module.dimension == FractalDimension.threeD &&
-        details.pointerCount == 2 &&
+    // One finger can cross touch slop before its partner moves. Use the
+    // original span and midpoint, not that asymmetric recognition frame.
+    if (details.pointerCount == 2 &&
         _twoFingerTapDownPositions.length == 2 &&
         _activePointers.length == 2) {
       final startPointers = _twoFingerTapDownPositions.values.toList();
@@ -664,14 +665,14 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
       );
     } else if (size != null) {
       // Keep the world point under the midpoint fixed while zooming/rotating.
-      final startN = _normalizedPoint(_startFocalPoint, size, scalePx);
-      final curN = _normalizedPoint(localFocal, size, scalePx);
+      final startN = _normalizedPoint(gestureStartFocalPoint, size, scalePx);
+      final curN = _normalizedPoint(gestureFocalPoint, size, scalePx);
 
       final startRotationZ = _screenMappingRotationZFor2d(_startRotationZ);
       final currentRotationZ = _screenMappingRotationZFor2d(newRotationZ);
       final worldAtStart =
-          _rotateInv2d(startN, startRotationZ) / _startView.zoom +
-          _startView.pan;
+          _rotateInv2d(startN, startRotationZ) / gestureStartZoom +
+          gestureStartPan;
       final newCenter =
           worldAtStart - (_rotateInv2d(curN, currentRotationZ) / newZoom);
 
@@ -926,6 +927,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
       _twoFingerStartZoom = controller.view.zoom;
     } else if (_activePointers.length > 2) {
       _twoFingerTapCandidate = false;
+      _twoFingerTapDownPositions.clear();
     }
   }
 

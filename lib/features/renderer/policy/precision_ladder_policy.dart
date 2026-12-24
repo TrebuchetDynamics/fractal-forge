@@ -213,6 +213,7 @@ class PrecisionLadderPolicy {
     required double zoom,
     bool cpuFallbackActive = true,
     bool anchored = false,
+    double shortSidePixels = 0,
     double power = 2,
     Object? variation,
   }) {
@@ -233,6 +234,7 @@ class PrecisionLadderPolicy {
           moduleId: moduleId,
           zoom: zoom,
           anchored: anchored,
+          shortSidePixels: shortSidePixels,
         )) {
       return PrecisionLadderDecision(
         moduleId: moduleId,
@@ -290,13 +292,20 @@ class PrecisionLadderPolicy {
 
   bool _shouldUsePerturbationGpu({
     required bool anchored,
+    required double shortSidePixels,
     required String moduleId,
     required double zoom,
   }) {
     if (!_supportsPerturbationGpu(moduleId)) return false;
-    final lower = moduleId == 'mandelbrot'
-        ? kMandelbrotPerturbationLowerZoom
-        : _extendedGpuLowerZoom;
+    // At |coordinate| in [1, 2), adjacent float32 values are 2^-23
+    // apart. Switch before a viewer pixel (1 / shortSide / zoom) is
+    // smaller. Without a render size, retain the module's zoom-only band.
+    final lower = switch (moduleId) {
+      'mandelbrot' => kMandelbrotPerturbationLowerZoom,
+      'julia' || 'burning_ship' when shortSidePixels > 0 =>
+        math.min(_extendedGpuLowerZoom, (1 << 23) / shortSidePixels),
+      _ => _extendedGpuLowerZoom,
+    };
     // Only anchored cameras can use the inclusive deep navigation endpoint.
     return zoom >= lower &&
         (zoom < _perturbationUpperZoom ||
@@ -418,6 +427,7 @@ class PrecisionLadderHysteresis {
     required FractalDimension dimension,
     required double zoom,
     bool anchored = false,
+    double shortSidePixels = 0,
     double power = 2,
     Object? variation,
   }) {
@@ -426,6 +436,7 @@ class PrecisionLadderHysteresis {
       dimension: dimension,
       zoom: zoom,
       anchored: anchored,
+      shortSidePixels: shortSidePixels,
       power: power,
       variation: variation,
     );
@@ -442,6 +453,7 @@ class PrecisionLadderHysteresis {
       zoom: zoom,
       cpuFallbackActive: _state.cpuActive,
       anchored: anchored,
+      shortSidePixels: shortSidePixels,
       power: power,
       variation: variation,
     );
