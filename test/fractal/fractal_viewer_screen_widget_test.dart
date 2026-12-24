@@ -3500,32 +3500,32 @@ void main() {
       },
     );
 
-    testWidgets('Fourier explains unavailable analysis before activation', (
+    testWidgets('Gaussian walk retires Fourier startup failure and Retry', (
       tester,
     ) async {
-      tester.view.devicePixelRatio = 1;
-      tester.view.physicalSize = const Size(375, 667);
-      addTearDown(tester.view.resetDevicePixelRatio);
-      addTearDown(tester.view.resetPhysicalSize);
-      await tester.pumpWidget(await buildTestWidget(fourierWebPlatform: true));
+      controller.selectModule(
+        registry.byId('gaussian_prime_lattice'),
+        animate: false,
+      );
+      var starts = 0;
+      await tester.pumpWidget(
+        await buildTestWidget(
+          fourierBackendFactory: () async {
+            starts++;
+            throw StateError('failed to spawn');
+          },
+        ),
+      );
+      await tapVisibleAction(tester, 'viewerFourierFab');
       await tester.pumpAndSettle();
-      final action = await revealAction(tester, 'viewerFourierFab');
-      const reason = 'Fourier analysis requires an installed app.';
-      final data = tester
-          .getSemantics(find.bySemanticsLabel('Fourier view'))
-          .getSemanticsData();
-      expect(data.hint, contains(reason));
-      expect(data.hasAction(SemanticsAction.tap), isFalse);
-      await tester.tap(action);
+      final retry = tester.widget<SnackBarAction>(find.byType(SnackBarAction));
+      await tester.tap(find.text('Walk'));
       await tester.pumpAndSettle();
-      expect(find.byType(FourierSpectrumView), findsNothing);
-      expect(action, findsOneWidget);
-      await tester.longPress(action);
-      await tester.pumpAndSettle();
-      expect(find.text(reason), findsOneWidget);
-      await tester.pumpAndSettle();
-      expect(find.text('Open Fractal Uncertainty Lab'), findsOneWidget);
-      expect(find.byType(FourierSpectrumView), findsNothing);
+      expect(find.byKey(const Key('gaussianMoatPlot')), findsOneWidget);
+      expect(find.text('Fourier analysis could not start.'), findsNothing);
+      retry.onPressed();
+      await tester.pump();
+      expect(starts, 1);
     });
 
     testWidgets('Kaleidoscope panel follows normalized and forced state', (

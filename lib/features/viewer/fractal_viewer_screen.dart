@@ -3511,7 +3511,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             minimumSize: const Size(48, 48)),
                         onPressed: () {
                           _retireExportNotice();
-                          if (_fourierEnabled) _toggleFourier();
+                          // Walk replaces the effect toolbar without changing modules.
+                          _disableFourier();
                           _autoExploreService?.stop();
                           panel?.close(ViewerPanelClose.action);
                           setState(() {
