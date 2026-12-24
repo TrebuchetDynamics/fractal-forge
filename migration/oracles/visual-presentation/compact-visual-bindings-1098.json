@@ -1,0 +1,47 @@
+{
+  "base_revision": "55800af25bf0af00f912913d2ca14921163d5a1b",
+  "binding_changes": [
+    {
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "before": "baa3b8cf7539e46d76b6e82b9e5494003d9b9f1be55109d3b8e6c8c0dee69f85",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "895b4470c71294203e77eee843a5614ddc6aca4e1f399b3951413ddc1d682bac",
+  "compiled_artifacts": [],
+  "parent_identity": "ac2b3fea5541e6a9e1db82c21375ca3e44959641fb8373af6d1fc2e512a0187a",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "COMPACT-VISUAL-BINDINGS-1098"
+}

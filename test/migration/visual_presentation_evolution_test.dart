@@ -149,6 +149,284 @@ void _expectExactSourceOnlySuccessor(MaintenanceStage policy) {
 const _performanceStageTask = 'MIGRATION-TEST-PERFORMANCE-359';
 
 void main() {
+  group('compact binding evidence', () {
+    const policies = [
+      MaintenanceStage('START', ['common']),
+      MaintenanceStage(
+        'MOVE',
+        ['common'],
+        addedPaths: {
+          'modules': {visualFixture},
+        },
+        removedBindings: {
+          'reference': {visualFixture},
+        },
+      ),
+      MaintenanceStage('END', ['common']),
+    ];
+    final patches =
+        (jsonDecode(
+                  File(
+                    'test/fixtures/visual_binding_changes.json',
+                  ).readAsStringSync(),
+                )
+                as List)
+            .cast<Map>();
+    final initial = {
+      for (final name in [
+        ...baselineNames,
+        'state-replay',
+        'precision-replay',
+        'param-interpolation',
+        'physical-events',
+        'randomization',
+        'reference',
+      ])
+        name: {'common': '1' * 64},
+    };
+    final anchor = copy(initial)..['modules']['common'] = '2' * 64;
+    final middle = copy(anchor)..['reference'][visualFixture] = '3' * 64;
+    final moved = copy(middle)
+      ..['modules'][visualFixture] = '6' * 64
+      ..['presets']['common'] = '7' * 64;
+    moved['reference'].remove(visualFixture);
+    final end = copy(moved)..['modules']['common'] = '8' * 64;
+
+    Map full(String task, Map before, Map after) {
+      final stage = <String, dynamic>{
+        'schema': 1,
+        'task': task,
+        'base_revision': 'a' * 40,
+        'binding_maps': {
+          for (final name in initial.keys)
+            name: {'before': before[name], 'after': after[name]},
+        },
+        'semantic_deltas': task == visualSurfaceTask
+            ? {
+                'presets': [
+                  {
+                    'path': '/payload/records/0/default/view/zoom',
+                    'before': 1.0,
+                    'after': 2.0,
+                  },
+                ],
+              }
+            : {},
+        'compiled_artifacts': [
+          if (task == visualSurfaceTask)
+            {
+              'asset': visualFixture,
+              'source_sha256': '3' * 64,
+              'compiled_sha256': '4' * 64,
+              'backend_sha256': '5' * 64,
+            },
+        ],
+      };
+      seal(stage);
+      return stage;
+    }
+
+    final start = full('START', initial, anchor);
+    final surface = full(visualSurfaceTask, anchor, middle);
+    final move = full('MOVE', middle, moved);
+    final last = full('END', moved, end);
+    List<Map> load(List<Map> records) => orderedVisualStages(
+      decodeVisualStages(records.map(jsonEncode)),
+      policies: policies,
+    );
+
+    test('Python patches recover the same full chain, seals and policy', () {
+      final expected = load([last, move, surface, start]);
+      expect(load([start]), [start]);
+      expect(load([patches.last, start, patches.first]), expected.take(3));
+      final stages = load([last, ...patches.reversed, start]);
+      expect(stages, expected);
+      Map presets(double zoom) => {
+        'payload': {
+          'records': [
+            {
+              'module_id': 'mandelbulb',
+              'default': {
+                'view': {'zoom': zoom},
+              },
+            },
+          ],
+        },
+      };
+      expect(
+        evolveVisualDocument('presets', presets(1), [stages[1]]),
+        presets(2),
+      );
+      expect(
+        () => evolveVisualDocument('presets', presets(3), [stages[1]]),
+        throwsStateError,
+      );
+      for (final name in initial.keys) {
+        validateVisualSourceChain(
+          name,
+          initial[name]!,
+          end[name] as Map,
+          stages,
+          policies: policies,
+        );
+      }
+      expect(
+        stages[1]['binding_maps']['reference']['after'][visualFixture],
+        '3' * 64,
+      );
+      expect(
+        () => stages[1]['binding_maps']['reference']['after'].clear(),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => stages[2]['binding_maps']['modules']['before'].clear(),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => stages[1]['semantic_deltas']['presets'][0].clear(),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => stages[1]['compiled_artifacts'][0].clear(),
+        throwsUnsupportedError,
+      );
+      expect(
+        () => validateVisualSourceChain(
+          'modules',
+          initial['modules']!,
+          moved['modules'] as Map,
+          stages,
+          policies: policies,
+        ),
+        throwsStateError,
+      );
+    });
+
+    test('rejects malformed changes, inactive parents and broken chains', () {
+      void reject(List<Map> records, String reason) => expect(
+        () => load(records),
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'message',
+            contains(reason),
+          ),
+        ),
+      );
+      final first = patches.first;
+      final second = patches.last;
+      final repeated = jsonEncode(
+        first,
+      ).replaceFirst('{', '{"binding_changes":[],');
+      expect(
+        () => decodeVisualStages([jsonEncode(start), repeated]),
+        throwsStateError,
+      );
+      reject([first], 'parent');
+      reject([
+        start,
+        {...first}..remove('parent_identity'),
+      ], 'parent');
+      reject([
+        start,
+        {...start, 'task': 'OTHER'},
+        first,
+      ], 'ambiguous');
+      reject([
+        {...start, 'task': viewerExportStateTask},
+        first,
+      ], 'archived');
+      reject([
+        start,
+        first,
+        {...second, 'parent_identity': start['candidate_identity']},
+      ], 'fork');
+      reject([
+        first,
+        {...second, 'parent_identity': second['candidate_identity']},
+      ], 'cycl');
+      reject([start, last], 'root');
+      reject([
+        start,
+        {...first, 'binding_maps': {}},
+      ], 'binding_maps');
+      reject([
+        start,
+        {...first, 'candidate_identity': 'b' * 64},
+      ], 'identity');
+      reject([
+        start,
+        {...first, 'parent_identity': last['candidate_identity']},
+        last,
+      ], 'identity');
+      final changes = second['binding_changes'] as List;
+      final change = changes.first as Map;
+      for (final entry in <String, List>{
+        'duplicate': [change, ...changes],
+        'sorted': changes.reversed.toList(),
+        'unknown': [
+          {...change, 'map': 'other'},
+        ],
+        'no-op': [
+          {...change, 'after': null},
+        ],
+        'hash': [
+          {...change, 'after': 'invalid'},
+        ],
+        'before': [
+          {...change, 'before': 'b' * 64},
+        ],
+      }.entries) {
+        reject([
+          start,
+          first,
+          {...second, 'binding_changes': entry.value},
+        ], entry.key);
+      }
+    });
+
+    test('resealing cannot bypass policy after expansion', () {
+      for (final reason in [
+        'artifact source',
+        'semantic document',
+        'undeclared path',
+      ]) {
+        final patch = copy(patches.first);
+        final logical = copy(surface);
+        switch (reason) {
+          case 'artifact source':
+            logical['compiled_artifacts'][0]['source_sha256'] = 'f' * 64;
+            patch['compiled_artifacts'] = logical['compiled_artifacts'];
+          case 'semantic document':
+            logical['semantic_deltas']['unknown'] = [];
+            patch['semantic_deltas'] = logical['semantic_deltas'];
+          case 'undeclared path':
+            logical['binding_maps']['reference']['after']['unknown'] = 'a' * 64;
+            patch['binding_changes'].add({
+              'map': 'reference',
+              'path': 'unknown',
+              'before': null,
+              'after': 'a' * 64,
+            });
+        }
+        seal(logical);
+        patch['candidate_identity'] = logical['candidate_identity'];
+        for (final candidate in [logical, patch]) {
+          expect(
+            () => load([start, candidate]),
+            throwsA(
+              isA<StateError>().having(
+                (e) => e.message,
+                'message',
+                contains(reason),
+              ),
+            ),
+          );
+        }
+      }
+    });
+  });
+
   test('Cantor minimum zoom changes only the final wheel pan', () {
     final stage = _orderedVisualStages
         .singleWhere((s) => s['task'] == cantorFocalZoomTask);

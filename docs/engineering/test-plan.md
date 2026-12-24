@@ -773,7 +773,11 @@ Original byte/hash/canonical/source guards execute first, including the original
 
 Current inventory metadata/default/schema equality is checked against the original document **plus explicit candidate deltas**. No candidate pixels are compared to repinned original hashes. `migration/oracles/visual-presentation/01-proof.json` binds this proof seam's final sources with zero semantic changes; it is not a blank appearance approval. Original files remain under `migration/baseline/` and `migration/oracles/` unchanged.
 
-Consumers append a separate schema-1 stage under `migration/oracles/visual-presentation/` on their final source:
+Consumers append a separate **schema 2** stage under `migration/oracles/visual-presentation/` on their final source. Existing schema 1 stages remain full anchors. Do not edit, convert or delete historical files or the archive.
+
+- On disk, replace `binding_maps` with `parent_identity` (the exact `candidate_identity` of the unique preceding active stage) and a nonempty `binding_changes` list. Each object has exactly `map`, `path`, `before`, `after`. Sort strictly by `(map, path)`; include only changes, once per affected map. Use lowercase 64-digit SHA-256 values; `null` means absent, only on the old side of an authorized addition or the new side of an authorized removal. A path in one collector does not imply membership in another.
+- Replay starts with the parent's complete `after` bundle as both sides of the new record. Check every old value, apply each change only to its named `after` map, then remove the two transport fields and restore `schema: 1` and `binding_maps`. Resolve parents by identity, never file order, archive or Git history. All policy and adjacency checks apply to this expanded record. Later full records must connect by the same complete bundles.
+- Keep `task`, `base_revision`, `semantic_deltas`, `compiled_artifacts`, `candidate_identity` and all kind-specific fields unchanged. The following rules describe the logical evidence (including the original pilot tasks):
 
 - `VISUAL-RICHNESS-SCULPTURAL-SURFACE` for issue #10, or `VISUAL-RICHNESS-CURATED-DEFAULTS` for issue #11; unknown/duplicate tasks fail. `base_revision` names the actual full base commit.
 - `binding_maps` contains all eleven named maps, each with complete `before` and `after` source SHA-256 dictionaries. Start from the adjacent terminal candidate (or historical terminal for the proof). Recompute actual current collector maps; never predict a future hash. Removed bindings, undeclared paths, missing/extra maps, stale current bindings and broken/ambiguous adjacency fail. Adjacency uses complete eleven-map bundles, not independent per-map orders; semantic deltas follow the same unique chain. The old stage policies and full maps are not widened or rewritten.
@@ -781,7 +785,7 @@ Consumers append a separate schema-1 stage under `migration/oracles/visual-prese
 - Only the five pilot default view/colorScheme records may evolve: Mandelbrot, Burning Ship, Newton z3, Mandelbulb and Mandelbox. Only the three 2D colorScheme schema defaults may change. The two 3D schema defaults remain legacy; max/options may append only Sculptural ID4/8, and new defaultPreset params explicitly select that added style. Existing named presets, including Classic/copyWith descendants, must remain fully explicit and unchanged.
 - Optional `/payload/records/-` in `shader-contracts` adds exactly `test/shaders/sculptural_surface_fixture.frag`, registered once in pubspec with a source binding and no module/catalog ID. Its only floats are `uResolution(vec2)` slots0–1 and `uCase(float)` slot2. No second/unlisted asset or changed production uniform contract is admitted. Without registration there is no added record. Positive exact-fixture and extra-asset negatives run offline.
 - `compiled_artifacts` entries contain `asset`, `source_sha256`, `compiled_sha256`, `backend_sha256`; source must match the candidate reference map and the actual current compiled artifact is checked during readback on that backend. No entries are preapproved by the proof stage.
-- `candidate_identity` is the SHA-256 of canonical JSON of `{binding_maps, semantic_deltas, compiled_artifacts}` (sorted object keys, preserved list order, trailing newline). Empty source-change approvals fail. Run **both** original and candidate checks after appending; never edit an original oracle/clock sidecar to fix a rejection.
+- `candidate_identity` is the SHA-256 of canonical JSON of the **expanded** `{binding_maps, semantic_deltas, compiled_artifacts}` plus any existing kind-specific identity fields (catalog `kind`, `added_module_ids`, `added_paths`, `changed_paths`, or `module_semantics_test_binding`). Use sorted object keys, preserved list order, two-space indentation and a trailing newline. Never hash the patch as the candidate. Empty source-change approvals fail. Run **both** original and candidate checks after appending; never edit an original oracle/clock sidecar to fix a rejection.
 
 ### Check and append a source-only maintenance stage
 
@@ -796,7 +800,19 @@ python3 tool/provenance_stage.py add TASK --base REVISION
 
 For `add`, replace `TASK` with a unique task name and `REVISION` with the full 40-digit hexadecimal SHA of the actual base commit. The command refuses a duplicate task or a clean binding set. It appends one `MaintenanceStage` record to the [`maintenanceStages` table](../../test/migration/support/visual_presentation_evolution.dart) before hashing that bound file, then writes `<task in lower case>.json` in the [visual presentation oracle directory](../../migration/oracles/visual-presentation/). The stage starts from the terminal active candidate's `after` maps, never from an archived record. For intended binding removals, pass `--drop PATH [PATH ...]`; restore missing files that should still be bound. Run `check` again to verify the working tree is covered.
 
-The tool only writes source-only stages: `semantic_deltas` stays `{}` and `compiled_artifacts` stays `[]`. It cannot determine whether your change needs semantic deltas or compiled artifact evidence. It also does not recompute the Dart import closures: when an import is added or removed, a binding may need to be added or removed. Resolve any resulting closure or semantic differences explicitly instead of relying on a clean `check`. **`flutter test test/migration` remains the gate.**
+`add` only authors source-only stages: `semantic_deltas` stays `{}` and `compiled_artifacts` stays `[]`. It cannot determine whether your change needs semantic deltas or compiled artifact evidence. It also does not recompute the Dart import closures: when an import is added or removed, a binding may need to be added or removed. Resolve any resulting closure or semantic differences explicitly instead of relying on a clean `check`. **`flutter test test/migration` remains the gate.**
+
+For a **new, uncommitted semantic candidate** only, prepare the complete logical schema 1 JSON outside the active directory and archive, including the final source maps, required policy, deltas, artifacts and computed identity. Convert offline from the repository root, for example:
+
+```sh
+python3 tool/provenance_stage.py compact /tmp/new-task.full.json > /tmp/new-task.json
+# After success, inspect the patch and move it to a new, unused filename.
+mv -n /tmp/new-task.json migration/oracles/visual-presentation/new-task.json
+python3 tool/provenance_stage.py check
+flutter test --no-pub test/migration
+```
+
+`compact INPUT` writes only to stdout after checking terminal adjacency, identity and lossless round trip. Do not redirect directly into the scanned directory: the shell creates the output before the scan. If the terminal moved, rebuild the draft from the new terminal and recompute its identity. Conversion does not infer or approve semantics, register a task or validate compiled bytes. A clean `check` is only source coverage; the full Dart migration gate remains required.
 
 Failures begin `Visual presentation:` and distinguish undeclared semantics/paths, stale bindings and broken adjacency. Repair by correcting the bounded change and appending its exact final-source stage, not by blessing altered history. The host count regression also requires the concrete incomplete-capture error and repair instruction; a missing plugin or skipped shader cannot become a green run.
 
