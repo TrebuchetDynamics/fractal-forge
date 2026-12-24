@@ -7589,6 +7589,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'اختيار الألوان. اضغط مطوّلًا للاختيار العشوائي';
 
   @override
+  String get fullscreenExitHint => 'اضغط مرة واحدة لإظهار زر الخروج.';
+
+  @override
   String get fullscreenAutoHideExit => 'إخفاء زر الخروج تلقائيًا';
 
   @override

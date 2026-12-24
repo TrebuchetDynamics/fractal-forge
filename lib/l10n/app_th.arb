@@ -3283,6 +3283,7 @@
   "viewerAllControls": "แสดงตัวควบคุมทั้งหมด",
   "viewerEditTools": "แก้ไขแฟร็กทัล",
   "viewerChooseColors": "เลือกสี กดค้างเพื่อสุ่ม",
+  "fullscreenExitHint": "แตะหนึ่งครั้งเพื่อแสดงปุ่มออก",
   "fullscreenAutoHideExit": "ซ่อนปุ่มออกโดยอัตโนมัติ",
   "viewerToolOptions": "ตัวเลือก",
   "viewerActionSettingsPalette": "ตั้งค่าจานสี",

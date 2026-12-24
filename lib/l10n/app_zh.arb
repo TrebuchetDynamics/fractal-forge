@@ -3280,6 +3280,7 @@
   "viewerAllControls": "顯示所有控制項",
   "viewerEditTools": "編輯碎形",
   "viewerChooseColors": "選擇顏色。長按可隨機設定",
+  "fullscreenExitHint": "輕觸一下即可顯示退出按鈕。",
   "fullscreenAutoHideExit": "自動隱藏退出按鈕",
   "viewerToolOptions": "選項",
   "viewerActionSettingsPalette": "色盤設定",

@@ -7583,6 +7583,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Renkleri seçin. Rastgele seçim için basılı tutun.';
 
   @override
+  String get fullscreenExitHint =>
+      'Çıkış düğmesini göstermek için bir kez dokunun.';
+
+  @override
   String get fullscreenAutoHideExit => 'Çıkış düğmesini otomatik gizle';
 
   @override

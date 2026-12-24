@@ -3391,6 +3391,7 @@
   "viewerAllControls": "모든 컨트롤 표시",
   "viewerEditTools": "프랙탈 편집",
   "viewerChooseColors": "색상 선택. 길게 누르면 무작위로 설정합니다.",
+  "fullscreenExitHint": "한 번 탭하면 종료 버튼이 표시됩니다.",
   "fullscreenAutoHideExit": "종료 버튼 자동 숨김",
   "viewerToolOptions": "옵션",
   "viewerActionSettingsPalette": "팔레트 설정",

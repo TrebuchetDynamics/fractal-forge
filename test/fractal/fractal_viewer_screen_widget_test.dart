@@ -72,6 +72,16 @@ Uint8List _cameraBytes(FractalViewState view) {
   return bytes.buffer.asUint8List();
 }
 
+class _RejectFullscreenWrite extends _CountingSessionPreferences {
+  _RejectFullscreenWrite(super.preferences);
+
+  @override
+  Object? get(String key) => _preferences.get(key);
+
+  @override
+  Future<bool> setBool(String key, bool value) async => false;
+}
+
 class _CountingSessionPreferences implements SharedPreferences {
   _CountingSessionPreferences(this._preferences);
 
@@ -1742,6 +1752,11 @@ void main() {
           );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('viewerBackToCatalogButton')), findsNothing);
+      await tester.tapAt(const Offset(240, 300));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Exit fullscreen view'), findsNothing);
+      expect(find.byKey(const Key('viewerToolbarScroll')), findsNothing);
+      expect(find.text('Tap once to show the exit button.'), findsNothing);
     });
 
     Future<_CountingSessionPreferences> countSessionWrites() async {
@@ -4569,6 +4584,181 @@ void main() {
       historyProvider.cancelPendingRecord();
     });
 
+    testWidgets(
+      'fullscreen write failure restores the switch without entering',
+      (tester) async {
+        rendererSettings.dispose();
+        rendererSettings = RendererSettingsService(
+          _RejectFullscreenWrite(await SharedPreferences.getInstance()),
+        );
+        await tester.pumpWidget(await buildTestWidget());
+        await tester.longPress(
+          await revealAction(tester, 'viewerFullscreenButton'),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Auto-hide exit button'));
+        await tester.pumpAndSettle();
+        expect(
+          find.text('Could not save this change. Try again.'),
+          findsOneWidget,
+        );
+        expect(
+          tester.widget<SwitchListTile>(find.byType(SwitchListTile)).value,
+          isTrue,
+        );
+        expect(find.byTooltip('Exit fullscreen view'), findsNothing);
+      },
+    );
+
+    testWidgets('fullscreen hides walk controls but retains the current walk', (
+      tester,
+    ) async {
+      controller.selectModule(
+        registry.byId('uniform_spanning_tree'),
+        animate: false,
+      );
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Reset walk'));
+      await tester.pumpAndSettle();
+      expect(find.text('Walk step 0'), findsOneWidget);
+      await tester.tap(await revealAction(tester, 'viewerFullscreenButton'));
+      await tester.pumpAndSettle();
+      expect(find.byTooltip('Reset walk'), findsNothing);
+      expect(find.text('Walk step 0'), findsNothing);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(find.text('Walk step 0'), findsOneWidget);
+    });
+
+    testWidgets(
+      'fullscreen hint, reveal and exit preserve Julia and the strip',
+      (tester) async {
+        tester.view.physicalSize = const Size(360, 800);
+        tester.view.devicePixelRatio = 1;
+        addTearDown(tester.view.reset);
+        controller.selectModule(registry.byId('julia_dual'), animate: false);
+        await tester.pumpWidget(await buildTestWidget());
+        final enter = await revealAction(tester, 'viewerFullscreenButton');
+        final exit = find.byTooltip('Exit fullscreen view');
+        final hint = find.text('Tap once to show the exit button.');
+        final position = tester.getCenter(enter);
+        await tester.longPress(enter);
+        await tester.pumpAndSettle();
+        expect(hint, findsOneWidget);
+        expect(exit, findsNothing);
+        await tester.tap(find.text('Auto-hide exit button'));
+        await tester.pumpAndSettle();
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(enter.hitTestable(), findsOneWidget);
+        expect(rendererSettings.fullscreenAutoHide, isFalse);
+        await tester.tap(enter);
+        await tester.pumpAndSettle();
+        expect(hint, findsOneWidget);
+        await tester.pump(const Duration(seconds: 5));
+        expect(hint, findsNothing);
+        await tester.tap(exit);
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(enter), position);
+
+        await tester.longPress(enter);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Auto-hide exit button'));
+        await tester.pumpAndSettle();
+        expect(rendererSettings.fullscreenAutoHide, isTrue);
+        final before = controller.view;
+        final params = controller.params;
+        final count = historyProvider.historyCount;
+        await tester.tap(enter);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('viewerPanel')), findsNothing);
+        expect(hint, findsNothing);
+        await tester.pump(const Duration(seconds: 4));
+        await tester.pumpAndSettle();
+        expect(exit.hitTestable(), findsNothing);
+        const point = Offset(48, 340);
+        final tap = await tester.startGesture(point);
+        await tester.pump(const Duration(milliseconds: 80));
+        await tap.up();
+        await tester.pump(const Duration(seconds: 1));
+        expect(controller.params, params);
+        expect(historyProvider.historyCount, count);
+        await tester.tap(exit);
+        await tester.pumpAndSettle();
+        expect(tester.getCenter(enter), position);
+        expect(
+          tester.element(enter).read<FractalController>(),
+          same(controller),
+        );
+        expect(controller.view.pan, before.pan);
+        expect(controller.view.zoom, before.zoom);
+        expect(controller.view.rotation, before.rotation);
+        await tester.tapAt(const Offset(105, 340));
+        await tester.pump(const Duration(milliseconds: 500));
+        expect(controller.params, isNot(params));
+        historyProvider.cancelPendingRecord();
+      },
+    );
+
+    for (final module in ['mandelbrot', 'julia_dual']) {
+      testWidgets(
+        '$module fullscreen idle allows drag, pinch, wheel and double tap',
+        (tester) async {
+          controller.selectModule(registry.byId(module), animate: false);
+          await tester.pumpWidget(await buildTestWidget());
+          await tester.tap(
+            await revealAction(tester, 'viewerFullscreenButton'),
+          );
+          final exit = find.byTooltip('Exit fullscreen view');
+          Future<void> idle() async {
+            await tester.pumpAndSettle();
+            await tester.pump(const Duration(seconds: 4));
+            await tester.pumpAndSettle();
+            expect(exit.hitTestable(), findsNothing);
+          }
+
+          const point = Offset(200, 240);
+          await idle();
+          final pan = controller.view.pan.clone();
+          await tester.dragFrom(point, const Offset(80, 0));
+          await tester.pumpAndSettle();
+          expect(controller.view.pan.x, isNot(pan.x));
+          await idle();
+          var zoom = controller.view.zoom;
+          final left = await tester.startGesture(point - const Offset(40, 0));
+          final right = await tester.startGesture(point + const Offset(40, 0));
+          await tester.pump();
+          await left.moveBy(const Offset(-30, 0));
+          await right.moveBy(const Offset(30, 0));
+          await tester.pump();
+          await left.up();
+          await right.up();
+          await tester.pumpAndSettle();
+          expect(controller.view.zoom, greaterThan(zoom));
+          await idle();
+          zoom = controller.view.zoom;
+          await tester.sendEventToBinding(
+            const PointerScrollEvent(
+              position: point,
+              scrollDelta: Offset(0, -120),
+            ),
+          );
+          expect(controller.view.zoom, greaterThan(zoom));
+          await idle();
+          zoom = controller.view.zoom;
+          final seed = controller.params['juliaCReal'];
+          await tester.tapAt(point);
+          await tester.pump(const Duration(milliseconds: 80));
+          await tester.tapAt(point);
+          await tester.pumpAndSettle();
+          expect(controller.view.zoom, closeTo(zoom * 2, 1e-6));
+          expect(controller.params['juliaCReal'], seed);
+          historyProvider.cancelPendingRecord();
+        },
+      );
+    }
+
     testWidgets('fullscreen FAB collapses controls and restores them',
         (tester) async {
       await tester.pumpWidget(await buildTestWidget());
@@ -5978,27 +6168,34 @@ void main() {
       expect(find.byKey(const Key('fractalViewerRoot')), findsOneWidget);
     }, variant: TargetPlatformVariant.only(TargetPlatform.android));
 
-    testWidgets('system Back cancels an active image export before route pop',
-        (tester) async {
-      final exportService = _BlockingExportService();
+    for (final key in ['system Back', 'Escape']) {
+      testWidgets('$key cancels an active image export before route pop', (
+        tester,
+      ) async {
+        final exportService = _BlockingExportService();
 
-      await tester
-          .pumpWidget(await buildTestWidget(exportService: exportService));
-      await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
-      await tester.pumpAndSettle();
-      await tapVisibleAction(tester, 'exportSaveButton');
-      await tester.pump();
+        await tester
+            .pumpWidget(await buildTestWidget(exportService: exportService));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byKey(const ValueKey('viewerExportButton')));
+        await tester.pumpAndSettle();
+        await tapVisibleAction(tester, 'exportSaveButton');
+        await tester.pump();
 
-      expect(exportService.coordinator.isBusy, isTrue);
-      expect(find.byKey(const Key('fractalViewerRoot')), findsOneWidget);
+        expect(exportService.coordinator.isBusy, isTrue);
+        expect(find.byKey(const Key('fractalViewerRoot')), findsOneWidget);
 
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
+        if (key == 'system Back') {
+          await tester.binding.handlePopRoute();
+        } else {
+          await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        }
+        await tester.pumpAndSettle();
 
-      expect(exportService.coordinator.isBusy, isFalse);
-      expect(find.byKey(const Key('fractalViewerRoot')), findsOneWidget);
-    });
+        expect(exportService.coordinator.isBusy, isFalse);
+        expect(find.byKey(const Key('fractalViewerRoot')), findsOneWidget);
+      });
+    }
 
     testWidgets('performance family route hides core viewer chrome',
         (tester) async {

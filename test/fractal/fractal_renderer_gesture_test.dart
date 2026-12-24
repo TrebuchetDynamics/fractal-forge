@@ -20,6 +20,7 @@ void main() {
     FractalController controller, {
     Locale? locale,
     VoidCallback? onPanelTap,
+    bool revealOnly = false,
     Size surfaceSize = const Size(300, 300),
     RendererSettingsService? settings,
     VoidCallback? onOpenControls,
@@ -50,6 +51,7 @@ void main() {
             height: surfaceSize.height,
             child: FractalRenderer(
               onPanelTap: onPanelTap,
+              revealOnly: revealOnly,
               onOpenControls: onOpenControls,
               onOpenPresets: onOpenPresets,
               onOpenExport: onOpenExport,
@@ -63,6 +65,28 @@ void main() {
       ),
     );
   }
+
+  testWidgets('a reveal tap reserves the pointer across a Julia rebuild', (
+    tester,
+  ) async {
+    final registry = ModuleRegistry();
+    final controller = FractalController(registry);
+    addTearDown(controller.dispose);
+    controller.selectModule(registry.byId('julia_dual'), animate: false);
+    final params = controller.params;
+    final zoom = controller.view.zoom;
+    const point = Offset(48, 100);
+    await tester.pumpWidget(buildTestWidget(controller, revealOnly: true));
+    final touch = await tester.startGesture(point);
+    await tester.pumpWidget(buildTestWidget(controller));
+    await touch.up();
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(controller.params, params);
+    expect(controller.view.zoom, zoom);
+    await tester.tapAt(const Offset(100, 100));
+    await tester.pump(const Duration(milliseconds: 500));
+    expect(controller.params, isNot(params));
+  });
 
   testWidgets('panel dismissal cannot seed raw zoom; wheel stays live', (
     tester,

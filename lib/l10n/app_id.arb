@@ -2566,6 +2566,7 @@
   "viewerAllControls": "Tampilkan semua kontrol",
   "viewerEditTools": "Ubah fraktal",
   "viewerChooseColors": "Pilih warna. Tekan lama untuk mengacak",
+  "fullscreenExitHint": "Ketuk sekali untuk menampilkan tombol keluar.",
   "fullscreenAutoHideExit": "Sembunyikan tombol keluar secara otomatis",
   "viewerToolOptions": "Opsi",
   "viewerActionSettingsPalette": "Setelan palet",

@@ -154,7 +154,11 @@ class FractalRenderer extends StatefulWidget {
   /// Dismiss a keyframe editor on a single tap, but allow camera double taps.
   final VoidCallback? onCameraTap;
 
-  /// Whether a tap is reserved for a viewer editor instead of canvas actions.
+  /// Reserve an ordinary tap for revealing hidden chrome. Unlike an editor,
+  /// this still allows the first tap of a deliberate camera double tap.
+  final bool revealOnly;
+
+  /// Whether a panel owns all discrete taps instead of canvas actions.
   bool get suppressCanvasTaps => onPanelTap != null;
 
   /// Whether gesture input (pan, zoom, rotate) is enabled.
@@ -198,7 +202,7 @@ class FractalRenderer extends StatefulWidget {
   /// When absent, the renderer computes the pure immediate decision itself.
   final RendererPlan? renderPlan;
 
-  /// Whether to show backend/high-precision badges over the rendered image.
+  /// Whether to show renderer badges, readouts and module controls over the art.
   final bool showRendererIndicator;
 
   /// Top-start position of the status indicator, outside the capture boundary.
@@ -228,6 +232,7 @@ class FractalRenderer extends StatefulWidget {
     this.boundaryKey,
     this.gesturesEnabled = true,
     this.onPanelTap,
+    this.revealOnly = false,
     this.onCameraTap,
     this.onOpenControls,
     this.onOpenPresets,
@@ -396,7 +401,11 @@ class _FractalRendererState extends State<FractalRenderer>
           onSecondaryTapUp: widget.suppressCanvasTaps ? null : _onSecondaryTap,
           // Also handle semantic activation (no raw pointer events on web).
           onTap: widget.onPanelTap ?? widget.onCameraTap,
-          onTapUp: widget.suppressCanvasTaps || widget.onCameraTap != null
+          // Don't register a tap recognizer on the revealing down. The viewer
+          // can rebuild with visible chrome before this pointer is released.
+          onTapUp: widget.revealOnly ||
+                  widget.suppressCanvasTaps ||
+                  widget.onCameraTap != null
               ? null
               : onTapUp,
           child: content,
@@ -451,6 +460,7 @@ class _FractalRendererState extends State<FractalRenderer>
     final l10n = messagesOf(context);
     final controller = context.watch<FractalController>();
     final module = controller.module;
+    final showControls = widget.gesturesEnabled && widget.showRendererIndicator;
 
     const logPolarLimit = PrecisionLadderPolicy.mandelbrotLogPolarMaxZoom;
     final beyondLogPolarLimit =
@@ -535,7 +545,7 @@ class _FractalRendererState extends State<FractalRenderer>
         view: controller.view,
         boundaryKey: widget.boundaryKey,
         transparent: controller.transparentBackground,
-        onReseed: widget.gesturesEnabled
+        onReseed: showControls
             ? (seed) => controller.updateParam('seed', seed)
             : null,
       ));
@@ -549,7 +559,7 @@ class _FractalRendererState extends State<FractalRenderer>
         view: controller.view,
         boundaryKey: widget.boundaryKey,
         transparent: controller.transparentBackground,
-        interactive: widget.gesturesEnabled,
+        interactive: showControls,
       ));
     }
 
@@ -561,7 +571,7 @@ class _FractalRendererState extends State<FractalRenderer>
         view: controller.view,
         boundaryKey: widget.boundaryKey,
         transparent: controller.transparentBackground,
-        onRebuild: widget.gesturesEnabled ? controller.resetView : null,
+        onRebuild: showControls ? controller.resetView : null,
       ));
     }
 
@@ -574,7 +584,7 @@ class _FractalRendererState extends State<FractalRenderer>
         view: controller.view,
         boundaryKey: widget.boundaryKey,
         transparent: controller.transparentBackground,
-        interactive: widget.gesturesEnabled,
+        interactive: showControls,
       ));
     }
 
@@ -582,6 +592,7 @@ class _FractalRendererState extends State<FractalRenderer>
       _stopAnimationTicker(reset: !widget.animationEnabled);
       widget.renderSnapshotSink?.snapshot = null;
       return UniformSpanningTreeView(
+        showControls: showControls,
         clearance: widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy),
         params: controller.params,
         view: controller.view,
@@ -619,7 +630,7 @@ class _FractalRendererState extends State<FractalRenderer>
         return _wrapWithGestures(Dla3DView(
           frame: DlaFrame(state),
           boundaryKey: widget.boundaryKey,
-          readoutClearance: widget.gesturesEnabled
+          readoutClearance: showControls
               ? widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy)
               : null,
         ));
@@ -628,7 +639,7 @@ class _FractalRendererState extends State<FractalRenderer>
         return _wrapWithGestures(HenonRecurrenceView(
           frame: HenonRecurrenceFrame(state),
           boundaryKey: widget.boundaryKey,
-          readoutClearance: widget.gesturesEnabled
+          readoutClearance: showControls
               ? widget.readoutClearance.copyWith(top: widget.indicatorOffset?.dy)
               : null,
         ));
@@ -647,7 +658,7 @@ class _FractalRendererState extends State<FractalRenderer>
         view: controller.view,
         boundaryKey: widget.boundaryKey,
         transparent: controller.transparentBackground,
-        interactive: widget.gesturesEnabled,
+        interactive: showControls,
       ));
     }
 
@@ -660,6 +671,7 @@ class _FractalRendererState extends State<FractalRenderer>
         boundaryKey: widget.boundaryKey,
         animationEnabled: widget.animationEnabled,
         interactive: widget.gesturesEnabled,
+        showControls: showControls,
         wrapCanvas: (child) => !widget.gesturesEnabled
             ? child
             : GestureDetector(
@@ -684,7 +696,7 @@ class _FractalRendererState extends State<FractalRenderer>
     if (module.id == 'epicycles') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
       return EpicyclesView(
-        suppressCanvasTaps: widget.suppressCanvasTaps,
+        suppressCanvasTaps: widget.suppressCanvasTaps || widget.revealOnly,
         key: ObjectKey(controller),
         boundaryKey: widget.boundaryKey,
         params: controller.params,
@@ -692,6 +704,7 @@ class _FractalRendererState extends State<FractalRenderer>
         onCustomPath: () => controller.updateParam('path', epicyclesCustomPath),
         animationEnabled: widget.animationEnabled,
         interactive: widget.gesturesEnabled,
+        showControls: showControls,
         transparent: controller.transparentBackground,
       );
     }
@@ -703,6 +716,7 @@ class _FractalRendererState extends State<FractalRenderer>
         controller: controller,
         animationEnabled: widget.animationEnabled,
         controlsEnabled: widget.gesturesEnabled,
+        showControls: showControls,
         wrapCanvas: _wrapWithGestures,
       );
     }
@@ -712,7 +726,7 @@ class _FractalRendererState extends State<FractalRenderer>
           RendererBackendMode.auto;
       return _wrapWithGestures(
           NumberWallExactRenderer(
-            suppressCanvasTaps: widget.suppressCanvasTaps,
+            suppressCanvasTaps: widget.suppressCanvasTaps || widget.revealOnly,
             boundaryKey: widget.boundaryKey,
             showIndicator: widget.showRendererIndicator,
             indicatorOffset: widget.indicatorOffset,

@@ -906,7 +906,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
     _activePointers[event.pointer] = event.localPosition;
     _fluidPointerLocal = event.localPosition;
     _fluidPointerVelocity = Offset.zero;
-    _fluidPointerActive = !widget.suppressCanvasTaps;
+    _fluidPointerActive = !widget.suppressCanvasTaps && !widget.revealOnly;
     _updateFluidSecondaryPointer(event.pointer);
 
     if (_activePointers.length > 1) {

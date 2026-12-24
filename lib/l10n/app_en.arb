@@ -2869,6 +2869,8 @@
   "@viewerAllControls": {"description": "Tooltip and spoken label on the Edit panel expand button. Opens the full list of controls, including individual sliders."},
   "viewerEditTools": "Edit fractal",
   "viewerChooseColors": "Choose colors. Long press to randomize",
+  "fullscreenExitHint": "Tap once to show the exit button.",
+  "@fullscreenExitHint": {"description": "Brief first-use hint over the artwork and subtitle of the Fullscreen auto-hide switch. Explain that one tap reveals the exit button, not that it exits."},
   "fullscreenAutoHideExit": "Auto-hide exit button",
   "@fullscreenAutoHideExit": {"description": "Switch in the viewer Fullscreen panel. Hide the exit control after inactivity; keep this label short for phones."},
   "viewerToolOptions": "Options",

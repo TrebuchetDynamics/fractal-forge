@@ -2552,6 +2552,7 @@
   "viewerAllControls": "Mostra tutti i controlli",
   "viewerEditTools": "Modifica frattale",
   "viewerChooseColors": "Scegli i colori. Tieni premuto per sceglierli a caso",
+  "fullscreenExitHint": "Tocca una volta per mostrare il pulsante di uscita.",
   "fullscreenAutoHideExit": "Nascondi automaticamente il pulsante di uscita",
   "viewerToolOptions": "Opzioni",
   "viewerActionSettingsPalette": "Impostazioni tavolozza",

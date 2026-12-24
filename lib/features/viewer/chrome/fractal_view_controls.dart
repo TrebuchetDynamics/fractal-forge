@@ -127,6 +127,7 @@ class FractalViewControls extends StatelessWidget {
           // In the shared scroll column, keep one scrolling target in debug mode.
           height: !sideRail || (compactViewport && debug) ? target : null,
           child: FocusTraversalGroup(
+            key: PageStorageKey(axis),
             policy: OrderedTraversalPolicy(),
             child: Flex(
               direction: axis,
@@ -266,14 +267,21 @@ class FractalViewControls extends StatelessWidget {
       tool: ViewerTool.fullscreen,
       trigger: panels.trigger(ViewerTool.fullscreen),
       title: l10n.tooltipFullscreen,
-      preferredSize: const Size(320, 144),
+      preferredSize: const Size(320, 168),
       builder: (context, panel) {
         final settings = context.watch<RendererSettingsService>();
         return SwitchListTile.adaptive(
           title: Text(l10n.fullscreenAutoHideExit),
+          subtitle: Text(l10n.fullscreenExitHint),
           value: settings.fullscreenAutoHide,
-          onChanged: (value) {
-            if (panel.isCurrent) settings.setFullscreenAutoHide(value);
+          onChanged: (value) async {
+            if (!panel.isCurrent) return;
+            final saved = await settings.setFullscreenAutoHide(value);
+            if (!saved && context.mounted && panel.isCurrent) {
+              ScaffoldMessenger.of(context).showSnackBar(
+                SnackBar(content: Text(l10n.settingsPreferenceSaveFailed)),
+              );
+            }
           },
         );
       },

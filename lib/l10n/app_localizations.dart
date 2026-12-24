@@ -14087,6 +14087,12 @@ abstract class AppLocalizations {
   /// **'Choose colors. Long press to randomize'**
   String get viewerChooseColors;
 
+  /// Brief first-use hint over the artwork and subtitle of the Fullscreen auto-hide switch. Explain that one tap reveals the exit button, not that it exits.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap once to show the exit button.'**
+  String get fullscreenExitHint;
+
   /// Switch in the viewer Fullscreen panel. Hide the exit control after inactivity; keep this label short for phones.
   ///
   /// In en, this message translates to:

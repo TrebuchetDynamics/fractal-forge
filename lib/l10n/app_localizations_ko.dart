@@ -7339,6 +7339,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get viewerChooseColors => '색상 선택. 길게 누르면 무작위로 설정합니다.';
 
   @override
+  String get fullscreenExitHint => '한 번 탭하면 종료 버튼이 표시됩니다.';
+
+  @override
   String get fullscreenAutoHideExit => '종료 버튼 자동 숨김';
 
   @override

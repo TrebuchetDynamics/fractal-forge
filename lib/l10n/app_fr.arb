@@ -2575,6 +2575,7 @@
   "viewerAllControls": "Afficher toutes les commandes",
   "viewerEditTools": "Modifier la fractale",
   "viewerChooseColors": "Choisir les couleurs. Appuyez longuement pour les tirer au hasard.",
+  "fullscreenExitHint": "Touchez une fois pour afficher le bouton de sortie.",
   "fullscreenAutoHideExit": "Masquer automatiquement le bouton de sortie",
   "viewerToolOptions": "Options",
   "@viewerToolOptions": {"description": "Invariant: “Options” is also the French term in this context."},

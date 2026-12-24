@@ -3283,6 +3283,7 @@
   "viewerAllControls": "Показать все элементы управления",
   "viewerEditTools": "Изменить фрактал",
   "viewerChooseColors": "Выбрать цвета. Удерживайте для случайного выбора",
+  "fullscreenExitHint": "Коснитесь экрана один раз, чтобы показать кнопку выхода.",
   "fullscreenAutoHideExit": "Автоматически скрывать кнопку выхода",
   "viewerToolOptions": "Параметры",
   "viewerActionSettingsPalette": "Настройки палитры",

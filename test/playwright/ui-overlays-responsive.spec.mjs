@@ -181,7 +181,7 @@ async function openSurface(page, row, c) {
   const shareSurface = (options) => surface('actionShare', { title: t('actionShare').first(), ...options });
   switch (row.state) {
     case 'fullscreen-settings':
-      return panel(b('tooltipFullscreen'), 'tooltipFullscreen', { marker: effect('fullscreenAutoHideExit') });
+      return panel(b('tooltipFullscreen'), 'tooltipFullscreen', { marker: starts('switch', 'fullscreenAutoHideExit') });
     case 'report-notes': {
       await b('tooltipReportFractal').click();
       const copy = b('actionCopy');

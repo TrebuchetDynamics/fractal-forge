@@ -7668,6 +7668,10 @@ class AppLocalizationsEs extends AppLocalizations {
       'Elegir colores. Mantén pulsado para aleatorizar';
 
   @override
+  String get fullscreenExitHint =>
+      'Toca una vez para mostrar el botón de salida.';
+
+  @override
   String get fullscreenAutoHideExit =>
       'Ocultar automáticamente el botón de salida';
 

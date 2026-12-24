@@ -3307,6 +3307,7 @@
   "viewerAllControls": "Hiện tất cả các điều khiển",
   "viewerEditTools": "Chỉnh sửa fractal",
   "viewerChooseColors": "Chọn màu. Nhấn giữ để chọn ngẫu nhiên",
+  "fullscreenExitHint": "Chạm một lần để hiện nút thoát.",
   "fullscreenAutoHideExit": "Tự động ẩn nút thoát",
   "viewerToolOptions": "Tùy chọn",
   "viewerActionSettingsPalette": "Cài đặt bảng màu",

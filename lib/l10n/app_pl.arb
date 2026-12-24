@@ -3298,6 +3298,7 @@
   "viewerAllControls": "Pokaż wszystkie elementy sterujące",
   "viewerEditTools": "Edytuj fraktal",
   "viewerChooseColors": "Wybierz kolory. Przytrzymaj, aby losować.",
+  "fullscreenExitHint": "Stuknij raz, aby wyświetlić przycisk wyjścia.",
   "fullscreenAutoHideExit": "Automatycznie ukrywaj przycisk wyjścia",
   "viewerToolOptions": "Opcje",
   "viewerActionSettingsPalette": "Ustawienia palety",

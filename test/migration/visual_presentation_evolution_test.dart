@@ -462,7 +462,7 @@ void main() {
   });
 
   // Preserve the original Canvas and localized sources. Only Epicycles
-  // then changes its pointer handling for the viewer panel.
+  // then changes panel input and fullscreen control visibility.
   void expectLocalizedCanvasBinding(Map addition, String view) {
     final messages = _orderedVisualStages
         .singleWhere((s) => s['task'] == 'USER-MESSAGES-639');
@@ -476,7 +476,12 @@ void main() {
       final gesture = panel['binding_maps']['reference'];
       expect(gesture['before'][view], reference['after'][view]);
       expect(gesture['after'][view], isNot(gesture['before'][view]));
-      expect(gesture['after'][view], current);
+      final fullscreen = _orderedVisualStages
+          .singleWhere((s) => s['task'] == 'VIEWER-FLOAT-FULLSCREEN-1086');
+      final visibility = fullscreen['binding_maps']['reference'];
+      expect(visibility['before'][view], gesture['after'][view]);
+      expect(visibility['after'][view], isNot(visibility['before'][view]));
+      expect(visibility['after'][view], current);
     } else {
       expect(reference['after'][view], current);
     }

@@ -17,6 +17,7 @@ class FeedbackLoopView extends StatefulWidget {
     super.key,
     required this.settings,
     required this.boundaryKey,
+    this.showControls = true,
     required this.animationEnabled,
     required this.interactive,
     required this.wrapCanvas,
@@ -27,6 +28,9 @@ class FeedbackLoopView extends StatefulWidget {
 
   /// The viewer's existing PNG capture boundary.
   final GlobalKey? boundaryKey;
+
+  /// Hide module chrome without changing the underlying canvas or playback.
+  final bool showControls;
 
   /// Whether automatic playback is permitted by the viewer.
   final bool animationEnabled;
@@ -232,7 +236,7 @@ class _FeedbackLoopViewState extends State<FeedbackLoopView>
             ),
           ),
         ),
-        if (widget.interactive)
+        if (widget.interactive && widget.showControls)
           Positioned(
             top: MediaQuery.paddingOf(context).top + 68,
             left: 8,

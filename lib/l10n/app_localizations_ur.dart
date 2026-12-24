@@ -7549,6 +7549,10 @@ class AppLocalizationsUr extends AppLocalizations {
       'رنگ چنیں۔ اتفاقی انتخاب کے لیے دیر تک دبائیں';
 
   @override
+  String get fullscreenExitHint =>
+      'باہر نکلنے کا بٹن دکھانے کے لیے ایک بار ٹیپ کریں۔';
+
+  @override
   String get fullscreenAutoHideExit => 'خروج کا بٹن خود بخود چھپائیں';
 
   @override

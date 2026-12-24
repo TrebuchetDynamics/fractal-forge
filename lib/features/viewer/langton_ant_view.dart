@@ -19,6 +19,7 @@ class LangtonAntView extends StatefulWidget {
   const LangtonAntView({
     super.key,
     required this.boundaryKey,
+    this.showControls = true,
     required this.controller,
     required this.animationEnabled,
     required this.controlsEnabled,
@@ -26,6 +27,9 @@ class LangtonAntView extends StatefulWidget {
   });
 
   final GlobalKey? boundaryKey;
+
+  /// Hide module chrome without changing the underlying canvas or playback.
+  final bool showControls;
   final FractalController controller;
   final bool animationEnabled, controlsEnabled;
   final Widget Function(Widget) wrapCanvas;
@@ -206,7 +210,7 @@ class _LangtonAntViewState extends State<LangtonAntView>
     return Stack(fit: StackFit.expand, children: [
       // Canvas double-taps must not delay or intercept Play/Pause taps.
       widget.wrapCanvas(canvas),
-      if (frame != null && widget.controlsEnabled)
+      if (frame != null && widget.controlsEnabled && widget.showControls)
         Positioned(
           top: MediaQuery.paddingOf(context).top + 64,
           left: 12,

@@ -11,6 +11,12 @@ class CompareRenderer extends StatelessWidget {
   /// The viewer panel owns discrete taps; continuous input stays enabled.
   final VoidCallback? onPanelTap;
 
+  /// Do not switch panes or pick a point on a chrome recovery tap.
+  final bool revealOnly;
+
+  /// Hide pane labels and module status while keeping both artworks live.
+  final bool fullscreen;
+
   final GlobalKey keyA;
   final GlobalKey keyB;
   final FractalController controllerB;
@@ -31,6 +37,8 @@ class CompareRenderer extends StatelessWidget {
   const CompareRenderer({
     super.key,
     this.onPanelTap,
+    this.revealOnly = false,
+    this.fullscreen = false,
     required this.keyA,
     required this.keyB,
     required this.controllerB,
@@ -58,12 +66,14 @@ class CompareRenderer extends StatelessWidget {
 
     Widget paneA = _ComparePane(
       isActive: activePane == 0,
-      label: 'A',
-      onTap: () => onOpenPane(0),
+      label: fullscreen ? null : 'A',
+      onTap: revealOnly ? null : () => onOpenPane(0),
       child: ChangeNotifierProvider.value(
         value: controllerA,
         child: FractalRenderer(
           onPanelTap: onPanelTap,
+          revealOnly: revealOnly,
+          showRendererIndicator: !fullscreen,
           boundaryKey: keyA,
           renderSnapshotSink: activePane == 0 ? activeSnapshotSink : null,
           animationEnabled: !freezeFrame,
@@ -80,12 +90,14 @@ class CompareRenderer extends StatelessWidget {
 
     Widget paneB = _ComparePane(
       isActive: activePane == 1,
-      label: 'B',
-      onTap: () => onOpenPane(1),
+      label: fullscreen ? null : 'B',
+      onTap: revealOnly ? null : () => onOpenPane(1),
       child: ChangeNotifierProvider.value(
         value: controllerB,
         child: FractalRenderer(
           onPanelTap: onPanelTap,
+          revealOnly: revealOnly,
+          showRendererIndicator: !fullscreen,
           boundaryKey: keyB,
           renderSnapshotSink: activePane == 1 ? activeSnapshotSink : null,
           animationEnabled: !freezeFrame,
@@ -144,8 +156,7 @@ class CompareRenderer extends StatelessWidget {
                   final next = (x + dx) / width;
                   onDividerChanged(next.clamp(0.05, 0.95));
                 },
-                onTapLeft: () => onOpenPane(0),
-                onTapRight: () => onOpenPane(1),
+                onTapPane: revealOnly ? null : onOpenPane,
               ),
             ),
           ],
@@ -181,8 +192,8 @@ class _CompareWipeClipper extends CustomClipper<Rect> {
 class _ComparePane extends StatelessWidget {
   final Widget child;
   final bool isActive;
-  final String label;
-  final VoidCallback onTap;
+  final String? label;
+  final VoidCallback? onTap;
 
   const _ComparePane({
     required this.child,
@@ -199,29 +210,33 @@ class _ComparePane extends StatelessWidget {
       child: Stack(
         children: [
           Positioned.fill(child: child),
-          Positioned(
-            left: 12,
-            top: MediaQuery.of(context).padding.top + 12,
-            child: AnimatedContainer(
-              duration: AppAnimations.fast,
-              padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
-              decoration: BoxDecoration(
-                color: (isActive ? AppColors.primary : AppColors.surfaceVariant)
-                    .withValues(alpha: 0.65),
-                borderRadius: BorderRadius.circular(999),
-                border: Border.all(
-                  color: Colors.white.withValues(alpha: isActive ? 0.35 : 0.15),
+          if (label != null)
+            Positioned(
+              left: 12,
+              top: MediaQuery.of(context).padding.top + 12,
+              child: AnimatedContainer(
+                duration: AppAnimations.fast,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                decoration: BoxDecoration(
+                  color:
+                      (isActive ? AppColors.primary : AppColors.surfaceVariant)
+                          .withValues(alpha: 0.65),
+                  borderRadius: BorderRadius.circular(999),
+                  border: Border.all(
+                    color:
+                        Colors.white.withValues(alpha: isActive ? 0.35 : 0.15),
+                  ),
                 ),
-              ),
-              child: Text(
-                label,
-                style: AppTypography.labelLarge.copyWith(
-                  color: AppColors.textPrimary,
+                child: Text(
+                  label!,
+                  style: AppTypography.labelLarge.copyWith(
+                    color: AppColors.textPrimary,
+                  ),
                 ),
               ),
             ),
-          ),
-          if (isActive)
+          if (label != null && isActive)
             Positioned.fill(
               child: IgnorePointer(
                 child: DecoratedBox(
@@ -244,15 +259,13 @@ class _CompareDividerHandle extends StatefulWidget {
   final double value;
   final ValueChanged<double> onStep;
   final ValueChanged<double> onDrag;
-  final VoidCallback onTapLeft;
-  final VoidCallback onTapRight;
+  final ValueChanged<int>? onTapPane;
 
   const _CompareDividerHandle({
     required this.value,
     required this.onStep,
     required this.onDrag,
-    required this.onTapLeft,
-    required this.onTapRight,
+    required this.onTapPane,
   });
 
   @override
@@ -287,13 +300,10 @@ class _CompareDividerHandleState extends State<_CompareDividerHandle> {
           child: GestureDetector(
             behavior: HitTestBehavior.opaque,
             onHorizontalDragUpdate: (d) => widget.onDrag(d.delta.dx),
-            onTapUp: (details) {
-              if (details.localPosition.dx < context.size!.width / 2) {
-                widget.onTapLeft();
-              } else {
-                widget.onTapRight();
-              }
-            },
+            onTapUp: widget.onTapPane == null
+                ? null
+                : (details) => widget.onTapPane?.call(
+                    details.localPosition.dx < context.size!.width / 2 ? 0 : 1),
             child: Center(
               child: Container(
                 width: 28,

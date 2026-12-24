@@ -7694,6 +7694,10 @@ class AppLocalizationsFil extends AppLocalizations {
       'Pumili ng mga kulay. Pindutin nang matagal para gawing random';
 
   @override
+  String get fullscreenExitHint =>
+      'I-tap nang isang beses para makita ang button na lumabas.';
+
+  @override
   String get fullscreenAutoHideExit =>
       'Awtomatikong itago ang button na lumabas';
 

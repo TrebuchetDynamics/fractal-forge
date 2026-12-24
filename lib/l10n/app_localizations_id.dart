@@ -7563,6 +7563,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get viewerChooseColors => 'Pilih warna. Tekan lama untuk mengacak';
 
   @override
+  String get fullscreenExitHint =>
+      'Ketuk sekali untuk menampilkan tombol keluar.';
+
+  @override
   String get fullscreenAutoHideExit =>
       'Sembunyikan tombol keluar secara otomatis';
 

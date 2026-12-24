@@ -34,6 +34,22 @@ void main() {
     }
 
     test(
+      'fullscreen visibility and first-use hint persist independently',
+      () async {
+        final settings = await RendererSettingsService.create();
+        addTearDown(settings.dispose);
+        expect(settings.fullscreenAutoHide, isTrue);
+        expect(await settings.setFullscreenAutoHide(false), isTrue);
+        expect(settings.fullscreenHintSeen, isFalse);
+        await settings.markFullscreenHintSeen();
+        final restored = await RendererSettingsService.create();
+        addTearDown(restored.dispose);
+        expect(restored.fullscreenHintSeen, isTrue);
+        expect(restored.fullscreenAutoHide, isFalse);
+      },
+    );
+
+    test(
       'legacy order keeps hidden choices and appends direct tools once',
       () async {
         const legacy = [

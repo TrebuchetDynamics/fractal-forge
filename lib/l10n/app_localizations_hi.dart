@@ -7547,6 +7547,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get viewerChooseColors => 'रंग चुनें। यादृच्छिक चयन के लिए दबाए रखें।';
 
   @override
+  String get fullscreenExitHint =>
+      'बाहर निकलने का बटन दिखाने के लिए एक बार टैप करें।';
+
+  @override
   String get fullscreenAutoHideExit => 'बाहर निकलने का बटन अपने आप छिपाएँ';
 
   @override

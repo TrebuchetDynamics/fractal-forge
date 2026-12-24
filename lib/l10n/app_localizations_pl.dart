@@ -7687,6 +7687,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get viewerChooseColors => 'Wybierz kolory. Przytrzymaj, aby losować.';
 
   @override
+  String get fullscreenExitHint =>
+      'Stuknij raz, aby wyświetlić przycisk wyjścia.';
+
+  @override
   String get fullscreenAutoHideExit => 'Automatycznie ukrywaj przycisk wyjścia';
 
   @override
