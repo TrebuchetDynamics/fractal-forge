@@ -2117,6 +2117,9 @@ const maintenanceStages = <MaintenanceStage>[
   ], addedPaths: {
     'physical-events': {'lib/features/history/history_sheet.dart'},
   }),
+  MaintenanceStage('COMPACT-VISUAL-BINDINGS-1098', [
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -3176,14 +3179,146 @@ final _validatedDiskStages = Expando<bool>();
 /// Tamper cases should copy the stage they intend to change.
 List<Map> readVisualStages() => _diskStages ??= _readVisualStages();
 
-Map _readVisualStage(File file) {
-  final stage = jsonDecode(file.readAsStringSync(), reviver: (_, value) {
-    if (value is Map) return Map.unmodifiable(value);
-    if (value is List) return List.unmodifiable(value);
-    return value;
-  }) as Map;
-  _validatedDiskStages[stage] = false;
-  return stage;
+/// Decode active files into immutable logical stages, independent of file order.
+/// [orderedVisualStages] still checks policy, seals and full bundle adjacency.
+List<Map> decodeVisualStages(Iterable<String> records) {
+  final stages = <Map>[];
+  final identities = <String>{};
+  final children = <String, Map>{};
+  for (final text in records) {
+    // The reviver sees every property, even those overwritten by a duplicate
+    // JSON key. Each completed object must account for all of its properties.
+    var properties = 0;
+    final stage =
+        jsonDecode(
+              text,
+              reviver: (key, value) {
+                if (key is String) properties++;
+                if (value is Map) {
+                  properties -= value.length;
+                  return Map.unmodifiable(value);
+                }
+                if (value is List) return List.unmodifiable(value);
+                return value;
+              },
+            )
+            as Map;
+    visualRequire(properties == 0, 'duplicate JSON key in ${stage['task']}');
+    final identity = stage['candidate_identity'];
+    visualRequire(
+      stage['task'] != viewerExportStateTask,
+      'archived candidate cannot be active',
+    );
+    visualRequire(
+      identity is String && identities.add(identity),
+      'missing or ambiguous candidate identity $identity',
+    );
+    final schema = stage['schema'];
+    visualRequire(
+      schema is int && (schema == 1 || schema == 2),
+      'unknown stage schema $schema',
+    );
+    if (schema == 1) {
+      stages.add(stage);
+    } else {
+      final parent = stage['parent_identity'];
+      visualRequire(
+        parent is String && _bindingHash.hasMatch(parent),
+        'invalid parent_identity for ${stage['task']}',
+      );
+      visualRequire(!children.containsKey(parent), 'fork at parent $parent');
+      children[parent as String] = stage;
+    }
+  }
+  // Each full anchor starts a run. Appending expanded children to this queue
+  // resolves arbitrarily long runs without recursion or a filename convention.
+  for (var i = 0; i < stages.length; i++) {
+    final parent = stages[i];
+    final child = children.remove(parent['candidate_identity']);
+    if (child != null) stages.add(_expandVisualStage(child, parent));
+  }
+  visualRequire(
+    children.isEmpty,
+    'missing active parent or cyclic patch chain: ${children.keys.firstOrNull}',
+  );
+  return List.unmodifiable(stages);
+}
+
+final _bindingHash = RegExp(r'^[a-f0-9]{64}$');
+
+Map _expandVisualStage(Map patch, Map parent) {
+  visualRequire(
+    !patch.containsKey('binding_maps'),
+    'schema 2 has binding_maps',
+  );
+  final changes = patch['binding_changes'];
+  visualRequire(
+    changes is List && changes.isNotEmpty,
+    'expected nonempty binding_changes',
+  );
+  final prior = parent['binding_maps'] as Map;
+  final changed = <String, Map>{};
+  var previousMap = '', previousPath = '';
+  for (final change in changes as List) {
+    visualRequire(
+      change is Map &&
+          _equal.equals(change.keys.toSet(), {
+            'map',
+            'path',
+            'before',
+            'after',
+          }),
+      'binding change keys',
+    );
+    final name = change['map'], path = change['path'];
+    visualRequire(
+      name is String &&
+          prior.containsKey(name) &&
+          path is String &&
+          path.isNotEmpty,
+      'unknown binding map or path $name/$path',
+    );
+    visualRequire(
+      previousMap.compareTo(name as String) < 0 ||
+          (previousMap == name && previousPath.compareTo(path as String) < 0),
+      'duplicate or unsorted binding change $name/$path',
+    );
+    previousMap = name;
+    previousPath = path as String;
+    final old = change['before'], next = change['after'];
+    for (final hash in [old, next]) {
+      visualRequire(
+        hash == null || (hash is String && _bindingHash.hasMatch(hash)),
+        'invalid binding hash $name/$path',
+      );
+    }
+    visualRequire(old != next, 'no-op binding change $name/$path');
+    final before = prior[name]['after'] as Map;
+    visualRequire(
+      before[path] == old && before.containsKey(path) == (old != null),
+      'before does not match parent $name/$path',
+    );
+    final after = changed.putIfAbsent(name, () => Map.of(before));
+    if (next == null) {
+      after.remove(path);
+    } else {
+      after[path] = next;
+    }
+  }
+  final stage = Map.of(patch)
+    ..remove('parent_identity')
+    ..remove('binding_changes')
+    ..['schema'] = 1
+    ..['binding_maps'] = Map.unmodifiable({
+      for (final name in prior.keys)
+        name: Map.unmodifiable({
+          'before': prior[name]['after'],
+          'after': changed.containsKey(name)
+              ? Map.unmodifiable(changed[name]!)
+              : prior[name]['after'],
+        }),
+    });
+  return Map.unmodifiable(stage);
 }
 
 List<Map> _readVisualStages() {
@@ -3197,7 +3332,11 @@ List<Map> _readVisualStages() {
   });
   final files = directory.listSync().whereType<File>().toList()
     ..sort((a, b) => a.path.compareTo(b.path));
-  final stages = List<Map>.unmodifiable(files.map(_readVisualStage));
+  final stages =
+      decodeVisualStages(files.map((file) => file.readAsStringSync()));
+  for (final stage in stages) {
+    _validatedDiskStages[stage] = false;
+  }
   visualRequire(!stages.any((s) => s['task'] == syntheticCatalogAdditionTask),
       'synthetic catalog addition cannot be loaded from disk');
   final historical = orderedVisualStages([
@@ -3740,7 +3879,7 @@ void validateVisualStage(Map stage,
       visualRequire(
           map.keys.every((k) => k is String) &&
               map.values.every(
-                  (v) => v is String && RegExp(r'^[a-f0-9]{64}$').hasMatch(v)),
+                  (v) => v is String && _bindingHash.hasMatch(v)),
           'binding hash format');
     }
     final removed = before.keys.toSet().difference(after.keys.toSet());

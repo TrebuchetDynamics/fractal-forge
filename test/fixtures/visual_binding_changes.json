@@ -1,0 +1,63 @@
+[
+  {
+    "base_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "binding_changes": [
+      {
+        "after": "3333333333333333333333333333333333333333333333333333333333333333",
+        "before": null,
+        "map": "reference",
+        "path": "test/shaders/sculptural_surface_fixture.frag"
+      }
+    ],
+    "candidate_identity": "595b3fb6865939002836ac12cb234d42860ed445b6fa9e56a8617ef58399892f",
+    "compiled_artifacts": [
+      {
+        "asset": "test/shaders/sculptural_surface_fixture.frag",
+        "backend_sha256": "5555555555555555555555555555555555555555555555555555555555555555",
+        "compiled_sha256": "4444444444444444444444444444444444444444444444444444444444444444",
+        "source_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+      }
+    ],
+    "parent_identity": "991023db45f3f8ef44f1029a91785ad8e6f49dc1b870bb41d69a8d15652a6b3c",
+    "schema": 2,
+    "semantic_deltas": {
+      "presets": [
+        {
+          "after": 2.0,
+          "before": 1.0,
+          "path": "/payload/records/0/default/view/zoom"
+        }
+      ]
+    },
+    "task": "VISUAL-RICHNESS-SCULPTURAL-SURFACE"
+  },
+  {
+    "base_revision": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "binding_changes": [
+      {
+        "after": "6666666666666666666666666666666666666666666666666666666666666666",
+        "before": null,
+        "map": "modules",
+        "path": "test/shaders/sculptural_surface_fixture.frag"
+      },
+      {
+        "after": "7777777777777777777777777777777777777777777777777777777777777777",
+        "before": "1111111111111111111111111111111111111111111111111111111111111111",
+        "map": "presets",
+        "path": "common"
+      },
+      {
+        "after": null,
+        "before": "3333333333333333333333333333333333333333333333333333333333333333",
+        "map": "reference",
+        "path": "test/shaders/sculptural_surface_fixture.frag"
+      }
+    ],
+    "candidate_identity": "5a36eb60d74bcf8de43f3279913d37659f9851440ec07a9ee68f5f62ae35096c",
+    "compiled_artifacts": [],
+    "parent_identity": "595b3fb6865939002836ac12cb234d42860ed445b6fa9e56a8617ef58399892f",
+    "schema": 2,
+    "semantic_deltas": {},
+    "task": "MOVE"
+  }
+]

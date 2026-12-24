@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Check or append a source-only visual presentation stage from the repo root."""
+"""Check, append or compact visual presentation stages from the repo root."""
 
 import argparse
+from decimal import Decimal
 import hashlib
 import json
 from pathlib import Path
@@ -14,6 +15,11 @@ STAGE_DIR = Path("migration/oracles/visual-presentation")
 TABLE = Path("test/migration/support/visual_presentation_evolution.dart")
 TABLE_START = "const maintenanceStages = <MaintenanceStage>[\n"
 SDK_PREFIXES = ("flutter/", "flutter-sdk/", "flutter-test/", "dart-sdk/")
+MAPS = {"modules", "parameters", "presets", "capabilities", "shader-contracts",
+        "state-replay", "precision-replay", "param-interpolation", "physical-events",
+        "randomization", "reference"}
+HASH = re.compile(r"[a-f0-9]{64}")
+HEADER = {"schema", "task", "base_revision", "candidate_identity"}
 
 
 def sha256(data):
@@ -21,31 +27,186 @@ def sha256(data):
 
 
 def canonical_json(value):
-    return (json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True) + "\n").encode()
+    text = json.dumps(value, ensure_ascii=False, indent=2, sort_keys=True, allow_nan=False)
+    # Match Dart double.toString for semantic numbers. In indented JSON a
+    # numeric token ends its line (possibly with a comma); strings never do.
+
+    def dart_number(match):
+        number, exponent = match.groups()
+        power = int(exponent)
+        if -6 <= power < 21:
+            fixed = format(Decimal(match[0]), "f")
+            return fixed if "." in fixed else fixed + ".0"
+        return f"{number}e{power:+d}"
+
+    if "e-0" in text or "e+" in text:
+        text = re.sub(r"(-?\d+(?:\.\d+)?)e([+-]\d+)(?=,?$)", dart_number, text, flags=re.M)
+    return (text + "\n").encode()
+
+
+def candidate_identity(stage):
+    # Catalog and module-semantics evidence is part of the logical seal too.
+    return sha256(canonical_json({k: v for k, v in stage.items() if k not in HEADER}))
+
+
+def read_stage(path):
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError(f"{path}: duplicate JSON key")
+        return result
+
+    stage = json.loads(path.read_bytes(), object_pairs_hook=unique)
+    if not isinstance(stage, dict) or type(stage.get("schema")) is not int or stage["schema"] not in (1, 2):
+        raise ValueError(f"{path}: expected schema 1 or 2")
+    if (not isinstance(stage.get("task"), str) or not stage["task"]
+            or not isinstance(stage.get("base_revision"), str)
+            or not re.fullmatch(r"[a-f0-9]{40}", stage["base_revision"])
+            or not isinstance(stage.get("candidate_identity"), str)
+            or not HASH.fullmatch(stage["candidate_identity"])
+            or not isinstance(stage.get("semantic_deltas"), dict)
+            or not isinstance(stage.get("compiled_artifacts"), list)):
+        raise ValueError(f"{path}: malformed stage metadata or identity")
+    if stage["task"] == "VIEWER-EXPORT-STATE-01":
+        raise ValueError(f"{path}: archived candidate is not active")
+    return stage
+
+
+def bundle(stage, edge):
+    return {name: record[edge] for name, record in stage["binding_maps"].items()}
+
+
+def validate_full(stage):
+    maps = stage.get("binding_maps")
+    if (stage["schema"] != 1 or "binding_changes" in stage or "parent_identity" in stage
+            or not isinstance(maps, dict) or maps.keys() != MAPS):
+        raise ValueError(f"{stage['task']}: expected full schema 1 binding_maps inventory")
+    for name, record in maps.items():
+        if not isinstance(record, dict) or record.keys() != {"before", "after"}:
+            raise ValueError(f"{name}: expected before and after maps")
+        for bindings in record.values():
+            if not isinstance(bindings, dict) or not bindings or not all(
+                    isinstance(v, str) and HASH.fullmatch(v) for v in bindings.values()):
+                raise ValueError(f"{name}: malformed binding hash or empty map")
+    if stage["candidate_identity"] != candidate_identity(stage):
+        raise ValueError(f"{stage['task']}: stale candidate identity")
+
+
+def expand(patch, parent):
+    stage = patch.copy()
+    if "binding_maps" in stage or stage.pop("parent_identity") != parent["candidate_identity"]:
+        raise ValueError(f"{stage['task']}: unexpected binding_maps or wrong parent")
+    changes = stage.pop("binding_changes", None)
+    if not isinstance(changes, list) or not changes:
+        raise ValueError(f"{stage['task']}: expected nonempty binding_changes")
+    maps = {name: {"before": bindings, "after": bindings.copy()}
+            for name, bindings in bundle(parent, "after").items()}
+    previous = None
+    for change in changes:
+        if not isinstance(change, dict) or change.keys() != {"map", "path", "before", "after"}:
+            raise ValueError("expected map, path, before and after in binding change")
+        name, path = change["map"], change["path"]
+        if not isinstance(name, str) or name not in maps or not isinstance(path, str) or not path:
+            raise ValueError(f"unknown binding map or path: {name}/{path}")
+        if previous is not None and (name, path) <= previous:
+            raise ValueError(f"{name}/{path}: duplicate or unsorted binding change")
+        previous = name, path
+        old, new = change["before"], change["after"]
+        if any(v is not None and (not isinstance(v, str) or not HASH.fullmatch(v)) for v in (old, new)):
+            raise ValueError(f"{name}/{path}: invalid hash")
+        if old == new:
+            raise ValueError(f"{name}/{path}: no-op binding change")
+        if maps[name]["before"].get(path) != old:
+            raise ValueError(f"{name}/{path}: before does not match parent")
+        if new is None:
+            del maps[name]["after"][path]
+        else:
+            maps[name]["after"][path] = new
+    stage.update(schema=1, binding_maps=maps)
+    validate_full(stage)
+    return stage
+
+
+def compact(stage, parent):
+    validate_full(stage)
+    if bundle(stage, "before") != bundle(parent, "after"):
+        raise ValueError("expected a full candidate starting at the active terminal")
+    patch = stage.copy()
+    changes = []
+    for name, record in sorted(patch.pop("binding_maps").items()):
+        before, after = record["before"], record["after"]
+        for path in sorted(before.keys() | after.keys()):
+            if before.get(path) != after.get(path):
+                changes.append({"map": name, "path": path,
+                                "before": before.get(path), "after": after.get(path)})
+    patch.update(schema=2, parent_identity=parent["candidate_identity"], binding_changes=changes)
+    data = canonical_json(patch)
+    if expand(json.loads(data), parent) != stage:
+        raise ValueError("compact stage failed round trip")
+    return data
 
 
 def read_terminal_stage():
-    before_ids = set()
-    after_ids = {}
-    tasks = set()
+    # Index only paths, identities and complete bundle fingerprints. Each
+    # compact run can then replay forward from its own full anchor, even if
+    # a later full record follows the run. Never cache the expanded corpus.
+    anchors, children, outgoing = {}, {}, {}
+    tasks, identities, ends = set(), set(), set()
+
+    def index(stage, path):
+        def key(edge):
+            return sha256(json.dumps(bundle(stage, edge), sort_keys=True).encode())
+
+        before, after = key("before"), key("after")
+        if before in outgoing or after in ends:
+            raise ValueError(f"{path}: fork in candidate bundle adjacency")
+        outgoing[before] = after, path
+        ends.add(after)
+        return after
+
     for path in STAGE_DIR.glob("*.json"):
-        if not path.is_file():
+        stage = read_stage(path)
+        task, identity = stage["task"].lower(), stage["candidate_identity"]
+        if identity in identities:
+            raise ValueError(f"{path}: ambiguous candidate identity")
+        if task in tasks:
+            raise ValueError(f"{path}: duplicate task {task}")
+        identities.add(identity)
+        tasks.add(task)
+        if stage["schema"] == 1:
+            validate_full(stage)
+            anchors[identity] = path
+            index(stage, path)
+        else:
+            parent = stage.get("parent_identity")
+            if not isinstance(parent, str) or not HASH.fullmatch(parent):
+                raise ValueError(f"{path}: invalid parent_identity")
+            if parent in children:
+                raise ValueError(f"{path}: fork at parent {parent}")
+            children[parent] = path
+
+    terminal = None
+    for identity, path in anchors.items():
+        if identity not in children:
             continue
-        stage = json.loads(path.read_bytes())
-        tasks.add(stage["task"].lower())
-        # Compare complete bundles regardless of key order. Keep only their
-        # fingerprints in memory; some stages contain large semantic deltas.
-        for edge in ("before", "after"):
-            bundle = {name: maps[edge] for name, maps in stage["binding_maps"].items()}
-            key = sha256(json.dumps(bundle, sort_keys=True, separators=(",", ":")).encode())
-            if edge == "before":
-                before_ids.add(key)
-            else:
-                after_ids.setdefault(key, []).append(path)
-    terminals = [path for key in after_ids.keys() - before_ids for path in after_ids[key]]
-    if len(terminals) != 1:
-        raise ValueError("expected one terminal visual presentation stage; check oracle adjacency")
-    return json.loads(terminals[0].read_bytes()), tasks
+        stage = read_stage(path)
+        while stage["candidate_identity"] in children:
+            path = children.pop(stage["candidate_identity"])
+            stage = expand(read_stage(path), stage)
+            after = index(stage, path)
+        if after not in outgoing:
+            terminal = stage
+    if children:
+        raise ValueError(f"missing active parent or cyclic patch chain: {next(iter(children))}")
+    roots = outgoing.keys() - ends
+    if len(roots) != 1:
+        raise ValueError("broken or cyclic candidate bundle adjacency: expected one root")
+    cursor = roots.pop()
+    while cursor in outgoing:
+        cursor, path = outgoing.pop(cursor)
+    if outgoing:
+        raise ValueError("disconnected candidate bundle adjacency")
+    return terminal or read_stage(path), tasks
 
 
 def scan(before):
@@ -92,7 +253,8 @@ def dart_string(value):
     return f"'{escaped}'"
 
 
-def add_stage(task, base, drops, before, hashes, changed, tasks):
+def add_stage(task, base, drops, parent, hashes, changed, tasks):
+    before = bundle(parent, "after")
     output = STAGE_DIR / f"{task.lower()}.json"
     if task.lower() in tasks or output.exists():
         raise ValueError(f"task {task} already exists")
@@ -133,31 +295,32 @@ def add_stage(task, base, drops, before, hashes, changed, tasks):
     else:
         record.append("  ]),")
 
+    updated = (original[:end] + "\n" + "\n".join(record) + original[end:]).encode()
+    if table_path in hashes:
+        hashes[table_path] = sha256(updated)
+    stage = {
+        "schema": 1, "task": task, "base_revision": base,
+        "binding_maps": {
+            name: {"before": bindings, "after": {
+                path: hashes.get(path, old_hash)
+                for path, old_hash in bindings.items() if path not in drops
+            }}
+            for name, bindings in before.items()
+        },
+        "semantic_deltas": {}, "compiled_artifacts": [],
+    }
+    stage["candidate_identity"] = candidate_identity(stage)
+    data = compact(stage, parent)
     created = False
     try:
-        TABLE.write_text(original[:end] + "\n" + "\n".join(record) + original[end:], encoding="utf-8")
-        # The policy itself is bound: hash its final text, not the old table.
-        if table_path in hashes:
-            hashes[table_path] = sha256(TABLE.read_bytes())
-        payload = {
-            "binding_maps": {
-                name: {"before": bindings, "after": {
-                    path: hashes.get(path, old_hash)
-                    for path, old_hash in bindings.items() if path not in drops
-                }}
-                for name, bindings in before.items()
-            },
-            "semantic_deltas": {},
-            "compiled_artifacts": [],
-        }
-        data = canonical_json({
-            "schema": 1, "task": task, "base_revision": base, **payload,
-            "candidate_identity": sha256(canonical_json(payload)),
-        })
+        if TABLE.write_bytes(updated) != len(updated):
+            raise OSError(f"incomplete write to {TABLE}")
         with output.open("xb") as file:
             created = True
-            file.write(data)
-    except OSError:
+            if file.write(data) != len(data):
+                raise OSError(f"incomplete write to {output}")
+    except BaseException:
+        # Roll back both files even on interruption, then propagate the failure.
         try:
             if created:
                 output.unlink()
@@ -176,6 +339,8 @@ def main():
     add.add_argument("--base", required=True, metavar="REVISION", help="full base commit SHA")
     add.add_argument("--drop", action="extend", nargs="+", default=[], metavar="PATH",
                      help="remove an explicitly named repository binding")
+    convert = commands.add_parser("compact", help="write a new external full candidate as schema 2 to stdout")
+    convert.add_argument("input", type=Path, metavar="INPUT")
     args = parser.parse_args()
     if args.command == "add":
         if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]*", args.task):
@@ -184,18 +349,25 @@ def main():
             add.error("--base must contain 40 hexadecimal digits")
 
     try:
+        if args.command == "compact" and STAGE_DIR.resolve() in args.input.resolve().parents:
+            raise ValueError("INPUT must be a new draft outside the active and archive directories")
         terminal, tasks = read_terminal_stage()
-        before = {name: maps["after"] for name, maps in terminal["binding_maps"].items()}
-        hashes, changed = scan(before)
+        if args.command == "compact":
+            stage = read_stage(args.input)
+            if stage["task"].lower() in tasks:
+                raise ValueError(f"task {stage['task']} already exists")
+            sys.stdout.buffer.write(compact(stage, terminal))
+            return 0
+        hashes, changed = scan(bundle(terminal, "after"))
         if args.command == "check":
             for path in sorted(changed):
                 print(path)
                 if path.endswith(".dart") and hashes[path] is not None:
                     warn_import_change(path, terminal["base_revision"])
             return int(bool(changed))
-        add_stage(args.task, args.base.lower(), set(args.drop), before, hashes, changed, tasks)
+        add_stage(args.task, args.base.lower(), set(args.drop), terminal, hashes, changed, tasks)
         return 0
-    except (KeyError, ValueError, OSError) as error:
+    except (KeyError, TypeError, ValueError, OSError) as error:
         parser.exit(2, f"{parser.prog}: error: {error}\n")
 
 
