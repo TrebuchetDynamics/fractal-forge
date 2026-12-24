@@ -5042,6 +5042,15 @@ class AppLocalizationsTr extends AppLocalizations {
   String get textOverlayTitle => 'Metin katmanı';
 
   @override
+  String get textOverlaySmall => 'Küçük';
+
+  @override
+  String get textOverlayStandard => 'Standart';
+
+  @override
+  String get textOverlayLarge => 'Büyük';
+
+  @override
   String get textOverlaySubtitle =>
       'Oluşturulan görselin üzerine kısa bir açıklama ekleyin.';
 

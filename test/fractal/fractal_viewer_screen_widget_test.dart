@@ -393,6 +393,7 @@ class _CountingCaptureExportService extends ExportService {
 class _FallbackScreenSizeExportService extends ExportService {
   double? capturedPixelRatio;
   (int, int)? resizedDimensions;
+  (String?, QuoteSize)? resizedQuote;
 
   @override
   Future<bool> chooseLinuxExportDirectory() async => true;
@@ -427,10 +428,12 @@ class _FallbackScreenSizeExportService extends ExportService {
     required int width,
     required int height,
     String? quoteText,
+    QuoteSize quoteSize = QuoteSize.standard,
     ExportCancellationToken? cancellationToken,
   }) async {
     cancellationToken?.throwIfCancelled();
     resizedDimensions = (width, height);
+    resizedQuote = (quoteText, quoteSize);
     return pngBytes;
   }
 
@@ -607,6 +610,7 @@ class _BlockingFallbackExportService extends ExportService {
     required int width,
     required int height,
     String? quoteText,
+    QuoteSize quoteSize = QuoteSize.standard,
     ExportCancellationToken? cancellationToken,
   }) async {
     cancellationToken?.throwIfCancelled();
@@ -3472,9 +3476,9 @@ void main() {
         expect(tester.widget<TextField>(field).controller!.text,
             prefs.getString('text_overlay_text'));
         await tester.enterText(field, draft);
-        await tester.ensureVisible(find.text(l10n.actionApply));
+        await tester.ensureVisible(find.text(l10n.buttonSave));
         await tester.pumpAndSettle();
-        await tester.tap(find.text(l10n.actionApply));
+        await tester.tap(find.text(l10n.buttonSave));
         await tester.pumpAndSettle();
         expect(prefs.getString('text_overlay_text'), draft);
         expect(tester.widget<FloatingActionButtonWidget>(text).selected,
@@ -4923,6 +4927,46 @@ void main() {
         expect(exports.shareCalls, 0);
       });
 
+      testWidgets(
+          'switching from Text to Share discards edits and Number Wall excludes them',
+          (tester) async {
+        final prefs = await SharedPreferences.getInstance();
+        await prefs.setBool('text_overlay_enabled', true);
+        await prefs.setString('text_overlay_text', 'Committed');
+        await prefs.setString('text_overlay_size', 'large');
+        final exports = _WallExportService();
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        await tester
+            .longPress(await revealAction(tester, 'viewerTextOverlayFab'));
+        await tester.pumpAndSettle();
+        final field = find.byKey(const Key('viewerTextOverlayField'));
+        await tester.enterText(field, 'Private');
+        final view = _cameraBytes(controller.view);
+        await tester.sendKeyEvent(LogicalKeyboardKey.arrowLeft);
+        await tester.sendKeyEvent(LogicalKeyboardKey.minus);
+        await tester.pumpAndSettle();
+        expect(_cameraBytes(controller.view), view);
+        await tester.ensureVisible(find.text('Small'));
+        await tester.tap(find.text('Small'));
+        await tester.pumpAndSettle();
+        await tester.tap(await revealAction(tester, 'viewerSaveShareButton'));
+        await tester.pumpAndSettle();
+        expect(field, findsNothing);
+        await tapVisibleAction(tester, 'exportSaveButton');
+        await tester.pumpAndSettle();
+        expect(exports.exportOptions!.quoteText, 'Committed');
+        expect(exports.exportOptions!.quoteSize, QuoteSize.large);
+        expect(prefs.getString('text_overlay_text'), 'Committed');
+        controller.selectModule(registry.byId('number_wall'), animate: false);
+        await tester.pumpAndSettle();
+        expect(find.byKey(const Key('viewerQuote')), findsNothing);
+        action(tester, 'save')();
+        await tester.pumpAndSettle();
+        expect(exports.wallCaptures, 1);
+        expect(exports.exportOptions!.quoteText, isNull);
+      });
+
       testWidgets('submission freezes the latest completed wall for this export only',
           (tester) async {
         final exports = _WallExportService();
@@ -4957,6 +5001,7 @@ void main() {
           final prefs = await SharedPreferences.getInstance();
           await prefs.setBool('text_overlay_enabled', true);
           await prefs.setString('text_overlay_text', '  Night sky  ');
+          await prefs.setString('text_overlay_size', 'large');
           final exports = _ScreenSizeExportService();
           await tester.pumpWidget(await buildTestWidget(exportService: exports));
           await tester.pumpAndSettle();
@@ -5000,6 +5045,7 @@ void main() {
           expect(name == 'save' ? exports.savedResult : exports.sharedResult,
               isNotNull);
           expect(exports.exportOptions!.quoteText, 'Night sky');
+          expect(exports.exportOptions!.quoteSize, QuoteSize.large);
             expect(exports.exportOptions!.format, ExportFormat.png);
             expect(exports.exportOptions!.resolution, ExportResolution.screen);
             expect(find.byType(SnackBarAction), name == 'save' ? findsOneWidget : findsNothing);
@@ -5924,6 +5970,10 @@ void main() {
       tester.view.physicalSize = const Size(1080, 1920);
       addTearDown(tester.view.reset);
       final exportService = _FallbackScreenSizeExportService();
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool('text_overlay_enabled', true);
+      await prefs.setString('text_overlay_text', 'Saved text');
+      await prefs.setString('text_overlay_size', 'small');
 
       await tester
           .pumpWidget(await buildTestWidget(exportService: exportService));
@@ -5934,6 +5984,7 @@ void main() {
 
       expect(exportService.capturedPixelRatio, closeTo(2.625, 0.0001));
       expect(exportService.resizedDimensions, (1080, 1920));
+      expect(exportService.resizedQuote, ('Saved text', QuoteSize.small));
     });
 
     testWidgets('PNG fallback passes cancellation through its save boundary',

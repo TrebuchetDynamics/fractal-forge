@@ -17,13 +17,14 @@ import 'package:flutter_fractals/core/services/export/share_service.dart';
 import 'package:flutter_fractals/shared/utils/byte_format.dart';
 import 'package:flutter_fractals/shared/utils/slugify.dart';
 
-Uint8List _resizeExportPng((Uint8List, int, int, String?) input) {
-  final (bytes, width, height, quoteText) = input;
+Uint8List _resizeExportPng((Uint8List, int, int, String?, QuoteSize) input) {
+  final (bytes, width, height, quoteText, quoteSize) = input;
   return const ExportService().resizePngToTargetDimensions(
     bytes,
     width: width,
     height: height,
     quoteText: quoteText,
+    quoteSize: quoteSize,
   );
 }
 
@@ -597,12 +598,13 @@ class ExportService {
     required int width,
     required int height,
     String? quoteText,
+    QuoteSize quoteSize = QuoteSize.standard,
     ExportCancellationToken? cancellationToken,
   }) {
     ExportSizePolicy.validateTargetDimensions(width, height);
     return worker.runWithInput(
       _resizeExportPng,
-      (pngBytes, width, height, quoteText),
+      (pngBytes, width, height, quoteText, quoteSize),
       token: cancellationToken,
     );
   }
@@ -612,6 +614,7 @@ class ExportService {
     required int width,
     required int height,
     String? quoteText,
+    QuoteSize quoteSize = QuoteSize.standard,
   }) {
     ExportSizePolicy.validateTargetDimensions(width, height);
     final decodedImage = img.decodePng(pngBytes);
@@ -650,7 +653,8 @@ class ExportService {
 
     final overlayText = quoteText?.trim();
     if (overlayText != null && overlayText.isNotEmpty) {
-      processedImage = applyInvertedTextOverlay(processedImage, overlayText);
+      processedImage = applyInvertedTextOverlay(processedImage, overlayText,
+          size: quoteSize);
     }
 
     final encoded = Uint8List.fromList(img.encodePng(processedImage, level: 6));
@@ -761,7 +765,8 @@ class ExportService {
 
     final quoteText = options.quoteText?.trim();
     if (quoteText != null && quoteText.isNotEmpty) {
-      processedImage = applyInvertedTextOverlay(processedImage, quoteText);
+      processedImage = applyInvertedTextOverlay(processedImage, quoteText,
+          size: options.quoteSize);
     }
 
     // Add watermark if requested
@@ -781,14 +786,18 @@ class ExportService {
     return Uint8List.fromList(encoded);
   }
 
-  img.Image applyInvertedTextOverlay(img.Image image, String text) {
+  /// Invert only the scaled glyph mask, preserving image dimensions and alpha.
+  img.Image applyInvertedTextOverlay(img.Image image, String text,
+      {QuoteSize size = QuoteSize.standard}) {
     final font = image.width >= 900
         ? img.arial48
         : image.width >= 480
             ? img.arial24
             : img.arial14;
-    final maxWidth = (image.width * 0.84).round();
-    final lines = _wrapText(text, font, maxWidth);
+    final scale = size.scale;
+    final standard = size == QuoteSize.standard;
+    final maxWidth = (image.width * 0.84 / scale).round().clamp(1, image.width);
+    final lines = _wrapText(text, font, maxWidth, splitWords: !standard);
     if (lines.isEmpty) return image;
 
     final out = img.Image.from(image);
@@ -801,6 +810,7 @@ class ExportService {
     var y =
         ((image.height - totalHeight) / 2).round().clamp(0, image.height - 1);
     for (final line in lines) {
+      if (y >= image.height) break;
       final x = ((image.width - _textWidth(line, font)) / 2)
           .round()
           .clamp(0, image.width - 1);
@@ -815,9 +825,18 @@ class ExportService {
       y += lineHeight;
     }
 
+    // Sample about the center instead of allocating an enlarged bitmap. Both
+    // the source mask and the destination stay within the output pixel budget.
+    int source(int pixel, int extent) => standard
+        ? pixel
+        : ((pixel + .5 - extent / 2) / scale + extent / 2).floor();
     for (var y = 0; y < out.height; y++) {
+      final sy = source(y, out.height);
+      if (sy < 0 || sy >= mask.height) continue;
       for (var x = 0; x < out.width; x++) {
-        if (mask.getPixel(x, y).a == 0) continue;
+        final sx = source(x, out.width);
+        if (sx < 0 || sx >= mask.width || mask.getPixel(sx, sy).a == 0)
+          continue;
         final p = out.getPixel(x, y);
         out.setPixelRgba(
           x,
@@ -833,11 +852,28 @@ class ExportService {
     return out;
   }
 
-  List<String> _wrapText(String text, img.BitmapFont font, int maxWidth) {
+  List<String> _wrapText(String text, img.BitmapFont font, int maxWidth,
+      {required bool splitWords}) {
     final words = text.replaceAll(RegExp(r'\s+'), ' ').trim().split(' ');
     final lines = <String>[];
     var line = '';
     for (final word in words) {
+      if (splitWords && _textWidth(word, font) > maxWidth) {
+        if (line.isNotEmpty) lines.add(line);
+        var start = 0;
+        var width = 0;
+        for (var i = 0; i < word.length; i++) {
+          final advance = font.characterXAdvance(word[i]);
+          if (i > start && width + advance > maxWidth) {
+            lines.add(word.substring(start, i));
+            start = i;
+            width = 0;
+          }
+          width += advance;
+        }
+        line = word.substring(start);
+        continue;
+      }
       final next = line.isEmpty ? word : '$line $word';
       if (line.isNotEmpty && _textWidth(next, font) > maxWidth) {
         lines.add(line);

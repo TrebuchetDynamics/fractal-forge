@@ -284,7 +284,8 @@ async function openSurface(page, row, c) {
       return panel(effect('fourierSettingsTitle'), 'fourierSettingsTitle', { marker: t('fourierRequiresApp') });
     case 'text-editor':
       return panel(effect('textOverlayTitle'), 'textOverlayTitle',
-        { marker: b('actionApply'), actions: [b('actionCancel')], scrollActions: true });
+        { marker: b('buttonSave'), anchor: b('logTooltipClear'), scrollMarker: true,
+          actions: [b('actionCancel')], scrollActions: true });
     case 'random-options':
       return panel(b('tooltipRandomFractal'), 'randomOptionsTitle');
     case 'random-categories': {

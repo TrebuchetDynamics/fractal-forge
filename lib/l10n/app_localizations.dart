@@ -9711,6 +9711,24 @@ abstract class AppLocalizations {
   /// **'Text overlay'**
   String get textOverlayTitle;
 
+  /// Short size choice in the viewer Text panel. Preview the caption at 80% of its default size.
+  ///
+  /// In en, this message translates to:
+  /// **'Small'**
+  String get textOverlaySmall;
+
+  /// Short size choice in the viewer Text panel. Preview the caption at 100% of its default size.
+  ///
+  /// In en, this message translates to:
+  /// **'Standard'**
+  String get textOverlayStandard;
+
+  /// Short size choice in the viewer Text panel. Preview the caption at 120% of its default size.
+  ///
+  /// In en, this message translates to:
+  /// **'Large'**
+  String get textOverlayLarge;
+
   /// No description provided for @textOverlaySubtitle.
   ///
   /// In en, this message translates to:

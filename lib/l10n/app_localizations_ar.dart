@@ -5053,6 +5053,15 @@ class AppLocalizationsAr extends AppLocalizations {
   String get textOverlayTitle => 'نص فوق الصورة';
 
   @override
+  String get textOverlaySmall => 'صغير';
+
+  @override
+  String get textOverlayStandard => 'عادي';
+
+  @override
+  String get textOverlayLarge => 'كبير';
+
+  @override
   String get textOverlaySubtitle => 'أضف تعليقًا قصيرًا فوق الصورة المرسومة.';
 
   @override

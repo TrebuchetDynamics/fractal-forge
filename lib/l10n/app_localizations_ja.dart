@@ -4889,6 +4889,15 @@ class AppLocalizationsJa extends AppLocalizations {
   String get textOverlayTitle => '文字を重ねる';
 
   @override
+  String get textOverlaySmall => '小';
+
+  @override
+  String get textOverlayStandard => '標準';
+
+  @override
+  String get textOverlayLarge => '大';
+
+  @override
   String get textOverlaySubtitle => '描画した画像に短い説明を重ねます。';
 
   @override

@@ -214,7 +214,7 @@ List<String> requiredOverlayActions(
           lookupAppLocalizations(locale).saveAsFavorite,
         ],
       'export-progress' => ['Cancel'],
-      'text-editor' => ['Close', 'Cancel', 'Apply'],
+      'text-editor' => ['Close', 'Cancel', 'Save'],
       'report-notes' => ['Close', 'Cancel', 'Save'],
       'export-options' => ['Close', 'Save', 'Share (not invoked)'],
       'wallpaper-options' => ['Close', 'Apply (not invoked)'],
@@ -920,6 +920,11 @@ Future<OverlayCaptureResult> captureOverlayRow(
       if (state == 'text-editor') {
         await tester.enterText(_key('viewerTextOverlayField'),
             'Fractal capture · texto de prueba');
+        await tester.pump();
+        final preview = tester.getRect(_key('viewerQuote'));
+        expect(preview.overlaps(tester.getRect(_key('viewerPanel'))), isFalse);
+        expect(preview.width, greaterThan(96),
+            reason: 'Preview must not be squeezed into the tool rail');
         if (inputs['view_insets_bottom'] == 0) {
           FocusManager.instance.primaryFocus?.unfocus();
           await tester.pump();
@@ -1110,7 +1115,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
       }
       if (state == 'text-editor') {
         actions.add(('Cancel', _button(l10n.actionCancel)));
-        actions.add(('Apply', _button(l10n.actionApply)));
+        actions.add(('Save', _button(l10n.buttonSave)));
       }
       if (state == 'report-notes') {
         actions.add(('Cancel', _button(l10n.buttonCancel)));

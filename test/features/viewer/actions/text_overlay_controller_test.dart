@@ -1,3 +1,4 @@
+import 'package:flutter_fractals/core/models/export_options.dart';
 import 'package:flutter_fractals/features/viewer/actions/text_overlay_controller.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -106,6 +107,29 @@ void main() {
       expect(c2.enabled, isTrue);
       expect(c2.text, 'Sierpinski');
       expect(c2.activeQuoteText, 'Sierpinski');
+    });
+
+    test(
+        'missing, invalid and wrong-type size default to Standard; Save repairs it',
+        () async {
+      for (final invalid in [null, 'huge', 2]) {
+        SharedPreferences.setMockInitialValues(
+            {if (invalid != null) 'text_overlay_size': invalid});
+        final editor = TextOverlayController();
+        await editor.load();
+        expect(editor.size, QuoteSize.standard);
+        editor.applyEdit('  Caption  ', size: QuoteSize.large);
+        editor.toggle();
+        await editor.save();
+        final restarted = TextOverlayController();
+        await restarted.load();
+        expect(restarted.size, QuoteSize.large);
+        expect(restarted.activeQuoteText, isNull);
+        restarted.toggle();
+        expect(restarted.activeQuoteText, 'Caption');
+        restarted.toggle();
+        expect(restarted.activeQuoteText, isNull);
+      }
     });
 
     test('save preserves disabled state', () async {

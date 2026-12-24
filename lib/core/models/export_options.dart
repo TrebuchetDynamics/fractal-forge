@@ -242,6 +242,18 @@ class ExportMetadata extends Equatable {
       [title, description, fractalType, parameters, createdAt, appVersion];
 }
 
+/// Caption scale relative to the existing viewer and bitmap font defaults.
+enum QuoteSize {
+  small(.8),
+  standard(1),
+  large(1.2);
+
+  const QuoteSize(this.scale);
+
+  /// Applied once, after choosing the default for the target width.
+  final double scale;
+}
+
 /// Complete export configuration
 class ExportOptions extends Equatable {
   static const Object _unset = Object();
@@ -258,6 +270,9 @@ class ExportOptions extends Equatable {
   final String? watermarkText;
   final String? quoteText;
 
+  /// Size of [quoteText], not part of reusable image settings.
+  final QuoteSize quoteSize;
+
   const ExportOptions({
     this.format = ExportFormat.png,
     this.resolution = ExportResolution.screen,
@@ -270,6 +285,7 @@ class ExportOptions extends Equatable {
     this.addWatermark = false,
     this.watermarkText,
     this.quoteText,
+    this.quoteSize = QuoteSize.standard,
   });
 
   /// Only accept settings the still-image controls can produce. Divide first
@@ -419,6 +435,7 @@ class ExportOptions extends Equatable {
     bool? addWatermark,
     Object? watermarkText = _unset,
     Object? quoteText = _unset,
+    QuoteSize? quoteSize,
   }) {
     assert(
       identical(metadata, _unset) ||
@@ -465,6 +482,7 @@ class ExportOptions extends Equatable {
         currentValue: this.watermarkText,
         fieldName: 'watermarkText',
       ),
+      quoteSize: quoteSize ?? this.quoteSize,
       quoteText: _nullableCopyWithValue<String>(
         candidate: quoteText,
         currentValue: this.quoteText,
@@ -486,6 +504,7 @@ class ExportOptions extends Equatable {
         addWatermark,
         watermarkText,
         quoteText,
+        quoteSize,
       ];
 }
 

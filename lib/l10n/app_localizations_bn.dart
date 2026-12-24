@@ -5042,6 +5042,15 @@ class AppLocalizationsBn extends AppLocalizations {
   String get textOverlayTitle => 'ছবির ওপর লেখা';
 
   @override
+  String get textOverlaySmall => 'ছোট';
+
+  @override
+  String get textOverlayStandard => 'সাধারণ';
+
+  @override
+  String get textOverlayLarge => 'বড়';
+
+  @override
   String get textOverlaySubtitle => 'তৈরি ছবির ওপর ছোট বিবরণ লিখুন।';
 
   @override

@@ -5113,6 +5113,15 @@ class AppLocalizationsUk extends AppLocalizations {
   String get textOverlayTitle => 'Текст поверх зображення';
 
   @override
+  String get textOverlaySmall => 'Малий';
+
+  @override
+  String get textOverlayStandard => 'Стандартний';
+
+  @override
+  String get textOverlayLarge => 'Великий';
+
+  @override
   String get textOverlaySubtitle =>
       'Додайте короткий підпис поверх готового зображення.';
 
