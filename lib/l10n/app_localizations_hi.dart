@@ -4695,6 +4695,18 @@ class AppLocalizationsHi extends AppLocalizations {
   String get viewerBackToCatalog => 'सूची पर लौटें';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'इतिहास और पसंदीदा खोलने के लिए दबाकर रखें।';
+
+  @override
+  String get viewerHistoryHint =>
+      'इतिहास और पसंदीदा खोलने के लिए दबाकर रखें या Shift+Enter दबाएँ।';
+
+  @override
+  String get historyReplayFailed =>
+      'यह दृश्य नहीं खुल सका। कोई दूसरा दृश्य चुनें।';
+
+  @override
   String get viewerAddToFavorites => 'पसंदीदा में जोड़ें';
 
   @override

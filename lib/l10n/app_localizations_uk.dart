@@ -4779,6 +4779,18 @@ class AppLocalizationsUk extends AppLocalizations {
   String get viewerBackToCatalog => 'До каталогу';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Натисніть і утримуйте, щоб відкрити історію та вибране.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Утримуйте кнопку або натисніть Shift+Enter, щоб відкрити історію та вибране.';
+
+  @override
+  String get historyReplayFailed =>
+      'Не вдалося відкрити цей вигляд. Виберіть інший.';
+
+  @override
   String get viewerAddToFavorites => 'Додати до обраного';
 
   @override

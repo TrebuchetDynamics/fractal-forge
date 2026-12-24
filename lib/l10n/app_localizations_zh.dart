@@ -4558,6 +4558,15 @@ class AppLocalizationsZh extends AppLocalizations {
   String get viewerBackToCatalog => '返回目錄';
 
   @override
+  String get viewerHistoryTouchHint => '長按以開啟歷史記錄和我的最愛。';
+
+  @override
+  String get viewerHistoryHint => '長按或按 Shift+Enter 以開啟歷史記錄和我的最愛。';
+
+  @override
+  String get historyReplayFailed => '無法開啟此檢視畫面。請選擇其他檢視畫面。';
+
+  @override
   String get viewerAddToFavorites => '加入我的最愛';
 
   @override

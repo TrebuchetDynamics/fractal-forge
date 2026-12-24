@@ -9123,6 +9123,24 @@ abstract class AppLocalizations {
   /// **'Back to catalog'**
   String get viewerBackToCatalog;
 
+  /// Touch screen reader hint on the viewer catalog button. Holding opens recent and saved views.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to open History and Favorites.'**
+  String get viewerHistoryTouchHint;
+
+  /// Desktop and web screen reader hint on the catalog button. Include the keyboard alternative for opening recent and saved views.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold or press Shift+Enter to open History and Favorites.'**
+  String get viewerHistoryHint;
+
+  /// Brief viewer feedback after a recent or favorite view failed to load. The panel stays open for another choice.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not open this view. Choose another view.'**
+  String get historyReplayFailed;
+
   /// No description provided for @viewerAddToFavorites.
   ///
   /// In en, this message translates to:

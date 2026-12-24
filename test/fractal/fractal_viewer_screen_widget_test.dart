@@ -1596,14 +1596,150 @@ void main() {
       }
     }
 
-    testWidgets('catalog Back grows in large-target mode and accepts Enter',
-        (tester) async {
+    Future<Finder> openFromCatalog(WidgetTester tester) async {
+      await tester.pumpWidget(await buildTestWidget(startAtCatalog: true));
+      tester.state<NavigatorState>(find.byType(Navigator)).push(
+            MaterialPageRoute<void>(
+              builder: (_) =>
+                  const FractalViewerScreen(restoreViewerSession: false),
+            ),
+          );
+      await tester.pumpAndSettle();
+      return find.byKey(const Key('viewerBackToCatalogButton'));
+    }
+
+    testWidgets('catalog hold replays recent and saved cameras without a pop', (
+      tester,
+    ) async {
+      final back = await openFromCatalog(tester);
+      controller.updateZoom(3);
+      controller.updatePan(Vector2(.25, -.75));
+      await tester.pump(const Duration(milliseconds: 600));
+      final recent = _cameraBytes(controller.view);
+      await historyProvider.saveCurrentAsFavorite('Saved detail');
+      controller.selectModule(registry.byId('julia'));
+      controller.updateZoom(4);
+      await tester.pump(const Duration(milliseconds: 600));
+      final julia = _cameraBytes(controller.view);
+      final panel = find.byKey(const Key('viewerPanel'));
+      await tester.longPress(back);
+      await tester.pumpAndSettle();
+      expect(panel, findsOneWidget);
+      expect(
+        tester.getTopLeft(panel).dy,
+        greaterThan(tester.getBottomLeft(back).dy),
+      );
+      expect(_cameraBytes(controller.view), julia);
+      expect(find.text('HERE'), findsOneWidget);
+      await tester.tap(find.textContaining('@ 3.0x'));
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      expect(controller.module.id, 'mandelbrot');
+      expect(_cameraBytes(controller.view), recent);
+      expect(historyProvider.canGoForward, isTrue);
+      final undo = find.byKey(const Key('viewerPreviousFractalButton'));
+      await tester.longPress(undo);
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), julia);
+      await tester.longPress(back);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Favorites'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Saved detail'));
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      expect(controller.module.id, 'mandelbrot');
+      expect(_cameraBytes(controller.view), recent);
+      await tester.tap(undo);
+      await tester.pumpAndSettle();
+      expect(controller.module.id, 'julia');
+      expect(_cameraBytes(controller.view), julia);
+      expect(find.byType(FractalViewerScreen), findsOneWidget);
+      historyProvider.cancelPendingRecord();
+    });
+
+    testWidgets('saved view Undo includes motion under the open panel', (
+      tester,
+    ) async {
+      final back = await openFromCatalog(tester);
+      await historyProvider.saveCurrentAsFavorite(
+        'Original',
+        controller: controller,
+      );
+      final initial = _cameraBytes(controller.view);
+      await tester.longPress(back);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('Favorites'));
+      await tester.pumpAndSettle();
+
+      // The exposed canvas is interactive. Pick the favorite before the
+      // provider's 500ms recording debounce expires.
+      await tester.dragFrom(const Offset(600, 300), const Offset(60, 0));
+      await tester.pump();
+      final moved = _cameraBytes(controller.view);
+      expect(moved, isNot(initial));
+      expect(_cameraBytes(historyProvider.currentEntry!.view), initial);
+      await tester.tap(find.text('Original'));
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), initial);
+      await tester.tap(find.byKey(const Key('viewerPreviousFractalButton')));
+      await tester.pumpAndSettle();
+      expect(_cameraBytes(controller.view), moved);
+      historyProvider.cancelPendingRecord();
+    });
+
+    testWidgets('catalog hold rejects missing views and superseded replay', (
+      tester,
+    ) async {
+      controller.dispose();
+      final controlled = _ControlledReplayController(registry);
+      controller = controlled;
+      final back = await openFromCatalog(tester);
+      for (final id in ['missing', 'julia']) {
+        historyProvider.recordLocation(
+          moduleId: id,
+          view: controller.view,
+          params: controller.params,
+          immediate: true,
+        );
+      }
+      await tester.longPress(back);
+      await tester.pumpAndSettle();
+      final missing = find.textContaining('missing @');
+      await tester.tap(missing);
+      await tester.pumpAndSettle();
+      expect(
+        find.text('Could not open this view. Choose another view.'),
+        findsOneWidget,
+      );
+      final delayed = controlled.gate = Completer<void>();
+      await tester.tap(find.textContaining('Julia @'));
+      await tester.pump();
+      controlled.gate = null;
+      await tester.tap(missing);
+      await tester.pump();
+      delayed.complete();
+      await tester.pumpAndSettle();
+      expect(controller.module.id, 'mandelbrot');
+      expect(missing, findsOneWidget);
+      await tester.tap(find.textContaining('Julia @'));
+      await tester.pumpAndSettle();
+      expect(controller.module.id, 'julia');
+      expect(find.byKey(const Key('viewerPanel')), findsNothing);
+      historyProvider.cancelPendingRecord();
+    });
+
+    testWidgets('catalog Back grows in large-target mode and accepts Enter', (
+      tester,
+    ) async {
       final accessibility = await AccessibilityService.create();
       addTearDown(accessibility.dispose);
-      await tester.pumpWidget(await buildTestWidget(
-        startAtCatalog: true,
-        accessibility: accessibility,
-      ));
+      await tester.pumpWidget(
+        await buildTestWidget(
+          startAtCatalog: true,
+          accessibility: accessibility,
+        ),
+      );
       tester.state<NavigatorState>(find.byType(Navigator)).push(
             MaterialPageRoute<void>(
               builder: (_) => const FractalViewerScreen(),
@@ -1615,24 +1751,43 @@ void main() {
       await accessibility.setLargeTargets(true);
       await tester.pumpAndSettle();
       expect(tester.getSize(back), const Size(56, 56));
-      expect(tester.widget<IconButton>(back).style!.shape!.resolve({}),
-          isA<CircleBorder>());
+      expect(
+        tester.widget<IconButton>(back).style!.shape!.resolve({}),
+        isA<CircleBorder>(),
+      );
       final semantics = tester.ensureSemantics();
       expect(
-          tester.getSemantics(back),
-          matchesSemantics(
-            label: 'Back to catalog',
-            isButton: true,
-            hasEnabledState: true,
-            isEnabled: true,
-            isFocusable: true,
-            hasTapAction: true,
-            hasFocusAction: true,
-          ));
+        tester.getSemantics(back),
+        matchesSemantics(
+          label: 'Back to catalog',
+          hint: 'Hold to open History and Favorites.',
+          hasLongPressAction: true,
+          isButton: true,
+          hasEnabledState: true,
+          isEnabled: true,
+          isFocusable: true,
+          hasTapAction: true,
+          hasFocusAction: true,
+        ),
+      );
+      for (final keyboard in [false, true]) {
+        if (keyboard) {
+          await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+          await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+          await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+        } else {
+          tester.semantics.longPress(find.semantics.byLabel('Back to catalog'));
+        }
+        await tester.pumpAndSettle();
+        expect(find.text('Favorites'), findsOneWidget);
+        await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+        await tester.pumpAndSettle();
+        expect(tester.widget<IconButton>(back).focusNode!.hasFocus, isTrue);
+      }
       semantics.dispose();
-      Focus.of(tester.element(
-        find.descendant(of: back, matching: find.byType(Icon)),
-      )).requestFocus();
+      Focus.of(
+        tester.element(find.descendant(of: back, matching: find.byType(Icon))),
+      ).requestFocus();
       await tester.pump();
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
@@ -1733,6 +1888,7 @@ void main() {
       final back = find.byKey(const Key('viewerBackToCatalogButton'));
       expect(exportService.coordinator.isBusy, isTrue);
       expect(tester.widget<IconButton>(back).onPressed, isNull);
+      expect(tester.widget<IconButton>(back).onLongPress, isNull);
       expect(find.byType(FractalViewerScreen), findsOneWidget);
 
       await tester.binding.handlePopRoute();

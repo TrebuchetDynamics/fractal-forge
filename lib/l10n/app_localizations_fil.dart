@@ -4800,6 +4800,18 @@ class AppLocalizationsFil extends AppLocalizations {
   String get viewerBackToCatalog => 'Bumalik sa katalogo';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Pindutin nang matagal para buksan ang Kasaysayan at Mga Paborito.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Pindutin nang matagal o pindutin ang Shift+Enter para buksan ang Kasaysayan at Mga Paborito.';
+
+  @override
+  String get historyReplayFailed =>
+      'Hindi mabuksan ang tanawing ito. Pumili ng iba.';
+
+  @override
   String get viewerAddToFavorites => 'Idagdag sa mga paborito';
 
   @override

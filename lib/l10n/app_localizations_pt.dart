@@ -4778,6 +4778,18 @@ class AppLocalizationsPt extends AppLocalizations {
   String get viewerBackToCatalog => 'Voltar ao catálogo';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Mantenha pressionado para abrir Histórico e Favoritos.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Mantenha pressionado ou pressione Shift+Enter para abrir Histórico e Favoritos.';
+
+  @override
+  String get historyReplayFailed =>
+      'Não foi possível abrir esta visualização. Escolha outra.';
+
+  @override
   String get viewerAddToFavorites => 'Adicionar aos favoritos';
 
   @override

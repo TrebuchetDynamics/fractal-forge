@@ -830,6 +830,15 @@ and authoritative callbacks despite reentrant false results. Bounded fake-clock
 pumps guard the accepted Number Walls schedule. Retain every original ingress
 certification assertion.
 
+For the viewer, open Mandelbrot from the catalog and quick-press ☰ to return.
+Reopen, hold ☰, save and name the current view, then move the camera. Hold ☰
+again and choose the saved view in Favorites. Check camera restoration on the
+same route and Undo back to the moved camera. Repeat with a recent module,
+then exercise an unavailable entry: the error must leave another row usable.
+The viewer, Home and responsive widget suites cover these paths, keyboard and
+semantics, including short Controls. The critical journey checks that system
+Back dismisses the floating panel before continuing to Share.
+
 The real HistorySheet handlers exercise Back/Forward/entry/favorite acceptance
 and mounted/controller-identity loss. Viewer Previous exercises controlled
 acceptance, composite rejection, unmount and controller replacement. Existing
@@ -937,8 +946,8 @@ automatically starts export. Those requested rows fail with that exact cause;
 the harness neither starts jobs nor wires a new feature. Browser availability
 in the planner manifest remains the requested declaration, **not verified browser
 reachability**; the browser worker must resolve this conflict rather than count
-these three targets as passed. History/video/wallpaper are isolated public
-widgets, not newly reachable app features. GPU report uses the existing viewer
+these three targets as passed. The standalone History sheet, video and wallpaper remain isolated fixture
+widgets. Test the floating History panel separately through the catalog hold. GPU report uses the existing viewer
 fake-ExportService seam; `saveBytes` writes nothing. Preview uses a decoded valid
 synthetic image; fallback has no preview; neither sends a share. No OS export,
 wallpaper or destructive action is invoked.

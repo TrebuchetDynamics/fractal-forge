@@ -4710,6 +4710,18 @@ class AppLocalizationsTr extends AppLocalizations {
   String get viewerBackToCatalog => 'Kataloğa dön';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Geçmişi ve favorileri açmak için basılı tutun.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Geçmişi ve favorileri açmak için basılı tutun veya Shift+Enter tuşlarına basın.';
+
+  @override
+  String get historyReplayFailed =>
+      'Bu görünüm açılamadı. Başka bir görünüm seçin.';
+
+  @override
   String get viewerAddToFavorites => 'Favorilere ekle';
 
   @override

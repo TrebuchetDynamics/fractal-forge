@@ -4698,6 +4698,18 @@ class AppLocalizationsUr extends AppLocalizations {
   String get viewerBackToCatalog => 'فہرست پر واپس جائیں';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'سرگزشت اور پسندیدہ کھولنے کے لیے دبا کر رکھیں۔';
+
+  @override
+  String get viewerHistoryHint =>
+      'سرگزشت اور پسندیدہ کھولنے کے لیے دبا کر رکھیں یا ⁦Shift+Enter⁩ دبائیں۔';
+
+  @override
+  String get historyReplayFailed =>
+      'یہ منظر نہیں کھل سکا۔ کوئی اور منظر منتخب کریں۔';
+
+  @override
   String get viewerAddToFavorites => 'پسندیدہ میں شامل کریں';
 
   @override

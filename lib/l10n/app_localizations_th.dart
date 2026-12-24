@@ -4687,6 +4687,16 @@ class AppLocalizationsTh extends AppLocalizations {
   String get viewerBackToCatalog => 'กลับไปที่คลัง';
 
   @override
+  String get viewerHistoryTouchHint => 'กดค้างเพื่อเปิดประวัติและรายการโปรด';
+
+  @override
+  String get viewerHistoryHint =>
+      'กดค้างหรือกด Shift+Enter เพื่อเปิดประวัติและรายการโปรด';
+
+  @override
+  String get historyReplayFailed => 'เปิดมุมมองนี้ไม่ได้ โปรดเลือกมุมมองอื่น';
+
+  @override
   String get viewerAddToFavorites => 'เพิ่มในรายการโปรด';
 
   @override

@@ -4720,6 +4720,16 @@ class AppLocalizationsAr extends AppLocalizations {
   String get viewerBackToCatalog => 'العودة إلى الدليل';
 
   @override
+  String get viewerHistoryTouchHint => 'اضغط مطولًا لفتح السجل والمفضلة.';
+
+  @override
+  String get viewerHistoryHint =>
+      'اضغط مطولًا أو اضغط على ⁦Shift+Enter⁩ لفتح السجل والمفضلة.';
+
+  @override
+  String get historyReplayFailed => 'تعذر فتح هذا العرض. اختر عرضًا آخر.';
+
+  @override
   String get viewerAddToFavorites => 'إضافة إلى المفضلة';
 
   @override

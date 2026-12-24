@@ -4793,6 +4793,18 @@ class AppLocalizationsRu extends AppLocalizations {
   String get viewerBackToCatalog => 'Назад в каталог';
 
   @override
+  String get viewerHistoryTouchHint =>
+      'Нажмите и удерживайте, чтобы открыть историю и избранное.';
+
+  @override
+  String get viewerHistoryHint =>
+      'Удерживайте кнопку или нажмите Shift+Enter, чтобы открыть историю и избранное.';
+
+  @override
+  String get historyReplayFailed =>
+      'Не удалось открыть этот вид. Выберите другой.';
+
+  @override
   String get viewerAddToFavorites => 'В избранное';
 
   @override

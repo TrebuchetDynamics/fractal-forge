@@ -82,8 +82,6 @@ Widget _viewerBuildViewerTitleChip(
   final l10n = AppLocalizations.of(context)!;
   final colors = Theme.of(context).colorScheme;
   final name = controller.module.displayName(l10n);
-  final maxWidth =
-      math.max(0.0, math.min(360.0, MediaQuery.sizeOf(context).width - 96));
   final radius = BorderRadius.circular(12);
   return ClipRRect(
     key: const Key('viewerTitleChip'),
@@ -121,7 +119,7 @@ Widget _viewerBuildViewerTitleChip(
           label: l10n.viewerShowFormulaAndLimits(name),
           excludeSemantics: true,
           child: ConstrainedBox(
-            constraints: BoxConstraints(maxWidth: maxWidth),
+            constraints: const BoxConstraints(maxWidth: 360),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               children: [
@@ -129,6 +127,7 @@ Widget _viewerBuildViewerTitleChip(
                   child: Text(
                     name,
                     key: const Key('viewerTitleChipText'),
+                    textAlign: TextAlign.center,
                     maxLines: compact ? 1 : 2,
                     overflow: TextOverflow.ellipsis,
                     style: AppTypography.labelMedium.copyWith(
@@ -176,10 +175,13 @@ Widget _viewerBuildViewerTitleChip(
         height: 1.25,
       );
   const padding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
+  // Keep the inline power together: wrapping it can move the toolbar
+  // anchor offscreen when Reset removes the readout on short layouts.
   // Reserve the same wrapped height used by the header so the comparison
   // never overlaps banners, rails or controls on narrow/large-text layouts.
   final painter = TextPainter(
     text: TextSpan(text: text, style: style),
+    maxLines: showComparison ? null : 1,
     textDirection: Directionality.of(context),
     textScaler: MediaQuery.textScalerOf(context),
   )..layout(maxWidth: math.max(0, maxWidth - padding.horizontal));
@@ -208,7 +210,9 @@ Widget _viewerBuildViewerTitleChip(
               color: colors.surface,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(text, style: style),
+            child: showComparison
+                ? Text(text, style: style)
+                : FittedBox(fit: BoxFit.scaleDown, child: Text(text, style: style)),
           ),
         ),
       ),
@@ -223,6 +227,8 @@ Widget _viewerBuildChromeHeader(
   required bool compact,
   required bool showBack,
   required VoidCallback? onBack,
+  required FocusNode catalogFocus,
+  required VoidCallback? onHistory,
   required String? favoriteCatalogId,
   required bool canFavorite,
   Widget? extra,
@@ -244,31 +250,30 @@ Widget _viewerBuildChromeHeader(
       ? null
       : Column(
           mainAxisSize: MainAxisSize.min,
-          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            if (favorite == null || stackActions)
-              title
-            else
-              Row(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Flexible(child: title),
-                  const SizedBox(width: 8),
-                  favorite,
-                ],
-              ),
+            title,
             if (extra != null) ...[const SizedBox(height: 8), extra],
           ],
         );
   final row = Row(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
-      if (showBack) _viewerBuildBackButton(context, onPressed: onBack),
+      if (showBack)
+        _viewerBuildBackButton(
+          context,
+          focusNode: catalogFocus,
+          onPressed: onBack,
+          onHistory: onHistory,
+        ),
       if (showBack && showTitle && !stackTitle) const SizedBox(width: 12),
       if (titleGroup != null && !stackTitle)
         Expanded(child: titleGroup)
       else if (share != null)
         const Spacer(),
+      if (!stackActions && favorite != null) ...[
+        const SizedBox(width: 8),
+        favorite,
+      ],
       if (!stackActions && trailing != null) ...[
         const SizedBox(width: 8),
         trailing,
@@ -287,7 +292,7 @@ Widget _viewerBuildChromeHeader(
     mainAxisSize: MainAxisSize.min,
     children: [
       row,
-      if (stackTitle && titleGroup != null) titleGroup,
+      if (stackTitle && titleGroup != null) Center(child: titleGroup),
       if (stackActions)
         Wrap(
           spacing: 8,
@@ -364,13 +369,23 @@ Widget? _viewerBuildFavoriteButton(
   );
 }
 
-Widget _viewerBuildBackButton(BuildContext context, {VoidCallback? onPressed}) {
+Widget _viewerBuildBackButton(
+  BuildContext context, {
+  required FocusNode focusNode,
+  required VoidCallback? onPressed,
+  required VoidCallback? onHistory,
+}) {
   final l10n = AppLocalizations.of(context)!;
   final colors = Theme.of(context).colorScheme;
   final largeTargets =
       context.watch<AccessibilityService?>()?.largeTargetsEnabled == true;
-  return IconButton(
-    key: const Key('viewerBackToCatalogButton'),
+  final touch = !kIsWeb &&
+      (defaultTargetPlatform == TargetPlatform.android ||
+          defaultTargetPlatform == TargetPlatform.iOS);
+  final button = IconButton(
+    key: _FractalViewerScreenState._catalogHeader,
+    focusNode: focusNode,
+    onLongPress: onHistory,
     tooltip: l10n.viewerBackToCatalog,
     style: IconButton.styleFrom(
       visualDensity: VisualDensity.standard,
@@ -389,15 +404,25 @@ Widget _viewerBuildBackButton(BuildContext context, {VoidCallback? onPressed}) {
           color: colors.surface,
           shape: BoxShape.circle,
           border: Border.all(
-              color: Theme.of(context).dividerTheme.color ??
-                  colors.outlineVariant),
+            color:
+                Theme.of(context).dividerTheme.color ?? colors.outlineVariant,
+          ),
         ),
-        child: Icon(
-          Icons.menu_rounded,
-          size: largeTargets ? 24 : 20,
-          semanticLabel: l10n.viewerBackToCatalog,
+        child: Semantics(
+          label: l10n.viewerBackToCatalog,
+          hint: onHistory == null
+              ? null
+              : touch ? l10n.viewerHistoryTouchHint : l10n.viewerHistoryHint,
+          child: Icon(Icons.menu_rounded, size: largeTargets ? 24 : 20),
         ),
       ),
     ),
+  );
+  if (onHistory == null) return button;
+  return CallbackShortcuts(
+    bindings: {
+      const SingleActivator(LogicalKeyboardKey.enter, shift: true): onHistory,
+    },
+    child: button,
   );
 }
