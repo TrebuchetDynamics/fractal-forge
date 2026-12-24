@@ -4382,6 +4382,46 @@ void main() {
         historyProvider.cancelPendingRecord();
       });
 
+      testWidgets(
+          'rejected wall submission releases the draft and resumes playback',
+          (tester) async {
+        final exports = _WallExportService();
+        await tester.pumpWidget(await buildTestWidget(exportService: exports));
+        await tester.pumpAndSettle();
+        final service = tester
+            .element(find.byType(FractalViewControls))
+            .read<AutoExploreService>();
+        controller.selectModule(registry.byId('number_wall'), animate: false);
+        service.start();
+        action(tester, 'options')();
+        // Build the sheet without advancing the clock past wall generation.
+        await tester.pump();
+        expect(service.isPaused, isTrue);
+        expect(controller.numberWallGrid, isNull);
+        tester
+            .widget<FilledButton>(
+                find.byKey(const ValueKey('exportSaveButton')))
+            .onPressed!();
+        expect(service.isExploring, isTrue);
+        expect(service.isPaused, isFalse);
+        expect(route(tester).isNavigationBlocked, isFalse);
+        service.stop();
+        await tester.pumpAndSettle();
+        expect(find.byType(ExportOptionsSheet), findsNothing);
+        expect(
+            find.widgetWithText(SnackBar, 'Computing exact finite-field wall…'),
+            findsOneWidget);
+        expect(exports.pickerCalls, 0);
+        expect(exports.exportCalls, 0);
+
+        expect(controller.numberWallGrid, isNotNull);
+        action(tester, 'save')();
+        await tester.pumpAndSettle();
+        expect(exports.wallCaptures, 1);
+        expect(exports.exportCalls, 1);
+        expect(exports.shareCalls, 0);
+      });
+
       testWidgets('submission freezes the latest completed wall for this export only',
           (tester) async {
         final exports = _WallExportService();
