@@ -1936,6 +1936,16 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('VIEWER-FLOAT-PLAY-1083', [
+    'lib/features/auto_explore/auto_explore_controls.dart',
+    'lib/features/looper/looper_sheet.dart',
+    'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+    'lib/features/viewer/chrome/viewer_chrome_layout.dart',
+    'lib/features/viewer/chrome/viewer_tools.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'lib/shared/widgets/app_tool_button.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

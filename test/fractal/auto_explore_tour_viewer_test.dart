@@ -27,6 +27,7 @@ void main() {
   Future<(FractalController, AutoExploreService)> startTour(
     WidgetTester tester, {
     int length = 5,
+    String nextModule = 'mandelbox',
     bool fullscreen = false,
     Locale locale = const Locale('en'),
   }) async {
@@ -39,7 +40,7 @@ void main() {
     final registry = ModuleRegistry();
     final controller = FractalController(_TourRegistry([
       registry.byId('mandelbulb'),
-      registry.byId('mandelbox'),
+      registry.byId(nextModule),
     ]));
     addTearDown(controller.dispose);
     await tester.pumpWidget(await viewerTestApp(
@@ -82,6 +83,58 @@ void main() {
     expect(find.text(message), findsOneWidget);
     expect(find.bySemanticsLabel(message), findsOneWidget);
   }
+
+  testWidgets(
+    'tour keeps Play on an unsupported module until explicitly stopped',
+    (tester) async {
+      final (controller, service) =
+          await startTour(tester, nextModule: 'langton_ant');
+      final play = find.byKey(const Key('viewerPlayButton'));
+      final panel = find.byKey(const Key('viewerPanel'));
+      await tester.longPress(play);
+      await tester.pumpAndSettle();
+      expect(panel, findsOneWidget);
+      expect(service.isPaused, isFalse);
+      await tester.pump(const Duration(seconds: 5));
+      expect(play.hitTestable(), findsOneWidget);
+      expect(
+        find.widgetWithText(OutlinedButton, 'Stop').hitTestable(),
+        findsOneWidget,
+      );
+      await expectJump(tester, controller, service);
+      expect(controller.module.id, 'langton_ant');
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing, reason: 'do not edit the previous module');
+      expect(tester.element(play).read<AutoExploreService>(), same(service));
+      await tester.tap(play);
+      await tester.pumpAndSettle();
+      expect(service.isPaused, isTrue);
+      await tester.longPress(play);
+      await tester.pumpAndSettle();
+      expect(panel, findsOneWidget);
+      expect(find.byKey(const Key('viewerLoopSection')), findsNothing);
+      expect(find.byKey(const Key('looperSetAButton')), findsNothing);
+      final pace = find.descendant(of: panel, matching: find.byType(Slider));
+      final before = service.speed;
+      await tester.ensureVisible(pace);
+      await tester.drag(pace, const Offset(60, 0));
+      await tester.pumpAndSettle();
+      expect(service.speed, isNot(before));
+      expect(service.isPaused, isTrue);
+      final resume = find.widgetWithText(ElevatedButton, 'Resume');
+      await tester.ensureVisible(resume);
+      await tester.tap(resume);
+      await tester.pumpAndSettle();
+      expect(service.isPaused, isFalse);
+      final stop = find.widgetWithText(OutlinedButton, 'Stop');
+      await tester.ensureVisible(stop);
+      await tester.tap(stop);
+      await tester.pumpAndSettle();
+      expect(service.isExploring, isFalse);
+      expect(play, findsNothing);
+      expect(panel, findsNothing);
+    },
+  );
 
   testWidgets('a five-fractal tour stops in fullscreen; Continue starts anew',
       (tester) async {

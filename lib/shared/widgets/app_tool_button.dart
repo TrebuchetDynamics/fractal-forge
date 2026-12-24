@@ -106,7 +106,9 @@ class _AppToolButtonState extends State<AppToolButton> {
     );
     final content = MergeSemantics(
       child: Semantics(
-        excludeSemantics: true,
+        // Keep FocusableActionDetector's focus semantics for panel triggers.
+        // The outer node still owns their single label and activation actions.
+        excludeSemantics: widget.focusNode == null,
         label: widget.tooltip,
         hint: hint,
         sortKey: widget.sortOrder == null
@@ -120,6 +122,7 @@ class _AppToolButtonState extends State<AppToolButton> {
         onLongPress: widget.onLongPress,
         child: Tooltip(
           message: widget.tooltip,
+          excludeFromSemantics: true,
           child: FocusableActionDetector(
             focusNode: widget.focusNode,
             enabled: !disabled,
@@ -151,6 +154,7 @@ class _AppToolButtonState extends State<AppToolButton> {
               onEnter: disabled ? null : (_) => setState(() => _hovered = true),
               onExit: (_) => setState(() => _hovered = false),
               child: GestureDetector(
+                excludeFromSemantics: true,
                 behavior: HitTestBehavior.opaque,
                 onTapDown: widget.onPressed == null
                     ? null

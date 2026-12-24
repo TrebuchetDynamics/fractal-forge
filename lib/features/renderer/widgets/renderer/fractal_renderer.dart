@@ -151,6 +151,9 @@ class FractalRenderer extends StatefulWidget {
   /// The viewer panel owns discrete taps; continuous input stays enabled.
   final VoidCallback? onPanelTap;
 
+  /// Dismiss a keyframe editor on a single tap, but allow camera double taps.
+  final VoidCallback? onCameraTap;
+
   /// Whether a tap is reserved for a viewer editor instead of canvas actions.
   bool get suppressCanvasTaps => onPanelTap != null;
 
@@ -225,6 +228,7 @@ class FractalRenderer extends StatefulWidget {
     this.boundaryKey,
     this.gesturesEnabled = true,
     this.onPanelTap,
+    this.onCameraTap,
     this.onOpenControls,
     this.onOpenPresets,
     this.onOpenExport,
@@ -391,8 +395,10 @@ class _FractalRendererState extends State<FractalRenderer>
           onLongPressStart: widget.suppressCanvasTaps ? null : _onLongPress,
           onSecondaryTapUp: widget.suppressCanvasTaps ? null : _onSecondaryTap,
           // Also handle semantic activation (no raw pointer events on web).
-          onTap: widget.onPanelTap,
-          onTapUp: widget.suppressCanvasTaps ? null : onTapUp,
+          onTap: widget.onPanelTap ?? widget.onCameraTap,
+          onTapUp: widget.suppressCanvasTaps || widget.onCameraTap != null
+              ? null
+              : onTapUp,
           child: content,
         ),
       ),

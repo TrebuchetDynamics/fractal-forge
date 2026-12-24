@@ -25,7 +25,6 @@ import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/export/video_export_sheet.dart';
 import 'package:flutter_fractals/features/history/history_provider.dart';
 import 'package:flutter_fractals/features/history/history_sheet.dart';
-import 'package:flutter_fractals/features/looper/looper_sheet.dart';
 import 'package:flutter_fractals/features/presets/preset_sheet.dart';
 import 'package:flutter_fractals/features/settings/settings_screen.dart';
 import 'package:flutter_fractals/features/viewer/export/viewer_export_overlay.dart';
@@ -871,6 +870,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
           await _activate(tester, find.text(l10n.shareImageSettings));
       } else if (state == 'looper-empty' || state == 'looper-ready') {
         await _activate(tester, _key('viewerPlayButton'), long: true);
+        await _activate(tester, _key('viewerLoopSection'));
         if (state == 'looper-ready') {
           await _activate(tester, _key('looperSetAButton'));
           controller.updateZoom(2);
@@ -896,9 +896,6 @@ Future<OverlayCaptureResult> captureOverlayRow(
           _key(action),
           long: !state.startsWith('controls-') && state != 'report-notes',
         );
-        if (state == 'auto-explore-settings') {
-          await _activate(tester, _key('viewerAutoExploreButtonOptions'));
-        }
       }
       FocusNode? focusBeforeDialog;
       if (state == 'preset-rename') {
@@ -953,7 +950,8 @@ Future<OverlayCaptureResult> captureOverlayRow(
         'export-options' => l10n.actionShare,
         'export-progress' => l10n.exporting,
         'share-preview' || 'share-fallback' => l10n.actionShare,
-        'looper-empty' || 'looper-ready' => l10n.looperTitle,
+        'looper-empty' || 'looper-ready' || 'auto-explore-settings' =>
+          l10n.actionPlay,
         'wallpaper-options' => l10n.wallpaperTitle,
         'video-options' => 'Export Video',
         'fourier-settings' => l10n.fourierSettingsTitle,
@@ -961,7 +959,6 @@ Future<OverlayCaptureResult> captureOverlayRow(
         'report-notes' => l10n.reportDialogTitle,
         'random-options' => l10n.randomOptionsTitle,
         'random-categories' => l10n.randomCategoriesTitle,
-        'auto-explore-settings' => l10n.autoExploreTitle,
         'kaleidoscope-options' => l10n.kaleidoscopeOptionsTitle,
         'theme-selector' => l10n.settingsColorTheme,
         'about-dialog' => 'Fractal Forge',
@@ -969,6 +966,8 @@ Future<OverlayCaptureResult> captureOverlayRow(
         _ => throw StateError('No title contract $state'),
       };
       final title = switch (state) {
+        _ when titleText == l10n.actionPlay => find.descendant(
+            of: _key('viewerPanelHandle'), matching: find.text(titleText)),
         'theme-selector' => find.descendant(
             of: find.byType(BottomSheet),
             matching: find.text(titleText),
@@ -996,7 +995,6 @@ Future<OverlayCaptureResult> captureOverlayRow(
       final surface = switch (state) {
         _ when state.startsWith('controls-') => _key('controlsHudSurface'),
         _ when _key('viewerPanel').evaluate().isNotEmpty => _key('viewerPanel'),
-        'looper-empty' || 'looper-ready' => find.byType(LooperSheet),
         'export-progress' => find.byType(SingleChildScrollView).first,
         _ when find.byType(AlertDialog).evaluate().isNotEmpty =>
           find.descendant(

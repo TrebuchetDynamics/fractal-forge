@@ -2,7 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { test } from 'playwright/test';
+import { expect, test } from 'playwright/test';
+import { holdViewerTool, selectLoop } from './viewer-toolbar.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const repoRoot = path.resolve(__dirname, '../..');
@@ -192,14 +193,13 @@ function meanPixelDiff(aBuffer, bBuffer, step = 6) {
 function fabPoint(page, name) {
   const viewport = page.viewportSize() || { width: 1280, height: 900 };
   // Landscape viewer order: random, randomize, color, export, text,
-  // looper, kaleidoscope, unused legacy slot, fullscreen.
+  // unused legacy slot, kaleidoscope, unused legacy slot, fullscreen.
   const index = {
     random: 0,
     randomize: 1,
     color: 2,
     export: 3,
     text: 4,
-    looper: 5,
     kaleidoscope: 6,
     fullscreen: 8,
   }[name];
@@ -415,11 +415,14 @@ async function runControlJourney(page, baseURL, id, browserName, testInfo) {
     const randomized = await saveScreenshot(page, dir, 11, 'randomize-fab');
     result.screenshots.push(randomized.relPath);
 
-    await clickFab(page, 'looper');
-    await page.waitForTimeout(700);
-    const looper = await saveScreenshot(page, dir, 12, 'looper-sheet');
+    const activator = page.locator('flt-semantics-placeholder');
+    if (await activator.isVisible()) await activator.evaluate((node) => node.click());
+    await holdViewerTool(page, page.getByRole('button', { name: 'Start auto-explore', exact: true }));
+    await selectLoop(page, 'Loop');
+    await expect(page.getByRole('button', { name: 'Set A', exact: true })).toBeVisible();
+    const looper = await saveScreenshot(page, dir, 12, 'play-loop');
     result.screenshots.push(looper.relPath);
-    await requireChanged(result, randomized, looper, 'looper FAB opens sheet', 0.2);
+    await requireChanged(result, randomized, looper, 'hold Play and select Loop', 0.2);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(500);
 

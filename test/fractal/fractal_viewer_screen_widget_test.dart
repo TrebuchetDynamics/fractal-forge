@@ -39,6 +39,7 @@ import 'package:flutter_fractals/features/viewer/rendering/cpu_fallback_pane.dar
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore_service.dart';
 import 'package:flutter_fractals/features/looper/looper_sheet.dart';
+import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 import 'package:flutter_fractals/features/export/batch_export_dialog.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
 import 'package:flutter_fractals/features/export/video_export_sheet.dart';
@@ -860,6 +861,23 @@ void main() {
       await tester.pumpAndSettle();
       expect(action.hitTestable(), findsOneWidget);
       await tester.tap(action);
+    }
+
+    Future<void> selectLoop(WidgetTester tester) async {
+      final play = find.byKey(const Key('viewerPlayButton'));
+      final panel = find.byKey(const Key('viewerPanel'));
+      expect(panel, findsOneWidget);
+      expect(play.hitTestable(), findsOneWidget);
+      expect(find.byType(LooperSheet), findsNothing);
+      final before = controller.view;
+      await tapVisibleAction(tester, 'viewerLoopSection');
+      await tester.pumpAndSettle();
+      expect(find.byType(LooperSheet), findsOneWidget);
+      if (!tester.element(play).read<AutoExploreService>().isExploring) {
+        expect(controller.view.pan, before.pan);
+        expect(controller.view.zoom, before.zoom);
+        expect(controller.view.rotation, before.rotation);
+      }
     }
 
     Future<Finder> revealAction(WidgetTester tester, String key) async {
@@ -2045,6 +2063,7 @@ void main() {
           expect(controller.rotationLocked, isFalse);
           expect(find.byType(FractalControlsHud), findsNothing);
           if (owner == 'looper editor') {
+            await selectLoop(tester);
             expect(find.byType(LooperSheet), findsOneWidget);
           }
         } finally {
@@ -2198,6 +2217,7 @@ void main() {
           expect(rect.height, greaterThanOrEqualTo(48));
         }
         for (final key in const [
+          'viewerPlayButton',
           'viewerFullscreenButton',
           'viewerKaleidoscopeFab',
           'viewerTextOverlayFab',
@@ -3372,6 +3392,7 @@ void main() {
       final panel = find.byKey(const Key('viewerPanel'));
       for (final semantic in [false, true]) {
         for (final key in [
+          'viewerPlayButton',
           'viewerFullscreenButton',
           'viewerKaleidoscopeFab',
           'viewerFourierFab',
@@ -3638,12 +3659,12 @@ void main() {
 
       final play = find.byKey(const ValueKey('viewerPlayButton'));
       final sheet = find.byType(LooperSheet);
-      final setA = find.byKey(const ValueKey('looperSetAButton'));
       final setB = find.byKey(const ValueKey('looperSetBButton'));
       await tester.longPress(play);
       await tester.pumpAndSettle();
+      await selectLoop(tester);
       expect(tester.widget<OutlinedButton>(setB).onPressed, isNull);
-      await tester.tap(setA);
+      await tapVisibleAction(tester, 'looperSetAButton');
       await tester.pumpAndSettle();
       final before = controller.view.pan.clone();
       await tester.dragFrom(const Offset(205, 200), const Offset(80, 60));
@@ -3651,14 +3672,37 @@ void main() {
       expect(controller.view.pan, isNot(before));
       expect(setB, findsOneWidget);
 
-      await tester.tap(setB);
+      await tapVisibleAction(tester, 'looperSetBButton');
       await tester.pumpAndSettle();
       final looper = tester.widget<LooperSheet>(sheet).controller;
       expect(looper.canLoop, isTrue);
       expect(looper.points[0].view.pan, before);
       expect(looper.points[1].view.pan, controller.view.pan);
-      expect(tester.getTopLeft(sheet).dy, greaterThanOrEqualTo(457));
-      expect(play, findsNothing);
+      final panel = find.byKey(const Key('viewerPanel'));
+      expect(tester.getTopLeft(panel).dy, greaterThanOrEqualTo(457));
+      expect(play.hitTestable(), findsOneWidget);
+      final anchor = tester.getRect(panel).bottom;
+      expect(anchor, lessThan(tester.getTopLeft(play).dy));
+      final duration = find.byKey(const Key('looperDurationSlider'));
+      final original = looper.duration;
+      await tester.ensureVisible(duration);
+      await tester.pumpAndSettle();
+      final drag = await tester.startGesture(tester.getCenter(duration));
+      await drag.moveBy(const Offset(70, 0));
+      await tester.pump();
+      final close = find.byKey(const Key('viewerPanelClose'));
+      expect(close.hitTestable(), findsNothing);
+      expect(duration.hitTestable(), findsOneWidget);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(close.hitTestable(), findsOneWidget);
+      expect(looper.duration, isNot(original));
+      await tester.tap(find.byTooltip('Expand'));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(panel).bottom, anchor);
+      await tester.tap(find.byTooltip('Collapse'));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(panel).bottom, anchor);
 
       final viewBeforePinch = controller.view;
       final left = await tester.startGesture(const Offset(165, 200));
@@ -3682,6 +3726,22 @@ void main() {
       expect(controller.view.zoom, greaterThan(beforeDoubleTap));
       expect(sheet, findsOneWidget);
 
+      final view = controller.view;
+      final points = looper.points;
+      await tester.longPress(find.byKey(const Key('viewerPaletteButton')));
+      await tester.pumpAndSettle();
+      expect(sheet, findsNothing);
+      expect(panel, findsOneWidget);
+      await tester.binding.handlePopRoute();
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      expect(looper.points, points);
+      expect(controller.view.pan, view.pan);
+      expect(controller.view.zoom, view.zoom);
+      expect(controller.view.rotation, view.rotation);
+      await tester.longPress(play);
+      await tester.pumpAndSettle();
+      expect(sheet, findsOneWidget);
       await tester.tap(find.byTooltip('Close'));
       await tester.pumpAndSettle();
       expect(play, findsOneWidget);
@@ -3701,11 +3761,11 @@ void main() {
       await tester.pumpAndSettle();
       await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
       await tester.pumpAndSettle();
+      await selectLoop(tester);
 
-      final sheet = find.byType(LooperSheet);
-      expect(tester.getTopLeft(sheet).dy, greaterThanOrEqualTo(457));
-      final close =
-          find.descendant(of: sheet, matching: find.byTooltip('Close'));
+      final panel = find.byKey(const Key('viewerPanel'));
+      expect(tester.getTopLeft(panel).dy, greaterThanOrEqualTo(457));
+      final close = find.byKey(const Key('viewerPanelClose'));
       final closePosition = tester.getTopLeft(close);
       await tapVisibleAction(tester, 'looperSetAButton');
       await tester.pumpAndSettle();
@@ -3728,6 +3788,7 @@ void main() {
       for (final escape in [false, true]) {
         await tester.longPress(play);
         await tester.pumpAndSettle();
+        await selectLoop(tester);
         expect(find.byType(LooperSheet), findsOneWidget);
         expect(viewer.isCurrent, isTrue);
         if (escape) {
@@ -3735,7 +3796,7 @@ void main() {
           await tester.pumpAndSettle();
           expect(
             FocusManager.instance.primaryFocus?.context
-                ?.findAncestorWidgetOfExactType<LooperSheet>(),
+                ?.findAncestorWidgetOfExactType<ViewerPanelSurface>(),
             isNotNull,
           );
           await tester.sendKeyEvent(LogicalKeyboardKey.escape);
@@ -3765,6 +3826,7 @@ void main() {
       final play = find.byKey(const ValueKey('viewerPlayButton'));
       await tester.longPress(play);
       await tester.pumpAndSettle();
+      await selectLoop(tester);
 
       await tester.longPressAt(const Offset(205, 200));
       await tester.pumpAndSettle();
@@ -3776,6 +3838,7 @@ void main() {
       expect(play.hitTestable(), findsOneWidget);
       await tester.longPress(play);
       await tester.pumpAndSettle();
+      await selectLoop(tester);
       expect(find.byType(LooperSheet), findsOneWidget);
       expect(find.byType(FractalControlsHud), findsNothing);
     });
@@ -3783,11 +3846,12 @@ void main() {
     Future<void> buildLoop(WidgetTester tester) async {
       await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
       await tester.pumpAndSettle();
+      await selectLoop(tester);
       expect(find.byType(LooperSheet), findsOneWidget);
-      await tester.tap(find.byKey(const ValueKey('looperSetAButton')));
+      await tapVisibleAction(tester, 'looperSetAButton');
       controller.updateZoom(3);
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('looperSetBButton')));
+      await tapVisibleAction(tester, 'looperSetBButton');
       await tester.pump();
       await tester.binding.handlePopRoute();
       await tester.pumpAndSettle();
@@ -4828,10 +4892,12 @@ void main() {
           await tester.pumpAndSettle();
           expect(find.text(l10n.exportSaved), findsNothing);
           if (action == 'looper') {
+            await selectLoop(tester);
             await tapVisibleAction(tester, 'looperSetAButton');
             controller.updateZoom(controller.view.zoom * 2);
             await tester.pump();
             await tapVisibleAction(tester, 'looperSetBButton');
+            await tester.pump();
             await tapVisibleAction(tester, 'looperPreviewButton');
             await tester.pump(const Duration(milliseconds: 99));
             final looper =
@@ -6449,12 +6515,13 @@ void main() {
       await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
       await tester.pump();
       await tester.pump(const Duration(seconds: 1));
+      await selectLoop(tester);
       final looper =
           tester.widget<LooperSheet>(find.byType(LooperSheet)).controller;
-      await tester.tap(find.byKey(const ValueKey('looperSetAButton')));
+      await tapVisibleAction(tester, 'looperSetAButton');
       controller.updateZoom(2);
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('looperSetBButton')));
+      await tapVisibleAction(tester, 'looperSetBButton');
       await tester.pump();
       expect(looper.canLoop, isTrue);
       expect(service.isPaused, isFalse);
@@ -6475,6 +6542,55 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
+    testWidgets(
+        'Explore explicitly takes over preview; cancelling GIF returns focus',
+        (tester) async {
+      final exports = _LooperExportService(
+        pickerResult: false,
+        pickerDelay: const Duration(milliseconds: 200),
+      );
+      await tester.pumpWidget(await buildTestWidget(exportService: exports));
+      await tester.pumpAndSettle();
+      await buildLoop(tester);
+      final play = find.byKey(const Key('viewerPlayButton'));
+      final service = tester.element(play).read<AutoExploreService>();
+      await tester.longPress(play);
+      await tester.pumpAndSettle();
+      final loop =
+          tester.widget<LooperSheet>(find.byType(LooperSheet)).controller;
+      await tapVisibleAction(tester, 'looperPreviewButton');
+      await tester.pump();
+      await tester.ensureVisible(
+          find.byKey(const Key('viewerAutoExploreButtonOptions')));
+      await tester.pump();
+      await tester.tap(find.byKey(const Key('viewerAutoExploreButtonOptions')));
+      await tester.pump();
+      expect(loop.isPlaying, isTrue);
+      expect(service.isExploring, isFalse);
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Play'));
+      await tester.pump();
+      expect(loop.isPlaying, isFalse);
+      expect(service.isExploring, isTrue);
+      await tester.tap(find.widgetWithText(ElevatedButton, 'Pause'));
+      await tester.pumpAndSettle();
+      expect(service.isPaused, isTrue);
+      await tapVisibleAction(tester, 'viewerLoopSection');
+      await tester.pumpAndSettle();
+      await tapVisibleAction(tester, 'looperExportGifButton');
+      await tester.pumpAndSettle();
+      await tester.pump(const Duration(seconds: 1));
+      await tester.pumpAndSettle();
+      expect(exports.pickerCalls, 1);
+      expect(exports.saveCalls, 0);
+      expect(find.byKey(const Key('viewerPanel')), findsNothing);
+      expect(loop.isPlaying, isFalse);
+      expect(service.isPaused, isTrue);
+      expect(
+          tester.widget<FloatingActionButtonWidget>(play).focusNode!.hasFocus,
+          isTrue);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
     testWidgets('CPU GIF export checks Lazy Susan in saved keyframes',
         (tester) async {
       final exports = _LooperExportService(pickerResult: false);
@@ -6486,10 +6602,14 @@ void main() {
       await tester.pumpAndSettle();
       await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('looperSetAButton')));
+      await selectLoop(tester);
+      await tapVisibleAction(tester, 'looperSetAButton');
       controller.updateParam('variation', 0);
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('looperSetBButton')));
+      final setB = find.byKey(const Key('looperSetBButton'));
+      await tester.ensureVisible(setB);
+      await tester.pump(); // CPU renderer keeps scheduling frames.
+      await tester.tap(setB);
       await tester.pump();
       expect(find.textContaining('Switch to GPU'), findsNothing);
       final export = find.byKey(const ValueKey('looperExportGifButton'));
@@ -6515,12 +6635,13 @@ void main() {
           .state<FractalViewerRouteState>(find.byType(FractalViewerScreen));
       await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
       await tester.pumpAndSettle();
+      await selectLoop(tester);
       await tester.tap(find.text('Seamless zoom'));
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('looperSetAButton')));
+      await tapVisibleAction(tester, 'looperSetAButton');
       controller.updateZoom(controller.view.zoom * 2);
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('looperSetBButton')));
+      await tapVisibleAction(tester, 'looperSetBButton');
       await tester.pumpAndSettle();
       await tapVisibleAction(tester, 'looperExportGifButton');
       await tester.pumpAndSettle();
@@ -6556,11 +6677,12 @@ void main() {
 
       await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
       await tester.pumpAndSettle();
-      await tester.tap(find.byKey(const ValueKey('looperSetAButton')));
+      await selectLoop(tester);
+      await tapVisibleAction(tester, 'looperSetAButton');
       afterPointA?.call();
       controller.updateZoom(2);
       await tester.pump();
-      await tester.tap(find.byKey(const ValueKey('looperSetBButton')));
+      await tapVisibleAction(tester, 'looperSetBButton');
       await tester.pump();
       for (var i = 0; i < extraPoints; i++) {
         tester
@@ -6608,20 +6730,20 @@ void main() {
       await tester.pumpAndSettle();
       await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
       await tester.pumpAndSettle();
+      await selectLoop(tester);
 
       looper = tester.widget<LooperSheet>(find.byType(LooperSheet)).controller;
       final viewerBeforeA = controller.view;
-      await tester.tap(find.byKey(const ValueKey('looperRandomizeAButton')));
+      await tapVisibleAction(tester, 'looperRandomizeAButton');
       await tester.pump();
       expect(looper.points, hasLength(1));
       expect(controller.view.zoom, viewerBeforeA.zoom);
       expect(controller.view.pan.x, viewerBeforeA.pan.x);
       expect(controller.view.pan.y, viewerBeforeA.pan.y);
 
-      await tester.tap(find.byKey(const ValueKey('looperRandomizeBButton')));
+      await tapVisibleAction(tester, 'looperRandomizeBButton');
       await tester.pump();
-      await tester
-          .tap(find.byKey(const ValueKey('looperAddRandomPointButton')));
+      await tapVisibleAction(tester, 'looperAddRandomPointButton');
       await tester.pump();
 
       final plan = looper.plan!;

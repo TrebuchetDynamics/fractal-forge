@@ -28,3 +28,13 @@ export async function nextViewerPalette(page) {
   await page.getByRole('button', { name: 'Next palette', exact: true }).press('Enter');
   await page.getByRole('button', { name: 'Close', exact: true }).click();
 }
+
+export async function selectLoop(page, name) {
+  const loop = page.getByRole('checkbox', { name, exact: true });
+  await expect(loop).toBeInViewport();
+  await expect(loop).not.toBeChecked();
+  // The Flutter scrollable's semantics node covers the painted chip.
+  const box = await loop.boundingBox();
+  await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+  await expect(loop).toBeChecked();
+}

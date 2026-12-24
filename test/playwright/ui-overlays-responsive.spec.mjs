@@ -1,4 +1,4 @@
-import { holdViewerTool } from './viewer-toolbar.mjs';
+import { holdViewerTool, selectLoop } from './viewer-toolbar.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -255,9 +255,12 @@ async function openSurface(page, row, c) {
     case 'looper-ready': {
       // There is no loop on entry. Hold the Play hit target rather than
       // triggering the semantics node's short-press auto-explore action.
-      await holdViewerTool(page, b('tooltipStartExplore'));
-      if (row.state === 'looper-empty') return surface('looperTitle', { marker: t('looperSetStartHint'), inlinePanel: true });
+      const play = await panel(b('tooltipStartExplore'), 'actionPlay');
+      await selectLoop(page, c.name('videoLoop'));
+      if (row.state === 'looper-empty') return { ...play, marker: t('looperSetStartHint') };
+      await expect(b('looperSetB')).toBeDisabled();
       await activateByKey(b('looperSetA'));
+      await expect(b('looperSetB')).toBeEnabled();
       // Move the exposed canvas so B does not duplicate A.
       const canvasX = row.inputs.width * 0.75;
       await page.mouse.move(canvasX, 24);
@@ -269,8 +272,13 @@ async function openSurface(page, row, c) {
       const ready = row.inputs.locale === 'es'
         ? '2 fotogramas clave listos. Previsualiza el bucle o expórtalo.'
         : '2 keyframes ready. Preview the loop or export it.';
-      return surface('looperTitle', { marker: t(ready),
-        actions: [b('looperExportGif')], scrollActions: true, inlinePanel: true });
+      // Focusing B can scroll the status above the fold in short landscape.
+      await expect(t(ready)).toBeAttached();
+      const heading = await play.title.boundingBox();
+      await page.mouse.move(heading.x + heading.width / 2, heading.y + heading.height + 60);
+      await page.mouse.wheel(0, -1000);
+      return { ...play, trigger: b('tooltipPlayLooper'), marker: t(ready),
+        actions: [b('looperExportGif')], scrollActions: true };
     }
     case 'fourier-settings':
       return panel(effect('fourierSettingsTitle'), 'fourierSettingsTitle', { marker: t('fourierRequiresApp') });
@@ -286,9 +294,7 @@ async function openSurface(page, row, c) {
       return surface('randomCategoriesTitle', { marker: page.getByRole('checkbox', { checked: true }).first() });
     }
     case 'auto-explore-settings':
-      await holdViewerTool(page, b('tooltipStartExplore'));
-      await b('viewerActionSettingsExplore').click();
-      return surface('autoExploreTitle');
+      return panel(b('tooltipStartExplore'), 'actionPlay', { marker: b('actionPlay') });
     case 'kaleidoscope-options':
       return panel(effect('hudKaleidoscope'), 'kaleidoscopeOptionsTitle');
     case 'theme-selector': {

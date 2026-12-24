@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 
@@ -38,6 +40,11 @@ final class ViewerChromeLayout {
 
   /// Space between the safe edge and the square toolbar targets.
   static const toolbarMargin = 8.0;
+
+  /// Keep the upper canvas usable for recording keyframes. The shared panel
+  /// scales preferred heights at large text; Play scrolls or expands instead.
+  static Size playPanelSize(TextScaler scaler) =>
+      Size(400, 370 / math.max(1, scaler.scale(12) / 12));
 
   /// Computes the layout from the viewer's current inputs.
   ///

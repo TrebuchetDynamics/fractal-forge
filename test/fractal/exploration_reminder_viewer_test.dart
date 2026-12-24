@@ -101,7 +101,9 @@ void main() {
     controller.selectModule(controller.registry.byId('julia'), animate: false);
     await tester.pumpAndSettle();
     await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
-    await tester.pump();
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('viewerLoopSection')));
+    await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('looperSetAButton')));
     controller.updateZoom(2);
     await tester.pump();
@@ -116,6 +118,7 @@ void main() {
 
     await tester.pump(thirtyMinutes);
     expect(firstNote, findsOneWidget);
+    await tester.pumpAndSettle(); // Re-anchor above the reminder.
     await tester.ensureVisible(export);
     await tester.pump();
     expect(export.hitTestable(), findsOneWidget);
@@ -132,6 +135,9 @@ void main() {
     await openViewer(tester, textScale: 1.5);
     await tester.pumpAndSettle();
     await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.byKey(const Key('viewerLoopSection')));
+    await tester.pumpAndSettle();
     tester.view.physicalSize = const Size(650, 260);
     await tester.pumpAndSettle();
 

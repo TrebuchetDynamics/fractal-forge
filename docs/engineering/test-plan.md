@@ -124,7 +124,7 @@ candidate. Live protocol and pixel evidence remain unrun by this offline task.
 ## Mini-copy auto-explore
 
 In a Linux or Android build with `--dart-define=RUST_CORE=true`, open
-Mandelbrot, hold **Play**, then choose **Exploration settings > Dive to a mini copy**.
+Mandelbrot, hold **Play**, then turn on **Dive to a mini copy** in **Explore**.
 The preference is off by default. A solo dive stops on the computed nucleus;
 a continuous tour counts it as one dive. Builds without the packaged bridge
 leave ordinary auto-explore unchanged and hide the option.

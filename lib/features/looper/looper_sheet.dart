@@ -8,14 +8,15 @@ import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart'
     show AppSheetScaffold;
 import 'package:flutter_fractals/shared/widgets/app_sheet_actions.dart';
 
+/// Camera keyframes and timing, standalone or inside the Play panel.
 class LooperSheet extends StatelessWidget {
   final LooperController controller;
   final bool isExporting;
 
-  /// Opens Explore playback and settings even with a saved loop.
-  final VoidCallback? onExploreSettings;
-  final VoidCallback onClose;
+  /// Omit when the enclosing panel owns Close and scrolling.
+  final VoidCallback? onClose;
   final VoidCallback onExportGif;
+  final ValueChanged<BuildContext?>? isolateSlider;
 
   /// Measures the two unblended endpoint rasters without moving the viewer.
   final Future<double> Function(LooperPlan)? measureSimilarity;
@@ -28,8 +29,8 @@ class LooperSheet extends StatelessWidget {
     super.key,
     required this.controller,
     required this.isExporting,
-    required this.onClose,
-    this.onExploreSettings,
+    this.onClose,
+    this.isolateSlider,
     required this.onExportGif,
     this.feedbackMessenger,
     this.measureSimilarity,
@@ -94,152 +95,137 @@ class LooperSheet extends StatelessWidget {
               Icons.check_circle_rounded
             ),
         };
-        final sheet = AppSheetScaffold(
-          inline: true,
-          icon: Icons.loop_rounded,
-          title: l10n.looperTitle,
-          subtitle: largeText ? null : l10n.looperSubtitle,
-          onClose: onClose,
-          bodyPadding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-          body: Column(
-            mainAxisSize: MainAxisSize.min,
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              if (onExploreSettings != null)
-                TextButton.icon(
-                  key: const Key('viewerAutoExploreButtonOptions'),
-                  onPressed: isExporting ? null : onExploreSettings,
-                  icon: const Icon(Icons.explore_outlined),
-                  label: Text(l10n.viewerActionSettingsExplore),
+        final body = Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Wrap(
+              spacing: AppSpacing.sm,
+              children: [
+                ChoiceChip(
+                  label: Text(l10n.looperKeyframeLoop),
+                  labelStyle:
+                      TextStyle(color: Theme.of(context).colorScheme.onSurface),
+                  selected: !seamless,
+                  onSelected: isExporting
+                      ? null
+                      : (_) => controller.setKind(LooperKind.keyframes),
                 ),
-              Wrap(
-                spacing: AppSpacing.sm,
+                ChoiceChip(
+                  label: Text(l10n.looperSeamlessZoom),
+                  labelStyle:
+                      TextStyle(color: Theme.of(context).colorScheme.onSurface),
+                  selected: seamless,
+                  onSelected: isExporting
+                      ? null
+                      : (_) => controller.setKind(LooperKind.seamlessZoom),
+                ),
+              ],
+            ),
+            const SizedBox(height: AppSpacing.sm),
+            Semantics(
+              key: const ValueKey('looperWorkflowStatus'),
+              container: true,
+              liveRegion: true,
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  ChoiceChip(
-                    label: Text(l10n.looperKeyframeLoop),
-                    labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface),
-                    selected: !seamless,
-                    onSelected: isExporting
-                        ? null
-                        : (_) => controller.setKind(LooperKind.keyframes),
+                  Icon(
+                    statusIcon,
+                    size: 20,
+                    color:
+                        loopReady ? AppColors.success : AppColors.primaryLight,
                   ),
-                  ChoiceChip(
-                    label: Text(l10n.looperSeamlessZoom),
-                    labelStyle: TextStyle(
-                        color: Theme.of(context).colorScheme.onSurface),
-                    selected: seamless,
-                    onSelected: isExporting
-                        ? null
-                        : (_) => controller.setKind(LooperKind.seamlessZoom),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      statusText,
+                      style: AppTypography.bodySmall.copyWith(
+                        color: AppColors.textSecondary,
+                      ),
+                    ),
                   ),
                 ],
               ),
-              const SizedBox(height: AppSpacing.sm),
-              Semantics(
-                key: const ValueKey('looperWorkflowStatus'),
-                container: true,
-                liveRegion: true,
-                child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Icon(
-                      statusIcon,
-                      size: 20,
-                      color: loopReady
-                          ? AppColors.success
-                          : AppColors.primaryLight,
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        statusText,
-                        style: AppTypography.bodySmall.copyWith(
-                          color: AppColors.textSecondary,
-                        ),
-                      ),
-                    ),
-                  ],
+            ),
+            if (controller.hasTrajectoryPoints)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.sm),
+                child: Text(
+                  l10n.looperRandomUnavailableTrajectory,
+                  style: AppTypography.bodySmall.copyWith(
+                    color: AppColors.textSecondary,
+                  ),
                 ),
               ),
-              if (controller.hasTrajectoryPoints)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.sm),
-                  child: Text(
-                    l10n.looperRandomUnavailableTrajectory,
-                    style: AppTypography.bodySmall.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
-                  ),
+            const SizedBox(height: AppSpacing.sm),
+            for (var i = 0;
+                i < (seamless ? 2 : math.max(2, points.length));
+                i++)
+              Padding(
+                padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                child: _KeyframeRow(
+                  index: i,
+                  point: i < points.length ? points[i] : null,
+                  onCapture: i <= points.length
+                      ? () => controller.setPointFromCurrent(i)
+                      : null,
+                  onRandomize: canRandomize && i <= points.length
+                      ? () => _randomize(context, i)
+                      : null,
+                  onRemove: () => controller.removePoint(i),
                 ),
-              const SizedBox(height: AppSpacing.sm),
-              for (var i = 0;
-                  i < (seamless ? 2 : math.max(2, points.length));
-                  i++)
-                Padding(
-                  padding: const EdgeInsets.only(bottom: AppSpacing.xs),
-                  child: _KeyframeRow(
-                    index: i,
-                    point: i < points.length ? points[i] : null,
-                    onCapture: i <= points.length
-                        ? () => controller.setPointFromCurrent(i)
-                        : null,
-                    onRandomize: canRandomize && i <= points.length
-                        ? () => _randomize(context, i)
-                        : null,
-                    onRemove: () => controller.removePoint(i),
-                  ),
-                ),
-              if (!seamless && controller.canLoop)
-                Row(
-                  children: [
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        key: const ValueKey('looperAddPointButton'),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(48, 48),
-                        ),
-                        icon: const Icon(Icons.add_rounded),
-                        label: Text(l10n.looperAddPoint(
-                            LooperController.labelForIndex(points.length))),
-                        onPressed: controller.addPointFromCurrent,
+              ),
+            if (!seamless && controller.canLoop)
+              Row(
+                children: [
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const ValueKey('looperAddPointButton'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(48, 48),
                       ),
+                      icon: const Icon(Icons.add_rounded),
+                      label: Text(l10n.looperAddPoint(
+                          LooperController.labelForIndex(points.length))),
+                      onPressed: controller.addPointFromCurrent,
                     ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: OutlinedButton.icon(
-                        key: const ValueKey('looperAddRandomPointButton'),
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: const Size(48, 48),
-                        ),
-                        icon: const Icon(Icons.casino_outlined),
-                        label: Text(l10n.looperAddRandomPoint),
-                        onPressed: canRandomize
-                            ? () =>
-                                _randomize(context, points.length, append: true)
-                            : null,
-                      ),
-                    ),
-                  ],
-                ),
-              if (seamless) ...[
-                if (onSuggestMiniCopy != null &&
-                    controller.a != null &&
-                    controller.supportsSeamlessZoom)
-                  OutlinedButton(
-                    key: const ValueKey('looperSuggestMiniCopyButton'),
-                    onPressed: isExporting ? null : onSuggestMiniCopy,
-                    child: Text(l10n.looperSuggestMiniCopy),
                   ),
-                ExcludeSemantics(
-                    child: Text(l10n.looperCrossfadeLabel(crossfadeLabel))),
-                MergeSemantics(
-                  child: Semantics(
-                    label: l10n.looperCrossfade,
-                    value: crossfadeLabel,
-                    slider: true,
-                    child: Slider(
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: OutlinedButton.icon(
+                      key: const ValueKey('looperAddRandomPointButton'),
+                      style: OutlinedButton.styleFrom(
+                        minimumSize: const Size(48, 48),
+                      ),
+                      icon: const Icon(Icons.casino_outlined),
+                      label: Text(l10n.looperAddRandomPoint),
+                      onPressed: canRandomize
+                          ? () =>
+                              _randomize(context, points.length, append: true)
+                          : null,
+                    ),
+                  ),
+                ],
+              ),
+            if (seamless) ...[
+              if (onSuggestMiniCopy != null &&
+                  controller.a != null &&
+                  controller.supportsSeamlessZoom)
+                OutlinedButton(
+                  key: const ValueKey('looperSuggestMiniCopyButton'),
+                  onPressed: isExporting ? null : onSuggestMiniCopy,
+                  child: Text(l10n.looperSuggestMiniCopy),
+                ),
+              ExcludeSemantics(
+                  child: Text(l10n.looperCrossfadeLabel(crossfadeLabel))),
+              MergeSemantics(
+                child: Semantics(
+                  label: l10n.looperCrossfade,
+                  value: crossfadeLabel,
+                  slider: true,
+                  child: Builder(
+                    builder: (row) => Slider(
                       key: const ValueKey('looperCrossfadeSlider'),
                       max: LooperPlan.maxCrossfadePercent.toDouble(),
                       divisions: LooperPlan.maxCrossfadePercent,
@@ -247,6 +233,8 @@ class LooperSheet extends StatelessWidget {
                       label: crossfadeLabel,
                       semanticFormatterCallback: (value) =>
                           l10n.looperCrossfadeValue(value.round()),
+                      onChangeStart: (_) => isolateSlider?.call(row),
+                      onChangeEnd: (_) => isolateSlider?.call(null),
                       onChanged: !loopReady || isExporting
                           ? null
                           : (value) =>
@@ -254,99 +242,115 @@ class LooperSheet extends StatelessWidget {
                     ),
                   ),
                 ),
-                if (controller.plan case final plan?
-                    when measureSimilarity != null && !isExporting)
-                  _SimilarityHint(
-                    key: ValueKey((plan.points[0], plan.points[1])),
-                    measure: () => measureSimilarity!(plan),
-                  ),
-              ],
-              const SizedBox(height: AppSpacing.lg),
-              // Both sides bounded. Unbounded, this row overflowed to the
-              // right from a 1.3x text scale upward — 31px at 1.3x on a
-              // 360-wide screen and 547px at 3.0x on a 320-wide one.
-              // Excluded from semantics because the Semantics below
-              // carries the same name and value for the slider.
-              ExcludeSemantics(
-                child: Row(
-                  children: [
-                    Expanded(
-                      child: Text(
-                        l10n.looperDuration,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                    const SizedBox(width: AppSpacing.sm),
-                    Expanded(
-                      child: Text(
-                        secondsLabel,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        textAlign: TextAlign.end,
-                        style: const TextStyle(
-                            fontFeatures: [FontFeature.tabularFigures()]),
-                      ),
-                    ),
-                  ],
-                ),
               ),
-              // Named, or the slider announces only "6s" and never says
-              // what the 6 seconds are.
-              MergeSemantics(
-                child: Semantics(
-                  label: l10n.looperDuration,
-                  value: secondsLabel,
-                  hint: l10n.semanticSliderAdjust('1', '15'),
-                  slider: true,
-                  child: Slider(
+              if (controller.plan case final plan?
+                  when measureSimilarity != null && !isExporting)
+                _SimilarityHint(
+                  key: ValueKey((plan.points[0], plan.points[1])),
+                  measure: () => measureSimilarity!(plan),
+                ),
+            ],
+            const SizedBox(height: AppSpacing.lg),
+            // Both sides bounded. Unbounded, this row overflowed to the
+            // right from a 1.3x text scale upward — 31px at 1.3x on a
+            // 360-wide screen and 547px at 3.0x on a 320-wide one.
+            // Excluded from semantics because the Semantics below
+            // carries the same name and value for the slider.
+            ExcludeSemantics(
+              child: Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      l10n.looperDuration,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                    ),
+                  ),
+                  const SizedBox(width: AppSpacing.sm),
+                  Expanded(
+                    child: Text(
+                      secondsLabel,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      textAlign: TextAlign.end,
+                      style: const TextStyle(
+                          fontFeatures: [FontFeature.tabularFigures()]),
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            // Named, or the slider announces only "6s" and never says
+            // what the 6 seconds are.
+            MergeSemantics(
+              child: Semantics(
+                label: l10n.looperDuration,
+                value: secondsLabel,
+                hint: l10n.semanticSliderAdjust('1', '15'),
+                slider: true,
+                child: Builder(
+                  builder: (row) => Slider(
                     key: const ValueKey('looperDurationSlider'),
                     min: 1,
                     max: 15,
                     divisions: 14,
                     value: seconds.toDouble().clamp(1, 15),
                     label: secondsLabel,
+                    onChangeStart: (_) => isolateSlider?.call(row),
+                    onChangeEnd: (_) => isolateSlider?.call(null),
                     onChanged: (value) => controller.setDuration(
                       Duration(seconds: value.round()),
                     ),
                   ),
                 ),
               ),
+            ),
+          ],
+        );
+        // The fixed header and footer must leave a scrollable row even at
+        // 4x. Only the pinned labels are capped; the editor scales normally.
+        final actions = MediaQuery.withClampedTextScaling(
+          maxScaleFactor: 2,
+          child: AppSheetActions(
+            pinned: onClose != null,
+            padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+            stackBelow: MediaQuery.textScalerOf(context).scale(240),
+            actions: [
+              AppActionButton(
+                key: const ValueKey('looperPreviewButton'),
+                emphasis: AppActionEmphasis.secondary,
+                icon: largeText
+                    ? null
+                    : controller.isPlaying
+                        ? Icons.stop_rounded
+                        : Icons.play_arrow_rounded,
+                label:
+                    controller.isPlaying ? l10n.looperStop : l10n.looperPreview,
+                onPressed: loopReady ? controller.togglePreview : null,
+              ),
+              AppActionButton(
+                key: const ValueKey('looperExportGifButton'),
+                icon: largeText ? null : Icons.gif_box_rounded,
+                label: l10n.looperExportGif,
+                onPressed: loopReady && !isExporting ? onExportGif : null,
+              ),
             ],
           ),
-          // The fixed header and footer must leave a scrollable row even at
-          // 4x. Only the pinned labels are capped; the editor scales normally.
-          actions: MediaQuery.withClampedTextScaling(
-            maxScaleFactor: 2,
-            child: AppSheetActions(
-              pinned: true,
-              padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.md, vertical: AppSpacing.xs),
-              stackBelow: MediaQuery.textScalerOf(context).scale(240),
-              actions: [
-                AppActionButton(
-                  key: const ValueKey('looperPreviewButton'),
-                  emphasis: AppActionEmphasis.secondary,
-                  icon: largeText
-                      ? null
-                      : controller.isPlaying
-                          ? Icons.stop_rounded
-                          : Icons.play_arrow_rounded,
-                  label: controller.isPlaying
-                      ? l10n.looperStop
-                      : l10n.looperPreview,
-                  onPressed: loopReady ? controller.togglePreview : null,
-                ),
-                AppActionButton(
-                  key: const ValueKey('looperExportGifButton'),
-                  icon: largeText ? null : Icons.gif_box_rounded,
-                  label: l10n.looperExportGif,
-                  onPressed: loopReady && !isExporting ? onExportGif : null,
-                ),
-              ],
-            ),
-          ),
         );
+        final sheet = onClose == null
+            ? Column(children: [body, actions])
+            : AppSheetScaffold(
+                inline: true,
+                icon: Icons.loop_rounded,
+                title: l10n.looperTitle,
+                subtitle: largeText ? null : l10n.looperSubtitle,
+                onClose: onClose,
+                bodyPadding: const EdgeInsets.symmetric(
+                    horizontal: AppSpacing.md, vertical: AppSpacing.xs),
+                body: body,
+                actions: actions,
+              );
         // Scrolling changes the rows' positions relative to the pinned footer.
         // Traverse in source order so Tab reaches each control exactly once.
         return FocusTraversalGroup(
