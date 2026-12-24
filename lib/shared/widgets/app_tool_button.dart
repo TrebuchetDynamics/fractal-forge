@@ -89,6 +89,14 @@ class _AppToolButtonState extends State<AppToolButton> {
     });
   }
 
+  void _activate(VoidCallback? action) {
+    if (action == null) return;
+    // Keyboard activation has no pointer down to dismiss the focus tooltip.
+    // Otherwise it stays over the action's feedback (notably the Edit hint).
+    if (widget.viewerToolbar) Tooltip.dismissAllToolTips();
+    action();
+  }
+
   @override
   Widget build(BuildContext context) {
     final reduceMotion =
@@ -169,13 +177,13 @@ class _AppToolButtonState extends State<AppToolButton> {
       actions: {
         ActivateIntent: CallbackAction<ActivateIntent>(
           onInvoke: (_) {
-            widget.onPressed?.call();
+            _activate(widget.onPressed);
             return null;
           },
         ),
         _SecondaryToolIntent: CallbackAction<_SecondaryToolIntent>(
           onInvoke: (_) {
-            widget.onLongPress?.call();
+            _activate(widget.onLongPress);
             return null;
           },
         ),

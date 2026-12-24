@@ -252,6 +252,25 @@ void main() {
     expect(find.byKey(const ValueKey(AxisDirection.up)), findsOneWidget);
   });
 
+  for (final language in ['en', 'ar']) {
+    testWidgets('keyboard hints clear the side rail in $language', (tester) async {
+      await _pumpToolbar(tester,
+          viewport: const Size(780, 360),
+          locale: Locale(language),
+          largeTargets: true,
+          textScale: 3,
+          viewPadding: const EdgeInsets.symmetric(horizontal: 30));
+      final edit = _tool('viewerControlsButton');
+      tester.widget<FloatingActionButtonWidget>(edit).focusNode!.requestFocus();
+      await tester.pumpAndSettle();
+      final tooltip = tester.widget<Tooltip>(
+          find.descendant(of: edit, matching: find.byType(Tooltip)));
+      final tip = tester.getRect(find.text(tooltip.message!, findRichText: true));
+      final rail = tester.getRect(_tool('viewerFabColumn'));
+      expect(tip.overlaps(rail), isFalse);
+    }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+  }
+
   testWidgets('rail skips a hidden palette', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final settings = await RendererSettingsService.create();

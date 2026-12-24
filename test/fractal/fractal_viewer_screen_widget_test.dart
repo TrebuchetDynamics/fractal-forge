@@ -6965,10 +6965,17 @@ void main() {
       final edit = find.byKey(const Key('viewerControlsButton'));
       tester.widget<AppToolButton>(edit).focusNode!.requestFocus();
       await tester.pumpAndSettle();
+      final focusTip = find.textContaining(
+        'Randomize parameters. Long press for controls',
+        findRichText: true,
+      );
+      expect(focusTip, findsOneWidget);
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pump(const Duration(milliseconds: 160));
       final example = find.textContaining('Shift+Enter opens Controls');
       expect(example, findsOneWidget);
+      await tester.pumpAndSettle();
+      expect(focusTip, findsNothing, reason: 'Do not cover the Edit example');
       expect(find.textContaining('Tap to act'), findsNothing);
       await tester.pump(const Duration(seconds: 6));
       await tester.pumpAndSettle();

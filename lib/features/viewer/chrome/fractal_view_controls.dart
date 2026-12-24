@@ -104,21 +104,22 @@ class FractalViewControls extends StatelessWidget {
     final axis = sideRail ? Axis.vertical : Axis.horizontal;
     final reducedMotion =
         mq.disableAnimations || (accessibility?.reducedMotionEnabled ?? false);
-    final toolbar = Padding(
-      padding: EdgeInsets.fromLTRB(
-        math.max(
-              math.max(mq.padding.left, mq.viewPadding.left),
-              mq.systemGestureInsets.left,
-            ) +
-            gap,
-        sideRail && !compactViewport ? gap : 0,
-        math.max(
-              math.max(mq.padding.right, mq.viewPadding.right),
-              mq.systemGestureInsets.right,
-            ) +
-            gap,
-        gap,
-      ),
+    final padding = EdgeInsets.fromLTRB(
+      math.max(
+            math.max(mq.padding.left, mq.viewPadding.left),
+            mq.systemGestureInsets.left,
+          ) +
+          gap,
+      sideRail && !compactViewport ? gap : 0,
+      math.max(
+            math.max(mq.padding.right, mq.viewPadding.right),
+            mq.systemGestureInsets.right,
+          ) +
+          gap,
+      gap,
+    );
+    final paddedToolbar = Padding(
+      padding: padding,
       child: Align(
         alignment: sideRail
             ? AlignmentDirectional.centerStart
@@ -159,6 +160,19 @@ class FractalViewControls extends StatelessWidget {
           ),
         ),
       ),
+    );
+    // The default above/below tooltip would cover the next rail button.
+    final start = Directionality.of(context) == TextDirection.ltr
+        ? padding.left
+        : padding.right;
+    final toolbar = TooltipTheme(
+      data: TooltipTheme.of(context).copyWith(
+        verticalOffset: target / 2,
+        margin: sideRail
+            ? EdgeInsetsDirectional.only(start: start + target)
+            : null,
+      ),
+      child: paddedToolbar,
     );
     final row = bottomRow;
     // The shared scroll column already ends above system navigation.

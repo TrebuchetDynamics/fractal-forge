@@ -5185,7 +5185,7 @@
         "lib/features/viewer/actions/viewer_session_tracker.dart": "989c937539f37b9c97d5f89b6a4ad03997f01cb56042ee0205ee1c87056d6377",
         "lib/features/viewer/calm_quick_palettes.dart": "fb67f569dbc5fa6ab0a2005d30a72f2c01de998a204660ca398c9ed8d7acc78a",
         "lib/features/viewer/chrome/fractal_controls_hud.dart": "46a9c66394b74bc83a76b0e977bceef7dec819f69bca509d19f1a6f823a009f0",
-        "lib/features/viewer/chrome/fractal_view_controls.dart": "45f6fae2a6d36013d23832e7f4e83c78f3d97585d85b646c4ccd07c771daef4d",
+        "lib/features/viewer/chrome/fractal_view_controls.dart": "bdfab615f414f0999afaea96c34355cb22621363860c7b89c86a8efcdc3b09a0",
         "lib/features/viewer/chrome/viewer_chrome_layout.dart": "fade1db666f979794f28fcdd12ddf242095f056c841f374f5420f88e6dd0b423",
         "lib/features/viewer/chrome/viewer_overlay_flow.dart": "62f2d99f9c103b7cf8b1a3d8e8c9caa1cd0cd22f1d880274f5d285919500e64b",
         "lib/features/viewer/chrome/viewer_panel.dart": "64c2ce1dc5f5c0d4cf82b14dbf07c6f37ddc514ecd502888a6dd652608adfcd4",
@@ -5248,7 +5248,7 @@
         "lib/shared/widgets/app_bottom_sheet.dart": "0ffe89ea917505d45be0c446b19ee8d0a9d69bc461d440b13b9506543cd5eca7",
         "lib/shared/widgets/app_feedback_snack_bar.dart": "1b246fff9f3b89ca0d222c545054f33a025e7c633eb3ffd14a0e8d22608ffd7d",
         "lib/shared/widgets/app_sheet_actions.dart": "3a0d73346582b4e9c5baa926c21583fce0026409956b14dc639fe86d18190556",
-        "lib/shared/widgets/app_tool_button.dart": "26e48d1a847ded13579f3c6a36f06ef374205307adce6349e4929a9af91c035b",
+        "lib/shared/widgets/app_tool_button.dart": "c07523d3ede94293b59f5a0e182137214957eafa638a4fec96ebe150b4f7edc6",
         "lib/shared/widgets/circular_tool_surface.dart": "dc84ced27fcd5164cfcc983d34dd343592d52a27d663fb96140bdb92468c6112",
         "lib/shared/widgets/fractal_math_summary.dart": "a98b34b56660cc230ca83affd5e50dedc382fb49ddf090e60c5975b85331624e",
         "lib/shared/widgets/sheet_section_label.dart": "afed71d289a369d9bc85429edeb02609c0ea6187b61e9650c5be2e7b0d66edb5",
@@ -11484,7 +11484,7 @@
       }
     }
   },
-  "candidate_identity": "58af4586034e97137514b1bd9d1ef7a8f2fdf67cb8c36e866b7c555d7bd95007",
+  "candidate_identity": "ac2b3fea5541e6a9e1db82c21375ca3e44959641fb8373af6d1fc2e512a0187a",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},
