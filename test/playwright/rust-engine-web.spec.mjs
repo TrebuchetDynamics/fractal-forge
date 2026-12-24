@@ -32,10 +32,10 @@ test('Web Rust probe and Mandelbrot mini-copy dive', async ({ page }) => {
   await page.locator('flt-semantics-placeholder').evaluate(node => node.click());
   await expect(page.getByRole('button', { name: /Mandelbrot\. Show formula/ })).toBeVisible();
   await holdViewerTool(page, page.getByRole('button', { name: 'Start auto-explore', exact: true }));
-  await page.getByRole('button', { name: 'Exploration settings', exact: true }).click();
+  await expect(page.getByRole('checkbox', { name: 'Explore', exact: true })).toBeChecked();
   const miniCopy = page.getByRole('switch', { name: 'Dive to a mini copy' });
   await expect(miniCopy).not.toBeChecked();
-  // Use the keyboard; Flutter's modal semantics overlay covers the switch hit target.
+  // Use the keyboard to activate the switch in the scrollable Play panel.
   await miniCopy.press('Space');
   await expect(miniCopy).toBeChecked();
   await page.getByRole('button', { name: 'Play', exact: true }).press('Enter');
