@@ -62,6 +62,9 @@ final class DeepPoint {
     return DeepPoint._(x, y, offset.bits);
   }
 
+  /// Reflects across the real axis without rounding the camera to binary64.
+  DeepPoint get conjugate => DeepPoint._(mx, -my, bits);
+
   /// Bounds both coordinates without rounding the in-range axis to binary64.
   DeepPoint clampMagnitude(int limit) {
     final bound = BigInt.from(limit) << bits;

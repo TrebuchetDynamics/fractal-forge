@@ -92,7 +92,7 @@ Future<void> _expectDirectFrame(
   final module = buildEscapeTimePerturbModule(standard);
   final state = FractalRenderState(
     view: standard.defaultPreset.view.copyWith(
-      deepAnchor: center,
+      deepAnchor: id == 'burning_ship' ? center.conjugate : center,
       pan: Vector2.zero(),
       zoom: zoom,
     ),
@@ -157,6 +157,18 @@ Future<void> _expectDeepFrameMatches(
     }
     debugPrint('$label: ${columns.length} distinct oracle columns');
     expect(columns.length, greaterThanOrEqualTo(32), reason: label);
+  }
+  if (formula == DeepOracleFormula.burningShip) {
+    // The host oracle walks mathematical Y; the upright parameter plane
+    // samples from +Y at the top to -Y at the bottom, like the CPU renderer.
+    final row = Uint8List(size * 4);
+    for (var y = 0; y < size ~/ 2; y++) {
+      final top = y * row.length;
+      final bottom = (size - 1 - y) * row.length;
+      row.setRange(0, row.length, expected, top);
+      expected.setRange(top, top + row.length, expected, bottom);
+      expected.setRange(bottom, bottom + row.length, row);
+    }
   }
   _expectOracleMatch(actual, expected, size, label);
 }
@@ -283,28 +295,29 @@ void main() {
     });
   }
 
-  testWidgets('Burning Ship preset renders at the viewer zoom cap', (
-    tester,
+  Future<void> checkViewerBoundary(
+    WidgetTester tester,
+    String id,
+    double zoom,
   ) async {
+    final ship = id == 'burning_ship';
     expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
     SharedPreferences.setMockInitialValues({});
     final palettes = await tester.runAsync(PaletteService.create);
     addTearDown(palettes!.dispose);
     final harness = FractalControllerWidgetHarness();
     final controller = harness.controller;
-    final module = harness.registry.byId('burning_ship');
+    final module = harness.registry.byId(id);
     final preset = module.defaultPreset;
-    // The viewer restores binary64 coordinates and caps views at 1e12.
-    // The direct 1e20 test binds the exact anchor directly in the module.
-    const zoom = 1e12;
     final (x, y) = _burningShipCenter.toDouble();
-    final pan = Vector2(x, y);
+    final pan = ship ? Vector2(x, -y) : Vector2(-1, 1);
     controller.selectModule(module, animate: false);
     await controller.applyPreset(
       preset.copyWith(
         params: {
           ...preset.params,
-          'power': 2.0,
+          if (ship) 'power': 2.0,
+          if (!ship) ...{'juliaCReal': 0.0, 'juliaCImag': 1.0},
           'bailout': 4.0,
           'colorScheme': 0.0,
           'colorCount': 64,
@@ -334,7 +347,7 @@ void main() {
         final effective = snapshot?.module;
         return effective is EscapeTimePerturbModule &&
             effective.hasExactOrbit(snapshot!.state);
-      }, 'the exact Burning Ship perturbation frame');
+      }, 'the exact $id perturbation frame at $zoom');
       final snapshot = sink.snapshot!;
       final state = snapshot.state;
       expect(state.view.zoom, zoom);
@@ -351,10 +364,15 @@ void main() {
         ).timeout(readbackTimeout);
         await _expectDeepFrameMatches(
           actual,
-          center: state.view.effectiveCenter(_bits),
+          center: ship
+              ? DeepPoint.fromDouble(x, y, _bits)
+              : state.view.effectiveCenter(_bits),
           zoom: zoom,
           iterations: (state.params['iterations'] as num).toInt(),
-          formula: DeepOracleFormula.burningShip,
+          formula: ship
+              ? DeepOracleFormula.burningShip
+              : DeepOracleFormula.julia,
+          juliaC: ship ? null : DeepPoint.fromDouble(0, 1, _bits),
         ).timeout(readbackTimeout);
       });
       expect(tester.takeException(), isNull);
@@ -362,7 +380,21 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
       harness.dispose();
     }
-  });
+  }
+
+  testWidgets(
+    'Burning Ship preset renders at the viewer zoom cap',
+    (tester) => checkViewerBoundary(tester, 'burning_ship', 1e12),
+  );
+
+  for (final id in ['julia', 'burning_ship']) {
+    for (final zoom in [4.99e6, 5e6]) {
+      testWidgets(
+        '$id viewer preserves boundary detail at $zoom',
+        (tester) => checkViewerBoundary(tester, id, zoom),
+      );
+    }
+  }
 
   testWidgets('Mandelbrot viewer keeps color at the 1e10 shader switch', (
     tester,

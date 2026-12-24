@@ -197,6 +197,9 @@ void main() {
   // Julia mode (uExtra2 > 0.5): c is constant, so the dc source term is
   // zero and the pixel offset enters through the initial delta instead
   // (z0 = center + offset vs reference z0 = center => dz0 = offset).
+  // Burning Ship's parameter plane has +Y up. The reference and its
+  // offset are already in mathematical coordinates; flip only the pixel.
+  if (formula == 2 && uExtra2 < 0.5) uv.y = -uv.y;
   vec2 dc = uv / uZoom + uRefDelta;
   vec2 dz = vec2(0.0);
   if (uExtra2 > 0.5) {

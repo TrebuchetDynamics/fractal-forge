@@ -250,8 +250,11 @@ final class _PerturbOrbits extends ChangeNotifier {
               .clamp(df2Limit, kPerturbationMaxIterations)
               .floor()
         : kPerturbationMaxIterations;
+    final center = state.view.effectiveCenter(DeepPoint.bitsForZoom(zoom));
+    // Match the upright Burning Ship parameter plane, including local pan.
+    final uprightShip = id == 'burning_ship' && variant == null;
     return (
-      center: state.view.effectiveCenter(DeepPoint.bitsForZoom(zoom)),
+      center: uprightShip ? center.conjugate : center,
       zoom: zoom,
       params: (
         iterations: readDouble(

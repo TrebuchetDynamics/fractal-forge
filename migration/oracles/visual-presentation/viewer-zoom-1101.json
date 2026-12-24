@@ -1,0 +1,1016 @@
+{
+  "base_revision": "69881c8c0d9f1cdd0947c8a5e9d94aa667c1d1cb",
+  "binding_changes": [
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "capabilities",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "capabilities",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "capabilities",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "before": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
+      "map": "capabilities",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "modules",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "modules",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "modules",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "before": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
+      "map": "modules",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "param-interpolation",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "param-interpolation",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "param-interpolation",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "before": "f47bc13ecd9f04dda7d0f30cb856d44fb1baf230193c578b3bd642325b784c68",
+      "map": "param-interpolation",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "before": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "parameters",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "parameters",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "parameters",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "before": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
+      "map": "parameters",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "physical-events",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "physical-events",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "physical-events",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "3a923687645bc3c95061bde5f419159512559c8d94094a0bb5360a2365e40d29",
+      "before": "eeb207ea54be38801cd543b20e0d927ce909ddb6ef28221904ea1079d46c4a86",
+      "map": "physical-events",
+      "path": "lib/features/renderer/widgets/renderer/fractal_renderer.dart"
+    },
+    {
+      "after": "c5fd8a30e409af2c1e42bb340c892b02011c4fd76f82b62ae339dff10366558e",
+      "before": "2d02d8cdac95f31d29a3e798a64af14da373f566b0f5b8902a1f312324309116",
+      "map": "physical-events",
+      "path": "lib/features/renderer/widgets/renderer/input/gesture_handler.dart"
+    },
+    {
+      "after": "43c65bd317bb0736e78b275a3f58fafc57e2de098fdaa8a813962181ea9bc6ea",
+      "before": "4aa81ad9751588d08ef54e3c3e90dc123fde4bb5bba440646c483284aabfc7a4",
+      "map": "physical-events",
+      "path": "lib/features/viewer/diagnostics/gpu_health_probe.dart"
+    },
+    {
+      "after": "f14e6dde6638f1685bb0d52df2e20890e7b85b4177ba256f2814ed664d676171",
+      "before": "521355de78a5fedbb85c3b9541210cd2d55cf2d9ffec28a1219812ade68af5e4",
+      "map": "physical-events",
+      "path": "lib/features/viewer/fractal_viewer_screen.dart"
+    },
+    {
+      "after": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "before": "f47bc13ecd9f04dda7d0f30cb856d44fb1baf230193c578b3bd642325b784c68",
+      "map": "physical-events",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "before": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "precision-replay",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "precision-replay",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "precision-replay",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "before": "f47bc13ecd9f04dda7d0f30cb856d44fb1baf230193c578b3bd642325b784c68",
+      "map": "precision-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "before": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "presets",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "presets",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "presets",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "before": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
+      "map": "presets",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "randomization",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "randomization",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "randomization",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "before": "f47bc13ecd9f04dda7d0f30cb856d44fb1baf230193c578b3bd642325b784c68",
+      "map": "randomization",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "before": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "reference",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "reference",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "reference",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "3a923687645bc3c95061bde5f419159512559c8d94094a0bb5360a2365e40d29",
+      "before": "eeb207ea54be38801cd543b20e0d927ce909ddb6ef28221904ea1079d46c4a86",
+      "map": "reference",
+      "path": "lib/features/renderer/widgets/renderer/fractal_renderer.dart"
+    },
+    {
+      "after": "c5fd8a30e409af2c1e42bb340c892b02011c4fd76f82b62ae339dff10366558e",
+      "before": "2d02d8cdac95f31d29a3e798a64af14da373f566b0f5b8902a1f312324309116",
+      "map": "reference",
+      "path": "lib/features/renderer/widgets/renderer/input/gesture_handler.dart"
+    },
+    {
+      "after": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "before": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
+      "map": "reference",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "before": "f47bc13ecd9f04dda7d0f30cb856d44fb1baf230193c578b3bd642325b784c68",
+      "map": "reference",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "before": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "shader-contracts",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "shader-contracts",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "shader-contracts",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "before": "5b60f81d404ba0f31aa1b69cfa217ee2e5235cb0132fd29867111834d91eb6cf",
+      "map": "shader-contracts",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "7aa78f56cb40465e5b46423a8677c1303e36b02e3756787959cad3351ab70e9e",
+      "before": "0849a870e3700606139d418d26b32dd08b4dfae566146dd4644522d70db0878d",
+      "map": "state-replay",
+      "path": "lib/core/models/deep_point.dart"
+    },
+    {
+      "after": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "before": "8761e3bab2dc2274b67ba8593ec0eb1858b90f3630dba786c3847581eeb3fa4a",
+      "map": "state-replay",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "4cee56293f9146c9838d5a0f703eb73f372a5b8213b14f3632999a144472d17a",
+      "before": "6ac963e6ae88a73f40023fd2edeec57e9b2f352150e10e66b92ca64c298bf6a4",
+      "map": "state-replay",
+      "path": "lib/features/renderer/policy/precision_ladder_policy.dart"
+    },
+    {
+      "after": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "before": "f47bc13ecd9f04dda7d0f30cb856d44fb1baf230193c578b3bd642325b784c68",
+      "map": "state-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "50b6c7ac67465917cd96c1e6527191019d655baf55d8903fbe014b17fe804bac",
+      "before": "ad5ab9b5a18a3d6bc713691f8e1eff5419a786fba2f93ad7322d0a8ba1b73fd5",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "c2f23311df8b45cd7b0ade10e7bd2295309219e35c58d68ea46469c030844f5c",
+  "compiled_artifacts": [],
+  "parent_identity": "895b4470c71294203e77eee843a5614ddc6aca4e1f399b3951413ddc1d682bac",
+  "schema": 2,
+  "semantic_deltas": {
+    "physical-events": [
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/17/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.006337861905789268,
+        "before": -0.013844643910505848,
+        "path": "/scenarios/17/expected/0/state/view/pan/0"
+      },
+      {
+        "after": -0.004166666666666667,
+        "before": -0.008333333333333333,
+        "path": "/scenarios/17/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/17/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/17/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.008333333333333333,
+        "before": -0.016666666666666666,
+        "path": "/scenarios/17/expected/1/state/view/pan/0"
+      },
+      {
+        "after": -0.005164402380438699,
+        "before": -0.009744344711413742,
+        "path": "/scenarios/17/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/17/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/17/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.015317483329737563,
+        "before": -0.026543746313229533,
+        "path": "/scenarios/17/expected/2/state/view/pan/0"
+      },
+      {
+        "after": -0.011150816663070894,
+        "before": -0.018210412979896198,
+        "path": "/scenarios/17/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/17/expected/2/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/17/expected/3/state/params/iterations"
+      },
+      {
+        "after": -0.14772846903874087,
+        "before": -0.21380115811009212,
+        "path": "/scenarios/17/expected/3/state/view/pan/0"
+      },
+      {
+        "after": -0.12464594727078805,
+        "before": -0.1787167659486356,
+        "path": "/scenarios/17/expected/3/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/17/expected/3/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/17/expected/4/state/params/iterations"
+      },
+      {
+        "after": -0.14772846903874087,
+        "before": -0.21380115811009212,
+        "path": "/scenarios/17/expected/4/state/view/pan/0"
+      },
+      {
+        "after": -0.12464594727078805,
+        "before": -0.1787167659486356,
+        "path": "/scenarios/17/expected/4/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/17/expected/4/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/18/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.006337861905789268,
+        "before": -0.013844643910505848,
+        "path": "/scenarios/18/expected/0/state/view/pan/0"
+      },
+      {
+        "after": -0.004166666666666667,
+        "before": -0.008333333333333333,
+        "path": "/scenarios/18/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/18/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/18/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.008333333333333333,
+        "before": -0.016666666666666666,
+        "path": "/scenarios/18/expected/1/state/view/pan/0"
+      },
+      {
+        "after": -0.005164402380438699,
+        "before": -0.009744344711413742,
+        "path": "/scenarios/18/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/18/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/18/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.015317483329737563,
+        "before": -0.026543746313229533,
+        "path": "/scenarios/18/expected/2/state/view/pan/0"
+      },
+      {
+        "after": -0.011150816663070894,
+        "before": -0.018210412979896198,
+        "path": "/scenarios/18/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/18/expected/2/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/18/expected/3/state/params/iterations"
+      },
+      {
+        "after": -0.14772846903874087,
+        "before": -0.21380115811009212,
+        "path": "/scenarios/18/expected/3/state/view/pan/0"
+      },
+      {
+        "after": -0.12464594727078805,
+        "before": -0.1787167659486356,
+        "path": "/scenarios/18/expected/3/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/18/expected/3/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/18/expected/4/state/params/iterations"
+      },
+      {
+        "after": -0.14772846903874087,
+        "before": -0.21380115811009212,
+        "path": "/scenarios/18/expected/4/state/view/pan/0"
+      },
+      {
+        "after": -0.12464594727078805,
+        "before": -0.1787167659486356,
+        "path": "/scenarios/18/expected/4/state/view/pan/1"
+      },
+      {
+        "after": 20.8806130178211,
+        "before": 14.764823060233399,
+        "path": "/scenarios/18/expected/4/state/view/zoom"
+      },
+      {
+        "after": 446,
+        "before": 430,
+        "path": "/scenarios/21/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.003333333333333333,
+        "before": -0.011333333333333334,
+        "path": "/scenarios/21/expected/0/state/view/pan/0"
+      },
+      {
+        "after": -0.005,
+        "before": -0.003666666666666667,
+        "path": "/scenarios/21/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 25.0,
+        "before": 17.857142857142858,
+        "path": "/scenarios/21/expected/0/state/view/zoom"
+      },
+      {
+        "after": 446,
+        "before": 430,
+        "path": "/scenarios/21/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.003333333333333333,
+        "before": -0.011333333333333334,
+        "path": "/scenarios/21/expected/1/state/view/pan/0"
+      },
+      {
+        "after": -0.005,
+        "before": -0.003666666666666667,
+        "path": "/scenarios/21/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 25.0,
+        "before": 17.857142857142858,
+        "path": "/scenarios/21/expected/1/state/view/zoom"
+      },
+      {
+        "after": 446,
+        "before": 430,
+        "path": "/scenarios/21/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.003334687832804298,
+        "before": -0.011335229632592685,
+        "path": "/scenarios/21/expected/2/state/view/pan/0"
+      },
+      {
+        "after": -0.00500541799788386,
+        "before": -0.00367425186370407,
+        "path": "/scenarios/21/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 25.04070113973563,
+        "before": 17.886215099811167,
+        "path": "/scenarios/21/expected/2/state/view/zoom"
+      },
+      {
+        "after": 446,
+        "before": 430,
+        "path": "/scenarios/21/expected/3/state/params/iterations"
+      },
+      {
+        "after": -0.0033349919389264525,
+        "before": -0.011335655381163701,
+        "path": "/scenarios/21/expected/3/state/view/pan/0"
+      },
+      {
+        "after": -0.005006634422372477,
+        "before": -0.003675954857988134,
+        "path": "/scenarios/21/expected/3/state/view/pan/1"
+      },
+      {
+        "after": 25.049857400309186,
+        "before": 17.892755285935134,
+        "path": "/scenarios/21/expected/3/state/view/zoom"
+      },
+      {
+        "after": 446,
+        "before": 430,
+        "path": "/scenarios/21/expected/4/state/params/iterations"
+      },
+      {
+        "after": -0.0033349919389264525,
+        "before": -0.011335655381163701,
+        "path": "/scenarios/21/expected/4/state/view/pan/0"
+      },
+      {
+        "after": -0.005006634422372477,
+        "before": -0.003675954857988134,
+        "path": "/scenarios/21/expected/4/state/view/pan/1"
+      },
+      {
+        "after": 25.049857400309186,
+        "before": 17.892755285935134,
+        "path": "/scenarios/21/expected/4/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/23/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.0016285970367029834,
+        "before": 0.00733925370412127,
+        "path": "/scenarios/23/expected/0/state/view/pan/0"
+      },
+      {
+        "after": 0.0039903738160074545,
+        "before": 0.004987967270009318,
+        "path": "/scenarios/23/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/23/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/23/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.0016285970367029834,
+        "before": 0.00733925370412127,
+        "path": "/scenarios/23/expected/1/state/view/pan/0"
+      },
+      {
+        "after": 0.0039903738160074545,
+        "before": 0.004987967270009318,
+        "path": "/scenarios/23/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/23/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/23/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.0016285970367029834,
+        "before": 0.00733925370412127,
+        "path": "/scenarios/23/expected/2/state/view/pan/0"
+      },
+      {
+        "after": 0.0039903738160074545,
+        "before": 0.004987967270009318,
+        "path": "/scenarios/23/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/23/expected/2/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/24/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.0016285970367029834,
+        "before": 0.00733925370412127,
+        "path": "/scenarios/24/expected/0/state/view/pan/0"
+      },
+      {
+        "after": 0.0039903738160074545,
+        "before": 0.004987967270009318,
+        "path": "/scenarios/24/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/24/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/24/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.0016285970367029834,
+        "before": 0.00733925370412127,
+        "path": "/scenarios/24/expected/1/state/view/pan/0"
+      },
+      {
+        "after": 0.0039903738160074545,
+        "before": 0.004987967270009318,
+        "path": "/scenarios/24/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/24/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/24/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.0016285970367029834,
+        "before": 0.00733925370412127,
+        "path": "/scenarios/24/expected/2/state/view/pan/0"
+      },
+      {
+        "after": 0.0039903738160074545,
+        "before": 0.004987967270009318,
+        "path": "/scenarios/24/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/24/expected/2/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/25/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.0016286010270933422,
+        "before": 0.007339248716133322,
+        "path": "/scenarios/25/expected/0/state/view/pan/0"
+      },
+      {
+        "after": 0.003990406909630644,
+        "before": 0.004988008637038306,
+        "path": "/scenarios/25/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.0,
+        "path": "/scenarios/25/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/25/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.0016286010270933422,
+        "before": 0.007339248716133322,
+        "path": "/scenarios/25/expected/1/state/view/pan/0"
+      },
+      {
+        "after": 0.003990406909630644,
+        "before": 0.004988008637038306,
+        "path": "/scenarios/25/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.0,
+        "path": "/scenarios/25/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/25/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.0016286010270933422,
+        "before": 0.007339248716133322,
+        "path": "/scenarios/25/expected/2/state/view/pan/0"
+      },
+      {
+        "after": 0.003990406909630644,
+        "before": 0.004988008637038306,
+        "path": "/scenarios/25/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.0,
+        "path": "/scenarios/25/expected/2/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/26/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.0016286010270933422,
+        "before": 0.007339248716133322,
+        "path": "/scenarios/26/expected/0/state/view/pan/0"
+      },
+      {
+        "after": 0.003990406909630644,
+        "before": 0.004988008637038306,
+        "path": "/scenarios/26/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.0,
+        "path": "/scenarios/26/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/26/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.0016286010270933422,
+        "before": 0.007339248716133322,
+        "path": "/scenarios/26/expected/1/state/view/pan/0"
+      },
+      {
+        "after": 0.003990406909630644,
+        "before": 0.004988008637038306,
+        "path": "/scenarios/26/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.0,
+        "path": "/scenarios/26/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/26/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.0016286010270933422,
+        "before": 0.007339248716133322,
+        "path": "/scenarios/26/expected/2/state/view/pan/0"
+      },
+      {
+        "after": 0.003990406909630644,
+        "before": 0.004988008637038306,
+        "path": "/scenarios/26/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.0,
+        "path": "/scenarios/26/expected/2/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/27/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.0016286050175168048,
+        "before": 0.007339243728103994,
+        "path": "/scenarios/27/expected/0/state/view/pan/0"
+      },
+      {
+        "after": 0.003990440003249844,
+        "before": 0.004988050004062304,
+        "path": "/scenarios/27/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/27/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/27/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.0016286050175168048,
+        "before": 0.007339243728103994,
+        "path": "/scenarios/27/expected/1/state/view/pan/0"
+      },
+      {
+        "after": 0.003990440003249844,
+        "before": 0.004988050004062304,
+        "path": "/scenarios/27/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/27/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/27/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.0016286050175168048,
+        "before": 0.007339243728103994,
+        "path": "/scenarios/27/expected/2/state/view/pan/0"
+      },
+      {
+        "after": 0.003990440003249844,
+        "before": 0.004988050004062304,
+        "path": "/scenarios/27/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/27/expected/2/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/28/expected/0/state/params/iterations"
+      },
+      {
+        "after": -0.0016286050175168048,
+        "before": 0.007339243728103994,
+        "path": "/scenarios/28/expected/0/state/view/pan/0"
+      },
+      {
+        "after": 0.003990440003249844,
+        "before": 0.004988050004062304,
+        "path": "/scenarios/28/expected/0/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/28/expected/0/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/28/expected/1/state/params/iterations"
+      },
+      {
+        "after": -0.0016286050175168048,
+        "before": 0.007339243728103994,
+        "path": "/scenarios/28/expected/1/state/view/pan/0"
+      },
+      {
+        "after": 0.003990440003249844,
+        "before": 0.004988050004062304,
+        "path": "/scenarios/28/expected/1/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/28/expected/1/state/view/zoom"
+      },
+      {
+        "after": 414,
+        "before": 382,
+        "path": "/scenarios/28/expected/2/state/params/iterations"
+      },
+      {
+        "after": -0.0016286050175168048,
+        "before": 0.007339243728103994,
+        "path": "/scenarios/28/expected/2/state/view/pan/0"
+      },
+      {
+        "after": 0.003990440003249844,
+        "before": 0.004988050004062304,
+        "path": "/scenarios/28/expected/2/state/view/pan/1"
+      },
+      {
+        "after": 15.000000000000002,
+        "before": 12.000000000000002,
+        "path": "/scenarios/28/expected/2/state/view/zoom"
+      }
+    ]
+  },
+  "task": "VIEWER-ZOOM-1101"
+}

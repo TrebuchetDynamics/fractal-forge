@@ -2192,6 +2192,11 @@ const _historyReplayAddedPaths = {
   'lib/core/services/storage/preset_storage_slot.dart',
 };
 
+const viewerZoomTask = 'VIEWER-ZOOM-1101';
+// Only 2D pinch/handoff, release and twist cameras and their zoom-adapted
+// iterations change. Raw events, callbacks and 3D cameras stay frozen.
+const _viewerZoomDeltaHash =
+    '911c37b29d1c56e435745abba33d9f9a3a4829db3e58356135fa0ce8262ed70e';
 const focalZoomClampTask = 'FOCAL-ZOOM-CLAMP-155';
 const cantorFocalZoomTask = 'CANTOR-FOCAL-ZOOM-626';
 // Only the last wheel/cantor_set pan changes: (50, -30) / 240 * (1/10 - 1/0.2).
@@ -3554,6 +3559,16 @@ void validateVisualStage(Map stage,
             'test/migration/support/visual_presentation_evolution.dart',
           ],
         offsetDefaultViewsTask => offsetDefaultViewsPaths,
+        viewerZoomTask => const [
+            ...focalZoomClampPaths,
+            'lib/core/models/deep_point.dart',
+            'lib/core/modules/escape_time_perturb_module.dart',
+            'lib/features/renderer/policy/precision_ladder_policy.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            'lib/features/viewer/diagnostics/gpu_health_probe.dart',
+            'lib/features/viewer/fractal_viewer_screen.dart',
+            _perturbationShader,
+          ],
         focalZoomClampTask || cantorFocalZoomTask || rotationLockFlingTask =>
           focalZoomClampPaths,
         catalogDefaultFramingTask => catalogDefaultFramingPaths,
@@ -3799,6 +3814,7 @@ void validateVisualStage(Map stage,
       stage['task'] == lifeLikeB000ExploreTask;
   final gyroidEchoOrbit = stage['task'] == gyroidEchoOrbitTask;
   final offsetDefaultViews = stage['task'] == offsetDefaultViewsTask;
+  final viewerZoom = stage['task'] == viewerZoomTask;
   final focalZoomClamp = stage['task'] == focalZoomClampTask;
   final cantorFocalZoom = stage['task'] == cantorFocalZoomTask;
   final rotationLockFling = stage['task'] == rotationLockFlingTask;
@@ -3984,6 +4000,7 @@ void validateVisualStage(Map stage,
         editGlide ||
         editChoiceGlide ||
         stage['task'] == startHerePaletteTask ||
+        viewerZoom ||
         focalZoomClamp ||
         cantorFocalZoom ||
         rotationLockFling ||
@@ -4158,6 +4175,9 @@ void validateVisualStage(Map stage,
   } else if (offsetDefaultViews) {
     visualRequire(visualHash(deltas) == _offsetDefaultViewsDeltaHash,
         'unapproved offset default view semantic deltas');
+  } else if (viewerZoom) {
+    visualRequire(visualHash(deltas) == _viewerZoomDeltaHash,
+        'unapproved viewer pinch deltas');
   } else if (cantorFocalZoom) {
     visualRequire(visualHash(deltas) == _cantorFocalZoomDeltaHash,
         'unapproved Cantor focal zoom semantic deltas');
@@ -5530,6 +5550,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == langtonAntTask ||
               stage['task'] == langtonAntPlaybackTask ||
               stage['task'] == offsetDefaultViewsTask ||
+              stage['task'] == viewerZoomTask ||
               stage['task'] == focalZoomClampTask ||
               stage['task'] == cantorFocalZoomTask ||
               stage['task'] == rotationLockFlingTask ||

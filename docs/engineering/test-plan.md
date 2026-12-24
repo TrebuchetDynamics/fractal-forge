@@ -141,6 +141,49 @@ bright filaments. The camera stopped at **zoom 31.520028**, centered on
 (peak RGB 0), and both samples at ±40% of the short side escaped (peak RGB 255).
 This verifies the Linux viewer's shader output, not hardware performance.
 
+## Off-center zoom and settled detail (#1101)
+
+These escape-time views recalculate the image locally. A moving preview can be
+coarse; stop moving and wait for the reference orbit before judging detail.
+Precision and iteration budgets are finite. The `+`/`−` buttons zoom about the
+center; pinch, double tap and wheel should keep the selected point in place.
+
+**Gesture retest.** On the local web build open `/?type=mandelbrot&zoom=8&x=0&y=1&colorScheme=0`
+at 800×600, 1×. Spread contacts (420,260) and (500,260) to (380,260) and
+(540,260), moving the left one first. Release, double tap (460,260), then
+scroll up there (delta Y −100). Check the same feature after each settles.
+At the limit, expect **Deepest zoom for this fractal**; scroll down to resume.
+The 300×300 widget test uses the same center offset (+60,−40), pan
+(0.05,−0.025), 8× and 9.9e11× with the 1e12 clamp. On all three modules the
+original pinch shifted the target by 26.67 and 20.20 pixels respectively;
+all inputs now stay within 0.01 pixel. No tap or wheel drift was reproduced.
+
+**Detail retest.** Use scheme 0, bailout 4, 256 iterations and 128×128 shader
+readback. Compare distinct RGBA columns with the host oracle, not a flat
+interior. At 8× all three had 128/128. Mandelbrot (0,1) kept 128/128 at
+9,999 → 10,000 (float → DF2) and 9.99e9 → 1e10 (DF2 → perturbation).
+For the two views below the viewer now uses perturbation by 2²³ / short-side
+pixels, before float32 runs out of adjacent coordinates near unit magnitude.
+Both kept 128/128 columns at 65,535 → 65,536 on a 128px short side and at
+4.99e6 → 5e6. Column counts test detail, not color parity: the float Burning
+Ship image at 65,535 differed from the oracle even with distinct columns.
+
+- `/?type=julia&zoom=4990000&x=-1&y=1&juliaX=0&juliaY=1&colorScheme=0`:
+  previously 4 columns at 4.99e6; now 16,383/16,384 pixels within two channel levels.
+- `/?type=burning_ship&zoom=4990000&x=0.671693493348954&y=0.9045312000506884&power=2&colorScheme=0`:
+  previously 5 columns, then 1 at 5e6 (Y reversed). With upright screen pan,
+  16,382/16,384 pixels matched at 4.99e6 and 16,383 at 5e6.
+
+```sh
+flutter test --no-pub test/fractal/fractal_renderer_gesture_test.dart test/deep_zoom test/features/viewer/diagnostics/gpu_health_probe_test.dart
+flutter test --no-pub --dart-define=FORCE_GPU_RENDER=true test/fractal/deep_zoom_perturbation_gpu.dart test/fractal/mandelbrot_precision_gpu.dart
+```
+
+Local 1.2.0+139, Flutter 3.47.9: Linux Flutter test rasterizer and Chromium
+145/SwiftShader (gestures, both deep links and the anchored 1e30 limit).
+Not physical GPU, Android or iOS evidence. For a different failure, attach the
+shared view, app version, device, input and a screenshot after settling.
+
 ## Rust precision policy parity
 
 [`precision_parity_test.dart`](../../test/migration/precision_parity_test.dart)

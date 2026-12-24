@@ -1731,6 +1731,79 @@ void main() {
     });
   });
 
+  for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
+    for (final zoom in [8.0, 9.9e11]) {
+      for (final input in ['pinch', 'double tap', 'wheel']) {
+        testWidgets('$id off-center $input from $zoom keeps the selected pixel', (
+          tester,
+        ) async {
+          final registry = ModuleRegistry();
+          final controller = FractalController(registry);
+          addTearDown(controller.dispose);
+          controller.selectModule(registry.byId(id), animate: false);
+          controller.updateView(
+            controller.view.copyWith(
+              zoom: zoom,
+              pan: Vector2(0.05, -0.025),
+              rotation: Vector3.zero(),
+            ),
+          );
+          await tester.pumpWidget(buildTestWidget(controller));
+          await tester.pumpAndSettle();
+          const offset = Offset(60, -40);
+          final renderer = find.byType(FractalRenderer);
+          final focal = tester.getCenter(renderer) + offset;
+          final side = tester.getSize(renderer).shortestSide;
+          final world =
+              controller.view.pan +
+              Vector2(offset.dx, offset.dy) / (side * zoom);
+
+          void checkAnchor() {
+            final view = controller.view;
+            final pixel = (world - view.pan) * (side * view.zoom);
+            expect(pixel.x, closeTo(offset.dx, 0.01));
+            expect(pixel.y, closeTo(offset.dy, 0.01));
+            expect(view.zoom, greaterThan(zoom));
+            expect(view.zoom, lessThanOrEqualTo(controller.maxZoom));
+            if (zoom == 9.9e11) expect(view.zoom, controller.maxZoom);
+          }
+
+          switch (input) {
+            case 'pinch':
+              // Deliver one finger first, as on a real touchscreen. The
+              // recognizer accepts before the second move restores the midpoint.
+              final left = await tester.startGesture(
+                focal - const Offset(40, 0),
+              );
+              final right = await tester.startGesture(
+                focal + const Offset(40, 0),
+              );
+              await left.moveBy(const Offset(-40, 0));
+              await right.moveBy(const Offset(40, 0));
+              await tester.pump();
+              checkAnchor();
+              await right.up();
+              await left.up();
+            case 'double tap':
+              await tester.tapAt(focal);
+              await tester.pump(const Duration(milliseconds: 50));
+              await tester.tapAt(focal);
+            case 'wheel':
+              await tester.sendEventToBinding(
+                PointerScrollEvent(
+                  position: focal,
+                  scrollDelta: const Offset(0, -100),
+                  kind: PointerDeviceKind.mouse,
+                ),
+              );
+          }
+          await tester.pumpAndSettle();
+          checkAnchor();
+        });
+      }
+    }
+  }
+
   for (final pinch in [false, true]) {
     testWidgets('deep ${pinch ? "pinch" : "wheel"} preserves the focal pixel', (
       tester,

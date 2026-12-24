@@ -853,6 +853,8 @@ class _FractalRendererState extends State<FractalRenderer>
             dimension: module.dimension,
             zoom: controller.view.zoom,
             anchored: controller.view.deepAnchor != null,
+            shortSidePixels: MediaQuery.sizeOf(context).shortestSide *
+                MediaQuery.devicePixelRatioOf(context),
             power: (controller.params['power'] as num?)?.toDouble() ?? 2,
             variation: controller.params['variation'],
           ),
