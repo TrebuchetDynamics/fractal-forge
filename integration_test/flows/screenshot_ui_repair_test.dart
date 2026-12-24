@@ -312,10 +312,18 @@ void main() {
             final inMenu = find.byKey(ValueKey(key)).evaluate().isEmpty;
             final action = await reveal(key);
             final bounds = tester.getRect(action);
-            expect(bounds.width, greaterThanOrEqualTo(target));
-            expect(bounds.height, greaterThanOrEqualTo(target));
-            expectUnbrokenWords(action);
-            if (inMenu) await closeSheet();
+            if (inMenu) {
+              expect(bounds.width, greaterThanOrEqualTo(target));
+              expect(bounds.height, greaterThanOrEqualTo(target));
+              expectUnbrokenWords(action);
+              await closeSheet();
+            } else {
+              expect(bounds.size, Size.square(target));
+              expect(find.descendant(of: action, matching: find.byType(Text)),
+                  findsNothing);
+              expect(find.descendant(of: action,
+                  matching: find.bySemanticsLabel(RegExp(r'\S'))), findsOneWidget);
+            }
           }
           await capture('$tag-toolbar');
           await openViewerTools(tester);

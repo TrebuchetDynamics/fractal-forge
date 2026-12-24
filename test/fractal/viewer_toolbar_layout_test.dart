@@ -159,13 +159,10 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
 
 Finder _tool(String key) => find.byKey(ValueKey(key));
 Color? _railSurface(WidgetTester tester, String key) {
-  final cell =
-      find.ancestor(of: _tool(key), matching: find.byType(Stack)).first;
-  final paint =
-      find.descendant(of: cell, matching: find.byType(IgnorePointer)).first;
-  final surface =
-      find.descendant(of: paint, matching: find.byType(Container)).first;
-  return (tester.widget<Container>(surface).decoration! as BoxDecoration).color;
+  final surface = find.descendant(
+      of: find.byKey(ValueKey(key)), matching: find.byType(AnimatedContainer));
+  return (tester.widget<AnimatedContainer>(surface).decoration! as BoxDecoration)
+      .color;
 }
 
 Future<void> _openMore(WidgetTester tester) async {
@@ -273,7 +270,7 @@ void main() {
     expect(_tool('viewerToolsButton'), findsOneWidget);
     for (final key in [..._orderedTools, 'viewerToolsButton']) {
       if (key != 'viewerPlayButton') {
-        expect(_railSurface(tester, key), Colors.transparent, reason: key);
+        expect(_railSurface(tester, key), AppTheme.dark.colorScheme.surface, reason: key);
       }
     }
   });
@@ -288,7 +285,7 @@ void main() {
           final surface = switch (key) {
             'viewerSaveShareButton' => colors.primary,
             'viewerPlayButton' when playing => colors.secondaryContainer,
-            _ => Colors.transparent,
+            _ => AppTheme.dark.colorScheme.surface,
           };
           expect(_railSurface(tester, key), surface, reason: key);
         }
@@ -307,7 +304,7 @@ void main() {
             .onPressed,
         isNull);
     for (final key in [..._orderedTools, 'viewerToolsButton']) {
-      expect(_railSurface(tester, key), Colors.transparent, reason: key);
+      expect(_railSurface(tester, key), AppTheme.dark.colorScheme.surface, reason: key);
     }
   });
 
@@ -413,9 +410,7 @@ void main() {
       final button = tester.widget<FloatingActionButtonWidget>(tool);
       final label = locale.languageCode == 'en' ? 'Undo' : 'Deshacer';
       expect(button.icon, Icons.undo_rounded);
-      final cell = find.ancestor(of: tool, matching: find.byType(Stack)).first;
-      expect(find.descendant(of: cell, matching: find.text(label)),
-          findsOneWidget);
+      expect(find.text(label), findsNothing);
       expect(button.tooltip, label);
       expect(find.descendant(of: tool, matching: find.bySemanticsLabel(label)),
           findsOneWidget);
@@ -428,10 +423,9 @@ void main() {
       Size(390, 780),
       Size(640, 240)
     ]) {
-      final sideRail = viewport == const Size(640, 240);
       for (final scale in [1.0, 2.0, 3.0]) {
         testWidgets(
-            'primary tools and captions ${locale.languageCode} $viewport x$scale',
+            'icon-only primary tools ${locale.languageCode} $viewport x$scale',
             (tester) async {
           final calls = <String>[];
           await _pumpToolbar(tester,
@@ -443,14 +437,6 @@ void main() {
               gestures: const EdgeInsets.fromLTRB(8, 0, 8, 48));
           final l10n =
               AppLocalizations.of(tester.element(_tool('viewerFabColumn')))!;
-          final captions = {
-            'viewerPreviousFractalButton': l10n.viewerUndo,
-            'viewerPlayButton': l10n.viewerPlayCompact,
-            'viewerControlsButton': l10n.viewerEditCompact,
-            'viewerPaletteButton': l10n.viewerColorCompact,
-            'viewerRandomFractalFab': l10n.viewerMixCompact,
-            'viewerSaveShareButton': l10n.actionShare,
-          };
           // Every primary remains reachable with full-size touch targets.
           for (final key in _orderedTools) {
             expect(_tool(key), findsOneWidget,
@@ -462,32 +448,16 @@ void main() {
             expect(rect.top, greaterThanOrEqualTo(8), reason: key);
             expect(rect.width, greaterThanOrEqualTo(48), reason: key);
             expect(rect.height, greaterThanOrEqualTo(48), reason: key);
-            expect(rect.bottom, lessThanOrEqualTo(viewport.height - 64),
+            expect(rect.bottom, lessThanOrEqualTo(viewport.height - 56),
                 reason: key);
             expect(
               _railSurface(tester, key),
               key == 'viewerPlayButton'
                   ? AppTheme.dark.colorScheme.primary
-                  : Colors.transparent,
+                  : AppTheme.dark.colorScheme.surface,
               reason: key,
             );
-            // Captions are paint-only siblings of the input button.
-            final cell = find
-                .ancestor(of: _tool(key), matching: find.byType(Stack))
-                .first;
-            final caption =
-                find.descendant(of: cell, matching: find.text(captions[key]!));
-            expect(caption, sideRail ? findsNothing : findsOneWidget,
-                reason: key);
-            if (!sideRail) {
-              final paragraph = tester.renderObject<RenderParagraph>(caption);
-              expect(paragraph.didExceedMaxLines, isFalse, reason: key);
-              final labelRect = tester.getRect(caption);
-              expect(labelRect.left, greaterThanOrEqualTo(rect.left));
-              expect(labelRect.right, lessThanOrEqualTo(rect.right));
-              expect(labelRect.top, greaterThanOrEqualTo(rect.top));
-              expect(labelRect.bottom, lessThanOrEqualTo(rect.bottom));
-            }
+            expect(find.descendant(of: _tool(key), matching: find.byType(Text)), findsNothing);
           }
           // Full localized names remain in tooltips and semantics.
           for (final entry in {
@@ -548,7 +518,7 @@ void main() {
           expect(_railSurface(tester, 'viewerPlayButton'),
               active ? colors.secondaryContainer : colors.primary);
           expect(_railSurface(tester, 'viewerSaveShareButton'),
-              Colors.transparent);
+              AppTheme.dark.colorScheme.surface);
           await _openMore(tester);
           final explore = _tool('viewerAutoExploreButton');
           expect(tester.widget<FloatingActionButtonWidget>(explore).tooltip,
@@ -671,7 +641,7 @@ void main() {
       for (final locale in const [Locale('en'), Locale('es')]) {
         for (final scale in [1.0, 3.0]) {
           testWidgets(
-              'adaptive labeled primaries $viewport large=$large ${locale.languageCode} scale=$scale',
+              'adaptive icon primaries $viewport large=$large ${locale.languageCode} scale=$scale',
               (tester) async {
             await _pumpToolbar(tester,
                 viewport: viewport,
@@ -691,8 +661,8 @@ void main() {
               final rect = tester.getRect(tool);
               expect(rect.width, greaterThanOrEqualTo(target), reason: key);
               expect(rect.height, greaterThanOrEqualTo(target), reason: key);
-              expect(rect.left, greaterThanOrEqualTo(10), reason: key);
-              expect(rect.right, lessThanOrEqualTo(viewport.width - 10),
+              expect(rect.left, greaterThanOrEqualTo(8), reason: key);
+              expect(rect.right, lessThanOrEqualTo(viewport.width - 8),
                   reason: key);
               expect(tool.hitTestable(), findsOneWidget, reason: key);
             }
@@ -730,7 +700,7 @@ void main() {
     }
   }
 
-  testWidgets('toolbar owns max viewPadding/gesture insets plus sixteen',
+  testWidgets('toolbar owns max viewPadding/gesture insets plus eight',
       (tester) async {
     await _pumpToolbar(tester,
         viewport: const Size(360, 780),
@@ -740,10 +710,10 @@ void main() {
     // A phone keeps 8px breathing room beyond the safe horizontal insets.
     expect(rect.left, 32);
     expect(rect.right, 320);
-    expect(rect.bottom, 700);
+    expect(rect.bottom, 708);
   });
 
-  testWidgets('short viewport scrolls the primary grid vertically',
+  testWidgets('short viewport scrolls the single rail vertically',
       (tester) async {
     await _pumpToolbar(tester, viewport: const Size(240, 100), textScale: 1);
     final more = _tool('viewerControlsButton');

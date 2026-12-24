@@ -164,6 +164,19 @@ void main() {
           final tools = find.byKey(const ValueKey('viewerToolsButton'));
           final safe = Rect.fromLTRB(16, 24, size.width - 20, size.height - 48);
           final target = large ? 56.0 : 48.0;
+          final toolbar = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+          if (size.width > size.height) {
+            expect(toolbar.width, target);
+            expect(toolbar.left, safe.left + 8);
+          } else {
+            expect(toolbar.height, target);
+            expect(toolbar.bottom, safe.bottom - 8 - (zoom ? target + 8 : 0));
+          }
+          if (zoom) {
+            final zoomIn = tester.getRect(find.byKey(const Key('viewerZoomInButton')));
+            expect(zoomIn.bottom, safe.bottom - 8);
+            expect(zoomIn.overlaps(toolbar), isFalse);
+          }
           for (final action in [report, tools]) {
             expect(action, findsOneWidget);
             expect(action.hitTestable(), findsOneWidget);

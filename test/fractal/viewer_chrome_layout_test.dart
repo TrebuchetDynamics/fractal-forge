@@ -75,6 +75,17 @@ void main() {
     });
   });
 
+  test('the row budgets one target and edge margin, independent of captions', () {
+    for (final target in [48.0, 56.0]) {
+      final row = target + 8;
+      final height = 100 + row + 48;
+      expect(layout(viewportHeight: height, compactRowHeight: row).tools,
+          ViewerChromeSlot.fixed);
+      expect(layout(viewportHeight: height - 1, compactRowHeight: row).tools,
+          ViewerChromeSlot.scrolled);
+    }
+  });
+
   test('keeps the rail below a fixed header when one target fits', () {
     final chrome = layout(viewportHeight: 236, railMinimumHeight: 88);
     expect(chrome.header, ViewerChromeSlot.fixed);

@@ -96,239 +96,144 @@ class FractalViewControls extends StatelessWidget {
     final sideRail = isShortLandscape(mq.size);
     final debug = showDebugReportShortcut && showFractalReport;
     final pinReport = debug && !reportInHeader;
-    final horizontalMargin =
-        compactViewport ? 0.0 : (mq.size.width < 480 ? 8.0 : 16.0);
-    final insets = EdgeInsets.fromLTRB(
-      math.max(math.max(mq.padding.left, mq.viewPadding.left),
-              mq.systemGestureInsets.left) +
-          horizontalMargin,
-      compactViewport ? 0 : 8,
-      math.max(math.max(mq.padding.right, mq.viewPadding.right),
-              mq.systemGestureInsets.right) +
-          horizontalMargin,
-      math.max(math.max(mq.padding.bottom, mq.viewPadding.bottom),
-              mq.systemGestureInsets.bottom) +
-          (compactViewport
-              ? 0
-              : sideRail && debug
-                  ? 8
-                  : 16),
+    final accessibility = context.watch<AccessibilityService?>();
+    final target = AccessibleSizing.touchTargetSize(
+      largeTargets: accessibility?.largeTargetsEnabled ?? false,
     );
+    final toolContext = _toolContext(
+      context,
+      l10n,
+      tiny: false,
+      short: false,
+      surface: ViewerToolSurface.rail,
+      autoExploreStatus: autoExploreStatus,
+    );
+    final buttons = [
+      for (final (index, tool) in rail.indexed)
+        if (!hidden.contains(tool) && viewerToolVisible(tool, toolContext))
+          _railTool(tool, toolContext, index),
+      if (pinReport)
+        FloatingActionButtonWidget(
+          key: ViewerToolLayout.debugReportKey,
+          viewerToolbar: true,
+          icon: ViewerToolLayout.debugReportIcon,
+          tooltip: l10n.tooltipReportFractal,
+          sortOrder: ViewerToolLayout.rail.length.toDouble(),
+          onPressed: isExporting ? null : _action(commands.share.reportFractal),
+        ),
+      FloatingActionButtonWidget(
+        key: const ValueKey('viewerToolsButton'),
+        viewerToolbar: true,
+        icon: Icons.more_horiz_rounded,
+        tooltip: l10n.viewerMoreTools,
+        sortOrder: ViewerToolLayout.rail.length + 1.0,
+        onPressed: isExporting ? null : _action(toolContext.onShowMore),
+      ),
+    ];
+    const gap = ViewerChromeLayout.toolbarMargin;
+    final axis = sideRail ? Axis.vertical : Axis.horizontal;
     final toolbar = Padding(
-      padding: insets,
+      padding: EdgeInsets.fromLTRB(
+        math.max(
+              math.max(mq.padding.left, mq.viewPadding.left),
+              mq.systemGestureInsets.left,
+            ) +
+            gap,
+        sideRail && !compactViewport ? gap : 0,
+        math.max(
+              math.max(mq.padding.right, mq.viewPadding.right),
+              mq.systemGestureInsets.right,
+            ) +
+            gap,
+        gap,
+      ),
       child: Align(
-        alignment: sideRail ? AlignmentDirectional.topStart : Alignment.bottomCenter,
-        child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 720),
-          child: SizedBox(
-            width: sideRail ? null : double.infinity,
-            child: Material(
+        alignment: sideRail
+            ? AlignmentDirectional.centerStart
+            : Alignment.bottomCenter,
+        child: LayoutBuilder(
+          builder: (context, constraints) {
+            // In the shared scrolling column keep a target above pinned Tools.
+            final available = sideRail
+                ? constraints.maxHeight
+                : constraints.maxWidth;
+            final pinTools =
+                debug ||
+                (!sideRail &&
+                    buttons.length * target > available &&
+                    available >= 2 * target);
+            final split =
+                buttons.length - (pinTools ? 1 : 0) - (pinReport ? 1 : 0);
+            return SizedBox(
               key: const ValueKey('viewerFabColumn'),
-              color: Theme.of(context).colorScheme.surface,
-              elevation: 6,
-              shadowColor: Colors.black.withValues(alpha: 0.3),
-              shape: RoundedRectangleBorder(
-                borderRadius: BorderRadius.circular(20),
-                // The themes define no quiet outline role, so the fallback
-                // is pure white. The divider colour is the defined hairline.
-                side: BorderSide(
-                    color: Theme.of(context).dividerTheme.color ??
-                        Theme.of(context).colorScheme.outlineVariant),
-              ),
-              clipBehavior: Clip.antiAlias,
-              child: LayoutBuilder(builder: (context, constraints) {
-                final target = AccessibleSizing.touchTargetSize(
-                    largeTargets: context
-                            .watch<AccessibilityService?>()
-                            ?.largeTargetsEnabled ??
-                        false);
-                final toolContext = _toolContext(
-                  context,
-                  l10n,
-                  tiny: false,
-                  short: false,
-                  surface: ViewerToolSurface.rail,
-                  autoExploreStatus: autoExploreStatus,
-                );
-                final primary = [
-                  for (final (index, tool) in rail.indexed)
-                    if (!hidden.contains(tool) &&
-                        viewerToolVisible(tool, toolContext))
-                      _railTool(tool, toolContext, index, showLabel: !sideRail),
-                ];
-                final availableWidth = constraints.maxWidth - 4;
-                final primaryWidths = [
-                  if (!sideRail)
-                    for (final button in primary)
-                      _captionWidth(context, button.label, target),
-                ];
-                final toolsWidth = sideRail
-                    ? target
-                    : _captionWidth(context, l10n.viewerToolsCompact, target);
-                final reportWidth = pinReport ? target : 0.0;
-                // Drop the Tools caption before squeezing a scrolling action.
-                final widest = primaryWidths.fold<double>(target, math.max);
-                final toolsCaption = !sideRail &&
-                    (!debug || toolsWidth + reportWidth + widest <= availableWidth);
-                final buttons = [
-                  ...primary,
-                  if (pinReport)
-                    _ViewerTool(
-                      toolKey: ViewerToolLayout.debugReportKey,
-                      icon: ViewerToolLayout.debugReportIcon,
-                      label: l10n.tooltipReportFractal,
-                      showLabel: false,
-                      sortOrder: ViewerToolLayout.rail.length.toDouble(),
-                      onPressed: isExporting
-                          ? null
-                          : _action(commands.share.reportFractal),
-                    ),
-                  _ViewerTool(
-                    toolKey: const ValueKey('viewerToolsButton'),
-                    icon: Icons.more_horiz_rounded,
-                    label: l10n.viewerToolsCompact,
-                    semanticLabel: l10n.viewerMoreTools,
-                    showLabel: toolsCaption,
-                    sortOrder: ViewerToolLayout.rail.length + 1.0,
-                    onPressed:
-                        isExporting ? null : _action(toolContext.onShowMore),
-                  ),
-                ];
-                Key? exportKey(_ViewerTool button) =>
-                    button.toolKey == const ValueKey('viewerSaveShareButton')
-                        ? const ValueKey('viewerExportButton')
-                        : null;
-                final pinnedCount = pinReport ? 2 : 1;
-                if (sideRail) {
-                  final split = buttons.length - (debug ? pinnedCount : 0);
-                  final strip = SingleChildScrollView(
-                    key: const ValueKey('viewerToolbarScroll'),
-                    primary: false,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        for (final button in buttons.take(split))
-                          SizedBox(key: exportKey(button), child: button),
-                      ],
-                    ),
-                  );
-                  return SizedBox(
-                    width: target + 4,
-                    // The outer shared scroll has unbounded height.
-                    height: compactViewport && debug ? 2 * target + 8 : null,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                          horizontal: 2, vertical: 4),
-                      child: FocusTraversalGroup(
-                        policy: OrderedTraversalPolicy(),
-                        child: debug
-                            ? Column(
-                                mainAxisSize: MainAxisSize.min,
-                                crossAxisAlignment: CrossAxisAlignment.stretch,
-                                children: [
-                                  Flexible(child: strip),
-                                  ...buttons.skip(split)
-                                ],
-                              )
-                            : strip,
-                      ),
-                    ),
-                  );
-                }
-                // Reserve both fixed cells before measuring scrolling captions.
-                final toolsCell = toolsCaption
-                    ? math.min(availableWidth, toolsWidth)
-                    : target;
-                final primaryWidth = debug
-                    ? availableWidth - reportWidth - toolsCell
-                    : availableWidth;
-                final widths = [
-                  for (final width in primaryWidths)
-                    math.min(primaryWidth, width),
-                  if (pinReport) target,
-                  toolsCell,
-                ];
-                final totalWidth =
-                    widths.fold(0.0, (sum, width) => sum + width);
-                final extra =
-                    math.max(0.0, availableWidth - totalWidth) / buttons.length;
-                final cells = [
-                  for (final (index, button) in buttons.indexed)
-                    SizedBox(
-                      key: exportKey(button),
-                      width: widths[index] + extra,
-                      child: button,
-                    ),
-                ];
-                final pinTools = debug ||
-                    (totalWidth > availableWidth &&
-                        widths.take(widths.length - 1).every(
-                            (width) => width + widths.last <= availableWidth));
-                final split = cells.length - (pinTools ? pinnedCount : 0);
-                return SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                        horizontal: 2, vertical: 4),
-                    child: FocusTraversalGroup(
-                      policy: OrderedTraversalPolicy(),
-                      child: IntrinsicHeight(
-                        child: Row(
-                          crossAxisAlignment: CrossAxisAlignment.stretch,
-                          children: [
-                            Expanded(
-                              child: SingleChildScrollView(
-                                key: const ValueKey('viewerToolbarScroll'),
-                                scrollDirection: Axis.horizontal,
-                                child: Row(
-                                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                                  children: cells.take(split).toList(),
-                                ),
-                              ),
-                            ),
-                            ...cells.skip(split),
-                          ],
+              width: sideRail ? target : null,
+              height: !sideRail
+                  ? target
+                  : compactViewport && debug
+                  ? 2 * target
+                  : null,
+              child: FocusTraversalGroup(
+                policy: OrderedTraversalPolicy(),
+                child: Flex(
+                  direction: axis,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Flexible(
+                      child: SingleChildScrollView(
+                        key: const ValueKey('viewerToolbarScroll'),
+                        primary: false,
+                        scrollDirection: axis,
+                        child: Flex(
+                          direction: axis,
+                          mainAxisSize: MainAxisSize.min,
+                          children: buttons.take(split).toList(),
                         ),
                       ),
                     ),
-                  ),
-                );
-              }),
-            ),
-          ),
+                    ...buttons.skip(split),
+                  ],
+                ),
+              ),
+            );
+          },
         ),
       ),
     );
     final row = bottomRow;
+    // The shared scroll column already ends above system navigation.
+    final controls = Padding(
+      padding: EdgeInsets.only(
+        bottom: compactViewport
+            ? 0
+            : math.max(
+                math.max(mq.padding.bottom, mq.viewPadding.bottom),
+                mq.systemGestureInsets.bottom,
+              ),
+      ),
+      child: row == null
+          ? toolbar
+          : sideRail && debug && !compactViewport
+              ? Stack(alignment: Alignment.bottomRight, children: [toolbar, row])
+              : compactViewport
+                  ? Column(mainAxisSize: MainAxisSize.min, children: [toolbar, row])
+                  : Column(children: [Expanded(child: toolbar), row]),
+    );
+    if (mq.disableAnimations || (accessibility?.reducedMotionEnabled ?? false)) {
+      return controls;
+    }
     return FadeTransition(
       opacity: fabController,
       child: SlideTransition(
         position: Tween<Offset>(begin: const Offset(0, 0.4), end: Offset.zero)
-            .animate(CurvedAnimation(
-                parent: fabController, curve: AppAnimations.defaultCurve)),
-        child: row == null
-            ? toolbar
-            : sideRail && debug && !compactViewport
-                ? Stack(
-                    alignment: Alignment.bottomRight, children: [toolbar, row])
-                : compactViewport && (sideRail || debug)
-                    ? Column(
-                        mainAxisSize: MainAxisSize.min,
-                        children: [toolbar, row])
-                    : Column(children: [Expanded(child: toolbar), row]),
+            .animate(
+              CurvedAnimation(
+                parent: fabController,
+                curve: AppAnimations.defaultCurve,
+              ),
+            ),
+        child: controls,
       ),
     );
-  }
-
-  double _captionWidth(BuildContext context, String caption, double target) {
-    final painter = TextPainter(
-      text: TextSpan(
-          text: caption, style: Theme.of(context).textTheme.labelMedium),
-      textDirection: Directionality.of(context),
-      textScaler: MediaQuery.textScalerOf(context),
-    )..layout();
-    final width = math.max(target, painter.width.ceilToDouble() + 8);
-    painter.dispose();
-    return width;
   }
 
   ViewerOverlayFlow _overlayFlow(BuildContext context) => ViewerOverlayFlow(
@@ -383,27 +288,28 @@ class FractalViewControls extends StatelessWidget {
     };
   }
 
-  _ViewerTool _railTool(ViewerTool tool, ViewerToolContext context, int order,
-      {required bool showLabel}) {
+  Widget _railTool(ViewerTool tool, ViewerToolContext context, int order) {
     final presentation = resolveViewerTool(tool, context);
-    return _ViewerTool(
-      toolKey: ValueKey(ViewerToolLayout.keyOf(tool)),
+    final button = FloatingActionButtonWidget(
+      key: ValueKey(ViewerToolLayout.keyOf(tool)),
+      viewerToolbar: true,
       icon: presentation.icon,
-      label: presentation.caption ?? presentation.semanticLabel,
-      semanticLabel: presentation.semanticLabel,
+      tooltip: presentation.semanticLabel,
       selected: presentation.selected,
-      primary: presentation.primary,
-      showLabel: showLabel,
+      isPrimary: presentation.primary,
       sortOrder: order.toDouble(),
-      open: panel?.tool == tool,
+      panelOpen: panel?.tool == tool,
       focusNode: tool == ViewerTool.palette ? paletteFocus : null,
       onPressed: presentation.enabled ? _action(presentation.onPressed) : null,
       onLongPress: !presentation.enabled
           ? null
           : tool == ViewerTool.palette
-              ? presentation.onLongPress
-              : _action(presentation.onLongPress),
+          ? presentation.onLongPress
+          : _action(presentation.onLongPress),
     );
+    return tool == ViewerTool.saveShare
+        ? SizedBox(key: const ValueKey('viewerExportButton'), child: button)
+        : button;
   }
 
   void _showMore(BuildContext context) {
@@ -537,7 +443,6 @@ class FractalViewControls extends StatelessWidget {
                             ? presentation.hint
                             : null,
                         toggled: toggled,
-                        row: true,
                         dense: short,
                         sortOrder: order,
                         selected: presentation.selected,
@@ -564,7 +469,6 @@ class FractalViewControls extends StatelessWidget {
                           label: presentation.settingsCaption ??
                               presentation.settingsLabel!,
                           semanticLabel: presentation.settingsLabel,
-                          row: true,
                           showLabel: short,
                           dense: short,
                           onPressed: isExporting ? null : close(secondary),
@@ -626,7 +530,6 @@ class FractalViewControls extends StatelessWidget {
                         // shrinking the title relative to the other toggles.
                         labelStyle:
                             compactLabels?.labelMedium?.copyWith(height: 1),
-                        row: true,
                         dense: short,
                         sortOrder: rowOrder++,
                         selected: settings.ambientSoundEnabled,
@@ -652,7 +555,6 @@ class FractalViewControls extends StatelessWidget {
                     label: l10n.controlsTitle,
                     primary: true,
                     trailingIcon: Icons.chevron_right_rounded,
-                    row: true,
                     dense: short,
                     sortOrder: -1,
                     onPressed: isExporting
@@ -745,7 +647,6 @@ class FractalViewControls extends StatelessWidget {
                 label: label,
                 description: description,
                 trailingIcon: Icons.chevron_right_rounded,
-                row: true,
                 onPressed: () {
                   Navigator.of(sheetContext).pop();
                   command();
@@ -887,8 +788,7 @@ class FractalViewControls extends StatelessWidget {
   }
 }
 
-/// Keep all input, haptics and semantics on AppToolButton. The caption is a
-/// paint-only layer over the same hit region, never a second tap handler.
+/// Sheet rows keep their own label paint over the shared input layer.
 class _ViewerTool extends StatefulWidget {
   final Key toolKey;
   final IconData icon;
@@ -900,9 +800,6 @@ class _ViewerTool extends StatefulWidget {
   final IconData? trailingIcon;
   final VoidCallback? onPressed;
   final VoidCallback? onLongPress;
-  final bool open;
-  final FocusNode? focusNode;
-  final bool row;
   final bool dense;
   final bool primary;
   final bool showLabel;
@@ -910,26 +807,24 @@ class _ViewerTool extends StatefulWidget {
   final bool? toggled;
   final double? sortOrder;
 
-  const _ViewerTool(
-      {required this.toolKey,
-      required this.icon,
-      required this.label,
-      this.labelStyle,
-      this.semanticLabel,
-      this.semanticHint,
-      this.description,
-      this.trailingIcon,
-      this.onPressed,
-      this.onLongPress,
-      this.open = false,
-      this.focusNode,
-      this.row = false,
-      this.dense = false,
-      this.primary = false,
-      this.showLabel = true,
-      this.selected,
-      this.toggled,
-      this.sortOrder});
+  const _ViewerTool({
+    required this.toolKey,
+    required this.icon,
+    required this.label,
+    this.labelStyle,
+    this.semanticLabel,
+    this.semanticHint,
+    this.description,
+    this.trailingIcon,
+    this.onPressed,
+    this.onLongPress,
+    this.dense = false,
+    this.primary = false,
+    this.showLabel = true,
+    this.selected,
+    this.toggled,
+    this.sortOrder,
+  });
 
   @override
   State<_ViewerTool> createState() => _ViewerToolState();
@@ -944,21 +839,15 @@ class _ViewerToolState extends State<_ViewerTool> {
   Widget build(BuildContext context) {
     final colors = Theme.of(context).colorScheme;
     final target = AccessibleSizing.touchTargetSize(
-        largeTargets:
-            context.watch<AccessibilityService?>()?.largeTargetsEnabled ??
-                false);
-    final lavender = AppColors.primaryLight.computeLuminance();
-    final background = colors.surface.computeLuminance();
-    final accent = colors.primary != HighContrastColors.primary &&
-            (lavender + .05) / (background + .05) >= 3
-        ? AppColors.primaryLight
-        : colors.primary;
+      largeTargets:
+          context.watch<AccessibilityService?>()?.largeTargetsEnabled ?? false,
+    );
     final disabled = widget.onPressed == null && widget.onLongPress == null;
     final foreground = widget.primary
         ? colors.onPrimary
         : widget.selected == true
-            ? colors.onSecondaryContainer
-            : colors.onSurface;
+        ? colors.onSecondaryContainer
+        : colors.onSurface;
     final trailingIcon = switch (widget.toggled) {
       true => Icons.toggle_on_outlined,
       false => Icons.toggle_off_outlined,
@@ -966,63 +855,66 @@ class _ViewerToolState extends State<_ViewerTool> {
     };
     final labelStyle =
         widget.labelStyle ?? Theme.of(context).textTheme.labelMedium!;
-    final caption = Text(widget.label,
-        textAlign: widget.row ? TextAlign.start : TextAlign.center,
-        style: labelStyle.copyWith(
-            color: foreground,
-            height: widget.dense && widget.labelStyle == null ? 1.1 : null));
+    final caption = Text(
+      widget.label,
+      textAlign: TextAlign.start,
+      style: labelStyle.copyWith(
+        color: foreground,
+        height: widget.dense && widget.labelStyle == null ? 1.1 : null,
+      ),
+    );
     // Row icons belong to the label, not a second floating-button surface.
     // Keep the shared input/semantics layer without painting its circle.
     final visual = Padding(
       padding: widget.dense
           ? EdgeInsetsDirectional.only(start: widget.primary ? 8 : 0)
-          : EdgeInsets.symmetric(horizontal: widget.row ? 12 : 0, vertical: 8),
+          : const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
       child: !widget.showLabel
           ? Icon(widget.icon, size: 22, color: foreground)
-          : widget.row
-              ? Row(children: [
-                  // Compact rows keep only icons that convey state.
-                  if (!widget.dense) ...[
-                    Icon(widget.icon, size: 22, color: foreground),
-                    const SizedBox(width: 12),
-                  ] else if (widget.toggled == null &&
-                      widget.selected != null) ...[
-                    Icon(widget.icon, size: 20, color: foreground),
-                    const SizedBox(width: 4),
-                  ],
-                  Expanded(
-                    child: widget.description == null
-                        ? caption
-                        : Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisSize: MainAxisSize.min,
-                            children: [
-                              caption,
-                              const SizedBox(height: 2),
-                              Text(widget.description!,
-                                  style: Theme.of(context)
-                                      .textTheme
-                                      .bodySmall!
-                                      .copyWith(
-                                          color: widget.primary ||
-                                                  widget.selected == true
-                                              ? foreground
-                                              : AppColors.textSecondary)),
-                            ],
-                          ),
-                  ),
-                  if (trailingIcon != null)
-                    Icon(trailingIcon,
-                        size: 20,
-                        color: disabled && widget.description != null
-                            ? foreground.withValues(alpha: 0.38)
-                            : foreground),
-                ])
-              : Column(mainAxisSize: MainAxisSize.min, children: [
+          : Row(
+              children: [
+                // Compact rows keep only icons that convey state.
+                if (!widget.dense) ...[
                   Icon(widget.icon, size: 22, color: foreground),
-                  const SizedBox(height: 4),
-                  caption
-                ]),
+                  const SizedBox(width: 12),
+                ] else if (widget.toggled == null &&
+                    widget.selected != null) ...[
+                  Icon(widget.icon, size: 20, color: foreground),
+                  const SizedBox(width: 4),
+                ],
+                Expanded(
+                  child: widget.description == null
+                      ? caption
+                      : Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            caption,
+                            const SizedBox(height: 2),
+                            Text(
+                              widget.description!,
+                              style: Theme.of(context).textTheme.bodySmall!
+                                  .copyWith(
+                                    color:
+                                        widget.primary ||
+                                            widget.selected == true
+                                        ? foreground
+                                        : AppColors.textSecondary,
+                                  ),
+                            ),
+                          ],
+                        ),
+                ),
+                if (trailingIcon != null)
+                  Icon(
+                    trailingIcon,
+                    size: 20,
+                    color: disabled && widget.description != null
+                        ? foreground.withValues(alpha: 0.38)
+                        : foreground,
+                  ),
+              ],
+            ),
     );
     return Focus(
       canRequestFocus: false,
@@ -1049,7 +941,6 @@ class _ViewerToolState extends State<_ViewerTool> {
                   alwaysIncludeSemantics: true,
                   child: FloatingActionButtonWidget(
                     key: widget.toolKey,
-                    focusNode: widget.focusNode,
                     icon: widget.icon,
                     tooltip: widget.semanticLabel ?? widget.label,
                     semanticHint: widget.semanticHint,
@@ -1058,62 +949,58 @@ class _ViewerToolState extends State<_ViewerTool> {
                     selected: widget.selected,
                     toggled: widget.toggled,
                     sortOrder: widget.sortOrder,
-                    surfaceAlignment: widget.row
-                        ? AlignmentDirectional.centerStart
-                        : Alignment.center,
+                    surfaceAlignment: AlignmentDirectional.centerStart,
                   ),
                 ),
               ),
               IgnorePointer(
-                  child: ExcludeSemantics(
-                      child: Container(
-                margin: null,
-                constraints:
-                    BoxConstraints(minWidth: target, minHeight: target),
-                // Rows and rail tools share one state layer. A row paints its
-                // focus ring in the foreground, so focus does not shift or
-                // shrink the label.
-                foregroundDecoration: widget.row && _focused
-                    ? BoxDecoration(
-                        borderRadius: BorderRadius.circular(12),
-                        border: Border.all(
-                            color: HighContrastColors.focusIndicator,
-                            width: AccessibleSizing.focusIndicatorWidth),
-                      )
-                    : null,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: widget.primary
-                      ? colors.primary.withValues(
-                          alpha: disabled
-                              ? 0.38
-                              : _pressed
+                child: ExcludeSemantics(
+                  child: Container(
+                    margin: null,
+                    constraints: BoxConstraints(
+                      minWidth: target,
+                      minHeight: target,
+                    ),
+                    // Paint focus in the foreground so the label never shifts.
+                    foregroundDecoration: _focused
+                        ? BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            border: Border.all(
+                              color: HighContrastColors.focusIndicator,
+                              width: AccessibleSizing.focusIndicatorWidth,
+                            ),
+                          )
+                        : null,
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(12),
+                      color: widget.primary
+                          ? colors.primary.withValues(
+                              alpha: disabled
+                                  ? 0.38
+                                  : _pressed
                                   ? 0.8
                                   : _hovered
-                                      ? 0.9
-                                      : 1)
-                      : widget.selected == true
+                                  ? 0.9
+                                  : 1,
+                            )
+                          : widget.selected == true
                           ? colors.secondaryContainer
                           : !disabled && (_hovered || _pressed)
-                              ? colors.onSurface
-                                  .withValues(alpha: _pressed ? 0.12 : 0.08)
-                              : Colors.transparent,
-                  border: widget.row
-                      ? null
-                      : Border.all(
-                          color: _focused
-                              ? HighContrastColors.focusIndicator
-                              : widget.open
-                                  ? accent
-                                  : Colors.transparent,
-                          width: AccessibleSizing.focusIndicatorWidth),
+                          ? colors.onSurface.withValues(
+                              alpha: _pressed ? 0.12 : 0.08,
+                            )
+                          : Colors.transparent,
+                    ),
+                    // Keep the reason for a disabled action readable.
+                    child: Opacity(
+                      opacity: disabled && widget.description == null
+                          ? 0.38
+                          : 1,
+                      child: visual,
+                    ),
+                  ),
                 ),
-                // Keep the reason for a disabled action readable.
-                child: Opacity(
-                  opacity: disabled && widget.description == null ? 0.38 : 1,
-                  child: visual,
-                ),
-              ))),
+              ),
             ],
           ),
         ),
@@ -1135,6 +1022,8 @@ class FloatingActionButtonWidget extends AppToolButton {
     super.onPressed,
     super.onLongPress,
     super.isPrimary,
+    super.viewerToolbar,
+    super.panelOpen,
     this.isCompact = false,
     super.selected,
     super.toggled,

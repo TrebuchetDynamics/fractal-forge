@@ -21,6 +21,12 @@ class AppToolButton extends StatefulWidget {
   final VoidCallback? onPressed;
   final VoidCallback? onLongPress;
   final bool isPrimary;
+
+  /// Use the compact, individually backed surface on the viewer toolbar.
+  final bool viewerToolbar;
+
+  /// Mark the anchor of an open panel independently of selection and focus.
+  final bool panelOpen;
   final bool? selected;
   final bool? toggled;
   final Duration delay;
@@ -41,6 +47,8 @@ class AppToolButton extends StatefulWidget {
     this.onPressed,
     this.onLongPress,
     this.isPrimary = false,
+    this.viewerToolbar = false,
+    this.panelOpen = false,
     this.selected,
     this.toggled,
     this.delay = Duration.zero,
@@ -63,22 +71,34 @@ class _AppToolButtonState extends State<AppToolButton> {
 
   @override
   Widget build(BuildContext context) {
-    final reduceMotion = MediaQuery.of(context).disableAnimations ||
+    final reduceMotion =
+        MediaQuery.of(context).disableAnimations ||
         (context.watch<AccessibilityService?>()?.reducedMotionEnabled ?? false);
     final disabled = widget.onPressed == null && widget.onLongPress == null;
     final l10n = messagesOf(context);
-    final touchHint = !kIsWeb &&
+    final touchHint =
+        !kIsWeb &&
         (defaultTargetPlatform == TargetPlatform.android ||
             defaultTargetPlatform == TargetPlatform.iOS);
-    final hint = widget.semanticHint ??
+    final hint =
+        widget.semanticHint ??
         (widget.onLongPress == null
             ? null
             : touchHint
-                ? l10n.viewerSecondaryActionTouchHint
-                : l10n.viewerSecondaryActionHint);
+            ? l10n.viewerSecondaryActionTouchHint
+            : l10n.viewerSecondaryActionHint);
     final surface = CircularToolSurface(
       icon: widget.icon,
-      selected: widget.isPrimary || widget.selected == true,
+      selected:
+          widget.selected == true ||
+          (!widget.viewerToolbar && widget.isPrimary),
+      toolbar: widget.viewerToolbar
+          ? (
+              primary: widget.isPrimary,
+              open: widget.panelOpen,
+              disabled: disabled,
+            )
+          : null,
       pressed: _pressed,
       focused: _focused,
       hovered: _hovered,
@@ -89,8 +109,9 @@ class _AppToolButtonState extends State<AppToolButton> {
         excludeSemantics: true,
         label: widget.tooltip,
         hint: hint,
-        sortKey:
-            widget.sortOrder == null ? null : OrdinalSortKey(widget.sortOrder!),
+        sortKey: widget.sortOrder == null
+            ? null
+            : OrdinalSortKey(widget.sortOrder!),
         button: true,
         selected: widget.toggled == null ? widget.selected : null,
         toggled: widget.toggled,
@@ -103,8 +124,9 @@ class _AppToolButtonState extends State<AppToolButton> {
             focusNode: widget.focusNode,
             enabled: !disabled,
             onShowFocusHighlight: (value) => setState(() => _focused = value),
-            mouseCursor:
-                disabled ? SystemMouseCursors.basic : SystemMouseCursors.click,
+            mouseCursor: disabled
+                ? SystemMouseCursors.basic
+                : SystemMouseCursors.click,
             shortcuts: const {
               SingleActivator(LogicalKeyboardKey.enter): ActivateIntent(),
               SingleActivator(LogicalKeyboardKey.space): ActivateIntent(),
@@ -144,19 +166,23 @@ class _AppToolButtonState extends State<AppToolButton> {
                     : () => setState(() => _pressed = false),
                 onTap: widget.onPressed,
                 onLongPress: widget.onLongPress,
-                child:
-                    disabled ? Opacity(opacity: 0.38, child: surface) : surface,
+                child: disabled && !widget.viewerToolbar
+                    ? Opacity(opacity: 0.38, child: surface)
+                    : surface,
               ),
             ),
           ),
         ),
       ),
     );
-    final button =
-        reduceMotion ? content : FadeIn(delay: widget.delay, child: content);
+    final button = reduceMotion
+        ? content
+        : FadeIn(delay: widget.delay, child: content);
     return widget.sortOrder == null
         ? button
         : FocusTraversalOrder(
-            order: NumericFocusOrder(widget.sortOrder!), child: button);
+            order: NumericFocusOrder(widget.sortOrder!),
+            child: button,
+          );
   }
 }

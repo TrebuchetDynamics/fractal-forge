@@ -112,7 +112,10 @@ Drag to pan in 2D or rotate in 3D. Pinch or scroll to zoom. Double-tap a point t
 
 With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and `R` to reset. On desktop, click and hold for the same options as a long press.
 
-- Hold **Edit** to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
+The circular tools sit along the bottom or, in short landscape views, along the side. Swipe along the row or rail to reach more icons. Hover over an icon for its name. With a keyboard, use **Tab** to focus a tool, **Enter** to press it and **Shift+Enter** to hold it.
+
+- Tap **Color** (palette) to randomize the palette. Hold it to choose colors in a floating panel.
+- Tap **Edit** (sliders) to randomize parameters. Hold it to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
 - Hold **Play** to open **Camera looper**. Set **A** and **B** at different views, then press **Play** to travel between them.
 - Tap **Share** to preview the artwork, **Save**, **Share** an image or **Copy link**. Expand **Image settings** to choose the format, resolution and quality or PNG transparency. On supported devices, choose **Set as Wallpaper**.
 - Hold **Share** to save immediately using your last successful image settings (initially screen-size PNG). Closing the sheet discards image edits. **Include interactive link** is remembered separately and controls the image caption, not **Copy link**. If Share is hidden, turn it back on in **Settings → Controls**.

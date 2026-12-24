@@ -10,7 +10,7 @@
         "path": "lib/features/viewer/chrome/fractal_view_controls.dart",
         "symbol": "FractalViewControls._showMore"
       },
-      "setup": "viewer long-press viewerControlsButton",
+      "setup": "viewer tap viewerToolsButton",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -26,7 +26,7 @@
         "path": "lib/features/viewer/chrome/fractal_controls_hud.dart",
         "symbol": "FractalControlsHud"
       },
-      "setup": "viewer edit menu \u2192 viewerEditParametersAction; mandelbrot",
+      "setup": "viewer tap viewerToolsButton \u2192 viewerEditParametersAction; mandelbrot",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -42,7 +42,7 @@
         "path": "lib/features/viewer/chrome/fractal_controls_hud.dart",
         "symbol": "FractalControlsHud"
       },
-      "setup": "viewer edit menu \u2192 viewerEditParametersAction; mandelbulb",
+      "setup": "viewer tap viewerToolsButton \u2192 viewerEditParametersAction; mandelbulb",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -375,7 +375,7 @@
         "path": "lib/features/viewer/fractal_viewer_screen.dart",
         "symbol": "_FractalViewerScreenState._openFourierSettings"
       },
-      "setup": "viewer edit menu \u2192 viewerFourierFabOptions",
+      "setup": "viewer tap viewerToolsButton \u2192 viewerFourierFabOptions",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -391,7 +391,7 @@
         "path": "lib/features/viewer/fractal_viewer_screen.dart",
         "symbol": "_TextOverlayEditorSheet"
       },
-      "setup": "viewer edit menu \u2192 viewerTextOverlayFabOptions",
+      "setup": "viewer tap viewerToolsButton \u2192 viewerTextOverlayFabOptions",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -427,7 +427,7 @@
         "path": "lib/features/viewer/chrome/fractal_view_controls.dart",
         "symbol": "FractalViewControls._showRandomOptionsModal"
       },
-      "setup": "viewer edit menu \u2192 viewerRandomOptionsAction",
+      "setup": "viewer tap viewerToolsButton \u2192 viewerRandomOptionsAction",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -459,7 +459,7 @@
         "path": "lib/features/auto_explore/auto_explore_controls.dart",
         "symbol": "AutoExploreSettingsSheet"
       },
-      "setup": "viewer edit menu \u2192 viewerAutoExploreButtonOptions",
+      "setup": "viewer tap viewerToolsButton \u2192 viewerAutoExploreButtonOptions",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -475,7 +475,7 @@
         "path": "lib/features/viewer/chrome/fractal_view_controls.dart",
         "symbol": "FractalViewControls._showKaleidoscopeModal"
       },
-      "setup": "viewer edit menu \u2192 viewerKaleidoscopeFabOptions",
+      "setup": "viewer tap viewerToolsButton \u2192 viewerKaleidoscopeFabOptions",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
