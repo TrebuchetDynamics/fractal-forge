@@ -28,9 +28,12 @@ void main() {
 
     // Keep unrelated export paths (looper, wallpaper, etc.) out of the counts.
     String body(String name) {
-      final start = source.indexOf('Future<void> $name(');
+      final start = source.indexOf(RegExp(
+        r'^  (?:Future<void>|void) ' + name + r'\(',
+        multiLine: true,
+      ));
       expect(start, isNonNegative, reason: name);
-      final end = source.indexOf('\n  }', start);
+      final end = source.indexOf('\n  }\n', start);
       expect(end, greaterThan(start), reason: name);
       return source.substring(start, end).replaceAll(RegExp(r'\s+'), ' ');
     }
@@ -45,52 +48,63 @@ void main() {
       }
     }
 
-    const guard = 'async { if (_exportSession.freezeFrame) return;';
+    const guard =
+        'if (_exportFlowActive || _panels.active?.tool == ViewerTool.saveShare)';
     const pause = '_pauseAutoExploreForExportFlow()';
     const open = '.openSheet(';
 
-    test('Share guards and claims the draft before presenting the sheet', () {
-      onceInOrder(body('_openExport'), [
-        guard,
+    test('Share guards the panel and transfers playback on submission', () {
+      final panel = body('_openExport');
+      onceInOrder(panel, [
+        '$guard { return; }',
         '_looperController?.stop()',
         pause,
-        '_shareDraftOpen = true',
-        open,
-        'showAppBottomSheet<void>(',
+        '_panels.show(',
+        'tool: ViewerTool.saveShare',
         'onSubmit:',
-        '_submitImage(context, submission)',
+        'if (!panel.isCurrent || _exportFlowActive) return;',
+        '_submitImage(context, submission, panel: panel, resume: resume)',
+        'if (panel.isCurrent) { _resumeAutoExploreAfterExportFlowIfNeeded(resume); }',
+        'resume = false;',
       ]);
+      expect(panel, isNot(contains(open)));
     });
 
     test('quick save guards without opening a draft', () {
       final save = body('_saveCurrentImage');
       onceInOrder(save, [
-        guard,
+        '$guard return;',
         '_submitImage(',
         'action: ExportAction.saveOnly',
       ]);
       expect(save, isNot(contains(pause)));
       expect(save, isNot(contains(open)));
+      expect(save, isNot(contains('_panels.show(')));
     });
 
-    test('wallpaper delegates and returns before image preflight', () {
+    test('wallpaper bypasses Number Wall capture and exits before image routing', () {
       onceInOrder(body('_submitImage'), [
-        'if (submission.action == ExportAction.setWallpaper) { '
-            'await _openWallpaper(context); return; }',
+        'final wallpaper = submission.action == ExportAction.setWallpaper;',
         '_requiresGpuForExport(',
-        '_freezeNumberWallForExport(',
+        '(!wallpaper && !_freezeNumberWallForExport(context))) return;',
+        open,
+        'if (wallpaper) { panel?.close(ViewerPanelClose.action); '
+            'return _openWallpaper(context); }',
+        '_exportLangtonAnt(',
+        '_performExport(',
       ]);
     });
 
-    test('only direct save claims a session after image preflight', () {
-      final submit = body('_submitImage');
-      onceInOrder(submit, [
-        'if (_requiresGpuForExport(context, controller) || '
-            '!_freezeNumberWallForExport(context)) {',
-        'if (_exportSession.freezeFrame) setState(_finishExportFlow); return; }',
-        'if (!_exportSession.freezeFrame) {',
-        pause,
+    test('submission claims one session only after successful preflight', () {
+      onceInOrder(body('_submitImage'), [
+        'if (_exportService.coordinator.isBusy) {',
+        'return; } if (_requiresGpuForExport(context, controller) || '
+            '(!wallpaper && !_freezeNumberWallForExport(context))) return;',
+        'final shouldResume = $pause || resume;',
+        '_imageOwner = _panels.owner()',
         open,
+        'resumeAutoExploreWhenFinished: shouldResume',
+        'FractalRenderer.stopCameraMotion(',
         '_exportLangtonAnt(',
         '_performExport(',
       ]);
