@@ -199,6 +199,25 @@ def test_add_rolls_back_when_stage_write_fails(checkout, monkeypatch, capsys, fa
     assert (checkout / TABLE).read_bytes() == table
 
 
+def test_partial_policy_write_never_truncates_original(checkout, monkeypatch, capsys):
+    (checkout / "a.txt").write_text("changed\n")
+    original = (checkout / TABLE).read_bytes()
+    write_bytes = Path.write_bytes
+
+    def short_write(path, data):
+        # The failure persists: a second in-place write cannot repair the first.
+        return write_bytes(path, data[:10])
+
+    monkeypatch.chdir(checkout)
+    monkeypatch.setattr(Path, "write_bytes", short_write)
+    monkeypatch.setattr(sys, "argv", [str(TOOL), "add", "FAIL", "--base", BASE])
+    with pytest.raises(SystemExit) as error:
+        runpy.run_path(str(TOOL), run_name="__main__")
+    assert error.value.code == 2 and "incomplete write" in capsys.readouterr().err
+    assert TABLE.read_bytes() == original
+    assert not (STAGES / "fail.json").exists()
+
+
 def test_add_drops_bindings_only_where_present(checkout):
     (checkout / "a.txt").unlink()
     (checkout / "b.txt").unlink()
@@ -435,6 +454,15 @@ def test_malformed_chain(checkout, case, error):
     file.write_text(json.dumps(stage))
     result = run(checkout, "check")
     assert result.returncode == 2 and error in result.stderr, result.stderr
+
+
+def test_compact_refuses_to_close_a_bundle_cycle(checkout):
+    terminal = json.loads((checkout / STAGES / "a-terminal.json").read_text())
+    maps = terminal["binding_maps"]
+    before = {name: record["after"] for name, record in maps.items()}
+    after = {name: record["before"] for name, record in maps.items()}
+    result = convert(checkout, full("BACK", before, after))
+    assert result.returncode == 2 and not result.stdout and "cycl" in result.stderr
 
 
 def test_compact_refuses_active_duplicate_stale_and_nonadjacent(checkout):

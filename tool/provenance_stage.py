@@ -9,6 +9,7 @@ from pathlib import Path
 import re
 import subprocess
 import sys
+from tempfile import TemporaryDirectory
 
 
 STAGE_DIR = Path("migration/oracles/visual-presentation")
@@ -127,10 +128,16 @@ def expand(patch, parent):
     return stage
 
 
-def compact(stage, parent):
+def bundle_key(stage, edge):
+    return sha256(json.dumps(bundle(stage, edge), sort_keys=True).encode())
+
+
+def compact(stage, parent, active_bundles):
     validate_full(stage)
     if bundle(stage, "before") != bundle(parent, "after"):
         raise ValueError("expected a full candidate starting at the active terminal")
+    if bundle_key(stage, "after") in active_bundles:
+        raise ValueError("candidate would create a cycle in the active binding bundles")
     patch = stage.copy()
     changes = []
     for name, record in sorted(patch.pop("binding_maps").items()):
@@ -154,10 +161,7 @@ def read_terminal_stage():
     tasks, identities, ends = set(), set(), set()
 
     def index(stage, path):
-        def key(edge):
-            return sha256(json.dumps(bundle(stage, edge), sort_keys=True).encode())
-
-        before, after = key("before"), key("after")
+        before, after = bundle_key(stage, "before"), bundle_key(stage, "after")
         if before in outgoing or after in ends:
             raise ValueError(f"{path}: fork in candidate bundle adjacency")
         outgoing[before] = after, path
@@ -201,12 +205,12 @@ def read_terminal_stage():
     roots = outgoing.keys() - ends
     if len(roots) != 1:
         raise ValueError("broken or cyclic candidate bundle adjacency: expected one root")
-    cursor = roots.pop()
+    root = cursor = roots.pop()
     while cursor in outgoing:
         cursor, path = outgoing.pop(cursor)
     if outgoing:
         raise ValueError("disconnected candidate bundle adjacency")
-    return terminal or read_stage(path), tasks
+    return terminal or read_stage(path), tasks, ends | {root}
 
 
 def scan(before):
@@ -253,7 +257,7 @@ def dart_string(value):
     return f"'{escaped}'"
 
 
-def add_stage(task, base, drops, parent, hashes, changed, tasks):
+def add_stage(task, base, drops, parent, hashes, changed, tasks, active_bundles):
     before = bundle(parent, "after")
     output = STAGE_DIR / f"{task.lower()}.json"
     if task.lower() in tasks or output.exists():
@@ -267,8 +271,7 @@ def add_stage(task, base, drops, parent, hashes, changed, tasks):
     if missing:
         raise ValueError(f"missing bound files: {', '.join(missing)}; restore them or pass --drop PATH")
 
-    original_bytes = TABLE.read_bytes()
-    original = original_bytes.decode("utf-8").replace("\r\n", "\n")
+    original = TABLE.read_text(encoding="utf-8")
     # Include tasks registered via Dart constants (e.g. the archived policy),
     # without loading archived JSON as active stages.
     literal = re.escape(dart_string(task))
@@ -310,23 +313,24 @@ def add_stage(task, base, drops, parent, hashes, changed, tasks):
         "semantic_deltas": {}, "compiled_artifacts": [],
     }
     stage["candidate_identity"] = candidate_identity(stage)
-    data = compact(stage, parent)
-    created = False
-    try:
-        if TABLE.write_bytes(updated) != len(updated):
+    data = compact(stage, parent, active_bundles)
+    # Never truncate the original: a disk failure can also prevent rollback.
+    with TemporaryDirectory(dir=TABLE.parent) as temp:
+        pending = Path(temp) / TABLE.name
+        if pending.write_bytes(updated) != len(updated):
             raise OSError(f"incomplete write to {TABLE}")
-        with output.open("xb") as file:
-            created = True
-            if file.write(data) != len(data):
-                raise OSError(f"incomplete write to {output}")
-    except BaseException:
-        # Roll back both files even on interruption, then propagate the failure.
+        pending.chmod(TABLE.stat().st_mode)
+        created = False
         try:
+            with output.open("xb") as file:
+                created = True
+                if file.write(data) != len(data):
+                    raise OSError(f"incomplete write to {output}")
+            pending.replace(TABLE)
+        except BaseException:
             if created:
                 output.unlink()
-        finally:
-            TABLE.write_bytes(original_bytes)
-        raise
+            raise
     print(output)
 
 
@@ -351,12 +355,12 @@ def main():
     try:
         if args.command == "compact" and STAGE_DIR.resolve() in args.input.resolve().parents:
             raise ValueError("INPUT must be a new draft outside the active and archive directories")
-        terminal, tasks = read_terminal_stage()
+        terminal, tasks, active_bundles = read_terminal_stage()
         if args.command == "compact":
             stage = read_stage(args.input)
             if stage["task"].lower() in tasks:
                 raise ValueError(f"task {stage['task']} already exists")
-            sys.stdout.buffer.write(compact(stage, terminal))
+            sys.stdout.buffer.write(compact(stage, terminal, active_bundles))
             return 0
         hashes, changed = scan(bundle(terminal, "after"))
         if args.command == "check":
@@ -365,7 +369,8 @@ def main():
                 if path.endswith(".dart") and hashes[path] is not None:
                     warn_import_change(path, terminal["base_revision"])
             return int(bool(changed))
-        add_stage(args.task, args.base.lower(), set(args.drop), terminal, hashes, changed, tasks)
+        add_stage(args.task, args.base.lower(), set(args.drop), terminal, hashes, changed, tasks,
+                  active_bundles)
         return 0
     except (KeyError, TypeError, ValueError, OSError) as error:
         parser.exit(2, f"{parser.prog}: error: {error}\n")
