@@ -209,7 +209,7 @@ void main() {
       expect(restore, findsOneWidget);
       for (final back in [true, false]) {
         await tap(tester, restore);
-        expect(find.text('Show all six tools in their original order?'),
+        expect(find.text('Show all tools in their original order?'),
             findsOneWidget);
         for (final button in [cancel, restore.last]) {
           expect(tester.getSize(button).height, greaterThanOrEqualTo(56));
@@ -288,7 +288,7 @@ void main() {
         if (writes.length == 1) return move.future;
         // Reject the second reveal, after order and one reveal were saved.
         return key != 'flutter.viewer_hidden_tools' ||
-            (value as List).length != 4;
+            (value as List).length != reversed.length - 2;
       };
       await _pumpScreen(tester, initialPreferences: null);
       await _openSettingsPage(tester, 'Controls');
@@ -328,7 +328,10 @@ void main() {
       };
       await tap(tester, restore);
       await tap(tester, restore.last);
-      expect(writes, List.filled(5, 'flutter.viewer_hidden_tools'));
+      expect(
+        writes,
+        List.filled(reversed.length - 1, 'flutter.viewer_hidden_tools'),
+      );
       expect(tester.widget<TextButton>(restore).enabled, isFalse);
       expect(error, findsNothing);
       await prefs.reload();
@@ -411,6 +414,10 @@ void main() {
         l10n.viewerColorCompact,
         l10n.viewerMixCompact,
         l10n.actionShare,
+        l10n.tooltipFullscreen,
+        l10n.hudKaleidoscope,
+        l10n.viewerActionSettingsFourierCompactTitle,
+        l10n.viewerActionSettingsTextCompactTitle,
       ];
       final controls = {
         l10n.semanticBackButton: find.byTooltip(l10n.semanticBackButton),

@@ -143,7 +143,11 @@ void main() {
           'viewerControlsButton',
           'viewerPaletteButton',
           'viewerRandomFractalFab',
-          'viewerSaveShareButton'
+          'viewerSaveShareButton',
+          'viewerFullscreenButton',
+          'viewerKaleidoscopeFab',
+          'viewerFourierFab',
+          'viewerTextOverlayFab',
         ]) {
           final finder = find.byKey(ValueKey(key));
           await tester.ensureVisible(finder);
@@ -158,18 +162,20 @@ void main() {
         }
         await capture('viewer-ui-$language-$scale-primary', primary);
 
-        await openViewerTools(tester);
+        await holdViewerTool(tester, 'viewerPaletteButton');
         final cycle = find.byKey(const ValueKey('viewerColorCycleButton'));
         await tester.ensureVisible(cycle);
         await pumpForUiTransition(tester);
         expect(find.byKey(const ValueKey('viewerFourierFab')), findsOneWidget);
-        await capture('viewer-ui-$language-$scale-more',
-            {'cycle': rect(tester.getRect(cycle))});
+        await capture('viewer-ui-$language-$scale-palette', {
+          'cycle': rect(tester.getRect(cycle)),
+        });
         final oldColor = controller.params['colorScheme'];
         await tester.tap(cycle);
         await pumpForUiTransition(tester);
         expect(controller.params['colorScheme'], isNot(oldColor));
-        expect(find.text(l10n.viewerActionsMenu), findsNothing);
+        await tester.tap(find.byKey(const Key('viewerPanelClose')));
+        await pumpForUiTransition(tester);
 
         final controls = find.byKey(const ValueKey('viewerControlsButton'));
         await tester.ensureVisible(controls);

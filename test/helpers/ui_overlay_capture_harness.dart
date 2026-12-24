@@ -44,7 +44,7 @@ import 'overflow_guard.dart';
 import 'semantics_test_helper.dart';
 
 const overlayStateIds = <String>[
-  'edit-menu',
+  'fullscreen-settings',
   'controls-2d',
   'controls-3d',
   'palette-top',
@@ -880,19 +880,25 @@ Future<OverlayCaptureResult> captureOverlayRow(
         await _activate(tester, _key('viewerRandomFractalFab'), long: true);
         await _activate(tester, _key('randomOption_categories'));
       } else if (state != 'export-progress') {
-        await _activate(tester, _key('viewerToolsButton'));
         final action = switch (state) {
-          'edit-menu' => null,
+          'fullscreen-settings' => 'viewerFullscreenButton',
           'controls-2d' || 'controls-3d' => 'viewerEditParametersAction',
-          'fourier-settings' => 'viewerFourierFabOptions',
-          'text-editor' => 'viewerTextOverlayFabOptions',
-          'report-notes' => 'viewerReportFractalFab',
-          'random-options' => 'viewerRandomOptionsAction',
-          'auto-explore-settings' => 'viewerAutoExploreButtonOptions',
-          'kaleidoscope-options' => 'viewerKaleidoscopeFabOptions',
+          'fourier-settings' => 'viewerFourierFab',
+          'text-editor' => 'viewerTextOverlayFab',
+          'report-notes' => 'viewerDebugReportButton',
+          'random-options' => 'viewerRandomFractalFab',
+          'auto-explore-settings' => 'viewerPlayButton',
+          'kaleidoscope-options' => 'viewerKaleidoscopeFab',
           _ => throw StateError('Undeclared setup $state'),
         };
-        if (action != null) await _activate(tester, _key(action));
+        await _activate(
+          tester,
+          _key(action),
+          long: !state.startsWith('controls-') && state != 'report-notes',
+        );
+        if (state == 'auto-explore-settings') {
+          await _activate(tester, _key('viewerAutoExploreButtonOptions'));
+        }
       }
       FocusNode? focusBeforeDialog;
       if (state == 'preset-rename') {
@@ -933,7 +939,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
         await pumpAccessibilityTestFrames(tester);
       }
       final titleText = switch (state) {
-        'edit-menu' => l10n.viewerMoreTools,
+        'fullscreen-settings' => l10n.tooltipFullscreen,
         'controls-2d' || 'controls-3d' => l10n.controlsTitle,
         'palette-top' || 'palette-last-selected' => l10n.paramColorScheme,
         'presets-built-in' ||
@@ -963,10 +969,10 @@ Future<OverlayCaptureResult> captureOverlayRow(
         _ => throw StateError('No title contract $state'),
       };
       final title = switch (state) {
-        'edit-menu' || 'theme-selector' => find.descendant(
-          of: find.byType(BottomSheet),
-          matching: find.text(titleText),
-        ),
+        'theme-selector' => find.descendant(
+            of: find.byType(BottomSheet),
+            matching: find.text(titleText),
+          ),
         // The tab repeats the heading's label. Its geometry is not the title.
         _ when state.startsWith('history-') =>
           find
@@ -989,7 +995,7 @@ Future<OverlayCaptureResult> captureOverlayRow(
           reason: 'Title not visible before capture');
       final surface = switch (state) {
         _ when state.startsWith('controls-') => _key('controlsHudSurface'),
-        'palette-top' || 'palette-last-selected' => _key('viewerPanel'),
+        _ when _key('viewerPanel').evaluate().isNotEmpty => _key('viewerPanel'),
         'looper-empty' || 'looper-ready' => find.byType(LooperSheet),
         'export-progress' => find.byType(SingleChildScrollView).first,
         _ when find.byType(AlertDialog).evaluate().isNotEmpty =>

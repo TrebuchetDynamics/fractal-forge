@@ -1,3 +1,4 @@
+import { holdViewerTool } from './viewer-toolbar.mjs';
 import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
@@ -169,23 +170,18 @@ async function openSurface(page, row, c) {
   const close = b('semanticCloseButton').or(page.getByRole('button', { name: /^(Close|Cerrar)$/ }));
   const surface = (title, { marker = t(title), dismiss = close, actions = [], anchor = marker, ...rest } = {}) =>
     ({ title: t(title), titleLabel: c.name(title), marker, dismiss, actions, anchor, ...rest });
-  const tools = () => b('viewerMoreTools').click();
-  const tool = async (key) => {
-    await tools();
-    const action = b(key);
-    if (row.inputs.height < 500) await reveal(page, action, b('controlsTitle'));
-    await action.click();
+  const panel = async (trigger, title, options = {}) => {
+    await holdViewerTool(page, trigger);
+    return surface(title, { title: page.getByRole('heading', { name: c.name(title), exact: true }),
+      inlinePanel: true, trigger, ...options });
   };
+  const effect = (key) => page.getByRole('switch', { name: c.name(key), exact: true });
   const openShare = () => b('tooltipQuickSaveWithOptions').click();
   // The heading precedes the identically named platform Share action.
   const shareSurface = (options) => surface('actionShare', { title: t('actionShare').first(), ...options });
   switch (row.state) {
-    case 'edit-menu':
-      await tools();
-      return surface('viewerMoreTools', {
-        title: page.getByRole('heading', { name: c.name('viewerMoreTools'), exact: true }),
-        marker: b('controlsTitle'),
-      });
+    case 'fullscreen-settings':
+      return panel(b('tooltipFullscreen'), 'tooltipFullscreen', { marker: effect('fullscreenAutoHideExit') });
     case 'report-notes': {
       await b('tooltipReportFractal').click();
       const copy = b('actionCopy');
@@ -202,18 +198,18 @@ async function openSurface(page, row, c) {
     }
     case 'controls-2d':
     case 'controls-3d':
-      await tool('controlsTitle');
+      await b('controlsTitle').click();
       return surface('controlsTitle', { marker: t('mathCurrentRule'),
         title: page.getByRole('group', { name: new RegExp(`^${c.name('semanticFractalCanvas')} .* ${c.name('controlsTitle')}$`) }),
         mergedTitle: true });
     case 'palette-top':
-      await tool('viewerActionSettingsPalette');
-      return surface('paramColorScheme', { marker: starts('button', 'colorFire') });
+      return panel(b('tooltipRandomizePaletteWithSettings'), 'paramColorScheme', { marker: starts('button', 'colorFire') });
     case 'palette-last-selected': {
-      await tool('viewerActionSettingsPalette');
       const selected = starts('button', lastPalette[row.inputs.locale]);
+      const palette = await panel(b('tooltipRandomizePaletteWithSettings'), 'paramColorScheme',
+        { marker: selected, anchor: selected, terminalFirst: true });
       await expect(selected).toHaveAttribute('aria-current', 'true');
-      return surface('paramColorScheme', { marker: selected, anchor: selected, terminalFirst: true });
+      return palette;
     }
     case 'presets-built-in':
     case 'presets-user-empty':
@@ -259,10 +255,7 @@ async function openSurface(page, row, c) {
     case 'looper-ready': {
       // There is no loop on entry. Hold the Play hit target rather than
       // triggering the semantics node's short-press auto-explore action.
-      const play = b('tooltipStartExplore');
-      await expect(play).toBeInViewport();
-      const { x, y, width, height } = await play.boundingBox();
-      await page.mouse.click(x + width / 2, y + height / 2, { delay: 750 });
+      await holdViewerTool(page, b('tooltipStartExplore'));
       if (row.state === 'looper-empty') return surface('looperTitle', { marker: t('looperSetStartHint'), inlinePanel: true });
       await activateByKey(b('looperSetA'));
       // Move the exposed canvas so B does not duplicate A.
@@ -280,29 +273,24 @@ async function openSurface(page, row, c) {
         actions: [b('looperExportGif')], scrollActions: true, inlinePanel: true });
     }
     case 'fourier-settings':
-      await tool('viewerActionSettingsFourier');
-      return surface('fourierSettingsTitle');
+      return panel(effect('fourierSettingsTitle'), 'fourierSettingsTitle', { marker: t('fourierRequiresApp') });
     case 'text-editor':
-      await tool('viewerActionSettingsText');
-      return surface('textOverlayTitle', { marker: b('actionApply'), actions: [b('actionCancel')], dismiss: close });
+      return panel(effect('textOverlayTitle'), 'textOverlayTitle',
+        { marker: b('actionApply'), actions: [b('actionCancel')], scrollActions: true });
     case 'random-options':
-      await tool('randomOptionsTitle');
-      return surface('randomOptionsTitle');
+      return panel(b('tooltipRandomFractal'), 'randomOptionsTitle');
     case 'random-categories': {
-      // Hold the physical hit target instead of activating the semantic tap.
-      const random = b('tooltipRandomFractal');
-      await expect(random).toBeInViewport();
-      const { x, y, width, height } = await random.boundingBox();
-      await page.mouse.click(x + width / 2, y + height / 2, { delay: 750 });
+      await holdViewerTool(page, b('tooltipRandomFractal'));
+      await reveal(page, b('randomCategoriesTitle'), t('randomOptionsSubtitle'));
       await b('randomCategoriesTitle').click();
       return surface('randomCategoriesTitle', { marker: page.getByRole('checkbox', { checked: true }).first() });
     }
     case 'auto-explore-settings':
-      await tool('viewerActionSettingsExplore');
+      await holdViewerTool(page, b('tooltipStartExplore'));
+      await b('viewerActionSettingsExplore').click();
       return surface('autoExploreTitle');
     case 'kaleidoscope-options':
-      await tool('viewerActionSettingsKaleidoscope');
-      return surface('kaleidoscopeOptionsTitle');
+      return panel(effect('hudKaleidoscope'), 'kaleidoscopeOptionsTitle');
     case 'theme-selector': {
       await starts('button', 'settingsColorTheme').click();
       const dark = starts('button', 'settingsThemeDark');
@@ -507,7 +495,7 @@ async function capture(page, browser, row, result, metadata) {
     await expect(c.button(`${c.name('settingsColorTheme')} ${c.name(choice)}`)).toBeVisible();
   } else {
     await expect(back).toBeVisible();
-    await expect(viewer).toBeFocused();
+    await expect(surface.trigger ?? viewer).toBeFocused();
     await expect.poll(() => viewerState(page)).toEqual(expectedViewState);
   }
   result.internalLayout.focusAfterDismiss = await page.evaluate(() => ({

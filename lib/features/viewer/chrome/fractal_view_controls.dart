@@ -7,11 +7,9 @@ import 'package:flutter_fractals/core/services/storage/renderer_settings_service
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/auto_explore/auto_explore.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_chrome_layout.dart';
-import 'package:flutter_fractals/features/viewer/chrome/viewer_overlay_flow.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_panel.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
-import 'package:flutter_fractals/shared/widgets/app_bottom_sheet.dart';
 import 'package:flutter_fractals/shared/widgets/app_tool_button.dart';
 
 class FractalViewControls extends StatelessWidget {
@@ -37,11 +35,8 @@ class FractalViewControls extends StatelessWidget {
   final bool supportsAuxiliaryTools;
   final ViewerCommands commands;
 
-  /// Current opening; actions dismiss only the editor they were built with.
-  final ViewerPanel? panel;
-
-  /// Anchor and focus target for the Color tool.
-  final FocusNode? paletteFocus;
+  /// Single panel slot shared with the canvas, keyboard and header.
+  final ViewerPanelHost panels;
 
   /// Whether the viewer is showing the discovery save chip.
   final bool saveOffered;
@@ -72,8 +67,7 @@ class FractalViewControls extends StatelessWidget {
     this.compactViewport = false,
     this.supportsAuxiliaryTools = true,
     required this.commands,
-    this.panel,
-    this.paletteFocus,
+    required this.panels,
     this.saveOffered = false,
     this.bottomRow,
   });
@@ -145,9 +139,6 @@ class FractalViewControls extends StatelessWidget {
                 final toolContext = _toolContext(
                   context,
                   l10n,
-                  tiny: false,
-                  short: false,
-                  surface: ViewerToolSurface.rail,
                   autoExploreStatus: autoExploreStatus,
                 );
                 final primary = [
@@ -162,14 +153,7 @@ class FractalViewControls extends StatelessWidget {
                     for (final button in primary)
                       _captionWidth(context, button.label, target),
                 ];
-                final toolsWidth = sideRail
-                    ? target
-                    : _captionWidth(context, l10n.viewerToolsCompact, target);
                 final reportWidth = pinReport ? target : 0.0;
-                // Drop the Tools caption before squeezing a scrolling action.
-                final widest = primaryWidths.fold<double>(target, math.max);
-                final toolsCaption = !sideRail &&
-                    (!debug || toolsWidth + reportWidth + widest <= availableWidth);
                 final buttons = [
                   ...primary,
                   if (pinReport)
@@ -183,24 +167,14 @@ class FractalViewControls extends StatelessWidget {
                           ? null
                           : _action(commands.share.reportFractal),
                     ),
-                  _ViewerTool(
-                    toolKey: const ValueKey('viewerToolsButton'),
-                    icon: Icons.more_horiz_rounded,
-                    label: l10n.viewerToolsCompact,
-                    semanticLabel: l10n.viewerMoreTools,
-                    showLabel: toolsCaption,
-                    sortOrder: ViewerToolLayout.rail.length + 1.0,
-                    onPressed:
-                        isExporting ? null : _action(toolContext.onShowMore),
-                  ),
                 ];
+                if (buttons.isEmpty) return const SizedBox.shrink();
                 Key? exportKey(_ViewerTool button) =>
                     button.toolKey == const ValueKey('viewerSaveShareButton')
                         ? const ValueKey('viewerExportButton')
                         : null;
-                final pinnedCount = pinReport ? 2 : 1;
+                final split = primary.length;
                 if (sideRail) {
-                  final split = buttons.length - (debug ? pinnedCount : 0);
                   final strip = SingleChildScrollView(
                     key: const ValueKey('viewerToolbarScroll'),
                     primary: false,
@@ -215,13 +189,15 @@ class FractalViewControls extends StatelessWidget {
                   return SizedBox(
                     width: target + 4,
                     // The outer shared scroll has unbounded height.
-                    height: compactViewport && debug ? 2 * target + 8 : null,
+                    height: compactViewport && debug
+                        ? (pinReport ? 2 : 1) * target + 8
+                        : null,
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
                           horizontal: 2, vertical: 4),
                       child: FocusTraversalGroup(
                         policy: OrderedTraversalPolicy(),
-                        child: debug
+                        child: pinReport
                             ? Column(
                                 mainAxisSize: MainAxisSize.min,
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -235,18 +211,14 @@ class FractalViewControls extends StatelessWidget {
                     ),
                   );
                 }
-                // Reserve both fixed cells before measuring scrolling captions.
-                final toolsCell = toolsCaption
-                    ? math.min(availableWidth, toolsWidth)
-                    : target;
-                final primaryWidth = debug
-                    ? availableWidth - reportWidth - toolsCell
-                    : availableWidth;
+                final primaryWidth = math.max(
+                  target,
+                  availableWidth - reportWidth,
+                );
                 final widths = [
                   for (final width in primaryWidths)
                     math.min(primaryWidth, width),
                   if (pinReport) target,
-                  toolsCell,
                 ];
                 final totalWidth =
                     widths.fold(0.0, (sum, width) => sum + width);
@@ -260,11 +232,6 @@ class FractalViewControls extends StatelessWidget {
                       child: button,
                     ),
                 ];
-                final pinTools = debug ||
-                    (totalWidth > availableWidth &&
-                        widths.take(widths.length - 1).every(
-                            (width) => width + widths.last <= availableWidth));
-                final split = cells.length - (pinTools ? pinnedCount : 0);
                 return SingleChildScrollView(
                   child: Padding(
                     padding: const EdgeInsets.symmetric(
@@ -331,33 +298,19 @@ class FractalViewControls extends StatelessWidget {
     return width;
   }
 
-  ViewerOverlayFlow _overlayFlow(BuildContext context) => ViewerOverlayFlow(
-        context: context,
-        pauseMotion: commands.motion.pauseMotion,
-      );
-
   ViewerToolContext _toolContext(
     BuildContext context,
     AppLocalizations l10n, {
-    required bool tiny,
-    required bool short,
-    AutoExploreHandler? autoExplore,
     AutoExploreControlStatus? autoExploreStatus,
-    ViewerToolSurface surface = ViewerToolSurface.more,
-    BuildContext? optionsContext,
   }) {
     return ViewerToolContext(
       l10n: l10n,
       commands: commands,
-      onShowMore: () => _showMore(context),
-      onShowRandomOptions: () =>
-          _showRandomOptionsModal(optionsContext ?? context),
-      onShowKaleidoscope: () =>
-          _showKaleidoscopeModal(optionsContext ?? context),
+      onShowFullscreen: () => _showFullscreen(context),
+      onShowRandomOptions: () => _showRandomOptions(context),
+      onShowKaleidoscope: () => _showKaleidoscope(context),
       isExporting: isExporting,
       saveOffered: saveOffered,
-      tiny: tiny,
-      short: short,
       canGoPreviousFractal: canGoPreviousFractal,
       canGoNextFractal: canGoNextFractal,
       looperPlaying: looperPlaying,
@@ -366,21 +319,18 @@ class FractalViewControls extends StatelessWidget {
       kaleidoscopeEnabled: kaleidoscopeEnabled,
       fourierEnabled: fourierEnabled,
       textOverlayEnabled: textOverlayEnabled,
-      showFractalReport: showFractalReport,
       supportsAuxiliaryTools: supportsAuxiliaryTools,
-      autoExplore: autoExplore,
       autoExploreStatus: autoExploreStatus,
-      surface: surface,
     );
   }
 
   VoidCallback? _action(VoidCallback? action) {
-    if (action == null || panel == null) return action;
-    return () {
-      if (!panel!.isCurrent) return;
-      panel!.close(ViewerPanelClose.action);
+    if (action == null) return null;
+    final panel = panels.active;
+    return panels.bind(() {
+      panel?.close(ViewerPanelClose.action);
       action();
-    };
+    });
   }
 
   _ViewerTool _railTool(ViewerTool tool, ViewerToolContext context, int order,
@@ -395,346 +345,46 @@ class FractalViewControls extends StatelessWidget {
       primary: presentation.primary,
       showLabel: showLabel,
       sortOrder: order.toDouble(),
-      open: panel?.tool == tool,
-      focusNode: tool == ViewerTool.palette ? paletteFocus : null,
-      onPressed: presentation.enabled ? _action(presentation.onPressed) : null,
-      onLongPress: !presentation.enabled
-          ? null
-          : tool == ViewerTool.palette
-              ? presentation.onLongPress
-              : _action(presentation.onLongPress),
+      open: panels.active?.tool == tool,
+      toggled: tool == ViewerTool.play ? null : presentation.selected,
+      semanticHint: presentation.hint,
+      focusNode: panels.trigger(tool),
+      onPressed: _action(presentation.onPressed),
+      onLongPress: _action(presentation.onLongPress),
     );
   }
 
-  void _showMore(BuildContext context) {
-    // Opening the menu freezes the scene so its rows act on what the user saw.
+  void _showFullscreen(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
-    final contextForOptions = context;
-    Object? fourierAttempt;
-    var failedFourier = false;
-    // The viewer-scoped service is below the Navigator, not above its route.
-    final explore = context.read<AutoExploreService?>();
-    _overlayFlow(context).presentCommand(
-      builder: (sheetContext) => LayoutBuilder(builder: (context, constraints) {
-        final media = MediaQuery.of(context);
-        double safe(double padding, double viewPadding, double gesture) =>
-            math.max(math.max(padding, viewPadding), gesture);
-        final insets = EdgeInsets.fromLTRB(
-          safe(media.padding.left, media.viewPadding.left,
-              media.systemGestureInsets.left),
-          0,
-          safe(media.padding.right, media.viewPadding.right,
-              media.systemGestureInsets.right),
-          safe(media.padding.bottom, media.viewPadding.bottom,
-                  media.systemGestureInsets.bottom) +
-              media.viewInsets.bottom,
+    panels.show(
+      tool: ViewerTool.fullscreen,
+      trigger: panels.trigger(ViewerTool.fullscreen),
+      title: l10n.tooltipFullscreen,
+      preferredSize: const Size(320, 144),
+      builder: (context, panel) {
+        final settings = context.watch<RendererSettingsService>();
+        return SwitchListTile.adaptive(
+          title: Text(l10n.fullscreenAutoHideExit),
+          value: settings.fullscreenAutoHide,
+          onChanged: (value) {
+            if (panel.isCurrent) settings.setFullscreenAutoHide(value);
+          },
         );
-        // Compact only for tiny heights or fewer than 200 logical pixels
-        // of sheet width per unit of text scale. Never shrink text.
-        final tiny = constraints.maxHeight - insets.bottom < 240;
-        final textScale = media.textScaler.scale(14) / 14;
-        final short = tiny || constraints.maxWidth < 200 * textScale;
-        return ChangeNotifierProvider<AutoExploreService?>.value(
-          value: explore,
-          child: StatefulBuilder(builder: (context, updateSheet) {
-            final service = context.watch<AutoExploreService?>();
-            final status = service == null
-                ? null
-                : AutoExploreControlStatus.fromPlayback(
-                    isExploring: service.isExploring,
-                    isPaused: service.isPaused,
-                    pausedByUserCorrection: service.pausedByUserCorrection,
-                  );
-            final toolContext = _toolContext(
-              context,
-              l10n,
-              tiny: tiny,
-              short: short,
-              autoExplore: service == null
-                  ? null
-                  : AutoExploreHandler(
-                      toggle: service.toggle, resume: service.resume),
-              autoExploreStatus: status,
-              optionsContext: contextForOptions,
-            );
-            VoidCallback close(VoidCallback callback) =>
-                () => Navigator.of(sheetContext).pop(callback);
-            final activate = commands.motion.activateFourier;
-            // A covered sheet can become current again before spawn completes.
-            // Cancel its attempt permanently, without blocking a fresh tap.
-            final route = ModalRoute.of(context)!;
-            if (!route.isCurrent) fourierAttempt = null;
-            Future<void> startFourier() async {
-              if (fourierAttempt != null || !contextForOptions.mounted) return;
-              final attempt = Object();
-              bool current() => identical(fourierAttempt, attempt) &&
-                  context.mounted &&
-                  contextForOptions.mounted &&
-                  route.isCurrent;
-              updateSheet(() {
-                fourierAttempt = attempt;
-                failedFourier = false;
-              });
-              final result = await activate!(current);
-              if (!current()) return;
-              if (result == FourierActivation.enabled) {
-                Navigator.of(sheetContext).pop();
-              } else {
-                updateSheet(() {
-                  fourierAttempt = null;
-                  failedFourier = result == FourierActivation.failed;
-                });
-              }
-            }
-
-            var rowOrder = 0.0;
-            Widget section(String label) => Padding(
-                  padding: EdgeInsets.fromLTRB(
-                      short ? 0 : 12, 20, short ? 0 : 12, 6),
-                  child: Semantics(
-                      header: true,
-                      child: Text(label,
-                          style: Theme.of(context)
-                              .textTheme
-                              .labelMedium
-                              ?.copyWith(
-                                  color: Theme.of(context)
-                                      .colorScheme
-                                      .onSurfaceVariant,
-                                  letterSpacing: 0.3))),
-                );
-            final compactLabels = tiny && media.textScaler.scale(12) > 24
-                ? Theme.of(context).textTheme
-                : null;
-            Widget rowFor(ViewerTool tool) {
-              final presentation = resolveViewerTool(tool, toolContext);
-              final order = rowOrder++;
-              final secondary = presentation.onLongPress;
-              final effectName = presentation.effectName;
-              final startAnalysis = tool == ViewerTool.fourier &&
-                  !fourierEnabled && activate != null;
-              final toggled = effectName == null ? null : presentation.selected;
-              return Padding(
-                padding: const EdgeInsets.only(bottom: 2),
-                child: Flex(
-                  direction: short ? Axis.vertical : Axis.horizontal,
-                  crossAxisAlignment: short
-                      ? CrossAxisAlignment.stretch
-                      : CrossAxisAlignment.center,
-                  children: [
-                    Flexible(
-                      flex: short ? 0 : 1,
-                      child: _ViewerTool(
-                        toolKey: ValueKey(ViewerToolLayout.keyOf(tool)),
-                        icon: presentation.icon,
-                        label: presentation.caption ??
-                            effectName ??
-                            presentation.semanticLabel,
-                        semanticLabel: effectName ?? presentation.semanticLabel,
-                        semanticHint: presentation.hint,
-                        description: tool == ViewerTool.fourier &&
-                                !commands.motion.fourierAvailable
-                            ? presentation.hint
-                            : null,
-                        toggled: toggled,
-                        row: true,
-                        dense: short,
-                        sortOrder: order,
-                        selected: presentation.selected,
-                        onPressed: !presentation.enabled ||
-                                presentation.onPressed == null
-                            ? null
-                            : startAnalysis
-                                ? (fourierAttempt == null ? startFourier : null)
-                                : close(presentation.onPressed!),
-                        onLongPress: !presentation.enabled || secondary == null
-                            ? null
-                            : close(secondary),
-                      ),
-                    ),
-                    if (secondary != null && presentation.settingsLabel != null)
-                      Padding(
-                        padding:
-                            EdgeInsetsDirectional.only(start: short ? 16 : 4),
-                        child: _ViewerTool(
-                          toolKey: ValueKey(
-                              '${ViewerToolLayout.keyOf(tool)}Options'),
-                          sortOrder: order + 0.5,
-                          icon: Icons.settings_outlined,
-                          label: presentation.settingsCaption ??
-                              presentation.settingsLabel!,
-                          semanticLabel: presentation.settingsLabel,
-                          row: true,
-                          showLabel: short,
-                          dense: short,
-                          onPressed: isExporting ? null : close(secondary),
-                        ),
-                      ),
-                  ],
-                ),
-              );
-            }
-
-            Widget sectionBlock(ViewerToolSection sectionId, String label) {
-              final tools = [
-                for (final tool in ViewerToolLayout.moreSections[sectionId]!)
-                  if (viewerToolVisible(tool, toolContext)) tool,
-              ];
-              final settings = context.watch<RendererSettingsService?>();
-              final showAmbient =
-                  sectionId == ViewerToolSection.exploreAnimate &&
-                      settings != null;
-              if (tools.isEmpty && !showAmbient) return const SizedBox.shrink();
-              return Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  section(label),
-                  for (final tool in tools) ...[
-                    if (tool == ViewerTool.autoExplore &&
-                        (status?.showsYieldBadge ?? false))
-                      Padding(
-                        padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-                        child: Text(l10n.autoExplorePausedUserCorrection,
-                            style: Theme.of(context)
-                                .textTheme
-                                .bodySmall
-                                ?.copyWith(color: AppColors.textSecondary)),
-                      ),
-                    rowFor(tool),
-                    if (tool == ViewerTool.fourier && failedFourier) ...[
-                      Padding(
-                        padding: const EdgeInsetsDirectional.fromSTEB(12, 0, 12, 8),
-                        child: Semantics(
-                          liveRegion: true,
-                          child: Text(l10n.fourierUnavailable),
-                        ),
-                      ),
-                      TextButton(
-                        onPressed: startFourier,
-                        child: Text(l10n.actionRetry),
-                      ),
-                    ],
-                  ],
-                  if (showAmbient)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 2),
-                      child: _ViewerTool(
-                        toolKey: const ValueKey('viewerAmbientSoundButton'),
-                        icon: Icons.volume_up_outlined,
-                        label: l10n.ambientSound,
-                        // Fit three lines in short viewports at 3x without
-                        // shrinking the title relative to the other toggles.
-                        labelStyle:
-                            compactLabels?.labelMedium?.copyWith(height: 1),
-                        row: true,
-                        dense: short,
-                        sortOrder: rowOrder++,
-                        selected: settings.ambientSoundEnabled,
-                        toggled: settings.ambientSoundEnabled,
-                        onPressed: isExporting
-                            ? null
-                            : () => settings.setAmbientSoundEnabled(
-                                !settings.ambientSoundEnabled),
-                      ),
-                    ),
-                ],
-              );
-            }
-
-            final content = FocusTraversalGroup(
-              policy: OrderedTraversalPolicy(),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  _ViewerTool(
-                    toolKey: const ValueKey('viewerEditParametersAction'),
-                    icon: Icons.tune_rounded,
-                    label: l10n.controlsTitle,
-                    primary: true,
-                    trailingIcon: Icons.chevron_right_rounded,
-                    row: true,
-                    dense: short,
-                    sortOrder: -1,
-                    onPressed: isExporting
-                        ? null
-                        : close(commands.presentation.openControls),
-                  ),
-                  sectionBlock(ViewerToolSection.exploreAnimate,
-                      l10n.viewerActionSectionExploreAnimate),
-                  sectionBlock(ViewerToolSection.visualEffects,
-                      l10n.viewerActionSectionVisualEffects),
-                  sectionBlock(ViewerToolSection.viewReport,
-                      l10n.viewerActionSectionViewReport),
-                ],
-              ),
-            );
-            // Scroll the shared header with content: even a short viewport at
-            // 3x text must leave every action and the close target reachable.
-            return AppBottomSheet(
-              maxHeightFactor: 0.78,
-              children: [
-                Flexible(
-                  child: Padding(
-                    padding:
-                        EdgeInsets.only(left: insets.left, right: insets.right),
-                    child: SingleChildScrollView(
-                      key: const ValueKey('viewerShortMoreViewport'),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        mainAxisSize: MainAxisSize.min,
-                        children: [
-                          Padding(
-                            padding: const EdgeInsetsDirectional.fromSTEB(20, 4, 12, 12),
-                            child: Row(children: [
-                              Expanded(
-                                child: Semantics(
-                                  header: true,
-                                  child: Text(l10n.viewerMoreTools,
-                                      style: Theme.of(context)
-                                          .textTheme
-                                          .titleLarge),
-                                ),
-                              ),
-                              // The shared tool button follows the large
-                              // touch target setting, as other sheets do.
-                              AppToolButton(
-                                tooltip: MaterialLocalizations.of(context)
-                                    .closeButtonTooltip,
-                                onPressed: () =>
-                                    Navigator.of(sheetContext).pop(),
-                                icon: Icons.close_rounded,
-                              ),
-                            ]),
-                          ),
-                          const Divider(height: 1),
-                          Padding(
-                              // Keep compact captions wide enough to fit a
-                              // short viewport.
-                              padding: EdgeInsets.fromLTRB(
-                                  short ? 8 : 16, 12, short ? 8 : 16, 16),
-                              child: content),
-                        ],
-                      ),
-                    ),
-                  ),
-                ),
-              ],
-            );
-          }),
-        );
-      }),
+      },
     );
   }
 
-  void _showRandomOptionsModal(BuildContext context) {
+  void _showRandomOptions(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final presentation = commands.presentation;
     final openCategories = presentation.openRandomCategories;
-    _overlayFlow(context).presentOptions<void>(
-      icon: Icons.shuffle_rounded,
+    commands.motion.pauseMotion?.call();
+    panels.show(
+      tool: ViewerTool.randomFractal,
+      trigger: panels.trigger(ViewerTool.randomFractal),
+      preferredSize: const Size(400, 420),
       title: l10n.randomOptionsTitle,
-      subtitle: l10n.randomOptionsSubtitle,
-      child: Builder(builder: (sheetContext) {
+      builder: (context, panel) {
         Widget option(String id, IconData icon, String label,
                 String description, VoidCallback command) =>
             Padding(
@@ -747,12 +397,14 @@ class FractalViewControls extends StatelessWidget {
                 trailingIcon: Icons.chevron_right_rounded,
                 row: true,
                 onPressed: () {
-                  Navigator.of(sheetContext).pop();
+                  if (!panel.isCurrent) return;
+                  panel.close(ViewerPanelClose.action);
                   command();
                 },
               ),
             );
         return Column(children: [
+          Text(l10n.randomOptionsSubtitle),
           option(
               'fractal',
               Icons.shuffle_rounded,
@@ -779,25 +431,29 @@ class FractalViewControls extends StatelessWidget {
                 l10n.randomCategoriesSubtitle,
                 openCategories),
         ]);
-      }),
+      },
     );
   }
 
-  void _showKaleidoscopeModal(BuildContext context) {
+  void _showKaleidoscope(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     var selectedSectors = kaleidoscopeSectors;
     var mirrorEnabled = kaleidoscopeMirror;
-    _overlayFlow(context).present<void>(
-      builder: (sheetContext) => StatefulBuilder(
+    commands.motion.pauseMotion?.call();
+    panels.show(
+      tool: ViewerTool.kaleidoscope,
+      trigger: panels.trigger(ViewerTool.kaleidoscope),
+      title: l10n.kaleidoscopeOptionsTitle,
+      preferredSize: const Size(400, 420),
+      builder: (context, panel) => StatefulBuilder(
         builder: (context, setSheetState) {
           final colors = Theme.of(context).colorScheme;
-          return AppOptionsSheet(
-            icon: Icons.filter_vintage_rounded,
-            title: l10n.kaleidoscopeOptionsTitle,
-            subtitle: l10n.kaleidoscopeOptionsSubtitle,
+          return Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
+                Text(l10n.kaleidoscopeOptionsSubtitle),
                 Text(
                   l10n.kaleidoscopeWedgeCount,
                   style: AppTypography.labelLarge.copyWith(
@@ -807,7 +463,9 @@ class FractalViewControls extends StatelessWidget {
                 const SizedBox(height: AppSpacing.sm),
                 LayoutBuilder(
                   builder: (context, constraints) {
-                    final columns = constraints.maxWidth >= 560 ? 7 : 4;
+                    final scale =
+                        MediaQuery.textScalerOf(context).scale(12) / 12;
+                    final columns = scale > 1.5 ? 2 : 4;
                     // gridDelegate form instead of GridView.count:
                     // mainAxisExtent is not a GridView.count parameter on all
                     // supported SDK versions.
@@ -816,11 +474,15 @@ class FractalViewControls extends StatelessWidget {
                         crossAxisCount: columns,
                         crossAxisSpacing: AppSpacing.sm,
                         mainAxisSpacing: AppSpacing.sm,
-                        mainAxisExtent: AccessibleSizing.touchTargetSize(
+                        mainAxisExtent: math.max(
+                          24 * scale,
+                          AccessibleSizing.touchTargetSize(
                             largeTargets: context
                                     .watch<AccessibilityService?>()
                                     ?.largeTargetsEnabled ??
-                                false),
+                                false,
+                          ),
+                        ),
                       ),
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -856,6 +518,7 @@ class FractalViewControls extends StatelessWidget {
                                   : FontWeight.w500,
                             ),
                             onSelected: (_) {
+                              if (!panel.isCurrent) return;
                               selectedSectors = sectors;
                               commands.presentation
                                   .setKaleidoscopeSectors(sectors);
@@ -873,6 +536,7 @@ class FractalViewControls extends StatelessWidget {
                   subtitle: Text(l10n.kaleidoscopeMirrorWedgesDescription),
                   value: mirrorEnabled,
                   onChanged: (value) {
+                    if (!panel.isCurrent) return;
                     mirrorEnabled = value;
                     commands.presentation.setKaleidoscopeMirror(value);
                     setSheetState(() {});
@@ -893,7 +557,6 @@ class _ViewerTool extends StatefulWidget {
   final Key toolKey;
   final IconData icon;
   final String label;
-  final TextStyle? labelStyle;
   final String? semanticLabel;
   final String? semanticHint;
   final String? description;
@@ -903,7 +566,6 @@ class _ViewerTool extends StatefulWidget {
   final bool open;
   final FocusNode? focusNode;
   final bool row;
-  final bool dense;
   final bool primary;
   final bool showLabel;
   final bool? selected;
@@ -914,7 +576,6 @@ class _ViewerTool extends StatefulWidget {
       {required this.toolKey,
       required this.icon,
       required this.label,
-      this.labelStyle,
       this.semanticLabel,
       this.semanticHint,
       this.description,
@@ -924,7 +585,6 @@ class _ViewerTool extends StatefulWidget {
       this.open = false,
       this.focusNode,
       this.row = false,
-      this.dense = false,
       this.primary = false,
       this.showLabel = true,
       this.selected,
@@ -959,37 +619,27 @@ class _ViewerToolState extends State<_ViewerTool> {
         : widget.selected == true
             ? colors.onSecondaryContainer
             : colors.onSurface;
-    final trailingIcon = switch (widget.toggled) {
-      true => Icons.toggle_on_outlined,
-      false => Icons.toggle_off_outlined,
-      null => widget.trailingIcon,
-    };
-    final labelStyle =
-        widget.labelStyle ?? Theme.of(context).textTheme.labelMedium!;
-    final caption = Text(widget.label,
-        textAlign: widget.row ? TextAlign.start : TextAlign.center,
-        style: labelStyle.copyWith(
-            color: foreground,
-            height: widget.dense && widget.labelStyle == null ? 1.1 : null));
+    final trailingIcon = widget.trailingIcon;
+    final caption = Text(
+      widget.label,
+      textAlign: widget.row ? TextAlign.start : TextAlign.center,
+      style: Theme.of(
+        context,
+      ).textTheme.labelMedium!.copyWith(color: foreground),
+    );
     // Row icons belong to the label, not a second floating-button surface.
     // Keep the shared input/semantics layer without painting its circle.
     final visual = Padding(
-      padding: widget.dense
-          ? EdgeInsetsDirectional.only(start: widget.primary ? 8 : 0)
-          : EdgeInsets.symmetric(horizontal: widget.row ? 12 : 0, vertical: 8),
+      padding: EdgeInsets.symmetric(
+        horizontal: widget.row ? 12 : 0,
+        vertical: 8,
+      ),
       child: !widget.showLabel
           ? Icon(widget.icon, size: 22, color: foreground)
           : widget.row
               ? Row(children: [
-                  // Compact rows keep only icons that convey state.
-                  if (!widget.dense) ...[
-                    Icon(widget.icon, size: 22, color: foreground),
-                    const SizedBox(width: 12),
-                  ] else if (widget.toggled == null &&
-                      widget.selected != null) ...[
-                    Icon(widget.icon, size: 20, color: foreground),
-                    const SizedBox(width: 4),
-                  ],
+                  Icon(widget.icon, size: 22, color: foreground),
+                  const SizedBox(width: 12),
                   Expanded(
                     child: widget.description == null
                         ? caption

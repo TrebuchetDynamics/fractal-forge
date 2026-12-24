@@ -1,3 +1,4 @@
+import { nextViewerPalette } from './viewer-toolbar.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
@@ -151,18 +152,7 @@ async function openCatalogExample(page, example) {
   await expect(page.getByRole('button', { name: /back to catalog/i })).toBeVisible();
 }
 
-async function openViewerMore(page) {
-  // At large text scale the semantics overlay covers the rail button, so a
-  // pointer click is intercepted. Invoke the node's click handler instead.
-  await page.getByRole('button', { name: /^(Tools|Herramientas|More|Más)$/i })
-    .evaluate((node) => node.click());
-}
-
-/// Open the parameter controls from the labelled viewer-actions sheet.
-///
-/// The "Controls" entry is reached through Tools.
 async function openParameterControls(page) {
-  await openViewerMore(page);
   await page.getByRole('button', { name: /^(Controls|Controles)$/i }).click();
 }
 
@@ -334,11 +324,7 @@ test(
     // Change the color scheme through its visible viewer control, then verify
     // that the edit is persisted before export.
     const originalState = await page.evaluate(() => localStorage.getItem('flutter.viewer_session_v1'));
-    await openViewerMore(page);
-    // The palette row's primary action cycles the colour scheme; the long-press
-    // gesture that used to expose it is gone from the rail.
-    const colorScheme = page.getByRole('button', { name: /^Next palette$/i });
-    await colorScheme.click();
+    await nextViewerPalette(page);
     // Session writes are debounced, so an earlier pending write can land
     // after the click. Wait for the palette edit itself, not for any change.
     const savedScheme = (state) => JSON.parse(JSON.parse(state)).params.colorScheme;
@@ -410,8 +396,7 @@ test('sine sphere restores edits and exports a reduced-motion frozen PNG', async
 
   // Exercise an actual visible edit, then process restoration rather than just
   // reading the initial seed back from storage.
-  await openViewerMore(page);
-  await page.getByRole('button', { name: /^Next palette$/i }).click();
+  await nextViewerPalette(page);
   await expect.poll(async () => (await saved()).params.colorScheme).not.toBe(2);
   const edited = await saved();
   expect(edited.params).toMatchObject({ ...session.params, colorScheme: 3 });
@@ -851,8 +836,7 @@ test.describe('Visual richness pilot', () => {
         return result;
       };
       const nextPalette = async (value) => {
-        await openViewerMore(page);
-        await page.getByRole('button', { name: /^Next palette$/i }).click();
+        await nextViewerPalette(page);
         await expect.poll(async () => (await readPilotSession(page)).params.colorScheme).toBe(value);
       };
       try {

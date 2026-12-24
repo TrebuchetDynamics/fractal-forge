@@ -4889,12 +4889,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get textOverlaySubtitle => '描画した画像に短い説明を重ねます。';
 
   @override
-  String get tooltipTextOverlayOn => '文字を表示中です。長押しで編集できます。';
-
-  @override
-  String get tooltipTextOverlayOff => '文字は非表示です。タップで追加できます。';
-
-  @override
   String get exportScreenResolution => '画面サイズ';
 
   @override
@@ -6835,7 +6829,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get controlsRestoreToolbar => 'ツールバーを元に戻す';
 
   @override
-  String get controlsRestoreToolbarConfirm => '6 つのツールをすべて元の順序で表示しますか？';
+  String get controlsRestoreToolbarConfirm => 'ツールをすべて元の順序で表示しますか？';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7325,22 +7319,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerChooseColors => '色を選択。長押しでランダムに変更';
 
   @override
-  String get viewerToolsCompact => 'ツール';
-
-  @override
-  String get viewerMoreTools => 'ツール';
+  String get fullscreenAutoHideExit => '終了ボタンを自動的に隠す';
 
   @override
   String get viewerToolOptions => 'オプション';
-
-  @override
-  String get viewerActionSectionExploreAnimate => '探索とアニメーション';
-
-  @override
-  String get viewerActionSectionVisualEffects => '視覚効果';
-
-  @override
-  String get viewerActionSectionViewReport => '表示と報告';
 
   @override
   String get viewerActionSettingsPalette => 'パレット設定';
@@ -7361,28 +7343,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => '次のパレット';
 
   @override
-  String get viewerActionSettingsExploreCompact => '探索の設定';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'パレットを編集';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => '次のパレット';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Fourier 解析の設定';
-
-  @override
-  String get viewerActionSettingsTextCompact => '文字を編集';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => '文字';
-
-  @override
-  String get viewerActionSettingsReportCompact => '報告';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'ランダム選択';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier 解析';

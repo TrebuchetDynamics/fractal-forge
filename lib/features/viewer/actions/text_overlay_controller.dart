@@ -16,9 +16,6 @@ class TextOverlayController {
   String? get activeQuoteText =>
       _enabled && _text.trim().isNotEmpty ? _text.trim() : null;
 
-  /// True when [text] is empty — caller must open an edit dialog before toggling.
-  bool get needsEditBeforeToggle => _text.trim().isEmpty;
-
   Future<void> load() async {
     final prefs = await SharedPreferences.getInstance();
     _enabled = prefs.getBool(_kEnabledKey) ?? false;
@@ -31,9 +28,8 @@ class TextOverlayController {
     await prefs.setString(_kTextKey, _text);
   }
 
-  /// Flips [enabled]. Only call when [needsEditBeforeToggle] is false.
+  /// Empty content uses the current module name at presentation time.
   void toggle() {
-    assert(!needsEditBeforeToggle);
     _enabled = !_enabled;
   }
 

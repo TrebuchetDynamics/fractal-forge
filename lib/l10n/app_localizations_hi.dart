@@ -5026,13 +5026,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get textOverlaySubtitle => 'बने हुए चित्र पर छोटा सा शीर्षक लिखें।';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'पाठ की परत चालू है। बदलने के लिए दबाए रखें।';
-
-  @override
-  String get tooltipTextOverlayOff => 'पाठ की परत बंद है। लिखने के लिए छुएँ।';
-
-  @override
   String get exportScreenResolution => 'स्क्रीन का आकार';
 
   @override
@@ -7044,7 +7037,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'क्या सभी छह औज़ार उनके मूल क्रम में दिखाएँ?';
+      'क्या सभी औज़ार उनके मूल क्रम में दिखाएँ?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7547,22 +7540,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get viewerChooseColors => 'रंग चुनें। यादृच्छिक चयन के लिए दबाए रखें।';
 
   @override
-  String get viewerToolsCompact => 'औज़ार';
-
-  @override
-  String get viewerMoreTools => 'औज़ार';
+  String get fullscreenAutoHideExit => 'बाहर निकलने का बटन अपने आप छिपाएँ';
 
   @override
   String get viewerToolOptions => 'विकल्प';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'खोजें और गतिशील बनाएँ';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'दृश्य प्रभाव';
-
-  @override
-  String get viewerActionSectionViewReport => 'देखें और रिपोर्ट करें';
 
   @override
   String get viewerActionSettingsPalette => 'रंगपट्टी की सेटिंग';
@@ -7583,28 +7564,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'अगली रंगपट्टी';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'खोज की सेटिंग';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'रंगपट्टी बदलें';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'अगली रंगपट्टी';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Fourier की सेटिंग';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'पाठ बदलें';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'पाठ';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'रिपोर्ट';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'यादृच्छिक विकल्प';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

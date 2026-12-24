@@ -18,15 +18,11 @@ enum RendererBackendMode { auto, cpuOnly, gpuOnly }
 /// Stable identities for viewer commands, including the configurable rail.
 enum ViewerTool {
   previous,
-  redo,
   play,
   controls,
   palette,
   randomFractal,
   saveShare,
-  randomOptions,
-  autoExplore,
-  colorCycle,
   kaleidoscope,
   fourier,
   textOverlay,
@@ -143,6 +139,7 @@ class RendererSettingsService extends ChangeNotifier {
   static const _keyDragSensitivity = 'drag_sensitivity';
   static const _keyDoubleTapZoom = 'double_tap_zoom_enabled';
   static const _keyEditHintSeen = 'viewer_edit_hint_seen';
+  static const _keyFullscreenAutoHide = 'fullscreen_auto_hide_exit';
   static const _keyViewerToolOrder = 'viewer_tool_order';
   static const _keyAutoExploreMiniCopy = 'auto_explore_mini_copy';
   static const _keyAutoExploreContinue = 'auto_explore_continue_to_next';
@@ -159,13 +156,20 @@ class RendererSettingsService extends ChangeNotifier {
   static const defaultDragSensitivity = 1.0;
   static const minDragSensitivity = 0.5;
   static const maxDragSensitivity = 2.0;
-  static const defaultViewerToolOrder = <ViewerTool>[
+  static const _legacyOrder = <ViewerTool>[
     ViewerTool.previous,
     ViewerTool.play,
     ViewerTool.controls,
     ViewerTool.palette,
     ViewerTool.randomFractal,
     ViewerTool.saveShare,
+  ];
+  static const defaultViewerToolOrder = <ViewerTool>[
+    ..._legacyOrder,
+    ViewerTool.fullscreen,
+    ViewerTool.kaleidoscope,
+    ViewerTool.fourier,
+    ViewerTool.textOverlay,
   ];
 
   final SharedPreferences _prefs;
@@ -178,6 +182,7 @@ class RendererSettingsService extends ChangeNotifier {
   double _ambientSoundVolume;
   final _Preference<double> _dragSensitivity;
   final _Preference<bool> _doubleTapZoomEnabled;
+  final _Preference<bool> _fullscreenAutoHide;
   bool _editHintSeen;
   bool _autoExploreMiniCopy;
   bool _autoExploreContinueToNext;
@@ -200,9 +205,13 @@ class RendererSettingsService extends ChangeNotifier {
         _ambientSoundEnabled = _prefs.get(_keyAmbientSound) == true,
         _ambientSoundVolume = _decodeAmbientVolume(_prefs.get(_keyAmbientVolume)),
         _dragSensitivity = _Preference(
-            _validSensitivity(_prefs.get(_keyDragSensitivity))
-                ? _prefs.get(_keyDragSensitivity) as double
-                : defaultDragSensitivity),
+          _validSensitivity(_prefs.get(_keyDragSensitivity))
+              ? _prefs.get(_keyDragSensitivity) as double
+              : defaultDragSensitivity,
+        ),
+        _fullscreenAutoHide = _Preference(
+          _prefs.get(_keyFullscreenAutoHide) != false,
+        ),
         _doubleTapZoomEnabled =
             _Preference(_prefs.get(_keyDoubleTapZoom) != false),
         _autoExploreMiniCopy = _prefs.get(_keyAutoExploreMiniCopy) == true,
@@ -313,7 +322,7 @@ class RendererSettingsService extends ChangeNotifier {
   /// The saved listening volume, normalized to 0–1.
   double get ambientSoundVolume => _ambientSoundVolume;
 
-  /// Saves the same opt-in for the viewer Tools sheet and Settings.
+  /// Saves the ambient audio opt-in from Settings.
   Future<void> setAmbientSoundEnabled(bool enabled) async {
     if (_ambientSoundEnabled == enabled) return;
     _ambientSoundEnabled = enabled;
@@ -343,6 +352,17 @@ class RendererSettingsService extends ChangeNotifier {
   }
 
   double get dragSensitivity => _dragSensitivity.value;
+
+  /// Whether the exit control fades after the viewer idle delay.
+  bool get fullscreenAutoHide => _fullscreenAutoHide.value;
+
+  /// Persist the immersive-mode preference independently of toolbar order.
+  Future<bool> setFullscreenAutoHide(bool enabled) => _save(
+        _fullscreenAutoHide,
+        enabled,
+        (value) => _prefs.setBool(_keyFullscreenAutoHide, value),
+      );
+
   bool get doubleTapZoomEnabled => _doubleTapZoomEnabled.value;
   List<ViewerTool> get viewerToolOrder => _viewerToolOrder.value;
   Set<ViewerTool> get hiddenViewerTools => _hiddenViewerTools.value;
@@ -471,6 +491,14 @@ class RendererSettingsService extends ChangeNotifier {
 
   static List<ViewerTool> _decodeOrder(Object? raw) {
     final tools = _decodeRailTools(raw);
+    if (tools != null &&
+        tools.length == _legacyOrder.length &&
+        tools.toSet().containsAll(_legacyOrder)) {
+      return List.unmodifiable([
+        ...tools,
+        ...defaultViewerToolOrder.skip(_legacyOrder.length),
+      ]);
+    }
     return tools != null && _validOrder(tools)
         ? List.unmodifiable(tools)
         : defaultViewerToolOrder;

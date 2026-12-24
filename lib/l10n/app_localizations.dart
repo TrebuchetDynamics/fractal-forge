@@ -9711,18 +9711,6 @@ abstract class AppLocalizations {
   /// **'Add a short caption over the rendered image.'**
   String get textOverlaySubtitle;
 
-  /// No description provided for @tooltipTextOverlayOn.
-  ///
-  /// In en, this message translates to:
-  /// **'Text overlay on. Long press to edit.'**
-  String get tooltipTextOverlayOn;
-
-  /// No description provided for @tooltipTextOverlayOff.
-  ///
-  /// In en, this message translates to:
-  /// **'Text overlay off. Tap to add text.'**
-  String get tooltipTextOverlayOff;
-
   /// No description provided for @exportScreenResolution.
   ///
   /// In en, this message translates to:
@@ -13193,10 +13181,10 @@ abstract class AppLocalizations {
   /// **'Restore toolbar'**
   String get controlsRestoreToolbar;
 
-  /// Confirmation question in Settings > Controls before replacing the viewer toolbar layout. Explain that all six tools will be visible in their original order.
+  /// Confirmation question in Settings > Controls before replacing the viewer toolbar layout. Explain that all tools will be visible in their original order.
   ///
   /// In en, this message translates to:
-  /// **'Show all six tools in their original order?'**
+  /// **'Show all tools in their original order?'**
   String get controlsRestoreToolbarConfirm;
 
   /// No description provided for @controlsMoveToolUp.
@@ -14087,41 +14075,17 @@ abstract class AppLocalizations {
   /// **'Choose colors. Long press to randomize'**
   String get viewerChooseColors;
 
-  /// No description provided for @viewerToolsCompact.
+  /// Switch in the viewer Fullscreen panel. Hide the exit control after inactivity; keep this label short for phones.
   ///
   /// In en, this message translates to:
-  /// **'Tools'**
-  String get viewerToolsCompact;
-
-  /// No description provided for @viewerMoreTools.
-  ///
-  /// In en, this message translates to:
-  /// **'Tools'**
-  String get viewerMoreTools;
+  /// **'Auto-hide exit button'**
+  String get fullscreenAutoHideExit;
 
   /// No description provided for @viewerToolOptions.
   ///
   /// In en, this message translates to:
   /// **'Options'**
   String get viewerToolOptions;
-
-  /// No description provided for @viewerActionSectionExploreAnimate.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore & animate'**
-  String get viewerActionSectionExploreAnimate;
-
-  /// No description provided for @viewerActionSectionVisualEffects.
-  ///
-  /// In en, this message translates to:
-  /// **'Visual effects'**
-  String get viewerActionSectionVisualEffects;
-
-  /// No description provided for @viewerActionSectionViewReport.
-  ///
-  /// In en, this message translates to:
-  /// **'View & report'**
-  String get viewerActionSectionViewReport;
 
   /// No description provided for @viewerActionSettingsPalette.
   ///
@@ -14159,53 +14123,11 @@ abstract class AppLocalizations {
   /// **'Next palette'**
   String get viewerActionSettingsCyclePalette;
 
-  /// No description provided for @viewerActionSettingsExploreCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Explore setup'**
-  String get viewerActionSettingsExploreCompact;
-
-  /// No description provided for @viewerActionSettingsPaletteCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit palette'**
-  String get viewerActionSettingsPaletteCompact;
-
-  /// No description provided for @viewerActionSettingsCyclePaletteCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Next palette'**
-  String get viewerActionSettingsCyclePaletteCompact;
-
-  /// No description provided for @viewerActionSettingsFourierCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Fourier setup'**
-  String get viewerActionSettingsFourierCompact;
-
-  /// No description provided for @viewerActionSettingsTextCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Edit text'**
-  String get viewerActionSettingsTextCompact;
-
   /// No description provided for @viewerActionSettingsTextCompactTitle.
   ///
   /// In en, this message translates to:
   /// **'Text'**
   String get viewerActionSettingsTextCompactTitle;
-
-  /// No description provided for @viewerActionSettingsReportCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Report'**
-  String get viewerActionSettingsReportCompact;
-
-  /// No description provided for @viewerActionSettingsRandomCompact.
-  ///
-  /// In en, this message translates to:
-  /// **'Random choices'**
-  String get viewerActionSettingsRandomCompact;
 
   /// Fourier is a surname; compact heading for spectrum options.
   ///

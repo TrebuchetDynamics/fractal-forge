@@ -5042,14 +5042,6 @@ class AppLocalizationsTr extends AppLocalizations {
       'Oluşturulan görselin üzerine kısa bir açıklama ekleyin.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'Metin katmanı açık. Düzenlemek için basılı tutun.';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'Metin katmanı kapalı. Metin eklemek için dokunun.';
-
-  @override
   String get exportScreenResolution => 'Ekran boyutu';
 
   @override
@@ -7074,7 +7066,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'Altı aracın tümü özgün sırasıyla gösterilsin mi?';
+      'Tüm araçlar özgün sırasıyla gösterilsin mi?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7584,22 +7576,10 @@ class AppLocalizationsTr extends AppLocalizations {
       'Renkleri seçin. Rastgele seçim için basılı tutun.';
 
   @override
-  String get viewerToolsCompact => 'Araçlar';
-
-  @override
-  String get viewerMoreTools => 'Araçlar';
+  String get fullscreenAutoHideExit => 'Çıkış düğmesini otomatik gizle';
 
   @override
   String get viewerToolOptions => 'Seçenekler';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'Keşfet ve canlandır';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'Görsel efektler';
-
-  @override
-  String get viewerActionSectionViewReport => 'Görüntüle ve bildir';
 
   @override
   String get viewerActionSettingsPalette => 'Palet ayarları';
@@ -7620,28 +7600,7 @@ class AppLocalizationsTr extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'Sonraki palet';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'Keşif ayarı';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'Paleti düzenle';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'Sonraki palet';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Fourier ayarı';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'Metni düzenle';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'Metin';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'Bildir';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'Rastgele seçimler';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

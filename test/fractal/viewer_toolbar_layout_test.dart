@@ -18,6 +18,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../helpers/toolbar_panel_harness.dart';
+
 const _orderedTools = [
   'viewerPreviousFractalButton',
   'viewerPlayButton',
@@ -25,10 +27,21 @@ const _orderedTools = [
   'viewerPaletteButton',
   'viewerRandomFractalFab',
   'viewerSaveShareButton',
+  'viewerFullscreenButton',
+  'viewerKaleidoscopeFab',
+  'viewerFourierFab',
+  'viewerTextOverlayFab',
 ];
 
 /// Primary key -> callback it must dispatch on a quick press.
-const _tapCallbacks = {
+final _tapCallbacks = {
+  for (final key in [
+    'viewerFullscreenButton',
+    'viewerKaleidoscopeFab',
+    'viewerFourierFab',
+    'viewerTextOverlayFab',
+  ])
+    key: key,
   'viewerPreviousFractalButton': 'viewerPreviousFractalButton',
   'viewerPlayButton': 'viewerPlayButton',
   'viewerControlsButton': 'randomizeParams',
@@ -95,58 +108,71 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
       home: ChangeNotifierProvider<AutoExploreService>.value(
           value: autoExplore,
           child: Scaffold(
-            body: FractalViewControls(
-              fabController: animation,
-              canGoPreviousFractal: true,
-              supportsAuxiliaryTools: supportsAuxiliaryTools,
-              isExporting: isExporting,
-              looperAvailable: looperAvailable,
-              showFractalReport: true,
-              showDebugReportShortcut: settings?.debugModeEnabled ?? false,
-              kaleidoscopeEnabled: false,
-              kaleidoscopeSectors: 8,
-              kaleidoscopeMirror: true,
-              looperPlaying: looperPlaying,
-              saveOffered: saveOffered,
-              fourierEnabled: false,
-              textOverlayEnabled: false,
-              commands: ViewerCommands(
-                motion: ViewerMotionCommands(
-                  toggleLooper: () => onAction?.call('viewerPlayButton'),
-                  openLooper: () => onAction?.call('viewerPlayLongPress'),
-                  toggleFourier: () => onAction?.call('viewerFourierFab'),
-                  openFourierSettings: () =>
-                      onAction?.call('viewerFourierFabOptions'),
-                  openAutoExploreSettings: onAutoExploreSettings,
-                ),
-                presentation: ViewerPresentationCommands(
-                  openControls: () => onAction?.call('viewerControlsButton'),
-                  randomizeParams: () => onAction?.call('randomizeParams'),
-                  openRandomFractal: () =>
-                      onAction?.call('viewerRandomFractalFab'),
-                  toggleFullscreen: () =>
-                      onAction?.call('viewerFullscreenButton'),
-                  cycleColorScheme: () =>
-                      onAction?.call('viewerColorCycleButton'),
-                  openPalettePicker: () =>
-                      onAction?.call('viewerPaletteButton'),
-                  toggleKaleidoscope: () =>
-                      onAction?.call('viewerKaleidoscopeFab'),
-                  setKaleidoscopeSectors: (_) {},
-                  setKaleidoscopeMirror: (_) {},
-                  toggleTextOverlay: () =>
-                      onAction?.call('viewerTextOverlayFab'),
-                  editTextOverlay: () =>
-                      onAction?.call('viewerTextOverlayFabOptions'),
-                  randomizePalette: () => onAction?.call('viewerPaletteRandom'),
-                  previousFractal: () =>
-                      onAction?.call('viewerPreviousFractalButton'),
-                  openRandomCategories: () =>
-                      onAction?.call('viewerRandomCategories'),
-                ),
-                share: ViewerShareCommands(
-                  openExport: () => onAction?.call('viewerOpenExportAction'),
-                  reportFractal: () => onAction?.call('viewerReportFractalFab'),
+            body: ToolbarPanelHarness(
+              (host) => FractalViewControls(
+                panels: host,
+                fabController: animation,
+                canGoPreviousFractal: true,
+                supportsAuxiliaryTools: supportsAuxiliaryTools,
+                isExporting: isExporting,
+                looperAvailable: looperAvailable,
+                showFractalReport: true,
+                showDebugReportShortcut: settings?.debugModeEnabled ?? false,
+                kaleidoscopeEnabled: false,
+                kaleidoscopeSectors: 8,
+                kaleidoscopeMirror: true,
+                looperPlaying: looperPlaying,
+                saveOffered: saveOffered,
+                fourierEnabled: false,
+                textOverlayEnabled: false,
+                commands: ViewerCommands(
+                  motion: ViewerMotionCommands(
+                    toggleLooper: onAction != null
+                        ? () => onAction('viewerPlayButton')
+                        : () {
+                            if (autoExplore.pausedByUserCorrection) {
+                              autoExplore.resume();
+                            } else {
+                              autoExplore.toggle();
+                            }
+                          },
+                    openLooper: () => onAction?.call('viewerPlayLongPress'),
+                    toggleFourier: () => onAction?.call('viewerFourierFab'),
+                    openFourierSettings: () =>
+                        onAction?.call('viewerFourierFabOptions'),
+                    openAutoExploreSettings: onAutoExploreSettings,
+                  ),
+                  presentation: ViewerPresentationCommands(
+                    openControls: () => onAction?.call('viewerControlsButton'),
+                    randomizeParams: () => onAction?.call('randomizeParams'),
+                    openRandomFractal: () =>
+                        onAction?.call('viewerRandomFractalFab'),
+                    toggleFullscreen: () =>
+                        onAction?.call('viewerFullscreenButton'),
+                    cycleColorScheme: () =>
+                        onAction?.call('viewerColorCycleButton'),
+                    openPalettePicker: () =>
+                        onAction?.call('viewerPaletteButton'),
+                    toggleKaleidoscope: () =>
+                        onAction?.call('viewerKaleidoscopeFab'),
+                    setKaleidoscopeSectors: (_) {},
+                    setKaleidoscopeMirror: (_) {},
+                    toggleTextOverlay: () =>
+                        onAction?.call('viewerTextOverlayFab'),
+                    editTextOverlay: () =>
+                        onAction?.call('viewerTextOverlayFabOptions'),
+                    randomizePalette: () =>
+                        onAction?.call('viewerPaletteRandom'),
+                    previousFractal: () =>
+                        onAction?.call('viewerPreviousFractalButton'),
+                    openRandomCategories: () =>
+                        onAction?.call('viewerRandomCategories'),
+                  ),
+                  share: ViewerShareCommands(
+                    openExport: () => onAction?.call('viewerOpenExportAction'),
+                    reportFractal: () =>
+                        onAction?.call('viewerReportFractalFab'),
+                  ),
                 ),
               ),
             ),
@@ -168,26 +194,29 @@ Color? _railSurface(WidgetTester tester, String key) {
   return (tester.widget<Container>(surface).decoration! as BoxDecoration).color;
 }
 
-Future<void> _openMore(WidgetTester tester) async {
-  await tester.ensureVisible(_tool('viewerToolsButton'));
-  await tester.tap(_tool('viewerToolsButton'));
-  await tester.pumpAndSettle();
-}
-
 void main() {
   void expectRail(WidgetTester tester, Iterable<String> keys) {
     var left = double.negativeInfinity;
-    for (final key in [...keys, 'viewerToolsButton']) {
+    for (final key in keys) {
       final tool = _tool(key);
       expect(tool, findsOneWidget);
       final dx = tester.getTopLeft(tool).dx;
-      expect(dx, greaterThan(left), reason: key);
+      if (key == ViewerToolLayout.debugReportKey.value) {
+        expect(tool.hitTestable(), findsOneWidget);
+        expect(
+          dx,
+          greaterThanOrEqualTo(
+            tester.getRect(_tool('viewerToolbarScroll')).right,
+          ),
+        );
+      } else {
+        expect(dx, greaterThan(left), reason: key);
+      }
       left = dx;
     }
   }
 
-  testWidgets('rail skips a hidden palette and leaves Tools last',
-      (tester) async {
+  testWidgets('rail skips a hidden palette', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final settings = await RendererSettingsService.create();
     addTearDown(settings.dispose);
@@ -200,8 +229,7 @@ void main() {
         tester, _orderedTools.where((key) => key != 'viewerPaletteButton'));
   });
 
-  testWidgets('rail restores the order of all six tools and leaves Tools last',
-      (tester) async {
+  testWidgets('rail restores the order of all ten tools', (tester) async {
     SharedPreferences.setMockInitialValues({});
     final settings = await RendererSettingsService.create();
     addTearDown(settings.dispose);
@@ -243,8 +271,9 @@ void main() {
     navigator.pop();
     await tester.pumpAndSettle();
     expectRail(tester, [..._orderedTools, shortcut]);
-    for (final (index, key)
-        in [..._orderedTools, shortcut, 'viewerToolsButton'].indexed) {
+    for (final (index, key) in [..._orderedTools, shortcut].indexed) {
+      await tester.ensureVisible(_tool(key));
+      await tester.pumpAndSettle();
       final sortKey = tester.getSemantics(_tool(key)).sortKey;
       expect((sortKey as OrdinalSortKey).order, index, reason: key);
     }
@@ -270,8 +299,8 @@ void main() {
         settings: settings,
         looperAvailable: false);
     expect(_tool('viewerPlayButton'), findsNothing);
-    expect(_tool('viewerToolsButton'), findsOneWidget);
-    for (final key in [..._orderedTools, 'viewerToolsButton']) {
+    expect(_tool('viewerToolsButton'), findsNothing);
+    for (final key in [..._orderedTools]) {
       if (key != 'viewerPlayButton') {
         expect(_railSurface(tester, key), Colors.transparent, reason: key);
       }
@@ -284,7 +313,7 @@ void main() {
         await _pumpToolbar(tester,
             viewport: viewport, looperPlaying: playing, saveOffered: true);
         final colors = AppTheme.dark.colorScheme;
-        for (final key in [..._orderedTools, 'viewerToolsButton']) {
+        for (final key in [..._orderedTools]) {
           final surface = switch (key) {
             'viewerSaveShareButton' => colors.primary,
             'viewerPlayButton' when playing => colors.secondaryContainer,
@@ -306,43 +335,13 @@ void main() {
             .widget<FloatingActionButtonWidget>(_tool('viewerPlayButton'))
             .onPressed,
         isNull);
-    for (final key in [..._orderedTools, 'viewerToolsButton']) {
+    for (final key in [..._orderedTools]) {
       expect(_railSurface(tester, key), Colors.transparent, reason: key);
     }
   });
 
-  for (final size in const [Size(320, 568), Size(667, 375)]) {
-    for (final scale in [1.0, 2.0]) {
-      testWidgets('Tools fits Ambient sound at $size x$scale', (tester) async {
-        SharedPreferences.setMockInitialValues({});
-        final settings = await RendererSettingsService.create();
-        addTearDown(settings.dispose);
-        await _pumpToolbar(tester,
-            viewport: size, textScale: scale, settings: settings);
-        await _openMore(tester);
-        final ambient = _tool('viewerAmbientSoundButton');
-        await tester.ensureVisible(ambient);
-        await tester.pumpAndSettle();
-        expect(ambient.hitTestable(), findsOneWidget);
-        expect(tester.takeException(), isNull);
-      });
-    }
-  }
-
-  testWidgets('export locks access to Ambient sound in Tools', (tester) async {
-    SharedPreferences.setMockInitialValues({});
-    final settings = await RendererSettingsService.create();
-    addTearDown(settings.dispose);
-    await _pumpToolbar(tester,
-        viewport: const Size(375, 667), settings: settings, isExporting: true);
-    await _openMore(tester);
-    expect(find.byType(BottomSheet), findsNothing);
-    expect(_tool('viewerAmbientSoundButton'), findsNothing);
-    expect(settings.ambientSoundEnabled, isFalse);
-  });
-
   for (final size in const [Size(390, 844), Size(360, 780), Size(1200, 800)]) {
-    testWidgets('Edit uses compact paired settings at $size', (tester) async {
+    testWidgets('Edit and effects remain reachable at $size', (tester) async {
       final captureDir = Platform.environment['UI_CAPTURE_DIR'];
       if (captureDir != null) {
         // Captures use SDK Roboto for unbundled app font families, not Ahem.
@@ -371,19 +370,11 @@ void main() {
           gestures: const EdgeInsets.only(bottom: 24),
           onAutoExploreSettings: () {},
           onAction: calls.add);
-      await _openMore(tester);
-      final color = tester.getRect(_tool('viewerColorCycleButton'));
-      final settings = tester.getRect(_tool('viewerColorCycleButtonOptions'));
-      expect(settings.center.dy, color.center.dy);
-      expect(settings.left, greaterThanOrEqualTo(color.right));
-      expect(settings.width, greaterThanOrEqualTo(48));
-      expect(settings.height, greaterThanOrEqualTo(48));
-      final controls = tester.getRect(_tool('viewerEditParametersAction'));
-      final effects = tester.getRect(_tool('viewerKaleidoscopeFab'));
-      // Effects must be visible without scrolling on a standard phone.
-      final viewport = tester.getRect(_tool('viewerShortMoreViewport'));
-      expect(effects.bottom, lessThanOrEqualTo(viewport.bottom));
-      expect(effects.bottom - controls.top, lessThan(510));
+      for (final key in _orderedTools) {
+        await tester.ensureVisible(_tool(key));
+        await tester.pumpAndSettle();
+        expect(_tool(key).hitTestable(), findsOneWidget);
+      }
       if (captureDir != null) {
         final boundary =
             tester.renderObject<RenderRepaintBoundary>(_tool('toolbarCapture'));
@@ -396,7 +387,8 @@ void main() {
           image.dispose();
         });
       }
-      await tester.tap(_tool('viewerEditParametersAction'));
+      await tester.ensureVisible(_tool('viewerControlsButton'));
+      await tester.longPress(_tool('viewerControlsButton'));
       await tester.pumpAndSettle();
       expect(calls, ['viewerControlsButton']);
       expect(find.byType(BottomSheet), findsNothing);
@@ -450,6 +442,10 @@ void main() {
             'viewerPaletteButton': l10n.viewerColorCompact,
             'viewerRandomFractalFab': l10n.viewerMixCompact,
             'viewerSaveShareButton': l10n.actionShare,
+            'viewerFullscreenButton': l10n.tooltipFullscreen,
+            'viewerKaleidoscopeFab': l10n.hudKaleidoscope,
+            'viewerFourierFab': l10n.viewerActionSettingsFourierCompactTitle,
+            'viewerTextOverlayFab': l10n.viewerActionSettingsTextCompactTitle,
           };
           // Every primary remains reachable with full-size touch targets.
           for (final key in _orderedTools) {
@@ -549,11 +545,6 @@ void main() {
               active ? colors.secondaryContainer : colors.primary);
           expect(_railSurface(tester, 'viewerSaveShareButton'),
               Colors.transparent);
-          await _openMore(tester);
-          final explore = _tool('viewerAutoExploreButton');
-          expect(tester.widget<FloatingActionButtonWidget>(explore).tooltip,
-              label);
-          expect(tester.getSemantics(explore).label, label);
           service.stop();
           await tester.pumpWidget(const SizedBox.shrink());
         }
@@ -561,78 +552,7 @@ void main() {
         semantics.dispose();
       }
     });
-
-    testWidgets(
-        'More has localized hierarchy and contextual settings ${locale.languageCode}',
-        (tester) async {
-      final semantics = tester.ensureSemantics();
-
-      final calls = <String>[];
-      await _pumpToolbar(tester,
-          viewport: const Size(320, 568),
-          textScale: 3,
-          locale: locale,
-          highContrast: true,
-          largeTargets: true,
-          onAction: calls.add);
-      await _openMore(tester);
-      final l10n =
-          AppLocalizations.of(tester.element(find.byType(BottomSheet)))!;
-      final headings = [
-        l10n.viewerActionSectionExploreAnimate,
-        l10n.viewerActionSectionVisualEffects,
-        l10n.viewerActionSectionViewReport
-      ];
-      var previous = -1.0;
-      for (final label in headings) {
-        final heading = find.text(label);
-        expect(heading, findsOneWidget);
-        final top = tester.getTopLeft(heading).dy;
-        expect(top, greaterThan(previous));
-        previous = top;
-        final wrapper = tester.widget<Semantics>(find
-            .ancestor(
-                of: heading,
-                matching: find.byWidgetPredicate(
-                    (w) => w is Semantics && w.properties.header == true))
-            .first);
-        expect(wrapper.properties.header, isTrue);
-      }
-      expect(find.text(l10n.viewerToolOptions), findsNothing);
-      expect(_tool('viewerSaveShareOptions'), findsNothing);
-      final settings = {
-        'viewerColorCycleButtonOptions': l10n.viewerActionSettingsPalette,
-        'viewerKaleidoscopeFabOptions': l10n.viewerActionSettingsKaleidoscope,
-        'viewerFourierFabOptions': l10n.viewerActionSettingsFourier,
-        'viewerTextOverlayFabOptions': l10n.viewerActionSettingsText,
-      };
-      for (final entry in settings.entries) {
-        final tool = _tool(entry.key);
-        await tester.ensureVisible(tool);
-        await tester.pumpAndSettle();
-        expect(tester.widget<FloatingActionButtonWidget>(tool).tooltip,
-            entry.value);
-        expect(tester.getSize(tool).width, greaterThanOrEqualTo(56));
-        expect(tester.getSize(tool).height, greaterThanOrEqualTo(56));
-      }
-      // The final row remains fully visible and activates exactly once.
-      final report = _tool('viewerReportFractalFab');
-      await tester.ensureVisible(report);
-      await tester.pumpAndSettle();
-      final viewport =
-          tester.getRect(find.byKey(const ValueKey('viewerShortMoreViewport')));
-      expect(viewport.contains(tester.getTopLeft(report)), isTrue);
-      expect(
-          tester.getBottomRight(report).dy, lessThanOrEqualTo(viewport.bottom));
-      await tester.tap(report);
-      await tester.pumpAndSettle();
-      expect(calls, ['viewerReportFractalFab']);
-      expect(find.byType(BottomSheet), findsNothing);
-      expect(tester.takeException(), isNull);
-      semantics.dispose();
-    });
   }
-
   testWidgets(
       'scaled overflow is export locked for pointer keyboard and semantics',
       (tester) async {
@@ -702,27 +622,7 @@ void main() {
             } else {
               expect(toolbar.width, lessThanOrEqualTo(720));
             }
-            await _openMore(tester);
-            for (final key in [
-              ..._orderedTools.where((key) => !visible.contains(key)),
-              'viewerRandomOptionsAction',
-              'viewerColorCycleButton',
-              'viewerAutoExploreButton',
-              'viewerKaleidoscopeFab',
-              'viewerFourierFab',
-              'viewerTextOverlayFab',
-              'viewerFullscreenButton'
-            ]) {
-              final tool = _tool(key);
-              await Scrollable.ensureVisible(tester.element(tool),
-                  alignment: 0.5);
-              await tester.pumpAndSettle();
-              expect(tester.getSize(tool).width, greaterThanOrEqualTo(target),
-                  reason: key);
-              expect(tester.getSize(tool).height, greaterThanOrEqualTo(target),
-                  reason: key);
-              expect(tool.hitTestable(), findsOneWidget, reason: key);
-            }
+            expect(visible, _orderedTools);
             expect(tester.takeException(), isNull);
           });
         }
@@ -797,48 +697,47 @@ void main() {
 
   testWidgets('NumberWall omits AutoExplore even with a local service',
       (tester) async {
-    await _pumpToolbar(tester,
-        viewport: const Size(360, 780), supportsAuxiliaryTools: false);
-    await _openMore(tester);
+    await _pumpToolbar(
+      tester,
+      viewport: const Size(360, 780),
+      supportsAuxiliaryTools: false,
+      looperAvailable: false,
+    );
     for (final key in [
-      'viewerAutoExploreButton',
+      'viewerPlayButton',
       'viewerKaleidoscopeFab',
       'viewerFourierFab',
       'viewerTextOverlayFab',
     ]) {
       expect(_tool(key), findsNothing);
     }
-    expect(_tool('viewerColorCycleButton'), findsOneWidget);
-    expect(_tool('viewerRandomOptionsAction'), findsOneWidget);
+    expect(_tool('viewerPaletteButton'), findsOneWidget);
+    expect(_tool('viewerRandomFractalFab'), findsOneWidget);
   });
 
-  testWidgets('AutoExplore offers settings by long press and explicit Options',
+  testWidgets(
+      'active tour retains Play and settings where looping is unavailable',
       (tester) async {
     var settings = 0;
-    await _pumpToolbar(tester,
+    final service = await _pumpToolbar(tester,
         viewport: const Size(360, 900),
+        looperAvailable: false,
+        supportsAuxiliaryTools: false,
+        configurePlayback: (service) => service.start(),
         onAutoExploreSettings: () => settings++);
-    for (final secondary in [true, false]) {
-      await _openMore(tester);
-      final tool = _tool(secondary
-          ? 'viewerAutoExploreButton'
-          : 'viewerAutoExploreButtonOptions');
-      await tester.ensureVisible(tool);
-      await tester.pumpAndSettle();
-      if (secondary) {
-        await tester.longPress(tool);
-      } else {
-        await tester.tap(tool);
-      }
-      await tester.pumpAndSettle();
-      expect(find.byType(BottomSheet), findsNothing);
-    }
-    expect(settings, 2);
+    final play = _tool('viewerPlayButton');
+    await tester.longPress(play);
+    await tester.pumpAndSettle();
+    expect(settings, 1);
+    expect(service.isPaused, isFalse);
+    await tester.tap(play);
+    await tester.pumpAndSettle();
+    expect(service.isPaused, isTrue);
+    service.stop();
   });
 
   for (final playback in ['stopped', 'active', 'paused', 'yielded']) {
-    testWidgets(
-        'More reprovides viewer-local exploration and handles $playback',
+    testWidgets('Play reflects viewer-local exploration and handles $playback',
         (tester) async {
       final semantics = tester.ensureSemantics();
       try {
@@ -848,23 +747,22 @@ void main() {
           if (playback == 'paused') service.pause();
           if (playback == 'yielded') service.onUserInteractionStart();
         });
-        await _openMore(tester);
-        final tool = _tool('viewerAutoExploreButton');
+        final tool = _tool('viewerPlayButton');
         await Scrollable.ensureVisible(tester.element(tool), alignment: 0.5);
         await tester.pumpAndSettle();
         final button = tester.widget<FloatingActionButtonWidget>(tool);
         expect(button.selected, playback == 'active');
         if (playback == 'yielded') {
-          expect(find.text('Auto-pilot paused while you adjust the view.'),
-              findsOneWidget);
           expect(button.tooltip, 'Resume');
         }
         final data = tester.getSemantics(tool).getSemanticsData();
         expect(data.label, button.tooltip);
         expect(data.hasAction(SemanticsAction.tap), isTrue);
         final size = tester.getSize(tool);
-        final gesture =
-            find.descendant(of: tool, matching: find.byType(GestureDetector));
+        final gesture = find.descendant(
+          of: tool,
+          matching: find.byType(GestureDetector),
+        );
         Focus.of(tester.element(gesture)).requestFocus();
         await tester.pump();
         await tester.sendKeyEvent(LogicalKeyboardKey.enter);
@@ -873,10 +771,9 @@ void main() {
         expect(service.isPaused, playback == 'active');
         expect(service.isExploring, isTrue);
         expect(service.pausedByUserCorrection, isFalse);
-        await _openMore(tester);
         await Scrollable.ensureVisible(tester.element(tool), alignment: 0.5);
         await tester.pumpAndSettle();
-        expect(tester.getSize(tool), size);
+        expect(tester.getSize(tool).height, size.height);
         service.stop();
         await tester.pump();
       } finally {

@@ -50,7 +50,7 @@ void miniCopyJourney({Future<void> Function(String)? capture}) {
     }
 
     Future<void> openSettings() async {
-      await tap(find.byKey(const Key('viewerToolsButton')));
+      await holdViewerTool(tester, 'viewerPlayButton');
       await tap(find.byKey(const Key('viewerAutoExploreButtonOptions')));
     }
 
@@ -114,8 +114,7 @@ void miniCopyJourney({Future<void> Function(String)? capture}) {
     // Neither seed can be reached by diving inward from this zoom.
     controller.updateZoom(1000);
     final before = controller.view;
-    await tap(find.byKey(const Key('viewerToolsButton')));
-    await tap(find.byKey(const Key('viewerAutoExploreButton')));
+    await tap(find.byKey(const Key('viewerPlayButton')));
     final failure = find.textContaining('Could not plan a mini copy dive.');
     await pumpUntil(
         () => failure.evaluate().isNotEmpty, const Duration(seconds: 5));

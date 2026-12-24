@@ -5132,14 +5132,6 @@ class AppLocalizationsRu extends AppLocalizations {
       'Добавьте короткую подпись поверх готового изображения.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'Текст включён. Нажмите и удерживайте для правки.';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'Текст выключен. Нажмите, чтобы добавить текст.';
-
-  @override
   String get exportScreenResolution => 'Размер экрана';
 
   @override
@@ -7174,7 +7166,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'Показать все шесть инструментов в исходном порядке?';
+      'Показать все инструменты в исходном порядке?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7687,22 +7679,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Выбрать цвета. Удерживайте для случайного выбора';
 
   @override
-  String get viewerToolsCompact => 'Ещё';
-
-  @override
-  String get viewerMoreTools => 'Другие инструменты';
+  String get fullscreenAutoHideExit => 'Автоматически скрывать кнопку выхода';
 
   @override
   String get viewerToolOptions => 'Параметры';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'Обзор и анимация';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'Визуальные эффекты';
-
-  @override
-  String get viewerActionSectionViewReport => 'Вид и отчёт';
 
   @override
   String get viewerActionSettingsPalette => 'Настройки палитры';
@@ -7723,28 +7703,7 @@ class AppLocalizationsRu extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'Следующая палитра';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'Настроить обзор';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'Изменить палитру';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'Следующая палитра';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Настроить Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'Изменить текст';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'Текст';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'Отчёт';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'Случайный выбор';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

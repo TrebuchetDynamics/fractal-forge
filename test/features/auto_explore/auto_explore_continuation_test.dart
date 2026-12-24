@@ -60,7 +60,10 @@ void main() {
         await tester
             .longPress(find.byKey(const ValueKey('viewerRandomFractalFab')));
         await tester.pumpAndSettle();
-        await tester.tap(find.byKey(const ValueKey('randomOption_categories')));
+        final option = find.byKey(const ValueKey('randomOption_categories'));
+        await tester.ensureVisible(option);
+        await tester.pumpAndSettle();
+        await tester.tap(option);
         await tester.pumpAndSettle();
         final keys = tester
             .widgetList<CheckboxListTile>(find.byType(CheckboxListTile))
@@ -77,9 +80,7 @@ void main() {
         await tester.pumpAndSettle();
       }
 
-      await tester.tap(find.byKey(const Key('viewerToolsButton')));
-      await tester.pumpAndSettle();
-      final play = find.byKey(const Key('viewerAutoExploreButton'));
+      final play = find.byKey(const Key('viewerPlayButton'));
       final service = tester.element(play).read<AutoExploreService?>()!;
       await tester.ensureVisible(play);
       await tester.tap(play);
@@ -90,10 +91,12 @@ void main() {
         // opt in through the real sheet without restarting the run.
         await tester.pump(const Duration(minutes: 3));
         expect(controller.module, same(initialModule));
-        await tester.tap(find.byKey(const Key('viewerToolsButton')));
-        await tester.pumpAndSettle();
         await tester.ensureVisible(play);
         await tester.longPress(play);
+        await tester.pumpAndSettle();
+        final explore = find.byKey(const Key('viewerAutoExploreButtonOptions'));
+        await tester.ensureVisible(explore);
+        await tester.tap(explore);
         await tester.pumpAndSettle();
         final setting = find.text('Continue to next fractal');
         await tester.ensureVisible(setting);
@@ -188,7 +191,12 @@ void main() {
         await tester.tap(stop);
         await tester.pumpAndSettle();
         expect(service.isPaused, isTrue);
-        await tester.tap(find.byKey(const Key('viewerToolsButton')));
+        await tester.ensureVisible(play);
+        await tester.longPress(play);
+        await tester.pumpAndSettle();
+        expect(find.text('Continue to next fractal'), findsOneWidget);
+        expect(service.isPaused, isTrue);
+        await tester.binding.handlePopRoute();
         await tester.pumpAndSettle();
         await tester.ensureVisible(play);
         await tester.tap(play);

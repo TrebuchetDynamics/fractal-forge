@@ -48,7 +48,6 @@ void main() {
     await tester.pump();
     await tester.pump(const Duration(seconds: 2));
 
-    await openViewerTools(tester);
     final fourier = find.byKey(const ValueKey('viewerFourierFab'));
     expect(fourier, findsOneWidget);
     await tester.ensureVisible(fourier);
@@ -103,7 +102,6 @@ void main() {
     expect(maximum - minimum, greaterThan(100));
     expect(unique.length, greaterThan(8));
 
-    await openViewerTools(tester);
     await tester.ensureVisible(fourier);
     await pumpForUiTransition(tester);
     await tester.tap(fourier);

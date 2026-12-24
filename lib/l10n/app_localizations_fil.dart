@@ -5135,14 +5135,6 @@ class AppLocalizationsFil extends AppLocalizations {
       'Magdagdag ng maikling paliwanag sa ibabaw ng larawan.';
 
   @override
-  String get tooltipTextOverlayOn =>
-      'May patong na teksto. Pindutin nang matagal para i-edit.';
-
-  @override
-  String get tooltipTextOverlayOff =>
-      'Walang patong na teksto. I-tap para magdagdag ng teksto.';
-
-  @override
   String get exportScreenResolution => 'Laki ng screen';
 
   @override
@@ -7184,7 +7176,7 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get controlsRestoreToolbarConfirm =>
-      'Ipakita ang lahat ng anim na gamit sa orihinal na pagkakasunod-sunod?';
+      'Ipakita ang lahat ng gamit sa orihinal na pagkakasunod-sunod?';
 
   @override
   String controlsMoveToolUp(String tool) {
@@ -7695,22 +7687,11 @@ class AppLocalizationsFil extends AppLocalizations {
       'Pumili ng mga kulay. Pindutin nang matagal para gawing random';
 
   @override
-  String get viewerToolsCompact => 'Gamit';
-
-  @override
-  String get viewerMoreTools => 'Gamit';
+  String get fullscreenAutoHideExit =>
+      'Awtomatikong itago ang button na lumabas';
 
   @override
   String get viewerToolOptions => 'Mga opsiyon';
-
-  @override
-  String get viewerActionSectionExploreAnimate => 'Tuklasin at pagalawin';
-
-  @override
-  String get viewerActionSectionVisualEffects => 'Mga epektong biswal';
-
-  @override
-  String get viewerActionSectionViewReport => 'Tingnan at iulat';
 
   @override
   String get viewerActionSettingsPalette => 'Mga setting ng paleta';
@@ -7731,28 +7712,7 @@ class AppLocalizationsFil extends AppLocalizations {
   String get viewerActionSettingsCyclePalette => 'Susunod na paleta';
 
   @override
-  String get viewerActionSettingsExploreCompact => 'Ayos ng pagtuklas';
-
-  @override
-  String get viewerActionSettingsPaletteCompact => 'I-edit ang paleta';
-
-  @override
-  String get viewerActionSettingsCyclePaletteCompact => 'Susunod na paleta';
-
-  @override
-  String get viewerActionSettingsFourierCompact => 'Ayos ng Fourier';
-
-  @override
-  String get viewerActionSettingsTextCompact => 'I-edit ang teksto';
-
-  @override
   String get viewerActionSettingsTextCompactTitle => 'Teksto';
-
-  @override
-  String get viewerActionSettingsReportCompact => 'Ulat';
-
-  @override
-  String get viewerActionSettingsRandomCompact => 'Random na pagpili';
 
   @override
   String get viewerActionSettingsFourierCompactTitle => 'Fourier';

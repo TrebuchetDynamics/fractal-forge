@@ -129,6 +129,24 @@ void main() {
     });
   }
 
+  for (final row in rows.where((row) =>
+      (row['state'] == 'text-editor' && row['category'] != 'baseline') ||
+      const [
+        'fullscreen-settings',
+        'fourier-settings',
+        'text-editor',
+        'kaleidoscope-options',
+        'random-options',
+        'auto-explore-settings'
+      ].contains(row['state']) &&
+      row['id'].endsWith('--baseline--375x667'))) {
+    testWidgets('direct viewer trigger opens ${row['id']}', (tester) async {
+      await loadOverlayCaptureFonts(tester);
+      final result = await captureOverlayRow(tester, row);
+      expect(result.failures, isEmpty);
+    });
+  }
+
   testWidgets('modal preview is decoded and inside the outer capture boundary',
       (tester) async {
     await loadOverlayCaptureFonts(tester);
