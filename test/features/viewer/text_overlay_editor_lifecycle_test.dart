@@ -60,6 +60,8 @@ void main() {
       expect(
           find.byKey(const ValueKey('viewerTextOverlayField')), findsOneWidget);
 
+      expect(tester.testTextInput.isVisible, isTrue,
+          reason: 'Holding Text focuses the editor, not the close button');
       tester.view.viewInsets = const FakeViewPadding(bottom: 1100);
       tester.binding.handleMetricsChanged();
       await tester.pump();
@@ -185,6 +187,34 @@ void main() {
       await tester.pumpAndSettle();
       expect(tester.widget<Text>(overlay).data, 'Mandelbrot');
       expect(field, findsNothing);
+
+      // The phone toolbar switches axes on rotation. Opening the keyboard
+      // then shortens the rail, which can push Text outside its scroll view.
+      tester.view.physicalSize = const Size(375, 667);
+      await tester.pumpAndSettle();
+      await edit('Keep editing');
+      final input = tester.widget<TextField>(field).controller;
+      tester.view.physicalSize = const Size(667, 375);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(overlay).data, 'Keep editing');
+      tester.view.viewInsets = const FakeViewPadding(bottom: 180);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(overlay).data, 'Keep editing');
+      expect(tester.getRect(panel).bottom, lessThanOrEqualTo(195));
+      // A taller keyboard leaves too little room to pin a header and
+      // still expose a full action target. Scroll to the actions instead.
+      tester.view.viewInsets = const FakeViewPadding(bottom: 280);
+      await tester.pumpAndSettle();
+      expect(tester.widget<TextField>(field).controller, same(input));
+      expect(tester.testTextInput.isVisible, isTrue);
+      final cancel = find.widgetWithText(OutlinedButton, 'Cancel');
+      await tester.ensureVisible(cancel);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(cancel).bottom, lessThanOrEqualTo(95));
+      expect(cancel.hitTestable(at: const Alignment(0, .9)), findsOneWidget);
+      await tester.tap(cancel);
+      await tester.pumpAndSettle();
+      expect(tester.widget<Text>(overlay).data, 'Mandelbrot');
       expect(tester.takeException(), isNull);
     },
   );
