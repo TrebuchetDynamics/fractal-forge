@@ -83,6 +83,59 @@ void main() {
     expect(find.bySemanticsLabel(message), findsOneWidget);
   }
 
+  testWidgets(
+    'tour keeps Play on an unsupported module until explicitly stopped',
+    (tester) async {
+      final (controller, service) = await startTour(tester);
+      final play = find.byKey(const Key('viewerPlayButton'));
+      final panel = find.byKey(const Key('viewerPanel'));
+      await tester.longPress(play);
+      await tester.pumpAndSettle();
+      expect(panel, findsOneWidget);
+      expect(service.isPaused, isFalse);
+      await tester.pump(const Duration(seconds: 5));
+      expect(play.hitTestable(), findsOneWidget);
+      expect(
+        find.widgetWithText(OutlinedButton, 'Stop').hitTestable(),
+        findsOneWidget,
+      );
+      controller.selectModule(
+        ModuleRegistry().byId('langton_ant'),
+        animate: false,
+      );
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing, reason: 'do not edit the previous module');
+      expect(tester.element(play).read<AutoExploreService>(), same(service));
+      await tester.tap(play);
+      await tester.pumpAndSettle();
+      expect(service.isPaused, isTrue);
+      await tester.longPress(play);
+      await tester.pumpAndSettle();
+      expect(panel, findsOneWidget);
+      expect(find.byKey(const Key('viewerLoopSection')), findsNothing);
+      expect(find.byKey(const Key('looperSetAButton')), findsNothing);
+      final pace = find.descendant(of: panel, matching: find.byType(Slider));
+      final before = service.speed;
+      await tester.ensureVisible(pace);
+      await tester.drag(pace, const Offset(60, 0));
+      await tester.pumpAndSettle();
+      expect(service.speed, isNot(before));
+      expect(service.isPaused, isTrue);
+      final resume = find.widgetWithText(ElevatedButton, 'Resume');
+      await tester.ensureVisible(resume);
+      await tester.tap(resume);
+      await tester.pumpAndSettle();
+      expect(service.isPaused, isFalse);
+      final stop = find.widgetWithText(OutlinedButton, 'Stop');
+      await tester.ensureVisible(stop);
+      await tester.tap(stop);
+      await tester.pumpAndSettle();
+      expect(service.isExploring, isFalse);
+      expect(play, findsNothing);
+      expect(panel, findsNothing);
+    },
+  );
+
   testWidgets('a five-fractal tour stops in fullscreen; Continue starts anew',
       (tester) async {
     final semantics = tester.ensureSemantics();

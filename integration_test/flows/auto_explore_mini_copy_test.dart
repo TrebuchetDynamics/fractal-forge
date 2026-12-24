@@ -51,7 +51,7 @@ void miniCopyJourney({Future<void> Function(String)? capture}) {
 
     Future<void> openSettings() async {
       await holdViewerTool(tester, 'viewerPlayButton');
-      await tap(find.byKey(const Key('viewerAutoExploreButtonOptions')));
+      expect(find.byKey(const Key('viewerPanel')), findsOneWidget);
     }
 
     const label = 'Dive to a mini copy';

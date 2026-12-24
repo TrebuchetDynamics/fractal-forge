@@ -38,7 +38,6 @@ class ViewerMotionCommands {
     required this.toggleLooper,
     required this.openLooper,
     this.pauseMotion,
-    this.openAutoExploreSettings,
     required this.toggleFourier,
     this.fourierAvailable = true,
     required this.openFourierSettings,
@@ -47,7 +46,6 @@ class ViewerMotionCommands {
   final VoidCallback toggleLooper;
   final VoidCallback openLooper;
   final VoidCallback? pauseMotion;
-  final VoidCallback? openAutoExploreSettings;
   final VoidCallback toggleFourier;
   final bool fourierAvailable;
   final VoidCallback openFourierSettings;
@@ -259,11 +257,7 @@ ViewerToolPresentation resolveViewerTool(
             !context.looperPlaying &&
             !exploring,
         onPressed: gated(commands.motion.toggleLooper),
-        onLongPress: gated(
-          context.looperAvailable
-              ? commands.motion.openLooper
-              : commands.motion.openAutoExploreSettings,
-        ),
+        onLongPress: gated(commands.motion.openLooper),
       );
     // A quick press on Edit and Color randomizes; hold opens their controls.
     // This is the owner's decision (docs/adr/0007); do not swap the two

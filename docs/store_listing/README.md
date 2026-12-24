@@ -121,7 +121,7 @@ Deep-link views used for the art slides:
 
 UI slides are ordinary taps on the running app, located from `adb shell uiautomator
 dump` rather than guessed coordinates: long-press the palette tool for the color
-sheet, long-press Play to build a two-keyframe camera loop, and tap **Share** and expand
+sheet, hold **Play** and select **Loop** to set two keyframes, and tap **Share** and expand
 **Image settings** for the export sheet. The catalog slide filters the catalog to 3D fractals.
 
 The composer trims 76 px of status bar and 96 px of navigation bar from phone captures

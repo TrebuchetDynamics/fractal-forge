@@ -60,7 +60,7 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
     bool saveOffered = false,
     RendererSettingsService? settings,
     ValueChanged<String>? onAction,
-    VoidCallback? onAutoExploreSettings,
+    VoidCallback? onOpenPlay,
     Locale locale = const Locale('en'),
     double textScale = 1,
     EdgeInsets viewPadding = EdgeInsets.zero,
@@ -136,11 +136,11 @@ Future<AutoExploreService> _pumpToolbar(WidgetTester tester,
                               autoExplore.toggle();
                             }
                           },
-                    openLooper: () => onAction?.call('viewerPlayLongPress'),
+                    openLooper: onOpenPlay ??
+                        () => onAction?.call('viewerPlayLongPress'),
                     toggleFourier: () => onAction?.call('viewerFourierFab'),
                     openFourierSettings: () =>
                         onAction?.call('viewerFourierFabOptions'),
-                    openAutoExploreSettings: onAutoExploreSettings,
                   ),
                   presentation: ViewerPresentationCommands(
                     openControls: () => onAction?.call('viewerControlsButton'),
@@ -365,7 +365,6 @@ void main() {
           viewport: size,
           viewPadding: const EdgeInsets.only(bottom: 24),
           gestures: const EdgeInsets.only(bottom: 24),
-          onAutoExploreSettings: () {},
           onAction: calls.add);
       for (final key in _orderedTools) {
         await tester.ensureVisible(_tool(key));
@@ -690,7 +689,7 @@ void main() {
         looperAvailable: false,
         supportsAuxiliaryTools: false,
         configurePlayback: (service) => service.start(),
-        onAutoExploreSettings: () => settings++);
+        onOpenPlay: () => settings++);
     final play = _tool('viewerPlayButton');
     await tester.longPress(play);
     await tester.pumpAndSettle();

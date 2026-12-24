@@ -319,7 +319,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   // Visual simplification state
   bool _fullscreenUnobtrusive = false;
   bool _showControlsHud = false;
-  bool _showLooperEditor = false;
+  bool _editingLoop = false;
   static const _chromeIdleDelay = Duration(seconds: 4);
   // Non-null while auto-hide is armed, even after the timer fires.
   Timer? _chromeIdleTimer;
@@ -465,8 +465,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   final FocusNode _keyboardFocusNode =
       FocusNode(debugLabel: 'fractal-viewer-keyboard-focus');
-  final FocusScopeNode _looperFocus =
-      FocusScopeNode(debugLabel: 'looper-editor');
 
   @override
   void initState() {
@@ -838,7 +836,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         !widget.captureMode &&
         !_showControlsHud &&
         _panels.active == null &&
-        !_showLooperEditor &&
         !isNavigationBlocked &&
         !MediaQuery.accessibleNavigationOf(context) &&
         ModalRoute.isCurrentOf(context) != false;
@@ -855,6 +852,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
   void _onChromeInput(PointerEvent event) {
     _panels.active?.pointer(event);
+    // In the keyframe editor let the renderer distinguish a single tap from
+    // double-tap zoom before dismissing. Drags and pinches keep editing.
+    if (_editingLoop && !_compareMode && event is PointerDownEvent) {
+      _panels.active?.cancelTap();
+    }
     if (event is PointerDownEvent || event is PointerSignalEvent) {
       _dismissEditHint();
     }
@@ -885,7 +887,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     return rust.mandelbrotDiveCandidates();
   }
 
-  Future<void> _suggestLooperMiniCopy(LooperController looper) async {
+  Future<void> _suggestLooperMiniCopy(
+      LooperController looper, ViewerPanel panel) async {
     final points = looper.points;
     if (points.isEmpty) return;
     final start = points.first;
@@ -901,7 +904,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     // Don't replace keyframes edited while the finder was running.
     if (!mounted ||
-        !_showLooperEditor ||
+        !panel.isCurrent ||
+        !_editingLoop ||
         isNavigationBlocked ||
         looper != _looperController ||
         looper.kind != LooperKind.seamlessZoom ||
@@ -1074,7 +1078,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               : l10n.tooltipStartExplore);
       return;
     }
-    _autoExploreService?.pause();
     looper.play();
     AccessibilityService.announce(
         context, AppLocalizations.of(context)!.tooltipPlayLooper);
@@ -1482,7 +1485,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     bool shouldCommit() =>
         mounted &&
         (route?.isCurrent ?? true) &&
-        !_showLooperEditor &&
+        _panels.active == null &&
         !isNavigationBlocked &&
         !ExportCoordinator.shared.isBusy;
     _viewerSessionRestorePending = true;
@@ -1609,7 +1612,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _looperController?.dispose();
     _clearLooperPreviewStart();
     _compareController?.dispose();
-    _looperFocus.dispose();
     _keyboardFocusNode.dispose();
     super.dispose();
   }
@@ -1624,38 +1626,105 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         pauseMotion: () => _looperController?.stop(),
       );
 
-  void _openExploreSettings() {
-    if (_showLooperEditor) _closeLooper();
-    _overlayFlow.present<void>(
-      builder: (_) => ChangeNotifierProvider<AutoExploreService>.value(
-        value: _autoExploreService!,
-        child: const AutoExploreSettingsSheet(),
-      ),
+  void _openPlayPanel() {
+    final looper = _looperController;
+    final service = _autoExploreService;
+    final canEdit = !_activeController(context).module.hidesEffectControls;
+    if (looper == null ||
+        service == null ||
+        isNavigationBlocked ||
+        (!canEdit && !service.isExploring)) return;
+    _clearEditHint();
+    looper.stop();
+    if (_showControlsHud) {
+      _showControlsHud = false;
+      _persistViewerSession();
+    }
+    // A keyboard/semantics command can precede the toolbar entrance animation.
+    // Measure the final anchor, not a translated button outside the viewport.
+    if (_fabController.isAnimating) _fabController.value = 1;
+    _editingLoop = canEdit && looper.canLoop;
+    final l10n = AppLocalizations.of(context)!;
+    final trigger = _panels.trigger(ViewerTool.play);
+    _panels.show(
+      tool: ViewerTool.play,
+      trigger: trigger,
+      title: l10n.actionPlay,
+      preferredSize:
+          ViewerChromeLayout.playPanelSize(MediaQuery.textScalerOf(context)),
+      onClose: (_) => _editingLoop = false,
+      builder: (context, panel) {
+        final labelStyle =
+            TextStyle(color: Theme.of(context).colorScheme.onSurface);
+        void select(bool loop) {
+          if (panel.isCurrent) setState(() => _editingLoop = loop);
+        }
+
+        return Theme(
+          data: overlayActionTheme(Theme.of(context)),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (canEdit)
+                    Wrap(
+                        alignment: WrapAlignment.center,
+                        spacing: AppSpacing.sm,
+                        children: [
+                          ChoiceChip(
+                            key: const Key('viewerLoopSection'),
+                            label: Text(l10n.videoLoop),
+                            labelStyle: labelStyle,
+                            selected: _editingLoop,
+                            onSelected: (_) => select(true),
+                          ),
+                          ChoiceChip(
+                            key: const Key('viewerAutoExploreButtonOptions'),
+                            label: Text(l10n.tabExplore),
+                            labelStyle: labelStyle,
+                            selected: !_editingLoop,
+                            onSelected: (_) => select(false),
+                          ),
+                        ]),
+                  const SizedBox(height: AppSpacing.sm),
+                  if (_editingLoop)
+                    LooperSheet(
+                      controller: looper,
+                      isExporting: isNavigationBlocked,
+                      measureSimilarity: (plan) =>
+                          _measureLooperSimilarity(context, looper, plan),
+                      onSuggestMiniCopy: service.supportsMiniCopy
+                          ? () => _suggestLooperMiniCopy(looper, panel)
+                          : null,
+                      onExportGif: () async {
+                        if (!panel.isCurrent) return;
+                        await _exportLooperGif(this.context,
+                            onAccepted: () =>
+                                panel.close(ViewerPanelClose.action));
+                        // The export lock disables Play. Restore focus only after
+                        // the toolbar has rebuilt, including picker cancellation.
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          if (mounted &&
+                              _panels.active == null &&
+                              trigger.context?.mounted == true &&
+                              trigger.canRequestFocus) {
+                            trigger.requestFocus();
+                          }
+                        });
+                      },
+                    )
+                  else
+                    ChangeNotifierProvider<AutoExploreService>.value(
+                      value: service,
+                      child: AutoExploreSettingsSheet(onPlay: looper.stop),
+                    ),
+                ]),
+          ),
+        );
+      },
     );
   }
-
-  void _openLooper(BuildContext context) {
-    final looper = _looperController;
-    if (looper == null ||
-        const {'langton_ant', feedbackLoopId}
-            .contains(_activeController(context).module.id)) {
-      return;
-    }
-    _retireExportNotice();
-    _clearEditHint();
-    _log.info('action', 'Open looper');
-    looper.stop();
-    final wasShowingControls = _showControlsHud;
-    setState(() {
-      _showControlsHud = false;
-      _showLooperEditor = true;
-    });
-    // Autofocus alone won't take focus from the already-mounted viewer.
-    _looperFocus.requestFocus();
-    if (wasShowingControls) _persistViewerSession();
-  }
-
-  void _closeLooper() => setState(() => _showLooperEditor = false);
 
   void _openControlsHud() {
     if (_showControlsHud || _exportFlowActive) return;
@@ -1666,8 +1735,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     _clearEditHint();
     _retireExportNotice();
     _looperController?.stop();
+    _panels.active?.close(ViewerPanelClose.action);
     setState(() {
-      _showLooperEditor = false;
       _showControlsHud = !_showControlsHud;
     });
     if (_showControlsHud) {
@@ -2066,10 +2135,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     }
     if (_panels.active case final panel?) {
       if (!_composing) panel.close(ViewerPanelClose.back);
-      return;
-    }
-    if (_showLooperEditor) {
-      _closeLooper();
       return;
     }
     if (_showControlsHud) {
@@ -2813,7 +2878,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     if (_pendingFourier != null &&
         (isNavigationBlocked ||
             _showControlsHud ||
-            _showLooperEditor ||
+            panel != null ||
             _gaussianWalk ||
             !widget.fourierAvailable)) {
       _cancelFourierStartup();
@@ -2822,8 +2887,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final showZoomButtons = !hasFeedbackCanvas &&
         (context.watch<AccessibilityService?>()?.zoomButtonsEnabled ?? false);
     final metrics = ControlsHudMetrics.of(context);
-    final toolbarExtent = metrics.touchTarget + ViewerChromeLayout.toolbarMargin;
-    final hasTools = _autoExploreService != null && !_showLooperEditor;
+    final toolbarExtent =
+        metrics.touchTarget + ViewerChromeLayout.toolbarMargin;
+    final hasTools = _autoExploreService != null;
     final showTools = _showCoreViewerChrome &&
         !_showControlsHud &&
         hasTools &&
@@ -2902,7 +2968,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
     final handlesBack = _exporting ||
         panel != null ||
-        _showLooperEditor ||
         _showControlsHud ||
         (_fullscreenUnobtrusive && !widget.captureMode);
     _syncChromeIdle();
@@ -2942,14 +3007,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
             }
             return KeyEventResult.ignored;
           }
-          if (_showLooperEditor) {
-            if (event is KeyDownEvent &&
-                event.logicalKey == LogicalKeyboardKey.escape) {
-              _closeLooper();
-              return KeyEventResult.handled;
-            }
-            return KeyEventResult.ignored;
-          }
           if (_fullscreenUnobtrusive &&
               !widget.captureMode &&
               !isNavigationBlocked &&
@@ -2974,7 +3031,12 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   ? _buildViewerNote(
                       l10n.autoExploreTourFinished,
                       l10n.autoExploreContinueTour,
-                      isNavigationBlocked ? null : _autoExploreService!.start,
+                      isNavigationBlocked
+                          ? null
+                          : () {
+                              _looperController?.stop();
+                              _autoExploreService!.start();
+                            },
                     )
                   : reminderMinutes == null
                       ? null
@@ -3023,8 +3085,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 math.max(systemPadding.bottom, media.viewPadding.bottom),
                 media.systemGestureInsets.bottom,
               );
-              final looperBottom =
-                  reminderMinutes == null ? 0.0 : media.padding.bottom;
               final safeInsets = EdgeInsets.fromLTRB(
                 math.max(math.max(media.padding.left, media.viewPadding.left),
                     media.systemGestureInsets.left),
@@ -3483,14 +3543,13 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         commands: ViewerCommands(
                           motion: ViewerMotionCommands(
                             toggleLooper: () => _toggleLooper(context),
-                            openLooper: () => _openLooper(context),
+                            openLooper: _openPlayPanel,
                             pauseMotion: () {
                               _looperController?.stop();
                             },
                             toggleFourier: _toggleFourier,
                             fourierAvailable: widget.fourierAvailable,
                             openFourierSettings: _openFourierSettings,
-                            openAutoExploreSettings: _openExploreSettings,
                           ),
                           presentation: ViewerPresentationCommands(
                             openControls: _openControlsHud,
@@ -3566,7 +3625,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         : (_backendDecision.backend == RendererBackend.cpu &&
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
-                                onPanelTap: panel?.canvasTap,
+                                onPanelTap:
+                                    _editingLoop ? null : panel?.canvasTap,
+                                onCameraTap:
+                                    _editingLoop ? panel?.canvasTap : null,
                                 indicatorOffset: indicatorOffset,
                                 readoutClearance: readoutClearance,
                                 renderPlan: _currentRendererPlan(controller),
@@ -3598,7 +3660,10 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                 ),
                               )
                             : FractalRenderer(
-                                onPanelTap: panel?.canvasTap,
+                                onPanelTap:
+                                    _editingLoop ? null : panel?.canvasTap,
+                                onCameraTap:
+                                    _editingLoop ? panel?.canvasTap : null,
                                 boundaryKey: _fractalKeyA,
                                 indicatorOffset: indicatorOffset,
                                 readoutClearance: readoutClearance,
@@ -4026,51 +4091,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             ),
                           ),
                         ],
-                      ),
-                    ),
-
-                  if (_showLooperEditor && looper != null)
-                    Positioned(
-                      left: safeInsets.left,
-                      right: safeInsets.right,
-                      // With extendBody, Scaffold reports the reminder's
-                      // height as bottom padding. Keep sheet actions above it.
-                      bottom: looperBottom,
-                      child: ConstrainedBox(
-                        constraints: BoxConstraints(
-                          // On short phones, reserve room for a body action
-                          // below the fixed header, but keep at least half the
-                          // canvas exposed once half-height fits that budget.
-                          maxHeight: math.min(
-                            math.max(0, constraints.maxHeight - looperBottom),
-                            landscape
-                                ? constraints.maxHeight * 0.85
-                                : math
-                                    .min(432.0, media.textScaler.scale(144))
-                                    .clamp(
-                                      constraints.maxHeight * 0.5,
-                                      constraints.maxHeight * 0.75,
-                                    ),
-                          ),
-                        ),
-                        child: FocusScope(
-                          node: _looperFocus,
-                          child: LooperSheet(
-                            feedbackMessenger: ScaffoldMessenger.of(context),
-                            controller: looper,
-                            isExporting: _exporting,
-                            onClose: _closeLooper,
-                            onExploreSettings: _openExploreSettings,
-                            measureSimilarity: (plan) =>
-                                _measureLooperSimilarity(context, looper, plan),
-                            onSuggestMiniCopy:
-                                _autoExploreService?.supportsMiniCopy == true
-                                    ? () => _suggestLooperMiniCopy(looper)
-                                    : null,
-                            onExportGif: () => _exportLooperGif(context,
-                                onAccepted: _closeLooper),
-                          ),
-                        ),
                       ),
                     ),
 

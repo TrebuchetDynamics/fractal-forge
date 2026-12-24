@@ -190,6 +190,39 @@ void main() {
     });
   }
 
+  for (final accessible in [false, true]) {
+    testWidgets('Play stays open during correction; accessible=$accessible',
+        (tester) async {
+      final service = await _start(tester, accessibleNavigation: accessible);
+      await tester.longPress(_play);
+      await tester.pumpAndSettle();
+      final panel = find.byKey(const Key('viewerPanel'));
+      final drag = await tester.startGesture(const Offset(420, 140));
+      await drag.moveBy(const Offset(60, 0));
+      await tester.pump();
+      expect(service.pausedByUserCorrection, isTrue);
+      expect(find.widgetWithText(ElevatedButton, 'Resume'), findsOneWidget);
+      await drag.up();
+      await tester.pumpAndSettle();
+      expect(service.pausedByUserCorrection, isFalse);
+      await tester.pump(_idle + _fade);
+      expect(panel, findsOneWidget);
+      expect(_play.hitTestable(), findsOneWidget);
+      await tester.sendKeyEvent(LogicalKeyboardKey.escape);
+      await tester.pumpAndSettle();
+      expect(panel, findsNothing);
+      final gesture = find.descendant(
+        of: _play,
+        matching: find.byType(GestureDetector),
+      );
+      expect(Focus.of(tester.element(gesture)).hasPrimaryFocus, isTrue);
+      await tester.pump(_idle);
+      await tester.pump(_fade);
+      _expectChrome(tester, accessible ? 1 : 0);
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+  }
+
   testWidgets('floating panel and controls HUD suspend auto-hide', (
     tester,
   ) async {

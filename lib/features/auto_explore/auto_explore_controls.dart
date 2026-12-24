@@ -82,9 +82,12 @@ void _runPrimaryAction(
   }
 }
 
-/// Optional settings sheet opened via long-press.
+/// Exploration controls shared by the Play panel and standalone sheet.
 class AutoExploreSettingsSheet extends StatelessWidget {
-  const AutoExploreSettingsSheet({super.key});
+  const AutoExploreSettingsSheet({super.key, this.onPlay});
+
+  /// In the viewer, stop any loop preview before starting or resuming.
+  final VoidCallback? onPlay;
 
   @override
   Widget build(BuildContext context) {
@@ -98,13 +101,16 @@ class AutoExploreSettingsSheet extends StatelessWidget {
     final l10n = messagesOf(context);
 
     final primaryAction = ElevatedButton.icon(
-      onPressed: () => _runPrimaryAction(status.primaryAction, svc),
+      onPressed: () {
+        if (!status.showsPauseAction) onPlay?.call();
+        _runPrimaryAction(status.primaryAction, svc);
+      },
       icon: Icon(status.showsPauseAction
           ? Icons.pause_rounded
           : Icons.play_arrow_rounded),
       label: Text(
         status.primaryActionLabel(
-          startLabel: l10n.actionPlay,
+          startLabel: svc.isPaused ? l10n.actionResume : l10n.actionPlay,
           pauseLabel: l10n.actionPause,
           resumeLabel: l10n.actionResume,
         ),
@@ -116,137 +122,139 @@ class AutoExploreSettingsSheet extends StatelessWidget {
       label: Text(l10n.actionStop),
     );
 
+    final controls = Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final stackActions = constraints.maxWidth < 340 ||
+                MediaQuery.textScalerOf(context).scale(14) >= 21;
+            if (!svc.isExploring) return primaryAction;
+            if (stackActions) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  primaryAction,
+                  const SizedBox(height: AppSpacing.sm),
+                  stopAction,
+                ],
+              );
+            }
+            return Row(
+              children: [
+                Expanded(child: primaryAction),
+                const SizedBox(width: AppSpacing.md),
+                Expanded(child: stopAction),
+              ],
+            );
+          },
+        ),
+        const SizedBox(height: AppSpacing.md),
+        if (status.showsYieldBadge) ...[
+          _AutoExploreInfoCard(
+            icon: Icons.pause_circle_outline_rounded,
+            text: l10n.autoExplorePausedUserCorrection,
+            emphasized: true,
+          ),
+          const SizedBox(height: AppSpacing.sm),
+        ],
+        LayoutBuilder(
+          builder: (context, constraints) {
+            final label = Text(
+              l10n.speedLabel,
+              style: AppTypography.labelLarge,
+            );
+            final value = Container(
+              padding: const EdgeInsets.symmetric(
+                horizontal: AppSpacing.sm,
+                vertical: AppSpacing.xs,
+              ),
+              decoration: BoxDecoration(
+                color: AppColors.primary.withValues(alpha: 0.14),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Text(
+                '${svc.speed.toStringAsFixed(1)}x',
+                style: AppTypography.labelLarge
+                    .copyWith(color: AppColors.primaryLight),
+              ),
+            );
+            if (MediaQuery.textScalerOf(context).scale(14) >= 21) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  label,
+                  const SizedBox(height: AppSpacing.xs),
+                  Align(alignment: Alignment.centerRight, child: value),
+                ],
+              );
+            }
+            return Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [label, value],
+            );
+          },
+        ),
+        Slider(
+          value: svc.speed,
+          min: AutoExploreSpeed.min,
+          max: AutoExploreSpeed.max,
+          divisions: AutoExploreSpeed.sliderDivisions,
+          onChanged: (v) {
+            HapticFeedback.selectionClick();
+            svc.speed = v;
+          },
+        ),
+        if (svc.supportsMiniCopy)
+          SwitchListTile(
+            contentPadding: EdgeInsets.zero,
+            title: Text(l10n.autoExploreMiniCopyTitle),
+            value: settings.autoExploreMiniCopy,
+            onChanged: settings.setAutoExploreMiniCopy,
+          ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
+          title: Text(l10n.autoExploreContinueTitle),
+          subtitle: Text(l10n.autoExploreContinueSubtitle),
+          value: settings.autoExploreContinueToNext,
+          onChanged: settings.setAutoExploreContinueToNext,
+        ),
+        if (settings.autoExploreContinueToNext)
+          DropdownButtonFormField<int>(
+            decoration: InputDecoration(
+              labelText: l10n.autoExploreTourLength,
+            ),
+            initialValue: settings.autoExploreTourLength,
+            isExpanded: true,
+            items: [
+              for (final length
+                  in RendererSettingsService.autoExploreTourLengths)
+                DropdownMenuItem(
+                  value: length,
+                  child: Text(
+                      length == RendererSettingsService.endlessAutoExploreTour
+                          ? l10n.autoExploreEndlessTour
+                          : '$length'),
+                ),
+            ],
+            onChanged: (length) {
+              if (length != null) settings.setAutoExploreTourLength(length);
+            },
+          ),
+        _AutoExploreInfoCard(
+          icon: Icons.zoom_in_map_rounded,
+          text: l10n.autoExploreZoomOnlyDescription,
+        ),
+        const SizedBox(height: AppSpacing.lg),
+      ],
+    );
+    if (onPlay != null) return controls;
     return AppOptionsSheet(
       maxHeightFactor: 0.82,
       icon: Icons.explore_rounded,
       title: l10n.autoExploreTitle,
       subtitle: l10n.autoExploreSubtitle,
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          if (status.showsYieldBadge) ...[
-            _AutoExploreInfoCard(
-              icon: Icons.pause_circle_outline_rounded,
-              text: l10n.autoExplorePausedUserCorrection,
-              emphasized: true,
-            ),
-            const SizedBox(height: AppSpacing.sm),
-          ],
-          _AutoExploreInfoCard(
-            icon: Icons.zoom_in_map_rounded,
-            text: l10n.autoExploreZoomOnlyDescription,
-          ),
-          const SizedBox(height: AppSpacing.lg),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final label = Text(
-                l10n.speedLabel,
-                style: AppTypography.labelLarge,
-              );
-              final value = Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: AppSpacing.sm,
-                  vertical: AppSpacing.xs,
-                ),
-                decoration: BoxDecoration(
-                  color: AppColors.primary.withValues(alpha: 0.14),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-                child: Text(
-                  '${svc.speed.toStringAsFixed(1)}x',
-                  style: AppTypography.labelLarge
-                      .copyWith(color: AppColors.primaryLight),
-                ),
-              );
-              if (MediaQuery.textScalerOf(context).scale(14) >= 21) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    label,
-                    const SizedBox(height: AppSpacing.xs),
-                    Align(alignment: Alignment.centerRight, child: value),
-                  ],
-                );
-              }
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [label, value],
-              );
-            },
-          ),
-          Slider(
-            value: svc.speed,
-            min: AutoExploreSpeed.min,
-            max: AutoExploreSpeed.max,
-            divisions: AutoExploreSpeed.sliderDivisions,
-            onChanged: (v) {
-              HapticFeedback.selectionClick();
-              svc.speed = v;
-            },
-          ),
-          if (svc.supportsMiniCopy)
-            SwitchListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(l10n.autoExploreMiniCopyTitle),
-              value: settings.autoExploreMiniCopy,
-              onChanged: settings.setAutoExploreMiniCopy,
-            ),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            title: Text(l10n.autoExploreContinueTitle),
-            subtitle: Text(l10n.autoExploreContinueSubtitle),
-            value: settings.autoExploreContinueToNext,
-            onChanged: settings.setAutoExploreContinueToNext,
-          ),
-          if (settings.autoExploreContinueToNext)
-            DropdownButtonFormField<int>(
-              decoration: InputDecoration(
-                labelText: l10n.autoExploreTourLength,
-              ),
-              initialValue: settings.autoExploreTourLength,
-              isExpanded: true,
-              items: [
-                for (final length
-                    in RendererSettingsService.autoExploreTourLengths)
-                  DropdownMenuItem(
-                    value: length,
-                    child: Text(
-                        length == RendererSettingsService.endlessAutoExploreTour
-                            ? l10n.autoExploreEndlessTour
-                            : '$length'),
-                  ),
-              ],
-              onChanged: (length) {
-                if (length != null) settings.setAutoExploreTourLength(length);
-              },
-            ),
-          const SizedBox(height: AppSpacing.md),
-          LayoutBuilder(
-            builder: (context, constraints) {
-              final stackActions = constraints.maxWidth < 340 ||
-                  MediaQuery.textScalerOf(context).scale(14) >= 21;
-              if (!svc.isExploring) return primaryAction;
-              if (stackActions) {
-                return Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    primaryAction,
-                    const SizedBox(height: AppSpacing.sm),
-                    stopAction,
-                  ],
-                );
-              }
-              return Row(
-                children: [
-                  Expanded(child: primaryAction),
-                  const SizedBox(width: AppSpacing.md),
-                  Expanded(child: stopAction),
-                ],
-              );
-            },
-          ),
-        ],
-      ),
+      child: controls,
     );
   }
 }

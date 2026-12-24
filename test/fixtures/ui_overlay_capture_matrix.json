@@ -292,7 +292,7 @@
         "path": "lib/features/looper/looper_sheet.dart",
         "symbol": "LooperSheet"
       },
-      "setup": "viewer long-press viewerPlayButton; empty",
+      "setup": "viewer long-press viewerPlayButton \u2192 viewerLoopSection; empty",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -308,7 +308,7 @@
         "path": "lib/features/looper/looper_sheet.dart",
         "symbol": "LooperSheet"
       },
-      "setup": "viewer long-press viewerPlayButton \u2192 Set A \u2192 Set B; no playback",
+      "setup": "viewer long-press viewerPlayButton \u2192 viewerLoopSection \u2192 Set A \u2192 Set B; no playback",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -459,7 +459,7 @@
         "path": "lib/features/auto_explore/auto_explore_controls.dart",
         "symbol": "AutoExploreSettingsSheet"
       },
-      "setup": "viewer long-press viewerPlayButton \u2192 viewerAutoExploreButtonOptions",
+      "setup": "viewer long-press viewerPlayButton; Explore first without a loop",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
