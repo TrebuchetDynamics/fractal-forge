@@ -4642,6 +4642,57 @@ void main() {
       });
     }
 
+    for (final size in const [Size(320, 568), Size(667, 320)]) {
+      testWidgets('discovery save clears exploration and zoom at $size',
+          (tester) async {
+        tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+        final sideRail = size.width > size.height;
+        tester.view.devicePixelRatio = 1;
+        tester.view.physicalSize = size;
+        final padding = FakeViewPadding(left: sideRail ? 44 : 0, bottom: 16);
+        tester.view.padding = padding;
+        tester.view.viewPadding = padding;
+        addTearDown(tester.view.reset);
+        final accessibility = await AccessibilityService.create();
+        addTearDown(accessibility.dispose);
+        await accessibility.setZoomButtons(true);
+        await accessibility.setLargeTargets(true);
+        final sample = Completer<AutoExploreFrameSample>();
+        await tester.pumpWidget(await buildTestWidget(
+          accessibility: accessibility,
+          autoExploreFrameSampler: () => sample.future,
+        ));
+        await tester.pumpAndSettle();
+        await tapVisibleAction(tester, 'viewerPlayButton');
+        await tester.pumpAndSettle();
+        sample.complete(AutoExploreFrameSample(
+          width: 2,
+          height: 2,
+          brightness: const [0, 1, 1, 0],
+        ));
+        await tester.pump();
+        await tester.pump();
+        await tester.tap(find.text('Save this view'));
+        await tester.pumpAndSettle();
+
+        final notice = tester.getRect(find.descendant(
+          of: find.byType(SnackBar),
+          matching: find.byType(Material),
+        ).first);
+        final zoom = find.byKey(const Key('viewerZoomInButton'));
+        final pill = find.byKey(explorePill);
+        final toolbar = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+        expect(notice.overlaps(toolbar), isFalse);
+        expect(notice.overlaps(tester.getRect(zoom)), isFalse);
+        expect(notice.overlaps(tester.getRect(pill)), isFalse);
+        if (sideRail) expect(notice.left, toolbar.right + 15);
+        expect(find.byKey(exploreStop).hitTestable(), findsOneWidget);
+        expect(zoom.hitTestable(), findsOneWidget);
+        expect(historyProvider.favorites, hasLength(1));
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
+
     group('quick save notice', () {
       late _ScreenSizeExportService service;
       final save = find.byKey(const ValueKey('viewerSaveShareButton'));

@@ -2768,13 +2768,36 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         !_gaussianWalk;
     final zoomHeight = showZoomButtons ? metrics.touchTarget + 8 : 0.0;
     final compactRowHeight = toolbarExtent + zoomHeight;
+    final autoExplore = _autoExploreService;
+    // A canvas gesture only yields camera control; the run is still active.
+    final explorePill = !widget.captureMode &&
+            autoExplore != null &&
+            autoExplore.isExploring &&
+            !autoExplore.isPaused
+        ? _ViewerAutoExplorePill(
+            service: autoExplore, touchTarget: metrics.touchTarget)
+        : null;
+    final statusStyle = Theme.of(context).textTheme.bodyMedium;
+    final explorePillHeight = explorePill == null
+        ? 0.0
+        : math.max(
+            metrics.touchTarget,
+            (viewport.textScaler.scale(statusStyle?.fontSize ?? 14) *
+                    (statusStyle?.height ?? 1.4))
+                .ceilToDouble(),
+          );
+    final saveOffered = !isNavigationBlocked && _discoveryChipTimer != null;
+    // Status sits above the row in portrait and lifts the zoom buttons on a rail.
+    final noticeStatusHeight =
+        explorePillHeight + (saveOffered ? metrics.touchTarget : 0);
     final noticeTheme = SnackBarTheme.of(context);
 
     // The outer scaffold handles application feedback. Its bottom navigation
     // already clears the reminder. The export scaffold needs that inset too.
     SnackBarThemeData notices(double bottomInset) {
       final tools = showTools
-          ? (sideRail ? zoomHeight : compactRowHeight)
+          ? (sideRail ? zoomHeight : compactRowHeight) +
+              ViewerOverlaySlots.statusExtent(noticeStatusHeight)
           : _fullscreenUnobtrusive && !widget.captureMode
               ? metrics.touchTarget + AppSpacing.xl
               : 0.0;
@@ -2782,9 +2805,14 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         start: showTools && sideRail ? toolbarExtent : 0,
         bottom: tools + bottomInset - viewport.viewPadding.bottom,
       ).resolve(Directionality.of(context));
+      // Floating SnackBars already use SafeArea on the horizontal axis.
+      double extra(double padding, double viewPadding, double gesture) =>
+          math.max(0.0, math.max(viewPadding, gesture) - padding);
       final insets = EdgeInsets.only(
-        left: math.max(viewport.viewPadding.left, viewport.systemGestureInsets.left),
-        right: math.max(viewport.viewPadding.right, viewport.systemGestureInsets.right),
+        left: extra(systemPadding.left, viewport.viewPadding.left,
+            viewport.systemGestureInsets.left),
+        right: extra(systemPadding.right, viewport.viewPadding.right,
+            viewport.systemGestureInsets.right),
       );
       return noticeTheme.copyWith(
         behavior: SnackBarBehavior.floating,
@@ -3000,15 +3028,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
               // belongs to [ViewerChromeLayout]. The screen only supplies the
               // inputs and draws the regions the layout names.
               final hudMetrics = ControlsHudMetrics.of(context);
-              final autoExplore = _autoExploreService;
-              // A canvas gesture only yields camera control; the run is still active.
-              final explorePill = !widget.captureMode &&
-                      autoExplore != null &&
-                      autoExplore.isExploring &&
-                      !autoExplore.isPaused
-                  ? _ViewerAutoExplorePill(
-                      service: autoExplore, touchTarget: hudMetrics.touchTarget)
-                  : null;
               final ambientPill = explorePill == null
                   ? null
                   : IgnorePointer(
@@ -3029,8 +3048,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     onPressed: onPressed,
                     child: Text(label),
                   );
-              final saveOffered =
-                  !isNavigationBlocked && _discoveryChipTimer != null;
               Widget? statusChip;
               if (saveOffered) {
                 statusChip = TapRegion(
@@ -3056,15 +3073,6 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                         statusChip,
                         if (ambientPill != null) ambientPill,
                       ],
-                    );
-              final statusStyle = Theme.of(context).textTheme.bodyMedium;
-              final explorePillHeight = explorePill == null
-                  ? 0.0
-                  : math.max(
-                      hudMetrics.touchTarget,
-                      (media.textScaler.scale(statusStyle?.fontSize ?? 14) *
-                              (statusStyle?.height ?? 1.4))
-                          .ceilToDouble(),
                     );
               final exploreStatusHeight = explorePillHeight +
                   (statusChip == null ? 0 : hudMetrics.touchTarget);
@@ -3105,8 +3113,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                   !sideRail && viewerChrome.tools == ViewerChromeSlot.fixed;
               final toolsClearance =
                   fixedBottomTools ? compactRowHeight : 0.0;
-              final railStatusClearance = sideRail && exploreStatus != null
-                  ? exploreStatusHeight + 2 * ViewerOverlaySlots.statusPadding
+              final railStatusClearance = sideRail
+                  ? ViewerOverlaySlots.statusExtent(exploreStatusHeight)
                   : 0.0;
               // Keep renderer status text beside the rail, not behind it.
               final railClearance =

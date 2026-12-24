@@ -76,9 +76,7 @@ final class ViewerChromeLayout {
     final minimumToolsHeight = (railMinimumHeight == null
             ? compactRowHeight
             : railMinimumHeight + debugReportTarget) +
-        (autoExplorePillHeight == 0
-            ? 0
-            : autoExplorePillHeight + 2 * ViewerOverlaySlots.statusPadding);
+        ViewerOverlaySlots.statusExtent(autoExplorePillHeight);
     final availableHeight = viewportHeight - overlayTop - bottomInset;
     final toolsScrolled = availableHeight < minimumToolsHeight;
 
@@ -152,6 +150,9 @@ final class ViewerOverlaySlots {
   final double bottomPadding;
 
   static const statusPadding = 12.0;
+
+  static double statusExtent(double height) =>
+      height == 0 ? 0 : height + 2 * statusPadding;
 
   /// Full-width layer under the system status bar. Used by the header.
   Widget topFullWidth(Widget child) => Positioned(

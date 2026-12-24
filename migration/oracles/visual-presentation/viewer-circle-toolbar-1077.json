@@ -5185,7 +5185,7 @@
         "lib/features/viewer/calm_quick_palettes.dart": "fb67f569dbc5fa6ab0a2005d30a72f2c01de998a204660ca398c9ed8d7acc78a",
         "lib/features/viewer/chrome/fractal_controls_hud.dart": "242679be0be945c90c23b8d911b7d65b2860af7e6d55d92ff92ce3c536c3884b",
         "lib/features/viewer/chrome/fractal_view_controls.dart": "4c994b48929c34e146fdb6c4913ed36c868d0ac40752c0ce58dd3245ea505019",
-        "lib/features/viewer/chrome/viewer_chrome_layout.dart": "32c7153ed7a8f8520d81994b21377d226713ad670c759c410c8b6387a80ce030",
+        "lib/features/viewer/chrome/viewer_chrome_layout.dart": "b5e0e66284da1d9e307907aba977504735783facaba3e4509a96743365418138",
         "lib/features/viewer/chrome/viewer_overlay_flow.dart": "62f2d99f9c103b7cf8b1a3d8e8c9caa1cd0cd22f1d880274f5d285919500e64b",
         "lib/features/viewer/chrome/viewer_panel.dart": "1da47917d0a8a476eed6424f5b2bd00f0dad731550ce746e75f79d4e0ffd2cf1",
         "lib/features/viewer/chrome/viewer_tools.dart": "c1018b452f59814c9ba54f31fb03049789391e752b5723265406b9895bd3abcb",
@@ -5202,7 +5202,7 @@
         "lib/features/viewer/export/viewer_export_feedback.dart": "e5e96bf0d6492a1671b06d48a137b4704cd970fa6c3600bb819c0438f0fdbaf7",
         "lib/features/viewer/export/viewer_export_overlay.dart": "d5cab339bdf666ddcbea056c11a104d03b2311890c6c40422d864e1147a4f282",
         "lib/features/viewer/export/viewer_export_session.dart": "927638ee9116d54b20bb08f7b88c1b44d24323ca1dd64bcf82c3af05ce9be6a4",
-        "lib/features/viewer/fractal_viewer_screen.dart": "48d1a800cf7d3ed533599d2984f60ce68da8b9eabbfefcbbbd0e8469708ae22e",
+        "lib/features/viewer/fractal_viewer_screen.dart": "3dff4c5862e1477353b6a036e7f48734cdb4535facb60473b644b517242b142d",
         "lib/features/viewer/gaussian_moat_map.dart": "5f744890a047193323f639d04f09353543e2230c703c89c7913807b4d9e60195",
         "lib/features/viewer/gaussian_moat_plot.dart": "b04d49e785ce20042e9e766087bfc26ad05d92f050e31c5c4bcf6eb90701e31d",
         "lib/features/viewer/langton_ant_view.dart": "0831e3ae06a593440fa2545060a38394997fdbf17637d4010eeb522d88c63748",
@@ -11482,7 +11482,7 @@
       }
     }
   },
-  "candidate_identity": "9ea80466db0c480614f015d3d8d1d3fcc5828f1c6d6ae76c2942f84a8f293c47",
+  "candidate_identity": "5a07d4c5f38669826f205eab611f50315306cff79772dbc7e7b6b62ca6ea2675",
   "compiled_artifacts": [],
   "schema": 1,
   "semantic_deltas": {},
