@@ -169,14 +169,19 @@ async function expandMathDetails(page) {
 }
 
 async function exportHdPng(page, testInfo, moduleName, { transparent = false, observe } = {}) {
-  const viewport = page.viewportSize();
   await page.getByRole('button', { name: /^(Share\.|Compartir\.)/i }).click();
-  await page.getByRole('button', { name: /image settings|ajustes de imagen/i }).click();
+  const settings = page.getByRole('button', { name: /image settings|ajustes de imagen/i });
+  await settings.press('Enter');
+  // Share floats at the edge. Scrolling the viewport center zooms the fractal.
+  const panel = await settings.boundingBox();
+  const scrollPanel = async (delta) => {
+    await page.mouse.move(panel.x + panel.width / 2, panel.y + panel.height / 2);
+    await page.mouse.wheel(0, delta);
+  };
   const hd = page.getByRole('checkbox', { name: /^HD \(1280[×x]720\)/ });
   // On a narrow, large-text viewport the size options start below the fold.
   for (let i = 0; i < 10 && (await hd.count()) === 0; i++) {
-    await page.mouse.move(viewport.width / 2, viewport.height / 2);
-    await page.mouse.wheel(0, 300);
+    await scrollPanel(300);
     await page.waitForTimeout(200);
   }
   if (!await hd.isChecked()) await hd.press('Space');
@@ -187,8 +192,7 @@ async function exportHdPng(page, testInfo, moduleName, { transparent = false, ob
 
   const saveButton = page.getByRole('button', { name: /^(save|guardar)$/i }).first();
   for (let i = 0; i < 12 && !await saveButton.isVisible(); i++) {
-    await page.mouse.move(viewport.width / 2, viewport.height / 2);
-    await page.mouse.wheel(0, -300);
+    await scrollPanel(-300);
     await page.waitForTimeout(150);
   }
   await expect(saveButton).toBeEnabled();
@@ -620,7 +624,7 @@ test('Gaussian catalog walk exports a frozen paused PNG', async ({ page }, testI
     const exportButton = page.getByRole('button', { name: /^Export$/i }).last();
     await exportButton.focus();
     await page.keyboard.press('Enter');
-    await page.getByRole('button', { name: /image settings/i }).click();
+    await page.getByRole('button', { name: /image settings/i }).press('Enter');
     await page.getByRole('checkbox', { name: /HD \(1280[×x]720\)/ }).click({ force: true });
     await expect(page.getByText(/1280\s*[×x]\s*720/)).toBeVisible();
     const downloadPromise = page.waitForEvent('download', { timeout: 30_000 });
