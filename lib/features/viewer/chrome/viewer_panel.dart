@@ -306,7 +306,13 @@ class _SliderClip extends CustomClipper<RRect> {
 /// Paint inside a Positioned.fill in the viewer Stack. Only the panel hits.
 class ViewerPanelSurface extends StatefulWidget {
   /// Each opening gets independent focus, animation and scroll state.
-  ViewerPanelSurface({required this.panel}) : super(key: ObjectKey(panel));
+  ViewerPanelSurface({
+    required this.panel,
+    this.chromeClearance = EdgeInsets.zero,
+  }) : super(key: ObjectKey(panel));
+
+  /// Keep the catalog action and toolbar reachable even on expansion.
+  final EdgeInsets chromeClearance;
 
   /// Editor owned by this surface.
   final ViewerPanel panel;
@@ -410,9 +416,17 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             math.max(insets.bottom, inset.bottom),
           );
         }
-        final safe = insets.deflateRect(Offset.zero & size).deflate(8);
-        if (safe.isEmpty) return const SizedBox.expand();
+        final viewport = insets.deflateRect(Offset.zero & size).deflate(8);
+        if (viewport.isEmpty) return const SizedBox.expand();
         final side = !panel._header && isShortLandscape(size);
+        // Side anchors already clear the rail. For a header anchor reserve
+        // its width too, and include the optional zoom row on phones.
+        final interior = widget.chromeClearance.deflateRect(viewport);
+        final safe = !side &&
+                interior.width >= target * 3 + 16 &&
+                interior.height >= math.min(viewport.height, target + 56)
+            ? interior
+            : viewport;
         final (cap, fraction) = switch (panel._size.width) {
           <= 320 => (320.0, .35),
           <= 400 => (400.0, .5),
@@ -428,7 +442,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                 compact
                     ? math.min(
                         panel._size.height,
-                        math.max(124.0, safe.height * fraction),
+                        math.max(124.0, viewport.height * fraction),
                       )
                     : panel._size.height * scale,
               );
@@ -463,16 +477,15 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
               ? below < target + 56 && above > below
               : above >= target + 56 || above >= below;
           final edge = up ? anchor.top - gap : anchor.bottom + gap;
-          final limit = up && compact && cap == 320 && size.height > size.width
-              ? math.max(safe.top, size.height * .64)
+          // Keep 64% for artwork unless that would push a small menu
+          // over the toolbar. Color retains its compact strip fallback.
+          final artLimit = size.height * .64;
+          final limit = up && compact && cap == 320 && size.height > size.width &&
+                  (widget.chromeClearance == EdgeInsets.zero ||
+                      edge - artLimit >= target + 56)
+              ? math.max(safe.top, artLimit)
               : safe.top;
-          // Leave room for the opposite chrome row even when Controls is
-          // expanded. On short screens use the rail/compact fallback instead.
-          final available = panel._ownSurface && !isShortLandscape(size)
-              ? (up ? above : below) - target - gap
-              : up
-              ? edge - limit
-              : below;
+          final available = up ? edge - limit : below;
           // Preserve the toolbar and pointer when possible. Otherwise use the
           // safe edge, not a tiny list hidden behind a pinned title.
           if (available >= target + 56 &&

@@ -3308,6 +3308,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                           panel?.close(ViewerPanelClose.action);
                           action();
                         };
+              final keepCatalog = panel?.tool == ViewerTool.controls ||
+                  panel?.tool == ViewerTool.randomFractal;
               final chromeHeader = _viewerBuildChromeHeader(
                 context, controller,
                 showTitle: _showCoreViewerChrome,
@@ -3324,11 +3326,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                 // dismisses the controls before leaving.
                 onBack: _exporting
                     ? null
-                    : panel != null &&
-                          panel.tool != ViewerTool.controls &&
-                          panel.tool != ViewerTool.randomFractal
-                    ? () => _handleViewerBack(false)
-                    : () => Navigator.of(context).pop(),
+                    : panel != null && !keepCatalog
+                        ? () => _handleViewerBack(false)
+                        : () => Navigator.of(context).pop(),
                 favoriteCatalogId: widget.captureMode
                     ? null
                     : widget.catalogFamily
@@ -4027,7 +4027,19 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                     ),
 
                   if (panel != null)
-                    Positioned.fill(child: ViewerPanelSurface(panel: panel)),
+                    Positioned.fill(
+                      child: ViewerPanelSurface(
+                        panel: panel,
+                        chromeClearance: !keepCatalog || !showTools
+                            ? EdgeInsets.zero
+                            : sideRail
+                                ? railInsets
+                                : EdgeInsets.only(
+                                    top: toolbarExtent,
+                                    bottom: toolsClearance,
+                                  ),
+                      ),
+                    ),
 
                   // Export progress overlay
                   if (_exporting)

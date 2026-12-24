@@ -284,6 +284,56 @@ void main() {
     expect(target.hitTestable(), findsOneWidget);
   }
 
+  testWidgets('small phone keeps Mix, categories and catalog reachable',
+      (tester) async {
+    await open(tester, size: const Size(320, 480), toolbarOnly: true);
+    final mix = find.byKey(const Key('viewerRandomFractalFab'));
+    final back = find.byKey(const Key('viewerBackToCatalogButton'));
+    final panel = find.byKey(const Key('viewerPanel'));
+    await reveal(tester, mix);
+    await tester.longPress(mix);
+    await tester.pumpAndSettle();
+    for (final categories in [false, true]) {
+      if (categories) {
+        final option = find.byKey(const Key('randomOption_categories'));
+        await reveal(tester, option);
+        await tester.tap(option);
+        await tester.pumpAndSettle();
+        expect(find.text('Random categories'), findsOneWidget);
+      }
+      expect(tester.getRect(panel).bottom, lessThan(tester.getRect(mix).top));
+      expect(mix.hitTestable(), findsOneWidget);
+      await tester.tap(find.byTooltip('Expand'));
+      await tester.pumpAndSettle();
+      expect(back.hitTestable(), findsOneWidget);
+      expect(mix.hitTestable(), findsOneWidget);
+    }
+    await tester.tap(back);
+    await tester.pumpAndSettle();
+    expect(find.text('Catalog route'), findsOneWidget);
+  });
+
+  for (final size in const [Size(320, 480), Size(400, 320)]) {
+    testWidgets('header Edit clears the toolbar and zoom row at $size',
+        (tester) async {
+      await accessibility.setZoomButtons(true);
+      await open(tester, size: size, toolbarOnly: true);
+      final header = find.byKey(const Key('viewerEditParametersAction'));
+      await tester.tap(header);
+      await tester.pumpAndSettle();
+      await tester.tap(find.byTooltip('Show all controls'));
+      await tester.pumpAndSettle();
+      final panel = tester.getRect(find.byKey(const Key('viewerPanel')));
+      final toolbar = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+      expect(panel.overlaps(toolbar), isFalse);
+      expect(header.hitTestable(), findsOneWidget);
+      if (size.height > size.width) {
+        expect(find.byKey(const Key('viewerZoomInButton')).hitTestable(),
+            findsOneWidget);
+      }
+    });
+  }
+
   testWidgets('large text Edit drag releases cleanly after rotation',
       (tester) async {
     await open(tester, size: const Size(375, 667), scale: 2, large: true);
