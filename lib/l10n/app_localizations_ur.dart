@@ -7056,6 +7056,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get controlsDoubleTapZoom => 'دو بار دبانے سے بڑائی';
 
   @override
+  String get controlsShowShare => 'شیئر بٹن دکھائیں';
+
+  @override
   String get controlsViewerToolbar => 'منظر کی اوزار پٹی';
 
   @override

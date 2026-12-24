@@ -21,15 +21,20 @@ import 'package:intl/intl.dart';
 class HistorySheet extends StatefulWidget {
   /// Standalone modal with its own close and navigation controls.
   const HistorySheet({super.key})
-      : shouldCommit = null,
+      : scrollingHeader = null,
+        shouldCommit = null,
         onSelected = null;
 
   /// Use the viewer's bounded panel and close control instead of a modal route.
   const HistorySheet.panel({
     super.key,
+    this.scrollingHeader,
     required this.shouldCommit,
     required this.onSelected,
   });
+
+  /// The host's close and expand controls when there is no room to pin them.
+  final Widget? scrollingHeader;
 
   /// Whether the original panel still owns its controller and pane.
   final bool Function()? shouldCommit;
@@ -99,6 +104,7 @@ class _HistorySheetState extends State<HistorySheet>
             SliverToBoxAdapter(
               child: Column(
                 children: [
+                  if (widget.scrollingHeader case final header?) header,
                   if (widget.onSelected == null) ...[
                     _buildHeader(context, l10n),
                     const SizedBox(height: AppSpacing.md),
@@ -861,27 +867,21 @@ class _HistoryEntryTile extends StatelessWidget {
 
                 // Current indicator or save button
                 if (isCurrent)
-                  Builder(
-                    builder: (context) {
-                      final l10n = AppLocalizations.of(context)!;
-                      return Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
+                  Flexible(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                      decoration: BoxDecoration(
+                        color: AppColors.primary,
+                        borderRadius: BorderRadius.circular(6),
+                      ),
+                      child: Text(
+                        AppLocalizations.of(context)!.historyCurrentLocation,
+                        style: AppTypography.labelSmall.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.w600,
                         ),
-                        decoration: BoxDecoration(
-                          color: AppColors.primary,
-                          borderRadius: BorderRadius.circular(6),
-                        ),
-                        child: Text(
-                          l10n.historyCurrentLocation,
-                          style: AppTypography.labelSmall.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.w600,
-                          ),
-                        ),
-                      );
-                    },
+                      ),
+                    ),
                   )
                 else
                   Builder(

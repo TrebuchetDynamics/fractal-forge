@@ -167,7 +167,7 @@ void main() {
       expect(find.byType(ExportOptionsSheet), findsOneWidget);
       expect(engine.volumes.last, (0.0, Duration.zero));
       expect(engine.releases, 1);
-      navigator.pop();
+      await tester.tap(find.byKey(const Key('viewerPanelClose')));
       await tester.pumpAndSettle();
       expect(engine.opens, 2);
       expect(engine.volumes.last, (settings.ambientSoundVolume, twoSeconds));

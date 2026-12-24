@@ -2891,6 +2891,7 @@
     "description": "Invariant: The sensitivity multiplier uses only the factor and multiplication sign."
   },
   "controlsDoubleTapZoom": "Zoom com toque duplo",
+  "controlsShowShare": "Mostrar botão Compartilhar",
   "controlsViewerToolbar": "Barra de ferramentas do visualizador",
   "controlsRestoreToolbar": "Restaurar barra de ferramentas",
   "controlsRestoreToolbarConfirm": "Mostrar todas as ferramentas na ordem original?",

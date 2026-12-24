@@ -47,7 +47,7 @@ Future<void> holdViewerTool(WidgetTester tester, String key) async {
 Future<void> openViewerControlsHud(WidgetTester tester) =>
     holdViewerTool(tester, 'viewerControlsButton');
 
-/// Tap Share to open the combined image and link sheet.
+/// Tap the header Share button to open the combined image and link panel.
 Future<void> openSaveShareTools(WidgetTester tester) async {
   final saveShare = find.byKey(const ValueKey('viewerSaveShareButton'));
   expect(saveShare, findsOneWidget);

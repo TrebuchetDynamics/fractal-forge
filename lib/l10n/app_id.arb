@@ -2400,6 +2400,7 @@
   "controlsDragSensitivityValue": "{factor}×",
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: “{factor}×” preserves the mathematical notation and parameter labels."},
   "controlsDoubleTapZoom": "Ketuk dua kali untuk zoom",
+  "controlsShowShare": "Tampilkan tombol Bagikan",
   "controlsViewerToolbar": "Bilah alat penampil",
   "controlsRestoreToolbar": "Pulihkan bilah alat",
   "controlsRestoreToolbarConfirm": "Tampilkan semua alat dalam urutan semula?",

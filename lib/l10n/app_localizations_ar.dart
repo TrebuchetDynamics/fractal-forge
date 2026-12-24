@@ -7089,6 +7089,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get controlsDoubleTapZoom => 'التكبير بنقرتين';
 
   @override
+  String get controlsShowShare => 'إظهار زر المشاركة';
+
+  @override
   String get controlsViewerToolbar => 'شريط أدوات العارض';
 
   @override

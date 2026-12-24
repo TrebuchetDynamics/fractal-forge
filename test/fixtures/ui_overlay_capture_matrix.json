@@ -206,7 +206,7 @@
         "path": "lib/features/export/export_options_sheet.dart",
         "symbol": "ExportOptionsSheet"
       },
-      "setup": "viewer viewerSaveShareButton",
+      "setup": "viewer header viewerSaveShareButton opens floating Share",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,
@@ -222,7 +222,7 @@
         "path": "lib/features/export/export_options_sheet.dart",
         "symbol": "ExportOptionsSheet"
       },
-      "setup": "viewer Share \u2192 Image settings",
+      "setup": "viewer header Share \u2192 inline Image settings",
       "component_setup_mode": "shipping-action-or-public-seam",
       "browser": {
         "available": true,

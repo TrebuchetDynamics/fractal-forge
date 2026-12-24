@@ -13211,6 +13211,12 @@ abstract class AppLocalizations {
   /// **'Double-tap zoom'**
   String get controlsDoubleTapZoom;
 
+  /// Short switch label in Settings > Controls. Shows or hides the Share button in the viewer header without changing toolbar order.
+  ///
+  /// In en, this message translates to:
+  /// **'Show Share'**
+  String get controlsShowShare;
+
   /// No description provided for @controlsViewerToolbar.
   ///
   /// In en, this message translates to:

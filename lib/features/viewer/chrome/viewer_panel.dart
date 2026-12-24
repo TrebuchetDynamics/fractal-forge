@@ -66,8 +66,9 @@ class ViewerPanelHost {
 
   /// Replace in one rebuild. The trigger's live render bounds anchor the panel;
   /// omit it for keyboard commands without a visible source. Use [ownSurface]
-  /// for editors with their own scrolling header and collapse controls. Set
-  /// [scrollBody] to false for a bounded body that owns its scroll views.
+  /// for editors with their own scrolling header and collapse controls.
+  /// Supply [boundedBuilder] instead of [builder] for a body that owns its
+  /// scroll views. On short screens include its header in the scroll content.
   void show({
     required Object tool,
     required String title,
@@ -75,10 +76,12 @@ class ViewerPanelHost {
     required Size preferredSize,
     bool header = false,
     bool ownSurface = false,
-    bool scrollBody = true,
-    required Widget Function(BuildContext, ViewerPanel) builder,
+    Widget Function(BuildContext, ViewerPanel)? builder,
+    Widget Function(BuildContext, ViewerPanel, Widget? header)? boundedBuilder,
     ValueChanged<ViewerPanelClose>? onClose,
   }) {
+    assert((builder == null) != (boundedBuilder == null));
+    assert(!ownSurface || builder != null);
     if (_disposed) return;
     final old = _active;
     old?._finishSlider();
@@ -92,7 +95,7 @@ class ViewerPanelHost {
       preferredSize,
       header,
       ownSurface,
-      scrollBody,
+      boundedBuilder,
       builder,
       onClose,
     );
@@ -124,7 +127,7 @@ class ViewerPanel {
     this._size,
     this._header,
     this._ownSurface,
-    this._scrollBody,
+    this._boundedBuilder,
     this._builder,
     this._onClose,
   );
@@ -135,8 +138,8 @@ class ViewerPanel {
   final Size _size;
   final bool _header;
   final bool _ownSurface;
-  final bool _scrollBody;
-  final Widget Function(BuildContext, ViewerPanel) _builder;
+  final Widget Function(BuildContext, ViewerPanel, Widget?)? _boundedBuilder;
+  final Widget Function(BuildContext, ViewerPanel)? _builder;
   final ValueChanged<ViewerPanelClose>? _onClose;
 
   /// Stable identity used by toolbar highlights.
@@ -444,11 +447,20 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         // its width too, and include the optional zoom row on phones.
         final interior = widget.chromeClearance.deflateRect(viewport);
         final preview = widget.preview;
-        final artwork = (!side || preview != null) &&
-                interior.width >= target * 3 + 16 &&
-                interior.height >= math.min(viewport.height, target + 56)
-            ? interior
-            : viewport;
+        // A bounded browser can scroll its header and tabs together. Keep
+        // the full header clearance unless that costs the last usable row.
+        final Rect artwork;
+        if (panel._boundedBuilder != null) {
+          final top = math.min(widget.chromeClearance.top,
+              math.max(0.0, viewport.height - target));
+          artwork = EdgeInsets.only(top: top).deflateRect(viewport);
+        } else {
+          artwork = (!side || preview != null) &&
+                  interior.width >= target * 3 + 16 &&
+                  interior.height >= math.min(viewport.height, target + 56)
+              ? interior
+              : viewport;
+        }
         // An IME can leave a portrait phone with a short, wide viewport.
         // Don't try to show the draft in the narrow strip under the tool rail.
         final beside = side && artwork.width >= panel._size.width + 4 * target;
@@ -521,7 +533,8 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           final available = up ? edge - limit : below;
           // Preserve the toolbar and pointer when possible. Otherwise use the
           // safe edge, not a tiny list hidden behind a pinned title.
-          if (available >= target + (panel._scrollBody ? 56 : 32) &&
+          if ((available >= target + 56 ||
+                  (panel.header && !up && available >= target)) &&
               edge >= safe.top &&
               edge <= safe.bottom) {
             height = math.min(height, available);
@@ -593,7 +606,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         );
         // On short landscape screens the keyboard can leave less than two
         // targets. Let the title scroll too so an entire action stays usable.
-        final scrollHeader = preview != null && height < 2 * target;
+        final scrollHeader = (preview != null || panel.header) && height < 2 * target;
         Widget header() => SizedBox(
           height: math.min(target, height),
           child: Row(
@@ -634,26 +647,29 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             children: [
               if (!scrollHeader) header(),
               Expanded(
-                child: !panel._scrollBody
-                    ? panel._builder(context, panel)
-                    : SingleChildScrollView(
-                        primary: false,
-                        child: preview == null
-                            ? panel._builder(context, panel)
-                            : Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  if (scrollHeader) header(),
-                                  panel._builder(context, panel),
-                                ],
-                              ),
-                      ),
+                child: panel._boundedBuilder?.call(
+                      context, panel, scrollHeader ? header() : null,
+                    ) ??
+                    SingleChildScrollView(
+                      primary: false,
+                      // Keep the editor under the same parent when the keyboard
+                      // moves the header into or out of the scrolling content.
+                      child: !panel.header && preview == null
+                          ? panel._builder!(context, panel)
+                          : Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                if (scrollHeader) header(),
+                                panel._builder!(context, panel),
+                              ],
+                            ),
+                    ),
               ),
             ],
           ),
         );
         final body = panel._ownSurface
-            ? panel._builder(context, panel)
+            ? panel._builder!(context, panel)
             : standardSurface();
         return ClipRRect(
             clipper: panel._slider == null ? null : _SliderClip(panel._slider!),

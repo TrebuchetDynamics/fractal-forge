@@ -7055,6 +7055,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Chạm hai lần để thu phóng';
 
   @override
+  String get controlsShowShare => 'Hiện nút Chia sẻ';
+
+  @override
   String get controlsViewerToolbar => 'Thanh công cụ trình xem';
 
   @override

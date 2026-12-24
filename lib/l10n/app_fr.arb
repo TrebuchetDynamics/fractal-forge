@@ -2409,6 +2409,7 @@
   "controlsDragSensitivityValue": "{factor}×",
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: A sensitivity multiplier contains only a number and the multiplication sign."},
   "controlsDoubleTapZoom": "Zoom par double appui",
+  "controlsShowShare": "Afficher le bouton Partager",
   "controlsViewerToolbar": "Barre d’outils de la visionneuse",
   "controlsRestoreToolbar": "Rétablir la barre d’outils",
   "controlsRestoreToolbarConfirm": "Afficher tous les outils dans leur ordre d’origine ?",

@@ -7167,6 +7167,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Zoom con doble toque';
 
   @override
+  String get controlsShowShare => 'Mostrar Compartir';
+
+  @override
   String get controlsViewerToolbar => 'Herramientas del visor';
 
   @override

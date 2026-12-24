@@ -2260,6 +2260,7 @@
   "controlsDragSensitivityValue": "\u2066{factor}×\u2069",
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: The formatted multiplier and multiplication sign remain together in LTR order."},
   "controlsDoubleTapZoom": "التكبير بنقرتين",
+  "controlsShowShare": "إظهار زر المشاركة",
   "controlsViewerToolbar": "شريط أدوات العارض",
   "controlsRestoreToolbar": "استعادة شريط الأدوات",
   "controlsRestoreToolbarConfirm": "هل تريد إظهار الأدوات كلها بترتيبها الأصلي؟",

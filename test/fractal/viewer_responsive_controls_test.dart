@@ -284,39 +284,68 @@ void main() {
     expect(target.hitTestable(), findsOneWidget);
   }
 
-  for (final width in [320.0, 1024.0]) {
-    testWidgets('catalog hold replaces short Controls once at $width', (
-      tester,
-    ) async {
-      await open(
-        tester,
-        size: Size(width, 180),
-        toolbarOnly: true,
-        padding: EdgeInsets.zero,
-        viewPadding: EdgeInsets.zero,
-      );
-      final edit = find.byKey(const Key('viewerControlsButton'));
-      await reveal(tester, edit);
-      await tester.longPress(edit);
-      await tester.pumpAndSettle();
-      expect(find.byType(FractalControlsHud), findsOneWidget);
-      final back = find.byKey(const Key('viewerBackToCatalogButton'));
-      expect(back, findsOneWidget);
-      await tester.longPress(back);
-      await tester.pumpAndSettle();
-      expect(find.byType(FractalControlsHud), findsNothing);
-      expect(find.text('Favorites'), findsOneWidget);
-      final panel = find.byKey(const Key('viewerPanel'));
-      expect(tester.getRect(panel).overlaps(tester.getRect(back)), isFalse);
-      expect(back.hitTestable(), findsOneWidget);
-      await tester.binding.handlePopRoute();
-      await tester.pumpAndSettle();
-      expect(back.hitTestable(), findsOneWidget);
-      expect(find.text('Favorites'), findsNothing);
-    });
+  for (final (width, large) in [
+    (320.0, false),
+    (320.0, true),
+    (1024.0, false),
+  ]) {
+    testWidgets(
+      'catalog hold replaces short Controls once at $width large=$large',
+      (tester) async {
+        await open(
+          tester,
+          size: Size(width, 180),
+          large: large,
+          toolbarOnly: true,
+          padding: EdgeInsets.zero,
+          viewPadding: EdgeInsets.zero,
+        );
+        if (large) {
+          await tester.tap(find.byKey(const Key('viewerEditParametersAction')));
+        } else {
+          final edit = find.byKey(const Key('viewerControlsButton'));
+          await reveal(tester, edit);
+          await tester.longPress(edit);
+        }
+        await tester.pumpAndSettle();
+        expect(find.byType(FractalControlsHud), findsOneWidget);
+        final back = find.byKey(const Key('viewerBackToCatalogButton'));
+        expect(back, findsOneWidget);
+        await tester.longPress(back);
+        await tester.pumpAndSettle();
+        expect(find.byType(FractalControlsHud), findsNothing);
+        expect(find.text('Favorites'), findsOneWidget);
+        final panel = find.byKey(const Key('viewerPanel'));
+        for (final action in [
+          back,
+          find.byKey(const Key('viewerSaveShareButton')),
+          find.byKey(const Key('viewerTitleChip')),
+          find.byKey(const Key('viewerEditParametersAction')),
+        ]) {
+          expect(
+            tester.getRect(action).bottom,
+            lessThanOrEqualTo(tester.getRect(panel).top),
+            reason: '$action',
+          );
+        }
+        await tester.ensureVisible(find.text('Favorites'));
+        await tester.pumpAndSettle();
+        expect(find.text('Favorites').hitTestable(), findsOneWidget);
+        await tester.tap(find.text('Favorites'));
+        await tester.pumpAndSettle();
+        expect(find.text('No favorites yet'), findsOneWidget);
+        expect(back.hitTestable(), findsOneWidget);
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+        expect(back.hitTestable(), findsOneWidget);
+        expect(find.text('Favorites'), findsNothing);
+      },
+    );
   }
 
-  testWidgets('History clears the extra row for desktop Report', (tester) async {
+  testWidgets('History clears the extra row for desktop Report', (
+    tester,
+  ) async {
     await open(tester, size: const Size(320, 640), toolbarOnly: true);
     final back = find.byKey(const Key('viewerBackToCatalogButton'));
     await tester.longPress(back);
@@ -326,11 +355,29 @@ void main() {
       back,
       find.byKey(const Key('viewerEditParametersAction')),
       find.byTooltip('Report fractal'),
+      find.byKey(const Key('viewerSaveShareButton')),
     ]) {
       expect(action.hitTestable(), findsOneWidget);
       expect(tester.getRect(action).bottom, lessThanOrEqualTo(panel.top));
     }
   }, variant: TargetPlatformVariant.only(TargetPlatform.linux));
+
+  testWidgets('History fits a long current indicator at large text', (
+    tester,
+  ) async {
+    await open(
+      tester,
+      size: const Size(320, 640),
+      toolbarOnly: true,
+      large: true,
+      scale: 2,
+      locale: const Locale('tr'),
+    );
+    await tester.longPress(find.byKey(const Key('viewerBackToCatalogButton')));
+    await tester.pumpAndSettle();
+    expect(find.text('BURADASINIZ'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('two long RTL titles keep their full names and clear actions', (
     tester,
@@ -362,6 +409,15 @@ void main() {
       );
       final back = find.byKey(const Key('viewerBackToCatalogButton'));
       expect(tester.getSize(back), const Size.square(56));
+      final share = find.byKey(const Key('viewerSaveShareButton'));
+      final controls = tester.getRect(
+        find.byKey(const Key('viewerEditParametersAction')),
+      );
+      final trailing = controls.top == tester.getRect(share).top
+          ? controls.right
+          : tester.getRect(share).right + 8;
+      final center = (trailing + tester.getRect(back).left - 12) / 2;
+      expect(tester.getCenter(title).dx, closeTo(center, 0.5));
       expect(tester.getRect(title).overlaps(tester.getRect(back)), isFalse);
       for (final control
           in find.byType(FloatingActionButtonWidget).evaluate()) {

@@ -10,7 +10,7 @@ import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/features/number_walls/number_wall_presentation.dart';
 
 /// Owns exactly the committed field, materialized palette and viewport from
-/// sheet opening. Neither navigation nor a late validation job can replace it.
+/// image submission. Neither navigation nor a late validation job can replace it.
 class NumberWallExportCapture {
   NumberWallExportCapture._(
       this.module, this.grid, this.style, this.view, this.params);

@@ -1,10 +1,10 @@
 # Share links
 
-In the viewer, tap **Share → Copy link** to copy the full current view URL immediately. No image is written. The clipboard action works even when a preview or image export is unavailable. If copying fails, retry in the open sheet.
+Tap **Share** in the viewer’s trailing top corner. Pan or zoom on the exposed artwork to adjust the view while the panel stays open. **Copy link** copies the full view URL at the moment you press it, even while the preview is refreshing. No image is written. The clipboard action works even when a preview or image export is unavailable. If copying fails, retry in the open panel.
 
 **Include interactive link** is on by default. It controls the URL in the image caption, including **Share** from a save confirmation. It does not affect copying the link or sharing a loop. The switch is stored separately from the last successful image settings. Neither preference stores a URL, view, quote or destination. Holding **Share** saves the current view using those image settings (initially screen PNG).
 
-The preview follows viewer changes. Image submission freezes the view and caption together, before destination selection. Fractal Forge uses one viewer-state link builder for the share sheet and the captions attached to image and GIF exports. For the same state and link form, they produce the same base URL. Image exports use the export option for transparency and, for Number Walls, the frozen capture state. GIF links open at the first camera keyframe and can also carry the rest of the loop.
+The preview follows viewer changes. Image submission freezes the view and caption together, before destination selection. Fractal Forge uses one viewer-state link builder for the Share panel and the captions attached to image and GIF exports. For the same state and link form, they produce the same base URL. Image exports use the export option for transparency and, for Number Walls, the frozen capture state. GIF links open at the first camera keyframe and can also carry the rest of the loop.
 
 ## What a link carries
 
@@ -45,7 +45,7 @@ For example, consider a Julia link with `z=2`, `x=0.1`, and `p.juliaCReal=-0.7`.
 
 The duration is a whole number from 1 to 15 seconds. A link can include at most eight keyframes (A plus seven deltas); `l` can be at most 1500 characters, string parameter values are still capped at 256 characters, and the entire link still has the 4096-character cap. If the loop does not fit, the caption links to A without `l` and says “The loop was too large for the link.” Remove keyframes or simplify them and export again to share a playable loop.
 
-Opening the link loads the loop paused. An invalid `l` opens A with no linked loop and no on-screen error; ask the sender to resend the original link. Duplicate `l` values reject the link. Modules without looper controls ignore `l`. Share-sheet and image-export links do not include it.
+Opening the link loads the loop paused. An invalid `l` opens A with no linked loop and no on-screen error; ask the sender to resend the original link. Duplicate `l` values reject the link. Modules without looper controls ignore `l`. Share panel and image-export links do not include it.
 
 ## Limits
 

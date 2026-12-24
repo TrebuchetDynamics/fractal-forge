@@ -7084,6 +7084,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Çift dokunarak yakınlaştırma';
 
   @override
+  String get controlsShowShare => 'Paylaş düğmesini göster';
+
+  @override
   String get controlsViewerToolbar => 'Görüntüleyici araç çubuğu';
 
   @override

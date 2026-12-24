@@ -11,7 +11,7 @@ Full fractal viewer screen - the main interactive experience. Integrates the ren
 
 | File                         | Description                                                                                                                                                 |
 | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `fractal_viewer_screen.dart` | `FractalViewerScreen` - full-screen fractal viewer with the controls HUD overlay, toolbar buttons (presets, export), and overlay widgets (debug, auto-explore) |
+| `fractal_viewer_screen.dart` | `FractalViewerScreen` - full-screen fractal viewer with the controls HUD overlay, toolbar buttons, header Share panel, and overlay widgets (debug, auto-explore) |
 | `chrome/viewer_chrome_layout.dart` | `ViewerChromeLayout` - pure placement value for the header, tools and controls regions; the short-viewport rules are tested here as data |
 
 ## For AI Agents
@@ -21,7 +21,7 @@ Full fractal viewer screen - the main interactive experience. Integrates the ren
 - Requires FractalController provided via Provider ancestor
 - Known issue: `ProviderNotFoundException` if provider not wrapped around viewer route
 - Assembles multiple feature widgets: renderer, controls, presets, export
-- Toolbar provides access to presets sheet, export sheet
+- Header Share opens the viewer-local panel; hold saves directly. Editing a draft must not acquire an export session.
 - A quick press on the toolbar's Edit button randomizes the parameters and a hold opens Controls. This is an owner decision; do not swap the two actions. See [ADR 0007](../../../docs/adr/0007-edit-quick-press-randomizes-parameters.md).
 - Route owners can use a `GlobalKey<FractalViewerRouteState>` to read `isNavigationBlocked` before replacing controller state. The narrow handle covers export destination selection, active export flow, looper export selection, and coordinator-owned work; the concrete viewer state remains private.
 - The single header catalog button returns on tap/Enter. Hold or Shift+Enter opens History and Favorites through the same panel host when history is available. Use the active pane and the provider replay guards. Catalog stars mark modules, not saved views; Undo/Redo remain separate.

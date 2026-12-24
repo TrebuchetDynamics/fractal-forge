@@ -2438,6 +2438,7 @@
   "controlsDragSensitivityValue": "{factor}×",
   "@controlsDragSensitivityValue": {"description": "Invariant: Multiplication notation and the supplied numeric value are language independent."},
   "controlsDoubleTapZoom": "Zoom con doble toque",
+  "controlsShowShare": "Mostrar Compartir",
   "controlsViewerToolbar": "Herramientas del visor",
   "controlsRestoreToolbar": "Restaurar barra de herramientas",
   "controlsRestoreToolbarConfirm": "¿Mostrar todas las herramientas en su orden original?",

@@ -3059,6 +3059,7 @@
     "description": "Invariant: The multiplier follows the numeric sensitivity factor."
   },
   "controlsDoubleTapZoom": "Chạm hai lần để thu phóng",
+  "controlsShowShare": "Hiện nút Chia sẻ",
   "controlsViewerToolbar": "Thanh công cụ trình xem",
   "controlsRestoreToolbar": "Khôi phục thanh công cụ",
   "controlsRestoreToolbarConfirm": "Hiển thị tất cả công cụ theo thứ tự ban đầu?",

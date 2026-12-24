@@ -3035,6 +3035,7 @@
     "description": "Invariant: The sensitivity factor is written as a multiplier."
   },
   "controlsDoubleTapZoom": "Увеличение двойным касанием",
+  "controlsShowShare": "Показывать кнопку «Поделиться»",
   "controlsViewerToolbar": "Панель просмотра",
   "controlsRestoreToolbar": "Восстановить панель инструментов",
   "controlsRestoreToolbarConfirm": "Показать все инструменты в исходном порядке?",

@@ -7018,6 +7018,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get controlsDoubleTapZoom => 'แตะสองครั้งเพื่อซูม';
 
   @override
+  String get controlsShowShare => 'แสดงปุ่มแชร์';
+
+  @override
   String get controlsViewerToolbar => 'แถบเครื่องมือตัวดู';
 
   @override

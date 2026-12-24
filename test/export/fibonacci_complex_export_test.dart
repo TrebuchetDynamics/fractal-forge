@@ -286,6 +286,8 @@ void main() {
               ? 'La salida CPU solo tiene RGB'
               : 'CPU output is RGB only'),
           findsOneWidget);
+      expect(find.byKey(const Key('viewerShareLinkAction')).hitTestable(),
+          findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
       await tester.pumpAndSettle();
     }

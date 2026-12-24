@@ -461,6 +461,7 @@ class _HarnessState extends State<_Harness>
           ),
         ),
       ),
+      withShare: true,
     );
   }
 }

@@ -141,8 +141,9 @@ void main() {
     final first = tester.getRect(
       find.byKey(const ValueKey('viewerPlayButton')),
     );
+    expect(find.byKey(const Key('viewerSaveShareButton')), findsNothing);
     final last = tester.getRect(
-      find.byKey(const ValueKey('viewerSaveShareButton')),
+      find.byKey(const ValueKey('viewerTextOverlayFab')),
     );
     expect(last.top, first.top, reason: 'All tools must share one row');
     expect(
@@ -172,7 +173,6 @@ void main() {
       'viewerControlsButton',
       'viewerPaletteButton',
       'viewerRandomFractalFab',
-      'viewerSaveShareButton',
     ]) {
       expect(find.byKey(ValueKey(key)), findsOneWidget, reason: key);
     }
@@ -191,7 +191,6 @@ void main() {
       'viewerControlsButton',
       'viewerPaletteButton',
       'viewerRandomFractalFab',
-      'viewerSaveShareButton',
     ]) {
       final rect = tester.getRect(find.byKey(ValueKey(key)));
       expect(rect.top, greaterThanOrEqualTo(toolbar.top), reason: key);
@@ -199,7 +198,7 @@ void main() {
       expect(rect.bottom, lessThanOrEqualTo(toolbar.bottom), reason: key);
       rows.update(rect.top, (count) => count + 1, ifAbsent: () => 1);
     }
-    expect(rows.values.toList(), [6]);
+    expect(rows.values.toList(), [5]);
     expect(toolbar.height, 48);
     expect(find.byKey(const ValueKey('viewerOverflowMenu')), findsNothing);
     expect(find.byKey(const ValueKey('viewerDismissRandomHint')), findsNothing);
@@ -314,7 +313,6 @@ void main() {
       'viewerControlsButton',
       'viewerPaletteButton',
       'viewerRandomFractalFab',
-      'viewerSaveShareButton',
       'viewerFullscreenButton',
       'viewerKaleidoscopeFab',
       'viewerFourierFab',

@@ -230,6 +230,14 @@ void main() {
         tester.widget<Slider>(find.byKey(const Key('gaussianGrowthScrubber')));
     expect(slider.value, 4,
         reason: 'Export ownership loss must stop growth playback');
+    final copy = find.byKey(const Key('viewerShareLinkAction'));
+    expect(copy, findsOneWidget);
+    // Switching surfaces keeps the same controller and module but replaces
+    // the capture boundary. The Walk panel must not follow it into Explore.
+    await tester.tap(find.text('Explore'));
+    await tester.pumpAndSettle();
+    expect(plot, findsNothing);
+    expect(copy, findsNothing);
     await tester.pumpWidget(const SizedBox());
   });
 

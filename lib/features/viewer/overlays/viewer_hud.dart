@@ -175,10 +175,13 @@ Widget _viewerBuildViewerTitleChip(
         height: 1.25,
       );
   const padding = EdgeInsets.symmetric(horizontal: 8, vertical: 4);
+  // Keep the inline power together: wrapping it can move the toolbar
+  // anchor offscreen when Reset removes the readout on short layouts.
   // Reserve the same wrapped height used by the header so the comparison
   // never overlaps banners, rails or controls on narrow/large-text layouts.
   final painter = TextPainter(
     text: TextSpan(text: text, style: style),
+    maxLines: showComparison ? null : 1,
     textDirection: Directionality.of(context),
     textScaler: MediaQuery.textScalerOf(context),
   )..layout(maxWidth: math.max(0, maxWidth - padding.horizontal));
@@ -207,7 +210,9 @@ Widget _viewerBuildViewerTitleChip(
               color: colors.surface,
               borderRadius: BorderRadius.circular(8),
             ),
-            child: Text(text, style: style),
+            child: showComparison
+                ? Text(text, style: style)
+                : FittedBox(fit: BoxFit.scaleDown, child: Text(text, style: style)),
           ),
         ),
       ),
@@ -230,6 +235,8 @@ Widget _viewerBuildChromeHeader(
   Widget? trailing,
   Widget? debugReport,
   Widget? controls,
+  Widget? share,
+  required bool stackTitle,
   required bool stackActions,
   Widget? below,
 }) {
@@ -239,7 +246,17 @@ Widget _viewerBuildChromeHeader(
   final title = showTitle
       ? _viewerBuildViewerTitleChip(context, controller, compact: compact)
       : null;
+  final titleGroup = title == null
+      ? null
+      : Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            title,
+            if (extra != null) ...[const SizedBox(height: 8), extra],
+          ],
+        );
   final row = Row(
+    crossAxisAlignment: CrossAxisAlignment.start,
     children: [
       if (showBack)
         _viewerBuildBackButton(
@@ -248,17 +265,11 @@ Widget _viewerBuildChromeHeader(
           onPressed: onBack,
           onHistory: onHistory,
         ),
-      if (showBack && showTitle) const SizedBox(width: 12),
-      if (title != null)
-        Expanded(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              title,
-              if (extra != null) ...[const SizedBox(height: 8), extra],
-            ],
-          ),
-        ),
+      if (showBack && showTitle && !stackTitle) const SizedBox(width: 12),
+      if (titleGroup != null && !stackTitle)
+        Expanded(child: titleGroup)
+      else if (share != null)
+        const Spacer(),
       if (!stackActions && favorite != null) ...[
         const SizedBox(width: 8),
         favorite,
@@ -272,6 +283,7 @@ Widget _viewerBuildChromeHeader(
         const SizedBox(width: 8),
         debugReport,
       ],
+      if (share != null) ...[const SizedBox(width: 8), share],
     ],
   );
   if (!stackActions && below == null) return row;
@@ -280,13 +292,17 @@ Widget _viewerBuildChromeHeader(
     mainAxisSize: MainAxisSize.min,
     children: [
       row,
+      if (stackTitle && titleGroup != null) Center(child: titleGroup),
       if (stackActions)
-        Wrap(spacing: 8, children: [
-          if (favorite != null) favorite,
-          if (trailing != null) trailing,
-          if (controls != null) controls,
-          if (debugReport != null) debugReport,
-        ]),
+        Wrap(
+          spacing: 8,
+          children: [
+            if (favorite != null) favorite,
+            if (trailing != null) trailing,
+            if (controls != null) controls,
+            if (debugReport != null) debugReport,
+          ],
+        ),
       if (below != null) below,
     ],
   );

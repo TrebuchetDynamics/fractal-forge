@@ -23,6 +23,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   FractalController _activeController(BuildContext context);
   GlobalKey _activeBoundaryKey();
   Uri _shareUriFor(FractalController controller);
+  ViewerPanelHost get _panels;
 
   // Successful notices belong to this viewer, not to the app-wide queue.
   final _exportNoticeMessenger = GlobalKey<ScaffoldMessengerState>();
@@ -79,10 +80,19 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   String? get _activeQuoteText;
   TextOverlayController get _textOverlay;
   bool get _exporting => _exportSession.isExporting;
-  // The modal pauses playback, but editing a draft does not own the renderer,
-  // the export coordinator or navigation. Only a submission does.
-  bool _shareDraftOpen = false;
-  bool get _exportFlowActive => !_shareDraftOpen && _exportSession.freezeFrame;
+  bool get _exportFlowActive => _exportSession.freezeFrame;
+
+  // A lost owner must cancel encoding before the service commits the file,
+  // not just suppress the share and notice after exportWithOptions returns.
+  Object? _imageOwner;
+  ExportCancellationToken? _imageToken;
+  bool get _ownsImage => mounted && _imageOwner == _panels.owner();
+
+  void _invalidateImage() {
+    _imageOwner = null;
+    _imageToken?.cancel();
+  }
+
   bool get _freezeFrameForExport => _exportSession.freezeFrame;
   double? get _exportProgress => _exportSession.progress;
 
@@ -119,6 +129,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     final shouldResume = _exportSession.resumeAutoExploreWhenFinished;
     _resumeAutoExploreAfterExportFlowIfNeeded(shouldResume);
     _exportSession = _exportSession.finish();
+    _imageOwner = null;
+    _imageToken = null;
     _numberWallExportCapture = null;
   }
 
@@ -434,63 +446,69 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     return _exportService.capturePng(boundary, pixelRatio: ratio);
   }
 
-  Future<void> _openExport(BuildContext context) async {
-    if (_exportSession.freezeFrame) return;
+  void _openExport(BuildContext context) {
+    if (_exportFlowActive || _panels.active?.tool == ViewerTool.saveShare) {
+      return;
+    }
     final controller = _activeController(context);
     final settings = context.read<RendererSettingsService?>();
+    final trigger = _panels.trigger(ViewerTool.saveShare);
     _looperController?.stop();
-    final resume = _pauseAutoExploreForExportFlow();
-    setState(() {
-      _shareDraftOpen = true;
-      _exportSession = _exportSession.openSheet(
-        resumeAutoExploreWhenFinished: resume,
-      );
-    });
-    try {
-      await showAppBottomSheet<void>(
-        context: context,
-        constraints: const BoxConstraints(maxWidth: 720),
-        builder: (sheetContext) => ListenableBuilder(
-          listenable: controller,
-          builder: (_, __) {
-            final module = controller.module;
-            return ExportOptionsSheet(
-              key: ValueKey(module.id),
+    // Pause autonomous playback, not the renderer or the camera. A successful
+    // submission transfers responsibility for resuming to the export session.
+    var resume = _pauseAutoExploreForExportFlow();
+    _panels.show(
+      tool: ViewerTool.saveShare,
+      // A hidden or replaced header can leave a detached focus context.
+      trigger: trigger.context?.mounted == true ? trigger : null,
+      header: true,
+      title: AppLocalizations.of(context)!.actionShare,
+      preferredSize: const Size(520, 560),
+      onClose: (reason) {
+        if (!_exportFlowActive && reason != ViewerPanelClose.detached) {
+          _resumeAutoExploreAfterExportFlowIfNeeded(resume);
+        }
+      },
+      builder: (_, panel) => ListenableBuilder(
+        listenable: controller,
+        builder: (panelContext, _) {
+          if (!panel.isCurrent) return const SizedBox.shrink();
+          final module = controller.module;
+          return Padding(
+            padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+            child: ExportOptionsSheet(
               initialOptions: _imageOptions(context, module.id),
               fractalType: module.id,
-              fractalName: module.displayName(
-                AppLocalizations.of(sheetContext)!,
-              ),
+              fractalName: module.displayName(AppLocalizations.of(panelContext)!),
               uri: _shareUriFor(controller),
+              readUri: () => panel.isCurrent ? _shareUriFor(controller) : null,
               capturePreview: _captureSharePreview,
               includeLink: settings?.includeInteractiveLink ?? true,
-              onIncludeLinkChanged: settings?.setIncludeInteractiveLink,
+              onIncludeLinkChanged: (value) {
+                if (panel.isCurrent) settings?.setIncludeInteractiveLink(value);
+              },
               getPreferredExportDirectoryPath:
                   _exportService.getPreferredExportDirectoryPath,
+              onClose: panel.close,
               onSubmit: (submission) {
-                if (!mounted ||
-                    !_shareDraftOpen ||
-                    ModalRoute.of(sheetContext)?.isCurrent != true) return;
-                Navigator.of(sheetContext).pop();
-                setState(() => _shareDraftOpen = false);
-                _submitImage(context, submission);
+                if (!panel.isCurrent || _exportFlowActive) return;
+                _submitImage(context, submission, panel: panel, resume: resume);
+                // A rejected prerequisite leaves the link available, but no
+                // longer owns playback. Otherwise the session took ownership.
+                if (panel.isCurrent) {
+                  _resumeAutoExploreAfterExportFlowIfNeeded(resume);
+                }
+                resume = false;
               },
-            );
-          },
-        ),
-      );
-    } finally {
-      if (mounted && _shareDraftOpen) {
-        setState(() {
-          _shareDraftOpen = false;
-          _finishExportFlow();
-        });
-      }
-    }
+            ),
+          );
+        },
+      ),
+    );
   }
 
   Future<void> _saveCurrentImage(BuildContext context) async {
-    if (_exportSession.freezeFrame) return;
+    if (_exportFlowActive || _panels.active?.tool == ViewerTool.saveShare) return;
     final controller = _activeController(context);
     final options = _imageOptions(context, controller.module.id);
     final includeLink =
@@ -526,18 +544,32 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
   Future<void> _submitImage(
     BuildContext context,
-    ExportSheetSubmission submission,
-  ) async {
-    if (submission.action == ExportAction.setWallpaper) {
-      await _openWallpaper(context);
-      return;
-    }
+    ExportSheetSubmission submission, {
+    ViewerPanel? panel,
+    bool resume = false,
+  }) async {
     final controller = _activeController(context);
-    if (_requiresGpuForExport(context, controller) ||
-        !_freezeNumberWallForExport(context)) {
-      if (_exportSession.freezeFrame) setState(_finishExportFlow);
+    final wallpaper = submission.action == ExportAction.setWallpaper;
+    if (_exportService.coordinator.isBusy) {
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context).showSnackBar(appFeedbackSnackBar(
+        message: l10n.exportFailed(l10n.failureBusy),
+        success: false,
+      ));
       return;
     }
+    if (_requiresGpuForExport(context, controller) ||
+        (!wallpaper && !_freezeNumberWallForExport(context))) return;
+
+    // Claim synchronously, before releasing the draft or awaiting a picker.
+    final shouldResume = _pauseAutoExploreForExportFlow() || resume;
+    _imageOwner = _panels.owner();
+    setState(() {
+      _exportSession = _exportSession.openSheet(
+        resumeAutoExploreWhenFinished: shouldResume,
+      );
+    });
+    FractalRenderer.stopCameraMotion(_activeBoundaryKey());
     // The renderer freeze does not suspend controller timers. Stop them at
     // submission so the boundary cannot drift from the caption in the picker.
     final looper = _looperController;
@@ -546,18 +578,15 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       controller.cancelParamAnimation();
       _viewerRecordHistory(context, immediate: true);
     }
-    if (!_exportSession.freezeFrame) {
-      final resume = _pauseAutoExploreForExportFlow();
-      setState(() {
-        _exportSession = _exportSession.openSheet(
-          resumeAutoExploreWhenFinished: resume,
-        );
-      });
+    if (wallpaper) {
+      panel?.close(ViewerPanelClose.action);
+      return _openWallpaper(context);
     }
     final share = submission.action == ExportAction.saveAndShare;
     if (controller.module.id == 'langton_ant') {
       return _exportLangtonAnt(
         context,
+        panel: panel,
         share: share,
         includeLink: submission.includeLink,
       );
@@ -565,6 +594,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     await _performExport(
       context,
       submission.options,
+      panel: panel,
       shareAfterSave: share,
       includeLink: submission.includeLink,
     );
@@ -572,6 +602,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
 
   Future<void> _exportLangtonAnt(
     BuildContext context, {
+    required ViewerPanel? panel,
     required bool share,
     required bool includeLink,
   }) async {
@@ -586,6 +617,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       setState(_finishExportFlow);
       return;
     }
+    panel?.close(ViewerPanelClose.action);
     final ratio = MediaQuery.devicePixelRatioOf(context);
     final messenger = ScaffoldMessenger.of(context);
     final controller = _activeController(context);
@@ -599,17 +631,21 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       await _exportService.coordinator.run<void>(ExportKind.image, (
         token,
       ) async {
+        _imageToken = token;
         final png = await _exportService.capturePng(
           boundary,
           pixelRatio: ratio,
         );
         token.throwIfCancelled();
+        if (!_ownsImage) return;
         if (!await _exportService.chooseLinuxExportDirectory()) return;
         token.throwIfCancelled();
+        if (!_ownsImage) return;
         final decoded = img.decodePng(png);
         if (decoded == null) throw const FormatException('Invalid PNG data');
-        final result = await _exportService.saveExportBytes(
+        final result = await _exportService.saveExportBytesCancellable(
           png,
+          cancellationToken: token,
           filename: _exportService.generateFilename(
             format: ExportFormat.png,
             fractalType: 'langton_ant',
@@ -618,7 +654,9 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           width: decoded.width,
           height: decoded.height,
         );
+        if (!_ownsImage) return;
         await _exportService.saveExportResult(result);
+        if (!_ownsImage) return;
         Object? shareError;
         if (share) {
           try {
@@ -627,7 +665,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
             shareError = error;
           }
         }
-        if (!mounted || noticeRevision != _noticeRevision) return;
+        if (!_ownsImage || noticeRevision != _noticeRevision) return;
         _showExportCompletionSnackBar(
           context,
           l10n,
@@ -658,6 +696,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   Future<void> _performExport(
     BuildContext context,
     ExportOptions options, {
+    required ViewerPanel? panel,
     required bool shareAfterSave,
     required bool includeLink,
   }) async {
@@ -758,6 +797,8 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       return;
     }
 
+    // Keep Copy link reachable until all synchronous image checks pass.
+    panel?.close(ViewerPanelClose.action);
     final bool directoryChosen;
     try {
       directoryChosen = await _exportService.chooseLinuxExportDirectory();
@@ -774,7 +815,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       return;
     }
     if (!mounted) return;
-    if (!directoryChosen) {
+    if (!directoryChosen || !_ownsImage) {
       setState(() {
         _finishExportFlow();
       });
@@ -794,10 +835,12 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         await Future.delayed(const Duration(milliseconds: 100));
       }
 
+      if (!_ownsImage) return;
       final (result, usedFallback, shareError) =
           await _exportService.coordinator.run<(ExportResult, bool, Object?)>(
         ExportKind.image,
         (token) async {
+          _imageToken = token;
           late final ExportResult result;
           var usedFallback = false;
           try {
@@ -841,6 +884,9 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           } catch (primaryError) {
             // A boundary fallback would recapture mutable/new navigation state
             // and could turn a GPU alpha failure into an opaque CPU success.
+            if (!_ownsImage) {
+              throw const ExportCancelledException();
+            }
             if (numberWallCapture != null || frozenPng != null ||
                 fibonacciCapture != null) rethrow;
             _log.error(
@@ -862,6 +908,9 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
             usedFallback = true;
           }
 
+          if (!_ownsImage) {
+            throw const ExportCancelledException();
+          }
           // A native file is complete once its rename commits. Cancellation
           // after that point may skip sharing, but must not hide the saved file.
           final committedNativeFile = !kIsWeb && result.file != null;
@@ -894,6 +943,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
         },
       );
 
+      if (!_ownsImage) return;
       // A completed native save survives a failed platform handoff. Remember
       // explicit choices, but not Feedback Loop's forced opaque PNG background.
       if (settings != null &&
@@ -910,7 +960,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       }
       if (mounted) {
         await HapticService.heavy();
-        if (!mounted) return;
+        if (!_ownsImage) return;
         context.read<ExplorationStatsService?>()?.recordScreenshot();
         if (shareError == null && noticeRevision != _noticeRevision) return;
         _showExportCompletionSnackBar(
@@ -937,7 +987,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       }
     } finally {
       if (numberWallCapture == null && frozenPng == null &&
-          fibonacciCapture == null) {
+          fibonacciCapture == null && controller.module == exportModule) {
         _setExportTransparency(controller, previousTransparency);
       }
       if (mounted) {
@@ -1027,29 +1077,14 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
   }
 
   Future<void> _openWallpaper(BuildContext context) async {
-    if (_requiresGpuForExport(context, _activeController(context))) {
-      if (_exportSession.freezeFrame) setState(_finishExportFlow);
-      return;
-    }
     _log.info('action', 'Open wallpaper');
     final canSetWallpaper = ExportActionAvailability.canSetWallpaper(
       isWeb: kIsWeb,
       platform: defaultTargetPlatform,
     );
     if (!canSetWallpaper) {
-      if (mounted && _exportSession.freezeFrame) {
-        setState(_finishExportFlow);
-      }
+      setState(_finishExportFlow);
       return;
-    }
-
-    if (!_exportSession.freezeFrame) {
-      final shouldResumeAutoExplore = _pauseAutoExploreForExportFlow();
-      setState(() {
-        _exportSession = _exportSession.openSheet(
-          resumeAutoExploreWhenFinished: shouldResumeAutoExplore,
-        );
-      });
     }
 
     final options = await WallpaperOptionsSheet.show(
@@ -1058,7 +1093,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     );
     if (!mounted) return;
 
-    if (options == null) {
+    if (options == null || !_ownsImage) {
       setState(_finishExportFlow);
       return;
     }
@@ -1083,12 +1118,13 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
     try {
       final saveCopy =
           options.saveCopy && await _exportService.chooseLinuxExportDirectory();
-      if (!mounted) return;
+      if (!_ownsImage) return;
 
       final (ok, copyFailed) =
           await _exportService.coordinator.run<(bool, bool)>(
         ExportKind.image,
         (token) async {
+          _imageToken = token;
           token.throwIfCancelled();
           // Capture the current frame at the device's native resolution
           // (capped), apply the legibility overlay, then hand it to the
@@ -1132,6 +1168,9 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
           }
 
           token.throwIfCancelled();
+          if (!_ownsImage) {
+            throw const ExportCancelledException();
+          }
           final ok = await _wallpaperService.setWallpaper(
             styled,
             target: options.target,

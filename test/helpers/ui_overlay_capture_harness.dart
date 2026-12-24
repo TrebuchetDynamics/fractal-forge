@@ -975,6 +975,8 @@ Future<OverlayCaptureResult> captureOverlayRow(
         _ => throw StateError('No title contract $state'),
       };
       final title = switch (state) {
+        'save-share' || 'export-options' => find.descendant(
+            of: _key('viewerPanelHandle'), matching: find.text(titleText)),
         _ when titleText == l10n.actionPlay => find.descendant(
             of: _key('viewerPanelHandle'), matching: find.text(titleText)),
         'theme-selector' => find.descendant(

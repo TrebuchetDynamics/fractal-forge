@@ -3035,6 +3035,7 @@
     "description": "Invariant: The sensitivity multiplier uses the same mathematical notation."
   },
   "controlsDoubleTapZoom": "點兩下縮放",
+  "controlsShowShare": "顯示分享按鈕",
   "controlsViewerToolbar": "檢視器工具列",
   "controlsRestoreToolbar": "還原工具列",
   "controlsRestoreToolbarConfirm": "要依照原始順序顯示全部工具嗎？",

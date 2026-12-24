@@ -7121,6 +7121,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get controlsDoubleTapZoom => 'Zoom per Doppeltipp';
 
   @override
+  String get controlsShowShare => 'Teilen anzeigen';
+
+  @override
   String get controlsViewerToolbar => 'Werkzeugleiste der Ansicht';
 
   @override

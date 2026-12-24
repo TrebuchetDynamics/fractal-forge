@@ -2384,6 +2384,7 @@
   "controlsDragSensitivityValue": "\u2066{factor}×\u2069",
   "@controlsDragSensitivityValue": {"placeholders": {"factor": {"type": "double", "format": "decimalPatternDigits", "optionalParameters": {"decimalDigits": 1}}}, "description": "Invariant: The zoom factor is written as a number and multiplication sign."},
   "controlsDoubleTapZoom": "دو بار دبانے سے بڑائی",
+  "controlsShowShare": "شیئر بٹن دکھائیں",
   "controlsViewerToolbar": "منظر کی اوزار پٹی",
   "controlsRestoreToolbar": "اوزار پٹی بحال کریں",
   "controlsRestoreToolbarConfirm": "کیا تمام اوزار ان کی اصل ترتیب میں دکھائیں؟",

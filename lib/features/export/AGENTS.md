@@ -11,7 +11,7 @@ Image and video export UI dialogs. Provides resolution selection, format options
 
 | File                        | Description                                                                                    |
 | --------------------------- | ---------------------------------------------------------------------------------------------- |
-| `export_options_sheet.dart` | `ExportOptionsSheet` - bottom sheet for single-image export (resolution, transparency, format) |
+| `export_options_sheet.dart` | `ExportOptionsSheet` - inline Share panel content and standalone sheet for single-image export (resolution, transparency, format) |
 | `video_export_sheet.dart`   | `VideoExportSheet` - bottom sheet for video/GIF export (duration, FPS, resolution)             |
 | `batch_export_dialog.dart`  | `BatchExportDialog` - dialog for exporting multiple fractals at once                           |
 

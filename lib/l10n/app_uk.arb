@@ -3038,6 +3038,7 @@
     "description": "Invariant: Drag sensitivity is a multiplier, written with the multiplication sign."
   },
   "controlsDoubleTapZoom": "Збільшення подвійним дотиком",
+  "controlsShowShare": "Показувати кнопку «Поділитися»",
   "controlsViewerToolbar": "Панель інструментів перегляду",
   "controlsRestoreToolbar": "Відновити панель інструментів",
   "controlsRestoreToolbarConfirm": "Показати всі інструменти у початковому порядку?",
