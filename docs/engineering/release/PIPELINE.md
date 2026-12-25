@@ -52,7 +52,10 @@ separately; they do not count toward the result.
 `handed over` requires verified F-Droid source and signed references confirmed
 on GitHub. The report distinguishes a submitted recipe from tag discovery only
 when the initial MR is already merged. Neither proves catalog acceptance.
-[Check the catalog and update pipeline](FDROID.md#check-an-update) separately. The
+Run `./release.sh --fdroid-status N` with the **base** build number to
+[check the catalog and update pipeline](FDROID.md#check-an-update) separately.
+A pending catalog update is not a reason to rerun publication or block the
+[next patch](FDROID.md#releasing-while-an-update-is-pending). The
 `Records:` line points to this attempt's [evidence](#evidence): `summary.json`
 for the final result, or `campaign.json` if publication stopped. The campaign
 can say `partial` even when the final result is `complete`.

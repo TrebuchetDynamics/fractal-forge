@@ -1124,7 +1124,7 @@ class ReleaseResultTest(unittest.TestCase):
         self.assertIn("on the GitHub release", rows[2])
         self.assertIn("handed over", rows[4])
         self.assertIn("no recipe submitted", rows[4])
-        self.assertIn("fdroid_status.py --build 142", rows[4])
+        self.assertIn("./release.sh --fdroid-status 142", rows[4])
         self.assertEqual(hosts, "Not built on this host: Windows, macOS, iOS (no native host)")
         self.assertEqual(records, "Records: release-artifacts/release-1.2.3/summary.json")
         self.assertNotRegex(output, "skipped-unavailable|not-attempted|darwin")
