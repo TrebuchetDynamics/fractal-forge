@@ -26,6 +26,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from release_version import build_number
 
+PLAY_AND_WEB = ("android_play", "web")
 LANES = ("android_play", "fdroid", "web", "linux", "windows", "macos", "ios")
 REQUIRED_CHECKS = {
     "android_play": ("signed_artifacts", "android_device_journey"),
@@ -1411,7 +1412,8 @@ def _generate_subset_evidence(campaign_path: Path, artifact_dir: Path, campaign:
             "stage_logs": [str(path) for path in (generation_log, verify_log) if path]}
 
 
-def prepare(version: str, build_number: str, artifact_dir: Path, campaign_path: Path) -> dict[str, Any]:
+def prepare(version: str, build_number: str, artifact_dir: Path, campaign_path: Path,
+            *, play_and_web: bool = False) -> dict[str, Any]:
     identity = frozen_identity(version, build_number)
     stage_log_dir = artifact_dir / "stage-logs" / f"{identity['commit']}-{time.time_ns()}"
     stage_log_dir.mkdir(parents=True, exist_ok=True)
@@ -1431,6 +1433,9 @@ def prepare(version: str, build_number: str, artifact_dir: Path, campaign_path: 
                "stage_logs": [], "status": "pending", "stage": None,
                "reason": None, "publication": "not-attempted"}
         lanes[lane] = row
+        if play_and_web and lane not in PLAY_AND_WEB:
+            row.update(status="skipped-unavailable", stage="scope", reason="Excluded by --play-and-web")
+            continue
         if shared_error:
             row.update(status="skipped-failed", stage="shared-gate", reason=shared_error)
             row["stage_logs"] = [str(path) for path in sorted(stage_log_dir.glob("*.json"))]
@@ -1479,6 +1484,8 @@ def prepare(version: str, build_number: str, artifact_dir: Path, campaign_path: 
                 "lanes": lanes,
                 "verified_artifacts": [item for row in qualified for item in row["artifacts"]],
                 "publishers_called": False, "evidence": None}
+    if play_and_web:
+        campaign["play_and_web"] = True
     _write_campaign(campaign_path, campaign)
     try:
         campaign["evidence"] = _generate_subset_evidence(campaign_path, artifact_dir, campaign, stage_log_dir)
@@ -1560,8 +1567,14 @@ def _publisher_unavailable(lane: str) -> str | None:
     return None
 
 
-def publish(version: str, build_number: str, artifact_dir: Path, campaign_path: Path) -> dict[str, Any]:
+def publish(version: str, build_number: str, artifact_dir: Path, campaign_path: Path,
+            *, play_and_web: bool = False) -> dict[str, Any]:
     campaign, identity = _read_campaign(campaign_path, version, build_number)
+    if bool(campaign.get("play_and_web")) != play_and_web:
+        raise ValueError("publication scope differs from preparation")
+    if play_and_web and any(row.get("status") == "verified" for lane, row in campaign["lanes"].items()
+                            if lane not in PLAY_AND_WEB):
+        raise ValueError("verified lane outside publication scope")
     # The prepare mode normally leaves unqualified lanes out. Revalidate only
     # those explicitly admitted and then publish them through lane-scoped adapters.
     adapters = publisher_adapters()
@@ -1591,6 +1604,7 @@ def publish(version: str, build_number: str, artifact_dir: Path, campaign_path: 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--play-and-web", action="store_true", help="only release Google Play and the website")
     parser.add_argument("--best-effort", action="store_true", required=True)
     modes = parser.add_mutually_exclusive_group(required=True)
     modes.add_argument("--prepare", metavar="X.Y.Z")
@@ -1608,9 +1622,9 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(f"{version} requires --build-number={expected}")
     artifact_dir, campaign_path = args.artifact_dir.resolve(), args.campaign_file.resolve()
     if args.prepare:
-        result = prepare(version, args.build_number, artifact_dir, campaign_path)
+        result = prepare(version, args.build_number, artifact_dir, campaign_path, play_and_web=args.play_and_web)
     else:
-        result = publish(version, args.build_number, artifact_dir, campaign_path)
+        result = publish(version, args.build_number, artifact_dir, campaign_path, play_and_web=args.play_and_web)
     print(json.dumps({"status": result["status"], "campaign": str(campaign_path),
                       "verified_lanes": sum(row.get("status") == "verified" for row in result["lanes"].values()),
                       "published_lanes": sum(row.get("publication") == "published" for row in result["lanes"].values())}))

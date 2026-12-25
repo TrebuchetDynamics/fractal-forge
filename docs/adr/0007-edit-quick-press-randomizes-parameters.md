@@ -37,3 +37,9 @@ With two or more presets, glide to a randomly chosen distinct preset, moving its
 ## Amendment 2026-12-23
 
 [Issue #1076](https://github.com/TrebuchetDynamics/fractal-forge/issues/1076) removes the Tools menu referenced in the earlier amendments. The tap-accessible route to Controls is now the viewer header (`viewerEditParametersAction`), even when Edit is hidden. Hold Mix for random options. The original Edit decision stands: a quick press randomizes, a hold opens Controls.
+
+## Amendment 2026-12-24
+
+The owner reported that Edit moved the camera instead of changing parameters. This supersedes the camera and preset fallbacks in the December 12 and 21 amendments for viewer parameter actions. Quick Edit must keep pan, zoom, rotation and the deep anchor fixed throughout the animation. Hold still opens Controls.
+
+Randomize shape parameters first. If none can change, vary iterations and bailout within the module's allowed ranges, respecting explicit exclusions. Preserve the palette. Keep the current state if nothing can vary. At deep zoom, keep the Burning Ship power that supports the current zoom. Number Wall retains its dedicated randomizer. General scene randomization and looper camera sampling remain separate.

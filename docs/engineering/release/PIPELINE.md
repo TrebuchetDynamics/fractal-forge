@@ -12,6 +12,9 @@ executor. The only GitLab contact is F-Droid's [fdroiddata merge request](FDROID
 For an explicit release request, run **`./release.sh`** from the root of a
 clean checkout on the [provisioned host](#prerequisites). This publishes the
 next patch to all qualified production destinations, not just Google Play.
+For a Play and website release only, use `./release.sh --play-and-web`.
+Keep this flag for dry runs and retries. It skips other builds, GitHub
+distribution and F-Droid submission while retaining the shared checks.
 Use `./release.sh --dry-run` to preview the identity, readiness and store
 notes without starting Waydroid or publishing. Planning fetches Git refs
 and checks live Play inventory. No version arithmetic or shell exports are

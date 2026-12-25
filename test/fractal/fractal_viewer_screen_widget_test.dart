@@ -695,10 +695,10 @@ class _SinglePowerEditController extends FractalController {
   int edits = 0;
 
   @override
-  void randomizeParams({bool animate = true, math.Random? random}) {
+  void randomizeEditParams({bool animate = true, math.Random? random}) {
     edits++;
     // This draw changes Power but leaves Mandelbulb's ray steps at 120.
-    super.randomizeParams(animate: animate, random: math.Random(121));
+    super.randomizeEditParams(animate: animate, random: math.Random(121));
   }
 }
 
@@ -5686,13 +5686,15 @@ void main() {
           expectNoticeClearOfToolbar();
         }
 
-        final before = controller.view;
+        final before = _cameraBytes(controller.view);
+        final params = controller.params;
         final edit = find.byKey(const ValueKey('viewerControlsButton'));
         await tester.ensureVisible(edit);
         await tester.tapAt(tester.getCenter(edit));
+        await tester.pump(const Duration(milliseconds: 610));
         await tester.pumpAndSettle();
-        expect((controller.view.pan, controller.view.zoom),
-            isNot((before.pan, before.zoom)));
+        expect(_cameraBytes(controller.view), before);
+        expect(controller.params, isNot(params));
         expect(exportService.shareCalls, 0);
         expect(notice, findsNothing);
 
@@ -6812,33 +6814,38 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    testWidgets('preset-only toolbar Edit keeps its hint and is undoable on arrival', (
+    testWidgets('Mandelbrot Edit changes parameters in place through Undo and Redo', (
       tester,
     ) async {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pump(const Duration(milliseconds: 300));
       expect(controller.module.id, 'mandelbrot');
-      final start = _cameraBytes(controller.view);
+      final camera = _cameraBytes(controller.view);
+      final start = controller.params;
       await tester.tap(find.byKey(const ValueKey('viewerControlsButton')));
       await tester.pump(const Duration(milliseconds: 160));
       expect(controller.isAnimatingParams, isTrue);
+      expect(_cameraBytes(controller.view), camera);
       expect(find.textContaining('Hold Edit for Controls'), findsOneWidget);
       await tester.pump(const Duration(milliseconds: 440));
       expect(find.textContaining('Hold Edit for Controls'), findsOneWidget);
-      final edited = _cameraBytes(controller.view);
+      final edited = controller.params;
+      expect(_cameraBytes(controller.view), camera);
       expect(edited, isNot(start));
       expect(historyProvider.historyCount, 2);
       await tester.tap(
         find.byKey(const ValueKey('viewerPreviousFractalButton')),
       );
       await tester.pump(const Duration(milliseconds: 1200));
-      expect(_cameraBytes(controller.view), start);
+      expect(_cameraBytes(controller.view), camera);
+      expect(controller.params, start);
       expect(historyProvider.currentPosition, 1);
       await tester.longPress(
         await revealAction(tester, 'viewerPreviousFractalButton'),
       );
       await tester.pumpAndSettle();
-      expect(_cameraBytes(controller.view), edited);
+      expect(_cameraBytes(controller.view), camera);
+      expect(controller.params, edited);
       expect(historyProvider.currentPosition, 2);
       expect(historyProvider.historyCount, 2);
       await tester.pumpWidget(const SizedBox.shrink());
@@ -7078,14 +7085,14 @@ void main() {
         rendererSettings.dispose();
         rendererSettings = await RendererSettingsService.create();
         await showViewer();
-        final before = controller.view;
+        final before = _cameraBytes(controller.view);
+        final params = controller.params;
         await tapVisibleAction(tester, 'viewerControlsButton');
+        await tester.pump(const Duration(milliseconds: 610));
         await tester.pumpAndSettle();
         expect(hint, findsNothing);
-        expect((
-          controller.view.pan,
-          controller.view.zoom,
-        ), isNot((before.pan, before.zoom)));
+        expect(_cameraBytes(controller.view), before);
+        expect(controller.params, isNot(params));
       },
     );
 
@@ -7332,16 +7339,18 @@ void main() {
         (tester) async {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
-      final before = controller.view;
+      final before = _cameraBytes(controller.view);
+      final params = controller.params;
       final edit = find.byKey(const ValueKey('viewerControlsButton'));
 
       try {
         await tester.tap(edit);
+        await tester.pump(const Duration(milliseconds: 610));
         await tester.pumpAndSettle();
 
         expect(find.byType(FractalControlsHud), findsNothing);
-        expect((controller.view.pan, controller.view.zoom),
-            isNot((before.pan, before.zoom)));
+        expect(_cameraBytes(controller.view), before);
+        expect(controller.params, isNot(params));
 
         await tester.longPress(edit);
         await tester.pumpAndSettle();

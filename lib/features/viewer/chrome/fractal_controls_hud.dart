@@ -428,7 +428,7 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
                 onResetParams: controller.resetParams,
                 onRandomize: () {
                   HapticFeedback.mediumImpact();
-                  controller.randomizeParams();
+                  controller.randomizeEditParams();
                 },
               ),
             ],

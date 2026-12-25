@@ -88,6 +88,26 @@ class ReleasePlatformLanesTest(unittest.TestCase):
                     first.terminate()
                     first.wait(timeout=5)
 
+    def test_play_and_web_restricts_probes_and_fails_closed_before_publication(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        path = root / "campaign.json"
+        with (mock.patch.object(LANES, "frozen_identity", return_value={"commit": "abc"}),
+              mock.patch.object(LANES, "common_gate") as gate,
+              mock.patch.object(LANES, "_host_unavailable", return_value="offline") as probe,
+              mock.patch.object(LANES, "_generate_subset_evidence", return_value={})):
+            campaign = LANES.prepare("1.2.4", "143", root, path, play_and_web=True)
+        gate.assert_called_once()
+        self.assertEqual(probe.call_args_list, [mock.call("android_play"), mock.call("web")])
+        self.assertEqual(campaign["lanes"]["fdroid"]["stage"], "scope")
+        with (mock.patch.object(LANES, "_read_campaign", return_value=(campaign, {})),
+              mock.patch.object(LANES, "publisher_adapters") as adapters):
+            with self.assertRaisesRegex(ValueError, "scope"):
+                LANES.publish("1.2.4", "143", root, path)
+            campaign["lanes"]["fdroid"]["status"] = "verified"
+            with self.assertRaisesRegex(ValueError, "scope"):
+                LANES.publish("1.2.4", "143", root, path, play_and_web=True)
+            adapters.assert_not_called()
+
     def test_cli_prepare_records_all_lanes_and_stops_after_common_gate_failure(self):
         with tempfile.TemporaryDirectory() as directory:
             temp = Path(directory)

@@ -72,7 +72,7 @@ class _UnchangedEditController extends FractalController {
   _UnchangedEditController(ModuleRegistry registry) : super(registry);
 
   @override
-  void randomizeParams({bool animate = true, Random? random}) {}
+  void randomizeEditParams({bool animate = true, Random? random}) {}
 }
 
 // Gate the real controller commit seam, not a simulated provider outcome.
@@ -123,27 +123,30 @@ void main() {
     });
 
     for (final elapsed in [96, 600]) {
-      testWidgets('Back restores a view-only Edit at ${elapsed}ms',
+      testWidgets('Back restores a fixed-camera Edit at ${elapsed}ms',
           (tester) async {
         final provider = HistoryProvider(store: await HistoryStore.create());
         final registry = ModuleRegistry();
         final controller = FractalController(registry);
         addTearDown(provider.dispose);
         addTearDown(controller.dispose);
-        controller.selectModule(registry.byId('sierpinski_triangle'), animate: false);
+        controller.selectModule(registry.byId('mandelbrot'), animate: false);
         controller.updateZoom(3);
         final before = controller.view;
+        final original = controller.params;
         controller.addListener(() => _recordController(provider, controller));
         provider.startEdit(controller);
         expect(provider.canReplayBack(controller), isFalse);
         await tester.pump(Duration(milliseconds: elapsed));
-        expect(controller.view.zoom, isNot(before.zoom));
+        expect(controller.view.zoom, before.zoom);
+        expect(controller.params, isNot(original));
         expect(provider.historyCount, elapsed == 96 ? 1 : 2);
         expect(provider.canReplayBack(controller), isTrue);
         expect(await provider.replayBack(controller), isTrue);
         await tester.pump(const Duration(milliseconds: 700));
         expect(controller.view.zoom, before.zoom);
         expect(controller.view.pan, before.pan);
+        expect(controller.params, original);
         expect(provider.canGoForward, isTrue);
       });
     }

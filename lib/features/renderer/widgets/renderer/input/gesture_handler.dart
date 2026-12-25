@@ -1284,7 +1284,7 @@ mixin _GestureHandlerMixin on State<FractalRenderer> {
           widget.onOpenPresets?.call();
           break;
         case 'randomize':
-          controller.randomizeParams();
+          controller.randomizeEditParams();
           HapticFeedback.mediumImpact();
           break;
         case 'export':
