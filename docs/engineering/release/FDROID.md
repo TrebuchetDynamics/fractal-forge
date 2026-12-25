@@ -4,7 +4,9 @@ Fractal Forge targets the official F-Droid catalog with reproducible builds. F-D
 
 Use `./release.sh` for releases, following the [release procedure](PIPELINE.md#release-from-the-provisioned-linux-host) and its [prerequisites](PIPELINE.md#prerequisites).
 
-Read the release identity from [`fdroid/version.properties`](../../../fdroid/version.properties) and the SDK pin from [`fdroid/flutter.version`](../../../fdroid/flutter.version). Passing the [common offline gate](../../../CONTRIBUTING.md#common-offline-integration-gate) or publishing to Play does not supply signed reference APKs, official reproducibility, Adreno confirmation, maintainer acceptance or catalog readback. The dated blocker records below retain their original candidate identities and unknown outcomes; no fresh catalog status was probed for this documentation update.
+Read the release identity from [`fdroid/version.properties`](../../../fdroid/version.properties) and the SDK pin from [`fdroid/flutter.version`](../../../fdroid/flutter.version). Passing the [common offline gate](../../../CONTRIBUTING.md#common-offline-integration-gate) or publishing to Play does not supply signed reference APKs, official reproducibility, Adreno confirmation, maintainer acceptance or catalog readback. For current releases, [check an update](#check-an-update) or see
+[releasing while an update is pending](#releasing-while-an-update-is-pending).
+The November blocker records below are historical, not the current publication queue.
 
 ## Deployment blockers and recovery — 2026-11-10
 
@@ -85,12 +87,34 @@ later tags. Discovery does not transfer changes to our recipe template.
 
 ### Check an update
 
-Run `python3 scripts/fdroid_status.py --build 141` for 1.2.2, replacing 141
-with the release's base build number. The read-only check uses `curl` and exits:
+Run `./release.sh --fdroid-status 141` for 1.2.2. Use the **base** versionCode
+from the release tag's `fdroid/version.properties`, not the patch or ABI code.
+This runs `python3 scripts/fdroid_status.py --build 141` without the release
+lock, device, signing keys or publication steps. It checks the
+[public catalog](https://f-droid.org/api/v1/packages/com.trebuchetdynamics.fractal.forge)
+using `curl`. Exit codes:
 
 - **0**: the catalog suggests the target or newer and lists all three split codes for that version.
-- **1**: behind or missing splits. If available, `glab` shows the open package-branch MR, its pipeline and links to failed required jobs.
+- **1**: behind or missing/inconsistent splits. This is not necessarily a build failure.
 - **2**: the catalog could not be verified or the arguments were invalid.
+
+A newer suggestion satisfies this minimum-version check, but does **not**
+prove that every intermediate release was published. For an exact version,
+inspect the catalog's `packages` list for all three codes and version names.
+
+If the catalog is behind or unreadable, the command checks
+[fdroiddata master](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.trebuchetdynamics.fractal.forge.yml)
+with PyYAML. Diagnostic failures never override the catalog exit code.
+
+- **Complete merged recipe:** compare the merge time and metadata revision with
+  the [production build](https://monitor.f-droid.org/builds/build), then check
+  [publication](https://monitor.f-droid.org/builds/publish). A run on an older
+  snapshot cannot include the change. Wait for a run that includes it; if
+  still absent, inspect the per-ABI logs before contacting maintainers.
+- **No complete recipe or metadata unavailable:** if installed and authenticated,
+  `glab` shows the open package-branch MR, pipeline and failed required jobs.
+  If there is no MR, verify the public tag, version marker and signed assets.
+  No open MR alone does not mean failure.
 
 For a failed build, inspect the pipeline log and the actual MR diff, not just
 the bot's title. Compare it with the release's verified
@@ -99,6 +123,31 @@ pass the [image check](FDROID_CONTAINER.md) and GitHub readback, provide the
 new build entries and current version codes on the existing update MR.
 Keep previous published entries. Never send the retired 1.2.1 recipe.
 Recheck the catalog after the merge; a green pipeline alone is not publication.
+
+### Releasing while an update is pending
+
+A merged recipe does not reserve a publication slot. You can release the next
+patch normally without waiting for the catalog. For example, if the release
+plan selects **1.2.3+142**, its codes are **1421** (armeabi-v7a), **1422**
+(arm64-v8a) and **1423** (x86_64). Keep the 1.2.2 tag and signed references
+intact. Verify all three new APKs and publish the matching recipe as usual.
+Check each target separately; the bot can advance to a newer tag before an
+intermediate version reaches users. Do not promise a particular order or ETA.
+If validating a changed build recipe matters more than shipping immediately,
+wait for production evidence for the earlier version.
+
+**Example — 2026-12-23 (UTC).** [Update !62155](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62155)
+still said 1363 in its title. linsui pushed revisions; after the
+[host linker and Cargo failure report](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62155#note_4544634028),
+the project provided [1.2.2 instead of 1.2.1](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62155#note_4549722467).
+The recipe needs host GCC and libc headers, a second locked Cargo fetch after
+scanning, and reproducible Rust source paths. Keep the generator's wrapped
+toolchain line and `pushd`/`popd` around Cargo commands for
+[rewritemeta and lint](https://gitlab.com/fdroid/fdroiddata/-/merge_requests/62155#note_4550925086).
+licaon-kter resolved the threads and merged at 09:20. The last observed
+production build ended at 04:14, before the merge. Metadata already listed
+1411–1413 while the catalog still suggested 1353. That gap was not evidence
+of a failed 1.2.2 production build.
 
 ## Policy and signing notes
 

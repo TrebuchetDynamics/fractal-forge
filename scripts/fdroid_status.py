@@ -4,10 +4,11 @@ import json
 import subprocess
 import sys
 
-from release_fdroid_mr import APP_ID
+from release_fdroid_mr import APP_ID, RECIPE_PATH
 
 
 CATALOG = f'https://f-droid.org/api/v1/packages/{APP_ID}'
+METADATA = f'https://gitlab.com/fdroid/fdroiddata/-/raw/master/{RECIPE_PATH}'
 PROJECT = 'projects/fdroid%2Ffdroiddata'
 MRS = f'{PROJECT}/merge_requests'
 
@@ -35,12 +36,45 @@ def catalog_status(data, build):
     return suggested >= build * 10 + 3 and suggested == base + 3 and not missing
 
 
+def read_metadata():
+    import yaml
+
+    result = subprocess.run(['curl', '-fsSL', '--max-time', '10', METADATA],
+                            capture_output=True, text=True, timeout=12, check=True)
+    try:
+        return yaml.safe_load(result.stdout)
+    except yaml.YAMLError as error:
+        raise ValueError('invalid fdroiddata YAML') from error
+
+
+def show_metadata(build):
+    data = read_metadata()
+    current = data['CurrentVersionCode']
+    if type(current) is not int or current <= 0:
+        raise ValueError('invalid CurrentVersionCode')
+    print(f"Official metadata: {data['CurrentVersion']} ({current}); {METADATA}")
+    splits = {entry['versionCode']: entry['versionName'] for entry in data['Builds']
+              if not entry.get('disable')}
+    codes = [build * 10 + abi for abi in (1, 2, 3)]
+    version = splits.get(codes[0])
+    if version and all(splits.get(code) == version for code in codes):
+        print(f'Merged recipe: {version} ({codes[0]}–{codes[-1]}). This does not confirm publication.')
+        print('Check production runs before resubmitting: https://monitor.f-droid.org/builds/build '
+              'and https://monitor.f-droid.org/builds/publish')
+        return True
+    if current > codes[-1]:
+        print('Metadata has advanced past the target; this does not prove the target was published.')
+    else:
+        print('No complete target recipe on master. Check the release tag and update MR.')
+    return False
+
+
 def show_updates():
     updates = read_json('glab', 'api', f'{MRS}?state=opened&source_branch={APP_ID}', '--hostname', 'gitlab.com')
     if not isinstance(updates, list):
         raise ValueError('invalid merge request list')
     if not updates:
-        print('No open update on the package branch. Check the release tag and fdroiddata recipe.')
+        print('No open update on the package branch.')
     for update in updates:
         iid = int(update['iid'])
         mr = read_json('glab', 'api', f'{MRS}/{iid}', '--hostname', 'gitlab.com')
@@ -74,6 +108,11 @@ def main(argv=None):
         detail = error.stderr.strip() if isinstance(error, subprocess.CalledProcessError) and error.stderr else error
         print(f'Catalog unknown: {detail}', file=sys.stderr)
         result = 2
+    try:
+        if show_metadata(args.build):
+            return result
+    except (*READ_ERRORS, ImportError) as error:
+        print(f'Metadata diagnostics unavailable: {error}', file=sys.stderr)
     try:
         show_updates()
     except READ_ERRORS as error:

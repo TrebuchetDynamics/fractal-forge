@@ -594,7 +594,7 @@ def report(campaign: dict, steps: dict | None, *, plan: Plan, commit: str, elaps
                 state = "handed over"
                 update = "recipe submitted" if mr.get("status") == "published" else "no recipe submitted; tag discovery only"
                 detail = (f"signed APKs on GitHub; {update}. Catalog not checked. "
-                          f"Run python3 scripts/fdroid_status.py --build {plan.build}")
+                          f"Run ./release.sh --fdroid-status {plan.build}")
         elif publication == "published":
             done += 1
             state = "published"
@@ -837,6 +837,7 @@ def main(argv: list[str] | None = None) -> int:
     started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--play-and-web", action="store_true", help="only release Google Play and the website")
+    parser.epilog = "Read-only catalog check: ./release.sh --fdroid-status BASE_BUILD (e.g. 141)"
     parser.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
     parser.add_argument("--version", help="release this X.Y.Z instead of the next patch (to finish a partial release)")
     parser.add_argument("--notes-file", type=Path, help="store notes to use instead of merged PR titles")
