@@ -122,6 +122,7 @@ class Plan:
 
 class Release:
     def __init__(self, run: Runner = _run, play_status: Callable[[], dict] | None = None):
+        self.play_and_web = False
         self.run = run
         self.play_status = play_status or self._play_status
 
@@ -296,6 +297,7 @@ class Release:
         print(f"Release {mode} · {plan.version} · {campaign}", flush=True)
         result = self.run([sys.executable, "scripts/release_platform_lanes.py", "--best-effort",
                            f"--{mode}={plan.version}", f"--build-number={plan.build}",
+                           *(["--play-and-web"] if self.play_and_web else []),
                            f"--artifact-dir={artifact_dir}", f"--campaign-file={campaign}"], check=False)
         if not campaign.exists():
             raise RuntimeError(f"lane {mode} produced no campaign (exit {result.returncode})")
@@ -503,14 +505,15 @@ def scratch_error(environ: dict) -> str | None:
     return None
 
 
-def lane_blockers(environ: dict = os.environ) -> list[str]:
+def lane_blockers(environ: dict = os.environ, *, play_and_web: bool = False) -> list[str]:
     """Check the shared scratch directory before host probes (adb can start a daemon)."""
     if problem := scratch_error(environ):
         return [problem]
 
     import release_platform_lanes as lanes
 
-    blockers = [f"{lane}: {reason}" for lane in ("android_play", "fdroid", "web", "linux")
+    targets = lanes.PLAY_AND_WEB if play_and_web else ("android_play", "fdroid", "web", "linux")
+    blockers = [f"{lane}: {reason}" for lane in targets
                 if (reason := lanes._host_unavailable(lane))]
     device, disposable = environ.get("ANDROID_DEVICE"), environ.get("ANDROID_DISPOSABLE_DEVICE")
     if not device or device != disposable:
@@ -525,6 +528,8 @@ def lane_blockers(environ: dict = os.environ) -> list[str]:
     for tool in ("rustup", "wasm-bindgen"):
         if not shutil.which(tool, path=environ.get("PATH", "")):
             blockers.append(f"web: {tool} is missing from PATH; required by scripts/build-rust-web.sh")
+    if play_and_web:
+        return blockers
     if not (Path(environ.get("FLUTTER_ROOT", "")) / "bin/flutter").is_file():
         blockers.append("fdroid references: FLUTTER_ROOT is not the pinned Flutter SDK")
     podman = shutil.which("podman", path=environ.get("PATH", ""))
@@ -555,7 +560,9 @@ def report(campaign: dict, steps: dict | None, *, plan: Plan, commit: str, elaps
     shared = next((row.get("reason") for row in lanes.values() if row.get("stage") == "shared-gate"), None)
     rows = []
     done = 0
-    for key in ("android_play", "github", "linux", "web", "fdroid"):
+    scoped = campaign.get("play_and_web")
+    targets = ("android_play", "web") if scoped else ("android_play", "github", "linux", "web", "fdroid")
+    for key in targets:
         if key in unavailable:
             continue
         lane = lanes.get(key, {})
@@ -606,7 +613,8 @@ def report(campaign: dict, steps: dict | None, *, plan: Plan, commit: str, elaps
             if key == "android_play":
                 detail += " Do not upload again. Run scripts/ci/play-status.sh --pretty and compare the build and the hash."
             else:
-                detail += (f" Next: correct the cause, then run ./release.sh --version {plan.version} "
+                scope = "--play-and-web " if scoped else ""
+                detail += (f" Next: correct the cause, then run ./release.sh {scope}--version {plan.version} "
                            "(it reads the destination before it writes).")
         elif publication == "failed":
             state = "failed"
@@ -828,6 +836,7 @@ def storefront_status(version: str, artifact_dir: Path) -> dict:
 def main(argv: list[str] | None = None) -> int:
     started = time.monotonic()
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--play-and-web", action="store_true", help="only release Google Play and the website")
     parser.add_argument("--dry-run", action="store_true", help="print the plan; write nothing")
     parser.add_argument("--version", help="release this X.Y.Z instead of the next patch (to finish a partial release)")
     parser.add_argument("--notes-file", type=Path, help="store notes to use instead of merged PR titles")
@@ -854,7 +863,10 @@ def main(argv: list[str] | None = None) -> int:
             raise RuntimeError("working tree is dirty; release from a clean checkout")
         if (ROOT / "scripts/waydroid-ready.sh").is_file():
             select_waydroid(os.environ, dry_run=args.dry_run)
-    blockers = lane_blockers()
+    if args.play_and_web:
+        print("Destinations limited to Google Play and the website", flush=True)
+        release.play_and_web = True
+    blockers = lane_blockers(play_and_web=True) if args.play_and_web else lane_blockers()
     for blocker in blockers:
         print(f"would be skipped: {blocker}", flush=True)
     # TMPDIR is shared by every lane, and planning itself can write (git fetch, Play edit).
@@ -901,8 +913,10 @@ def main(argv: list[str] | None = None) -> int:
                               records=artifact_dir.relative_to(ROOT) / "campaign.json")
             print(block, flush=True)
             return 1
-        print("Building signed F-Droid references and verifying GitHub downloads", flush=True)
-        steps = distribute(plan, commit, campaign, artifact_dir)
+        steps = {}
+        if not args.play_and_web:
+            print("Building signed F-Droid references and verifying GitHub downloads", flush=True)
+            steps = distribute(plan, commit, campaign, artifact_dir)
         lanes = campaign.get("lanes", {})
         summary = {"version": plan.version, "build": plan.build, "commit": commit,
                    "campaign": "campaign.json", "steps": steps,
@@ -919,6 +933,8 @@ def main(argv: list[str] | None = None) -> int:
         print(block, flush=True)
         lanes_ok = campaign.get("status") in ("complete", "partial") and not any(
             row.get("publication") == "publication-unknown" for row in lanes.values())
+        if args.play_and_web:
+            return 0 if summary["status"] == "complete" else 1
         return 0 if lanes_ok and all(s["status"] in ("published", "skipped") for s in steps.values()) else 1
     finally:
         if start_branch is not None:

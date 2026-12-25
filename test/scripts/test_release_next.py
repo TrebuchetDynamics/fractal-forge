@@ -1129,18 +1129,28 @@ class ReleaseResultTest(unittest.TestCase):
         self.assertEqual(records, "Records: release-artifacts/release-1.2.3/summary.json")
         self.assertNotRegex(output, "skipped-unavailable|not-attempted|darwin")
 
-    def run_main(self, expected_exit):
+    def run_main(self, expected_exit, *flags):
         root = Path(self.enterContext(tempfile.TemporaryDirectory()))
         release = release_next.Release(run=FakeRunner(), play_status=lambda: {})
         with (patch.multiple(release_next, ROOT=root, Release=lambda: release, disk_blockers=lambda env: [],
-                             local_defaults=lambda: [], lane_blockers=lambda: []),
+                             local_defaults=lambda: [], lane_blockers=lambda **kwargs: []),
               patch.object(release, "plan", return_value=self.plan),
               patch.object(release, "lanes", return_value=self.campaign),
               patch.object(release_next, "distribute", return_value=self.steps) as distribute,
               patch.object(release_next, "storefront_status", return_value=self.store),
               patch.object(sys, "stdout", new_callable=StringIO) as output):
-            self.assertEqual(release_next.main(["--version", self.plan.version]), expected_exit)
+            self.assertEqual(release_next.main(["--version", self.plan.version, *flags]), expected_exit)
         return output.getvalue(), root / "release-artifacts/release-1.2.3/summary.json", distribute
+
+    def test_play_and_web_skips_distribution_and_preserves_scope_on_retry(self):
+        self.campaign["play_and_web"] = True
+        output, _, distribute = self.run_main(0, "--play-and-web")
+        distribute.assert_not_called()
+        self.assertNotIn("F-Droid", output)
+        self.lanes["web"]["publication"] = "publication-unknown"
+        output, _, distribute = self.run_main(1, "--play-and-web")
+        distribute.assert_not_called()
+        self.assertIn("./release.sh --play-and-web --version 1.2.3", output)
 
     def test_main_ends_with_one_report_and_saves_its_status(self):
         output, path, _ = self.run_main(0)
