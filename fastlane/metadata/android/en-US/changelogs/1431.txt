@@ -1,0 +1,1 @@
+Tap Edit to change fractal parameters without moving or zooming the view. Hold Edit to open Controls.

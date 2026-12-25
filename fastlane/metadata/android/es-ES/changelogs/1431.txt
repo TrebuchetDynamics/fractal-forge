@@ -1,0 +1,1 @@
+Toca Editar para cambiar los parámetros del fractal sin mover la vista ni cambiar el zoom. Mantén pulsado Editar para abrir los controles.
