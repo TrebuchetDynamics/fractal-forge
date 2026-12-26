@@ -250,12 +250,20 @@ final List<EscapeTimeConfig> _newEscapeTimeFractalsCatalog = [
     defaultIterations: 150,
     extraPresets: [
       catalogPreset(
+        id: 'simonbrot-overview',
+        moduleId: 'simonbrot',
+        name: 'Full Set',
+        params: {'iterations': 150, 'bailout': 4.0, 'colorScheme': 0},
+        view: FractalViewState(
+            pan: Vector2(-0.23, 0.17), zoom: 0.4, rotation: Vector3.zero()),
+      ),
+      catalogPreset(
         id: 'simonbrot-relief',
         moduleId: 'simonbrot',
         name: 'Simonbrot Relief',
         params: {'iterations': 200, 'bailout': 4.0, 'colorScheme': 55},
         view: FractalViewState(
-            pan: Vector2(0.0, 0.0), zoom: 1.0, rotation: Vector3.zero()),
+            pan: Vector2(-0.23, 0.17), zoom: 0.4, rotation: Vector3.zero()),
       ),
     ],
   ),

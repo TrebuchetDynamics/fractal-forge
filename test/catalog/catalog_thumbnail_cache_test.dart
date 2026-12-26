@@ -251,6 +251,29 @@ void main() {
         CatalogThumbnailCache.diskDirectoryForTesting = directory;
       });
 
+      test(
+        'Simonbrot rejects the previous shader even for the same recipe',
+        () async {
+          // The on-disk key captured before the fourth-power correction.
+          const old = 'core.simonbrot-vebf5j';
+          await file.rename('${directory.path}/$old.png');
+          expect(await CatalogThumbnailCache.diskBytes(old), pngHeader);
+          final module = ModuleRegistry().byId('simonbrot');
+          final revised = CatalogThumbnailCache.renderSignature(
+            catalogId: 'core.simonbrot',
+            maxIterations: 40,
+            maxColorCount: 24,
+            paletteIndex: 0,
+            width: 384,
+            height: 384,
+            recipe:
+                '${module.shaderAsset}|bailout=4.0|colorScheme=0'
+                '|iterations=200.0|0.0|0.0|1.0|0.0|0.0|0.0',
+          );
+          expect(await CatalogThumbnailCache.diskBytes(revised), isNull);
+        },
+      );
+
       test('refreshes mtime and memory without rewriting the PNG', () async {
         final writes = CatalogThumbnailCache.diskWritesForTesting;
         final bytes = await CatalogThumbnailCache.diskBytes(signature);

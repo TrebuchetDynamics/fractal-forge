@@ -1,4 +1,5 @@
 // Third-party: kf-perpendicular-mandelbrot, see THIRD_PARTY_NOTICES.md
+// Third-party: kf2-simonbrot, see THIRD_PARTY_NOTICES.md
 // CPU formula implementations for escape-time catalog modules.
 //
 // NOTE: This file mirrors the core recurrence / iteration logic from the
@@ -1415,13 +1416,12 @@ CpuFormula cpuFormulaForModuleId(String moduleId,
   double bailout,
   Vector2 juliaC,
 ) =>
-    // Ported from shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag: z = z^2 + unit(z) + c
+    // SimonBrot 4th: z² (|x| + i|y|)² + c, starting at zero.
     escapeTime(x, y, iterations, bailout, (zx, zy, cx, cy) {
-      final r = math.sqrt(zx * zx + zy * zy);
-      final ux = r > 1e-12 ? zx / r : 0.0;
-      final uy = r > 1e-12 ? zy / r : 0.0;
-      return (zx * zx - zy * zy + ux + cx, 2.0 * zx * zy + uy + cy);
-    });
+      final (u, v) = cmul(zx, zy, zx, zy);
+      final (re, im) = cmul(u, v, u, v.abs());
+      return (re + cx, im + cy);
+    }, power: 4);
 (double r, double g, double b) _cpu_shark_fin(
   double x,
   double y,

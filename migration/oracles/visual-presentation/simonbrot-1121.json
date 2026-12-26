@@ -1,0 +1,466 @@
+{
+  "base_revision": "d4cecba5051e859ebd2293110d35af8f4eadfe9c",
+  "binding_changes": [
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "capabilities",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "capabilities",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "capabilities",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e",
+      "before": "712cf1971431c2d9c184f12b25d0db95766829fa8cc1e813db0a67009d1bc5e9",
+      "map": "capabilities",
+      "path": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "modules",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "modules",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "modules",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e",
+      "before": "712cf1971431c2d9c184f12b25d0db95766829fa8cc1e813db0a67009d1bc5e9",
+      "map": "modules",
+      "path": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "param-interpolation",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "param-interpolation",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "param-interpolation",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "90919b8e8b5f5344f753afddab701d7d99c0229c403160f88d4f62ede08b21ba",
+      "before": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "map": "param-interpolation",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "parameters",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "parameters",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "parameters",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e",
+      "before": "712cf1971431c2d9c184f12b25d0db95766829fa8cc1e813db0a67009d1bc5e9",
+      "map": "parameters",
+      "path": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "physical-events",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "physical-events",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "physical-events",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "90919b8e8b5f5344f753afddab701d7d99c0229c403160f88d4f62ede08b21ba",
+      "before": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "map": "physical-events",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "precision-replay",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "precision-replay",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "precision-replay",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "90919b8e8b5f5344f753afddab701d7d99c0229c403160f88d4f62ede08b21ba",
+      "before": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "map": "precision-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "presets",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "presets",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "presets",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e",
+      "before": "712cf1971431c2d9c184f12b25d0db95766829fa8cc1e813db0a67009d1bc5e9",
+      "map": "presets",
+      "path": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "randomization",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "randomization",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "randomization",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "90919b8e8b5f5344f753afddab701d7d99c0229c403160f88d4f62ede08b21ba",
+      "before": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "map": "randomization",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "reference",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "reference",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "reference",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e",
+      "before": "712cf1971431c2d9c184f12b25d0db95766829fa8cc1e813db0a67009d1bc5e9",
+      "map": "reference",
+      "path": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag"
+    },
+    {
+      "after": "90919b8e8b5f5344f753afddab701d7d99c0229c403160f88d4f62ede08b21ba",
+      "before": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "map": "reference",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "shader-contracts",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "shader-contracts",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "shader-contracts",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e",
+      "before": "712cf1971431c2d9c184f12b25d0db95766829fa8cc1e813db0a67009d1bc5e9",
+      "map": "shader-contracts",
+      "path": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag"
+    },
+    {
+      "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+      "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed",
+      "map": "state-replay",
+      "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
+    },
+    {
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "map": "state-replay",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+      "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d",
+      "map": "state-replay",
+      "path": "lib/l10n/catalog_labels.dart"
+    },
+    {
+      "after": "90919b8e8b5f5344f753afddab701d7d99c0229c403160f88d4f62ede08b21ba",
+      "before": "887278e1040217297b3e307557d4411101d344bdd8c49966f8c1a89bc858a417",
+      "map": "state-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "c0e75993a60da3ed3a76b54c2d8984434cf5df8ddac20f13e239559e352bfd40",
+  "compiled_artifacts": [
+    {
+      "asset": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag",
+      "backend_sha256": "cd3d30f3598ae2ab972dbc48637edea0f87147b6e45b0476d6b30a9f04860e56",
+      "compiled_sha256": "64a06afa2ab798ef4aca351a7f45143fee131bfdbf307532eb96d8dd99ccac36",
+      "source_sha256": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e"
+    }
+  ],
+  "parent_identity": "ce5260f6d44938ab0d3082cdfba1bee569930d8f4b5d3529f2ee442ad45148aa",
+  "schema": 2,
+  "semantic_deltas": {
+    "parameters": [
+      {
+        "after": 150.0,
+        "before": 200.0,
+        "path": "/payload/records/1003/parameters/0/default"
+      }
+    ],
+    "presets": [
+      {
+        "after": [
+          {
+            "id": "simonbrot-classic",
+            "isBuiltIn": true,
+            "moduleId": "simonbrot",
+            "name": "Classic",
+            "order": 0,
+            "params": {
+              "bailout": 4.0,
+              "colorScheme": 0,
+              "iterations": 150.0
+            },
+            "thumbnailPath": null,
+            "view": {
+              "panX": -0.23,
+              "panY": 0.17,
+              "rotX": 0.0,
+              "rotY": 0.0,
+              "rotZ": 0.0,
+              "zoom": 0.4
+            }
+          },
+          {
+            "id": "simonbrot-overview",
+            "isBuiltIn": true,
+            "moduleId": "simonbrot",
+            "name": "Full Set",
+            "order": 1,
+            "params": {
+              "bailout": 4.0,
+              "colorScheme": 0,
+              "iterations": 150
+            },
+            "thumbnailPath": null,
+            "view": {
+              "panX": -0.23,
+              "panY": 0.17,
+              "rotX": 0.0,
+              "rotY": 0.0,
+              "rotZ": 0.0,
+              "zoom": 0.4
+            }
+          },
+          {
+            "id": "simonbrot-relief",
+            "isBuiltIn": true,
+            "moduleId": "simonbrot",
+            "name": "Simonbrot Relief",
+            "order": 2,
+            "params": {
+              "bailout": 4.0,
+              "colorScheme": 55,
+              "iterations": 200
+            },
+            "thumbnailPath": null,
+            "view": {
+              "panX": -0.23,
+              "panY": 0.17,
+              "rotX": 0.0,
+              "rotY": 0.0,
+              "rotZ": 0.0,
+              "zoom": 0.4
+            }
+          }
+        ],
+        "before": [
+          {
+            "id": "simonbrot-classic",
+            "isBuiltIn": true,
+            "moduleId": "simonbrot",
+            "name": "Classic",
+            "order": 0,
+            "params": {
+              "bailout": 4.0,
+              "colorScheme": 0,
+              "iterations": 200.0
+            },
+            "thumbnailPath": null,
+            "view": {
+              "panX": 0.0,
+              "panY": 0.0,
+              "rotX": 0.0,
+              "rotY": 0.0,
+              "rotZ": 0.0,
+              "zoom": 1.0
+            }
+          },
+          {
+            "id": "simonbrot-relief",
+            "isBuiltIn": true,
+            "moduleId": "simonbrot",
+            "name": "Simonbrot Relief",
+            "order": 1,
+            "params": {
+              "bailout": 4.0,
+              "colorScheme": 55,
+              "iterations": 200
+            },
+            "thumbnailPath": null,
+            "view": {
+              "panX": 0.0,
+              "panY": 0.0,
+              "rotX": 0.0,
+              "rotY": 0.0,
+              "rotZ": 0.0,
+              "zoom": 1.0
+            }
+          }
+        ],
+        "path": "/payload/records/1003/built_in"
+      },
+      {
+        "after": 150.0,
+        "before": 200.0,
+        "path": "/payload/records/1003/default/params/iterations"
+      },
+      {
+        "after": -0.23,
+        "before": 0.0,
+        "path": "/payload/records/1003/default/view/panX"
+      },
+      {
+        "after": 0.17,
+        "before": 0.0,
+        "path": "/payload/records/1003/default/view/panY"
+      },
+      {
+        "after": 0.4,
+        "before": 1.0,
+        "path": "/payload/records/1003/default/view/zoom"
+      }
+    ]
+  },
+  "task": "SIMONBROT-1121"
+}

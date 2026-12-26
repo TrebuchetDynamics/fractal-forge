@@ -2311,6 +2311,12 @@ const expZSquaredFramingPaths = [
 // preset of f0500_exp_z_c.
 const _expZSquaredFramingDeltaHash =
     '41486c4f22cd17cbb9c4d514cce9be43cbe05aac63a7cacbda20849225fafabd';
+const simonbrotTask = 'SIMONBROT-1121';
+const _simonbrotShader =
+    'shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag';
+// Opening iterations, generated Default/Classic, Full Set and Relief framing.
+const _simonbrotDeltaHash =
+    'c0575f28f77e750392f51095c9e88f5f15595b28d6d1e639f941e7b870e29476';
 const tangentFramingTask = 'TANGENT-FRAMING-1056';
 const _tangentShader =
     'shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag';
@@ -3599,6 +3605,13 @@ void validateVisualStage(Map stage,
             ..._maintenanceHelpers,
           ],
         expZSquaredFramingTask => expZSquaredFramingPaths,
+        simonbrotTask => const [
+            _simonbrotShader,
+            'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            'lib/l10n/catalog_labels.dart',
+            ..._maintenanceHelpers,
+          ],
         tangentFramingTask => const [
             _tangentShader,
             'lib/core/modules/builders/escape_time_catalog/families/trigonometric.dart',
@@ -3840,6 +3853,7 @@ void validateVisualStage(Map stage,
   final tentMapFraming = stage['task'] == tentMapFramingTask;
   final elliptic = stage['task'] == ellipticTask;
   final expZSquaredFraming = stage['task'] == expZSquaredFramingTask;
+  final simonbrot = stage['task'] == simonbrotTask;
   final tangentFraming = stage['task'] == tangentFramingTask;
   final cosPlusOneFraming = stage['task'] == cosPlusOneFramingTask;
   final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
@@ -4029,6 +4043,7 @@ void validateVisualStage(Map stage,
         tentMapFraming ||
         elliptic ||
         expZSquaredFraming ||
+        simonbrot ||
         tangentFraming ||
         cosPlusOneFraming ||
         magnetTypeOneFraming ||
@@ -4224,6 +4239,9 @@ void validateVisualStage(Map stage,
   } else if (expZSquaredFraming) {
     visualRequire(visualHash(deltas) == _expZSquaredFramingDeltaHash,
         'unapproved EXP-Z-SQUARED-FRAMING-1050 semantic deltas');
+  } else if (simonbrot) {
+    visualRequire(visualHash(deltas) == _simonbrotDeltaHash,
+        'unapproved Simonbrot iteration or preset change');
   } else if (tangentFraming) {
     visualRequire(visualHash(deltas) == _tangentFramingDeltaHash,
         'unapproved TANGENT-FRAMING-1056 semantic deltas');
@@ -4356,6 +4374,9 @@ void validateVisualStage(Map stage,
   if (elliptic) {
     visualRequire(artifacts.length == 1, 'f0534 compiled shader');
   }
+  if (simonbrot) {
+    visualRequire(artifacts.length == 1, 'Simonbrot compiled shader');
+  }
   if (tangentFraming) {
     visualRequire(artifacts.length == 1, 'Tangent compiled shader');
   }
@@ -4394,6 +4415,7 @@ void validateVisualStage(Map stage,
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
                 (branchingTree && asset == _sculptureGalleryShader) ||
                 (elliptic && asset == _ellipticShader) ||
+                (simonbrot && asset == _simonbrotShader) ||
                 (tangentFraming && asset == _tangentShader) ||
                 (expZSquaredFraming && asset == _expZSquaredShader) ||
                 (chebyshevJuliaBands && asset == chebyshevShader) ||
@@ -5576,6 +5598,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == tentMapFramingTask ||
               stage['task'] == ellipticTask ||
               stage['task'] == expZSquaredFramingTask ||
+              stage['task'] == simonbrotTask ||
               stage['task'] == tangentFramingTask ||
               stage['task'] == cosPlusOneFramingTask ||
               stage['task'] == magnetTypeOneFramingTask ||
