@@ -2961,6 +2961,8 @@
   "@mathScientificFields": {"description": "Catalog filter and section title for a family of fractals."},
   "mathArtisticSystems": "Procedural and artistic systems",
   "@mathArtisticSystems": {"description": "Catalog filter and section title for a family of fractals."},
+  "mathSurfacesAndVolumes3d": "3D surfaces and volumes",
+  "@mathSurfacesAndVolumes3d": {"description": "Short family label for ray-marched 3D fractals in Explore filters, section headings and Formula and limits."},
   "mathUnclassified": "Unclassified",
   "@mathUnclassified": {"description": "Catalog filter and section title for a family of fractals."},
   "mathReviewedRecurrence": "Source-reviewed recurrence",

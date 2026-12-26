@@ -12,6 +12,8 @@ import 'package:flutter_fractals/core/services/export/export_service.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/features/fourier/services/fourier_offscreen_renderer.dart';
 import 'package:flutter_fractals/features/renderer/cpu/cpu_fractal_renderer.dart';
+import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_coloring.dart';
+import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart';
 import 'package:flutter_fractals/features/renderer/cpu/pipeline/cpu_render_isolate.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
@@ -101,6 +103,29 @@ void main() {
       expect(usesElementaryCaGrid('mandelbrot', const {'rule': 30}), isFalse);
     },
   );
+
+  test('linear CPU fallbacks retain their single-seed rows and palette', () {
+    for (final rule in [90, 150]) {
+      final formula = cpuFormulaForModuleId('rule${rule}_linear_ca');
+      const rows = 16;
+      for (var n = 0; n < rows; n++) {
+        final row = elementaryCaSingleSeedRow(rule: rule, generation: n);
+        for (var x = -n - 1; x <= n + 1; x++) {
+          final live = x.abs() <= n && row[x + n] == 1;
+          expect(
+            formula(
+              (x + .5) / rows - .5,
+              (n + .5) / rows - .5,
+              rows,
+              4,
+              Vector2.zero(),
+            ),
+            live ? palette(n / rows) : (5.0, 5.0, 10.0),
+          );
+        }
+      }
+    }
+  });
 
   test(
     'pixel centres wrap vertically, shade cell edges and clear dead cells',

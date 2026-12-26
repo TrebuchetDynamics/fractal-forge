@@ -7776,6 +7776,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get mathArtisticSystems => 'الأنظمة الإجرائية والفنية';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'أسطح وأحجام ثلاثية الأبعاد';
+
+  @override
   String get mathUnclassified => 'غير مصنّف';
 
   @override

@@ -7508,6 +7508,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get mathArtisticSystems => '手続きによる生成と芸術表現';
 
   @override
+  String get mathSurfacesAndVolumes3d => '3次元の曲面と立体';
+
+  @override
   String get mathUnclassified => '未分類';
 
   @override

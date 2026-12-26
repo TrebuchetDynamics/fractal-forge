@@ -2623,6 +2623,7 @@
   "@mathScientificFields": {"description": "Catalog filter and section title for a family of fractals."},
   "mathArtisticSystems": "ضابطوں پر مبنی اور فنی نظام",
   "@mathArtisticSystems": {"description": "Catalog filter and section title for a family of fractals."},
+  "mathSurfacesAndVolumes3d": "سہ جہتی سطحیں اور حجم",
   "mathUnclassified": "غیر زمرہ بند",
   "@mathUnclassified": {"description": "Catalog filter and section title for a family of fractals."},
   "mathReviewedRecurrence": "تکراری قاعدے کی ماخذ میں جانچ ہو چکی ہے",

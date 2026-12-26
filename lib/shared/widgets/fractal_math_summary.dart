@@ -80,6 +80,7 @@ String mathematicalLabel(BuildContext context, String value) {
     'Cellular automata and growth' => l10n.mathAutomata,
     'Fields, spectra and scientific visualization' => l10n.mathScientificFields,
     'Procedural and artistic systems' => l10n.mathArtisticSystems,
+    '3D surfaces and volumes' => l10n.mathSurfacesAndVolumes3d,
     'Unclassified' => l10n.mathUnclassified,
     'Source-reviewed recurrence' => l10n.mathReviewedRecurrence,
     'Named configuration' => l10n.mathNamedConfiguration,

@@ -45,11 +45,16 @@ final class ElementaryCaGrid {
     Map<String, Object> params, {
     int? iterations,
   }) {
-    final rule = readInt(params, 'rule', 30).clamp(0, 255);
-    final rows = (iterations ?? readInt(params, 'iterations', 240)).clamp(
-      1,
-      500,
+    return forRule(
+      readInt(params, 'rule', 30),
+      iterations ?? readInt(params, 'iterations', 240),
     );
+  }
+
+  /// Also serve the linear CPU point fallback without a map per sample.
+  static ElementaryCaGrid forRule(int rule, int rows) {
+    rule = rule.clamp(0, 255);
+    rows = rows.clamp(1, 500);
     final key = (rule, rows);
     final grid = _cache.remove(key) ?? ElementaryCaGrid._(rule, rows);
     if (_cache.length == 2) _cache.remove(_cache.keys.first);

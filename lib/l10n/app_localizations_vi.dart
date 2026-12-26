@@ -7738,6 +7738,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Hệ tạo sinh theo quy trình và hệ nghệ thuật';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Bề mặt và khối 3D';
+
+  @override
   String get mathUnclassified => 'Chưa phân loại';
 
   @override

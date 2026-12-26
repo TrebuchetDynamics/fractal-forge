@@ -7775,6 +7775,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get mathArtisticSystems => 'Yordamsal ve sanatsal sistemler';
 
   @override
+  String get mathSurfacesAndVolumes3d => '3B yüzeyler ve hacimler';
+
+  @override
   String get mathUnclassified => 'Sınıflandırılmamış';
 
   @override

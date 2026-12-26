@@ -7468,6 +7468,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mathArtisticSystems => '程序生成與藝術系統';
 
   @override
+  String get mathSurfacesAndVolumes3d => '三維曲面與立體';
+
+  @override
   String get mathUnclassified => '未分類';
 
   @override
@@ -8805,4 +8808,7 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
 
   @override
   String get mathRayMarchingLimits => '光線步進使用固定的迭代次數上限來估算距離。';
+
+  @override
+  String get mathSurfacesAndVolumes3d => '三維曲面與立體';
 }

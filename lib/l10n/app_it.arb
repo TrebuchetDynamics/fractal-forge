@@ -2625,6 +2625,7 @@
   "@mathScientificFields": {"description": "Catalog filter and section title for a family of fractals."},
   "mathArtisticSystems": "Sistemi procedurali e artistici",
   "@mathArtisticSystems": {"description": "Catalog filter and section title for a family of fractals."},
+  "mathSurfacesAndVolumes3d": "Superfici e volumi 3D",
   "mathUnclassified": "Non classificati",
   "@mathUnclassified": {"description": "Catalog filter and section title for a family of fractals."},
   "mathReviewedRecurrence": "Ricorrenza verificata nel codice sorgente",

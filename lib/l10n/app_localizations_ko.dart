@@ -7522,6 +7522,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get mathArtisticSystems => '절차적 시스템과 예술적 시스템';
 
   @override
+  String get mathSurfacesAndVolumes3d => '3D 곡면과 입체';
+
+  @override
   String get mathUnclassified => '미분류';
 
   @override

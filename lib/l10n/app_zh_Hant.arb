@@ -9,6 +9,7 @@
   "mathRuleTexture": "從一個活細胞開始演化，最多 500 列。",
   "mathZetaNewtonLimits": "以有限項近似 ζ 函數；顏色不能證明收斂",
   "mathAizawaLimits": "圖像將數值計算得到的六條短軌跡投影到平面上。",
+  "mathSurfacesAndVolumes3d": "三維曲面與立體",
   "mathRayMarching": "光線步進",
   "mathRayMarchingLimits": "光線步進使用固定的迭代次數上限來估算距離。"
 }

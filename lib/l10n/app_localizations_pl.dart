@@ -7880,6 +7880,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get mathArtisticSystems => 'Systemy proceduralne i artystyczne';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Powierzchnie i bryły 3D';
+
+  @override
   String get mathUnclassified => 'Bez kategorii';
 
   @override

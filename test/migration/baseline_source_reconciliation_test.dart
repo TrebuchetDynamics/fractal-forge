@@ -441,6 +441,7 @@ void main() {
       tricornEightJuliaTask,
       viewerZoomTask,
       simonbrotTask,
+      catalogFamiliesTask,
       elementaryCaTask,
     ];
     final maintenanceTasks = [

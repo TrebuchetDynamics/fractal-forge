@@ -11,6 +11,7 @@ String catalogCategory(AppLocalizations l10n, String category) =>
       'Cellular automata and growth' => l10n.mathAutomata,
       'Fields, spectra and scientific visualization' => l10n.mathScientificFields,
       'Procedural and artistic systems' => l10n.mathArtisticSystems,
+      '3D surfaces and volumes' => l10n.mathSurfacesAndVolumes3d,
       'Unclassified' => l10n.mathUnclassified,
       'Number Theory' => l10n.mathNumberTheory,
       'Number Walls' => l10n.mathNumberWalls,

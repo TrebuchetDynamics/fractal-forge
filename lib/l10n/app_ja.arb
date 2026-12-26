@@ -3477,6 +3477,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "3次元の曲面と立体",
   "mathUnclassified": "未分類",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

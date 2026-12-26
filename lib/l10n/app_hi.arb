@@ -3534,6 +3534,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "3D सतहें और आयतन",
   "mathUnclassified": "अवर्गीकृत",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

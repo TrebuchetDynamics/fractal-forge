@@ -7732,6 +7732,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get mathArtisticSystems => 'سامانه‌های رویه‌ای و هنری';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'سطوح و حجم‌های سه‌بعدی';
+
+  @override
   String get mathUnclassified => 'دسته‌بندی‌نشده';
 
   @override

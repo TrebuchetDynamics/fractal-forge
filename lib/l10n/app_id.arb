@@ -2639,6 +2639,7 @@
   "@mathScientificFields": {"description": "Catalog filter and section title for a family of fractals."},
   "mathArtisticSystems": "Sistem prosedural dan artistik",
   "@mathArtisticSystems": {"description": "Catalog filter and section title for a family of fractals."},
+  "mathSurfacesAndVolumes3d": "Permukaan dan volume 3D",
   "mathUnclassified": "Belum diklasifikasikan",
   "@mathUnclassified": {"description": "Catalog filter and section title for a family of fractals."},
   "mathReviewedRecurrence": "Relasi rekurensi ditinjau dari kode sumber",

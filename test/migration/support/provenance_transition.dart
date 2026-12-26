@@ -354,6 +354,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == galleryRootFindingTask ||
           s['task'] == galleryCellularTask ||
           s['task'] == galleryGeometryTask ||
+          s['task'] == catalogFamiliesTask ||
           s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == gyroidEchoOrbitTask ||
           s['task'] == fibonacciWordFramingTask ||

@@ -7751,6 +7751,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get mathArtisticSystems => 'প্রক্রিয়াভিত্তিক ও শৈল্পিক পদ্ধতি';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'ত্রিমাত্রিক পৃষ্ঠ ও ঘনবস্তু';
+
+  @override
   String get mathUnclassified => 'শ্রেণিহীন';
 
   @override

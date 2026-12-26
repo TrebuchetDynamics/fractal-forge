@@ -7695,6 +7695,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get mathArtisticSystems => 'ระบบสร้างภาพตามขั้นตอนและระบบเชิงศิลป์';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'พื้นผิวและปริมาตร 3 มิติ';
+
+  @override
   String get mathUnclassified => 'ยังไม่จัดหมวดหมู่';
 
   @override
