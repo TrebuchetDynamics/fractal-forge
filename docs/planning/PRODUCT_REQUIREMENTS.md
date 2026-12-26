@@ -6,6 +6,24 @@ Fractal Forge is a Flutter application for exploring mathematical systems, tunin
 
 Use [GitHub Issues](https://github.com/TrebuchetDynamics/fractal-forge/issues) and Orbi as the sole [execution queue and delivery path](../README.md#queues-and-history). [Task items](../../tasks/items/), [goals](../../tasks/goals/), the [task archive](../../tasks/todo.archive.md), and the [historical readiness snapshot](PRD.md) preserve dated evidence, not current eligibility. Older `TODO.md` / `goals.json` mentions below name former queue files, not instructions to recreate them.
 
+### Mission and roadmap limits (2026-12-25)
+
+Status: Accepted as planner calls. The owner delegated these roadmap decisions on 2026-12-25 ("decide for me"). They are not the owner's own words. A later owner decision can change each one. The [roadmap issue #941](https://github.com/TrebuchetDynamics/fractal-forge/issues/941) gives the reasons.
+
+**Mission:** "Fractal Forge is an open-source platform for discovering, understanding, creating and sharing the beauty of mathematics."
+
+**Numbers:** the proposed GitHub star, fork, download and store rating targets are not requirements. Record observed values only.
+
+**Not in scope now:**
+
+- publishing the engine as a Rust crate, a Python package or a headless renderer;
+- a web page for each fractal;
+- shipping contributed views or palettes;
+- a new in-app collection of the 50 [gallery](../gallery.md) views;
+- long history or reference texts in the app.
+
+**Teofractal links:** no work until the parameter model of a Teofractal scene exists.
+
 ## Active release contract
 
 Status: Accepted
