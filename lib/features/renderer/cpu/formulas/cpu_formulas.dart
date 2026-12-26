@@ -1,3 +1,4 @@
+// Third-party: kf-perpendicular-mandelbrot, see THIRD_PARTY_NOTICES.md
 // CPU formula implementations for escape-time catalog modules.
 //
 // NOTE: This file mirrors the core recurrence / iteration logic from the
@@ -1042,14 +1043,8 @@ CpuFormula cpuFormulaForModuleId(String moduleId,
   double bailout,
   Vector2 juliaC,
 ) =>
-    // Ported from shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag
-    escapeTime(
-        x,
-        y,
-        iterations,
-        bailout,
-        (zx, zy, cx, cy) =>
-            ((zx * zx - zy * zy).abs() + cx, 2.0 * zx * zy + cy));
+    escapeTime(x, y, iterations, bailout,
+        (zx, zy, cx, cy) => (zx * zx - zy * zy + cx, -2.0 * zx.abs() * zy + cy));
 (double r, double g, double b) _cpu_lambda(
   double x,
   double y,

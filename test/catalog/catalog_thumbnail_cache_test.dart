@@ -46,6 +46,17 @@ void main() {
       expect(wide!.zoom, closeTo(1 / (2.5 * 1.1), 1e-9));
     });
 
+    test('Perpendicular rejects thumbnails of the old Celtic recurrence', () {
+      const id = 'core.perpendicular_mandelbrot';
+      final module = ModuleRegistry().byId('perpendicular_mandelbrot');
+      final signature = CatalogThumbnailCache.renderSignatureForModule(
+        id,
+        module,
+      );
+      // Native square key captured before the formula correction.
+      expect(signature, isNot('core.perpendicular_mandelbrot-5vxmfr'));
+    });
+
     test('Mandelbrot signature rejects thumbnails rendered at the preset view',
         () {
       const catalogId = 'core.mandelbrot';

@@ -1,0 +1,149 @@
+{
+  "base_revision": "b383407123722b0fed4b488dcf3a4417640c2e26",
+  "binding_changes": [
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "capabilities",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "d2b860086cd05172805a0eb00e473b5f74c09f606390c2a7285c6ebfa5a0ba34",
+      "before": "490cf23e5aab67a38acd32d9c39a2a82c8c57348bef77b9fe8f6e7dfb3e154ea",
+      "map": "capabilities",
+      "path": "shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "modules",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "d2b860086cd05172805a0eb00e473b5f74c09f606390c2a7285c6ebfa5a0ba34",
+      "before": "490cf23e5aab67a38acd32d9c39a2a82c8c57348bef77b9fe8f6e7dfb3e154ea",
+      "map": "modules",
+      "path": "shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "param-interpolation",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "parameters",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "d2b860086cd05172805a0eb00e473b5f74c09f606390c2a7285c6ebfa5a0ba34",
+      "before": "490cf23e5aab67a38acd32d9c39a2a82c8c57348bef77b9fe8f6e7dfb3e154ea",
+      "map": "parameters",
+      "path": "shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "physical-events",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "precision-replay",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "presets",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "d2b860086cd05172805a0eb00e473b5f74c09f606390c2a7285c6ebfa5a0ba34",
+      "before": "490cf23e5aab67a38acd32d9c39a2a82c8c57348bef77b9fe8f6e7dfb3e154ea",
+      "map": "presets",
+      "path": "shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "randomization",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "reference",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "d2b860086cd05172805a0eb00e473b5f74c09f606390c2a7285c6ebfa5a0ba34",
+      "before": "490cf23e5aab67a38acd32d9c39a2a82c8c57348bef77b9fe8f6e7dfb3e154ea",
+      "map": "reference",
+      "path": "shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag"
+    },
+    {
+      "after": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "shader-contracts",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "d2b860086cd05172805a0eb00e473b5f74c09f606390c2a7285c6ebfa5a0ba34",
+      "before": "490cf23e5aab67a38acd32d9c39a2a82c8c57348bef77b9fe8f6e7dfb3e154ea",
+      "map": "shader-contracts",
+      "path": "shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag"
+    },
+    {
+      "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "map": "state-replay",
+      "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
+    },
+    {
+      "after": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
+      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "ce5260f6d44938ab0d3082cdfba1bee569930d8f4b5d3529f2ee442ad45148aa",
+  "compiled_artifacts": [],
+  "parent_identity": "80c46ec4ff2801431f5ab61b75b183119e0809700767682309c777eb804a7afd",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "PERPENDICULAR-MANDELBROT-1120"
+}

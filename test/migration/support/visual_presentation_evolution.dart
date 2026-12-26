@@ -2160,6 +2160,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/viewer_history.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('PERPENDICULAR-MANDELBROT-1120', [
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
