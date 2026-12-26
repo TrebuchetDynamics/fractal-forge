@@ -1805,11 +1805,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      '규칙 90과 150만 닫힌 형식의 수식을 사용합니다. 나머지 규칙은 텍스처를 사용합니다.';
+      '규칙 90과 150만 닫힌 형식의 수식을 사용합니다. 다른 규칙은 하나의 살아 있는 셀에서 시작해 유한한 행 수만큼 진화합니다.';
 
   @override
-  String get mathRuleTexture =>
-      '셰이더는 절차적으로 생성한 텍스처를 그리며 이 규칙에 따른 변화를 계산하지 않습니다.';
+  String get mathRuleTexture => '살아 있는 셀 하나에서 시작해 최대 500행까지 진화합니다.';
 
   @override
   String get mathZetaNewtonLimits => '유한 개의 항으로 제타 함수를 근사합니다. 색은 수렴을 증명하지 않습니다';
@@ -7521,6 +7520,9 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get mathArtisticSystems => '절차적 시스템과 예술적 시스템';
+
+  @override
+  String get mathSurfacesAndVolumes3d => '3D 곡면과 입체';
 
   @override
   String get mathUnclassified => '미분류';

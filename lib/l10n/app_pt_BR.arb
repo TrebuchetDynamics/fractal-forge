@@ -5,10 +5,11 @@
   "mathSeparatedCircles": "Os círculos vizinhos estão separados, não são tangentes.",
   "mathPixelOrbitLimits": "Cada pixel inicia uma órbita finita. A imagem não mostra o atrator completo.",
   "mathSteffensen": "Método de Steffensen",
-  "mathElementaryLimits": "Somente as regras 90 e 150 usam fórmulas fechadas. As demais usam texturas.",
-  "mathRuleTexture": "O shader desenha uma textura procedural, não a evolução segundo esta regra.",
+  "mathElementaryLimits": "Somente as regras 90 e 150 usam fórmulas fechadas. As demais evoluem a partir de uma célula viva por um número finito de linhas.",
+  "mathRuleTexture": "Evolução a partir de uma célula viva, limitada a 500 linhas.",
   "mathZetaNewtonLimits": "Aproximação de zeta com um número finito de termos; a cor não comprova a convergência",
   "mathAizawaLimits": "A imagem projeta seis trajetórias numéricas curtas em um plano.",
+  "mathSurfacesAndVolumes3d": "Superfícies e volumes 3D",
   "mathRayMarching": "Avanço do raio em etapas",
   "mathRayMarchingLimits": "O avanço do raio usa uma estimativa de distância com um limite fixo de iterações."
 }

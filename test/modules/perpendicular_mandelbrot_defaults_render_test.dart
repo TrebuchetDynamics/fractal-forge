@@ -1,3 +1,4 @@
+// Third-party: kf-perpendicular-mandelbrot, see THIRD_PARTY_NOTICES.md
 import 'dart:io';
 import 'dart:typed_data';
 import 'dart:ui' as ui;
@@ -6,7 +7,10 @@ import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
+import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_coloring.dart';
+import 'package:flutter_fractals/features/renderer/cpu/formulas/cpu_formulas.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:vector_math/vector_math_64.dart' show Vector2;
 
 const _reportUrl =
     'https://fractal.trebuchetdynamics.com/?t=perpendicular_mandelbrot'
@@ -68,6 +72,25 @@ void main() {
       shader.dispose();
     }
   }
+
+  test('0.3 + 0.6i stays inside Perpendicular but escapes Celtic', () async {
+    final c = Vector2(0.3, 0.6);
+    final preset = module.defaultPreset;
+    final pixel = await render(
+      'bounded-point',
+      params: {...preset.params, 'iterations': 400},
+      view: preset.view.copyWith(pan: c),
+      transparent: true,
+      width: 1,
+      height: 1,
+    );
+
+    final perpendicular = cpuFormulaForModuleId(module.id);
+    final celtic = cpuFormulaForModuleId('celtic');
+    expect(celtic(c.x, c.y, 400, 4, Vector2.zero()), isNot(kInsideColor));
+    expect(perpendicular(c.x, c.y, 400, 4, Vector2.zero()), kInsideColor);
+    expect(pixel[3], 0, reason: 'The bounded center pixel is transparent');
+  });
 
   test('reported link retains its edited parameters, camera and fluid flag',
       () {
@@ -171,8 +194,8 @@ bool _boundedAt(double cx, double cy) {
   var x = 0.0;
   var y = 0.0;
   for (var i = 0; i < 400; i++) {
-    final nextX = (x * x - y * y).abs() + cx;
-    y = 2 * x * y + cy;
+    final nextX = x * x - y * y + cx;
+    y = -2 * x.abs() * y + cy;
     x = nextX;
     if (x * x + y * y > 16) return false;
   }

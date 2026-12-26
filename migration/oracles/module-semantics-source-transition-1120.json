@@ -1,0 +1,10 @@
+{
+  "lib/features/renderer/cpu/formulas/cpu_formulas.dart": {
+    "after": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
+    "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "4b1f96997ada7fd827d6668d963ed58630e5bca9f6fb3a96179f264a0ec211ad",
+    "before": "c60a0f20657960a625d39a16f28a64ca12accdf0f675730a3be14d371fd2ddd6"
+  }
+}

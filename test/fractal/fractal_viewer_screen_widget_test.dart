@@ -25,6 +25,7 @@ import 'package:flutter_fractals/features/fourier/widgets/fourier_settings_sheet
 import 'package:flutter_fractals/features/fourier/widgets/fourier_spectrum_view.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_family.dart';
 import 'package:flutter_fractals/features/catalog/data/catalog_repository.dart';
@@ -7634,6 +7635,32 @@ void main() {
       expect(exports.pickerCalls, 0);
       expect(find.textContaining('Switch to GPU'), findsOneWidget);
       expect(controller.params['variation'], 0);
+      historyProvider.cancelPendingRecord();
+      await tester.pumpWidget(const SizedBox.shrink());
+    });
+
+    testWidgets('Rule 30 keeps the seed grid on both sides of a loop seam',
+        (tester) async {
+      controller.selectModule(registry.byId('wolfram_rule30'), animate: false);
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      await tester.longPress(find.byKey(const ValueKey('viewerPlayButton')));
+      await tester.pumpAndSettle();
+      await selectLoop(tester);
+      await tester.tap(find.text('Seamless zoom'));
+      await tester.pump();
+      await tapVisibleAction(tester, 'looperSetAButton');
+      controller.updateZoom(controller.view.zoom * 2);
+      await tester.pump();
+      await tapVisibleAction(tester, 'looperSetBButton');
+      await tester.pumpAndSettle();
+      final looper = tester.widget<LooperSheet>(find.byType(LooperSheet)).controller;
+      await tapVisibleAction(tester, 'looperPreviewButton');
+      await tester.pump();
+      await tester.pump(looper.duration * .95);
+      expect(looper.previewStartOpacity, greaterThan(0));
+      expect(find.byType(LatticeView), findsNWidgets(2));
+      looper.stop();
       historyProvider.cancelPendingRecord();
       await tester.pumpWidget(const SizedBox.shrink());
     });

@@ -167,8 +167,11 @@ void main() {
       for (final rule in [0, 30, 110, 255]) {
         final text = math(id).formula({'rule': rule});
         expect(text, contains('Rule $rule:'));
-        expect(text, contains('procedural texture'));
-        expect(text, contains('not the evolution of this rule'));
+        expect(text, isNot(contains('texture')));
+        expect(text, contains('one live cell'));
+        expect(text, contains('500 rows'));
+        expect(text, contains('4L + 2C + R'));
+        expect(math(id).qualification, contains('finite number of rows'));
       }
     }
   });
@@ -500,6 +503,11 @@ void main() {
       'apollonian_gasket': 'IFS and geometric constructions',
       'quaternion_julia_2d': 'Complex dynamics',
       'julia': 'Complex dynamics',
+      'mandelbulb': '3D surfaces and volumes',
+      'mandelbox': '3D surfaces and volumes',
+      'gaussian_prime_lattice': 'Number Theory',
+      'hydrogen_orbital': 'Fields, spectra and scientific visualization',
+      'fractal_interpolation_curves': 'Procedural and artistic systems',
     }.entries) {
       expect(repo.byCatalogId('core.${pair.key}').category, pair.value);
       expect(math(pair.key).family, pair.value);
@@ -512,6 +520,10 @@ void main() {
     final metadata =
         FractalMathematics.forModule(unknown, category: 'Escape-Time');
     expect(metadata.family, 'Unclassified');
+    expect(
+      FractalMathematics.forModule(unknown, category: 'Number Theory').family,
+      'Number Theory',
+    );
     expect(metadata.qualification, 'Unverified identity');
     expect(metadata.groupId, unknown.id);
     expect(metadata.formula({}), startsWith('Unverified formula'));

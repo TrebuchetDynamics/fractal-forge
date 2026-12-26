@@ -1821,11 +1821,11 @@ class AppLocalizationsPt extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Somente as regras 90 e 150 usam fórmulas fechadas. As demais usam texturas.';
+      'Somente as regras 90 e 150 usam fórmulas fechadas. As demais evoluem a partir de uma célula viva por um número finito de linhas.';
 
   @override
   String get mathRuleTexture =>
-      'O shader desenha uma textura procedural, não a evolução segundo esta regra.';
+      'Evolução a partir de uma célula viva, limitada a 500 linhas.';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7856,6 +7856,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mathArtisticSystems => 'Sistemas procedurais e artísticos';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Superfícies e volumes 3D';
+
+  @override
   String get mathUnclassified => 'Sem classificação';
 
   @override
@@ -9260,11 +9263,11 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
 
   @override
   String get mathElementaryLimits =>
-      'Somente as regras 90 e 150 usam fórmulas fechadas. As demais usam texturas.';
+      'Somente as regras 90 e 150 usam fórmulas fechadas. As demais evoluem a partir de uma célula viva por um número finito de linhas.';
 
   @override
   String get mathRuleTexture =>
-      'O shader desenha uma textura procedural, não a evolução segundo esta regra.';
+      'Evolução a partir de uma célula viva, limitada a 500 linhas.';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -9280,4 +9283,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get mathRayMarchingLimits =>
       'O avanço do raio usa uma estimativa de distância com um limite fixo de iterações.';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'Superfícies e volumes 3D';
 }

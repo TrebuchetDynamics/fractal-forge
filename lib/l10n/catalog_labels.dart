@@ -11,6 +11,7 @@ String catalogCategory(AppLocalizations l10n, String category) =>
       'Cellular automata and growth' => l10n.mathAutomata,
       'Fields, spectra and scientific visualization' => l10n.mathScientificFields,
       'Procedural and artistic systems' => l10n.mathArtisticSystems,
+      '3D surfaces and volumes' => l10n.mathSurfacesAndVolumes3d,
       'Unclassified' => l10n.mathUnclassified,
       'Number Theory' => l10n.mathNumberTheory,
       'Number Walls' => l10n.mathNumberWalls,
@@ -1521,6 +1522,7 @@ final _presetNames = <String, String Function(AppLocalizations)>{
   'inverse-mandelbrot-relief': (l10n) =>
       l10n.catalogPresetInverseMandelbrotRelief,
   'glynn-relief': (l10n) => l10n.catalogPresetGlynnRelief,
+  'simonbrot-overview': (l10n) => l10n.catalogPresetFullSet,
   'simonbrot-relief': (l10n) => l10n.catalogPresetSimonbrotRelief,
   'shark-fin-relief': (l10n) => l10n.catalogPresetSharkFinRelief,
   'manowar-relief': (l10n) => l10n.catalogPresetManowarRelief,

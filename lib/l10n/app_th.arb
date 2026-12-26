@@ -660,8 +660,8 @@
   "mathSeparatedCircles": "วงกลมที่อยู่ติดกันมีช่องว่างและไม่สัมผัสกัน",
   "mathPixelOrbitLimits": "แต่ละพิกเซลเป็นจุดเริ่มต้นของวงโคจรที่มีจำนวนขั้นจำกัด ภาพนี้ไม่ได้แสดงตัวดึงดูดทั้งหมด",
   "mathSteffensen": "วิธีของสเตฟเฟนเซน",
-  "mathElementaryLimits": "เฉพาะกฎ 90 และ 150 เท่านั้นที่ใช้สูตรรูปปิด กฎอื่นทั้งหมดใช้พื้นผิว",
-  "mathRuleTexture": "เชดเดอร์วาดลวดลายพื้นผิวที่สร้างด้วยกระบวนการคำนวณ ไม่ใช่วิวัฒนาการตามกฎนี้",
+  "mathElementaryLimits": "เฉพาะกฎ 90 และ 150 เท่านั้นที่ใช้สูตรรูปปิด กฎอื่นเริ่มจากเซลล์มีชีวิตหนึ่งเซลล์และคำนวณการเปลี่ยนแปลงในจำนวนแถวที่จำกัด",
+  "mathRuleTexture": "การเปลี่ยนแปลงจากเซลล์มีชีวิตหนึ่งเซลล์ สูงสุด 500 แถว",
   "mathZetaNewtonLimits": "ประมาณค่าฟังก์ชันซีตาด้วยจำนวนพจน์จำกัด สีไม่ใช่หลักฐานว่าลู่เข้า",
   "mathAizawaLimits": "ภาพนี้ฉายเส้นทางสั้น ๆ หกเส้นที่คำนวณด้วยวิธีเชิงตัวเลขลงบนระนาบ",
   "mathRayMarching": "การเดินรังสีทีละขั้น",
@@ -3393,6 +3393,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "พื้นผิวและปริมาตร 3 มิติ",
   "mathUnclassified": "ยังไม่จัดหมวดหมู่",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

@@ -139,6 +139,8 @@ class CatalogThumbnailCache {
     final raw = <String>[
       catalogId,
       'schema=$_schemaVersion',
+      if (catalogId == 'core.wolfram_rule30') 'formula=single-seed',
+      if (catalogId == 'core.simonbrot') 'formula=simonbrot-4th',
       'maxIter=$maxIterations',
       'maxColors=$maxColorCount',
       'palette=$paletteIndex',
@@ -178,6 +180,7 @@ class CatalogThumbnailCache {
       layout: layout,
       recipe: [
         module.shaderAsset,
+        if (catalogId == 'core.perpendicular_mandelbrot') 'formula=2',
         ...(module.defaultPreset.params.keys.toList()..sort()).map(
           (key) => '$key=${module.defaultPreset.params[key]}',
         ),

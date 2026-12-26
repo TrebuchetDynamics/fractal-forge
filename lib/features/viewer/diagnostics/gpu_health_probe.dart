@@ -206,6 +206,7 @@ class GpuHealthProbe {
     final newDecision = _renderPlanPolicy
         .decide(
           precision: precision,
+          params: controller.params,
           userMode: mode,
           gpuHealthFailed: _gpuHealthFailed,
           isAndroid: isAndroid,
@@ -214,7 +215,10 @@ class GpuHealthProbe {
         )
         .backend;
 
-    if (newDecision.backend == oldBackend) {
+    // A rule edit switches renderers immediately. There is no failing GPU
+    // frame to preserve and no hardware instability to debounce.
+    if (newDecision.backend == oldBackend ||
+        newDecision.isPlannedCpu || _backendDecision.isPlannedCpu) {
       _backendDecision = newDecision;
       _lastBackendDecisionModuleId = moduleId;
       return GpuBackendUpdate.none;

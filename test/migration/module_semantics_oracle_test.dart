@@ -1131,6 +1131,48 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/controllers/fractal_controller.dart',
   ]));
   applyTransition(fixedCameraEdit);
+  final perpendicular = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1120.json')
+      .readAsStringSync()) as Map;
+  expect(perpendicular.keys, unorderedEquals([
+    self,
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+  ]));
+  applyTransition(perpendicular);
+  final simonbrot = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1121.json')
+      .readAsStringSync()) as Map;
+  expect(simonbrot.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/l10n/catalog_labels.dart',
+    self,
+  ]));
+  applyTransition(simonbrot);
+  final catalogFamilies = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1123.json')
+      .readAsStringSync()) as Map;
+  expect(catalogFamilies.keys, unorderedEquals([
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/l10n/catalog_labels.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(catalogFamilies);
+  final elementaryCa = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1122.json')
+      .readAsStringSync()) as Map;
+  expect(elementaryCa.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/coupled_logistic_lattice.dart',
+    'lib/core/modules/fractals/elementary_ca.dart',
+    'lib/features/renderer/cpu/formulas/academic_expansion_formula_helpers.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/features/renderer/policy/backend_policy.dart',
+    'lib/features/renderer/policy/render_plan.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(elementaryCa);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

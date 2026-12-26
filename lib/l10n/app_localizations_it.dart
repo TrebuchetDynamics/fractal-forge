@@ -1821,11 +1821,11 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Solo le regole 90 e 150 usano formule chiuse. Tutte le altre usano texture.';
+      'Solo le regole 90 e 150 usano formule chiuse. Le altre regole partono da una cella viva e si evolvono per un numero finito di righe.';
 
   @override
   String get mathRuleTexture =>
-      'Lo shader disegna una texture procedurale, non l’evoluzione secondo questa regola.';
+      'Evoluzione da una cella viva, fino a 500 righe.';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7882,6 +7882,9 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get mathArtisticSystems => 'Sistemi procedurali e artistici';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'Superfici e volumi 3D';
 
   @override
   String get mathUnclassified => 'Non classificati';

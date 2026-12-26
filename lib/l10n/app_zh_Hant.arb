@@ -5,10 +5,11 @@
   "mathSeparatedCircles": "相鄰的圓彼此分離，並不相切。",
   "mathPixelOrbitLimits": "每個像素都是一條有限軌道的起點。圖像並未描繪完整的吸引子。",
   "mathSteffensen": "斯特芬森法",
-  "mathElementaryLimits": "只有規則 90 和 150 使用封閉形式的公式。其他規則都使用紋理。",
-  "mathRuleTexture": "著色器繪製的是程序生成的紋理，而非依此規則演化的結果。",
+  "mathElementaryLimits": "只有規則 90 和 150 使用封閉形式的公式。其他規則從一個活細胞開始演化，列數有限。",
+  "mathRuleTexture": "從一個活細胞開始演化，最多 500 列。",
   "mathZetaNewtonLimits": "以有限項近似 ζ 函數；顏色不能證明收斂",
   "mathAizawaLimits": "圖像將數值計算得到的六條短軌跡投影到平面上。",
+  "mathSurfacesAndVolumes3d": "三維曲面與立體",
   "mathRayMarching": "光線步進",
   "mathRayMarchingLimits": "光線步進使用固定的迭代次數上限來估算距離。"
 }

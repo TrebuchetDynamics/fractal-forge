@@ -1,0 +1,18 @@
+{
+  "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart": {
+    "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
+    "before": "381916cc499f6de7b53674eee5f7b9d910ce8d25159753dab5096791e2ba3aed"
+  },
+  "lib/features/renderer/cpu/formulas/cpu_formulas.dart": {
+    "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+    "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705"
+  },
+  "lib/l10n/catalog_labels.dart": {
+    "after": "ba6e590d8db1e0a33806b9b63bfdb6214c66e21a492424077231fe160721a0bb",
+    "before": "3007c7146f8a500fa1b68dfdca918a21099dfe2d5baa4501b2879beb048c5d6d"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "341b99e37223c4652b7c37a9ceec37c7e9335cfcc45c81c4a4e0f02aa5460967",
+    "before": "4b1f96997ada7fd827d6668d963ed58630e5bca9f6fb3a96179f264a0ec211ad"
+  }
+}

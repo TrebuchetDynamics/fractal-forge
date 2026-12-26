@@ -696,8 +696,8 @@
   "mathSeparatedCircles": "隣り合う円は離れており、接していません。",
   "mathPixelOrbitLimits": "各ピクセルを始点に有限回だけ軌道を計算します。アトラクター全体を描いたものではありません。",
   "mathSteffensen": "ステフェンセン法",
-  "mathElementaryLimits": "閉形式の式を使うのはルール 90 と 150 だけです。他のルールではテクスチャを使います。",
-  "mathRuleTexture": "シェーダーが描くのは手続き的に生成したテクスチャであり、このルールに従う時間発展ではありません。",
+  "mathElementaryLimits": "閉形式の式を使うのはルール 90 と 150 だけです。他のルールでは 1 個の生きたセルから有限行の変化を計算します。",
+  "mathRuleTexture": "1 個の生きたセルから最大 500 行までの変化を計算します。",
   "mathZetaNewtonLimits": "有限個の項を使ったゼータ関数の近似です。色は収束の証明にはなりません",
   "mathAizawaLimits": "数値計算で求めた6本の短い軌道を平面に投影します。",
   "mathRayMarching": "レイマーチング",
@@ -3477,6 +3477,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "3次元の曲面と立体",
   "mathUnclassified": "未分類",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

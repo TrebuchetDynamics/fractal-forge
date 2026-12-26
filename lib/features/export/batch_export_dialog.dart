@@ -6,6 +6,7 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/core/models/export_options.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
@@ -107,6 +108,7 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
     // Freeze each applied preset before the batch pump yields. Resizing the
     // viewport bitmap would lose sites and rows in the Full HD output.
     final discrete = initialModule.id == coupledLogisticId ||
+        initialModule.shaderAsset == elementaryCaShader ||
         initialModule.id == 'dla_3d' ||
         initialModule.id == 'henon_recurrence' ||
         initialModule.id == 'lorenz_3d' || initialModule.id == 'rossler_3d';
@@ -190,8 +192,12 @@ class _BatchExportDialogState extends State<BatchExportDialog> {
               view: controller.view,
               transparentBackground: options.transparentBackground,
             );
-            frozenPng = switch (initialModule.id) {
-              coupledLogisticId => latticeFrameFor(state).png,
+            // A batch can mix grid rules with 90 and 150. Keep the normal
+            // shader boundary capture for those two, selected per preset.
+            frozenPng = latticeRasterFor(initialModule, state)?.png ?? switch (initialModule.id) {
+              _ when initialModule.shaderAsset == elementaryCaShader =>
+                (_, _) => _exportService.capturePng(widget.boundaryKey,
+                    pixelRatio: options.calculatePixelRatio(size.width, size.height)),
               'dla_3d' => DlaFrame(state).png,
               'henon_recurrence' => HenonRecurrenceFrame(state).png,
               _ => AttractorTrajectoryPainter.frozen(

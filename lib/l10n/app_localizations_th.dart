@@ -1813,11 +1813,11 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'เฉพาะกฎ 90 และ 150 เท่านั้นที่ใช้สูตรรูปปิด กฎอื่นทั้งหมดใช้พื้นผิว';
+      'เฉพาะกฎ 90 และ 150 เท่านั้นที่ใช้สูตรรูปปิด กฎอื่นเริ่มจากเซลล์มีชีวิตหนึ่งเซลล์และคำนวณการเปลี่ยนแปลงในจำนวนแถวที่จำกัด';
 
   @override
   String get mathRuleTexture =>
-      'เชดเดอร์วาดลวดลายพื้นผิวที่สร้างด้วยกระบวนการคำนวณ ไม่ใช่วิวัฒนาการตามกฎนี้';
+      'การเปลี่ยนแปลงจากเซลล์มีชีวิตหนึ่งเซลล์ สูงสุด 500 แถว';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7693,6 +7693,9 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get mathArtisticSystems => 'ระบบสร้างภาพตามขั้นตอนและระบบเชิงศิลป์';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'พื้นผิวและปริมาตร 3 มิติ';
 
   @override
   String get mathUnclassified => 'ยังไม่จัดหมวดหมู่';

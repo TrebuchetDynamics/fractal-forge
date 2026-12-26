@@ -754,8 +754,8 @@
   "mathSeparatedCircles": "Benachbarte Kreise haben Abstand und berühren sich nicht.",
   "mathPixelOrbitLimits": "Jedes Pixel startet eine endliche Bahn. Das Bild zeigt nicht den gesamten Attraktor.",
   "mathSteffensen": "Steffensen-Verfahren",
-  "mathElementaryLimits": "Nur die Regeln 90 und 150 verwenden geschlossene Formeln. Alle anderen verwenden Texturen.",
-  "mathRuleTexture": "Der Shader zeichnet eine prozedurale Textur, nicht die Entwicklung nach dieser Regel.",
+  "mathElementaryLimits": "Nur die Regeln 90 und 150 verwenden geschlossene Formeln. Bei allen anderen Regeln entstehen aus einer lebenden Zelle endlich viele Zeilen.",
+  "mathRuleTexture": "Entwicklung aus einer lebenden Zelle über höchstens 500 Zeilen.",
   "mathZetaNewtonLimits": "Näherung der Zetafunktion mit endlich vielen Termen; die Farbe belegt keine Konvergenz",
   "mathAizawaLimits": "Das Bild projiziert sechs kurze, numerisch berechnete Bahnen auf eine Ebene.",
   "mathRayMarching": "Schrittweise Strahlverfolgung",
@@ -3593,6 +3593,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "3D-Flächen und -Volumen",
   "mathUnclassified": "Nicht klassifiziert",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

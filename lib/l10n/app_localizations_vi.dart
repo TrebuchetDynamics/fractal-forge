@@ -1816,11 +1816,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Chỉ quy tắc 90 và 150 dùng công thức dạng đóng. Các quy tắc khác dùng họa tiết.';
+      'Chỉ quy tắc 90 và 150 dùng công thức dạng đóng. Các quy tắc khác tiến hóa từ một ô sống duy nhất qua một số hữu hạn hàng.';
 
   @override
   String get mathRuleTexture =>
-      'Bộ đổ bóng vẽ họa tiết được tạo bằng thuật toán, không mô phỏng diễn biến theo quy tắc này.';
+      'Tiến hóa từ một ô sống duy nhất, tối đa 500 hàng.';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7736,6 +7736,9 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get mathArtisticSystems =>
       'Hệ tạo sinh theo quy trình và hệ nghệ thuật';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'Bề mặt và khối 3D';
 
   @override
   String get mathUnclassified => 'Chưa phân loại';

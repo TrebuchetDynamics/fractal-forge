@@ -1,11 +1,10 @@
+// Third-party: kf2-simonbrot, see THIRD_PARTY_NOTICES.md
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
 
-// Simonbrot: z_{n+1} = z² + z/|z| + c  (Mandelbrot-style, z₀=0, c=pixel)
-// The unit-vector term z/|z| adds a constant-magnitude radial push each step,
-// producing fractal boundaries with unusually dense filaments and "thorny" spurs.
-// Derivative (dz/dc): approx 2z·der + der/|z| + 1  (when |z|>0), der₀=(0,0).
+// SimonBrot 4th: z' = z² (|x| + i|y|)² + c, z₀ = 0, c = pixel.
+// For w = z² = (u, v), the second factor is (u, |v|).
 // Supports normal-map shading (colorScheme 50-63).
 uniform float uTime;          // 0
 uniform vec2  uResolution;    // 1-2
@@ -78,16 +77,12 @@ void main() {
   for (int j = 0; j < MAX_ITERS; j++) {
     if (j >= target) { it = target; break; }
 
-    // Simonbrot: z = z^2 + z/|z| + c
-    float r = length(z);
-    vec2 unit = (r > 1e-12) ? (z / r) : vec2(0.0);
-    // Approximate: d(z/|z|)/dc ≈ der/r (treating |z| as locally constant)
-    if (r > 1e-12) {
-      der = 2.0 * cmul(z, der) + der / r + vec2(1.0, 0.0);
-    } else {
-      der = vec2(1.0, 0.0);
-    }
-    z = cmul(z, z) + unit + c;
+    vec2 w = cmul(z, z);
+    vec2 s = vec2(w.x, abs(w.y));
+    vec2 dw = 2.0 * cmul(z, der);
+    vec2 ds = vec2(dw.x, sign(w.y) * dw.y);
+    der = cmul(dw, s) + cmul(w, ds) + vec2(1.0, 0.0);
+    z = cmul(w, s) + c;
 
     if (dot(z, z) > bailoutSq) { it = j; break; }
     it = j + 1;
@@ -99,7 +94,7 @@ void main() {
   }
 
   float mag2      = max(1e-12, dot(z, z));
-  float smoothVal = float(it) - log2(log2(mag2));
+  float smoothVal = float(it) - log2(log2(mag2)) / 2.0;
 
   // ── Normal-map shading (colorScheme 50-63) ──────────────────────────────
   if (schemeInt >= 50) {

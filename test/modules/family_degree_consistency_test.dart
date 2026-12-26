@@ -1,3 +1,4 @@
+// Third-party: kf-perpendicular-mandelbrot, see THIRD_PARTY_NOTICES.md
 import 'dart:io';
 import 'dart:math' as math;
 
@@ -104,11 +105,17 @@ void main() {
   });
 
   group('perpendicular and celtic folds', () {
-    test('perpendicular maps fold the real axis of z^2 only', () {
-      final source = File(
-              'shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag')
-          .readAsStringSync();
-      expect(source, contains('vec2(abs(x2) + c.x, y2 + c.y)'));
+    test('Perpendicular folds before squaring, Celtic folds afterward', () {
+      const families = 'shaders/escape_time_family/families';
+      final perpendicular = File(
+        '$families/perpendicular/perpendicular_gpu.frag',
+      ).readAsStringSync();
+      final celtic = File(
+        '$families/celtic/celtic_gpu.frag',
+      ).readAsStringSync();
+      expect(perpendicular, contains('-2.0 * abs(z.x) * z.y + c.y'));
+      expect(perpendicular, contains('z.x * z.x - z.y * z.y + c.x'));
+      expect(celtic, contains('vec2(abs(x2) + c.x, y2 + c.y)'));
     });
 
     test('perpendicular burning ship folds one axis, chosen by a control', () {

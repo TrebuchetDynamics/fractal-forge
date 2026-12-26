@@ -3723,16 +3723,16 @@ abstract class AppLocalizations {
   /// **'Steffensen’s method'**
   String get mathSteffensen;
 
-  /// Formula and limits: distinguish the two closed-form elementary rules from textures. Keep short for the viewer.
+  /// Formula and limits: distinguish closed forms from finite evolution. Keep short for the viewer.
   ///
   /// In en, this message translates to:
-  /// **'Only rules 90 and 150 use closed forms. All other rules use textures.'**
+  /// **'Only rules 90 and 150 use closed forms. Other rules evolve from one live cell for a finite number of rows.'**
   String get mathElementaryLimits;
 
-  /// Formula and limits: after the selected rule number, explain that the shader draws a texture instead of evolving cells. Keep short.
+  /// Formula and limits: after the selected rule number, describe the initial cell and row limit. Keep short.
   ///
   /// In en, this message translates to:
-  /// **'The shader draws a procedural texture, not the evolution of this rule.'**
+  /// **'Evolution from one live cell, limited to 500 rows.'**
   String get mathRuleTexture;
 
   /// Formula and limits: the Newton shader uses a finite series for zeta. Keep the convergence warning short.
@@ -14434,6 +14434,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Procedural and artistic systems'**
   String get mathArtisticSystems;
+
+  /// Short family label for ray-marched 3D fractals in Explore filters, section headings and Formula and limits.
+  ///
+  /// In en, this message translates to:
+  /// **'3D surfaces and volumes'**
+  String get mathSurfacesAndVolumes3d;
 
   /// Catalog filter and section title for a family of fractals.
   ///

@@ -1814,11 +1814,11 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'শুধু 90 ও 150 নম্বর নিয়মে বদ্ধ সূত্র ব্যবহৃত হয়। বাকি সব নিয়মে টেক্সচার ব্যবহৃত হয়।';
+      'শুধু 90 ও 150 নম্বর নিয়মে বদ্ধ সূত্র ব্যবহৃত হয়। অন্য নিয়মে একটি জীবিত কোষ থেকে সীমিত সংখ্যক সারি গণনা করা হয়।';
 
   @override
   String get mathRuleTexture =>
-      'শেডারটি প্রক্রিয়াগতভাবে একটি টেক্সচার আঁকে, এই নিয়মের বিবর্তন দেখায় না।';
+      'একটি জীবিত কোষ থেকে সর্বোচ্চ 500 সারি পর্যন্ত বিবর্তন দেখানো হয়।';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7749,6 +7749,9 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get mathArtisticSystems => 'প্রক্রিয়াভিত্তিক ও শৈল্পিক পদ্ধতি';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'ত্রিমাত্রিক পৃষ্ঠ ও ঘনবস্তু';
 
   @override
   String get mathUnclassified => 'শ্রেণিহীন';

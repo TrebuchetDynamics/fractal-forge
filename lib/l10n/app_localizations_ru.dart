@@ -1821,11 +1821,11 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Только правила 90 и 150 используют формулы в замкнутом виде. Остальные используют текстуры.';
+      'Только правила 90 и 150 используют формулы в замкнутом виде. Для остальных правил эволюция начинается с одной живой клетки и ограничена конечным числом строк.';
 
   @override
   String get mathRuleTexture =>
-      'Шейдер рисует процедурную текстуру, а не эволюцию по этому правилу.';
+      'Эволюция из одной живой клетки, не более 500 строк.';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7877,6 +7877,9 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get mathArtisticSystems => 'Процедурные и художественные системы';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'Трёхмерные поверхности и объёмы';
 
   @override
   String get mathUnclassified => 'Без категории';

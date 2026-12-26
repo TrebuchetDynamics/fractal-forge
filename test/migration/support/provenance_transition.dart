@@ -354,6 +354,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == galleryRootFindingTask ||
           s['task'] == galleryCellularTask ||
           s['task'] == galleryGeometryTask ||
+          s['task'] == catalogFamiliesTask ||
           s['task'] == lifeLikeB000ExploreTask ||
           s['task'] == gyroidEchoOrbitTask ||
           s['task'] == fibonacciWordFramingTask ||
@@ -361,6 +362,8 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == tentMapFramingTask ||
           s['task'] == expZSquaredFramingTask ||
           s['task'] == tangentFramingTask ||
+          s['task'] == simonbrotTask ||
+          s['task'] == elementaryCaTask ||
           s['task'] == cosPlusOneFramingTask ||
           s['task'] == ellipticTask ||
           s['task'] == mandelboxFramingTask ||

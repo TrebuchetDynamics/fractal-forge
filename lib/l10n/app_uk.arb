@@ -660,8 +660,8 @@
   "mathSeparatedCircles": "Сусідні кола розділені проміжком і не дотикаються.",
   "mathPixelOrbitLimits": "З кожного пікселя починається скінченна орбіта. Зображення не показує весь атрактор.",
   "mathSteffensen": "Метод Стеффенсена",
-  "mathElementaryLimits": "Лише правила 90 і 150 використовують формули в замкненому вигляді. Решта використовують текстури.",
-  "mathRuleTexture": "Шейдер малює процедурну текстуру, а не еволюцію за цим правилом.",
+  "mathElementaryLimits": "Лише правила 90 і 150 використовують формули в замкненому вигляді. Для решти правил еволюція починається з однієї живої клітини й триває скінченну кількість рядків.",
+  "mathRuleTexture": "Еволюція з однієї живої клітини, не більше ніж 500 рядків.",
   "mathZetaNewtonLimits": "Наближення дзета-функції скінченною кількістю членів ряду; колір не доводить збіжності",
   "mathAizawaLimits": "На площину проєктуються шість коротких траєкторій, обчислених чисельно.",
   "mathRayMarching": "Покрокове просування променя",
@@ -3393,6 +3393,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "Тривимірні поверхні й об’єми",
   "mathUnclassified": "Без класифікації",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

@@ -33,6 +33,10 @@ class BackendDecision {
     required this.detail,
   });
 
+  /// Finite grids run on CPU by design, not because a shader failed.
+  bool get isPlannedCpu =>
+      backend == RendererBackend.cpu && reasonCode == FallbackReasonCode.none;
+
   bool get isFallback => backend == RendererBackend.cpu;
 
   String get reasonToken {

@@ -112,19 +112,11 @@ float rule150State(int gen, int cell) {
   return cell < 0 ? parity.x : parity.y;
 }
 
-float cellStateRule30(int gen, int cell) {
+// All other elementary rules are evolved once per grid in Dart.
+float linearRuleState(int gen, int cell) {
   float rule = clamp(floor(uRule + 0.5), 0.0, 255.0);
   if (abs(rule - 90.0) < 0.5) return rule90State(gen, cell);
-  if (abs(rule - 150.0) < 0.5) return rule150State(gen, cell);
-
-  // ponytail: generic elementary CA uses a procedural single-pass texture;
-  // exact arbitrary-rule evolution was O(generation^2) per pixel and unusable.
-  float n = float(gen);
-  float x = float(cell);
-  float inCone = 1.0 - step(n + 0.5, abs(x));
-  float h = fract(sin(dot(vec2(x, n), vec2(12.9898, 78.233)) + rule * 0.37) * 43758.5453);
-  float spine = 1.0 - smoothstep(0.0, max(1.0, n * 0.08), abs(x));
-  return max(inCone * step(0.49 + 0.12 * sin(n * 0.11 + rule), h), spine * 0.7);
+  return rule150State(gen, cell);
 }
 
 void main() {
@@ -143,7 +135,7 @@ void main() {
   float cellEdge = max(abs(fract(cellCoord) - 0.5), abs(fract(row * float(target)) - 0.5));
   float pixelDetail = 1.0 - smoothstep(0.42, 0.50, cellEdge);
 
-  float alive = cellStateRule30(gen, cell) * (0.72 + 0.28 * pixelDetail);
+  float alive = linearRuleState(gen, cell) * (0.72 + 0.28 * pixelDetail);
 
   if (alive < 0.5 && uTransparentBg > 0.5) {
     fragColor = vec4(0.0);

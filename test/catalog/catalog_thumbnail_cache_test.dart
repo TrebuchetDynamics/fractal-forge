@@ -46,6 +46,26 @@ void main() {
       expect(wide!.zoom, closeTo(1 / (2.5 * 1.1), 1e-9));
     });
 
+    test('Rule 30 rejects the cached procedural texture', () {
+      final signature = CatalogThumbnailCache.renderSignatureForModule(
+        'core.wolfram_rule30',
+        ModuleRegistry().byId('wolfram_rule30'),
+      );
+      // Native square signature of the old shader at the default camera.
+      expect(signature, isNot('core.wolfram_rule30-l30xuj'));
+    });
+
+    test('Perpendicular rejects thumbnails of the old Celtic recurrence', () {
+      const id = 'core.perpendicular_mandelbrot';
+      final module = ModuleRegistry().byId('perpendicular_mandelbrot');
+      final signature = CatalogThumbnailCache.renderSignatureForModule(
+        id,
+        module,
+      );
+      // Native square key captured before the formula correction.
+      expect(signature, isNot('core.perpendicular_mandelbrot-5vxmfr'));
+    });
+
     test('Mandelbrot signature rejects thumbnails rendered at the preset view',
         () {
       const catalogId = 'core.mandelbrot';
@@ -239,6 +259,29 @@ void main() {
         expect(CatalogThumbnailCache.inMemory(signature), isNull);
         CatalogThumbnailCache.diskDirectoryForTesting = directory;
       });
+
+      test(
+        'Simonbrot rejects the previous shader even for the same recipe',
+        () async {
+          // The on-disk key captured before the fourth-power correction.
+          const old = 'core.simonbrot-vebf5j';
+          await file.rename('${directory.path}/$old.png');
+          expect(await CatalogThumbnailCache.diskBytes(old), pngHeader);
+          final module = ModuleRegistry().byId('simonbrot');
+          final revised = CatalogThumbnailCache.renderSignature(
+            catalogId: 'core.simonbrot',
+            maxIterations: 40,
+            maxColorCount: 24,
+            paletteIndex: 0,
+            width: 384,
+            height: 384,
+            recipe:
+                '${module.shaderAsset}|bailout=4.0|colorScheme=0'
+                '|iterations=200.0|0.0|0.0|1.0|0.0|0.0|0.0',
+          );
+          expect(await CatalogThumbnailCache.diskBytes(revised), isNull);
+        },
+      );
 
       test('refreshes mtime and memory without rewriting the PNG', () async {
         final writes = CatalogThumbnailCache.diskWritesForTesting;

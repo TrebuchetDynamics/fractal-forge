@@ -1817,11 +1817,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'فقط قواعد 90 و 150 از فرمول بسته استفاده می‌کنند. سایر قواعد از بافت استفاده می‌کنند.';
+      'فقط قواعد 90 و 150 از فرمول بسته استفاده می‌کنند. در سایر قواعد، تکامل از یک سلول زنده برای تعداد محدودی ردیف محاسبه می‌شود.';
 
   @override
-  String get mathRuleTexture =>
-      'سایه‌زن یک بافت رویه‌ای رسم می‌کند، نه تحول طبق این قاعده را.';
+  String get mathRuleTexture => 'تکامل از یک سلول زنده تا حداکثر 500 ردیف.';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7731,6 +7730,9 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get mathArtisticSystems => 'سامانه‌های رویه‌ای و هنری';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'سطوح و حجم‌های سه‌بعدی';
 
   @override
   String get mathUnclassified => 'دسته‌بندی‌نشده';

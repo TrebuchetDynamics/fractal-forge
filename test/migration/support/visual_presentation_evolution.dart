@@ -2160,6 +2160,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/navigation/viewer_history.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('PERPENDICULAR-MANDELBROT-1120', [
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -2306,6 +2311,18 @@ const expZSquaredFramingPaths = [
 // preset of f0500_exp_z_c.
 const _expZSquaredFramingDeltaHash =
     '41486c4f22cd17cbb9c4d514cce9be43cbe05aac63a7cacbda20849225fafabd';
+const elementaryCaTask = 'ELEMENTARY-CA-1122';
+const _elementaryCaShader =
+    'shaders/cellular_and_stochastic/wolfram_rule30_gpu.frag';
+// Only the three elementary rules' mathematics disclosures change.
+const _elementaryCaDeltaHash =
+    '7e9c7eab3669dcaa5095bcd27632b3750674e7178bbd7b9a0f102f33e5f92a9e';
+const simonbrotTask = 'SIMONBROT-1121';
+const _simonbrotShader =
+    'shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag';
+// Opening iterations, generated Default/Classic, Full Set and Relief framing.
+const _simonbrotDeltaHash =
+    'c0575f28f77e750392f51095c9e88f5f15595b28d6d1e639f941e7b870e29476';
 const tangentFramingTask = 'TANGENT-FRAMING-1056';
 const _tangentShader =
     'shaders/trigonometric_and_transcendental/elementary_trig/tangent_gpu.frag';
@@ -2450,6 +2467,9 @@ const galleryGeometryPaths = [
 ];
 const _galleryGeometryDeltaHash =
     'b3774d663504a625815fc0eaa97e487ec15ee615199bd7edfaae8223e9fae178';
+const catalogFamiliesTask = 'CATALOG-FAMILIES-1123';
+const _catalogFamiliesDeltaHash =
+    'de213e76937fae122f210dfb692ad81a007184f2b8fc7c733e8b9c9320071eb5';
 const mandelboxFramingTask = 'MANDELBOX-FRAMING-346';
 const mandelboxFramingPaths = [
   'lib/core/modules/fractals/mandelbox_module.dart',
@@ -3594,6 +3614,38 @@ void validateVisualStage(Map stage,
             ..._maintenanceHelpers,
           ],
         expZSquaredFramingTask => expZSquaredFramingPaths,
+        elementaryCaTask => const [
+            _elementaryCaShader,
+            'lib/core/controllers/fractal_controller.dart',
+            'lib/core/modules/fractal_mathematics.dart',
+            'lib/core/modules/fractals/coupled_logistic_lattice.dart',
+            'lib/features/export/batch_export_dialog.dart',
+            'lib/features/fourier/services/fourier_offscreen_renderer.dart',
+            'lib/features/renderer/cpu/cpu_fractal_renderer.dart',
+            'lib/features/renderer/cpu/formulas/academic_expansion_formula_helpers.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            'lib/features/renderer/cpu/pipeline/cpu_render_isolate.dart',
+            'lib/features/renderer/policy/backend_policy.dart',
+            'lib/features/renderer/policy/render_plan.dart',
+            'lib/features/renderer/widgets/renderer/coupled_logistic_lattice_view.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            'lib/features/viewer/diagnostics/gpu_health_probe.dart',
+            'lib/features/viewer/export/viewer_export_actions.dart',
+            'lib/features/viewer/fractal_viewer_screen.dart',
+            'lib/shared/widgets/fractal_math_summary.dart',
+            'lib/l10n/app_localizations.dart',
+            'lib/l10n/app_localizations_en.dart',
+            'lib/l10n/app_localizations_es.dart',
+            ..._languageBindings,
+            ..._maintenanceHelpers,
+          ],
+        simonbrotTask => const [
+            _simonbrotShader,
+            'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+            'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+            'lib/l10n/catalog_labels.dart',
+            ..._maintenanceHelpers,
+          ],
         tangentFramingTask => const [
             _tangentShader,
             'lib/core/modules/builders/escape_time_catalog/families/trigonometric.dart',
@@ -3616,6 +3668,16 @@ void validateVisualStage(Map stage,
         galleryRootFindingTask => galleryRootFindingPaths,
         galleryCellularTask => galleryCellularPaths,
         galleryGeometryTask => galleryGeometryPaths,
+        catalogFamiliesTask => const [
+            'lib/core/modules/fractal_mathematics.dart',
+            'lib/shared/widgets/fractal_math_summary.dart',
+            'lib/l10n/app_localizations.dart',
+            'lib/l10n/app_localizations_en.dart',
+            'lib/l10n/app_localizations_es.dart',
+            ..._catalogLabelPaths,
+            ..._languageBindings,
+            ..._maintenanceHelpers,
+          ],
         mandelboxFramingTask => mandelboxFramingPaths,
         foldedSpaceTask => const [
             'lib/core/modules/fractals/mandelbox_module.dart',
@@ -3835,6 +3897,8 @@ void validateVisualStage(Map stage,
   final tentMapFraming = stage['task'] == tentMapFramingTask;
   final elliptic = stage['task'] == ellipticTask;
   final expZSquaredFraming = stage['task'] == expZSquaredFramingTask;
+  final elementaryCa = stage['task'] == elementaryCaTask;
+  final simonbrot = stage['task'] == simonbrotTask;
   final tangentFraming = stage['task'] == tangentFramingTask;
   final cosPlusOneFraming = stage['task'] == cosPlusOneFramingTask;
   final magnetTypeOneFraming = stage['task'] == magnetTypeOneFramingTask;
@@ -3847,6 +3911,7 @@ void validateVisualStage(Map stage,
   final galleryRootFinding = stage['task'] == galleryRootFindingTask;
   final galleryCellular = stage['task'] == galleryCellularTask;
   final galleryGeometry = stage['task'] == galleryGeometryTask;
+  final catalogFamilies = stage['task'] == catalogFamiliesTask;
   final chenDadrasTrajectories = stage['task'] == chenDadrasTrajectoriesTask;
   final mandelboxFraming = stage['task'] == mandelboxFramingTask;
   final foldedSpace = stage['task'] == foldedSpaceTask;
@@ -3948,6 +4013,12 @@ void validateVisualStage(Map stage,
               'lib/features/looper/looper_camera_sampler.dart',
           }),
           'Edit sampler removal');
+    } else if (elementaryCa) {
+      visualRequire(
+          removed.isEmpty &&
+              _equal.equals(after.keys.toSet().difference(before.keys.toSet()),
+                  {'lib/core/modules/fractals/elementary_ca.dart'}),
+          'elementary CA binding key sets');
     } else if (lattice) {
       visualRequire(
           _equal.equals(after.keys.toSet().difference(before.keys.toSet()), {
@@ -4024,6 +4095,7 @@ void validateVisualStage(Map stage,
         tentMapFraming ||
         elliptic ||
         expZSquaredFraming ||
+        simonbrot ||
         tangentFraming ||
         cosPlusOneFraming ||
         magnetTypeOneFraming ||
@@ -4037,6 +4109,7 @@ void validateVisualStage(Map stage,
         galleryRootFinding ||
         galleryCellular ||
         galleryGeometry ||
+        catalogFamilies ||
         mandelboxFraming ||
         foldedSpace ||
         deltoidFraming ||
@@ -4067,7 +4140,7 @@ void validateVisualStage(Map stage,
       if (before[key] == after[key]) continue;
       changed = true;
       if (addedDependencies.contains(key) ||
-          ((exactAnt || lattice) && !before.containsKey(key))) {
+          ((exactAnt || lattice || elementaryCa) && !before.containsKey(key))) {
         continue; // Additions have already been checked against exact sets.
       }
       if (catalogPolicy == null) {
@@ -4219,6 +4292,12 @@ void validateVisualStage(Map stage,
   } else if (expZSquaredFraming) {
     visualRequire(visualHash(deltas) == _expZSquaredFramingDeltaHash,
         'unapproved EXP-Z-SQUARED-FRAMING-1050 semantic deltas');
+  } else if (elementaryCa) {
+    visualRequire(visualHash(deltas) == _elementaryCaDeltaHash,
+        'unapproved elementary CA mathematics change');
+  } else if (simonbrot) {
+    visualRequire(visualHash(deltas) == _simonbrotDeltaHash,
+        'unapproved Simonbrot iteration or preset change');
   } else if (tangentFraming) {
     visualRequire(visualHash(deltas) == _tangentFramingDeltaHash,
         'unapproved TANGENT-FRAMING-1056 semantic deltas');
@@ -4252,6 +4331,9 @@ void validateVisualStage(Map stage,
   } else if (galleryGeometry) {
     visualRequire(visualHash(deltas) == _galleryGeometryDeltaHash,
         'unapproved GALLERY-GEOMETRY-FORMULAS-948 semantic deltas');
+  } else if (catalogFamilies) {
+    visualRequire(visualHash(deltas) == _catalogFamiliesDeltaHash,
+        'unapproved CATALOG-FAMILIES-1123 semantic deltas');
   } else if (gallery3dFormulas) {
     visualRequire(visualHash(deltas) == _gallery3dFormulasDeltaHash,
         'unapproved GALLERY-3D-FORMULAS-944 semantic deltas');
@@ -4351,6 +4433,12 @@ void validateVisualStage(Map stage,
   if (elliptic) {
     visualRequire(artifacts.length == 1, 'f0534 compiled shader');
   }
+  if (elementaryCa) {
+    visualRequire(artifacts.length == 1, 'Elementary CA compiled shader');
+  }
+  if (simonbrot) {
+    visualRequire(artifacts.length == 1, 'Simonbrot compiled shader');
+  }
   if (tangentFraming) {
     visualRequire(artifacts.length == 1, 'Tangent compiled shader');
   }
@@ -4389,6 +4477,8 @@ void validateVisualStage(Map stage,
                 (stage['task'] == threeplyTask && asset == _threeplyShader) ||
                 (branchingTree && asset == _sculptureGalleryShader) ||
                 (elliptic && asset == _ellipticShader) ||
+                (elementaryCa && asset == _elementaryCaShader) ||
+                (simonbrot && asset == _simonbrotShader) ||
                 (tangentFraming && asset == _tangentShader) ||
                 (expZSquaredFraming && asset == _expZSquaredShader) ||
                 (chebyshevJuliaBands && asset == chebyshevShader) ||
@@ -5571,6 +5661,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               stage['task'] == tentMapFramingTask ||
               stage['task'] == ellipticTask ||
               stage['task'] == expZSquaredFramingTask ||
+              stage['task'] == simonbrotTask ||
               stage['task'] == tangentFramingTask ||
               stage['task'] == cosPlusOneFramingTask ||
               stage['task'] == magnetTypeOneFramingTask ||
@@ -5583,8 +5674,11 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
               (stage['task'] == gallery3dFormulasTask && name == 'capabilities') ||
               (stage['task'] == galleryAttractorsTask && name == 'capabilities') ||
               (stage['task'] == galleryRootFindingTask && name == 'capabilities') ||
+              (stage['task'] == elementaryCaTask && name == 'capabilities') ||
               (stage['task'] == galleryCellularTask && name == 'capabilities') ||
               (stage['task'] == galleryGeometryTask && name == 'capabilities') ||
+              (stage['task'] == catalogFamiliesTask &&
+                  (name == 'modules' || name == 'capabilities')) ||
               stage['task'] == sierpinskiTriangleFramingTask ||
               stage['task'] == reliefPaletteNamesTask ||
               stage['task'] == mandelbrotPaletteTask ||

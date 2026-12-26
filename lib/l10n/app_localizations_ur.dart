@@ -1813,11 +1813,11 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'صرف اصول 90 اور 150 میں بند صورت کے فارمولے استعمال ہوتے ہیں۔ دیگر تمام اصولوں میں ٹیکسچر استعمال ہوتے ہیں۔';
+      'صرف اصول 90 اور 150 میں بند صورت کے فارمولے استعمال ہوتے ہیں۔ باقی اصولوں میں ایک زندہ خلیے سے محدود تعداد میں قطاریں بنتی ہیں۔';
 
   @override
   String get mathRuleTexture =>
-      'شیڈر ایک طریقۂ کار سے تیار کردہ ٹیکسچر بناتا ہے، اس اصول کے تحت ارتقا نہیں دکھاتا۔';
+      'ایک زندہ خلیے سے زیادہ سے زیادہ 500 قطاروں تک ارتقا۔';
 
   @override
   String get mathZetaNewtonLimits =>
@@ -7738,6 +7738,9 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get mathArtisticSystems => 'ضابطوں پر مبنی اور فنی نظام';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'سہ جہتی سطحیں اور حجم';
 
   @override
   String get mathUnclassified => 'غیر زمرہ بند';
