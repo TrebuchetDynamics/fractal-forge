@@ -1521,6 +1521,7 @@ final _presetNames = <String, String Function(AppLocalizations)>{
   'inverse-mandelbrot-relief': (l10n) =>
       l10n.catalogPresetInverseMandelbrotRelief,
   'glynn-relief': (l10n) => l10n.catalogPresetGlynnRelief,
+  'simonbrot-overview': (l10n) => l10n.catalogPresetFullSet,
   'simonbrot-relief': (l10n) => l10n.catalogPresetSimonbrotRelief,
   'shark-fin-relief': (l10n) => l10n.catalogPresetSharkFinRelief,
   'manowar-relief': (l10n) => l10n.catalogPresetManowarRelief,

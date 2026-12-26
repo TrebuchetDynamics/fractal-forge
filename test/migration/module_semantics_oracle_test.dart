@@ -1131,6 +1131,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/controllers/fractal_controller.dart',
   ]));
   applyTransition(fixedCameraEdit);
+  final simonbrot = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1121.json')
+      .readAsStringSync()) as Map;
+  expect(simonbrot.keys, unorderedEquals([
+    'lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/l10n/catalog_labels.dart',
+    self,
+  ]));
+  applyTransition(simonbrot);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');
