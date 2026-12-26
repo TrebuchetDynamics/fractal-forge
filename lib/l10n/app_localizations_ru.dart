@@ -7879,6 +7879,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get mathArtisticSystems => 'Процедурные и художественные системы';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Трёхмерные поверхности и объёмы';
+
+  @override
   String get mathUnclassified => 'Без категории';
 
   @override

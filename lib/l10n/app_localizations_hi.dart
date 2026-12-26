@@ -7738,6 +7738,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get mathArtisticSystems => 'प्रक्रियात्मक और कलात्मक तंत्र';
 
   @override
+  String get mathSurfacesAndVolumes3d => '3D सतहें और आयतन';
+
+  @override
   String get mathUnclassified => 'अवर्गीकृत';
 
   @override

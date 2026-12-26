@@ -3390,6 +3390,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "三維曲面與立體",
   "mathUnclassified": "未分類",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

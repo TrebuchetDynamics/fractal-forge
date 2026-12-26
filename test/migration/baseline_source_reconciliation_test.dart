@@ -440,6 +440,7 @@ void main() {
       tricornEightJuliaTask,
       viewerZoomTask,
       simonbrotTask,
+      catalogFamiliesTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

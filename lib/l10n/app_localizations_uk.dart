@@ -7863,6 +7863,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get mathArtisticSystems => 'Процедурні й художні системи';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Тривимірні поверхні й об’єми';
+
+  @override
   String get mathUnclassified => 'Без класифікації';
 
   @override

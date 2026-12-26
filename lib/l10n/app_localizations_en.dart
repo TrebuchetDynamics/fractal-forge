@@ -7721,6 +7721,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get mathArtisticSystems => 'Procedural and artistic systems';
 
   @override
+  String get mathSurfacesAndVolumes3d => '3D surfaces and volumes';
+
+  @override
   String get mathUnclassified => 'Unclassified';
 
   @override

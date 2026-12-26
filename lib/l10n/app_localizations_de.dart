@@ -7813,6 +7813,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get mathArtisticSystems => 'Prozedurale und künstlerische Systeme';
 
   @override
+  String get mathSurfacesAndVolumes3d => '3D-Flächen und -Volumen';
+
+  @override
   String get mathUnclassified => 'Nicht klassifiziert';
 
   @override

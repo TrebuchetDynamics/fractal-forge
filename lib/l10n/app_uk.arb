@@ -3393,6 +3393,7 @@
   "@mathArtisticSystems": {
     "description": "Catalog filter and section title for a family of fractals."
   },
+  "mathSurfacesAndVolumes3d": "Тривимірні поверхні й об’єми",
   "mathUnclassified": "Без класифікації",
   "@mathUnclassified": {
     "description": "Catalog filter and section title for a family of fractals."

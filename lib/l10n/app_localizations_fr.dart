@@ -7877,6 +7877,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get mathArtisticSystems => 'Systèmes procéduraux et artistiques';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Surfaces et volumes 3D';
+
+  @override
   String get mathUnclassified => 'Non classé';
 
   @override

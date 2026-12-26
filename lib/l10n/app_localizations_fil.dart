@@ -7891,6 +7891,9 @@ class AppLocalizationsFil extends AppLocalizations {
       'Mga sistemang sumusunod sa proseso at mga sistemang pansining';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Mga ibabaw at bolyum na 3D';
+
+  @override
   String get mathUnclassified => 'Wala pang kategorya';
 
   @override

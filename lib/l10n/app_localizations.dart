@@ -14435,6 +14435,12 @@ abstract class AppLocalizations {
   /// **'Procedural and artistic systems'**
   String get mathArtisticSystems;
 
+  /// Short family label for ray-marched 3D fractals in Explore filters, section headings and Formula and limits.
+  ///
+  /// In en, this message translates to:
+  /// **'3D surfaces and volumes'**
+  String get mathSurfacesAndVolumes3d;
+
   /// Catalog filter and section title for a family of fractals.
   ///
   /// In en, this message translates to:
