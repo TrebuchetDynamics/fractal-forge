@@ -46,6 +46,15 @@ void main() {
       expect(wide!.zoom, closeTo(1 / (2.5 * 1.1), 1e-9));
     });
 
+    test('Rule 30 rejects the cached procedural texture', () {
+      final signature = CatalogThumbnailCache.renderSignatureForModule(
+        'core.wolfram_rule30',
+        ModuleRegistry().byId('wolfram_rule30'),
+      );
+      // Native square signature of the old shader at the default camera.
+      expect(signature, isNot('core.wolfram_rule30-l30xuj'));
+    });
+
     test('Perpendicular rejects thumbnails of the old Celtic recurrence', () {
       const id = 'core.perpendicular_mandelbrot';
       final module = ModuleRegistry().byId('perpendicular_mandelbrot');

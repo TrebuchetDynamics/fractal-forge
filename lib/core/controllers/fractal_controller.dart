@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
@@ -1309,6 +1310,7 @@ class FractalController extends ChangeNotifier {
     if (_module.id == 'fibonacci_complex_julia' ||
         _module.id == 'julia_de' ||
         _module.id == 'coupled_logistic_map_lattice' ||
+        usesElementaryCaGrid(_module.id, _params, shaderAsset: _module.shaderAsset) ||
         !_adaptiveIterationsEnabled ||
         !zoomingIn) {
       return null;

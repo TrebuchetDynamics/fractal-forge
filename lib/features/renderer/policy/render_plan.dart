@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/mandelbrot_df2_module.dart';
@@ -59,6 +60,7 @@ class RendererPlanPolicy {
 
   RendererPlan decide({
     required PrecisionLadderDecision precision,
+    Map<String, Object> params = const {},
     required RendererBackendMode userMode,
     required bool gpuHealthFailed,
     required bool isAndroid,
@@ -66,13 +68,14 @@ class RendererPlanPolicy {
     required bool isEmulator,
   }) {
     // A finite lattice has no shader or precision-refinement fallback.
-    if (precision.moduleId == 'coupled_logistic_map_lattice') {
+    final elementary = usesElementaryCaGrid(precision.moduleId, params);
+    if (elementary || precision.moduleId == 'coupled_logistic_map_lattice') {
       return RendererPlan(
         precision: precision,
-        backend: const BackendDecision(
+        backend: BackendDecision(
           backend: RendererBackend.cpu,
           reasonCode: FallbackReasonCode.none,
-          detail: 'periodic_lattice',
+          detail: elementary ? 'elementary_ca' : 'periodic_lattice',
         ),
       );
     }

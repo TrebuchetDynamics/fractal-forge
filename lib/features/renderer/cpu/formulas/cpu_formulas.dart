@@ -10,6 +10,7 @@ import 'dart:math' as math;
 
 import 'package:vector_math/vector_math_64.dart' show Vector2;
 
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/core/models/fibonacci_complex_model.dart';
 
 import 'cpu_coloring.dart';
@@ -2389,8 +2390,10 @@ CpuFormula cpuFormulaForModuleId(String moduleId,
   double bailout,
   Vector2 juliaC,
 ) {
-  // Ported from shaders/cellular_and_stochastic/lattice_automata/wolfram_rule30_gpu.frag (CPU approximation, seed=0x48c5a56d)
-  return _cpu_synthetic(0x48c5a56d, x, y, iterations, bailout);
+  // The point API has no preset controls. Sample the default grid at (x,y);
+  // viewport renders use the full selected frame in renderCpuRectRgba.
+  final pixel = ElementaryCaFrame(const {}, x, y, 1, iterations: iterations).rgba(1, 1);
+  return (pixel[0].toDouble(), pixel[1].toDouble(), pixel[2].toDouble());
 }
 
 (double r, double g, double b) _cpu_turmite(

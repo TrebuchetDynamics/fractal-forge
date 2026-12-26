@@ -96,8 +96,24 @@ final class CoupledLogisticGrid {
       _values[generation * sites + site % sites];
 }
 
+/// Immutable inputs shared by the two finite-grid viewers and PNG captures.
+abstract interface class LatticeRaster {
+  /// Identity of the pixels before choosing a viewport size.
+  Object get renderKey;
+
+  /// RGBA bytes for a full viewport or a rectangle within it.
+  Uint8List rgba(
+    int width,
+    int height, {
+    int x0 = 0,
+    int y0 = 0,
+    int? w,
+    int? h,
+  });
+}
+
 /// Frozen pixel-center mapping shared by tiles, preview and offscreen captures.
-final class LatticeFrame {
+final class LatticeFrame implements LatticeRaster {
   LatticeFrame(
     Map<String, Object> params,
     this.panX,
@@ -127,7 +143,11 @@ final class LatticeFrame {
   double sample(int x, int y, int width, int height) =>
       grid.at(_generation(y, width, height), _site(x, width, height));
 
+  @override
+  Object get renderKey => (grid, scheme, panX, panY, zoom);
+
   /// Opaque RGBA: the periodic field covers the full viewport, with no background.
+  @override
   Uint8List rgba(
     int width,
     int height, {
@@ -139,6 +159,7 @@ final class LatticeFrame {
     final cols = w ?? width, rows = h ?? height;
     final sites = List.generate(cols, (x) => _site(x + x0, width, height));
     final pixels = Uint32List(cols * rows);
+    final palette = LatticePalette(scheme);
     final colors = Uint32List(grid.sites);
     var last = -1;
     for (var y = 0; y < rows; y++) {
@@ -149,42 +170,69 @@ final class LatticeFrame {
       }
       for (var x = 0; x < cols; x++) {
         final i = sites[x];
-        if (colors[i] == 0) colors[i] = _color(grid.at(row, i));
+        if (colors[i] == 0) colors[i] = palette.color(grid.at(row, i));
         pixels[y * cols + x] = colors[i];
       }
     }
     return pixels.buffer.asUint8List();
   }
+}
 
-  // Same cosine palette coordinates and linear-to-sRGB curve as the retired
-  // renderer. Cache each visible cell's result across repeated pixels.
-  int _color(double t) {
+/// Shader cosine palette with optional elementary-cell lighting in linear RGB.
+final class LatticePalette {
+  LatticePalette(int scheme)
+    : _channels = List.generate(3, (i) {
+        double a = .5, b = .5, c = 1;
+        double d;
+        if (scheme < 4) {
+          d = const [
+            [0.0, .33, .67],
+            [.5, .30, 0.0],
+            [0.0, .15, .20],
+            [0.0, 0.0, 0.0],
+          ][scheme][i];
+          if (scheme == 2) c = const [1.0, .7, .4][i];
+        } else {
+          a = .55 + .15 * math.sin((i + 1) * (.37 * scheme + .1));
+          b =
+              .45 +
+              .25 * math.cos(const [1.7, 2.3, 2.9][i] * (.29 * scheme + .2));
+          c = 1 + .80 * math.sin(const [.8, 1.3, 1.7][i] * (.11 * scheme + .3));
+          d =
+              (math.sin(const [12.9898, 78.233, 37.719][i] * (scheme + .5)) *
+                  43758.5453) %
+              1;
+        }
+        return (a, b, c, d);
+      });
+
+  final List<(double, double, double, double)> _channels;
+  static const _dark = [.02, .02, .04];
+
+  static int _srgb(double linear) {
+    final x = linear.clamp(0.0, 1.0);
+    return (255 *
+            (x <= .0031308 ? x * 12.92 : 1.055 * math.pow(x, 1 / 2.4) - .055))
+        .round();
+  }
+
+  /// Packed opaque background for dead cells.
+  int get background =>
+      0xff000000 |
+      _srgb(_dark[2]) << 16 |
+      _srgb(_dark[1]) << 8 |
+      _srgb(_dark[0]);
+
+  /// Packed RGBA at palette position [t], with optional cell-edge [detail].
+  int color(double t, {double? detail}) {
     int channel(int i) {
-      double a = .5, b = .5, c = 1;
-      double d;
-      if (scheme < 4) {
-        d = const [
-          [0.0, .33, .67],
-          [.5, .30, 0.0],
-          [0.0, .15, .20],
-          [0.0, 0.0, 0.0],
-        ][scheme][i];
-        if (scheme == 2) c = const [1.0, .7, .4][i];
-      } else {
-        a = .55 + .15 * math.sin((i + 1) * (.37 * scheme + .1));
-        b =
-            .45 +
-            .25 * math.cos(const [1.7, 2.3, 2.9][i] * (.29 * scheme + .2));
-        c = 1 + .80 * math.sin(const [.8, 1.3, 1.7][i] * (.11 * scheme + .3));
-        d =
-            (math.sin(const [12.9898, 78.233, 37.719][i] * (scheme + .5)) *
-                43758.5453) %
-            1;
-      }
+      final (a, b, c, d) = _channels[i];
       final x = (a + b * math.cos(6.28318 * (c * (t % 1) + d))).clamp(0.0, 1.0);
-      return (255 *
-              (x <= .0031308 ? x * 12.92 : 1.055 * math.pow(x, 1 / 2.4) - .055))
-          .round();
+      if (detail == null) return _srgb(x);
+      final alive = .72 + .28 * detail;
+      return _srgb(
+        _dark[i] * (1 - alive) + x * alive + const [.06, .07, .10][i] * detail,
+      );
     }
 
     return 0xff000000 | channel(2) << 16 | channel(1) << 8 | channel(0);

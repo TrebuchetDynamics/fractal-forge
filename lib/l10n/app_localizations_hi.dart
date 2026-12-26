@@ -1814,11 +1814,11 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'केवल नियम 90 और 150 में बंद रूप के सूत्र इस्तेमाल होते हैं। बाकी नियमों में टेक्सचर इस्तेमाल होते हैं।';
+      'केवल नियम 90 और 150 में बंद रूप के सूत्र इस्तेमाल होते हैं। बाकी नियमों में एक जीवित कोशिका से सीमित संख्या में पंक्तियाँ बनती हैं।';
 
   @override
   String get mathRuleTexture =>
-      'शेडर एक प्रक्रियात्मक टेक्सचर बनाता है, इस नियम के अनुसार होने वाला विकास नहीं दिखाता।';
+      'एक जीवित कोशिका से अधिकतम 500 पंक्तियों तक का विकास।';
 
   @override
   String get mathZetaNewtonLimits =>

@@ -1814,11 +1814,11 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Only rules 90 and 150 use closed forms. All other rules use textures.';
+      'Only rules 90 and 150 use closed forms. Other rules evolve from one live cell for a finite number of rows.';
 
   @override
   String get mathRuleTexture =>
-      'The shader draws a procedural texture, not the evolution of this rule.';
+      'Evolution from one live cell, limited to 500 rows.';
 
   @override
   String get mathZetaNewtonLimits =>

@@ -45,6 +45,7 @@ void main() {
     expZSquaredFramingTask,
     tangentFramingTask,
     simonbrotTask,
+    elementaryCaTask,
     ellipticTask,
   ]) {
     test('$task binds its compiled shader to the reference backend', () {
@@ -440,6 +441,7 @@ void main() {
       tricornEightJuliaTask,
       viewerZoomTask,
       simonbrotTask,
+      elementaryCaTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

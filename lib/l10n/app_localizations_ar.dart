@@ -1810,11 +1810,11 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'تستخدم القاعدتان 90 و150 فقط صيغًا مغلقة. وتستخدم سائر القواعد أنسجة.';
+      'تستخدم القاعدتان 90 و150 فقط صيغًا مغلقة. تتطوّر القواعد الأخرى من خلية حية واحدة لعدد محدود من الصفوف.';
 
   @override
   String get mathRuleTexture =>
-      'يرسم المظلّل نسيجًا إجرائيًا، لا تطوّر هذه القاعدة.';
+      'يبدأ التطوّر بخلية حية واحدة ويقتصر على 500 صف كحد أقصى.';
 
   @override
   String get mathZetaNewtonLimits =>

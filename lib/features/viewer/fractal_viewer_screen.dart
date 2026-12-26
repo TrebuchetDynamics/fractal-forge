@@ -3067,6 +3067,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final l10n = AppLocalizations.of(context)!;
     _syncAmbientSound(controller);
 
+    final useCpuFallback = _backendDecision.backend == RendererBackend.cpu &&
+        !_backendDecision.isPlannedCpu;
     final decision = _backendDecision.toLogLine(moduleId: controller.module.id);
     if (_lastBackendDecisionLogged != decision) {
       _lastBackendDecisionLogged = decision;
@@ -3846,7 +3848,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             freezeFrame: !_liveRenderingEnabled,
                             activeSnapshotSink: _fourierRenderSnapshotSink,
                           )
-                        : (_backendDecision.backend == RendererBackend.cpu &&
+                        : (useCpuFallback &&
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
                                 revealOnly: _chromeHidden,
@@ -4062,7 +4064,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
                   if (_showCoreViewerChrome &&
                       activeController.module.shaderAsset.isNotEmpty &&
-                      _backendDecision.backend == RendererBackend.cpu)
+                      useCpuFallback)
                     overlaySlots.topTrailing(
                       // Reserve the tools region too: a button can be inside
                       // the viewport but covered by the bottom toolbar.

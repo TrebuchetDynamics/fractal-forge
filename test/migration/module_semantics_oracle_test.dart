@@ -1149,6 +1149,43 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     self,
   ]));
   applyTransition(simonbrot);
+  final elementaryCa = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1122.json')
+      .readAsStringSync()) as Map;
+  expect(elementaryCa.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/coupled_logistic_lattice.dart',
+    'lib/core/modules/fractals/elementary_ca.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/features/renderer/policy/backend_policy.dart',
+    'lib/features/renderer/policy/render_plan.dart',
+    'lib/l10n/app_localizations.dart',
+    'lib/l10n/app_localizations_ar.dart',
+    'lib/l10n/app_localizations_bn.dart',
+    'lib/l10n/app_localizations_de.dart',
+    'lib/l10n/app_localizations_en.dart',
+    'lib/l10n/app_localizations_es.dart',
+    'lib/l10n/app_localizations_fa.dart',
+    'lib/l10n/app_localizations_fil.dart',
+    'lib/l10n/app_localizations_fr.dart',
+    'lib/l10n/app_localizations_hi.dart',
+    'lib/l10n/app_localizations_id.dart',
+    'lib/l10n/app_localizations_it.dart',
+    'lib/l10n/app_localizations_ja.dart',
+    'lib/l10n/app_localizations_ko.dart',
+    'lib/l10n/app_localizations_pl.dart',
+    'lib/l10n/app_localizations_pt.dart',
+    'lib/l10n/app_localizations_ru.dart',
+    'lib/l10n/app_localizations_th.dart',
+    'lib/l10n/app_localizations_tr.dart',
+    'lib/l10n/app_localizations_uk.dart',
+    'lib/l10n/app_localizations_ur.dart',
+    'lib/l10n/app_localizations_vi.dart',
+    'lib/l10n/app_localizations_zh.dart',
+    self,
+  ]));
+  applyTransition(elementaryCa);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

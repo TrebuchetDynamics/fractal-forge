@@ -1803,10 +1803,11 @@ class AppLocalizationsZh extends AppLocalizations {
   String get mathSteffensen => '斯特芬森法';
 
   @override
-  String get mathElementaryLimits => '只有規則 90 和 150 使用封閉形式的公式。其他規則都使用紋理。';
+  String get mathElementaryLimits =>
+      '只有規則 90 和 150 使用封閉形式的公式。其他規則從一個活細胞開始演化，列數有限。';
 
   @override
-  String get mathRuleTexture => '著色器繪製的是程序生成的紋理，而非依此規則演化的結果。';
+  String get mathRuleTexture => '從一個活細胞開始演化，最多 500 列。';
 
   @override
   String get mathZetaNewtonLimits => '以有限項近似 ζ 函數；顏色不能證明收斂';
@@ -8787,10 +8788,11 @@ class AppLocalizationsZhHant extends AppLocalizationsZh {
   String get mathSteffensen => '斯特芬森法';
 
   @override
-  String get mathElementaryLimits => '只有規則 90 和 150 使用封閉形式的公式。其他規則都使用紋理。';
+  String get mathElementaryLimits =>
+      '只有規則 90 和 150 使用封閉形式的公式。其他規則從一個活細胞開始演化，列數有限。';
 
   @override
-  String get mathRuleTexture => '著色器繪製的是程序生成的紋理，而非依此規則演化的結果。';
+  String get mathRuleTexture => '從一個活細胞開始演化，最多 500 列。';
 
   @override
   String get mathZetaNewtonLimits => '以有限項近似 ζ 函數；顏色不能證明收斂';

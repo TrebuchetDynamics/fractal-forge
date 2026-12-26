@@ -3,6 +3,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/l10n/messages.dart';
 import 'package:flutter/material.dart';
 import 'package:vector_math/vector_math_64.dart' show Vector2;
@@ -59,6 +60,15 @@ class CpuFractalRenderer extends StatefulWidget {
 }
 
 class _CpuFractalRendererState extends State<CpuFractalRenderer> {
+  bool get _elementaryGrid => usesElementaryCaGrid(
+      widget.module.id, widget.state.params, shaderAsset: widget.module.shaderAsset);
+
+  Map<String, Object> get _tileParams =>
+      widget.module.id == 'coupled_logistic_map_lattice' ||
+              widget.module.shaderAsset == elementaryCaShader
+          ? widget.state.params
+          : const {};
+
   ui.Image? _image;
   Object? _error;
   int _job = 0;
@@ -103,6 +113,7 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
         oldWidget.state.view.zoom != widget.state.view.zoom ||
         oldWidget.state.view.pan != widget.state.view.pan ||
         !mapEquals(oldWidget.state.params, widget.state.params) ||
+        oldWidget.state.transparentBackground != widget.state.transparentBackground ||
         oldWidget.width != widget.width ||
         oldWidget.height != widget.height) {
       // Invalidate in-flight tiles immediately. Waiting for the debounce timer
@@ -259,8 +270,8 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
 
       final req = CpuTileRenderRequest(
         moduleId: widget.module.id,
-        params: widget.module.id == 'coupled_logistic_map_lattice'
-            ? widget.state.params : const {},
+        params: _tileParams,
+        transparentBackground: widget.state.transparentBackground,
         power: readDouble(widget.state.params, 'power', 2),
         panX: widget.state.view.pan.x,
         panY: widget.state.view.pan.y,
@@ -339,6 +350,7 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
       final iterations = switch (widget.module.id) {
         'fibonacci_complex_julia' => baseIterations.clamp(1, 45),
         'coupled_logistic_map_lattice' => baseIterations.clamp(1, 160),
+        _ when _elementaryGrid => baseIterations.clamp(1, 500),
         _ => CpuIterationBudget.forZoom(
             baseIterations: baseIterations,
             maxIterations: maxIterations,
@@ -396,6 +408,7 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
             width: w,
             height: h,
             iterations: widget.module.id == 'fibonacci_complex_julia' ||
+                    _elementaryGrid ||
                     widget.module.id == 'coupled_logistic_map_lattice'
                 ? iterations
                 : iterations + 16,
@@ -503,6 +516,7 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
       final iterations = switch (widget.module.id) {
         'fibonacci_complex_julia' => baseIterations.clamp(1, 45),
         'coupled_logistic_map_lattice' => baseIterations.clamp(1, 160),
+        _ when _elementaryGrid => baseIterations.clamp(1, 500),
         _ => CpuIterationBudget.forZoom(
             baseIterations: baseIterations,
             maxIterations: maxIterations,
@@ -530,8 +544,8 @@ class _CpuFractalRendererState extends State<CpuFractalRenderer> {
         final completedRow = row + tileHeight - 1;
         final req = CpuTileRenderRequest(
           moduleId: widget.module.id,
-          params: widget.module.id == 'coupled_logistic_map_lattice'
-              ? widget.state.params : const {},
+          params: _tileParams,
+          transparentBackground: widget.state.transparentBackground,
           power: readDouble(widget.state.params, 'power', 2),
           panX: widget.state.view.pan.x,
           panY: widget.state.view.pan.y,
@@ -752,10 +766,12 @@ Future<CpuRenderFrame> renderCpuFrame({
   required int height,
   int sampleCount = 4,
   Map<String, Object> params = const {},
+  bool transparentBackground = false,
   double power = 2,
 }) async {
   final bytes = renderCpuRectRgba(
     params: params,
+    transparentBackground: transparentBackground,
     moduleId: moduleId,
     power: power,
     panX: viewPan.x,
@@ -802,7 +818,8 @@ Future<Uint16List?> renderCpuIterationBuffer({
     useLegacyScale: moduleId == 'fibonacci_complex_julia',
   );
 
-  if (moduleId == 'coupled_logistic_map_lattice') return null;
+  if (moduleId == 'coupled_logistic_map_lattice' ||
+      usesElementaryCaGrid(moduleId, const {})) return null;
   final itFn = proxyIteratorForModule(moduleId);
 
   final xCoordinates = Float64List(width);

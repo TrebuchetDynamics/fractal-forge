@@ -292,7 +292,9 @@ class FractalMathematics {
     } else if (reviewedCellularShaders.contains(shader)) {
       algebra = 'Discrete';
       view = 'Discrete field';
-      method = 'Procedural rule visualization';
+      method = file == 'wolfram_rule30_gpu.frag'
+          ? 'Source-reviewed recurrence'
+          : 'Procedural rule visualization';
       qualification = file == 'wolfram_rule30_gpu.frag'
           ? _english.mathElementaryLimits
           : 'Rule configuration; procedural visualization, not verified CA evolution';
@@ -738,9 +740,8 @@ class FractalMathematics {
           return display('$label: s(n,x) = M·[z^x](z^-1 + 1 + z)^n mod 2; $mask');
         }
         return display('$label: ${l10n.mathRuleTexture} '
-            'h = fract(43758.5453·sin(12.9898x + 78.233n + 0.37·$rule)); '
-            's = max([|x| ≤ n]·[h ≥ 0.49 + 0.12·sin(0.11n + $rule)], '
-            '0.7·(1 - smoothstep(0, max(1, 0.08n), |x|)))');
+            's(0,x) = [x = 0]; s(n+1,x) = floor($rule / 2^(4L + 2C + R)) mod 2; '
+            '(L,C,R) = (s(n,x−1),s(n,x),s(n,x+1))');
       case 'sandpile_gpu.frag':
         return display('N = $cellularSteps; r = length(floor(64p)); '
             'G = 3·floor(0.7N/(r+1)) + 2·sin(0.35r + 0.03N); '

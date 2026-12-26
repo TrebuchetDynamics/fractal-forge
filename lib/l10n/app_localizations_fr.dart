@@ -1824,11 +1824,11 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Seules les règles 90 et 150 utilisent des formules closes. Les autres utilisent des textures.';
+      'Seules les règles 90 et 150 utilisent des formules closes. Pour les autres règles, une seule cellule vivante évolue sur un nombre fini de lignes.';
 
   @override
   String get mathRuleTexture =>
-      'Le shader dessine une texture procédurale, pas l’évolution selon cette règle.';
+      'Évolution à partir d’une seule cellule vivante, limitée à 500 lignes.';
 
   @override
   String get mathZetaNewtonLimits =>

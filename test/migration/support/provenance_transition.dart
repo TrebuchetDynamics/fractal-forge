@@ -362,6 +362,7 @@ void verifySourceStages(String id, Map before, Map current,
           s['task'] == expZSquaredFramingTask ||
           s['task'] == tangentFramingTask ||
           s['task'] == simonbrotTask ||
+          s['task'] == elementaryCaTask ||
           s['task'] == cosPlusOneFramingTask ||
           s['task'] == ellipticTask ||
           s['task'] == mandelboxFramingTask ||
