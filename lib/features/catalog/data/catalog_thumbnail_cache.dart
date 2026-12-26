@@ -179,6 +179,7 @@ class CatalogThumbnailCache {
       layout: layout,
       recipe: [
         module.shaderAsset,
+        if (catalogId == 'core.perpendicular_mandelbrot') 'formula=2',
         ...(module.defaultPreset.params.keys.toList()..sort()).map(
           (key) => '$key=${module.defaultPreset.params[key]}',
         ),

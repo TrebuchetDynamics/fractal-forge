@@ -1,9 +1,9 @@
+// Third-party: kf-perpendicular-mandelbrot, see THIRD_PARTY_NOTICES.md
 #include <flutter/runtime_effect.glsl>
 
 precision highp float;
 
-// Perpendicular Mandelbrot (Celtic): z_{n+1} = |Re(z^2)| + i·Im(z^2) + c
-// Abs applied to the real part of z^2 only (opposite of Buffalo).
+// Perpendicular Mandelbrot: z_{n+1} = (|x| - i*y)^2 + c, z_0 = 0.
 // Supports normal-map shading (colorScheme 50-63).
 uniform float uTime;          // 0
 uniform vec2  uResolution;    // 1-2
@@ -61,10 +61,7 @@ void main() {
   int schemeInt = int(uColorScheme);
   vec2 c = uv / max(0.000001, uZoom) + uCenter;
   vec2 z = vec2(0.0);
-  // Derivative dz/dc for normal-map shading.
-  // z_{n+1} = |Re(z^2)| + i·Im(z^2) + c
-  // d(Re(z^2))/dc = Re(2z·der); abs gate: sign(Re(z^2)) * d(Re(z^2))/dc
-  // d(Im(z^2))/dc = Im(2z·der)
+  // Derivative with respect to c.x for normal-map shading.
   vec2 der = vec2(0.0);
 
   float bailoutSq = uBailout * uBailout;
@@ -75,15 +72,9 @@ void main() {
   for (int j = 0; j < MAX_ITERS; j++) {
     if (j >= target) { it = target; break; }
 
-    float x2 = z.x * z.x - z.y * z.y;  // Re(z^2)
-    float y2 = 2.0 * z.x * z.y;         // Im(z^2)
-
-    // Derivative update (before z update)
-    float dx2 = 2.0 * (z.x * der.x - z.y * der.y);  // Re(2z·der)
-    float dy2 = 2.0 * (z.x * der.y + z.y * der.x);  // Im(2z·der)
-    der = vec2(sign(x2) * dx2 + 1.0, dy2);
-
-    z = vec2(abs(x2) + c.x, y2 + c.y);
+    der = vec2(2.0 * (z.x * der.x - z.y * der.y) + 1.0,
+               -2.0 * (sign(z.x) * der.x * z.y + abs(z.x) * der.y));
+    z = vec2(z.x * z.x - z.y * z.y + c.x, -2.0 * abs(z.x) * z.y + c.y);
 
     if (dot(z, z) > bailoutSq) { it = j; break; }
     it = j + 1;

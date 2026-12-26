@@ -1,5 +1,5 @@
 {
-  "base_revision": "b383407123722b0fed4b488dcf3a4417640c2e26",
+  "base_revision": "d4cecba5051e859ebd2293110d35af8f4eadfe9c",
   "binding_changes": [
     {
       "after": "b56afcb06f7fa4f9570c1ae83e44e0bbde74056ee56f14920f1c3f7b53c770be",
@@ -8,8 +8,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "capabilities",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -32,8 +32,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "modules",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -56,8 +56,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "param-interpolation",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -74,8 +74,8 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "3de56af711218b1d7d6616e9b5467222f106a6ae046c4049c615cce74c3925e7",
-      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
       "map": "param-interpolation",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -86,8 +86,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "parameters",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -110,8 +110,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "physical-events",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -128,8 +128,8 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "3de56af711218b1d7d6616e9b5467222f106a6ae046c4049c615cce74c3925e7",
-      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
       "map": "physical-events",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -140,8 +140,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "precision-replay",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -158,8 +158,8 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "3de56af711218b1d7d6616e9b5467222f106a6ae046c4049c615cce74c3925e7",
-      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
       "map": "precision-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -170,8 +170,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "presets",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -194,8 +194,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "randomization",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -212,8 +212,8 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "3de56af711218b1d7d6616e9b5467222f106a6ae046c4049c615cce74c3925e7",
-      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
       "map": "randomization",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -224,8 +224,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "reference",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -248,8 +248,8 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "3de56af711218b1d7d6616e9b5467222f106a6ae046c4049c615cce74c3925e7",
-      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
       "map": "reference",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     },
@@ -260,8 +260,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "shader-contracts",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -284,8 +284,8 @@
       "path": "lib/core/modules/builders/escape_time_catalog/families/new_escape_time_fractals.dart"
     },
     {
-      "after": "ce97708ead1c33e1f27af3a5c14d140002d072f85082b97362d0a2b941d2b89f",
-      "before": "6e2d4bd1fda3189f962193b4b9bcde0ede242af95b98942ad7dc2f3c83b28669",
+      "after": "39d0431f567edd735e77c88395bfa420c4554ccacfa5668d6ae23bea83859dfc",
+      "before": "7cf329e302ec0b5327faaf78b8fba181d3a5326eb7b51bee985a795f00312705",
       "map": "state-replay",
       "path": "lib/features/renderer/cpu/formulas/cpu_formulas.dart"
     },
@@ -302,13 +302,13 @@
       "path": "test/migration/support/provenance_transition.dart"
     },
     {
-      "after": "3de56af711218b1d7d6616e9b5467222f106a6ae046c4049c615cce74c3925e7",
-      "before": "23b9cf20731ddb980a49c438ccd8c4161546e9fbe43feaac64efe13f049b9fdf",
+      "after": "7aa1f99c69d5dd4a5347e702a308227ab7bf2bbeaf7d4b40e863cb301b993d6e",
+      "before": "7c6a4a5e8e538fe7a1e339a9c93498e22fecf97396e0f0099d52c59679c193de",
       "map": "state-replay",
       "path": "test/migration/support/visual_presentation_evolution.dart"
     }
   ],
-  "candidate_identity": "835b6c9d5c8c4727fc5b60e92913149f2efc72889b6da16e7cccaf3f55ed8a20",
+  "candidate_identity": "c0e75993a60da3ed3a76b54c2d8984434cf5df8ddac20f13e239559e352bfd40",
   "compiled_artifacts": [
     {
       "asset": "shaders/escape_time_family/mandelbrot_variants/iterative_maps/simonbrot_gpu.frag",
@@ -317,7 +317,7 @@
       "source_sha256": "e6b91942cadc86222e0ac3257d9d0c99876c2715af295029cf1f668af075fc4e"
     }
   ],
-  "parent_identity": "80c46ec4ff2801431f5ab61b75b183119e0809700767682309c777eb804a7afd",
+  "parent_identity": "ce5260f6d44938ab0d3082cdfba1bee569930d8f4b5d3529f2ee442ad45148aa",
   "schema": 2,
   "semantic_deltas": {
     "parameters": [
