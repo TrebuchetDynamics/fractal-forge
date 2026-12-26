@@ -967,6 +967,16 @@ class FractalMathematics {
       'Fractalish Motion' ||
       'Kaleidoscopes' =>
         'Procedural and artistic systems',
+      _
+          when shader.startsWith(
+                'shaders/3d_and_hypercomplex/raymarched_volumes/',
+              ) ||
+              shader.startsWith('shaders/legacy/raymarched_3d/') =>
+        '3D surfaces and volumes',
+      _
+          when shader.startsWith('shaders/number_theory/') ||
+              category == 'Number Theory' =>
+        'Number Theory',
       _ => 'Unclassified',
     };
   }

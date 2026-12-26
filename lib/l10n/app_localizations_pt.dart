@@ -7856,6 +7856,9 @@ class AppLocalizationsPt extends AppLocalizations {
   String get mathArtisticSystems => 'Sistemas procedurais e artísticos';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Superfícies e volumes 3D';
+
+  @override
   String get mathUnclassified => 'Sem classificação';
 
   @override
@@ -9280,4 +9283,7 @@ class AppLocalizationsPtBr extends AppLocalizationsPt {
   @override
   String get mathRayMarchingLimits =>
       'O avanço do raio usa uma estimativa de distância com um limite fixo de iterações.';
+
+  @override
+  String get mathSurfacesAndVolumes3d => 'Superfícies e volumes 3D';
 }

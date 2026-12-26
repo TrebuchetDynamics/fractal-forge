@@ -7754,6 +7754,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get mathArtisticSystems => 'Sistem prosedural dan artistik';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Permukaan dan volume 3D';
+
+  @override
   String get mathUnclassified => 'Belum diklasifikasikan';
 
   @override

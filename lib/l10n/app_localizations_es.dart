@@ -7860,6 +7860,9 @@ class AppLocalizationsEs extends AppLocalizations {
   String get mathArtisticSystems => 'Sistemas procedurales y artísticos';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'Superficies y volúmenes 3D';
+
+  @override
   String get mathUnclassified => 'Sin clasificar';
 
   @override

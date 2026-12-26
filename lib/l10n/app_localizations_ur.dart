@@ -7740,6 +7740,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get mathArtisticSystems => 'ضابطوں پر مبنی اور فنی نظام';
 
   @override
+  String get mathSurfacesAndVolumes3d => 'سہ جہتی سطحیں اور حجم';
+
+  @override
   String get mathUnclassified => 'غیر زمرہ بند';
 
   @override

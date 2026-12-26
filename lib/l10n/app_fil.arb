@@ -2599,6 +2599,7 @@
   "@mathScientificFields": {"description": "Catalog filter and section title for a family of fractals."},
   "mathArtisticSystems": "Mga sistemang sumusunod sa proseso at mga sistemang pansining",
   "@mathArtisticSystems": {"description": "Catalog filter and section title for a family of fractals."},
+  "mathSurfacesAndVolumes3d": "Mga ibabaw at bolyum na 3D",
   "mathUnclassified": "Wala pang kategorya",
   "@mathUnclassified": {"description": "Catalog filter and section title for a family of fractals."},
   "mathReviewedRecurrence": "Tuntunin ng pag-uulit na sinuri sa code",
