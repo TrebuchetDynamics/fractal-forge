@@ -1817,11 +1817,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Yalnızca 90 ve 150 numaralı kurallar kapalı biçimli formüller kullanır. Diğer kurallar doku kullanır.';
+      'Yalnızca 90 ve 150 numaralı kurallar kapalı biçimli formüller kullanır. Diğer kurallar tek bir canlı hücreden başlayarak sonlu sayıda satır boyunca gelişir.';
 
   @override
   String get mathRuleTexture =>
-      'Gölgelendirici bu kurala göre evrimi değil, işlemsel bir doku çizer.';
+      'Tek bir canlı hücreden başlayarak en fazla 500 satırlık evrim.';
 
   @override
   String get mathZetaNewtonLimits =>

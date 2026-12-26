@@ -29,9 +29,8 @@ final class FourierOffscreenRenderer {
     if (snapshot.module.id == 'dla_3d') {
       return DlaFrame(snapshot.state).image(width, height);
     }
-    if (snapshot.module.id == 'coupled_logistic_map_lattice') {
-      return latticeFrameFor(snapshot.state).image(width, height);
-    }
+    final raster = latticeRasterFor(snapshot.module, snapshot.state);
+    if (raster != null) return raster.image(width, height);
     if (snapshot.module.id == 'henon_recurrence') {
       return HenonRecurrenceFrame(snapshot.state).image(width, height);
     }

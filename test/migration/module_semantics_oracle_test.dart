@@ -1158,6 +1158,21 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(catalogFamilies);
+  final elementaryCa = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1122.json')
+      .readAsStringSync()) as Map;
+  expect(elementaryCa.keys, unorderedEquals([
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/modules/fractal_mathematics.dart',
+    'lib/core/modules/fractals/coupled_logistic_lattice.dart',
+    'lib/core/modules/fractals/elementary_ca.dart',
+    'lib/features/renderer/cpu/formulas/academic_expansion_formula_helpers.dart',
+    'lib/features/renderer/cpu/formulas/cpu_formulas.dart',
+    'lib/features/renderer/policy/backend_policy.dart',
+    'lib/features/renderer/policy/render_plan.dart',
+    ...languages.keys,
+  ]));
+  applyTransition(elementaryCa);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

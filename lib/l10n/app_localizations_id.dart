@@ -1813,11 +1813,11 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Hanya aturan 90 dan 150 yang menggunakan rumus bentuk tertutup. Aturan lainnya menggunakan tekstur.';
+      'Hanya aturan 90 dan 150 yang menggunakan rumus bentuk tertutup. Aturan lainnya berevolusi dari satu sel hidup dalam jumlah baris terbatas.';
 
   @override
   String get mathRuleTexture =>
-      'Shader menggambar tekstur prosedural, bukan evolusi menurut aturan ini.';
+      'Evolusi dari satu sel hidup, dibatasi hingga 500 baris.';
 
   @override
   String get mathZetaNewtonLimits =>

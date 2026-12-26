@@ -2,6 +2,7 @@ import 'dart:typed_data';
 
 import 'package:vector_math/vector_math_64.dart' show Vector2;
 
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/core/modules/fractals/coupled_logistic_lattice.dart';
 
 import '../formulas/cpu_formulas.dart';
@@ -14,6 +15,7 @@ export '../math/cpu_viewport_mapping.dart'
 final class CpuRenderRequest {
   const CpuRenderRequest({
     this.params = const {},
+    this.transparentBackground = false,
     this.power = 2,
     required this.moduleId,
     required this.panX,
@@ -41,6 +43,7 @@ final class CpuRenderRequest {
   final int sampleCount;
   final double power;
   final Map<String, Object> params;
+  final bool transparentBackground;
 }
 
 final class CpuRenderResponse {
@@ -60,6 +63,7 @@ final class CpuRenderResponse {
 CpuRenderResponse renderCpuFrameInIsolate(CpuRenderRequest req) {
   final bytes = renderCpuRectRgba(
     params: req.params,
+    transparentBackground: req.transparentBackground,
     power: req.power,
     moduleId: req.moduleId,
     panX: req.panX,
@@ -85,6 +89,7 @@ CpuRenderResponse renderCpuFrameInIsolate(CpuRenderRequest req) {
 final class CpuTileRenderRequest {
   const CpuTileRenderRequest({
     this.params = const {},
+    this.transparentBackground = false,
     this.power = 2,
     required this.moduleId,
     required this.panX,
@@ -121,6 +126,7 @@ final class CpuTileRenderRequest {
   final int sampleCount;
   final double power;
   final Map<String, Object> params;
+  final bool transparentBackground;
 }
 
 final class CpuTileRenderResponse {
@@ -194,6 +200,7 @@ CpuViewportCoordinate cpuViewportCoordinateForSample({
 CpuTileRenderResponse renderCpuTileInIsolate(CpuTileRenderRequest req) {
   final bytes = renderCpuRectRgba(
     params: req.params,
+    transparentBackground: req.transparentBackground,
     power: req.power,
     moduleId: req.moduleId,
     panX: req.panX,
@@ -243,6 +250,7 @@ Uint8List renderCpuRectRgba({
   required int h,
   required int sampleCount,
   Map<String, Object> params = const {},
+  bool transparentBackground = false,
   CpuFormula? formulaOverride,
   double power = 2,
 }) {
@@ -255,6 +263,11 @@ Uint8List renderCpuRectRgba({
     h: h,
   ).validate();
 
+  if (usesElementaryCaGrid(moduleId, params)) {
+    return ElementaryCaFrame(params, panX, panY, zoom,
+            iterations: iterations, transparent: transparentBackground)
+        .rgba(fullWidth, fullHeight, x0: x0, y0: y0, w: w, h: h);
+  }
   if (moduleId == coupledLogisticId) {
     return LatticeFrame(params, panX, panY, zoom, iterations: iterations)
         .rgba(fullWidth, fullHeight, x0: x0, y0: y0, w: w, h: h);
@@ -265,8 +278,15 @@ Uint8List renderCpuRectRgba({
   final juliaC = Vector2(juliaCX, juliaCY);
   // [formulaOverride] lets non-catalog formulas (e.g. parsed FRM) reuse this
   // pixel loop; otherwise dispatch by module id as usual.
+  // A linear rule selected in another preset still uses its existing CPU
+  // fallback, not the point formula for the preset's original rule.
+  final formulaId = switch (elementaryCaRule(moduleId, params)) {
+    90 => 'rule90_linear_ca',
+    150 => 'rule150_linear_ca',
+    _ => moduleId,
+  };
   final formula = formulaOverride ??
-      cpuFormulaForModuleId(moduleId,
+      cpuFormulaForModuleId(formulaId,
           power: power, variation: params['variation'], sequence: params['sequence']);
   final viewport = CpuViewportMapping.fromScalars(
     panX: panX,

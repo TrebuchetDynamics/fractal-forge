@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter/gestures.dart';
 import 'package:provider/provider.dart';
 import 'package:vector_math/vector_math_64.dart' hide Colors;
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
@@ -624,6 +625,8 @@ class _FractalRendererState extends State<FractalRenderer>
     }
 
     if (module.id == 'coupled_logistic_map_lattice' ||
+        (module.shaderAsset == elementaryCaShader &&
+            usesElementaryCaGrid(module.id, controller.params)) ||
         module.id == 'dla_3d' ||
         module.id == 'henon_recurrence') {
       _stopAnimationTicker(reset: !widget.animationEnabled);
@@ -663,8 +666,8 @@ class _FractalRendererState extends State<FractalRenderer>
               : null,
         ));
       }
-      return _wrapWithGestures(CoupledLogisticLatticeView(
-        frame: latticeFrameFor(state),
+      return _wrapWithGestures(LatticeView(
+        frame: latticeRasterFor(module, state)!,
         boundaryKey: widget.boundaryKey,
       ));
     }

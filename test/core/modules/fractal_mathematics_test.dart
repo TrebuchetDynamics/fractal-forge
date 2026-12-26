@@ -167,8 +167,11 @@ void main() {
       for (final rule in [0, 30, 110, 255]) {
         final text = math(id).formula({'rule': rule});
         expect(text, contains('Rule $rule:'));
-        expect(text, contains('procedural texture'));
-        expect(text, contains('not the evolution of this rule'));
+        expect(text, isNot(contains('texture')));
+        expect(text, contains('one live cell'));
+        expect(text, contains('500 rows'));
+        expect(text, contains('4L + 2C + R'));
+        expect(math(id).qualification, contains('finite number of rows'));
       }
     }
   });

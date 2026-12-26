@@ -50,7 +50,7 @@ Look for squares inside squares in the carpet, then follow the stars across the 
 
 ## Cellular automata and growth
 
-Compare the gaps between triangles in Rules 90 and 150. In Rule 30, the cells fill much of the same space.
+Compare the gaps between triangles in Rules 90 and 150. In Rule 30, one live cell grows into an irregular wedge with small triangular gaps.
 
 <table>
   <tr>
@@ -58,7 +58,7 @@ Compare the gaps between triangles in Rules 90 and 150. In Rule 30, the cells fi
     <td width="50%" valign="top"><a href="gallery/rule150-linear-ca-classic.webp"><img src="gallery/rule150-linear-ca-classic.webp" width="100%" alt="Rows of purple, blue and yellow cells frame a large dark triangle."></a><br><strong>Rule 150 Linear CA</strong> · Classic<br><a href="https://fractal.trebuchetdynamics.com/view?t=rule150_linear_ca&amp;z=1.137059&amp;x=-0.686275&amp;y=-0.198431&amp;p.colorScheme=0">Open this view</a></td>
   </tr>
   <tr>
-    <td width="50%" valign="top"><a href="gallery/wolfram-rule30-classic.webp"><img src="gallery/wolfram-rule30-classic.webp" width="100%" alt="A wedge of multicoloured cells expands from a narrow violet tip to a yellow base."></a><br><strong>Wolfram Rule 30</strong> · Classic<br><a href="https://fractal.trebuchetdynamics.com/view?t=wolfram_rule30&amp;z=1.345294&amp;x=-0.586275&amp;y=0.058824&amp;p.colorScheme=0">Open this view</a></td>
+    <td width="50%" valign="top"><a href="gallery/wolfram-rule30-classic.webp"><img src="gallery/wolfram-rule30-classic.webp" width="100%" alt="A wedge of cells shifts from violet through turquoise to yellow and pink, with dark triangular gaps."></a><br><strong>Wolfram Rule 30</strong> · Classic<br><a href="https://fractal.trebuchetdynamics.com/view?t=wolfram_rule30&amp;z=1.345294&amp;x=-0.586275&amp;y=0.058824&amp;p.colorScheme=0">Open this view</a></td>
     <td width="50%" valign="top"><a href="gallery/sandpile-classic.webp"><img src="gallery/sandpile-classic.webp" width="100%" alt="Stepped yellow and pink contours wind around teal islands."></a><br><strong>Abelian Sandpile</strong> · Classic<br><a href="https://fractal.trebuchetdynamics.com/view?t=sandpile&amp;z=1.384118&amp;x=-0.7&amp;y=0.170196&amp;p.colorScheme=0">Open this view</a></td>
   </tr>
   <tr>

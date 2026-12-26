@@ -1045,9 +1045,9 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     return _jumpToRandomFractal(context, canContinue: canContinue);
   }
 
-  Future<(ui.FragmentShader, FractalRenderSnapshot)?>? _looperPreviewStart;
+  Future<(ui.FragmentShader?, FractalRenderSnapshot)?>? _looperPreviewStart;
 
-  Future<(ui.FragmentShader, FractalRenderSnapshot)?> _loadLooperPreviewStart(
+  Future<(ui.FragmentShader?, FractalRenderSnapshot)?> _loadLooperPreviewStart(
     LooperController looper,
     LooperPlan plan,
   ) async {
@@ -1057,6 +1057,11 @@ class _FractalViewerScreenState extends FractalViewerRouteState
         plan.module,
         plan.points.first,
       );
+      // The shared elementary shader only knows rules 90 and 150. Replay
+      // grid-backed starts through the same raster as the diving layer.
+      if (latticeRasterFor(snapshot.module, snapshot.state) != null) {
+        return (null, snapshot);
+      }
       final program = await ui.FragmentProgram.fromAsset(
         snapshot.module.shaderAsset,
       );
@@ -1074,7 +1079,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
   void _clearLooperPreviewStart() {
     final pending = _looperPreviewStart;
     _looperPreviewStart = null;
-    pending?.then((start) => start?.$1.dispose());
+    pending?.then((start) => start?.$1?.dispose());
   }
 
   void _onLooperChanged() {
@@ -3067,6 +3072,8 @@ class _FractalViewerScreenState extends FractalViewerRouteState
     final l10n = AppLocalizations.of(context)!;
     _syncAmbientSound(controller);
 
+    final useCpuFallback = _backendDecision.backend == RendererBackend.cpu &&
+        !_backendDecision.isPlannedCpu;
     final decision = _backendDecision.toLogLine(moduleId: controller.module.id);
     if (_lastBackendDecisionLogged != decision) {
       _lastBackendDecisionLogged = decision;
@@ -3846,7 +3853,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                             freezeFrame: !_liveRenderingEnabled,
                             activeSnapshotSink: _fourierRenderSnapshotSink,
                           )
-                        : (_backendDecision.backend == RendererBackend.cpu &&
+                        : (useCpuFallback &&
                                 controller.module.shaderAsset.isNotEmpty
                             ? FractalRenderer(
                                 revealOnly: _chromeHidden,
@@ -3947,18 +3954,27 @@ class _FractalViewerScreenState extends FractalViewerRouteState
                                     return const SizedBox.shrink();
                                   final point =
                                       plan.alignedStart(looper.controller.view);
+                                  final state = FractalRenderState(
+                                    params: point.params,
+                                    view: point.view,
+                                    transparentBackground:
+                                        start.state.transparentBackground,
+                                  );
+                                  if (shader == null) {
+                                    return Opacity(
+                                      opacity: opacity,
+                                      child: LatticeView(
+                                        frame: latticeRasterFor(start.module, state)!,
+                                      ),
+                                    );
+                                  }
                                   return Opacity(
                                     opacity: opacity,
                                     child: CustomPaint(
                                       painter: FractalCanvas(
                                         shader: shader,
                                         module: start.module,
-                                        state: FractalRenderState(
-                                          params: point.params,
-                                          view: point.view,
-                                          transparentBackground:
-                                              start.state.transparentBackground,
-                                        ),
+                                        state: state,
                                         time: start.time,
                                         glowEnabled: start.glowEnabled,
                                         glowSigma: start.glowSigma,
@@ -4062,7 +4078,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
 
                   if (_showCoreViewerChrome &&
                       activeController.module.shaderAsset.isNotEmpty &&
-                      _backendDecision.backend == RendererBackend.cpu)
+                      useCpuFallback)
                     overlaySlots.topTrailing(
                       // Reserve the tools region too: a button can be inside
                       // the viewport but covered by the bottom toolbar.

@@ -515,9 +515,9 @@ double _lattesPoleDistance(double zx, double zy) => math.min(
   final target = iterations.clamp(1, 500).toInt();
   final gen = ((y + 0.5) * target).floor().clamp(0, target - 1).toInt();
   final cell = ((x + 0.5) * target).floor();
-  final row = elementaryCaSingleSeedRow(rule: rule, generation: gen);
-  final idx = cell + gen;
-  final alive = idx >= 0 && idx < row.length && row[idx] == 1;
+  // Keep the existing CPU coordinates and colours when a preset switches to
+  // a linear rule, but never recompute the entire history for every sample.
+  final alive = ElementaryCaGrid.forRule(rule, target).at(gen, cell) == 1;
   if (!alive) return (5.0, 5.0, 10.0);
   return palette(gen / math.max(1, target));
 }

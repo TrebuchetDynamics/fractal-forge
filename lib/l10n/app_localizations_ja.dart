@@ -1805,11 +1805,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      '閉形式の式を使うのはルール 90 と 150 だけです。他のルールではテクスチャを使います。';
+      '閉形式の式を使うのはルール 90 と 150 だけです。他のルールでは 1 個の生きたセルから有限行の変化を計算します。';
 
   @override
-  String get mathRuleTexture =>
-      'シェーダーが描くのは手続き的に生成したテクスチャであり、このルールに従う時間発展ではありません。';
+  String get mathRuleTexture => '1 個の生きたセルから最大 500 行までの変化を計算します。';
 
   @override
   String get mathZetaNewtonLimits => '有限個の項を使ったゼータ関数の近似です。色は収束の証明にはなりません';

@@ -123,7 +123,7 @@ void main() {
   ) async {
     final pending = <Completer<ui.Image>>[];
     Future<void> edit(int n) => tester.pumpWidget(
-      CoupledLogisticLatticeView(
+      LatticeView(
         frame: LatticeFrame({'iterations': n}, 0, 0, 1),
         render: (_, _) {
           final result = Completer<ui.Image>();
@@ -211,10 +211,10 @@ void main() {
         ),
       );
       LatticeFrame frame() => tester
-          .widget<CoupledLogisticLatticeView>(
-            find.byType(CoupledLogisticLatticeView),
+          .widget<LatticeView>(
+            find.byType(LatticeView),
           )
-          .frame;
+          .frame as LatticeFrame;
       expect(frame().grid.steps, 160);
       expect(frame().grid.sites, 256);
       Uint8List? prior;

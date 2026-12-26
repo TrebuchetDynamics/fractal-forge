@@ -1823,11 +1823,11 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Tylko reguły 90 i 150 korzystają ze wzorów w postaci zamkniętej. Pozostałe używają tekstur.';
+      'Tylko reguły 90 i 150 korzystają ze wzorów w postaci zamkniętej. Pozostałe reguły wyznaczają skończoną liczbę wierszy, zaczynając od jednej żywej komórki.';
 
   @override
   String get mathRuleTexture =>
-      'Shader rysuje teksturę proceduralną, a nie ewolucję według tej reguły.';
+      'Ewolucja z jednej żywej komórki, do 500 wierszy.';
 
   @override
   String get mathZetaNewtonLimits =>

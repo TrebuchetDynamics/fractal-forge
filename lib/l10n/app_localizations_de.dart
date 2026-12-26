@@ -1818,11 +1818,11 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Nur die Regeln 90 und 150 verwenden geschlossene Formeln. Alle anderen verwenden Texturen.';
+      'Nur die Regeln 90 und 150 verwenden geschlossene Formeln. Bei allen anderen Regeln entstehen aus einer lebenden Zelle endlich viele Zeilen.';
 
   @override
   String get mathRuleTexture =>
-      'Der Shader zeichnet eine prozedurale Textur, nicht die Entwicklung nach dieser Regel.';
+      'Entwicklung aus einer lebenden Zelle über höchstens 500 Zeilen.';
 
   @override
   String get mathZetaNewtonLimits =>

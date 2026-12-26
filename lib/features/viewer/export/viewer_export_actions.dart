@@ -754,8 +754,7 @@ mixin _ExportActionsMixin on State<FractalViewerScreen>, _GpuHealthMixin {
       view: exportView,
       transparentBackground: options.transparentBackground,
     );
-    final frozenPng = switch (exportModule.id) {
-      'coupled_logistic_map_lattice' => latticeFrameFor(exportState).png,
+    final frozenPng = latticeRasterFor(exportModule, exportState)?.png ?? switch (exportModule.id) {
       'dla_3d' => DlaFrame(exportState).png,
       'henon_recurrence' => HenonRecurrenceFrame(exportState).png,
       _ when exportModule.id == 'lorenz_3d' ||

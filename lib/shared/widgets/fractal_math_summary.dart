@@ -121,9 +121,9 @@ String mathematicalLabel(BuildContext context, String value) {
     'Unverified effective update: relaxation uniform is not bound' => l10n.mathUnboundUpdate,
     'Tiling-inspired; exact substitution tiling unverified' => l10n.mathTilingLimits,
     'Packing-inspired; canonical tangency unverified' => l10n.mathPackingLimits,
-    'Only rules 90 and 150 use closed forms. All other rules use textures.' =>
+    'Only rules 90 and 150 use closed forms. Other rules evolve from one live cell for a finite number of rows.' =>
       l10n.mathElementaryLimits,
-    'The shader draws a procedural texture, not the evolution of this rule.' =>
+    'Evolution from one live cell, limited to 500 rows.' =>
       l10n.mathRuleTexture,
     'Rule-inspired procedural visualization' => l10n.mathInspiredRule,
     'Procedural rule view' => l10n.mathRuleView,

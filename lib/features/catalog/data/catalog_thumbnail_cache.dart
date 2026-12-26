@@ -139,6 +139,7 @@ class CatalogThumbnailCache {
     final raw = <String>[
       catalogId,
       'schema=$_schemaVersion',
+      if (catalogId == 'core.wolfram_rule30') 'formula=single-seed',
       if (catalogId == 'core.simonbrot') 'formula=simonbrot-4th',
       'maxIter=$maxIterations',
       'maxColors=$maxColorCount',

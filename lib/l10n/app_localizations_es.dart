@@ -1825,11 +1825,11 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get mathElementaryLimits =>
-      'Solo las reglas 90 y 150 usan fórmulas cerradas. Las demás usan texturas.';
+      'Solo las reglas 90 y 150 usan fórmulas cerradas. Las demás parten de una célula viva y evolucionan durante un número finito de filas.';
 
   @override
   String get mathRuleTexture =>
-      'El sombreador dibuja una textura procedimental, no la evolución de esta regla.';
+      'Evolución desde una célula viva, con un límite de 500 filas.';
 
   @override
   String get mathZetaNewtonLimits =>
