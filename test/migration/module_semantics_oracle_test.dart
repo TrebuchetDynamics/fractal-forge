@@ -1173,6 +1173,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ...languages.keys,
   ]));
   applyTransition(elementaryCa);
+  final visibleRules = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-visible-rules.json')
+      .readAsStringSync()) as Map;
+  expect(visibleRules.keys, unorderedEquals([
+    self,
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+  ]));
+  applyTransition(visibleRules);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

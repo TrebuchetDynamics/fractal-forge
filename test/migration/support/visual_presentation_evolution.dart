@@ -2165,6 +2165,10 @@ const maintenanceStages = <MaintenanceStage>[
     'shaders/escape_time_family/families/perpendicular/perpendicular_gpu.frag',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('visible-rules', [
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

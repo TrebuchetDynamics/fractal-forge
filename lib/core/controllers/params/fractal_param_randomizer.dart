@@ -5,6 +5,13 @@ import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/controllers/params/fractal_param_value_normalizer.dart';
 
+// With one live seed many elementary rules die out or fill the frame.
+// Keep every rule available to the slider and saved presets.
+const _patternRules = [
+  18, 22, 30, 45, 54, 60, 86, 90, 102, 105, 110, 124, 126, 129, 135, 149,
+  150, 182,
+];
+
 /// Generates one randomized value for a fractal parameter schema.
 ///
 /// This pure helper keeps the controller's randomization data flow visible and
@@ -17,6 +24,9 @@ Object randomFractalParamValue(FractalParameter param, Random random) {
   final hasRandomRange = param.randomMin != null || param.randomMax != null;
   switch (param.type) {
     case FractalParamType.float:
+      if (param.id == 'rule' && lower == 0 && upper == 255 && param.step == 1) {
+        return _patternRules[random.nextInt(_patternRules.length)].toDouble();
+      }
       // A random range replaces the near-default rule of a Julia seed.
       final raw = _isJuliaSeedParam(param.id) && !hasRandomRange
           ? _randomNearDefault(param, random, radius: 0.35)

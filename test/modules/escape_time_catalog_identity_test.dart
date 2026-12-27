@@ -420,6 +420,27 @@ void main() {
             ..['zoom'] = 1.0876470588235294;
         }
       }
+      // #1121 inserts Full Set before Relief, so Default and Classic now
+      // inherit its 150 iterations. Relief previously supplied 200.
+      final simonbrot = module.id == 'simonbrot';
+      if (simonbrot) {
+        expect(builtIns.removeAt(1)['id'], 'simonbrot-overview');
+        final iterations = module.parameters.singleWhere((p) => p.id == 'iterations');
+        expect(iterations.defaultValue, 150.0);
+        for (final preset in [defaultPreset, ...builtIns]) {
+          final view = preset['view'] as Map;
+          expect((view['panX'], view['panY'], view['zoom']), (-0.23, 0.17, 0.4));
+          view
+            ..['panX'] = 0.0
+            ..['panY'] = 0.0
+            ..['zoom'] = 1.0;
+          if (preset['id'] != 'simonbrot-relief') {
+            final params = preset['params'] as Map;
+            expect(params['iterations'], 150.0);
+            params['iterations'] = 200.0;
+          }
+        }
+      }
       return jsonEncode({
         'id': module.id,
         'name': module.displayName(l10n),
@@ -442,6 +463,7 @@ void main() {
               'defaultValue':
                   previous != null && parameter.id == 'colorScheme'
                       ? previous
+                      : simonbrot && parameter.id == 'iterations' ? 200.0
                       : lattice && parameter.id == 'iterations' ? 204.0 : parameter.defaultValue,
               'options': [
                 for (final option in parameter.options)
