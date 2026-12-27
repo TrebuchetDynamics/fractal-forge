@@ -1,27 +1,19 @@
-Fractal Forge es un explorador de fractales y un estudio de arte generativo, gratis. Recorre más de 1.000 fractales —conjuntos de Mandelbrot y Julia, Burning Ship, embaldosados, autómatas celulares y formas 3D como el Mandelbulb— y convierte cualquier vista en un fondo de pantalla, una lámina o un GIF en bucle.
+Acércate al conjunto de Mandelbrot, cambia la constante de Julia o gira un Mandelbulb en 3D hasta encontrar el ángulo que te guste. Con Fractal Forge puedes explorar más de 1.000 fractales y crear imágenes a partir de sus patrones.
 
-Sin anuncios. Sin cuenta. Sin rastreo. Explora, crea y exporta sin conexión.
+Primeros pasos
 
-EXPLORA
-• Busca por nombre o navega por categorías: conjuntos iterativos, cuencas de raíces, atractores extraños, IFS, embaldosados, autómatas celulares y mundos 3D con ray marching.
-• Haz zoom, desplázate y gira los fractales 3D con renderizado en tiempo real por GPU, además de una ruta de precisión en CPU para zoom profundo extremo.
-• Abre un preset seleccionado, deja que Aleatorio elija el siguiente fractal o permite que Auto-Explore avance solo.
-• Escribe y previsualiza tus propias fórmulas en Formula Lab.
+• Busca un fractal por nombre o explora las familias. Abre un ajuste predefinido, junta o separa dos dedos para cambiar el zoom y arrastra para moverte.
+• Toca el icono de deslizadores (Editar) para cambiar los parámetros al azar sin mover la vista. Mantenlo pulsado para abrir Controles y ajustar cada valor.
+• Toca el icono de la paleta para probar otros colores. Mantenlo pulsado para elegir o crear una paleta.
 
-HAZLO TUYO
-• Elige una paleta o crea la tuya y ajusta los parámetros del fractal en tiempo real.
-• Añade simetría caleidoscópica o un texto superpuesto para componer la imagen.
-• Activa la vista de Fourier para una segunda lectura del mismo patrón.
+Descubre cómo se forma un patrón
 
-GUARDA Y COMPARTE
-• Guardar y compartir reúne exportar, compartir enlace y fondo de pantalla en un botón.
-• Exporta PNG opaco o transparente hasta 4K, con tamaños para Instagram, historia y personalizados, y exporta por lotes todos tus presets.
-• Pon la vista como fondo de pantalla de inicio o de bloqueo con un toque.
-• Anima el zoom, el desplazamiento y los parámetros en el Looper de animación, previsualiza el bucle y exporta un GIF.
-• Comparte un enlace que reabra exactamente tu vista.
+Observa cómo crece un autómata celular a partir de una sola célula. Compara las figuras que genera cada regla o prueba tus propias ecuaciones en el laboratorio de fórmulas.
 
-PENSADO PARA USARSE
-• Alto contraste, movimiento reducido, etiquetas para lectores de pantalla y objetivos táctiles ajustables.
-• Gratis y de código abierto con licencia Apache 2.0. La velocidad de renderizado y la profundidad de zoom dependen del fractal y de tu dispositivo.
+Guarda tu vista favorita
 
-Abre un fractal. Cambia una cosa. Mira adónde te lleva.
+• Guarda los ajustes para volver a ellos o comparte un enlace para que otra persona explore la misma vista.
+• Exporta un PNG con fondo sólido o transparente, o usa la imagen como fondo de pantalla.
+• Anima el zoom, la posición o los parámetros, previsualiza el bucle y expórtalo como GIF.
+
+Explora, edita y exporta sin conexión. Sin anuncios, cuentas ni rastreo. La velocidad de renderizado y el nivel de zoom dependen del fractal y de tu dispositivo.

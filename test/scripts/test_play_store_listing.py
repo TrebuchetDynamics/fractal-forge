@@ -134,6 +134,18 @@ class ListingTests(unittest.TestCase):
             for claim in forbidden:
                 self.assertNotIn(claim, text, f'{locale} advertises unsupported {claim!r}')
 
+    def test_fdroid_gallery_matches_the_curated_captures(self):
+        images = ROOT / 'fastlane/metadata/android/en-US/images'
+        sources = json.loads((ROOT / 'docs/store_listing/assets.json').read_text())['images']
+        self.assertEqual((images / 'featureGraphic.png').read_bytes(),
+                         (ROOT / sources['featureGraphic'][0]).read_bytes())
+        # Both Play tablet sizes use the same captures. Show them once on F-Droid.
+        for group in ('phoneScreenshots', 'tenInchScreenshots'):
+            expected = {f'{n}.png': ROOT / path for n, path in enumerate(sources[group], 1)}
+            self.assertEqual({p.name for p in (images / group).glob('*.png')}, set(expected))
+            for name, source in expected.items():
+                self.assertEqual((images / group / name).read_bytes(), source.read_bytes(), name)
+
     def test_turkish_copy_preserves_english_title_and_numeric_claims(self):
         locales = json.loads((ROOT / 'docs/play-store-localized-listings.json').read_text())['locales']
         english, turkish = locales['en-US'], locales['tr-TR']

@@ -1,27 +1,19 @@
-Fractal Forge is a free fractal explorer and generative art studio. Explore over 1,000 fractals — Mandelbrot and Julia sets, Burning Ship, tilings, cellular automata and 3D forms like the Mandelbulb — then turn any view into a wallpaper, a print or a looping GIF.
+Zoom into the Mandelbrot set, change a Julia constant or turn a 3D Mandelbulb to find an angle you like. Fractal Forge lets you explore over 1,000 fractals and make art from the patterns you find.
 
-No ads. No account. No tracking. Explore, create and export offline.
+Try it in a few taps
 
-EXPLORE
-• Search by name or browse by category: escape-time sets, root-finding basins, strange attractors, IFS, tilings, cellular automata and ray-marched 3D worlds.
-• Zoom, pan and rotate 3D fractals with real-time GPU rendering, plus a CPU precision path for extreme deep zoom.
-• Open a curated preset, let Randomize pick your next fractal, or let Auto-Explore drift.
-• Write and preview your own formulas in Formula Lab.
+• Search by name or browse by family. Start with a preset, then pinch to zoom and drag to move.
+• Tap the sliders icon (Edit) to shuffle the parameters without moving your view. Hold it to open Controls and adjust individual values.
+• Tap the palette icon to try new colors. Hold it to choose or create a palette.
 
-MAKE IT YOURS
-• Pick a palette or build your own, then tune fractal parameters in real time.
-• Add kaleidoscope symmetry or a text overlay to compose the frame.
-• Switch on the Fourier view for a second reading of the same pattern.
+See how a pattern works
 
-KEEP AND SHARE
-• Save & share gathers export, link sharing and wallpaper in one button.
-• Export opaque or transparent PNG up to 4K, with Instagram, story and custom sizes, and batch-export every saved preset.
-• Set the view as your home or lock-screen wallpaper in one tap.
-• Animate zoom, pan and parameters in the animation looper, preview the loop, then export a GIF.
-• Share a link that reopens your exact view.
+Watch a cellular automaton grow from a single cell. Compare the shapes made by different rules, or open Formula Lab to try an equation of your own.
 
-MADE TO BE USABLE
-• High contrast, reduced motion, screen-reader labels and adjustable touch targets.
-• Free and open source under Apache 2.0. Rendering speed and available zoom depth depend on the fractal and your device.
+Keep a favorite view
 
-Open a fractal. Change one thing. See where it takes you.
+• Save a preset to revisit it later, or share a link so someone else can explore it.
+• Export a PNG with a solid or transparent background, or set your image as wallpaper.
+• Animate the zoom, position or parameters, preview the loop and export a GIF.
+
+Explore, edit and export offline. No ads, accounts or tracking. Rendering speed and zoom depth depend on the fractal and your device.
