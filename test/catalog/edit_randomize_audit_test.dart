@@ -10,6 +10,7 @@ import 'package:flutter_fractals/core/controllers/params/fractal_param_randomize
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
+import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_service.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -39,21 +40,21 @@ Future<Uint8List> _render(
   Map<String, Object> params,
   FractalViewState view,
 ) async {
+  final state = FractalRenderState(
+    params: params,
+    view: view,
+    transparentBackground: false,
+  );
+  // Edits can switch a linear preset to a rule rendered on the CPU.
+  if (usesElementaryCaGrid(module.id, params, shaderAsset: module.shaderAsset)) {
+    return ElementaryCaFrame.fromState(state).rgba(_side, _side);
+  }
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   final shader = program.fragmentShader();
   ui.Picture? picture;
   ui.Image? frame;
   try {
-    module.setUniforms(
-      shader,
-      FractalRenderState(
-        params: params,
-        view: view,
-        transparentBackground: false,
-      ),
-      _size,
-      _time,
-    );
+    module.setUniforms(shader, state, _size, _time);
     final paint = ui.Paint()..shader = shader;
     final recorder = ui.PictureRecorder();
     ui.Canvas(recorder).drawRect(ui.Offset.zero & _size, paint);
@@ -325,6 +326,29 @@ void main() {
       expect(target['power'], isNot(params['power']), reason: 'seed $seed');
     }
   });
+
+  for (final id in ['wolfram_rule30', 'rule90_linear_ca', 'rule150_linear_ca']) {
+    test('$id: Edit draws visible rules and keeps the full slider', () async {
+      final module = ModuleRegistry().byId(id);
+      final rule = module.parameters.singleWhere((p) => p.id == 'rule');
+      expect((rule.min, rule.max), (0, 255));
+      final params = <String, Object>{
+        for (final p in module.parameters) p.id: p.defaultValue,
+        ...module.defaultPreset.params,
+      };
+      final view = module.defaultPreset.view;
+      final base = await _render(module, params, view);
+      final rules = <Object>{};
+      for (var seed = 0; seed < 256; seed++) {
+        final target = randomFractalParams(module.parameters, params, Random(seed))!;
+        if (!rules.add(target['rule']!)) continue;
+        final draw = _pixels(base, await _render(module, target, view));
+        expect(draw.blank, isFalse, reason: 'rule ${target["rule"]}');
+        expect(draw.changed, greaterThan(_minChange), reason: 'rule ${target["rule"]}');
+      }
+      expect(rules.length, greaterThan(10));
+    });
+  }
 
   for (final id in [
     'hopalong',

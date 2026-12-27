@@ -1,0 +1,1 @@
+Tap the sliders icon (Edit) to shuffle fractal parameters without moving or zooming the view. Hold Edit for Controls. Perpendicular Mandelbrot and Simonbrot now use corrected formulas, and Simonbrot opens with the whole set in view. Watch Rule 30 and other elementary cellular automata grow from a single cell.
