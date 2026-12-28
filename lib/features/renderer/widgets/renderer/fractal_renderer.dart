@@ -808,6 +808,7 @@ class _FractalRendererState extends State<FractalRenderer>
       final orbit = AttractorTrajectoryCanvas(
         captureKey: widget.gesturesEnabled ? null : widget.boundaryKey,
         settings: trajectory,
+        traceBands: state.params['traceBands'] as int? ?? 64,
         view: controller.view,
         colorScheme: (controller.params['colorScheme'] as num?)?.round() ?? 0,
         transparentBackground: controller.transparentBackground,

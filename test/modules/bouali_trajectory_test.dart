@@ -104,6 +104,7 @@ void main() {
       expect(c.params, {
         'iterations': id == _exact ? 360 : 260,
         'bailout': id == _exact ? 8 : 16,
+        'traceBands': 64,
         'colorScheme': 0,
       });
       expect(classic.params, fresh.params);
@@ -210,7 +211,12 @@ void main() {
         expect(c.view.trajectory, isNull);
         expect(c.view.zoom, .65);
         _expectView(c.view, registry.byId(_exact).builtInPresets.single.view);
-        expect(c.params, {'iterations': 360, 'bailout': 8, 'colorScheme': 0});
+        expect(c.params, {
+          'iterations': 360,
+          'bailout': 8,
+          'colorScheme': 0,
+          'traceBands': 64,
+        });
         expect(
           (
             c.transparentBackground,

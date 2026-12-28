@@ -1826,6 +1826,7 @@
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is also the Indonesian abbreviation for this dimension. Compact abbreviation for spatial dimension."},
   "dimensionKaleidoscope": "Kaleidoskop",
+  "paramTraceBands": "Panjang jejak",
   "paramIterations": "Iterasi",
   "moduleFeedbackLoop": "Siklus umpan balik",
   "feedbackRotation": "Rotasi per bingkai (°)",

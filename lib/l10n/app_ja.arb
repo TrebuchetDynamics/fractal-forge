@@ -2220,6 +2220,7 @@
     "description": "Invariant: 3D is the compact dimension label used in Japanese. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "万華鏡",
+  "paramTraceBands": "軌跡の長さ",
   "paramIterations": "反復回数",
   "moduleFeedbackLoop": "フィードバックループ",
   "feedbackRotation": "フレームごとの回転角（°）",

@@ -8,6 +8,18 @@ import 'package:flutter_fractals/core/models/palette/built_in_palette_names.dart
 class CommonFractalParams {
   static const int paletteCount = 64;
 
+  /// Visible prefix of the 64 cached trajectory paths, not a solver input.
+  static FractalParameter traceBands() => FractalParameter(
+    id: 'traceBands',
+    label: (l10n) => l10n.paramTraceBands,
+    type: FractalParamType.integer,
+    min: 8,
+    max: 64,
+    step: 1,
+    defaultValue: 64,
+    preserveOnRandomize: true,
+  );
+
   static FractalParameter iterations({
     required num defaultValue,
     num min = 20,

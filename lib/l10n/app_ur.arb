@@ -1817,6 +1817,7 @@
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is standard compact dimension notation."},
   "dimensionKaleidoscope": "عکس بین",
+  "paramTraceBands": "راستے کی لمبائی",
   "paramIterations": "تکرار",
   "moduleFeedbackLoop": "بازخور کا چکر",
   "feedbackRotation": "فی فریم گردش (°)",

@@ -2157,6 +2157,7 @@
     "description": "Invariant: 3D is the customary dimension abbreviation in Vietnamese. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "Kính vạn hoa",
+  "paramTraceBands": "Độ dài vệt",
   "paramIterations": "Số lần lặp",
   "moduleFeedbackLoop": "Vòng phản hồi",
   "feedbackRotation": "Góc xoay mỗi khung hình (°)",

@@ -2160,6 +2160,7 @@
     "description": "Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "Kaleydoskop",
+  "paramTraceBands": "İz uzunluğu",
   "paramIterations": "Yinelemeler",
   "moduleFeedbackLoop": "Geri besleme döngüsü",
   "feedbackRotation": "Kare başına dönüş (°)",

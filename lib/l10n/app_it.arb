@@ -1814,6 +1814,7 @@
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the standard dimension abbreviation in Italian. Compact abbreviation for spatial dimension."},
   "dimensionKaleidoscope": "Caleidoscopio",
+  "paramTraceBands": "Lunghezza della traccia",
   "paramIterations": "Iterazioni",
   "moduleFeedbackLoop": "Ciclo di retroazione",
   "feedbackRotation": "Rotazione per fotogramma (°)",

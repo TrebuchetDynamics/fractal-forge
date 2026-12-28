@@ -1829,6 +1829,7 @@
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the standard French dimensional abbreviation. Compact abbreviation for spatial dimension."},
   "dimensionKaleidoscope": "Kaléidoscope",
+  "paramTraceBands": "Longueur du tracé",
   "paramIterations": "Itérations",
   "moduleFeedbackLoop": "Boucle de rétroaction",
   "feedbackRotation": "Rotation par image (°)",

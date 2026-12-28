@@ -22,6 +22,9 @@ class AttractorTrajectoryCanvas extends StatefulWidget {
   final OrbitTrajectorySettings settings;
   final FractalViewState view;
   final int colorScheme;
+
+  /// Number of cached bands to paint from the start of the orbit.
+  final int traceBands;
   final bool transparentBackground;
   final bool glowEnabled;
   final double glowSigma;
@@ -39,6 +42,7 @@ class AttractorTrajectoryCanvas extends StatefulWidget {
     required this.settings,
     required this.view,
     required this.colorScheme,
+    this.traceBands = 64,
     required this.transparentBackground,
     this.glowEnabled = false,
     this.glowSigma = 1,
@@ -145,6 +149,7 @@ class _AttractorTrajectoryCanvasState extends State<AttractorTrajectoryCanvas> {
         trajectory: trajectory,
         view: widget.view,
         colorScheme: widget.colorScheme,
+        traceBands: widget.traceBands,
         transparentBackground: widget.transparentBackground,
         glowEnabled: widget.glowEnabled,
         glowSigma: widget.glowSigma,
@@ -167,6 +172,9 @@ class AttractorTrajectoryPainter extends CustomPainter {
   final AttractorTrajectory trajectory;
   final FractalViewState view;
   final int colorScheme;
+
+  /// Number of cached bands to paint from the start of the orbit.
+  final int traceBands;
   final bool transparentBackground;
   final bool glowEnabled;
   final double glowSigma;
@@ -181,6 +189,7 @@ class AttractorTrajectoryPainter extends CustomPainter {
     required this.trajectory,
     required this.view,
     required this.colorScheme,
+    this.traceBands = 64,
     required this.transparentBackground,
     required this.glowEnabled,
     required this.glowSigma,
@@ -205,6 +214,7 @@ class AttractorTrajectoryPainter extends CustomPainter {
       trajectory: orbit,
       view: state.view,
       colorScheme: (state.params['colorScheme'] as num?)?.round() ?? 0,
+      traceBands: state.params['traceBands'] as int? ?? 64,
       transparentBackground: state.transparentBackground,
       glowEnabled: snapshot.glowEnabled,
       glowSigma: snapshot.glowSigma,
@@ -251,8 +261,16 @@ class AttractorTrajectoryPainter extends CustomPainter {
       view,
       size,
     );
+    final visible = traceBands.clamp(8, geometry.length);
+    // These orbits retrace a narrow loop or settle to a point. Give short
+    // traces more line weight without changing the full-length rendering.
+    final strokeWidth = switch (trajectory.settings.system) {
+      AttractorSystem.fourWing ||
+      AttractorSystem.bouali => 1.2 + (geometry.length - visible) / 12,
+      _ => 1.2,
+    };
     void drawPaths() {
-      for (var i = 0; i < geometry.length; i++) {
+      for (var i = 0; i < visible; i++) {
         final path = geometry[i];
         final color = _paletteColor(i, geometry.length, colorScheme);
         if (glowEnabled && glowIntensity > 0) {
@@ -275,7 +293,7 @@ class AttractorTrajectoryPainter extends CustomPainter {
           Paint()
             ..color = color
             ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.2
+            ..strokeWidth = strokeWidth
             ..strokeCap = StrokeCap.round
             ..strokeJoin = StrokeJoin.round,
         );
@@ -371,6 +389,7 @@ class AttractorTrajectoryPainter extends CustomPainter {
         oldDelegate.view.zoom != view.zoom ||
         oldDelegate.view.pan.x != view.pan.x ||
         oldDelegate.view.pan.y != view.pan.y ||
+        oldDelegate.traceBands != traceBands ||
         oldDelegate.colorScheme != colorScheme ||
         oldDelegate.transparentBackground != transparentBackground ||
         oldDelegate.glowEnabled != glowEnabled ||

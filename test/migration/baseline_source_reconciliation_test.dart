@@ -443,6 +443,7 @@ void main() {
       simonbrotTask,
       catalogFamiliesTask,
       elementaryCaTask,
+      traceBandsTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

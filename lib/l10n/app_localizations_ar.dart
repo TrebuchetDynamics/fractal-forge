@@ -5314,6 +5314,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get dimensionKaleidoscope => 'المشكال';
 
   @override
+  String get paramTraceBands => 'طول المسار';
+
+  @override
   String get paramIterations => 'التكرارات';
 
   @override

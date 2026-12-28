@@ -5401,6 +5401,9 @@ class AppLocalizationsFil extends AppLocalizations {
   String get dimensionKaleidoscope => 'Kaleydoskopyo';
 
   @override
+  String get paramTraceBands => 'Haba ng bakas';
+
+  @override
   String get paramIterations => 'Mga pag-uulit';
 
   @override

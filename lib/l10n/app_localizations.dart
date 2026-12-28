@@ -10185,6 +10185,12 @@ abstract class AppLocalizations {
   /// **'Kaleidoscope'**
   String get dimensionKaleidoscope;
 
+  /// Short slider label in trajectory Controls. Sets how much of the orbit is drawn, in bands from 8 to 64.
+  ///
+  /// In en, this message translates to:
+  /// **'Trace length'**
+  String get paramTraceBands;
+
   /// No description provided for @paramIterations.
   ///
   /// In en, this message translates to:

@@ -2288,6 +2288,7 @@
     "description": "Invariant: 3D is the standard dimension abbreviation in German. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "Kaleidoskop",
+  "paramTraceBands": "Spurlänge",
   "paramIterations": "Iterationen",
   "moduleFeedbackLoop": "Rückkopplung",
   "feedbackRotation": "Drehung pro Bild (°)",

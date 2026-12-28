@@ -944,6 +944,12 @@ void main() {
       boualiTrajectoryPaths,
     ),
     (
+      'TRAJECTORY-TRACE-BANDS-1145 binds only the eleven schema and preset additions',
+      traceBandsTask,
+      'CONTROLS-LARGE-TARGETS-1139',
+      traceBandsPaths,
+    ),
+    (
       'GALLERY-3D-FORMULAS-944 binds only nine mathematics disclosures',
       gallery3dFormulasTask,
       'CONTROLS-ALIGNMENT-932',

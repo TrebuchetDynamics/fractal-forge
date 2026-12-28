@@ -1696,6 +1696,7 @@
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the conventional dimension abbreviation in Spanish."},
   "dimensionKaleidoscope": "Kaleidoscopio",
+  "paramTraceBands": "Longitud del trazo",
   "paramIterations": "Iteraciones",
   "moduleFeedbackLoop": "Bucle de realimentación",
   "feedbackRotation": "Rotación por fotograma (°)",

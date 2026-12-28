@@ -187,6 +187,63 @@ void main() {
     },
   );
 
+  testWidgets('a second Edit starts at the visible trace mid-glide', (
+    tester,
+  ) async {
+    for (final id in ['lorenz_3d', 'chen']) {
+      controller.selectModule(registry.byId(id), animate: false);
+      final camera = _camera(controller.view);
+      controller.randomizeEditParams(random: Random(1));
+      await tester.pump(const Duration(milliseconds: 96));
+      final mid = controller.params['traceBands'] as int;
+      expect(mid, lessThan(64));
+      expect(controller.isAnimatingParams, isTrue);
+      controller.randomizeEditParams(random: Random(2));
+      expect(controller.params['traceBands'], mid);
+      await tester.pump(const Duration(milliseconds: 600));
+      final end = controller.params['traceBands'] as int;
+      expect((end - mid).abs(), greaterThanOrEqualTo(16));
+      expect(_camera(controller.view), camera);
+    }
+  });
+
+  test(
+    'only active trajectories draw trace length, even between stops',
+    () async {
+      for (final module in registry.modules) {
+        final orbit = module.defaultPreset.view.trajectory;
+        final schema = module.parameters.where((p) => p.id == 'traceBands');
+        if (orbit == null) {
+          expect(schema, isEmpty, reason: module.id);
+          continue;
+        }
+        expect(schema.single.preserveOnRandomize, isTrue);
+        controller.selectModule(module, animate: false);
+        final opening = controller.params;
+        expect(opening['traceBands'], 64);
+        for (var start = 8; start <= 64; start++) {
+          controller.updateParam('traceBands', start);
+          controller.randomizeEditParams(animate: false, random: Random(start));
+          final n = controller.params['traceBands'] as int;
+          expect(n, isIn([8, 16, 32, 48, 64]));
+          expect((start - n).abs(), greaterThanOrEqualTo(16));
+          expect(controller.params, {...opening, 'traceBands': n});
+        }
+        controller.updateParam('traceBands', 23);
+        controller.randomizeParams(animate: false, random: Random(1));
+        expect(controller.params['traceBands'], 23);
+        if (orbit.hasClassicMap) {
+          await controller.applyPreset(module.builtInPresets.single);
+          final before = controller.params;
+          controller.randomizeEditParams(animate: false, random: Random(2));
+          expect(controller.view.trajectory, isNull);
+          expect(controller.params, isNot(before));
+          expect(controller.params['traceBands'], 64);
+        }
+      }
+    },
+  );
+
   test('trajectory views are not sampled', () {
     controller.selectModule(registry.byId('lorenz_2d'), animate: false);
     final before = controller.view;

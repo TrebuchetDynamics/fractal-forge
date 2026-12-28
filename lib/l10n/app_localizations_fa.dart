@@ -5277,6 +5277,9 @@ class AppLocalizationsFa extends AppLocalizations {
   String get dimensionKaleidoscope => 'زیبابین';
 
   @override
+  String get paramTraceBands => 'طول مسیر';
+
+  @override
   String get paramIterations => 'تکرارها';
 
   @override

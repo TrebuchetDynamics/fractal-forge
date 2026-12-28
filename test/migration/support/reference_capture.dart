@@ -123,7 +123,7 @@ Future<Uint8List> drawReference(
               module: module, params: preset.params, view: preset.view),
           isTrue);
       expect(controller.module.id, module.id);
-      expect(controller.params, preset.params);
+      expect(controller.params, {'traceBands': 64, ...preset.params});
       expect(controller.view.trajectory!.toJson(), settings.toJson());
       expect(controller.glowEnabled, isFalse);
       expect(controller.kaleidoscopeEnabled, isFalse);
@@ -135,6 +135,7 @@ Future<Uint8List> drawReference(
       expect(trajectory.points.every((p) => p.isFinite), isTrue);
       AttractorTrajectoryPainter(
               trajectory: trajectory,
+              traceBands: controller.params['traceBands'] as int,
               view: controller.view,
               colorScheme: (controller.params['colorScheme'] as num).round(),
               transparentBackground: false,

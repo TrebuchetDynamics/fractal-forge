@@ -5339,6 +5339,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get dimensionKaleidoscope => 'Kaleidoskop';
 
   @override
+  String get paramTraceBands => 'Spurlänge';
+
+  @override
   String get paramIterations => 'Iterationen';
 
   @override

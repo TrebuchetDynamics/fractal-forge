@@ -5299,6 +5299,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get dimensionKaleidoscope => 'Kaleidoskop';
 
   @override
+  String get paramTraceBands => 'Panjang jejak';
+
+  @override
   String get paramIterations => 'Iterasi';
 
   @override
