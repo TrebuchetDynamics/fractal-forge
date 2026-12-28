@@ -3,9 +3,11 @@ import 'dart:ui' show Tristate;
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
+import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
+import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_controls_hud.dart';
 import 'package:flutter_fractals/features/viewer/chrome/fractal_view_controls.dart';
 import 'package:flutter_fractals/features/viewer/chrome/viewer_tools.dart';
@@ -185,29 +187,83 @@ void main() {
     }
   });
 
-  testWidgets('phone wedge choices use a balanced four plus three grid', (
-    tester,
-  ) async {
-    await tester.binding.setSurfaceSize(const Size(360, 640));
-    addTearDown(() => tester.binding.setSurfaceSize(null));
-    await _pumpHarness(tester);
+  const insets = FakeViewPadding(top: 49, bottom: 48);
+  for (final (size, padding, large) in [
+    (const Size(360, 640), FakeViewPadding.zero, false),
+    (const Size(384, 832), insets, false),
+    (const Size(384, 832), insets, true),
+    (const Size(384, 832), FakeViewPadding.zero, true),
+    (const Size(320, 568), FakeViewPadding.zero, true),
+    (const Size(320, 568), insets, true),
+  ]) {
+    testWidgets('phone wedge choices use a balanced four plus three grid '
+        '($size, top ${padding.top}, large $large)', (tester) async {
+      tester.view
+        ..devicePixelRatio = 1
+        ..physicalSize = size
+        ..padding = padding
+        ..viewPadding = padding;
+      addTearDown(tester.view.reset);
+      final updates = <int>[];
+      await _pumpHarness(
+        tester,
+        kaleidoscopeEnabled: true,
+        theme: AppTheme.dark,
+        largeTargets: large,
+        onSetSectors: updates.add,
+      );
 
-    await _revealTool(tester, 'viewerKaleidoscopeFab');
-    await tester.longPress(find.byKey(const ValueKey('viewerKaleidoscopeFab')));
-    await tester.pumpAndSettle();
+      await _revealTool(tester, 'viewerKaleidoscopeFab');
+      await tester.longPress(find.byKey(const Key('viewerKaleidoscopeFab')));
+      await tester.pumpAndSettle();
 
-    final rects = <Rect>[
-      for (final sectors in const [4, 6, 8, 10, 12, 14, 16])
-        tester.getRect(find.widgetWithText(ChoiceChip, '$sectors')),
-    ];
-    final rows = <double, int>{};
-    for (final rect in rects) {
-      rows.update(rect.top, (count) => count + 1, ifAbsent: () => 1);
-      expect(rect.height, greaterThanOrEqualTo(48));
-    }
+      Finder chip(int count) => find.widgetWithText(ChoiceChip, '$count');
+      final rects = <Rect>[
+        for (final count in const [4, 6, 8, 10, 12, 14, 16])
+          tester.getRect(chip(count)),
+      ];
+      final rows = <double, int>{};
+      for (final rect in rects) {
+        rows.update(rect.top, (count) => count + 1, ifAbsent: () => 1);
+        expect(rect.height, greaterThanOrEqualTo(large ? 56 : 48));
+        expect(rect.width, greaterThanOrEqualTo(large ? 56 : 48));
+      }
+      expect(rows.values.toList(), [4, 3]);
 
-    expect(rows.values.toList(), [4, 3]);
-  });
+      final label = find.text('Wedge count');
+      final body = tester.getRect(
+        find.ancestor(of: label, matching: find.byType(SingleChildScrollView)),
+      );
+      final panel = tester.getRect(find.byKey(const Key('viewerPanel')));
+      expect(panel.top, greaterThanOrEqualTo(padding.top));
+      expect(panel.bottom, lessThanOrEqualTo(size.height - padding.bottom));
+      expect(Scrollable.of(tester.element(label)).position.pixels, 0);
+      expect(tester.widget<ChoiceChip>(chip(8)).selected, isTrue);
+      expect(rects.first.top - tester.getBottomLeft(label).dy, 8);
+      expect(tester.getBottomLeft(find.byType(GridView)).dy, rects.last.bottom);
+      for (final rect in rects.take(4)) {
+        expect(body.intersect(rect), rect);
+      }
+
+      for (final count in [4, 10]) {
+        await tester.tap(chip(count));
+        await tester.pumpAndSettle();
+        expect(tester.widget<ChoiceChip>(chip(count)).selected, isTrue);
+        expect(find.text('Kaleidoscope on'), findsOneWidget);
+      }
+      expect(updates, [4, 10]);
+
+      for (final control in [
+        for (final count in [12, 14, 16]) chip(count),
+        find.byType(Slider),
+        find.byKey(const Key('viewerMirrorWedges')),
+      ]) {
+        await tester.ensureVisible(control);
+        await tester.pumpAndSettle();
+        expect(control.hitTestable(), findsOneWidget);
+      }
+    });
+  }
 
   testWidgets('mirror toggle exposes its label and state on one node', (
     tester,
@@ -389,6 +445,9 @@ Future<void> _pumpHarness(
   VoidCallback? onEditTextOverlay,
   Locale locale = const Locale('en'),
   int sectors = 8,
+  bool kaleidoscopeEnabled = false,
+  ThemeData? theme,
+  bool largeTargets = false,
   VoidCallback? onExport,
   VoidCallback? onQuickSave,
   VoidCallback? onRandomCategories,
@@ -396,12 +455,22 @@ Future<void> _pumpHarness(
   SharedPreferences.setMockInitialValues({});
   final settings = await RendererSettingsService.create();
   addTearDown(settings.dispose);
-  final controller = _SectorController(sectors, onSetSectors);
+  final accessibility = AccessibilityService(
+    await SharedPreferences.getInstance(),
+  );
+  addTearDown(accessibility.dispose);
+  await accessibility.setLargeTargets(largeTargets);
+  final controller = _SectorController(sectors, onSetSectors)
+    ..setKaleidoscopeEnabled(kaleidoscopeEnabled);
   addTearDown(controller.dispose);
   await tester.pumpWidget(
-    ChangeNotifierProvider.value(
-      value: settings,
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider.value(value: settings),
+        ChangeNotifierProvider.value(value: accessibility),
+      ],
       child: MaterialApp(
+        theme: theme,
         locale: locale,
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
@@ -472,7 +541,7 @@ class _HarnessState extends State<_Harness>
         panels: host,
         fabController: _fabController,
         isExporting: false,
-        kaleidoscopeEnabled: false,
+        kaleidoscopeEnabled: widget.controller.kaleidoscopeEnabled,
         looperPlaying: false,
         fourierEnabled: false,
         textOverlayEnabled: false,

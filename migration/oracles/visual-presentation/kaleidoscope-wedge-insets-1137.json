@@ -1,0 +1,59 @@
+{
+  "base_revision": "8fd53a52032d20a78b77b3400ed52444c1f4c3c1",
+  "binding_changes": [
+    {
+      "after": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "before": "a33ebedba1a1d7fdffd11f89654d1c15d3461bc064ffb4e94e51dac9fc39913c",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "6e5fdff62811365d0c8f4d89b688dedcc8adcd40033366f7d195cb816f2dbe01",
+      "before": "ce14a490b09c7b8950bbb061b9c440e9dea76672bd7cd84ba0f8f3096e752b56",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_controls_hud.dart"
+    },
+    {
+      "after": "4acf50cb90ef9f5749040cf1d77295cb5b98f16f451b62c49800068df5f8efe6",
+      "before": "64c2ce1dc5f5c0d4cf82b14dbf07c6f37ddc514ecd502888a6dd652608adfcd4",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/viewer_panel.dart"
+    },
+    {
+      "after": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "before": "a33ebedba1a1d7fdffd11f89654d1c15d3461bc064ffb4e94e51dac9fc39913c",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "before": "a33ebedba1a1d7fdffd11f89654d1c15d3461bc064ffb4e94e51dac9fc39913c",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "before": "a33ebedba1a1d7fdffd11f89654d1c15d3461bc064ffb4e94e51dac9fc39913c",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "before": "a33ebedba1a1d7fdffd11f89654d1c15d3461bc064ffb4e94e51dac9fc39913c",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "before": "a33ebedba1a1d7fdffd11f89654d1c15d3461bc064ffb4e94e51dac9fc39913c",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "90c317446c5fe7ab2d45ca56ec89e2e1d0d1c244fc34eef8b431b69023576c4d",
+  "compiled_artifacts": [],
+  "parent_identity": "874158422783d87705166ef9652b8dd5afde74739be20b9ec980cba2fd54b611",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "KALEIDOSCOPE-WEDGE-INSETS-1137"
+}

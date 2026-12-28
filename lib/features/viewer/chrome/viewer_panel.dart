@@ -5,6 +5,7 @@ import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
+import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
@@ -475,6 +476,10 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         };
         final scale = media.textScaler.scale(12) / 12;
         final compact = !panel.expanded && scale <= 1;
+        // Keep the header and one wedge row at target size, plus two lines
+        // for the status and label and the 8 dp gap before the grid.
+        final wedges = panel.tool == ViewerTool.kaleidoscope;
+        final compactMinimum = wedges ? 2 * target + 56 : 124.0;
         var width = math.min(safe.width, math.min(cap, panel._size.width));
         var height = panel.expanded
             ? safe.height
@@ -483,7 +488,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                 compact
                     ? math.min(
                         panel._size.height,
-                        math.max(124.0, viewport.height * fraction),
+                        math.max(compactMinimum, viewport.height * fraction),
                       )
                     : panel._size.height * scale,
               );
@@ -524,7 +529,9 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
           final edge = up ? anchor.top - gap : belowEdge;
           // Keep 64% for artwork unless that would push a small menu
           // over the toolbar. Color retains its compact strip fallback.
-          final artLimit = size.height * .64;
+          final artLimit = wedges
+              ? math.min(size.height * .64, edge - compactMinimum)
+              : size.height * .64;
           final limit = up && compact && cap == 320 && size.height > size.width &&
                   (widget.chromeClearance == EdgeInsets.zero ||
                       edge - artLimit >= target + 56)

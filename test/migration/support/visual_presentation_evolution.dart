@@ -2169,6 +2169,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/core/controllers/params/fractal_param_randomizer.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('KALEIDOSCOPE-WEDGE-INSETS-1137', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'lib/features/viewer/chrome/viewer_panel.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
