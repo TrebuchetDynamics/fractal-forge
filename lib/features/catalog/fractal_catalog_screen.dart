@@ -814,9 +814,9 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     CatalogFilterCriteria criteria,
   ) {
     final hasQuery = !criteria.searchQuery.isEmpty;
-    if (!hasQuery &&
-        criteria.selectedCategory == null &&
-        criteria.dimensionFilter == CatalogDimensionFilter.all) {
+    final hasFilters = criteria.selectedCategory != null ||
+        criteria.dimensionFilter != CatalogDimensionFilter.all;
+    if (!hasQuery && !hasFilters) {
       final collectionEmpty = switch (_selectedCollection) {
         _favoritesCategory => (
             Icons.star_border_rounded,
@@ -842,7 +842,15 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       suggestion: hasQuery ? l10n.catalogSearchSuggestion : null,
       action: TextButton.icon(
         key: const Key('catalogClearSearchButton'),
-        onPressed: _clearCatalogRefinements,
+        onPressed: hasQuery
+            ? () {
+                // Keep Start here visible when returning to unfiltered Explore.
+                if (!hasFilters && _selectedCollection == null) {
+                  _collapsedBrowseCategories.remove(l10n.catalogStartHere);
+                }
+                _clearSearchInput();
+              }
+            : _clearCatalogRefinements,
         icon: const Icon(Icons.close_rounded, size: 18),
         label:
             Text(hasQuery ? l10n.actionClearSearch : l10n.catalogClearFilters),

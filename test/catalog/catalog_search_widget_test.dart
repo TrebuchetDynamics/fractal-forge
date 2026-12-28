@@ -905,21 +905,103 @@ void main() {
       });
     }
 
-    testWidgets('a query in Favorites keeps the search empty state',
-        (tester) async {
-      await pumpCatalog(tester);
-      await tester.tap(find.byKey(const Key('catalogCategoryChip_favorites')));
-      await tester.pump();
-      await tester.enterText(
-          find.byKey(const Key('catalogSearchField')), 'zzzz-no-such-fractal');
+    final favorites = find.byKey(const Key('catalogCategoryChip_favorites'));
+    final field = find.byKey(const Key('catalogSearchField'));
+
+    Future<void> missInFavorites(WidgetTester tester) async {
+      await tester.enterText(field, 'zzzz-no-match');
       await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
 
       expect(find.text(favoritesMessage), findsNothing);
       expect(find.text(searchMessage), findsOneWidget);
       expect(find.text(searchSuggestion), findsOneWidget);
       expect(find.byKey(clearButton), findsOneWidget);
       expect(find.text('Go to Explore'), findsNothing);
+    }
+
+    testWidgets('clearing a query in empty Favorites returns to Favorites',
+        (tester) async {
+      await pumpCatalog(tester);
+      await tester.tap(favorites);
+      await tester.pump();
+      await missInFavorites(tester);
+      await tester.tap(find.byKey(clearButton));
+      await tester.pumpAndSettle();
+      expect(find.text(favoritesMessage), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('catalog_browse_collection'), '@favorites');
+      expect(prefs.getString('catalog_browse_query'), isEmpty);
     });
+
+    for (final width in [390.0, 1280.0]) {
+      testWidgets('Clear search preserves Favorites and filters at $width dp',
+          (tester) async {
+        await tester.binding.setSurfaceSize(Size(width, 800));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        SharedPreferences.setMockInitialValues({
+          'catalog_favorite_ids': ['core.mandelbrot'],
+          'catalog_browse_dimension': CatalogDimensionFilter.twoD.index,
+        });
+        await pumpCatalog(tester);
+        await tester.tap(favorites);
+        await tester.pumpAndSettle();
+        final prefs = await SharedPreferences.getInstance();
+        final family =
+            find.byKey(const Key('catalogCategoryChip_complex_dynamics'));
+
+        void expectRestored({bool withFamily = false}) {
+          expect(tester.widget<TextField>(field).controller!.text, isEmpty);
+          expect(tester.getSemantics(favorites).flagsCollection.isSelected,
+              Tristate.isTrue);
+          expectDimensionLabel(tester, '2D');
+          if (withFamily) {
+            expect(tester.getSemantics(family).flagsCollection.isSelected,
+                Tristate.isTrue);
+          }
+          expect(find.byKey(const Key('catalogModuleCard_core.mandelbrot')),
+              findsOneWidget);
+          final results =
+              tester.widget<CustomScrollView>(find.byType(CustomScrollView));
+          expect(results.controller!.offset, 0);
+          expect(prefs.getDouble('catalog_browse_scroll_offset'), 0);
+          expect(prefs.getString('catalog_browse_query'), isEmpty);
+          expect(prefs.getString('catalog_browse_collection'), '@favorites');
+          expect(prefs.getInt('catalog_browse_dimension'),
+              CatalogDimensionFilter.twoD.index);
+          expect(prefs.getString('catalog_browse_category'),
+              withFamily ? 'Complex dynamics' : null);
+        }
+
+        await missInFavorites(tester);
+        await tester.tap(find.byKey(clearButton));
+        await tester.pumpAndSettle();
+        expectRestored();
+        await tester.pumpWidget(const SizedBox.shrink());
+        await prefs.reload();
+        await pumpCatalog(tester);
+        expectRestored();
+
+        await tester.ensureVisible(family);
+        await tester.tap(family);
+        await tester.pumpAndSettle();
+        await missInFavorites(tester);
+        final focus = Focus.of(tester.element(find.text('Clear search')));
+        for (var i = 0; i < 20 && !focus.hasFocus; i++) {
+          await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+          await tester.pump();
+        }
+        expect(focus.hasFocus, isTrue);
+        await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+        await tester.pumpAndSettle();
+        expectRestored(withFamily: true);
+
+        await missInFavorites(tester);
+        await tester.tap(find.byTooltip('Clear search'));
+        await tester.pumpAndSettle();
+        expectRestored(withFamily: true);
+      });
+    }
 
     for (final (filter, value) in [
       ('category', 'Root finding'),
@@ -936,7 +1018,16 @@ void main() {
         expect(find.text(favoritesMessage), findsNothing);
         expect(find.text(searchMessage), findsOneWidget);
         expect(find.text(searchSuggestion), findsNothing);
-        expect(find.widgetWithText(TextButton, 'Clear all'), findsOneWidget);
+        final clearAll = find.widgetWithText(TextButton, 'Clear all');
+        expect(clearAll, findsOneWidget);
+        await tester.tap(clearAll);
+        await tester.pumpAndSettle();
+        final explore = find.byKey(const Key('catalogCollectionChip_explore'));
+        expect(tester.getSemantics(explore).flagsCollection.isSelected,
+            Tristate.isTrue);
+        expectDimensionLabel(tester, 'All dimensions');
+        expect(find.byKey(const Key('catalogStartHereCard_core.mandelbrot')),
+            findsOneWidget);
       });
     }
   });
