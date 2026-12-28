@@ -71,6 +71,7 @@ void main() {
       Locale locale = const Locale('en'),
       ThemeData? theme,
       double? textScale,
+      CatalogToolbarController? toolbar,
     }) {
       return viewerTestApp(
         controller: controller,
@@ -81,7 +82,10 @@ void main() {
         textScale: textScale,
         extraProviders: [Provider.value(value: presetStore)],
         home: Scaffold(
-          body: FractalCatalogScreen(viewModeLoader: viewModeLoader),
+          body: FractalCatalogScreen(
+            viewModeLoader: viewModeLoader,
+            toolbarController: toolbar,
+          ),
         ),
       );
     }
@@ -791,7 +795,10 @@ void main() {
       await tester.pumpAndSettle();
       final tappedBefore = tester.getRect(tapped);
       final nextBefore = tester.getRect(next);
-      await tester.tap(tapped);
+      // Ahem makes this chip wider than the uncovered viewport.
+      final viewport =
+          tester.getRect(find.byKey(const Key('catalogCategoryScroll')));
+      await tester.tapAt(tappedBefore.intersect(viewport).center);
       await tester.pumpAndSettle();
 
       expect(isSelected(tester, chips[index]), isTrue);
@@ -826,7 +833,9 @@ void main() {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
       final chips = railChipKeys(tester);
-      final rail = tester.getRect(find.byKey(const Key('catalogCategoryScroll')));
+      final scroll = find.byKey(const Key('catalogCategoryScroll'));
+      final rail = tester.getRect(
+          find.ancestor(of: scroll, matching: find.byType(Stack)).first);
       // The first category chip that starts off the right edge.
       final target = chips.indexWhere(
           (key) => tester.getRect(find.byKey(key)).left > rail.right);
@@ -835,14 +844,16 @@ void main() {
       for (var step = 1; step <= target; step++) {
         await swipeToNextCategory(tester);
         final chip = tester.getRect(find.byKey(chips[step]));
-        if (chip.width >= rail.width) {
+        // The back button now takes space when it appears.
+        final viewport = tester.getRect(scroll);
+        if (chip.width >= viewport.width) {
           // Wider than the rail: its start is shown.
-          expect((chip.left - rail.left).abs(), lessThan(0.5),
+          expect((chip.left - viewport.left).abs(), lessThan(0.5),
               reason: 'chip $step should start at the rail edge');
         } else {
-          expect(chip.left, greaterThanOrEqualTo(rail.left - 0.5),
+          expect(chip.left, greaterThanOrEqualTo(viewport.left - 0.5),
               reason: 'chip $step should be fully visible');
-          expect(chip.right, lessThanOrEqualTo(rail.right + 0.5),
+          expect(chip.right, lessThanOrEqualTo(viewport.right + 0.5),
               reason: 'chip $step should be fully visible');
         }
       }
@@ -899,10 +910,18 @@ void main() {
         await tester.pump();
       }
       expect(chipHasFocus(), isTrue, reason: 'Tab never reached the chip');
+      await tester.pumpAndSettle();
+      await tester.ensureVisible(chip);
+      final position = Scrollable.of(tester.element(chip)).position;
+      position.jumpTo(position.pixels + 32);
+      await tester.pumpAndSettle();
+      final scroll = find.byKey(const Key('catalogCategoryScroll'));
+      expect(tester.getRect(chip).left, lessThan(tester.getRect(scroll).left));
       await tester.sendKeyEvent(LogicalKeyboardKey.enter);
       await tester.pumpAndSettle();
       expect(isSelected(tester, chips[2]), isTrue);
       expect(chipHasFocus(), isTrue);
+      expect(tester.getRect(chip).left, closeTo(tester.getRect(scroll).left, 0.5));
     });
 
     testWidgets('category rail uses circular edge controls when it clips',
@@ -2031,6 +2050,59 @@ void main() {
       await tester.tap(find.byKey(const Key('catalogViewToggleButton')));
       await tester.pumpAndSettle();
       expect(find.text('Approximate preview'), findsWidgets); // Grid
+    });
+
+    testWidgets('Miniatures reveals a partially exposed Maps category on tap',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(384, 800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      // Use the Home toolbar layout and proportional glyphs, not Ahem.
+      await tester.runAsync(() async {
+        final sdk = Platform.environment['FLUTTER_ROOT']!;
+        final font =
+            File('$sdk/bin/cache/artifacts/material_fonts/Roboto-Regular.ttf');
+        await (FontLoader(AppTypography.bodyFont)
+              ..addFont(font.readAsBytes().then(ByteData.sublistView)))
+            .load();
+      });
+      final toolbar = CatalogToolbarController();
+      addTearDown(toolbar.dispose);
+      await tester.pumpWidget(await buildTestWidget(
+        toolbar: toolbar,
+        viewModeLoader: () async => CatalogViewMode.miniatures,
+      ));
+      await tester.pumpAndSettle();
+
+      final rail = find.byKey(const Key('catalogCategoryScroll'));
+      final forward =
+          find.byKey(const Key('catalogCategoryScrollForwardButton'));
+      final back = find.byKey(const Key('catalogCategoryScrollBackButton'));
+      const key = Key('catalogCategoryChip_maps_flows_and_attractors');
+      final maps = find.byKey(key);
+      final initial = tester.getRect(rail);
+      expect(initial.right, tester.getRect(forward).left);
+      await tester.tap(forward);
+      await tester.pumpAndSettle();
+      final left = tester.getRect(back).right;
+      final right = tester.getRect(forward).left;
+      expect(tester.getRect(rail).left, left);
+      expect(tester.getRect(rail).right, right);
+      expect(tester.getRect(back).left, initial.left);
+      await tester.drag(rail, const Offset(-100, 0));
+      await tester.pumpAndSettle();
+      expect(tester.getRect(maps).left, lessThan(left));
+      await tester.tap(maps);
+      await tester.pumpAndSettle();
+      expect(isSelected(tester, key), isTrue);
+      expect(tester.getRect(maps).left, greaterThanOrEqualTo(left - 0.5));
+      expect(tester.getRect(maps).right, lessThanOrEqualTo(right + 0.5));
+
+      final position = Scrollable.of(tester.element(maps)).position;
+      position.jumpTo(position.maxScrollExtent);
+      await tester.pumpAndSettle();
+      expect(forward, findsNothing);
+      expect(tester.getRect(rail).width, initial.width);
+      expect(tester.getRect(rail).left, left);
     });
   });
 }
