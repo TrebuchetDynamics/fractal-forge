@@ -949,6 +949,49 @@ void main() {
       expect(find.byKey(const Key('catalogCategoryChip_all')), findsOneWidget);
     });
 
+    testWidgets('reactivating a clipped All chip reveals its start',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(320, 568));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(await buildTestWidget(textScale: 2));
+      await tester.pumpAndSettle();
+      final rail = find.byKey(const Key('catalogCategoryScroll'));
+      await tester
+          .tap(find.byKey(const Key('catalogCategoryScrollForwardButton')));
+      await tester.pumpAndSettle();
+      final chip = tester.getRect(allCategories);
+      expect(chip.left, lessThan(tester.getRect(rail).left));
+      await tester.tapAt(chip.intersect(tester.getRect(rail)).center);
+      await tester.pumpAndSettle();
+      expect(tester.getRect(allCategories).left, tester.getRect(rail).left);
+      expect(find.byKey(const Key('catalogCategoryScrollBackButton')),
+          findsNothing);
+    });
+
+    testWidgets('selecting the last chip uses the space of the forward arrow',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(390, 844));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      await tester.pumpWidget(await buildTestWidget());
+      await tester.pumpAndSettle();
+      final rail = find.byKey(const Key('catalogCategoryScroll'));
+      final key = railChipKeys(tester).last;
+      final last = find.byKey(key);
+      final position = Scrollable.of(tester.element(last)).position;
+      position.jumpTo(position.maxScrollExtent - 48);
+      await tester.pumpAndSettle();
+      final chip = tester.getRect(last);
+      expect(chip.right, greaterThan(tester.getRect(rail).right));
+      await tester.tapAt(chip.intersect(tester.getRect(rail)).center);
+      await tester.pumpAndSettle();
+      expect(isSelected(tester, key), isTrue);
+      expect(find.byKey(const Key('catalogCategoryScrollForwardButton')),
+          findsNothing);
+      final viewport = tester.getRect(rail);
+      expect(tester.getRect(last).left, greaterThanOrEqualTo(viewport.left));
+      expect(tester.getRect(last).right, lessThanOrEqualTo(viewport.right));
+    });
+
     for (final source in ['system', 'app', 'normal']) {
       testWidgets('category rail step with $source motion preference',
           (tester) async {

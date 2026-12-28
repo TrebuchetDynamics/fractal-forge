@@ -228,7 +228,7 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
     // for that change; the viewport already excludes visible buttons.
     final revealEnd = _canScrollBack ? end : end + _buttonWidth;
     final target = (current > start ? start : math.min(start, revealEnd))
-        .clamp(0.0, position.maxScrollExtent)
+        .clamp(0.0, _endOffset(position))
         .toDouble();
     if ((target - current).abs() < 0.5) return;
     final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
@@ -247,15 +247,21 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
     super.dispose();
   }
 
+  // At the end only the back button takes space. Using the two-button
+  // maximum would scroll past that point and jump back when the row widens.
+  double _endOffset(ScrollPosition position) {
+    final reserved = (_canScrollBack ? _buttonWidth : 0) +
+        (_canScrollForward ? _buttonWidth : 0);
+    final overflow = position.maxScrollExtent - reserved;
+    return overflow > 0.5 ? overflow + _buttonWidth : 0;
+  }
+
   void _syncEdges() {
     if (!mounted || !_controller.hasClients) return;
     final position = _controller.position;
-    // A filter or resize can make the content fit without either button.
-    final reserved = (_canScrollBack ? _buttonWidth : 0) +
-        (_canScrollForward ? _buttonWidth : 0);
-    final overflow = position.maxScrollExtent > reserved + 0.5;
-    final back = overflow && position.pixels > 0.5;
-    final forward = overflow && position.pixels < position.maxScrollExtent - 0.5;
+    final end = _endOffset(position);
+    final back = end > 0 && position.pixels > 0.5;
+    final forward = end > 0 && position.pixels < end - 0.5;
     if (back == _canScrollBack && forward == _canScrollForward) return;
     setState(() {
       _canScrollBack = back;
@@ -270,7 +276,7 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
     final width = position.viewportDimension -
         (_canScrollBack && _canScrollForward ? 0 : _buttonWidth);
     final target = (position.pixels + direction * width * 0.7)
-        .clamp(0.0, position.maxScrollExtent)
+        .clamp(0.0, _endOffset(position))
         .toDouble();
     final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
         context.read<AccessibilityService?>()?.reducedMotionEnabled == true;
@@ -328,7 +334,11 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
                       label: widget.allCategoriesLabel,
                       count: widget.totalCategoryCount,
                       selected: widget.selectedCategory == null,
-                      onTap: () => widget.onSelect(null),
+                      onTap: () {
+                        // Reselecting All doesn't trigger didUpdateWidget.
+                        if (widget.selectedCategory == null) _revealChip(null);
+                        widget.onSelect(null);
+                      },
                     ),
                   ),
                   for (final category in widget.categories) ...[
