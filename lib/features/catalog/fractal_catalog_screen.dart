@@ -168,6 +168,8 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
   // Cached catalog — rebuilt only when registry changes.
   CatalogRepository? _catalog;
   ModuleRegistry? _catalogRegistry;
+  AppLocalizations? _miniatureLocale;
+  Map<String, String> _miniaturePositions = const {};
   ({
     Object key,
     CatalogFilterResult result,
@@ -418,6 +420,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     if (identical(_catalogRegistry, registry)) return;
     _catalogRegistry = registry;
     _catalog = CatalogRepository.fromRegistry(registry);
+    _miniatureLocale = null;
   }
 
   Future<void> _loadViewPreference() async {
@@ -601,6 +604,26 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     unawaited(_persistBrowsingState());
   }
 
+  // Number only collisions in the full family, never the current search,
+  // Favorites or Recent subset. Catalog IDs break ties just as in Explore.
+  Map<String, String> _buildMiniaturePositions(AppLocalizations l10n) {
+    final groups = <(String, String), List<String>>{};
+    for (final entry in _catalog!.exploreEntries) {
+      final key = (entry.category, entry.module.displayName(l10n));
+      (groups[key] ??= []).add(entry.catalogId);
+    }
+    final decimal = MaterialLocalizations.of(context).formatDecimal;
+    final positions = <String, String>{};
+    for (final ids in groups.values) {
+      if (ids.length < 2) continue;
+      ids.sort();
+      for (var i = 0; i < ids.length; i++) {
+        positions[ids[i]] = '${decimal(i + 1)}/${decimal(ids.length)}';
+      }
+    }
+    return positions;
+  }
+
   Map<String, List<CatalogEntry>> _groupAndSort(
     List<CatalogEntry> entries,
     AppLocalizations l10n, {
@@ -700,6 +723,10 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     final theme = Theme.of(context);
     final criteria = _currentFilterCriteria;
     final catalog = _catalog!;
+    if (_viewMode == CatalogViewMode.miniatures && _miniatureLocale != l10n) {
+      _miniaturePositions = _buildMiniaturePositions(l10n);
+      _miniatureLocale = l10n;
+    }
     // Favorites keeps its existing variant grouping in every layout.
     final sectionViewMode = _selectedCollection == _favoritesCategory
         ? CatalogViewMode.list
@@ -1387,6 +1414,9 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
                       isFavorite: _favoriteCatalogIds.contains(entry.catalogId),
                       onFavoriteToggle: () => _toggleFavorite(entry.catalogId),
                       miniatures: miniatures,
+                      miniaturePosition: miniatures
+                          ? _miniaturePositions[entry.catalogId]
+                          : null,
                       shimmerController: _shimmerController,
                       onTap: () => _openViewer(
                         context,

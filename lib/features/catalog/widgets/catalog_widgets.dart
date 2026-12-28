@@ -674,6 +674,7 @@ class _ModuleGridTile extends StatefulWidget {
   final bool isFavorite;
   final bool startHere;
   final bool miniatures;
+  final String? miniaturePosition;
   final AnimationController? shimmerController;
 
   const _ModuleGridTile({
@@ -684,6 +685,7 @@ class _ModuleGridTile extends StatefulWidget {
     required this.isFavorite,
     required this.startHere,
     this.miniatures = false,
+    this.miniaturePosition,
     this.shimmerController,
   });
 
@@ -698,7 +700,10 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
   @override
   Widget build(BuildContext context) {
     final metadata = _catalogMetadata(widget.entry, widget.l10n);
-    final name = widget.entry.module.displayName(widget.l10n);
+    final title = widget.entry.module.displayName(widget.l10n);
+    // Put the position first so only the title needs to ellipsize.
+    final position = widget.miniaturePosition;
+    final name = position == null ? title : '$position $title';
     final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
         (context.read<AccessibilityService?>()?.reducedMotionEnabled ?? false);
     final theme = Theme.of(context);
@@ -779,15 +784,19 @@ class _ModuleGridTileState extends State<_ModuleGridTile> {
                               child: Tooltip(
                                 message: name,
                                 excludeFromSemantics: true,
-                                child: Text(
-                                  name,
-                                  maxLines: 2,
-                                  overflow: TextOverflow.ellipsis,
-                                  style: AppTypography.labelMedium.copyWith(
-                                    color: Colors.white,
-                                    // Leave room for the artwork just below
-                                    // the accessibility column breakpoint.
-                                    height: 1.15,
+                                // The card already announces the numbered title.
+                                child: ExcludeSemantics(
+                                  excluding: position != null,
+                                  child: Text(
+                                    name,
+                                    maxLines: 2,
+                                    overflow: TextOverflow.ellipsis,
+                                    style: AppTypography.labelMedium.copyWith(
+                                      color: Colors.white,
+                                      // Leave room for the artwork just below
+                                      // the accessibility column breakpoint.
+                                      height: 1.15,
+                                    ),
                                   ),
                                 ),
                               ),

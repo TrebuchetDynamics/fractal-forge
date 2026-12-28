@@ -1886,6 +1886,103 @@ void main() {
       }
     });
 
+    void expectMiniatureIdentity(
+        WidgetTester tester, String id, String title, String position) {
+      final card = moduleCard(id);
+      final name = '$position $title';
+      final caption = find.descendant(of: card, matching: find.text(name));
+      expect(caption, findsOneWidget);
+      expect(find.descendant(of: card, matching: find.byTooltip(name)),
+          findsOneWidget);
+      expect(name.allMatches(tester.getSemantics(card).label), hasLength(1));
+      final tile = tester.getRect(card);
+      expect(tile.shortestSide, greaterThanOrEqualTo(48));
+      // Check the laid-out glyphs, not just the untruncated Text.data.
+      final paragraph = tester.renderObject<RenderParagraph>(caption);
+      for (var i = 0; i < position.length; i++) {
+        final box = paragraph
+            .getBoxesForSelection(
+                TextSelection(baseOffset: i, extentOffset: i + 1))
+            .single;
+        final rect = box.toRect().shift(tester.getTopLeft(caption));
+        expect(tile.contains(rect.topLeft), isTrue);
+        expect(tile.contains(rect.bottomRight), isTrue);
+      }
+    }
+
+    testWidgets(
+        'miniature identities persist through search, open and Favorites',
+        (tester) async {
+      await tester.binding.setSurfaceSize(const Size(384, 800));
+      addTearDown(() => tester.binding.setSurfaceSize(null));
+      const second = 'f0056_aizawa_attractor';
+      SharedPreferences.setMockInitialValues({
+        'catalog_browse_category': 'Maps, flows and attractors',
+        'catalog_favorite_ids': ['core.$second'],
+      });
+      await tester.pumpWidget(await buildTestWidget(
+        viewModeLoader: () async => CatalogViewMode.miniatures,
+      ));
+      await tester.pumpAndSettle();
+
+      const pair = [('aizawa', '1/2'), (second, '2/2')];
+      for (final (id, position) in pair) {
+        expectMiniatureIdentity(tester, id, 'Aizawa Attractor', position);
+      }
+      expectMiniatureIdentity(tester, 'arneodo', 'Arneodo Attractor', '1/2');
+      expectMiniatureIdentity(
+          tester, 'f0067_arneodo_attractor', 'Arneodo Attractor', '2/2');
+      expect(
+          find.descendant(
+              of: moduleCard('arnold_cat'),
+              matching: find.byTooltip("Arnold's Cat Map")),
+          findsOneWidget);
+
+      await enterCatalogSearch(tester, 'Aizawa');
+      await tester.pumpAndSettle();
+      for (final (id, position) in pair) {
+        expectMiniatureIdentity(tester, id, 'Aizawa Attractor', position);
+        await tester.tap(moduleCard(id));
+        await tester.pumpAndSettle();
+        expect(controller.module.id, id);
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.getStringList('catalog_recent_ids')!.first, 'core.$id');
+        Navigator.of(tester.element(find.byType(FractalViewerScreen))).pop();
+        await tester.pumpAndSettle();
+      }
+      await tester.tap(find.byKey(const Key('catalogCategoryChip_favorites')));
+      await tester.pumpAndSettle();
+      expect(moduleCard('aizawa'), findsNothing);
+      expectMiniatureIdentity(tester, second, 'Aizawa Attractor', '2/2');
+    });
+
+    for (final (locale, title) in [
+      ('en', 'Aizawa Attractor'),
+      ('es', 'Atractor de Aizawa'),
+    ]) {
+      testWidgets('miniature identities at 320dp and 2× text in $locale',
+          (tester) async {
+        await tester.binding.setSurfaceSize(const Size(320, 568));
+        addTearDown(() => tester.binding.setSurfaceSize(null));
+        SharedPreferences.setMockInitialValues(
+            {'catalog_browse_query': 'Aizawa'});
+        await tester.pumpWidget(await buildTestWidget(
+          viewModeLoader: () async => CatalogViewMode.miniatures,
+          locale: Locale(locale),
+          textScale: 2,
+        ));
+        await tester.pumpAndSettle();
+        for (final (id, position) in [
+          ('aizawa', '1/2'),
+          ('f0056_aizawa_attractor', '2/2'),
+        ]) {
+          await tester.ensureVisible(moduleCard(id));
+          await tester.pumpAndSettle();
+          expectMiniatureIdentity(tester, id, title, position);
+        }
+      });
+    }
+
     for (final (width, columns, tileWidth, textScale) in [
       (360.0, 4, 76.0, 1.0),
       (390.0, 4, 83.5, 1.0),
