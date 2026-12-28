@@ -45,6 +45,88 @@ void main() {
     }
   });
 
+  test(
+    'Edit avoids the saturated Aizawa iteration range on repeat presses',
+    () {
+      controller.selectModule(registry.byId('aizawa'), animate: false);
+      for (final seed in [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]) {
+        final before = controller.params;
+        controller.randomizeEditParams(animate: false, random: Random(seed));
+        final target = controller.params['iterations'] as int;
+        // The shader caps at 48 and does not use bailout.
+        expect(target, inInclusiveRange(20, 48));
+        expect(target, isNot(min(48, before['iterations'] as int)));
+        expect(controller.params, {...before, 'iterations': target});
+      }
+    },
+  );
+
+  test('Edit skips a rounded current choice and keeps detail settings', () {
+    controller.selectModule(
+      registry.byId('art_mondrian_subdivision'),
+      animate: false,
+    );
+    controller.updateParam('iterations', 43);
+    controller.updateParam('artSeed', 24.99);
+    for (var seed = 0; seed < 10; seed++) {
+      final before = controller.params;
+      controller.randomizeEditParams(animate: false, random: Random(seed));
+      final target = controller.params['artSeed'];
+      expect(target, isIn([0, 25, 50, 74, 99]));
+      expect(target, isNot((before['artSeed'] as double).round()));
+      expect(controller.params, {...before, 'artSeed': target});
+    }
+  });
+
+  test('Edit skips both the raw and snapped Fibonacci cone opening', () {
+    controller.selectModule(
+      registry.byId('fibonacci_cone_bloom'),
+      animate: false,
+    );
+    for (var seed = 0; seed < 10; seed++) {
+      controller.updateParam('power', 0.39);
+      controller.randomizeEditParams(animate: false, random: Random(seed));
+      expect(controller.params['power'], isIn([0.3, 0.48]));
+    }
+  });
+
+  test('Barnsley Edit changes orbit parity even from a manual value', () {
+    controller.selectModule(registry.byId('barnsley_j1'), animate: false);
+    controller.updateParam('iterations', 301);
+    for (final expected in [20, 21, 20]) {
+      controller.randomizeEditParams(animate: false, random: Random(1));
+      expect(controller.params['iterations'], expected);
+    }
+  });
+
+  test('Mandelbrot DE Edit keeps the measured depth and radius together', () {
+    controller.selectModule(registry.byId('mandelbrot_de'), animate: false);
+    for (final pair in [(20, 8.0), (350, 4.0), (20, 8.0)]) {
+      controller.randomizeEditParams(animate: false, random: Random(3));
+      expect((
+        controller.params['iterations'],
+        controller.params['bailout'],
+      ), pair);
+    }
+  });
+
+  test(
+    'Julia Edit and general Mondrian sampling retain their seeded streams',
+    () {
+      controller.selectModule(registry.byId('julia'), animate: false);
+      controller.randomizeEditParams(animate: false, random: Random(2));
+      expect(controller.params['juliaCReal'], -1.15);
+      expect(controller.params['juliaCImag'], -0.19);
+
+      controller.selectModule(
+        registry.byId('art_mondrian_subdivision'),
+        animate: false,
+      );
+      controller.randomizeParams(animate: false, random: Random(0));
+      expect(controller.params['artSeed'], 88.0);
+    },
+  );
+
   test('deep Burning Ship Edit preserves the recurrence and exact anchor', () {
     controller.selectModule(registry.byId('burning_ship'), animate: false);
     controller.deepZoomBackend.value = true;

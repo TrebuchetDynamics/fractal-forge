@@ -138,15 +138,270 @@ double roundFractalParamValueToStep(double value, double step) {
   return FractalParamStepSnapPlan.fromValue(value: value, step: step).value;
 }
 
-/// Draws a new parameter map as a quick press on Edit would, without changing
-/// [current]. [keep] selects the settings that stay fixed for this module.
-/// Returns null when no parameter varies; only Edit switches presets.
+// Fixed-camera catalog probes (#1146, evidence on #1143). Vary a single
+// effective shape control, or detail for fixed formulas. The levels are
+// separated on the rendered image, not just the slider: e.g. Aizawa caps
+// at 48, and longer ant walks shrink to a dot. Never use these restrictions
+// for presets, manual controls or the general sampler.
+(String, List<num>)? _editLevels(String? moduleId) => switch (moduleId) {
+  'f1078_tinkerbell_distorted' ||
+  'f1080_tinkerbell_ring' => ('a', const [-2, 0, 1, 2]),
+  'tinkerbell' => ('a', const [-2, 0.9, 1, 2]),
+  'mittag_leffler' => ('alpha', const [0.1, 1.08, 1.5, 2.05]),
+  'art_mondrian_subdivision' => ('artSeed', const [0, 25, 50, 74, 99]),
+  'threeply' => ('b', const [-3, -1.5, -1, 3]),
+  'alternated_iteration' => ('c2Imag', const [0, 0.6, 1, 2]),
+  'ulam_warburton_toothpick' => ('cellScale', const [20, 55, 72, 160]),
+  'curved_chaos_game_curvature' => ('chaosCurvature', const [-0.6, 0, 0.5, 1]),
+  'curved_chaos_game_hyperbolic' => ('chaosVertices', const [5, 6, 7, 8]),
+  'kleinian_schottky_necklace' => (
+    'circleRadius',
+    const [0.62, 0.69, 0.9, 1.1],
+  ),
+  'coupled_logistic_map_lattice' => ('coupling', const [0, 0.18, 0.5, 1]),
+  'f1047_svensson_coral' => ('d', const [-6.96, -6.36, -5.760000000000001]),
+  'flow_lenia' => ('dt', const [0.01, 0.51, 0.75, 1]),
+  'f0194_sparse_dust_julia' => ('juliaCReal', const [0.25, 0.43, 0.6, 0.78]),
+  'tricorn_power5_julia' => ('juliaRe', const [-1, 0, 1, 2]),
+  'kicked_harper_map' => ('kickX', const [0, 1.15, 2, 4]),
+  'rep_tile_explorer' => ('lineWeight', const [0.13, 0.165, 0.2]),
+  'mix3_2_3_4' ||
+  'mix3_2_4_6' ||
+  'mix3_3_5_7' ||
+  'mix3_frac' ||
+  'mix_15_2' ||
+  'mix_2_25' ||
+  'mix_2_3' ||
+  'mix_2_4' ||
+  'mix_3_4' ||
+  'mix_half_2_3' ||
+  'mix_julia_2_3' ||
+  'mix_julia_dendrite' => ('mixK', const [1.55, 2.25, 3]),
+  'fractional_complex_cosine' => ('order', const [1, 1.7, 2.3, 3]),
+  'mobius_transformation_julia' => ('paramS', const [0.5, 1, 1.25, 1.65]),
+  'chebyshev_nodal_lantern' => ('power', const [2, 3, 3.4, 4]),
+  'fibonacci_cone_bloom' => ('power', const [0.3, 0.4, 0.48]),
+  'kifs_menger' => ('power', const [4.2, 5]),
+  'kifs_sierpinski_tetra' => ('power', const [1.5, 2]),
+  'mandelbar_power9' => ('power', const [1, 4.8, 8.5, 9]),
+  'mandelbox_shape_inversion' => ('power', const [2, 2.5, 3, 3.5]),
+  'mcmullen_map' => ('power', const [2, 3, 4, 8]),
+  'sculpture_icosidodecahedral_kifs' => ('power', const [2.1, 2.5, 3, 3.5]),
+  'sculpture_puzzle_ball' => ('power', const [0.15, 0.4, 0.5, 0.6]),
+  'sculpture_ridged_mountains' => ('power', const [0.3, 0.5, 0.6, 0.7]),
+  'ternary_cayley_lumen' => ('power', const [0.48, 0.58]),
+  'tricorn_power5' => ('power', const [1, 5, 6.75, 12.5]),
+  'tricorn_power8_julia' => ('power', const [3, 3.25, 3.5, 4]),
+  'generalized_mcmullen' => ('powerM', const [1, 2, 3, 8]),
+  'matrix_logistic_spectrum' => ('r', const [1, 2, 3.8, 4]),
+  'schroeder' => ('relaxation', const [0.57, 1, 1.05, 1.53]),
+  'schroeder_nova' => ('relaxation', const [0.55, 1, 1.05, 2]),
+  'buddhabrot_full' => ('samples', const [18, 32]),
+  'mandelbrot_percolation_carpet' => ('seed', const [0, 1, 2.5, 7.5]),
+  'lyapunov' => ('sequence', const [0, 1, 3, 4]),
+  'slice_multimin_0' ||
+  'slice_multimin_30_60' ||
+  'slice_multimin_45' ||
+  'slice_multimin_90_45' ||
+  'slice_multirot_cubic' ||
+  'slice_multirot_planes' => ('sliceOffsetRe', const [-2, -1, 0, 1, 2]),
+  'cantor_dust_3d' ||
+  'jerusalem_cube_3d' ||
+  'sierpinski_octahedron_3d' ||
+  'vicsek_3d' => ('steps', const [20, 65, 110, 200]),
+  'langton_ant' => ('steps', const [2750, 5500, 8250, 11000]),
+  'astroid' => ('bailout', const [2, 3.5, 4, 5]),
+  'bicomplex' => ('bailout', const [2, 4.5, 7, 12]),
+  'blaschke' ||
+  'exponential' ||
+  'f0104_inverse_multibrot_d_4' ||
+  'lambda_w' ||
+  'undefined' => ('bailout', const [2, 8]),
+  'bullet_shot' ||
+  'burning_ship_power6_julia' ||
+  'f0492_hyperbolic_cosine_mandelbrot' ||
+  'singularity' ||
+  'sinh_mandelbrot' ||
+  'tangent' => ('bailout', const [2, 4]),
+  'chebyshev' => ('bailout', const [2, 5, 6, 8]),
+  'collatz' ||
+  'contused_fields' ||
+  'dirichlet_eta' ||
+  'exp_additive_mandelbrot' ||
+  'f0491_hyperbolic_sine_mandelbrot' ||
+  'mandelbrot_tia' ||
+  'nova_degree4_julia' ||
+  'nova_degree5' ||
+  'talis' => ('bailout', const [2, 4, 8]),
+  'cyclosorus_fern' => ('bailout', const [4, 5, 6]),
+  'exponential_julia' || 'fatou_exp' => ('bailout', const [2, 14, 26, 50]),
+  'f0047_lorenz_system' || 'f0054_l_system' => ('bailout', const [4, 5, 6, 8]),
+  'f0205_lozi_map' => ('bailout', const [2, 3.5, 8]),
+  'f0514_cot_z_c' ||
+  'hermite' ||
+  'magnet1' ||
+  'nova_degree4' ||
+  'nova_degree5_julia' => ('bailout', const [2, 3.5, 5, 8]),
+  'nova_cubic' || 'nova_cubic_julia' => ('bailout', const [3.5, 5, 8]),
+  'nova_julia' => ('bailout', const [3.5, 5, 6.5, 8]),
+  'sin_z2' => ('bailout', const [2, 6.5, 20]),
+  'aizawa' ||
+  'f0056_aizawa_attractor' => ('iterations', const [20, 27, 34, 41, 48]),
+  'anti_buddhabrot' ||
+  'apollonian_gasket' ||
+  'burning_ship_perp_julia' ||
+  'cactus' ||
+  'celtic2' ||
+  'f0207_bogdanov_map' ||
+  'f0208_clifford_attractor' ||
+  'f0212_standard_map_chirikov' ||
+  'f1143_anti_buddhabrot' ||
+  'f1156_orbit_trap_cross' ||
+  'ford_circles' ||
+  'koch_snowflake' ||
+  'laguerre_fractal' ||
+  'lambda_julia' ||
+  'manair_fire' ||
+  'mandel_step_escape' ||
+  'mandelbrot_et' ||
+  'manowar' ||
+  'menger_3d_slice' ||
+  'multijulia12' ||
+  'multijulia7' ||
+  'orbit_trap_cross' ||
+  'ostrowski_squared_16' ||
+  'quaternion_julia_2d' ||
+  'schroeder_z5' ||
+  'schroeder_z6' ||
+  'secant_mandelbrot' ||
+  'sine_map_lyapunov' ||
+  'sinh_cosh' ||
+  'spider' ||
+  'steffensen_z5' => ('iterations', const [20, 140]),
+  'barnsley_j1' => ('iterations', const [20, 21]),
+  'cantor_dust' => ('iterations', const [20, 39]),
+  'chebyshev_fractal' ||
+  'f0209_peter_de_jong_attractor' ||
+  'f0210_svensson_attractor' ||
+  'f0538_newton_sin' ||
+  'farey_diagram' ||
+  'jarratt' ||
+  'magnet_newton' ||
+  'mandelbrot_hardgrad' ||
+  'muller' ||
+  'newton_sin' ||
+  'ostrowski' ||
+  'spectre_monotile' ||
+  'steffensen_order8' ||
+  'super_halley' ||
+  'weierstrass_roots' => ('iterations', const [20, 140, 500]),
+  'dragon_curve' => ('iterations', const [20, 35, 50, 65]),
+  'drill' || 'hat_monotile' => ('iterations', const [20, 260]),
+  'f0597_sierpinski_carpet_3d_menger_cross' => (
+    'iterations',
+    const [5, 9, 13, 20],
+  ),
+  'f1014_wireworld' ||
+  'f1020_brian_s_brain' ||
+  'f1023_hodgepodge_machine_spiral' ||
+  'f1024_forest_fire_ca' => ('iterations', const [20, 260, 500]),
+  'feigenbaum' => ('iterations', const [20, 140, 260]),
+  'fibonacci_word' => ('iterations', const [53, 153]),
+  'greek_cross_fractal' || 'vicsek_fractal' => ('iterations', const [20, 59]),
+  'halley_z4' || 'sierpinski_tetrahedron' => ('iterations', const [20, 80]),
+  'herman_ring_julia' => ('iterations', const [20, 75, 185]),
+  'hexaflake' || 'sierpinski_pentagon' => ('iterations', const [20, 51]),
+  'hofstadter_butterfly' => ('iterations', const [20, 23, 26, 32]),
+  'koch_anti_snowflake' ||
+  'newton_z7' ||
+  'newton_z8' ||
+  'schroeder_z4' ||
+  'steffensen' ||
+  'steiner_chain' ||
+  'wireworld' => ('iterations', const [20, 140, 260, 500]),
+  'levy_c_curve' => ('iterations', const [64, 80, 96, 112, 128]),
+  'mandelbrot_de' => ('iterations', const [20, 350]),
+  'mandelbrot_simple' => ('iterations', const [20, 500]),
+  'moore_curve' => ('iterations', const [20, 40, 60, 80, 100]),
+  'pentaflake' => ('iterations', const [20, 43]),
+  'pythagorean_tree' => ('iterations', const [60, 140, 182]),
+  'sculpture_inverted_menger' ||
+  'sculpture_mosely_heavier' ||
+  'sculpture_mosely_snowflake' => ('iterations', const [4, 6]),
+  'secant_cosecant' => ('iterations', const [20, 100, 140]),
+  'sierpinski_arrowhead' => ('iterations', const [20, 30, 40, 50]),
+  'sierpinski_triangle' => ('iterations', const [20, 39, 140]),
+  'tangent_julia' => ('iterations', const [20, 140, 203]),
+  _ => null,
+};
+
+/// Draws a new parameter map without changing [current]. [keep] selects the
+/// settings that stay fixed. Only fixed-camera Edit supplies [editModuleId].
+/// Returns null when nothing varies; the caller decides the fallback.
 Map<String, Object>? randomFractalParams(
   List<FractalParameter> parameters,
   Map<String, Object> current,
   Random source, {
+  String? editModuleId,
   bool Function(FractalParameter) keep = preserveOnRandomize,
 }) {
+  if (_editLevels(editModuleId) case (final id, final levels)) {
+    // The controller tries shape first and only then allows detail. Never
+    // fall through to an unreviewed endpoint, even after an interruption.
+    final param = parameters.where((p) => p.id == id).firstOrNull;
+    if (param == null || keep(param)) return null;
+    final lower = param.randomMin ?? param.min;
+    final upper = param.randomMax ?? param.max;
+    // A legal endpoint need not be a step multiple (e.g. Ternary's
+    // 0.48 and 0.58). Snapping the lower endpoint to 0.5 loses the draw.
+    num snapped(num value) {
+      if (param.type != FractalParamType.float ||
+          value == lower ||
+          value == upper) {
+        return value;
+      }
+      return roundFractalParamValueToStep(
+        value.toDouble(),
+        param.step,
+      ).clamp(lower, upper);
+    }
+
+    final choices = {
+      for (final level in levels)
+        if (level >= lower && level <= upper)
+          normalizeFractalParamValue(param, snapped(level)) as num,
+    };
+    if (choices.length < 2) return null;
+    final value = (current[id] ?? param.defaultValue) as num;
+    // Exclude the nearest level even for an interrupted animation or a
+    // manual value beyond the effective range. Some shaders quantize by
+    // orbit parity, polynomial degree or subdivision order instead.
+    final effective = switch (editModuleId) {
+      'barnsley_j1' => value.toInt().isEven ? 20 : 21,
+      'chebyshev' => 2 * (value ~/ 2),
+      'hermite' => levels[(value * 0.45).floor()],
+      'dragon_curve' => (value ~/ 14) * 14 + 7,
+      _ => snapped(value),
+    };
+    choices.remove(
+      choices.reduce(
+        (a, b) => (a - effective).abs() <= (b - effective).abs() ? a : b,
+      ),
+    );
+    final choice = choices.elementAt(source.nextInt(choices.length));
+    // At the DE opening, reducing iterations alone changes only 4.94%.
+    // The shallow pass needs the wider escape radius (5.13%).
+    if (editModuleId == 'mandelbrot_de') {
+      final bailout = parameters.where((p) => p.id == 'bailout').firstOrNull;
+      if (bailout == null || keep(bailout)) return null;
+      return {
+        ...current,
+        id: choice,
+        'bailout': normalizeFractalParamValue(bailout, choice == 20 ? 8 : 4),
+      };
+    }
+    return {...current, id: choice};
+  }
   (String, Object)? alternative;
   for (final param in parameters) {
     if (keep(param)) continue;

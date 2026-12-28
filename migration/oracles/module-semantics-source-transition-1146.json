@@ -1,0 +1,14 @@
+{
+  "lib/core/controllers/fractal_controller.dart": {
+    "after": "ee403f47f040aa423d43bdcd96d655f5065a75441759110eccb639282457cb18",
+    "before": "99421a3dbd5ddf48dc1f1570dfbbc9c3b0353cf838a99d97612e62c1ddff4fd1"
+  },
+  "lib/core/controllers/params/fractal_param_randomizer.dart": {
+    "after": "821cc161ab66689ad38d9ffcfbe64570ae502259ce56c23f58e21b2fed53f387",
+    "before": "6f664bb9d18b276696fb038de50b012708b9339bc854539b9e9d59fec0afaf9d"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "45d0ebc17322a1d05e10cbe5fc563f666c8b65507eddc22ab7e1bf465f165c0e",
+    "before": "1d51cde21a27d556211487fc810a0bee9634015cd9328617e3e4ff8d3648f953"
+  }
+}

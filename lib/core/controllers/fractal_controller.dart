@@ -752,10 +752,13 @@ class FractalController extends ChangeNotifier {
     final lockPower = parametersOnly &&
         _module.id == 'burning_ship' &&
         _view.zoom > FractalViewInputBounds.legacyMaxZoom;
+    final editModuleId =
+        parametersOnly && _view.trajectory == null ? _module.id : null;
     var target = randomFractalParams(
       _module.parameters,
       _params,
       source,
+      editModuleId: editModuleId,
       keep: parametersOnly
           ? (p) => preserveOnRandomize(p) || (lockPower && p.id == 'power')
           : _keepOnRandomize,
@@ -767,6 +770,7 @@ class FractalController extends ChangeNotifier {
         _module.parameters,
         _params,
         source,
+        editModuleId: editModuleId,
         keep: (p) => p.preserveOnRandomize ||
             (p.id != 'iterations' && p.id != 'bailout'),
       );
