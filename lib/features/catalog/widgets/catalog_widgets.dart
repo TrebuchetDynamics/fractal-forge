@@ -187,6 +187,7 @@ class _CategoryFilterRail extends StatefulWidget {
 }
 
 class _CategoryFilterRailState extends State<_CategoryFilterRail> {
+  static const _buttonWidth = 48.0;
   final ScrollController _controller = ScrollController();
   bool _canScrollBack = false;
   bool _canScrollForward = false;
@@ -202,50 +203,32 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
   void didUpdateWidget(_CategoryFilterRail oldWidget) {
     super.didUpdateWidget(oldWidget);
     final selected = widget.selectedCategory;
-    final revealSelection = selected != oldWidget.selectedCategory &&
-        !(_tappedSelection.$1 && _tappedSelection.$2 == selected);
-    _tappedSelection = (false, null);
+    final revealSelection = selected != oldWidget.selectedCategory;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _syncEdges();
       if (revealSelection) _revealChip(selected);
     });
   }
 
-  // Set when a chip in this rail is tapped (or activated by keyboard): that
-  // chip is already in view, so the rail doesn't scroll for it.
-  (bool, String?) _tappedSelection = (false, null);
   final Map<String?, GlobalKey> _chipKeys = {};
 
-  void _select(String? category) {
-    _tappedSelection = (true, category);
-    widget.onSelect(category);
-  }
-
-  /// Scrolls the rail so the chip for [category] (null: All) is fully
-  /// visible and clear of the 48-dp edge buttons. A chip too wide for both
-  /// margins gets equal, smaller ones and stays fully visible; one wider
-  /// than the rail is aligned to its start.
+  /// Reveals a clipped selection, aligning oversized chips to their start.
   void _revealChip(String? category) {
     if (!mounted || !_controller.hasClients) return;
     final chip = _chipKeys[category]?.currentContext?.findRenderObject();
     if (chip is! RenderBox || !chip.attached) return;
     final viewport = RenderAbstractViewport.of(chip);
     final position = _controller.position;
-    final edge = math.min(
-        48.0,
-        math.max(
-            0.0, (position.viewportDimension - chip.size.width) / 2));
-    final alignStart = viewport.getOffsetToReveal(chip, 0).offset - edge;
-    final alignEnd = viewport.getOffsetToReveal(chip, 1).offset + edge;
+    final start = viewport.getOffsetToReveal(chip, 0).offset;
+    final end = viewport.getOffsetToReveal(chip, 1).offset;
     final current = position.pixels;
-    // A chip wider than the rail (a long family name) shows its start.
-    final target = (chip.size.width >= position.viewportDimension ||
-                current > alignStart
-            ? alignStart
-            : current < alignEnd
-                ? alignEnd
-                : current)
-        .clamp(0.0, position.maxScrollExtent)
+    if (current <= start && current >= end) return;
+
+    // Leaving the start brings the back button into the row. Only account
+    // for that change; the viewport already excludes visible buttons.
+    final revealEnd = _canScrollBack ? end : end + _buttonWidth;
+    final target = (current > start ? start : math.min(start, revealEnd))
+        .clamp(0.0, _endOffset(position))
         .toDouble();
     if ((target - current).abs() < 0.5) return;
     final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
@@ -264,11 +247,21 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
     super.dispose();
   }
 
+  // At the end only the back button takes space. Using the two-button
+  // maximum would scroll past that point and jump back when the row widens.
+  double _endOffset(ScrollPosition position) {
+    final reserved = (_canScrollBack ? _buttonWidth : 0) +
+        (_canScrollForward ? _buttonWidth : 0);
+    final overflow = position.maxScrollExtent - reserved;
+    return overflow > 0.5 ? overflow + _buttonWidth : 0;
+  }
+
   void _syncEdges() {
     if (!mounted || !_controller.hasClients) return;
     final position = _controller.position;
-    final back = position.pixels > 0.5;
-    final forward = position.pixels < position.maxScrollExtent - 0.5;
+    final end = _endOffset(position);
+    final back = end > 0 && position.pixels > 0.5;
+    final forward = end > 0 && position.pixels < end - 0.5;
     if (back == _canScrollBack && forward == _canScrollForward) return;
     setState(() {
       _canScrollBack = back;
@@ -279,10 +272,12 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
   void _step(double direction) {
     if (!_controller.hasClients) return;
     final position = _controller.position;
-    final target =
-        (position.pixels + direction * position.viewportDimension * 0.7)
-            .clamp(0.0, position.maxScrollExtent)
-            .toDouble();
+    // Use the same step in both directions, even at a one-button edge.
+    final width = position.viewportDimension -
+        (_canScrollBack && _canScrollForward ? 0 : _buttonWidth);
+    final target = (position.pixels + direction * width * 0.7)
+        .clamp(0.0, _endOffset(position))
+        .toDouble();
     final reduceMotion = MediaQuery.disableAnimationsOf(context) ||
         context.read<AccessibilityService?>()?.reducedMotionEnabled == true;
     if (reduceMotion) {
@@ -305,7 +300,7 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
       tooltip: label,
       onPressed: onTap,
       style: IconButton.styleFrom(
-        minimumSize: const Size.square(48),
+        minimumSize: const Size.square(_buttonWidth),
         shape: const CircleBorder(),
         backgroundColor: colors.surface.withValues(alpha: 0.96),
         side: BorderSide(color: colors.outlineVariant.withValues(alpha: 0.7)),
@@ -320,40 +315,50 @@ class _CategoryFilterRailState extends State<_CategoryFilterRail> {
     return Stack(
       alignment: Alignment.center,
       children: [
-        _ScrollEdgeFade(
-          child: SingleChildScrollView(
-            key: const Key('catalogCategoryScroll'),
-            controller: _controller,
-            scrollDirection: Axis.horizontal,
-            child: Row(
-              children: [
-                KeyedSubtree(
-                  key: _chipKeys.putIfAbsent(null, GlobalKey.new),
-                  child: _DimChip(
-                    chipKey: const Key('catalogCategoryChip_all'),
-                    label: widget.allCategoriesLabel,
-                    count: widget.totalCategoryCount,
-                    selected: widget.selectedCategory == null,
-                    onTap: () => _select(null),
-                  ),
-                ),
-                for (final category in widget.categories) ...[
-                  const SizedBox(width: AppSpacing.sm),
+        Padding(
+          padding: EdgeInsetsDirectional.only(
+            start: _canScrollBack ? _buttonWidth : 0,
+            end: _canScrollForward ? _buttonWidth : 0,
+          ),
+          child: _ScrollEdgeFade(
+            child: SingleChildScrollView(
+              key: const Key('catalogCategoryScroll'),
+              controller: _controller,
+              scrollDirection: Axis.horizontal,
+              child: Row(
+                children: [
                   KeyedSubtree(
-                    key: _chipKeys.putIfAbsent(category, GlobalKey.new),
+                    key: _chipKeys.putIfAbsent(null, GlobalKey.new),
                     child: _DimChip(
-                      chipKey: Key(
-                        'catalogCategoryChip_${slugify(category, emptyFallback: '')!}',
-                      ),
-                      label: catalogCategory(l10n, category),
-                      count: widget.categoryCounts[category] ?? 0,
-                      selected: widget.selectedCategory == category,
-                      onTap: () => _select(category),
+                      chipKey: const Key('catalogCategoryChip_all'),
+                      label: widget.allCategoriesLabel,
+                      count: widget.totalCategoryCount,
+                      selected: widget.selectedCategory == null,
+                      onTap: () {
+                        // Reselecting All doesn't trigger didUpdateWidget.
+                        if (widget.selectedCategory == null) _revealChip(null);
+                        widget.onSelect(null);
+                      },
                     ),
                   ),
+                  for (final category in widget.categories) ...[
+                    const SizedBox(width: AppSpacing.sm),
+                    KeyedSubtree(
+                      key: _chipKeys.putIfAbsent(category, GlobalKey.new),
+                      child: _DimChip(
+                        chipKey: Key(
+                          'catalogCategoryChip_${slugify(category, emptyFallback: '')!}',
+                        ),
+                        label: catalogCategory(l10n, category),
+                        count: widget.categoryCounts[category] ?? 0,
+                        selected: widget.selectedCategory == category,
+                        onTap: () => widget.onSelect(category),
+                      ),
+                    ),
+                  ],
+                  const SizedBox(width: AppSpacing.sm),
                 ],
-                const SizedBox(width: AppSpacing.sm),
-              ],
+              ),
             ),
           ),
         ),
