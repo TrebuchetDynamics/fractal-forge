@@ -15,14 +15,17 @@ invoking user. The adapter forces local execution (`--remote=false`), checks
 rootless mode and the cached image, and uses `--pull=never`. Missing prerequisites
 are errors; it does not install tools, authenticate to registries or pull images.
 
-From the checkout, the only qualification-free probe is:
+From the checkout, check the F-Droid CLI and then the scanner's Rust prerequisite:
 
 ```bash
-scripts/ci/fdroid-container.sh --version
+timeout 40 scripts/ci/fdroid-container.sh --version
+timeout 40 scripts/ci/fdroid-container.sh --check-rustup
 ```
 
-`--version` and `--help` accept no additional arguments. Both request **no host
-bind mounts**, use `--network=none`, and limit container execution to 30 seconds.
+`--check-rustup` runs only `rustup --version` in the same image with a read-only
+root filesystem. If it fails, select a Rust-enabled scanner via `FDROID_BIN`.
+All three probes (including `--help`) accept no additional arguments, request
+**no host bind mounts**, use `--network=none`, and limit container execution to 30 seconds.
 The cached-image version probe during adapter implementation exited **0** with
 stdout **`399ac60`**. This establishes tool availability, not scanner acceptance.
 
@@ -63,7 +66,7 @@ summaries fail qualification; a zero process exit alone is insufficient.
 
 The adapter accepts only:
 
-- `--version` or `--help` alone;
+- `--version`, `--help` or `--check-rustup` alone;
 - `lint --force-yamllint com.trebuchetdynamics.fractal.forge`;
 - `scanner --exit-code com.trebuchetdynamics.fractal.forge:CODE [...]`, with
   one to three positive numeric version codes.

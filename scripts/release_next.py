@@ -28,6 +28,7 @@ import math
 import os
 import re
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -52,6 +53,7 @@ MARKER = "fdroid/version.properties"
 PLAY_NOTES_LIMIT = 500
 ABI_SUFFIXES = ("1", "2", "3")
 FDROID_BUILD_CHECK = "scripts/ci/fdroid-build-check.sh"
+TOOL_PROBE_SECONDS = 40  # Allow the scanner's 30-second container limit plus startup.
 
 Runner = Callable[..., subprocess.CompletedProcess]
 
@@ -505,6 +507,59 @@ def scratch_error(environ: dict) -> str | None:
     return None
 
 
+def _tool_probe(command: list[str], env: dict, *, option: bytes | None = None) -> str | None:
+    """Report only the failure category, never output from a potentially broken shim."""
+    try:
+        # Keep project .env files out of both probes. Only Podman needs the real HOME.
+        with tempfile.TemporaryDirectory(dir=env["TMPDIR"]) as scratch, subprocess.Popen(
+            command, env={"HOME": scratch, **env}, cwd=scratch, start_new_session=True,
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE if option else subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        ) as process:
+            try:
+                output, _ = process.communicate(timeout=TOOL_PROBE_SECONDS)
+            except subprocess.TimeoutExpired:
+                # Killing just the shim would leave its Node or Podman child running.
+                os.killpg(process.pid, signal.SIGKILL)
+                return "timed out"
+    except OSError:
+        return "could not start"
+    if process.returncode:
+        return f"failed (exit {process.returncode})"
+    if option and option not in output.split():
+        return f"does not list {option.decode()}"
+    return None
+
+
+def _wrangler_blocker(environ: dict) -> str | None:
+    # Even --help can read .env and write Wrangler logs and metrics in HOME.
+    # Anchor relative PATH entries to the publisher's cwd before leaving it.
+    path = os.pathsep.join(str(ROOT / entry) for entry in environ.get("PATH", "").split(os.pathsep))
+    env = {"PATH": path, "TMPDIR": environ["TMPDIR"], "WRANGLER_SEND_METRICS": "false"}
+    reason = _tool_probe(["wrangler", "pages", "deployment", "list", "--help"], env, option=b"--json")
+    if reason:
+        return f"web: Wrangler pages deployment list --help {reason}; put a working Wrangler with --json first on PATH"
+    return None
+
+
+def _scanner_blocker(environ: dict) -> str | None:
+    # Keep the rootless user's local image store, not release credentials.
+    env = {key: environ[key] for key in ("PATH", "HOME", "USER", "TMPDIR", "XDG_RUNTIME_DIR",
+                                         "XDG_CONFIG_HOME", "XDG_DATA_HOME") if key in environ}
+    scanner = shutil.which(environ.get("FDROID_BIN") or "fdroid", path=env.get("PATH", ""))
+    if not scanner:  # Already reported by _host_unavailable.
+        return None
+    # fdroid-scan.sh changes to a fresh public workspace before invoking the CLI.
+    if not os.path.isabs(scanner):
+        return "fdroid: scanner resolves relative to the checkout; set FDROID_BIN to an absolute executable path"
+    if reason := _tool_probe([scanner, "--version"], env):
+        return f"fdroid: scanner FDROID_BIN --version {reason}; check the executable and its cached scanner image"
+    if Path(scanner).resolve() == ROOT / "scripts/ci/fdroid-container.sh":
+        if reason := _tool_probe([scanner, "--check-rustup"], env):
+            return f"fdroid: scanner image rustup --version {reason}; set FDROID_BIN to a Rust-enabled scanner"
+    return None
+
+
 def lane_blockers(environ: dict = os.environ, *, play_and_web: bool = False) -> list[str]:
     """Check the shared scratch directory before host probes (adb can start a daemon)."""
     if problem := scratch_error(environ):
@@ -528,8 +583,12 @@ def lane_blockers(environ: dict = os.environ, *, play_and_web: bool = False) -> 
     for tool in ("rustup", "wasm-bindgen"):
         if not shutil.which(tool, path=environ.get("PATH", "")):
             blockers.append(f"web: {tool} is missing from PATH; required by scripts/build-rust-web.sh")
+    if problem := _wrangler_blocker(environ):
+        blockers.append(problem)
     if play_and_web:
         return blockers
+    if problem := _scanner_blocker(environ):
+        blockers.append(problem)
     if not (Path(environ.get("FLUTTER_ROOT", "")) / "bin/flutter").is_file():
         blockers.append("fdroid references: FLUTTER_ROOT is not the pinned Flutter SDK")
     podman = shutil.which("podman", path=environ.get("PATH", ""))
@@ -538,7 +597,7 @@ def lane_blockers(environ: dict = os.environ, *, play_and_web: bool = False) -> 
     else:
         try:
             probe = subprocess.run(["bash", FDROID_BUILD_CHECK, f"--check-image={podman}"], cwd=ROOT,
-                                   capture_output=True, text=True, timeout=75)
+                                   env=lanes._lane_environment("common"), capture_output=True, text=True, timeout=75)
             if probe.returncode:
                 blockers.append(f"fdroid references: {probe.stderr.strip()}")
         except (OSError, subprocess.TimeoutExpired) as error:

@@ -770,6 +770,9 @@ class LocalDefaultsTest(unittest.TestCase):
                 (tools / "node").chmod(0o755)
                 (tools / "podman").write_text("#!/bin/sh\nexit 0\n")
                 (tools / "podman").chmod(0o755)
+                for name, output in (("wrangler", "--json"), ("fdroid", "399ac60")):
+                    (tools / name).write_text(f"#!/bin/sh\necho {output}\n")
+                    (tools / name).chmod(0o755)
                 for tool in ("flutter", "rustup", "wasm-bindgen"):
                     if tool != missing:
                         (tools / tool).touch(mode=0o755)
@@ -797,6 +800,124 @@ class LocalDefaultsTest(unittest.TestCase):
                 self.assertEqual(release_next.main([]), 1)
                 release.return_value.plan.assert_not_called()
                 release.return_value.lanes.assert_not_called()
+
+
+class ReleaseToolPreflightTest(unittest.TestCase):
+    def setUp(self):
+        self.root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.tools = self.root / "bin"
+        self.tools.mkdir()
+        self.calls = self.root / "calls"
+        (self.root / "build-tools").mkdir()
+        for tool in ("flutter", "rustup", "wasm-bindgen"):
+            (self.tools / tool).touch(mode=0o755)
+        self.tool("node", "echo v24.19.0")
+        self.tool("adb", "printf 'Devices\\nfake device\\n'")
+        self.tool("wrangler", "echo '  --json  Output as JSON [boolean]'")
+        self.tool("external scanner", '[ "$*" = --version ] && [ ! -e pubspec.yaml ] || exit 2; echo 399ac60')
+        self.tool("podman", 'case "$2" in info) echo true;; image) exit 0;; run) exit 0;; *) exit 2;; esac')
+        env = {"TMPDIR": str(self.root), "PATH": f"{self.tools}:/usr/bin", "FLUTTER_ROOT": str(self.root),
+               "ANDROID_SDK_ROOT": str(self.root), "AUTOWORK_PORT_BASE": "41000", "ANDROID_DEVICE": "fake",
+               "ANDROID_DISPOSABLE_DEVICE": "fake", "FDROID_BIN": str(self.tools / "external scanner")}
+        env.update(dict.fromkeys(("CLOUDFLARE_API_TOKEN", "CLOUDFLARE_API_KEY", "ANDROID_KEYSTORE_BASE64",
+                                  "ANDROID_KEY_PROPERTIES_FILE", "PLAY_SERVICE_ACCOUNT_JSON", "GH_TOKEN",
+                                  "GITHUB_TOKEN", "GITLAB_TOKEN", "CI_JOB_TOKEN"), "secret-canary"))
+        self.enterContext(patch.dict(release_next.os.environ, env, clear=True))
+        self.enterContext(patch.multiple(release_next, load_dotenv=lambda path: [], local_defaults=lambda: [],
+                                         disk_blockers=lambda env: []))
+        self.release = self.enterContext(patch.object(release_next, "Release")).return_value
+        self.release.git.return_value = ""
+        self.release.open_and_merge_prep.side_effect = AssertionError("unexpected preparation")
+        self.output = self.enterContext(patch.object(sys, "stdout", new_callable=StringIO))
+        self.enterContext(patch.object(sys, "stderr", self.output))
+
+    def tool(self, name, body):
+        path = self.tools / name
+        script = f'#!/bin/sh\necho "{name} $*" >> "{self.calls}"\n'
+        if name in ("wrangler", "external scanner", "podman"):
+            script += f'/usr/bin/env >> "{self.root}/environment"\n'
+        path.write_text(script + body + "\n")
+        path.chmod(0o755)
+
+    def assert_blocked(self, reason):
+        self.assertEqual(release_next.main([]), 1)
+        self.release.plan.assert_not_called()
+        self.output.truncate(0)
+        self.output.seek(0)
+        self.assertEqual(release_next.main(["--dry-run"]), 0)
+        self.assertRegex(self.output.getvalue(), "would be skipped: " + reason)
+        self.assertNotIn("secret-canary", self.output.getvalue())
+        self.assertNotIn("secret-canary", (self.root / "environment").read_text())
+        self.release.open_and_merge_prep.assert_not_called()
+        self.release.lanes.assert_not_called()
+        calls = self.calls.read_text().splitlines()
+        self.assertEqual([call for call in calls if call.startswith("wrangler ")],
+                         ["wrangler pages deployment list --help"] * 2)
+
+    def test_broken_wrangler_shim(self):
+        self.tool("wrangler", "echo 'MODULE_NOT_FOUND secret-canary' >&2; exit 1")
+        self.assert_blocked(r"web: .*Wrangler.*PATH")
+
+    def test_deployment_list_requires_exact_json_option(self):
+        self.tool("wrangler", "echo '  --json-file  Import settings'")
+        self.assert_blocked(r"web: .*Wrangler.*--json.*PATH")
+
+    def test_scanner_image_unavailable(self):
+        release_next.os.environ["FDROID_BIN"] = str(ROOT / "scripts/ci/fdroid-container.sh")
+        self.tool("podman", 'case "$*" in *" info "*) echo true;; *docker-executable-fdroidserver*) exit 1;; esac')
+        self.assert_blocked(r"fdroid: .*FDROID_BIN.*cached.*image")
+        self.assertNotIn("fdroid references:", self.output.getvalue())
+        self.assertNotIn("--remote=false run", self.calls.read_text())
+
+    def test_repository_scanner_needs_rustup_even_with_healthy_builder(self):
+        adapter = self.tools / "scanner"
+        adapter.symlink_to(ROOT / "scripts/ci/fdroid-container.sh")
+        release_next.os.environ["FDROID_BIN"] = "scanner"
+        self.tool("podman", 'case "$*" in *" info "*) echo true;; *--entrypoint=rustup*) exit 127;; esac')
+        self.assert_blocked(r"fdroid: .*rustup.*FDROID_BIN")
+        self.assertNotIn("fdroid references:", self.output.getvalue())
+
+    def test_timed_out_tool(self):
+        # A shim that waits for a child must not leave that child running.
+        leaked = self.root / "leaked"
+        self.tool("wrangler", f'(/bin/sleep 0.75; echo leaked > "{leaked}") & wait')
+        with patch.object(release_next, "TOOL_PROBE_SECONDS", 0.5):
+            self.assert_blocked(r"web: .*Wrangler.*timed out.*PATH")
+        self.assertFalse(leaked.exists())
+
+    def test_checkout_relative_scanner_would_disappear_in_scan_workspace(self):
+        relative = release_next.os.path.relpath(self.tools / "external scanner", ROOT / "scripts")
+        release_next.os.environ["FDROID_BIN"] = f"scripts/{relative}"
+        self.assert_blocked(r"fdroid: .*FDROID_BIN.*absolute")
+        self.assertNotIn("external scanner --version", self.calls.read_text())
+
+    def test_healthy_external_scanner_only_receives_version(self):
+        # A project-local bin directory must still resolve from the release checkout.
+        relative = release_next.os.path.relpath(self.tools, ROOT / "scripts")
+        release_next.os.environ["PATH"] = f"scripts/{relative}:/usr/bin"
+        self.assertEqual(release_next.main(["--dry-run"]), 0)
+        self.release.plan.assert_called_once()
+        self.assertNotIn("would be skipped", self.output.getvalue())
+        calls = self.calls.read_text().splitlines()
+        self.assertIn("wrangler pages deployment list --help", calls)
+        self.assertEqual([line for line in calls if line.startswith("external scanner")], ["external scanner --version"])
+        self.assertNotIn("secret-canary", (self.root / "environment").read_text())
+
+    def test_play_and_web_still_probes_wrangler_but_not_scanner_or_builder(self):
+        self.tool("wrangler", "exit 1")
+        self.assertEqual(release_next.main(["--play-and-web", "--dry-run"]), 0)
+        self.assertIn("would be skipped: web:", self.output.getvalue())
+        calls = self.calls.read_text()
+        self.assertIn("wrangler pages deployment list --help", calls)
+        self.assertNotIn("scanner", calls)
+        self.assertNotIn("podman", calls)
+
+    def test_explicit_skip_still_allows_planning(self):
+        self.tool("wrangler", "exit 1")
+        self.release.plan.side_effect = RuntimeError("reached planning")
+        with self.assertRaisesRegex(RuntimeError, "reached planning"):
+            release_next.main(["--allow-skipped-lanes"])
+        self.assertIn("would be skipped: web:", self.output.getvalue())
 
 
 class TmpdirPreflightTest(unittest.TestCase):

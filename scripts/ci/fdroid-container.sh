@@ -4,15 +4,19 @@ set -euo pipefail
 image='registry.gitlab.com/fdroid/docker-executable-fdroidserver@sha256:2ad114edee50aad92fcc83fe7d801d8922780a021db070ae9f4c49f6f647c037'
 app='com.trebuchetdynamics.fractal.forge'
 fail() { printf 'F-Droid container: %s\n' "$*" >&2; exit 1; }
-unsupported() { fail 'supported commands: --version, --help, lint --force-yamllint APP, scanner --exit-code APP:CODE [...]'; }
+unsupported() { fail 'supported commands: --version, --help, --check-rustup, lint --force-yamllint APP, scanner --exit-code APP:CODE [...]'; }
 
 network=none
 seconds=1800
-mount_args=()
+run_args=()
 case "${1:-}" in
-  --version|--help)
+  --version|--help|--check-rustup)
     [[ $# == 1 ]] || unsupported
     seconds=30
+    if [[ $1 == --check-rustup ]]; then
+      run_args=(--read-only --entrypoint=rustup)
+      set -- --version
+    fi
     ;;
   lint)
     [[ $# == 3 && "$2" == --force-yamllint && "$3" == "$app" ]] || unsupported
@@ -41,7 +45,7 @@ if [[ "$1" == lint || "$1" == scanner ]]; then
     -name '.gnupg' -o -name '.aws' -o -name '.kube' -o -name '.docker' -o \
     -name '.git-credentials' -o -name '.netrc' \) -print -quit)" || fail 'cannot inspect workspace'
   [[ -z "$hazard" ]] || fail 'unsafe workspace: secret markers, links or special files found'
-  mount_args=(--volume "$workspace:/repo:rw" --workdir=/repo)
+  run_args=(--volume "$workspace:/repo:rw" --workdir=/repo)
 fi
 
 podman_bin="$(type -P podman)" || fail 'local rootless Podman is unavailable'
@@ -51,4 +55,4 @@ podman_bin="$(type -P podman)" || fail 'local rootless Podman is unavailable'
 # credential-bearing proxy URLs. No host env, auth, home or socket is mounted.
 exec "$podman_bin" --remote=false run --rm --pull=never "--network=$network" \
   --http-proxy=false --cap-drop=ALL --security-opt=no-new-privileges \
-  --pids-limit=512 "--timeout=$seconds" "${mount_args[@]}" "$image" "$@"
+  --pids-limit=512 "--timeout=$seconds" "${run_args[@]}" "$image" "$@"
