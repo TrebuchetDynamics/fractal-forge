@@ -814,7 +814,7 @@ class ReleaseToolPreflightTest(unittest.TestCase):
         self.tool("node", "echo v24.19.0")
         self.tool("adb", "printf 'Devices\\nfake device\\n'")
         self.tool("wrangler", "echo '  --json  Output as JSON [boolean]'")
-        self.tool("external scanner", '[ "$*" = --version ] || exit 2; echo 399ac60')
+        self.tool("external scanner", '[ "$*" = --version ] && [ ! -e pubspec.yaml ] || exit 2; echo 399ac60')
         self.tool("podman", 'case "$2" in info) echo true;; image) exit 0;; run) exit 0;; *) exit 2;; esac')
         env = {"TMPDIR": str(self.root), "PATH": f"{self.tools}:/usr/bin", "FLUTTER_ROOT": str(self.root),
                "ANDROID_SDK_ROOT": str(self.root), "AUTOWORK_PORT_BASE": "41000", "ANDROID_DEVICE": "fake",
@@ -878,9 +878,18 @@ class ReleaseToolPreflightTest(unittest.TestCase):
         self.assertNotIn("fdroid references:", self.output.getvalue())
 
     def test_timed_out_tool(self):
-        self.tool("wrangler", "exec /bin/sleep 3")
+        # A shim that waits for a child must not leave that child running.
+        leaked = self.root / "leaked"
+        self.tool("wrangler", f'(/bin/sleep 0.75; echo leaked > "{leaked}") & wait')
         with patch.object(release_next, "TOOL_PROBE_SECONDS", 0.5):
             self.assert_blocked(r"web: .*Wrangler.*timed out.*PATH")
+        self.assertFalse(leaked.exists())
+
+    def test_checkout_relative_scanner_would_disappear_in_scan_workspace(self):
+        relative = release_next.os.path.relpath(self.tools / "external scanner", ROOT / "scripts")
+        release_next.os.environ["FDROID_BIN"] = f"scripts/{relative}"
+        self.assert_blocked(r"fdroid: .*FDROID_BIN.*absolute")
+        self.assertNotIn("external scanner --version", self.calls.read_text())
 
     def test_healthy_external_scanner_only_receives_version(self):
         # A project-local bin directory must still resolve from the release checkout.

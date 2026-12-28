@@ -28,6 +28,7 @@ import math
 import os
 import re
 import shutil
+import signal
 import stat
 import subprocess
 import sys
@@ -506,18 +507,26 @@ def scratch_error(environ: dict) -> str | None:
     return None
 
 
-def _tool_probe(command: list[str], env: dict, *, cwd: Path = ROOT, option: bytes | None = None) -> str | None:
+def _tool_probe(command: list[str], env: dict, *, option: bytes | None = None) -> str | None:
     """Report only the failure category, never output from a potentially broken shim."""
     try:
-        result = subprocess.run(command, env=env, cwd=cwd, timeout=TOOL_PROBE_SECONDS,
-                                stdin=subprocess.DEVNULL, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
-    except subprocess.TimeoutExpired:
-        return "timed out"
+        # Keep project .env files out of both probes. Only Podman needs the real HOME.
+        with tempfile.TemporaryDirectory(dir=env["TMPDIR"]) as scratch, subprocess.Popen(
+            command, env={"HOME": scratch, **env}, cwd=scratch, start_new_session=True,
+            stdin=subprocess.DEVNULL, stdout=subprocess.PIPE if option else subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        ) as process:
+            try:
+                output, _ = process.communicate(timeout=TOOL_PROBE_SECONDS)
+            except subprocess.TimeoutExpired:
+                # Killing just the shim would leave its Node or Podman child running.
+                os.killpg(process.pid, signal.SIGKILL)
+                return "timed out"
     except OSError:
         return "could not start"
-    if result.returncode:
-        return f"failed (exit {result.returncode})"
-    if option and option not in result.stdout.split():
+    if process.returncode:
+        return f"failed (exit {process.returncode})"
+    if option and option not in output.split():
         return f"does not list {option.decode()}"
     return None
 
@@ -526,10 +535,8 @@ def _wrangler_blocker(environ: dict) -> str | None:
     # Even --help can read .env and write Wrangler logs and metrics in HOME.
     # Anchor relative PATH entries to the publisher's cwd before leaving it.
     path = os.pathsep.join(str(ROOT / entry) for entry in environ.get("PATH", "").split(os.pathsep))
-    with tempfile.TemporaryDirectory(dir=environ["TMPDIR"]) as scratch:
-        env = {"PATH": path, "HOME": scratch, "WRANGLER_SEND_METRICS": "false"}
-        reason = _tool_probe(["wrangler", "pages", "deployment", "list", "--help"], env,
-                             cwd=Path(scratch), option=b"--json")
+    env = {"PATH": path, "TMPDIR": environ["TMPDIR"], "WRANGLER_SEND_METRICS": "false"}
+    reason = _tool_probe(["wrangler", "pages", "deployment", "list", "--help"], env, option=b"--json")
     if reason:
         return f"web: Wrangler pages deployment list --help {reason}; put a working Wrangler with --json first on PATH"
     return None
@@ -542,6 +549,9 @@ def _scanner_blocker(environ: dict) -> str | None:
     scanner = shutil.which(environ.get("FDROID_BIN") or "fdroid", path=env.get("PATH", ""))
     if not scanner:  # Already reported by _host_unavailable.
         return None
+    # fdroid-scan.sh changes to a fresh public workspace before invoking the CLI.
+    if not os.path.isabs(scanner):
+        return "fdroid: scanner resolves relative to the checkout; set FDROID_BIN to an absolute executable path"
     if reason := _tool_probe([scanner, "--version"], env):
         return f"fdroid: scanner FDROID_BIN --version {reason}; check the executable and its cached scanner image"
     if Path(scanner).resolve() == ROOT / "scripts/ci/fdroid-container.sh":
