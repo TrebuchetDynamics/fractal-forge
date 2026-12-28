@@ -583,40 +583,122 @@ void main() {
       expect(find.semantics.byLabel(RegExp(r'filter,')), findsNothing);
     });
 
-    testWidgets('category section headers collapse their cards',
-        (tester) async {
-      await tester.pumpWidget(await buildTestWidget());
-      await tester.pumpAndSettle();
+    for (final width in [390.0, 1280.0]) {
+      for (final mode in CatalogViewMode.values) {
+        for (final reducedMotion in [false, true]) {
+          testWidgets(
+            'new searches reveal collapsed matches in ${mode.name} at $width dp '
+            '(reduced motion: $reducedMotion)',
+            (tester) async {
+              await tester.binding.setSurfaceSize(Size(width, 800));
+              addTearDown(() => tester.binding.setSurfaceSize(null));
+              final accessibility = await AccessibilityService.create();
+              addTearDown(accessibility.dispose);
+              await accessibility.setReducedMotion(reducedMotion);
+              final announcements = <String>[];
+              tester.binding.defaultBinaryMessenger
+                  .setMockDecodedMessageHandler(SystemChannels.accessibility, (
+                    message,
+                  ) async {
+                    if (message is Map && message['type'] == 'announce') {
+                      announcements.add(
+                        (message['data'] as Map)['message'] as String,
+                      );
+                    }
+                    return null;
+                  });
+              await tester.pumpWidget(
+                await buildTestWidget(
+                  viewModeLoader: () async => mode,
+                  accessibility: accessibility,
+                  textScale: 1,
+                ),
+              );
+              await tester.pumpAndSettle();
 
-      await tester
-          .tap(find.byKey(const Key('catalogSectionHeader_start_here')));
-      await tester.pumpAndSettle();
+              final start = find.byKey(
+                const Key('catalogSectionHeader_start_here'),
+              );
+              final family = find.byKey(
+                const Key('catalogSectionHeader_complex_dynamics'),
+              );
+              final grid = find.byKey(
+                const Key('catalogSectionGrid_complex_dynamics_0'),
+              );
+              final card = moduleCard('burning_ship');
+              final field = find.byKey(const Key('catalogSearchField'));
+              Tristate expanded(Finder header) =>
+                  tester.getSemantics(header).flagsCollection.isExpanded;
 
-      expect(find.byKey(const Key('catalogSectionGrid_complex_dynamics_0')),
-          findsOneWidget);
+              await tester.tap(start);
+              await tester.pumpAndSettle();
+              if (mode != CatalogViewMode.list) expect(grid, findsOneWidget);
+              await tester.tap(family);
+              await tester.pumpAndSettle();
+              expect(expanded(family), Tristate.isFalse);
+              expect(grid, findsNothing);
 
-      await tester
-          .tap(find.byKey(const Key('catalogSectionHeader_complex_dynamics')));
-      await tester.pumpAndSettle();
+              await showSearch(tester);
+              await tester.enterText(field, 'Burning');
+              if (mode == CatalogViewMode.grid) {
+                await tester.pump(const Duration(milliseconds: 350));
+              } else {
+                await tester.testTextInput.receiveAction(
+                  TextInputAction.search,
+                );
+                await tester.pump();
+              }
+              await tester.pumpAndSettle();
+              expect(expanded(family), Tristate.isTrue);
+              expect(card.hitTestable(), findsOneWidget);
+              expect(find.text('Burning Ship'), findsOneWidget);
+              expect(find.text('Mandelbrot'), findsNothing);
+              expect(
+                find.byKey(const Key('catalogActiveSearchChip')),
+                findsNothing,
+              );
+              // With no other filters, All categories counts every matched entry.
+              final label = tester.getSemantics(allCategories).label;
+              final count = RegExp(r'\d+').firstMatch(label)![0];
+              expect(announcements, ['$count results']);
 
-      expect(find.byKey(const Key('catalogSectionGrid_complex_dynamics_0')),
-          findsNothing);
-    });
+              final ink = find.descendant(
+                of: family,
+                matching: find.byType(InkWell),
+              );
+              final focus = Focus.of(tester.element(ink));
+              focus.requestFocus();
+              await tester.pump();
+              await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+              await tester.pumpAndSettle();
+              expect(focus.hasFocus, isTrue);
+              expect(expanded(family), Tristate.isFalse);
+              expect(card, findsNothing);
 
-    testWidgets('filters modules by search query', (tester) async {
-      await tester.pumpWidget(await buildTestWidget());
-      await tester.pumpAndSettle();
+              await tester.enterText(field, '  BURNING ');
+              await tester.pump(const Duration(milliseconds: 350));
+              await tester.pumpAndSettle();
+              expect(expanded(family), Tristate.isFalse);
+              expect(card, findsNothing);
+              expect(announcements, ['$count results']);
 
-      await showSearch(tester);
-      await tester.enterText(
-          find.byKey(const Key('catalogSearchField')), 'Burning');
-      await tester.pump(const Duration(milliseconds: 350));
-      await tester.pumpAndSettle();
+              await tester.enterText(field, 'Burning Ship');
+              await tester.pump(const Duration(milliseconds: 350));
+              await tester.pumpAndSettle();
+              expect(expanded(family), Tristate.isTrue);
+              expect(card.hitTestable(), findsOneWidget);
 
-      expect(find.text('Burning Ship'), findsOneWidget);
-      expect(find.text('Mandelbrot'), findsNothing);
-      expect(find.byKey(const Key('catalogActiveSearchChip')), findsNothing);
-    });
+              await tester.tap(find.byKey(const Key('clear')));
+              await tester.pumpAndSettle();
+              expect(expanded(start), Tristate.isFalse);
+              expect(expanded(family), Tristate.isFalse);
+              expect(card, findsNothing);
+              expect(tester.takeException(), isNull);
+            },
+          );
+        }
+      }
+    }
 
     testWidgets('omits duplicate active category summary row', (tester) async {
       await tester.pumpWidget(await buildTestWidget());
@@ -1315,6 +1397,9 @@ void main() {
       await tester.pumpWidget(await buildTestWidget(theme: AppTheme.dark));
       await tester.pumpAndSettle();
 
+      await tester.tap(find.byKey(const Key('catalogSectionHeader_start_here')));
+      await tester.pumpAndSettle();
+      expect(startHereCard('mandelbrot'), findsNothing);
       await showSearch(tester);
       await tester.enterText(
           find.byKey(const Key('catalogSearchField')), 'zzzz-no-match');
@@ -1337,8 +1422,9 @@ void main() {
       await tester.pump(const Duration(milliseconds: 350));
       await tester.pumpAndSettle();
 
-      // Catalog results reappear after clearing search.
+      // The empty-state action clears all refinements, including browse folds.
       expect(visibleModuleCards(), findsWidgets);
+      expect(startHereCard('mandelbrot').hitTestable(), findsOneWidget);
     });
 
     testWidgets('respects saved list-view preference at startup',
