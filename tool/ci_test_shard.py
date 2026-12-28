@@ -15,6 +15,7 @@ import sys
 # Serial seconds measured locally on 2026-12-05 (flutter test, concurrency 1).
 # Approximate is fine: these only balance the shards.
 KNOWN_SECONDS = {
+    "test/catalog/quick_edit_visibility_test.dart": 1050,  # warm assets, serial
     "test/migration/catalog_addition_test.dart": 876,
     "test/l10n/translation_contract_test.dart": 660,  # cold isolated Flutter build
     "test/migration/baseline_contracts_test.dart": 590,
