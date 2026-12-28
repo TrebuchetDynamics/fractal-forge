@@ -571,6 +571,9 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
               style: TextButton.styleFrom(
                 minimumSize:
                     Size.square(ControlsHudMetrics.of(context).touchTarget),
+                // Large Targets adds horizontal padding even at zero start.
+                visualDensity:
+                    Theme.of(context).visualDensity.copyWith(horizontal: 0),
                 padding: const EdgeInsetsDirectional.fromSTEB(0, 12, 16, 12),
                 alignment: AlignmentDirectional.centerStart,
               ),

@@ -2179,6 +2179,10 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/fractal_viewer_screen.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('CONTROLS-LARGE-TARGETS-1139', [
+    'lib/features/viewer/chrome/fractal_controls_hud.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
