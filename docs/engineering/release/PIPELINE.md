@@ -190,12 +190,37 @@ the existing session with `systemctl --user restart kit-waydroid.service`.
 | `android/key.properties` + upload keystore | `storeFile` is resolved by the builder | AAB signing |
 | `AUTOWORK_PORT_BASE` | current 100-port block with a base in `1024..65436`; see the [runbook's port allocation](../runbook.md#owned-linux-runtime-with-reserved-ports) | native/browser lanes of the campaign (not Play) |
 | `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEY_PROPERTIES_FILE` | keystore and properties pair | campaign Android lane; the shared device gate receives only the properties path, never the encoded keystore |
-| `FDROID_BIN` | `$PWD/scripts/ci/fdroid-container.sh` | F-Droid lane |
-| Rootless `podman`, `apksigcopier` | Cache the [build image](FDROID_CONTAINER.md#check-all-three-apks-in-the-f-droid-build-image) separately from the scanner. Run the `podman pull` command printed by preflight before releasing; the launcher never pulls. | F-Droid references |
+| `FDROID_BIN` | Absolute path to a working F-Droid CLI or adapter with `rustup` in the scanner environment | F-Droid source scan |
+| Rootless `podman`, `apksigcopier` | Cache the [build image](FDROID_CONTAINER.md#check-all-three-apks-in-the-f-droid-build-image) separately from the scanner. The launcher never pulls. | F-Droid references |
 | Rust WebAssembly target, `rust-src`, `rustup` and `wasm-bindgen` (from `wasm-bindgen-cli`) on `PATH` | [Pinned web bridge tools and locked caches](../../../CONTRIBUTING.md#building-the-web-bridge) | web build |
 | `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_PAGES_PROJECT` | `./.env` or CI secret store | web lane |
 | `GH_TOKEN` or authenticated `gh` | `gh auth status` | GitHub release lane |
-| Node 24 + `wrangler`, `java`, `curl`, `openssl`, `/usr/bin/python3` | host tools | publishers, gates |
+| Node 24 + `wrangler`, `java`, `curl`, `openssl`, `/usr/bin/python3` | Wrangler must support `pages deployment list --json` for production readback | publishers, gates |
+
+Before preparation, the launcher checks `wrangler pages deployment list --help`
+on the selected `PATH`, including any Node 24 preference. Help must exit successfully
+and list `--json`. If the shim is stale or the option is absent, put a working
+Wrangler with that option first on the release `PATH`. The probe does not list
+live deployments. `--play-and-web` runs this check but neither F-Droid check.
+
+For a full release, check the two **different** F-Droid images from the checkout
+as the release user, without release credentials:
+
+- **Scanner** (lint and source scan): preflight runs `timeout 40 "$FDROID_BIN" --version`
+  with the selected executable. Without an explicit or provisioned adapter the
+  launcher tries `fdroid` on `PATH`, then `scripts/ci/fdroid-container.sh`. For
+  that [repository adapter](FDROID_CONTAINER.md#preconditions-and-safe-probe), run
+  `timeout 40 scripts/ci/fdroid-container.sh --version` and
+  `timeout 40 scripts/ci/fdroid-container.sh --check-rustup`. Both require the
+  cached scanner image and run without networking or host mounts. For an external
+  adapter, use its documented offline check to confirm `rustup --version` works
+  **inside its scanner environment**, not just on the host. The launcher only
+  sends `--version` to external tools. If either prerequisite is missing, select
+  a cached Rust-enabled scanner via `FDROID_BIN`.
+- **Builder** (independent reproduction of signed APKs): run
+  `timeout 75 bash scripts/ci/fdroid-build-check.sh --check-image=podman` to check
+  the separate pinned build image in local storage. This does not start a build
+  or prove scanner readiness.
 
 `PLAY_TRACK` and `PLAY_RELEASE_STATUS` change only the Play lane; other qualified
 lanes in the same run still publish to production.
@@ -253,7 +278,7 @@ signing. Unsigned F-Droid splits do not load signing properties.
 | `publication-unknown` | Exact publication could not be confirmed | Reconcile the remote release against the verified AAB before retrying |
 | `did not complete` in the combined device suite | the runner lost a test, no crash/ANR in logcat | rerun the same invocation once; keep both results and record the flake |
 | `Android signing credentials unavailable` | campaign Android env incomplete | export the keystore pair |
-| `F-Droid CLI unavailable` | `FDROID_BIN` unset | point it at the cached container adapter |
+| `F-Droid CLI unavailable` | Scanner executable missing | Set `FDROID_BIN` to a working Rust-enabled scanner as described in [Prerequisites](#prerequisites). |
 | `fdroid-image-build` failed or timed out | The image could not reproduce all three signed references | Check the version code and log tail in `summary.json`, then `fdroid-image-build.json` in the campaign's `stage_log_directory`. Correct the image, recipe or reference problem before [retrying](#finish-a-partial-release). |
 | `required native host unavailable: darwin\|windows` | no such host exists here | record skipped-unavailable; do not substitute |
 

@@ -83,6 +83,17 @@ def test_probe_from_project_mounts_nothing_and_disables_network(sandbox, flag):
     ]
 
 
+@pytest.mark.parametrize("status", [0, 127])
+def test_rustup_check_only_runs_fixed_offline_command_in_scanner(sandbox, status):
+    _, env, log, _ = sandbox
+    env["FAKE_RUN_STATUS"] = str(status)
+    result = invoke(ROOT, env, "--check-rustup")
+    assert result.returncode == status
+    assert calls(log)[-1] == expected_run("none", seconds=30)[:-1] + [
+        "--read-only", "--entrypoint=rustup", IMAGE, "--version",
+    ]
+
+
 @pytest.mark.parametrize("args,network", [
     (["lint", "--force-yamllint", APP], "none"),
     (["scanner", "--exit-code", f"{APP}:1081", f"{APP}:1082", f"{APP}:1083"], "bridge"),
@@ -99,7 +110,7 @@ def test_only_public_workspace_is_mounted_and_exit_status_is_preserved(sandbox, 
 
 
 @pytest.mark.parametrize("args", [[], ["build", APP], ["lint"], ["scanner", "--exit-code"],
-    ["--version", "--volume", "/:/host"], ["lint", "--config", "/secret", APP],
+    ["--check-rustup", "install"], ["--version", "--volume", "/:/host"], ["lint", "--config", "/secret", APP],
     ["scanner", "--exit-code", f"{APP}:1081", "--delete"],
     ["scanner", "--exit-code", f"{APP}:../secret"],
 ])
