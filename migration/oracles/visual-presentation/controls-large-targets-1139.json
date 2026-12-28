@@ -1,0 +1,53 @@
+{
+  "base_revision": "2ebdb5670c7988a6d3ab03a68d83320a22e5edae",
+  "binding_changes": [
+    {
+      "after": "8a600f9e76ef7c793fcdd051e30a82a8c032316c41d5ed3378a938034ccbed63",
+      "before": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d59f370903150fdfa9628761de3ebbc05b52cc501a07320256c6e765ef6c8a64",
+      "before": "6e5fdff62811365d0c8f4d89b688dedcc8adcd40033366f7d195cb816f2dbe01",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_controls_hud.dart"
+    },
+    {
+      "after": "8a600f9e76ef7c793fcdd051e30a82a8c032316c41d5ed3378a938034ccbed63",
+      "before": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8a600f9e76ef7c793fcdd051e30a82a8c032316c41d5ed3378a938034ccbed63",
+      "before": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8a600f9e76ef7c793fcdd051e30a82a8c032316c41d5ed3378a938034ccbed63",
+      "before": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8a600f9e76ef7c793fcdd051e30a82a8c032316c41d5ed3378a938034ccbed63",
+      "before": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "8a600f9e76ef7c793fcdd051e30a82a8c032316c41d5ed3378a938034ccbed63",
+      "before": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "0615b74b6ed8ca380ee635e5ac310e6614bf551499316234e774ca25b641ef17",
+  "compiled_artifacts": [],
+  "parent_identity": "176dda963c946a2c8e7d2079ba68e118f6364cdb8a7a510de98832ebfe9042ff",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "CONTROLS-LARGE-TARGETS-1139"
+}
