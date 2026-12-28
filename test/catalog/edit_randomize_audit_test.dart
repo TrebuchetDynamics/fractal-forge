@@ -18,13 +18,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import '../../research/worlds-largest-fractal-catalog/tool/generate_live_registry_ledger.dart'
     show isNonFractalModule;
+import 'edit_pixels.dart';
 
 const _side = 48;
 const _size = ui.Size.square(_side * 1.0);
 const _time = 0.0;
 const _seeds = [0, 1, 2, 3, 4];
-const _rgbThreshold = 24;
-const _discardedColorBits = 3;
 const _minChange = 0.01;
 const _blankThreshold = 0.97;
 const _minMeanChange = 0.05;
@@ -69,29 +68,6 @@ Future<Uint8List> _render(
   }
 }
 
-({double changed, bool blank}) _pixels(Uint8List base, Uint8List draw) {
-  var changed = 0;
-  final colors = <int, int>{};
-  for (var i = 0; i < draw.length; i += 4) {
-    final delta =
-        (base[i] - draw[i]).abs() +
-        (base[i + 1] - draw[i + 1]).abs() +
-        (base[i + 2] - draw[i + 2]).abs();
-    if (delta > _rgbThreshold) changed++;
-    // Group nearly identical colors into 5-bit bins per channel, ignoring alpha.
-    final color =
-        (draw[i] >> _discardedColorBits) << 10 |
-        (draw[i + 1] >> _discardedColorBits) << 5 |
-        (draw[i + 2] >> _discardedColorBits);
-    colors[color] = (colors[color] ?? 0) + 1;
-  }
-  final count = draw.length ~/ 4;
-  return (
-    changed: changed / count,
-    blank: colors.values.reduce(max) / count > _blankThreshold,
-  );
-}
-
 Future<String> _measure(
   FractalModule module,
   FractalController controller,
@@ -132,9 +108,9 @@ Future<String> _measure(
     } else {
       base ??= await _render(module, params, anchor);
     }
-    final draw = _pixels(base, await _render(renderer, target, view));
+    final draw = editPixels(base, await _render(renderer, target, view));
     if (draw.changed < _minChange) small++;
-    if (draw.blank) blank++;
+    if (draw.dominant > _blankThreshold) blank++;
     total += draw.changed;
   }
   if (small == _seeds.length) return 'neverChanges';
@@ -342,8 +318,8 @@ void main() {
       for (var seed = 0; seed < 256; seed++) {
         final target = randomFractalParams(module.parameters, params, Random(seed))!;
         if (!rules.add(target['rule']!)) continue;
-        final draw = _pixels(base, await _render(module, target, view));
-        expect(draw.blank, isFalse, reason: 'rule ${target["rule"]}');
+        final draw = editPixels(base, await _render(module, target, view));
+        expect(draw.dominant > _blankThreshold, isFalse, reason: 'rule ${target["rule"]}');
         expect(draw.changed, greaterThan(_minChange), reason: 'rule ${target["rule"]}');
       }
       expect(rules.length, greaterThan(10));
@@ -382,13 +358,13 @@ void main() {
             params,
             Random(seed),
           )!;
-          final draw = _pixels(base, await _render(module, target, view));
+          final draw = editPixels(base, await _render(module, target, view));
           expect(
             draw.changed,
             greaterThan(_minChange),
             reason: 'seed $seed $target',
           );
-          expect(draw.blank, isFalse, reason: 'seed $seed $target');
+          expect(draw.dominant > _blankThreshold, isFalse, reason: 'seed $seed $target');
         }
       },
     );
