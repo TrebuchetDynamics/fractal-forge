@@ -1,0 +1,59 @@
+{
+  "base_revision": "8078b3f60184712d1149f31a651b1b12b05f802f",
+  "binding_changes": [
+    {
+      "after": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "before": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "764509987e23f7b76f718219ff3dcb876dd117e5c48f0df2e5976cbc3e155f5c",
+      "before": "4acf50cb90ef9f5749040cf1d77295cb5b98f16f451b62c49800068df5f8efe6",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/viewer_panel.dart"
+    },
+    {
+      "after": "c20bc6d931835b13a2e37c2721311f90e6bca26df4340626ae830b7ecec931d8",
+      "before": "5f771e5c27355d32919cacf1ea86a5133e5b18c6b46b39ac3758a4f7158786fb",
+      "map": "physical-events",
+      "path": "lib/features/viewer/fractal_viewer_screen.dart"
+    },
+    {
+      "after": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "before": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "before": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "before": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "before": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "2227d4fe51a29d533e46c12f6a8aab1a90d5f26e6b4b393aa171bcbd0a60a4b6",
+      "before": "d6d77204b7e029aa60238843265945d8194c4d6a0d5a3b7897f5dbe6f01269e3",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "176dda963c946a2c8e7d2079ba68e118f6364cdb8a7a510de98832ebfe9042ff",
+  "compiled_artifacts": [],
+  "parent_identity": "90c317446c5fe7ab2d45ca56ec89e2e1d0d1c244fc34eef8b431b69023576c4d",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "COLOR-EXPANDED-HEIGHT-1138"
+}

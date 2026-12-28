@@ -70,6 +70,7 @@ class ViewerPanelHost {
   /// for editors with their own scrolling header and collapse controls.
   /// Supply [boundedBuilder] instead of [builder] for a body that owns its
   /// scroll views. On short screens include its header in the scroll content.
+  /// Set [fitExpandedHeight] to stop a scrolling panel at its content height.
   void show({
     required Object tool,
     required String title,
@@ -77,6 +78,7 @@ class ViewerPanelHost {
     required Size preferredSize,
     bool header = false,
     bool ownSurface = false,
+    bool fitExpandedHeight = false,
     Widget Function(BuildContext, ViewerPanel)? builder,
     Widget Function(BuildContext, ViewerPanel, Widget? header)? boundedBuilder,
     ValueChanged<ViewerPanelClose>? onClose,
@@ -96,6 +98,7 @@ class ViewerPanelHost {
       preferredSize,
       header,
       ownSurface,
+      fitExpandedHeight,
       boundedBuilder,
       builder,
       onClose,
@@ -128,6 +131,7 @@ class ViewerPanel {
     this._size,
     this._header,
     this._ownSurface,
+    this._fitExpandedHeight,
     this._boundedBuilder,
     this._builder,
     this._onClose,
@@ -139,6 +143,7 @@ class ViewerPanel {
   final Size _size;
   final bool _header;
   final bool _ownSurface;
+  final bool _fitExpandedHeight;
   final Widget Function(BuildContext, ViewerPanel, Widget?)? _boundedBuilder;
   final Widget Function(BuildContext, ViewerPanel)? _builder;
   final ValueChanged<ViewerPanelClose>? _onClose;
@@ -298,6 +303,32 @@ class ViewerPanel {
   /// Re-read the source after a scroll notification has finished layout.
   void reposition() => _measure?.call();
   VoidCallback? _measure;
+}
+
+// Keep the bottom edge attached to the toolbar, or center the measured
+// surface on its rail trigger without crossing either safe edge.
+class _PanelHeightLayout extends SingleChildLayoutDelegate {
+  const _PanelHeightLayout(this.railCenter);
+
+  final double? railCenter;
+
+  @override
+  BoxConstraints getConstraintsForChild(BoxConstraints constraints) =>
+      constraints.copyWith(minHeight: 0);
+
+  @override
+  Offset getPositionForChild(Size size, Size childSize) {
+    final space = size.height - childSize.height;
+    final center = railCenter;
+    return Offset(
+      0,
+      center == null ? space : (center - childSize.height / 2).clamp(0.0, space),
+    );
+  }
+
+  @override
+  bool shouldRelayout(_PanelHeightLayout oldDelegate) =>
+      railCenter != oldDelegate.railCenter;
 }
 
 class _SliderClip extends CustomClipper<RRect> {
@@ -639,6 +670,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
         );
         // Controls owns its shrink-wrapping chooser, scrolling header and
         // collapse gesture. Leave the unused part of its slot to the canvas.
+        final fitHeight = panel._fitExpandedHeight && panel.expanded;
         Widget standardSurface() => Material(
           key: const Key('viewerPanel'),
           color: colors.surface,
@@ -651,9 +683,11 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             ),
           ),
           child: Column(
+            mainAxisSize: fitHeight ? MainAxisSize.min : MainAxisSize.max,
             children: [
               if (!scrollHeader) header(),
-              Expanded(
+              Flexible(
+                fit: fitHeight ? FlexFit.loose : FlexFit.tight,
                 child: panel._boundedBuilder?.call(
                       context, panel, scrollHeader ? header() : null,
                     ) ??
@@ -675,9 +709,19 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
             ],
           ),
         );
-        final body = panel._ownSurface
+        Widget body = panel._ownSurface
             ? panel._builder!(context, panel)
             : standardSurface();
+        // Keep the same subtree (including focus and scroll position) when
+        // toggling. The loose scroll view only fills the slot on overflow.
+        if (panel._fitExpandedHeight) {
+          body = CustomSingleChildLayout(
+            delegate: _PanelHeightLayout(
+              side && pointer != null ? pointer.dy - top : null,
+            ),
+            child: body,
+          );
+        }
         return ClipRRect(
             clipper: panel._slider == null ? null : _SliderClip(panel._slider!),
             child: Stack(
@@ -706,7 +750,7 @@ class _ViewerPanelSurfaceState extends State<ViewerPanelSurface> {
                   width: width,
                   height: height,
                   child: Listener(
-                    behavior: panel._ownSurface
+                    behavior: panel._ownSurface || fitHeight
                         ? HitTestBehavior.deferToChild
                         : HitTestBehavior.opaque,
                     onPointerDown: panel._inside,

@@ -2955,6 +2955,7 @@ class _FractalViewerScreenState extends FractalViewerRouteState
       tool: ViewerTool.palette,
       title: AppLocalizations.of(context)!.paramColorScheme,
       trigger: _panels.trigger(ViewerTool.palette),
+      fitExpandedHeight: true,
       preferredSize: Size(
           320,
           options.isEmpty
@@ -4517,6 +4518,7 @@ class _PaletteStripState extends State<_PaletteStrip> {
     final controller = widget.controller;
     final moduleId = controller.module.id;
     final shift = widget.shift;
+    final target = ControlsHudMetrics.of(context).touchTarget;
     final scaler = MediaQuery.textScalerOf(context);
     final labelStyle = AppTypography.labelSmall
         .copyWith(fontSize: 12, height: 1.1, fontWeight: FontWeight.w700);
@@ -4587,6 +4589,10 @@ class _PaletteStripState extends State<_PaletteStrip> {
               ),
               TextButton.icon(
                 key: const Key('viewerColorCycleButton'),
+                style: TextButton.styleFrom(
+                  minimumSize: Size.square(target),
+                  visualDensity: VisualDensity.standard,
+                ),
                 onPressed: () {
                   if (panel.isCurrent) widget.onNext();
                 },
@@ -4602,28 +4608,31 @@ class _PaletteStripState extends State<_PaletteStrip> {
                           Expanded(child: Text(l10n.paletteOffset)),
                           Expanded(
                             flex: 2,
-                            child: Semantics(
-                              label: l10n.paletteOffset,
-                              child: Slider(
-                                key: const Key('paletteOffset'),
-                                min: shift.min,
-                                max: shift.max,
-                                divisions: shift.step > 0
-                                    ? math.max(
-                                        1,
-                                        ((shift.max - shift.min) / shift.step)
-                                            .round(),
-                                      )
-                                    : null,
-                                value: (controller.params[shift.id] as num)
-                                    .toDouble()
-                                    .clamp(shift.min, shift.max),
-                                onChangeStart: (_) => panel.isolateSlider(row),
-                                onChangeEnd: (_) => panel.isolateSlider(null),
-                                onChanged: (value) {
-                                  if (panel.isCurrent)
-                                    controller.updateParam(shift.id, value);
-                                },
+                            child: SizedBox(
+                              height: target,
+                              child: Semantics(
+                                label: l10n.paletteOffset,
+                                child: Slider(
+                                  key: const Key('paletteOffset'),
+                                  min: shift.min,
+                                  max: shift.max,
+                                  divisions: shift.step > 0
+                                      ? math.max(
+                                          1,
+                                          ((shift.max - shift.min) / shift.step)
+                                              .round(),
+                                        )
+                                      : null,
+                                  value: (controller.params[shift.id] as num)
+                                      .toDouble()
+                                      .clamp(shift.min, shift.max),
+                                  onChangeStart: (_) => panel.isolateSlider(row),
+                                  onChangeEnd: (_) => panel.isolateSlider(null),
+                                  onChanged: (value) {
+                                    if (panel.isCurrent)
+                                      controller.updateParam(shift.id, value);
+                                  },
+                                ),
                               ),
                             ),
                           ),
