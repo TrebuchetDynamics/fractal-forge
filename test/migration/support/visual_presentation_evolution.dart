@@ -2183,6 +2183,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/fractal_controls_hud.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('FIXED-EDIT-VISIBLE-V2-RANGES', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/params/fractal_param_randomizer.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
