@@ -425,6 +425,159 @@ void main() {
       });
     }
 
+    final nextPalette = find.byKey(const Key('viewerColorCycleButton'));
+
+    void setPhone(WidgetTester tester, Size size) {
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = size;
+      tester.view.viewPadding = const FakeViewPadding(top: 49, bottom: 48);
+      tester.view.padding = tester.view.viewPadding;
+      addTearDown(tester.view.reset);
+    }
+
+    for (final keyboard in [false, true]) {
+      testWidgets(
+        'expanded Color fits Next palette via ${keyboard ? 'keyboard' : 'handle'}',
+        (tester) async {
+          setPhone(tester, const Size(384, 832));
+          if (keyboard) {
+            SharedPreferences.setMockInitialValues({
+              'accessibility_large_targets': true,
+              'accessibility_reduced_motion': true,
+            });
+          }
+          await openPicker(
+            tester,
+            theme: keyboard
+                ? AppTheme.dark.copyWith(visualDensity: VisualDensity.compact)
+                : AppTheme.dark,
+          );
+          expect(find.byKey(const Key('paletteOffset')), findsNothing);
+          final compact = tester.getRect(panel);
+          if (keyboard) {
+            await tester.sendKeyDownEvent(LogicalKeyboardKey.shiftLeft);
+            await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+            await tester.sendKeyUpEvent(LogicalKeyboardKey.shiftLeft);
+            await tester.pumpAndSettle();
+            await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+          } else {
+            await tester.drag(
+              find.byKey(const Key('viewerPanelHandle')),
+              const Offset(0, -60),
+            );
+          }
+          await tester.pumpAndSettle();
+          expect(find.byTooltip('Collapse').hitTestable(), findsOneWidget);
+          final expanded = tester.getRect(panel);
+          expect(expanded.bottom, compact.bottom);
+          expectInside(tester.getRect(nextPalette), expanded);
+          expect(
+            tester.getSize(nextPalette).height,
+            greaterThanOrEqualTo(keyboard ? 56 : 48),
+          );
+          expect(
+            expanded.bottom - tester.getRect(nextPalette).bottom,
+            inInclusiveRange(0, 16),
+          );
+          if (!keyboard) {
+            // The area released by the panel must also pass gestures through.
+            final pan = controller.view.pan;
+            await tester.dragFrom(
+              expanded.topCenter - const Offset(0, 80),
+              const Offset(60, 20),
+            );
+            await tester.pumpAndSettle();
+            expect(controller.view.pan, isNot(pan));
+            expect(panel, findsOneWidget);
+          } else {
+            await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+            await tester.pumpAndSettle();
+            expect(tester.getRect(panel), compact);
+          }
+        },
+      );
+    }
+
+    for (final (size, scale) in const [
+      (Size(384, 832), 1.0),
+      (Size(320, 568), 2.0),
+      (Size(832, 384), 2.0),
+    ]) {
+      testWidgets(
+        'expanded Color keeps shift and canvas usable at ${scale}x on $size',
+        (tester) async {
+          setPhone(tester, size);
+          controller.selectModule(
+            registry.byId('chromatic_arachnid_lattice'),
+            animate: false,
+          );
+          await openPicker(tester, theme: AppTheme.dark, textScale: scale);
+          await tester.tap(find.byTooltip('Expand'));
+          await tester.pumpAndSettle();
+          final bounds = tester.getRect(panel);
+          expectInside(
+            bounds,
+            Rect.fromLTRB(0, 49, size.width, size.height - 48),
+          );
+          final close = find.byTooltip('Close');
+          final closeBounds = tester.getRect(close);
+          await tester.drag(row, const Offset(-20000, 0));
+          await tester.pumpAndSettle();
+          final label = find.descendant(
+            of: choice(63),
+            matching: find.byType(Text),
+          );
+          expectInside(tester.getRect(label), tester.getRect(choice(63)));
+          expect(label.hitTestable(), findsOneWidget);
+
+          final offset = find.byKey(const Key('paletteOffset'));
+          expect(tester.getSize(offset).height, greaterThanOrEqualTo(48));
+          if (scale == 1) {
+            final shiftRow = find
+                .ancestor(of: offset, matching: find.byType(Row))
+                .first;
+            expect(
+              bounds.bottom - tester.getRect(shiftRow).bottom,
+              inInclusiveRange(0, 16),
+            );
+          }
+          final before = controller.params['paletteShift'];
+          await tester.ensureVisible(offset);
+          await tester.pumpAndSettle();
+          expect(offset.hitTestable(), findsOneWidget);
+          await tester.tap(offset);
+          await tester.pumpAndSettle();
+          expect(controller.params['paletteShift'], isNot(before));
+          final scheme = controller.params['colorScheme'] as int;
+          await tester.ensureVisible(nextPalette);
+          await tester.pumpAndSettle();
+          await tester.tap(nextPalette);
+          await tester.pumpAndSettle();
+          expect(controller.params['colorScheme'], scheme + 1);
+          if (size.width > size.height) {
+            final pan = controller.view.pan;
+            await tester.dragFrom(
+              size.center(Offset.zero),
+              const Offset(60, 20),
+            );
+            await tester.pumpAndSettle();
+            expect(controller.view.pan, isNot(pan));
+            expect(panel, findsOneWidget);
+          }
+          expect(tester.getRect(close), closeBounds);
+          await tester.tap(close);
+          await tester.pumpAndSettle();
+          expect(panel, findsNothing);
+          final focusable = find.descendant(
+            of: trigger,
+            matching: find.byType(FocusableActionDetector),
+          );
+          expect(Focus.of(tester.element(focusable)).hasFocus, isTrue);
+          expect(tester.takeException(), isNull);
+        },
+      );
+    }
+
     testWidgets('Color panel keeps Close and title pinned during a drag', (
       tester,
     ) async {
