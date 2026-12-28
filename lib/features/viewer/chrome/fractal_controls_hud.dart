@@ -875,6 +875,8 @@ void showKaleidoscopePanel(
               ),
               const SizedBox(height: AppSpacing.sm),
               GridView(
+                // The panel already clears system insets.
+                padding: EdgeInsets.zero,
                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: scale > 1.5 ? 2 : 4,
                   crossAxisSpacing: AppSpacing.sm,
