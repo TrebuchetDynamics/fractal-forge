@@ -155,7 +155,11 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
   Set<String> get _favoriteCatalogIds => _favorites.ids;
   // Replace recents when membership or order changes to invalidate the cache.
   List<String> _recentCatalogIds = const <String>[];
-  final Set<String> _collapsedCategories = <String>{};
+  final _collapsedBrowseCategories = <String>{};
+  final _collapsedSearchCategories = <String>{};
+  Set<String> get _collapsedCategories => _debouncedQuery.trim().isEmpty
+      ? _collapsedBrowseCategories
+      : _collapsedSearchCategories;
 
   // Search debounce - prevents rebuild on every keystroke
   final CatalogSearchDebouncer _searchDebouncer = CatalogSearchDebouncer();
@@ -338,13 +342,17 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     final nextQuery = _searchController.text;
     if (nextQuery == _debouncedQuery) return;
     final previousQuery = CatalogSearchQuery.fromText(_debouncedQuery);
+    final query = CatalogSearchQuery.fromText(nextQuery);
+    final queryChanged = query.value != previousQuery.value;
     _browseStateRevision++;
-    setState(() => _debouncedQuery = nextQuery);
+    setState(() {
+      _debouncedQuery = nextQuery;
+      if (queryChanged) _collapsedSearchCategories.clear();
+    });
     if (_scrollController.hasClients) _scrollController.jumpTo(0);
     unawaited(_persistBrowsingState());
 
-    final query = CatalogSearchQuery.fromText(nextQuery);
-    if (query.isEmpty || query.value == previousQuery.value) return;
+    if (query.isEmpty || !queryChanged) return;
     // Use the results of the filter pass that updates the visible catalog.
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted || _debouncedQuery != nextQuery) return;
@@ -363,6 +371,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     _searchController.clear();
     _searchDebouncer.cancel();
     _debouncedQuery = '';
+    _collapsedSearchCategories.clear();
     _focusNode.unfocus();
   }
 
@@ -518,7 +527,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       _selectedCategory = null;
       _selectedCollection = null;
       _dimensionFilter = CatalogDimensionFilter.all;
-      _collapsedCategories.clear();
+      _collapsedBrowseCategories.clear();
     });
     _publishToolbarState();
     unawaited(_persistBrowsingState());
