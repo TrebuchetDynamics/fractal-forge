@@ -2142,6 +2142,7 @@
     "description": "Invariant: 3D is the standard Polish dimension abbreviation. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "Kalejdoskop",
+  "paramTraceBands": "Długość śladu",
   "paramIterations": "Iteracje",
   "moduleFeedbackLoop": "Pętla sprzężenia zwrotnego",
   "feedbackRotation": "Obrót na klatkę (°)",

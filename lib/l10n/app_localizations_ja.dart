@@ -5136,6 +5136,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get dimensionKaleidoscope => '万華鏡';
 
   @override
+  String get paramTraceBands => '軌跡の長さ';
+
+  @override
   String get paramIterations => '反復回数';
 
   @override

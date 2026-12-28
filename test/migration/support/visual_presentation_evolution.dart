@@ -2425,6 +2425,23 @@ const boualiTrajectoryPaths = [
 ];
 const _boualiTrajectoryDeltaHash =
     '946e8208cfea024ef84ac01ddf0d6fd10b9c3e33bafcb8c7981e60696ea211bb';
+const traceBandsTask = 'TRAJECTORY-TRACE-BANDS-1145';
+const traceBandsPaths = [
+  'lib/core/controllers/fractal_controller.dart',
+  'lib/core/modules/builders/escape_time/builder.dart',
+  'lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart',
+  'lib/core/modules/common_params.dart',
+  'lib/core/modules/fractals/trajectory_3d_module.dart',
+  _trajectoryCanvas,
+  'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+  'lib/features/viewer/chrome/fractal_controls_hud.dart',
+  'lib/l10n/app_localizations.dart',
+  'lib/l10n/app_localizations_en.dart',
+  'lib/l10n/app_localizations_es.dart',
+  ..._languageBindings,
+  'test/migration/support/reference_capture.dart',
+  ..._maintenanceHelpers,
+];
 const gallery3dFormulasTask = 'GALLERY-3D-FORMULAS-944';
 const gallery3dFormulasPaths = [
   'lib/core/modules/fractal_mathematics.dart',
@@ -3686,6 +3703,7 @@ void validateVisualStage(Map stage,
         chebyshevJuliaBandsTask => chebyshevJuliaBandsPaths,
         chenDadrasTrajectoriesTask => chenDadrasTrajectoriesPaths,
         boualiTrajectoryTask => boualiTrajectoryPaths,
+        traceBandsTask => traceBandsPaths,
         gallery3dFormulasTask => gallery3dFormulasPaths,
         galleryAttractorsTask => galleryAttractorsPaths,
         galleryRootFindingTask => galleryRootFindingPaths,
@@ -3928,6 +3946,7 @@ void validateVisualStage(Map stage,
   final burningSixJulia = stage['task'] == burningSixJuliaTask;
   final multirotPlanesFraming = stage['task'] == multirotPlanesFramingTask;
   final chebyshevJuliaBands = stage['task'] == chebyshevJuliaBandsTask;
+  final traceBands = stage['task'] == traceBandsTask;
   final boualiTrajectory = stage['task'] == boualiTrajectoryTask;
   final gallery3dFormulas = stage['task'] == gallery3dFormulasTask;
   final galleryAttractors = stage['task'] == galleryAttractorsTask;
@@ -4127,6 +4146,7 @@ void validateVisualStage(Map stage,
         chebyshevJuliaBands ||
         chenDadrasTrajectories ||
         boualiTrajectory ||
+        traceBands ||
         gallery3dFormulas ||
         galleryAttractors ||
         galleryRootFinding ||
@@ -4168,7 +4188,12 @@ void validateVisualStage(Map stage,
       }
       if (catalogPolicy == null) {
         visualRequire(allowed.contains(key), 'undeclared path $key');
-        if (lazySusan || lyapunov || juliaDe || newtonZ5 || randomRange) {
+        if (traceBands ||
+            lazySusan ||
+            lyapunov ||
+            juliaDe ||
+            newtonZ5 ||
+            randomRange) {
           changedPaths.add(key);
         }
       } else if (before.containsKey(key)) {
@@ -4360,6 +4385,17 @@ void validateVisualStage(Map stage,
   } else if (gallery3dFormulas) {
     visualRequire(visualHash(deltas) == _gallery3dFormulasDeltaHash,
         'unapproved GALLERY-3D-FORMULAS-944 semantic deltas');
+  } else if (traceBands) {
+    visualRequire(
+      _equal.equals(changedPaths, allowed.toSet()),
+      'trace length declared paths must all change',
+    );
+    // Exactly eleven appended integer sliders and their default/built-in 64s.
+    visualRequire(
+      visualHash(deltas) ==
+          'c73b0989dc431715a517d36981d7301985902cabd2f887ec6c2c12eba6b72e59',
+      'unapproved trajectory trace length deltas',
+    );
   } else if (boualiTrajectory) {
     visualRequire(visualHash(deltas) == _boualiTrajectoryDeltaHash,
         'unapproved BOUALI-TRAJECTORY-886 semantic deltas');
@@ -5642,6 +5678,44 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
           _equal.equals(delta.keys.toSet(), {'path', 'before', 'after'}),
           'semantic delta keys');
       final path = (delta['path'] as String).split('/').skip(1).toList();
+      if (stage['task'] == traceBandsTask) {
+        // The sealed paths above must still identify the reviewed systems.
+        final record = _at(document, path.take(3).toList()) as Map;
+        visualRequire(
+          const {
+            'lorenz_3d',
+            'rossler_3d',
+            'chen',
+            'f0053_chen_attractor',
+            'dadras',
+            'f0061_dadras_attractor',
+            'bouali',
+            'f0077_bouali_attractor',
+            'thomas_attractor',
+            'four_wing',
+            'lorenz_2d',
+          }.contains(record['module_id']),
+          'unexpected trace length module',
+        );
+        final parent = _at(document, path.sublist(0, path.length - 1));
+        if (name == 'parameters') {
+          final parameters = parent as List;
+          visualRequire(
+            parameters.length == delta['after']['order'] &&
+                !parameters.any((p) => p['id'] == 'traceBands'),
+            'stale trace length schema',
+          );
+          parameters.add(_copy(delta['after'] as Map));
+        } else {
+          final params = parent as Map;
+          visualRequire(
+            !params.containsKey('traceBands'),
+            'stale trace length preset',
+          );
+          params[path.last] = delta['after'];
+        }
+        continue;
+      }
       final fixture = name == 'shader-contracts' &&
           stage['task'] == visualSurfaceTask &&
           delta['path'] == '/payload/records/-';

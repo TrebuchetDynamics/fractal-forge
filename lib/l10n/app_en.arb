@@ -1808,6 +1808,10 @@
   "catalogDeepZoom": "Deep zoom",
   "dimension3d": "3D",
   "dimensionKaleidoscope": "Kaleidoscope",
+  "paramTraceBands": "Trace length",
+  "@paramTraceBands": {
+    "description": "Short slider label in trajectory Controls. Sets how much of the orbit is drawn, in bands from 8 to 64."
+  },
   "paramIterations": "Iterations",
   "moduleFeedbackLoop": "Feedback Loop",
   "feedbackRotation": "Rotation per frame (°)",

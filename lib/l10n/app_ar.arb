@@ -1701,6 +1701,7 @@
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the compact dimension symbol on controls."},
   "dimensionKaleidoscope": "المشكال",
+  "paramTraceBands": "طول المسار",
   "paramIterations": "التكرارات",
   "moduleFeedbackLoop": "حلقة تغذية راجعة",
   "feedbackRotation": "الدوران لكل إطار (°)",

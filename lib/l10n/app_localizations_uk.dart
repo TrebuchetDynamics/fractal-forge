@@ -5379,6 +5379,9 @@ class AppLocalizationsUk extends AppLocalizations {
   String get dimensionKaleidoscope => 'Калейдоскоп';
 
   @override
+  String get paramTraceBands => 'Довжина сліду';
+
+  @override
   String get paramIterations => 'Ітерації';
 
   @override

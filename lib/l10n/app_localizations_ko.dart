@@ -5142,6 +5142,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get dimensionKaleidoscope => '만화경';
 
   @override
+  String get paramTraceBands => '궤적 길이';
+
+  @override
   String get paramIterations => '반복 횟수';
 
   @override

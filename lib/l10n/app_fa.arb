@@ -1884,6 +1884,7 @@
   "catalogDeepZoom": "بزرگ‌نمایی عمیق",
   "dimension3d": "سه‌بعدی",
   "dimensionKaleidoscope": "زیبابین",
+  "paramTraceBands": "طول مسیر",
   "paramIterations": "تکرارها",
   "moduleFeedbackLoop": "حلقهٔ بازخورد",
   "feedbackRotation": "چرخش در هر قاب (درجه)",

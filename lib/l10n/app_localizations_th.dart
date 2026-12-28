@@ -5272,6 +5272,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get dimensionKaleidoscope => 'กล้องสลับลาย';
 
   @override
+  String get paramTraceBands => 'ความยาวเส้นทาง';
+
+  @override
   String get paramIterations => 'จำนวนรอบ';
 
   @override

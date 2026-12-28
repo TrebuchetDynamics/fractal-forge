@@ -5293,6 +5293,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get dimensionKaleidoscope => 'Kính vạn hoa';
 
   @override
+  String get paramTraceBands => 'Độ dài vệt';
+
+  @override
   String get paramIterations => 'Số lần lặp';
 
   @override

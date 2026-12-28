@@ -5,6 +5,7 @@ import 'package:flutter/foundation.dart' show mapEquals;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/modules/fractals/elementary_ca.dart';
+import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/models/fractal_preset.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
@@ -752,17 +753,20 @@ class FractalController extends ChangeNotifier {
     final lockPower = parametersOnly &&
         _module.id == 'burning_ship' &&
         _view.zoom > FractalViewInputBounds.legacyMaxZoom;
-    final editModuleId =
-        parametersOnly && _view.trajectory == null ? _module.id : null;
-    var target = randomFractalParams(
-      _module.parameters,
-      _params,
-      source,
-      editModuleId: editModuleId,
-      keep: parametersOnly
-          ? (p) => preserveOnRandomize(p) || (lockPower && p.id == 'power')
-          : _keepOnRandomize,
-    );
+    final orbit = _view.trajectory;
+    final editModuleId = parametersOnly && orbit == null ? _module.id : null;
+    var target = parametersOnly && orbit != null
+        ? _randomTrace(orbit.system, source)
+        : randomFractalParams(
+            _module.parameters,
+            _params,
+            source,
+            editModuleId: editModuleId,
+            keep: parametersOnly
+                ? (p) =>
+                      preserveOnRandomize(p) || (lockPower && p.id == 'power')
+                : _keepOnRandomize,
+          );
     if (parametersOnly && target == null) {
       // Fixed formulas such as Mandelbrot expose detail and escape settings
       // instead of a shape control. Respect explicit schema exclusions.
@@ -771,6 +775,7 @@ class FractalController extends ChangeNotifier {
         _params,
         source,
         editModuleId: editModuleId,
+        editZoom: _view.zoom,
         keep: (p) => p.preserveOnRandomize ||
             (p.id != 'iterations' && p.id != 'bailout'),
       );
@@ -808,6 +813,23 @@ class FractalController extends ChangeNotifier {
       'randomize',
       'Randomized params for ${_module.id}',
     );
+  }
+
+  Map<String, Object> _randomTrace(AttractorSystem system, Random source) {
+    final current = _params['traceBands'] as int;
+    // The 192px audit rules out sparse starts and low-contrast pairs. Keep
+    // the slider continuous: even an interrupted glide needs a successor.
+    final lengths = switch (system) {
+      AttractorSystem.rossler3d => const [32, 64],
+      AttractorSystem.dadras => const [16, 32, 64],
+      AttractorSystem.fourWing => const [8, 16, 48],
+      AttractorSystem.lorenz3d ||
+      AttractorSystem.thomas => const [16, 32, 48, 64],
+      _ => const [8, 16, 32, 48, 64],
+    };
+    final gap = system == AttractorSystem.thomas ? 24 : 16;
+    final choices = lengths.where((n) => (n - current).abs() >= gap).toList();
+    return {..._params, 'traceBands': choices[source.nextInt(choices.length)]};
   }
 
   (Map<String, Object>, FractalViewState)? _randomBuiltInPreset(Random random) {

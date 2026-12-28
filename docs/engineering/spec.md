@@ -39,6 +39,16 @@ frozen PNGs redraw the selected camera at output resolution. This adds no
 precision tier or Rust session support. The original planar IDs, serialized
 projections and 5,000/20,000 trajectory defaults are unchanged.
 
+On all eleven finite trajectories, **Trace length** (`traceBands`) draws the
+first 8–64 of 64 time-ordered path bands. Missing values and Reset parameters
+use all 64. The full sample cache, projection, bounds and palette denominator
+stay fixed. Shorter Four Wing and Bouali traces use a heavier stroke because
+later samples settle or repeatedly cover the same narrow path. At 64 the
+original stroke returns. Edit samples separated lengths from 8, 16, 32, 48 and
+64, excluding sparse or low-contrast choices per system. Hold Edit to set any
+integer length. Saved views, links and frozen exports retain it; Classic shader
+maps ignore it and hide its slider.
+
 Cubic Quaternion Julia (`quaternion_julia_cubic_3d`) uses the quadratic
 camera and real-first coordinates (x, y, z, sliceW). It iterates q³ + c
 with a fixed four-component constant. The shared 3D slots carry degree 3,

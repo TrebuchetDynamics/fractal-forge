@@ -98,6 +98,7 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
 
   final defaults = _resolveEscapeTimeDefaults(config);
 
+  final trajectory = OrbitTrajectorySettings.defaultsForOrNull(config.id);
   final parameters = [
     CommonFractalParams.iterations(
       defaultValue: defaults.iterations,
@@ -114,6 +115,7 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
         randomMax: config.id == 'mandelbrot_tex' ? 6 : null,
       ),
     ...config.extraParams,
+    if (trajectory != null) CommonFractalParams.traceBands(),
   ];
 
   final defaultParams = <String, Object>{
@@ -121,12 +123,12 @@ FractalModule buildEscapeTimeModule(EscapeTimeConfig config) {
     'bailout': config.defaultBailout,
     'colorScheme': config.defaultColorScheme,
     if (config.usesPaletteSampler) 'colorCount': 64,
+    if (trajectory != null) 'traceBands': 64,
   };
   for (final p in config.extraParams) {
     defaultParams[p.id] = p.defaultValue;
   }
 
-  final trajectory = OrbitTrajectorySettings.defaultsForOrNull(config.id);
   final hasClassicMap = trajectory?.hasClassicMap ?? false;
   final defaultPreset = catalogPreset(
     id: '${config.id}-default',

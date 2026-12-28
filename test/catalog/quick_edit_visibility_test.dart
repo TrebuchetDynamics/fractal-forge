@@ -10,11 +10,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart' show RenderRepaintBoundary;
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/models/history/history_entry.dart';
 import 'package:flutter_fractals/core/models/number_wall_model.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/fractals/langton_ant_frame.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
+import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_service.dart';
 import 'package:flutter_fractals/core/services/storage/history_store.dart';
@@ -319,6 +321,10 @@ Future<Map<String, Object>> _series(
         if (before[key] != after[key]) key,
     ]..sort();
     row['changedKeys'] = keys;
+    if (c.view.trajectory != null) {
+      expect(keys, ['traceBands'], reason: '$row');
+      row['traceBands'] = after['traceBands']!;
+    }
     expect(_camera(c), camera, reason: '$row');
     expect(c.module.id, row['resolved'], reason: '$row');
     if (wall) {
@@ -414,7 +420,8 @@ Future<void> _audit() async {
               rows,
             );
             if (c.module.id != id) aliases[id] = c.module.id;
-            if (flags.isEmpty) continue;
+            final orbit = c.view.trajectory != null;
+            if (flags.isEmpty && !orbit) continue;
             var result = _summary(flags);
             if (id != 'number_wall') {
               final confirmation = await _series(
@@ -426,6 +433,11 @@ Future<void> _audit() async {
                 captures,
                 rows,
               );
+              if (orbit) {
+                // The coarse pass can hide a sparse or low-contrast prefix.
+                expect(confirmation, isEmpty, reason: '$key/$mode at 192px');
+                if (flags.isEmpty) continue;
+              }
               result +=
                   ' | 192: ${confirmation.isEmpty ? 'clear' : _summary(confirmation)}';
             }
@@ -584,6 +596,9 @@ Future<void> _viewer(WidgetTester tester, String id) async {
 
   final edit = find.byKey(const ValueKey('viewerControlsButton'));
   final undo = find.byKey(const ValueKey('viewerPreviousFractalButton'));
+  AttractorTrajectoryPainter livePainter() =>
+      tester.widget<CustomPaint>(ready).painter! as AttractorTrajectoryPainter;
+  final cached = orbit ? livePainter().trajectory : null;
   final opening = await canvas('opening');
   expect(listEquals(opening, await canvas('repeat')), isTrue);
   expect(editPixels(opening, opening).dominant, lessThan(.97));
@@ -603,16 +618,20 @@ Future<void> _viewer(WidgetTester tester, String id) async {
     final draw = await canvas(phase);
     final pixels = editPixels(opening, draw);
     print('$id $phase canvas: $pixels');
+    expect(pixels.changed, greaterThanOrEqualTo(.01));
     if (orbit) {
       // Compare against the frozen painter, not the Classic shader or chrome.
+      final painter = livePainter();
+      expect(painter.trajectory, same(cached));
       final frozen = (await tester.runAsync(() => _capture(c, 192)))!;
-
-      expect(
-        pixels.changed < .01,
-        editPixels(frozenOpening!.pixels, frozen.pixels).changed < .01,
+      final livePixels = await tester.runAsync(
+        () async => _rgba(await painter.image(192, 192)),
       );
-    } else {
-      expect(pixels.changed, greaterThanOrEqualTo(.01));
+      expect(livePixels, frozen.pixels);
+      expect(
+        editPixels(frozenOpening!.pixels, frozen.pixels).changed,
+        greaterThanOrEqualTo(.01),
+      );
     }
     await tester.tap(undo);
     await tester.pump();
@@ -626,6 +645,19 @@ Future<void> _viewer(WidgetTester tester, String id) async {
   expect(find.byType(FractalControlsHud), findsOneWidget);
   expect(c.params, start);
   expect(listEquals(await canvas('hold'), opening), isTrue);
+  c.removeListener(check);
+  if (orbit) {
+    final label = find.text('Trace length');
+    expect(label, findsOneWidget);
+    if (c.view.trajectory!.hasClassicMap) {
+      await c.applyPreset(c.module.builtInPresets.single);
+      await tester.pumpAndSettle();
+      expect(label, findsNothing);
+      c.resetView();
+      await tester.pumpAndSettle();
+      expect(label, findsOneWidget);
+    }
+  }
   await tester.pumpWidget(const SizedBox.shrink());
 }
 
@@ -680,7 +712,90 @@ void main() {
     final palettes = await PaletteService.create();
     addTearDown(palettes.dispose);
   });
-  for (final id in ['julia', 'f0053_chen_attractor']) {
+  test(
+    'old and shortened orbits replay through storage, links and export',
+    () async {
+      final registry = ModuleRegistry();
+      final c = FractalController(registry);
+      addTearDown(c.dispose);
+      final presets = await PresetStore.create();
+      final history = await HistoryStore.create();
+      for (final id in ['lorenz_3d', 'f0053_chen_attractor']) {
+        final module = registry.byId(id);
+        await _open(c, module, false);
+        final full = await _capture(c, 192);
+        final camera = _camera(c);
+        c.updateParam('traceBands', -1);
+        expect(c.params['traceBands'], 8);
+        c.updateParam('traceBands', 23.4);
+        expect(c.params['traceBands'], 23);
+        final short = await _capture(c, 192);
+        expect(editPixels(full.pixels, short.pixels).changed, greaterThan(.01));
+        final shortened = c.params;
+        for (final legacy in [true, false]) {
+          final params = {...shortened};
+          if (legacy) params.remove('traceBands');
+          final preset = module.defaultPreset.copyWith(
+            params: params,
+            view: c.view,
+            isBuiltIn: false,
+          );
+          await presets.saveUserPreset(preset);
+          await history.saveHistory([
+            HistoryEntry(
+              id: 'saved',
+              moduleId: id,
+              params: params,
+              view: c.view,
+              visitedAt: DateTime.utc(2026),
+            ),
+          ]);
+          final uri = DeepLinkService.buildWebUri(
+            moduleId: id,
+            params: params,
+            view: c.view,
+          );
+          final link = DeepLinkService.parseIncomingLink(uri.toString())!;
+          Future<void> check() async {
+            expect(c.params['traceBands'], legacy ? 64 : 23);
+            expect(_camera(c), camera);
+            expect(
+              (await _capture(c, 192)).pixels,
+              legacy ? full.pixels : short.pixels,
+            );
+          }
+
+          c.updateParam('traceBands', 8);
+          await c.applyPreset((await presets.loadUserPresets(id)).single);
+          await check();
+          c.updateParam('traceBands', 8);
+          final entry = history.loadHistory().single;
+          expect(
+            await c.loadState(
+              moduleId: id,
+              params: entry.params,
+              view: entry.view,
+            ),
+            isTrue,
+          );
+          await check();
+          c.updateParam('traceBands', 8);
+          expect(
+            await c.loadState(
+              moduleId: link.type,
+              params: link.toParams(),
+              view: link.toViewState(),
+            ),
+            isTrue,
+          );
+          await check();
+        }
+        c.resetParams();
+        expect((await _capture(c, 192)).pixels, full.pixels);
+      }
+    },
+  );
+  for (final id in ['julia', 'lorenz_3d', 'f0053_chen_attractor']) {
     testWidgets(
       'viewer quick Edit canvas $id',
       (tester) => _viewer(tester, id),

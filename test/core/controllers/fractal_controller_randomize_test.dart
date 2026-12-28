@@ -99,6 +99,42 @@ void main() {
     }
   });
 
+  test('Edit skips equivalent shader levels between reviewed values', () {
+    // An interrupted glide can be closer to the next slider value while
+    // still rendering exactly the previous depth or capped loop count.
+    for (final (id, current, equivalent) in [
+      ('levy_c_curve', 74, 64),
+      ('levy_c_curve', 79, 80),
+      ('moore_curve', 50, 60),
+      ('sierpinski_arrowhead', 49, 40),
+      ('farey_diagram', 225, 500),
+      ('f0209_peter_de_jong_attractor', 220, 500),
+    ]) {
+      controller.selectModule(registry.byId(id), animate: false);
+      for (var seed = 0; seed < 10; seed++) {
+        controller.updateParam('iterations', current);
+        controller.randomizeEditParams(animate: false, random: Random(seed));
+        expect(
+          controller.params['iterations'],
+          isNot(isIn([current, equivalent])),
+          reason: '$id seed $seed',
+        );
+      }
+    }
+  });
+
+  test('Edit stays put when zoom maps all reviewed orbits to one parity', () {
+    controller.selectModule(registry.byId('barnsley_j1'), animate: false);
+    controller.updateView(controller.view.copyWith(zoom: 2.2));
+    // At this zoom the renderer scales 20 and 21 to 22 and 24.
+    controller.updateParam('iterations', 20);
+    final before = controller.params;
+    final camera = _camera(controller.view);
+    controller.randomizeEditParams(animate: false, random: Random(0));
+    expect(controller.params, before);
+    expect(_camera(controller.view), camera);
+  });
+
   test('Mandelbrot DE Edit keeps the measured depth and radius together', () {
     controller.selectModule(registry.byId('mandelbrot_de'), animate: false);
     for (final pair in [(20, 8.0), (350, 4.0), (20, 8.0)]) {
@@ -266,6 +302,63 @@ void main() {
       controller.randomizeParams(animate: false, random: Random(1));
       expect(_camera(controller.view), isNot(start));
       expect(controller.params, params);
+    },
+  );
+
+  testWidgets('a second Edit starts at the visible trace mid-glide', (
+    tester,
+  ) async {
+    for (final id in ['lorenz_3d', 'chen']) {
+      controller.selectModule(registry.byId(id), animate: false);
+      final camera = _camera(controller.view);
+      controller.randomizeEditParams(random: Random(1));
+      await tester.pump(const Duration(milliseconds: 96));
+      final mid = controller.params['traceBands'] as int;
+      expect(mid, lessThan(64));
+      expect(controller.isAnimatingParams, isTrue);
+      controller.randomizeEditParams(random: Random(2));
+      expect(controller.params['traceBands'], mid);
+      await tester.pump(const Duration(milliseconds: 600));
+      final end = controller.params['traceBands'] as int;
+      expect((end - mid).abs(), greaterThanOrEqualTo(16));
+      expect(_camera(controller.view), camera);
+    }
+  });
+
+  test(
+    'only active trajectories draw trace length, even between stops',
+    () async {
+      for (final module in registry.modules) {
+        final orbit = module.defaultPreset.view.trajectory;
+        final schema = module.parameters.where((p) => p.id == 'traceBands');
+        if (orbit == null) {
+          expect(schema, isEmpty, reason: module.id);
+          continue;
+        }
+        expect(schema.single.preserveOnRandomize, isTrue);
+        controller.selectModule(module, animate: false);
+        final opening = controller.params;
+        expect(opening['traceBands'], 64);
+        for (var start = 8; start <= 64; start++) {
+          controller.updateParam('traceBands', start);
+          controller.randomizeEditParams(animate: false, random: Random(start));
+          final n = controller.params['traceBands'] as int;
+          expect(n, isIn([8, 16, 32, 48, 64]));
+          expect((start - n).abs(), greaterThanOrEqualTo(16));
+          expect(controller.params, {...opening, 'traceBands': n});
+        }
+        controller.updateParam('traceBands', 23);
+        controller.randomizeParams(animate: false, random: Random(1));
+        expect(controller.params['traceBands'], 23);
+        if (orbit.hasClassicMap) {
+          await controller.applyPreset(module.builtInPresets.single);
+          final before = controller.params;
+          controller.randomizeEditParams(animate: false, random: Random(2));
+          expect(controller.view.trajectory, isNull);
+          expect(controller.params, isNot(before));
+          expect(controller.params['traceBands'], 64);
+        }
+      }
     },
   );
 

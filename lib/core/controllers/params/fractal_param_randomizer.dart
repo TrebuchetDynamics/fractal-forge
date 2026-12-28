@@ -343,6 +343,7 @@ Map<String, Object>? randomFractalParams(
   Map<String, Object> current,
   Random source, {
   String? editModuleId,
+  double editZoom = 1,
   bool Function(FractalParameter) keep = preserveOnRandomize,
 }) {
   if (_editLevels(editModuleId) case (final id, final levels)) {
@@ -373,21 +374,51 @@ Map<String, Object>? randomFractalParams(
     };
     if (choices.length < 2) return null;
     final value = (current[id] ?? param.defaultValue) as num;
-    // Exclude the nearest level even for an interrupted animation or a
-    // manual value beyond the effective range. Some shaders quantize by
-    // orbit parity, polynomial degree or subdivision order instead.
-    final effective = switch (editModuleId) {
-      'barnsley_j1' => value.toInt().isEven ? 20 : 21,
-      'chebyshev' => 2 * (value ~/ 2),
-      'hermite' => levels[(value * 0.45).floor()],
-      'dragon_curve' => (value ~/ 14) * 14 + 7,
-      _ => snapped(value),
-    };
-    choices.remove(
-      choices.reduce(
-        (a, b) => (a - effective).abs() <= (b - effective).abs() ? a : b,
-      ),
-    );
+    // During a glide the closest slider level need not be the one on
+    // screen. Compare the shader's parity, degree, depth or loop cap first.
+    // Match PrecisionLadderPolicy.scaledGpuIterations before quantizing:
+    // even the Lévy C opening zoom scales 75 iterations to 80.
+    final scale = editZoom > 1
+        ? 1 + 0.35 * (log(editZoom) / ln10).clamp(0, 30)
+        : 1;
+    num effective(num value) {
+      final n = id == 'iterations' ? min(2000, (value * scale).round()) : value;
+      return switch (editModuleId) {
+        'barnsley_j1' => n.toInt() % 2,
+        'chebyshev' => n ~/ 2,
+        'hermite' => (n * 0.45).floor(),
+        'dragon_curve' => n ~/ 14,
+        'cantor_dust' => n ~/ 15,
+        'levy_c_curve' => min(9, n ~/ 16),
+        'pentaflake' => n ~/ 16,
+        'hexaflake' || 'sierpinski_pentagon' => n ~/ 18,
+        'greek_cross_fractal' || 'vicsek_fractal' => n ~/ 20,
+        'menger_3d_slice' => min(7, n ~/ 20),
+        'sierpinski_tetrahedron' => min(3, n ~/ 24),
+        'pythagorean_tree' => (n ~/ 30).clamp(2, 6),
+        'moore_curve' => min(8, n * 2 ~/ 25),
+        'sierpinski_arrowhead' => min(4, n * 2 ~/ 25),
+        'farey_diagram' => min(18, max(24, n) * 2 ~/ 25),
+        'f0209_peter_de_jong_attractor' => min(220, n),
+        'aizawa' || 'f0056_aizawa_attractor' => min(48, n),
+        'hofstadter_butterfly' => min(32, n),
+        _ => n,
+      };
+    }
+
+    final rounded = snapped(value);
+    final excluded = {effective(value), effective(rounded)};
+    final count = choices.length;
+    choices.removeWhere((n) => excluded.contains(effective(n)));
+    if (choices.isEmpty) return null;
+    if (choices.length == count) {
+      // Between levels or outside the reviewed range, avoid the nearest.
+      choices.remove(
+        choices.reduce(
+          (a, b) => (a - rounded).abs() <= (b - rounded).abs() ? a : b,
+        ),
+      );
+    }
     final choice = choices.elementAt(source.nextInt(choices.length));
     // At the DE opening, reducing iterations alone changes only 4.94%.
     // The shallow pass needs the wider escape radius (5.13%).

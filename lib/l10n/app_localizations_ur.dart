@@ -5294,6 +5294,9 @@ class AppLocalizationsUr extends AppLocalizations {
   String get dimensionKaleidoscope => 'عکس بین';
 
   @override
+  String get paramTraceBands => 'راستے کی لمبائی';
+
+  @override
   String get paramIterations => 'تکرار';
 
   @override

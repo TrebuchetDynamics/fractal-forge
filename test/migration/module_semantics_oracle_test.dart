@@ -1181,14 +1181,40 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/controllers/params/fractal_param_randomizer.dart',
   ]));
   applyTransition(visibleRules);
-  final editRanges = jsonDecode(File(
-          'migration/oracles/module-semantics-source-transition-1146.json')
-      .readAsStringSync()) as Map;
-  expect(editRanges.keys, unorderedEquals([
-    self,
-    'lib/core/controllers/fractal_controller.dart',
-    'lib/core/controllers/params/fractal_param_randomizer.dart',
-  ]));
+  final traceBands =
+      jsonDecode(
+            File(
+              'migration/oracles/module-semantics-source-transition-1145.json',
+            ).readAsStringSync(),
+          )
+          as Map;
+  expect(
+    traceBands.keys,
+    unorderedEquals([
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/modules/builders/escape_time/builder.dart',
+      'lib/core/modules/builders/shared_catalogs/shared_exact_attractor_catalog.dart',
+      'lib/core/modules/common_params.dart',
+      'lib/core/modules/fractals/trajectory_3d_module.dart',
+      ...languages.keys,
+    ]),
+  );
+  applyTransition(traceBands);
+  final editRanges =
+      jsonDecode(
+            File(
+              'migration/oracles/module-semantics-source-transition-1146.json',
+            ).readAsStringSync(),
+          )
+          as Map;
+  expect(
+    editRanges.keys,
+    unorderedEquals([
+      self,
+      'lib/core/controllers/fractal_controller.dart',
+      'lib/core/controllers/params/fractal_param_randomizer.dart',
+    ]),
+  );
   applyTransition(editRanges);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '

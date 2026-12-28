@@ -2274,6 +2274,7 @@
     "description": "Invariant: 3D is the standard dimension abbreviation used in the catalog. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "बहुरूपदर्शी",
+  "paramTraceBands": "पथ की लंबाई",
   "paramIterations": "पुनरावृत्तियाँ",
   "moduleFeedbackLoop": "प्रतिपुष्टि चक्र",
   "feedbackRotation": "प्रति फ़्रेम घुमाव (°)",
