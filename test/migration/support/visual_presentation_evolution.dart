@@ -2174,6 +2174,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/chrome/viewer_panel.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('COLOR-EXPANDED-HEIGHT-1138', [
+    'lib/features/viewer/chrome/viewer_panel.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
