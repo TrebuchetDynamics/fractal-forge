@@ -2148,6 +2148,7 @@
     "description": "Invariant: 3D is the compact dimension notation. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "বিচিত্রদর্শী",
+  "paramTraceBands": "পথের দৈর্ঘ্য",
   "paramIterations": "পুনরাবৃত্তি",
   "moduleFeedbackLoop": "প্রতিক্রিয়া চক্র",
   "feedbackRotation": "প্রতি ফ্রেমে ঘূর্ণন (°)",

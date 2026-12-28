@@ -5396,6 +5396,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get dimensionKaleidoscope => 'Калейдоскоп';
 
   @override
+  String get paramTraceBands => 'Длина следа';
+
+  @override
   String get paramIterations => 'Итерации';
 
   @override

@@ -1793,6 +1793,7 @@
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the standard compact dimension label in Filipino. Compact abbreviation for spatial dimension."},
   "dimensionKaleidoscope": "Kaleydoskopyo",
+  "paramTraceBands": "Haba ng bakas",
   "paramIterations": "Mga pag-uulit",
   "moduleFeedbackLoop": "Paulit-ulit na paggamit ng huling frame",
   "feedbackRotation": "Ikot bawat frame (°)",

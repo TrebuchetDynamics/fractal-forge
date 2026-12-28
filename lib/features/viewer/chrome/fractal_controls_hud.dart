@@ -246,7 +246,11 @@ class _FractalControlsHudState extends State<FractalControlsHud> {
     final sequence = controller.params['sequence'];
     final showRateC = sequence == 3 || sequence == 4;
     final parameters = controller.module.parameters.where(
-        (p) => p.showInControls && (p.id != 'rateC' || showRateC));
+      (p) =>
+          p.showInControls &&
+          (p.id != 'rateC' || showRateC) &&
+          (p.id != 'traceBands' || controller.view.trajectory != null),
+    );
     // Keep core rows first, then module-specific rows. The phone editor steps
     // through exactly the slider rows from this same list.
     final hudParameters = [

@@ -2133,6 +2133,7 @@
     "description": "Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "กล้องสลับลาย",
+  "paramTraceBands": "ความยาวเส้นทาง",
   "paramIterations": "จำนวนรอบ",
   "moduleFeedbackLoop": "วงจรป้อนกลับ",
   "feedbackRotation": "การหมุนต่อเฟรม (°)",

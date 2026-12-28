@@ -5119,6 +5119,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get dimensionKaleidoscope => '萬花筒';
 
   @override
+  String get paramTraceBands => '軌跡長度';
+
+  @override
   String get paramIterations => '迭代次數';
 
   @override

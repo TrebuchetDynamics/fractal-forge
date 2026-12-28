@@ -44,14 +44,37 @@ void main() {
       );
       final text = '${jsonEncode(trace)}\n';
       final retained = File(_retained).readAsStringSync();
-      expect(jsonDecode(retained)['samples'], [
+      expect(
+        sha256.convert(utf8.encode(retained)).toString(),
+        '7d25d28417a972ec81db50b4f6ee7abf56fae7080648ec7dccb029e0c30b74e0',
+      );
+      final expected = jsonDecode(retained) as Map;
+      final transition =
+          jsonDecode(
+                File(
+                  'migration/oracles/morph-source-transition-1145.json',
+                ).readAsStringSync(),
+              )
+              as Map;
+      expect(
+        transition.keys,
+        unorderedEquals([
+          'lib/core/controllers/fractal_controller.dart',
+          'test/migration/morph_differential_test.dart',
+        ]),
+      );
+      for (final path in transition.keys) {
+        expect(expected['sha256'][path], transition[path]['before']);
+        expected['sha256'][path] = transition[path]['after'];
+      }
+      expect(expected['samples'], [
         for (final row in morphSamples) row.toJson(),
       ]);
       expect(trace['flutter'], '3.47.9');
       expect(trace['dart'], '3.13.7');
       expect(
         text,
-        retained,
+        '${jsonEncode(expected)}\n',
         reason: 'Controller trace or source hashes changed',
       );
       if (_output.isNotEmpty) {

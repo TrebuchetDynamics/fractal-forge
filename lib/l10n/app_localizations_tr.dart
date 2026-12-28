@@ -5307,6 +5307,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get dimensionKaleidoscope => 'Kaleydoskop';
 
   @override
+  String get paramTraceBands => 'İz uzunluğu';
+
+  @override
   String get paramIterations => 'Yinelemeler';
 
   @override

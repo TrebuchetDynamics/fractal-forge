@@ -12,7 +12,7 @@ FractalModule buildTrajectory3DModule(String id) {
     id: '$id-default',
     moduleId: id,
     name: 'Classic',
-    params: const {'colorScheme': 0},
+    params: const {'colorScheme': 0, 'traceBands': 64},
     view: FractalViewState(
       pan: Vector2.zero(),
       zoom: 1,
@@ -25,7 +25,10 @@ FractalModule buildTrajectory3DModule(String id) {
     displayName: (l) => lorenz ? l.moduleLorenz3D : l.moduleRossler3D,
     dimension: FractalDimension.threeD,
     shaderAsset: '',
-    parameters: [CommonFractalParams.colorScheme4()],
+    parameters: [
+      CommonFractalParams.colorScheme4(),
+      CommonFractalParams.traceBands(),
+    ],
     defaultPreset: preset,
     builtInPresets: [preset],
     setUniforms: (_, _, _, _) =>

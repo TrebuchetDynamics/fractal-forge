@@ -5393,6 +5393,9 @@ class AppLocalizationsFr extends AppLocalizations {
   String get dimensionKaleidoscope => 'Kaléidoscope';
 
   @override
+  String get paramTraceBands => 'Longueur du tracé';
+
+  @override
   String get paramIterations => 'Itérations';
 
   @override

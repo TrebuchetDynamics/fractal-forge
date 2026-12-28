@@ -2136,6 +2136,7 @@
     "description": "Invariant: Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "Калейдоскоп",
+  "paramTraceBands": "Довжина сліду",
   "paramIterations": "Ітерації",
   "moduleFeedbackLoop": "Петля зворотного зв’язку",
   "feedbackRotation": "Поворот за кадр (°)",

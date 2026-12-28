@@ -2241,6 +2241,7 @@
     "description": "Invariant: 3D is the standard compact dimension label in Korean. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "만화경",
+  "paramTraceBands": "궤적 길이",
   "paramIterations": "반복 횟수",
   "moduleFeedbackLoop": "피드백 루프",
   "feedbackRotation": "프레임당 회전각(°)",

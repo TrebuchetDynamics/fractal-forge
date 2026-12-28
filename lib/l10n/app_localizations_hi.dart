@@ -5290,6 +5290,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get dimensionKaleidoscope => 'बहुरूपदर्शी';
 
   @override
+  String get paramTraceBands => 'पथ की लंबाई';
+
+  @override
   String get paramIterations => 'पुनरावृत्तियाँ';
 
   @override

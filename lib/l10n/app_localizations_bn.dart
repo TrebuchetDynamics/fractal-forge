@@ -5305,6 +5305,9 @@ class AppLocalizationsBn extends AppLocalizations {
   String get dimensionKaleidoscope => 'বিচিত্রদর্শী';
 
   @override
+  String get paramTraceBands => 'পথের দৈর্ঘ্য';
+
+  @override
   String get paramIterations => 'পুনরাবৃত্তি';
 
   @override

@@ -253,6 +253,7 @@ FractalModule _buildSharedExactAttractorModule(
       'iterations': 360,
       'bailout': 8.0,
       'colorScheme': 0,
+      if (trajectory != null) 'traceBands': 64,
     },
     view: FractalViewState(
       pan: Vector2.zero(),
@@ -271,6 +272,7 @@ FractalModule _buildSharedExactAttractorModule(
       CommonFractalParams.iterations(defaultValue: 360, max: 500),
       CommonFractalParams.bailout(defaultValue: 8.0),
       CommonFractalParams.colorScheme64(defaultValue: 0),
+      if (trajectory != null) CommonFractalParams.traceBands(),
     ],
     defaultPreset: defaultPreset,
     builtInPresets: [

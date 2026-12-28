@@ -5402,6 +5402,9 @@ class AppLocalizationsPl extends AppLocalizations {
   String get dimensionKaleidoscope => 'Kalejdoskop';
 
   @override
+  String get paramTraceBands => 'Długość śladu';
+
+  @override
   String get paramIterations => 'Iteracje';
 
   @override

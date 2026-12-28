@@ -1998,6 +1998,7 @@
     "description": "Invariant: 3D is the conventional dimension abbreviation in Portuguese."
   },
   "dimensionKaleidoscope": "Caleidoscópio",
+  "paramTraceBands": "Comprimento do traço",
   "paramIterations": "Iterações",
   "moduleFeedbackLoop": "Ciclo de realimentação",
   "feedbackRotation": "Rotação por quadro (°)",

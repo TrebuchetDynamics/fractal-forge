@@ -2136,6 +2136,7 @@
     "description": "Invariant: 3D is the standard dimension abbreviation in Chinese interfaces. Compact abbreviation for spatial dimension."
   },
   "dimensionKaleidoscope": "萬花筒",
+  "paramTraceBands": "軌跡長度",
   "paramIterations": "迭代次數",
   "moduleFeedbackLoop": "回饋迴路",
   "feedbackRotation": "每格旋轉角度（°）",
