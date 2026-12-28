@@ -58,25 +58,54 @@ void main() {
     addTearDown(tester.view.resetDevicePixelRatio);
     addTearDown(tester.view.resetPhysicalSize);
 
-    for (final id in ['mandelbrot', 'mandelbulb']) {
+    const large = VisualDensity(
+      horizontal: VisualDensity.maximumDensity,
+      vertical: VisualDensity.maximumDensity,
+    );
+    for (final (id, density) in [
+      for (final id in [
+        'mandelbrot',
+        'mandelbulb',
+        'f1030_martin_hopalong_tight',
+        'f1035_martin_hopalong_spider',
+      ])
+        for (final density in [VisualDensity.standard, large]) (id, density),
+    ]) {
       harness.controller.selectModule(harness.registry.byId(id));
       await tester.pumpWidget(
-        harness.wrapScaffold(const FractalControlsHud(), theme: AppTheme.dark),
+        harness.wrapScaffold(
+          const FractalControlsHud(),
+          theme: AppTheme.dark.copyWith(visualDensity: density),
+        ),
       );
       await tester.pumpAndSettle();
       final left = tester.getTopLeft(find.text('Current rule / formula')).dx;
       expect(left, closeTo(10, 1));
+      for (final formula in [
+        find.byKey(const Key('currentMathematicalFormula')),
+        find.text('Formula details'),
+      ]) {
+        expect(tester.getTopLeft(formula).dx, closeTo(left, 1));
+      }
       for (final label in [
         'Iterations',
-        if (id == 'mandelbulb') ...['Bailout', 'Power', 'Steps', 'Variant'],
+        if (id != 'mandelbrot') 'Bailout',
+        if (id == 'mandelbulb') ...['Power', 'Steps', 'Variant'],
         'Kaleidoscope',
       ]) {
         final text = find.text(label);
         expect(
           tester.getTopLeft(text).dx,
           closeTo(left, 1),
-          reason: '$id $label',
+          reason: '$id $density $label',
         );
+        if (label == 'Iterations' || label == 'Bailout') {
+          final row = find.widgetWithText(TextButton, label);
+          final size = tester.getSize(row);
+          expect(size.width, 355); // Full width minus the two 10 dp insets.
+          // Preserve the pre-fix vertical padding at maximum density.
+          expect(size.height, greaterThanOrEqualTo(density == large ? 76 : 48));
+        }
         final style = tester
             .widget<RichText>(
               find.descendant(of: text, matching: find.byType(RichText)),
