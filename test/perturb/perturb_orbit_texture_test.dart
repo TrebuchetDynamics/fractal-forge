@@ -2,7 +2,9 @@ import 'dart:math' as math;
 import 'dart:typed_data';
 import 'dart:ui' as ui;
 
+import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
+import 'package:flutter_fractals/core/services/rendering/deep_reference_orbit.dart';
 import 'package:flutter_fractals/core/services/rendering/perturb_orbit_texture.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -106,6 +108,26 @@ void main() {
       expect(await readback(image), bytes);
     },
   );
+
+  test('tiny fold components retain separate scales and signs', () async {
+    final orbit = await computeDeepReferenceOrbit(
+      c: DeepPoint.parse('1e-60', '-1e-40', bits: 320),
+      maxIterations: 1,
+      formula: DeepOrbitFormula.burningShip,
+    );
+    final bytes = encodeOrbitFloat32(orbit.gpuZs, scales: orbit.scales);
+    final image = rasterizeDeepOrbitBytes(bytes, orbit.length);
+    addTearDown(image.dispose);
+    expect(await readback(image), bytes);
+    final rgb = [
+      for (var i = 12; i < 24; i++)
+        if (i % 4 != 3) bytes[i],
+    ];
+    final x = _decodeBinary32(rgb, 0) * math.pow(2.0, -96 * (rgb[8] % 16));
+    final y = _decodeBinary32(rgb, 4) * math.pow(2.0, -96 * (rgb[8] ~/ 16));
+    expect(x, closeTo(1e-60, 1e-67));
+    expect(y, closeTo(-1e-40, 1e-47));
+  });
 
   test(
     'float32 encoder preserves raw exponent-zero and special bit patterns',

@@ -16,13 +16,7 @@ void main() {
     final clock = Stopwatch()..start();
     final mandelbrot = DeepPoint.parse('0', '1', bits: _bits);
     final juliaC = DeepPoint.parse('-0.8', '0.156', bits: _bits);
-    // The repelling fixed point (1 - sqrt(1 - 4c)) / 2, evaluated in
-    // decimal with 105 significant digits before rounding to this grid.
-    final juliaCenter = DeepPoint.parse(
-      '-0.52750311864353461078974640244491533756674594781170816033987519700320301109745138718922408418720970362853',
-      '0.0759121783522878670718141948263480463664221948479780225397325934491868915030789599073183885536208357915215',
-      bits: _bits,
-    );
+    final juliaCenter = juliaBoundary(_bits);
     final paletteBytes = Uint8List.fromList([
       for (var i = 0; i < 256; i++) ...[i, (i * 3) % 256, 255 - i, 255],
     ]);
@@ -104,6 +98,48 @@ void main() {
     print('Deep zoom oracle: ${clock.elapsedMilliseconds} ms');
     expect(clock.elapsed, lessThan(const Duration(seconds: 60)));
   }, timeout: const Timeout(Duration(seconds: 60)));
+
+  for (final zoom in scaledZooms) {
+    test('scaled boundary and control samples at $zoom on a finer grid', () {
+      const bits = 320, fine = bits + 128;
+      expect(bits, greaterThanOrEqualTo(DeepPoint.bitsForZoom(zoom)));
+      for (final (formula, center) in [
+        (DeepOracleFormula.mandelbrot, DeepPoint.parse('0', '1', bits: bits)),
+        (DeepOracleFormula.burningShip, shipBoundary(bits)),
+        (DeepOracleFormula.julia, juliaBoundary(bits)),
+        (DeepOracleFormula.mandelbrot, DeepPoint.parse('0', '0', bits: bits)),
+        (DeepOracleFormula.mandelbrot, DeepPoint.parse('2', '0', bits: bits)),
+      ]) {
+        final julia = formula == DeepOracleFormula.julia;
+        final iterations = julia ? juliaBoundaryIterations(zoom) : 512;
+        final c = julia ? DeepPoint.parse('-0.8', '0.156', bits: fine) : null;
+        final oracle = DeepOracle(
+          center: center,
+          zoom: zoom,
+          size: _size,
+          iterations: iterations,
+          formula: formula,
+          juliaC: c?.withBits(bits),
+        );
+        for (final (x, y) in [(0, 0), (127, 5), (63, 64), (64, 63), (39, 98)]) {
+          final point = center
+              .withBits(fine)
+              .translate((x - 63.5) / _size / zoom, (y - 63.5) / _size / zoom);
+          final direct = _directEscape(
+            c ?? point,
+            julia ? point : null,
+            iterations,
+            formula: formula,
+          );
+          expect(
+            oracle.escapeAt(x, y)?.iteration,
+            direct,
+            reason: '${formula.name} $zoom ($x,$y)',
+          );
+        }
+      }
+    });
+  }
 
   for (final formula in [
     DeepOracleFormula.burningShip,

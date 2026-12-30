@@ -1,0 +1,18 @@
+{
+  "lib/core/modules/escape_time_perturb_module.dart": {
+    "after": "93f3a08e75ad72984e63c262e84239924c8cd263e9b2797d8699600ee1e3afa3",
+    "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7"
+  },
+  "lib/core/services/rendering/deep_reference_orbit.dart": {
+    "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+    "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7"
+  },
+  "lib/core/services/rendering/perturb_orbit_texture.dart": {
+    "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+    "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "f6f8cb4c3e08d2987e876947a010a03affc7a5043436ad97dd0b71a387106b6b",
+    "before": "866e85174d8d2200e5501ee8e01721e41cb613a45238c24d14bc37ef396b706d"
+  }
+}

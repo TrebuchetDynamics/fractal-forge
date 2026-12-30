@@ -23,7 +23,7 @@ FractalRenderState _state({
   view: _julia.defaultPreset.view.copyWith(
     pan: Vector2(dx, 0),
     zoom: zoom,
-    deepAnchor: DeepPoint.parse('0', '1', bits: 100),
+    deepAnchor: DeepPoint.parse('0', '1', bits: zoom >= 1e30 ? 320 : 100),
   ),
   params: {
     'iterations': iterations,
@@ -123,6 +123,62 @@ void main() {
       expect(updates, 5);
     },
   );
+
+  test('scaled Julia binds one pixel and rejects a superseded build', () async {
+    final module = buildEscapeTimePerturbModule(_julia);
+    final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
+    final shader = program.fragmentShader();
+    addTearDown(shader.dispose);
+    const zoom = 1e60;
+    final initial = _state(zoom: zoom, c: 0);
+    final moved = _state(zoom: zoom, dx: 1 / 64 / zoom, c: 0);
+    final latest = _state(zoom: zoom, dx: 1 / 64 / zoom);
+    final obsolete = module.exactOrbitReady(initial);
+    module.setUniforms(shader, moved, _size, 0);
+    module.setUniforms(shader, latest, _size, 0);
+    final ready = module.exactOrbitReady(latest);
+    await expectLater(
+      obsolete,
+      throwsA(
+        isA<StateError>().having(
+          (e) => e.message,
+          'repair',
+          contains('superseded; retry capture'),
+        ),
+      ),
+    );
+    expect(module.hasExactOrbit(initial), isFalse);
+    await ready;
+    module.setUniforms(shader, latest, _size, 0);
+    expect(shader.getUniformFloat('uInvZoom').shaderIndex, 5);
+    expect(shader.getUniformFloat('uInvZoomExponent').shaderIndex, 20);
+    final fresh = await _pixels(shader);
+    // 2^200 / 1e60 is normal in binary32; neither raw zoom nor 1/zoom is.
+    shader.getUniformFloat('uInvZoom').set(1.6069380442589903);
+    shader.getUniformFloat('uInvZoomExponent').set(-200);
+    expect(await _pixels(shader), orderedEquals(fresh));
+    final previous = _state(zoom: zoom);
+    expect(module.hasExactOrbit(previous), isTrue);
+    module.setUniforms(shader, previous, _size, 0);
+    final reused = await _pixels(shader);
+    expect(reused, isNot(orderedEquals(fresh)));
+    shader.getUniformFloat('uRefDelta', 0).set(-1 / 64);
+    expect(await _pixels(shader), orderedEquals(reused));
+    shader.getUniformFloat('uRefDelta', 0).set(0);
+    expect(await _pixels(shader), orderedEquals(fresh));
+    final independent = buildEscapeTimePerturbModule(_julia);
+    await independent.exactOrbitReady(previous);
+    independent.setUniforms(shader, previous, _size, 0);
+    final expected = await _pixels(shader);
+    var matches = 0;
+    for (var i = 0; i < expected.length; i += 4) {
+      if (Iterable<int>.generate(
+        4,
+      ).every((c) => (expected[i + c] - reused[i + c]).abs() <= 2))
+        matches++;
+    }
+    expect(matches / (64 * 64), greaterThanOrEqualTo(0.95));
+  });
 
   test(
     'a temporary parameter change does not discard the exact reference',

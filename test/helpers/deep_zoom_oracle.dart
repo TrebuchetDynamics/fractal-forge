@@ -6,6 +6,32 @@ import 'dart:typed_data';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/services/rendering/deep_reference_orbit.dart';
 
+/// Direct-only qualification depths; these are not navigation limits.
+const scaledZooms = [1e30, 1e40, 1e60];
+
+/// Quadratic Ship critical orbit lands on a repelling fixed point at Z6.
+DeepPoint shipBoundary(int bits) => DeepPoint.parse(
+  '0.6716934933489540604199445907990651195844246888919515863869447514084736962394593004141',
+  '-0.9045312000506884715516903599308937389253366559101426730760744212141747493902584211635',
+  bits: bits,
+);
+
+/// Repelling fixed point (1 - sqrt(1 - 4c)) / 2 for c = -0.8 + 0.156i.
+DeepPoint juliaBoundary(int bits) => DeepPoint.parse(
+  '-0.52750311864353461078974640244491533756674594781170816033987519700320301109745138718922408418720970362853',
+  '0.0759121783522878670718141948263480463664221948479780225397325934491868915030789599073183885536208357915215',
+  bits: bits,
+);
+
+/// Allow roughly 105 further steps after amplification by |2Z|^n ≈ zoom.
+int juliaBoundaryIterations(double zoom) => switch (zoom) {
+  1e20 => 840,
+  1e30 => 1186,
+  1e40 => 1550,
+  1e60 => 2270,
+  _ => 1150,
+};
+
 /// Quadratic recurrence and whether to vary the parameter or initial point.
 enum DeepOracleFormula { mandelbrot, julia, burningShip, buffalo, celtic }
 

@@ -23,13 +23,19 @@ final class DeepReferenceOrbit {
   /// Packed real/imaginary pairs `Z0 ... Zn`, rounded once, ties to even.
   final Float32List zs;
 
+  /// Texture components, including scale and Julia rounding corrections.
+  final Float32List gpuZs;
+
+  /// Powers of 2^-96 per sample, real in the low nibble, imaginary in the high.
+  final Uint8List? scales;
+
   /// Number of complex samples, including `Z0` and the final state.
   int get length => zs.length ~/ 2;
 
   /// Whether the final sample exceeded the reference escape radius.
   final bool escaped;
 
-  DeepReferenceOrbit._(this.zs, this.escaped);
+  DeepReferenceOrbit._(this.zs, this.escaped, this.gpuZs, this.scales);
 }
 
 /// Computes a reference orbit asynchronously on the grid at [c].bits.
@@ -53,6 +59,47 @@ DeepReferenceOrbit _computeOrbit(
 ) {
   final (c, z0, maxIterations, formula, bailout, phoenixP) = request;
   final samples = <double>[];
+  // Keep the ordinary binary32 stream intact. For tiny components, round
+  // directly from the integer on a shifted grid, before binary32 underflow.
+  final julia = z0 != null && formula == DeepOrbitFormula.mandelbrot;
+  final residual = [0.0, 0.0];
+  final rounded = Float32List(1);
+  List<double>? gpu;
+  Uint8List? scales;
+  void append(BigInt value) {
+    final index = samples.length;
+    final depth = c.bits - value.abs().bitLength;
+    final sample = roundDeepOrbitComponent(value, c.bits);
+    var texture = sample;
+    if (depth >= 64 && value != BigInt.zero) {
+      final blocks = math.min(15, (depth + 32) ~/ 96);
+      scales ??= Uint8List(maxIterations + 1);
+      scales![index ~/ 2] |= blocks << (index.isOdd ? 4 : 0);
+      texture = roundDeepOrbitComponent(value, c.bits - blocks * 96);
+    }
+    if (julia) {
+      // A repelling fixed point multiplies the same rounding bias into dz
+      // thousands of times. Feed back the last rounding error within each
+      // run of equal binary32 components, never across a zero or scale change.
+      final axis = index % 2;
+      if (index >= 2 &&
+          sample != 0 &&
+          depth < 64 &&
+          samples[index - 2] == sample) {
+        final exact = roundDeepOrbitComponent(value, c.bits, binary32: false);
+        final corrected = exact + residual[axis];
+        rounded[0] = corrected;
+        texture = rounded[0];
+        residual[axis] = corrected - texture;
+      } else {
+        residual[axis] = 0;
+      }
+    }
+    if (texture != sample) gpu ??= List.of(samples);
+    gpu?.add(texture);
+    samples.add(sample);
+  }
+
   var escaped = false;
   for (final (x, y, outside) in _fixedOrbit(
     c,
@@ -62,11 +109,13 @@ DeepReferenceOrbit _computeOrbit(
     bailout,
     phoenixP: phoenixP,
   )) {
-    samples.add(roundDeepOrbitComponent(x, c.bits));
-    samples.add(roundDeepOrbitComponent(y, c.bits));
+    append(x);
+    append(y);
     escaped = outside;
   }
-  return DeepReferenceOrbit._(Float32List.fromList(samples), escaped);
+  final zs = Float32List.fromList(samples);
+  final gpuZs = gpu == null ? zs : Float32List.fromList(gpu!);
+  return DeepReferenceOrbit._(zs, escaped, gpuZs, scales);
 }
 
 /// Samples the same fixed-point recurrence in binary64 for the synchronous
