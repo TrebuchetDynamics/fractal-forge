@@ -8,7 +8,7 @@ precision highp float;
 uniform float uTime;
 uniform vec2  uResolution;
 uniform vec2  uCenter;
-uniform float uZoom;
+uniform float uInvZoom; // mantissa of 1/zoom
 uniform float uIterations;
 uniform float uBailout;
 uniform float uTransparentBg;
@@ -18,9 +18,10 @@ uniform float uExtra1;
 uniform float uExtra2;
 uniform float uOrbitLength; // total sample count, including the critical orbit
 uniform float uCritOffset;  // 0 when the main orbit starts at the critical point
-uniform vec2  uRefDelta;
+uniform vec2  uRefDelta; // viewport units
 uniform float uColorScheme;
 uniform vec2  uAbsoluteCenter;
+uniform float uInvZoomExponent;
 uniform sampler2D uPalette;
 uniform sampler2D uOrbit;
 
@@ -45,7 +46,7 @@ float decodeOrbitComponent(vec4 bytes) {
   return signValue * (1.0 + m / 8388608.0) * exp2(e - 127.0);
 }
 
-vec2 fetchOrbit(int n) {
+vec4 fetchOrbit(int n) {
   const int SAMPLES_PER_ROW = 341;
   int row = n / SAMPLES_PER_ROW;
   int col = (n - row * SAMPLES_PER_ROW) * 3;
@@ -55,8 +56,11 @@ vec2 fetchOrbit(int n) {
   vec3 a = floor(texture(uOrbit, uv).rgb * 255.0 + 0.5);
   vec3 b = floor(texture(uOrbit, uv + texel).rgb * 255.0 + 0.5);
   vec3 c = floor(texture(uOrbit, uv + 2.0 * texel).rgb * 255.0 + 0.5);
-  return vec2(decodeOrbitComponent(vec4(a, b.r)),
-              decodeOrbitComponent(vec4(b.gb, c.rg)));
+  // Independent component exponents preserve a tiny signed Ship fold
+  // coordinate even when the other coordinate is of order one.
+  return vec4(decodeOrbitComponent(vec4(a, b.r)),
+              decodeOrbitComponent(vec4(b.gb, c.rg)),
+              -96.0 * vec2(mod(c.b, 16.0), floor(c.b / 16.0)));
 }
 
 vec3 samplePalette(float t) {
@@ -100,18 +104,56 @@ vec3 mandelbrotPalette(float t, int scheme) {
   return clamp(col, 0.0, 1.0);
 }
 
-// Form z / (dz/dc) without squaring the small, pixel-scaled derivative.
-vec2 mandelbrotReliefNormal(vec2 z, vec2 der, float pixelStep) {
-  float largest = max(abs(der.x), abs(der.y));
-  if (largest == 0.0 || pixelStep == 0.0) return vec2(0.0);
-  vec2 d = der / largest;
-  float d2 = dot(d, d);
-  vec2 normal = cmul(z, vec2(d.x, -d.y));
-  float scale = largest * sqrt(d2) < pixelStep * 1e-6
-      ? (largest / pixelStep) * 1e12 // DF2's denominator floor.
-      : (pixelStep / largest) / d2;
+// A scaled complex value represents xy * 2^z. Keep a broad normal band
+// so long stretches of the orbit don't need a log or rescale per step.
+vec3 scaled(vec2 v, float e) {
+  float m = max(abs(v.x), abs(v.y));
+  if (m == 0.0) return vec3(0.0);
+  if (m > 4096.0 || m < 0.000244140625) {
+    float shift = floor(log2(m));
+    return vec3(v * exp2(-shift), e + shift);
+  }
+  return vec3(v, e);
+}
+
+// Only convert to a common scale for addition, never to absolute units.
+// Terms more than 120 bits below the larger scale cannot affect its sum.
+float down(float shift) {
+  return shift < -120.0 ? 0.0 : exp2(shift);
+}
+
+vec3 addScaled(vec3 a, vec3 b) {
+  if (a.xy == vec2(0.0)) return b;
+  if (b.xy == vec2(0.0)) return a;
+  float e = max(a.z, b.z);
+  return scaled(a.xy * down(a.z - e) + b.xy * down(b.z - e), e);
+}
+
+vec3 reference(vec4 z) {
+  if (z.z == z.w) return scaled(z.xy, z.z);
+  return addScaled(scaled(vec2(z.x, 0.0), z.z), scaled(vec2(0.0, z.y), z.w));
+}
+
+bool nearerZero(vec3 a, vec3 b) {
+  if (b.xy == vec2(0.0)) return false;
+  if (a.xy == vec2(0.0)) return true;
+  // Nonzero mantissas are within 2^±12, so widely separated scales
+  // decide the comparison before any (possibly underflowing) square.
+  if (abs(a.z - b.z) > 26.0) return a.z < b.z;
+  float e = max(a.z, b.z);
+  vec2 x = a.xy * down(a.z - e), y = b.xy * down(b.z - e);
+  return dot(x, x) < dot(y, y);
+}
+
+// DF2 normal z / (dz/dc). Outside this exponent range the unnormalised
+// normal rounds away (including DF2's denominator floor for small der).
+vec2 mandelbrotReliefNormal(vec2 z, vec3 der) {
+  if (abs(der.z) > 100.0) return vec2(0.0);
+  float d2 = dot(der.xy, der.xy);
+  vec2 normal = cmul(z, vec2(der.x, -der.y));
+  float weight = min(exp2(der.z) * 1e12, exp2(-der.z) / max(d2, 1e-12));
   float nLen = length(normal);
-  return nLen * scale > 1e-6 ? normal / nLen : normal * scale;
+  return nLen * weight > 1e-6 ? normal / nLen : normal * weight;
 }
 
 vec2 deltaMandelbrot(vec2 Zn, vec2 dz, vec2 dc) {
@@ -124,10 +166,11 @@ float diffabs(float c, float d) {
                   : (c + d > 0.0 ? 2.0 * c + d : -d);
 }
 
-vec2 deltaBurningShip(vec2 Zn, vec2 dz, vec2 dc) {
-  // Fold the components of Z before squaring.
-  vec2 dw = vec2(diffabs(Zn.x, dz.x), diffabs(Zn.y, dz.y));
-  return deltaMandelbrot(abs(Zn), dw, dc);
+// Express the reference in delta units for diffabs. Beyond this range
+// only its sign matters: nonzero stored components are at least 2^-64.
+float foldDelta(float c, float shift, float d) {
+  if (shift > 80.0 && c != 0.0) return c < 0.0 ? -d : d;
+  return diffabs(c * down(min(shift, 80.0)), d);
 }
 
 vec2 deltaBuffalo(vec2 Zn, vec2 dz, vec2 dc) {
@@ -191,8 +234,8 @@ void main() {
   bool mandelbrot = formula == 10;
   int scheme = int(uColorScheme);
   bool relief = mandelbrot && scheme >= 50 && scheme <= 63;
-  vec2 der = vec2(0.0);
-  float pixelStep = 1.0 / uZoom;
+  vec3 der = vec3(0.0);
+  bool quadratic = mandelbrot || formula <= 2;
 
   // Julia mode (uExtra2 > 0.5): c is constant, so the dc source term is
   // zero and the pixel offset enters through the initial delta instead
@@ -200,12 +243,14 @@ void main() {
   // Burning Ship's parameter plane has +Y up. The reference and its
   // offset are already in mathematical coordinates; flip only the pixel.
   if (formula == 2 && uExtra2 < 0.5) uv.y = -uv.y;
-  vec2 dc = uv / uZoom + uRefDelta;
-  vec2 dz = vec2(0.0);
+  vec3 source = scaled((uv + uRefDelta) * uInvZoom, uInvZoomExponent);
+  vec3 delta = vec3(0.0);
   if (uExtra2 > 0.5) {
-    dz = dc;
-    dc = vec2(0.0);
+    delta = source;
+    source = vec3(0.0);
   }
+  // Other polynomial families retain their ordinary binary32 recurrence.
+  vec2 dc = source.xy * down(source.z);
   vec2 dzPrev = vec2(0.0);
   int it = 0;
   float finalMag2 = 0.0;
@@ -214,7 +259,10 @@ void main() {
   int critOffset = int(uCritOffset);
   int end = critOffset > 0 ? critOffset : int(uOrbitLength);
   int index = 0;
-  vec2 Zn = fetchOrbit(index);
+  vec4 sampleZ = fetchOrbit(index);
+  vec3 ref = reference(sampleZ);
+  vec3 full = addScaled(ref, delta);
+  vec2 fullZ = vec2(0.0);
 
   for (int n = 0; n < MAX_ITERS; n++) {
     if (n >= maxIter) {
@@ -224,62 +272,66 @@ void main() {
 
     // Zhuoran's critical-point rebasing: keep the full state but change
     // reference to Z_0 = 0, either on cancellation or at the orbit's end.
-    vec2 fullZ = Zn + dz;
-    if (canRebase && (index + 1 == end || dot(fullZ, fullZ) < dot(dz, dz))) {
-      dz = fullZ;
+    if (canRebase && (index + 1 == end || nearerZero(full, delta))) {
+      delta = full;
       index = critOffset;
       end = int(uOrbitLength);
-      Zn = vec2(0.0);
+      ref = vec3(0.0);
+      sampleZ = vec4(0.0);
     }
-    vec2 dzNew;
 
     if (relief) {
-      // Propagate the dual part in pixel-spacing units, independent of rebase.
-      der = 2.0 * cmul(fullZ, der) + vec2(pixelStep, 0.0);
-      // Long bounded orbits can still grow a large derivative. Renormalize
-      // both terms together, retaining their ratio for the lighting step.
-      if (max(abs(der.x), abs(der.y)) > 1e12) {
-        der *= 1e-12;
-        pixelStep *= 1e-12;
+      // dz/dc = 2 z dz/dc + 1, independent of the current reference.
+      der = addScaled(scaled(2.0 * cmul(full.xy, der.xy), full.z + der.z),
+                      vec3(1.0, 0.0, 0.0));
+    }
+
+    if (quadratic) {
+      vec2 d = delta.xy;
+      vec2 z = ref.xy;
+      if (formula == 2) {
+        d = vec2(foldDelta(sampleZ.x, sampleZ.z - delta.z, d.x),
+                 foldDelta(sampleZ.y, sampleZ.w - delta.z, d.y));
+        z = abs(z);
       }
-    }
-
-    if (mandelbrot || formula == 0) {
-      dzNew = deltaMandelbrot(Zn, dz, dc);
-    } else if (formula == 1) {
-      // Legacy julia formula id: identical to Mandelbrot's delta; julia
-      // behavior comes from the uExtra2 mode (dc = 0, dz0 = offset).
-      dzNew = deltaMandelbrot(Zn, dz, dc);
-    } else if (formula == 2) {
-      dzNew = deltaBurningShip(Zn, dz, dc);
-    } else if (formula == 3) {
-      dzNew = deltaBuffalo(Zn, dz, dc);
-    } else if (formula == 4) {
-      dzNew = deltaTricorn(Zn, dz, dc);
-    } else if (formula == 5) {
-      dzNew = deltaCeltic(Zn, dz, dc);
-    } else if (formula == 6) {
-      dzNew = deltaMultibrot3(Zn, dz, dc);
-    } else if (formula == 7) {
-      dzNew = deltaMultibrot4(Zn, dz, dc);
-    } else if (formula == 8) {
-      dzNew = deltaMultibrot5(Zn, dz, dc);
+      vec3 linear = scaled(2.0 * cmul(z, d), ref.z + delta.z);
+      vec3 square = scaled(cmul(d, d), 2.0 * delta.z);
+      delta = addScaled(addScaled(linear, square), source);
     } else {
-      float p = uExtra0;
-      dzNew = 2.0 * cmul(Zn, dz) + cmul(dz, dz) + p * dzPrev + dc;
-    }
+      vec2 Zn = ref.xy * down(ref.z);
+      vec2 dz = delta.xy * down(delta.z);
+      vec2 dzNew;
+      if (formula == 3) {
+        dzNew = deltaBuffalo(Zn, dz, dc);
+      } else if (formula == 4) {
+        dzNew = deltaTricorn(Zn, dz, dc);
+      } else if (formula == 5) {
+        dzNew = deltaCeltic(Zn, dz, dc);
+      } else if (formula == 6) {
+        dzNew = deltaMultibrot3(Zn, dz, dc);
+      } else if (formula == 7) {
+        dzNew = deltaMultibrot4(Zn, dz, dc);
+      } else if (formula == 8) {
+        dzNew = deltaMultibrot5(Zn, dz, dc);
+      } else {
+        float p = uExtra0;
+        dzNew = 2.0 * cmul(Zn, dz) + cmul(dz, dz) + p * dzPrev + dc;
+      }
 
-    // Preserve the legacy heuristic for Phoenix.
-    if (!canRebase && dot(dzNew, dzNew) > dot(Zn, Zn) * 1e12) {
-      dzNew = Zn + dzNew;
-    }
+      // Preserve the legacy heuristic for Phoenix.
+      if (!canRebase && dot(dzNew, dzNew) > dot(Zn, Zn) * 1e12) {
+        dzNew = Zn + dzNew;
+      }
 
-    dzPrev = dz;
-    dz = dzNew;
+      dzPrev = dz;
+      delta = scaled(dzNew, 0.0);
+    }
     if (index + 1 < end) index++;
-    vec2 nextZ = fetchOrbit(index);
-    fullZ = (canRebase ? nextZ : Zn) + dz;
-    Zn = nextZ;
+    sampleZ = fetchOrbit(index);
+    vec3 nextZ = reference(sampleZ);
+    full = addScaled(canRebase ? nextZ : ref, delta);
+    ref = nextZ;
+    fullZ = full.xy * down(full.z);
     float mag2 = dot(fullZ, fullZ);
     if (mag2 > bailoutSq) {
       it = n;
@@ -293,7 +345,7 @@ void main() {
   float phase = uTime * 0.0001;
   if (mandelbrot) {
     // The absolute effective centre is for colour only, never for iteration.
-    vec2 c = uAbsoluteCenter + uv / uZoom;
+    vec2 c = uAbsoluteCenter + uv * uInvZoom * down(uInvZoomExponent);
     contour = 0.18 * sin(12.0 * c.x + 7.0 * c.y) +
         0.12 * cos(23.0 * length(c));
   }
@@ -318,7 +370,7 @@ void main() {
       int reliefIndex = scheme - 50;
       float angle = float(reliefIndex) * (3.14159265 / 13.0);
       vec2 lightDir = vec2(cos(angle), sin(angle));
-      vec2 normal = mandelbrotReliefNormal(Zn + dz, der, pixelStep);
+      vec2 normal = mandelbrotReliefNormal(fullZ, der);
       float light = pow(clamp((dot(normal, lightDir) + 0.5) / 1.5, 0.0, 1.0),
                         1.0 / 1.8);
       int basePalette = reliefIndex - (reliefIndex / 4) * 4;

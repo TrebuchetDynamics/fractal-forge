@@ -1,0 +1,585 @@
+{
+  "base_revision": "12f7c20bacbf4b1f63e3dee7e09dc09643a333b6",
+  "binding_changes": [
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "capabilities",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "capabilities",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "capabilities",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "48e91001cef5d9dc2547c9448bb2f085994c4267716104e62d51f514df5edaf8",
+      "before": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "map": "capabilities",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "modules",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "modules",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "modules",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "48e91001cef5d9dc2547c9448bb2f085994c4267716104e62d51f514df5edaf8",
+      "before": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "map": "modules",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "param-interpolation",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "param-interpolation",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "param-interpolation",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "21699014c6b213f0c40a60523665fd0bcf3a51096e86705996f804c81aa24213",
+      "before": "981b20513884d13af8beea415cf40dee9f853de330e2f4408ad0f904ccb6f605",
+      "map": "param-interpolation",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "0d4ade487f68a2b7036606a137c32c7653527dc00ca771a3aa173f0bbe1191ab",
+      "before": "416fe7ac423850ce64d4b6b287977900cdfc960e27150579a33976458b65fca4",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "parameters",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "parameters",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "parameters",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "48e91001cef5d9dc2547c9448bb2f085994c4267716104e62d51f514df5edaf8",
+      "before": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "map": "parameters",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "physical-events",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "physical-events",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "physical-events",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "21699014c6b213f0c40a60523665fd0bcf3a51096e86705996f804c81aa24213",
+      "before": "981b20513884d13af8beea415cf40dee9f853de330e2f4408ad0f904ccb6f605",
+      "map": "physical-events",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "0d4ade487f68a2b7036606a137c32c7653527dc00ca771a3aa173f0bbe1191ab",
+      "before": "416fe7ac423850ce64d4b6b287977900cdfc960e27150579a33976458b65fca4",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "precision-replay",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "precision-replay",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "precision-replay",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "21699014c6b213f0c40a60523665fd0bcf3a51096e86705996f804c81aa24213",
+      "before": "981b20513884d13af8beea415cf40dee9f853de330e2f4408ad0f904ccb6f605",
+      "map": "precision-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "0d4ade487f68a2b7036606a137c32c7653527dc00ca771a3aa173f0bbe1191ab",
+      "before": "416fe7ac423850ce64d4b6b287977900cdfc960e27150579a33976458b65fca4",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "presets",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "presets",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "presets",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "48e91001cef5d9dc2547c9448bb2f085994c4267716104e62d51f514df5edaf8",
+      "before": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "map": "presets",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "randomization",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "randomization",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "randomization",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "21699014c6b213f0c40a60523665fd0bcf3a51096e86705996f804c81aa24213",
+      "before": "981b20513884d13af8beea415cf40dee9f853de330e2f4408ad0f904ccb6f605",
+      "map": "randomization",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "0d4ade487f68a2b7036606a137c32c7653527dc00ca771a3aa173f0bbe1191ab",
+      "before": "416fe7ac423850ce64d4b6b287977900cdfc960e27150579a33976458b65fca4",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "reference",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "reference",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "reference",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "48e91001cef5d9dc2547c9448bb2f085994c4267716104e62d51f514df5edaf8",
+      "before": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "map": "reference",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "21699014c6b213f0c40a60523665fd0bcf3a51096e86705996f804c81aa24213",
+      "before": "981b20513884d13af8beea415cf40dee9f853de330e2f4408ad0f904ccb6f605",
+      "map": "reference",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "0d4ade487f68a2b7036606a137c32c7653527dc00ca771a3aa173f0bbe1191ab",
+      "before": "416fe7ac423850ce64d4b6b287977900cdfc960e27150579a33976458b65fca4",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "shader-contracts",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "shader-contracts",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "shader-contracts",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "48e91001cef5d9dc2547c9448bb2f085994c4267716104e62d51f514df5edaf8",
+      "before": "7096689812f8ec87038ea17de5fe9c6a0e65a69b93f7a6164022f98035a59d59",
+      "map": "shader-contracts",
+      "path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag"
+    },
+    {
+      "after": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133",
+      "before": "d82e87f3849d1a50c12de05e476106e8283b3d2d74fbd9c6a765c5141d1877c7",
+      "map": "state-replay",
+      "path": "lib/core/modules/escape_time_perturb_module.dart"
+    },
+    {
+      "after": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665",
+      "before": "a8e81c535bc87c7255c5da7f09b6d1c7772bceaf2f81b7729a8fdf84edaa55d7",
+      "map": "state-replay",
+      "path": "lib/core/services/rendering/deep_reference_orbit.dart"
+    },
+    {
+      "after": "f47f8ae019170fa705bf25430c786e47c35f4c750242d45e82e0ea357bdf7777",
+      "before": "98f63d30c753e79a17e5966fedf13072349bfd087be7b13c71952a7b3cf007d0",
+      "map": "state-replay",
+      "path": "lib/core/services/rendering/perturb_orbit_texture.dart"
+    },
+    {
+      "after": "21699014c6b213f0c40a60523665fd0bcf3a51096e86705996f804c81aa24213",
+      "before": "981b20513884d13af8beea415cf40dee9f853de330e2f4408ad0f904ccb6f605",
+      "map": "state-replay",
+      "path": "test/migration/support/provenance_transition.dart"
+    },
+    {
+      "after": "0d4ade487f68a2b7036606a137c32c7653527dc00ca771a3aa173f0bbe1191ab",
+      "before": "416fe7ac423850ce64d4b6b287977900cdfc960e27150579a33976458b65fca4",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "eb9aa3a30245eb2c046545b93d79e5b8c30d0b31538ddd2d0ba4ce15dc766e04",
+  "compiled_artifacts": [],
+  "parent_identity": "10e0c145147688616b90a802d5fd472ae2049f48217ffab4a696c26fb0f42f53",
+  "schema": 2,
+  "semantic_deltas": {
+    "shader-contracts": [
+      {
+        "after": {
+          "asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "dart_setter_abi": {
+            "reason": "Opaque UniformSetter closures are not introspected; declarations do not certify setter compatibility or a wgpu ABI.",
+            "shader_source_path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+            "source_path": "lib/core/modules/module_registry.dart",
+            "status": "unresolved"
+          },
+          "declared_in_pubspec": true,
+          "float_slot_count": 21,
+          "float_slots": [
+            {
+              "name": "uTime",
+              "slot": 0,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uResolution",
+              "slot": 1,
+              "type": "vec2",
+              "width": 2
+            },
+            {
+              "name": "uCenter",
+              "slot": 3,
+              "type": "vec2",
+              "width": 2
+            },
+            {
+              "name": "uInvZoom",
+              "slot": 5,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uIterations",
+              "slot": 6,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uBailout",
+              "slot": 7,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uTransparentBg",
+              "slot": 8,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uFormula",
+              "slot": 9,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uExtra0",
+              "slot": 10,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uExtra1",
+              "slot": 11,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uExtra2",
+              "slot": 12,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uOrbitLength",
+              "slot": 13,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uCritOffset",
+              "slot": 14,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uRefDelta",
+              "slot": 15,
+              "type": "vec2",
+              "width": 2
+            },
+            {
+              "name": "uColorScheme",
+              "slot": 17,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uAbsoluteCenter",
+              "slot": 18,
+              "type": "vec2",
+              "width": 2
+            },
+            {
+              "name": "uInvZoomExponent",
+              "slot": 20,
+              "type": "float",
+              "width": 1
+            }
+          ],
+          "includes": [
+            "flutter/runtime_effect.glsl"
+          ],
+          "module_ids": [],
+          "sampler_count": 2,
+          "samplers": [
+            {
+              "binding": 0,
+              "name": "uPalette",
+              "type": "sampler2D"
+            },
+            {
+              "binding": 1,
+              "name": "uOrbit",
+              "type": "sampler2D"
+            }
+          ],
+          "status": "declarations_resolved",
+          "unresolved": []
+        },
+        "before": {
+          "asset": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+          "dart_setter_abi": {
+            "reason": "Opaque UniformSetter closures are not introspected; declarations do not certify setter compatibility or a wgpu ABI.",
+            "shader_source_path": "shaders/escape_time_family/core/escape_time_perturb_gpu.frag",
+            "source_path": "lib/core/modules/module_registry.dart",
+            "status": "unresolved"
+          },
+          "declared_in_pubspec": true,
+          "float_slot_count": 20,
+          "float_slots": [
+            {
+              "name": "uTime",
+              "slot": 0,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uResolution",
+              "slot": 1,
+              "type": "vec2",
+              "width": 2
+            },
+            {
+              "name": "uCenter",
+              "slot": 3,
+              "type": "vec2",
+              "width": 2
+            },
+            {
+              "name": "uZoom",
+              "slot": 5,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uIterations",
+              "slot": 6,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uBailout",
+              "slot": 7,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uTransparentBg",
+              "slot": 8,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uFormula",
+              "slot": 9,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uExtra0",
+              "slot": 10,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uExtra1",
+              "slot": 11,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uExtra2",
+              "slot": 12,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uOrbitLength",
+              "slot": 13,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uCritOffset",
+              "slot": 14,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uRefDelta",
+              "slot": 15,
+              "type": "vec2",
+              "width": 2
+            },
+            {
+              "name": "uColorScheme",
+              "slot": 17,
+              "type": "float",
+              "width": 1
+            },
+            {
+              "name": "uAbsoluteCenter",
+              "slot": 18,
+              "type": "vec2",
+              "width": 2
+            }
+          ],
+          "includes": [
+            "flutter/runtime_effect.glsl"
+          ],
+          "module_ids": [],
+          "sampler_count": 2,
+          "samplers": [
+            {
+              "binding": 0,
+              "name": "uPalette",
+              "type": "sampler2D"
+            },
+            {
+              "binding": 1,
+              "name": "uOrbit",
+              "type": "sampler2D"
+            }
+          ],
+          "status": "declarations_resolved",
+          "unresolved": []
+        },
+        "path": "/payload/records/73"
+      }
+    ]
+  },
+  "task": "DEEP-ZOOM-002-SCALE"
+}

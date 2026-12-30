@@ -444,6 +444,7 @@ void main() {
       catalogFamiliesTask,
       elementaryCaTask,
       traceBandsTask,
+      scaledPerturbationTask,
     ];
     final maintenanceTasks = [
       for (final policy in maintenanceStages)

@@ -1221,6 +1221,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
       .readAsStringSync()) as Map;
   expect(catalogDeepZoom.keys, unorderedEquals(languages.keys));
   applyTransition(catalogDeepZoom);
+  final scaledPerturbation = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1166.json')
+      .readAsStringSync()) as Map;
+  expect(scaledPerturbation.keys, unorderedEquals([
+    self,
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/services/rendering/deep_reference_orbit.dart',
+    'lib/core/services/rendering/perturb_orbit_texture.dart',
+  ]));
+  applyTransition(scaledPerturbation);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

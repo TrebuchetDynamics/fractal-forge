@@ -121,7 +121,8 @@ int formulaForId(String id) {
 }
 
 /// Wraps any supported escape-time module with the perturbation-theory GPU
-/// shader at deep zoom, extending usable zoom to ~1e30.
+/// shader. Direct quadratic frames support scaled deltas through 1e60;
+/// navigation limits are owned by the precision policy.
 ///
 /// [standardModule] must have an id present in [kPerturbableEscapeTimeIds].
 EscapeTimePerturbModule buildEscapeTimePerturbModule(
@@ -188,19 +189,24 @@ final class _OrbitReference {
   final int length;
   final ui.Image image;
 
-  _OrbitReference(this.request, Float32List main, Float32List? critical)
-    : mainLength = main.length ~/ 2,
-      length = (main.length + (critical?.length ?? 0)) ~/ 2,
-      image = rasterizeDeepOrbitBytes(
-        encodeOrbitFloat32(
-          critical == null
-              ? main
-              : (Float32List(main.length + critical.length)
-                  ..setAll(0, main)
-                  ..setAll(main.length, critical)),
-        ),
-        (main.length + (critical?.length ?? 0)) ~/ 2,
-      );
+  _OrbitReference(
+    this.request,
+    Float32List main,
+    Float32List? critical, {
+    Uint8List? scales,
+  }) : mainLength = main.length ~/ 2,
+       length = (main.length + (critical?.length ?? 0)) ~/ 2,
+       image = rasterizeDeepOrbitBytes(
+         encodeOrbitFloat32(
+           critical == null
+               ? main
+               : (Float32List(main.length + critical.length)
+                   ..setAll(0, main)
+                   ..setAll(main.length, critical)),
+           scales: scales,
+         ),
+         (main.length + (critical?.length ?? 0)) ~/ 2,
+       );
 
   bool fits(_OrbitRequest desired) {
     if (request.params != desired.params ||
@@ -213,18 +219,14 @@ final class _OrbitReference {
   }
 }
 
-(double, double) _offset(
-  DeepPoint center,
-  DeepPoint reference, {
-  bool binary32 = false,
-}) {
+(double, double) _offset(DeepPoint center, DeepPoint reference) {
   final bits = math.max(center.bits, reference.bits);
   final a = center.withBits(bits), b = reference.withBits(bits);
   // Subtract on the integer grid, before rounding the small delta. Converting
   // the two absolute coordinates to doubles first loses sub-ulp navigation.
   return (
-    roundDeepOrbitComponent(a.mx - b.mx, bits, binary32: binary32),
-    roundDeepOrbitComponent(a.my - b.my, bits, binary32: binary32),
+    roundDeepOrbitComponent(a.mx - b.mx, bits, binary32: false),
+    roundDeepOrbitComponent(a.my - b.my, bits, binary32: false),
   );
 }
 
@@ -235,6 +237,7 @@ final class _PerturbOrbits extends ChangeNotifier {
   _OrbitReference? _provisional;
   Future<void>? _pending;
   _OrbitRequest? _failed;
+  _OrbitRequest? _latest;
 
   _PerturbOrbits(this.id, this.variant);
 
@@ -280,21 +283,16 @@ final class _PerturbOrbits extends ChangeNotifier {
   }
 
   Future<void> ready(_OrbitRequest desired) async {
-    if (hasExact(desired)) return;
-    final pending = _pending;
-    if (pending != null) {
-      try {
-        await pending;
-      } catch (_) {
-        if (_failed == desired) rethrow;
+    _latest = desired;
+    // Join one build at a time. A superseded capture must not wait for
+    // subsequent pans or report a replacement request's validation error.
+    while (!hasExact(desired)) {
+      if (_latest != desired) {
+        throw StateError(
+          'Exact perturbation reference was superseded; retry capture',
+        );
       }
-      if (hasExact(desired)) return;
-    }
-    await _start(desired);
-    if (!hasExact(desired)) {
-      throw StateError(
-        'Exact perturbation reference was superseded; retry capture',
-      );
+      await _start(desired);
     }
   }
 
@@ -334,10 +332,23 @@ final class _PerturbOrbits extends ChangeNotifier {
         sample(julia ? center : null),
         if (julia) sample(null),
       ]);
+      // Never publish an obsolete orbit (including its critical segment).
+      if (_latest != desired) return;
+      final main = samples.first;
+      final critical = julia ? samples.last : null;
+      Uint8List? scales = main.scales;
+      if (critical != null && (scales != null || critical.scales != null)) {
+        scales = Uint8List(main.length + critical.length);
+        if (main.scales != null) scales.setRange(0, main.length, main.scales!);
+        if (critical.scales != null) {
+          scales.setRange(main.length, scales.length, critical.scales!);
+        }
+      }
       final next = _OrbitReference(
         desired,
-        samples.first.zs,
-        julia ? samples.last.zs : null,
+        main.gpuZs,
+        critical?.gpuZs,
+        scales: scales,
       );
       _reference?.image.dispose();
       _reference = next;
@@ -346,11 +357,27 @@ final class _PerturbOrbits extends ChangeNotifier {
       _failed = null;
       notifyListeners();
     } catch (error) {
-      _failed = desired;
-      rethrow;
+      if (_latest == desired) {
+        _failed = desired;
+        rethrow;
+      }
     } finally {
       _pending = null;
+      final latest = _latest!;
+      if (latest != desired && !hasExact(latest)) _startPreviewUpdate(latest);
     }
+  }
+
+  void _startPreviewUpdate(_OrbitRequest desired) {
+    unawaited(
+      _start(desired).catchError((Object error) {
+        AppLogger.instance.error(
+          'renderer',
+          'Exact perturbation orbit failed',
+          data: {'error': error.toString(), 'module': id},
+        );
+      }),
+    );
   }
 
   void bind(
@@ -360,21 +387,15 @@ final class _PerturbOrbits extends ChangeNotifier {
     double time,
   ) {
     final desired = request(state);
+    _latest = desired;
     final params = desired.params;
     if (!hasExact(desired) && _pending == null && _failed != desired) {
-      unawaited(
-        _start(desired).catchError((Object error) {
-          AppLogger.instance.error(
-            'renderer',
-            'Exact perturbation orbit failed',
-            data: {'error': error.toString(), 'module': id},
-          );
-        }),
-      );
+      _startPreviewUpdate(desired);
     }
     var current = _reference;
-    if (current?.request.params != params) current = _provisional;
-    if (current == null || current.request.params != params) {
+    // A far-away old reference could overflow even a viewport-unit offset.
+    if (current == null || !current.fits(desired)) current = _provisional;
+    if (current == null || !current.fits(desired)) {
       // A different recurrence/iteration budget needs a preview, but that
       // must not evict the exact reference while its replacement is pending.
       final (x, y) = desired.center.toDouble();
@@ -394,11 +415,7 @@ final class _PerturbOrbits extends ChangeNotifier {
       _provisional?.image.dispose();
       _provisional = current;
     }
-    final (dx, dy) = _offset(
-      desired.center,
-      current.request.center,
-      binary32: true,
-    );
+    final (dx, dy) = _offset(desired.center, current.request.center);
     final procedural = id == 'mandelbrot' && variant == null;
     final colorScheme = readDouble(state.params, 'colorScheme', 0);
     final paletteTex = PaletteShaderAdapter.instance.samplerPaletteTexture(
@@ -411,7 +428,11 @@ final class _PerturbOrbits extends ChangeNotifier {
     final (x, y) = desired.center.toDouble();
     shader.setFloat(3, x);
     shader.setFloat(4, y);
-    shader.setFloat(5, desired.zoom);
+    // Split 1/zoom on the host; neither zoom nor its reciprocal has to fit
+    // in a shader float. bitsForZoom computes the exact ceil(log2(zoom)).
+    final exponent = 64 - DeepPoint.bitsForZoom(desired.zoom);
+    final mantissa = math.pow(2.0, -exponent) / desired.zoom;
+    shader.setFloat(5, mantissa);
     shader.setFloat(6, params.iterations.toDouble());
     shader.setFloat(7, params.bailout);
     shader.setFloat(8, state.transparentBackground ? 1.0 : 0.0);
@@ -431,14 +452,15 @@ final class _PerturbOrbits extends ChangeNotifier {
       14,
       variant != null ? current.mainLength.toDouble() : 0,
     ); // uCritOffset
-    shader.setFloat(15, dx); // uRefDelta.x
-    shader.setFloat(16, dy); // uRefDelta.y
+    shader.setFloat(15, dx * desired.zoom); // uRefDelta.x
+    shader.setFloat(16, dy * desired.zoom); // uRefDelta.y
     final (centerX, centerY) = procedural
         ? desired.center.toDouble()
         : (0.0, 0.0);
     shader.setFloat(17, colorScheme); // uColorScheme
     shader.setFloat(18, centerX); // uAbsoluteCenter.x
     shader.setFloat(19, centerY); // uAbsoluteCenter.y
+    shader.setFloat(20, exponent.toDouble()); // uInvZoomExponent
     shader.setImageSampler(0, paletteTex);
     shader.setImageSampler(1, current.image);
   }

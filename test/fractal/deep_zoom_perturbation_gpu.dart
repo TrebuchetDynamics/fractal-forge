@@ -24,16 +24,12 @@ import 'shader_cache_recovery_gpu.dart' show pumpUntil;
 
 const deepJuliaZoom = 1e20;
 const _deepFrameSize = 128;
-const _bits = 256;
+const _bits = 320;
 
 // These off-axis parameters land the critical orbit on a repelling fixed
 // point (Z6, Z3 and Z5, respectively). Keep the decimal strings: binary64
 // centre coordinates would miss the structures at these zoom levels.
-final _burningShipCenter = DeepPoint.parse(
-  '0.6716934933489540604199445907990651195844246888919515863869447514084736962394593004141',
-  '-0.9045312000506884715516903599308937389253366559101426730760744212141747493902584211635',
-  bits: _bits,
-);
+final _burningShipCenter = shipBoundary(_bits);
 final _buffaloCenter = DeepPoint.parse(
   '-1.862803966286588861580567403410708490275552301334465071055770417586203336238767280999',
   '0.09923353901189049229978999909666672990813209336946403938454961301875475486958323005201',
@@ -49,15 +45,10 @@ Future<void> expectDeepJuliaFrame(double zoom, {bool dendrite = false}) async {
   // Use enough iterations for the two views to escape after growing from
   // subpixel deltas, with a longer budget at the higher zoom. Long chaotic
   // tails at this slow Julia boundary diverge between float32 and binary64.
-  final iterations = dendrite ? 500 : (zoom == deepJuliaZoom ? 840 : 1150);
+  final iterations = dendrite ? 500 : juliaBoundaryIterations(zoom);
   final center = dendrite
       ? DeepPoint.parse('0', '0', bits: _bits)
-      // The repelling fixed point used by deep_zoom_oracle_test.dart.
-      : DeepPoint.parse(
-          '-0.52750311864353461078974640244491533756674594781170816033987519700320301109745138718922408418720970362853',
-          '0.0759121783522878670718141948263480463664221948479780225397325934491868915030789599073183885536208357915215',
-          bits: _bits,
-        );
+      : juliaBoundary(_bits);
   final (cr, ci) = dendrite ? (0.0, 1.0) : (-0.8, 0.156);
   await _expectDirectFrame(
     'julia',
@@ -74,7 +65,26 @@ Future<void> expectDeepBurningShipFrame(double zoom) => _expectDirectFrame(
   _burningShipCenter,
   zoom,
   DeepOracleFormula.burningShip,
+  iterations: zoom >= 1e30 ? 512 : 256,
+);
+
+/// The first iterate crosses the imaginary fold inside the viewport.
+Future<void> expectTinyShipFold() => _expectDirectFrame(
+  'burning_ship',
+  DeepPoint.parse('-2', '-1.25e-61', bits: _bits),
+  1e60,
+  DeepOracleFormula.burningShip,
   iterations: 256,
+);
+
+/// The centre orbit (3, 9) ends while pixels near z=1 still need steps.
+Future<void> expectJuliaRebase() => _expectDirectFrame(
+  'julia',
+  DeepPoint.parse('3', '0', bits: _bits),
+  1 / 6,
+  DeepOracleFormula.julia,
+  iterations: 32,
+  juliaConstant: (0, 0),
 );
 
 Future<void> _expectDirectFrame(
@@ -146,18 +156,6 @@ Future<void> _expectDeepFrameMatches(
   final label = juliaC == null
       ? '${formula.name} at $zoom'
       : 'Julia c=${juliaC.toDouble()} at $zoom';
-  if (juliaC == null) {
-    final columns = <String>{};
-    final column = Uint8List(size * 4);
-    for (var x = 0; x < size; x++) {
-      for (var y = 0; y < size; y++) {
-        column.setRange(y * 4, y * 4 + 4, expected, (y * size + x) * 4);
-      }
-      columns.add(base64Encode(column));
-    }
-    debugPrint('$label: ${columns.length} distinct oracle columns');
-    expect(columns.length, greaterThanOrEqualTo(32), reason: label);
-  }
   if (formula == DeepOracleFormula.burningShip) {
     // The host oracle walks mathematical Y; the upright parameter plane
     // samples from +Y at the top to -Y at the bottom, like the CPU renderer.
@@ -175,8 +173,8 @@ Future<void> _expectDeepFrameMatches(
 
 Future<void> expectDeepMandelbrotFrame(double zoom) async {
   const size = 128;
-  const iterations = 300;
-  final center = DeepPoint.parse('0', '1', bits: 256);
+  final iterations = zoom >= 1e30 ? 512 : 300;
+  final center = DeepPoint.parse('0', '1', bits: _bits);
   final mandelbrot = ModuleRegistry().byId('mandelbrot');
   final module = buildEscapeTimePerturbModule(mandelbrot);
   final state = FractalRenderState(
@@ -210,6 +208,7 @@ Future<Uint8List> _draw(
   int size, {
   double time = 0,
 }) async {
+  final timer = Stopwatch()..start();
   if (module is EscapeTimePerturbModule) await module.exactOrbitReady(state);
   final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);
   final shader = program.fragmentShader();
@@ -224,9 +223,14 @@ Future<Uint8List> _draw(
   addTearDown(picture.dispose);
   final image = await picture.toImage(size, size);
   addTearDown(image.dispose);
-  return (await image.toByteData(
+  final bytes = (await image.toByteData(
     format: ui.ImageByteFormat.rawRgba,
   ))!.buffer.asUint8List();
+  debugPrint(
+    '${module.id} ${state.view.zoom} ${size}x$size '
+    'iterations=${state.params['iterations']} exact+readback=${timer.elapsedMicroseconds}us',
+  );
+  return bytes;
 }
 
 void _expectOracleMatch(
@@ -235,6 +239,18 @@ void _expectOracleMatch(
   int size,
   String label,
 ) {
+  for (final (source, frame) in [('oracle', expected), ('render', actual)]) {
+    final columns = <String>{};
+    final column = Uint8List(size * 4);
+    for (var x = 0; x < size; x++) {
+      for (var y = 0; y < size; y++) {
+        column.setRange(y * 4, y * 4 + 4, frame, (y * size + x) * 4);
+      }
+      columns.add(base64Encode(column));
+    }
+    debugPrint('$label: ${columns.length} distinct $source columns');
+    expect(columns.length, greaterThanOrEqualTo(32), reason: label);
+  }
   var matches = 0;
   final colors = <int>{};
   expect(actual, hasLength(expected.length));
@@ -248,7 +264,7 @@ void _expectOracleMatch(
   }
   final fraction = matches / (size * size);
   final receipt =
-      '$label: '
+      '$label: ${colors.length} colours, '
       '$matches/${size * size} (${(fraction * 100).toStringAsFixed(2)}%)';
   debugPrint(receipt);
   expect(
@@ -261,9 +277,12 @@ void _expectOracleMatch(
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  test('Ship crosses a sub-binary32 fold', expectTinyShipFold);
+  test('Julia rebases on the critical orbit', expectJuliaRebase);
   for (final (zoom, dendrite) in [
     (deepJuliaZoom, false),
     (1e29, false),
+    for (final zoom in scaledZooms) (zoom, false),
     (deepJuliaZoom, true),
   ]) {
     test('Julia oracle at $zoom (c=i: $dendrite)', () async {
@@ -272,7 +291,7 @@ void main() {
     });
   }
 
-  for (final zoom in [1e15, 1e20, 1e29]) {
+  for (final zoom in [1e15, 1e20, 1e29, ...scaledZooms]) {
     test('Burning Ship oracle at $zoom', () async {
       expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
       await expectDeepBurningShipFrame(zoom);
@@ -288,7 +307,7 @@ void main() {
     });
   }
 
-  for (final zoom in [1e15, 1e20, 1e29]) {
+  for (final zoom in [1e15, 1e20, 1e29, ...scaledZooms]) {
     test('Mandelbrot oracle at $zoom (c=i)', () async {
       expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
       await expectDeepMandelbrotFrame(zoom);

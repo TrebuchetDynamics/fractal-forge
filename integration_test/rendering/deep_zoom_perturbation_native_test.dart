@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../../test/fractal/deep_zoom_perturbation_gpu.dart';
+import '../../test/helpers/deep_zoom_oracle.dart' show scaledZooms;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -20,5 +21,24 @@ void main() {
     tester,
   ) async {
     await tester.runAsync(() => expectDeepBurningShipFrame(1e20));
+  });
+  for (final zoom in [1e20, ...scaledZooms]) {
+    testWidgets('native Mandelbrot at $zoom', (tester) async {
+      await tester.runAsync(() => expectDeepMandelbrotFrame(zoom));
+    });
+    if (zoom == 1e20) continue;
+    testWidgets('native Julia at $zoom', (tester) async {
+      await tester.runAsync(() => expectDeepJuliaFrame(zoom));
+    });
+    testWidgets('native Burning Ship at $zoom', (tester) async {
+      await tester.runAsync(() => expectDeepBurningShipFrame(zoom));
+    });
+  }
+
+  testWidgets('native Ship crosses a tiny fold', (tester) async {
+    await tester.runAsync(expectTinyShipFold);
+  });
+  testWidgets('native Julia rebases on the critical orbit', (tester) async {
+    await tester.runAsync(expectJuliaRebase);
   });
 }

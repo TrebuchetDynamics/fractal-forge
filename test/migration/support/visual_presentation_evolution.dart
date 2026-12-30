@@ -97,6 +97,7 @@ const mandelbrotDf2Task = 'MANDELBROT-DF2-73';
 const mandelbrotPerturbationTask = 'DEEP-ZOOM-001-MANDELBROT-ROUTE';
 const juliaDeDeepZoomTask = 'JULIA-DE-DEEP-ZOOM-1054';
 const newtonZ5DeepZoomTask = 'NEWTON-Z5-DEEP-ZOOM-1051';
+const scaledPerturbationTask = 'DEEP-ZOOM-002-SCALE';
 const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
 const _referenceOrbitWorker = 'lib/core/services/rendering/deep_reference_orbit.dart';
@@ -3806,6 +3807,13 @@ void validateVisualStage(Map stage,
             'shaders/root_finding/newton_z5_gpu.frag',
             ..._maintenanceHelpers,
           ],
+        scaledPerturbationTask => const [
+            'lib/core/modules/escape_time_perturb_module.dart',
+            _referenceOrbitWorker,
+            'lib/core/services/rendering/perturb_orbit_texture.dart',
+            _perturbationShader,
+            ..._maintenanceHelpers,
+          ],
         deepZoomPerturbationTask => const [
             'lib/core/modules/escape_time_perturb_module.dart',
             'lib/features/fourier/services/fourier_offscreen_renderer.dart',
@@ -4192,6 +4200,7 @@ void validateVisualStage(Map stage,
         precisionChange ||
         mandelbrotPerturbation ||
         deepZoomPerturbation ||
+        stage['task'] == scaledPerturbationTask ||
         stage['task'] == juliaUniformOrderTask ||
         stage['task'] == escapeTimeUniformDefaultsTask) {
       visualRequire(
@@ -4466,7 +4475,7 @@ void validateVisualStage(Map stage,
     final changes = deltas['modules'];
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
         'Gyroid Echo orbit must change only one module field');
-  } else if (deepZoomPerturbation) {
+  } else if (deepZoomPerturbation || stage['task'] == scaledPerturbationTask) {
     final changes = deltas['shader-contracts'];
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
         'perturbation may update only its shader contract');
@@ -5255,13 +5264,28 @@ bool _allowedDelta(String name, Map document, Map delta, String task) {
   if (task == mandelbrotPerturbationTask) {
     return _mandelbrotPerturbationDelta(name, document, delta, path);
   }
-  if (task == deepZoomPerturbationTask) {
+  if (task == deepZoomPerturbationTask || task == scaledPerturbationTask) {
     if (name != 'shader-contracts' || path.length != 3 ||
         path[0] != 'payload' || path[1] != 'records') return false;
     final records = document['payload']['records'] as List;
     final index = int.tryParse(path[2]);
     if (index == null || index < 0 || index >= records.length) return false;
     final before = records[index] as Map;
+    if (task == scaledPerturbationTask) {
+      final slots = before['float_slots'] as List;
+      return before['asset'] == _perturbationShader &&
+          before['float_slot_count'] == 20 && slots[3]['name'] == 'uZoom' &&
+          _equal.equals(delta['after'], {
+            ...before,
+            'float_slot_count': 21,
+            'float_slots': [
+              ...slots.take(3),
+              {'name': 'uInvZoom', 'type': 'float', 'slot': 5, 'width': 1},
+              ...slots.skip(4),
+              {'name': 'uInvZoomExponent', 'type': 'float', 'slot': 20, 'width': 1},
+            ],
+          });
+    }
     return before['asset'] == _perturbationShader &&
         before['float_slot_count'] == 13 &&
         _equal.equals(delta['after'], {

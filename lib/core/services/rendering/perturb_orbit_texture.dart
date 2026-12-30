@@ -9,7 +9,8 @@ int _deepTextureHeight(int length) =>
     (length + _deepSamplesPerRow - 1) ~/ _deepSamplesPerRow;
 
 /// Packs binary32 real/imaginary pairs into three RGB texels each. Each
-/// component is little-endian, the ninth RGB byte is zero, and all alpha
+/// component is little-endian, the ninth RGB byte carries optional [scales]
+/// (real/imaginary powers of 2^-96 in low/high nibbles), and all alpha
 /// bytes (including row padding) are 255 to prevent premultiplication loss.
 ///
 /// For sample `i`, the first texel is `(3 * (i mod 341), floor(i / 341))`.
@@ -20,7 +21,7 @@ int _deepTextureHeight(int length) =>
 /// `m = (b2 mod 128)*65536 + b1*256 + b0`,
 /// `value = (sign ? -1 : 1) * (1 + m/2^23) * exp2(e - 127)`.
 /// The shader treats `e = 0` as zero (including subnormals).
-Uint8List encodeOrbitFloat32(Float32List zs) {
+Uint8List encodeOrbitFloat32(Float32List zs, {Uint8List? scales}) {
   if (zs.length.isOdd) {
     throw ArgumentError('Expected real/imaginary pairs');
   }
@@ -41,6 +42,7 @@ Uint8List encodeOrbitFloat32(Float32List zs) {
     bytes[out + 6] = (im >> 8) & 255;
     bytes[out + 8] = (im >> 16) & 255;
     bytes[out + 9] = im >> 24;
+    bytes[out + 10] = scales?[i] ?? 0;
   }
   for (var i = 3; i < bytes.length; i += 4) {
     bytes[i] = 255;

@@ -214,6 +214,66 @@ Local 1.2.0+139, Flutter 3.47.9: Linux Flutter test rasterizer and Chromium
 Not physical GPU, Android or iOS evidence. For a different failure, attach the
 shared view, app version, device, input and a screenshot after settling.
 
+### Direct scaled perturbation (not navigation)
+
+Use the [direct frame tests](../../test/fractal/deep_zoom_perturbation_gpu.dart)
+above. For #1166, follow the [Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence),
+confirm GPU acceleration and set `DEVICE` to the verified `ANDROID_DEVICE`.
+Physical Android qualification is **DEFERRED / NOT_CHECKED** under
+[#1176](https://github.com/TrebuchetDynamics/fractal-forge/issues/1176).
+
+```sh
+timeout 900 flutter test --no-pub test/helpers/deep_zoom_oracle_test.dart test/modules/escape_time_perturb_cache_test.dart
+timeout 900 flutter test --no-pub --dart-define=FORCE_GPU_RENDER=true -d "${DEVICE:?}" integration_test/rendering/deep_zoom_perturbation_native_test.dart
+timeout 900 flutter test --no-pub test/deep_zoom test/migration/baseline_contracts_test.dart
+```
+
+Use 128×128, zero pan, scheme 0, bailout 4 and 320-bit anchors. The exact
+[decimal fixtures](../../test/helpers/deep_zoom_oracle.dart) are mathematical
+coordinates; conjugate the Ship anchor for the upright screen plane.
+
+| Boundary | 1e30 | 1e40 | 1e60 |
+| --- | ---: | ---: | ---: |
+| Mandelbrot `c=i` | 512 | 512 | 512 |
+| Julia `juliaBoundary`, `c=-0.8+0.156i` | 1186 | 1550 | 2270 |
+| Burning Ship `shipBoundary`, power 2 | 512 | 512 | 512 |
+
+The shader receives `1/zoom = uInvZoom × 2^uInvZoomExponent` and the
+reference offset in viewport widths (short side). It aligns binary scales
+before adding deltas or comparing for rebase. Tiny signed orbit components
+use the spare RGB byte for separate scales. The host oracle uses binary64
+perturbation, with selected direct BigInt checks on a finer grid.
+
+Record device/backend, distinct columns (≥32 each), rendered colours (>8),
+and fraction within two levels in **every** RGBA channel (≥95%). Compare
+`exact+readback` at 1e20 with the same device and test order; it includes
+reference generation, shader acquisition and readback, not just GPU time.
+A flat frame fails even if many interior pixels agree. If a capture reports
+`Exact perturbation reference was superseded; retry capture`, retry with the
+latest state. Host or container runs do not qualify a physical GPU or raise
+any viewer, CPU or export limits.
+
+**WayDroid evidence (#1166, 2026-12-30).** Flutter 3.47.9, Android 13
+x86_64 (`192.168.240.112:5555`), Skia (Impeller disabled), AMD Radeon navi21,
+Mesa 26.0.5 OpenGL ES 3.2. The native command passed 15/15 with `7b0774927`
+plus `12f7c20ba` and reconciled migration records (debug APK SHA-256
+`8ba6855c59d9e28debe10a2486d797df885814b8a37fdc516755fcf07390034a`).
+All nine boundary pairs resolved 128/128 columns and reproduced the earlier
+match counts. Cells show matching pixels out of 16,384 / GPU colours / ms.
+
+| Zoom | Mandelbrot | Julia | Ship |
+| --- | ---: | ---: | ---: |
+| 1e30 | 16,383 / 429 / 4.383 | 16,303 / 65 / 8.286 | 16,367 / 42 / 3.820 |
+| 1e40 | 16,383 / 442 / 2.776 | 16,271 / 65 / 11.765 | 16,371 / 56 / 4.485 |
+| 1e60 | 16,384 / 468 / 3.437 | 16,287 / 65 / 15.531 | 16,380 / 33 / 3.820 |
+
+At 1e20 the same harness on `50756b6` → scaled → merged candidate took
+2.184 → 2.685 → 2.686 ms for Mandelbrot (300 iterations),
+103.768 → 129.846 → 147.461 ms for Julia (840, first shader load) and
+4.633 → 6.484 → 5.469 ms for Ship (256). These are single readbacks, not
+steady-state benchmarks. At 1e40 and 1e60 the prior shader produced only
+one column for each formula.
+
 ## Rust precision policy parity
 
 [`precision_parity_test.dart`](../../test/migration/precision_parity_test.dart)
