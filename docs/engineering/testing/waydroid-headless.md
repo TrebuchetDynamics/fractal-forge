@@ -490,6 +490,84 @@ is already supported by the standing Waydroid designation above. The gate instal
 apps, changes device/network state and runs a long soak: coordinate exclusive use,
 inspect its `--help`, and retain actual results. It is not the common offline gate.
 
+### Android without Google Mobile Services (GMS)
+
+**Check both release graphs.** From the checkout root with the pinned SDK,
+Android SDK, wrapper distribution and dependencies already cached, run:
+
+```bash
+flutter pub get --offline --enforce-lockfile &&
+(cd android && FDROID_BUILD=0 ./gradlew --offline :app:checkIndependentRuntime &&
+  FDROID_BUILD=1 ./gradlew --offline :app:checkIndependentRuntime) &&
+bats test/scripts/android_independent_runtime.bats
+```
+
+In a fresh checkout, if the ignored wrapper files are absent, use `gradlew`
+and `gradle/wrapper/gradle-wrapper.jar` from the pinned SDK's
+`$FLUTTER_ROOT/bin/cache/artifacts/gradle_wrapper/` under `android/`. Keep the
+project's wrapper properties. The wrapper itself can download a missing
+Gradle distribution even with `--offline`; check the cache first.
+
+Record both exits (normal and F-Droid). The verification task traverses
+`releaseRuntimeClasspath` without building or signing. `Forbidden runtime module`
+shows the path to a selected `com.google.android.gms`, `com.google.firebase` or
+`com.google.android.play` module. Remove or replace the dependency introducing
+it. `Unresolved dependency` is a failure, not a clean graph: correct the
+coordinate or provision the missing cache and repeat both checks. The local
+Maven fixtures test the check, not the app or the device.
+
+**Qualify the device separately, before installation or network changes.**
+Only proceed with exclusive access to a disposable target separately authorized
+for this check. Repeat step 3, compare the current serial/model with that
+approval and verify the matching disposable acknowledgement. Use a new private
+`LOG_DIR` as above. This inventory is read-only on the target:
+
+```bash
+SERIAL="${ANDROID_DEVICE:?Confirm the current target first}"
+(
+  set -eu
+  test "$SERIAL" = "${ANDROID_DISPOSABLE_DEVICE:?Confirm disposable target}"
+  test "$(adb -s "$SERIAL" get-state)" = device
+  adb -s "$SERIAL" shell pm list packages -u > "${LOG_DIR:?}/packages.txt"
+  awk '/^package:/ { count++ }
+       /^package:(com\.google\.android\.gms|com\.android\.vending)\r?$/ { print; found=1 }
+       END { exit (!count || found) }' "$LOG_DIR/packages.txt"
+)
+```
+
+Require exit zero and review the complete inventory. The unfiltered listing
+includes disabled packages; `-u` also includes retained uninstall records.
+Verify against the image manifest and provisioning history that no Play
+compatibility shim (for example microG or a substitute store) is present,
+even under another package name. Package names alone cannot establish this.
+On a failed query, incomplete inventory, package match, unknown image or no
+qualified target, stop and record the reason and **NOT_CHECKED** for the
+no-GMS journey. Do not disable services, remove packages or switch targets.
+
+**Run the existing gate only after qualification**, using the same candidate
+and private evidence directory as in the [direct gate](#standing-owner-designation-use-this-waydroid-target):
+
+```bash
+scripts/pre-release-gate.sh --device "$SERIAL" --disposable-device "$SERIAL" \
+  --build-name "${RELEASE_VERSION:?}" --build-number "${RELEASE_BUILD_NUMBER:?}" \
+  --log-dir "${LOG_DIR:?}"
+```
+
+Record the image identity, serial, inventory and shim check separately from
+network isolation. The gate captures Wi-Fi/mobile data state, switches them
+off for **offline critical journey** and attempts restoration on completion
+and exit. Verify isolation during that stage (Waydroid can still route via
+`eth0`) and restoration afterwards, including on failure. Neither Wi-Fi off
+nor a passing ordinary offline run proves that GMS was absent.
+
+Observe the [critical journey](../../../integration_test/flows/critical_journey_test.dart):
+launch to catalog, search for Mandelbrot, open the viewer, pan the image,
+open Share, verify Save and Share controls, then go back to the catalog.
+Record the stage result. Treat any login, service prompt or crash as a failure;
+Flutter widget assertions cannot rule out system dialogs. This is not a saved
+file check, stock Huawei qualification or a replacement for the existing
+offline and reproducibility gates.
+
 ### Observed outcome and remaining gates (2026-10-24)
 
 The initial failed test below was subsequently repaired. See the

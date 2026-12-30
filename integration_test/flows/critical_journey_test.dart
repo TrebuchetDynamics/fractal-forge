@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
+import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/services/platform/runtime_mode_service.dart';
@@ -11,6 +13,7 @@ import 'package:flutter_fractals/core/services/rendering/palette/palette_service
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
 import 'package:flutter_fractals/core/services/storage/renderer_settings_service.dart';
 import 'package:flutter_fractals/features/export/export_options_sheet.dart';
+import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
 import 'package:flutter_fractals/features/wallpaper/wallpaper_options_sheet.dart';
 import 'package:flutter_fractals/main.dart';
 
@@ -18,9 +21,10 @@ import '../helpers/ui_test_helpers.dart';
 
 /// Critical User Journey integration test.
 ///
-/// Exercises the most important end-to-end user flow:
-///   App launch -> catalog screen -> tap fractal card -> viewer loads ->
-///   verify controls -> tap Share -> verify Share panel -> go back.
+/// The device gate repeats this flow with Wi-Fi and data off. For no-GMS
+/// evidence, separately qualify the image and observe for system prompts as
+/// described in docs/engineering/testing/waydroid-headless.md. The Gradle
+/// checkIndependentRuntime task checks release dependencies, not the device.
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
 
@@ -61,7 +65,7 @@ void main() {
     }
 
     testWidgets(
-      'launch -> catalog -> tap Mandelbrot -> viewer controls -> export -> back',
+      'launch -> catalog -> tap Mandelbrot -> pan -> export controls -> back',
       (WidgetTester tester) async {
         // ------------------------------------------------------------------
         // Step 1: App launches and catalog screen appears
@@ -210,8 +214,18 @@ void main() {
         expect(find.byKey(const Key('viewerPanel')), findsNothing);
         expect(tester.element(viewerFabColumn), same(viewer));
 
-        // Step 6: Tap Share to reach image output and Copy link
-        // ------------------------------------------------------------------
+        // Step 6: Edit the view, then tap Share for image output and Copy link.
+        final renderer = find.byType(FractalRenderer);
+        final controller = tester.element(renderer).read<FractalController>();
+        final initialPan = controller.view.pan;
+        await tester.drag(renderer, const Offset(48, 24));
+        await pumpForUiTransition(tester);
+        expect(
+          controller.view.pan,
+          isNot(initialPan),
+          reason: 'Dragging Mandelbrot must edit the view before export',
+        );
+
         await openSaveShareTools(tester);
         final panel = find.byKey(const Key('viewerPanel'));
         final trigger = find.byKey(const Key('viewerSaveShareButton'));

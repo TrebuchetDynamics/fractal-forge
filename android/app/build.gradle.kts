@@ -1,5 +1,8 @@
 import com.android.build.gradle.internal.api.ApkVariantOutputImpl
 import java.util.Properties
+import org.gradle.api.artifacts.component.ModuleComponentIdentifier
+import org.gradle.api.artifacts.result.ResolvedDependencyResult
+import org.gradle.api.artifacts.result.UnresolvedDependencyResult
 
 plugins {
     id("com.android.application")
@@ -148,6 +151,41 @@ fun stripReleaseIntegrationTestRegistrant() {
 tasks.withType<org.gradle.api.tasks.compile.JavaCompile>().configureEach {
     if (name == "compileReleaseJavaWithJavac") {
         doFirst { stripReleaseIntegrationTestRegistrant() }
+    }
+}
+
+tasks.register("checkIndependentRuntime") {
+    group = "verification"
+    description = "Check the release runtime graph for Google service dependencies."
+    val runtime = configurations.getByName("releaseRuntimeClasspath")
+    val root = runtime.incoming.resolutionResult.rootComponent
+    doLast {
+        val forbidden = setOf("com.google.android.gms", "com.google.firebase", "com.google.android.play")
+        val problems = mutableListOf<String>()
+        // Breadth first gives one shortest path per component, even in cycles.
+        val start = root.get()
+        val seen = mutableSetOf(start.id)
+        val queue = ArrayDeque(listOf(start to runtime.name))
+        while (queue.isNotEmpty()) {
+            val (component, path) = queue.removeFirst()
+            for (edge in component.dependencies) {
+                when (edge) {
+                    is UnresolvedDependencyResult -> problems.add(
+                        "Unresolved dependency: $path -> ${edge.attempted.displayName}: ${edge.failure.message}",
+                    )
+                    is ResolvedDependencyResult -> {
+                        val id = edge.selected.id
+                        if (edge.isConstraint || !seen.add(id)) continue
+                        val next = "$path -> ${id.displayName}"
+                        if (id is ModuleComponentIdentifier && id.group in forbidden) {
+                            problems.add("Forbidden runtime module: $next")
+                        }
+                        queue.addLast(edge.selected to next)
+                    }
+                }
+            }
+        }
+        if (problems.isNotEmpty()) throw GradleException(problems.joinToString("\n"))
     }
 }
 
