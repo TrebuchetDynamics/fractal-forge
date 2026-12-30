@@ -76,6 +76,47 @@ void main() {
 
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test('unknown IDs never inherit the Mandelbrot reference', () {
+    expect(() => formulaForId('unknown'), throwsArgumentError);
+    expect(
+      () => buildEscapeTimePerturbModule(ModuleRegistry().byId('newton_z3')),
+      throwsArgumentError,
+    );
+  });
+
+  test(
+    'deep references follow every editable seed and Phoenix memory',
+    () async {
+      final registry = ModuleRegistry();
+      for (final id in [...kJuliaVariantSpecs.keys, 'phoenix']) {
+        final standard = registry.byId(id);
+        final module = buildEscapeTimePerturbModule(standard);
+        final initial = _state(zoom: 1e60);
+        FractalRenderState state(Map<String, Object> edits) =>
+            FractalRenderState(
+              view: initial.view,
+              params: {
+                ...standard.defaultPreset.params,
+                'iterations': 32,
+                ...edits,
+              },
+              transparentBackground: false,
+            );
+        await module.exactOrbitReady(state({}));
+        for (final key
+            in id == 'phoenix'
+                ? ['phoenixCReal', 'phoenixCImag', 'phoenixP']
+                : ['juliaCReal', 'juliaCImag']) {
+          expect(
+            module.hasExactOrbit(state({key: 0.123456789})),
+            kJuliaVariantSpecs[id]?.cReal != null,
+            reason: '$id $key',
+          );
+        }
+      }
+    },
+  );
+
   test(
     'small pans bind uRefDelta without replacing the exact reference',
     () async {

@@ -1,5 +1,8 @@
 import 'dart:math' as math;
 
+import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
+import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
+import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/models/saved_view.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
@@ -203,25 +206,70 @@ void main() {
     },
   );
 
-  test('compact links restore each eligible formula on its widened grid', () {
-    final view = FractalViewState(
-      deepAnchor: DeepPoint.parse('-0.75', '0', bits: 320),
-      pan: Vector2(1 / (1024 * 1e60), 0),
-      zoom: 1e60,
-      rotation: Vector3.zero(),
-    );
-    for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
-      final uri = legacy.DeepLinkService.buildWebUri(
-        moduleId: id,
-        params: {if (id == 'burning_ship') 'power': 2},
-        view: view,
+  test(
+    'compact links restore each eligible formula on its widened grid',
+    () async {
+      final view = FractalViewState(
+        deepAnchor: DeepPoint.parse('-0.75', '0', bits: 320),
+        pan: Vector2(1 / (1024 * 1e60), 0),
+        zoom: 1e60,
+        rotation: Vector3.zero(),
       );
-      final link = legacy.DeepLinkService.parseBrowserUri(uri)!;
-      expect(link.type, id);
-      expect(link.toViewState().deepAnchor, view.effectiveCenter(0));
-      expect(link.toViewState().zoom, 1e60);
-    }
-  });
+      final registry = ModuleRegistry();
+      final controller = FractalController(registry);
+      addTearDown(controller.dispose);
+      controller.deepZoomBackend.value = true;
+      for (final id in [
+        ...kPerturbableEscapeTimeIds,
+        ...kJuliaVariantSpecs.keys,
+      ]) {
+        final params = {...registry.byId(id).defaultPreset.params};
+        if (params.containsKey('juliaCReal')) {
+          params['juliaCReal'] = -0.8765432101234567;
+          params['juliaCImag'] = 0.1234567890123456;
+        }
+        if (id == 'phoenix') {
+          params['phoenixCReal'] = 0.2345678901234567;
+          params['phoenixCImag'] = -0.1456789012345678;
+          params['phoenixP'] = -0.567890123456789;
+        }
+        final uri = legacy.DeepLinkService.buildWebUri(
+          moduleId: id,
+          params: params,
+          view: view,
+        );
+        final link = legacy.DeepLinkService.parseBrowserUri(uri)!;
+        expect(link.type, id);
+        expect(
+          await controller.loadState(
+            moduleId: link.type,
+            params: link.toParams(),
+            view: link.toViewState(),
+          ),
+          isTrue,
+        );
+        expect(
+          controller.view.effectiveCenter(0),
+          view.effectiveCenter(0),
+          reason: id,
+        );
+        expect(controller.view.zoom, 1e60, reason: id);
+        for (final key in [
+          'power',
+          'juliaCReal',
+          'juliaCImag',
+          'phoenixCReal',
+          'phoenixCImag',
+          'phoenixP',
+        ]) {
+          if (params.containsKey(key))
+            expect(controller.params[key], params[key], reason: '$id $key');
+        }
+        expect(link.toViewState().deepAnchor, view.effectiveCenter(0));
+        expect(link.toViewState().zoom, 1e60);
+      }
+    },
+  );
 
   test('new deep payloads require a valid grid and eligible camera', () {
     const base = 'fractalforge://view?type=mandelbrot&zoom=1e15&dz=1e60'
@@ -238,7 +286,10 @@ void main() {
       base.replaceFirst('1e60', '1e61'),
       base.replaceFirst('1e60', 'NaN'),
       base.replaceFirst('1e60', 'broken'),
-      base.replaceFirst('mandelbrot', 'celtic'),
+      base.replaceFirst('mandelbrot', 'celtic_power4'),
+      base.replaceFirst('mandelbrot', 'tricorn&power=3'),
+      base.replaceFirst('mandelbrot', 'multibrot5&power=4'),
+      base.replaceFirst('mandelbrot', 'multibrot4&power=bad'),
       base.replaceFirst('mandelbrot', 'burning_ship&power=3'),
       '$base&dx=0e0',
     ]) {

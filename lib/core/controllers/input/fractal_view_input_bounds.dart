@@ -1,5 +1,7 @@
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart'
+    show kJuliaVariantSpecs, kPerturbableEscapeTimeIds;
 import 'package:vector_math/vector_math_64.dart';
 
 /// Pure bounds for gesture/view input accepted by FractalController.
@@ -27,11 +29,22 @@ final class FractalViewInputBounds {
   /// Inclusive endpoint for scaled, anchored GPU frames.
   static const double anchoredMaxZoom = 1e60;
 
-  /// Only these recurrences support scaled perturbation deltas.
-  static bool supportsDeepZoom(String moduleId, Object? power) =>
-      moduleId == 'mandelbrot' ||
-      moduleId == 'julia' ||
-      (moduleId == 'burning_ship' && power == 2);
+  /// Editable powers must match the registered delta, not just the family.
+  static const perturbationPowers = {
+    'burning_ship': 2,
+    'tricorn': 2,
+    'multibrot3': 3,
+    'multibrot4': 4,
+    'multibrot5': 5,
+  };
+
+  /// The shader and viewer share the same explicit registrations.
+  static bool supportsDeepZoom(String moduleId, Object? power) {
+    final degree = perturbationPowers[moduleId];
+    return (degree == null || power == degree) &&
+        (kPerturbableEscapeTimeIds.contains(moduleId) ||
+            kJuliaVariantSpecs.containsKey(moduleId));
+  }
 
   /// Deep navigation requires an active GPU and a supported recurrence.
   static double maxZoomFor({

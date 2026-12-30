@@ -156,10 +156,6 @@ vec2 mandelbrotReliefNormal(vec2 z, vec3 der) {
   return nLen * weight > 1e-6 ? normal / nLen : normal * weight;
 }
 
-vec2 deltaMandelbrot(vec2 Zn, vec2 dz, vec2 dc) {
-  return 2.0 * cmul(Zn, dz) + cmul(dz, dz) + dc;
-}
-
 // |c + d| - |c| without cancellation, including when the fold is crossed.
 float diffabs(float c, float d) {
   return c >= 0.0 ? (c + d >= 0.0 ? d : -(2.0 * c + d))
@@ -173,53 +169,25 @@ float foldDelta(float c, float shift, float d) {
   return diffabs(c * down(min(shift, 80.0)), d);
 }
 
-vec2 deltaBuffalo(vec2 Zn, vec2 dz, vec2 dc) {
-  // Fold both components of Z squared.
-  vec2 Z2 = cmul(Zn, Zn);
-  vec2 dZ2 = deltaMandelbrot(Zn, dz, vec2(0.0));
-  return vec2(diffabs(Z2.x, dZ2.x), diffabs(Z2.y, dZ2.y)) + dc;
-}
-
-vec2 deltaTricorn(vec2 Zn, vec2 dz, vec2 dc) {
-  vec2 conjZ = vec2(Zn.x, -Zn.y);
-  vec2 conjDz = vec2(dz.x, -dz.y);
-  return 2.0 * cmul(conjZ, conjDz) + cmul(conjDz, conjDz) + dc;
-}
-
-vec2 deltaCeltic(vec2 Zn, vec2 dz, vec2 dc) {
-  // Fold only the real component of Z squared.
-  float Zr2 = Zn.x * Zn.x - Zn.y * Zn.y;
-  vec2 dZ2 = deltaMandelbrot(Zn, dz, vec2(0.0));
-  return vec2(diffabs(Zr2, dZ2.x), dZ2.y) + dc;
-}
-
-vec2 deltaMultibrot3(vec2 Zn, vec2 dz, vec2 dc) {
-  vec2 Z2 = cmul(Zn, Zn);
-  return 3.0 * cmul(Z2, dz) + 3.0 * cmul(Zn, cmul(dz, dz)) + cmul(cmul(dz, dz), dz) + dc;
-}
-
-vec2 deltaMultibrot4(vec2 Zn, vec2 dz, vec2 dc) {
-  vec2 Z2 = cmul(Zn, Zn);
-  vec2 Z3 = cmul(Z2, Zn);
-  vec2 dz2 = cmul(dz, dz);
-  return 4.0 * cmul(Z3, dz) + 6.0 * cmul(Z2, dz2) + 4.0 * cmul(Zn, cmul(dz2, dz)) + cmul(dz2, dz2) + dc;
-}
-
-vec2 deltaMultibrot5(vec2 Zn, vec2 dz, vec2 dc) {
-  vec2 Z2 = cmul(Zn, Zn);
-  vec2 Z3 = cmul(Z2, Zn);
-  vec2 Z4 = cmul(Z3, Zn);
-  vec2 dz2 = cmul(dz, dz);
-  vec2 dz3 = cmul(dz2, dz);
-  vec2 dz4 = cmul(dz3, dz);
-  vec2 dz5 = cmul(dz4, dz);
-
-  return 5.0 * cmul(Z4, dz) +
-      10.0 * cmul(Z3, dz2) +
-      10.0 * cmul(Z2, dz3) +
-      5.0 * cmul(Zn, dz4) +
-      dz5 +
-      dc;
+// Factor out one d so even a sub-binary32 displacement survives. The
+// remaining homogeneous polynomial can share a scale; its largest term
+// is at most degree four in mantissas bounded by 2^12.
+vec3 binomialDelta(vec3 ref, vec3 delta, int degree) {
+  if (delta.xy == vec2(0.0)) return delta;
+  float e = ref.xy == vec2(0.0) ? delta.z : max(ref.z, delta.z);
+  vec2 z = ref.xy * down(min(0.0, ref.z - e));
+  vec2 d = delta.xy * down(delta.z - e);
+  vec2 zz = cmul(z, z), dd = cmul(d, d), zd = cmul(z, d);
+  vec2 factor;
+  if (degree == 3) {
+    factor = 3.0 * (zz + zd) + dd;
+  } else if (degree == 4) {
+    factor = cmul(z, 4.0 * zz + 6.0 * zd) + cmul(dd, 4.0 * z + d);
+  } else {
+    factor = cmul(zz, 5.0 * zz + 10.0 * zd + 10.0 * dd)
+           + cmul(dd, 5.0 * zd + dd);
+  }
+  return scaled(cmul(delta.xy, factor), delta.z + float(degree - 1) * e);
 }
 
 void main() {
@@ -235,27 +203,26 @@ void main() {
   int scheme = int(uColorScheme);
   bool relief = mandelbrot && scheme >= 50 && scheme <= 63;
   vec3 der = vec3(0.0);
-  bool quadratic = mandelbrot || formula <= 2;
+  bool phoenix = formula == 9;
+  int stride = (formula == 3 || formula == 5) ? 2 : 1;
 
   // Julia mode (uExtra2 > 0.5): c is constant, so the dc source term is
   // zero and the pixel offset enters through the initial delta instead
   // (z0 = center + offset vs reference z0 = center => dz0 = offset).
-  // Burning Ship's parameter plane has +Y up. The reference and its
+  // Both Burning Ship planes have +Y up. The reference and its
   // offset are already in mathematical coordinates; flip only the pixel.
-  if (formula == 2 && uExtra2 < 0.5) uv.y = -uv.y;
+  if (formula == 2) uv.y = -uv.y;
   vec3 source = scaled((uv + uRefDelta) * uInvZoom, uInvZoomExponent);
   vec3 delta = vec3(0.0);
   if (uExtra2 > 0.5) {
     delta = source;
     source = vec3(0.0);
   }
-  // Other polynomial families retain their ordinary binary32 recurrence.
-  vec2 dc = source.xy * down(source.z);
-  vec2 dzPrev = vec2(0.0);
+  vec3 previousDelta = vec3(0.0);
+  vec3 previousFull = vec3(0.0);
   int it = 0;
   float finalMag2 = 0.0;
 
-  bool canRebase = mandelbrot || (formula >= 0 && formula <= 8);
   int critOffset = int(uCritOffset);
   int end = critOffset > 0 ? critOffset : int(uOrbitLength);
   int index = 0;
@@ -272,7 +239,11 @@ void main() {
 
     // Zhuoran's critical-point rebasing: keep the full state but change
     // reference to Z_0 = 0, either on cancellation or at the orbit's end.
-    if (canRebase && (index + 1 == end || nearerZero(full, delta))) {
+    // Phoenix restarts against the pair (0,0), not just the current Z.
+    // Never discard a tiny memory difference for a large previous state.
+    if (index + stride == end || (nearerZero(full, delta) &&
+        (!phoenix || !nearerZero(previousDelta, previousFull)))) {
+      if (phoenix) previousDelta = previousFull;
       delta = full;
       index = critOffset;
       end = int(uOrbitLength);
@@ -286,7 +257,9 @@ void main() {
                       vec3(1.0, 0.0, 0.0));
     }
 
-    if (quadratic) {
+    if (formula >= 6 && formula <= 8) {
+      delta = addScaled(binomialDelta(ref, delta, formula - 3), source);
+    } else {
       vec2 d = delta.xy;
       vec2 z = ref.xy;
       if (formula == 2) {
@@ -296,40 +269,26 @@ void main() {
       }
       vec3 linear = scaled(2.0 * cmul(z, d), ref.z + delta.z);
       vec3 square = scaled(cmul(d, d), 2.0 * delta.z);
-      delta = addScaled(addScaled(linear, square), source);
-    } else {
-      vec2 Zn = ref.xy * down(ref.z);
-      vec2 dz = delta.xy * down(delta.z);
-      vec2 dzNew;
-      if (formula == 3) {
-        dzNew = deltaBuffalo(Zn, dz, dc);
-      } else if (formula == 4) {
-        dzNew = deltaTricorn(Zn, dz, dc);
-      } else if (formula == 5) {
-        dzNew = deltaCeltic(Zn, dz, dc);
-      } else if (formula == 6) {
-        dzNew = deltaMultibrot3(Zn, dz, dc);
-      } else if (formula == 7) {
-        dzNew = deltaMultibrot4(Zn, dz, dc);
-      } else if (formula == 8) {
-        dzNew = deltaMultibrot5(Zn, dz, dc);
-      } else {
-        float p = uExtra0;
-        dzNew = 2.0 * cmul(Zn, dz) + cmul(dz, dz) + p * dzPrev + dc;
+      vec3 change = addScaled(linear, square);
+      if (formula == 4) change.y = -change.y; // conjugate the whole square
+      if (stride == 2) {
+        // Fold the square before adding c. Its components were computed on
+        // the integer grid, so even a subpixel diagonal crossing is signed.
+        vec4 z2 = fetchOrbit(index + 1);
+        change.x = foldDelta(z2.x, z2.z - change.z, change.x);
+        if (formula == 3) change.y = foldDelta(z2.y, z2.w - change.z, change.y);
       }
-
-      // Preserve the legacy heuristic for Phoenix.
-      if (!canRebase && dot(dzNew, dzNew) > dot(Zn, Zn) * 1e12) {
-        dzNew = Zn + dzNew;
+      if (phoenix) {
+        change = addScaled(change, scaled(uExtra0 * previousDelta.xy, previousDelta.z));
+        previousDelta = delta;
+        previousFull = full;
       }
-
-      dzPrev = dz;
-      delta = scaled(dzNew, 0.0);
+      delta = addScaled(change, source);
     }
-    if (index + 1 < end) index++;
+    index += stride;
     sampleZ = fetchOrbit(index);
     vec3 nextZ = reference(sampleZ);
-    full = addScaled(canRebase ? nextZ : ref, delta);
+    full = addScaled(nextZ, delta);
     ref = nextZ;
     fullZ = full.xy * down(full.z);
     float mag2 = dot(fullZ, fullZ);

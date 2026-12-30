@@ -1,5 +1,6 @@
 import 'dart:math';
 
+import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:vector_math/vector_math_64.dart' show Vector2;
 import 'package:flutter_fractals/core/modules/module_registry.dart';
@@ -36,38 +37,45 @@ void main() {
       expect(controller.view.zoom, 1.25);
     });
 
-    test('deep input is gated by backend, module and Burning Ship power', () {
-      final registry = ModuleRegistry();
-      final c = FractalController(registry);
-      addTearDown(c.dispose);
-      expect(c.deepZoomBackend.value, isFalse);
-      for (final id in ['mandelbrot', 'julia', 'burning_ship', 'newton_z3']) {
-        c.selectModule(registry.byId(id), animate: false);
-        c.updateZoom(1e31);
-        expect(c.view.zoom, 1e12);
-        c.deepZoomBackend.value = true;
-        c.updateZoom(1e31);
-        expect(c.view.zoom, id == 'newton_z3' ? 1e12 : 1e31);
-        c.updateZoom(double.infinity);
-        expect(c.view.zoom, id == 'newton_z3' ? 1e12 : 1e60);
-        if (id != 'newton_z3') {
-          final center = c.view.effectiveCenter(0);
-          final pixel = Vector2(1 / (1024 * c.view.zoom), 0);
-          c.updatePan(c.view.pan + pixel);
-          expect(c.view.effectiveCenter(0), center.translate(pixel.x, 0));
-          c.updatePan(c.view.pan - pixel);
-          expect(c.view.effectiveCenter(0), center);
-        }
-        if (id == 'burning_ship') {
-          c.updateParam('power', 3.0);
+    test(
+      'deep input is gated by backend, registration and supported degree',
+      () {
+        final registry = ModuleRegistry();
+        final c = FractalController(registry);
+        addTearDown(c.dispose);
+        expect(c.deepZoomBackend.value, isFalse);
+        for (final id in [
+          ...kPerturbableEscapeTimeIds,
+          ...kJuliaVariantSpecs.keys,
+          'newton_z3',
+        ]) {
+          c.selectModule(registry.byId(id), animate: false);
+          c.updateZoom(1e31);
           expect(c.view.zoom, 1e12);
-          expect(c.view.deepAnchor, isNull);
-          c.updateZoom(1e25);
-          expect(c.view.zoom, 1e12);
+          c.deepZoomBackend.value = true;
+          c.updateZoom(1e31);
+          expect(c.view.zoom, id == 'newton_z3' ? 1e12 : 1e31);
+          c.updateZoom(double.infinity);
+          expect(c.view.zoom, id == 'newton_z3' ? 1e12 : 1e60);
+          if (id != 'newton_z3') {
+            final center = c.view.effectiveCenter(0);
+            final pixel = Vector2(1 / (1024 * c.view.zoom), 0);
+            c.updatePan(c.view.pan + pixel);
+            expect(c.view.effectiveCenter(0), center.translate(pixel.x, 0));
+            c.updatePan(c.view.pan - pixel);
+            expect(c.view.effectiveCenter(0), center);
+          }
+          if (c.params.containsKey('power') && id != 'newton_z3') {
+            c.updateParam('power', 6.0);
+            expect(c.view.zoom, 1e12);
+            expect(c.view.deepAnchor, isNull);
+            c.updateZoom(1e25);
+            expect(c.view.zoom, 1e12);
+          }
+          c.deepZoomBackend.value = false;
         }
-        c.deepZoomBackend.value = false;
-      }
-    });
+      },
+    );
 
     test(
       'deep pan retains subpixel steps, folds and clamps the effective centre',

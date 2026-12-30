@@ -7,6 +7,30 @@ import 'package:flutter_test/flutter_test.dart';
 const _formula = DeepOrbitFormula.mandelbrot;
 
 void main() {
+  test(
+    'fold inputs keep a signed subpixel distance from the diagonal',
+    () async {
+      for (final formula in [
+        DeepOrbitFormula.buffalo,
+        DeepOrbitFormula.celtic,
+      ]) {
+        for (final dy in [-1e-61, 1e-61]) {
+          final orbit = await computeDeepReferenceOrbit(
+            c: DeepPoint.parse('1', '1', bits: 320).translate(0, dy),
+            maxIterations: 1,
+            formula: formula,
+          );
+          expect(orbit.zs, [0, 0, 1, 1]);
+          // The square of Z1 has Re ≈ -2dy even though X and Y round to 1.
+          final blocks = orbit.scales![3] & 15;
+          expect(
+            orbit.gpuZs[6] / (BigInt.one << (96 * blocks)).toDouble(),
+            closeTo(-2 * dy, 1e-67),
+          );
+        }
+      }
+    },
+  );
   test('exact i orbit includes Z0 and the last requested state', () async {
     final orbit = await computeDeepReferenceOrbit(
       c: DeepPoint.parse('0', '1', bits: 200),

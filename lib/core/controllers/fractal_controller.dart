@@ -748,11 +748,10 @@ class FractalController extends ChangeNotifier {
       return;
     }
     cancelNumberWallRequest();
-    // Changing Burning Ship's power above the legacy ceiling would cause
+    // Changing a registered degree above the legacy ceiling would cause
     // notifyListeners to clamp the zoom, even without a camera animation.
-    final lockPower = parametersOnly &&
-        _module.id == 'burning_ship' &&
-        _view.zoom > FractalViewInputBounds.legacyMaxZoom;
+    final lockPower =
+        parametersOnly && _view.zoom > FractalViewInputBounds.legacyMaxZoom;
     final orbit = _view.trajectory;
     final editModuleId = parametersOnly && orbit == null ? _module.id : null;
     var target = parametersOnly && orbit != null

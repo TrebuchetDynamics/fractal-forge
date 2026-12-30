@@ -30,16 +30,55 @@ const _bits = 320;
 // point (Z6, Z3 and Z5, respectively). Keep the decimal strings: binary64
 // centre coordinates would miss the structures at these zoom levels.
 final _burningShipCenter = shipBoundary(_bits);
-final _buffaloCenter = DeepPoint.parse(
-  '-1.862803966286588861580567403410708490275552301334465071055770417586203336238767280999',
-  '0.09923353901189049229978999909666672990813209336946403938454961301875475486958323005201',
-  bits: _bits,
-);
-final _celticCenter = DeepPoint.parse(
-  '-0.6836793679873203656391369448597650384994842038339887736541200338616497135873090863068',
-  '1.513658688657060247238820610664909600485220623592921490336603986916747705200312632993',
-  bits: _bits,
-);
+
+/// Ordinary shaders have their own interior colours and palette phases.
+/// Compare the escape mask via transparency, including off-centre Y pan.
+Future<void> expectStandaloneOverlap(DeepBoundary fixture) async {
+  SharedPreferences.setMockInitialValues({});
+  final palettes = await PaletteService.create();
+  addTearDown(palettes.dispose);
+  final standard = ModuleRegistry().byId(fixture.id);
+  final state = FractalRenderState(
+    view: standard.defaultPreset.view.copyWith(
+      pan: Vector2(0.13, -0.21),
+      zoom: 0.28,
+    ),
+    params: {
+      ...standard.defaultPreset.params,
+      'iterations': 6,
+      'bailout': 4.0,
+      'colorScheme': 0,
+    },
+    transparentBackground: true,
+  );
+  final plain = await _draw(standard, state, _deepFrameSize);
+  final delta = await _draw(
+    buildEscapeTimePerturbModule(standard),
+    state,
+    _deepFrameSize,
+  );
+  var bounded = 0, matched = 0;
+  for (var i = 3; i < plain.length; i += 4) {
+    if (plain[i] < 255) bounded++;
+    if ((plain[i] < 255) == (delta[i] < 255)) matched++;
+  }
+  final total = plain.length ~/ 4;
+  debugPrint('${fixture.id} shallow mask: $matched/$total, bounded=$bounded');
+  expect(bounded, inInclusiveRange(32, total - 32));
+  expect(matched / total, greaterThanOrEqualTo(0.995));
+}
+
+/// Draw a registered recurrence without borrowing its seed for the oracle.
+Future<void> expectFamilyFrame(DeepBoundary fixture, double zoom) =>
+    _expectDirectFrame(
+      fixture.id,
+      fixture.center(_bits),
+      zoom,
+      fixture.formula,
+      iterations: fixture.iterations(zoom),
+      juliaConstant: fixture.seed,
+      phoenixP: fixture.memory,
+    );
 
 Future<void> expectDeepJuliaFrame(double zoom, {bool dendrite = false}) async {
   // Use enough iterations for the two views to escape after growing from
@@ -87,6 +126,18 @@ Future<void> expectJuliaRebase() => _expectDirectFrame(
   juliaConstant: (0, 0),
 );
 
+/// The main orbit stops at (9,3); nearby pixels must keep the *previous*
+/// value when restarting against the critical pair (0,0).
+Future<void> expectPhoenixRebase() => _expectDirectFrame(
+  'phoenix',
+  DeepPoint.parse('3', '0', bits: _bits),
+  1 / 6,
+  DeepOracleFormula.phoenix,
+  iterations: 32,
+  juliaConstant: (0, 0),
+  phoenixP: -0.5,
+);
+
 Future<void> _expectDirectFrame(
   String id,
   DeepPoint center,
@@ -94,6 +145,7 @@ Future<void> _expectDirectFrame(
   DeepOracleFormula formula, {
   required int iterations,
   (double, double)? juliaConstant,
+  double phoenixP = 0,
 }) async {
   SharedPreferences.setMockInitialValues({});
   final palettes = await PaletteService.create();
@@ -102,14 +154,25 @@ Future<void> _expectDirectFrame(
   final module = buildEscapeTimePerturbModule(standard);
   final state = FractalRenderState(
     view: standard.defaultPreset.view.copyWith(
-      deepAnchor: id == 'burning_ship' ? center.conjugate : center,
+      deepAnchor: formula == DeepOracleFormula.burningShip
+          ? center.conjugate
+          : center,
       pan: Vector2.zero(),
       zoom: zoom,
     ),
     params: {
+      ...standard.defaultPreset.params,
       'iterations': iterations,
       if (id == 'burning_ship') 'power': 2.0,
-      if (juliaConstant case (final cr, final ci)) ...{
+      'colorScheme': 0,
+      if (id == 'phoenix') ...{
+        'phoenixCReal': juliaConstant!.$1,
+        'phoenixCImag': juliaConstant.$2,
+        'phoenixP': phoenixP,
+      } else if (juliaConstant case (
+        final cr,
+        final ci,
+      ) when kJuliaVariantSpecs[id]?.cReal == null) ...{
         'juliaCReal': cr,
         'juliaCImag': ci,
       },
@@ -129,6 +192,7 @@ Future<void> _expectDirectFrame(
     iterations: iterations,
     formula: formula,
     juliaC: juliaC,
+    phoenixP: phoenixP,
   );
 }
 
@@ -140,6 +204,7 @@ Future<void> _expectDeepFrameMatches(
   required int iterations,
   required DeepOracleFormula formula,
   DeepPoint? juliaC,
+  double phoenixP = 0,
 }) async {
   const size = _deepFrameSize;
   final palette = PaletteShaderAdapter.instance.samplerPaletteTexture(0);
@@ -151,11 +216,12 @@ Future<void> _expectDeepFrameMatches(
     iterations: iterations,
     formula: formula,
     juliaC: juliaC,
+    phoenixP: phoenixP,
     palette: DeepOraclePalette.texture(paletteData.buffer.asUint8List()),
   );
   final label = juliaC == null
       ? '${formula.name} at $zoom'
-      : 'Julia c=${juliaC.toDouble()} at $zoom';
+      : '${formula.name} c=${juliaC.toDouble()} p=$phoenixP at $zoom';
   if (formula == DeepOracleFormula.burningShip) {
     // The host oracle walks mathematical Y; the upright parameter plane
     // samples from +Y at the top to -Y at the bottom, like the CPU renderer.
@@ -286,19 +352,37 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
   final controller = harness.controller;
   final boundary = GlobalKey();
   final sink = FractalRenderSnapshotSink();
-  const zoom = 1e60;
-  // Repelling points (Julia: 1.75² - 1.3125 = 1.75) resolve within the mobile
-  // 160-iteration budget. Keep Ship's fold inside the frame.
-  final anchor = DeepPoint.parse(
-    id == 'julia' ? '1.75' : '-2',
-    id == 'burning_ship' ? '1.25e-61' : '0',
-    bits: _bits,
-  );
+  // Buffalo Julia's fixed point needs ~172 steps to resolve 1e60; exercise
+  // the endpoint camera first, then export at 1e30 within Android's 160 cap.
+  final zoom = id == 'buffalo_julia' ? 1e30 : 1e60;
+  final editable =
+      kJuliaVariantSpecs[id]?.cReal == null &&
+      kJuliaVariantSpecs.containsKey(id);
+  final anchor = switch (id) {
+    'mandelbrot' => DeepPoint.parse('-2', '0', bits: _bits),
+    'burning_ship' => DeepPoint.parse('-2', '1.25e-61', bits: _bits),
+    'burning_ship_julia' =>
+      familyBoundaries.singleWhere((f) => f.id == id).center(_bits).conjugate,
+    // Bisect the real starting point (previous=0) converging to the
+    // positive saddle of z² - 1 + 0.25 zPrev, rather than the slow 3-cycle.
+    'phoenix' => DeepPoint.parse(
+      '1.55985010269442541685252015684203863225096987246922958117883512967826367382567641349899611065',
+      '0',
+      bits: _bits,
+    ),
+    _ when editable => DeepPoint.parse('1.75', '0', bits: _bits),
+    _ => familyBoundaries.lastWhere((f) => f.id == id).center(_bits),
+  };
   controller.selectModule(harness.registry.byId(id), animate: false);
   controller.deepZoomBackend.value = true;
-  if (id == 'julia') {
+  if (editable) {
     controller.updateParam('juliaCReal', -1.3125);
     controller.updateParam('juliaCImag', 0.0);
+  }
+  if (id == 'phoenix') {
+    controller.updateParam('phoenixCReal', -1.0);
+    controller.updateParam('phoenixCImag', 0.0);
+    controller.updateParam('phoenixP', 0.25);
   }
   controller.updateParam('bailout', 4.0);
   controller.updateParam('colorScheme', 0);
@@ -309,8 +393,11 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
       zoom: 1e30,
     ),
   );
-  controller.updateZoom(zoom);
-  const pixel = 1 / (zoom * _deepFrameSize);
+  controller.updateZoom(1e60);
+  expect(controller.view.zoom, 1e60);
+  expect(controller.view.deepAnchor, anchor);
+  if (zoom != 1e60) controller.updateZoom(zoom);
+  final pixel = 1 / (zoom * _deepFrameSize);
   controller.updatePan(Vector2(pixel, 0));
   final stopwatch = Stopwatch()..start();
   try {
@@ -383,6 +470,11 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('Ship crosses a sub-binary32 fold', expectTinyShipFold);
+  test(
+    'Buffalo crosses a tiny fold',
+    () => expectFamilyFrame(buffaloFold, 1e60),
+  );
+  test('Phoenix rebases both states', expectPhoenixRebase);
   test('Julia rebases on the critical orbit', expectJuliaRebase);
   for (final (zoom, dendrite) in [
     (deepJuliaZoom, false),
@@ -402,14 +494,16 @@ void main() {
       await expectDeepBurningShipFrame(zoom);
     });
   }
-  for (final (id, center, formula) in [
-    ('buffalo', _buffaloCenter, DeepOracleFormula.buffalo),
-    ('celtic', _celticCenter, DeepOracleFormula.celtic),
-  ]) {
-    test('$id oracle at 1e15', () async {
-      expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
-      await _expectDirectFrame(id, center, 1e15, formula, iterations: 256);
-    });
+  for (final fixture in familyBoundaries) {
+    for (final zoom in [
+      if (fixture.id == 'buffalo' || fixture.id == 'celtic') 1e15,
+      ...familyZooms,
+    ]) {
+      test('${fixture.id} oracle at $zoom', () async {
+        expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+        await expectFamilyFrame(fixture, zoom);
+      });
+    }
   }
 
   for (final zoom in [1e15, 1e20, 1e29, ...scaledZooms]) {

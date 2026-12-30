@@ -197,6 +197,26 @@ fn named_policy_helpers_and_ordered_hysteresis() {
         assert!(std::ptr::eq(decision.dimension, &dimension));
         assert!(decision.zoom == zoom || decision.zoom.is_nan() && zoom.is_nan());
     }
+    for (module_id, degree) in [
+        ("tricorn", 2.0),
+        ("multibrot3", 3.0),
+        ("multibrot4", 4.0),
+        ("multibrot5", 5.0),
+    ] {
+        let sample = Sample {
+            module_id,
+            dimension: &Dimension::TwoD,
+            zoom: 1e20,
+            power: degree,
+            capabilities: perturbable,
+        };
+        assert!(decide(sample, true).uses_perturbation_gpu());
+        let unsupported = Sample {
+            power: degree + 1.0,
+            ..sample
+        };
+        assert!(decide(unsupported, true).uses_cpu_renderer(), "{module_id}");
+    }
     assert_eq!(
         gpu_renderable_ceiling_zoom("burning_ship", perturbable),
         1e30
