@@ -194,9 +194,9 @@ Use the [direct frame tests](../../test/fractal/deep_zoom_perturbation_gpu.dart)
 above and, on an authorized physical Android GPU, run:
 
 ```sh
-flutter test --no-pub test/helpers/deep_zoom_oracle_test.dart test/modules/escape_time_perturb_cache_test.dart
-flutter test --no-pub --dart-define=FORCE_GPU_RENDER=true -d "${DEVICE:?}" integration_test/rendering/deep_zoom_perturbation_native_test.dart
-flutter test --no-pub test/deep_zoom test/migration/baseline_contracts_test.dart
+timeout 900 flutter test --no-pub test/helpers/deep_zoom_oracle_test.dart test/modules/escape_time_perturb_cache_test.dart
+timeout 900 flutter test --no-pub --dart-define=FORCE_GPU_RENDER=true -d "${DEVICE:?}" integration_test/rendering/deep_zoom_perturbation_native_test.dart
+timeout 900 flutter test --no-pub test/deep_zoom test/migration/baseline_contracts_test.dart
 ```
 
 Use 128×128, zero pan, scheme 0, bailout 4 and 320-bit anchors. The exact

@@ -180,6 +180,25 @@ void main() {
     expect(matches / (64 * 64), greaterThanOrEqualTo(0.95));
   });
 
+  test('a superseded capture does not inherit a later error', () async {
+    final module = buildEscapeTimePerturbModule(_julia);
+    final stale = module.exactOrbitReady(_state(zoom: 1e60));
+    final invalid = module.exactOrbitReady(_state(zoom: 1e60, bailout: -4));
+    await Future.wait([
+      expectLater(
+        stale,
+        throwsA(
+          isA<StateError>().having(
+            (e) => e.message,
+            'repair',
+            contains('superseded; retry capture'),
+          ),
+        ),
+      ),
+      expectLater(invalid, throwsArgumentError),
+    ]);
+  });
+
   test(
     'a temporary parameter change does not discard the exact reference',
     () async {

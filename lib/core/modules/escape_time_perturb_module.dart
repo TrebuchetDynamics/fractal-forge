@@ -284,12 +284,15 @@ final class _PerturbOrbits extends ChangeNotifier {
 
   Future<void> ready(_OrbitRequest desired) async {
     _latest = desired;
-    if (hasExact(desired)) return;
-    await _start(desired);
-    if (!hasExact(desired)) {
-      throw StateError(
-        'Exact perturbation reference was superseded; retry capture',
-      );
+    // Join one build at a time. A superseded capture must not wait for
+    // subsequent pans or report a replacement request's validation error.
+    while (!hasExact(desired)) {
+      if (_latest != desired) {
+        throw StateError(
+          'Exact perturbation reference was superseded; retry capture',
+        );
+      }
+      await _start(desired);
     }
   }
 
@@ -361,8 +364,20 @@ final class _PerturbOrbits extends ChangeNotifier {
     } finally {
       _pending = null;
       final latest = _latest!;
-      if (latest != desired && !hasExact(latest)) await _start(latest);
+      if (latest != desired && !hasExact(latest)) _startPreviewUpdate(latest);
     }
+  }
+
+  void _startPreviewUpdate(_OrbitRequest desired) {
+    unawaited(
+      _start(desired).catchError((Object error) {
+        AppLogger.instance.error(
+          'renderer',
+          'Exact perturbation orbit failed',
+          data: {'error': error.toString(), 'module': id},
+        );
+      }),
+    );
   }
 
   void bind(
@@ -375,15 +390,7 @@ final class _PerturbOrbits extends ChangeNotifier {
     _latest = desired;
     final params = desired.params;
     if (!hasExact(desired) && _pending == null && _failed != desired) {
-      unawaited(
-        _start(desired).catchError((Object error) {
-          AppLogger.instance.error(
-            'renderer',
-            'Exact perturbation orbit failed',
-            data: {'error': error.toString(), 'module': id},
-          );
-        }),
-      );
+      _startPreviewUpdate(desired);
     }
     var current = _reference;
     // A far-away old reference could overflow even a viewport-unit offset.
