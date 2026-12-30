@@ -174,10 +174,14 @@ final class CatalogFilterCriteria {
   final CatalogDimensionFilter dimensionFilter;
   final String? selectedCategory;
 
+  /// Restrict results to opening presets that support deep zoom on a healthy GPU.
+  final bool deepZoomOnly;
+
   const CatalogFilterCriteria({
     required this.query,
     this.dimensionFilter = CatalogDimensionFilter.all,
     this.selectedCategory,
+    this.deepZoomOnly = false,
   });
 
   CatalogSearchQuery get searchQuery => CatalogSearchQuery.fromText(query);
@@ -185,7 +189,8 @@ final class CatalogFilterCriteria {
   bool get hasActiveRefinements =>
       !searchQuery.isEmpty ||
       dimensionFilter != CatalogDimensionFilter.all ||
-      selectedCategory != null;
+      selectedCategory != null ||
+      deepZoomOnly;
 }
 
 /// Replayable catalog filter outputs consumed by the screen.
@@ -195,6 +200,8 @@ final class CatalogFilterCriteria {
 /// together prevents count chips and displayed cards from drifting when a search,
 /// dimension, or category refinement is active.
 final class CatalogFilterResult {
+  /// Eligible matches after all other refinements, even when the chip is off.
+  final int deepZoomCount;
   final List<CatalogEntry> filteredEntries;
   final List<CatalogEntry> dimensionBaseEntries;
   final List<CatalogEntry> categoryBaseEntries;
@@ -203,6 +210,7 @@ final class CatalogFilterResult {
   final List<String> sortedCategories;
 
   const CatalogFilterResult._({
+    required this.deepZoomCount,
     required this.filteredEntries,
     required this.dimensionBaseEntries,
     required this.categoryBaseEntries,
@@ -248,6 +256,11 @@ final class CatalogFilter {
       matchesSearch = ranked.map((match) => match.entry).toList();
     }
 
+    // Both facet bases must reflect the toggle, without changing search order.
+    if (criteria.deepZoomOnly) {
+      matchesSearch.removeWhere((entry) => !entry.supportsDeepZoom);
+    }
+
     final dimensionBaseEntries = matchesSearch
         .where(
           (entry) => _matchesSelectedCategory(entry, criteria.selectedCategory),
@@ -291,6 +304,9 @@ final class CatalogFilter {
         .toList(growable: false);
 
     return CatalogFilterResult._(
+      deepZoomCount: criteria.deepZoomOnly
+          ? filteredEntries.length
+          : filteredEntries.where((entry) => entry.supportsDeepZoom).length,
       filteredEntries: filteredEntries,
       dimensionBaseEntries: dimensionBaseEntries,
       categoryBaseEntries: categoryBaseEntries,

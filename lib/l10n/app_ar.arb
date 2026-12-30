@@ -1697,6 +1697,7 @@
   "numberWallSquares": "المربعات",
   "dimension2d": "2D",
   "catalogDeepZoom": "التكبير العميق",
+  "catalogDeepZoomFilterHint": "اعرض فقط الفراكتلات التي يدعم إعدادها المسبق عند الفتح التكبير العميق باستخدام وحدة معالجة رسومات تعمل بشكل سليم.",
   "@dimension2d": {"description": "Invariant: 2D is the compact dimension symbol on controls."},
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the compact dimension symbol on controls."},

@@ -2212,6 +2212,7 @@
   "numberWallSquares": "平方数",
   "dimension2d": "2D",
   "catalogDeepZoom": "高倍率ズーム",
+  "catalogDeepZoomFilterHint": "GPU が正常に動作しているときに、初期プリセットで高倍率ズームを使えるフラクタルのみを表示します。",
   "@dimension2d": {
     "description": "Invariant: 2D is the compact dimension label used in Japanese. Compact abbreviation for spatial dimension."
   },

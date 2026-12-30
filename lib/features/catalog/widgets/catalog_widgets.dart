@@ -571,11 +571,15 @@ class _DimChip extends StatelessWidget {
   final Key? chipKey;
   final String label;
   final int count;
+  final bool showCount;
+  final String? hint;
   final bool selected;
   final VoidCallback onTap;
 
   const _DimChip({
     this.chipKey,
+    this.showCount = false,
+    this.hint,
     required this.label,
     required this.count,
     required this.selected,
@@ -589,6 +593,7 @@ class _DimChip extends StatelessWidget {
     return Semantics(
       button: true,
       selected: selected,
+      hint: hint,
       label: AppLocalizations.of(context)!.semanticCatalogFilterChip(
         label,
         count,
@@ -622,7 +627,8 @@ class _DimChip extends StatelessWidget {
               mainAxisSize: MainAxisSize.min,
               children: [
                 Text(
-                  label,
+                  showCount ? '$label · $count' : label,
+                  semanticsLabel: showCount ? '' : null,
                   maxLines: 1,
                   softWrap: false,
                   style: AppTypography.labelSmall.copyWith(

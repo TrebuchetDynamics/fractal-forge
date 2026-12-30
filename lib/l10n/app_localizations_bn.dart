@@ -5299,6 +5299,10 @@ class AppLocalizationsBn extends AppLocalizations {
   String get catalogDeepZoom => 'গভীর জুম';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'শুধু সেই ফ্র্যাক্টালগুলো দেখান যেগুলোর প্রাথমিক প্রিসেট সচল GPU-তে গভীর জুম সমর্থন করে।';
+
+  @override
   String get dimension3d => '3D';
 
   @override

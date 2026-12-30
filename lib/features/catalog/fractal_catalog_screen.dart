@@ -129,6 +129,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
   static const _categoryPrefKey = 'catalog_browse_category';
   static const _collectionPrefKey = 'catalog_browse_collection';
   static const _dimensionPrefKey = 'catalog_browse_dimension';
+  static const _deepZoomPrefKey = 'catalog_browse_deep_zoom';
   static const _scrollOffsetPrefKey = 'catalog_browse_scroll_offset';
   static const _recentPrefKey = 'catalog_recent_ids';
   static const _favoritesCategory = '@favorites';
@@ -150,6 +151,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
   String? _selectedCategory;
   String? _selectedCollection;
   CatalogDimensionFilter _dimensionFilter = CatalogDimensionFilter.all;
+  bool _deepZoomOnly = false;
   late final CatalogFavoritesStore _favorites;
   late final bool _ownsFavorites;
   Set<String> get _favoriteCatalogIds => _favorites.ids;
@@ -256,6 +258,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
                 ? collection
                 : null;
         _dimensionFilter = dimension;
+        _deepZoomOnly = prefs.getBool(_deepZoomPrefKey) ?? false;
         _recentCatalogIds = recent;
       });
       _publishToolbarState();
@@ -305,6 +308,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     final category = _selectedCategory;
     final collection = _selectedCollection;
     final dimension = _dimensionFilter.index;
+    final deepZoomOnly = _deepZoomOnly;
     final recent = _recentCatalogIds.toList(growable: false);
     final offset =
         _scrollController.hasClients ? _scrollController.offset : null;
@@ -316,6 +320,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     }
     await prefs.setString(_queryPrefKey, query);
     await prefs.setInt(_dimensionPrefKey, dimension);
+    await prefs.setBool(_deepZoomPrefKey, deepZoomOnly);
     if (collection == null) {
       await prefs.remove(_collectionPrefKey);
     } else {
@@ -461,6 +466,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
         query: _debouncedQuery,
         selectedCategory: _selectedCategory,
         dimensionFilter: _dimensionFilter,
+        deepZoomOnly: _deepZoomOnly,
       );
 
   static bool _usesFloatingFilterHeader(Size size) =>
@@ -530,6 +536,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       _selectedCategory = null;
       _selectedCollection = null;
       _dimensionFilter = CatalogDimensionFilter.all;
+      _deepZoomOnly = false;
       _collapsedBrowseCategories.clear();
     });
     _publishToolbarState();
@@ -561,6 +568,13 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       _ => null,
     };
     return categories.contains(normalized) ? normalized : null;
+  }
+
+  void _toggleDeepZoom() {
+    _browseStateRevision++;
+    setState(() => _deepZoomOnly = !_deepZoomOnly);
+    if (_scrollController.hasClients) _scrollController.jumpTo(0);
+    unawaited(_persistBrowsingState());
   }
 
   void _setSelectedCollection(String? collection) {
@@ -737,6 +751,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
       criteria.query,
       criteria.selectedCategory,
       criteria.dimensionFilter,
+      criteria.deepZoomOnly,
       sectionViewMode == CatalogViewMode.list,
       _selectedCollection,
       switch (_selectedCollection) {
@@ -771,10 +786,7 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
           : _groupAndSort(entries, l10n,
               query: query, viewMode: sectionViewMode);
       var startHere = const <CatalogEntry>[];
-      if (_selectedCollection == null &&
-          query.isEmpty &&
-          criteria.selectedCategory == null &&
-          criteria.dimensionFilter == CatalogDimensionFilter.all) {
+      if (_selectedCollection == null && !criteria.hasActiveRefinements) {
         final byId = {for (final entry in entries) entry.catalogId: entry};
         startHere = [
           for (final id in kCatalogStartHereIds)
@@ -841,7 +853,8 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
     CatalogFilterCriteria criteria,
   ) {
     final hasQuery = !criteria.searchQuery.isEmpty;
-    final hasFilters = criteria.selectedCategory != null ||
+    final hasFilters = criteria.deepZoomOnly ||
+        criteria.selectedCategory != null ||
         criteria.dimensionFilter != CatalogDimensionFilter.all;
     if (!hasQuery && !hasFilters) {
       final collectionEmpty = switch (_selectedCollection) {
@@ -1012,6 +1025,20 @@ class _FractalCatalogScreenState extends State<FractalCatalogScreen>
                             count: _catalog!.exploreEntries.length,
                             selected: _selectedCollection == null,
                             onTap: () => _setSelectedCollection(null),
+                          ),
+                          const SizedBox(width: AppSpacing.sm),
+                          Tooltip(
+                            message: l10n.catalogDeepZoomFilterHint,
+                            excludeFromSemantics: true,
+                            child: _DimChip(
+                              chipKey: const Key('catalogDeepZoomChip'),
+                              label: l10n.catalogDeepZoom,
+                              hint: l10n.catalogDeepZoomFilterHint,
+                              count: result.deepZoomCount,
+                              showCount: true,
+                              selected: _deepZoomOnly,
+                              onTap: _toggleDeepZoom,
+                            ),
                           ),
                           const SizedBox(width: AppSpacing.sm),
                           _DimChip(

@@ -5284,6 +5284,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get catalogDeepZoom => 'गहरा ज़ूम';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'केवल वे फ़्रैक्टल दिखाएँ जिनका शुरुआती प्रीसेट सही ढंग से काम कर रहे GPU पर गहरे ज़ूम का समर्थन करता है।';
+
+  @override
   String get dimension3d => '3D';
 
   @override

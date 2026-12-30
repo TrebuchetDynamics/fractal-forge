@@ -5333,6 +5333,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get catalogDeepZoom => 'Tiefenzoom';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Nur Fraktale anzeigen, deren Startvoreinstellung auf einer funktionierenden GPU Tiefenzoom unterstützt.';
+
+  @override
   String get dimension3d => '3D';
 
   @override
