@@ -13,12 +13,18 @@ void main() {
       params: {'power': 2},
     );
     for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
-      expect(planner.hardMaxZoomFor(id), 1e30 * 0.92);
+      expect(planner.hardMaxZoomFor(id), 1e60);
+      expect(planner.computePeakZoom(baseZoom: 1e59, moduleId: id), 1e60);
       expect(
-        planner.computePeakZoom(baseZoom: 1e25, moduleId: id),
-        greaterThan(1e25),
+        planner.computePeakZoom(baseZoom: 1e30, moduleId: id),
+        greaterThan(1e30),
       );
     }
+    const conservative = AutoExploreZoomPlanner(
+      config: AutoExploreConfig(precisionHeadroom: 0.92),
+      deepZoomBackend: true,
+    );
+    expect(conservative.hardMaxZoomFor('mandelbrot'), 1e60 * 0.92);
     const cubic = AutoExploreZoomPlanner(
       config: AutoExploreConfig(),
       deepZoomBackend: true,

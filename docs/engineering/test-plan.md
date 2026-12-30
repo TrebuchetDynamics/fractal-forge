@@ -214,10 +214,10 @@ Local 1.2.0+139, Flutter 3.47.9: Linux Flutter test rasterizer and Chromium
 Not physical GPU, Android or iOS evidence. For a different failure, attach the
 shared view, app version, device, input and a screenshot after settling.
 
-### Direct scaled perturbation (not navigation)
+### Scaled perturbation, viewer navigation and PNG capture
 
 Use the [direct frame tests](../../test/fractal/deep_zoom_perturbation_gpu.dart)
-above. For #1166, follow the [Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence),
+above. For #1166 and #1167, follow the [Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence),
 confirm GPU acceleration and set `DEVICE` to the verified `ANDROID_DEVICE`.
 Physical Android qualification is **DEFERRED / NOT_CHECKED** under
 [#1176](https://github.com/TrebuchetDynamics/fractal-forge/issues/1176).
@@ -228,7 +228,7 @@ timeout 900 flutter test --no-pub --dart-define=FORCE_GPU_RENDER=true -d "${DEVI
 timeout 900 flutter test --no-pub test/deep_zoom test/migration/baseline_contracts_test.dart
 ```
 
-Use 128×128, zero pan, scheme 0, bailout 4 and 320-bit anchors. The exact
+For direct frames use 128×128, zero pan, scheme 0, bailout 4 and 320-bit anchors. The exact
 [decimal fixtures](../../test/helpers/deep_zoom_oracle.dart) are mathematical
 coordinates; conjugate the Ship anchor for the upright screen plane.
 
@@ -237,6 +237,15 @@ coordinates; conjugate the Ship anchor for the upright screen plane.
 | Mandelbrot `c=i` | 512 | 512 | 512 |
 | Julia `juliaBoundary`, `c=-0.8+0.156i` | 1186 | 1550 | 2270 |
 | Burning Ship `shipBoundary`, power 2 | 512 | 512 | 512 |
+
+The native suite also drives the viewer controller from 1e30 to 1e60,
+then pans right by one pixel (`1 / (128 * 1e60)`). Use 320-bit screen
+anchors (−2, 0), (1.75, 0) with Julia `c = −1.3125 + 0i`, and
+(−2, 1.25e−61) for Ship power 2. These repelling points show detail within
+Android's unchanged 160-iteration budget. Require a perturbation snapshot,
+an exact reference and **byte-identical** decoded RGBA for the 128×128
+viewer PNG versus a settled shader draw, not just a PNG signature. Capture
+wall time includes viewer setup, painting, orbit preparation and encoding.
 
 The shader receives `1/zoom = uInvZoom × 2^uInvZoomExponent` and the
 reference offset in viewport widths (short side). It aligns binary scales
@@ -273,6 +282,36 @@ At 1e20 the same harness on `50756b6` → scaled → merged candidate took
 4.633 → 6.484 → 5.469 ms for Ship (256). These are single readbacks, not
 steady-state benchmarks. At 1e40 and 1e60 the prior shader produced only
 one column for each formula.
+
+**WayDroid viewer evidence (#1167, 2026-12-30).** 18/18 passed with
+Flutter 3.47.9, WayDroid Android 13 x86_64 (`192.168.240.112:5555`),
+Skia (Impeller disabled), AMD Radeon navi21, Mesa 26.0.5 GLES 3.2.
+Debug APK SHA-256 `3f9c081d66b687324b843e85fa94d8fe893e64f86e2f8afd1fc73800365cf844`.
+All three viewer snapshots selected GPU-PERTURB. For the one-pixel inputs
+above at 1e60, each decoded PNG matched **16,384/16,384 pixels exactly**.
+
+| Viewer (160 iterations) | Distinct columns / colours | Viewer + PNG ms | Settled draw + readback ms |
+| --- | ---: | ---: | ---: |
+| Mandelbrot | 128 / 200 | 1186.850 | 3.789 |
+| Julia | 107 / 41 | 528.411 | 1.639 |
+| Burning Ship | 117 / 17 | 496.762 | 1.027 |
+
+Direct oracle results for the same run, using the fixtures and iterations
+above: pixels within two levels out of 16,384 / exact+readback ms. All
+boundary views had 128 distinct columns. Times are single samples, not FPS.
+
+| Zoom | Mandelbrot | Julia | Ship |
+| --- | ---: | ---: | ---: |
+| 1e20 | 16,384 / 3.816 | 16,278 / 144.740 | 16,378 / 5.185 |
+| 1e30 | 16,383 / 3.983 | 16,303 / 9.191 | 16,367 / 3.965 |
+| 1e40 | 16,383 / 2.914 | 16,271 / 10.999 | 16,371 / 7.174 |
+| 1e60 | 16,384 / 4.025 | 16,287 / 24.291 | 16,380 / 6.416 |
+
+Mandelbrot at 1e29 (300 iterations) matched 16,384/16,384 in 9.748 ms.
+The Ship fold at `(-2, -1.25e-61)` (1e60, 256 iterations) and Julia rebase
+at `(3, 0)` (`c=0`, zoom 1/6, 32 iterations) each matched 16,384/16,384,
+in 3.012 and 2.664 ms respectively. Physical Android remains **DEFERRED /
+NOT_CHECKED** under #1176.
 
 ## Rust precision policy parity
 

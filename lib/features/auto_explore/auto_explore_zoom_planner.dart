@@ -102,7 +102,7 @@ class AutoExploreFrameSample {
 /// Auto-zoom configuration.
 class AutoExploreConfig {
   static const double defaultMinZoom = 0.2;
-  static const double defaultMaxZoom = 1e30;
+  static const double defaultMaxZoom = FractalViewInputBounds.anchoredMaxZoom;
 
   /// Minimum and maximum zoom targets for the auto cycle.
   final double minZoom;
@@ -116,7 +116,8 @@ class AutoExploreConfig {
   final double maxLegSpanDecades;
 
   /// Precision headroom under policy threshold to avoid probing unstable edges.
-  final double precisionHeadroom;
+  /// Defaults to 92% at exclusive thresholds, 100% at the anchored endpoint.
+  final double? precisionHeadroom;
 
   /// Duration for each zoom leg (in or out).
   final Duration travelDuration;
@@ -129,7 +130,7 @@ class AutoExploreConfig {
     this.maxZoom = defaultMaxZoom,
     this.cycleMaxMultiplier = 120.0,
     this.maxLegSpanDecades = 3.2,
-    this.precisionHeadroom = 0.92,
+    this.precisionHeadroom,
     this.travelDuration = const Duration(milliseconds: 9000),
     this.maxDurationScale = 4.0,
   });
@@ -835,16 +836,22 @@ class AutoExploreZoomPlanner {
 
   double clampZoom(double zoom) => _bounds.clamp(zoom);
 
-  double _precisionLimit(String moduleId) =>
-      min(
-        FractalViewInputBounds.maxZoomFor(
-          moduleId: moduleId,
-          params: params,
-          deepZoomBackend: deepZoomBackend,
-        ),
-        precisionPolicy.gpuRenderableCeilingZoom(moduleId),
-      ) *
-      AutoExplorePrecisionHeadroom.normalize(config.precisionHeadroom);
+  double _precisionLimit(String moduleId) {
+    final camera = FractalViewInputBounds.maxZoomFor(
+      moduleId: moduleId,
+      params: params,
+      deepZoomBackend: deepZoomBackend,
+    );
+    final anchored = camera > FractalViewInputBounds.legacyMaxZoom;
+    final ceiling = precisionPolicy.gpuRenderableCeilingZoom(
+      moduleId,
+      anchored: anchored,
+      power: params['power'],
+    );
+    final headroom = config.precisionHeadroom ?? (anchored ? 1.0 : 0.92);
+    return min(camera, ceiling) *
+        AutoExplorePrecisionHeadroom.normalize(headroom);
+  }
 
   double hardMaxZoomFor(String moduleId) =>
       _bounds.clamp(_precisionLimit(moduleId));

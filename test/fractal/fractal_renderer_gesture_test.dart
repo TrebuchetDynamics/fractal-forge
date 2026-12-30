@@ -1804,15 +1804,16 @@ void main() {
     }
   }
 
-  for (final pinch in [false, true]) {
-    testWidgets('deep ${pinch ? "pinch" : "wheel"} preserves the focal pixel', (
+  for (final input in ['pinch', 'wheel', 'double tap']) {
+    testWidgets('deep $input clamps before computing the focal pixel', (
       tester,
     ) async {
       final c = FractalController(ModuleRegistry());
       addTearDown(c.dispose);
       c.deepZoomBackend.value = true;
       c.updatePan(Vector2(-0.75, 0.25));
-      c.updateZoom(1e25);
+      const startZoom = 9.9e59;
+      c.updateZoom(startZoom);
       await tester.pumpWidget(buildTestWidget(c));
       await tester.pumpAndSettle();
       final renderer = find.byType(FractalRenderer);
@@ -1825,7 +1826,12 @@ void main() {
             ),
           )
           .firstWhere((widget) => widget.onScaleUpdate != null);
-      if (pinch) {
+      if (input == 'double tap') {
+        await tester.tapAt(focal);
+        await tester.pump(const Duration(milliseconds: 50));
+        await tester.tapAt(focal);
+        await tester.pumpAndSettle();
+      } else if (input == 'pinch') {
         detector.onScaleStart!(
           ScaleStartDetails(focalPoint: focal, pointerCount: 2),
         );
@@ -1842,11 +1848,11 @@ void main() {
         );
       }
       final view = c.view;
-      expect(view.zoom, greaterThan(1e25));
+      expect(view.zoom, 1e60);
       final delta = view.effectiveCenter(0).translate(0.75, -0.25).toDouble();
-      expect((100 / 1e25 - delta.$1 * 300) * view.zoom, closeTo(100, 1));
-      expect((60 / 1e25 - delta.$2 * 300) * view.zoom, closeTo(60, 1));
-      if (pinch) detector.onScaleEnd!(ScaleEndDetails());
+      expect((100 / startZoom - delta.$1 * 300) * view.zoom, closeTo(100, 1e-6));
+      expect((60 / startZoom - delta.$2 * 300) * view.zoom, closeTo(60, 1e-6));
+      if (input == 'pinch') detector.onScaleEnd!(ScaleEndDetails());
       await tester.pumpAndSettle();
     });
   }
@@ -1861,7 +1867,7 @@ void main() {
       final c = FractalController(ModuleRegistry());
       addTearDown(c.dispose);
       c.deepZoomBackend.value = true;
-      c.updateZoom(1e30);
+      c.updateZoom(1e60);
       await tester.pumpWidget(buildTestWidget(c, locale: Locale(language)));
       await tester.pumpAndSettle();
       final sent = <Object?>[];

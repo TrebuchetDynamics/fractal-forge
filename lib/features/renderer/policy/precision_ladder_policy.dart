@@ -228,14 +228,13 @@ class PrecisionLadderPolicy {
       );
     }
 
-    // The Burning Ship perturbation recurrence is quadratic only.
-    if ((moduleId != 'burning_ship' || power == 2) &&
-        _shouldUsePerturbationGpu(
-          moduleId: moduleId,
-          zoom: zoom,
-          anchored: anchored,
-          shortSidePixels: shortSidePixels,
-        )) {
+    if (_shouldUsePerturbationGpu(
+      moduleId: moduleId,
+      zoom: zoom,
+      anchored: anchored,
+      power: power,
+      shortSidePixels: shortSidePixels,
+    )) {
       return PrecisionLadderDecision(
         moduleId: moduleId,
         dimension: dimension,
@@ -292,11 +291,14 @@ class PrecisionLadderPolicy {
 
   bool _shouldUsePerturbationGpu({
     required bool anchored,
+    required double power,
     required double shortSidePixels,
     required String moduleId,
     required double zoom,
   }) {
     if (!_supportsPerturbationGpu(moduleId)) return false;
+    final scalable = FractalViewInputBounds.supportsDeepZoom(moduleId, power);
+    if (moduleId == 'burning_ship' && !scalable) return false;
     // At |coordinate| in [1, 2), adjacent float32 values are 2^-23
     // apart. Switch before a viewer pixel (1 / shortSide / zoom) is
     // smaller. Without a render size, retain the module's zoom-only band.
@@ -310,12 +312,8 @@ class PrecisionLadderPolicy {
     return zoom >= lower &&
         (zoom < _perturbationUpperZoom ||
             (anchored &&
-                zoom == _perturbationUpperZoom &&
-                const {
-                  'mandelbrot',
-                  'julia',
-                  'burning_ship',
-                }.contains(moduleId)));
+                scalable &&
+                zoom <= FractalViewInputBounds.anchoredMaxZoom));
   }
 
   bool _supportsPerturbationGpu(String moduleId) =>
@@ -329,7 +327,15 @@ class PrecisionLadderPolicy {
   /// perturbation-capable module that threshold is stale (perturbation extends
   /// the GPU range to [_perturbationUpperZoom]). Auto-explore uses this so it
   /// does not cap perturbable fractals far shallower than the renderer can go.
-  double gpuRenderableCeilingZoom(String moduleId) {
+  /// Unanchored replay keeps the original exclusive perturbation threshold.
+  double gpuRenderableCeilingZoom(
+    String moduleId, {
+    bool anchored = false,
+    Object? power = 2,
+  }) {
+    if (anchored && FractalViewInputBounds.supportsDeepZoom(moduleId, power)) {
+      return FractalViewInputBounds.anchoredMaxZoom;
+    }
     if (moduleId == 'mandelbrot_log_polar_tessellation') {
       return mandelbrotLogPolarMaxZoom;
     }

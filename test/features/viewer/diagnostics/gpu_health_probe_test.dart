@@ -335,6 +335,10 @@ void main() {
 
     test('GPU→CPU transition after health failure: captureSnapshot=true', () {
       final probe = GpuHealthProbe();
+      controller.deepZoomBackend.value = true;
+      controller.updateZoom(1e60);
+      probe.refreshPrecision(controller);
+      expect(probe.rendererPlan(controller).precision.usesPerturbationGpu, isTrue);
       final blackFrame = _makeFrame(40, 90);
 
       probe.beginProbe();

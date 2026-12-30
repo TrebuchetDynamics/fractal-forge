@@ -2215,6 +2215,17 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/l10n/app_localizations_zh.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DEEP-ZOOM-002-VIEWER', [
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/models/history/history_location.dart',
+    'lib/core/models/saved_view.dart',
+    'lib/core/services/platform/deep_link_codec.dart',
+    'lib/core/services/storage/viewer_session_store.dart',
+    'lib/features/auto_explore/auto_explore_zoom_planner.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    'lib/features/viewer/diagnostics/gpu_health_probe.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

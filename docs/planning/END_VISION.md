@@ -10,7 +10,7 @@
 **What nothing else does:**
 - 209 fractals in a single app across 6 categories (escape-time, IFS, L-system, cellular automaton, strange attractor, custom) — the largest curated catalog in any mobile fractal app
 - GPU-primary rendering with automatic CPU safety net — users never see a loading spinner or crash from GPU failure; the app silently falls back and logs the switch
-- Perturbation theory deep zoom on escape-time fractals extending GPU zoom range to ~10³⁰ before float precision breaks down
+- Anchored GPU perturbation through 10⁶⁰× on Mandelbrot, Julia and quadratic Burning Ship, with exact saved centres and settled PNG exports
 - Smooth escape-time coloring + sampler2D palette texture on all 10 core escape-time shaders — color bands eliminated at all zoom levels
 - In-app diagnostic logger exportable as text/JSON — fractal coordinates, backend decisions, shader compile times, GPU health — for power users and bug reports
 

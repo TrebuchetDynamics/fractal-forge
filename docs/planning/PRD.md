@@ -91,10 +91,10 @@ Size: 55.7 MB
 | GPU renderer (escape-time) | ✅ Shipped | 196 shaders pass audit (196/196 PASS, edge 0.01–0.99) | P0 |
 | CPU fallback auto-switch | ✅ Shipped | GPU health fallback triggers after 2 invalid frames; deep-zoom CPU Precision is routed by `PrecisionLadderPolicy` | P0 |
 | Smooth escape-time coloring | ✅ Shipped | `float(it) - log2(log2(...))` on 10 core shaders | P0 |
-| Perturbation (Mandelbrot, Julia, quadratic Burning Ship) | ✅ Shipped | Anchored reference orbit + GPU deltas through 1e30 on a healthy GPU | P1 |
+| Perturbation (Mandelbrot, Julia, quadratic Burning Ship) | ✅ Shipped | Anchored reference orbit + GPU deltas through 1e60 on a healthy GPU | P1 |
 | Perturbation (all escape-time) | ⚠️ Planned | Deep navigation beyond 1e12 for other escape-time modules | P1 |
 | Pan gesture | ✅ Shipped | Rubber-banding at ±3.0; no lag; momentum on release | P0 |
-| Pinch-to-zoom | ✅ Shipped | Anchored to midpoint; momentum; module-specific floor, ceiling 1e12 or 1e30 as above | P0 |
+| Pinch-to-zoom | ✅ Shipped | Anchored to midpoint; momentum; module-specific floor, ceiling 1e12 or 1e60 as above | P0 |
 | Double-tap zoom | ✅ Shipped | 2× zoom anchored to tap coordinate | P0 |
 | Two-finger tilt | ✅ Shipped | ±67.5° clamp; tested in gesture suite | P1 |
 | Two-finger rotation | ✅ Shipped | 0.12 rad threshold; lock-out during zoom/pan | P1 |
@@ -223,8 +223,9 @@ scripts/headless-emulator-test.sh flutter test integration_test/screenshots/full
 
 ### 5.4 Deep Zoom Behavior
 - **Policy:** `PrecisionLadderPolicy`
-  - Mandelbrot, Julia and Burning Ship (power 2): anchored GPU perturbation above 1e12 through 1e30.
-  - All other modules and CPU-only or failed GPU backends: navigation stops at 1e12. On fallback the centre is rounded to the nearest double.
+  - Mandelbrot, Julia and Burning Ship (power 2): anchored GPU perturbation above 1e12 through 1e60 inclusive. Clamp before focal pan and announce overshoots. Auto-explore can reach the same endpoint.
+  - Presets, history, sessions and links retain the exact effective centre and binary grid. PNG capture waits for the settled reference. Unanchored replay retains the exclusive 1e30 perturbation threshold.
+  - All other modules and CPU-only or failed GPU backends: navigation stops at 1e12 or a tighter module limit. On fallback the centre is rounded to the nearest double.
   - Unknown/default: GPU stays approximate; synthetic CPU previews are not labeled CPU Precision
   - Hysteresis: 2 consecutive CPU-eligible samples before CPU Precision activation
 - **Test coverage:** `precision_ladder_policy_test.dart`, `deep_zoom_precision_policy_test.dart`, and `deep_zoom_quality_test.dart` cover threshold/status routing
@@ -291,7 +292,7 @@ scripts/headless-emulator-test.sh flutter test integration_test/screenshots/full
 
 ### M3: Quality Bar (Target: 3 weeks)
 - [ ] Real-device tilt feel tuning (test on Pixel 6a and Samsung A54)
-- [ ] Real-device deep zoom test (Mandelbrot to 1e20; Julia to 1e30 with perturbation)
+- [ ] Physical Android deep zoom qualification through 1e60 for all three supported formulas (#1176)
 - [ ] Wallpaper integration test on real device (WallpaperManager API 27+)
 - [x] Add test coverage for settings and auto_explore
 - [ ] deltoid/eisenstein visual QA — confirm blank at default zoom is expected
