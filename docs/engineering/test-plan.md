@@ -217,12 +217,13 @@ shared view, app version, device, input and a screenshot after settling.
 ### Scaled perturbation, viewer navigation and PNG capture
 
 Use the [direct frame tests](../../test/fractal/deep_zoom_perturbation_gpu.dart)
-above. For #1166 and #1167, follow the [Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence),
+above. For #1166–#1168 and #1171, follow the [Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence),
 confirm GPU acceleration and set `DEVICE` to the verified `ANDROID_DEVICE`.
 Physical Android qualification is **DEFERRED / NOT_CHECKED** under
 [#1176](https://github.com/TrebuchetDynamics/fractal-forge/issues/1176).
 
 ```sh
+timeout 900 flutter test --no-pub test/renderer/precision_ladder_policy_test.dart test/fractal/fractal_controller_behavior_test.dart test/services/deep_link_codec_test.dart test/fractal/julia_perturb_orbit_encoding_test.dart
 timeout 900 flutter test --no-pub test/helpers/deep_zoom_oracle_test.dart test/modules/escape_time_perturb_cache_test.dart
 timeout 900 flutter test --no-pub --dart-define=FORCE_GPU_RENDER=true -d "${DEVICE:?}" integration_test/rendering/deep_zoom_perturbation_native_test.dart
 timeout 900 flutter test --no-pub test/deep_zoom test/migration/baseline_contracts_test.dart
@@ -313,16 +314,60 @@ at `(3, 0)` (`c=0`, zoom 1/6, 32 iterations) each matched 16,384/16,384,
 in 3.012 and 2.664 ms respectively. Physical Android remains **DEFERRED /
 NOT_CHECKED** under #1176.
 
+**Registered families (#1168, 2026-12-30).** The native command passed
+105/105 on WayDroid `192.168.240.112:5555` (Android 13 x86_64, Flutter
+3.47.9, Skia with Impeller disabled, AMD Radeon navi21, Mesa 26.0.5 OpenGL
+ES 3.2). Debug APK SHA-256:
+`33f1c69ebae8133fdf2f0cb52385746a4a4be0ee9e852c3d3d25fb08be788271`.
+Use the direct frame settings above and the exact `x`, `y`, `seed` and
+`memory` in [familyBoundaries](../../test/helpers/deep_zoom_oracle.dart).
+Parameter planes start at zero. Julia and Phoenix start at the pixel;
+Phoenix uses `c = −0.9184`, previous value zero and `p = −0.76`.
+The named editable Julia uses `c = −1.3125`; fixed variants use the four
+listed constants. Reflect both Ship cameras, not the Julia constant.
+
+Each cell gives **matching pixels out of 16,384 / exact+readback ms**.
+Iterations apply to all three depths unless listed in column order. The
+new matrix had at least 65 distinct columns on each side and 16 GPU colours.
+
+| Module | Iterations | 1e20 | 1e30 | 1e60 |
+| --- | ---: | ---: | ---: | ---: |
+| `tricorn` | 256 | 16382 / 3.666 | 16384 / 3.434 | 16384 / 5.165 |
+| `multibrot3` | 256 | 16382 / 3.169 | 16382 / 4.504 | 16378 / 3.968 |
+| `multibrot4` | 256 | 16383 / 3.577 | 16380 / 3.174 | 16377 / 3.291 |
+| `multibrot5` | 256 | 16342 / 4.240 | 16334 / 3.339 | 16303 / 3.781 |
+| `buffalo` | 256 | 16381 / 5.050 | 16377 / 3.882 | 16373 / 5.770 |
+| `celtic` | 256 | 16382 / 3.347 | 16384 / 4.418 | 16384 / 4.608 |
+| `phoenix` | 527, 740, 1380 | 16374 / 5.352 | 16366 / 7.316 | 16348 / 9.928 |
+| `tricorn_julia` | 256 | 16384 / 3.377 | 16384 / 4.390 | 16384 / 4.076 |
+| `celtic_julia` | 256 | 16384 / 6.581 | 16382 / 5.782 | 16384 / 6.372 |
+| `buffalo_julia` | 256 | 16384 / 6.519 | 16384 / 6.397 | 16382 / 4.481 |
+| `burning_ship_julia` | 256 | 16384 / 4.077 | 16384 / 4.852 | 16384 / 3.667 |
+| `f0143_dendrite_julia` | 256 | 16384 / 5.163 | 16382 / 5.276 | 16384 / 4.258 |
+
+The extra Buffalo fold at `(-2, -1.25e-61)` (1e60, 256 iterations)
+matched 16,371/16,384 in 2.804 ms. Phoenix rebase at `(3, 0)` (`c=0`,
+`p=−0.5`, zoom 1/6, 32 iterations) matched 16,384/16,384 in 3.281 ms.
+Each of the twelve shallow standalone masks matched 16,384/16,384
+(default parameters, pan `(0.13, -0.21)`, zoom 0.28, six iterations).
+
+All 40 registered cameras reached 1e60. Each [viewer export](../../test/fractal/deep_zoom_perturbation_gpu.dart)
+matched 16,384/16,384 pixels exactly after a one-pixel pan (160 iterations,
+465.068–1090.207 ms including setup). Editable Julia variants used the same
+repelling point `(1.75, 0)`; Phoenix used the saddle fixture with `c=−1`,
+`p=0.25`. Buffalo Julia exported at 1e30 after reaching 1e60 because its
+fixed point needs more than 160 iterations at 1e60; the direct frame above
+uses 256. Physical Android is **DEFERRED / NOT_CHECKED** under #1176.
+
 **WayDroid shared Julia evidence (#1171, 2026-12-30).** Flutter 3.47.9,
 Android 13 x86_64 (`192.168.240.112:5555`), Skia (Impeller off), AMD Radeon
 navi21, Mesa 26.0.5 GLES 3.2. Physical Android remains pending #1176.
-The first run passed 67/68. YinFinite’s interior colour failed at 1e20;
-the host now folds the palette frequencies into binary32 turns before
-multiplying by the scheme, matching Radeon’s sine implementation. Only
-that host calculation changed. The affected native test passed on rerun;
-its results below replace the failed comparison, not the unchanged PNG run.
+After integrating #1168 the full native run passed 155/155 on this backend.
+Debug APK SHA-256: `2fc60e15ed8fc81a062ae766b05dbbf4f0bca059976ae48938bfc7a1a5addb5f`.
+YinFinite’s interior hash uses binary32 turns in the host oracle to model
+Radeon’s sine implementation. Other GPUs may round that hash differently.
 
-Regenerate the linked 320-bit centres with `python3 tool/generate_julia_boundaries.py`.
+Regenerate the linked 320-bit centres with `timeout 30 python3 tool/generate_julia_boundaries.py`.
 The generator solves for repelling points of period one or two using each
 binary64 seed. The independent periodic oracle checks five escape counts
 per depth against 448-bit direct iteration. Each pair had 128 distinct
@@ -335,31 +380,31 @@ the settled GPU draw byte for byte. Timings are single samples.
 
 | Preset and exact centre | c (real, imaginary) | Shallow | 1e20 | 1e30 | 1e60 | PNG |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| [`f0177_mink_julia`](../../test/helpers/julia_boundaries.dart#L6) | -0.12,-0.77 | 100.00% | 56 / 16384 / 1367 / 2791 | 79 / 16384 / 1386 / 3246 | 147 / 16384 / 1414 / 3319 | 312 / 472785 |
-| [`f0178_star_julia`](../../test/helpers/julia_boundaries.dart#L14) | -0.835,-0.2321 | 99.93% | 51 / 16384 / 1471 / 2656 | 72 / 16384 / 1404 / 2548 | 133 / 16384 / 1668 / 2838 | 312 / 490745 |
-| [`f0180_jumping_jack_julia`](../../test/helpers/julia_boundaries.dart#L22) | 0.285,-0.01 | 100.00% | 67 / 16384 / 1206 / 2535 | 95 / 16384 / 1244 / 2865 | 179 / 16384 / 1394 / 3965 | 312 / 489515 |
-| [`f0181_twin_spiral_julia`](../../test/helpers/julia_boundaries.dart#L30) | -0.74543,0.11301 | 99.74% | 52 / 16384 / 1436 / 3439 | 73 / 16384 / 1306 / 2261 | 136 / 16384 / 1262 / 3454 | 312 / 475829 |
-| [`f0182_hyperbolic_julia`](../../test/helpers/julia_boundaries.dart#L38) | -0.1,0.75 | 100.00% | 57 / 16384 / 1539 / 2205 | 80 / 16384 / 1544 / 2573 | 149 / 16384 / 1571 / 3078 | 312 / 482575 |
-| [`f0184_centrally_symmetric_julia`](../../test/helpers/julia_boundaries.dart#L46) | -0.8,0.0 | 100.00% | 52 / 16384 / 660 / 2003 | 72 / 16384 / 640 / 2796 | 134 / 16384 / 652 / 2499 | 312 / 491833 |
-| [`f0185_thistle_julia`](../../test/helpers/julia_boundaries.dart#L54) | -0.1015352,0.6333312 | 100.00% | 58 / 16384 / 1906 / 2293 | 82 / 16384 / 1853 / 3284 | 154 / 16384 / 1817 / 2793 | 312 / 480505 |
-| [`f0186_zig_zag_julia`](../../test/helpers/julia_boundaries.dart#L62) | -0.39054,-0.58679 | 99.98% | 55 / 16384 / 1743 / 2765 | 77 / 16384 / 1759 / 3750 | 144 / 16384 / 1883 / 3917 | 312 / 480379 |
-| [`f0187_spider_julia`](../../test/helpers/julia_boundaries.dart#L70) | -0.235125,0.827215 | 100.00% | 54 / 16384 / 1285 / 2525 | 76 / 16384 / 1429 / 3415 | 142 / 16384 / 1359 / 2518 | 312 / 488380 |
-| [`f0188_flower_julia`](../../test/helpers/julia_boundaries.dart#L78) | 0.38,0.295 | 100.00% | 64 / 16384 / 2544 / 2227 | 90 / 16384 / 1991 / 3202 | 170 / 16384 / 2252 / 2571 | 312 / 465937 |
-| [`f0189_medusa_julia`](../../test/helpers/julia_boundaries.dart#L86) | 0.25,0.52 | 100.00% | 65 / 16384 / 1995 / 1870 | 92 / 16384 / 2499 / 2771 | 174 / 16384 / 2618 / 3079 | 312 / 490840 |
-| [`f0190_broccoli_julia`](../../test/helpers/julia_boundaries.dart#L94) | -0.158,1.033 | 100.00% | 53 / 16384 / 676 / 1921 | 74 / 16384 / 851 / 3574 | 137 / 16384 / 663 / 2702 | 312 / 479651 |
-| [`f0191_spring_julia`](../../test/helpers/julia_boundaries.dart#L102) | -1.04,0.27 | 99.99% | 49 / 16384 / 1091 / 2140 | 68 / 16384 / 1139 / 2600 | 126 / 16384 / 1200 / 2344 | 312 / 480995 |
-| [`f0192_maze_julia`](../../test/helpers/julia_boundaries.dart#L110) | 0.37,0.1 | 100.00% | 65 / 16384 / 2435 / 2753 | 92 / 16384 / 2846 / 2928 | 173 / 16383 / 2807 / 2420 | 312 / 473752 |
-| [`f0193_gossamer_julia`](../../test/helpers/julia_boundaries.dart#L118) | -0.162,1.04 | 100.00% | 52 / 16384 / 713 / 2686 | 73 / 16384 / 930 / 3025 | 136 / 16384 / 682 / 2300 | 312 / 467500 |
-| [`f0194_sparse_dust_julia`](../../test/helpers/julia_boundaries.dart#L126) | 0.6,0.3 | 100.00% | 60 / 16384 / 532 / 2981 | 84 / 16384 / 738 / 2138 | 158 / 16382 / 618 / 2337 | 312 / 497575 |
-| [`f0195_period_8_julia`](../../test/helpers/julia_boundaries.dart#L134) | -1.3761,0.0 | 99.99% | 47 / 16384 / 481 / 1891 | 65 / 16384 / 529 / 2624 | 120 / 16384 / 526 / 2518 | 312 / 478808 |
-| [`f0196_period_9_julia`](../../test/helpers/julia_boundaries.dart#L142) | -1.3811,0.0 | 99.98% | 47 / 16384 / 500 / 2065 | 65 / 16384 / 510 / 2835 | 119 / 16384 / 504 / 3213 | 312 / 487020 |
-| [`f0197_near_boundary_julia`](../../test/helpers/julia_boundaries.dart#L150) | -0.7,0.3 | 99.98% | 53 / 16384 / 1652 / 1574 | 74 / 16384 / 1743 / 2557 | 137 / 16384 / 1772 / 2917 | 312 / 476319 |
-| [`f0198_grainy_julia`](../../test/helpers/julia_boundaries.dart#L158) | -1.476,0.0 | 100.00% | 46 / 16384 / 507 / 2451 | 64 / 16384 / 478 / 2242 | 118 / 16384 / 426 / 2247 | 312 / 472052 |
-| [`f0199_flying_bird_julia`](../../test/helpers/julia_boundaries.dart#L166) | -0.36,0.1 | 100.00% | 59 / 16384 / 714 / 1799 | 84 / 16384 / 629 / 2231 | 157 / 16384 / 642 / 3163 | 312 / 485549 |
-| [`f0200_infinity_julia`](../../test/helpers/julia_boundaries.dart#L174) | -1.9,0.00001 | 100.00% | 44 / 16384 / 241 / 1552 | 61 / 16384 / 252 / 2825 | 111 / 16384 / 234 / 2733 | 312 / 480348 |
-| [`f0201_northern_light_julia`](../../test/helpers/julia_boundaries.dart#L182) | -0.2209,0.7448 | 100.00% | 55 / 16384 / 1950 / 1697 | 78 / 16384 / 1790 / 3144 | 145 / 16384 / 1858 / 3321 | 312 / 474507 |
-| [`f0202_lacework_julia`](../../test/helpers/julia_boundaries.dart#L190) | 0.3,-0.5 | 100.00% | 64 / 16384 / 2522 / 2240 | 91 / 16384 / 2104 / 3329 | 171 / 16384 / 2472 / 2869 | 312 / 482433 |
-| [`yinfinite_julia`](../../test/helpers/julia_boundaries.dart#L198) | 0.252235,0.000169836 | 100.00% | 68 / 16384 / 655 / 14680 | 96 / 16384 / 734 / 5807 | 182 / 16384 / 742 / 9511 | 352 / 482458 |
+| [`f0177_mink_julia`](../../test/helpers/julia_boundaries.dart#L6) | -0.12,-0.77 | 100.00% | 56 / 16384 / 1367 / 2133 | 79 / 16384 / 1386 / 2158 | 147 / 16384 / 1414 / 2610 | 312 / 477566 |
+| [`f0178_star_julia`](../../test/helpers/julia_boundaries.dart#L14) | -0.835,-0.2321 | 99.93% | 51 / 16384 / 1471 / 1903 | 72 / 16384 / 1404 / 1711 | 133 / 16384 / 1668 / 2004 | 312 / 467620 |
+| [`f0180_jumping_jack_julia`](../../test/helpers/julia_boundaries.dart#L22) | 0.285,-0.01 | 100.00% | 67 / 16384 / 1206 / 1570 | 95 / 16384 / 1244 / 1914 | 179 / 16384 / 1394 / 2253 | 312 / 487099 |
+| [`f0181_twin_spiral_julia`](../../test/helpers/julia_boundaries.dart#L30) | -0.74543,0.11301 | 99.74% | 52 / 16384 / 1436 / 1857 | 73 / 16384 / 1306 / 1849 | 136 / 16384 / 1262 / 2686 | 312 / 485243 |
+| [`f0182_hyperbolic_julia`](../../test/helpers/julia_boundaries.dart#L38) | -0.1,0.75 | 100.00% | 57 / 16384 / 1539 / 2293 | 80 / 16384 / 1544 / 1877 | 149 / 16384 / 1571 / 2489 | 312 / 472911 |
+| [`f0184_centrally_symmetric_julia`](../../test/helpers/julia_boundaries.dart#L46) | -0.8,0.0 | 100.00% | 52 / 16384 / 660 / 1572 | 72 / 16384 / 640 / 1932 | 134 / 16384 / 652 / 2157 | 312 / 476923 |
+| [`f0185_thistle_julia`](../../test/helpers/julia_boundaries.dart#L54) | -0.1015352,0.6333312 | 100.00% | 58 / 16384 / 1906 / 1670 | 82 / 16384 / 1853 / 2579 | 154 / 16384 / 1817 / 2462 | 312 / 472873 |
+| [`f0186_zig_zag_julia`](../../test/helpers/julia_boundaries.dart#L62) | -0.39054,-0.58679 | 99.98% | 55 / 16384 / 1743 / 1887 | 77 / 16384 / 1759 / 2842 | 144 / 16384 / 1883 / 3234 | 312 / 465408 |
+| [`f0187_spider_julia`](../../test/helpers/julia_boundaries.dart#L70) | -0.235125,0.827215 | 100.00% | 54 / 16384 / 1285 / 1685 | 76 / 16384 / 1429 / 2427 | 142 / 16384 / 1359 / 2945 | 312 / 475362 |
+| [`f0188_flower_julia`](../../test/helpers/julia_boundaries.dart#L78) | 0.38,0.295 | 100.00% | 64 / 16384 / 2544 / 2412 | 90 / 16384 / 1991 / 2661 | 170 / 16384 / 2252 / 2789 | 312 / 472291 |
+| [`f0189_medusa_julia`](../../test/helpers/julia_boundaries.dart#L86) | 0.25,0.52 | 100.00% | 65 / 16384 / 1995 / 1831 | 92 / 16384 / 2499 / 2534 | 174 / 16384 / 2618 / 2781 | 312 / 485278 |
+| [`f0190_broccoli_julia`](../../test/helpers/julia_boundaries.dart#L94) | -0.158,1.033 | 100.00% | 53 / 16384 / 676 / 1751 | 74 / 16384 / 851 / 2378 | 137 / 16384 / 663 / 2618 | 312 / 479616 |
+| [`f0191_spring_julia`](../../test/helpers/julia_boundaries.dart#L102) | -1.04,0.27 | 99.99% | 49 / 16384 / 1091 / 1822 | 68 / 16384 / 1139 / 2175 | 126 / 16384 / 1200 / 2393 | 312 / 482609 |
+| [`f0192_maze_julia`](../../test/helpers/julia_boundaries.dart#L110) | 0.37,0.1 | 100.00% | 65 / 16384 / 2435 / 1667 | 92 / 16384 / 2846 / 2739 | 173 / 16383 / 2807 / 2625 | 312 / 472924 |
+| [`f0193_gossamer_julia`](../../test/helpers/julia_boundaries.dart#L118) | -0.162,1.04 | 100.00% | 52 / 16384 / 713 / 1770 | 73 / 16384 / 930 / 2651 | 136 / 16384 / 682 / 2815 | 312 / 474170 |
+| [`f0194_sparse_dust_julia`](../../test/helpers/julia_boundaries.dart#L126) | 0.6,0.3 | 100.00% | 60 / 16384 / 532 / 1629 | 84 / 16384 / 738 / 2579 | 158 / 16382 / 618 / 2669 | 312 / 477486 |
+| [`f0195_period_8_julia`](../../test/helpers/julia_boundaries.dart#L134) | -1.3761,0.0 | 99.99% | 47 / 16384 / 481 / 1420 | 65 / 16384 / 529 / 2363 | 120 / 16384 / 526 / 2106 | 312 / 476762 |
+| [`f0196_period_9_julia`](../../test/helpers/julia_boundaries.dart#L142) | -1.3811,0.0 | 99.98% | 47 / 16384 / 500 / 1482 | 65 / 16384 / 510 / 2165 | 119 / 16384 / 504 / 2026 | 312 / 475505 |
+| [`f0197_near_boundary_julia`](../../test/helpers/julia_boundaries.dart#L150) | -0.7,0.3 | 99.98% | 53 / 16384 / 1652 / 1526 | 74 / 16384 / 1743 / 2412 | 137 / 16384 / 1772 / 2462 | 312 / 476630 |
+| [`f0198_grainy_julia`](../../test/helpers/julia_boundaries.dart#L158) | -1.476,0.0 | 100.00% | 46 / 16384 / 507 / 1596 | 64 / 16384 / 478 / 2560 | 118 / 16384 / 426 / 2234 | 312 / 475701 |
+| [`f0199_flying_bird_julia`](../../test/helpers/julia_boundaries.dart#L166) | -0.36,0.1 | 100.00% | 59 / 16384 / 714 / 1607 | 84 / 16384 / 629 / 2635 | 157 / 16384 / 642 / 2199 | 312 / 469212 |
+| [`f0200_infinity_julia`](../../test/helpers/julia_boundaries.dart#L174) | -1.9,0.00001 | 100.00% | 44 / 16384 / 241 / 1528 | 61 / 16384 / 252 / 2129 | 111 / 16384 / 234 / 1993 | 312 / 471411 |
+| [`f0201_northern_light_julia`](../../test/helpers/julia_boundaries.dart#L182) | -0.2209,0.7448 | 100.00% | 55 / 16384 / 1950 / 2339 | 78 / 16384 / 1790 / 2939 | 145 / 16384 / 1858 / 3947 | 312 / 472476 |
+| [`f0202_lacework_julia`](../../test/helpers/julia_boundaries.dart#L190) | 0.3,-0.5 | 100.00% | 64 / 16384 / 2522 / 1659 | 91 / 16384 / 2104 / 3041 | 171 / 16384 / 2472 / 3394 | 312 / 465789 |
+| [`yinfinite_julia`](../../test/helpers/julia_boundaries.dart#L198) | 0.252235,0.000169836 | 100.00% | 68 / 16384 / 655 / 1769 | 96 / 16384 / 734 / 2426 | 182 / 16384 / 742 / 2865 | 352 / 488410 |
 
 ## Rust precision policy parity
 

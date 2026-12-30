@@ -983,7 +983,7 @@ class _FractalRendererState extends State<FractalRenderer>
     // At 1e60 a shared Julia two-cycle can take >160 steps just to
     // amplify a pixel. Retain the preset budget on the anchored path.
     final anchoredJulia = controllerView.isDeepZoom &&
-        FractalViewInputBounds.anchoredJuliaPresets.contains(module.id);
+        kJuliaVariantSpecs[module.id]?.binary64Opening == true;
     final gpuParams = Map<String, Object>.from(controllerParams)
       ..['iterations'] = anchoredJulia
           ? math.max(baseIterations, effectiveIterations)

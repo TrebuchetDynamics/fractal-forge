@@ -4,7 +4,6 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show ChangeNotifier, Listenable;
-import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/modules/common_params.dart';
@@ -24,7 +23,7 @@ const _kFormulaCeltic = 5;
 const _kFormulaMultibrot3 = 6;
 const _kFormulaMultibrot4 = 7;
 const _kFormulaMultibrot5 = 8;
-const _kFormulaPhoenix = 9; // else-branch in shader (p = uExtra0)
+const _kFormulaPhoenix = 9; // p = uExtra0
 const _kFormulaMandelbrotProcedural = 10;
 
 /// GPU and reference iteration limit (matches MAX_ITERS in the shader).
@@ -54,15 +53,22 @@ class JuliaVariantSpec {
   final String baseId;
   final double? cReal;
   final double? cImag;
-  const JuliaVariantSpec(this.baseId, [this.cReal, this.cImag]);
+  final bool binary64Opening;
+  const JuliaVariantSpec(this.baseId, [this.cReal, this.cImag])
+    : binary64Opening = false;
+
+  /// Preserve the binary64 seed and procedural palette of julia_gpu.frag.
+  const JuliaVariantSpec.binary64Opening()
+    : baseId = 'mandelbrot',
+      cReal = null,
+      cImag = null,
+      binary64Opening = true;
 }
 
 /// Catalog IDs routed to GPU perturbation in julia mode. Constants are the
 /// cSeed values hardcoded in each variant's standalone shader (locked for
 /// burning_ship_julia by burning_ship_julia_visual_contract_test).
-final kJuliaVariantSpecs = Map<String, JuliaVariantSpec>.unmodifiable({
-  for (final id in FractalViewInputBounds.anchoredJuliaPresets)
-    id: const JuliaVariantSpec('mandelbrot'),
+const Map<String, JuliaVariantSpec> kJuliaVariantSpecs = {
   'julia': JuliaVariantSpec('mandelbrot'),
   'celtic_julia': JuliaVariantSpec('celtic', -0.70176, -0.3842),
   'buffalo_julia': JuliaVariantSpec('buffalo', -0.45, 0.1428),
@@ -95,7 +101,32 @@ final kJuliaVariantSpecs = Map<String, JuliaVariantSpec>.unmodifiable({
   'f0174_elephant_valley_julia': JuliaVariantSpec('mandelbrot'),
   'f0175_near_elephant_julia': JuliaVariantSpec('mandelbrot'),
   'f0176_dendritic_tree_julia': JuliaVariantSpec('mandelbrot'),
-});
+  'f0177_mink_julia': JuliaVariantSpec.binary64Opening(),
+  'f0178_star_julia': JuliaVariantSpec.binary64Opening(),
+  'f0180_jumping_jack_julia': JuliaVariantSpec.binary64Opening(),
+  'f0181_twin_spiral_julia': JuliaVariantSpec.binary64Opening(),
+  'f0182_hyperbolic_julia': JuliaVariantSpec.binary64Opening(),
+  'f0184_centrally_symmetric_julia': JuliaVariantSpec.binary64Opening(),
+  'f0185_thistle_julia': JuliaVariantSpec.binary64Opening(),
+  'f0186_zig_zag_julia': JuliaVariantSpec.binary64Opening(),
+  'f0187_spider_julia': JuliaVariantSpec.binary64Opening(),
+  'f0188_flower_julia': JuliaVariantSpec.binary64Opening(),
+  'f0189_medusa_julia': JuliaVariantSpec.binary64Opening(),
+  'f0190_broccoli_julia': JuliaVariantSpec.binary64Opening(),
+  'f0191_spring_julia': JuliaVariantSpec.binary64Opening(),
+  'f0192_maze_julia': JuliaVariantSpec.binary64Opening(),
+  'f0193_gossamer_julia': JuliaVariantSpec.binary64Opening(),
+  'f0194_sparse_dust_julia': JuliaVariantSpec.binary64Opening(),
+  'f0195_period_8_julia': JuliaVariantSpec.binary64Opening(),
+  'f0196_period_9_julia': JuliaVariantSpec.binary64Opening(),
+  'f0197_near_boundary_julia': JuliaVariantSpec.binary64Opening(),
+  'f0198_grainy_julia': JuliaVariantSpec.binary64Opening(),
+  'f0199_flying_bird_julia': JuliaVariantSpec.binary64Opening(),
+  'f0200_infinity_julia': JuliaVariantSpec.binary64Opening(),
+  'f0201_northern_light_julia': JuliaVariantSpec.binary64Opening(),
+  'f0202_lacework_julia': JuliaVariantSpec.binary64Opening(),
+  'yinfinite_julia': JuliaVariantSpec.binary64Opening(),
+};
 
 /// Maps a fractal module ID to its perturbation formula integer.
 int formulaForId(String id) {
@@ -119,12 +150,12 @@ int formulaForId(String id) {
     case 'phoenix':
       return _kFormulaPhoenix;
     default:
-      return _kFormulaMandelbrot;
+      throw ArgumentError.value(id, 'id', 'Unsupported perturbation formula');
   }
 }
 
 /// Wraps any supported escape-time module with the perturbation-theory GPU
-/// shader. Direct quadratic frames support scaled deltas through 1e60;
+/// shader. Registered frames support scaled deltas through 1e60;
 /// navigation limits are owned by the precision policy.
 ///
 /// [standardModule] must have an id present in [kPerturbableEscapeTimeIds].
@@ -132,12 +163,14 @@ EscapeTimePerturbModule buildEscapeTimePerturbModule(
   FractalModule standardModule,
 ) {
   final variant = kJuliaVariantSpecs[standardModule.id];
+  final id = variant?.baseId ?? standardModule.id;
+  if (!kPerturbableEscapeTimeIds.contains(id)) {
+    throw ArgumentError.value(id, 'id', 'Unsupported perturbation formula');
+  }
   final orbits = _PerturbOrbits(
-    variant?.baseId ?? standardModule.id,
+    id,
     variant,
-    FractalViewInputBounds.anchoredJuliaPresets.contains(standardModule.id)
-        ? standardModule.defaultPreset.params
-        : null,
+    standardModule.defaultPreset.params,
   );
   final parameters = standardModule.parameters;
   if (standardModule.id == 'mandelbrot') {
@@ -248,18 +281,11 @@ final class _PerturbOrbits extends ChangeNotifier {
   _OrbitRequest? _failed;
   _OrbitRequest? _latest;
 
-  final Map<String, Object>? sharedJuliaDefaults;
-
-  _PerturbOrbits(this.id, this.variant, this.sharedJuliaDefaults);
+  final Map<String, Object> defaults;
+  _PerturbOrbits(this.id, this.variant, this.defaults);
 
   _OrbitRequest request(FractalRenderState state) {
     final variant = this.variant;
-    final defaults = sharedJuliaDefaults;
-    double seed(String key, double fallback) => readDouble(
-      state.params,
-      key,
-      defaults == null ? fallback : readDouble(defaults, key, fallback),
-    );
     final zoom = state.view.zoom;
     // Start at the DF2 shader's actual 500-iteration limit, then grow with
     // magnification. Otherwise an orbit that escapes just after 500 steps
@@ -271,8 +297,11 @@ final class _PerturbOrbits extends ChangeNotifier {
               .floor()
         : kPerturbationMaxIterations;
     final center = state.view.effectiveCenter(DeepPoint.bitsForZoom(zoom));
-    // Match the upright Burning Ship parameter plane, including local pan.
-    final uprightShip = id == 'burning_ship' && variant == null;
+    // Both standalone Ship planes reflect the centre and the pixel Y.
+    final uprightShip = id == 'burning_ship';
+    final phoenix = id == 'phoenix';
+    double control(String key) =>
+        readDouble(state.params, key, (defaults[key] as num).toDouble());
     return (
       center: uprightShip ? center.conjugate : center,
       zoom: zoom,
@@ -283,9 +312,17 @@ final class _PerturbOrbits extends ChangeNotifier {
           160,
         ).clamp(4, maxIterations).toInt(),
         bailout: readDouble(state.params, 'bailout', 4.0),
-        p: id == 'phoenix' ? readDouble(state.params, 'phoenixP', 0.0) : 0.0,
-        cr: variant == null ? null : variant.cReal ?? seed('juliaCReal', -0.8),
-        ci: variant == null ? null : variant.cImag ?? seed('juliaCImag', 0.156),
+        p: phoenix ? control('phoenixP') : 0,
+        cr: phoenix
+            ? control('phoenixCReal')
+            : variant == null
+            ? null
+            : variant.cReal ?? control('juliaCReal'),
+        ci: phoenix
+            ? control('phoenixCImag')
+            : variant == null
+            ? null
+            : variant.cImag ?? control('juliaCImag'),
       ),
     );
   }
@@ -324,14 +361,15 @@ final class _PerturbOrbits extends ChangeNotifier {
         'multibrot4' => DeepOrbitFormula.multibrot4,
         'multibrot5' => DeepOrbitFormula.multibrot5,
         'phoenix' => DeepOrbitFormula.phoenix,
-        _ => DeepOrbitFormula.mandelbrot,
+        'mandelbrot' => DeepOrbitFormula.mandelbrot,
+        _ => throw ArgumentError.value(id, 'id'),
       };
-      final julia = variant != null;
-      // Shared openings store binary64 c. Parsing its shortest decimal as
-      // exact moves the boundary by many pixels. Preserve legacy Julia grids.
+      final julia = params.cr != null; // Phoenix also starts at the pixel.
+      // The new openings store binary64 c. Parsing its shortest decimal as
+      // exact moves the boundary by many pixels. Keep legacy decimal grids.
       final c = !julia
           ? center
-          : sharedJuliaDefaults != null
+          : variant?.binary64Opening == true
           ? DeepPoint.fromDouble(params.cr!, params.ci!, center.bits)
           : DeepPoint.parse('${params.cr}', '${params.ci}', bits: center.bits);
       Future<DeepReferenceOrbit> sample(DeepPoint? start) =>
@@ -353,10 +391,11 @@ final class _PerturbOrbits extends ChangeNotifier {
       final critical = julia ? samples.last : null;
       Uint8List? scales = main.scales;
       if (critical != null && (scales != null || critical.scales != null)) {
-        scales = Uint8List(main.length + critical.length);
-        if (main.scales != null) scales.setRange(0, main.length, main.scales!);
+        final offset = main.gpuZs.length ~/ 2;
+        scales = Uint8List(offset + critical.gpuZs.length ~/ 2);
+        if (main.scales != null) scales.setRange(0, offset, main.scales!);
         if (critical.scales != null) {
-          scales.setRange(main.length, scales.length, critical.scales!);
+          scales.setRange(offset, scales.length, critical.scales!);
         }
       }
       final next = _OrbitReference(
@@ -432,10 +471,11 @@ final class _PerturbOrbits extends ChangeNotifier {
     }
     final (dx, dy) = _offset(desired.center, current.request.center);
     final procedural = id == 'mandelbrot' && variant == null;
+    final binary64Opening = variant?.binary64Opening == true;
     final colorScheme = readDouble(
       state.params,
       'colorScheme',
-      (sharedJuliaDefaults?['colorScheme'] as num?)?.toDouble() ?? 0,
+      binary64Opening ? readDouble(defaults, 'colorScheme', 0) : 0,
     );
     final paletteTex = PaletteShaderAdapter.instance.samplerPaletteTexture(
       colorScheme,
@@ -465,19 +505,12 @@ final class _PerturbOrbits extends ChangeNotifier {
       11,
       readDouble(state.params, 'colorCycleSpeed', 0),
     ); // uExtra1
-    // uExtra2: parameter plane, legacy Julia LUT, shared Julia procedural.
-    shader.setFloat(
-      12,
-      sharedJuliaDefaults != null
-          ? 2
-          : variant != null
-          ? 1
-          : 0,
-    );
+    // uExtra2: parameter plane, fixed c with LUT, fixed c with Julia palette.
+    shader.setFloat(12, binary64Opening ? 2 : (params.cr != null ? 1 : 0));
     shader.setFloat(13, current.length.toDouble()); // uOrbitLength
     shader.setFloat(
       14,
-      variant != null ? current.mainLength.toDouble() : 0,
+      params.cr != null ? current.mainLength.toDouble() : 0,
     ); // uCritOffset
     shader.setFloat(15, dx * desired.zoom); // uRefDelta.x
     shader.setFloat(16, dy * desired.zoom); // uRefDelta.y
@@ -506,6 +539,8 @@ Float32List _provisionalOrbit(
   var prevX = 0.0, prevY = 0.0;
   for (var i = 0; i <= params.iterations; i++) {
     samples.addAll([x, y]);
+    if (id == 'buffalo' || id == 'celtic')
+      samples.addAll([x * x - y * y, 2 * x * y]);
     if (x * x + y * y > 4 * params.bailout * params.bailout) break;
     final next = _iterateEscapeTime(
       moduleId: id,
@@ -713,9 +748,10 @@ PerturbOrbitResult computeEscapeTimePerturbOrbitBytes({
       final ni = 2.0 * zr * zi + cy + phoenixP * prevZi;
       return (nr, ni);
 
-    default:
-      // Fallback: standard Mandelbrot
+    case 'mandelbrot':
       return (zr * zr - zi * zi + cx, 2.0 * zr * zi + cy);
+    default:
+      throw ArgumentError.value(moduleId, 'moduleId');
   }
 }
 

@@ -2230,6 +2230,16 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/diagnostics/gpu_health_probe.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('DEEP-ZOOM-002-FAMILIES', [
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/services/platform/deep_link_codec.dart',
+    'lib/core/services/rendering/deep_reference_orbit.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+    'shaders/escape_time_family/core/escape_time_perturb_gpu.frag',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {
@@ -3823,10 +3833,7 @@ void validateVisualStage(Map stage,
             ..._maintenanceHelpers,
           ],
         extraJuliaTask => const [
-            'lib/core/controllers/input/fractal_view_input_bounds.dart',
             'lib/core/modules/escape_time_perturb_module.dart',
-            'lib/core/services/platform/deep_link_codec.dart',
-            'lib/features/renderer/policy/precision_ladder_policy.dart',
             'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
             _perturbationShader,
             ..._maintenanceHelpers,

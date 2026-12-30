@@ -296,24 +296,22 @@ class PrecisionLadderPolicy {
     required String moduleId,
     required double zoom,
   }) {
-    if (!_supportsPerturbationGpu(moduleId)) return false;
-    final scalable = FractalViewInputBounds.supportsDeepZoom(moduleId, power);
-    if (moduleId == 'burning_ship' && !scalable) return false;
+    if (!FractalViewInputBounds.supportsDeepZoom(moduleId, power)) return false;
     // At |coordinate| in [1, 2), adjacent float32 values are 2^-23
     // apart. Switch before a viewer pixel (1 / shortSide / zoom) is
     // smaller. Without a render size, retain the module's zoom-only band.
     final lower = switch (moduleId) {
       'mandelbrot' => kMandelbrotPerturbationLowerZoom,
-      _ when scalable && shortSidePixels > 0 =>
-        math.min(_extendedGpuLowerZoom, (1 << 23) / shortSidePixels),
+      _ when shortSidePixels > 0 => math.min(
+        _extendedGpuLowerZoom,
+        (1 << 23) / shortSidePixels,
+      ),
       _ => _extendedGpuLowerZoom,
     };
     // Only anchored cameras can use the inclusive deep navigation endpoint.
     return zoom >= lower &&
         (zoom < _perturbationUpperZoom ||
-            (anchored &&
-                scalable &&
-                zoom <= FractalViewInputBounds.anchoredMaxZoom));
+            (anchored && zoom <= FractalViewInputBounds.anchoredMaxZoom));
   }
 
   bool _supportsPerturbationGpu(String moduleId) =>

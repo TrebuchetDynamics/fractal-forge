@@ -1040,7 +1040,7 @@ See [`docs/engineering/performance/SHADER_OPTIMIZATIONS.md`](../engineering/perf
 
 ### P1-4: Arbitrary Precision for Extreme Zoom (CPU)
 
-**Current Limit:** Anchored GPU perturbation through 1e60 for Mandelbrot, Julia and quadratic Burning Ship. CPU fallback and other formulas retain 1e12 or tighter limits.
+**Current Limit:** Anchored GPU perturbation through 1e60 for the [registered families and supported powers](PRD.md#54-deep-zoom-behavior). CPU fallback and other formulas retain 1e12 or tighter limits.
 
 - [ ] Physical Android (#1176): navigate, reverse a one-pixel pan, restore saved views and compare settled PNG pixels at 1e60. Record GPU backend, iterations, match fractions and timings.
 

@@ -49,7 +49,7 @@ void main() {
         '7d25d28417a972ec81db50b4f6ee7abf56fae7080648ec7dccb029e0c30b74e0',
       );
       final expected = jsonDecode(retained) as Map;
-      for (final issue in [1145, 1146]) {
+      for (final issue in [1145, 1146, 1168]) {
         final transition =
             jsonDecode(
                   File(

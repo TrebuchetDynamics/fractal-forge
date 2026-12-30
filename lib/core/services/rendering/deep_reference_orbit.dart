@@ -24,6 +24,8 @@ final class DeepReferenceOrbit {
   final Float32List zs;
 
   /// Texture components, including scale and Julia rounding corrections.
+  /// Buffalo and Celtic interleave each Z with its pre-fold square: computing
+  /// x²-y² from rounded x,y would erase which side of the diagonal we're on.
   final Float32List gpuZs;
 
   /// Powers of 2^-96 per sample, real in the low nibble, imaginary in the high.
@@ -64,18 +66,21 @@ DeepReferenceOrbit _computeOrbit(
   final julia = z0 != null && formula == DeepOrbitFormula.mandelbrot;
   final residual = [0.0, 0.0];
   final rounded = Float32List(1);
-  List<double>? gpu;
+  final fold =
+      formula == DeepOrbitFormula.buffalo || formula == DeepOrbitFormula.celtic;
+  List<double>? gpu = fold ? <double>[] : null;
   Uint8List? scales;
-  void append(BigInt value) {
-    final index = samples.length;
-    final depth = c.bits - value.abs().bitLength;
-    final sample = roundDeepOrbitComponent(value, c.bits);
+  void append(BigInt value, {bool square = false}) {
+    final bits = square ? 2 * c.bits : c.bits;
+    final index = gpu?.length ?? samples.length;
+    final depth = bits - value.abs().bitLength;
+    final sample = roundDeepOrbitComponent(value, bits);
     var texture = sample;
     if (depth >= 64 && value != BigInt.zero) {
       final blocks = math.min(15, (depth + 32) ~/ 96);
-      scales ??= Uint8List(maxIterations + 1);
+      scales ??= Uint8List((maxIterations + 1) * (fold ? 2 : 1));
       scales![index ~/ 2] |= blocks << (index.isOdd ? 4 : 0);
-      texture = roundDeepOrbitComponent(value, c.bits - blocks * 96);
+      texture = roundDeepOrbitComponent(value, bits - blocks * 96);
     }
     if (julia) {
       // A repelling fixed point multiplies the same rounding bias into dz
@@ -97,7 +102,7 @@ DeepReferenceOrbit _computeOrbit(
     }
     if (texture != sample) gpu ??= List.of(samples);
     gpu?.add(texture);
-    samples.add(sample);
+    if (!square) samples.add(sample);
   }
 
   var escaped = false;
@@ -111,6 +116,10 @@ DeepReferenceOrbit _computeOrbit(
   )) {
     append(x);
     append(y);
+    if (fold) {
+      append(x * x - y * y, square: true);
+      append((x * y) << 1, square: true);
+    }
     escaped = outside;
   }
   final zs = Float32List.fromList(samples);
@@ -120,16 +129,34 @@ DeepReferenceOrbit _computeOrbit(
 
 /// Samples the same fixed-point recurrence in binary64 for the synchronous
 /// host oracle, which must not inherit binary32 texture quantization error.
+/// [includeSquares] appends the unfolded square after each pair for diffabs.
 Float64List sampleDeepReferenceOrbit({
   required DeepPoint c,
   DeepPoint? z0,
   required int maxIterations,
   required DeepOrbitFormula formula,
+  double phoenixP = 0,
+  bool includeSquares = false,
 }) {
   final samples = <double>[];
-  for (final (x, y, _) in _fixedOrbit(c, z0, maxIterations, formula, 4)) {
+  for (final (x, y, _) in _fixedOrbit(
+    c,
+    z0,
+    maxIterations,
+    formula,
+    4,
+    phoenixP: phoenixP,
+  )) {
     samples.add(roundDeepOrbitComponent(x, c.bits, binary32: false));
     samples.add(roundDeepOrbitComponent(y, c.bits, binary32: false));
+    if (includeSquares) {
+      samples.add(
+        roundDeepOrbitComponent(x * x - y * y, 2 * c.bits, binary32: false),
+      );
+      samples.add(
+        roundDeepOrbitComponent((x * y) << 1, 2 * c.bits, binary32: false),
+      );
+    }
   }
   return Float64List.fromList(samples);
 }
@@ -159,7 +186,11 @@ Iterable<(BigInt, BigInt, bool)> _fixedOrbit(
   var x = start?.mx ?? BigInt.zero;
   var y = start?.my ?? BigInt.zero;
   var prevX = BigInt.zero, prevY = BigInt.zero;
-  final p = DeepPoint.fromDouble(phoenixP, 0, c.bits);
+  // Phoenix memory is a decimal control just like the fixed c. A binary64
+  // import can move a periodic point out of the viewport before 1e20.
+  final p = formula == DeepOrbitFormula.phoenix
+      ? DeepPoint.parse('$phoenixP', '0', bits: c.bits).mx
+      : BigInt.zero;
   for (var n = 0; ; n++) {
     final xx = x * x, yy = y * y;
     final escaped = ((xx + yy) << magShift) > threshold;
@@ -188,11 +219,7 @@ Iterable<(BigInt, BigInt, bool)> _fixedOrbit(
         (re * re - im * im) * y + ((re * im * x) << 1),
         4 * c.bits,
       ),
-      DeepOrbitFormula.phoenix => (
-        (re << (p.bits - c.bits)) + p.mx * prevX,
-        (im << (p.bits - c.bits)) + p.mx * prevY,
-        p.bits,
-      ),
+      DeepOrbitFormula.phoenix => (re + p * prevX, im + p * prevY, c.bits),
     };
     (prevX, prevY) = (x, y);
     (x, y) = (c.mx + (nx >> shift), c.my + (ny >> shift));

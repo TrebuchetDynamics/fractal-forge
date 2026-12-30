@@ -91,7 +91,7 @@ Size: 55.7 MB
 | GPU renderer (escape-time) | ✅ Shipped | 196 shaders pass audit (196/196 PASS, edge 0.01–0.99) | P0 |
 | CPU fallback auto-switch | ✅ Shipped | GPU health fallback triggers after 2 invalid frames; deep-zoom CPU Precision is routed by `PrecisionLadderPolicy` | P0 |
 | Smooth escape-time coloring | ✅ Shipped | `float(it) - log2(log2(...))` on 10 core shaders | P0 |
-| Perturbation (Mandelbrot, Julia, quadratic Burning Ship) | ✅ Shipped | Anchored reference orbit + GPU deltas through 1e60 on a healthy GPU | P1 |
+| Perturbation (registered escape-time and Julia families) | ✅ Shipped | Anchored reference orbit + GPU deltas through 1e60 on a healthy GPU | P1 |
 | Perturbation (all escape-time) | ⚠️ Planned | Deep navigation beyond 1e12 for other escape-time modules | P1 |
 | Pan gesture | ✅ Shipped | Rubber-banding at ±3.0; no lag; momentum on release | P0 |
 | Pinch-to-zoom | ✅ Shipped | Anchored to midpoint; momentum; module-specific floor, ceiling 1e12 or 1e60 as above | P0 |
@@ -223,13 +223,13 @@ scripts/headless-emulator-test.sh flutter test integration_test/screenshots/full
 
 ### 5.4 Deep Zoom Behavior
 - **Policy:** `PrecisionLadderPolicy`
-  - Mandelbrot, Julia and Burning Ship (power 2): anchored GPU perturbation above 1e12 through 1e60 inclusive. Clamp before focal pan and announce overshoots. Auto-explore can reach the same endpoint.
+  - Anchored GPU perturbation above 1e12 through 1e60 inclusive: Mandelbrot, quadratic Burning Ship and Tricorn, Multibrot 3/4/5 at the matching degree, Buffalo, Celtic, Phoenix, core Julia and the [explicitly registered Julia variants](../../lib/core/modules/escape_time_perturb_module.dart). Fixed seeds stay fixed; editable Julia and Phoenix constants travel with the camera. Clamp before focal pan and announce overshoots. Auto-explore can reach the same endpoint.
   - **Deep zoom** search and labels also cover 25 shared quadratic Julia openings: the 24 catalog entries from Mink Julia to Lacework Julia, plus YinFinite (`c = 0.252235 + 0.000169836i`). Each uses the same 1e60 anchored GPU ceiling, with pixel offsets applied to the initial point and the editable binary64 seed held fixed. The opening palette carries across the switch, including YinFinite relief. Cosine Julia is not quadratic and stays excluded.
   - Presets, history, sessions and links retain the exact effective centre and binary grid. PNG capture waits for the settled reference. Unanchored replay retains the exclusive 1e30 perturbation threshold.
   - All other modules and CPU-only or failed GPU backends: navigation stops at 1e12 or a tighter module limit. On fallback the centre is rounded to the nearest double.
   - Unknown/default: GPU stays approximate; synthetic CPU previews are not labeled CPU Precision
   - Hysteresis: 2 consecutive CPU-eligible samples before CPU Precision activation
-- **Test coverage:** `precision_ladder_policy_test.dart`, `deep_zoom_precision_policy_test.dart`, and `deep_zoom_quality_test.dart` cover threshold/status routing
+- **Test coverage:** `precision_ladder_policy_test.dart`, `deep_zoom_precision_policy_test.dart`, and `deep_zoom_quality_test.dart` cover threshold/status routing. See the [native pixel matrix and viewer tests](../engineering/test-plan.md#scaled-perturbation-viewer-navigation-and-png-capture)
 - **Emulator observation:** At zoom=5.0 (test default for thumbnail generation), all 196 escape-time shaders produce non-gradient output (render audit: 196/196 PASS, edge 0.01–0.99)
 - **Actual deep zoom test:** Not feasible on SwiftShader at 1e14+; at those zoom levels SwiftShader is too slow to render in test timeouts. Real-device deep zoom untested this cycle.
 - **Note on deltoid/eisenstein:** These two modules have very low edge entropy (deltoid: 0.07, eisenstein: 0.01) at the default viewport. This is likely correct — both are highly structured tiling fractals that appear nearly blank at default zoom. Audit passes them but they deserve visual QA on real device.
@@ -293,7 +293,7 @@ scripts/headless-emulator-test.sh flutter test integration_test/screenshots/full
 
 ### M3: Quality Bar (Target: 3 weeks)
 - [ ] Real-device tilt feel tuning (test on Pixel 6a and Samsung A54)
-- [ ] Physical Android deep zoom qualification through 1e60 for all three supported formulas (#1176)
+- [ ] Physical Android deep zoom qualification through 1e60 for registered families (#1176)
 - [ ] Wallpaper integration test on real device (WallpaperManager API 27+)
 - [x] Add test coverage for settings and auto_explore
 - [ ] deltoid/eisenstein visual QA — confirm blank at default zoom is expected

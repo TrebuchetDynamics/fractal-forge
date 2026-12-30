@@ -1,9 +1,9 @@
+import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../../test/fractal/deep_zoom_perturbation_gpu.dart';
-import '../../test/helpers/deep_zoom_oracle.dart'
-    show juliaBoundaries, scaledZooms;
+import '../../test/helpers/deep_zoom_oracle.dart';
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -44,19 +44,31 @@ void main() {
     });
   }
 
-  for (final id in [
-    'mandelbrot',
-    'julia',
-    'burning_ship',
-    ...juliaBoundaries.keys,
-  ]) {
-    testWidgets('native $id viewer exports its exact 1e60 frame', (
+  for (final fixture in familyBoundaries) {
+    testWidgets('native ${fixture.id} shallow overlap', (tester) async {
+      await tester.runAsync(() => expectStandaloneOverlap(fixture));
+    });
+    for (final zoom in familyZooms) {
+      testWidgets('native ${fixture.id} at $zoom', (tester) async {
+        await tester.runAsync(() => expectFamilyFrame(fixture, zoom));
+      });
+    }
+  }
+
+  for (final id in [...kPerturbableEscapeTimeIds, ...kJuliaVariantSpecs.keys]) {
+    testWidgets('native $id viewer exports its exact deep frame', (
       tester,
     ) async {
       await expectDeepViewerExport(tester, id);
     });
   }
 
+  testWidgets('native Phoenix rebases both states', (tester) async {
+    await tester.runAsync(expectPhoenixRebase);
+  });
+  testWidgets('native Buffalo crosses a tiny fold', (tester) async {
+    await tester.runAsync(() => expectFamilyFrame(buffaloFold, 1e60));
+  });
   testWidgets('native Ship crosses a tiny fold', (tester) async {
     await tester.runAsync(expectTinyShipFold);
   });

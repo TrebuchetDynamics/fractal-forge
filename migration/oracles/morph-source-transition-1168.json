@@ -1,0 +1,10 @@
+{
+  "lib/core/controllers/fractal_controller.dart": {
+    "after": "81d41ab30f40bc9e239a3247c9f85a39e171f03673072b593b9ff811acf5c4ed",
+    "before": "b6302b88f286a0387c586e4ea49d6da6e045881f829fd8bbe1d68a885e6a716c"
+  },
+  "test/migration/morph_differential_test.dart": {
+    "after": "033a40e8cb51c5be0ab8115d8f2c6485ea2db44e98007bf3a2b7d4c77c50534e",
+    "before": "a705d8a00bf5fa69c10bd7282a5d91d9b97dd29d9f1274d35358ca09acbb1e74"
+  }
+}

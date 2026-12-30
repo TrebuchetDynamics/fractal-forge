@@ -137,8 +137,135 @@ int juliaBoundaryIterations(double zoom) => switch (zoom) {
   _ => 1150,
 };
 
-/// Quadratic recurrence and whether to vary the parameter or initial point.
-enum DeepOracleFormula { mandelbrot, julia, burningShip, buffalo, celtic }
+/// Escape recurrence and whether to vary the parameter or initial point.
+enum DeepOracleFormula {
+  mandelbrot,
+  julia,
+  burningShip,
+  buffalo,
+  celtic,
+  tricorn,
+  multibrot3,
+  multibrot4,
+  multibrot5,
+  phoenix,
+}
+
+/// Mathematical coordinates (before the Ship screen reflection). The seed is
+/// null for a parameter plane. Fixed Julia points solve F(z) = z; Multibrot
+/// uses c^(d-1) = exp(2πi/d) - 1, so Z2 = Z3. Phoenix returns to (Z0,0)
+/// via (-.84,-.28), (0,-.84); the expanding multiplier exceeds 1.38.
+class DeepBoundary {
+  final String id;
+  final DeepOracleFormula formula;
+  final String x, y;
+  final (double, double)? seed;
+  final double memory;
+  const DeepBoundary(
+    this.id,
+    this.formula,
+    this.x,
+    this.y, {
+    this.seed,
+    this.memory = 0,
+  });
+
+  DeepPoint center(int bits) => DeepPoint.parse(x, y, bits: bits);
+  DeepPoint? constant(int bits) => switch (seed) {
+    (final a, final b) => DeepPoint.parse('$a', '$b', bits: bits),
+    null => null,
+  };
+  int iterations(double zoom) =>
+      memory == 0 ? 256 : (math.log(zoom) / 0.108).ceil() + 100;
+}
+
+/// Z1 straddles the imaginary fold en route to the repelling Z2 = 2.
+const buffaloFold = DeepBoundary(
+  'buffalo',
+  DeepOracleFormula.buffalo,
+  '-2',
+  '-1.25e-61',
+);
+
+/// Native qualification matrix for the remaining distinct maps and fixed c.
+const familyZooms = [1e20, 1e30, 1e60];
+const familyBoundaries = [
+  DeepBoundary('tricorn', DeepOracleFormula.tricorn, '-2', '0'),
+  DeepBoundary(
+    'multibrot3',
+    DeepOracleFormula.multibrot3,
+    '0.340625019316606640194394244037830888977210102549125303119702632614517377348795234363098894929',
+    '1.271229878418706239135612991021064976728414328226777678213679143693480791344744196914676716028',
+  ),
+  DeepBoundary(
+    'multibrot4',
+    DeepOracleFormula.multibrot4,
+    '0.793700525984099737375852819636154130195746663949926504904142880912608252812109586636772106631',
+    '0.793700525984099737375852819636154130195746663949926504904142880912608252812109586636772106631',
+  ),
+  DeepBoundary(
+    'multibrot5',
+    DeepOracleFormula.multibrot5,
+    '0.887826199632931252074933435849640258600100570819578936507355371471820132338344965286095423581',
+    '0.544060594866340874808016663435373936434552876174175138103925368892560204789084092694191586814',
+  ),
+  // Repelling fixed points reached at Z3 and Z5 respectively.
+  DeepBoundary(
+    'buffalo',
+    DeepOracleFormula.buffalo,
+    '-1.862803966286588861580567403410708490275552301334465071055770417586203336238767280999',
+    '0.09923353901189049229978999909666672990813209336946403938454961301875475486958323005201',
+  ),
+  DeepBoundary(
+    'celtic',
+    DeepOracleFormula.celtic,
+    '-0.6836793679873203656391369448597650384994842038339887736541200338616497135873090863068',
+    '1.513658688657060247238820610664909600485220623592921490336603986916747705200312632993',
+  ),
+  DeepBoundary(
+    'phoenix',
+    DeepOracleFormula.phoenix,
+    '-0.28',
+    '0',
+    seed: (-0.9184, 0),
+    memory: -0.76,
+  ),
+  DeepBoundary(
+    'tricorn_julia',
+    DeepOracleFormula.tricorn,
+    '-0.816808590085206916767315209774736598390361309670802537730277185455523384180704696741482599590',
+    '-1.167897625189036207186720210162043016270612705464698118096172869033030349741989861308701461616',
+    seed: (-0.12, 0.74),
+  ),
+  DeepBoundary(
+    'celtic_julia',
+    DeepOracleFormula.celtic,
+    '1.494520086748496537720401401286617295177127991826890816963172594371548773590072539194763594786',
+    '0.193158491778738732957394929885618415503444159887278316938851234154600859262222573436601981880',
+    seed: (-0.70176, -0.3842),
+  ),
+  DeepBoundary(
+    'buffalo_julia',
+    DeepOracleFormula.buffalo,
+    '0.430861975882943294092563533812245476769058626183134314019743450521906430235845896430622271600',
+    '1.032716814109607350147972964625062741166588640995659098053043295551015830518908508088050714063',
+    seed: (-0.45, 0.1428),
+  ),
+  DeepBoundary(
+    'burning_ship_julia',
+    DeepOracleFormula.burningShip,
+    '1.384543539489578517683770619433715953828005714219918211452188016880060501484337520686502170707',
+    '-0.111432819459760375123690515268235528464635488618156620614010910705364952098917279082667444253',
+    seed: (-0.52, -0.42),
+  ),
+  DeepBoundary(
+    'f0143_dendrite_julia',
+    DeepOracleFormula.julia,
+    '1.75',
+    '0',
+    seed: (-1.3125, 0),
+  ),
+];
 
 /// Static palette for a host oracle render; interiors are always opaque black.
 final class DeepOraclePalette {
@@ -186,6 +313,7 @@ Uint8List renderDeepOracle({
   required int iterations,
   required DeepOracleFormula formula,
   DeepPoint? juliaC,
+  double phoenixP = 0,
   required DeepOraclePalette palette,
 }) {
   final oracle = DeepOracle(
@@ -195,6 +323,7 @@ Uint8List renderDeepOracle({
     iterations: iterations,
     formula: formula,
     juliaC: juliaC,
+    phoenixP: phoenixP,
   );
   final rgba = Uint8List(size * size * 4);
   for (var y = 0; y < size; y++) {
@@ -215,6 +344,7 @@ final class DeepOracle {
   final int _size;
   final int _iterations;
   final bool _julia;
+  final double _memory;
   final DeepOrbitFormula _formula;
   final Float64List _critical;
   final Float64List _initial;
@@ -224,6 +354,7 @@ final class DeepOracle {
     this._size,
     this._iterations,
     this._julia,
+    this._memory,
     this._formula,
     this._critical,
     this._initial,
@@ -238,30 +369,46 @@ final class DeepOracle {
     required int iterations,
     required DeepOracleFormula formula,
     DeepPoint? juliaC,
+    double phoenixP = 0,
   }) {
-    final julia = formula == DeepOracleFormula.julia;
+    final julia =
+        juliaC != null ||
+        formula == DeepOracleFormula.julia ||
+        formula == DeepOracleFormula.phoenix;
     if (julia && juliaC == null) throw ArgumentError.notNull('juliaC');
     final c = julia
         ? juliaC!.withBits(math.max(juliaC.bits, center.bits))
         : center;
-    final quadratic = switch (formula) {
+    final recurrence = switch (formula) {
       DeepOracleFormula.mandelbrot ||
       DeepOracleFormula.julia => DeepOrbitFormula.mandelbrot,
       DeepOracleFormula.burningShip => DeepOrbitFormula.burningShip,
       DeepOracleFormula.buffalo => DeepOrbitFormula.buffalo,
       DeepOracleFormula.celtic => DeepOrbitFormula.celtic,
+      DeepOracleFormula.tricorn => DeepOrbitFormula.tricorn,
+      DeepOracleFormula.multibrot3 => DeepOrbitFormula.multibrot3,
+      DeepOracleFormula.multibrot4 => DeepOrbitFormula.multibrot4,
+      DeepOracleFormula.multibrot5 => DeepOrbitFormula.multibrot5,
+      DeepOracleFormula.phoenix => DeepOrbitFormula.phoenix,
     };
+    final fold =
+        recurrence == DeepOrbitFormula.buffalo ||
+        recurrence == DeepOrbitFormula.celtic;
     final critical = sampleDeepReferenceOrbit(
       c: c,
       maxIterations: iterations,
-      formula: quadratic,
+      formula: recurrence,
+      includeSquares: fold,
+      phoenixP: phoenixP,
     );
     final initial = julia
         ? sampleDeepReferenceOrbit(
             c: c,
             z0: center,
             maxIterations: iterations,
-            formula: quadratic,
+            formula: recurrence,
+            includeSquares: fold,
+            phoenixP: phoenixP,
           )
         : critical;
     return DeepOracle._(
@@ -269,7 +416,8 @@ final class DeepOracle {
       size,
       iterations,
       julia,
-      quadratic,
+      phoenixP,
+      recurrence,
       critical,
       initial,
     );
@@ -282,12 +430,27 @@ final class DeepOracle {
     final dy = (y + 0.5 - _size / 2) / _size / _zoom;
     final dcx = _julia ? 0.0 : dx, dcy = _julia ? 0.0 : dy;
     var zx = _julia ? dx : 0.0, zy = _julia ? dy : 0.0;
+    var prevX = 0.0, prevY = 0.0;
+    final degree = switch (_formula) {
+      DeepOrbitFormula.multibrot3 => 3,
+      DeepOrbitFormula.multibrot4 => 4,
+      DeepOrbitFormula.multibrot5 => 5,
+      _ => 2,
+    };
+    final fold =
+        _formula == DeepOrbitFormula.buffalo ||
+        _formula == DeepOrbitFormula.celtic;
+    final stride = fold ? 4 : 2;
     var reference = _initial;
     var i = 0;
     for (var step = 1; step <= _iterations; step++) {
-      if (i + 2 == reference.length) {
+      if (i + stride == reference.length) {
         // This also covers a Julia centre whose Z0 is already past the
         // reference bailout; there is no Z1 in its centre reference.
+        if (_memory != 0 && i >= 2) {
+          prevX += reference[i - 2];
+          prevY += reference[i - 1];
+        }
         zx += reference[i];
         zy += reference[i + 1];
         reference = _critical;
@@ -301,20 +464,40 @@ final class DeepOracle {
       }
       var re = 2 * (rx * zx - ry * zy) + zx * zx - zy * zy;
       var im = 2 * (rx * zy + ry * zx) + 2 * zx * zy;
-      // Buffalo and Celtic fold the square, not its input.
-      if (_formula == DeepOrbitFormula.buffalo ||
-          _formula == DeepOrbitFormula.celtic) {
-        re = _diffabs(rx * rx - ry * ry, re);
+      // Raise by successive products, not the shader's binomial expansion:
+      // D(k+1) = D(k) * (Z+d) + Z^k * d.
+      var ax = rx, ay = ry;
+      for (var k = 2; k < degree; k++) {
+        (ax, ay) = (ax * rx - ay * ry, ax * ry + ay * rx);
+        (re, im) = (
+          re * (rx + zx) - im * (ry + zy) + ax * zx - ay * zy,
+          re * (ry + zy) + im * (rx + zx) + ax * zy + ay * zx,
+        );
       }
+      if (_formula == DeepOrbitFormula.tricorn) im = -im;
+      if (_memory != 0) {
+        re += _memory * prevX;
+        im += _memory * prevY;
+        (prevX, prevY) = (zx, zy);
+      }
+      // Buffalo and Celtic fold the square, not its input.
+      if (fold) re = _diffabs(reference[i + 2], re);
       if (_formula == DeepOrbitFormula.buffalo) {
-        im = _diffabs(2 * rx * ry, im);
+        im = _diffabs(reference[i + 3], im);
       }
       (zx, zy) = (re + dcx, im + dcy);
-      i += 2;
+      i += stride;
       final x = reference[i] + zx, y = reference[i + 1] + zy;
       final mag2 = x * x + y * y;
       if (mag2 > 16) return (iteration: step, mag2: mag2);
-      if (mag2 < zx * zx + zy * zy) {
+      if (mag2 < zx * zx + zy * zy &&
+          (_memory == 0 ||
+              (rx + prevX) * (rx + prevX) + (ry + prevY) * (ry + prevY) <=
+                  prevX * prevX + prevY * prevY)) {
+        if (_memory != 0) {
+          prevX += rx;
+          prevY += ry;
+        }
         (zx, zy) = (x, y);
         reference = _critical;
         i = 0;
