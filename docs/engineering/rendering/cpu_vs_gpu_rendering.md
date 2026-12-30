@@ -13,7 +13,7 @@ This document explains how to choose between CPU and GPU fractal rendering in Fl
 7. Keep interaction smooth: update uniforms from gestures, consider dynamic resolution during gestures, and isolate repaint to the renderer with `RepaintBoundary`.
 8. Deep zoom follows the [precision ladder](../../../lib/features/renderer/policy/precision_ladder_policy.dart): ordinary GPU, extended GPU preview, then CPU Precision only where a native formula is eligible. Perturbation is already implemented for supported modules, not a universal future fallback.
 9. CPU fallback should render into a pixel buffer (not per-pixel canvas ops); use isolates if you need it to scale.
-10. Test on real devices early: emulator/driver behavior varies; measure shader compile stalls and frame pacing in profile mode.
+10. Measure shader compile stalls and frame pacing in profile mode on the required GPU backend. For Android, follow the [Waydroid procedure](../testing/waydroid-headless.md#working-android-test-sequence) and [defer physical tests](../test-plan.md#physical-android-testing). Record the actual backend; software rendering cannot qualify a GPU.
 
 ## The Two Real Options In Flutter
 

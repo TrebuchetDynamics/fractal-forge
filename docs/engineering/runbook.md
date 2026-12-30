@@ -13,7 +13,7 @@ This runbook covers local development and the repository's existing CI/release e
 ## Start and validate locally
 
 1. From the repository root, select the pinned provisioned environment above and run `flutter pub get --offline --enforce-lockfile`.
-2. Run `flutter devices` and select an available target.
+2. Run `flutter devices` and select an authorized target. For Android, first [verify Waydroid](#android-testing-over-ssh); discovery alone is not authorization.
 3. Run `flutter run -d <device-id>`; use `chrome` for a browser preview or `linux` for a Linux desktop run when those targets are configured.
 4. Confirm the catalog appears and a selected module opens in the viewer. A visible catalog alone does not verify every shader or platform feature.
 5. For focused local checks, run `flutter analyze --no-pub` and `flutter test --no-pub`. For the full offline gate use the common setup's complete command: locked offline dependency preparation, Cargo fmt, warning-denying clippy and locked/offline Rust tests, analyzer, Flutter host tests, Python and Bats, with both lockfiles unchanged. These are not device/browser or release qualification.
@@ -56,6 +56,11 @@ export/gallery tests, actual artifact/source checks and technical release gates
 still need their real outcomes. Waydroid remains emulator/container evidence, not
 physical-device/hardware-GPU proof or general publication authority.
 
+If Waydroid is busy, unreachable or fails identity checks, record the Android gate
+as unavailable with the cause. Follow [Android gate safety](release/ANDROID_GATE_SAFETY.md)
+and the [physical Android deferral](test-plan.md#physical-android-testing); do not
+select or request a phone instead.
+
 ## CI and release operations
 
 The [Flutter workflow](../../.github/workflows/flutter.yml) analyzes each PR and runs changed Flutter tests. Pushes to `main` run the full Flutter suite. Neither event uses secrets or publishes artifacts. Keep secrets out of logs and repository files.
@@ -65,7 +70,7 @@ For releases, use `./release.sh` as described in the [release procedure](release
 ## Diagnosis and recovery limits
 
 - For a failing test, preserve the complete failing command and output, then run the smallest relevant test target.
-- For GPU-only behavior, compare a supported hardware target with the software/emulator result and state the backend in the report.
+- For GPU-only behavior, record the candidate, actual backend and failures. Compare against the required GPU evidence on an authorized, non-deferred target; a software pass cannot replace it.
 - For web-preview build problems, use `docs/deployment/WEB_PREVIEW_GITHUB_PAGES.md` for local build checks. Deployment rollback is defined there for the existing hosting service; it is not a general application rollback mechanism.
 - No general production backup/restore procedure is defined for this client application. Do not claim data recovery beyond the app's documented local persistence behavior.
 
