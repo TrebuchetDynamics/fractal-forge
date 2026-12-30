@@ -745,15 +745,15 @@ a name, a shared asset or the Mandelbrot default in `formulaForId`.
 | `orbitColour` | 41 | Same quadratic orbit, but the result uses more than escape time: e.g. `fatou` compares prior iterates, `mandelbrot_de` tracks `dz/dc`, traps retain minima. |
 | `powers` | 121 | Different fold, exponent or seed mode. `fish` negates the absolute imaginary part unlike Buffalo; inverse Multibrots start at `c` to avoid a pole. |
 | `coupled` | 23 | Memory, variable parameters or extra components: Spider updates `c` to `c/2 + zNext`; quaternion slices require quaternion multiplication. |
-| `otherMap` | 40 | Different coefficients, branches or seeds. `drill` multiplies the square by √π; `3d_fractal` actually iterates `dot(z,z) * z + c` in 2D. |
-| `rational` | 26 | McMullen adds an inverse power; Magnet squares a quotient. Division needs separate handling near poles. |
-| `functions` | 92 | `sine_julia` uses `c sin(z)` and `fatou_exp` uses `z exp(z) + c`; neither has the quadratic delta. |
-| `basin` | 61 | Newton, Halley and Nova use root corrections and convergence tests, not a polynomial escape count. |
+| `otherMap` | 40 | Different coefficients, branches or seeds. `drill` multiplies the square by √π; `taylor` adds an eighth-degree exponential approximation to `c`; `3d_fractal` iterates `dot(z,z) * z + c` in 2D. |
+| `rational` | 28 | Division changes the update. `manair_fire` divides the cube by the guarded magnitude of `z`; `f1220` uses a Möbius quotient despite sharing the [sine shader](../../shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag) (variant 9). |
+| `functions` | 89 | `sine_julia` uses `c sin(z)`, `fatou_exp` uses `z exp(z) + c` and `car_road` rotates `sinh(z)` by the magnitude of `z` before adding `c`. |
+| `basin` | 64 | Root corrections need different state or derivatives. `secant_fractal` uses two iterates for `z³ − 1`, not the trig function. `laguerre` and `weierstrass_roots` use Newton steps on a Laguerre polynomial and `4z³ − 4z` respectively. |
 | `view` | 7 | Split panes, scaled external rays and log-polar textures change pixel mapping or require the last bounded iterate. |
 | `juliaDe` | 1 | [`julia_de`](../../shaders/escape_time_family/julia_variants/julia_de_gpu.frag) fixes `c = (−0.7, 0.27)` and rescales `dz/dz₀` for distance glow. Keep split coordinates and its render limit, not a generic navigation clamp. |
 | `newtonZ5` | 1 | [`newton_z5`](../../shaders/root_finding/newton_z5_gpu.frag) subtracts a relaxed `(z⁵−1)/(5z⁴)`. Only this ID uses the [local origin](../../lib/core/modules/builders/escape_time/builder.dart), not `newton_z5_nova` despite the shared shader. |
 | `finite` | 213 | Subdivision depth, affine samples, cell histories or growth steps bound the rendered detail. A deeper escape orbit adds no cells or branches. |
-| `dynamics` | 268 | Attractors integrate trajectories, Lyapunov maps accumulate stability and `buddhabrot_full` samples many orbits per pixel. |
+| `dynamics` | 266 | Attractors integrate trajectories, Lyapunov maps accumulate stability and `buddhabrot_full` samples many orbits per pixel. |
 | `procedural` | 82 | Fields, patterns and diagnostics need their own sampling. `mandelbrot_simple` and `mandelbrot_hardgrad` draw gradients. |
 | `cpu` | 17 | Dedicated simulations, grids and geometry, including CPU-projected 3D trajectories. Planned CPU work such as the coupled lattice is not precision fallback. |
 | `volume` | 66 | 3D camera rays sample distances or volumetric density, not a complex-plane orbit. |
@@ -775,8 +775,11 @@ a name, a shared asset or the Mandelbrot default in `formulaForId`.
   groups use `pixel = center + (fragCoord − resolution/2) / min(width,height) / zoom`
   at deep zoom, without a Y flip. Orbit equivalence does not replace a texture
   sampler, interior shading, bailout, iteration budget or accessibility settings.
-- **Not blanket aliases:** `mix_mandel_core` reduces to the square only at the
-  matching coefficients and powers. `multijulia3/4/5` use the corresponding
+- **Not blanket aliases:** At its defaults, [`perpendicular_burning_ship`](../../shaders/escape_time_family/families/perpendicular/perpendicular_bs_power_gpu.frag)
+  matches Celtic (zero start, pixel `c`, power 2, real fold, no Y flip), not
+  Ship. Both `power` and `foldAxis` are editable. `mix_mandel_core` reduces to
+  the square only at the matching coefficients and powers in parameter-plane
+  mode. `multijulia3/4/5` use the corresponding
   powers but start at the pixel with shader-specific constants, not pixel `c`.
   `shape_modulus_julia` changes `c` with the pixel. `f0131_phoenix_d_2` matches
   ordinary Phoenix at degree two only: `z₀ = pixel`, previous value zero,
