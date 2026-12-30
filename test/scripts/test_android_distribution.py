@@ -145,6 +145,7 @@ def test_tool_failures_are_sanitized(check, tools, tool, failure):
 @pytest.mark.parametrize('index,value', [
     (0, 'private'), (1, ''), (2, '1.2.2'), (2, 'v1.2.2-private'), (2, 'v1.2.02'), (3, '-1412'),
     (3, '1411'), (3, '1442'), (4, 'arm'), (5, 'sha256:' + 'g' * 64), (5, 'sha256:123'),
+    pytest.param(2, 'v1.2.' + '9' * 4300, id='oversized-split-code'),
     *[(i, '') for i in (0, 2, 3, 4, 5)],
 ])
 def test_malformed_or_missing_expectations(check, rows, index, value):
@@ -185,15 +186,21 @@ def test_catalog_metadata_alone_is_not_verification(check, tmp_path):
     assert 'PASS' not in check('APK')
 
 
-def test_invalid_build_pin_is_not_executed(check, monkeypatch, tmp_path):
+@pytest.mark.parametrize('build', [
+    'SIGNING_CERT_SHA256="$(private)"\n',
+    f'SIGNING_CERT_SHA256="{CERT}"\n\tSIGNING_CERT_SHA256="{CERT}"\n',
+])
+def test_invalid_build_pin_is_not_executed(check, monkeypatch, tmp_path, build):
     monkeypatch.setattr(distribution, 'ROOT', tmp_path)
     (tmp_path / 'scripts').mkdir()
-    (tmp_path / 'scripts/build-fdroid.sh').write_text('SIGNING_CERT_SHA256="$(private)"\n')
+    (tmp_path / 'scripts/build-fdroid.sh').write_text(build)
     (tmp_path / 'install.sh').write_text(f'signer={CERT}\n')
     assert 'PASS' not in check('pin')
 
 
-@pytest.mark.parametrize('pin', ['a' * 64, '$(private)', '', CERT + '\nsigner=' + CERT])
+@pytest.mark.parametrize('pin', [
+    'a' * 64, '$(private)', '', CERT + '\nsigner=' + CERT, CERT + '\n  signer=' + 'a' * 64,
+])
 def test_missing_dynamic_duplicate_or_disagreeing_pin(check, monkeypatch, tmp_path, pin):
     monkeypatch.setattr(distribution, 'ROOT', tmp_path)
     (tmp_path / 'scripts').mkdir()

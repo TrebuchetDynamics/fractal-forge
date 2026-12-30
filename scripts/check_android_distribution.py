@@ -24,8 +24,8 @@ class CheckError(Exception):
 def signing_pin():
     build = (ROOT / 'scripts/build-fdroid.sh').read_text(encoding='utf-8')
     installer = (ROOT / 'install.sh').read_text(encoding='utf-8')
-    pins = re.findall(r'^SIGNING_CERT_SHA256=(.*)$', build, re.M)
-    signers = re.findall(r'^signer=(.*)$', installer, re.M)
+    pins = re.findall(r'^[ \t]*SIGNING_CERT_SHA256=(.*)$', build, re.M)
+    signers = re.findall(r'^[ \t]*signer=(.*)$', installer, re.M)
     if len(pins) != 1 or not re.fullmatch(r'"[0-9a-f]{64}"', pins[0]):
         raise CheckError('invalid build-fdroid.sh signing pin')
     pin = pins[0][1:-1]
@@ -92,10 +92,10 @@ def read_manifest(path):
             if not re.fullmatch(r'v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.[0-9]+', tag):
                 raise CheckError(f'{label}: invalid tag')
             try:
-                base = build_number(tag[1:])
+                expected_code = str(build_number(tag[1:]) * 10 + SPLITS[abi])
             except ValueError:
                 raise CheckError(f'{label}: invalid release version') from None
-            if code != str(base * 10 + SPLITS[abi]):
+            if code != expected_code:
                 raise CheckError(f'{label}: wrong split versionCode for tag')
             label += f' {tag} versionCode={code}'
             if releases.setdefault(channel, tag) != tag:
