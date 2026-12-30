@@ -311,13 +311,19 @@
 
     .download-card {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
-      gap: 1rem;
+      grid-template-columns: 18rem minmax(0, 1fr);
+      gap: 1.5rem;
       align-items: center;
       padding: 1.25rem;
       border: 1px solid var(--line);
       border-radius: 1.25rem;
       background: var(--surface-strong);
+    }
+
+    .download-options {
+      display: grid;
+      gap: 0.75rem;
+      text-align: center;
     }
 
     .site-footer {
@@ -453,15 +459,33 @@
     <section class="shell" id="download">
       <h2>Download and source</h2>
       <div class="download-card">
-        <div>
-          <strong>Get Fractal Forge.</strong>
-          <p>
-            Install the Android app from Google Play, download desktop builds
-            from <a href="https://github.com/TrebuchetDynamics/fractal-forge/releases/latest">GitHub Releases</a>, or build directly from the
-            <a href="https://github.com/TrebuchetDynamics/fractal-forge#run-it-locally">source repository</a>.
-          </p>
+        <div class="download-options">
+          <a class="button primary" href="https://play.google.com/store/apps/details?id=com.trebuchetdynamics.fractal.forge&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dget-it-on-play">Get it on Google Play</a>
+          <a class="button" href="https://f-droid.org/packages/com.trebuchetdynamics.fractal.forge/">Get it on F-Droid</a>
+          <a class="button" href="https://github.com/TrebuchetDynamics/fractal-forge/releases/latest">Signed APKs on GitHub</a>
+          <a class="button" href="index.html">Open browser preview</a>
         </div>
-        <a class="button primary" href="https://play.google.com/store/apps/details?id=com.trebuchetdynamics.fractal.forge&amp;referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dget-it-on-play">Get it on Google Play</a>
+        <div>
+          <strong>No Play? Try the browser preview without installing an APK.</strong>
+          <p>
+            <strong>Updating on Android?</strong> Back up your presets before switching channels.
+            If signing certificates are incompatible, stay with your current channel.
+            If the F-Droid catalog lags, wait for a higher version code rather than downgrading.
+          </p>
+          <p>
+            <strong>Manual APK:</strong> Choose the latest stable GitHub build for your device’s ABI
+            (<code>arm64-v8a</code> on most phones). From the source checkout,
+            <code>./install.sh --verify-only arm64-v8a</code> checks the official release’s SHA-256
+            digest and APK signer without installing. Only <code>./install.sh --device SERIAL</code>
+            installs on the selected device.
+          </p>
+          <p>
+            <a href="https://developer.android.com/developer-verification/guides">Android developer verification</a>
+            depends on the device, distribution channel and rollout.
+          </p>
+          <a href="https://github.com/TrebuchetDynamics/fractal-forge/releases/latest">Desktop builds</a> ·
+          <a href="https://github.com/TrebuchetDynamics/fractal-forge#run-it-locally">Source repository</a>
+        </div>
       </div>
     </section>
 
