@@ -773,9 +773,13 @@ class DeepLinkCodec {
         (deepZoom > FractalViewInputBounds.anchoredMaxZoom ||
             !FractalViewInputBounds.supportsDeepZoom(
               type,
-              power ?? extraParams['power'] ?? 2,
+              power ??
+                  extraParams['power'] ??
+                  FractalViewInputBounds.perturbationPowers[type],
             ) ||
-            (type == 'burning_ship' && query['power'] != null && power == null) ||
+            (FractalViewInputBounds.perturbationPowers.containsKey(type) &&
+                query['power'] != null &&
+                power == null) ||
             bits == null ||
             query['db'] != bits.toString() ||
             bits < DeepPoint.bitsForZoom(deepZoom) ||
@@ -1197,7 +1201,12 @@ class DeepLinkCodec {
       }
     } else {
       _roundCompactView(query, view);
-      _addCompactModuleParams(query, moduleId, params);
+      _addCompactModuleParams(
+        query,
+        moduleId,
+        params,
+        anchored: view.deepAnchor != null,
+      );
     }
     return Uri(
       scheme: 'https',
@@ -1271,8 +1280,9 @@ class DeepLinkCodec {
   static void _addCompactModuleParams(
     Map<String, String> query,
     String moduleId,
-    Map<String, Object> params,
-  ) {
+    Map<String, Object> params, {
+    required bool anchored,
+  }) {
     if (params.isEmpty) return;
     final schema = _modulesById[moduleId]?.parameters;
     final defaults = {
@@ -1286,12 +1296,15 @@ class DeepLinkCodec {
       final defaultValue = defaults[id];
       final String encoded;
       if (value is num && value.isFinite) {
-        encoded = _formatParameterNumber(value);
+        // Rounding c or memory can shift a deep Julia boundary by many frames.
+        encoded = anchored ? value.toString() : _formatParameterNumber(value);
         // Curated palettes may replay 0 instead of the schema's colorScheme.
         if (id != 'colorScheme' &&
             defaultValue is num &&
-            num.parse(encoded) ==
-                num.parse(_formatParameterNumber(defaultValue))) {
+            (anchored
+                ? value == defaultValue
+                : num.parse(encoded) ==
+                      num.parse(_formatParameterNumber(defaultValue)))) {
           continue;
         }
       } else if (value is String || (value is bool && value != defaultValue)) {

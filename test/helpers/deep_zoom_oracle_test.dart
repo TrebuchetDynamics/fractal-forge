@@ -99,6 +99,55 @@ void main() {
     expect(clock.elapsed, lessThan(const Duration(seconds: 60)));
   }, timeout: const Timeout(Duration(seconds: 60)));
 
+  for (final fixture in [...familyBoundaries, buffaloFold]) {
+    test('${fixture.id} boundary and controls agree on a 448-bit grid', () {
+      const fine = 448;
+      for (final zoom in familyZooms) {
+        final iterations = fixture.iterations(zoom);
+        final c = fixture.constant(fine);
+        for (final center in [
+          fixture.center(fine),
+          DeepPoint.parse('0', '0', bits: fine),
+          DeepPoint.parse('3', '0', bits: fine),
+        ]) {
+          final oracle = DeepOracle(
+            center: center.withBits(320),
+            zoom: zoom,
+            size: _size,
+            iterations: iterations,
+            formula: fixture.formula,
+            juliaC: c?.withBits(320),
+            phoenixP: fixture.memory,
+          );
+          for (final (x, y) in [
+            (0, 0),
+            (127, 5),
+            (63, 64),
+            (64, 63),
+            (39, 98),
+          ]) {
+            final point = center.translate(
+              (x - 63.5) / _size / zoom,
+              (y - 63.5) / _size / zoom,
+            );
+            final expected = _directEscape(
+              c ?? point,
+              c == null ? null : point,
+              iterations,
+              formula: fixture.formula,
+              phoenixP: fixture.memory,
+            );
+            expect(
+              oracle.escapeAt(x, y)?.iteration,
+              expected,
+              reason: '${fixture.id} $center $zoom ($x,$y)',
+            );
+          }
+        }
+      }
+    });
+  }
+
   for (final zoom in scaledZooms) {
     test('scaled boundary and control samples at $zoom on a finer grid', () {
       const bits = 320, fine = bits + 128;
@@ -221,14 +270,30 @@ int? _directEscape(
   DeepPoint? z0,
   int iterations, {
   DeepOracleFormula formula = DeepOracleFormula.mandelbrot,
+  double phoenixP = 0,
 }) {
   final grid = BigInt.two.pow(c.bits);
+  final p = DeepPoint.parse('$phoenixP', '0', bits: c.bits).mx;
+  var px = BigInt.zero, py = BigInt.zero;
+  final degree = switch (formula) {
+    DeepOracleFormula.multibrot3 => 3,
+    DeepOracleFormula.multibrot4 => 4,
+    DeepOracleFormula.multibrot5 => 5,
+    _ => 2,
+  };
+  final divisor = grid.pow(degree - 1);
   final limit = BigInt.from(16) * grid * grid;
   // Independent flooring via Euclidean remainder, not arithmetic shifts.
-  BigInt onGrid(BigInt numerator) => (numerator - numerator % grid) ~/ grid;
+  BigInt onGrid(BigInt numerator) =>
+      (numerator - numerator % divisor) ~/ divisor;
   var x = z0?.mx ?? BigInt.zero, y = z0?.my ?? BigInt.zero;
   for (var step = 1; step <= iterations; step++) {
-    final (re, im) = switch (formula) {
+    var (re, im) = switch (formula) {
+      DeepOracleFormula.tricorn => (x * x - y * y, -BigInt.two * x * y),
+      DeepOracleFormula.phoenix => (
+        x * x - y * y + p * px,
+        BigInt.two * x * y + p * py,
+      ),
       DeepOracleFormula.burningShip => (
         x.pow(2) - y.pow(2),
         BigInt.two * x.abs() * y.abs(),
@@ -243,6 +308,10 @@ int? _directEscape(
       ),
       _ => (x.pow(2) - y.pow(2), BigInt.two * x * y),
     };
+    for (var i = 2; i < degree; i++) {
+      (re, im) = (re * x - im * y, re * y + im * x);
+    }
+    (px, py) = (x, y);
     (x, y) = (onGrid(re) + c.mx, onGrid(im) + c.my);
     if (x.pow(2) + y.pow(2) > limit) return step;
   }

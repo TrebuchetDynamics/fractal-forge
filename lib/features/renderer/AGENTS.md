@@ -52,7 +52,8 @@ way: `math/` ← `formulas/` ← `pipeline/` ← the root widget.
 ### Gesture System
 
 - Single-finger drag: pan (2D) or rotate (3D)
-- Pinch-to-zoom: clamp before focal pan. A healthy GPU supports Mandelbrot, Julia and quadratic Burning Ship through 1e60 inclusive; otherwise the limit is 1e12 or a tighter module cap. Use `FractalViewInputBounds.maxZoomFor` and announce overshoot. Above 1e12, pan is local to the deep anchor.
+- Pinch-to-zoom: clamp before focal pan. A healthy GPU supports the explicit perturbation and Julia registrations through 1e60 inclusive (Ship/Tricorn power 2, Multibrot matching degree 3–5); otherwise the limit is 1e12 or a tighter module cap. Use `FractalViewInputBounds.maxZoomFor` and announce overshoot. Above 1e12, pan is local to the deep anchor.
+- Keep both Ship cameras upright. Phoenix starts at the pixel with zero previous state; rebase both components of its orbit pair. Rebuild both segments on seed or memory edits. Do not infer support from a name or a shared shader. Qualify changes with the [native matrix](../../../docs/engineering/test-plan.md#scaled-perturbation-viewer-navigation-and-png-capture).
 - Preserve the effective centre and its grid on save. Wait for the exact orbit and repaint before PNG capture. Keep the unanchored 1e30 exclusive threshold and Rust parity samples separate.
 - Two-finger rotation: Z-axis rotation (3D)
 - Double-tap: zoom around the tapped point

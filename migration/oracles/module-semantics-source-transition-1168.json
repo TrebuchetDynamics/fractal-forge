@@ -1,0 +1,26 @@
+{
+  "lib/core/controllers/fractal_controller.dart": {
+    "after": "81d41ab30f40bc9e239a3247c9f85a39e171f03673072b593b9ff811acf5c4ed",
+    "before": "b6302b88f286a0387c586e4ea49d6da6e045881f829fd8bbe1d68a885e6a716c"
+  },
+  "lib/core/controllers/input/fractal_view_input_bounds.dart": {
+    "after": "3a73ecf1955e9b3841f37e7b9dd737c2bbe0a813ba1a80e94d461fa4f60a99d3",
+    "before": "56607924dd3cbbd9ba136e0d96b81f8b324082aeac9c85ffd8034e51158d47a3"
+  },
+  "lib/core/modules/escape_time_perturb_module.dart": {
+    "after": "177fd546abeabcccc6469f6e6892f20378ba62f7fc498574350066b8be97dbdc",
+    "before": "eea762cff3e222645b57e4f18e30659216be550dba66ba36aa4a0863b7beb133"
+  },
+  "lib/core/services/rendering/deep_reference_orbit.dart": {
+    "after": "3b097f8e0cbbbae6a8ca96518ff2b5460eb82ab5ec58c3a4f5c9c55caf0a940a",
+    "before": "2c21e9ec833e6d5429262331862c4a860469a66f5792b3dc67fef126dfb37665"
+  },
+  "lib/features/renderer/policy/precision_ladder_policy.dart": {
+    "after": "b41fe21f64309f4b0266ee7b272c4cf28aee25eda27523300163add9e300ff23",
+    "before": "8d2581ba8d9e80d5de2002e5c442fc8c65e23b219c9e6769ae27a1b2f33f011d"
+  },
+  "test/migration/module_semantics_oracle_test.dart": {
+    "after": "719075053d765cb31652c39b34f018025cbbae01bdf071e24636fc195bf7d759",
+    "before": "fe159645ab1f4d9f2c3e02996d1b91e69fb234ff93476948857cb548209a83f5"
+  }
+}

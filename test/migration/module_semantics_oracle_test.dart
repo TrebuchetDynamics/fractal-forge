@@ -1241,6 +1241,18 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/features/renderer/policy/precision_ladder_policy.dart',
   ]));
   applyTransition(deepViewer);
+  final deepFamilies = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1168.json')
+      .readAsStringSync()) as Map;
+  expect(deepFamilies.keys, unorderedEquals([
+    self,
+    'lib/core/controllers/fractal_controller.dart',
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/modules/escape_time_perturb_module.dart',
+    'lib/core/services/rendering/deep_reference_orbit.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+  ]));
+  applyTransition(deepFamilies);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

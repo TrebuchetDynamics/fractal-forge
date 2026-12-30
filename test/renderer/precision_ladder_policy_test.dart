@@ -1,3 +1,5 @@
+import 'package:flutter_fractals/core/modules/escape_time_perturb_module.dart';
+import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/features/renderer/policy/precision_ladder_policy.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -37,6 +39,52 @@ void main() {
       }
     },
   );
+
+  test('registered presets route anchored frames to the inclusive ceiling', () {
+    final registry = ModuleRegistry();
+    for (final id in [
+      ...kPerturbableEscapeTimeIds,
+      ...kJuliaVariantSpecs.keys,
+    ]) {
+      final params = registry.byId(id).defaultPreset.params;
+      final power = (params['power'] as num?)?.toDouble() ?? 2;
+      expect(
+        policy.gpuRenderableCeilingZoom(id, anchored: true, power: power),
+        1e60,
+        reason: id,
+      );
+      for (final zoom in [1e13, 1e20, 1e30, 1e60]) {
+        expect(
+          policy
+              .decide(
+                moduleId: id,
+                dimension: FractalDimension.twoD,
+                zoom: zoom,
+                power: power,
+                anchored: true,
+              )
+              .usesPerturbationGpu,
+          isTrue,
+          reason: id,
+        );
+        if (params.containsKey('power')) {
+          expect(
+            policy
+                .decide(
+                  moduleId: id,
+                  dimension: FractalDimension.twoD,
+                  zoom: zoom,
+                  power: 6,
+                  anchored: true,
+                )
+                .usesPerturbationGpu,
+            isFalse,
+            reason: id,
+          );
+        }
+      }
+    }
+  });
 
   group('PrecisionLadderPolicy.gpuRenderableCeilingZoom', () {
     test('uses the perturbation ceiling for perturbation-capable modules', () {

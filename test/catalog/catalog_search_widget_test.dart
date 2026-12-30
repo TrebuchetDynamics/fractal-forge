@@ -1229,7 +1229,14 @@ void main() {
     final explore = CatalogRepository.fromRegistry(
       ModuleRegistry(),
     ).exploreEntries;
-    final count = explore.where((entry) => entry.supportsDeepZoom).length;
+    final eligible = explore.where((entry) => entry.supportsDeepZoom);
+    final count = eligible.length;
+    final newMatches = {
+      for (final entry in eligible)
+        if (!const {'mandelbrot', 'julia', 'burning_ship'}
+            .contains(entry.module.id))
+          Key('catalogModuleCard_${entry.catalogId}'),
+    };
     final start = find.byKey(const Key('catalogStartHereCard_core.mandelbrot'));
     final mandelbrot = find.byKey(
       const Key('catalogModuleCard_core.mandelbrot'),
@@ -1251,7 +1258,8 @@ void main() {
     await tester.pumpAndSettle();
     expect(scroll.offset, 0);
     expect(start, findsNothing);
-    expect(mandelbrot, findsOneWidget);
+    expect(find.byWidgetPredicate((w) => newMatches.contains(w.key)),
+        findsWidgets);
     expect(
       find.byKey(const Key('catalogModuleCard_core.mandelbox')),
       findsNothing,
@@ -1267,6 +1275,15 @@ void main() {
       Tristate.isTrue,
     );
     expect(start, findsNothing);
+    // The registered Julia variants now put Mandelbrot beyond the first page.
+    await tester.scrollUntilVisible(
+      mandelbrot,
+      200,
+      scrollable: find.byWidgetPredicate((widget) =>
+          widget is Scrollable && widget.axisDirection == AxisDirection.down),
+    );
+    await tester.pumpAndSettle();
+    expect(mandelbrot, findsOneWidget);
     await tester.tap(deepZoom);
     await tester.pumpAndSettle();
     expect(start, findsOneWidget);

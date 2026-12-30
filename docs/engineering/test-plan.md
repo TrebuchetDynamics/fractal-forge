@@ -217,12 +217,13 @@ shared view, app version, device, input and a screenshot after settling.
 ### Scaled perturbation, viewer navigation and PNG capture
 
 Use the [direct frame tests](../../test/fractal/deep_zoom_perturbation_gpu.dart)
-above. For #1166 and #1167, follow the [Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence),
+above. For #1166–#1168, follow the [Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence),
 confirm GPU acceleration and set `DEVICE` to the verified `ANDROID_DEVICE`.
 Physical Android qualification is **DEFERRED / NOT_CHECKED** under
 [#1176](https://github.com/TrebuchetDynamics/fractal-forge/issues/1176).
 
 ```sh
+timeout 900 flutter test --no-pub test/renderer/precision_ladder_policy_test.dart test/fractal/fractal_controller_behavior_test.dart test/services/deep_link_codec_test.dart test/fractal/julia_perturb_orbit_encoding_test.dart
 timeout 900 flutter test --no-pub test/helpers/deep_zoom_oracle_test.dart test/modules/escape_time_perturb_cache_test.dart
 timeout 900 flutter test --no-pub --dart-define=FORCE_GPU_RENDER=true -d "${DEVICE:?}" integration_test/rendering/deep_zoom_perturbation_native_test.dart
 timeout 900 flutter test --no-pub test/deep_zoom test/migration/baseline_contracts_test.dart
@@ -312,6 +313,51 @@ The Ship fold at `(-2, -1.25e-61)` (1e60, 256 iterations) and Julia rebase
 at `(3, 0)` (`c=0`, zoom 1/6, 32 iterations) each matched 16,384/16,384,
 in 3.012 and 2.664 ms respectively. Physical Android remains **DEFERRED /
 NOT_CHECKED** under #1176.
+
+**Registered families (#1168, 2026-12-30).** The native command passed
+105/105 on WayDroid `192.168.240.112:5555` (Android 13 x86_64, Flutter
+3.47.9, Skia with Impeller disabled, AMD Radeon navi21, Mesa 26.0.5 OpenGL
+ES 3.2). Debug APK SHA-256:
+`33f1c69ebae8133fdf2f0cb52385746a4a4be0ee9e852c3d3d25fb08be788271`.
+Use the direct frame settings above and the exact `x`, `y`, `seed` and
+`memory` in [familyBoundaries](../../test/helpers/deep_zoom_oracle.dart).
+Parameter planes start at zero. Julia and Phoenix start at the pixel;
+Phoenix uses `c = −0.9184`, previous value zero and `p = −0.76`.
+The named editable Julia uses `c = −1.3125`; fixed variants use the four
+listed constants. Reflect both Ship cameras, not the Julia constant.
+
+Each cell gives **matching pixels out of 16,384 / exact+readback ms**.
+Iterations apply to all three depths unless listed in column order. The
+new matrix had at least 65 distinct columns on each side and 16 GPU colours.
+
+| Module | Iterations | 1e20 | 1e30 | 1e60 |
+| --- | ---: | ---: | ---: | ---: |
+| `tricorn` | 256 | 16382 / 3.666 | 16384 / 3.434 | 16384 / 5.165 |
+| `multibrot3` | 256 | 16382 / 3.169 | 16382 / 4.504 | 16378 / 3.968 |
+| `multibrot4` | 256 | 16383 / 3.577 | 16380 / 3.174 | 16377 / 3.291 |
+| `multibrot5` | 256 | 16342 / 4.240 | 16334 / 3.339 | 16303 / 3.781 |
+| `buffalo` | 256 | 16381 / 5.050 | 16377 / 3.882 | 16373 / 5.770 |
+| `celtic` | 256 | 16382 / 3.347 | 16384 / 4.418 | 16384 / 4.608 |
+| `phoenix` | 527, 740, 1380 | 16374 / 5.352 | 16366 / 7.316 | 16348 / 9.928 |
+| `tricorn_julia` | 256 | 16384 / 3.377 | 16384 / 4.390 | 16384 / 4.076 |
+| `celtic_julia` | 256 | 16384 / 6.581 | 16382 / 5.782 | 16384 / 6.372 |
+| `buffalo_julia` | 256 | 16384 / 6.519 | 16384 / 6.397 | 16382 / 4.481 |
+| `burning_ship_julia` | 256 | 16384 / 4.077 | 16384 / 4.852 | 16384 / 3.667 |
+| `f0143_dendrite_julia` | 256 | 16384 / 5.163 | 16382 / 5.276 | 16384 / 4.258 |
+
+The extra Buffalo fold at `(-2, -1.25e-61)` (1e60, 256 iterations)
+matched 16,371/16,384 in 2.804 ms. Phoenix rebase at `(3, 0)` (`c=0`,
+`p=−0.5`, zoom 1/6, 32 iterations) matched 16,384/16,384 in 3.281 ms.
+Each of the twelve shallow standalone masks matched 16,384/16,384
+(default parameters, pan `(0.13, -0.21)`, zoom 0.28, six iterations).
+
+All 40 registered cameras reached 1e60. Each [viewer export](../../test/fractal/deep_zoom_perturbation_gpu.dart)
+matched 16,384/16,384 pixels exactly after a one-pixel pan (160 iterations,
+465.068–1090.207 ms including setup). Editable Julia variants used the same
+repelling point `(1.75, 0)`; Phoenix used the saddle fixture with `c=−1`,
+`p=0.25`. Buffalo Julia exported at 1e30 after reaching 1e60 because its
+fixed point needs more than 160 iterations at 1e60; the direct frame above
+uses 256. Physical Android is **DEFERRED / NOT_CHECKED** under #1176.
 
 ## Rust precision policy parity
 

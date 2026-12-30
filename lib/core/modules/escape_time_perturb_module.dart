@@ -23,7 +23,7 @@ const _kFormulaCeltic = 5;
 const _kFormulaMultibrot3 = 6;
 const _kFormulaMultibrot4 = 7;
 const _kFormulaMultibrot5 = 8;
-const _kFormulaPhoenix = 9; // else-branch in shader (p = uExtra0)
+const _kFormulaPhoenix = 9; // p = uExtra0
 const _kFormulaMandelbrotProcedural = 10;
 
 /// GPU and reference iteration limit (matches MAX_ITERS in the shader).
@@ -116,12 +116,12 @@ int formulaForId(String id) {
     case 'phoenix':
       return _kFormulaPhoenix;
     default:
-      return _kFormulaMandelbrot;
+      throw ArgumentError.value(id, 'id', 'Unsupported perturbation formula');
   }
 }
 
 /// Wraps any supported escape-time module with the perturbation-theory GPU
-/// shader. Direct quadratic frames support scaled deltas through 1e60;
+/// shader. Registered frames support scaled deltas through 1e60;
 /// navigation limits are owned by the precision policy.
 ///
 /// [standardModule] must have an id present in [kPerturbableEscapeTimeIds].
@@ -129,7 +129,15 @@ EscapeTimePerturbModule buildEscapeTimePerturbModule(
   FractalModule standardModule,
 ) {
   final variant = kJuliaVariantSpecs[standardModule.id];
-  final orbits = _PerturbOrbits(variant?.baseId ?? standardModule.id, variant);
+  final id = variant?.baseId ?? standardModule.id;
+  if (!kPerturbableEscapeTimeIds.contains(id)) {
+    throw ArgumentError.value(id, 'id', 'Unsupported perturbation formula');
+  }
+  final orbits = _PerturbOrbits(
+    id,
+    variant,
+    standardModule.defaultPreset.params,
+  );
   final parameters = standardModule.parameters;
   if (standardModule.id == 'mandelbrot') {
     return EscapeTimePerturbModule._(standardModule, orbits, parameters);
@@ -239,7 +247,8 @@ final class _PerturbOrbits extends ChangeNotifier {
   _OrbitRequest? _failed;
   _OrbitRequest? _latest;
 
-  _PerturbOrbits(this.id, this.variant);
+  final Map<String, Object> defaults;
+  _PerturbOrbits(this.id, this.variant, this.defaults);
 
   _OrbitRequest request(FractalRenderState state) {
     final variant = this.variant;
@@ -254,8 +263,11 @@ final class _PerturbOrbits extends ChangeNotifier {
               .floor()
         : kPerturbationMaxIterations;
     final center = state.view.effectiveCenter(DeepPoint.bitsForZoom(zoom));
-    // Match the upright Burning Ship parameter plane, including local pan.
-    final uprightShip = id == 'burning_ship' && variant == null;
+    // Both standalone Ship planes reflect the centre and the pixel Y.
+    final uprightShip = id == 'burning_ship';
+    final phoenix = id == 'phoenix';
+    double control(String key) =>
+        readDouble(state.params, key, (defaults[key] as num).toDouble());
     return (
       center: uprightShip ? center.conjugate : center,
       zoom: zoom,
@@ -266,13 +278,17 @@ final class _PerturbOrbits extends ChangeNotifier {
           160,
         ).clamp(4, maxIterations).toInt(),
         bailout: readDouble(state.params, 'bailout', 4.0),
-        p: id == 'phoenix' ? readDouble(state.params, 'phoenixP', 0.0) : 0.0,
-        cr: variant == null
+        p: phoenix ? control('phoenixP') : 0,
+        cr: phoenix
+            ? control('phoenixCReal')
+            : variant == null
             ? null
-            : variant.cReal ?? readDouble(state.params, 'juliaCReal', -0.8),
-        ci: variant == null
+            : variant.cReal ?? control('juliaCReal'),
+        ci: phoenix
+            ? control('phoenixCImag')
+            : variant == null
             ? null
-            : variant.cImag ?? readDouble(state.params, 'juliaCImag', 0.156),
+            : variant.cImag ?? control('juliaCImag'),
       ),
     );
   }
@@ -311,9 +327,10 @@ final class _PerturbOrbits extends ChangeNotifier {
         'multibrot4' => DeepOrbitFormula.multibrot4,
         'multibrot5' => DeepOrbitFormula.multibrot5,
         'phoenix' => DeepOrbitFormula.phoenix,
-        _ => DeepOrbitFormula.mandelbrot,
+        'mandelbrot' => DeepOrbitFormula.mandelbrot,
+        _ => throw ArgumentError.value(id, 'id'),
       };
-      final julia = variant != null;
+      final julia = params.cr != null; // Phoenix also starts at the pixel.
       // Julia constants are decimal parameters, not coordinates imported
       // from a binary64 pan. Keep -0.8 + 0.156i exact on the reference grid.
       final c = julia
@@ -338,10 +355,11 @@ final class _PerturbOrbits extends ChangeNotifier {
       final critical = julia ? samples.last : null;
       Uint8List? scales = main.scales;
       if (critical != null && (scales != null || critical.scales != null)) {
-        scales = Uint8List(main.length + critical.length);
-        if (main.scales != null) scales.setRange(0, main.length, main.scales!);
+        final offset = main.gpuZs.length ~/ 2;
+        scales = Uint8List(offset + critical.gpuZs.length ~/ 2);
+        if (main.scales != null) scales.setRange(0, offset, main.scales!);
         if (critical.scales != null) {
-          scales.setRange(main.length, scales.length, critical.scales!);
+          scales.setRange(offset, scales.length, critical.scales!);
         }
       }
       final next = _OrbitReference(
@@ -446,11 +464,11 @@ final class _PerturbOrbits extends ChangeNotifier {
       11,
       readDouble(state.params, 'colorCycleSpeed', 0),
     ); // uExtra1
-    shader.setFloat(12, variant != null ? 1 : 0); // uExtra2
+    shader.setFloat(12, params.cr != null ? 1 : 0); // uExtra2
     shader.setFloat(13, current.length.toDouble()); // uOrbitLength
     shader.setFloat(
       14,
-      variant != null ? current.mainLength.toDouble() : 0,
+      params.cr != null ? current.mainLength.toDouble() : 0,
     ); // uCritOffset
     shader.setFloat(15, dx * desired.zoom); // uRefDelta.x
     shader.setFloat(16, dy * desired.zoom); // uRefDelta.y
@@ -479,6 +497,8 @@ Float32List _provisionalOrbit(
   var prevX = 0.0, prevY = 0.0;
   for (var i = 0; i <= params.iterations; i++) {
     samples.addAll([x, y]);
+    if (id == 'buffalo' || id == 'celtic')
+      samples.addAll([x * x - y * y, 2 * x * y]);
     if (x * x + y * y > 4 * params.bailout * params.bailout) break;
     final next = _iterateEscapeTime(
       moduleId: id,
@@ -686,9 +706,10 @@ PerturbOrbitResult computeEscapeTimePerturbOrbitBytes({
       final ni = 2.0 * zr * zi + cy + phoenixP * prevZi;
       return (nr, ni);
 
-    default:
-      // Fallback: standard Mandelbrot
+    case 'mandelbrot':
       return (zr * zr - zi * zi + cx, 2.0 * zr * zi + cy);
+    default:
+      throw ArgumentError.value(moduleId, 'moduleId');
   }
 }
 

@@ -124,13 +124,20 @@ pub fn decide(sample: Sample<'_>, cpu_fallback_active: bool) -> Decision<'_> {
         return decision;
     }
 
-    // Only Burning Ship's path decision is quadratic-only; its ceiling is not.
+    // Match the Dart path restriction; unanchored ceilings remain capability-based.
+    let supported_power = match sample.module_id {
+        "burning_ship" | "tricorn" => sample.power == 2.0,
+        "multibrot3" => sample.power == 3.0,
+        "multibrot4" => sample.power == 4.0,
+        "multibrot5" => sample.power == 5.0,
+        _ => true,
+    };
     let lower = if sample.module_id == "mandelbrot" {
         MANDELBROT_PERTURBATION_LOWER_ZOOM
     } else {
         5e6
     };
-    let perturbation = (sample.module_id != "burning_ship" || sample.power == 2.0)
+    let perturbation = supported_power
         && sample.capabilities.perturbation
         && sample.zoom >= lower
         && sample.zoom < PERTURBATION_UPPER_ZOOM;
