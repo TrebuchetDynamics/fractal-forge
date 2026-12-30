@@ -126,9 +126,17 @@ def main(argv=None):
         return 1
 
     status = 0
+    verified = {}
     for label, apk, tag, code, abi, digest in rows:
         try:
             verify_apk(apk, tag, code, abi, digest, pin)
+            if (tag, abi) in verified:
+                other_label, other_apk, other_digest = verified[tag, abi]
+                if apk.samefile(other_apk):
+                    raise CheckError(f'APK already used by {other_label}')
+                if digest != other_digest:
+                    raise CheckError(f'conflicting digest for same asset as {other_label}')
+            verified[tag, abi] = (label, apk, digest)
         except (CheckError, OSError) as error:
             reason = 'cannot read APK' if isinstance(error, OSError) else error
             print(f'FAIL {label}: {reason}', file=sys.stderr)

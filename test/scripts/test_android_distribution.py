@@ -79,6 +79,32 @@ def test_independent_release_trios(check, rows):
                    for line in lines)
 
 
+@pytest.fixture
+def matching_release(rows, tmp_path):
+    for fdroid, github in zip(rows[:3], rows[3:]):
+        github[2:] = fdroid[2:]
+        (tmp_path / github[1]).write_bytes((tmp_path / fdroid[1]).read_bytes())
+    return rows
+
+
+def test_same_release_with_separate_matching_downloads(check, matching_release):
+    assert check().count('PASS') == 6
+
+
+def test_one_download_cannot_count_for_both_channels(check, matching_release):
+    matching_release[4][1] = matching_release[1][1]
+    assert 'FAIL row 5 github arm64-v8a' in check('already used by row 2 fdroid')
+
+
+def test_same_tag_and_abi_cannot_have_two_digests(check, matching_release, tmp_path, tools):
+    github = matching_release[4]
+    apk = tmp_path / github[1]
+    apk.write_bytes(b'different')
+    github[-1] = 'sha256:' + hashlib.sha256(apk.read_bytes()).hexdigest()
+    tools['different'] = tools['1412']
+    assert 'FAIL row 5 github arm64-v8a' in check('conflicting digest for same asset as row 2 fdroid')
+
+
 def test_newer_github_digest_does_not_verify_older_fdroid_apk(check, rows):
     rows[1][-1] = rows[4][-1]
     output = check('digest mismatch')

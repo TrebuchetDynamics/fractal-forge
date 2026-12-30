@@ -136,7 +136,8 @@ install or sign anything.
    [official F-Droid listing](https://f-droid.org/packages/com.trebuchetdynamics.fractal.forge/).
    Separately, download all three `fractal-forge-android-ABI-vX.Y.Z.apk` assets
    from the chosen [GitHub release](https://github.com/TrebuchetDynamics/fractal-forge/releases).
-   Keep each channel's downloads separate, even for the same tag.
+   For the same tag and ABI, supply two separate downloads with the same
+   GitHub asset digest. Do not point both rows at one file.
 2. For each tag, check its `fdroid/version.properties` (for example,
    `git show v1.2.2:fdroid/version.properties` with that tag available).
    The tag is `v` plus `versionName`. From the [base versionCode](PIPELINE.md#identity-rules)
