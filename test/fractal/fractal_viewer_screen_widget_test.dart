@@ -1181,9 +1181,11 @@ void main() {
     ) async {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
-      controller.updateZoom(1e30);
+      controller.updateZoom(1e60);
       await tester.pump();
-      expect(controller.view.zoom, 1e30);
+      expect(controller.view.zoom, 1e60);
+      controller.updatePan(Vector2(1e-63, -1e-63));
+      final nearest = controller.view.centerAsDouble;
       expect(controller.view.deepAnchor, isNotNull);
       await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);
       await tester.pump();
@@ -1191,6 +1193,7 @@ void main() {
       expect(controller.deepZoomBackend.value, isFalse);
       expect(controller.view.zoom, 1e12);
       expect(controller.view.deepAnchor, isNull);
+      expect(controller.view.pan, nearest);
       expect(find.text('Try GPU'), findsOneWidget);
       await tester.pumpWidget(const SizedBox.shrink());
     });
@@ -7420,23 +7423,23 @@ void main() {
       expect(find.text('Bailout'), findsNothing);
     });
 
-    testWidgets('healthy GPU keyboard zoom and pan at 1e25', (tester) async {
+    testWidgets('healthy GPU keyboard zoom and pan across 1e30', (tester) async {
       await tester.pumpWidget(await buildTestWidget());
       await tester.pumpAndSettle();
       expect(controller.deepZoomBackend.value, isTrue);
-      controller.updateZoom(1e25);
+      controller.updateZoom(1e30);
       final center = controller.view.effectiveCenter(0);
       await tester.sendKeyEvent(LogicalKeyboardKey.equal);
       final view = controller.view;
-      expect(view.zoom, 1e25 * 1.2);
+      expect(view.zoom, 1e30 * 1.2);
       expect(view.effectiveCenter(0), center.withBits(view.deepAnchor!.bits));
       await tester.sendKeyEvent(LogicalKeyboardKey.arrowRight);
       expect(controller.view.pan.x * view.zoom, closeTo(0.1, 1e-12));
-      controller.updateZoom(1e30);
+      controller.updateZoom(1e60);
       await tester.sendKeyEvent(LogicalKeyboardKey.equal);
       await tester.pump();
       expect(find.text('Deepest zoom for this fractal'), findsOneWidget);
-      expect(controller.view.zoom, 1e30);
+      expect(controller.view.zoom, 1e60);
       await tester.pump(const Duration(milliseconds: 700));
     });
 

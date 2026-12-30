@@ -30,10 +30,11 @@ bool isSameHistoryLocation({
   if (moduleId != otherModuleId) {
     return false;
   }
-  if (view.zoom != otherView.zoom || view.deepAnchor != otherView.deepAnchor) {
-    return false;
-  }
-  if (view.pan.x != otherView.pan.x || view.pan.y != otherView.pan.y) {
+  if (view.zoom != otherView.zoom) return false;
+  if (view.isDeepZoom && otherView.isDeepZoom) {
+    // Saved views fold local pan into the grid; that is still one location.
+    if (view.effectiveCenter(0) != otherView.effectiveCenter(0)) return false;
+  } else if (view.deepAnchor != otherView.deepAnchor || view.pan != otherView.pan) {
     return false;
   }
   final rotation = view.rotation;

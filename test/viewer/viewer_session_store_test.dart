@@ -105,15 +105,15 @@ void main() {
       final anchor = DeepPoint.parse(
         '-1.7490251040983431437590214358213',
         '-0.0000000000000000000001',
-        bits: 200,
+        bits: 320,
       );
       final view = FractalViewState(
         deepAnchor: anchor,
-        pan: Vector2(3e-31, 0),
-        zoom: 1e29,
+        pan: Vector2(1 / (1e60 * 1024), 0),
+        zoom: 1e60,
         rotation: Vector3(0.1, 0.2, 0.3),
       );
-      final center = anchor.translate(3e-31, 0);
+      final center = anchor.translate(1 / (1e60 * 1024), 0);
       final (x, y) = center.toDouble();
       final store = await ViewerSessionStore.create();
       final prefs = await SharedPreferences.getInstance();
@@ -138,7 +138,7 @@ void main() {
         center,
       );
       expect(restored.centerAsDouble, Vector2(x, y));
-      expect(restored.zoom, 1e29);
+      expect(restored.zoom, 1e60);
       expect(restored.rotation, view.rotation);
       expect(restored.deepAnchor, center);
 

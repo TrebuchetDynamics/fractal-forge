@@ -7,6 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
+import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/services/platform/accessibility_service.dart';
 import 'package:flutter_fractals/core/theme/app_theme.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
@@ -703,6 +704,35 @@ void main() {
       expect(looper.duration, const Duration(seconds: 9));
       expect(looper.points.last.view.zoom, 8);
       expect(looper.isPlaying, isFalse);
+    });
+
+    testWidgets('cold link and interrupted session keep the exact deep grid',
+        (tester) async {
+      final links = await platformLinks();
+      final store = await ViewerSessionStore.create();
+      final center = DeepPoint.parse('-0.75', '0', bits: 320)
+          .translate(1 / (1024 * 1e60), 0);
+      final (x, y) = center.toDecimalStrings();
+      DeepLinkService.debugInitialBrowserUri = Uri.parse(
+          'https://preview.example/?t=julia&z=1e15&dz=1e60&db=320&dx=$x&dy=$y');
+      addTearDown(() => DeepLinkService.debugInitialBrowserUri = null);
+      for (final coldLink in [true, false]) {
+        await tester.pumpWidget(linkedApp(links, store));
+        await tester.pumpAndSettle();
+        final controller = tester
+            .element(find.byType(FractalViewerScreen))
+            .read<FractalController>();
+        expect(controller.module.id, 'julia');
+        expect(controller.view.zoom, 1e60);
+        expect(controller.view.effectiveCenter(0), center);
+        if (coldLink) {
+          final interrupted = store.load()!;
+          DeepLinkService.debugInitialBrowserUri = null;
+          await tester.pumpWidget(const SizedBox.shrink());
+          await tester.pumpAndSettle();
+          await store.save(interrupted);
+        }
+      }
     });
 
     testWidgets(

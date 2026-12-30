@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/models/saved_view.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vector_math/vector_math_64.dart';
 
@@ -105,20 +106,17 @@ class ViewerSessionSnapshot {
   }
 
   Map<String, Object> toJson() {
-    final center = view.deepAnchor == null ? null : view.effectiveCenter(0);
-    final pan = view.pan;
-    final (panX, panY) = center?.toDouble() ?? (pan.x, pan.y);
+    final center = savedCenter(view);
     final rotation = view.rotation;
     return <String, Object>{
       'schemaVersion': schemaVersion,
       'moduleId': moduleId,
       'params': params,
       'view': <String, Object>{
-        'pan': <double>[panX, panY],
+        'pan': <double>[center.x, center.y],
         'zoom': view.zoom,
-        if (center?.toDecimalStrings(preserveDouble: true)
-            case (final deepX, final deepY)) ...{
-          if (view.isDeepZoom) 'deepBits': center!.bits,
+        if (center.bits case final bits?) 'deepBits': bits,
+        if (center.exact case (final deepX, final deepY)) ...{
           'deepX': deepX,
           'deepY': deepY,
         },

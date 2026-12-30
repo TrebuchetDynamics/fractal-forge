@@ -85,6 +85,7 @@ class GpuHealthProbe {
 
   bool _deepZoomPrecisionActive = false;
   PrecisionLadderDecision? _precisionDecisionCache;
+  bool _precisionAnchored = false;
   double? _precisionPowerCache;
   double _shortSidePixels = 0;
   Object? _precisionVariationCache;
@@ -134,6 +135,7 @@ class GpuHealthProbe {
         cached.moduleId == controller.module.id &&
         cached.dimension == controller.module.dimension &&
         cached.zoom == controller.view.zoom &&
+        _precisionAnchored == (controller.view.deepAnchor != null) &&
         _precisionVariationCache == controller.params['variation'] &&
         _precisionPowerCache ==
             ((controller.params['power'] as num?)?.toDouble() ?? 2)) {
@@ -176,6 +178,7 @@ class GpuHealthProbe {
     );
     _precisionPowerCache =
         (controller.params['power'] as num?)?.toDouble() ?? 2;
+    _precisionAnchored = controller.view.deepAnchor != null;
     _precisionVariationCache = controller.params['variation'];
     _precisionDecisionCache = decision;
     _deepZoomPrecisionActive = decision.showPrecisionIndicator;

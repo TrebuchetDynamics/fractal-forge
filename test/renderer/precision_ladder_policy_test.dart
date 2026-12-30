@@ -10,14 +10,29 @@ void main() {
     () {
       for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
         final ladder = PrecisionLadderHysteresis();
-        for (var frame = 0; frame < 3; frame++) {
+        for (final zoom in [1e30, 1e40, 1e60, 1e60]) {
           final decision = ladder.update(
             moduleId: id,
             dimension: FractalDimension.twoD,
-            zoom: 1e30,
+            zoom: zoom,
             anchored: true,
           );
           expect(decision.usesPerturbationGpu, isTrue);
+        }
+        for (final (anchored, zoom, power) in [
+          (false, 1e30, 2.0),
+          (false, 1e60, 2.0),
+          (true, 1.001e60, 2.0),
+          if (id == 'burning_ship') (true, 1e60, 3.0),
+        ]) {
+          final decision = policy.decide(
+            moduleId: id,
+            dimension: FractalDimension.twoD,
+            zoom: zoom,
+            power: power,
+            anchored: anchored,
+          );
+          expect(decision.usesCpuRenderer, isTrue);
         }
       }
     },

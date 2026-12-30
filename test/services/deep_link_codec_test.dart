@@ -95,15 +95,15 @@ void main() {
     final anchor = DeepPoint.parse(
       '-1.7490251040983431437590214358213',
       '-0.0000000000000000000001',
-      bits: 200,
+      bits: 320,
     );
     final view = FractalViewState(
       deepAnchor: anchor,
-      pan: Vector2(3e-31, 0),
-      zoom: 1e29,
+      pan: Vector2(1 / (1e60 * 1024), 0),
+      zoom: 1e60,
       rotation: Vector3(0.1, 0.2, 0.3),
     );
-    final center = anchor.translate(3e-31, 0);
+    final center = anchor.translate(1 / (1e60 * 1024), 0);
     final (x, y) = center.toDouble();
     final (dx, dy) = center.toDecimalStrings();
     for (final (uri, zoomKey) in [
@@ -202,6 +202,49 @@ void main() {
       expect(restored.deepAnchor, center);
     },
   );
+
+  test('compact links restore each eligible formula on its widened grid', () {
+    final view = FractalViewState(
+      deepAnchor: DeepPoint.parse('-0.75', '0', bits: 320),
+      pan: Vector2(1 / (1024 * 1e60), 0),
+      zoom: 1e60,
+      rotation: Vector3.zero(),
+    );
+    for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
+      final uri = legacy.DeepLinkService.buildWebUri(
+        moduleId: id,
+        params: {if (id == 'burning_ship') 'power': 2},
+        view: view,
+      );
+      final link = legacy.DeepLinkService.parseBrowserUri(uri)!;
+      expect(link.type, id);
+      expect(link.toViewState().deepAnchor, view.effectiveCenter(0));
+      expect(link.toViewState().zoom, 1e60);
+    }
+  });
+
+  test('new deep payloads require a valid grid and eligible camera', () {
+    const base = 'fractalforge://view?type=mandelbrot&zoom=1e15&dz=1e60'
+        '&db=320&dx=-75e-2&dy=0e0';
+    final parse = legacy.DeepLinkService.parseIncomingLink;
+    expect(parse(base)!.toViewState().zoom, 1e60);
+    for (final malformed in [
+      base.replaceFirst('320', '64'),
+      base.replaceFirst('320', '16385'),
+      base.replaceFirst('320', 'bad'),
+      base.replaceFirst('-75e-2', '4e0'),
+      base.replaceFirst('-75e-2', 'NaN'),
+      base.replaceFirst('&dy=0e0', ''),
+      base.replaceFirst('1e60', '1e61'),
+      base.replaceFirst('1e60', 'NaN'),
+      base.replaceFirst('1e60', 'broken'),
+      base.replaceFirst('mandelbrot', 'celtic'),
+      base.replaceFirst('mandelbrot', 'burning_ship&power=3'),
+      '$base&dx=0e0',
+    ]) {
+      expect(parse(malformed), isNull, reason: malformed);
+    }
+  });
 
   test('inbound extended zoom requires both valid deep coordinates', () {
     const base = 'fractalforge://view?type=mandelbrot&zoom=1e20&x=0.5&y=0.25';

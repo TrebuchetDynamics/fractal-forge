@@ -35,6 +35,14 @@ void main() {
     });
   }
 
+  for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
+    testWidgets('native $id viewer exports its exact 1e60 frame', (
+      tester,
+    ) async {
+      await expectDeepViewerExport(tester, id);
+    });
+  }
+
   testWidgets('native Ship crosses a tiny fold', (tester) async {
     await tester.runAsync(expectTinyShipFold);
   });

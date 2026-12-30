@@ -275,6 +275,111 @@ void _expectOracleMatch(
   expect(fraction, greaterThanOrEqualTo(0.95), reason: receipt);
 }
 
+/// Navigate to a one-pixel offset and compare the decoded viewer PNG with
+/// an independent, settled shader draw at the same grid and resolution.
+Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
+  expect(const bool.fromEnvironment('FORCE_GPU_RENDER'), isTrue);
+  SharedPreferences.setMockInitialValues({});
+  final palettes = await tester.runAsync(PaletteService.create);
+  addTearDown(palettes!.dispose);
+  final harness = FractalControllerWidgetHarness();
+  final controller = harness.controller;
+  final boundary = GlobalKey();
+  final sink = FractalRenderSnapshotSink();
+  const zoom = 1e60;
+  // Repelling points (Julia: 1.75² - 1.3125 = 1.75) resolve within the mobile
+  // 160-iteration budget. Keep Ship's fold inside the frame.
+  final anchor = DeepPoint.parse(
+    id == 'julia' ? '1.75' : '-2',
+    id == 'burning_ship' ? '1.25e-61' : '0',
+    bits: _bits,
+  );
+  controller.selectModule(harness.registry.byId(id), animate: false);
+  controller.deepZoomBackend.value = true;
+  if (id == 'julia') {
+    controller.updateParam('juliaCReal', -1.3125);
+    controller.updateParam('juliaCImag', 0.0);
+  }
+  controller.updateParam('bailout', 4.0);
+  controller.updateParam('colorScheme', 0);
+  controller.updateView(
+    controller.view.copyWith(
+      deepAnchor: anchor,
+      pan: Vector2.zero(),
+      zoom: 1e30,
+    ),
+  );
+  controller.updateZoom(zoom);
+  const pixel = 1 / (zoom * _deepFrameSize);
+  controller.updatePan(Vector2(pixel, 0));
+  final stopwatch = Stopwatch()..start();
+  try {
+    await tester.pumpWidget(
+      harness.wrapScaffold(
+        Center(
+          child: SizedBox.square(
+            dimension: _deepFrameSize * 1.0,
+            child: FractalRenderer(
+              boundaryKey: boundary,
+              animationEnabled: false,
+              showRendererIndicator: false,
+              renderSnapshotSink: sink,
+            ),
+          ),
+        ),
+      ),
+    );
+    await pumpUntil(tester, () => sink.snapshot != null, '$id viewer');
+    final snapshot = sink.snapshot!;
+    final state = snapshot.state;
+    expect(state.view.zoom, zoom);
+    expect(state.view.effectiveCenter(0), anchor.translate(pixel, 0));
+    expect(snapshot.module, isA<EscapeTimePerturbModule>());
+    Uint8List? png;
+    Object? error;
+    const ExportService()
+        .capturePng(boundary, pixelRatio: 1)
+        .then<void>(
+          (bytes) {
+            png = bytes;
+          },
+          onError: (Object failure) {
+            error = failure;
+          },
+        );
+    await pumpUntil(tester, () => png != null || error != null, '$id PNG');
+    stopwatch.stop();
+    expect(error, isNull);
+    expect(
+      (snapshot.module as EscapeTimePerturbModule).hasExactOrbit(state),
+      isTrue,
+    );
+    await tester.runAsync(() async {
+      final codec = await ui.instantiateImageCodec(png!);
+      final image = (await codec.getNextFrame()).image;
+      codec.dispose();
+      final rgba = (await image.toByteData())!.buffer.asUint8List();
+      image.dispose();
+      final reference = await _draw(
+        snapshot.module,
+        state,
+        _deepFrameSize,
+        time: snapshot.time,
+      );
+      final label =
+          '$id GPU-PERTURB PNG center=${state.view.effectiveCenter(0)} '
+          'zoom=$zoom iterations=${state.params['iterations']} '
+          'viewer+capture=${stopwatch.elapsedMicroseconds}us';
+      _expectOracleMatch(rgba, reference, _deepFrameSize, label);
+      expect(rgba, orderedEquals(reference), reason: label);
+    });
+    expect(tester.takeException(), isNull);
+  } finally {
+    await tester.pumpWidget(const SizedBox.shrink());
+    harness.dispose();
+  }
+}
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
   test('Ship crosses a sub-binary32 fold', expectTinyShipFold);

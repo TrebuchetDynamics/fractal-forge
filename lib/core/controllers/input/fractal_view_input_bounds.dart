@@ -24,6 +24,15 @@ final class FractalViewInputBounds {
   /// Switch to split coordinates before the reported 79× view.
   static const double juliaDePrecisionZoom = 64;
 
+  /// Inclusive endpoint for scaled, anchored GPU frames.
+  static const double anchoredMaxZoom = 1e60;
+
+  /// Only these recurrences support scaled perturbation deltas.
+  static bool supportsDeepZoom(String moduleId, Object? power) =>
+      moduleId == 'mandelbrot' ||
+      moduleId == 'julia' ||
+      (moduleId == 'burning_ship' && power == 2);
+
   /// Deep navigation requires an active GPU and a supported recurrence.
   static double maxZoomFor({
     required String moduleId,
@@ -31,12 +40,9 @@ final class FractalViewInputBounds {
     required bool deepZoomBackend,
   }) {
     if (moduleId == 'sculpture_branching_tree') return branchingTreeMaxZoom;
-    if (!deepZoomBackend) return legacyMaxZoom;
-    return switch (moduleId) {
-      'mandelbrot' || 'julia' => 1e30,
-      'burning_ship' when params['power'] == 2 => 1e30,
-      _ => legacyMaxZoom,
-    };
+    return deepZoomBackend && supportsDeepZoom(moduleId, params['power'])
+        ? anchoredMaxZoom
+        : legacyMaxZoom;
   }
 
   static const double defaultMinZoom = 1e-9;

@@ -6,7 +6,7 @@ import 'dart:typed_data';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/services/rendering/deep_reference_orbit.dart';
 
-/// Direct-only qualification depths; these are not navigation limits.
+/// Scaled perturbation fixtures, including the anchored viewer endpoint.
 const scaledZooms = [1e30, 1e40, 1e60];
 
 /// Quadratic Ship critical orbit lands on a repelling fixed point at Z6.

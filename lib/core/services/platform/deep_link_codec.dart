@@ -1,8 +1,11 @@
 import 'dart:convert';
 import 'dart:math' as math;
 
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/core/models/attractor_trajectory_settings.dart';
+import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/models/fractal_view_state.dart';
+import 'package:flutter_fractals/core/models/saved_view.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/diagnostics/app_logger_service.dart';
 import 'package:vector_math/vector_math_64.dart';
@@ -503,7 +506,7 @@ class _DeepLinkViewQueryBounds {
 
   // Keep the legacy bound for links without deep coordinates.
   static const double maxAcceptedZoom = 1e15;
-  static const double maxDeepZoom = 1e30;
+  static const double legacyDeepZoom = 1e30;
   static const double minCoordinate = -1e10;
   static const double maxCoordinate = 1e10;
 
@@ -753,14 +756,40 @@ class DeepLinkCodec {
         query['dy'] == null &&
         _loopCameraFields.values.every((field) => query[field.name] == null);
     final deepZoom = double.tryParse(query['dz'] ?? '');
-    return DeepLinkData(
+    final bits = int.tryParse(query['db'] ?? '');
+    final power = _powerParam.parse(query);
+    // Older links have no grid metadata. Never promote one beyond its old
+    // range by guessing the grid, or turn a malformed extension into a zoom
+    // on the nearest double (which may be trillions of viewports away).
+    if (query['db'] != null && query['dz'] != null &&
+        (deepZoom == null || !deepZoom.isFinite ||
+            deepZoom <= _DeepLinkViewQueryBounds.maxAcceptedZoom)) {
+      return null;
+    }
+    final scaled = deepZoom != null &&
+        deepZoom > _DeepLinkViewQueryBounds.legacyDeepZoom &&
+        query['db'] != null;
+    if (scaled &&
+        (deepZoom > FractalViewInputBounds.anchoredMaxZoom ||
+            !FractalViewInputBounds.supportsDeepZoom(
+              type,
+              power ?? extraParams['power'] ?? 2,
+            ) ||
+            (type == 'burning_ship' && query['power'] != null && power == null) ||
+            bits == null ||
+            query['db'] != bits.toString() ||
+            bits < DeepPoint.bitsForZoom(deepZoom) ||
+            bits > 16384)) {
+      return null;
+    }
+    final data = DeepLinkData(
       type: type,
-      deepBits: int.tryParse(query['db'] ?? ''),
+      deepBits: bits,
       deepX: query['dx'],
       deepY: query['dy'],
       deepZoom: deepZoom != null &&
               deepZoom > _DeepLinkViewQueryBounds.maxAcceptedZoom &&
-              deepZoom <= _DeepLinkViewQueryBounds.maxDeepZoom
+              (scaled || deepZoom <= _DeepLinkViewQueryBounds.legacyDeepZoom)
           ? deepZoom
           : null,
       loopPayload: query[_loopPayloadName],
@@ -777,7 +806,7 @@ class DeepLinkCodec {
       bailout: control(_bailoutParam.name, _bailoutParam.parse(query)),
       colorScheme:
           control(_colorSchemeParam.name, _colorSchemeParam.parse(query)),
-      power: _powerParam.parse(query),
+      power: power,
       juliaX: _juliaXParam.parse(query),
       juliaY: _juliaYParam.parse(query),
       extraParams: extraParams,
@@ -794,6 +823,16 @@ class DeepLinkCodec {
       kaleidoscopeRotation: _kaleidoscopeRotationParam.parse(query),
       kaleidoscopeMirrorMode: _kaleidoscopeMirrorModeParam.parse(query),
     );
+    if (scaled) {
+      final center = data._view.deepAnchor;
+      if (center == null ||
+          center != center.clampMagnitude(FractalViewInputBounds.maxPan.toInt()) ||
+          center.toDecimalStrings(preserveDouble: true) !=
+              (query['dx'], query['dy'])) {
+        return null;
+      }
+    }
+    return data;
   }
 
   /// Builds a shareable deep link URL from the current fractal state.
@@ -988,13 +1027,11 @@ class DeepLinkCodec {
     FractalViewState view, {
     bool includeDefaults = false,
   }) {
-    final center = view.deepAnchor == null ? null : view.effectiveCenter(0);
-    final pan = view.pan;
-    final (panX, panY) = center?.toDouble() ?? (pan.x, pan.y);
+    final center = savedCenter(view);
     var zoom = view.zoom;
-    if (center != null) {
-      final (x, y) = center.toDecimalStrings(preserveDouble: true);
-      if (view.isDeepZoom) queryParams['db'] = center.bits.toString();
+    final (panX, panY) = (center.x, center.y);
+    if (center.exact case (final x, final y)) {
+      if (center.bits case final bits?) queryParams['db'] = bits.toString();
       queryParams['dx'] = x;
       queryParams['dy'] = y;
       if (zoom.isFinite && zoom > _DeepLinkViewQueryBounds.maxAcceptedZoom) {

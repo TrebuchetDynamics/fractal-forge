@@ -1231,6 +1231,16 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/core/services/rendering/perturb_orbit_texture.dart',
   ]));
   applyTransition(scaledPerturbation);
+  final deepViewer = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1167.json')
+      .readAsStringSync()) as Map;
+  expect(deepViewer.keys, unorderedEquals([
+    self,
+    'lib/core/controllers/input/fractal_view_input_bounds.dart',
+    'lib/core/models/saved_view.dart',
+    'lib/features/renderer/policy/precision_ladder_policy.dart',
+  ]));
+  applyTransition(deepViewer);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

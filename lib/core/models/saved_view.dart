@@ -3,22 +3,33 @@ import 'package:vector_math/vector_math_64.dart';
 import 'attractor_trajectory_settings.dart';
 import 'fractal_view_state.dart';
 
+/// Fold local pan exactly once. All saved cameras carry the same binary grid,
+/// round-trippable decimals and nearest-double fallback, including compact URLs.
+({double x, double y, int? bits, (String, String)? exact}) savedCenter(
+  FractalViewState view,
+) {
+  final center = view.deepAnchor == null ? null : view.effectiveCenter(0);
+  final pan = view.pan;
+  final (x, y) = center?.toDouble() ?? (pan.x, pan.y);
+  return (
+    x: x,
+    y: y,
+    bits: view.isDeepZoom ? center!.bits : null,
+    exact: center?.toDecimalStrings(preserveDouble: true),
+  );
+}
+
 /// The ordered scalar fields persisted by presets and history. Viewer sessions
 /// use a different vector representation and validation policy.
 Map<String, Object?> encodeSavedView(FractalViewState view) {
-  final center = view.deepAnchor == null ? null : view.effectiveCenter(0);
-  final pan = view.pan;
-  final (panX, panY) = center?.toDouble() ?? (pan.x, pan.y);
+  final center = savedCenter(view);
   final rotation = view.rotation;
   return {
-    'panX': panX,
-    'panY': panY,
+    'panX': center.x,
+    'panY': center.y,
     'zoom': view.zoom,
-    if (center?.toDecimalStrings(preserveDouble: true) case (
-      final deepX,
-      final deepY,
-    )) ...{
-      if (view.isDeepZoom) 'deepBits': center!.bits,
+    if (center.bits case final bits?) 'deepBits': bits,
+    if (center.exact case (final deepX, final deepY)) ...{
       'deepX': deepX,
       'deepY': deepY,
     },

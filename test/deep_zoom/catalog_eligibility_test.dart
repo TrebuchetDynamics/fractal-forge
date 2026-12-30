@@ -109,7 +109,11 @@ void main() {
         expect(registered, isTrue, reason: id);
         expect(
           navigation,
-          lessThanOrEqualTo(policy.gpuRenderableCeilingZoom(id)),
+          lessThanOrEqualTo(policy.gpuRenderableCeilingZoom(
+            id,
+            anchored: true,
+            power: (params['power'] as num?)?.toDouble() ?? 2,
+          )),
           reason: id,
         );
       }
