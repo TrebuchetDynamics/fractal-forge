@@ -256,10 +256,11 @@ void main() {
         expect(builtIns.single['name'], 'Classic');
         builtIns.single['name'] = 'Default';
       }
-      if (const {
+      final hasClassicMap = const {
         'chen', 'dadras', 'f0053_chen_attractor', 'f0061_dadras_attractor',
         'bouali', 'f0077_bouali_attractor',
-      }.contains(module.id)) {
+      }.contains(module.id);
+      if (hasClassicMap) {
         // #840 and #886 keep the original cameras under their existing preset IDs.
         final view = defaultPreset['view'] as Map<String, Object?>;
         expect(view['zoom'], 1.0);
@@ -272,6 +273,23 @@ void main() {
         }
         expect(builtIns.single['name'], 'Classic');
         if (module.id.startsWith('f00')) builtIns.single['name'] = 'Default';
+      }
+      // #1145 appends trace length to the captured trajectory modules.
+      final parameters = [...module.parameters];
+      if (hasClassicMap ||
+          const {'thomas_attractor', 'four_wing', 'lorenz_2d'}.contains(module.id)) {
+        final trace = parameters.removeLast();
+        expect(
+          (trace.id, trace.label(l10n), trace.type.name, trace.min, trace.max,
+              trace.step, trace.defaultValue),
+          ('traceBands', 'Trace length', 'integer', 8, 64, 1, 64),
+          reason: module.id,
+        );
+        expect(trace.options, isEmpty);
+        for (final preset in [defaultPreset, builtIns.single]) {
+          expect((preset['params'] as Map).remove('traceBands'), 64,
+              reason: preset['id'] as String);
+        }
       }
       // #779, #815 and #1058 pin the new views in focused tests.
       // Reconstruct only the three changed fields from the retained Classic,
@@ -449,7 +467,7 @@ void main() {
             : module.shaderAsset,
         'dimension': module.dimension.name,
         'parameters': [
-          for (final parameter in module.parameters)
+          for (final parameter in parameters)
             if (!(module.id == 'quaternion_julia_3d' && parameter.id == 'sliceW') &&
                 !(lyapunov && const {'sequence', 'rateC'}.contains(parameter.id)))
             {

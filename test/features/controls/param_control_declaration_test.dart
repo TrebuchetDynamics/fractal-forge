@@ -141,12 +141,19 @@ void main() {
       }
     });
 
-    test('the 3D orbits share a camera section and four Canvas palettes', () {
+    test('the 3D orbits share camera, palette and trace length controls', () {
       for (final id in ['lorenz_3d', 'rossler_3d']) {
-        final palette = registry.byId(id).parameters.single;
-        expect((palette.id, palette.resolvedControl, palette.min, palette.max,
-            palette.step, palette.defaultValue),
-            ('colorScheme', FractalParamControl.chips, 0, 3, 1, 0));
+        expect(
+          [
+            for (final p in registry.byId(id).parameters)
+              (p.id, p.resolvedControl, p.min, p.max, p.step, p.defaultValue),
+          ],
+          [
+            ('colorScheme', FractalParamControl.chips, 0, 3, 1, 0),
+            ('traceBands', FractalParamControl.slider, 8, 64, 1, 64),
+          ],
+          reason: id,
+        );
         expect(moduleControlSections[id], isNotNull);
       }
       expect(moduleControlSections['lorenz_3d'], moduleControlSections['rossler_3d']);
