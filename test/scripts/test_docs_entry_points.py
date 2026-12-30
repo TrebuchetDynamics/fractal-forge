@@ -39,6 +39,21 @@ def test_entry_point_relative_links_exist(path, content):
         assert target.resolve().is_relative_to(ROOT), f"{path}: outside checkout: {link}"
 
 
+def test_readme_install_links_name_the_official_android_and_browser_routes():
+    readme = text("README.md")
+    install = readme.split("## Install\n", 1)[1].split("\n## ", 1)[0]
+    destinations = dict(re.findall(r"^\[([^]]+)\]: (\S+)", readme, re.MULTILINE))
+    routes = {label: destinations[ref] for label, ref in re.findall(r"\[([^]]+)\]\[([^]]+)\]", install)}
+    package = "com.trebuchetdynamics.fractal.forge"
+    latest = "https://github.com/TrebuchetDynamics/fractal-forge/releases/latest"
+    assert routes["Google Play"] == f"https://play.google.com/store/apps/details?id={package}"
+    assert routes["F-Droid"] == f"https://f-droid.org/packages/{package}/"
+    assert routes["Signed APKs on GitHub"] == latest
+    assert routes["Release archive"] == latest
+    assert routes["Browser preview"] == "https://fractal.trebuchetdynamics.com/"
+    assert routes["Android developer verification"] == "https://developer.android.com/developer-verification/guides"
+
+
 def test_index_starts_at_current_product_and_release_owners():
     index = text("docs/README.md")
     assert "[current product contract](planning/PRODUCT_REQUIREMENTS.md)" in index

@@ -107,18 +107,25 @@ Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a 
 
 | Platform | Install and status | Known limits |
 | --- | --- | --- |
-| Android | [Google Play][play], [F-Droid][fdroid] or [signed APKs][releases] | For manual APK installs, choose `arm64-v8a` for most phones. |
+| Android | [Google Play][play], [F-Droid][fdroid] or [Signed APKs on GitHub][releases] | The F-Droid catalog can lag behind the latest stable GitHub release. |
 | Linux | [Release archive][releases] | x64 with GPU drivers. |
 | Web | [Browser preview][web] | Requires WebGL 2.0. Web previews with image export support PNG downloads. Use an installed build for sharing, CPU precision and deep zoom. |
 | macOS, Windows | [Build from source](CONTRIBUTING.md#development-setup) | Native build tools and GPU drivers required. |
 | iOS | [Build in Xcode](https://docs.flutter.dev/platform-integration/ios/setup) | Mac and signing required for device installs. |
 
-For a manual Android update from this checkout, run `adb devices -l`, then
-`./install.sh --device SERIAL`. This installs the latest stable **GitHub** APK,
-not an F-Droid catalog update. It checks the device ABI, SHA-256, signing
-certificate, package and version before updating in place. To verify without
-installing, run `./install.sh --verify-only arm64-v8a`. Requires Bash, curl,
-jq, sha256sum and Android SDK tools (`adb`, `aapt`, `apksigner`).
+### Android updates
+
+Back up your presets and saved work before switching channels. For an in-place update, check that the signing certificate is compatible with the installed app and that the APK has a higher Android `versionCode`. Compare codes, not just version names. If signatures are incompatible, stay with your current channel. If the catalog is behind, wait for a newer build.
+
+To check the latest stable **GitHub** APK from this checkout (not an F-Droid update):
+
+1. Match the APK to your device’s processor architecture (ABI): `arm64-v8a` for most phones, `armeabi-v7a` for 32-bit ARM or `x86_64` for 64-bit x86.
+2. Run `./install.sh --verify-only arm64-v8a`, substituting your ABI. This downloads without installing and checks the APK against the official GitHub release’s SHA-256 digest and the signing certificate pinned in `install.sh`. It also checks the package, version name and ABI, **not** compatibility with an installed app. Stop on a checksum or signer mismatch.
+3. Only if you want to install, run `adb devices -l`, then `./install.sh --device SERIAL` with the selected device’s serial number. This detects its ABI, downloads and verifies the APK again, then requests installation.
+
+The script requires Bash, curl, jq, sha256sum and Android SDK tools (`aapt`, `apksigner`, plus `adb` for installation).
+
+[Android developer verification][verification] depends on the device, distribution channel and rollout. If you can’t install the app, open the [browser preview][web] without an APK or store account.
 
 ## Controls
 
@@ -207,4 +214,5 @@ Built with Flutter, Rust and `flutter_rust_bridge`. Thanks to Inigo Quilez for w
 [web]: https://fractal.trebuchetdynamics.com/
 [play]: https://play.google.com/store/apps/details?id=com.trebuchetdynamics.fractal.forge
 [fdroid]: https://f-droid.org/packages/com.trebuchetdynamics.fractal.forge/
+[verification]: https://developer.android.com/developer-verification/guides
 [releases]: https://github.com/TrebuchetDynamics/fractal-forge/releases/latest
