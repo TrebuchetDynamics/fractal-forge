@@ -2,7 +2,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:integration_test/integration_test.dart';
 
 import '../../test/fractal/deep_zoom_perturbation_gpu.dart';
-import '../../test/helpers/deep_zoom_oracle.dart' show scaledZooms;
+import '../../test/helpers/deep_zoom_oracle.dart'
+    show juliaBoundaries, scaledZooms;
 
 void main() {
   IntegrationTestWidgetsFlutterBinding.ensureInitialized();
@@ -35,7 +36,20 @@ void main() {
     });
   }
 
-  for (final id in ['mandelbrot', 'julia', 'burning_ship']) {
+  for (final id in juliaBoundaries.keys) {
+    testWidgets('native $id opening matches the periodic oracle', (
+      tester,
+    ) async {
+      await tester.runAsync(() => expectJuliaPresetFrames(id));
+    });
+  }
+
+  for (final id in [
+    'mandelbrot',
+    'julia',
+    'burning_ship',
+    ...juliaBoundaries.keys,
+  ]) {
     testWidgets('native $id viewer exports its exact 1e60 frame', (
       tester,
     ) async {

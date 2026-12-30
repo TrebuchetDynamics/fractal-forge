@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart' show ChangeNotifier, Listenable;
+import 'package:flutter_fractals/core/controllers/input/fractal_view_input_bounds.dart';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/models/fractal_parameter.dart';
 import 'package:flutter_fractals/core/modules/common_params.dart';
@@ -59,7 +60,9 @@ class JuliaVariantSpec {
 /// Catalog IDs routed to GPU perturbation in julia mode. Constants are the
 /// cSeed values hardcoded in each variant's standalone shader (locked for
 /// burning_ship_julia by burning_ship_julia_visual_contract_test).
-const Map<String, JuliaVariantSpec> kJuliaVariantSpecs = {
+final kJuliaVariantSpecs = Map<String, JuliaVariantSpec>.unmodifiable({
+  for (final id in FractalViewInputBounds.anchoredJuliaPresets)
+    id: const JuliaVariantSpec('mandelbrot'),
   'julia': JuliaVariantSpec('mandelbrot'),
   'celtic_julia': JuliaVariantSpec('celtic', -0.70176, -0.3842),
   'buffalo_julia': JuliaVariantSpec('buffalo', -0.45, 0.1428),
@@ -92,7 +95,7 @@ const Map<String, JuliaVariantSpec> kJuliaVariantSpecs = {
   'f0174_elephant_valley_julia': JuliaVariantSpec('mandelbrot'),
   'f0175_near_elephant_julia': JuliaVariantSpec('mandelbrot'),
   'f0176_dendritic_tree_julia': JuliaVariantSpec('mandelbrot'),
-};
+});
 
 /// Maps a fractal module ID to its perturbation formula integer.
 int formulaForId(String id) {
@@ -129,7 +132,13 @@ EscapeTimePerturbModule buildEscapeTimePerturbModule(
   FractalModule standardModule,
 ) {
   final variant = kJuliaVariantSpecs[standardModule.id];
-  final orbits = _PerturbOrbits(variant?.baseId ?? standardModule.id, variant);
+  final orbits = _PerturbOrbits(
+    variant?.baseId ?? standardModule.id,
+    variant,
+    FractalViewInputBounds.anchoredJuliaPresets.contains(standardModule.id)
+        ? standardModule.defaultPreset.params
+        : null,
+  );
   final parameters = standardModule.parameters;
   if (standardModule.id == 'mandelbrot') {
     return EscapeTimePerturbModule._(standardModule, orbits, parameters);
@@ -239,10 +248,18 @@ final class _PerturbOrbits extends ChangeNotifier {
   _OrbitRequest? _failed;
   _OrbitRequest? _latest;
 
-  _PerturbOrbits(this.id, this.variant);
+  final Map<String, Object>? sharedJuliaDefaults;
+
+  _PerturbOrbits(this.id, this.variant, this.sharedJuliaDefaults);
 
   _OrbitRequest request(FractalRenderState state) {
     final variant = this.variant;
+    final defaults = sharedJuliaDefaults;
+    double seed(String key, double fallback) => readDouble(
+      state.params,
+      key,
+      defaults == null ? fallback : readDouble(defaults, key, fallback),
+    );
     final zoom = state.view.zoom;
     // Start at the DF2 shader's actual 500-iteration limit, then grow with
     // magnification. Otherwise an orbit that escapes just after 500 steps
@@ -267,12 +284,8 @@ final class _PerturbOrbits extends ChangeNotifier {
         ).clamp(4, maxIterations).toInt(),
         bailout: readDouble(state.params, 'bailout', 4.0),
         p: id == 'phoenix' ? readDouble(state.params, 'phoenixP', 0.0) : 0.0,
-        cr: variant == null
-            ? null
-            : variant.cReal ?? readDouble(state.params, 'juliaCReal', -0.8),
-        ci: variant == null
-            ? null
-            : variant.cImag ?? readDouble(state.params, 'juliaCImag', 0.156),
+        cr: variant == null ? null : variant.cReal ?? seed('juliaCReal', -0.8),
+        ci: variant == null ? null : variant.cImag ?? seed('juliaCImag', 0.156),
       ),
     );
   }
@@ -314,11 +327,13 @@ final class _PerturbOrbits extends ChangeNotifier {
         _ => DeepOrbitFormula.mandelbrot,
       };
       final julia = variant != null;
-      // Julia constants are decimal parameters, not coordinates imported
-      // from a binary64 pan. Keep -0.8 + 0.156i exact on the reference grid.
-      final c = julia
-          ? DeepPoint.parse('${params.cr}', '${params.ci}', bits: center.bits)
-          : center;
+      // Shared openings store binary64 c. Parsing its shortest decimal as
+      // exact moves the boundary by many pixels. Preserve legacy Julia grids.
+      final c = !julia
+          ? center
+          : sharedJuliaDefaults != null
+          ? DeepPoint.fromDouble(params.cr!, params.ci!, center.bits)
+          : DeepPoint.parse('${params.cr}', '${params.ci}', bits: center.bits);
       Future<DeepReferenceOrbit> sample(DeepPoint? start) =>
           computeDeepReferenceOrbit(
             c: c,
@@ -417,7 +432,11 @@ final class _PerturbOrbits extends ChangeNotifier {
     }
     final (dx, dy) = _offset(desired.center, current.request.center);
     final procedural = id == 'mandelbrot' && variant == null;
-    final colorScheme = readDouble(state.params, 'colorScheme', 0);
+    final colorScheme = readDouble(
+      state.params,
+      'colorScheme',
+      (sharedJuliaDefaults?['colorScheme'] as num?)?.toDouble() ?? 0,
+    );
     final paletteTex = PaletteShaderAdapter.instance.samplerPaletteTexture(
       colorScheme,
       colorCount: readDouble(state.params, 'colorCount', 64).round(),
@@ -446,7 +465,15 @@ final class _PerturbOrbits extends ChangeNotifier {
       11,
       readDouble(state.params, 'colorCycleSpeed', 0),
     ); // uExtra1
-    shader.setFloat(12, variant != null ? 1 : 0); // uExtra2
+    // uExtra2: parameter plane, legacy Julia LUT, shared Julia procedural.
+    shader.setFloat(
+      12,
+      sharedJuliaDefaults != null
+          ? 2
+          : variant != null
+          ? 1
+          : 0,
+    );
     shader.setFloat(13, current.length.toDouble()); // uOrbitLength
     shader.setFloat(
       14,

@@ -304,7 +304,7 @@ class PrecisionLadderPolicy {
     // smaller. Without a render size, retain the module's zoom-only band.
     final lower = switch (moduleId) {
       'mandelbrot' => kMandelbrotPerturbationLowerZoom,
-      'julia' || 'burning_ship' when shortSidePixels > 0 =>
+      _ when scalable && shortSidePixels > 0 =>
         math.min(_extendedGpuLowerZoom, (1 << 23) / shortSidePixels),
       _ => _extendedGpuLowerZoom,
     };

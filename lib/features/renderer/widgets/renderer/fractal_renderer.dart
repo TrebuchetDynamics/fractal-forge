@@ -980,8 +980,14 @@ class _FractalRendererState extends State<FractalRenderer>
             playwrightSmokeMaxGpuIterations:
                 RuntimeModeService.playwrightCatalogSmokeMaxGpuIterations,
           );
+    // At 1e60 a shared Julia two-cycle can take >160 steps just to
+    // amplify a pixel. Retain the preset budget on the anchored path.
+    final anchoredJulia = controllerView.isDeepZoom &&
+        FractalViewInputBounds.anchoredJuliaPresets.contains(module.id);
     final gpuParams = Map<String, Object>.from(controllerParams)
-      ..['iterations'] = effectiveIterations;
+      ..['iterations'] = anchoredJulia
+          ? math.max(baseIterations, effectiveIterations)
+          : effectiveIterations;
     if (beyondLogPolarLimit) {
       widget.onShaderFrame?.call();
       return logPolarFallback(

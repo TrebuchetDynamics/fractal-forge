@@ -1286,6 +1286,13 @@ class DeepLinkCodec {
       final defaultValue = defaults[id];
       final String encoded;
       if (value is num && value.isFinite) {
+        // One ulp of c can move an anchored Julia view off its boundary.
+        if (FractalViewInputBounds.anchoredJuliaPresets.contains(moduleId) &&
+            (id == _DeepLinkJuliaConstantParams.runtimeReal ||
+                id == _DeepLinkJuliaConstantParams.runtimeImaginary)) {
+          if (value != defaultValue) query['p.$id'] = value.toString();
+          continue;
+        }
         encoded = _formatParameterNumber(value);
         // Curated palettes may replay 0 instead of the schema's colorScheme.
         if (id != 'colorScheme' &&

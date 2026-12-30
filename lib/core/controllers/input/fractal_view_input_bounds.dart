@@ -27,10 +27,40 @@ final class FractalViewInputBounds {
   /// Inclusive endpoint for scaled, anchored GPU frames.
   static const double anchoredMaxZoom = 1e60;
 
+  /// Qualified shared Julia openings with editable binary64 seeds.
+  static const anchoredJuliaPresets = {
+    'f0177_mink_julia',
+    'f0178_star_julia',
+    'f0180_jumping_jack_julia',
+    'f0181_twin_spiral_julia',
+    'f0182_hyperbolic_julia',
+    'f0184_centrally_symmetric_julia',
+    'f0185_thistle_julia',
+    'f0186_zig_zag_julia',
+    'f0187_spider_julia',
+    'f0188_flower_julia',
+    'f0189_medusa_julia',
+    'f0190_broccoli_julia',
+    'f0191_spring_julia',
+    'f0192_maze_julia',
+    'f0193_gossamer_julia',
+    'f0194_sparse_dust_julia',
+    'f0195_period_8_julia',
+    'f0196_period_9_julia',
+    'f0197_near_boundary_julia',
+    'f0198_grainy_julia',
+    'f0199_flying_bird_julia',
+    'f0200_infinity_julia',
+    'f0201_northern_light_julia',
+    'f0202_lacework_julia',
+    'yinfinite_julia',
+  };
+
   /// Only these recurrences support scaled perturbation deltas.
   static bool supportsDeepZoom(String moduleId, Object? power) =>
       moduleId == 'mandelbrot' ||
       moduleId == 'julia' ||
+      anchoredJuliaPresets.contains(moduleId) ||
       (moduleId == 'burning_ship' && power == 2);
 
   /// Deep navigation requires an active GPU and a supported recurrence.

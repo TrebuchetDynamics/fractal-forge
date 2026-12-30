@@ -141,7 +141,7 @@ void main() {
       final shared = sharedJuliaCatalogEntries.map((entry) => entry.id);
       expect(
         shared.where((id) => !kJuliaVariantSpecs.containsKey(id)),
-        unorderedEquals(_reviewed[_Family.juliaAlias]!),
+        isEmpty,
       );
       for (final entry in sharedJuliaCatalogEntries) {
         final module = registry.byId(entry.id);
@@ -295,7 +295,6 @@ Map<String, _Family> _classify(
 enum _Family {
   delta('Registered base delta; Burning Ship requires power 2.'),
   juliaDelta('Registered Julia mode: pixel starts the orbit; c stays fixed.'),
-  juliaAlias('Same Julia shader, pixel seed and editable c; not registered.'),
   planeAlias('Zero seed and pixel c match a base map; retain local colouring.'),
   orbitColour(
     'Mandelbrot orbit, but traps, derivatives or orbit history drive colour.',
@@ -378,8 +377,6 @@ const _reviewed = <_Family, List<String>>{
     'f0176_dendritic_tree_julia',
     'julia',
     'tricorn_julia',
-  ],
-  _Family.juliaAlias: [
     'f0177_mink_julia',
     'f0178_star_julia',
     'f0180_jumping_jack_julia',

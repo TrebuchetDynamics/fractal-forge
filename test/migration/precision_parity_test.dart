@@ -59,6 +59,12 @@ List<dynamic> _inputs(List<dynamic> recorded, List<String> ids) {
     add('policy zoom is not camera-clipped: $id', id, 1e20);
   }
 
+  for (final id in kJuliaVariantSpecs.keys) {
+    for (final zoom in [5e6, 1e20, 1e30]) {
+      add('unanchored Julia replay $id at $zoom', id, zoom);
+    }
+  }
+
   for (final zoom in [_neighbor(1e4, -1), 1e4, _neighbor(1e4, 1)]) {
     add('Mandelbrot DF2 boundary $zoom', 'mandelbrot', zoom);
   }

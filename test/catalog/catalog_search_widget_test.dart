@@ -1251,7 +1251,9 @@ void main() {
     await tester.pumpAndSettle();
     expect(scroll.offset, 0);
     expect(start, findsNothing);
-    expect(mandelbrot, findsOneWidget);
+    // With the larger Julia section, Mandelbrot is below the lazy viewport.
+    expect(find.byKey(const Key('catalogModuleCard_core.f0190_broccoli_julia')),
+        findsOneWidget);
     expect(
       find.byKey(const Key('catalogModuleCard_core.mandelbox')),
       findsNothing,
@@ -1259,6 +1261,11 @@ void main() {
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('catalog_browse_deep_zoom'), isTrue);
     expect(prefs.getDouble('catalog_browse_scroll_offset'), 0);
+    await tester.scrollUntilVisible(mandelbrot, 300,
+        scrollable: find.byType(Scrollable).first);
+    expect(mandelbrot, findsOneWidget);
+    scroll.jumpTo(0);
+    await tester.pumpAndSettle();
     await tester.pumpWidget(const SizedBox.shrink());
     await prefs.reload();
     await pumpCatalog(tester);
@@ -1272,6 +1279,21 @@ void main() {
     expect(start, findsOneWidget);
     expect(prefs.getBool('catalog_browse_deep_zoom'), isFalse);
   });
+
+  for (final (query, id) in [
+    ('mink julia', 'f0177_mink_julia'),
+    ('yinfinite', 'yinfinite_julia'),
+  ]) {
+    testWidgets('Deep zoom labels the $query search result', (tester) async {
+      SharedPreferences.setMockInitialValues({'catalog_browse_query': query});
+      await pumpCatalog(tester);
+      await tester.tap(deepZoom);
+      await tester.pumpAndSettle();
+      final card = find.byKey(Key('catalogModuleCard_core.$id'));
+      expect(tester.getSemantics(card).label, contains('Deep zoom'));
+      expect(find.text('Deep zoom · 1'), findsOneWidget);
+    });
+  }
 
   testWidgets('Deep zoom survives delayed browse restore', (tester) async {
     final ready = Completer<void>();
