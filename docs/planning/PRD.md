@@ -224,6 +224,7 @@ scripts/headless-emulator-test.sh flutter test integration_test/screenshots/full
 ### 5.4 Deep Zoom Behavior
 - **Policy:** `PrecisionLadderPolicy`
   - Anchored GPU perturbation above 1e12 through 1e60 inclusive: Mandelbrot, quadratic Burning Ship and Tricorn, Multibrot 3/4/5 at the matching degree, Buffalo, Celtic, Phoenix, core Julia and the [explicitly registered Julia variants](../../lib/core/modules/escape_time_perturb_module.dart). Fixed seeds stay fixed; editable Julia and Phoenix constants travel with the camera. Clamp before focal pan and announce overshoots. Auto-explore can reach the same endpoint.
+  - **Deep zoom** search and labels also cover 25 shared quadratic Julia openings: the 24 catalog entries from Mink Julia to Lacework Julia, plus YinFinite (`c = 0.252235 + 0.000169836i`). Each uses the same 1e60 anchored GPU ceiling, with pixel offsets applied to the initial point and the editable binary64 seed held fixed. The opening palette carries across the switch, including YinFinite relief. Cosine Julia is not quadratic and stays excluded.
   - Presets, history, sessions and links retain the exact effective centre and binary grid. PNG capture waits for the settled reference. Unanchored replay retains the exclusive 1e30 perturbation threshold.
   - All other modules and CPU-only or failed GPU backends: navigation stops at 1e12 or a tighter module limit. On fallback the centre is rounded to the nearest double.
   - Unknown/default: GPU stays approximate; synthetic CPU previews are not labeled CPU Precision

@@ -206,6 +206,19 @@ void main() {
     },
   );
 
+  test('a one-ulp YinFinite edit survives compact deep link reopen', () {
+    const seed = 0.25223500000000004;
+    final uri = legacy.DeepLinkService.buildWebUri(
+      moduleId: 'yinfinite_julia',
+      params: const {'juliaCReal': seed, 'juliaCImag': 0.00016983600000000003},
+      view: FractalViewState(deepAnchor: DeepPoint.parse('1', '0', bits: 320),
+        pan: Vector2.zero(), zoom: 1e60, rotation: Vector3.zero()),
+    );
+    final link = legacy.DeepLinkService.parseBrowserUri(uri)!;
+    expect(link.toParams()['juliaCReal'], seed);
+    expect(link.toParams()['juliaCImag'], 0.00016983600000000003);
+  });
+
   test(
     'compact links restore each eligible formula on its widened grid',
     () async {

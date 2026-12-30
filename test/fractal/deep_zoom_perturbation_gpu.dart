@@ -10,6 +10,7 @@ import 'package:flutter_fractals/core/modules/fractal_module.dart';
 import 'package:flutter_fractals/core/modules/mandelbrot_df2_module.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/export/export_service.dart';
+import 'package:flutter_fractals/core/services/platform/deep_link_service.dart';
 import 'package:flutter_fractals/core/services/rendering/palette/palette_shader_adapter.dart';
 import 'package:flutter_fractals/features/renderer/models/fractal_render_snapshot.dart';
 import 'package:flutter_fractals/features/renderer/widgets/renderer/fractal_renderer.dart';
@@ -79,6 +80,52 @@ Future<void> expectFamilyFrame(DeepBoundary fixture, double zoom) =>
       juliaConstant: fixture.seed,
       phoenixP: fixture.memory,
     );
+
+/// Qualify the actual opening seed, orientation and palette, not core Julia.
+Future<void> expectJuliaPresetFrames(String id) async {
+  final fixture = juliaBoundaries[id]!;
+  final standard = ModuleRegistry().byId(id);
+  final preset = standard.defaultPreset;
+  final scheme = preset.params['colorScheme'] as int;
+  expect(scheme, id == 'yinfinite_julia' ? 50 : 0);
+  expect(preset.params['juliaCReal'], fixture.real);
+  expect(preset.params['juliaCImag'], fixture.imaginary);
+  final module = buildEscapeTimePerturbModule(standard);
+  // Use a smooth exterior patch so the comparison measures palette and
+  // orientation, not chaotic amplification of the shallow shader's float c.
+  final shallow = FractalRenderState(
+    view: preset.view.copyWith(pan: Vector2(1.75, 0.4), zoom: 1),
+    params: preset.params,
+    transparentBackground: false,
+  );
+  _expectOracleMatch(
+    await _draw(module, shallow, _deepFrameSize),
+    await _draw(standard, shallow, _deepFrameSize),
+    _deepFrameSize,
+    '$id shallow scheme=$scheme',
+  );
+  debugPrint(
+    '$id c=(${fixture.real},${fixture.imaginary}) center=(${fixture.x},${fixture.y}) period=${fixture.period}',
+  );
+  for (final zoom in juliaPresetZooms) {
+    final state = FractalRenderState(
+      view: preset.view.copyWith(
+        deepAnchor: fixture.center,
+        pan: Vector2.zero(),
+        zoom: zoom,
+      ),
+      params: {...preset.params, 'iterations': fixture.iterations(zoom)},
+      transparentBackground: false,
+    );
+    final actual = await _draw(module, state, _deepFrameSize);
+    _expectOracleMatch(
+      actual,
+      fixture.render(zoom, scheme),
+      _deepFrameSize,
+      '$id $zoom',
+    );
+  }
+}
 
 Future<void> expectDeepJuliaFrame(double zoom, {bool dendrite = false}) async {
   // Use enough iterations for the two views to escape after growing from
@@ -352,27 +399,34 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
   final controller = harness.controller;
   final boundary = GlobalKey();
   final sink = FractalRenderSnapshotSink();
+  final fixture = juliaBoundaries[id];
   // Buffalo Julia's fixed point needs ~172 steps to resolve 1e60; exercise
   // the endpoint camera first, then export at 1e30 within Android's 160 cap.
   final zoom = id == 'buffalo_julia' ? 1e30 : 1e60;
   final editable =
+      fixture == null &&
       kJuliaVariantSpecs[id]?.cReal == null &&
       kJuliaVariantSpecs.containsKey(id);
-  final anchor = switch (id) {
-    'mandelbrot' => DeepPoint.parse('-2', '0', bits: _bits),
-    'burning_ship' => DeepPoint.parse('-2', '1.25e-61', bits: _bits),
-    'burning_ship_julia' =>
-      familyBoundaries.singleWhere((f) => f.id == id).center(_bits).conjugate,
-    // Bisect the real starting point (previous=0) converging to the
-    // positive saddle of z² - 1 + 0.25 zPrev, rather than the slow 3-cycle.
-    'phoenix' => DeepPoint.parse(
-      '1.55985010269442541685252015684203863225096987246922958117883512967826367382567641349899611065',
-      '0',
-      bits: _bits,
-    ),
-    _ when editable => DeepPoint.parse('1.75', '0', bits: _bits),
-    _ => familyBoundaries.lastWhere((f) => f.id == id).center(_bits),
-  };
+  final anchor =
+      fixture?.center ??
+      switch (id) {
+        'mandelbrot' => DeepPoint.parse('-2', '0', bits: _bits),
+        'burning_ship' => DeepPoint.parse('-2', '1.25e-61', bits: _bits),
+        'burning_ship_julia' =>
+          familyBoundaries
+              .singleWhere((f) => f.id == id)
+              .center(_bits)
+              .conjugate,
+        // Bisect the real starting point (previous=0) converging to the
+        // positive saddle of z² - 1 + 0.25 zPrev, rather than the slow 3-cycle.
+        'phoenix' => DeepPoint.parse(
+          '1.55985010269442541685252015684203863225096987246922958117883512967826367382567641349899611065',
+          '0',
+          bits: _bits,
+        ),
+        _ when editable => DeepPoint.parse('1.75', '0', bits: _bits),
+        _ => familyBoundaries.lastWhere((f) => f.id == id).center(_bits),
+      };
   controller.selectModule(harness.registry.byId(id), animate: false);
   controller.deepZoomBackend.value = true;
   if (editable) {
@@ -385,7 +439,7 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
     controller.updateParam('phoenixP', 0.25);
   }
   controller.updateParam('bailout', 4.0);
-  controller.updateParam('colorScheme', 0);
+  if (fixture == null) controller.updateParam('colorScheme', 0);
   controller.updateView(
     controller.view.copyWith(
       deepAnchor: anchor,
@@ -399,6 +453,27 @@ Future<void> expectDeepViewerExport(WidgetTester tester, String id) async {
   if (zoom != 1e60) controller.updateZoom(zoom);
   final pixel = 1 / (zoom * _deepFrameSize);
   controller.updatePan(Vector2(pixel, 0));
+  if (fixture != null) {
+    final uri = DeepLinkService.buildWebUri(
+      moduleId: id,
+      params: controller.params,
+      view: controller.view,
+    );
+    final link = DeepLinkService.parseBrowserUri(uri)!;
+    controller.selectModule(
+      harness.registry.byId('mandelbrot'),
+      animate: false,
+    );
+    await controller.loadState(
+      moduleId: link.type,
+      params: link.toParams(),
+      view: link.toViewState(),
+      animateModule: false,
+    );
+    expect(controller.params['juliaCReal'], fixture.real);
+    expect(controller.params['juliaCImag'], fixture.imaginary);
+    expect(controller.view.effectiveCenter(0), anchor.translate(pixel, 0));
+  }
   final stopwatch = Stopwatch()..start();
   try {
     await tester.pumpWidget(

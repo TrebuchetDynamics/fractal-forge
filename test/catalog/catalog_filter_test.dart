@@ -10,6 +10,8 @@ import 'package:flutter_fractals/l10n/app_localizations_en.dart';
 import 'package:flutter_fractals/l10n/app_localizations_es.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import '../helpers/deep_zoom_oracle.dart';
+
 void main() {
   final l10n = AppLocalizationsEn();
 
@@ -120,6 +122,8 @@ void main() {
       expect(result.categoryCounts, CatalogFilter.countCategories(eligible));
       final ids = result.filteredEntries.map((entry) => entry.module.id);
       expect(ids, containsAll(['mandelbrot', 'julia', 'burning_ship']));
+      expect(ids, containsAll(juliaBoundaries.keys));
+      expect(ids, isNot(contains('cosine_julia')));
       expect(ids, isNot(contains('mandelbox')));
       expect(
         result.filteredEntries.every(

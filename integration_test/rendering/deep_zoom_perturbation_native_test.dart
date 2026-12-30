@@ -36,6 +36,14 @@ void main() {
     });
   }
 
+  for (final id in juliaBoundaries.keys) {
+    testWidgets('native $id opening matches the periodic oracle', (
+      tester,
+    ) async {
+      await tester.runAsync(() => expectJuliaPresetFrames(id));
+    });
+  }
+
   for (final fixture in familyBoundaries) {
     testWidgets('native ${fixture.id} shallow overlap', (tester) async {
       await tester.runAsync(() => expectStandaloneOverlap(fixture));

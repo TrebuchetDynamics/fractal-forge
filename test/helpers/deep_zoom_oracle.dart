@@ -6,6 +6,111 @@ import 'dart:typed_data';
 import 'package:flutter_fractals/core/models/deep_point.dart';
 import 'package:flutter_fractals/core/services/rendering/deep_reference_orbit.dart';
 
+part 'julia_boundaries.dart';
+
+/// Qualification depths, in the same order as the generated budgets.
+const juliaPresetZooms = [1e20, 1e30, 1e60];
+
+/// Independent periodic reference: no production orbit worker, packing or
+/// rebasing. For a two-cycle the second root is -1-z. The 320-bit centre's
+/// rounding error is far below a pixel even at the last depth.
+final class JuliaBoundary {
+  final double real, imaginary;
+  final String x, y;
+  final int period;
+  final List<int> budgets;
+
+  const JuliaBoundary(
+    this.real,
+    this.imaginary,
+    this.x,
+    this.y,
+    this.period,
+    this.budgets,
+  );
+
+  DeepPoint get center => DeepPoint.parse(x, y, bits: 320);
+  int iterations(double zoom) => budgets[juliaPresetZooms.indexOf(zoom)];
+
+  /// Evaluate z = periodic point + delta. Track both interior traps as in
+  /// julia_gpu.frag, including the angle at the iteration limit.
+  ({int? escape, double mag2, double glow, double angle}) pixel(
+    int column,
+    int row,
+    double zoom,
+  ) {
+    var a = double.parse(x), b = double.parse(y);
+    var dx = (column - 63.5) / 128 / zoom, dy = (row - 63.5) / 128 / zoom;
+    var minSq = 1e9, cross = 1e9;
+    final limit = iterations(zoom);
+    for (var n = 1; n <= limit; n++) {
+      (dx, dy) = (
+        dx * (2 * a + dx) - dy * (2 * b + dy),
+        2 * (a * dy + b * dx + dx * dy),
+      );
+      if (period == 2) (a, b) = (-1 - a, -b);
+      final zx = a + dx, zy = b + dy;
+      final mag2 = zx * zx + zy * zy;
+      if (mag2 > 16) return (escape: n, mag2: mag2, glow: 0.0, angle: 0.0);
+      minSq = math.min(minSq, mag2);
+      cross = math.min(cross, math.min(zx.abs(), zy.abs()));
+    }
+    return (
+      escape: null,
+      mag2: 0.0,
+      glow: math.exp(-8 * math.sqrt(minSq)) + math.exp(-10 * cross),
+      angle: math.atan2(b + dy, a + dx),
+    );
+  }
+
+  /// Opening palettes: Fire (0) and YinFinite's relief (50). At these
+  /// magnifications the inverse derivative is below the 1e-6 normal cutoff.
+  Uint8List render(double zoom, int scheme) {
+    final rgba = Uint8List(128 * 128 * 4);
+    for (var i = 0; i < 128 * 128; i++) {
+      final p = pixel(i % 128, i ~/ 128, zoom);
+      final step = p.escape;
+      final t = step == null
+          ? (0.20 * p.glow + 0.05 * p.angle) % 1
+          : ((step + 3 - math.log(math.log(p.mag2) / math.ln2) / math.ln2) /
+                    64) %
+                1;
+      final gain = step == null
+          ? 0.45 + 0.35 * math.min(1.0, p.glow)
+          : scheme == 50
+          ? math.pow(1 / 3, 1 / 1.8).toDouble()
+          : 1.0;
+      for (var k = 0; k < 3; k++) {
+        final color = step == null && scheme == 50
+            ? _yinInterior(t, k)
+            : 0.5 + 0.5 * math.cos(6.28318 * (t + const [0.0, 0.4, 0.7][k]));
+        final linear = color * gain;
+        final srgb = linear < 0.0031308
+            ? 12.92 * linear
+            : 1.055 * math.pow(linear, 1 / 2.4) - 0.055;
+        rgba[4 * i + k] = (255 * srgb).round();
+      }
+      rgba[4 * i + 3] = 255;
+    }
+    return rgba;
+  }
+}
+
+// The procedural palette's fract(sin(...)*43758.5453) hash is binary32.
+double _yinInterior(double t, int k) {
+  final a = 0.55 + 0.15 * math.sin((1 + k) * 18.6);
+  final b = 0.45 + 0.25 * math.cos(const [1.7, 2.3, 2.9][k] * 14.7);
+  final c = 1 + 0.80 * math.sin(const [0.8, 1.3, 1.7][k] * 5.8);
+  double f(double x) => Float32List.fromList([x]).first;
+  // Radeon folds the constant vector into cycles before multiplying
+  // by the live scheme. Preserve binary32 rounding at each operation:
+  // even a one-ulp shift in the phase changes the hash.
+  final frequency = f(const [12.9898, 78.233, 37.719][k]);
+  final turns = f(f(frequency * f(1 / (2 * math.pi))) * 50.5);
+  final d = f(f(math.sin(2 * math.pi * (turns % 1))) * f(43758.5453)) % 1;
+  return (a + b * math.cos(6.28318 * (c * t + d))).clamp(0, 1);
+}
+
 /// Scaled perturbation fixtures, including the anchored viewer endpoint.
 const scaledZooms = [1e30, 1e40, 1e60];
 

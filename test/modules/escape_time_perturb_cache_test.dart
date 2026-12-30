@@ -165,6 +165,32 @@ void main() {
     },
   );
 
+  test(
+    'an in-flight YinFinite seed edit publishes only the new orbit',
+    () async {
+      final standard = ModuleRegistry().byId('yinfinite_julia');
+      final module = buildEscapeTimePerturbModule(standard);
+      final preset = standard.defaultPreset;
+      FractalRenderState state(double cr) => FractalRenderState(
+        view: _state(zoom: 1e60).view,
+        params: {...preset.params, 'juliaCReal': cr},
+        transparentBackground: false,
+      );
+      final initial = state(0.252235);
+      final edited = state(0.25223500000000004);
+      var updates = 0;
+      module.orbitUpdates.addListener(() => updates++);
+      final stale = module.exactOrbitReady(initial);
+      await Future<void>.microtask(() {});
+      final ready = module.exactOrbitReady(edited);
+      await expectLater(stale, throwsStateError);
+      await ready;
+      expect(module.hasExactOrbit(initial), isFalse);
+      expect(module.hasExactOrbit(edited), isTrue);
+      expect(updates, 1);
+    },
+  );
+
   test('scaled Julia binds one pixel and rejects a superseded build', () async {
     final module = buildEscapeTimePerturbModule(_julia);
     final program = await ui.FragmentProgram.fromAsset(module.shaderAsset);

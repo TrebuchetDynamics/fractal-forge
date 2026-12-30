@@ -53,7 +53,16 @@ class JuliaVariantSpec {
   final String baseId;
   final double? cReal;
   final double? cImag;
-  const JuliaVariantSpec(this.baseId, [this.cReal, this.cImag]);
+  final bool binary64Opening;
+  const JuliaVariantSpec(this.baseId, [this.cReal, this.cImag])
+    : binary64Opening = false;
+
+  /// Preserve the binary64 seed and procedural palette of julia_gpu.frag.
+  const JuliaVariantSpec.binary64Opening()
+    : baseId = 'mandelbrot',
+      cReal = null,
+      cImag = null,
+      binary64Opening = true;
 }
 
 /// Catalog IDs routed to GPU perturbation in julia mode. Constants are the
@@ -92,6 +101,31 @@ const Map<String, JuliaVariantSpec> kJuliaVariantSpecs = {
   'f0174_elephant_valley_julia': JuliaVariantSpec('mandelbrot'),
   'f0175_near_elephant_julia': JuliaVariantSpec('mandelbrot'),
   'f0176_dendritic_tree_julia': JuliaVariantSpec('mandelbrot'),
+  'f0177_mink_julia': JuliaVariantSpec.binary64Opening(),
+  'f0178_star_julia': JuliaVariantSpec.binary64Opening(),
+  'f0180_jumping_jack_julia': JuliaVariantSpec.binary64Opening(),
+  'f0181_twin_spiral_julia': JuliaVariantSpec.binary64Opening(),
+  'f0182_hyperbolic_julia': JuliaVariantSpec.binary64Opening(),
+  'f0184_centrally_symmetric_julia': JuliaVariantSpec.binary64Opening(),
+  'f0185_thistle_julia': JuliaVariantSpec.binary64Opening(),
+  'f0186_zig_zag_julia': JuliaVariantSpec.binary64Opening(),
+  'f0187_spider_julia': JuliaVariantSpec.binary64Opening(),
+  'f0188_flower_julia': JuliaVariantSpec.binary64Opening(),
+  'f0189_medusa_julia': JuliaVariantSpec.binary64Opening(),
+  'f0190_broccoli_julia': JuliaVariantSpec.binary64Opening(),
+  'f0191_spring_julia': JuliaVariantSpec.binary64Opening(),
+  'f0192_maze_julia': JuliaVariantSpec.binary64Opening(),
+  'f0193_gossamer_julia': JuliaVariantSpec.binary64Opening(),
+  'f0194_sparse_dust_julia': JuliaVariantSpec.binary64Opening(),
+  'f0195_period_8_julia': JuliaVariantSpec.binary64Opening(),
+  'f0196_period_9_julia': JuliaVariantSpec.binary64Opening(),
+  'f0197_near_boundary_julia': JuliaVariantSpec.binary64Opening(),
+  'f0198_grainy_julia': JuliaVariantSpec.binary64Opening(),
+  'f0199_flying_bird_julia': JuliaVariantSpec.binary64Opening(),
+  'f0200_infinity_julia': JuliaVariantSpec.binary64Opening(),
+  'f0201_northern_light_julia': JuliaVariantSpec.binary64Opening(),
+  'f0202_lacework_julia': JuliaVariantSpec.binary64Opening(),
+  'yinfinite_julia': JuliaVariantSpec.binary64Opening(),
 };
 
 /// Maps a fractal module ID to its perturbation formula integer.
@@ -331,11 +365,13 @@ final class _PerturbOrbits extends ChangeNotifier {
         _ => throw ArgumentError.value(id, 'id'),
       };
       final julia = params.cr != null; // Phoenix also starts at the pixel.
-      // Julia constants are decimal parameters, not coordinates imported
-      // from a binary64 pan. Keep -0.8 + 0.156i exact on the reference grid.
-      final c = julia
-          ? DeepPoint.parse('${params.cr}', '${params.ci}', bits: center.bits)
-          : center;
+      // The new openings store binary64 c. Parsing its shortest decimal as
+      // exact moves the boundary by many pixels. Keep legacy decimal grids.
+      final c = !julia
+          ? center
+          : variant?.binary64Opening == true
+          ? DeepPoint.fromDouble(params.cr!, params.ci!, center.bits)
+          : DeepPoint.parse('${params.cr}', '${params.ci}', bits: center.bits);
       Future<DeepReferenceOrbit> sample(DeepPoint? start) =>
           computeDeepReferenceOrbit(
             c: c,
@@ -435,7 +471,12 @@ final class _PerturbOrbits extends ChangeNotifier {
     }
     final (dx, dy) = _offset(desired.center, current.request.center);
     final procedural = id == 'mandelbrot' && variant == null;
-    final colorScheme = readDouble(state.params, 'colorScheme', 0);
+    final binary64Opening = variant?.binary64Opening == true;
+    final colorScheme = readDouble(
+      state.params,
+      'colorScheme',
+      binary64Opening ? readDouble(defaults, 'colorScheme', 0) : 0,
+    );
     final paletteTex = PaletteShaderAdapter.instance.samplerPaletteTexture(
       colorScheme,
       colorCount: readDouble(state.params, 'colorCount', 64).round(),
@@ -464,7 +505,8 @@ final class _PerturbOrbits extends ChangeNotifier {
       11,
       readDouble(state.params, 'colorCycleSpeed', 0),
     ); // uExtra1
-    shader.setFloat(12, params.cr != null ? 1 : 0); // uExtra2
+    // uExtra2: parameter plane, fixed c with LUT, fixed c with Julia palette.
+    shader.setFloat(12, binary64Opening ? 2 : (params.cr != null ? 1 : 0));
     shader.setFloat(13, current.length.toDouble()); // uOrbitLength
     shader.setFloat(
       14,

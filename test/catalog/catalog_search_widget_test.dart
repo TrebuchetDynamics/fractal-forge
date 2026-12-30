@@ -1290,6 +1290,21 @@ void main() {
     expect(prefs.getBool('catalog_browse_deep_zoom'), isFalse);
   });
 
+  for (final (query, id) in [
+    ('mink julia', 'f0177_mink_julia'),
+    ('yinfinite', 'yinfinite_julia'),
+  ]) {
+    testWidgets('Deep zoom labels the $query search result', (tester) async {
+      SharedPreferences.setMockInitialValues({'catalog_browse_query': query});
+      await pumpCatalog(tester);
+      await tester.tap(deepZoom);
+      await tester.pumpAndSettle();
+      final card = find.byKey(Key('catalogModuleCard_core.$id'));
+      expect(tester.getSemantics(card).label, contains('Deep zoom'));
+      expect(find.text('Deep zoom · 1'), findsOneWidget);
+    });
+  }
+
   testWidgets('Deep zoom survives delayed browse restore', (tester) async {
     final ready = Completer<void>();
     SharedPreferencesStorePlatform.instance = _RecordingPreferences({

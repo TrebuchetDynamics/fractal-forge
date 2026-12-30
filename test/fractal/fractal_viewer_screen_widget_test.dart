@@ -1176,27 +1176,30 @@ void main() {
       await tester.pumpWidget(const SizedBox.shrink());
     });
 
-    testWidgets('switching to CPU at depth drops the anchor before fallback', (
-      tester,
-    ) async {
-      await tester.pumpWidget(await buildTestWidget());
-      await tester.pumpAndSettle();
-      controller.updateZoom(1e60);
-      await tester.pump();
-      expect(controller.view.zoom, 1e60);
-      controller.updatePan(Vector2(1e-63, -1e-63));
-      final nearest = controller.view.centerAsDouble;
-      expect(controller.view.deepAnchor, isNotNull);
-      await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);
-      await tester.pump();
-      await tester.pump();
-      expect(controller.deepZoomBackend.value, isFalse);
-      expect(controller.view.zoom, 1e12);
-      expect(controller.view.deepAnchor, isNull);
-      expect(controller.view.pan, nearest);
-      expect(find.text('Try GPU'), findsOneWidget);
-      await tester.pumpWidget(const SizedBox.shrink());
-    });
+    for (final id in ['mandelbrot', 'f0177_mink_julia']) {
+      testWidgets('$id switching to CPU at depth drops the anchor before fallback', (
+        tester,
+      ) async {
+        await tester.pumpWidget(await buildTestWidget());
+        await tester.pumpAndSettle();
+        controller.selectModule(registry.byId(id), animate: false);
+        controller.updateZoom(1e60);
+        await tester.pump();
+        expect(controller.view.zoom, 1e60);
+        controller.updatePan(Vector2(1e-63, -1e-63));
+        final nearest = controller.view.centerAsDouble;
+        expect(controller.view.deepAnchor, isNotNull);
+        await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);
+        await tester.pump();
+        await tester.pump();
+        expect(controller.deepZoomBackend.value, isFalse);
+        expect(controller.view.zoom, 1e12);
+        expect(controller.view.deepAnchor, isNull);
+        expect(controller.view.pan, nearest);
+        expect(find.text('Try GPU'), findsOneWidget);
+        await tester.pumpWidget(const SizedBox.shrink());
+      });
+    }
 
     testWidgets('Try GPU schedules a fresh GPU health probe', (tester) async {
       await rendererSettings.setBackendMode(RendererBackendMode.cpuOnly);

@@ -71,7 +71,7 @@ vec2 cmul(vec2 a, vec2 b) {
   return vec2(a.x * b.x - a.y * b.y, a.x * b.y + a.y * b.x);
 }
 
-// Same procedural palette as mandelbrot_df2.frag, not the Julia LUT.
+// Shared with mandelbrot_df2.frag and julia_gpu.frag.
 vec3 mandelbrotPalette(float t, int scheme) {
   if (scheme == 0) {
     return vec3(
@@ -201,8 +201,11 @@ void main() {
   int maxIter = int(clamp(uIterations, 4.0, float(MAX_ITERS)));
   bool mandelbrot = formula == 10;
   int scheme = int(uColorScheme);
-  bool relief = mandelbrot && scheme >= 50 && scheme <= 63;
-  vec3 der = vec3(0.0);
+  bool sharedJulia = uExtra2 > 1.5;
+  bool relief = (mandelbrot || sharedJulia) && scheme >= 50 && scheme <= 63;
+  vec3 der = sharedJulia ? vec3(1.0, 0.0, 0.0) : vec3(0.0);
+  float minDistSq = 1e9;
+  float crossDist = 1e9;
   bool phoenix = formula == 9;
   int stride = (formula == 3 || formula == 5) ? 2 : 1;
 
@@ -252,9 +255,9 @@ void main() {
     }
 
     if (relief) {
-      // dz/dc = 2 z dz/dc + 1, independent of the current reference.
-      der = addScaled(scaled(2.0 * cmul(full.xy, der.xy), full.z + der.z),
-                      vec3(1.0, 0.0, 0.0));
+      // Differentiate by z0 for Julia, by c for Mandelbrot.
+      der = scaled(2.0 * cmul(full.xy, der.xy), full.z + der.z);
+      if (mandelbrot) der = addScaled(der, vec3(1.0, 0.0, 0.0));
     }
 
     if (formula >= 6 && formula <= 8) {
@@ -292,6 +295,10 @@ void main() {
     ref = nextZ;
     fullZ = full.xy * down(full.z);
     float mag2 = dot(fullZ, fullZ);
+    if (sharedJulia) {
+      minDistSq = min(minDistSq, mag2);
+      crossDist = min(crossDist, min(abs(fullZ.x), abs(fullZ.y)));
+    }
     if (mag2 > bailoutSq) {
       it = n;
       finalMag2 = mag2;
@@ -309,6 +316,21 @@ void main() {
         0.12 * cos(23.0 * length(c));
   }
 
+  // Match the opening Julia shader, including orbit traps and interior glow.
+  if (sharedJulia && (scheme == 10 || scheme == 11)) {
+    float trap = scheme == 10 ? 3.0 * clamp(sqrt(minDistSq) / uBailout, 0.0, 1.0)
+                              : 2.0 * clamp(crossDist * 4.0, 0.0, 1.0);
+    fragColor = vec4(linearToSRGB(mandelbrotPalette(fract(trap + phase), scheme - 10)), 1.0);
+    return;
+  }
+  if (sharedJulia && it >= maxIter) {
+    float glow = exp(-8.0 * sqrt(minDistSq)) + exp(-10.0 * crossDist);
+    float t = fract(0.20 * glow + 0.05 * atan(fullZ.y, fullZ.x) + phase);
+    vec3 color = mandelbrotPalette(t, scheme) * (0.45 + 0.35 * clamp(glow, 0.0, 1.0));
+    fragColor = vec4(linearToSRGB(color), uTransparentBg > 0.5 ? 0.85 : 1.0);
+    return;
+  }
+
   if (it >= maxIter) {
     if (uTransparentBg > 0.5) {
       fragColor = vec4(0.0);
@@ -322,7 +344,7 @@ void main() {
   }
 
   float smoothVal = float(it) - log2(log2(max(1e-12, finalMag2))) + 4.0;
-  if (mandelbrot) {
+  if (mandelbrot || sharedJulia) {
     float t = fract(smoothVal / 64.0);
     vec3 color;
     if (relief) {

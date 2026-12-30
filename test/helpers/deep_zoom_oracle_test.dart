@@ -99,6 +99,39 @@ void main() {
     expect(clock.elapsed, lessThan(const Duration(seconds: 60)));
   }, timeout: const Timeout(Duration(seconds: 60)));
 
+  for (final entry in juliaBoundaries.entries) {
+    test(
+      '${entry.key} periodic orbit agrees with direct 448-bit iteration',
+      () {
+        final fixture = entry.value;
+        final center = fixture.center;
+        final c = DeepPoint.fromDouble(fixture.real, fixture.imaginary, 448);
+        for (final zoom in juliaPresetZooms) {
+          expect(
+            center.bits,
+            greaterThanOrEqualTo(DeepPoint.bitsForZoom(zoom)),
+          );
+          for (final (x, y) in [
+            (0, 0),
+            (127, 5),
+            (63, 64),
+            (64, 63),
+            (39, 98),
+          ]) {
+            final point = center
+                .withBits(448)
+                .translate((x - 63.5) / 128 / zoom, (y - 63.5) / 128 / zoom);
+            expect(
+              fixture.pixel(x, y, zoom).escape,
+              _directEscape(c, point, fixture.iterations(zoom)),
+              reason: '$zoom ($x,$y)',
+            );
+          }
+        }
+      },
+    );
+  }
+
   for (final fixture in [...familyBoundaries, buffaloFold]) {
     test('${fixture.id} boundary and controls agree on a 448-bit grid', () {
       const fine = 448;

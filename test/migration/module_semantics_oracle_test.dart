@@ -1253,6 +1253,14 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     'lib/features/renderer/policy/precision_ladder_policy.dart',
   ]));
   applyTransition(deepFamilies);
+  final extraJulia = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1171.json')
+      .readAsStringSync()) as Map;
+  expect(extraJulia.keys, unorderedEquals([
+    self,
+    'lib/core/modules/escape_time_perturb_module.dart',
+  ]));
+  applyTransition(extraJulia);
   expect(fresh['source_bindings'], expectedBindings,
       reason: 'module-semantics source bindings changed; verify the current '
           'sources against the recorded transitions.');

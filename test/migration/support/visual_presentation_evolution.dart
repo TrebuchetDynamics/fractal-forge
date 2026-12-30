@@ -97,6 +97,10 @@ const mandelbrotDf2Task = 'MANDELBROT-DF2-73';
 const mandelbrotPerturbationTask = 'DEEP-ZOOM-001-MANDELBROT-ROUTE';
 const juliaDeDeepZoomTask = 'JULIA-DE-DEEP-ZOOM-1054';
 const newtonZ5DeepZoomTask = 'NEWTON-Z5-DEEP-ZOOM-1051';
+const extraJuliaTask = 'DEEP-ZOOM-002-JULIA-EXTRA';
+// 25 unanchored ceilings and four perturbation samples per opening.
+const _extraJuliaDeltaHash =
+    'b60265d0272e93ecb8313f1d921d6afd518b2dfba7fd8c2e49575af010e8c88b';
 const scaledPerturbationTask = 'DEEP-ZOOM-002-SCALE';
 const deepZoomPerturbationTask = 'DEEP-ZOOM-001-PERTURBATION-CORE';
 const _perturbationShader = 'shaders/escape_time_family/core/escape_time_perturb_gpu.frag';
@@ -3828,6 +3832,12 @@ void validateVisualStage(Map stage,
             'shaders/root_finding/newton_z5_gpu.frag',
             ..._maintenanceHelpers,
           ],
+        extraJuliaTask => const [
+            'lib/core/modules/escape_time_perturb_module.dart',
+            'lib/features/renderer/widgets/renderer/fractal_renderer.dart',
+            _perturbationShader,
+            ..._maintenanceHelpers,
+          ],
         scaledPerturbationTask => const [
             'lib/core/modules/escape_time_perturb_module.dart',
             _referenceOrbitWorker,
@@ -4221,6 +4231,7 @@ void validateVisualStage(Map stage,
         precisionChange ||
         mandelbrotPerturbation ||
         deepZoomPerturbation ||
+        stage['task'] == extraJuliaTask ||
         stage['task'] == scaledPerturbationTask ||
         stage['task'] == juliaUniformOrderTask ||
         stage['task'] == escapeTimeUniformDefaultsTask) {
@@ -4500,6 +4511,9 @@ void validateVisualStage(Map stage,
     final changes = deltas['shader-contracts'];
     visualRequire(deltas.length == 1 && changes is List && changes.length == 1,
         'perturbation may update only its shader contract');
+  } else if (stage['task'] == extraJuliaTask) {
+    visualRequire(visualHash(deltas) == _extraJuliaDeltaHash,
+        'unexpected Julia precision samples or ceilings');
   } else if (mandelbrotPerturbation) {
     visualRequire(
         _equal.equals(deltas.keys.toSet(),
@@ -5808,6 +5822,7 @@ Map evolveVisualDocument(String name, Map historical, List<Map> stages) {
       }
       visualRequire(
           // orderedVisualStages already verified these exact bundles.
+          (stage['task'] == extraJuliaTask && name == 'capabilities') ||
           stage['task'] == juliaDeDeepZoomTask ||
           stage['task'] == newtonZ5DeepZoomTask ||
           stage['task'] == lyapunovTask ||

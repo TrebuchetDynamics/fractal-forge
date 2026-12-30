@@ -254,7 +254,7 @@ void main() {
       controller.dispose();
     });
 
-    for (final id in ['julia', 'burning_ship']) {
+    for (final id in ['julia', 'burning_ship', 'yinfinite_julia']) {
       test('$id switches before viewer pixels share a float32 coordinate', () {
         final probe = GpuHealthProbe();
         controller.selectModule(ModuleRegistry().byId(id), animate: false);
@@ -333,41 +333,44 @@ void main() {
       expect(probe.backendDecision.backend, RendererBackend.gpu);
     });
 
-    test('GPU→CPU transition after health failure: captureSnapshot=true', () {
-      final probe = GpuHealthProbe();
-      controller.deepZoomBackend.value = true;
-      controller.updateZoom(1e60);
-      probe.refreshPrecision(controller);
-      expect(probe.rendererPlan(controller).precision.usesPerturbationGpu, isTrue);
-      final blackFrame = _makeFrame(40, 90);
+    for (final id in ['mandelbrot', 'yinfinite_julia']) {
+      test('$id GPU→CPU transition after health failure: captureSnapshot=true', () {
+        final probe = GpuHealthProbe();
+        controller.selectModule(ModuleRegistry().byId(id), animate: false);
+        controller.deepZoomBackend.value = true;
+        controller.updateZoom(1e60);
+        probe.refreshPrecision(controller);
+        expect(probe.rendererPlan(controller).precision.usesPerturbationGpu, isTrue);
+        final blackFrame = _makeFrame(40, 90);
 
-      probe.beginProbe();
-      final first =
-          probe.evaluateFrame(frameData: blackFrame, width: 40, height: 90);
-      probe.endProbe();
-      expect(first.probeFailed, isTrue);
-      expect(first.healthFailed, isFalse);
+        probe.beginProbe();
+        final first =
+            probe.evaluateFrame(frameData: blackFrame, width: 40, height: 90);
+        probe.endProbe();
+        expect(first.probeFailed, isTrue);
+        expect(first.healthFailed, isFalse);
 
-      probe.beginProbe();
-      final second =
-          probe.evaluateFrame(frameData: blackFrame, width: 40, height: 90);
-      probe.endProbe();
-      expect(second.healthFailed, isTrue);
-      expect(probe.gpuHealthFailed, isTrue);
+        probe.beginProbe();
+        final second =
+            probe.evaluateFrame(frameData: blackFrame, width: 40, height: 90);
+        probe.endProbe();
+        expect(second.healthFailed, isTrue);
+        expect(probe.gpuHealthFailed, isTrue);
 
-      final update = probe.decide(
-        mode: RendererBackendMode.auto,
-        moduleId: controller.module.id,
-        isAndroid: false,
-        isWeb: false,
-        controller: controller,
-      );
+        final update = probe.decide(
+          mode: RendererBackendMode.auto,
+          moduleId: controller.module.id,
+          isAndroid: false,
+          isWeb: false,
+          controller: controller,
+        );
 
-      expect(update.captureSnapshot, isTrue);
-      expect(probe.backendDecision.backend, RendererBackend.cpu);
-      expect(probe.backendDecision.reasonCode,
-          FallbackReasonCode.gpuHealthCheckFailed);
-    });
+        expect(update.captureSnapshot, isTrue);
+        expect(probe.backendDecision.backend, RendererBackend.cpu);
+        expect(probe.backendDecision.reasonCode,
+            FallbackReasonCode.gpuHealthCheckFailed);
+      });
+    }
 
     test('a switch refused inside the 500 ms window reports when to retry',
         () {
