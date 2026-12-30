@@ -1,6 +1,12 @@
 # Fractal Forge
 
-Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a linked Mandelbrot/Julia viewer. Browse 1,098 fractal entries in **Explore**.
+Make your own fractal image in the browser without an account. [Change one number](#try-it) in this Julia set to turn broad spirals into thin hooks.
+
+**[Open Julia · Coral Reef in your browser][coral-reef]** · [Browse the gallery](docs/gallery.md) · [Install the app](#install)
+
+[![Two large golden spirals curl across a violet field. Smaller blue spirals repeat along their edges.](assets/readme/julia-coral-reef.webp)][coral-reef]
+
+*Julia · Coral Reef* — The same spiral repeats at smaller scales along each arm.
 
 [![Flutter checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/flutter.yml)
 [![Rust checks](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml/badge.svg?branch=main)](https://github.com/TrebuchetDynamics/fractal-forge/actions/workflows/rust.yml)
@@ -8,35 +14,45 @@ Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a 
 [![Apache 2.0](https://img.shields.io/badge/license-Apache_2.0-5053a6)](LICENSE)
 [![Orbi deliveries](https://beta.orbi.build/proof/TrebuchetDynamics/fractal-forge/badge.svg)](https://beta.orbi.build/proof/TrebuchetDynamics/fractal-forge?ref=badge-fractal-forge)
 
-**[Try in browser][web]** · **[Google Play][play]** · [Releases][releases]
+The [browser preview][web] needs WebGL 2. If your device doesn’t support it, [install the app](#install).
+
+**[Google Play][play]** · [Releases][releases]
 
 <!-- Third-party: readme-fdroid, see THIRD_PARTY_NOTICES.md -->
 [<img src="https://f-droid.org/badge/get-it-on.png" alt="Get it on F-Droid" height="60">][fdroid]
-
-![Two large golden spirals curl across a violet field. Smaller blue spirals repeat along their edges.](assets/readme/julia-coral-reef.webp)
-
-*Julia · Coral Reef* — The same spiral repeats at smaller scales along each arm.
 
 [Try it](#try-it) · [Features](#features) · [Install](#install) · [Controls](#controls) · [Build](#build-from-source) · [Privacy and accessibility](#privacy-and-accessibility) · [Contribute](#contributing)
 
 ## Try it
 
-Open the [browser preview][web] to see how one number changes a Julia set.
+1. [Open Coral Reef][coral-reef]. Look for two golden spirals.
 
-1. Under **Start here**, open **Julia**.
-2. Right-click the image (on touch, press and hold). Choose **Open Presets**, then **Coral Reef** under **Built-in**.
-3. Hold **Color** (or press **Shift+Enter** on it) to open the floating palette panel. A quick press picks a random palette. Scroll the toolbar if needed. Restore hidden buttons in **Settings → Controls**. Choose **Fire**. You can still pan and zoom the artwork. Tap outside, press **Escape** or **Back**, or use **Close** to dismiss the panel.
-4. Hold **Edit** to open **Controls**, or tap **Controls** in the header. A quick press of **Edit** shuffles the parameters. Move the **Julia C (Imag)** slider from 0.01 to 0.02, then close the panel.
-5. If your preview offers image export, tap **Share**. If **PNG** isn’t selected, expand **Image settings** and set **Format** to **PNG**. Choose **Save** to download your edited view.
+   If you see the catalog instead, choose **Start here → Julia**. Right-click the image or press and hold it, then choose **Open Presets → Built-in → Coral Reef**.
+2. Hold **Color** (the palette icon on the bottom or side toolbar) until the choices appear. Choose **Fire** and close the panel. A quick tap shuffles the colors instead.
+3. Tap **Controls** (the sliders at the top). The matching sliders on the toolbar are **Edit**. Hold **Edit** for the same settings; tapping it shuffles the parameters.
+4. Scroll to **Julia C (Imag)**. On a phone, tap its name to see the slider. Nudge it from **0.01** to **0.02**, then close the panel.
+5. Tap **Share** in the top corner. If needed, expand **Image settings** and set **Format** to **PNG**. Choose **Save** to download the image. If downloads aren’t available, [use an installed app](#install).
 
 <p align="center">
   <img src="assets/readme/julia-fire-001.webp" width="49%" alt="At 0.01, broad turquoise and gold spirals fill opposite corners of a pink field.">
   <img src="assets/readme/julia-fire-002.webp" width="49%" alt="At 0.02, two thin blue curves curl into hooks against pink and violet.">
 </p>
 
-*Fire palette · 0.01 on the left, 0.02 on the right.* Zoom in on a curve, then choose **Coral Reef** again to reset the view.
+*Fire palette.* At **0.01** (left), broad spirals fill opposite corners. At **0.02** (right), look for two thin blue curves that curl into hooks.
+
+**Got a different shape or color?** [Reopen Coral Reef][coral-reef] or choose it again under **Open Presets → Built-in** to restore the starting view.
+
+### Keep a view
+
+- **Image:** **Share → Save** keeps a still picture. Sharing the image directly with another app requires an installed build.
+- **Interactive link:** **Share → Copy link** gives you a URL that reopens your edited view so you can keep exploring.
+- **Preset:** Right-click or hold the image, choose **Open Presets**, enter a name and select **Save Preset**. Revisit the settings under **Your presets** on this device.
+
+[Try another view in the gallery](docs/gallery.md) · [Install Fractal Forge](#install)
 
 ## Features
+
+Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a linked Mandelbrot/Julia viewer. Browse 1,098 fractal entries in **Explore**.
 
 **Explore two fractals side by side.** Open **Mandelbrot + Julia** and click or tap a point on the left. That point sets the seed for the Julia set on the right. Try a point just inside the Mandelbrot set, then one just outside. Watch where the Julia set breaks apart.
 
@@ -68,8 +84,6 @@ Open the [browser preview][web] to see how one number changes a Julia set.
 </p>
 
 *Default* is the opening view. For named presets, right-click the canvas or press and hold it, then choose **Open Presets**. [See all 50 views in the gallery](docs/gallery.md).
-
-**Keep a view.** Save a preset to revisit the settings. On Web, tap **Share** → **Save** to download the image. **Copy link** copies the interactive view. Sharing the image with another app requires an installed build. If your preview doesn’t offer downloads, use an installed build.
 
 **Zoom deeper.** On supported fractals, **Extended GPU preview** uses double-float arithmetic or perturbation to preserve detail as you zoom. **CPU Precision** takes longer to redraw the view at higher precision.
 
@@ -108,14 +122,25 @@ jq, sha256sum and Android SDK tools (`adb`, `aapt`, `apksigner`).
 
 ## Controls
 
+### Tap or hold?
+
+- **Controls** (header sliders): Tap to open settings. On a phone, adjust one selected parameter while keeping the canvas in view.
+- **Edit** (toolbar sliders): Tap to shuffle parameters without moving the camera. Hold to open **Controls**.
+- **Color** (toolbar palette): Tap to shuffle colors. Hold to choose a palette or use **Next palette**.
+- **Share** (top corner): Tap for save and link options. Where supported, hold to save immediately with your last successful image settings (initially a screen-size PNG).
+
+Swipe along the bottom toolbar or side rail to reach more tools. Restore hidden buttons in **Settings → Controls**. On desktop, hover for a tool’s name and click and hold for a long press.
+
+Use **Tab** to focus a tool, **Enter** to tap and **Shift+Enter** to hold. To dismiss a panel, tap outside it, use **Close** or press **Escape** or **Back**. See [accessibility options](#privacy-and-accessibility).
+
+### Move around
+
 Drag to pan in 2D or rotate in 3D. Pinch or scroll to zoom. Double-tap a point to zoom in 2× around it.
 
-With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and `R` to reset. On desktop, click and hold for the same options as a long press.
+With the viewer focused, use the **arrow keys** to pan, `=` and `-` to zoom, and `R` to reset.
 
-The circular tools sit along the bottom or, in short landscape views, along the side. Swipe along the row or rail to reach more icons. Hover over an icon for its name. With a keyboard, use **Tab** to focus a tool, **Enter** to press it and **Shift+Enter** to hold it.
+### More tools
 
-- Tap **Edit** (sliders) to randomize parameters. Hold it to open **Controls**. On a phone, adjust one selected parameter while keeping the canvas in view.
-- Tap **Color** (palette) to randomize the palette. Hold it for **Next palette** and palette settings.
 - Hold **Mix** for random options or **Undo** to redo.
 - Hold **Fullscreen** to change **Auto-hide exit button** in a floating panel without entering fullscreen. Tap **Fullscreen** to hide the controls. You can still pan, pinch, scroll and double-tap. If the exit button fades after four seconds, tap once to reveal it without changing the artwork, then tap **Exit fullscreen view**. **Back** or **Escape** closes an open panel first, then exits fullscreen.
 - Tap **Kaleidoscope**, **Fourier** or **Text** to toggle an available effect. Hold the button or press **Shift+Enter** for settings. Text shows the fractal name until you save your own words.
@@ -126,8 +151,8 @@ The circular tools sit along the bottom or, in short landscape views, along the 
 - Tap **Play** to run or pause your camera loop, or to explore automatically if there’s no loop. Hold **Play** to open the floating panel without starting playback. Opening it stops a running loop.
   - In **Loop**, set **A**, drag or zoom outside the panel, then set **B**. Expand the panel for timing, preview and GIF export. **Back** closes the panel without losing your points.
   - In **Explore**, choose the speed, whether to continue to another fractal and the tour length. Use the playback buttons here to explore even with a saved loop. Switching sections alone doesn’t start or resume motion.
-- Tap **Share** in the top corner to open a floating panel. Pan or zoom outside it to reframe the preview, then **Save**, **Share** an image or **Copy link**. Expand **Image settings** to choose the format, resolution and quality or PNG transparency. On supported devices, choose **Set as Wallpaper**.
-- Hold **Share** to save immediately using your last successful image settings (initially screen-size PNG). Closing the panel discards image edits. **Include interactive link** is remembered separately and controls the image caption, not **Copy link**. If Share is hidden, enable **Settings → Controls → Show Share**.
+- In **Share**, pan or zoom outside the panel to reframe the preview. Expand **Image settings** to choose the format, resolution and quality or PNG transparency. On supported devices, choose **Set as Wallpaper**.
+  - Closing the panel discards image edits. **Include interactive link** is remembered separately and controls the image caption, not **Copy link**. If Share is hidden, enable **Settings → Controls → Show Share**.
 
 ### Change the language
 
@@ -178,6 +203,7 @@ Copyright 2026 Trebuchet Dynamics. Fractal Forge uses the [Apache License, Versi
 
 Built with Flutter, Rust and `flutter_rust_bridge`. Thanks to Inigo Quilez for work on cosine palettes, distance functions and relief shading, and to everyone who builds and tests the catalog.
 
+[coral-reef]: https://fractal.trebuchetdynamics.com/view?t=julia&z=1.5&p.bailout=5&p.colorScheme=1&p.iterations=300&p.juliaCImag=0.01&p.juliaCReal=0.285
 [web]: https://fractal.trebuchetdynamics.com/
 [play]: https://play.google.com/store/apps/details?id=com.trebuchetdynamics.fractal.forge
 [fdroid]: https://f-droid.org/packages/com.trebuchetdynamics.fractal.forge/
