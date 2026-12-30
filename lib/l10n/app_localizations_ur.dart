@@ -5288,6 +5288,10 @@ class AppLocalizationsUr extends AppLocalizations {
   String get catalogDeepZoom => 'گہری بڑائی';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'صرف وہ فریکٹل دکھائیں جن کا ابتدائی پری سیٹ درست کام کرنے والے GPU پر گہری بڑائی کی سہولت دیتا ہے۔';
+
+  @override
   String get dimension3d => '3D';
 
   @override

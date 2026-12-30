@@ -1692,6 +1692,7 @@
   "numberWallSquares": "Cuadrados",
   "dimension2d": "2D",
   "catalogDeepZoom": "Zoom profundo",
+  "catalogDeepZoomFilterHint": "Mostrar solo fractales cuyo ajuste inicial permite el zoom profundo con una GPU operativa.",
   "@dimension2d": {"description": "Invariant: 2D is the conventional dimension abbreviation in Spanish."},
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the conventional dimension abbreviation in Spanish."},

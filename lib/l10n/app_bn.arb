@@ -2140,6 +2140,7 @@
   "numberWallSquares": "বর্গসংখ্যা",
   "dimension2d": "2D",
   "catalogDeepZoom": "গভীর জুম",
+  "catalogDeepZoomFilterHint": "শুধু সেই ফ্র্যাক্টালগুলো দেখান যেগুলোর প্রাথমিক প্রিসেট সচল GPU-তে গভীর জুম সমর্থন করে।",
   "@dimension2d": {
     "description": "Invariant: 2D is the compact dimension notation. Compact abbreviation for spatial dimension."
   },

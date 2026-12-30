@@ -2125,6 +2125,7 @@
   "numberWallSquares": "Квадраты",
   "dimension2d": "2D",
   "catalogDeepZoom": "Глубокое увеличение",
+  "catalogDeepZoomFilterHint": "Показывать только фракталы, начальные настройки которых позволяют использовать глубокое увеличение при исправном графическом процессоре.",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard dimension label. Compact abbreviation for spatial dimension."
   },

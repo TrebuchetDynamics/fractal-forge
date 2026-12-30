@@ -5395,6 +5395,10 @@ class AppLocalizationsFil extends AppLocalizations {
   String get catalogDeepZoom => 'Malalim na zoom';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Ipakita lang ang mga fractal na may panimulang preset na sumusuporta sa malalim na zoom kapag maayos ang GPU.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

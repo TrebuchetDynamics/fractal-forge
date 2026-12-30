@@ -1825,6 +1825,7 @@
   "numberWallSquares": "Carrés",
   "dimension2d": "2D",
   "catalogDeepZoom": "Zoom profond",
+  "catalogDeepZoomFilterHint": "Afficher uniquement les fractales dont le préréglage initial permet le zoom profond avec un GPU fonctionnel.",
   "@dimension2d": {"description": "Invariant: 2D is the standard French dimensional abbreviation. Compact abbreviation for spatial dimension."},
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the standard French dimensional abbreviation. Compact abbreviation for spatial dimension."},

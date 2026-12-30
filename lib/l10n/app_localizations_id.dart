@@ -5293,6 +5293,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get catalogDeepZoom => 'Zoom mendalam';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Hanya tampilkan fraktal yang preset awalnya mendukung zoom mendalam pada GPU yang berfungsi dengan baik.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

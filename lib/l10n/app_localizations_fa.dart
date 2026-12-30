@@ -5271,6 +5271,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get catalogDeepZoom => 'بزرگ‌نمایی عمیق';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'فقط فراکتال‌هایی را نشان بده که پیش‌تنظیم آغازین آن‌ها با پردازندهٔ گرافیکی سالم از بزرگ‌نمایی عمیق پشتیبانی می‌کند.';
+
+  @override
   String get dimension3d => 'سه‌بعدی';
 
   @override

@@ -5130,6 +5130,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get catalogDeepZoom => '高倍率ズーム';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'GPU が正常に動作しているときに、初期プリセットで高倍率ズームを使えるフラクタルのみを表示します。';
+
+  @override
   String get dimension3d => '3D';
 
   @override

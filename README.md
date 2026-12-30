@@ -60,7 +60,9 @@ Fractal Forge is an open-source 2D and 3D fractal explorer with deep zoom and a 
 
 *Mandelbrot + Julia · Spiral Galaxy* — Press `-` six times to fit both shapes in the viewer.
 
-**Browse the catalog.** Search for a fractal below, then try one of **64 color schemes**. The pictures follow the table from left to right, one row at a time.
+**Browse the catalog.** Select **Deep zoom** next to **Explore** to see fractals whose opening preset supports deep zoom on a working GPU. The count reflects your collection, search, category and dimension, not your device. The catalog remembers this filter. Select it again to turn it off without changing your other filters.
+
+Search for a fractal below, then try one of **64 color schemes**. The pictures follow the table from left to right, one row at a time.
 
 | Group | Fractal · preset |
 | --- | --- |

@@ -5308,6 +5308,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get catalogDeepZoom => 'التكبير العميق';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'اعرض فقط الفراكتلات التي يدعم إعدادها المسبق عند الفتح التكبير العميق باستخدام وحدة معالجة رسومات تعمل بشكل سليم.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

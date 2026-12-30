@@ -1822,6 +1822,7 @@
   "numberWallSquares": "Bilangan kuadrat",
   "dimension2d": "2D",
   "catalogDeepZoom": "Zoom mendalam",
+  "catalogDeepZoomFilterHint": "Hanya tampilkan fraktal yang preset awalnya mendukung zoom mendalam pada GPU yang berfungsi dengan baik.",
   "@dimension2d": {"description": "Invariant: 2D is also the Indonesian abbreviation for this dimension. Compact abbreviation for spatial dimension."},
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is also the Indonesian abbreviation for this dimension. Compact abbreviation for spatial dimension."},

@@ -724,51 +724,88 @@ Owner interview order: **VIEW-UI-01 / VIEW-UI-02 first**, then **CAT-QUALITY-01 
 
 ## Perturbation Theory — Realistic Capability Assessment
 
-**IMPORTANT:** Perturbation theory CANNOT be applied to all fractals. This section clarifies what's achievable.
+### Catalog deep zoom eligibility
 
-### ✅ Perturbation Theory WORKS For (Polynomial Escape-Time)
+Run `flutter test --no-pub test/deep_zoom/catalog_eligibility_test.dart` after
+[locked offline setup](../../CONTRIBUTING.md#common-offline-integration-gate).
+The [reviewed ID groups](../../test/deep_zoom/catalog_eligibility_test.dart) cover
+**1,131/1,131** entries in [ModuleRegistry().modules](../../lib/core/modules/module_registry.dart)
+after overrides: 1,124 production modules and seven debug diagnostics. Each ID
+has one primary reason. On `Unclassified: <id>`, `Conflicting families for <id>`
+or `Not in registry: <id>`, check the effective builder, shader or painter,
+parameters and camera before correcting the list. Never infer eligibility from
+a name, a shared asset or the Mandelbrot default in `formulaForId`.
 
-These fractals use differentiable formulas where `dz_next = f(z+dz, c+dc) - f(z,c)` can be computed:
+| Reviewed group | IDs | Why this route or exclusion |
+|---|---:|---|
+| `delta` | 9 | Registered Mandelbrot, quadratic Burning Ship, Buffalo, Celtic, Tricorn, Multibrot 3/4/5 and Phoenix. Registration is not proof for edited powers. |
+| `juliaDelta` | 31 | Core Julia, four fixed-seed variants and 26 shared presets start at the pixel with constant `c`; perturb the start, not `c`. |
+| `juliaAlias` | 25 | Same editable quadratic Julia map and view, not registered. |
+| `planeAlias` | 6 | Same zero start, pixel parameter and map as a registered base at its specified degree. Preserve each shader’s colours. |
+| `orbitColour` | 41 | Same quadratic orbit, but the result uses more than escape time: e.g. `fatou` compares prior iterates, `mandelbrot_de` tracks `dz/dc`, traps retain minima. |
+| `powers` | 121 | Different fold, exponent or seed mode. `fish` negates the absolute imaginary part unlike Buffalo; inverse Multibrots start at `c` to avoid a pole. |
+| `coupled` | 23 | Memory, variable parameters or extra components: Spider updates `c` to `c/2 + zNext`; quaternion slices require quaternion multiplication. |
+| `otherMap` | 40 | Different coefficients, branches or seeds. `drill` multiplies the square by √π; `taylor` adds an eighth-degree exponential approximation to `c`; `3d_fractal` iterates `dot(z,z) * z + c` in 2D. |
+| `rational` | 28 | Division changes the update. `manair_fire` divides the cube by the guarded magnitude of `z`; `f1220` uses a Möbius quotient despite sharing the [sine shader](../../shaders/trigonometric_and_transcendental/elementary_trig/sine_mandelbrot_gpu.frag) (variant 9). |
+| `functions` | 89 | `sine_julia` uses `c sin(z)`, `fatou_exp` uses `z exp(z) + c` and `car_road` rotates `sinh(z)` by the magnitude of `z` before adding `c`. |
+| `basin` | 64 | Root corrections need different state or derivatives. `secant_fractal` uses two iterates for `z³ − 1`, not the trig function. `laguerre` and `weierstrass_roots` use Newton steps on a Laguerre polynomial and `4z³ − 4z` respectively. |
+| `view` | 7 | Split panes, scaled external rays and log-polar textures change pixel mapping or require the last bounded iterate. |
+| `juliaDe` | 1 | [`julia_de`](../../shaders/escape_time_family/julia_variants/julia_de_gpu.frag) fixes `c = (−0.7, 0.27)` and rescales `dz/dz₀` for distance glow. Keep split coordinates and its render limit, not a generic navigation clamp. |
+| `newtonZ5` | 1 | [`newton_z5`](../../shaders/root_finding/newton_z5_gpu.frag) subtracts a relaxed `(z⁵−1)/(5z⁴)`. Only this ID uses the [local origin](../../lib/core/modules/builders/escape_time/builder.dart), not `newton_z5_nova` despite the shared shader. |
+| `finite` | 213 | Subdivision depth, affine samples, cell histories or growth steps bound the rendered detail. A deeper escape orbit adds no cells or branches. |
+| `dynamics` | 266 | Attractors integrate trajectories, Lyapunov maps accumulate stability and `buddhabrot_full` samples many orbits per pixel. |
+| `procedural` | 82 | Fields, patterns and diagnostics need their own sampling. `mandelbrot_simple` and `mandelbrot_hardgrad` draw gradients. |
+| `cpu` | 17 | Dedicated simulations, grids and geometry, including CPU-projected 3D trajectories. Planned CPU work such as the coupled lattice is not precision fallback. |
+| `volume` | 66 | 3D camera rays sample distances or volumetric density, not a complex-plane orbit. |
+| `branchingTree` | 1 | [`sculpture_branching_tree`](../../shaders/3d_and_hypercomplex/raymarched_volumes/fractal_sculpture_gallery_gpu.frag) folds four branches per level in a finite 3D distance field. Its optical bound applies on both backends. |
 
-| Category | Fractals | Count | Status |
-|----------|----------|-------|--------|
-| Core Mandelbrot family | mandelbrot, multibrot variants | ~20 | 🔶 Mandelbrot uses DF2 path; multibrot3/4/5 perturbation implemented |
-| Julia variants | julia, celtic_julia, buffalo_julia, etc. | ~30 | 🔶 Core `julia` perturbation implemented; variants remain open |
-| Burning Ship variants | burning_ship, burning_ship_cubic, etc. | ~10 | 🔶 `burning_ship` implemented; variants remain open |
-| Phoenix variants | phoenix, phoenix_julia | ~4 | 🔶 `phoenix` implemented; variants remain open |
-| Buffalo/Tricorn/Celtic | buffalo, tricorn, celtic | ~6 | ✅ Implemented for core IDs |
+#### Aliases for family rollout (not new routes)
 
-**Current shipped GPU perturbation path:** `julia`, `burning_ship`, `buffalo`, `tricorn`, `celtic`, `phoenix`, `multibrot3`, `multibrot4`, `multibrot5`.
-**Total achievable with perturbation: ~70-80 fractals**
+- **Julia:** The [shared builder](../../lib/core/modules/builders/shared_catalogs/shared_julia_catalog.dart)
+  and [core Julia](../../lib/core/modules/fractals/julia_module.dart) feed the
+  [same shader](../../shaders/escape_time_family/core/julia_gpu.frag). The 25
+  unregistered IDs are `f0177`–`f0178`, `f0180`–`f0182`, `f0184`–`f0202` and
+  `yinfinite_julia` (full stable IDs in `juliaAlias`). Use `z₀ = pixel`,
+  `zNext = z² + c`, with **live** `juliaCReal` and `juliaCImag`, not core
+  defaults. Keep each preset’s camera, including YinFinite’s off-centre view.
+- **Parameter plane:** `mandel_step_escape`, `mandelbrot_et` and `mandelbrot_tex`
+  use the Mandelbrot square; `druid` expands the Multibrot cubic. `buffalo2`
+  takes both absolute components of the square; `celtic2` takes only the real
+  absolute component. Each starts at zero and adds the pixel as `c`. Both alias
+  groups use `pixel = center + (fragCoord − resolution/2) / min(width,height) / zoom`
+  at deep zoom, without a Y flip. Orbit equivalence does not replace a texture
+  sampler, interior shading, bailout, iteration budget or accessibility settings.
+- **Not blanket aliases:** At its defaults, [`perpendicular_burning_ship`](../../shaders/escape_time_family/families/perpendicular/perpendicular_bs_power_gpu.frag)
+  matches Celtic (zero start, pixel `c`, power 2, real fold, no Y flip), not
+  Ship. Both `power` and `foldAxis` are editable. `mix_mandel_core` reduces to
+  the square only at the matching coefficients and powers in parameter-plane
+  mode. `multijulia3/4/5` use the corresponding
+  powers but start at the pixel with shader-specific constants, not pixel `c`.
+  `shape_modulus_julia` changes `c` with the pixel. `f0131_phoenix_d_2` matches
+  ordinary Phoenix at degree two only: `z₀ = pixel`, previous value zero,
+  `phoenixCReal/Imag` and `phoenixP`. The shared degree is editable. The
+  registered Phoenix reference instead starts at zero with pixel `c`; do not
+  silently extend that route. Also check orientation: ordinary
+  `burning_ship_julia` flips both pixel and centre Y, while the perturbation
+  path applies the upright transform only in parameter-plane mode.
 
-### ❌ Perturbation Theory DOES NOT Work For
+#### Capability sources
 
-| Category | Reason | Examples |
-|----------|--------|----------|
-| IFS/Geometric | Uses iterated function systems, not escape-time | Sierpinski, Koch, Barnsley Fern |
-| Strange Attractors | Continuous dynamics, not complex iteration | Lorenz, Rossler, Clifford |
-| Cellular Automata | Discrete grid-based, not complex plane | Rule 30, Brian's Brain |
-| Root-Finding fractals | Newton/Halley method, different algorithm | Newton z³-1, Halley |
-| Stochastic | Random sampling, not deterministic | Buddhabrot, DLA |
-| Tilings | Substitution rules, not iteration | Penrose, Ammann-Beenker |
-
-**Most of the 1020-production-fractal catalog is still NOT suitable for perturbation; exact category counts need a fresh catalog audit.**
-
-### 📊 Module Registry Breakdown (1020 production fractals; 1028 debug/test modules)
-
-```
-Live locks from test/catalog/catalog_id_integrity_test.dart:
-├── Escape-time catalog raw unique IDs: 543
-├── Raymarched-3D catalog IDs: 38
-├── Custom hand-built modules: 9
-├── Production fractals: 1020
-├── Scientific visualizations: 1
-└── Debug/test ModuleRegistry modules including diagnostics: 1028
-
-Perturbation-capable target remains ~70-80 polynomial escape-time fractals.
-Currently routed to GPU perturbation: 9 IDs (julia + 8 generic escape-time IDs).
-Older 370-count planning rows are retired.
-```
+- [Delta registrations](../../lib/core/modules/escape_time_perturb_module.dart):
+  `kPerturbableEscapeTimeIds` and `kJuliaVariantSpecs` select 40 IDs, **not**
+  40 deep navigation guarantees. Keep `kPerturbationMaxIterations` and the
+  [precision ladder](../../lib/features/renderer/policy/precision_ladder_policy.dart)
+  authoritative for iteration budgets and `gpuRenderableCeilingZoom`, including
+  the separate Mandelbrot log-polar limit.
+- [Input bounds](../../lib/core/controllers/input/fractal_view_input_bounds.dart):
+  `maxZoomFor` extends healthy GPU navigation for Mandelbrot, Julia and power-2
+  Ship. Power 3 must not use the quadratic delta. CPU-only or failed GPU uses
+  `legacyMaxZoom` or the tighter `branchingTreeMaxZoom`, independently of future
+  GPU ceilings. `juliaDePrecisionZoom` and `juliaDeMaxZoom` govern Julia DE rendering.
+- [CPU formulas](../../lib/features/renderer/cpu/formulas/cpu_formulas.dart):
+  only native 2D formulas qualify for CPU Precision. Respect parameter exclusions;
+  a curated or synthetic preview is not a precision route. The receipt checks
+  routing, not device fidelity or a new zoom target.
 
 ---
 
@@ -899,7 +936,7 @@ Framework research (2026-10-17): [Kotlin Multiplatform versus Flutter assessment
 **Implementation:**
 - Julia variants use `uExtra2` shader flag: `dz0 = pixel offset`, `dc = 0`
 - Each variant reuses its base formula's existing delta function (no new deltas)
-- All julia variants now routed through unified `escape_time_perturb_module`
+- Registered Julia variants route through unified `escape_time_perturb_module`
 - `kJuliaVariantSpecs` table maps catalog IDs to (base formula, fixed c)
 - F-series preset julias read `juliaCReal`/`juliaCImag` from module params
 
@@ -1097,17 +1134,9 @@ See [`docs/engineering/performance/SHADER_OPTIMIZATIONS.md`](../engineering/perf
 
 ### P3-2: Perturbation for All Polynomial Fractals
 
-**Target:** ~80 fractals total with perturbation support.
-
-**Progress:**
-- Currently routed: 9 IDs (`julia` + 8 generic escape-time IDs)
-- Julia variants: ~30 candidates (core `julia` done; variants still open)
-- Other polynomial: ~40 candidates
-
-**To Implement:**
-1. Add delta formulas for all unique polynomial patterns
-2. Create universal perturbation wrapper
-3. Add to `kPerturbableEscapeTimeIds`
+Use the [catalog eligibility receipt](#catalog-deep-zoom-eligibility) before
+extending either registration table. Verify the seed, recurrence, view and
+colour semantics for each family; a polynomial name is not sufficient.
 
 ### P3-3: Chunked Rendering for Extreme Zoom
 
@@ -1145,8 +1174,8 @@ class ChunkedRenderer {
 ## COMPLETED ITEMS
 
 ### Deep Zoom
-- [x] Perturbation theory shader (9 routed IDs: Julia + 8 generic escape-time IDs)
-- [x] Double-float shader (`mandelbrot_df2.frag`) for 5e6-1e12
+- [x] Perturbation theory shader ([reviewed registrations](#catalog-deep-zoom-eligibility))
+- [x] Double-float shader (`mandelbrot_df2.frag`) before Mandelbrot perturbation
 - [x] Reference orbit cache (LRU singleton)
 - [x] Deep zoom precision policy with hysteresis
 - [x] Dynamic iteration scaling with zoom
@@ -1260,7 +1289,7 @@ class ChunkedRenderer {
 
 ## NOTES
 
-- **Perturbation ≠ Universal** — Only ~80/370 fractals can use it
+- **Perturbation ≠ Universal** — See [catalog eligibility](#catalog-deep-zoom-eligibility)
 - **IFS/Attractors/Cellular** — Require completely different deep zoom strategies (if any)
 - **Series approximation** — Only helps when zoomed into areas that escape late
 - **Period detection** — Critical for stability at extreme zoom

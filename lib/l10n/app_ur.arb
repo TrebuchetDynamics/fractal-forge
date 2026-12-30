@@ -1813,6 +1813,7 @@
   "numberWallSquares": "مربعات",
   "dimension2d": "2D",
   "catalogDeepZoom": "گہری بڑائی",
+  "catalogDeepZoomFilterHint": "صرف وہ فریکٹل دکھائیں جن کا ابتدائی پری سیٹ درست کام کرنے والے GPU پر گہری بڑائی کی سہولت دیتا ہے۔",
   "@dimension2d": {"description": "Invariant: 2D is standard compact dimension notation."},
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is standard compact dimension notation."},

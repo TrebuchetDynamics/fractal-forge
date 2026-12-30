@@ -10173,6 +10173,12 @@ abstract class AppLocalizations {
   /// **'Deep zoom'**
   String get catalogDeepZoom;
 
+  /// Tooltip and spoken hint for the Deep zoom catalog filter. Briefly explain opening preset eligibility, not a check of this device.
+  ///
+  /// In en, this message translates to:
+  /// **'Show only fractals whose opening preset supports deep zoom on a working GPU.'**
+  String get catalogDeepZoomFilterHint;
+
   /// Compact abbreviation for spatial dimension.
   ///
   /// In en, this message translates to:

@@ -2128,6 +2128,7 @@
   "numberWallSquares": "Квадрати",
   "dimension2d": "2D",
   "catalogDeepZoom": "Глибоке збільшення",
+  "catalogDeepZoomFilterHint": "Показувати лише фрактали, початкові налаштування яких дають змогу використовувати глибоке збільшення зі справним графічним процесором.",
   "@dimension2d": {
     "description": "Invariant: Compact abbreviation for spatial dimension."
   },

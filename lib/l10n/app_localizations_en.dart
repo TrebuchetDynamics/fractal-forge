@@ -5273,6 +5273,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get catalogDeepZoom => 'Deep zoom';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Show only fractals whose opening preset supports deep zoom on a working GPU.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

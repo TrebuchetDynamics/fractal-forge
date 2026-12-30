@@ -2233,6 +2233,7 @@
   "numberWallSquares": "제곱수",
   "dimension2d": "2D",
   "catalogDeepZoom": "고배율 확대",
+  "catalogDeepZoomFilterHint": "GPU가 정상 작동할 때 초기 프리셋에서 고배율 확대를 지원하는 프랙탈만 표시합니다.",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard compact dimension label in Korean. Compact abbreviation for spatial dimension."
   },
