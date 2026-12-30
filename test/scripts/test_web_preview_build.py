@@ -1,4 +1,5 @@
 """Exercise the real web builder validation; replace only the Flutter SDK build."""
+from html.parser import HTMLParser
 import os
 from pathlib import Path
 import shutil
@@ -7,6 +8,32 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
+
+
+class DownloadLinks(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.in_download = False
+        self.href = None
+        self.links = {}
+
+    def handle_starttag(self, tag, attrs):
+        if tag == 'section':
+            self.in_download = dict(attrs).get('id') == 'download'
+        if self.in_download and tag == 'a':
+            self.href = dict(attrs).get('href')
+            self.label = ''
+
+    def handle_data(self, data):
+        if self.href:
+            self.label += data
+
+    def handle_endtag(self, tag):
+        if tag == 'section':
+            self.in_download = False
+        if tag == 'a' and self.href:
+            self.links[' '.join(self.label.split())] = self.href
+            self.href = None
 
 
 class WebPreviewBuildTests(unittest.TestCase):
@@ -70,6 +97,29 @@ class WebPreviewBuildTests(unittest.TestCase):
             tool.chmod(0o755)
         return log, {'PATH': str(tools) + os.pathsep + os.environ.get('PATH', ''),
                      'FLUTTER_SELECTION_LOG': str(log)}
+
+    def test_download_routes_survive_the_preview_build(self):
+        repo = 'https://github.com/TrebuchetDynamics/fractal-forge'
+        package = 'com.trebuchetdynamics.fractal.forge'
+        with tempfile.TemporaryDirectory() as temporary:
+            output, _, flutter = self.build_fixture(Path(temporary))
+            result = self.invoke(output, flutter)
+            self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+            for root in (ROOT / 'web', output):
+                with self.subTest(root=root):
+                    parser = DownloadLinks()
+                    parser.feed((root / 'landing.html').read_text())
+                    links = parser.links
+                    self.assertEqual(links['Get it on Google Play'],
+                                     f'https://play.google.com/store/apps/details?id={package}'
+                                     '&referrer=utm_source%3Dwebsite%26utm_medium%3Dlanding%26utm_campaign%3Dget-it-on-play')
+                    self.assertEqual(links['Get it on F-Droid'], f'https://f-droid.org/packages/{package}/')
+                    self.assertEqual(links['Signed APKs on GitHub'], f'{repo}/releases/latest')
+                    self.assertEqual(links['Open browser preview'], 'index.html')
+                    self.assertEqual(links['Desktop builds'], f'{repo}/releases/latest')
+                    self.assertEqual(links['Source repository'], f'{repo}#run-it-locally')
+                    self.assertEqual(links['Android developer verification'],
+                                     'https://developer.android.com/developer-verification/guides')
 
     def test_path_named_flutter_selection_is_preserved(self):
         with tempfile.TemporaryDirectory() as temporary:
