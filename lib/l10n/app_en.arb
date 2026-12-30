@@ -1806,6 +1806,10 @@
   "numberWallSquares": "Squares",
   "dimension2d": "2D",
   "catalogDeepZoom": "Deep zoom",
+  "catalogDeepZoomFilterHint": "Show only fractals whose opening preset supports deep zoom on a working GPU.",
+  "@catalogDeepZoomFilterHint": {
+    "description": "Tooltip and spoken hint for the Deep zoom catalog filter. Briefly explain opening preset eligibility, not a check of this device."
+  },
   "dimension3d": "3D",
   "dimensionKaleidoscope": "Kaleidoscope",
   "paramTraceBands": "Trace length",

@@ -105,10 +105,11 @@ void main() {
         'catalogCollectionAndDimensionScroll',
         [
           'catalogCollectionChip_explore',
+          'catalogDeepZoomChip',
           'catalogCategoryChip_favorites',
           'catalogCategoryChip_recent',
         ],
-        2,
+        3,
       ),
     ]) {
       testWidgets('$label has 8 dp gaps between adjacent chips',
@@ -1050,9 +1051,8 @@ void main() {
       expect(scroll, findsOneWidget);
       final recent = find.text('Recientes');
       expect(recent, findsOneWidget);
-      // A narrow rail may need one swipe; after that the full Spanish label is
-      // visible and tappable rather than permanently cut off.
-      await tester.drag(scroll, const Offset(-160, 0));
+      // Scroll past the translated Deep zoom chip to the end of the rail.
+      await tester.drag(scroll, Offset(-tester.getRect(recent).right, 0));
       await tester.pumpAndSettle();
       expect(tester.getRect(recent).right, lessThanOrEqualTo(320));
       expect(recent.hitTestable(), findsOneWidget);
@@ -1114,10 +1114,8 @@ void main() {
       expect(find.descendant(of: recent, matching: find.text('Recientes')),
           findsOneWidget);
       // The active menu leaves less room for the rail, so swipe to its end.
-      for (var swipe = 0; swipe < 2; swipe++) {
-        await tester.drag(scroll, const Offset(-160, 0));
-        await tester.pumpAndSettle();
-      }
+      await tester.drag(scroll, Offset(-tester.getRect(recent).right, 0));
+      await tester.pumpAndSettle();
       final viewport = tester.getRect(scroll);
       final chip = tester.getRect(recent);
       expect(chip.left, greaterThanOrEqualTo(viewport.left));
@@ -1950,7 +1948,9 @@ void main() {
         Navigator.of(tester.element(find.byType(FractalViewerScreen))).pop();
         await tester.pumpAndSettle();
       }
-      await tester.tap(find.byKey(const Key('catalogCategoryChip_favorites')));
+      final favorites = find.byKey(const Key('catalogCategoryChip_favorites'));
+      await tester.ensureVisible(favorites);
+      await tester.tap(favorites);
       await tester.pumpAndSettle();
       expect(moduleCard('aizawa'), findsNothing);
       expectMiniatureIdentity(tester, second, 'Aizawa Attractor', '2/2');

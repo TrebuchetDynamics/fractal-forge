@@ -5390,6 +5390,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get catalogDeepZoom => 'Глубокое увеличение';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Показывать только фракталы, начальные настройки которых позволяют использовать глубокое увеличение при исправном графическом процессоре.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

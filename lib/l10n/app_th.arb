@@ -2125,6 +2125,7 @@
   "numberWallSquares": "จำนวนกำลังสอง",
   "dimension2d": "2 มิติ",
   "catalogDeepZoom": "ซูมลึก",
+  "catalogDeepZoomFilterHint": "แสดงเฉพาะแฟร็กทัลที่ค่าตั้งล่วงหน้าเมื่อเปิดรองรับการซูมลึกเมื่อ GPU ทำงานปกติ",
   "@dimension2d": {
     "description": "Compact abbreviation for spatial dimension."
   },

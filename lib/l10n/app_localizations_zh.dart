@@ -5113,6 +5113,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get catalogDeepZoom => '深度縮放';
 
   @override
+  String get catalogDeepZoomFilterHint => '僅顯示在 GPU 正常運作時，初始預設支援深度縮放的碎形。';
+
+  @override
   String get dimension3d => '3D';
 
   @override

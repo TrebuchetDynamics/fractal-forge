@@ -1,5 +1,8 @@
+import 'dart:ui' show Tristate;
+
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_fractals/core/controllers/fractal_controller.dart';
 import 'package:flutter_fractals/core/modules/module_registry.dart';
 import 'package:flutter_fractals/core/services/storage/preset_store.dart';
@@ -195,6 +198,65 @@ void main() {
     for (final locale in const [Locale('en'), Locale('es')]) {
       for (final scale in const [1.0, 3.0]) {
         testWidgets(
+          'Deep zoom keyboard toggle at ${scale}x (${locale.languageCode})',
+          (tester) async {
+            final chip = find.byKey(const Key('catalogDeepZoomChip'));
+            final l10n = lookupAppLocalizations(locale);
+            await expectNoOverflow(() async {
+              await _pumpCatalog(
+                tester,
+                textScale: scale,
+                size: const Size(320, 568),
+                locale: locale,
+              );
+              final label = find.descendant(
+                of: chip,
+                matching: find.byType(Text),
+              );
+              final focus = Focus.of(tester.element(label));
+              for (var i = 0; i < 10 && !focus.hasFocus; i++) {
+                await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+                await tester.pumpAndSettle();
+              }
+              expect(focus.hasFocus, isTrue);
+              // A 3x label can be wider than the scrollable viewport. Tab
+              // reveals its trailing edge, including the prospective count.
+              expect(
+                chip.hitTestable(at: const Alignment(0.8, 0)),
+                findsOneWidget,
+              );
+              final text = tester.widget<Text>(label).data!;
+              final count = int.parse(text.split(' · ').last);
+              expect(text, '${l10n.catalogDeepZoom} · $count');
+              expect(count, greaterThan(0));
+              void expectChip(Tristate selected) {
+                final data = tester.getSemantics(chip).getSemanticsData();
+                expect(data.flagsCollection.isSelected, selected);
+                expect(data.hasAction(SemanticsAction.tap), isTrue);
+                expect(
+                  data.label,
+                  l10n.semanticCatalogFilterChip(l10n.catalogDeepZoom, count),
+                );
+                expect(data.hint, l10n.catalogDeepZoomFilterHint);
+                expect(data.tooltip, isEmpty);
+                expect(
+                  find.byTooltip(l10n.catalogDeepZoomFilterHint),
+                  findsOneWidget,
+                );
+              }
+
+              expectChip(Tristate.isFalse);
+              await tester.sendKeyEvent(LogicalKeyboardKey.enter);
+              await tester.pumpAndSettle();
+              expectChip(Tristate.isTrue);
+              await tester.sendKeyEvent(LogicalKeyboardKey.space);
+              await tester.pumpAndSettle();
+              expectChip(Tristate.isFalse);
+            }, reason: 'Deep zoom at 320 dp');
+          },
+        );
+
+        testWidgets(
             'phone dimension menu shows 2D at ${scale}x '
             '(${locale.languageCode})', (tester) async {
           final menu = find.byKey(const Key('catalogDimensionMenu'));
@@ -227,7 +289,7 @@ void main() {
 
         final viewport = tester.getRect(scroll);
         expect(tester.getRect(recent).right, greaterThan(viewport.right));
-        await tester.drag(scroll, const Offset(-500, 0));
+        await tester.drag(scroll, Offset(-tester.getRect(recent).right, 0));
         await tester.pumpAndSettle();
         final chip = tester.getRect(recent);
         expect(chip.intersect(viewport), chip, reason: '$size');

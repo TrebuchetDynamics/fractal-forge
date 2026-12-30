@@ -941,9 +941,11 @@ void main() {
         addTearDown(() => tester.binding.setSurfaceSize(null));
         SharedPreferences.setMockInitialValues({
           'catalog_favorite_ids': ['core.mandelbrot'],
+          'catalog_browse_deep_zoom': true,
           'catalog_browse_dimension': CatalogDimensionFilter.twoD.index,
         });
         await pumpCatalog(tester);
+        await tester.ensureVisible(favorites);
         await tester.tap(favorites);
         await tester.pumpAndSettle();
         final prefs = await SharedPreferences.getInstance();
@@ -969,6 +971,7 @@ void main() {
           expect(prefs.getString('catalog_browse_collection'), '@favorites');
           expect(prefs.getInt('catalog_browse_dimension'),
               CatalogDimensionFilter.twoD.index);
+          expect(prefs.getBool('catalog_browse_deep_zoom'), isTrue);
           expect(prefs.getString('catalog_browse_category'),
               withFamily ? 'Complex dynamics' : null);
         }
@@ -1218,6 +1221,181 @@ void main() {
     expect(prefs.getStringList('catalog_recent_ids'), ['core.julia']);
   });
 
+  final deepZoom = find.byKey(const Key('catalogDeepZoomChip'));
+
+  testWidgets('Deep zoom reveals offscreen matches and restores on reopen', (
+    tester,
+  ) async {
+    final explore = CatalogRepository.fromRegistry(
+      ModuleRegistry(),
+    ).exploreEntries;
+    final count = explore.where((entry) => entry.supportsDeepZoom).length;
+    final start = find.byKey(const Key('catalogStartHereCard_core.mandelbrot'));
+    final mandelbrot = find.byKey(
+      const Key('catalogModuleCard_core.mandelbrot'),
+    );
+    await pumpCatalog(tester);
+    expect(
+      tester.getSemantics(deepZoom).flagsCollection.isSelected,
+      Tristate.isFalse,
+    );
+    expect(find.text('Deep zoom · $count'), findsOneWidget);
+    expect(start, findsOneWidget);
+    expect(mandelbrot.hitTestable(), findsNothing);
+    final scroll = tester
+        .widget<CustomScrollView>(find.byType(CustomScrollView))
+        .controller!;
+    scroll.jumpTo(400);
+    await tester.pump();
+    await tester.tap(deepZoom);
+    await tester.pumpAndSettle();
+    expect(scroll.offset, 0);
+    expect(start, findsNothing);
+    expect(mandelbrot, findsOneWidget);
+    expect(
+      find.byKey(const Key('catalogModuleCard_core.mandelbox')),
+      findsNothing,
+    );
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('catalog_browse_deep_zoom'), isTrue);
+    expect(prefs.getDouble('catalog_browse_scroll_offset'), 0);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await prefs.reload();
+    await pumpCatalog(tester);
+    expect(
+      tester.getSemantics(deepZoom).flagsCollection.isSelected,
+      Tristate.isTrue,
+    );
+    expect(start, findsNothing);
+    await tester.tap(deepZoom);
+    await tester.pumpAndSettle();
+    expect(start, findsOneWidget);
+    expect(prefs.getBool('catalog_browse_deep_zoom'), isFalse);
+  });
+
+  testWidgets('Deep zoom survives delayed browse restore', (tester) async {
+    final ready = Completer<void>();
+    SharedPreferencesStorePlatform.instance = _RecordingPreferences({
+      'flutter.catalog_browse_deep_zoom': false,
+    }, ready: ready);
+    await pumpCatalog(tester);
+    await tester.tap(deepZoom);
+    ready.complete();
+    await tester.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('catalog_browse_deep_zoom'), isTrue);
+    expect(
+      tester.getSemantics(deepZoom).flagsCollection.isSelected,
+      Tristate.isTrue,
+    );
+  });
+
+  testWidgets(
+    'Deep zoom counts only matching favorites and preserves filters',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'catalog_browse_collection': '@favorites',
+        'catalog_favorite_ids': [
+          'core.julia',
+          'core.mandelbrot',
+          'core.mandelbox',
+        ],
+        'catalog_browse_category': 'Complex dynamics',
+        'catalog_browse_dimension': CatalogDimensionFilter.twoD.index,
+        'catalog_browse_query': 'mandelbrot',
+      });
+      await pumpCatalog(tester);
+      expect(find.text('Deep zoom · 1'), findsOneWidget);
+      await tester.tap(deepZoom);
+      await tester.pumpAndSettle();
+      expect(
+        find.byKey(const Key('catalogModuleCard_core.mandelbrot')),
+        findsOneWidget,
+      );
+      expect(
+        tester
+            .getSemantics(
+              find.byKey(const Key('catalogCategoryChip_favorites')),
+            )
+            .label,
+        startsWith('Favorites filter, 3 fractals'),
+      );
+      await tester.tap(deepZoom);
+      await tester.pumpAndSettle();
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString('catalog_browse_collection'), '@favorites');
+      expect(prefs.getString('catalog_browse_query'), 'mandelbrot');
+      expect(prefs.getString('catalog_browse_category'), 'Complex dynamics');
+      expect(
+        prefs.getInt('catalog_browse_dimension'),
+        CatalogDimensionFilter.twoD.index,
+      );
+    },
+  );
+
+  testWidgets('Deep zoom can be deselected at zero or reset with Clear all', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'catalog_browse_dimension': CatalogDimensionFilter.threeD.index,
+    });
+    await pumpCatalog(tester);
+    expect(find.text('Deep zoom · 0'), findsOneWidget);
+    await tester.tap(deepZoom);
+    await tester.pumpAndSettle();
+    expect(find.text('No fractals match your search.'), findsOneWidget);
+    await tester.tap(deepZoom);
+    await tester.pumpAndSettle();
+    expectDimensionLabel(tester, '3D');
+    expect(find.text('Clear all'), findsNothing);
+    await tester.tap(deepZoom);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Clear all'));
+    await tester.pumpAndSettle();
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.getBool('catalog_browse_deep_zoom'), isFalse);
+    expectDimensionLabel(tester, 'All dimensions');
+    expect(find.text('Start here'), findsOneWidget);
+  });
+
+  for (final language in ['en', 'es']) {
+    testWidgets('Deep zoom stays localized across view changes in $language', (
+      tester,
+    ) async {
+      final locale = Locale(language);
+      final l10n = lookupAppLocalizations(locale);
+      SharedPreferences.setMockInitialValues({
+        'catalog_browse_query': 'mandelbrot',
+      });
+      await pumpCatalog(tester, locale: locale);
+      await tester.tap(deepZoom);
+      await tester.pumpAndSettle();
+      for (final mode in [
+        CatalogViewMode.grid,
+        CatalogViewMode.list,
+        CatalogViewMode.miniatures,
+      ]) {
+        expect(
+          tester.getSemantics(deepZoom).flagsCollection.isSelected,
+          Tristate.isTrue,
+        );
+        final card = find.byKey(const Key('catalogModuleCard_core.mandelbrot'));
+        expect(tester.getSemantics(card).label, contains(l10n.catalogDeepZoom));
+        expect(
+          find.descendant(
+            of: card,
+            matching: mode == CatalogViewMode.miniatures
+                ? find.byTooltip(l10n.catalogDeepZoom)
+                : find.textContaining(l10n.catalogDeepZoom),
+          ),
+          findsOneWidget,
+        );
+        await tester.tap(find.byKey(const Key('catalogViewToggleButton')));
+        await tester.pumpAndSettle();
+      }
+    });
+  }
+
   for (final mode in CatalogViewMode.values) {
     testWidgets('Deep zoom tag in ${mode.name} is visible and announced',
         (tester) async {
@@ -1265,6 +1443,13 @@ void main() {
                   .replaceFirst('catalogModuleCard_', ''))
               .toList(),
           recent);
+      expect(find.text('Deep zoom · 2'), findsOneWidget);
+      await tester.tap(deepZoom);
+      await tester.pumpAndSettle();
+      expect(tester.widgetList(cards).map((widget) => widget.key), const [
+        Key('catalogModuleCard_core.julia'),
+        Key('catalogModuleCard_core.mandelbrot'),
+      ]);
     });
   }
 

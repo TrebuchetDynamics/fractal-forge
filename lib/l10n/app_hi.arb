@@ -2266,6 +2266,7 @@
   "numberWallSquares": "वर्ग",
   "dimension2d": "2D",
   "catalogDeepZoom": "गहरा ज़ूम",
+  "catalogDeepZoomFilterHint": "केवल वे फ़्रैक्टल दिखाएँ जिनका शुरुआती प्रीसेट सही ढंग से काम कर रहे GPU पर गहरे ज़ूम का समर्थन करता है।",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard dimension abbreviation used in the catalog. Compact abbreviation for spatial dimension."
   },

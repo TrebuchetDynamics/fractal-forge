@@ -1882,6 +1882,7 @@
   "numberWallSquares": "مربع‌ها",
   "dimension2d": "دوبعدی",
   "catalogDeepZoom": "بزرگ‌نمایی عمیق",
+  "catalogDeepZoomFilterHint": "فقط فراکتال‌هایی را نشان بده که پیش‌تنظیم آغازین آن‌ها با پردازندهٔ گرافیکی سالم از بزرگ‌نمایی عمیق پشتیبانی می‌کند.",
   "dimension3d": "سه‌بعدی",
   "dimensionKaleidoscope": "زیبابین",
   "paramTraceBands": "طول مسیر",

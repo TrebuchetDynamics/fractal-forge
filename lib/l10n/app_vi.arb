@@ -2149,6 +2149,7 @@
   "numberWallSquares": "Số chính phương",
   "dimension2d": "2D",
   "catalogDeepZoom": "Phóng sâu",
+  "catalogDeepZoomFilterHint": "Chỉ hiện các phân dạng có thiết lập sẵn khi mở hỗ trợ phóng sâu trên GPU hoạt động bình thường.",
   "@dimension2d": {
     "description": "Invariant: 2D is the customary dimension abbreviation in Vietnamese. Compact abbreviation for spatial dimension."
   },

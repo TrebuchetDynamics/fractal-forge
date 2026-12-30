@@ -1810,6 +1810,7 @@
   "numberWallSquares": "Quadrati",
   "dimension2d": "2D",
   "catalogDeepZoom": "Zoom profondo",
+  "catalogDeepZoomFilterHint": "Mostra solo i frattali la cui preimpostazione iniziale consente lo zoom profondo con una GPU funzionante.",
   "@dimension2d": {"description": "Invariant: 2D is the standard dimension abbreviation in Italian. Compact abbreviation for spatial dimension."},
   "dimension3d": "3D",
   "@dimension3d": {"description": "Invariant: 3D is the standard dimension abbreviation in Italian. Compact abbreviation for spatial dimension."},

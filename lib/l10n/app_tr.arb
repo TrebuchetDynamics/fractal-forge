@@ -2152,6 +2152,7 @@
   "numberWallSquares": "Kareler",
   "dimension2d": "2B",
   "catalogDeepZoom": "Derin yakınlaştırma",
+  "catalogDeepZoomFilterHint": "Yalnızca açılış ön ayarı düzgün çalışan bir GPU ile derin yakınlaştırmayı destekleyen fraktalları göster.",
   "@dimension2d": {
     "description": "Compact abbreviation for spatial dimension."
   },

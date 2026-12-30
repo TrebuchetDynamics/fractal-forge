@@ -5396,6 +5396,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get catalogDeepZoom => 'Głębokie powiększenie';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Pokaż tylko fraktale, których ustawienia początkowe umożliwiają głębokie powiększenie na sprawnym procesorze graficznym.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

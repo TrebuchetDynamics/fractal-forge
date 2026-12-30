@@ -5301,6 +5301,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get catalogDeepZoom => 'Derin yakınlaştırma';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Yalnızca açılış ön ayarı düzgün çalışan bir GPU ile derin yakınlaştırmayı destekleyen fraktalları göster.';
+
+  @override
   String get dimension3d => '3B';
 
   @override

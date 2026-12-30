@@ -100,6 +100,64 @@ void main() {
     final exploreEntries =
         CatalogRepository.fromRegistry(ModuleRegistry()).exploreEntries;
 
+    final eligible = exploreEntries.where((entry) => entry.supportsDeepZoom);
+
+    test('Deep zoom alone returns every eligible opening preset', () {
+      const criteria = CatalogFilterCriteria(query: '', deepZoomOnly: true);
+      expect(criteria.hasActiveRefinements, isTrue);
+      final result = CatalogFilter.apply(
+        entries: exploreEntries,
+        criteria: criteria,
+        l10n: l10n,
+      );
+      expect(result.filteredEntries, orderedEquals(eligible));
+      expect(result.deepZoomCount, eligible.length);
+      expect(
+        result.countForDimension(CatalogDimensionFilter.all),
+        eligible.length,
+      );
+      expect(result.countForDimension(CatalogDimensionFilter.threeD), 0);
+      expect(result.categoryCounts, CatalogFilter.countCategories(eligible));
+      final ids = result.filteredEntries.map((entry) => entry.module.id);
+      expect(ids, containsAll(['mandelbrot', 'julia', 'burning_ship']));
+      expect(ids, isNot(contains('mandelbox')));
+      expect(
+        result.filteredEntries.every(
+          (entry) => entry.module.dimension == FractalDimension.twoD,
+        ),
+        isTrue,
+      );
+      final ship = eligible.singleWhere((e) => e.module.id == 'burning_ship');
+      expect(ship.module.defaultPreset.params['power'], 2);
+    });
+
+    test(
+      'Deep zoom counts intersect refinements before and after selection',
+      () {
+        for (final enabled in [false, true]) {
+          CatalogFilterResult refine(CatalogDimensionFilter dimension) =>
+              CatalogFilter.apply(
+                entries: entries,
+                criteria: CatalogFilterCriteria(
+                  query: 'mandel',
+                  selectedCategory: 'Escape-Time',
+                  dimensionFilter: dimension,
+                  deepZoomOnly: enabled,
+                ),
+                l10n: l10n,
+              );
+          final twoD = refine(CatalogDimensionFilter.twoD);
+          expect(twoD.deepZoomCount, 1);
+          expect(twoD.filteredEntries, [entries.first]);
+          final threeD = refine(CatalogDimensionFilter.threeD);
+          expect(threeD.deepZoomCount, 0);
+          expect(threeD.filteredEntries, isEmpty);
+          expect(threeD.countForDimension(CatalogDimensionFilter.twoD), 1);
+          expect(threeD.categoryCounts, enabled ? {} : {'3D Fractals': 1});
+        }
+      },
+    );
+
     test('Deep zoom finds the entries with deep navigation at launch', () {
       for (final (locale, query) in [
         (l10n, 'deep zoom'),
@@ -111,8 +169,7 @@ void main() {
           criteria: CatalogFilterCriteria(query: query),
           l10n: locale,
         );
-        expect(result.filteredEntries.map((entry) => entry.module.id),
-            unorderedEquals(['mandelbrot', 'julia', 'burning_ship']));
+        expect(result.filteredEntries, unorderedEquals(eligible));
       }
     });
 

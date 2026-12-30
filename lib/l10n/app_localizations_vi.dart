@@ -5287,6 +5287,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get catalogDeepZoom => 'Phóng sâu';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Chỉ hiện các phân dạng có thiết lập sẵn khi mở hỗ trợ phóng sâu trên GPU hoạt động bình thường.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

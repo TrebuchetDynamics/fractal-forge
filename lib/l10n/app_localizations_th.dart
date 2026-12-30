@@ -5266,6 +5266,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get catalogDeepZoom => 'ซูมลึก';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'แสดงเฉพาะแฟร็กทัลที่ค่าตั้งล่วงหน้าเมื่อเปิดรองรับการซูมลึกเมื่อ GPU ทำงานปกติ';
+
+  @override
   String get dimension3d => '3 มิติ';
 
   @override

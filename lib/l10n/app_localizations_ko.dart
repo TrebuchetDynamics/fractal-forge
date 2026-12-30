@@ -5136,6 +5136,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get catalogDeepZoom => '고배율 확대';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'GPU가 정상 작동할 때 초기 프리셋에서 고배율 확대를 지원하는 프랙탈만 표시합니다.';
+
+  @override
   String get dimension3d => '3D';
 
   @override

@@ -2134,6 +2134,7 @@
   "numberWallSquares": "Kwadraty",
   "dimension2d": "2D",
   "catalogDeepZoom": "Głębokie powiększenie",
+  "catalogDeepZoomFilterHint": "Pokaż tylko fraktale, których ustawienia początkowe umożliwiają głębokie powiększenie na sprawnym procesorze graficznym.",
   "@dimension2d": {
     "description": "Invariant: 2D is the standard Polish dimension abbreviation. Compact abbreviation for spatial dimension."
   },

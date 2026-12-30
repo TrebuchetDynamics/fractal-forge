@@ -5374,6 +5374,10 @@ class AppLocalizationsPt extends AppLocalizations {
   String get catalogDeepZoom => 'Zoom profundo';
 
   @override
+  String get catalogDeepZoomFilterHint =>
+      'Mostrar apenas fractais cuja predefinição inicial permite zoom profundo com uma GPU em funcionamento.';
+
+  @override
   String get dimension3d => '3D';
 
   @override
