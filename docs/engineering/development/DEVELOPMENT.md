@@ -259,13 +259,17 @@ flutter build appbundle
 
 ### Why Emulator Testing?
 
-Emulator is the primary environment for automated functional testing. Note:
-- Emulator is not the source of truth for final GPU shader correctness or performance
-- Any shader/performance issue found on emulator should be verified on at least one physical Android device
+For Android tests and release preparation, follow the [designated Waydroid procedure](../testing/waydroid-headless.md#working-android-test-sequence).
+[Physical Android testing is deferred](../test-plan.md#physical-android-testing),
+including shader and performance retests. Emulator results describe only the
+observed backend, not hardware correctness or performance.
 
-### Quick Start (Recommended)
+### Optional Android Virtual Device (AVD) diagnostics
 
-Use the repo's one-shot headless runner:
+The AVD examples below are for isolated emulator diagnostics, not a substitute
+for Waydroid. Use only a verified emulator serial (`emulator-5554` in these
+examples). Ensure `DEVICE` is unset or names that emulator before using the
+repo's one-shot headless runner:
 
 ```bash
 scripts/headless-emulator-test.sh
@@ -284,7 +288,7 @@ REUSE_EXISTING=0 KEEP_EMULATOR=1 WIPE_DATA=1 scripts/headless-emulator-test.sh
 KEEP_EMULATOR=1 scripts/headless-emulator-test.sh
 
 # Override test command
-scripts/headless-emulator-test.sh flutter test integration_test/ -d "$DEVICE" --reporter expanded
+DEVICE=emulator-5554 scripts/headless-emulator-test.sh flutter test integration_test/ -d emulator-5554 --reporter expanded
 ```
 
 Artifacts are written under `agent_test_logs/headless/` by default.
@@ -334,8 +338,8 @@ export ANDROID_SDK_ROOT=/usr/lib/android-sdk
 **Wait for full boot:**
 
 ```bash
-adb wait-for-device
-while [ "$(adb shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; do
+adb -s emulator-5554 wait-for-device
+while [ "$(adb -s emulator-5554 shell getprop sys.boot_completed 2>/dev/null | tr -d '\r')" != "1" ]; do
   sleep 3
 done
 ```
@@ -385,8 +389,8 @@ flutter test integration_test/ -d emulator-5554 --reporter expanded
 **permission path checks:**
 
 ```bash
-adb shell pm revoke com.trebuchetdynamics.fractal.forge android.permission.CAMERA
-adb shell pm grant com.trebuchetdynamics.fractal.forge android.permission.CAMERA
+adb -s emulator-5554 shell pm revoke com.trebuchetdynamics.fractal.forge android.permission.CAMERA
+adb -s emulator-5554 shell pm grant com.trebuchetdynamics.fractal.forge android.permission.CAMERA
 ```
 
 ### 4. Deterministic Artifact Capture
@@ -421,7 +425,7 @@ adb -s emulator-5554 logcat -d -v time > full.log
 **In-app debug logs:**
 
 ```bash
-adb shell run-as com.trebuchetdynamics.fractal.forge \
+adb -s emulator-5554 shell run-as com.trebuchetdynamics.fractal.forge \
   cat app_flutter/debug_logs/session_*.log
 ```
 
@@ -439,20 +443,21 @@ rg -n \
 
 | Log Pattern | Likely Cause | Immediate Action |
 | --- | --- | --- |
-| `GL_MAX_FRAGMENT_UNIFORM_VECTORS` | Emulator uniform limit exceeded | Reduce shader uniforms or split work; verify on physical device |
-| `Could not link shader program` | Shader compile/link failure on backend | Retry with clean boot, then compare with physical device |
+| `GL_MAX_FRAGMENT_UNIFORM_VECTORS` | Emulator uniform limit exceeded | Check the reported limit against the shader's uniform layout |
+| `Could not link shader program` | Shader compile/link failure on backend | Capture compiler/linker logs and check shader assets and bindings |
 | `ImpellerValidationBreak` | Engine/backend validation failure | Reproduce on latest Flutter/engine; capture minimal repro |
-| `Software rendering is incompatible with Impeller` | No hardware GPU path (common in VMs) | Disable Impeller for emulator pass or move run to physical device |
+| `Software rendering is incompatible with Impeller` | No hardware GPU path (common in VMs) | Record the backend mismatch; software diagnostics cannot pass an Impeller check |
 
-**Fallback policy for agent runs:**
+**When a shader or performance check fails:**
 
-1. Retry once after cold emulator boot
-2. Re-run in profile with Impeller (`--profile --enable-impeller`) if not already enabled
-3. If still blocked, run functional pass with software rendering:
-   ```bash
-   flutter run --enable-software-rendering -d emulator-5554
-   ```
-4. Mark result as "environment-limited" and escalate to a physical device for GPU verdict
+1. Record the candidate revision/build, target, actual renderer/backend, command,
+   failing output and logs. Keep the automated failure even if a software run passes.
+2. Follow the [Waydroid test sequence](../testing/waydroid-headless.md#working-android-test-sequence)
+   and run the applicable automated checks above. Report an unavailable Waydroid
+   gate with its cause; never switch to a phone or request a physical retest.
+3. Require the specified GPU backend and evidence (for example, pixel readback
+   or frame timings). Keep [physical Android checks deferred](../test-plan.md#physical-android-testing)
+   rather than treating missing hardware as a reason to repeat review.
 
 ### 6. Monitoring
 
@@ -611,6 +616,10 @@ See project memory for specific workaround details.
 
 ### Emulator Issues
 
+For Waydroid, use its [diagnosis and recovery steps](../testing/waydroid-headless.md#working-android-test-sequence),
+not the AVD fixes below. The [physical Android deferral](../test-plan.md#physical-android-testing)
+applies even when a phone appears in `adb devices`.
+
 **`SDK XML versions up to 3 but version 4 was encountered`**
 
 Update Android cmdline-tools to latest in `/usr/lib/android-sdk/cmdline-tools/latest/`.
@@ -630,7 +639,7 @@ Strip `\r` from `getprop` output before string compare.
 **Taps fail due to keyboard overlap**
 
 ```bash
-adb shell input keyevent KEYCODE_BACK
+adb -s emulator-5554 shell input keyevent KEYCODE_BACK
 ```
 
 Then retry tap after ~500 ms.

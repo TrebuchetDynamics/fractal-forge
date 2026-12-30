@@ -1,5 +1,31 @@
 # Verification plan
 
+## Physical Android testing
+
+**Owner decision, 2026-12-30:** Defer all tests on physical Android phones,
+tablets and hardware labs until the owner explicitly resumes them. Connecting a
+device does not resume testing. This rule applies to current and future planning,
+implementation, review and release preparation, including older checklists.
+Do not select a handset as a fallback, request a device or a physical retest,
+or repeat a review solely because a device is missing.
+
+- Record each physical check as **DEFERRED / NOT_CHECKED** with its original
+  criteria and required evidence. This includes fresh installs, gestures,
+  accessibility, GPU rendering, export and performance. The owner checklists in
+  [#558](https://github.com/TrebuchetDynamics/fractal-forge/issues/558) and
+  [#1176](https://github.com/TrebuchetDynamics/fractal-forge/issues/1176) remain
+  unchanged. Neither a connection nor an emulator pass satisfies them.
+  Other platforms and tests of physical input events are unchanged.
+- Follow the [designated Waydroid procedure](testing/waydroid-headless.md#working-android-test-sequence)
+  and run applicable automated checks. Record the candidate (source/build), actual
+  target, renderer/backend, commands, results and failures. A failed test remains
+  failed. GPU checks still require the specified backend and rendering evidence.
+- Preserve [Android gate safety](release/ANDROID_GATE_SAFETY.md): verify the current
+  Waydroid serial, model, boot state, authorization, exclusive access and matching
+  device/disposable IDs. If unavailable, report the gate **unavailable** and why;
+  do not substitute another target. Virtual results cannot establish hardware
+  behavior or external acceptance. Store, CI and release requirements still apply.
+
 ## Production release defaults
 
 For a release, use `./release.sh` and the [release procedure](release/PIPELINE.md#release-from-the-provisioned-linux-host).
@@ -316,7 +342,7 @@ For each target, record the build/source identity, device or browser, actual bac
 |---|---|---|
 | Web | Extend the existing Playwright targets in `test/playwright/` to exercise an actual PNG download from the production web build. Verify downloaded bytes and browser errors, not just a first-frame marker. Build with `flutter build web --no-pub`. Record the supported browser used. | Unverified |
 | Linux | Extend `integration_test/flows/user_flows_test.dart` and the existing export tests to save/decode real artifacts. Run `flutter test integration_test/flows/user_flows_test.dart -d linux --dart-define=FORCE_GPU_RENDER=true --reporter expanded` plus the exact added export target. | **Partial (2026-10-16):** native AMD Radeon RX 6800 XT GPU journey passed for `mandelbrot` and `mandelbulb`; saved PNGs decoded at selected 1280×720 with varied sampled pixels. The journey edited each viewer, checked current formula/qualification, and retained favorites/preset state. Full flow: 12 passed, 1 explicit Barnsley Fern default-view skip because runtime `pan.y=0.5` differs from declared `0.2`. The accepted Linux journey still needs an inspired/unverified sample, Spanish coverage, retained PNGs and human composition review. See [Linux backend evidence](rendering/renderer_backend_matrix.md#linux-image-creation-journey-2026-10-16). |
-| Android | Exercise the same flow on a named Android device and verify the actual MediaStore destination and visible/readable exported image. Record the selected device ID and the exact integration command. Emulator/software rendering and physical-device results remain separate. | **Unverified (2026-10-16):** `adb devices -l` returned no attached devices in this qualification attempt. No Android journey or gallery readback ran. The shared Linux journey is not Android evidence; its local export-directory PNG check does not prove MediaStore persistence or gallery visibility. Pending a connected named Android device: run `flutter test integration_test/flows/user_flows_test.dart -d <device-id> --dart-define=FORCE_GPU_RENDER=true --reporter expanded --plain-name 'Android 2D and 3D journey saves edited mathematical PNG artifacts'` (after adding/confirming that platform-specific target and MediaStore readback), and record both saved PNGs decoded at selected dimensions plus gallery query/readability for each. Emulator-only results must be labeled separately and do not establish physical-device behavior. |
+| Android | Exercise the same flow on the designated Waydroid instance and verify the actual MediaStore destination and visible/readable exported image. Record the selected device ID and the exact integration command. Emulator/software rendering and physical-device results remain separate. | **Unverified (2026-10-16):** `adb devices -l` returned no attached devices in this qualification attempt. No Android journey or gallery readback ran. The shared Linux journey is not Android evidence; its local export-directory PNG check does not prove MediaStore persistence or gallery visibility. On revalidated Waydroid, run `flutter test integration_test/flows/user_flows_test.dart -d <device-id> --dart-define=FORCE_GPU_RENDER=true --reporter expanded --plain-name 'Android 2D and 3D journey saves edited mathematical PNG artifacts'` (after adding/confirming that platform-specific target and MediaStore readback), and record both saved PNGs decoded at selected dimensions plus gallery query/readability for each. Emulator-only results must be labeled separately and do not establish physical-device behavior. |
 
 Existing widget, compiled-shader, golden, and browser smoke results remain useful lower-level evidence. They do not close this complete journey. Unsupported environments or missing devices are reported as gaps, never substituted with fabricated results. macOS/Windows, video export, and whole-catalog mathematical certification are excluded from this new gate.
 
@@ -498,13 +524,13 @@ This exited **64 before any test ran**: `Could not find an option named "--devic
 
 #### Android resume and readback checklist (not executed)
 
-1. Use a named install-safe test device/profile and a source-bound candidate; retain APK hash, certificate digest, version/code, source revision, Flutter/Dart versions, device fingerprint/ABI and actual renderer/backend. Keep emulator/WayDroid and physical-device verdicts separate. Preserve the existing release installation and user data; do not uninstall it to resolve a signing mismatch.
+1. Use the designated Waydroid instance only when install-safe, with a source-bound candidate; retain APK hash, certificate digest, version/code, source revision, Flutter/Dart versions, device fingerprint/ABI and actual renderer/backend. Keep emulator/WayDroid and physical-device verdicts separate. Preserve the existing release installation and user data; do not uninstall it to resolve a signing mismatch.
 2. Reuse `integration_test/flows/number_wall_journey_test.dart`, not a parallel replacement journey. The planned gate is `flutter test integration_test/flows/number_wall_journey_test.dart -d DEVICE_ID --reporter expanded` with the actual ID, under `timeout 1100` and permitted listener control. Supply the host journey's `FORCE_GPU_RENDER`, `FORCE_RUNTIME_CATALOG_THUMBNAILS` and `NUMBER_WALL_SOURCE` defines, plus `NUMBER_WALL_ARTIFACT_DIR` pointing to a writable app-private directory on Android, not a host path or the relative Linux default. Retain the terminal aggregate, exceptions, `environment.json`, matrices and PNGs. This fixture writes preferences/presets and uses synthetic 1280×900 and 320×900 surfaces; it neither preserves an ordinary user's settings nor qualifies natural device layout, real keyboard/TalkBack or OS backgrounding.
 3. Separately exercise the installed UI at its natural viewport in EN/ES. With the soft keyboard open, enter and Apply prime `97`; reject `561` without replacing the committed wall; exercise a long decimal's pending/unverified and Cancel states without calling it prime. Inspect the editor, backend label and cell inspector for clipping/overflow at enlarged text (2×) and high contrast. Traverse prime editor → Apply → sequence/style/randomizer → inspector using Tab/Shift-Tab and activation keys, then TalkBack next/previous and activation. Record actual focus order, spoken names/values/status, visible focus, reachability, >=48px targets and zero/nonzero cues independent of colour. Synthetic semantics and screenshots do not substitute for these checks.
 4. During long validation/grid work and separately during export, background via Home and resume; also navigate away/back. Record committed source/prime/grid/style before and after, cancellation/status timing and any stale completion. Reopen saved settings and verify only certified state is restored. Do not require an interrupted export to survive process death or call an unfinished save successful; record the lifecycle event and actual file outcome.
 5. Save an HD PNG through the real export UI. Match the new filename to this run's app-private export and its MediaStore image row (`_id`, `_display_name`, `relative_path`, `width`, `height`, `is_pending=0`), then read the row's content URI back through ADB to task scratch. Decode the **MediaStore bytes**, require 1280×720 and compare every represented cell/zero mask against the retained immutable matrix/style using the host journey's one-LSB RGB tolerance and exact alpha. Local-file success alone is insufficient: `ExportService._mirrorImageToMediaStoreIfNeeded` is best-effort and suppresses platform errors (`lib/core/services/export/export_service.dart`); Android publication is owned by `persistImageToMediaStore` (`android/app/src/main/kotlin/com/fractals/flutter_fractals/MainActivity.kt`). Finally open that exact saved image in Gallery, verify readability and composition, and retain its URI/filename plus readback result without inspecting unrelated media.
 
-All five live checklist outcomes remain **NOT_CHECKED** in this attempt. No Number Walls PNG, gallery visibility, physical-device performance, live accessibility or Android lifecycle pass is claimed. Resume with an install-safe source-bound target and a permitted driver environment; retain missing TalkBack/operator and physical hardware as separate live gaps, not offline blockers.
+All five live checklist outcomes remain **NOT_CHECKED** in this attempt. No Number Walls PNG, gallery visibility, physical-device performance, live accessibility or Android lifecycle pass is claimed. Resume only the Waydroid checks with a permitted driver environment. Keep missing TalkBack/operator evidence separate from [deferred physical Android checks](#physical-android-testing); neither blocks offline work.
 
 ## Academic evidence verification
 

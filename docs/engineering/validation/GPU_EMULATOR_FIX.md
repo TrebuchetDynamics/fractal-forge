@@ -164,11 +164,12 @@ flutter run --enable-software-rendering -d emulator-5554
 
 This bypasses the emulator's OpenGL configuration and uses Flutter's software rendering path, which has resolved "blank screen" issues on emulator.
 
-### ⭐ Solution 3: Test on Physical Device (Gold Standard)
+### Historical proposal: physical device comparison (deferred)
 
-**Always validate shaders on real hardware before finalizing.**
-
-Physical devices use real GPU drivers and are the only 100% reliable test environment. If shaders work on device but fail on emulator, it's confirmed as an emulator/SwiftShader issue.
+[Physical Android testing is deferred](../test-plan.md#physical-android-testing).
+Do not escalate to a phone. Use the [Waydroid procedure](../testing/waydroid-headless.md#working-android-test-sequence)
+and applicable automated checks. Retain the candidate, backend and failed output;
+a software pass neither diagnoses the driver nor satisfies a GPU check.
 
 ---
 

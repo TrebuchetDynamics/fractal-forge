@@ -136,6 +136,30 @@ def test_testing_requirements_distinguish_local_and_reserved_port_integration():
     assert "local" in current.lower() and "qualification" in current.lower()
 
 
+def test_physical_android_deferral_is_reachable_from_testing_and_release_guidance():
+    plan = ROOT / "docs/engineering/test-plan.md"
+    rule = section(plan, "Physical Android testing")
+    assert "DEFERRED / NOT_CHECKED" in rule
+    assert "owner explicitly resumes" in rule
+    assert "#558" in rule and "#1176" in rule
+    assert "testing/waydroid-headless.md#working-android-test-sequence" in rule
+    assert "release/ANDROID_GATE_SAFETY.md" in rule
+    for path in (
+        SETUP_DOC, RUNBOOK, "docs/planning/BLOCKERS.md",
+        "docs/engineering/development/DEVELOPMENT.md",
+        "docs/engineering/rendering/cpu_vs_gpu_rendering.md",
+        "docs/engineering/validation/GPU_EMULATOR_FIX.md",
+        "docs/engineering/validation/gpu_emulator_validation.md",
+        "docs/engineering/release/FDROID.md",
+    ):
+        doc = ROOT / path
+        links = re.findall(r"\]\(([^)]+)#physical-android-testing\)", doc.read_text())
+        assert any((doc.parent / link).resolve() == plan for link in links), path
+
+    template = section(".github/PULL_REQUEST_TEMPLATE.md", "Testing done")
+    assert "physical Android" in template and "DEFERRED / NOT_CHECKED" in template
+
+
 def test_waydroid_current_recipe_uses_pin_without_rewriting_dated_evidence():
     current = section("docs/engineering/testing/waydroid-headless.md", "4. Run the selected candidate's tests")
     assert "fdroid/flutter.version" in current

@@ -34,8 +34,10 @@ The `androidEmulator` guard in `RendererBackendPolicy` is essential and correct:
 - This is a known SwiftShader limitation with Flutter's FragmentShader API
 - CPU fallback produces correct, colorful renders (validated in Phase 1-2)
 
-**Real device GPU validation** requires a physical Android device to be connected.
-The `SKIP_EMULATOR_GUARD=true` dart-define is available for future testing.
+**Current guidance:** [Physical Android testing is deferred](../test-plan.md#physical-android-testing),
+even if a phone is connected. Follow the [Waydroid procedure](../testing/waydroid-headless.md#working-android-test-sequence)
+and applicable automated checks. The debug override above describes the historical
+build; neither compilation nor CPU fallback turns the failed GPU readbacks into passes.
 
 ## Impeller Warning
 

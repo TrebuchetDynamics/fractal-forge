@@ -43,7 +43,7 @@ Be respectful and inclusive. We welcome contributors of all experience levels an
 - Flutter SDK matching the [repository toolchain pin](fdroid/flutter.version)
 - Bundled Dart from that Flutter SDK; do not independently upgrade Dart
 - IDE with Flutter support (VS Code or Android Studio recommended)
-- Device/emulator for testing
+- An authorized test target. For Android use the [designated Waydroid procedure](docs/engineering/testing/waydroid-headless.md#working-android-test-sequence), not a connected phone or tablet.
 
 For provisioned offline work, follow the [common offline setup](#common-offline-integration-gate). Use its existing SDK/cache and process-local environment; install nothing and do not change a shared SDK.
 
@@ -52,13 +52,11 @@ For Linux, Android, Windows and macOS, follow the [native Rust setup](docs/engin
 ### Running in Development
 
 ```bash
-# Run with hot reload
-flutter run
-
-# Run specific platform
+# Run with hot reload on a specific target
 flutter run -d chrome
 flutter run -d linux
-flutter run -d android
+# Android: only after the Waydroid identity and authorization checks above
+flutter run -d "${ANDROID_DEVICE:?}"
 
 # Run tests
 flutter test
@@ -77,13 +75,15 @@ flutter analyze --no-pub
 flutter test --no-pub
 ```
 
-For a local integration run, set `DEVICE_ID` to an authorized target ID from `flutter devices`.
+For a local integration run, set `DEVICE_ID` to an authorized target ID from `flutter devices` (only the verified Waydroid ID for Android).
 
 ```bash
 flutter test --no-pub integration_test/ -d "${DEVICE_ID:?}"
 ```
 
-Use the [designated Waydroid instance](docs/engineering/testing/waydroid-headless.md) for Android testing and the [reserved-port wrapper](docs/engineering/runbook.md#owned-linux-runtime-with-reserved-ports) for Linux host protocol tests.
+Follow the [physical Android deferral](docs/engineering/test-plan.md#physical-android-testing): report actual targets and failures, mark physical checks **DEFERRED / NOT_CHECKED** with their evidence requirements, and do not request hardware or repeat review just because it is missing.
+
+For Linux host protocol tests, use the [reserved-port wrapper](docs/engineering/runbook.md#owned-linux-runtime-with-reserved-ports).
 
 For the complete offline integration check, use the [common gate](docs/engineering/test-plan.md#common-offline-gate), not just the focused commands above. Execute its lockfile-enforced metadata preflight in each checkout/export; do not copy another checkout's `.dart_tool` binding. Device/browser qualification and publishing remain separate.
 
