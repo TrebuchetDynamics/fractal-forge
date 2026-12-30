@@ -1216,6 +1216,11 @@ void _verifyCommitted(String bytes, Map<String, Object?> fresh) {
     ]),
   );
   applyTransition(editRanges);
+  final catalogDeepZoom = jsonDecode(File(
+          'migration/oracles/module-semantics-source-transition-1170.json')
+      .readAsStringSync()) as Map;
+  expect(catalogDeepZoom.keys, unorderedEquals(languages.keys));
+  applyTransition(catalogDeepZoom);
   final scaledPerturbation = jsonDecode(File(
           'migration/oracles/module-semantics-source-transition-1166.json')
       .readAsStringSync()) as Map;

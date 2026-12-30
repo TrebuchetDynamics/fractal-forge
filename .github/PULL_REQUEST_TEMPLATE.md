@@ -13,11 +13,11 @@
 
 ## Testing done
 
-<!-- Which platforms / devices did you test on? Which tests did you run? -->
+<!-- Report tests, actual targets/backends, candidate and failures. Mark physical Android DEFERRED / NOT_CHECKED and note required evidence. -->
 
 - [ ] `flutter test` passes
 - [ ] `flutter analyze` clean
-- [ ] Tested on: <!-- Android / iOS / Chrome / Linux / ... -->
+- [ ] Tested on: <!-- Waydroid / iOS / Chrome / Linux / ... -->
 
 ## Screenshots / recordings
 
