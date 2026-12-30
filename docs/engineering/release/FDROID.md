@@ -101,6 +101,7 @@ using `curl`. Exit codes:
 A newer suggestion satisfies this minimum-version check, but does **not**
 prove that every intermediate release was published. For an exact version,
 inspect the catalog's `packages` list for all three codes and version names.
+To check the actual downloads, [verify the signed APKs](#verify-the-signed-apks).
 
 If the catalog is behind or unreadable, the command checks
 [fdroiddata master](https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/com.trebuchetdynamics.fractal.forge.yml)
@@ -123,6 +124,64 @@ pass the [image check](FDROID_CONTAINER.md) and GitHub readback, provide the
 new build entries and current version codes on the existing update MR.
 Keep previous published entries. Never send the retired 1.2.1 recipe.
 Recheck the catalog after the merge; a green pipeline alone is not publication.
+
+### Verify the signed APKs
+
+Catalog entries are not APK evidence. Collect **one complete version per
+channel**; the two versions need not match. Stage the public files in a local
+working directory outside the checkout. The verifier does not download,
+install or sign anything.
+
+1. Follow the three APK links for the chosen version on the
+   [official F-Droid listing](https://f-droid.org/packages/com.trebuchetdynamics.fractal.forge/).
+   Separately, download all three `fractal-forge-android-ABI-vX.Y.Z.apk` assets
+   from the chosen [GitHub release](https://github.com/TrebuchetDynamics/fractal-forge/releases).
+   For the same tag and ABI, supply two separate downloads with the same
+   GitHub asset digest. Do not point both rows at one file.
+2. For each tag, check its `fdroid/version.properties` (for example,
+   `git show v1.2.2:fdroid/version.properties` with that tag available).
+   The tag is `v` plus `versionName`. From the [base versionCode](PIPELINE.md#identity-rules)
+   `N`, expect `10*N + 1` for `armeabi-v7a`, `10*N + 2` for `arm64-v8a` and
+   `10*N + 3` for `x86_64`. Check the listing against these split codes.
+3. For **each** row, including F-Droid, get the GitHub release JSON by tag
+   (examples: [v1.2.2](https://api.github.com/repos/TrebuchetDynamics/fractal-forge/releases/tags/v1.2.2),
+   [v1.2.5](https://api.github.com/repos/TrebuchetDynamics/fractal-forge/releases/tags/v1.2.5)).
+   Check `tag_name`, find the exact `assets[].name` for that ABI and tag, and
+   copy its `digest` including `sha256:`. Never substitute the latest release's
+   digest or a hash computed from the download. The offline check trusts this
+   collection step for channel provenance and reference digests.
+
+Save a UTF-8 CSV with this header. `apk` is an absolute path or relative to the
+CSV. This example uses the split codes as local filenames for the 2026-12-29
+readback; collect fresh references for the releases you are checking.
+
+```csv
+channel,apk,tag,versionCode,abi,digest
+fdroid,1411.apk,v1.2.2,1411,armeabi-v7a,sha256:ab61701cab50b43a3ae42e9216854e142bd4985bff5952bccd85c08ac1f86421
+fdroid,1412.apk,v1.2.2,1412,arm64-v8a,sha256:9ae5a9f6219321d5a4b11feb050731cb09d71ec39e7c2bd71c6120da6d7d2c1f
+fdroid,1413.apk,v1.2.2,1413,x86_64,sha256:5d57ba3f74ada3b5e2426db0a56626497e333539d0d66dd12952bf285708a6e2
+github,1441.apk,v1.2.5,1441,armeabi-v7a,sha256:4c2ea2752f78247cab3f3cf9b1090cb49eec1960e15bc8f6bea6140458a41f5a
+github,1442.apk,v1.2.5,1442,arm64-v8a,sha256:85386a4d2921fdbf34d2df7d50bfaf2c582fc347ca16f8d4a2952fa3f19b6cdc
+github,1443.apk,v1.2.5,1443,x86_64,sha256:075a2778a78f2c60979848f8af5757046279fc7b0e2a3efdd9ffb0d63e6c8a26
+```
+
+With Python 3.11+, `aapt` and `apksigner` on `PATH`, set `MANIFEST` to the CSV
+path and run from the repository root:
+
+```sh
+python3 -B scripts/check_android_distribution.py --manifest "$MANIFEST"
+```
+
+Require exit **0** and six `PASS` rows. Each APK must match the digest, package,
+version, split code and sole ABI, with one verified signer matching the
+`SIGNING_CERT_SHA256` literal in `scripts/build-fdroid.sh` and `install.sh`'s
+pin. A nonzero exit fails the set. For example, using 1442's digest for 1412
+reports `FAIL row 2 fdroid arm64-v8a v1.2.2 versionCode=1412: digest mismatch`.
+Recheck the v1.2.2 arm64-v8a reference and download; do not change the pin.
+
+This checks public downloads, not the unsigned build, F-Droid scans or official
+reproducibility. The account holder must compare Play and AppGallery distribution
+signers separately; a Play upload SHA-1 is not a distribution identity.
 
 ### Releasing while an update is pending
 
