@@ -341,8 +341,17 @@ class FractalViewControls extends StatelessWidget {
           ),
         );
         return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
-            Text(l10n.randomOptionsSubtitle),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(
+                AppSpacing.md,
+                0,
+                AppSpacing.md,
+                AppSpacing.sm,
+              ),
+              child: Text(l10n.randomOptionsSubtitle),
+            ),
             option(
               'fractal',
               Icons.shuffle_rounded,
