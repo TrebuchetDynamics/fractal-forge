@@ -1,0 +1,59 @@
+{
+  "base_revision": "8193b91e8ab24b5e91fde4d46599424cdac2e7ea",
+  "binding_changes": [
+    {
+      "after": "d5dcd22e7263d602bdbb93c926bb4a6334df6e204ed7df3525b39a9a0e0386df",
+      "before": "c3fb7e2525406fa7ef292cb5a261e97a2d2e17eb45f7b79e835f16a659fa0917",
+      "map": "param-interpolation",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "a9b511851d98f0a408047a196e4d11f1158ac4cac855baf3cb0f4feda0bfe836",
+      "before": "56c8dfce791490a7d373a8d0306c912b1801d926cdaa2291a9941a234ed1fe5b",
+      "map": "physical-events",
+      "path": "lib/features/viewer/chrome/fractal_view_controls.dart"
+    },
+    {
+      "after": "91111e2bec1307e52443ed8bda2cb7fbae30a230e2e9ffef24ea643adcc6c367",
+      "before": "286cd19e71bbb32754188532d86c39edf8ab1ec339d888837e4420c30aeef8d8",
+      "map": "physical-events",
+      "path": "lib/features/viewer/fractal_viewer_screen.dart"
+    },
+    {
+      "after": "d5dcd22e7263d602bdbb93c926bb4a6334df6e204ed7df3525b39a9a0e0386df",
+      "before": "c3fb7e2525406fa7ef292cb5a261e97a2d2e17eb45f7b79e835f16a659fa0917",
+      "map": "physical-events",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d5dcd22e7263d602bdbb93c926bb4a6334df6e204ed7df3525b39a9a0e0386df",
+      "before": "c3fb7e2525406fa7ef292cb5a261e97a2d2e17eb45f7b79e835f16a659fa0917",
+      "map": "precision-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d5dcd22e7263d602bdbb93c926bb4a6334df6e204ed7df3525b39a9a0e0386df",
+      "before": "c3fb7e2525406fa7ef292cb5a261e97a2d2e17eb45f7b79e835f16a659fa0917",
+      "map": "randomization",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d5dcd22e7263d602bdbb93c926bb4a6334df6e204ed7df3525b39a9a0e0386df",
+      "before": "c3fb7e2525406fa7ef292cb5a261e97a2d2e17eb45f7b79e835f16a659fa0917",
+      "map": "reference",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    },
+    {
+      "after": "d5dcd22e7263d602bdbb93c926bb4a6334df6e204ed7df3525b39a9a0e0386df",
+      "before": "c3fb7e2525406fa7ef292cb5a261e97a2d2e17eb45f7b79e835f16a659fa0917",
+      "map": "state-replay",
+      "path": "test/migration/support/visual_presentation_evolution.dart"
+    }
+  ],
+  "candidate_identity": "72bb7d13a4eb06afc905457b9205959ce1c0ac27839bbca518b4443c14ec5744",
+  "compiled_artifacts": [],
+  "parent_identity": "8e784e3031d7cac515083e04ed5df3d165d63d81e37e7a99594347778059fef4",
+  "schema": 2,
+  "semantic_deltas": {},
+  "task": "VIEWER-LANDSCAPE-1207"
+}
