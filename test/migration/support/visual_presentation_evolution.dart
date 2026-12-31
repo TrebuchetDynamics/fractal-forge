@@ -2296,6 +2296,11 @@ const maintenanceStages = <MaintenanceStage>[
     'lib/features/viewer/overlays/viewer_hud.dart',
     'test/migration/support/visual_presentation_evolution.dart',
   ]),
+  MaintenanceStage('VIEWER-LANDSCAPE-1207', [
+    'lib/features/viewer/chrome/fractal_view_controls.dart',
+    'lib/features/viewer/fractal_viewer_screen.dart',
+    'test/migration/support/visual_presentation_evolution.dart',
+  ]),
 ];
 
 const _languageBindings = {

@@ -335,6 +335,41 @@ void main() {
     );
   });
 
+  testWidgets('stacked landscape header leaves zoom beside the rail', (
+    tester,
+  ) async {
+    await accessibility.setZoomButtons(true);
+    await open(
+      tester,
+      size: const Size(320, 240),
+      padding: EdgeInsets.zero,
+      viewPadding: EdgeInsets.zero,
+      scale: 2,
+      favorites: true,
+      large: true,
+      toolbarOnly: true,
+    );
+
+    await settings.setBackendMode(RendererBackendMode.cpuOnly);
+    await tester.pump();
+    final rail = tester.getRect(find.byKey(const Key('viewerFabColumn')));
+    final zoomIn = find.byKey(const Key('viewerZoomInButton'));
+    final zoomOut = find.byKey(const Key('viewerZoomOutButton'));
+    expect(zoomIn.hitTestable(), findsOneWidget);
+    expect(zoomOut.hitTestable(), findsOneWidget);
+    expect(tester.getRect(zoomIn).left, greaterThanOrEqualTo(rail.right));
+    final zoom = controller.view.zoom;
+    await tester.tap(zoomOut);
+    await tester.pump();
+    expect(controller.view.zoom, closeTo(zoom / 1.2, 1e-9));
+
+    final retry = find.text('Try GPU');
+    await tester.ensureVisible(retry);
+    await tester.pump();
+    expect(retry.hitTestable(), findsOneWidget);
+    expect(zoomOut.hitTestable(), findsOneWidget);
+  });
+
   for (final size in const [Size(375, 667), Size(320, 568), Size(667, 320)]) {
     for (final zoom in [false, true]) {
       for (final large in [false, true]) {
